@@ -236,7 +236,7 @@ target_sources(qc_clientcore PRIVATE
     sound/QcMusicComposer.h sound/QcMusicComposer.cpp
     sound/QcMusicReverb.h sound/QcMusicReverb.cpp
     sound/QcPositionalVoices.h sound/QcPositionalVoices.cpp
-    sound/QcSampleBuffer.h
+    sound/QcSampleBuffer.h sound/QcSampleBuffer.cpp
     sound/QcSoundBank.h sound/QcSoundBank.cpp
     sound/QcSoundCategorizer.h sound/QcSoundCategorizer.cpp
     sound/QcSoundCategory.h sound/QcSoundCategory.cpp

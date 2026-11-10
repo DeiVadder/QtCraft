@@ -40,6 +40,10 @@ public:
         at \a sampleRate (music is many notes); only the values' finiteness is required. */
     static QcSampleBuffer renderLayers(const QList<QcSoundLayer> &layers, quint32 seed, bool loop,
                                        int sampleRate = defaultSampleRate);
+    /*! Returns the levels renderLayers() stores, in float: \a layers mixed with the noise of
+        \a seed at \a sampleRate, blended into a loop when \a loop and normalised to \c {peak}:
+        every level is finite and within [-peak, peak]; empty without layers or sample rate. */
+    [[nodiscard]] static std::vector<float> layerLevels(const QList<QcSoundLayer> &layers, quint32 seed, bool loop, int sampleRate);
     /*! Returns \a layers mixed with the noise of \a seed at \a sampleRate, not normalised: the
         building block of renderLayers() for music that is processed further (reverb). The mix is
         \a seconds long (layers cut off there), or as long as the layers when \a seconds is 0, so

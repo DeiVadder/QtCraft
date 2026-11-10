@@ -29,4 +29,12 @@ public:
         Q_UNUSED(reach);
         return true;
     }
+    /*! Returns the sections of the chunk \a chunk that may hold a block giving off particles
+        (QcBlockDefinition::particles), bit \c i for section \c i; worlds that track it answer
+        cheaply, the default says every section. */
+    [[nodiscard]] virtual quint32 particleSectionsOf(QcChunkPos chunk) const
+    {
+        Q_UNUSED(chunk);
+        return ~quint32{0};
+    }
 };

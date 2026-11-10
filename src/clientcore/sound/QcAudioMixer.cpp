@@ -195,8 +195,8 @@ std::optional<std::array<float, 2>> sourceFrame(QcAudioMixer::Voice &voice)
         return voice.stream->frameAt(voice.position);
     }
 
-    const std::vector<float> &samples = voice.buffer->samples;
-    const auto length = static_cast<double>(samples.size());
+    const QcSampleBuffer &buffer = *voice.buffer;
+    const auto length = static_cast<double>(buffer.samples.size());
     if (voice.position >= length && !voice.loop) {
         return std::nullopt;
     }
@@ -207,8 +207,9 @@ std::optional<std::array<float, 2>> sourceFrame(QcAudioMixer::Voice &voice)
     const auto index = static_cast<std::size_t>(voice.position);
     const double fraction = voice.position - static_cast<double>(index);
     // Linear interpolation; a loop's last sample leads into its first.
-    const std::size_t next = index + 1 < samples.size() ? index + 1 : (voice.loop ? 0 : index);
-    const auto sample = static_cast<float>(samples[index] + (samples[next] - samples[index]) * fraction);
+    const std::size_t next = index + 1 < buffer.samples.size() ? index + 1 : (voice.loop ? 0 : index);
+    const float from = buffer.level(index);
+    const auto sample = static_cast<float>(from + (buffer.level(next) - from) * fraction);
     return std::array<float, 2>{sample, sample};
 }
 

@@ -424,14 +424,12 @@ QcSampleBuffer QcMusicComposer::render(const Piece &piece, int sampleRate, const
     }
 
     // Mixed straight into the final length (music and reverb tail), so the buffer is never
-    // reallocated; reverb and normalisation work on it in place.
-    QcSampleBuffer buffer;
-    buffer.sampleRate = sampleRate;
+    // reallocated; reverb and normalisation work on it in place, and the result is stored as
+    // 16 bit.
     std::vector<float> mixed = QcSoundSynthesizer::mixLayers(layers, 0x4D555349u, sampleRate, piece.seconds, stop);
     if (mixed.empty()) {
-        return buffer;
+        return QcSampleBuffer::quantised({}, sampleRate);
     }
     mixed = QcMusicReverb(piece.reverbSeconds, piece.reverbMix, sampleRate).processed(std::move(mixed));
-    buffer.samples = QcSoundSynthesizer::normalised(std::move(mixed));
-    return buffer;
+    return QcSampleBuffer::quantised(QcSoundSynthesizer::normalised(std::move(mixed)), sampleRate);
 }

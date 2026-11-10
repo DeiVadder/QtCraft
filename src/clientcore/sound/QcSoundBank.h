@@ -21,8 +21,10 @@
 class QcSoundBank
 {
 public:
-    /*! Memory budget for rendered samples (64 MiB of floats); sounds beyond it stay silent. */
-    static constexpr qsizetype maxSamples = qsizetype{16} * 1024 * 1024;
+    /*! Memory budget for rendered samples in bytes; sounds beyond it stay silent. */
+    static constexpr qsizetype maxBytes = qsizetype{64} * 1024 * 1024;
+    /*! The budget in samples: maxBytes of 16-bit samples (QcSampleBuffer). */
+    static constexpr qsizetype maxSamples = maxBytes / qsizetype{sizeof(qint16)};
 
     /*! \brief One sound of the content with its rendered variants. */
     struct Entry

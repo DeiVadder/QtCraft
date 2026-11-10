@@ -38,10 +38,7 @@ QcSoundCue cueAt(const QcVec3 &position, const QString &key = u"t.sound"_s)
 // test moves the listener.
 std::shared_ptr<const QcSampleBuffer> longBuffer()
 {
-    auto buffer = std::make_shared<QcSampleBuffer>();
-    buffer->sampleRate = 1000;
-    buffer->samples.assign(1000, 0.5f);
-    return buffer;
+    return std::make_shared<const QcSampleBuffer>(QcSampleBuffer::quantised(std::vector<float>(1000, 0.5f), 1000));
 }
 
 // The engine's way to start a positional cue (QcAudioEngine::play), without an output device.

@@ -14,6 +14,8 @@ Q_DECLARE_LOGGING_CATEGORY(lcIcons)
 Q_DECLARE_LOGGING_CATEGORY(lcMaterials)
 // "qtcraft.preview.camera": the character preview's camera: rejected turns and zooms.
 Q_DECLARE_LOGGING_CATEGORY(lcPreviewCamera)
+// "qtcraft.sound": rendered sounds and music: levels that were not finite.
+Q_DECLARE_LOGGING_CATEGORY(lcSound)
 // "qtcraft.session": the client session: joining, chunks, prediction.
 Q_DECLARE_LOGGING_CATEGORY(lcSession)
 

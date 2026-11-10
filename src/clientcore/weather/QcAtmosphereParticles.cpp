@@ -11,6 +11,7 @@
 #include <array>
 #include <cmath>
 #include <numbers>
+#include <vector>
 
 namespace {
 
@@ -72,6 +73,51 @@ int offsetIn(QRandomGenerator &random, int radius)
     return random.bounded(radius) - random.bounded(radius);
 }
 
+// The particle sections (QcBlockAccess::particleSectionsOf) of the chunks within `radius` of a
+// centre, asked once per tick (decision E-1192): a sample in a section without a block giving off
+// particles needs no lookup when the biome has no particles of its own.
+class ParticleSections
+{
+public:
+    ParticleSections(const QcBlockAccess &world, QcBlockPos centre, int radius)
+        : m_first(centre.offset(-radius, 0, -radius).chunk())
+    {
+        const QcChunkPos last = centre.offset(radius, 0, radius).chunk();
+        m_side = last.x - m_first.x + 1;
+        m_masks.reserve(static_cast<std::size_t>(m_side) * static_cast<std::size_t>(last.z - m_first.z + 1));
+        for (int z = m_first.z; z <= last.z; ++z) {
+            for (int x = m_first.x; x <= last.x; ++x) {
+                m_masks.push_back(world.particleSectionsOf({x, z}));
+            }
+        }
+    }
+
+    // Whether no chunk in reach may give off particles.
+    [[nodiscard]] bool none() const
+    {
+        return std::ranges::all_of(masks(), [](quint32 mask) { return mask == 0; });
+    }
+    // Whether the section holding `pos` (within the radius, inside the world height) may.
+    [[nodiscard]] bool mayGiveOff(QcBlockPos pos) const
+    {
+        const QcChunkPos chunk = pos.chunk();
+        const int column = chunk.x - m_first.x;
+        const int row = chunk.z - m_first.z;
+        if (column < 0 || column >= m_side || row < 0) {
+            return false;
+        }
+        const std::size_t index = static_cast<std::size_t>(row) * static_cast<std::size_t>(m_side) + static_cast<std::size_t>(column);
+        return index < masks().size() && (masks()[index] >> (pos.y / QcWorld::sectionHeight) & 1u) != 0;
+    }
+
+private:
+    [[nodiscard]] const std::vector<quint32> &masks() const { return m_masks; }
+
+    QcChunkPos m_first;
+    int m_side = 0;
+    std::vector<quint32> m_masks;
+};
+
 } // namespace
 
 QcAtmosphereParticles::QcAtmosphereParticles(int budget, quint32 seed)
@@ -101,13 +147,20 @@ void QcAtmosphereParticles::spawnTick(const QcBlockAccess &world, const QcBiomeA
     const QcBlockPos centre{static_cast<int>(std::floor(eye.x)), static_cast<int>(std::floor(eye.y)), static_cast<int>(std::floor(eye.z))};
     // The corners of the far cube lie beyond keepDistance; what spawned there would end at once.
     const auto keep = static_cast<int>(keepDistance * keepDistance);
+    // Without particles of the biome only blocks give off any; the overworld mostly has none.
+    const bool blocksOnly = atmosphere.particles.isEmpty();
+    const ParticleSections sections(world, centre, farRadius);
+    if (blocksOnly && sections.none()) {
+        return;
+    }
     for (const auto &[samples, radius] : {std::pair{nearSamples, nearRadius}, std::pair{farSamples, farRadius}}) {
         for (int i = 0; i < samples && particles().size() < m_budget; ++i) {
             const int dx = offsetIn(random(), radius);
             const int dy = offsetIn(random(), radius);
             const int dz = offsetIn(random(), radius);
-            if (dx * dx + dy * dy + dz * dz <= keep) {
-                spawnIn(world, atmosphere, centre.offset(dx, dy, dz));
+            const QcBlockPos pos = centre.offset(dx, dy, dz);
+            if (dx * dx + dy * dy + dz * dz <= keep && (!blocksOnly || (pos.isInsideWorldHeight() && sections.mayGiveOff(pos)))) {
+                spawnIn(world, atmosphere, pos);
             }
         }
     }

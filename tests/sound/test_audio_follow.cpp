@@ -93,10 +93,7 @@ public:
 
 std::shared_ptr<const QcSampleBuffer> longSound(int rate)
 {
-    auto buffer = std::make_shared<QcSampleBuffer>();
-    buffer->samples.assign(static_cast<std::size_t>(rate), 0.1f);
-    buffer->sampleRate = rate;
-    return buffer;
+    return std::make_shared<const QcSampleBuffer>(QcSampleBuffer::quantised(std::vector<float>(static_cast<std::size_t>(rate), 0.1f), rate));
 }
 
 struct Rig

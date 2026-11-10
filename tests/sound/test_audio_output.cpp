@@ -39,9 +39,7 @@ private slots:
         const int rate = output.sampleRate();
         QVERIFY(rate >= 8000 && rate <= 384000);
 
-        auto buffer = std::make_shared<QcSampleBuffer>();
-        buffer->samples.assign(static_cast<std::size_t>(rate / 20), 0.5f);
-        buffer->sampleRate = rate;
+        const auto buffer = std::make_shared<const QcSampleBuffer>(QcSampleBuffer::quantised(std::vector<float>(static_cast<std::size_t>(rate / 20), 0.5f), rate));
         QcAudioMixer::VoiceId voice = 0;
         output.withMixer([&](QcAudioMixer &mixer) {
             mixer.setMuted(true);

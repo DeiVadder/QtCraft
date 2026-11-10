@@ -21,10 +21,7 @@ namespace {
 // `samples` samples of the constant `value` at 1000 Hz.
 std::shared_ptr<const QcSampleBuffer> constant(float value, int samples)
 {
-    auto buffer = std::make_shared<QcSampleBuffer>();
-    buffer->sampleRate = 1000;
-    buffer->samples.assign(static_cast<std::size_t>(samples), value);
-    return buffer;
+    return std::make_shared<const QcSampleBuffer>(QcSampleBuffer::quantised(std::vector<float>(static_cast<std::size_t>(samples), value), 1000));
 }
 
 } // namespace
@@ -147,7 +144,7 @@ private slots:
 
             const std::span<const float> out = mixer.mix(4);
             for (std::size_t frame = 0; frame < 4; ++frame) {
-                QVERIFY2(std::abs(out[frame * 2] - 0.25f * 0.8f * 0.5f) < 1e-6f, qPrintable(QcSoundCategories::name(heard)));
+                QVERIFY2(std::abs(out[frame * 2] - 0.25f * 0.8f * 0.5f) < 1.0f / QcSampleBuffer::fullScale, qPrintable(QcSoundCategories::name(heard)));
                 QCOMPARE(out[frame * 2 + 1], 0.0f);
             }
         }

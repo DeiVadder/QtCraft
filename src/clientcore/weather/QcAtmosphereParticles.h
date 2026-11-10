@@ -44,7 +44,10 @@ struct QcParticleLook
     near the eye are sampled more often). A sampled cell that is free gets each particle of the
     atmosphere with that particle's chance; a sampled block gives off its particles
     (QcBlockDefinition::particles) with their chances. Particles move every frame; drops hang,
-    then fall until they reach a solid cell. GUI-free; drawn with the precipitation
+    then fall until they reach a solid cell. Where the biome has no particles of its own, only
+    samples in sections that may hold a block giving off particles
+    (QcBlockAccess::particleSectionsOf) are looked up, none at all when no chunk in reach has one
+    (decision E-1192). GUI-free; drawn with the precipitation
     (QcDropPool, QcPrecipitationRenderer). */
 class QcAtmosphereParticles
 {
