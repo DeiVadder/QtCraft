@@ -10124,18 +10124,23 @@ Jetzt: %2</translation>
     </message>
     <message>
         <location filename="../src/app/preview/QcWorldMapTexts.cpp" line="88"/>
-        <location filename="../src/app/preview/QcWorldMapTexts.cpp" line="114"/>
+        <location filename="../src/app/preview/QcWorldMapTexts.cpp" line="117"/>
         <source>Sea and lakes</source>
         <translation>Meer und Seen</translation>
     </message>
     <message>
         <location filename="../src/app/preview/QcWorldMapTexts.cpp" line="91"/>
-        <location filename="../src/app/preview/QcWorldMapTexts.cpp" line="117"/>
+        <location filename="../src/app/preview/QcWorldMapTexts.cpp" line="120"/>
         <source>Frozen sea and lakes</source>
         <translation>Zugefrorenes Meer und Seen</translation>
     </message>
     <message>
-        <location filename="../src/app/preview/QcWorldMapTexts.cpp" line="129"/>
+        <location filename="../src/app/preview/QcWorldMapTexts.cpp" line="97"/>
+        <source>The void</source>
+        <translation>Die Leere</translation>
+    </message>
+    <message>
+        <location filename="../src/app/preview/QcWorldMapTexts.cpp" line="132"/>
         <source>%1, x %2, z %3</source>
         <translation>%1, x %2, z %3</translation>
     </message>

@@ -37,6 +37,7 @@ namespace {
 
 const QString overworldName = QString::fromLatin1(QcDimensionDefinition::overworldName);
 const QString netherName = u"qtcraft:nether"_s;
+const QString endName = u"qtcraft:end"_s;
 const QString fortressKind = u"qtcraft:fortress"_s;
 const QString bastionKind = u"qtcraft:bastion"_s;
 const QString evenRuin = u"test:even_ruin"_s;
@@ -147,8 +148,9 @@ private slots:
         QCOMPARE(preview.dimension(), overworldName);
         QVERIFY(preview.overworld());
         QCOMPARE(preview.coordinateScale(), 1.0);
-        QCOMPARE(valuesOf(preview.dimensions()), (QStringList{overworldName, netherName}));
-        QCOMPARE(preview.dimensions().at(1).toMap().value(u"text"_s).toString(), u"Nether"_s);
+        QCOMPARE(valuesOf(preview.dimensions()), (QStringList{overworldName, endName, netherName}));
+        QCOMPARE(preview.dimensions().at(1).toMap().value(u"text"_s).toString(), u"Ende"_s);
+        QCOMPARE(preview.dimensions().at(2).toMap().value(u"text"_s).toString(), u"Nether"_s);
         QCOMPARE(preview.dimensions().at(0).toMap().value(u"text"_s).toString(), u"Oberwelt"_s);
         preview.setSeedText(u"1"_s);
         preview.setActive(true);
@@ -316,10 +318,34 @@ private slots:
         const std::shared_ptr<QcContentRegistry> content = QcTestUtil::loadContent();
         content->worldgen().removeDimension(overworldName);
         content->worldgen().removeDimension(netherName);
+        content->worldgen().removeDimension(endName);
         QVERIFY(content->worldgen().dimensions().isEmpty());
         const QList<QcWorldMapResult> results = stepsOf(content, overworldName);
         QCOMPARE(passesOf(results), (QList{QcWorldMapResult::Pass::Coarse, QcWorldMapResult::Pass::Fine, QcWorldMapResult::Pass::Spawn}));
         QCOMPARE(results.at(2).spawn.kind, QcWorldMapSpawn::Kind::WorldSpawn);
+    }
+
+    // The end shows its islands from above (decision E-1185): the main island in the colour of its
+    // biome, the void around it without biome, no sites and no marker while no portal leads there.
+    void theEndShowsItsIslandsFromAbove()
+    {
+        const std::shared_ptr<const QcContentRegistry> content = QcTestUtil::loadContent();
+        QcWorldMapRequest asked{content, QcWorldOptions::defaults(*content), QcWorldLibrary::seedFromText(u"1"_s), {0, 0, 256, 4}, false};
+        asked.dimension = u"qtcraft:end"_s;
+        QcWorldMapWorker worker;
+        QList<QcWorldMapResult> results;
+        worker.run(asked, 1, [] { return false; }, [&results](QcWorldMapResult result) { results.append(std::move(result)); });
+        const auto fine = std::ranges::find(results, QcWorldMapResult::Pass::Fine, &QcWorldMapResult::pass);
+        QVERIFY(fine != results.end());
+        const int size = fine->area.cells();
+        QCOMPARE(fine->cells.at(0), QcWorldMapResult::voidCell);
+        const qint16 middle = fine->cells.at(static_cast<qsizetype>(size / 2) * size + size / 2);
+        const auto &biomes = content->worldgen().biomes();
+        QCOMPARE(biomes.at(middle).name, u"qtcraft:the_end"_s);
+        QVERIFY(fine->biomeCells.at(middle) > 0);
+        QCOMPARE(QcWorldMapTexts(content.get(), u"en"_s).cell(*fine, 0, 0), u"The void"_s);
+        QVERIFY(std::ranges::none_of(results, [](const QcWorldMapResult &result) { return !result.sites.isEmpty(); }));
+        QVERIFY(std::ranges::none_of(results, [](const QcWorldMapResult &result) { return result.pass == QcWorldMapResult::Pass::Spawn; }));
     }
 
     // The marker of a dimension says what a portal at the world spawn does, as the server's links
@@ -442,8 +468,8 @@ private slots:
         QVERIFY(refused && !QcDimensionMaps::hasMap(*refused, *content));
         QcWorldMapPreview preview([] { return u"en"_s; });
         preview.setWorld(content, QcWorldOptions::defaults(*content));
-        QCOMPARE(valuesOf(preview.dimensions()), (QStringList{overworldName, netherName, u"test:deep"_s}));
-        QCOMPARE(preview.dimensions().at(2).toMap().value(u"text"_s).toString(), u"deep"_s);
+        QCOMPARE(valuesOf(preview.dimensions()), (QStringList{overworldName, endName, netherName, u"test:deep"_s}));
+        QCOMPARE(preview.dimensions().at(3).toMap().value(u"text"_s).toString(), u"deep"_s);
         QTest::ignoreMessage(QtWarningMsg, QRegularExpression(u"dimension test:flatland refused"_s));
         preview.setDimension(u"test:flatland"_s);
 

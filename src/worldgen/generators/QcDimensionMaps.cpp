@@ -5,6 +5,8 @@
 
 #include "common/content/worldgen/QcDimensionDefinition.h"
 #include "common/core/QcDowncast.h"
+#include "worldgen/end/QcEndGenerator.h"
+#include "worldgen/end/QcEndMap.h"
 #include "worldgen/generators/QcWorldGenerators.h"
 #include "worldgen/nether/QcNetherGenerator.h"
 #include "worldgen/nether/QcNetherMap.h"
@@ -38,13 +40,23 @@ Sampler mapUnderARoof(const QcWorldGenerator &generator, const QcContentRegistry
             kinds, std::nullopt};
 }
 
+// A view from above on the islands of the end, without sites (decision E-1185).
+Sampler islandMap(const QcWorldGenerator &generator, const QcContentRegistry &content)
+{
+    const QcEndGenerator &end = *qcDowncast<const QcEndGenerator>(&generator);
+    return {[&end, &content](QcBiomeMap::Area area, const QcBiomeMap::Cancelled &cancelled) { return QcEndMap::sample(end, content, area, cancelled); },
+            [](QcBiomeMap::Area, const QcBiomeMap::Cancelled &) { return std::optional<QList<QcBiomeMap::Site>>(QList<QcBiomeMap::Site>{}); }, {},
+            QcEndMap::reliefBase};
+}
+
 struct MapKind
 {
     const char *generatorType;
     Sampler (*make)(const QcWorldGenerator &, const QcContentRegistry &);
 };
 
-constexpr std::array mapKinds{MapKind{QcWorldGenerators::terrain, overworldMap}, MapKind{QcWorldGenerators::nether, mapUnderARoof}};
+constexpr std::array mapKinds{MapKind{QcWorldGenerators::terrain, overworldMap}, MapKind{QcWorldGenerators::nether, mapUnderARoof},
+                              MapKind{QcWorldGenerators::end, islandMap}};
 
 const MapKind *kindOf(const QcDimensionDefinition &dimension)
 {

@@ -64,6 +64,14 @@
                 "weight": 1,
                 "darkness": false,
                 "maxLight": 15
+            },
+            {
+                "biomes": [
+                    "the_end"
+                ],
+                "weight": 10,
+                "darkness": false,
+                "maxLight": 0
             }
         ]
     },

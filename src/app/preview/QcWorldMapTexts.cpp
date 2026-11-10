@@ -93,6 +93,9 @@ QString QcWorldMapTexts::cell(const QcWorldMapResult &map, int cellX, int cellZ)
     if (code == QcWorldMapResult::unknownCell) {
         return {};
     }
+    if (code == QcWorldMapResult::voidCell) {
+        return tr("The void");
+    }
     return biome(code);
 }
 

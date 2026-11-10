@@ -1,4 +1,12 @@
 {
+    "end": {
+        "1": {
+            "darwin-arm64": {
+                "end 42": "52728db910e4c049a683f651d796bf51add757d78e0d3b0ece695d0be12669e2",
+                "end 7": "7f13cb84dbb8c94face27f64a3ddb3c9634c98722f2851171fd7028aa93214b3"
+            }
+        }
+    },
     "nether": {
         "1": {
             "darwin-arm64": {
@@ -15,12 +23,18 @@
             }
         }
     },
-    "note": "Checksums of test_generator_versions per generator version and platform (decision E-922). Version 1 is frozen since release 0.1.0, version 2 since release 1.0.0 and version 3 and nether version 1 since release 1.1.0 (QcGeneratorVersion::lastFrozen): their recorded values never change. A platform listed in 'unrecorded' skips (also in CI) and prints its values until they are recorded; a new platform may record values of a frozen version once (QC_RECORD_GENERATOR_REFERENCE=<version>, or copied from the CI log) and is then removed from 'unrecorded' (Linux: from the CI log; Windows: from the CI log, or in the VM with MSVC 2022, winnt-arm64 native, winnt-x86_64 cross-built and run under emulation). The Windows values were dropped when the river checksums were added (decision E-935); until then they equalled darwin-arm64, and winnt-x86_64 (MSVC) and linux-arm64 (GCC 16) equal it again since they were recorded for 1.0.0.",
+    "note": "Checksums of test_generator_versions per generator version and platform (decision E-922). Version 1 is frozen since release 0.1.0, version 2 since release 1.0.0 and version 3 and nether version 1 since release 1.1.0 (QcGeneratorVersion::lastFrozen): their recorded values never change. A platform listed in 'unrecorded' skips (also in CI) and prints its values until they are recorded; 'unrecordedBySeries' lists such platforms for one series only (the end: values of linux-arm64 and winnt-x86_64 come when the VMs record them, decision E-1180); a new platform may record values of a frozen version once (QC_RECORD_GENERATOR_REFERENCE=<version>, or copied from the CI log) and is then removed from 'unrecorded' (Linux: from the CI log; Windows: from the CI log, or in the VM with MSVC 2022, winnt-arm64 native, winnt-x86_64 cross-built and run under emulation). The Windows values were dropped when the river checksums were added (decision E-935); until then they equalled darwin-arm64, and winnt-x86_64 (MSVC) and linux-arm64 (GCC 16) equal it again since they were recorded for 1.0.0.",
     "unrecorded": [
         "darwin-x86_64",
         "linux-x86_64",
         "winnt-arm64"
     ],
+    "unrecordedBySeries": {
+        "end": [
+            "linux-arm64",
+            "winnt-x86_64"
+        ]
+    },
     "versions": {
         "1": {
             "darwin-arm64": {

@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Erste Schritte](#chapter-qtcraft-basics) · [Abenteuer-Leitfaden](#chapter-qtcraft-advancements) · [Steuerung](#chapter-qtcraft-controls) · [Abbauen](#chapter-qtcraft-mining) · [Bauen](#chapter-qtcraft-building) · [Herstellen](#chapter-qtcraft-crafting) · [Ofen und Brennstoff](#chapter-qtcraft-smelting) · [Brauen](#chapter-qtcraft-brewing) · [Nahrung und Hunger](#chapter-qtcraft-hunger) · [Landwirtschaft](#chapter-qtcraft-farming) · [Boote](#chapter-qtcraft-boats) · [Signalstaub](#chapter-qtcraft-signal) · [Schienen und Loren](#chapter-qtcraft-rails) · [Gesundheit und Schaden](#chapter-qtcraft-health) · [Feuer](#chapter-qtcraft-fire) · [Wetter](#chapter-qtcraft-weather) · [Dörfer](#chapter-qtcraft-villages) · [Dorfbewohner](#chapter-qtcraft-villagers) · [Handel](#chapter-qtcraft-trading) · [Bogenschießen](#chapter-qtcraft-archery) · [Sprengstoff](#chapter-qtcraft-explosives) · [Nether-Blöcke](#chapter-qtcraft-nether_blocks) · [Portale](#chapter-qtcraft-portals) · [Der Nether](#chapter-qtcraft-nether) · [Tod und Wiederbeleben](#chapter-qtcraft-death) · [Erfahrung](#chapter-qtcraft-experience) · [Im Nether beginnen](#chapter-qtcraft-nether_start) · [Netherit](#chapter-qtcraft-netherite) · [Die Verkohlte Hydra](#chapter-qtcraft-charred_hydra) · [Das Leuchtfeuer](#chapter-qtcraft-beacon) · [Wesen](#chapter-qtcraft-creatures) · [Die Welt](#chapter-qtcraft-world) · [Karten](#chapter-qtcraft-maps) · [Welt auf neuen Generator umstellen](#chapter-qtcraft-generator_switch) · [Rucksack](#chapter-qtcraft-backpack) · [Kreativmodus](#chapter-qtcraft-creative) · [Zuschauermodus](#chapter-qtcraft-spectator) · [Abenteuermodus](#chapter-qtcraft-adventure) · [Spielregeln](#chapter-qtcraft-rules) · [Befehle](#chapter-qtcraft-commands) · [Mehrspieler](#chapter-qtcraft-multiplayer) · [Texturpakete](#chapter-qtcraft-texture_packs) · [Musik](#chapter-qtcraft-music)
+**QtCraft:** [Erste Schritte](#chapter-qtcraft-basics) · [Abenteuer-Leitfaden](#chapter-qtcraft-advancements) · [Steuerung](#chapter-qtcraft-controls) · [Abbauen](#chapter-qtcraft-mining) · [Bauen](#chapter-qtcraft-building) · [Herstellen](#chapter-qtcraft-crafting) · [Ofen und Brennstoff](#chapter-qtcraft-smelting) · [Brauen](#chapter-qtcraft-brewing) · [Nahrung und Hunger](#chapter-qtcraft-hunger) · [Landwirtschaft](#chapter-qtcraft-farming) · [Boote](#chapter-qtcraft-boats) · [Signalstaub](#chapter-qtcraft-signal) · [Schienen und Loren](#chapter-qtcraft-rails) · [Gesundheit und Schaden](#chapter-qtcraft-health) · [Feuer](#chapter-qtcraft-fire) · [Wetter](#chapter-qtcraft-weather) · [Dörfer](#chapter-qtcraft-villages) · [Dorfbewohner](#chapter-qtcraft-villagers) · [Handel](#chapter-qtcraft-trading) · [Bogenschießen](#chapter-qtcraft-archery) · [Sprengstoff](#chapter-qtcraft-explosives) · [Nether-Blöcke](#chapter-qtcraft-nether_blocks) · [Portale](#chapter-qtcraft-portals) · [Der Nether](#chapter-qtcraft-nether) · [Tod und Wiederbeleben](#chapter-qtcraft-death) · [Erfahrung](#chapter-qtcraft-experience) · [Im Nether beginnen](#chapter-qtcraft-nether_start) · [Netherit](#chapter-qtcraft-netherite) · [Die Verkohlte Hydra](#chapter-qtcraft-charred_hydra) · [Das Leuchtfeuer](#chapter-qtcraft-beacon) · [Das Ende](#chapter-qtcraft-end) · [Wesen](#chapter-qtcraft-creatures) · [Die Welt](#chapter-qtcraft-world) · [Karten](#chapter-qtcraft-maps) · [Welt auf neuen Generator umstellen](#chapter-qtcraft-generator_switch) · [Rucksack](#chapter-qtcraft-backpack) · [Kreativmodus](#chapter-qtcraft-creative) · [Zuschauermodus](#chapter-qtcraft-spectator) · [Abenteuermodus](#chapter-qtcraft-adventure) · [Spielregeln](#chapter-qtcraft-rules) · [Befehle](#chapter-qtcraft-commands) · [Mehrspieler](#chapter-qtcraft-multiplayer) · [Texturpakete](#chapter-qtcraft-texture_packs) · [Musik](#chapter-qtcraft-music)
 
 ## QtCraft
 
@@ -846,6 +846,32 @@ Ein Leuchtfeuer strahlt nur unter **freiem Himmel**: Glas und andere klare Blöc
 **Siehe auch**
 
 [Leuchtfeuer](blocks.md#block-qtcraft-beacon), [Netherstern](items.md#item-qtcraft-nether_star), [Eisenblock](blocks.md#block-qtcraft-iron_block), [Goldblock](blocks.md#block-qtcraft-gold_block), [Smaragdblock](blocks.md#block-qtcraft-emerald_block), [Diamantblock](blocks.md#block-qtcraft-diamond_block), [Netheritblock](blocks.md#block-qtcraft-netherite_block)
+
+### <a id="chapter-qtcraft-end"></a>Das Ende
+
+**Inseln in der Leere**
+
+Das Ende ist eine dunkle Leere, in der Inseln aus Endstein schweben. Es gibt keine Sonne, keinen Mond, kein Wetter und keine Tageszeit; über allem hängt ein dunkler Himmel mit einem schwachen Muster. Unter den Inseln ist nichts: Wer hinunterfällt, stürzt in die Leere und nimmt Schaden, bis er stirbt. Betten explodieren hier, Kompass und Uhr drehen sich nur. Die Hauptinsel liegt um die Mitte der Dimension und ist rund 180 Blöcke breit.
+
+**Ankunft**
+
+Jeder Reisende kommt auf einer kleinen Plattform aus Obsidian an, 100 Blöcke östlich der Mitte auf Höhe 48, vor dem Rand der Hauptinsel. Sie entsteht bei jeder Ankunft neu, und der Raum darüber wird frei geräumt, damit niemand in einer Wand ankommt. Von dort baust oder kletterst du hinüber zur Insel.
+
+**Die Obsidiansäulen**
+
+Zehn Säulen aus Obsidian stehen auf einem Kreis mit Radius 42 um die Mitte der Hauptinsel, vom Boden der Welt bis auf Höhen zwischen 76 und 103; welche Säule wie hoch und wie dick ist, bestimmt der Seed der Welt. Oben auf jeder steht ein Block Grundgestein, der Platz eines Endkristalls. Zwei der niedrigeren Säulen tragen um ihre Spitze einen Käfig aus Eisengittern.
+
+**Das Ausgangsportal**
+
+In der Mitte der Hauptinsel steht ein Becken aus Grundgestein mit einer Säule und vier Fackeln in der Mitte: das Ausgangsportal. Es bleibt vorerst leer; es öffnet sich, sobald der Wächter des Endes besiegt ist.
+
+**Schattenwandler**
+
+Schattenwandler sind im Ende zu Hause und erscheinen auf seinen Inseln in großer Zahl, überall, wo keine Fackel leuchtet. Sie lassen dich in Ruhe, solange du ihnen nicht ins Gesicht siehst.
+
+**Siehe auch**
+
+[Endstein](blocks.md#block-qtcraft-end_stone), [Obsidian](blocks.md#block-qtcraft-obsidian), [Grundgestein](blocks.md#block-qtcraft-bedrock), [Eisengitter](blocks.md#block-qtcraft-iron_bars)
 
 ### <a id="chapter-qtcraft-creatures"></a>Wesen
 

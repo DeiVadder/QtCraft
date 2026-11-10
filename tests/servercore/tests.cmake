@@ -34,6 +34,7 @@ qc_add_test(test_world_backup SOURCES servercore/test_world_backup.cpp fixtures/
 qc_add_test(test_dimension_play SOURCES servercore/test_dimension_play.cpp fixtures/QcTestUtil.h fixtures/QcTestWorldFiles.h LIBRARIES qc_base_content qc_server qc_worlds qc_clientcore TIMEOUT 180)
 qc_add_test(test_dimension_parts SOURCES servercore/test_dimension_parts.cpp fixtures/QcServerTestFixture.h fixtures/QcRawClient.h LIBRARIES qc_base_content qc_server TIMEOUT 270)
 qc_add_test(test_nether_measure SOURCES servercore/test_nether_measure.cpp fixtures/QcTestUtil.h LIBRARIES qc_base_content qc_server qc_worldgen TIMEOUT 120)
+qc_add_test(test_end_dimension SOURCES servercore/test_end_dimension.cpp fixtures/QcServerTestFixture.h fixtures/QcRawClient.h LIBRARIES qc_base_content qc_server qc_worldgen TIMEOUT 180)
 qc_add_test(test_nether_dimension SOURCES servercore/test_nether_dimension.cpp fixtures/QcTestUtil.h fixtures/QcTestWorld.h LIBRARIES qc_base_content qc_server qc_worldgen TIMEOUT 120)
 # The soul anchor, exploding beds and the start in the nether (E-1110 to E-1113).
 qc_add_test(test_soul_anchor SOURCES servercore/test_soul_anchor.cpp fixtures/QcServerTestFixture.h fixtures/QcRawClient.h LIBRARIES qc_base_content qc_server qc_worldgen TIMEOUT 300)

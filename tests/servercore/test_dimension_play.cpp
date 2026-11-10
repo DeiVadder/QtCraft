@@ -517,9 +517,10 @@ private slots:
         for (int i = 0; i < QcWorldInfo::maxDimensionVersions; ++i) {
             info.dimensionGeneratorVersions.insert(u"mod:gone_%1"_s.arg(i), 1);
         }
-        // The test dimension and the nether of the base game find no room.
+        // The test dimension and the nether and the end of the base game find no room.
         const QStringList warnings = QcDimensions::versionWarnings(*content, info);
-        QCOMPARE(warnings.size(), 2);
+        QCOMPARE(warnings.size(), 3);
+        QVERIFY(warnings.join(u' ').contains(u"qtcraft:end"_s));
         QVERIFY(warnings.join(u' ').contains(QString::fromLatin1(emptyName)));
         QVERIFY(warnings.join(u' ').contains(u"qtcraft:nether"_s));
     }

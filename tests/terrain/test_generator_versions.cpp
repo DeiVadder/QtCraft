@@ -3,6 +3,7 @@
 
 #include "fixtures/QcTestUtil.h"
 #include "storage/QcChunkChecksum.h"
+#include "worldgen/end/QcEndGenerator.h"
 #include "worldgen/generators/QcWorldGenerators.h"
 #include "worldgen/generators/QcWorldOptions.h"
 #include "worldgen/nether/QcNetherGenerator.h"
@@ -18,6 +19,7 @@
 #include <QSysInfo>
 #include <QTest>
 
+#include <algorithm>
 #include <array>
 #include <cmath>
 
@@ -40,11 +42,13 @@ using namespace Qt::StringLiterals;
 //
 // The values are kept per platform ("<kernel>-<cpu>", e.g. darwin-arm64): floating point rounds
 // differently on other CPUs and C libraries; the same world on the same system is what a version
-// promises. A platform without values fails, unless the reference lists it under "unrecorded" or the
+// promises. A platform without values fails, unless the reference lists it under "unrecorded" (or
+// under "unrecordedBySeries" for the series of the version) or the
 // version is still open and the run is no CI run (CI set); then it skips and prints them. QC_RECORD_GENERATOR_REFERENCE=<version> writes this platform's values of that
 // version into the file; for a frozen version (QcGeneratorVersion::lastFrozen) only when the platform
 // has none yet (the checklist in decision E-922). The nether counts its versions on its own (decision
-// E-1033): its values stand under "nether", and QC_RECORD_GENERATOR_SERIES=nether records them.
+// E-1033): its values stand under "nether", and QC_RECORD_GENERATOR_SERIES=nether records them;
+// the end likewise under "end" (decision E-1180), its worlds with every chunk of the pillars.
 namespace {
 
 using Checksums = QJsonObject;
@@ -223,6 +227,9 @@ public:
             addLocated(u"bastion"_s);
             addNetherBiome();
         }
+        if (dynamic_cast<const QcEndGenerator *>(&m_generator)) {
+            addEndIsland();
+        }
         if (const auto *terrainGenerator = dynamic_cast<const QcTerrainGenerator *>(&m_generator); terrainGenerator && m_explore) {
             addStructures();
             const QList<QcChunkPos> biomes = biomeChunks(m_generator);
@@ -314,6 +321,19 @@ private:
         }
     }
 
+    // The chunks of the end's pillars and exit portal, and four on the coast of the main island.
+    void addEndIsland()
+    {
+        for (int x = -4; x < 4; ++x) {
+            for (int z = -4; z < 4; ++z) {
+                add({x, z});
+            }
+        }
+        for (const QcChunkPos coast : {QcChunkPos{6, 0}, QcChunkPos{-7, 0}, QcChunkPos{0, 6}, QcChunkPos{0, -7}}) {
+            add(coast);
+        }
+    }
+
     // A chunk of the rarer biome of the nether, nearest to the origin on a coarse grid.
     void addNetherBiome()
     {
@@ -392,6 +412,13 @@ private:
         return {{u"nether 42"_s, nether, {}, {}, 42}, {u"nether 7"_s, nether, {}, {}, 7}};
     }
 
+    // The end's worlds of the reference.
+    static QList<Case> endCases()
+    {
+        const QString end = QString::fromLatin1(QcWorldGenerators::end);
+        return {{u"end 42"_s, end, {}, {}, 42}, {u"end 7"_s, end, {}, {}, 7}};
+    }
+
     // The checksums of the worlds of the reference as generator version `version` makes them, and
     // what their terrain worlds covered.
     struct Run
@@ -462,12 +489,15 @@ private:
         return writeReference(reference) ? QString() : u"cannot write the reference"_s;
     }
 
-    // Whether the reference may lack this platform's values of `version`: listed as unrecorded, or
-    // an open version (recorded on the platforms that make it, the others skip until a release
-    // freezes it; also on CI, whose Windows runner has values only of frozen versions).
+    // Whether the reference may lack this platform's values of `version`: listed as unrecorded for
+    // every series or for this one ("unrecordedBySeries"), or an open version (recorded on the
+    // platforms that make it, the others skip until a release freezes it; also on CI, whose
+    // Windows runner has values only of frozen versions).
     static bool mayLackPlatform(const QcGeneratorVersion::Series &series, int version)
     {
-        const bool listed = readReference().value(u"unrecorded"_s).toArray().contains(platform());
+        const QJsonObject reference = readReference();
+        const QJsonArray bySeries = reference.value(u"unrecordedBySeries"_s).toObject().value(referenceKey(series)).toArray();
+        const bool listed = reference.value(u"unrecorded"_s).toArray().contains(platform()) || bySeries.contains(platform());
         const bool open = version > series.lastFrozen;
         return listed || open;
     }
@@ -546,6 +576,25 @@ private slots:
         compareWithReference(QcGeneratorVersion::nether, version, run.checksums);
     }
 
+    void endVersionsKeepTheirWorlds_data()
+    {
+        QTest::addColumn<int>("version");
+        for (int version = QcGeneratorVersion::end.oldest; version <= QcGeneratorVersion::end.current; ++version) {
+            QTest::addRow("version %d", version) << version;
+        }
+    }
+
+    void endVersionsKeepTheirWorlds()
+    {
+        QFETCH(int, version);
+        const Run run = checksumsOf(endCases(), version);
+        qInfo().noquote() << u"end version %1 on %2:\n%3"_s.arg(version).arg(platform(), QString::fromUtf8(QJsonDocument(run.checksums).toJson()));
+        for (const QStringView part : {u"end_stone", u"obsidian", u"bedrock", u"iron_bars", u"torch"}) {
+            QVERIFY2(std::ranges::any_of(run.coverage.blocks, [part](const QString &name) { return name.contains(part); }), qPrintable(part.toString()));
+        }
+        compareWithReference(QcGeneratorVersion::end, version, run.checksums);
+    }
+
     // The reference holds the versions the game has, no more; frozen versions are the oldest ones.
     void theReferenceHoldsTheKnownVersions()
     {
@@ -561,6 +610,33 @@ private slots:
         const QStringList netherKeys = nether.keys();
         for (const QString &key : netherKeys) {
             QVERIFY2(QcGeneratorVersion::nether.isKnown(key.toInt()), qPrintable(u"the reference has values of unknown nether version '%1'"_s.arg(key)));
+        }
+        const QStringList endKeys = readReference().value(referenceKey(QcGeneratorVersion::end)).toObject().keys();
+        for (const QString &key : endKeys) {
+            QVERIFY2(QcGeneratorVersion::end.isKnown(key.toInt()), qPrintable(u"the reference has values of unknown end version '%1'"_s.arg(key)));
+        }
+    }
+
+    // "unrecordedBySeries" names only known series, and only platforms that still lack values of
+    // some version of that series (a platform with all of them must leave the list).
+    void theUnrecordedSeriesAreKnownAndOpen()
+    {
+        const QJsonObject reference = readReference();
+        const QJsonObject bySeries = reference.value(u"unrecordedBySeries"_s).toObject();
+        const std::array<const QcGeneratorVersion::Series *, 3> known{&QcGeneratorVersion::overworld, &QcGeneratorVersion::nether, &QcGeneratorVersion::end};
+        for (auto it = bySeries.begin(); it != bySeries.end(); ++it) {
+            const auto series = std::ranges::find_if(known, [&it](const auto *candidate) { return referenceKey(*candidate) == it.key(); });
+            QVERIFY2(series != known.end(), qPrintable(u"unrecordedBySeries names the unknown series '%1'"_s.arg(it.key())));
+            const QJsonObject versions = reference.value(it.key()).toObject();
+            const QJsonArray platforms = it.value().toArray();
+            for (const auto &platform : platforms) {
+                const auto recorded = [&](int version) { return versions.value(QString::number(version)).toObject().contains(platform.toString()); };
+                bool lacksOne = false;
+                for (int version = (*series)->oldest; version <= (*series)->current; ++version) {
+                    lacksOne = lacksOne || !recorded(version);
+                }
+                QVERIFY2(lacksOne, qPrintable(u"%1 has every %2 version; remove it from unrecordedBySeries"_s.arg(platform.toString(), it.key())));
+            }
         }
     }
 

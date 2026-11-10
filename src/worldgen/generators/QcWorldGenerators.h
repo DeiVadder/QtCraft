@@ -33,6 +33,9 @@ inline constexpr auto showcase = "showcase";
 /*! The name of the nether's generator (QcNetherGenerator): a dimension can use it, a world cannot
     be created as it. */
 inline constexpr auto nether = "nether";
+/*! The name of the end's generator (QcEndGenerator, decision E-1180): a dimension can use it, a
+    world cannot be created as it. */
+inline constexpr auto end = "end";
 /*! The option of a demonstration world's nether: it builds the arrival station. */
 inline constexpr auto netherStation = "station";
 
@@ -41,8 +44,8 @@ QStringList types();
 /*! Returns whether \a type names a world type. */
 bool isKnown(const QString &type);
 /*! Returns the generator versions of the type \a type (decisions E-979, E-1033): the types of
-    worlds belong to the overworld's series (QcGeneratorVersion::overworld), the nether's
-    generator brings its own. */
+    worlds belong to the overworld's series (QcGeneratorVersion::overworld), the generators of the
+    nether and of the end bring their own. */
 [[nodiscard]] QcGeneratorVersion::Series versionSeries(const QString &type);
 /*! The longest options a world can store (world.json). */
 inline constexpr qsizetype maxOptionsLength = 4096;

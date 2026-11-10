@@ -50,7 +50,7 @@ struct QcDimensionDefinition
         Overworld,
         /*! No sky: a fog in the dimension's fog colour (\c {"nether"}). */
         Nether,
-        /*! A dark, starless vault (\c {"end"}). */
+        /*! A dark vault with a faint, grainy field and no sun, moon or clouds (\c {"end"}). */
         End,
     };
 
@@ -135,7 +135,8 @@ struct QcDimensionDefinition
     bool compassesSpin = false;
     /*! What lies below the lowest block. */
     Floor floor = Floor::Bedrock;
-    /*! Damage per second below a void floor (\c {"voidDamage"}). */
+    /*! Damage per second below a void floor (\c {"voidDamage"}). Read but not yet applied: the
+        server deals QcPlayerHealth's void damage, 4 every 10 ticks (8 per second), everywhere. */
     double voidDamage = 4.0;
     /*! The fixed arrival point, if any. */
     std::optional<Arrival> arrival;

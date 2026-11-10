@@ -2,7 +2,7 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [Getting started](#chapter-qtcraft-basics) · [Adventure guide](#chapter-qtcraft-advancements) · [Controls](#chapter-qtcraft-controls) · [Mining](#chapter-qtcraft-mining) · [Building](#chapter-qtcraft-building) · [Crafting](#chapter-qtcraft-crafting) · [Furnace and fuel](#chapter-qtcraft-smelting) · [Brewing](#chapter-qtcraft-brewing) · [Food and hunger](#chapter-qtcraft-hunger) · [Farming](#chapter-qtcraft-farming) · [Boats](#chapter-qtcraft-boats) · [Signal Dust](#chapter-qtcraft-signal) · [Rails and Minecarts](#chapter-qtcraft-rails) · [Health and damage](#chapter-qtcraft-health) · [Fire](#chapter-qtcraft-fire) · [Weather](#chapter-qtcraft-weather) · [Villages](#chapter-qtcraft-villages) · [Villagers](#chapter-qtcraft-villagers) · [Trading](#chapter-qtcraft-trading) · [Archery](#chapter-qtcraft-archery) · [Explosives](#chapter-qtcraft-explosives) · [Nether blocks](#chapter-qtcraft-nether_blocks) · [Portals](#chapter-qtcraft-portals) · [Death and respawn](#chapter-qtcraft-death) · [The Nether](#chapter-qtcraft-nether) · [Experience](#chapter-qtcraft-experience) · [Starting in the Nether](#chapter-qtcraft-nether_start) · [Netherite](#chapter-qtcraft-netherite) · [The Charred Hydra](#chapter-qtcraft-charred_hydra) · [The Beacon](#chapter-qtcraft-beacon) · [Creatures](#chapter-qtcraft-creatures) · [The world](#chapter-qtcraft-world) · [Maps](#chapter-qtcraft-maps) · [Switching a world to a new generator](#chapter-qtcraft-generator_switch) · [Backpack](#chapter-qtcraft-backpack) · [Creative mode](#chapter-qtcraft-creative) · [Spectator mode](#chapter-qtcraft-spectator) · [Adventure mode](#chapter-qtcraft-adventure) · [Game rules](#chapter-qtcraft-rules) · [Commands](#chapter-qtcraft-commands) · [Multiplayer](#chapter-qtcraft-multiplayer) · [Texture packs](#chapter-qtcraft-texture_packs) · [Music](#chapter-qtcraft-music)
+**QtCraft:** [Getting started](#chapter-qtcraft-basics) · [Adventure guide](#chapter-qtcraft-advancements) · [Controls](#chapter-qtcraft-controls) · [Mining](#chapter-qtcraft-mining) · [Building](#chapter-qtcraft-building) · [Crafting](#chapter-qtcraft-crafting) · [Furnace and fuel](#chapter-qtcraft-smelting) · [Brewing](#chapter-qtcraft-brewing) · [Food and hunger](#chapter-qtcraft-hunger) · [Farming](#chapter-qtcraft-farming) · [Boats](#chapter-qtcraft-boats) · [Signal Dust](#chapter-qtcraft-signal) · [Rails and Minecarts](#chapter-qtcraft-rails) · [Health and damage](#chapter-qtcraft-health) · [Fire](#chapter-qtcraft-fire) · [Weather](#chapter-qtcraft-weather) · [Villages](#chapter-qtcraft-villages) · [Villagers](#chapter-qtcraft-villagers) · [Trading](#chapter-qtcraft-trading) · [Archery](#chapter-qtcraft-archery) · [Explosives](#chapter-qtcraft-explosives) · [Nether blocks](#chapter-qtcraft-nether_blocks) · [Portals](#chapter-qtcraft-portals) · [Death and respawn](#chapter-qtcraft-death) · [The Nether](#chapter-qtcraft-nether) · [Experience](#chapter-qtcraft-experience) · [Starting in the Nether](#chapter-qtcraft-nether_start) · [Netherite](#chapter-qtcraft-netherite) · [The Charred Hydra](#chapter-qtcraft-charred_hydra) · [The Beacon](#chapter-qtcraft-beacon) · [The End](#chapter-qtcraft-end) · [Creatures](#chapter-qtcraft-creatures) · [The world](#chapter-qtcraft-world) · [Maps](#chapter-qtcraft-maps) · [Switching a world to a new generator](#chapter-qtcraft-generator_switch) · [Backpack](#chapter-qtcraft-backpack) · [Creative mode](#chapter-qtcraft-creative) · [Spectator mode](#chapter-qtcraft-spectator) · [Adventure mode](#chapter-qtcraft-adventure) · [Game rules](#chapter-qtcraft-rules) · [Commands](#chapter-qtcraft-commands) · [Multiplayer](#chapter-qtcraft-multiplayer) · [Texture packs](#chapter-qtcraft-texture_packs) · [Music](#chapter-qtcraft-music)
 
 ## QtCraft
 
@@ -846,6 +846,32 @@ A beacon shines only with **open sky** above: glass and other clear blocks let t
 **See also**
 
 [Beacon](blocks.md#block-qtcraft-beacon), [Nether Star](items.md#item-qtcraft-nether_star), [Block of iron](blocks.md#block-qtcraft-iron_block), [Block of gold](blocks.md#block-qtcraft-gold_block), [Block of emerald](blocks.md#block-qtcraft-emerald_block), [Block of diamond](blocks.md#block-qtcraft-diamond_block), [Block of netherite](blocks.md#block-qtcraft-netherite_block)
+
+### <a id="chapter-qtcraft-end"></a>The End
+
+**Islands in the void**
+
+The End is a dark void with islands of end stone floating in it. There is no sun, no moon, no weather and no time of day; a dark sky with a faint pattern hangs over everything. Below the islands there is nothing: whoever falls off drops into the void and takes damage until they die. Beds explode here, and compasses and clocks only spin. The main island lies around the middle of the dimension and is about 180 blocks across.
+
+**Arrival**
+
+Every traveller arrives on a small platform of obsidian 100 blocks east of the middle, at height 48, off the edge of the main island. It is built anew on each arrival, and the room above it is cleared, so nobody arrives inside a wall. From there you build or climb your way over to the island.
+
+**The obsidian pillars**
+
+Ten pillars of obsidian stand on a circle of radius 42 around the middle of the main island, from the bottom of the world up to heights between 76 and 103; which pillar is how tall and how thick follows the seed of the world. On the top of each one stands a block of bedrock, the place of an end crystal. Two of the lower pillars carry a cage of iron bars around their top.
+
+**The exit portal**
+
+In the middle of the main island stands a basin of bedrock with a column and four torches in its centre: the exit portal. It stays empty for now; it opens once the guardian of the End has been beaten.
+
+**Shadewalkers**
+
+Shadewalkers are at home in the End and appear on its islands in great numbers, wherever no torch shines. They leave you alone as long as you do not look them in the face.
+
+**See also**
+
+[End Stone](blocks.md#block-qtcraft-end_stone), [Obsidian](blocks.md#block-qtcraft-obsidian), [Bedrock](blocks.md#block-qtcraft-bedrock), [Iron bars](blocks.md#block-qtcraft-iron_bars)
 
 ### <a id="chapter-qtcraft-creatures"></a>Creatures
 

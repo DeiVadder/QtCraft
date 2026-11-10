@@ -269,8 +269,9 @@ private slots:
         QCOMPARE(&content->worldgen().overworld(), overworld);
         QCOMPARE(overworld->generatorType, QString::fromLatin1(QcDimensionDefinition::worldGenerator));
         QCOMPARE(overworld->sky, QcDimensionDefinition::Sky::Overworld);
-        // The base game of 1.1.0 brings the nether with stage 83.3 (until 84.2 a floor of netherrack).
-        QCOMPARE(content->worldgen().dimensions().size(), 2);
+        // The base game brings the nether with stage 83.3 and the end with stage 90.3.
+        QCOMPARE(content->worldgen().dimensions().size(), 3);
+        QVERIFY(content->worldgen().dimension(u"qtcraft:end"_s) != nullptr);
         const QcDimensionDefinition *nether = content->worldgen().dimension(u"qtcraft:nether"_s);
         QVERIFY(nether != nullptr);
         QCOMPARE(nether->coordinateScale, 8.0);
@@ -452,8 +453,9 @@ private slots:
         QcWorldInfo info;
         info.generator = QString::fromLatin1(QcWorldGenerators::terrain);
         const QMap<QString, int> versions = QcDimensions::withVersionsForNewWorld(*content, info).dimensionGeneratorVersions;
-        // The two test dimensions and the nether of the base game.
-        QCOMPARE(versions.size(), 3);
+        // The two test dimensions and the nether and the end of the base game.
+        QCOMPARE(versions.size(), 4);
+        QCOMPARE(versions.value(u"qtcraft:end"_s), QcGeneratorVersion::end.current);
         QCOMPARE(versions.value(u"test:empty"_s), QcGeneratorVersion::current);
         info.generator = QString::fromLatin1(QcWorldGenerators::showcase);
         QVERIFY(QcDimensions::withVersionsForNewWorld(*content, info).dimensionGeneratorVersions.isEmpty());
@@ -652,7 +654,7 @@ private slots:
             QVERIFY2(host.startError().isEmpty(), qPrintable(host.startError()));
             QVERIFY(host.shutdown().has_value());
         }
-        QCOMPARE(storedVersions(entry->directory).keys(), (QStringList{u"qtcraft:nether"_s, u"test:empty"_s, u"test:end_like"_s}));
+        QCOMPARE(storedVersions(entry->directory).keys(), (QStringList{u"qtcraft:end"_s, u"qtcraft:nether"_s, u"test:empty"_s, u"test:end_like"_s}));
         QCOMPARE(storedVersion(entry->directory, u"test:empty"_s), QcGeneratorVersion::current);
     }
 
@@ -699,7 +701,7 @@ private slots:
             QVERIFY(host.shutdown().has_value());
         }
         const QJsonObject versions = readJson(QDir(fresh.path()).filePath(u"world.json"_s)).value(u"generator"_s).toObject().value(u"dimensions"_s).toObject();
-        QCOMPARE(versions.keys(), (QStringList{u"qtcraft:nether"_s, u"test:empty"_s, u"test:end_like"_s}));
+        QCOMPARE(versions.keys(), (QStringList{u"qtcraft:end"_s, u"qtcraft:nether"_s, u"test:empty"_s, u"test:end_like"_s}));
         QCOMPARE(versions.value(u"test:empty"_s).toObject().value(u"version"_s).toInt(), QcGeneratorVersion::current);
     }
 };

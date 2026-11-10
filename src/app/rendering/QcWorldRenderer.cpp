@@ -155,8 +155,10 @@ QcPostProcess::Composite QcWorldRenderer::composite(const QMatrix4x4 &viewProjec
     composite.viewProjection = viewProjection;
     composite.fogColor = sky.fogColor();
     // Rain brings the classic fog closer (fogScale below 1); the height fog thickens with it. Caves
-    // stay clear (FrameInput::outdoors).
-    composite.fogDensity = QcPostProcess::fogDensity * m_frame.outdoors / static_cast<float>(std::max(sky.fogScale, 0.25));
+    // stay clear (FrameInput::outdoors). The end has no height fog: its base at the overworld's sea
+    // level would lie on the island and band the vault (decision E-1186); its distance fog remains.
+    const float heightFog = sky.voidField > 0.0 ? 0.0f : m_frame.outdoors;
+    composite.fogDensity = QcPostProcess::fogDensity * heightFog / static_cast<float>(std::max(sky.fogScale, 0.25));
     composite.cameraHeight = static_cast<float>(m_frame.camera.position.y);
     composite.fogBase = static_cast<float>(QcWorld::seaLevel) + QcPostProcess::fogBaseAboveSea;
     composite.fogDistance = m_frame.fogEnd;

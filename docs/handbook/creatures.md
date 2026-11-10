@@ -677,6 +677,12 @@ day and night
 
 [Nether Wastes](biomes.md#biome-qtcraft-nether_wastes), [Soul Sand Valley](biomes.md#biome-qtcraft-soul_sand_valley), [Warped forest](biomes.md#biome-qtcraft-warped_forest)
 
+**Also appears**
+
+day and night; block light up to 0
+
+[The End](biomes.md#biome-qtcraft-the_end)
+
 ### <a id="mob-qtcraft-sheep"></a>Sheep
 
 Peaceful animal of grassy land; drops wool.

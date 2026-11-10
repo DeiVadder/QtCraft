@@ -46,6 +46,9 @@ struct QcSkyState
     /*! Whether sun, moon, stars and clouds show and the sun casts shadows: the overworld's sky,
         not the fog of the nether or the vault of the end (decision E-1003). */
     bool celestial = true;
+    /*! Strength of the tiled pixel noise on the vault of the end (decision E-1186), 0 to 1; 0 for
+        every other sky. */
+    double voidField = 0.0;
     /*! Whether sky light lights the world at all; without it not even the floor of the moonless
         night reaches the open sky (a dimension without sky light, decision E-1003). */
     bool skyLight = true;

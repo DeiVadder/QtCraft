@@ -765,6 +765,12 @@ Tag und Nacht
 
 [Netherwüste](biomes.md#biome-qtcraft-nether_wastes), [Seelensandtal](biomes.md#biome-qtcraft-soul_sand_valley), [Wirrwald](biomes.md#biome-qtcraft-warped_forest)
 
+**Erscheint auch**
+
+Tag und Nacht; Blocklicht bis 0
+
+[Das Ende](biomes.md#biome-qtcraft-the_end)
+
 ### <a id="mob-qtcraft-slime"></a>Schleim
 
 Ein hüpfender Klumpen, schwach, aber hartnäckig. Unter der Erde lebt er tief unten und nur in manchen Chunks, den Slime-Chunks; nachts kommt er auch in Sümpfen heraus.

@@ -29,6 +29,14 @@ target_sources(qc_worldgen PRIVATE
     dungeons/QcDungeonPlanner.h dungeons/QcDungeonPlanner.cpp
 )
 target_sources(qc_worldgen PRIVATE
+    end/QcEndBlocks.h end/QcEndBlocks.cpp
+    end/QcEndGenerator.h end/QcEndGenerator.cpp
+    end/QcEndIslands.h end/QcEndIslands.cpp
+    end/QcEndMap.h end/QcEndMap.cpp
+    end/QcEndPillars.h end/QcEndPillars.cpp
+    end/QcEndPodium.h end/QcEndPodium.cpp
+)
+target_sources(qc_worldgen PRIVATE
     fortress/QcFortressBlocks.h fortress/QcFortressBlocks.cpp
     fortress/QcFortressBuilder.h fortress/QcFortressBuilder.cpp
     fortress/QcFortressCanvas.h fortress/QcFortressCanvas.cpp
@@ -177,6 +185,7 @@ target_sources(qc_worldgen PRIVATE
 qc_configure_target(qc_worldgen)
 # Identical terrain on every compiler and CPU: no fused multiply-add contraction in noise maths.
 set(qc_worldgen_fp_sources
+    end/QcEndIslands.cpp
     nether/QcNetherDecorator.cpp nether/QcNetherDeltas.cpp nether/QcNetherGrowth.cpp nether/QcNetherStructures.cpp nether/QcNetherTerrain.cpp
     terrain/QcCaveCarver.cpp terrain/QcClimateBiomes.cpp terrain/QcColdEdges.cpp terrain/QcDeltaArms.cpp terrain/QcDeltaSites.cpp terrain/QcFungusCrown.cpp terrain/QcGiantTreePlacer.cpp terrain/QcNoise.cpp terrain/QcOreVeins.cpp terrain/QcPoolPlacer.cpp
     terrain/QcRiverDelta.cpp terrain/QcRiverField.cpp terrain/QcRiverPieces.cpp terrain/QcSurfaceLakes.cpp terrain/QcTerrainClimate.cpp terrain/QcTerrainColumnGrid.cpp terrain/QcTerrainDefinitions.cpp

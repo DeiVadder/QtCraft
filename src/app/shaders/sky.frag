@@ -127,6 +127,31 @@ vec3 addClouds(vec3 color, vec3 dir)
     return mix(color, sky.cloudColor.rgb, cover * fade * mix(0.85, 0.97, overcast));
 }
 
+// The tiles across each face of the end's sky cube and the texels across each tile.
+const float voidTiles = 16.0;
+const float voidTexels = 16.0;
+
+// The vault of the end (decision E-1186): as the role model's sky box, one small tile of dark
+// pixel noise repeated over the six faces of a cube around the camera, the same in every
+// direction, without stars and without a pole. The face is the dominant axis of the view ray, the
+// tile coordinates the other two components over it. The texels scatter around the horizon colour,
+// which is the fog's colour too, so far terrain fades into the sky. params.x is its strength.
+vec3 addVoidField(vec3 color, vec3 dir)
+{
+    if (sky.params.x <= 0.0)
+        return color;
+    vec3 a = abs(dir);
+    vec2 uv = a.x >= a.y && a.x >= a.z ? dir.zy / a.x : (a.y >= a.z ? dir.xz / a.y : dir.xy / a.z);
+    // The texel within the tile: the tile repeats, so every face and direction shows the same.
+    vec2 texel = mod(floor((uv * 0.5 + 0.5) * voidTiles * voidTexels), voidTexels);
+    float fine = hash3(vec3(texel, 3.0));
+    float coarse = hash3(vec3(floor(texel / 4.0), 5.0));
+    // Mean 1, so the field averages to the horizon colour and the fog meets it.
+    float shade = 1.0 + 0.7 * (fine - 0.5) + 0.35 * (coarse - 0.5);
+    vec3 field = sky.horizon.rgb * shade;
+    return mix(color, field, sky.params.x);
+}
+
 void main()
 {
     vec3 dir = normalize(vRay.xyz / vRay.w);
@@ -138,6 +163,8 @@ void main()
         color = addMoon(color, dir);
         color = addSun(color, dir);
         color = addClouds(color, dir);
+    } else {
+        color = addVoidField(color, dir);
     }
     fragColor = vec4(color, 1.0);
 }

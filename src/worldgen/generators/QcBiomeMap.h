@@ -42,12 +42,14 @@ public:
         [[nodiscard]] int blockZ(int cell) const { return centreZ - radius + cell * blocksPerCell; }
     };
 
-    /*! \brief What covers a column: land, still water (the sea and lakes under the sea level) or
-        the water of a river channel (a river biome, decision E-840). */
+    /*! \brief What covers a column: land, still water (the sea and lakes under the sea level),
+        the water of a river channel (a river biome, decision E-840) or nothing at all (the void
+        between the islands of the end, decision E-1185). */
     enum class Water : quint8 {
         Land, // No water on the column.
         Sea, // Water up to the sea level: the sea and basins below it, not surface lakes.
-        River // The water of a river channel.
+        River, // The water of a river channel.
+        Void // No ground at all: the column is empty down to the bottom of the world.
     };
 
     /*! \brief What the map shows of one column. */

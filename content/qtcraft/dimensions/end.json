@@ -1,0 +1,22 @@
+{
+    "name": "end",
+    "generator": {
+        "type": "end"
+    },
+    "sky": "end",
+    "ambientLight": 9,
+    "skyLight": false,
+    "dayCycle": false,
+    "weather": false,
+    "compassesSpin": true,
+    "bedsExplode": true,
+    "floor": "void",
+    "voidDamage": 8,
+    "arrival": {
+        "x": 100,
+        "y": 49,
+        "z": 0,
+        "platform": "obsidian",
+        "platformRadius": 2
+    }
+}
