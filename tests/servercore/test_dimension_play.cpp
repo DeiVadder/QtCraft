@@ -269,6 +269,8 @@ private slots:
         QFile finished(QDir(linkedFolder).filePath(file));
         QVERIFY(finished.open(QIODevice::ReadOnly));
         QCOMPARE(finished.readAll(), second);
+        // Closed before the next save: Windows does not replace a file that is still open.
+        finished.close();
 
         // Later saves go on and the world still opens.
         const QcStatus again = world.commit({}, {&linked});
