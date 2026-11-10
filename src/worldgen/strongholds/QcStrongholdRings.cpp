@@ -95,8 +95,8 @@ QcBlockPos QcStrongholdRings::rawPosition(quint64 seed, int ring, int i)
 QList<QcBlockPos> QcStrongholdRings::place(int ring) const
 {
     QList<QcBlockPos> positions;
-    const int count = rings[static_cast<std::size_t>(ring)].count;
-    for (int i = 0; i < count; ++i) {
+    const int inRing = rings[static_cast<std::size_t>(ring)].count;
+    for (int i = 0; i < inRing; ++i) {
         const QcBlockPos raw = rawPosition(seed(), ring, i);
         // The nearest land, or where it was when none lies within reach (a stronghold under the
         // sea, as in the original game).
