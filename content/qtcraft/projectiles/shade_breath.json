@@ -11,7 +11,7 @@
     ],
     "linger": {
         "radius": 3.0,
-        "growth": 0.1333,
+        "growth": 0.13333333,
         "height": 0.5,
         "waitSeconds": 1.0,
         "seconds": 30.0,
