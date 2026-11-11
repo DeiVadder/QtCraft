@@ -751,6 +751,14 @@ Mining ores (coal, diamond, lapis lazuli, Signal Dust ore), killing creatures, s
 
 Experience fills the green bar above the hotbar; when it is full you reach the next level, shown by the number in the middle, with a fanfare. Each level costs more than the one before: 7 points for the first, 17 for level 5, 37 for level 15 and 112 for level 30. Levels are what traders and enchanting will ask for.
 
+**Costs at the anvil**
+
+The anvil adds up its price in levels as in the reference game. Repairing with material costs 1 level per item, each item mends a quarter of the durability. Combining two items of the same kind costs 2 levels for the repair (both durabilities plus 12 %) and, for every enchantment the right item gives, its level times its cost per level: 1 for common enchantments, 2, 4 or 8 for rarer ones; a book gives them at half that price (at least 1). Equal levels rise by one up to the highest, otherwise the higher one stays; an enchantment that does not fit the item stays away for free, one that conflicts with enchantments already on the item stays away and costs 1 for each of them. Renaming costs 1 more. Every time an item goes through an anvil its next use costs 1, 3, 7, 15 … levels more (2^n − 1, for both items). From 40 levels on the anvil says "Too expensive!" outside creative mode; renaming alone never gets that expensive.
+
+**Curses**
+
+Two enchantments are curses: they come only from chests, never from the enchanting table. Armour with the Curse of Binding cannot be taken off until it breaks (except in creative mode). An item with the Curse of Vanishing is gone when you die instead of dropping. An anvil carries curses over like other enchantments.
+
 **Experience and death**
 
 When you die you drop 7 points per level as orbs, at most 100 points; the rest is lost and you start again at level 0. With the game rule keepInventory you keep your experience, and so do players in creative mode.
@@ -761,7 +769,7 @@ Operators change experience with /xp add <player> <amount> [points|levels] (a ne
 
 **See also**
 
-[Lapis lazuli ore](blocks.md#block-qtcraft-lapis_ore), [Furnace](blocks.md#block-qtcraft-furnace)
+[Lapis lazuli ore](blocks.md#block-qtcraft-lapis_ore), [Furnace](blocks.md#block-qtcraft-furnace), [Anvil](blocks.md#block-qtcraft-anvil)
 
 ### <a id="chapter-qtcraft-nether_start"></a>Starting in the Nether
 
@@ -1180,6 +1188,7 @@ Rate and freezing are not saved; a world always opens normally.
 - `/summon <creature> [count] [noai]` (at most 64 awake summoned creatures, server limit `summonLimit`; creatures of the world do not count), `/kill`, `/heal`, `/feed [points]`
 - `/mob <nearest|looking|id> noai <on|off>` takes a creature's mind away or gives it back, like `noai` in `/summon`: without a mind it neither walks, swims, attacks nor teleports and changes no block, but it still falls, is pushed and takes damage; it stays with the world.
 - `/equip <set|armour|clear>` puts on armour (`/equip iron`)
+- `/enchant <enchantment> [level]` enchants the item in your hand (`/enchant sharpness 5`) up to the enchantment's highest level, if it fits the item and is neither on it already nor conflicts with one that is; an enchanted book takes any
 - `/summon armor_stand [property=value …]` and `/armorstand <nearest|looking|id> <property> [values]` place and change armour stands. Properties: `pose <head|body|left_arm|right_arm|left_leg|right_leg> <x> <y> <z>` (degrees), `rotation <degrees>`, `arms`, `plate`, `small`, `showname` with `true|false`, `name [text]`, `equip <set|item>`, `cape <cape|none>`, `clear`, `reset`; `info` lists them. Stand ids are only valid until the world is loaded again; scripts use `nearest` or `looking`. In `/summon` values follow `=` separated by commas: `/summon armor_stand equip=iron pose=right_arm,90,0,0 small`.
 
 **Commands from mods**

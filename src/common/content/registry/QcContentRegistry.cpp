@@ -17,6 +17,8 @@
 #include "common/content/registry/QcContentNames.h"
 #include "common/content/registry/QcContentSerializer.h"
 #include "common/content/worldgen/QcProgressionGoalParser.h"
+#include "common/gameplay/QcEnchanting.h"
+#include "common/gameplay/QcLootEnchanting.h"
 
 #include <algorithm>
 
@@ -388,6 +390,15 @@ QStringList checkEnchantedForms(const QcContentRegistry &content)
     return warnings;
 }
 
+// Enchanted forms, enchantments and enchanted loot that cannot work as written.
+QStringList checkEnchantments(const QcContentRegistry &content)
+{
+    QStringList warnings = checkEnchantedForms(content);
+    warnings.append(QcEnchanting::unknownTags(content));
+    warnings.append(QcLootEnchanting::problems(content));
+    return warnings;
+}
+
 QStringList checkStructureAdventure(const QcContentRegistry &content)
 {
     QStringList warnings;
@@ -493,7 +504,7 @@ QStringList QcContentRegistry::finish()
     });
     warnings.append(QcMobTraitsContent::checkStructurePets(*this));
     warnings.append(checkStructureAdventure(*this));
-    warnings.append(checkEnchantedForms(*this));
+    warnings.append(checkEnchantments(*this));
     warnings.append(QcSpawnerContent::resolve(*this));
     warnings.append(QcSpawnWeights::problems(*this));
     warnings.append(resolveProjectiles());

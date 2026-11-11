@@ -87,6 +87,7 @@ target_sources(qc_server PRIVATE
     commands/QcCommandRegistry.h commands/QcCommandRegistry.cpp
     commands/QcCommandSource.h commands/QcCommandSource.cpp
     commands/QcEffectCommands.h commands/QcEffectCommands.cpp
+    commands/QcEnchantCommands.h commands/QcEnchantCommands.cpp
     commands/QcExperienceCommands.h commands/QcExperienceCommands.cpp
     commands/QcGameRules.h commands/QcGameRules.cpp
     commands/QcLimitCommands.h commands/QcLimitCommands.cpp

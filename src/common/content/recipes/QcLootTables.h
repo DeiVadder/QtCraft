@@ -32,6 +32,9 @@ public:
     };
     /*! Resolves an item name to its ItemInfo (std::nullopt: unknown, the draw gives nothing). */
     using ItemLookup = std::function<std::optional<ItemInfo>(const QString &name)>;
+    /*! Returns a drawn stack enchanted as an entry's \c {"enchant"} says, from a seed the draw
+        gives (QcContentLoot::enchanterOf, decision E-1241). */
+    using Enchanter = std::function<QcItemStack(const QcItemStack &stack, const QcLootTableDefinition::Enchant &enchant, quint32 seed)>;
 
     /*! Adds \a table, replacing a table of the same name in its place. */
     void add(QcLootTableDefinition table);
@@ -41,8 +44,9 @@ public:
     const QList<QcLootTableDefinition> &all() const { return m_tables; }
 
     /*! Returns the stacks \a table gives for \a seed, in drawing order, with item names resolved
-        by \a items (an entry's count beyond its item's stack size is split). */
-    static QList<QcItemStack> draw(const QcLootTableDefinition &table, quint64 seed, const ItemLookup &items);
+        by \a items (an entry's count beyond its item's stack size is split) and the stacks of
+        entries with \c {"enchant"} enchanted by \a enchanter (none: left as they are). */
+    static QList<QcItemStack> draw(const QcLootTableDefinition &table, quint64 seed, const ItemLookup &items, const Enchanter &enchanter = {});
     /*! Returns \a stacks scattered over \a slotCount slots (empty ones stay empty), each to a
         random free slot drawn from \a seed; stacks beyond the slots are left out. */
     static QList<QcItemStack> scatter(const QList<QcItemStack> &stacks, int slotCount, quint64 seed);

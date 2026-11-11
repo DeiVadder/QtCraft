@@ -3690,7 +3690,7 @@ Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit
 
 ### <a id="item-qtcraft-enchanted_book"></a>Verzaubertes Buch
 
-Entsteht, wenn man ein Buch am Zaubertisch verzaubert; ein Buch nimmt jede Verzauberung an. In der Hand wirken seine Verzauberungen nicht: Der zu verzaubernde Gegenstand kommt in den linken Platz eines Ambosses, das Buch in den rechten, und die Verzauberungen des Buchs gehen zum halben Preis des Kombinierens zweier Gegenstände auf ihn über. Zwei Bücher mit derselben Verzauberung auf derselben Stufe ergeben ein Buch der nächsten Stufe.
+Entsteht, wenn man ein Buch am Zaubertisch verzaubert; ein Buch nimmt jede Verzauberung an. In der Hand wirken seine Verzauberungen nicht: Der zu verzaubernde Gegenstand kommt in den linken Platz eines Ambosses, das Buch in den rechten, und die Verzauberungen des Buchs gehen zum halben Preis des Kombinierens zweier Gegenstände auf ihn über. Zwei Bücher mit derselben Verzauberung auf derselben Stufe ergeben ein Buch der nächsten Stufe. Verzauberte Bücher liegen auch in den Truhen von Verliesen, Minen, Wüsten- und Dschungeltempeln und Festungen (die der Bibliothek tragen auch Schätze und Flüche, die kein Tisch anbietet).
 
 | | |
 |---|---|

@@ -1430,7 +1430,7 @@ Use it to draw the land around you: it becomes a map of a 128 × 128 block squar
 
 ### <a id="item-qtcraft-enchanted_book"></a>Enchanted Book
 
-Made by enchanting a book at an enchanting table; a book takes every enchantment. Its enchantments do nothing while you hold it: put the item to enchant into the left slot of an anvil and the book into the right one, and the book's enchantments go onto the item at half the price of combining two items. Two books with the same enchantment at the same level make one book of the next level.
+Made by enchanting a book at an enchanting table; a book takes every enchantment. Its enchantments do nothing while you hold it: put the item to enchant into the left slot of an anvil and the book into the right one, and the book's enchantments go onto the item at half the price of combining two items. Two books with the same enchantment at the same level make one book of the next level. Enchanted books also lie in the chests of dungeons, mineshafts, desert and jungle temples and strongholds (the library's may carry treasures and curses that no table offers).
 
 | | |
 |---|---|

@@ -72,11 +72,15 @@ using BlockAt = std::function<std::optional<QcBlockId>(QcBlockPos)>;
     enchantments of \a content (nothing for an empty stack, more than one item, one
     already enchanted or an item without enchantability or applicable enchantments). An item with
     \c {enchantsInto} (a book) gets the enchantments of the item it becomes (an enchanted book
-    takes all, decision E-873). */
+    takes all, decision E-873); a book's offer with several loses one at random (decision
+    E-1241). */
 [[nodiscard]] Offers offers(const QcContentRegistry &content, const QcItemStack &stack, int shelves, quint32 seed);
 /*! Returns the enchantments of \a content for \a stack at enchanting \a levelCost, drawn with
-    \a seed (offer \c {slot} uses seed + slot). */
-[[nodiscard]] QList<QcEnchantment> enchantmentsFor(const QcContentRegistry &content, const QcItemStack &stack, int levelCost, quint32 seed);
+    \a seed (offer \c {slot} uses seed + slot) among those whose primary items it is
+    (QcEnchanting::isPrimaryItem); treasures only \a withTreasure (enchanted loot, decision
+    E-1241). */
+[[nodiscard]] QList<QcEnchantment> enchantmentsFor(const QcContentRegistry &content, const QcItemStack &stack, int levelCost, quint32 seed,
+                                                   bool withTreasure = false);
 /*! Returns the item \a item of \a content becomes when it is enchanted: its \c {enchantsInto}
     (decision E-873), else itself. */
 [[nodiscard]] QcItemId enchantedItem(const QcContentRegistry &content, QcItemId item);

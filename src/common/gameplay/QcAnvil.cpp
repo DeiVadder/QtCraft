@@ -89,8 +89,11 @@ Merge mergeEnchantments(const QcContentRegistry &content, const QcItemDefinition
             const QcEnchantmentDefinition *other = content.enchantment(present.name);
             return present.name != incoming.name && other && QcEnchanting::conflict(*definition, *other);
         };
-        if (!QcEnchanting::appliesTo(*definition, item) || std::ranges::any_of(merged, conflicts)) {
-            ++cost;
+        // As in the reference: each conflicting enchantment already there costs 1, one that does
+        // not fit the item costs nothing; either way it stays away.
+        const auto conflicting = static_cast<int>(std::ranges::count_if(merged, conflicts));
+        cost += conflicting;
+        if (!QcEnchanting::appliesTo(*definition, item) || conflicting > 0) {
             continue;
         }
 

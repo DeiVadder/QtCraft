@@ -751,6 +751,14 @@ Erze abbauen (Kohle, Diamant, Lapislazuli, Signal-Dust-Erz), Wesen besiegen, im 
 
 Erfahrung füllt die grüne Leiste über der Schnellleiste; ist sie voll, erreichst du mit einer Fanfare die nächste Stufe, die als Zahl in der Mitte steht. Jede Stufe kostet mehr als die vorige: 7 Punkte für die erste, 17 für Stufe 5, 37 für Stufe 15 und 112 für Stufe 30. Stufen verlangen später Händler und die Verzauberung.
 
+**Kosten am Amboss**
+
+Der Amboss zählt seinen Preis in Stufen wie im Vorbild zusammen. Reparieren mit Material kostet 1 Stufe je Stück, jedes Stück stellt ein Viertel der Haltbarkeit wieder her. Zwei Gegenstände derselben Art zu kombinieren kostet 2 Stufen für die Reparatur (beide Haltbarkeiten plus 12 %) und für jede Verzauberung, die der rechte Gegenstand gibt, ihre Stufe mal ihren Preis je Stufe: 1 für häufige Verzauberungen, 2, 4 oder 8 für seltenere; ein Buch gibt sie zum halben Preis (mindestens 1). Gleiche Stufen steigen um eins bis zur höchsten, sonst bleibt die höhere; eine Verzauberung, die nicht zum Gegenstand passt, bleibt kostenlos weg, eine, die vorhandenen widerspricht, bleibt weg und kostet 1 je widersprechender. Umbenennen kostet 1 mehr. Jedes Mal, wenn ein Gegenstand über einen Amboss geht, kostet seine nächste Benutzung 1, 3, 7, 15 … Stufen mehr (2^n − 1, für beide Gegenstände). Ab 40 Stufen sagt der Amboss außerhalb des Kreativmodus „Zu teuer!“; Umbenennen allein wird nie so teuer.
+
+**Flüche**
+
+Zwei Verzauberungen sind Flüche: Sie kommen nur aus Truhen, nie vom Zaubertisch. Rüstung mit dem Fluch der Bindung lässt sich nicht ablegen, bis sie zerbricht (außer im Kreativmodus). Ein Gegenstand mit dem Fluch des Verschwindens ist beim Tod weg, statt zu fallen. Ein Amboss überträgt Flüche wie andere Verzauberungen.
+
 **Erfahrung und Tod**
 
 Stirbst du, lässt du 7 Punkte je Stufe als Kugeln fallen, höchstens 100 Punkte; der Rest ist verloren und du beginnst wieder bei Stufe 0. Mit der Spielregel keepInventory behältst du deine Erfahrung, ebenso Spieler im Kreativmodus.
@@ -761,7 +769,7 @@ Operatoren ändern Erfahrung mit /xp add <Spieler> <Menge> [points|levels] (eine
 
 **Siehe auch**
 
-[Lapislazulierz](blocks.md#block-qtcraft-lapis_ore), [Ofen](blocks.md#block-qtcraft-furnace)
+[Lapislazulierz](blocks.md#block-qtcraft-lapis_ore), [Ofen](blocks.md#block-qtcraft-furnace), [Amboss](blocks.md#block-qtcraft-anvil)
 
 ### <a id="chapter-qtcraft-nether_start"></a>Im Nether beginnen
 
@@ -1180,6 +1188,7 @@ Rate und Einfrieren werden nicht gespeichert; eine Welt öffnet immer normal.
 - `/summon <wesen> [anzahl] [noai]` (höchstens 64 wache gerufene Wesen, Server-Grenze `summonLimit`; Wesen der Welt zählen nicht), `/kill`, `/heal`, `/feed [punkte]`
 - `/mob <nearest|looking|id> noai <on|off>` nimmt einem Wesen den eigenen Willen oder gibt ihn zurück, wie `noai` bei `/summon`: ohne Willen läuft, schwimmt, greift und teleportiert es nicht und verändert keinen Block, fällt aber weiter, lässt sich schieben und nimmt Schaden; es bleibt in der Welt.
 - `/equip <satz|rüstung|clear>` legt Rüstung an (`/equip iron`)
+- `/enchant <verzauberung> [stufe]` verzaubert den Gegenstand in der Hand (`/enchant sharpness 5`) bis zur höchsten Stufe der Verzauberung, wenn sie zum Gegenstand passt, nicht schon darauf ist und keiner vorhandenen widerspricht; ein verzaubertes Buch nimmt jede
 - `/summon armor_stand [eigenschaft=wert …]` und `/armorstand <nearest|looking|id> <eigenschaft> [werte]` stellen und ändern Rüstungsständer. Eigenschaften: `pose <head|body|left_arm|right_arm|left_leg|right_leg> <x> <y> <z>` (Grad), `rotation <grad>`, `arms`, `plate`, `small`, `showname` mit `true|false`, `name [text]`, `equip <satz|item>`, `cape <umhang|none>`, `clear`, `reset`; `info` listet sie. Ständer-Ids gelten nur bis zum nächsten Laden der Welt; Skripte nutzen `nearest` oder `looking`. In `/summon` folgen Werte auf `=`, durch Kommas getrennt: `/summon armor_stand equip=iron pose=right_arm,90,0,0 small`.
 
 **Befehle aus Mods**

@@ -26,8 +26,19 @@ inline constexpr int maxProtectionPoints = 20;
     category and "digger" (pickaxe, axe, shovel, hoe), "weapon" (no digging tool but sword-like
     damage), "armour" and "armour_<slot>", "launcher" and "durable" (it wears). */
 [[nodiscard]] QStringList kindsOf(const QcItemDefinition &item);
-/*! Returns whether \a enchantment may be on \a item. */
+/*! Returns whether \a enchantment may be on \a item: one of its \c {items} is a kind of the item
+    or, as \c {"#<tag>"}, one of the item's tags; an enchanted book takes every enchantment. */
 [[nodiscard]] bool appliesTo(const QcEnchantmentDefinition &enchantment, const QcItemDefinition &item);
+/*! Returns whether \a item is a primary item of \a enchantment (decision E-1240): one the
+    enchanting table and enchanted loot choose it for, by \c {tableItems} (by \c {items} when it
+    names none); a book is one for every enchantment. Treasures are left out by the callers. */
+[[nodiscard]] bool isPrimaryItem(const QcEnchantmentDefinition &enchantment, const QcItemDefinition &item);
+/*! Returns whether \a stack carries an enchantment of \a content with \a effect (a curse, for
+    example); an enchanted book's stored enchantments do not count. */
+[[nodiscard]] bool has(const QcContentRegistry &content, const QcItemStack &stack, QcEnchantmentEffect effect);
+/*! Returns whether \a stack carries a curse of \a content (QcEnchantmentDefinition::curse), stored
+    on a book or not. */
+[[nodiscard]] bool isCursed(const QcContentRegistry &content, const QcItemStack &stack);
 /*! Returns whether the enchantments \a a and \a b exclude each other (either names the other, or
     they are the same). */
 [[nodiscard]] bool conflict(const QcEnchantmentDefinition &a, const QcEnchantmentDefinition &b);
@@ -49,5 +60,10 @@ inline constexpr int maxProtectionPoints = 20;
 [[nodiscard]] int protectionPoints(const QcContentRegistry &content, const QcEquipment &equipment, bool fall);
 /*! Returns \a amount after \a points protection points (4 % each). */
 [[nodiscard]] double reducedDamage(double amount, int points);
+
+/*! Returns a load warning for each item tag (\c {"#<tag>"}) that an enchantment of \a content
+    names in \c {items} or \c {tableItems} and no item carries: a typo would leave the
+    enchantment without those items. */
+[[nodiscard]] QStringList unknownTags(const QcContentRegistry &content);
 
 } // namespace QcEnchanting

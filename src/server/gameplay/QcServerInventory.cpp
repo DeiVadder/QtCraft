@@ -7,6 +7,7 @@
 #include "common/content/registry/QcSoundKeys.h"
 #include "common/gameplay/QcArmour.h"
 #include "common/gameplay/QcBeacon.h"
+#include "common/gameplay/QcEnchanting.h"
 #include "common/gameplay/QcEnchantingTable.h"
 #include "common/gameplay/QcPortableContainers.h"
 #include "common/gameplay/QcQuickMove.h"
@@ -169,7 +170,7 @@ QcServerInventory::OpenSlots QcServerInventory::openSlots(QcServerClient &client
 
 void QcServerInventory::applyOpenSlots(QcServerClient &client, const OpenSlots &open)
 {
-    if (!armourFits(open.combined.stacks) || !containerAccepts(open) || !workstationAccepts(open)) {
+    if (!armourFits(client, open.combined.stacks) || !containerAccepts(open) || !workstationAccepts(open)) {
         send(client);
         m_screens.send(client, true);
         return;
@@ -431,7 +432,8 @@ void QcServerInventory::dropAll(QcServerClient &client)
     stacks.append(QList<QcItemStack>(client.equipment.stacks.begin(), client.equipment.stacks.end()));
 
     for (const QcItemStack &stack : std::as_const(stacks)) {
-        if (!stack.isEmpty()) {
+        // The curse of vanishing takes the item with the player (decision E-1242).
+        if (!stack.isEmpty() && !QcEnchanting::has(m_state.content(), stack, QcEnchantmentEffect::Vanishing)) {
             m_state.entities().items().spawnScattered(stack, position, m_state.entities().newId());
         }
     }
@@ -512,15 +514,24 @@ void QcServerInventory::exchangeHeld(QcServerClient &client, const QString &item
     }
 }
 
-bool QcServerInventory::armourFits(const QList<QcItemStack> &combined) const
+bool QcServerInventory::armourFits(const QcServerClient &client, const QList<QcItemStack> &combined) const
 {
     for (std::size_t i = 0; i < QcEquipment::slotCount; ++i) {
         const QcItemStack &stack = combined[equipmentSlot + static_cast<qsizetype>(i)];
         if (!stack.isEmpty() && !QcArmour::fits(m_state.content(), stack, static_cast<QcEquipmentSlot>(i))) {
             return false;
         }
+        if (isBound(client, static_cast<QcEquipmentSlot>(i)) && stack != client.equipment.stacks[i]) {
+            return false;
+        }
     }
     return true;
+}
+
+bool QcServerInventory::isBound(const QcServerClient &client, QcEquipmentSlot slot) const
+{
+    // The curse of binding keeps a piece on until it breaks, except in creative mode (decision E-1242).
+    return !client.rules().itemCatalogue && QcEnchanting::has(m_state.content(), client.equipment.at(slot), QcEnchantmentEffect::Binding);
 }
 
 int QcServerInventory::freeArmourSlotFor(const QcServerClient &client, const QcItemStack &stack) const
@@ -557,7 +568,7 @@ void QcServerInventory::equipHeld(QcServerClient &client)
     const int slot = client.inventory.selectedHotbarSlot();
     const QcItemStack held = client.inventory.slot(slot);
     const QcArmourDefinition *armour = held.isEmpty() ? nullptr : QcArmour::of(m_state.content(), held.item);
-    if (client.dead || !armour || held.count != 1) {
+    if (client.dead || !armour || held.count != 1 || isBound(client, armour->slot)) {
         return;
     }
 

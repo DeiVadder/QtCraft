@@ -12,7 +12,7 @@
                 { "item": "bone", "weight": 25, "count": [4, 6] },
                 { "item": "rotten_flesh", "weight": 25, "count": [3, 7] },
                 { "item": "gold_nugget", "weight": 15, "count": [3, 9] },
-                { "item": "book", "weight": 10 },
+                { "item": "book", "weight": 20, "enchant": "random" },
                 { "item": "shade_pearl", "weight": 2 },
                 { "weight": 15 }
             ]

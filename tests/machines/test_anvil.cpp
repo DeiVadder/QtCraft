@@ -75,8 +75,9 @@ private slots:
         QCOMPARE(combined.output.damage, 20);
         const QList<QcEnchantment> expected{{u"qtcraft:efficiency"_s, 3}, {u"qtcraft:unbreaking"_s, 1}};
         QCOMPARE(combined.output.enchantments(), expected);
-        // Repair 2, efficiency III at 1 per level, unbreaking I at 2 (weight 5), sharpness does not fit (1).
-        QCOMPARE(combined.levelCost, 2 + 3 + 2 + 1);
+        // Repair 2, efficiency III at 1 per level, unbreaking I at 2 (weight 5); sharpness does not
+        // fit and costs nothing, as in the reference.
+        QCOMPARE(combined.levelCost, 2 + 3 + 2);
         QCOMPARE(combined.rightUsed, 1);
 
         // Different levels keep the higher; the highest level never rises.
@@ -146,15 +147,15 @@ private slots:
         QCOMPARE(emojis, emoji.repeated(QcItemData::maxNameLength / 2));
     }
 
-    void unfittingEnchantmentsCostOneAndUseNothingAlone()
+    void unfittingEnchantmentsCostNothingAndUseNothingAlone()
     {
-        // Sharpness does not fit a pickaxe (the content has no conflicting pair; both take the same
-        // branch of QcAnvil): it costs one and stays off.
+        // Sharpness does not fit a pickaxe: it costs nothing and stays off (conflicts:
+        // test_enchantment_rules).
         const QcItemStack left = worn("qtcraft:iron_pickaxe", 100).withEnchantments({{u"qtcraft:efficiency"_s, 1}});
         const QcItemStack right = worn("qtcraft:iron_pickaxe", 100).withEnchantments({{u"qtcraft:sharpness"_s, 1}});
         const QcAnvil::Result repaired = QcAnvil::result(*m_content, left, right, QString());
         QCOMPARE(repaired.output.enchantments(), left.enchantments());
-        QCOMPARE(repaired.levelCost, 2 + 1);
+        QCOMPARE(repaired.levelCost, 2);
 
         // Undamaged, only the unfitting enchantment: nothing to forge, not even with a rename, so the
         // right pickaxe is not used up.

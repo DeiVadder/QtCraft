@@ -15,6 +15,9 @@
 namespace {
 
 // A candidate of an offer: an enchantment at the highest level the power reaches.
+// Mixed into an offer's seed for the enchantment a book loses (decision E-1241).
+constexpr quint32 bookDropSalt = 0x5bd1e995u;
+
 struct Candidate
 {
     const QcEnchantmentDefinition *definition = nullptr;
@@ -22,11 +25,12 @@ struct Candidate
 };
 
 // The applicable enchantments with the highest level whose power range holds `power`.
-QList<Candidate> candidatesFor(const QcContentRegistry &content, const QcItemDefinition &item, int power)
+QList<Candidate> candidatesFor(const QcContentRegistry &content, const QcItemDefinition &item, int power, bool withTreasure)
 {
     QList<Candidate> candidates;
     for (const QcEnchantmentDefinition &definition : content.enchantments()) {
-        if (!QcEnchanting::appliesTo(definition, item)) {
+        // The table never offers a treasure (decision E-1240); enchanted loot may name them.
+        if ((definition.treasure && !withTreasure) || !QcEnchanting::isPrimaryItem(definition, item)) {
             continue;
         }
         for (int level = definition.maxLevel; level >= 1; --level) {
@@ -117,7 +121,7 @@ std::array<int, offerCount> levelCosts(quint32 seed, int shelves, int enchantabi
     return costs;
 }
 
-QList<QcEnchantment> enchantmentsFor(const QcContentRegistry &content, const QcItemStack &stack, int levelCost, quint32 seed)
+QList<QcEnchantment> enchantmentsFor(const QcContentRegistry &content, const QcItemStack &stack, int levelCost, quint32 seed, bool withTreasure)
 {
     if (stack.isEmpty() || !content.isValidItem(stack.item)) {
         return {};
@@ -125,7 +129,7 @@ QList<QcEnchantment> enchantmentsFor(const QcContentRegistry &content, const QcI
     const QcItemDefinition &item = content.item(enchantedItem(content, stack.item));
     QRandomGenerator random(seed);
     int power = powerOf(levelCost, content.item(stack.item).enchantability, random);
-    QList<Candidate> candidates = candidatesFor(content, item, power);
+    QList<Candidate> candidates = candidatesFor(content, item, power, withTreasure);
     QList<QcEnchantment> chosen;
     while (!candidates.isEmpty()) {
         const Candidate picked = pickWeighted(candidates, random);
@@ -150,7 +154,12 @@ Offers offers(const QcContentRegistry &content, const QcItemStack &stack, int sh
     const std::array<int, offerCount> costs = levelCosts(seed, shelves, content.item(stack.item).enchantability);
     for (int slot = 0; slot < offerCount; ++slot) {
         const int cost = costs[static_cast<std::size_t>(slot)];
-        QList<QcEnchantment> enchantments = cost > 0 ? enchantmentsFor(content, stack, cost, seed + static_cast<quint32>(slot)) : QList<QcEnchantment>();
+        const quint32 offerSeed = seed + static_cast<quint32>(slot);
+        QList<QcEnchantment> enchantments = cost > 0 ? enchantmentsFor(content, stack, cost, offerSeed) : QList<QcEnchantment>();
+        // A book loses one of several enchantments at random, as in the reference (decision E-1241).
+        if (enchantments.size() > 1 && content.item(enchantedItem(content, stack.item)).storesEnchantments) {
+            enchantments.removeAt(static_cast<qsizetype>(QRandomGenerator(offerSeed ^ bookDropSalt).bounded(static_cast<quint32>(enchantments.size()))));
+        }
         if (!enchantments.isEmpty()) {
             result[static_cast<std::size_t>(slot)] = {cost, std::move(enchantments)};
         }

@@ -23,7 +23,16 @@ enum class QcEnchantmentEffect : quint8 {
     Protection,
     /*! Protection points against falls only: 3 × level per piece. */
     FeatherFalling,
+    /*! Curse of binding (decision E-1242): a piece of armour that carries it stays in its armour
+        slot until it breaks, except in creative mode. */
+    Binding,
+    /*! Curse of vanishing (decision E-1242): the item is gone when the player dies instead of
+        dropping. */
+    Vanishing,
 };
+
+/*! The last effect (QcEnchantmentEffect), for checks of a number read from a stream. */
+inline constexpr QcEnchantmentEffect qcLastEnchantmentEffect = QcEnchantmentEffect::Vanishing;
 
 /*! \brief An enchantment (enchantments/<name>.json, decision E-864), as in the reference game.
 
@@ -55,10 +64,21 @@ struct QcEnchantmentDefinition
     int maxLevel = 1;
     /*! Relative chance against the other candidates of an offer (1–1000). */
     int weight = 10;
-    /*! Item kinds it applies to (QcEnchanting::kindsOf), 1 to maxItemKinds of: a tool category
-        ("pickaxe", "axe", "shovel", "hoe", "shears"), "digger" (pickaxe, axe, shovel, hoe),
-        "weapon", "armour", "armour_head" … "armour_feet", "launcher" or "durable". */
+    /*! Item kinds it applies to at the anvil and on loot (QcEnchanting::kindsOf), 1 to
+        maxItemKinds of: a tool category ("pickaxe", "axe", "shovel", "hoe", "shears"), "digger"
+        (pickaxe, axe, shovel, hoe), "weapon", "armour", "armour_head" … "armour_feet",
+        "launcher", "durable", or an item tag as \c {"#<tag>"}, qualified with the pack's
+        namespace when it names none (decision E-1240). */
     QStringList items;
+    /*! The kinds the enchanting table offers it for (\c {"tableItems"}, the reference's primary
+        items; same entries as items, at most maxItemKinds); empty: the same as items. */
+    QStringList tableItems;
+    /*! Never offered by the enchanting table (\c {"treasure"}, default false): it comes only from
+        loot, trades and books (decision E-1240). */
+    bool treasure = false;
+    /*! A curse (\c {"curse"}, default false, decision E-1242); QcEnchanting::isCursed reports an
+        item that carries one, stored on a book included. */
+    bool curse = false;
     /*! Enchantments that never come together with it (both ways); at most maxConflicts names of
         at most QcItemData::maxEnchantmentName characters. */
     QStringList conflicts;

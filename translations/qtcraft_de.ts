@@ -7673,62 +7673,62 @@ Jetzt: %2</translation>
         <translation type="vanished">Listet die Befehle, die du verwenden darfst, oder erklärt einen.</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="97"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="99"/>
         <source>Usage: /help [command], /help &lt;general|players|items|creatures|building|world|finding|server|other&gt; [page]</source>
         <translation>Verwendung: /help [Befehl], /help &lt;general|players|items|creatures|building|world|finding|server|other&gt; [Seite]</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="99"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="101"/>
         <source>Lists the commands you may use by group, or explains one.</source>
         <translation>Listet die Befehle, die du verwenden darfst, nach Gruppen oder erklärt einen.</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="102"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="104"/>
         <source>Usage: /confirm</source>
         <translation>Verwendung: /confirm</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="103"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="105"/>
         <source>Runs the destructive command you started last.</source>
         <translation>Führt den zuletzt begonnenen zerstörenden Befehl aus.</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="106"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="108"/>
         <source>Usage: /cancel</source>
         <translation>Verwendung: /cancel</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="107"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="109"/>
         <source>Drops the command waiting for /confirm.</source>
         <translation>Verwirft den Befehl, der auf /confirm wartet.</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="110"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="112"/>
         <source>Usage: /say &lt;message&gt;</source>
         <translation>Verwendung: /say &lt;Nachricht&gt;</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="111"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="113"/>
         <source>Sends a chat line to everyone as the server.</source>
         <translation>Schickt allen eine Chatzeile als Server.</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="158"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="160"/>
         <source>[Server] %1</source>
         <translation>[Server] %1</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="178"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="180"/>
         <source>Only the server console can use /%1</source>
         <translation>Nur die Server-Konsole darf /%1 verwenden</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="197"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="199"/>
         <source>Unknown command: %1</source>
         <translation>Unbekannter Befehl: %1</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="206"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="208"/>
         <source>Only players can use /%1</source>
         <translation>Nur Spieler können /%1 verwenden</translation>
     </message>
@@ -7773,7 +7773,7 @@ Jetzt: %2</translation>
         <location filename="../src/server/commands/QcCheatCommands.cpp" line="451"/>
         <location filename="../src/server/commands/QcCheatCommands.cpp" line="478"/>
         <location filename="../src/server/commands/QcCheatCommands.cpp" line="499"/>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="179"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="181"/>
         <location filename="../src/server/commands/QcWeatherCommands.cpp" line="91"/>
         <source>Only operators can use /%1</source>
         <translation>Nur Operatoren dürfen /%1 verwenden</translation>
@@ -8755,7 +8755,7 @@ Jetzt: %2</translation>
     </message>
     <message>
         <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="296"/>
-        <location filename="../src/server/machines/QcBlockScreens.cpp" line="193"/>
+        <location filename="../src/server/machines/QcBlockScreens.cpp" line="194"/>
         <source>Too many chests in the world (at most %1)</source>
         <translation>Zu viele Truhen in der Welt (höchstens %1)</translation>
     </message>
@@ -8766,32 +8766,32 @@ Jetzt: %2</translation>
     </message>
     <message>
         <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="310"/>
-        <location filename="../src/server/machines/QcBlockScreens.cpp" line="213"/>
+        <location filename="../src/server/machines/QcBlockScreens.cpp" line="214"/>
         <source>Too many machines in the world (at most %1)</source>
         <translation>Zu viele Maschinen in der Welt (höchstens %1)</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcServerCrafting.cpp" line="240"/>
+        <location filename="../src/server/gameplay/QcServerCrafting.cpp" line="248"/>
         <source>Not enough room in the inventory</source>
         <translation>Nicht genug Platz im Inventar</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcServerCrafting.cpp" line="254"/>
+        <location filename="../src/server/gameplay/QcServerCrafting.cpp" line="262"/>
         <source>Unknown recipe %1</source>
         <translation>Unbekanntes Rezept %1</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcServerCrafting.cpp" line="261"/>
+        <location filename="../src/server/gameplay/QcServerCrafting.cpp" line="269"/>
         <source>%1 needs a crafting table nearby</source>
         <translation>%1 braucht eine Werkbank in der Nähe</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcServerCrafting.cpp" line="281"/>
+        <location filename="../src/server/gameplay/QcServerCrafting.cpp" line="289"/>
         <source>Crafted %1 x %2</source>
         <translation>%1 × %2 hergestellt</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcServerCrafting.cpp" line="284"/>
+        <location filename="../src/server/gameplay/QcServerCrafting.cpp" line="292"/>
         <source>Missing ingredients or room for %1</source>
         <translation>Zutaten oder Platz für %1 fehlen</translation>
     </message>
@@ -9788,6 +9788,36 @@ Jetzt: %2</translation>
         <location filename="../src/server/dimensions/QcServerAnchors.cpp" line="183"/>
         <source>You have no charged soul anchor, or it was blocked</source>
         <translation>Du hast keinen geladenen Seelenanker, oder er war zugestellt</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcEnchantCommands.cpp" line="20"/>
+        <source>Usage: /enchant &lt;enchantment&gt; [level]</source>
+        <translation>Verwendung: /enchant &lt;Verzauberung&gt; [Stufe]</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcEnchantCommands.cpp" line="44"/>
+        <source>Enchants the item in your hand.</source>
+        <translation>Verzaubert den Gegenstand in deiner Hand.</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcEnchantCommands.cpp" line="53"/>
+        <source>Unknown enchantment: %1</source>
+        <translation>Unbekannte Verzauberung: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcEnchantCommands.cpp" line="21"/>
+        <source>%1 cannot go on the item in your hand</source>
+        <translation>%1 passt nicht auf den Gegenstand in deiner Hand</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcEnchantCommands.cpp" line="63"/>
+        <source>%1 is higher than the highest level of %2 that enchantment has</source>
+        <translation>%1 ist höher als die höchste Stufe %2 dieser Verzauberung</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcEnchantCommands.cpp" line="77"/>
+        <source>Enchanted the item in your hand with %1 %2</source>
+        <translation>Gegenstand in deiner Hand mit %1 %2 verzaubert</translation>
     </message>
 </context>
 <context>

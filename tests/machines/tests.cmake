@@ -23,6 +23,7 @@ qc_add_test(test_smithing SOURCES machines/test_smithing.cpp machines/QcEnchanti
 # Named chests and machines, enchanted books, death messages with the killer (decision E-873).
 qc_add_test(test_named_containers SOURCES machines/test_named_containers.cpp fixtures/QcPlayerUseFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server qc_clientcore TIMEOUT 120)
 qc_add_test(test_enchanted_books SOURCES machines/test_enchanted_books.cpp machines/QcEnchantingFixture.h fixtures/QcPlayerUseFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server qc_clientcore TIMEOUT 120)
+qc_add_test(test_enchantment_rules SOURCES machines/test_enchantment_rules.cpp machines/QcEnchantingFixture.h fixtures/QcPlayerUseFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server qc_clientcore TIMEOUT 120)
 qc_add_test(test_stonecutter SOURCES machines/test_stonecutter.cpp fixtures/QcPlayerUseFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server qc_clientcore TIMEOUT 120)
 # Long hopper lines move one item per 8 ticks and hopper, also with 2310 hoppers (decision E-344).
 qc_add_test(test_hopper_lines SOURCES machines/test_hopper_lines.cpp fixtures/QcMachineFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server TIMEOUT 300)

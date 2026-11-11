@@ -15,7 +15,7 @@ namespace {
 // The loot of `table` drawn with `seed`, spread over `slotCount` slots.
 QList<QcItemStack> lootFor(const QcContentRegistry &content, const QcLootTableDefinition &table, quint64 seed, int slotCount)
 {
-    return QcLootTables::scatter(QcLootTables::draw(table, seed, QcContentLoot::itemsOf(content)), slotCount, seed);
+    return QcLootTables::scatter(QcLootTables::draw(table, seed, QcContentLoot::itemsOf(content), QcContentLoot::enchanterOf(content)), slotCount, seed);
 }
 
 // Fills the chest at `chest.at` with its loot table's draw; a chest that holds something already

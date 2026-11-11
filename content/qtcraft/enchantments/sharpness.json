@@ -9,5 +9,8 @@
     ],
     "minPower": 1,
     "powerPerLevel": 11,
-    "powerSpread": 20
+    "powerSpread": 20,
+    "tableItems": [
+        "weapon"
+    ]
 }

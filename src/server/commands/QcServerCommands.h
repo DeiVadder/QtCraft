@@ -12,6 +12,7 @@
 #include "server/commands/QcCommandHelp.h"
 #include "server/commands/QcCommandRegistry.h"
 #include "server/commands/QcEffectCommands.h"
+#include "server/commands/QcEnchantCommands.h"
 #include "server/commands/QcExperienceCommands.h"
 #include "server/commands/QcLimitCommands.h"
 #include "server/commands/QcMobCommands.h"
@@ -113,6 +114,7 @@ private:
     QcWeatherCommands m_weather;
     QcVillageCommands m_villages;
     QcExperienceCommands m_experience;
+    QcEnchantCommands m_enchant;
     QcAdvancementCommands m_advancements;
     QcEffectCommands m_effects;
     QcMobCommands m_mobs;

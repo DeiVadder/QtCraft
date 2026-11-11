@@ -156,6 +156,33 @@
                     ]
                 },
                 {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "sharpness",
+                            "level": 5
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "binding_curse",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "vanishing_curse",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
                     "item": "book",
                     "count": 16
                 },
@@ -166,6 +193,24 @@
                 {
                     "item": "diamond_pickaxe",
                     "count": 1
+                },
+                {
+                    "item": "iron_axe",
+                    "count": 1
+                },
+                {
+                    "item": "iron_chestplate",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "binding_curse",
+                            "level": 1
+                        },
+                        {
+                            "name": "protection",
+                            "level": 1
+                        }
+                    ]
                 }
             ]
         },

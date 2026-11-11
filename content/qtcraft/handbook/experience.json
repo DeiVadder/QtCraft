@@ -5,11 +5,14 @@
     "sections": [
         "orbs",
         "levels",
+        "anvil",
+        "curses",
         "death",
         "commands"
     ],
     "related": [
         "lapis_ore",
-        "furnace"
+        "furnace",
+        "anvil"
     ]
 }

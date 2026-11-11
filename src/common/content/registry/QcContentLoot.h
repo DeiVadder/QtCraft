@@ -18,6 +18,9 @@ namespace QcContentLoot {
 /*! Returns the lookup that resolves an item name of \a content to its id and largest stack
     (std::nullopt for an unknown item). \a content must outlive the lookup. */
 QcLootTables::ItemLookup itemsOf(const QcContentRegistry &content);
+/*! Returns the enchanter that enchants drawn stacks with the enchantments of \a content
+    (QcLootEnchanting, decision E-1241). \a content must outlive it. */
+QcLootTables::Enchanter enchanterOf(const QcContentRegistry &content);
 /*! Returns the stacks one draw of the loot table named \a table of \a content gives for
     \a seed (the same seed gives the same stacks); nothing for an unknown table. */
 QList<QcItemStack> draw(const QcContentRegistry &content, const QString &table, quint64 seed);

@@ -257,6 +257,7 @@ target_sources(qc_common PRIVATE
     gameplay/QcInventory.h gameplay/QcInventory.cpp
     gameplay/QcItemStack.h gameplay/QcItemStack.cpp
     gameplay/QcKeyBindings.h gameplay/QcKeyBindings.cpp
+    gameplay/QcLootEnchanting.h gameplay/QcLootEnchanting.cpp
     gameplay/QcMining.h gameplay/QcMining.cpp
     gameplay/QcPortableContainers.h gameplay/QcPortableContainers.cpp
     gameplay/QcQuickMove.h gameplay/QcQuickMove.cpp

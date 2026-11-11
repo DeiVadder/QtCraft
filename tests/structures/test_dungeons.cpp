@@ -9,6 +9,7 @@
 #include <QSet>
 #include <QTest>
 
+#include <algorithm>
 #include <map>
 
 using namespace Qt::StringLiterals;
@@ -320,6 +321,12 @@ private slots:
             const int seen = counts[entry.item];
             QVERIFY2(std::abs(seen - expected) < 4.0 * std::sqrt(expected) + 5.0, qPrintable(u"%1: %2 of %3"_s.arg(entry.item).arg(seen).arg(expected)));
         }
+        // The only book is the enchanted one, at the reference's weight (decision E-1241).
+        const auto book = std::ranges::find(table->pools.constFirst().entries, u"qtcraft:book"_s, &QcLootTableDefinition::Entry::item);
+        QVERIFY(book != table->pools.constFirst().entries.cend());
+        QCOMPARE(book->weight, 10);
+        QVERIFY(book->enchant.has_value());
+        QCOMPARE(std::ranges::count(table->pools.constFirst().entries, u"qtcraft:book"_s, &QcLootTableDefinition::Entry::item), 1);
     }
 
     // Debug-relative cost of the dungeons: chunks per second with and without them (stage 38.1,

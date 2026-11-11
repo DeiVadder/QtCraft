@@ -46,14 +46,33 @@ QStringList kindsOf(const QcItemDefinition &item)
     return kinds;
 }
 
+namespace {
+
+bool matchesKinds(const QStringList &wanted, const QcItemDefinition &item)
+{
+    const QStringList kinds = kindsOf(item);
+    // "#<tag>" names an item tag (decision E-1240).
+    const auto matches = [&kinds, &item](const QString &kind) { return kind.startsWith(u'#') ? item.tags.contains(kind.mid(1)) : kinds.contains(kind); };
+    return std::ranges::any_of(wanted, matches);
+}
+
+} // namespace
+
 bool appliesTo(const QcEnchantmentDefinition &enchantment, const QcItemDefinition &item)
 {
     // An enchanted book takes every enchantment (decision E-873).
     if (item.storesEnchantments) {
         return true;
     }
-    const QStringList kinds = kindsOf(item);
-    return std::ranges::any_of(enchantment.items, [&kinds](const QString &kind) { return kinds.contains(kind); });
+    return matchesKinds(enchantment.items, item);
+}
+
+bool isPrimaryItem(const QcEnchantmentDefinition &enchantment, const QcItemDefinition &item)
+{
+    if (item.storesEnchantments) {
+        return true;
+    }
+    return matchesKinds(enchantment.tableItems.isEmpty() ? enchantment.items : enchantment.tableItems, item);
 }
 
 bool conflict(const QcEnchantmentDefinition &a, const QcEnchantmentDefinition &b)
@@ -75,6 +94,19 @@ int levelOf(const QcContentRegistry &content, const QcItemStack &stack, QcEnchan
         }
     }
     return level;
+}
+
+bool has(const QcContentRegistry &content, const QcItemStack &stack, QcEnchantmentEffect effect)
+{
+    return levelOf(content, stack, effect) > 0;
+}
+
+bool isCursed(const QcContentRegistry &content, const QcItemStack &stack)
+{
+    return std::ranges::any_of(stack.enchantments(), [&content](const QcEnchantment &enchantment) {
+        const QcEnchantmentDefinition *definition = content.enchantment(enchantment.name);
+        return definition && definition->curse;
+    });
 }
 
 double speedBonus(int level)
@@ -111,6 +143,23 @@ int protectionPoints(const QcContentRegistry &content, const QcEquipment &equipm
 double reducedDamage(double amount, int points)
 {
     return amount * (1.0 - 0.04 * std::clamp(points, 0, maxProtectionPoints));
+}
+
+QStringList unknownTags(const QcContentRegistry &content)
+{
+    QStringList warnings;
+    const auto carried = [&content](const QString &tag) {
+        return std::ranges::any_of(content.items(), [&tag](const QcItemDefinition &item) { return item.tags.contains(tag); });
+    };
+    for (const QcEnchantmentDefinition &enchantment : content.enchantments()) {
+        for (const QString &kind : enchantment.items + enchantment.tableItems) {
+            if (kind.startsWith(u'#') && !carried(kind.mid(1))) {
+                warnings.append(u"enchantment '%1': no item has the tag '%2'"_s.arg(enchantment.name, kind));
+            }
+        }
+    }
+    warnings.removeDuplicates();
+    return warnings;
 }
 
 } // namespace QcEnchanting

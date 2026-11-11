@@ -26,7 +26,7 @@ const QcLootTableDefinition *QcLootTables::find(const QString &name) const
     return it == m_index.constEnd() ? nullptr : &m_tables[*it];
 }
 
-QList<QcItemStack> QcLootTables::draw(const QcLootTableDefinition &table, quint64 seed, const ItemLookup &items)
+QList<QcItemStack> QcLootTables::draw(const QcLootTableDefinition &table, quint64 seed, const ItemLookup &items, const Enchanter &enchanter)
 {
     QRandomGenerator random(static_cast<quint32>(seed ^ (seed >> 32)));
     QList<QcItemStack> stacks;
@@ -39,9 +39,12 @@ QList<QcItemStack> QcLootTables::draw(const QcLootTableDefinition &table, quint6
             const auto chosen = qcWeightedFind(pool.entries, static_cast<qint64>(random.bounded(static_cast<quint64>(total))), weightOf);
             const int count = chosen->minCount + static_cast<int>(random.bounded(static_cast<quint32>(chosen->maxCount - chosen->minCount + 1)));
             const std::optional<ItemInfo> item = chosen->item.isEmpty() ? std::nullopt : items(chosen->item);
+            // Only an entry that enchants draws the enchantment's seed, so other tables draw as before.
+            const quint32 enchantSeed = chosen->enchant ? random.generate() : 0;
             for (int left = count; item && left > 0;) {
                 const int size = std::min(left, std::max(1, item->maxStack));
-                stacks.append({item->id, size, 0});
+                const QcItemStack stack{item->id, size, 0};
+                stacks.append(chosen->enchant && enchanter ? enchanter(stack, *chosen->enchant, enchantSeed) : stack);
                 left -= size;
             }
         }

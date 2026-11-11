@@ -1,0 +1,97 @@
+// SPDX-FileCopyrightText: 2026 the QtCraft authors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+#include "common/gameplay/QcLootEnchanting.h"
+
+#include "common/content/registry/QcContentRegistry.h"
+#include "common/gameplay/QcEnchanting.h"
+#include "common/gameplay/QcEnchantingTable.h"
+
+#include <QRandomGenerator>
+
+#include <algorithm>
+
+using namespace Qt::StringLiterals;
+
+namespace {
+
+// Whether an entry's `enchant` can give `item` anything: one enchantment applies (random), or is
+// one the table chooses for it (with levels, treasures only when the entry allows them).
+bool acceptsAny(const QcContentRegistry &content, const QcItemDefinition &item, const QcLootTableDefinition::Enchant &enchant)
+{
+    return std::ranges::any_of(content.enchantments(), [&item, &enchant](const QcEnchantmentDefinition &definition) {
+        if (enchant.isRandom()) {
+            return QcEnchanting::appliesTo(definition, item);
+        }
+        return (enchant.treasure || !definition.treasure) && QcEnchanting::isPrimaryItem(definition, item);
+    });
+}
+
+} // namespace
+
+namespace QcLootEnchanting {
+
+QStringList problems(const QcContentRegistry &content)
+{
+    QStringList warnings;
+    for (const QcLootTableDefinition &table : content.lootTables().all()) {
+        for (const QcLootTableDefinition::Pool &pool : table.pools) {
+            for (const QcLootTableDefinition::Entry &entry : pool.entries) {
+                const std::optional<QcItemId> id = entry.enchant ? content.itemId(entry.item) : std::nullopt;
+                if (id && !acceptsAny(content, content.item(QcEnchantingTable::enchantedItem(content, *id)), *entry.enchant)) {
+                    warnings.append(u"loot table '%1': '%2' takes no enchantment; 'enchant' does nothing"_s.arg(table.name, entry.item));
+                }
+            }
+        }
+    }
+    return warnings;
+}
+
+QList<QcEnchantment> randomEnchantment(const QcContentRegistry &content, const QcItemStack &stack, quint32 seed)
+{
+    if (stack.isEmpty() || !content.isValidItem(stack.item)) {
+        return {};
+    }
+    const QcItemDefinition &item = content.item(QcEnchantingTable::enchantedItem(content, stack.item));
+    QList<const QcEnchantmentDefinition *> candidates;
+    for (const QcEnchantmentDefinition &definition : content.enchantments()) {
+        if (QcEnchanting::appliesTo(definition, item)) {
+            candidates.append(&definition);
+        }
+    }
+    if (candidates.isEmpty()) {
+        return {};
+    }
+    QRandomGenerator random(seed);
+    const QcEnchantmentDefinition *chosen = candidates[static_cast<qsizetype>(random.bounded(static_cast<quint32>(candidates.size())))];
+    const int level = 1 + static_cast<int>(random.bounded(static_cast<quint32>(chosen->maxLevel)));
+    return {{chosen->name, level}};
+}
+
+QcItemStack enchant(const QcContentRegistry &content, const QcItemStack &stack, const QcLootTableDefinition::Enchant &enchant, quint32 seed)
+{
+    if (stack.isEmpty() || !content.isValidItem(stack.item)) {
+        return stack;
+    }
+    QList<QcEnchantment> enchantments;
+    if (enchant.isRandom()) {
+        enchantments = randomEnchantment(content, stack, seed);
+    } else {
+        QRandomGenerator random(seed);
+        const int levels = enchant.minLevels + static_cast<int>(random.bounded(static_cast<quint32>(enchant.maxLevels - enchant.minLevels + 1)));
+        enchantments = QcEnchantingTable::enchantmentsFor(content, stack, levels, random.generate(), enchant.treasure);
+    }
+    if (enchantments.isEmpty()) {
+        return stack;
+    }
+    QcItemData data = stack.itemData();
+    data.enchantments = enchantments;
+    std::optional<QcItemStack> enchanted = stack.tryWithData(data);
+    if (!enchanted) {
+        return stack;
+    }
+    enchanted->item = QcEnchantingTable::enchantedItem(content, stack.item);
+    return *enchanted;
+}
+
+} // namespace QcLootEnchanting

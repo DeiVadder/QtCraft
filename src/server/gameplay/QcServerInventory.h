@@ -109,7 +109,9 @@ private:
     // changes and the client gets its unchanged slots again.
     void applyOpenSlots(QcServerClient &client, const OpenSlots &open);
     // Whether the armour slots of the slot list hold only armour made for them.
-    bool armourFits(const QList<QcItemStack> &combined) const;
+    bool armourFits(const QcServerClient &client, const QList<QcItemStack> &combined) const;
+    // Whether the piece in `slot` carries the curse of binding and may not come off (decision E-1242).
+    bool isBound(const QcServerClient &client, QcEquipmentSlot slot) const;
     // The armour slot a shift-clicked stack goes to, or -1.
     int freeArmourSlotFor(const QcServerClient &client, const QcItemStack &stack) const;
 
