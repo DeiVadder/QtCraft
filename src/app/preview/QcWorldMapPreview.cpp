@@ -146,14 +146,10 @@ QVariantList QcWorldMapPreview::dimensions() const
     }
     const QcWorldMapTexts names = texts();
     QVariantList list;
-    for (const QcDimensionDefinition &definition : content()->worldgen().dimensions()) {
+    // In the content's order (decision E-1216), not the order the packs register them.
+    for (const QcDimensionDefinition &definition : content()->worldgen().dimensionsInOrder()) {
         if (QcDimensionMaps::hasMap(definition, *content())) {
-            const QVariantMap entry{{u"value"_s, definition.name}, {u"text"_s, names.dimension(definition)}};
-            if (definition.isOverworld()) {
-                list.prepend(entry);
-            } else {
-                list.append(entry);
-            }
+            list.append(QVariantMap{{u"value"_s, definition.name}, {u"text"_s, names.dimension(definition)}});
         }
     }
     return list;

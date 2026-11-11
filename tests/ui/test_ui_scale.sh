@@ -116,15 +116,15 @@ if [ "$order" != "worldName ThemedComboBox: worldSeed worldSeedRandom ThemedComb
     failed=1
 fi
 check worldoptions-terrain --overlay "@300 open:worldOptionsPage"
-# The switch of the map's dimensions (decision E-1078): right from the form, right over the end to
-# the nether (the content's order: the overworld first, then end, nether), confirmed, and the map
-# shows the nether's scale.
+# The switch of the map's dimensions (decision E-1078): right from the form, right to the nether
+# (the content's order, E-1216: overworld, nether, end), confirmed, and the map shows the nether's
+# scale.
 LOG_ITEMS=worldMapScale
 check newworld-dimension --overlay "@300 open:newWorldPage" --overlay "@600 pad:dpadUp" --overlay "@600 pad:dpadRight" \
-    --overlay "@600 pad:dpadRight" --overlay "@600 pad:dpadRight" --overlay "@600 pad:south"
+    --overlay "@600 pad:dpadRight" --overlay "@600 pad:south"
 LOG_ITEMS=
 order=$(grep 'padFocus' "$DATA/newworld-dimension.log" | sed 's/^padFocus: //' | tr '\n' ' ')
-if [ "$order" != "worldName worldMapDimension_qtcraft:overworld worldMapDimension_qtcraft:end worldMapDimension_qtcraft:nether worldMapDimension_qtcraft:nether " ]; then
+if [ "$order" != "worldName worldMapDimension_qtcraft:overworld worldMapDimension_qtcraft:nether worldMapDimension_qtcraft:nether " ]; then
     echo "newworld-dimension: the pad's focus does not reach the switch right of the form: $order"
     failed=1
 fi

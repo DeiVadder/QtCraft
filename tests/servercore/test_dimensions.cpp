@@ -155,6 +155,8 @@ private slots:
     {
         const QcDimensionDefinition empty = parsed(emptyDimension);
         QCOMPARE(empty.name, u"test:empty"_s);
+        // Without "order" a mod's dimension comes after the base game's (decision E-1216).
+        QCOMPARE(empty.order, QcDimensionDefinition::defaultOrder);
         QCOMPARE(empty.translationKey, u"dimension.test.empty"_s);
         QCOMPARE(empty.generatorType, u"void"_s);
         QCOMPARE(empty.ceiling, 127);
@@ -192,6 +194,8 @@ private slots:
         QCOMPARE(plain.coordinateScale, defaults.coordinateScale);
         QCOMPARE(plain.skyLight, defaults.skyLight);
         QCOMPARE(plain.floor, defaults.floor);
+        QCOMPARE(plain.order, defaults.order);
+        QCOMPARE(plain.order, 0);
         QVERIFY(!plain.fogColour && !plain.arrival && plain.liquidFlows.isEmpty());
     }
 
@@ -207,6 +211,10 @@ private slots:
         QTest::newRow("floor") << QJsonObject{{u"name"_s, u"x"_s}, {u"floor"_s, u"lava"_s}} << u"'floor'"_s;
         QTest::newRow("scale") << QJsonObject{{u"name"_s, u"x"_s}, {u"coordinateScale"_s, 0}} << u"coordinateScale"_s;
         QTest::newRow("ceiling") << QJsonObject{{u"name"_s, u"x"_s}, {u"ceiling"_s, 300}} << u"ceiling"_s;
+        QTest::newRow("order") << QJsonObject{{u"name"_s, u"x"_s}, {u"order"_s, QcDimensionDefinition::maxOrder + 1}} << u"'order'"_s;
+        QTest::newRow("order too low") << QJsonObject{{u"name"_s, u"x"_s}, {u"order"_s, -QcDimensionDefinition::maxOrder - 1}} << u"'order'"_s;
+        QTest::newRow("order not whole") << QJsonObject{{u"name"_s, u"x"_s}, {u"order"_s, 1.5}} << u"'order' must be an integer"_s;
+        QTest::newRow("order not a number") << QJsonObject{{u"name"_s, u"x"_s}, {u"order"_s, u"x"_s}} << u"'order'"_s;
         QTest::newRow("world type elsewhere") << QJsonObject{{u"name"_s, u"x"_s}, {u"generator"_s, QJsonObject{{u"type"_s, u"world"_s}}}}
                                               << u"world's own type"_s;
         QTest::newRow("no generator elsewhere") << QJsonObject{{u"name"_s, u"x"_s}} << u"world's own type"_s;
@@ -276,6 +284,13 @@ private slots:
         QVERIFY(nether != nullptr);
         QCOMPARE(nether->coordinateScale, 8.0);
         QCOMPARE(nether->sky, QcDimensionDefinition::Sky::Nether);
+
+        // Menus list them as the content orders them: overworld, nether, end (decision E-1216).
+        QStringList listed;
+        for (const QcDimensionDefinition &dimension : content->worldgen().dimensionsInOrder()) {
+            listed.append(dimension.name);
+        }
+        QCOMPARE(listed, (QStringList{overworld->name, nether->name, u"qtcraft:end"_s}));
     }
 
     void contentWithoutDimensionsPlaysTheDefaultOverworld()

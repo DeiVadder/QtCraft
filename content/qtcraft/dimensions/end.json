@@ -1,5 +1,6 @@
 {
     "name": "end",
+    "order": 20,
     "generator": {
         "type": "end"
     },

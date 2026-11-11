@@ -34,8 +34,9 @@ class QcWorldOptionsController : public QObject
     Q_PROPERTY(QVariantList groups READ groups NOTIFY optionsChanged FINAL)
     // The presets: maps with name, title and help.
     Q_PROPERTY(QVariantList presets READ presets NOTIFY optionsChanged FINAL)
-    // The dimensions a new world may start in (decision E-1110), the overworld first: value (the
-    // dimension's name) and text.
+    // The dimensions a new world may start in (decision E-1110), in their content order
+    // (QcWorldgenCatalog::dimensionsInOrder, decision E-1216): value (the dimension's name) and
+    // text.
     Q_PROPERTY(QVariantList startDimensions READ startDimensions NOTIFY optionsChanged FINAL)
     // Option name -> value (a number, or true/false for a switch).
     Q_PROPERTY(QVariantMap values READ values NOTIFY valuesChanged FINAL)

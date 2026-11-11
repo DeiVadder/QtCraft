@@ -14,6 +14,8 @@
 #include "common/content/worldgen/QcWorldOptionDefinitions.h"
 #include "common/content/worldgen/QcWorldTypeDefinitions.h"
 
+#include <algorithm>
+
 /*! \brief What the world generators build from (part of QcContentRegistry, server side only, not
     synchronised): biomes, features, ores and the terrain settings, the structures and the settings
     of the showcase, flat and void world types, and the options a world may set on them (decision
@@ -71,6 +73,14 @@ public:
     void removeDimension(const QString &name) { m_dimensions.remove(name); }
     /*! Returns the dimensions in registration order. */
     const QList<QcDimensionDefinition> &dimensions() const { return m_dimensions.items(); }
+    /*! Returns the dimensions as menus list them, such as the map preview's switch (decision
+        E-1216): by their QcDimensionDefinition::order, equal ones in registration order. */
+    QList<QcDimensionDefinition> dimensionsInOrder() const
+    {
+        QList<QcDimensionDefinition> sorted = dimensions();
+        std::ranges::stable_sort(sorted, {}, &QcDimensionDefinition::order);
+        return sorted;
+    }
     /*! Returns the dimension named \a name; null when there is none. The overworld may be
         missing (content without dimensions/): overworld() stands in for it. */
     const QcDimensionDefinition *dimension(const QString &name) const { return m_dimensions.find(name); }

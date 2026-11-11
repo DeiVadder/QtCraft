@@ -157,6 +157,7 @@ QcResult<QcDimensionDefinition> parseDimension(const QJsonObject &json, const QS
     if (dimension.translationKey.size() > Definition::maxTranslationKey) {
         return qcError(u"dimension '%1': the translation key is too long, at most %2 characters"_s.arg(dimension.name).arg(Definition::maxTranslationKey));
     }
+    dimension.order = reader.integer(u"order"_s, dimension.isOverworld() ? 0 : Definition::defaultOrder, -Definition::maxOrder, Definition::maxOrder);
     Generator generator = generatorOf(reader, dimension);
     dimension.generatorType = std::move(generator.type);
     dimension.generatorOptions = std::move(generator.options);

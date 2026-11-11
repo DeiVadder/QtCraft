@@ -43,6 +43,11 @@ struct QcDimensionDefinition
     static constexpr int maxLiquidFlows = 16;
     /*! The largest radius of an arrival platform. */
     static constexpr int maxPlatformRadius = 16;
+    /*! The place of a dimension without \c {"order"} in lists: after the base game's, whose
+        orders are 0 (overworld), 10 (nether) and 20 (end). */
+    static constexpr int defaultOrder = 100;
+    /*! The largest \c {"order"}; the smallest is its negative. */
+    static constexpr int maxOrder = 1000;
 
     /*! How the sky of the dimension looks to the client (\c {"sky"}). */
     enum class Sky : quint8 {
@@ -91,6 +96,10 @@ struct QcDimensionDefinition
     /*! Translation key of its display name (\c {"translation"}); defaults to
         \c {dimension.<namespace>.<name>}. */
     QString translationKey;
+    /*! Where the dimension stands in menus such as the map preview's switch (\c {"order"},
+        -maxOrder to maxOrder, decision E-1216): lower first, equal ones in the order the packs
+        register them. Defaults to defaultOrder, the overworld's to 0. */
+    int order = defaultOrder;
     /*! The generator type (\c {"generator"}/\c {"type"}): worldGenerator or a world type of
         QcWorldGenerators (\c {"void"}, \c {"flat"} …); only the overworld may use
         worldGenerator. */
@@ -151,6 +160,7 @@ struct QcDimensionDefinition
         QcDimensionDefinition overworld;
         overworld.name = QString::fromLatin1(overworldName);
         overworld.translationKey = QStringLiteral("dimension.qtcraft.overworld");
+        overworld.order = 0;
         return overworld;
     }
 };

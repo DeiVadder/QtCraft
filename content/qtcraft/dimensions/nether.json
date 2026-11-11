@@ -1,5 +1,6 @@
 {
     "name": "nether",
+    "order": 10,
     "generator": {
         "type": "nether"
     },

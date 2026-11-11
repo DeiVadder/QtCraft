@@ -1,5 +1,6 @@
 {
     "name": "overworld",
+    "order": 0,
     "generator": {"type": "world"},
     "sky": "overworld",
     "skyLight": true,

@@ -148,9 +148,9 @@ private slots:
         QCOMPARE(preview.dimension(), overworldName);
         QVERIFY(preview.overworld());
         QCOMPARE(preview.coordinateScale(), 1.0);
-        QCOMPARE(valuesOf(preview.dimensions()), (QStringList{overworldName, endName, netherName}));
-        QCOMPARE(preview.dimensions().at(1).toMap().value(u"text"_s).toString(), u"Ende"_s);
-        QCOMPARE(preview.dimensions().at(2).toMap().value(u"text"_s).toString(), u"Nether"_s);
+        QCOMPARE(valuesOf(preview.dimensions()), (QStringList{overworldName, netherName, endName}));
+        QCOMPARE(preview.dimensions().at(1).toMap().value(u"text"_s).toString(), u"Nether"_s);
+        QCOMPARE(preview.dimensions().at(2).toMap().value(u"text"_s).toString(), u"Ende"_s);
         QCOMPARE(preview.dimensions().at(0).toMap().value(u"text"_s).toString(), u"Oberwelt"_s);
         preview.setSeedText(u"1"_s);
         preview.setActive(true);
@@ -452,6 +452,34 @@ private slots:
         QVERIFY(turned > 0);
     }
 
+    // The switch lists the dimensions by their "order" (decision E-1216): the base game's
+    // overworld, nether, end; a mod's dimension with an order between them stands between them,
+    // one with the nether's order after it, and a nether replaced with a higher order moves back.
+    void theSwitchFollowsTheContentsOrder()
+    {
+        const std::shared_ptr<QcContentRegistry> content = QcTestUtil::loadContent();
+        QcWorldMapPreview preview([] { return u"en"_s; });
+        preview.setWorld(content, QcWorldOptions::defaults(*content));
+        QCOMPARE(valuesOf(preview.dimensions()), (QStringList{overworldName, netherName, endName}));
+
+        // Returns whether the dimension parsed and joined the content.
+        const auto add = [&content](const QString &name, int order) {
+            const QJsonObject json{{u"name"_s, name}, {u"generator"_s, QJsonObject{{u"type"_s, u"nether"_s}}}, {u"order"_s, order}};
+            QcResult<QcDimensionDefinition> dimension = QcDimensionParser::parseDimension(json, u"test"_s);
+            if (!dimension) {
+                qWarning("test dimension does not parse: %s", qPrintable(dimension.error()));
+                return false;
+            }
+            content->worldgen().registerDimension(std::move(*dimension));
+            return true;
+        };
+        QVERIFY(add(u"test:between"_s, 15));
+        QVERIFY(add(u"test:beside"_s, 10));
+        QCOMPARE(valuesOf(preview.dimensions()), (QStringList{overworldName, netherName, u"test:beside"_s, u"test:between"_s, endName}));
+        QVERIFY(add(netherName, 30));
+        QCOMPARE(valuesOf(preview.dimensions()), (QStringList{overworldName, u"test:beside"_s, u"test:between"_s, endName, netherName}));
+    }
+
     // A kind of site without a structure file is named by its key "structure.<pack>.<name>".
     void theFortressIsNamedByItsKey()
     {
@@ -474,7 +502,7 @@ private slots:
         QVERIFY(refused && !QcDimensionMaps::hasMap(*refused, *content));
         QcWorldMapPreview preview([] { return u"en"_s; });
         preview.setWorld(content, QcWorldOptions::defaults(*content));
-        QCOMPARE(valuesOf(preview.dimensions()), (QStringList{overworldName, endName, netherName, u"test:deep"_s}));
+        QCOMPARE(valuesOf(preview.dimensions()), (QStringList{overworldName, netherName, endName, u"test:deep"_s}));
         QCOMPARE(preview.dimensions().at(3).toMap().value(u"text"_s).toString(), u"deep"_s);
         QTest::ignoreMessage(QtWarningMsg, QRegularExpression(u"dimension test:flatland refused"_s));
         preview.setDimension(u"test:flatland"_s);
