@@ -326,7 +326,8 @@ private slots:
     }
 
     // The end shows its islands from above (decision E-1185): the main island in the colour of its
-    // biome, the void around it without biome, no sites and no marker while no portal leads there.
+    // biome, the void around it without biome, no sites, and the marker at the fixed arrival point
+    // the end portal of the overworld leads to.
     void theEndShowsItsIslandsFromAbove()
     {
         const std::shared_ptr<const QcContentRegistry> content = QcTestUtil::loadContent();
@@ -345,7 +346,12 @@ private slots:
         QVERIFY(fine->biomeCells.at(middle) > 0);
         QCOMPARE(QcWorldMapTexts(content.get(), u"en"_s).cell(*fine, 0, 0), u"The void"_s);
         QVERIFY(std::ranges::none_of(results, [](const QcWorldMapResult &result) { return !result.sites.isEmpty(); }));
-        QVERIFY(std::ranges::none_of(results, [](const QcWorldMapResult &result) { return result.pass == QcWorldMapResult::Pass::Spawn; }));
+        const auto spawn = std::ranges::find(results, QcWorldMapResult::Pass::Spawn, &QcWorldMapResult::pass);
+        QVERIFY(spawn != results.end());
+        QCOMPARE(spawn->spawn.kind, QcWorldMapSpawn::Kind::FixedArrival);
+        const QcDimensionDefinition *end = content->worldgen().dimension(endName);
+        QVERIFY(end && end->arrival);
+        QCOMPARE(spawn->spawn.column, QPoint(end->arrival->position.x, end->arrival->position.z));
     }
 
     // The marker of a dimension says what a portal at the world spawn does, as the server's links
