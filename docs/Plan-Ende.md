@@ -116,6 +116,18 @@ Größe je Paket: ein Agent, höchstens rund 400k Tokens. Größen S/M/L wie in 
 | 94.4 | Fortschritte in Reitern (Oberwelt, Nether, Ende …): Reiter als Datenfeld, Standard-Reiter für Mods ohne Feld, eigene Reiter für Mods, Oberfläche mit Reitern (Bildabnahme), Namen stabil | 94.2 | M |
 | 94.3 | Release 1.2.0: Benchmark gegen 1.1.0, voller Verify `--release`, Prüfsummen Oberwelt 4 und Ende 1 auf den VMs, `lastFrozen` setzen, Release-Notizen | alle | M |
 
+### Etappe 95: Verzauberungen wie im Vorbild
+
+Mensch 2026-11-11: „Führe noch eine Etappe ein, enchantment parity mit vanilla, silk touch, etc.“, in 1.2.0 vor dem Release. Heute gibt es fünf Verzauberungen (`efficiency`, `feather_falling`, `protection`, `sharpness`, `unbreaking`), den Amboss, das verzauberte Buch und Erfahrung; Schleifstein, Armbrust und Dreizack fehlen. Werte, Stufen, Gewichte am Zaubertisch, Konflikte und Kosten nach Vorbild; Namen sind die gewohnten Wörter.
+
+| Paket | Inhalt | Hängt ab von | Größe |
+|-------|--------|--------------|-------|
+| 95.1 | Regelwerk: höchste Stufen, Konflikte, Gewichte und Auswahl am Zaubertisch, Schatz-Verzauberungen (nicht am Tisch), verzauberte Bücher als Beute und im Handel; Amboss kombiniert Gegenstand + Gegenstand und Gegenstand + Buch mit Kosten nach Vorbild („Zu teuer“ ab 40); Schleifstein (Block, entfernt Verzauberungen außer Flüchen, gibt Erfahrung); Flüche Bindung und Verschwinden; Kurze Karte der berührten Stellen zuerst | – | M |
+| 95.2 | Werkzeuge und Beute: Behutsamkeit (Beute-Tabellen: Erze, Glas, Eis, Bücherregal, Schattentruhe als sie selbst statt 8 Obsidian, E-1220), Glück (Erze, Pflanzen), Plünderung, Reparatur (Erfahrung repariert getragene Gegenstände), Glück des Meeres und Köder (Angel) | 95.1 | M |
+| 95.3 | Nahkampf und Rüstung: Bann, Nemesis der Gliederfüßer, Rückstoß, Verbrennung, Schwungkraft; Feuer-, Explosions- und Schussschutz, Dornen, Atmung, Wasseraffinität, Wasserläufer, Eisläufer, Seelenläufer, Huschen | 95.1 | M |
+| 95.4 | Bogen: Stärke, Schlag, Flamme, Unendlichkeit; Handbuch-Kapitel „Verzaubern“ mit Tabelle aller Verzauberungen; Fortschritte nachziehen | 95.1 | S |
+| 95.5 | **Auf Go des Menschen:** Armbrust (Mehrfachschuss, Durchschuss, Schnellladen) und Dreizack (Treue, Sog, Harpune, Entladung) als neue Waffen samt Herkunft; ohne sie fehlen diese sieben Verzauberungen | 95.4 | L |
+
 ## Reihenfolge und Parallelität
 
 Höchstens drei Agenten zugleich (Regel des Menschen).
@@ -125,6 +137,7 @@ Höchstens drei Agenten zugleich (Regel des Menschen).
 3. 91.1, dann 91.2 und 91.3 parallel.
 4. 92.1, 92.2, dann 92.3 (mit 93.1).
 5. 93.2, 94.1, 94.2.
+   Etappe 95 läuft neben 91 und 92 (eigene Dateien): 95.1 zuerst, dann 95.2, 95.3, 95.4 parallel; alles vor 94.2 (Handbuch, Fortschritte, Showcase gesammelt).
 6. Meilenstein 94.3: Release 1.2.0. Pakete landen in `dev`, `main` bekommt erst 1.2.0.
 
 Riskant sind 91.1 (Boss mit mehrteiliger Trefferbox und Flugphasen) und 93.2 (Flug mit Vorhersage über Netz): beide beginnen mit einer kurzen Karte der berührten Stellen (Trefferbox und Kollision bei 91.1, Bewegung und Vorhersage bei 93.2) und teilen bei Bedarf weiter.
