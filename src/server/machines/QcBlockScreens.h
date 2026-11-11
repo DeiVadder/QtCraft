@@ -49,7 +49,8 @@ public:
 
         A portable container (a backpack, placed or held) holds nothing with contents
         (QcPortableContainers). \c {stacks} points to its slots, \c {portable} marks a portable
-        container. \qcfields */
+        container, \c {personal} a personal one (a shade chest at \c {pos}, decision E-1220),
+        whose slots are the player's own: only he sees them change. \qcfields */
     struct OpenContainer
     {
         QList<QcItemStack> *stacks = nullptr;
@@ -57,6 +58,7 @@ public:
         quint32 cart = 0;
         bool portable = false;
         int heldSlot = QcMsg::OpenMachine::noHeldSlot;
+        bool personal = false;
     };
 
     QcBlockScreens(QcServerState &state, QcServerBlocks &blocks, QcServerSounds &sounds);
@@ -124,8 +126,12 @@ private:
     // A block's or cart's screen opening closes the player's trading screen and stonecutter (one
     // screen at a time).
     void closeOtherScreens(QcServerClient &client);
-    // Sets the viewer counts of the containers that count them (QcSignalKind::Viewers).
+    // Sets the viewer counts of the containers that count them (QcSignalKind::Viewers) and opens
+    // the lids of those with a `lid` state while anyone looks in (decision E-1221).
     void updateViewers();
+    // Shows `client` the screen of the block that `open` names: his other screens close, the
+    // client is told, and the state follows.
+    void show(QcServerClient &client, const QcMsg::OpenMachine &open);
 
     QcServerState &m_state;
     QcServerBlocks &m_blocks;

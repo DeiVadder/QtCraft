@@ -3423,6 +3423,10 @@ Made from a shade pearl and ember dust. Thrown with the use button in the overwo
 |---|---|---|
 | [Shade Pearl](#item-qtcraft-shade_pearl) | [Ember Dust](#item-qtcraft-ember_dust) | [Shade Eye](#item-qtcraft-shade_eye) |
 
+**Used in**
+
+[Shade chest](blocks.md#block-qtcraft-shade_chest)
+
 ### <a id="item-qtcraft-shade_pearl"></a>Shade Pearl
 
 Dropped by shadewalkers. Thrown with the use button, it carries you to where it lands, on a block or a creature; the landing hurts a little, like a fall. You always arrive in a place with room for you, never inside blocks or water, and never on the other side of a wall or a roof; a pearl that comes down under water is lost, and so are your pearls still in the air when you die. You can throw the next one after a second.

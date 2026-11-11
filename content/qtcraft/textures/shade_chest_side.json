@@ -1,0 +1,8 @@
+{
+    "name": "shade_chest_side",
+    "pattern": "chest_side",
+    "primary": "#2a2140",
+    "secondary": "#5fd3b8",
+    "variation": 0.12,
+    "seed": 9331
+}

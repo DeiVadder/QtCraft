@@ -32,3 +32,4 @@ qc_add_test(test_brewing_screen SOURCES machines/test_brewing_screen.cpp fixture
 
 # The beacon (decisions E-1142 to E-1144).
 qc_add_test(test_beacon SOURCES machines/test_beacon.cpp machines/QcEnchantingFixture.h fixtures/QcPlayerUseFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server qc_clientcore TIMEOUT 120)
+qc_add_test(test_shade_chest SOURCES machines/test_shade_chest.cpp fixtures/QcPlayerUseFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server qc_clientcore)

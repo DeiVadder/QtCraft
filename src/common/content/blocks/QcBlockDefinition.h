@@ -292,6 +292,11 @@ struct QcBlockDefinition
         true: a backpack, decision E-833; a shell box does not, decision E-1215). Server side
         only; its item gets QcItemDefinition::opensFromHand. */
     bool portableFromHand = true;
+    /*! A personal container (\c {"perPlayer": true}, the shade chest, decision E-1220): every
+        block of this kind opens onto the same personalContainerSlots slots of the player who uses
+        it, kept in his player file; the block itself holds nothing, so hoppers do not reach it
+        and breaking it drops no contents. Server side only. */
+    bool personalContainer = false;
     /*! Sounds of a storage block opening (its first viewer) and closing (its last one): a
         chest's lid, a barrel's cover, a backpack's flap (\c {"openSound"}, \c {"closeSound"},
         decision E-879); empty for silence. Server side only. \qcshared */
@@ -418,6 +423,9 @@ struct QcBlockDefinition
     static constexpr int maxLightLevel = 15;
     /*! Most item slots a storage block may have (\c {containerSlots}). */
     static constexpr int maxContainerSlots = 54;
+    /*! The slots of a personal container (\c {personalContainer}): one set per player shared by
+        every such block, so all of them have this many. */
+    static constexpr int personalContainerSlots = 27;
     /*! Slipperiness of a block that grips (the default and the least a block may have). */
     static constexpr double grippingSlipperiness = 0.6;
     /*! The most slippery a block may be. */

@@ -1713,5 +1713,8 @@
     "block.qtcraft.brown_shell_box.description": "A shell box in another colour: crafted from any shell box and a dye, filled or empty. It works like every shell box.",
     "block.qtcraft.green_shell_box.description": "A shell box in another colour: crafted from any shell box and a dye, filled or empty. It works like every shell box.",
     "block.qtcraft.red_shell_box.description": "A shell box in another colour: crafted from any shell box and a dye, filled or empty. It works like every shell box.",
-    "block.qtcraft.black_shell_box.description": "A shell box in another colour: crafted from any shell box and a dye, filled or empty. It works like every shell box."
+    "block.qtcraft.black_shell_box.description": "A shell box in another colour: crafted from any shell box and a dye, filled or empty. It works like every shell box.",
+    "block.qtcraft.shade_chest.description": "A chest of obsidian around a shade eye that glows faintly. Every shade chest of a world opens onto the same 27 slots, wherever it stands and in every dimension, but each player sees only his own: what you put in one, you take out of any other, and nobody else can reach it. Hoppers do not reach it. Mined with a pickaxe, it drops eight obsidian; the items stay yours and wait in the next shade chest.",
+    "chapter.qtcraft.end.shade_chests.title": "Shade chests",
+    "chapter.qtcraft.end.shade_chests.text": "Eight obsidian around a shade eye make a shade chest. It holds 27 slots that belong to you alone: every shade chest of the world, in the Overworld, the Nether or the End, opens onto the same slots for you, and another player at the same chest sees his own. Breaking the chest gives eight obsidian and leaves your items where they are, waiting in your next shade chest. Hoppers cannot take from it or fill it. Shell boxes and backpacks fit into it like into any chest."
 }

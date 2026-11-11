@@ -218,6 +218,7 @@ target_sources(qc_server PRIVATE
     machines/QcBlockScreens.h machines/QcBlockScreens.cpp
     machines/QcBrewingRules.h machines/QcBrewingRules.cpp
     machines/QcCampfires.h machines/QcCampfires.cpp
+    machines/QcContainerLids.h machines/QcContainerLids.cpp
     machines/QcContainerSounds.h machines/QcContainerSounds.cpp
     machines/QcInventoryAccess.h machines/QcInventoryAccess.cpp
     machines/QcMachineRules.h machines/QcMachineRules.cpp

@@ -196,7 +196,8 @@ bool QcServerInteraction::useClickedBlock(QcServerClient &client, QcBlockPos tar
     // Using a machine opens its screen, a crafting table its 3 x 3 grid, unless the player sneaks
     // to place against them.
     const std::optional<QcBlockId> clickedBlock = m_state.world().blockAt(target);
-    const bool storage = clickedBlock && m_state.blockEntities().containerSlots(*clickedBlock) > 0;
+    const bool storage =
+        clickedBlock && (m_state.blockEntities().containerSlots(*clickedBlock) > 0 || m_state.blockEntities().isPersonal(*clickedBlock));
 
     if (clickedBlock && (m_state.machineRules().machineOf(*clickedBlock) || storage) && !client.sneaking && QcLineOfSight::isWithinReach(client, target)) {
         m_parts.screens.open(client, target);
@@ -292,7 +293,7 @@ bool QcServerInteraction::mayPlace(QcServerClient &client, QcBlockId state, QcBl
         return false;
     }
 
-    if (placedDefinition.containerSlots > 0 && m_state.blockEntities().isContainerTableFull()) {
+    if (placedDefinition.containerSlots > 0 && !placedDefinition.personalContainer && m_state.blockEntities().isContainerTableFull()) {
         client.connection->send(QcChatText::message(QT_TRANSLATE_NOOP("QcServerMessages", "Too many chests in the world (at most %1)"),
             {QString::number(m_state.blockEntities().limits().containers)}));
         return false;

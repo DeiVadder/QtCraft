@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "common/content/blocks/QcBlockDefinition.h"
 #include "common/content/mobs/QcAppearance.h"
 #include "common/content/worldgen/QcDimensionDefinition.h"
 #include "common/gameplay/QcAdvancementProgress.h"
@@ -220,6 +221,9 @@ struct QcServerClient : QcEntity
     QcInventory inventory;
     /*! Armour slots; sent to the player and to everyone who sees them. */
     QcEquipment equipment;
+    /*! The slots every shade chest of the world opens onto for this player (a personal container,
+        decision E-1220), in every dimension and whatever his game mode; saved with him. */
+    QList<QcItemStack> personalStorage = QList<QcItemStack>(QcBlockDefinition::personalContainerSlots);
     /*! Game mode (decision E-282) and the inventory and armour of the other inventory set, kept
         aside until the player changes back (decision E-283). \qcshared */
     QcGameMode gameMode = QcGameMode::Survival;

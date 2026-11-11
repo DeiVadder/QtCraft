@@ -1,0 +1,16 @@
+{
+    "name": "shade_chest",
+    "type": "shaped",
+    "pattern": [
+        "OOO",
+        "OEO",
+        "OOO"
+    ],
+    "key": {
+        "O": "obsidian",
+        "E": "shade_eye"
+    },
+    "result": {
+        "item": "shade_chest"
+    }
+}

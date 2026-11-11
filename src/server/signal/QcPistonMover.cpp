@@ -11,6 +11,7 @@
 #include "server/core/QcServerLogging.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"
+#include "server/machines/QcContainerLids.h"
 #include "server/signal/QcSignalTable.h"
 
 #include <algorithm>
@@ -150,16 +151,18 @@ void QcPistonMover::moveBlock(QcBlockPos from, QcBlockPos to, QcBlockId block)
         qCWarning(lcServer) << "A piston could not empty the cell of a moved block at" << from.x << from.y << from.z;
     }
     m_state.hoppers().wake(to);
+    // Its screens closed above: a lid comes along shut (decision E-1221).
+    const QcBlockId moved = QcContainerLids::withLid(m_state.content(), block, false);
     // The planner moves blocks only within loaded chunks and the world height (QcPistonPlanner), so
     // the cell takes the block; the block entity moved first and would otherwise sit on air.
-    if (!m_blocks.setQuietly(to, block)) {
+    if (!m_blocks.setQuietly(to, moved)) {
         qCWarning(lcServer) << "A piston could not place a moved block at" << to.x << to.y << to.z;
         Q_ASSERT(false);
     }
 
     // The clients see the source empty at once and the block sliding into its new cell.
     m_blocks.sendBlock(from, qcAirBlockId);
-    showSlide(from, to, block);
+    showSlide(from, to, moved);
 }
 
 void QcPistonMover::showSlide(QcBlockPos from, QcBlockPos to, QcBlockId block)

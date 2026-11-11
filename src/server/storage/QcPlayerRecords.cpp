@@ -34,6 +34,7 @@ Record of(const QcServerClient &client, const QcContentRegistry &content)
     player.exhaustion = client.hunger.exhaustion();
     player.saturation = client.hunger.saturation();
     player.equipment = client.equipment;
+    player.personalStorage = client.personalStorage;
     player.gameMode = client.gameMode;
     player.keptInventory = client.keptInventory;
     player.keptEquipment = client.keptEquipment;
@@ -58,6 +59,7 @@ void restore(QcServerClient &client, const QcPlayerData &player)
     client.pitch = player.pitch;
     client.inventory = player.inventory;
     client.equipment = player.equipment;
+    client.personalStorage = player.personalStorage;
     client.health = std::clamp(player.health, 0.0, QcServerClient::maxHealth);
     client.hunger.restore(player.food, player.exhaustion, player.saturation);
     client.gameMode = player.gameMode;

@@ -29,11 +29,12 @@ namespace {
 // one byte array, so a later format of it is skipped as a whole), version 10 the air under water
 // (decision E-955), version 11 the dimension and the return location (decisions E-978, E-989),
 // version 12 the extra health of absorption and the saturation (decisions E-992, E-1001), version 13
-// the soul anchor (decision E-1112). Version 5
-// is read without effects, 5 and 6 without seeds, 7 without rune seed, 5 to 9 with a full breath,
-// 5 to 10 in the overworld, 5 to 11 without extra health and with the saturation of a new player;
-// files of older development versions are refused (decision E-356).
-constexpr quint16 playerVersion = 13;
+// the soul anchor (decision E-1112), version 14 the slots of the shade chests (decision E-1222).
+// Version 5 is read without effects, 5 and 6 without seeds, 7 without rune seed, 5 to 9 with a
+// full breath, 5 to 10 in the overworld, 5 to 11 without extra health and with the saturation of a
+// new player, 5 to 13 with empty shade chests; files of older development versions are refused
+// (decision E-356).
+constexpr quint16 playerVersion = 14;
 constexpr quint16 oldestReadVersion = 5;
 constexpr QByteArrayView playerMagic("QCPL");
 
@@ -142,6 +143,9 @@ public:
         if (version >= 13) {
             player.anchor = readAnchor();
         }
+        if (version >= 14) {
+            player.personalStorage = readPersonalStorage();
+        }
         return player;
     }
 
@@ -176,6 +180,29 @@ private:
         m_stream >> anchor.dimension >> x >> y >> z;
         anchor.pos = {x, y, z};
         return anchor;
+    }
+
+    // The slots of the shade chests (decision E-1222): always personalContainerSlots, empty ones
+    // added when the file has fewer. A damaged count leaves the stream failed (readCount), which
+    // refuses the file. What a slot held beyond its item's limit goes into empty slots (decision
+    // E-1066); what finds none is dropped with a warning.
+    [[nodiscard]] QList<QcItemStack> readPersonalStorage()
+    {
+        auto stacks = QList<QcItemStack>(QcBlockDefinition::personalContainerSlots);
+        const std::optional<quint32> count = QcStreamLimits::readCount(m_stream, QcBlockDefinition::personalContainerSlots);
+        if (!count) {
+            return stacks;
+        }
+        for (quint32 i = 0; i < *count; ++i) {
+            stacks[static_cast<qsizetype>(i)] = m_stacks.read(m_stream);
+        }
+
+        QcStackReader::Filled filled = m_stacks.fillWithOverflow(std::move(stacks));
+        for (const QcItemStack &stack : std::as_const(filled.rest)) {
+            const QString name = m_content.item(stack.item).name;
+            m_warnings.add(u"%1: no room for %2 of '%3' beyond the stack limit; dropped"_s.arg(m_path).arg(stack.count).arg(name));
+        }
+        return std::move(filled.stacks);
     }
 
     // The armour slots and the inventory with the pieces that no longer fit their slot.
@@ -352,6 +379,10 @@ QByteArray QcPlayerStorage::bytes(const QcPlayerData &player) const
     if (player.anchor) {
         stream << player.anchor->dimension << static_cast<qint32>(player.anchor->pos.x) << static_cast<qint32>(player.anchor->pos.y)
                << static_cast<qint32>(player.anchor->pos.z);
+    }
+    stream << static_cast<quint32>(player.personalStorage.size());
+    for (const QcItemStack &stack : player.personalStorage) {
+        QcSaveFile::writeStack(stream, stack, *m_content);
     }
     return QcSaveFile::bytes(playerMagic, payload, playerVersion);
 }

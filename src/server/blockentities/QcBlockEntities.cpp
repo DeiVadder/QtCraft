@@ -35,13 +35,18 @@ QcBlockEntities::QcBlockEntities(std::shared_ptr<const QcContentRegistry> conten
     m_plain.resize(static_cast<std::size_t>(m_content->stateCount()));
     for (std::size_t id = 0; id < m_plain.size(); ++id) {
         const QcBlockDefinition &block = m_content->block(static_cast<QcBlockId>(id));
-        m_plain[id] = block.containerSlots == 0 && !block.machine.isMachine() && !block.sapling.isSapling();
+        m_plain[id] = containerSlots(static_cast<QcBlockId>(id)) == 0 && !block.machine.isMachine() && !block.sapling.isSapling();
     }
 }
 
 int QcBlockEntities::containerSlots(QcBlockId block) const
 {
-    return m_content->isValidBlock(block) ? m_content->block(block).containerSlots : 0;
+    return m_content->isValidBlock(block) && !m_content->block(block).personalContainer ? m_content->block(block).containerSlots : 0;
+}
+
+bool QcBlockEntities::isPersonal(QcBlockId block) const
+{
+    return m_content->isValidBlock(block) && m_content->block(block).personalContainer;
 }
 
 const QcMachineDefinition *QcBlockEntities::machineOf(QcBlockId block) const

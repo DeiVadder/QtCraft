@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "common/content/blocks/QcBlockDefinition.h"
 #include "common/content/loader/QcBaseContent.h"
 #include "common/world/QcChunk.h"
 
@@ -33,6 +34,10 @@ QByteArray qcErrorText(const Result &result)
 
 // Helpers shared by the tests of every topic.
 namespace QcTestUtil {
+
+// The bytes version 14 of a player file adds at its end for shade chests with only empty slots
+// (decision E-1222): the slot count, and per slot an empty name, a count and a damage.
+inline constexpr qsizetype emptyPersonalStorageBytes = 4 + QcBlockDefinition::personalContainerSlots * (4 + 4 + 4);
 
 // The base content pack alone (no mods), as the game loads it before mods, with its warnings, or why
 // it does not load.

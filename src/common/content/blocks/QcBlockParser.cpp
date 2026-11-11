@@ -252,6 +252,17 @@ void BlockReader::readContainer(QcJsonFieldReader &containerReader)
     m_block.portableFromHand = containerReader.boolean(u"fromHand"_s, true);
     m_block.containerOpenSound = containerReader.name(u"openSound"_s, m_namespace);
     m_block.containerCloseSound = containerReader.name(u"closeSound"_s, m_namespace);
+    m_block.personalContainer = containerReader.boolean(u"perPlayer"_s, false);
+    if (containerReader.ok() && m_block.personalContainer
+        && (m_block.portableContainer || m_block.containerSlots != QcBlockDefinition::personalContainerSlots)) {
+        containerReader.fail(u"a container with 'perPlayer' has %1 slots and is not portable"_s.arg(QcBlockDefinition::personalContainerSlots));
+    }
+    // Hoppers, droppers and dispensers move items in and out of their own slots, which a personal
+    // container does not have (decision E-1220).
+    const QString signalType = m_json.value(u"signal"_s).toObject().value(u"type"_s).toString();
+    if (containerReader.ok() && m_block.personalContainer && (signalType == u"hopper"_s || signalType == u"dispenser"_s)) {
+        containerReader.fail(u"a hopper, dropper or dispenser cannot have 'perPlayer'"_s);
+    }
     if (containerReader.ok() && (m_block.opensCrafting || m_json.contains(u"machine"_s))) {
         containerReader.fail(u"a block cannot store items and also be a crafting table or machine"_s);
     }

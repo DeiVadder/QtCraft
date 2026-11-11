@@ -889,9 +889,13 @@ Shellwards sit in their shells on the blocks of the End and do not move. Shut, t
 
 Two shellward shells above and below a chest make a shell box with 27 slots. Break it and everything stays inside: it drops as a single item that you can carry, put in a chest and place again elsewhere. It opens only where it stands. Neither a shell box nor a backpack fits into a shell box, and no shell box fits into a backpack. Craft a shell box with a dye to give it one of 16 colours; a filled one keeps its contents.
 
+**Shade chests**
+
+Eight obsidian around a shade eye make a shade chest. It holds 27 slots that belong to you alone: every shade chest of the world, in the Overworld, the Nether or the End, opens onto the same slots for you, and another player at the same chest sees his own. Breaking the chest gives eight obsidian and leaves your items where they are, waiting in your next shade chest. Hoppers cannot take from it or fill it. Shell boxes and backpacks fit into it like into any chest.
+
 **See also**
 
-[End Stone](blocks.md#block-qtcraft-end_stone), [Obsidian](blocks.md#block-qtcraft-obsidian), [Bedrock](blocks.md#block-qtcraft-bedrock), [Iron bars](blocks.md#block-qtcraft-iron_bars), [Shade Eye](items.md#item-qtcraft-shade_eye), [End portal frame](blocks.md#block-qtcraft-end_portal_frame), [End portal](blocks.md#block-qtcraft-end_portal), [Shell box](blocks.md#block-qtcraft-shell_box), [Shellward Shell](items.md#item-qtcraft-shellward_shell), [Void Membrane](items.md#item-qtcraft-void_membrane)
+[End Stone](blocks.md#block-qtcraft-end_stone), [Obsidian](blocks.md#block-qtcraft-obsidian), [Bedrock](blocks.md#block-qtcraft-bedrock), [Iron bars](blocks.md#block-qtcraft-iron_bars), [Shade Eye](items.md#item-qtcraft-shade_eye), [End portal frame](blocks.md#block-qtcraft-end_portal_frame), [End portal](blocks.md#block-qtcraft-end_portal), [Shell box](blocks.md#block-qtcraft-shell_box), [Shellward Shell](items.md#item-qtcraft-shellward_shell), [Void Membrane](items.md#item-qtcraft-void_membrane), [Shade chest](blocks.md#block-qtcraft-shade_chest)
 
 ### <a id="chapter-qtcraft-creatures"></a>Creatures
 

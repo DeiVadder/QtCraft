@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "common/content/blocks/QcBlockDefinition.h"
 #include "common/content/items/QcItemDefinition.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/content/worldgen/QcDimensionDefinition.h"
@@ -46,6 +47,9 @@ struct QcPlayerData
     double saturation = QcItemDefinition::spawnSaturation;
     /*! Armour slots (decision E-234). */
     QcEquipment equipment;
+    /*! The slots of his shade chests (decision E-1220), always
+        QcBlockDefinition::personalContainerSlots; empty slots in files before version 14. */
+    QList<QcItemStack> personalStorage = QList<QcItemStack>(QcBlockDefinition::personalContainerSlots);
     /*! The game mode, and the inventory and armour of the other inventory set, kept aside while
         the player is in a mode of the other set (decisions E-282, E-283). \qcshared */
     QcGameMode gameMode = QcGameMode::Survival;

@@ -173,8 +173,12 @@ public:
     /*! Returns the limits of the tables. */
     const Limits &limits() const { return m_limits; }
 
-    /*! Returns the number of container slots the block data gives \a block (0: no container). */
+    /*! Returns the number of container slots the block data gives \a block (0: no container).
+        A personal container (isPersonal()) has none here: its slots belong to the players. */
     int containerSlots(QcBlockId block) const;
+    /*! Returns whether \a block is a personal container (the shade chest, decision E-1220): it
+        opens onto the slots of the player who uses it and keeps no block entity. */
+    bool isPersonal(QcBlockId block) const;
     /*! Returns the machine the block data gives \a block, or null when it is none. */
     const QcMachineDefinition *machineOf(QcBlockId block) const;
     /*! Returns whether the block data marks \a block as a sapling. */

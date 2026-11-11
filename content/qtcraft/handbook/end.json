@@ -11,7 +11,8 @@
         "return",
         "creatures",
         "shellwards",
-        "shell_boxes"
+        "shell_boxes",
+        "shade_chests"
     ],
     "related": [
         "end_stone",
@@ -23,6 +24,7 @@
         "end_portal",
         "shell_box",
         "shellward_shell",
-        "void_membrane"
+        "void_membrane",
+        "shade_chest"
     ]
 }

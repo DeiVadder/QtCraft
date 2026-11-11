@@ -2607,6 +2607,10 @@ Aus einer Schattenperle und Lohenstaub hergestellt. Mit der Benutzen-Taste in de
 |---|---|---|
 | [Schattenperle](#item-qtcraft-shade_pearl) | [Glutstaub](#item-qtcraft-ember_dust) | [Schattenauge](#item-qtcraft-shade_eye) |
 
+**Wird verwendet für**
+
+[Schattentruhe](blocks.md#block-qtcraft-shade_chest)
+
 ### <a id="item-qtcraft-shade_pearl"></a>Schattenperle
 
 Lassen Schattenwandler fallen. Mit der Benutzen-Taste geworfen, bringt sie dich dorthin, wo sie landet, auf einem Block oder einem Wesen; die Landung schmerzt ein wenig wie ein Sturz. Du kommst immer an einer Stelle mit Platz für dich an, nie in Blöcken oder im Wasser und nie auf der anderen Seite einer Wand oder eines Dachs; eine Perle, die unter Wasser landet, ist verloren, ebenso deine Perlen, die noch fliegen, wenn du stirbst. Die nächste kannst du nach einer Sekunde werfen.

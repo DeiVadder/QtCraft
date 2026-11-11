@@ -889,9 +889,13 @@ Schalenwachten sitzen in ihren Schalen auf den Blöcken des Endes und bewegen si
 
 Zwei Schalenwacht-Schalen über und unter einer Truhe ergeben eine Schalenkiste mit 27 Plätzen. Baust du sie ab, bleibt alles darin: sie fällt als ein einziger Gegenstand, den du tragen, in eine Truhe legen und anderswo wieder hinstellen kannst. Öffnen lässt sie sich nur, wo sie steht. In eine Schalenkiste passt weder eine Schalenkiste noch ein Rucksack, und in einen Rucksack keine Schalenkiste. Mit einem Farbstoff gefertigt, bekommt eine Schalenkiste eine von 16 Farben; eine gefüllte behält ihren Inhalt.
 
+**Schattentruhen**
+
+Acht Obsidian um ein Schattenauge ergeben eine Schattentruhe. Sie hat 27 Plätze, die nur dir gehören: Jede Schattentruhe der Welt, in der Oberwelt, im Nether oder im Ende, öffnet für dich dieselben Plätze, und ein anderer Spieler an derselben Truhe sieht seine eigenen. Baust du die Truhe ab, bekommst du acht Obsidian, und deine Gegenstände bleiben, wo sie sind: in deiner nächsten Schattentruhe. Trichter können nichts herausnehmen und nichts hineinlegen. Schalenkisten und Rucksäcke passen hinein wie in jede Truhe.
+
 **Siehe auch**
 
-[Endstein](blocks.md#block-qtcraft-end_stone), [Obsidian](blocks.md#block-qtcraft-obsidian), [Grundgestein](blocks.md#block-qtcraft-bedrock), [Eisengitter](blocks.md#block-qtcraft-iron_bars), [Schattenauge](items.md#item-qtcraft-shade_eye), [Endportalrahmen](blocks.md#block-qtcraft-end_portal_frame), [Endportal](blocks.md#block-qtcraft-end_portal), [Schalenkiste](blocks.md#block-qtcraft-shell_box), [Schalenwacht-Schale](items.md#item-qtcraft-shellward_shell), [Leere-Membran](items.md#item-qtcraft-void_membrane)
+[Endstein](blocks.md#block-qtcraft-end_stone), [Obsidian](blocks.md#block-qtcraft-obsidian), [Grundgestein](blocks.md#block-qtcraft-bedrock), [Eisengitter](blocks.md#block-qtcraft-iron_bars), [Schattenauge](items.md#item-qtcraft-shade_eye), [Endportalrahmen](blocks.md#block-qtcraft-end_portal_frame), [Endportal](blocks.md#block-qtcraft-end_portal), [Schalenkiste](blocks.md#block-qtcraft-shell_box), [Schalenwacht-Schale](items.md#item-qtcraft-shellward_shell), [Leere-Membran](items.md#item-qtcraft-void_membrane), [Schattentruhe](blocks.md#block-qtcraft-shade_chest)
 
 ### <a id="chapter-qtcraft-creatures"></a>Wesen
 

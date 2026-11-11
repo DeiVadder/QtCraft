@@ -1205,5 +1205,6 @@
     "block.qtcraft.brown_shell_box": "Braune Schalenkiste",
     "block.qtcraft.green_shell_box": "Grüne Schalenkiste",
     "block.qtcraft.red_shell_box": "Rote Schalenkiste",
-    "block.qtcraft.black_shell_box": "Schwarze Schalenkiste"
+    "block.qtcraft.black_shell_box": "Schwarze Schalenkiste",
+    "block.qtcraft.shade_chest": "Schattentruhe"
 }
