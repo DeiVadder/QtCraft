@@ -131,6 +131,21 @@ Mensch 2026-11-11: „Führe noch eine Etappe ein, enchantment parity mit vanill
 | 95.4 | Bogen: Stärke, Schlag, Flamme, Unendlichkeit; Handbuch-Kapitel „Verzaubern“ mit Tabelle aller Verzauberungen; Fortschritte nachziehen | 95.1 | S |
 | 95.5 | **Auf Go des Menschen:** Armbrust (Mehrfachschuss, Durchschuss, Schnellladen) und Dreizack (Treue, Sog, Harpune, Entladung) als neue Waffen samt Herkunft; ohne sie fehlen diese sieben Verzauberungen | 95.4 | L |
 
+### Etappe 96: Aufräumen des Codes vor dem Release
+
+Mensch 2026-11-11: „Wir brauchen am Ende eine Etappe, wo ein Agent explizit durch den Code geht, Duplikate von Funktionen, Klassen und Structs findet und behebt und eventuell Dateien in Unterordnern neu ordnet, wenn es Sinn macht.“ Nach allen Inhaltspaketen der 1.2.0, vor dem Release 94.3. Die Prüfungen (`check-duplicates.py`, `check-duplicate-structs.py`, E-942/E-975) finden nur wörtliche Klone ab 10 Zeilen und Structs mit gleichen Feldern; diese Etappe sucht von Hand nach dem, was sie nicht sehen: Funktionen mit gleicher Aufgabe unter anderem Namen, parallele Klassen für dieselbe Sache (je Dimension, je Wesen, je Bildschirm), fast gleiche Helfer in mehreren Bibliotheken, die nach `common` gehören, und Strukturen, die einen vorhandenen Typ nachbauen.
+
+Regeln für alle Pakete: kein geändertes Verhalten (Protokoll, Speicherformate und Generator-Prüfsummen bleiben gleich, `test_generator_versions` grün); Schichten nach E-419 (ein gemeinsamer Helfer wandert nur in eine Bibliothek, die alle Nutzer einbinden dürfen); die Ratschen in `scripts/check-baseline.json` werden nach jedem Abbau gesenkt; jedes Paket listet je Fund alt/neu/Grund; Server-Leistung mit `scripts/bench-headless.sh` vorher und nachher (keine Verschlechterung über 3 %). Je Paket eine Bibliothek, damit drei Agenten parallel arbeiten können, ohne dieselben Dateien zu berühren; Funde über Bibliotheksgrenzen notiert das Paket und gibt sie an 96.6.
+
+| Paket | Inhalt | Hängt ab von | Größe |
+|-------|--------|--------------|-------|
+| 96.1 | `src/common` und `src/worldgen`: doppelte Funktionen, Klassen, Structs und Konstanten finden und zusammenführen | alle Inhaltspakete der 1.2.0 | M |
+| 96.2 | `src/server` und `src/worlds` (Tick-Phasen, Wesen, Maschinen, Bildschirme, Befehle) | wie 96.1 | M–L |
+| 96.3 | `src/clientcore`, `src/network`, `src/audio` (Meshing, Licht, Texturen, Sitzung) | wie 96.1 | M |
+| 96.4 | `src/app` C++ und QML (Controller, Modelle, Bildschirme, wiederkehrende QML-Blöcke als Komponenten) | wie 96.1 | M–L |
+| 96.5 | `tests/` und `scripts/`: doppelte Fixtures und Hilfsfunktionen in `tests/fixtures`, doppelte Skript-Teile | wie 96.1 | M |
+| 96.6 | Funde über Bibliotheksgrenzen aus 96.1–96.5; Ordner neu ordnen, wo es Sinn macht (Ordner mit etwa 5–25 Klassen nach E-938, neue Unterordner nur für benennbare Gruppen; Verschiebung mit `scripts/move-classes.py` nach einer Liste), Tabelle „Source layout“ in `docs/Architektur.md` neu, Code-Karte neu | 96.1–96.5 | M |
+
 ## Reihenfolge und Parallelität
 
 Höchstens drei Agenten zugleich (Regel des Menschen).
@@ -141,7 +156,8 @@ Höchstens drei Agenten zugleich (Regel des Menschen).
 4. 92.1, 92.2, dann 92.3 (mit 93.1).
 5. 93.2, 94.1, 94.2.
    Etappe 95 läuft neben 91 und 92 (eigene Dateien): 95.1 zuerst, dann 95.2, 95.3, 95.4 parallel; alles vor 94.2 (Handbuch, Fortschritte, Showcase gesammelt).
-6. Meilenstein 94.3: Release 1.2.0. Pakete landen in `dev`, `main` bekommt erst 1.2.0.
+6. Etappe 96 (Aufräumen) nach allen Inhaltspaketen und 94.2: 96.1–96.5 bis zu drei parallel, dann 96.6.
+7. Meilenstein 94.3: Release 1.2.0. Pakete landen in `dev`, `main` bekommt erst 1.2.0.
 
 Riskant sind 91.1 (Boss mit mehrteiliger Trefferbox und Flugphasen) und 93.2 (Flug mit Vorhersage über Netz): beide beginnen mit einer kurzen Karte der berührten Stellen (Trefferbox und Kollision bei 91.1, Bewegung und Vorhersage bei 93.2) und teilen bei Bedarf weiter.
 
