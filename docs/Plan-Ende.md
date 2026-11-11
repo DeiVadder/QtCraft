@@ -187,13 +187,29 @@ Wunsch des Menschen (2026-11-11): ein fester Flug durch die Welt, echt gerendert
 |-------|--------|---------|-------|
 | 97.1 | Kameraflug: Streckenformat, Spline, Abspielen in erster und dritter Person (die eigene Figur des Spielers fliegt die Strecke, die Kamera folgt mit Abstand und Winkel je Wegpunkt) (Server, Client, Startoption `--flight <name>`), Vorladen entlang der Strecke, eine erste Strecke durch generierte Oberwelt (Ebene, Wald, Gebirge, Dorf, Küste), Test-Hook für Bilder an festen Zeitpunkten | – | M |
 | 97.2 | Spiel-Benchmark: Seite unter Einstellungen (oder Hauptmenü → Extras) mit Streckenwahl, Ergebnisseite (Bildzeit, Perzentile, GPU, CPU, Speicher, Hardware, Version), Ergebnisse speichern und gegen frühere vergleichen; `bench.sh`/`bench-ab.sh` spielen Strecken ab | 97.1 | M |
-| 97.3 | Vorbereitete Benchmark-Welten: „Horde“ (1000 Zombies in einer Arena, Server und Wesen-Rendering), „Maschinen“ (Wettflug neben Flugmaschinen aus Schleimblöcken, Kolben und Beobachtern: Signal, bewegte Blöcke, Neuvernetzung), „Weite“ (32 Chunks Sicht über Gebirge und Meer: Generierung und Meshing), „Nether“ und „Ende“ (Nebel, Lava, Leere, Inseln) | 97.1; Ende nach 92 | M–L |
-| 97.4 | Flug im Abspann und im Hauptmenü: der Abspann aus 91.1b läuft über einer Strecke, die eigene Figur des Spielers gleitet mit Elytren in dritter Person; optional als Hintergrund des Hauptmenüs (abschaltbar, mit Grenze für die Bildrate) | 97.1, 91.1b, 93.2 | M |
+| 97.3 | Vorbereitete Benchmark-Welten (nach 98.2, weil Flugmaschinen Honig- und Schleimblöcke brauchen): „Horde“ (1000 Zombies in einer Arena, Server und Wesen-Rendering), „Maschinen“ (Wettflug neben Flugmaschinen aus Schleimblöcken, Kolben und Beobachtern: Signal, bewegte Blöcke, Neuvernetzung), „Weite“ (32 Chunks Sicht über Gebirge und Meer: Generierung und Meshing), „Nether“ und „Ende“ (Nebel, Lava, Leere, Inseln) | 97.1; Ende nach 92 | M–L |
+| 97.4 | Flug im Abspann und im Hauptmenü: der Abspann aus 91.1b läuft über einer Strecke, die eigene Figur des Spielers gleitet mit Elytren in dritter Person; auch als Hintergrund des Hauptmenüs (Mensch 2026-11-11: ja; abschaltbar, mit Grenze für die Bildrate) | 97.1, 91.1b, 93.2 | M |
 
 **Offen:**
 
 - **Flugmaschinen:** Ob die Kolben heute Schleimblock-Gruppen samt Beobachter-Takt tragen, also ob Flugmaschinen gehen, prüft die Karte von 97.3 zuerst. Fehlt es, wird es ein eigenes Vorpaket.
-- **Hauptmenü:** Ob der Flug als Hintergrund des Hauptmenüs gewünscht ist, entscheidet der Mensch bei 97.4.
+- **Hauptmenü:** entschieden, der Flug läuft auch als Hintergrund des Hauptmenüs (Mensch 2026-11-11). Er ist abschaltbar, hat eine Grenze für die Bildrate und pausiert, wenn das Fenster nicht sichtbar ist.
+
+### Etappe 98: Bienen und Honig
+
+Wunsch des Menschen (2026-11-11): Honigblöcke, Bienen und Bienenstöcke wie im Vorbild. Honigblöcke braucht auch der Wettflug gegen Flugmaschinen aus 97.3: Honig- und Schleimblöcke kleben nicht aneinander, und erst damit lassen sich zwei Hälften einer Maschine trennen.
+
+Verhalten und Werte folgen dem Vorbild (Java 1.21). Namen und Aussehen sind eigene, und zu jedem Wert werden alter Wert, neuer Wert und Quelle aufgelistet.
+
+| Paket | Inhalt | Braucht | Größe |
+|-------|--------|---------|-------|
+| 98.1 | **Bienen und Nester:** Biene als Wesen (Flug, Bestäuben von Blumen, Rückkehr zum Stock, Wachstum von Feldfrüchten durch Bestäubung, Zorn des Schwarms, Stich mit Gift, danach stirbt sie; Regen und Nacht im Stock); Bienennest in der Weltgenerierung (Oberwelt-Version 4, noch offen: Prüfsummen neu aufnehmen) an Birken und Eichen in Ebene, Blumental, Wald und Birkenwald wie im Vorbild, dazu Setzlinge, die neben Blumen wachsen; Bienenstock als Block mit Rezept; Honigstand 0–5; Ernte mit Schere (Waben) und Glasflasche (Honigflasche); Lagerfeuer darunter beruhigt; Behutsamkeit nimmt Bienen mit (95.2); Werfer mit Schere und Flasche; Bienen folgen Blumen in der Hand und vermehren sich | – | L |
+| 98.2 | **Honig:** Honigflasche (Nahrung, heilt Gift, gibt Zucker), Wabe, Wabenblock, Honigblock (bremst Gehen und Springen, mindert Fallschaden, rutscht an Wänden herab, wird wie Schleim von Kolben mitgenommen, klebt aber nicht an Schleim), Rezepte; Fortschritte wie im Vorbild; Handbuch-Kapitel; Showcase-Station (Stock mit Bienen, Blumen, Lagerfeuer und eine kleine Flugmaschine aus Schleim und Honig) | 98.1 | M |
+
+**Offen:**
+
+- **Kerzen** (aus Wabe und Faden, in 16 Farben, auf Kuchen) brauchen die Wabe. Sie wären ein eigenes kleines Paket, nur wenn der Mensch es will.
+- **Wachsen von Kupfer** mit Wabe entfällt, solange Kupfer nicht oxidiert.
 
 ## Reihenfolge und Parallelität
 
