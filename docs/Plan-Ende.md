@@ -174,16 +174,21 @@ Wunsch des Menschen (2026-11-11): ein fester Flug durch die Welt, echt gerendert
   - Das Messwerk der Szenarien wird mitbenutzt: Bildzeit Ø, p1 und p99, GPU, Render- und GUI-CPU, Tick, Spitzenspeicher, gesendete Chunks.
   - `scripts/bench*.sh` können eine Strecke als Szenario abspielen.
   - So läuft dieselbe Messung auch auf Windows und Linux; das bisherige `bench.sh` läuft auf dem PC nicht unverändert.
+- **Dritte Person (Mensch 2026-11-11):**
+  - Die Kamera folgt der eigenen Spielfigur des Spielers, damit er seine Anpassungen im Flug sieht: Aussehen, Umhang, Emblem, Rüstung mit Glanz und Elytren.
+  - Die Figur fliegt die Strecke; die Kamera hält einen eigenen Abstand und Winkel je Wegpunkt.
+  - Erste Person bleibt wählbar.
+  - Im Benchmark ist die Figur dabei, damit auch ihr Zeichnen mitgemessen wird.
 - **Vorbereitete Welten:**
   - Sie werden beim Start erzeugt, wie die Showcase-Welt: aus Code und Daten, keine mitgelieferten Speicherstände.
   - Sie sind damit klein und unabhängig vom Speicherformat.
 
 | Paket | Inhalt | Braucht | Größe |
 |-------|--------|---------|-------|
-| 97.1 | Kameraflug: Streckenformat, Spline, Abspielen im Zuschauer-Modus (Server, Client, Startoption `--flight <name>`), Vorladen entlang der Strecke, eine erste Strecke durch generierte Oberwelt (Ebene, Wald, Gebirge, Dorf, Küste), Test-Hook für Bilder an festen Zeitpunkten | – | M |
+| 97.1 | Kameraflug: Streckenformat, Spline, Abspielen in erster und dritter Person (die eigene Figur des Spielers fliegt die Strecke, die Kamera folgt mit Abstand und Winkel je Wegpunkt) (Server, Client, Startoption `--flight <name>`), Vorladen entlang der Strecke, eine erste Strecke durch generierte Oberwelt (Ebene, Wald, Gebirge, Dorf, Küste), Test-Hook für Bilder an festen Zeitpunkten | – | M |
 | 97.2 | Spiel-Benchmark: Seite unter Einstellungen (oder Hauptmenü → Extras) mit Streckenwahl, Ergebnisseite (Bildzeit, Perzentile, GPU, CPU, Speicher, Hardware, Version), Ergebnisse speichern und gegen frühere vergleichen; `bench.sh`/`bench-ab.sh` spielen Strecken ab | 97.1 | M |
 | 97.3 | Vorbereitete Benchmark-Welten: „Horde“ (1000 Zombies in einer Arena, Server und Wesen-Rendering), „Maschinen“ (Wettflug neben Flugmaschinen aus Schleimblöcken, Kolben und Beobachtern: Signal, bewegte Blöcke, Neuvernetzung), „Weite“ (32 Chunks Sicht über Gebirge und Meer: Generierung und Meshing), „Nether“ und „Ende“ (Nebel, Lava, Leere, Inseln) | 97.1; Ende nach 92 | M–L |
-| 97.4 | Flug im Abspann und im Hauptmenü: der Abspann aus 91.1b läuft über einer Strecke, gefolgt von einem Spieler mit Elytren in dritter Person; optional als Hintergrund des Hauptmenüs (abschaltbar, mit Grenze für die Bildrate) | 97.1, 91.1b, 93.2 | M |
+| 97.4 | Flug im Abspann und im Hauptmenü: der Abspann aus 91.1b läuft über einer Strecke, die eigene Figur des Spielers gleitet mit Elytren in dritter Person; optional als Hintergrund des Hauptmenüs (abschaltbar, mit Grenze für die Bildrate) | 97.1, 91.1b, 93.2 | M |
 
 **Offen:**
 
