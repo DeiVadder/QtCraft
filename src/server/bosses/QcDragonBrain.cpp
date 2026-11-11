@@ -42,10 +42,21 @@ QcVec3 nodeAbove(int node, double ground)
 }
 
 // Whether the block at `pos` is loaded and solid.
-bool solidAt(const QcBlockAccess &world, const QcBlockPos &pos)
+bool solidAt(const QcBlockAccess &world, QcBlockPos pos)
 {
     const std::optional<QcBlockId> block = world.blockAt(pos);
     return block && world.content().isValidBlock(*block) && world.content().block(*block).solid;
+}
+
+// Whether a block from `start` along z up to `lastZ` is solid.
+bool rowInWall(const QcBlockAccess &world, QcBlockPos start, int lastZ)
+{
+    for (int z = start.z; z <= lastZ; ++z) {
+        if (solidAt(world, {start.x, start.y, z})) {
+            return true;
+        }
+    }
+    return false;
 }
 
 // Whether `box` overlaps a solid block.
@@ -55,10 +66,8 @@ bool boxInWall(const QcBlockAccess &world, const QcAabb &box)
     const QcBlockPos high = QcPhysics::blockContaining(box.max);
     for (int x = low.x; x <= high.x; ++x) {
         for (int y = low.y; y <= high.y; ++y) {
-            for (int z = low.z; z <= high.z; ++z) {
-                if (solidAt(world, {x, y, z})) {
-                    return true;
-                }
+            if (rowInWall(world, {x, y, low.z}, high.z)) {
+                return true;
             }
         }
     }
