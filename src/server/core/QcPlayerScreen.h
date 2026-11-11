@@ -5,8 +5,8 @@
 
 #include "common/core/QcBlockPos.h"
 #include "common/gameplay/QcEnchantingTable.h"
-#include "common/gameplay/QcInventory.h"
 #include "common/gameplay/QcGrindstone.h"
+#include "common/gameplay/QcInventory.h"
 #include "common/gameplay/QcSmithing.h"
 #include "common/protocol/QcMessages.h"
 
