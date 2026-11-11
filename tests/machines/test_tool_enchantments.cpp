@@ -193,10 +193,12 @@ private slots:
         QSet<QString> pickaxe;
         QSet<QString> rod;
         for (quint32 seed = 0; seed < 400; ++seed) {
-            for (const QcEnchantment &one : QcEnchantingTable::enchantmentsFor(*m_content, stackOf("qtcraft:diamond_pickaxe"), 30, seed, false)) {
+            const QList<QcEnchantment> forPickaxe = QcEnchantingTable::enchantmentsFor(*m_content, stackOf("qtcraft:diamond_pickaxe"), 30, seed, false);
+            for (const QcEnchantment &one : forPickaxe) {
                 pickaxe.insert(one.name);
             }
-            for (const QcEnchantment &one : QcEnchantingTable::enchantmentsFor(*m_content, stackOf("qtcraft:fishing_rod"), 30, seed, false)) {
+            const QList<QcEnchantment> forRod = QcEnchantingTable::enchantmentsFor(*m_content, stackOf("qtcraft:fishing_rod"), 30, seed, false);
+            for (const QcEnchantment &one : forRod) {
                 rod.insert(one.name);
             }
         }

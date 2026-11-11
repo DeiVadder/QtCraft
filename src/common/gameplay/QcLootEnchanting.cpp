@@ -17,7 +17,7 @@ namespace {
 
 // Whether an entry's `enchant` can give `item` anything: one enchantment applies (random), or is
 // one the table chooses for it (with levels, treasures only when the entry allows them).
-bool acceptsAny(const QcContentRegistry &content, const QcItemDefinition &item, const QcLootTableDefinition::Enchant &enchant)
+bool acceptsAny(const QcContentRegistry &content, const QcItemDefinition &item, QcLootTableDefinition::Enchant enchant)
 {
     return std::ranges::any_of(content.enchantments(), [&item, &enchant](const QcEnchantmentDefinition &definition) {
         if (enchant.isRandom()) {
@@ -25,6 +25,27 @@ bool acceptsAny(const QcContentRegistry &content, const QcItemDefinition &item, 
         }
         return (enchant.treasure || !definition.treasure) && QcEnchanting::isPrimaryItem(definition, item);
     });
+}
+
+// Whether `entry` enchants its item although no enchantment of its `enchant` can apply to it.
+bool enchantsNothing(const QcContentRegistry &content, const QcLootTableDefinition::Entry &entry)
+{
+    const std::optional<QcItemId> id = entry.enchant ? content.itemId(entry.item) : std::nullopt;
+    return id && !acceptsAny(content, content.item(QcEnchantingTable::enchantedItem(content, *id)), *entry.enchant);
+}
+
+// The warnings of `table`: one for each entry that enchants nothing.
+QStringList tableProblems(const QcContentRegistry &content, const QcLootTableDefinition &table)
+{
+    QStringList warnings;
+    for (const QcLootTableDefinition::Pool &pool : table.pools) {
+        for (const QcLootTableDefinition::Entry &entry : pool.entries) {
+            if (enchantsNothing(content, entry)) {
+                warnings.append(u"loot table '%1': '%2' takes no enchantment; 'enchant' does nothing"_s.arg(table.name, entry.item));
+            }
+        }
+    }
+    return warnings;
 }
 
 } // namespace
@@ -35,14 +56,7 @@ QStringList problems(const QcContentRegistry &content)
 {
     QStringList warnings;
     for (const QcLootTableDefinition &table : content.lootTables().all()) {
-        for (const QcLootTableDefinition::Pool &pool : table.pools) {
-            for (const QcLootTableDefinition::Entry &entry : pool.entries) {
-                const std::optional<QcItemId> id = entry.enchant ? content.itemId(entry.item) : std::nullopt;
-                if (id && !acceptsAny(content, content.item(QcEnchantingTable::enchantedItem(content, *id)), *entry.enchant)) {
-                    warnings.append(u"loot table '%1': '%2' takes no enchantment; 'enchant' does nothing"_s.arg(table.name, entry.item));
-                }
-            }
-        }
+        warnings.append(tableProblems(content, table));
     }
     return warnings;
 }
@@ -68,7 +82,7 @@ QList<QcEnchantment> randomEnchantment(const QcContentRegistry &content, const Q
     return {{chosen->name, level}};
 }
 
-QcItemStack enchant(const QcContentRegistry &content, const QcItemStack &stack, const QcLootTableDefinition::Enchant &enchant, quint32 seed)
+QcItemStack enchant(const QcContentRegistry &content, const QcItemStack &stack, QcLootTableDefinition::Enchant enchant, quint32 seed)
 {
     if (stack.isEmpty() || !content.isValidItem(stack.item)) {
         return stack;

@@ -229,7 +229,10 @@ void QcServerCombat::dropLoot(QcServerState &state, const QList<QcItemDrop> &dro
         // A drop with a maxCount gives between count and maxCount items, chosen evenly, and
         // looting adds its bonus (decision E-1253).
         const std::optional<QcItemId> item = state.content().itemId(drop.item);
-        const int count = item ? QcDropRolls::count(drop, looting, state.random()) : 0;
+        if (!item) {
+            continue;
+        }
+        const int count = QcDropRolls::count(drop, looting, state.random());
         if (count > 0) {
             state.entities().items().spawnScattered({*item, count, 0}, position, state.entities().newId());
         }

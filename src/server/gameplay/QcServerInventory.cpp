@@ -272,28 +272,53 @@ void QcServerInventory::quickMove(QcServerClient &client, QcMsg::QuickMoveItem m
         return;
     }
 
+    if (open.beacon && QcBeacon::isPayment(m_state.content(), open.combined.stacks[move.slot].item) && open.combined.stacks[machineSlot].isEmpty()) {
+        // One payment item into the empty payment slot, which holds one (decision E-1142).
+        [[maybe_unused]] const bool paid = open.combined.moveBetween(move.slot, machineSlot, 1, m_state.content());
+        applyOpenSlots(client, open);
+        return;
+    }
+    const QcQuickMove::Situation situation = quickMoveSituation(client, open, move.slot);
+
+    QList<int> targets = QcQuickMove::targets(move.slot, situation);
+    targets.removeIf([&](int slot) { return !isUsableSlot(client, slot, open.blockSlots); });
+    open.combined.moveInto(move.slot, targets, m_state.content());
+    applyOpenSlots(client, open);
+}
+
+QcQuickMove::Situation QcServerInventory::quickMoveSituation(const QcServerClient &client, const OpenSlots &open, int slot) const
+{
+    const QcItemStack &stack = open.combined.stacks[slot];
     QcQuickMove::Situation situation;
     situation.containerSlots = open.container ? static_cast<int>(open.container->stacks->size()) : 0;
     // A backpack takes nothing with contents (decision E-832); one opened from the hand moves only
     // between its slots and the hotbar, never into its own slot (decision E-833).
-    if (open.container && open.container->portable && !QcPortableContainers::mayHold(m_state.content(), open.combined.stacks[move.slot])) {
+    if (open.container && open.container->portable && !QcPortableContainers::mayHold(m_state.content(), stack)) {
         situation.containerSlots = 0;
     }
     situation.hotbarOnly = client.screen.held.has_value();
     situation.machineOpen = open.machine != nullptr || open.stonecutter != nullptr || open.enchanting != nullptr || open.anvil != nullptr
                            || open.smithing != nullptr || open.beacon != nullptr || open.grindstone != nullptr;
-    situation.freeArmourSlot = freeArmourSlotFor(client, open.combined.stacks[move.slot]);
+    situation.freeArmourSlot = freeArmourSlotFor(client, stack);
+    situation = withWorkstation(situation, open, stack);
+    if (open.machine) {
+        situation = withMachine(situation, *open.machine, stack.item);
+    }
+    return situation;
+}
+
+QcQuickMove::Situation QcServerInventory::withWorkstation(const QcQuickMove::Situation &base, const OpenSlots &open, const QcItemStack &stack) const
+{
+    QcQuickMove::Situation situation = base;
     if (open.stonecutter) {
         // Stone goes into the stonecutter's input like smeltable items into a furnace's.
-        const QcItemId item = open.combined.stacks[move.slot].item;
-        situation.smeltable = m_state.content().isValidItem(item)
-                              && !QcStonecutting::recipesFor(m_state.content(), m_state.content().item(item).name).isEmpty();
+        situation.smeltable = m_state.content().isValidItem(stack.item)
+                              && !QcStonecutting::recipesFor(m_state.content(), m_state.content().item(stack.item).name).isEmpty();
     }
     if (open.enchanting) {
         // Enchantable items go into the item slot, lapis lazuli into the second slot.
-        const QcItemStack &moved = open.combined.stacks[move.slot];
-        situation.smeltable = m_state.content().isValidItem(moved.item) && m_state.content().item(moved.item).enchantability > 0;
-        situation.fuel = m_state.content().itemId(QString(QcEnchantingTable::lapisItem)) == moved.item;
+        situation.smeltable = m_state.content().isValidItem(stack.item) && m_state.content().item(stack.item).enchantability > 0;
+        situation.fuel = m_state.content().itemId(QString(QcEnchantingTable::lapisItem)) == stack.item;
     }
     if (open.anvil) {
         // Into the left slot while it is empty, else into the right one.
@@ -302,38 +327,31 @@ void QcServerInventory::quickMove(QcServerClient &client, QcMsg::QuickMoveItem m
     }
     if (open.smithing) {
         // Into the slot the recipes take it in (decision E-1115).
-        const std::optional<QcSmithing::Slot> slot = QcSmithing::slotFor(m_state.content(), open.combined.stacks[move.slot]);
+        const std::optional<QcSmithing::Slot> slot = QcSmithing::slotFor(m_state.content(), stack);
         situation.workstationSlot = slot ? machineSlot + static_cast<int>(*slot) : -1;
     }
-    if (open.grindstone && QcGrindstone::accepts(m_state.content(), open.combined.stacks[move.slot])) {
+    if (open.grindstone && QcGrindstone::accepts(m_state.content(), stack)) {
         // Into the top slot while it is empty, else into the bottom one (decision E-1244).
         situation.workstationSlot = open.combined.stacks[machineSlot].isEmpty() ? machineSlot : machineSlot + 1;
     }
-    if (open.beacon && QcBeacon::isPayment(m_state.content(), open.combined.stacks[move.slot].item) && open.combined.stacks[machineSlot].isEmpty()) {
-        // One payment item into the empty payment slot, which holds one (decision E-1142).
-        [[maybe_unused]] const bool paid = open.combined.moveBetween(move.slot, machineSlot, 1, m_state.content());
-        applyOpenSlots(client, open);
-        return;
-    }
-    if (open.machine) {
-        const QcItemId item = open.combined.stacks[move.slot].item;
-        const std::optional<QcBlockId> block = m_state.world().blockAt(open.machine->pos);
-        const QcMachineDefinition *definition = block ? m_state.machineRules().machineOf(*block) : nullptr;
-        situation.smeltable = definition && m_state.machineRules().recipeFor(*definition, item);
-        situation.fuel = m_state.machineRules().fuelSeconds(item) > 0.0;
-        if (const QcBrewerDefinition *brewer = brewerOf(*open.machine)) {
-            const QcBrewingRules &rules = m_state.machineRules().brewing();
-            situation.brewing = true;
-            situation.smeltable = rules.isIngredient(item);
-            situation.fuel = rules.isFuel(*brewer, item);
-            situation.bottle = rules.isPotion(item);
-        }
-    }
+    return situation;
+}
 
-    QList<int> targets = QcQuickMove::targets(move.slot, situation);
-    targets.removeIf([&](int slot) { return !isUsableSlot(client, slot, open.blockSlots); });
-    open.combined.moveInto(move.slot, targets, m_state.content());
-    applyOpenSlots(client, open);
+QcQuickMove::Situation QcServerInventory::withMachine(const QcQuickMove::Situation &base, const QcBlockEntities::Machine &machine, QcItemId item) const
+{
+    QcQuickMove::Situation situation = base;
+    const std::optional<QcBlockId> block = m_state.world().blockAt(machine.pos);
+    const QcMachineDefinition *definition = block ? m_state.machineRules().machineOf(*block) : nullptr;
+    situation.smeltable = definition && m_state.machineRules().recipeFor(*definition, item);
+    situation.fuel = m_state.machineRules().fuelSeconds(item) > 0.0;
+    if (const QcBrewerDefinition *brewer = brewerOf(machine)) {
+        const QcBrewingRules &rules = m_state.machineRules().brewing();
+        situation.brewing = true;
+        situation.smeltable = rules.isIngredient(item);
+        situation.fuel = rules.isFuel(*brewer, item);
+        situation.bottle = rules.isPotion(item);
+    }
+    return situation;
 }
 
 bool QcServerInventory::containerAccepts(const OpenSlots &open) const

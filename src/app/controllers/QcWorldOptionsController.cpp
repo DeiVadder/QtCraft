@@ -164,7 +164,8 @@ void QcWorldOptionsController::retranslate()
     // Each start with its own help text (\c {<dimension key>.start}), so a mod's dimension says
     // what its start is like; in the content's order like the map's switch (decision E-1216).
     QVariantList starts;
-    for (const QcDimensionDefinition &dimension : content()->worldgen().dimensionsInOrder()) {
+    const QList<QcDimensionDefinition> dimensions = content()->worldgen().dimensionsInOrder();
+    for (const QcDimensionDefinition &dimension : dimensions) {
         if (dimension.canStartIn()) {
             starts.append(QVariantMap{
                 {u"value"_s, dimension.name}, {u"text"_s, text(dimension.translationKey)}, {u"help"_s, text(dimension.translationKey + u".start"_s)}});

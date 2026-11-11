@@ -115,7 +115,8 @@ private:
     QList<QcItemId> lootItems() const
     {
         QList<QcItemId> items;
-        for (const QString &name : lootNames()) {
+        const QStringList names = lootNames();
+        for (const QString &name : names) {
             if (const std::optional<QcItemId> item = m_content->itemId(name)) {
                 items.append(*item);
             }
@@ -145,7 +146,8 @@ private slots:
         for (const QcFishingLoot &entry : rod().loot) {
             QVERIFY2(entry.table.isEmpty() || m_content->lootTables().find(entry.table), qPrintable(entry.table));
         }
-        for (const QString &name : lootNames()) {
+        const QStringList names = lootNames();
+        for (const QString &name : names) {
             QVERIFY2(m_content->itemId(name), qPrintable(name));
         }
         QVERIFY(std::ranges::any_of(m_content->recipes(), [](const QcRecipeDefinition &recipe) { return recipe.resultItem == u"qtcraft:fishing_rod"_s; }));

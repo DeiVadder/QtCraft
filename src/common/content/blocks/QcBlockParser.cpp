@@ -351,7 +351,7 @@ void BlockReader::readDrops()
             break;
         }
         // Conditions name states of the block itself (decision E-289).
-        for (const QcShapeCondition &condition : drop.when) {
+        for (const QcShapeCondition &condition : std::as_const(drop.when)) {
             const QcBlockProperty *property = m_block.property(condition.property);
             const bool known = property && std::ranges::all_of(condition.values, [property](const QString &value) {
                                    return property->values.contains(value);

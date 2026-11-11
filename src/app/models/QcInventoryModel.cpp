@@ -170,7 +170,8 @@ std::optional<int> QcInventoryModel::mapScaleOf(const QcItemDefinition &item, co
 QVariantList QcInventoryModel::tooltipCurseLines(const QcContentRegistry &content, const QcItemStack &stack)
 {
     QVariantList lines;
-    for (const int curse : QcEnchantmentTexts::curseLinesOf(content, stack)) {
+    const QList<int> curses = QcEnchantmentTexts::curseLinesOf(content, stack);
+    for (const int curse : curses) {
         lines.append(1 + curse);
     }
     return lines;

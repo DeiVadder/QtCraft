@@ -156,7 +156,8 @@ QStringList unknownTags(const QcContentRegistry &content)
         return std::ranges::any_of(content.items(), [&tag](const QcItemDefinition &item) { return item.tags.contains(tag); });
     };
     for (const QcEnchantmentDefinition &enchantment : content.enchantments()) {
-        for (const QString &kind : enchantment.items + enchantment.tableItems) {
+        const QStringList kinds = enchantment.items + enchantment.tableItems;
+        for (const QString &kind : kinds) {
             if (kind.startsWith(u'#') && !carried(kind.mid(1))) {
                 warnings.append(u"enchantment '%1': no item has the tag '%2'"_s.arg(enchantment.name, kind));
             }

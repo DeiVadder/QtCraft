@@ -147,7 +147,8 @@ QVariantList QcWorldMapPreview::dimensions() const
     const QcWorldMapTexts names = texts();
     QVariantList list;
     // In the content's order (decision E-1216), not the order the packs register them.
-    for (const QcDimensionDefinition &definition : content()->worldgen().dimensionsInOrder()) {
+    const QList<QcDimensionDefinition> definitions = content()->worldgen().dimensionsInOrder();
+    for (const QcDimensionDefinition &definition : definitions) {
         if (QcDimensionMaps::hasMap(definition, *content())) {
             list.append(QVariantMap{{u"value"_s, definition.name}, {u"text"_s, names.dimension(definition)}});
         }

@@ -41,24 +41,36 @@ QcVec3 nodeAbove(int node, double ground)
     return {offset.x, std::max(QcDragonFlight::lowestNode, ground + offset.y), offset.z};
 }
 
+// Whether the block at `pos` is loaded and solid.
+bool solidAt(const QcBlockAccess &world, const QcBlockPos &pos)
+{
+    const std::optional<QcBlockId> block = world.blockAt(pos);
+    return block && world.content().isValidBlock(*block) && world.content().block(*block).solid;
+}
+
+// Whether `box` overlaps a solid block.
+bool boxInWall(const QcBlockAccess &world, const QcAabb &box)
+{
+    const QcBlockPos low = QcPhysics::blockContaining(box.min);
+    const QcBlockPos high = QcPhysics::blockContaining(box.max);
+    for (int x = low.x; x <= high.x; ++x) {
+        for (int y = low.y; y <= high.y; ++y) {
+            for (int z = low.z; z <= high.z; ++z) {
+                if (solidAt(world, {x, y, z})) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+
 // Whether one of `boxes` but the wings of `hitboxes` overlaps a solid block.
 bool inWall(const QcBlockAccess &world, const QList<QcMobHitbox> &hitboxes, const QList<QcAabb> &boxes)
 {
     for (qsizetype i = 0; i < boxes.size(); ++i) {
-        if (hitboxes[i].touch == QcMobHitbox::Touch::Buffet) {
-            continue;
-        }
-        const QcBlockPos low = QcPhysics::blockContaining(boxes[i].min);
-        const QcBlockPos high = QcPhysics::blockContaining(boxes[i].max);
-        for (int x = low.x; x <= high.x; ++x) {
-            for (int y = low.y; y <= high.y; ++y) {
-                for (int z = low.z; z <= high.z; ++z) {
-                    const std::optional<QcBlockId> block = world.blockAt({x, y, z});
-                    if (block && world.content().isValidBlock(*block) && world.content().block(*block).solid) {
-                        return true;
-                    }
-                }
-            }
+        if (hitboxes[i].touch != QcMobHitbox::Touch::Buffet && boxInWall(world, boxes[i])) {
+            return true;
         }
     }
     return false;

@@ -287,7 +287,8 @@ private slots:
 
         // Menus list them as the content orders them: overworld, nether, end (decision E-1216).
         QStringList listed;
-        for (const QcDimensionDefinition &dimension : content->worldgen().dimensionsInOrder()) {
+        const QList<QcDimensionDefinition> dimensions = content->worldgen().dimensionsInOrder();
+        for (const QcDimensionDefinition &dimension : dimensions) {
             listed.append(dimension.name);
         }
         QCOMPARE(listed, (QStringList{overworld->name, nether->name, u"qtcraft:end"_s}));

@@ -41,7 +41,8 @@ void QcServerLingering::leave(const QcProjectile &projectile, const QcProjectile
 void QcServerLingering::tick()
 {
     QcProjectileManager &projectiles = m_state.entities().projectiles();
-    for (const QcProjectileManager::Launch &cloud : std::exchange(m_left, {})) {
+    const QList<QcProjectileManager::Launch> left = std::exchange(m_left, {});
+    for (const QcProjectileManager::Launch &cloud : left) {
         projectiles.launch(cloud, m_state.entities().newId());
     }
     const auto checkTicks = static_cast<quint64>(std::lround(QcLingerDefinition::checkSeconds / QcPhysics::tickDuration));

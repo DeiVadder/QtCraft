@@ -24,7 +24,7 @@ QList<double> readChances(const QJsonValue &value, QcJsonFieldReader &reader)
         reader.fail(u"'chances' must be a list of 1 to %1 numbers"_s.arg(QcDropBonus::maxChances));
         return chances;
     }
-    for (const QJsonValue &entry : list) {
+    for (const QJsonValueConstRef entry : list) {
         const double chance = entry.toDouble(-1.0);
         if (!entry.isDouble() || chance < 0.0 || chance > 1.0) {
             reader.fail(u"'chances' entries must be numbers from 0 to 1"_s);

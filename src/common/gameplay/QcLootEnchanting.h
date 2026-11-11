@@ -20,7 +20,7 @@ namespace QcLootEnchanting {
 
 /*! Returns \a stack of \a content enchanted as \a enchant says, drawn with \a seed; the stack
     unchanged when nothing applies or the enchantments do not fit its data. */
-[[nodiscard]] QcItemStack enchant(const QcContentRegistry &content, const QcItemStack &stack, const QcLootTableDefinition::Enchant &enchant,
+[[nodiscard]] QcItemStack enchant(const QcContentRegistry &content, const QcItemStack &stack, QcLootTableDefinition::Enchant enchant,
                                   quint32 seed);
 /*! Returns one enchantment of \a content that applies to \a stack (all of them for a book), drawn
     with \a seed at a level from 1 to its highest; none when none applies. */

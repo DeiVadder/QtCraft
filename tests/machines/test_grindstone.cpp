@@ -65,7 +65,7 @@ private:
 
     QcItemStack book(QList<QcEnchantment> enchantments) const { return stackOf("qtcraft:enchanted_book", std::move(enchantments)); }
 
-    QcItemStack ground(QcGrindstone::Inputs inputs) const { return QcGrindstone::output(*m_content, inputs); }
+    QcItemStack ground(const QcGrindstone::Inputs &inputs) const { return QcGrindstone::output(*m_content, inputs); }
 
     // A grindstone three blocks east of the player, opened through the protocol.
     QcBlockPos openGrindstone()

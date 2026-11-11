@@ -107,7 +107,8 @@ private:
     {
         const auto *column = popup->property("contentItem").value<QQuickItem *>();
         QList<QQuickItem *> texts;
-        for (QQuickItem *child : column ? column->childItems() : QList<QQuickItem *>{}) {
+        const QList<QQuickItem *> children = column ? column->childItems() : QList<QQuickItem *>{};
+        for (QQuickItem *child : children) {
             if (!child->inherits("QQuickRepeater")) {
                 texts.append(child);
             }

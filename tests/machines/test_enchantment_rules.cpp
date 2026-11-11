@@ -39,7 +39,8 @@ private:
     {
         QSet<QString> seen;
         for (quint32 seed = 0; seed < 300; ++seed) {
-            for (const QcEnchantment &enchantment : QcEnchantingTable::enchantmentsFor(*m_content, stack, levels, seed, withTreasure)) {
+            const QList<QcEnchantment> drawn = QcEnchantingTable::enchantmentsFor(*m_content, stack, levels, seed, withTreasure);
+            for (const QcEnchantment &enchantment : drawn) {
                 seen.insert(enchantment.name);
             }
         }
@@ -269,7 +270,8 @@ private slots:
         int books = 0;
         QSet<QString> seen;
         for (quint64 seed = 1; seed < 400; ++seed) {
-            for (const QcItemStack &stack : QcContentLoot::draw(*m_content, u"qtcraft:stronghold_library"_s, seed * 7919)) {
+            const QList<QcItemStack> drawn = QcContentLoot::draw(*m_content, u"qtcraft:stronghold_library"_s, seed * 7919);
+            for (const QcItemStack &stack : drawn) {
                 if (stack.item == item("qtcraft:enchanted_book")) {
                     ++books;
                     QVERIFY(!stack.enchantments().isEmpty());

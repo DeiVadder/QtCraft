@@ -72,8 +72,8 @@ enum class Turning : quint8 {
 /*! Returns the node of \a nodes nearest to \a point, from \a first on (12 leaves out the outer
     ring, as the role model does without crystals). */
 [[nodiscard]] int closestNode(const QList<QcVec3> &nodes, const QcVec3 &point, int first = 0);
-/*! Returns the nodes from \a from (left out) to \a to: the next on the same ring, else inwards
-    over the rings and out again. */
+/*! Returns the nodes of \a nodes from \a from (left out) to \a to: the next on the same ring,
+    else inwards over the rings and out again. */
 [[nodiscard]] QList<int> pathBetween(const QList<QcVec3> &nodes, int from, int to);
 
 } // namespace QcDragonFlight
