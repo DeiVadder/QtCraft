@@ -48,6 +48,7 @@ void QcClientSession::connectParts()
     m_enchanting.setSender(send);
     m_anvil.setSender(send);
     m_smithing.setSender(send);
+    m_grindstone.setSender(send);
     m_beacon.setSender(send);
     m_admin.setSender(send);
 }
@@ -157,7 +158,7 @@ void QcClientSession::handleMessage(const QcMessage &message)
     if (!m_bossBars.handle(message) && !handleConnectionMessage(message) && !handleWorldMessage(message) && !handlePlayerMessage(message)
         && !handleEntityMessage(message) && !handleMachineMessage(message) && !m_trading.handle(message)
         && !m_signEditor.handle(message) && !m_stonecutter.handle(message) && !m_enchanting.handle(message) && !m_anvil.handle(message) && !m_smithing.handle(message)
-        && !m_beacon.handle(message)
+        && !m_beacon.handle(message) && !m_grindstone.handle(message)
         && !m_admin.receive(message)) {
         qCWarning(lcSession) << "Ignoring unexpected message type" << message.index();
     }

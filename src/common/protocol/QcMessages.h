@@ -10,6 +10,7 @@
 #include "common/protocol/QcDebugMessages.h"
 #include "common/protocol/QcDimensionMessages.h"
 #include "common/protocol/QcEntityMessages.h"
+#include "common/protocol/QcGrindstoneMessages.h"
 #include "common/protocol/QcLoginMessages.h"
 #include "common/protocol/QcMachineMessages.h"
 #include "common/protocol/QcMapMessages.h"
@@ -52,4 +53,5 @@ using QcMessage = std::variant<QcMsg::Hello, QcMsg::Welcome, QcMsg::ContentSync,
                                QcMsg::AdvancementProgress, QcMsg::PlayerAir, QcMsg::DimensionChange,
                                QcMsg::OpenSmithing, QcMsg::SmithingState, QcMsg::ForgeSmithing, QcMsg::CloseSmithing,
                                QcMsg::Atmosphere, QcMsg::BossBar, QcMsg::OpenBeacon, QcMsg::BeaconState,
-                               QcMsg::ChooseBeaconEffects, QcMsg::CloseBeacon, QcMsg::BeaconBeam>;
+                               QcMsg::ChooseBeaconEffects, QcMsg::CloseBeacon, QcMsg::BeaconBeam,
+                               QcMsg::OpenGrindstone, QcMsg::GrindstoneState, QcMsg::GrindItem, QcMsg::CloseGrindstone>;

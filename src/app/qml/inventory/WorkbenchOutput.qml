@@ -6,9 +6,9 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtCraft
 
-// The output of a workbench screen (anvil, smithing table; decision E-884): row `row` of the
-// inventory model as a slot that only shows what the work would make; a button takes it, the
-// server decides. `slotName` names the slot for tests.
+// The output of a workbench screen (anvil, smithing table, grindstone; decision E-884): row `row`
+// of the inventory model as a slot that only shows what the work would make; a button takes it,
+// the server decides. `slotName` names the slot for tests.
 Repeater {
     id: output
 

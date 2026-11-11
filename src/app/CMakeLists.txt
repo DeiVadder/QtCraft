@@ -80,6 +80,7 @@ target_sources(qc_app_core PRIVATE
     inventory/QcAnvilController.h inventory/QcAnvilController.cpp
     inventory/QcBeaconController.h inventory/QcBeaconController.cpp
     inventory/QcEnchantingController.h inventory/QcEnchantingController.cpp
+    inventory/QcGrindstoneController.h inventory/QcGrindstoneController.cpp
     inventory/QcSlotActions.h
     inventory/QcSlotCursor.h inventory/QcSlotCursor.cpp
     inventory/QcSmithingController.h inventory/QcSmithingController.cpp
@@ -321,6 +322,7 @@ qt_add_qml_module(qc_app_core
         qml/inventory/EnchantingScreen.qml
         qml/inventory/FuelFlame.qml
         qml/inventory/FurnaceScreen.qml
+        qml/inventory/GrindstoneScreen.qml
         qml/inventory/InventoryScreen.qml
         qml/inventory/InventorySlot.qml
         qml/inventory/LevelBadge.qml

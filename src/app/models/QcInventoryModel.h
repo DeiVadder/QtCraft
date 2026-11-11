@@ -8,6 +8,7 @@
 #include "common/protocol/QcMessages.h"
 
 #include <QAbstractListModel>
+#include <QVariantList>
 #include <QtQmlIntegration/qqmlintegration.h>
 
 #include <functional>
@@ -32,7 +33,8 @@ class QcInventoryModel : public QAbstractListModel
     Q_PROPERTY(QString selectedLabel READ selectedLabel NOTIFY selectedLabelChanged FINAL)
 
 public:
-    enum Role { ItemNameRole = Qt::UserRole + 1, LabelRole, CountRole, IconRole, DurabilityRole, EmptyRole, TooltipRole, CustomNameRole };
+    enum Role { ItemNameRole = Qt::UserRole + 1, LabelRole, CountRole, IconRole, DurabilityRole, EmptyRole, TooltipRole, CustomNameRole,
+                CurseLinesRole };
 
     explicit QcInventoryModel(QObject *parent = nullptr);
 
@@ -79,6 +81,9 @@ public:
     // maxContentLines stacks by name and count, then how many more; empty without contents.
     static constexpr int maxContentLines = 5;
     static QStringList contentsLines(const QcContentRegistry &content, const QcItemStack &stack, const QString &language);
+    // The numbers of the tooltip's lines that name a curse (they follow the name), which the
+    // tooltip shows in red as in the reference (decision E-1246).
+    static QVariantList tooltipCurseLines(const QcContentRegistry &content, const QcItemStack &stack);
     // Finds the scale of a map the client has (decision E-802), for the tooltips of filled maps.
     void setMapScales(std::function<std::optional<int>(quint32)> mapScale) { m_mapScale = std::move(mapScale); }
 

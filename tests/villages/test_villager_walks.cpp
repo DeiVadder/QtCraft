@@ -619,7 +619,8 @@ private slots:
         QCOMPARE(m_content->villageCatalog().settings().workstations.value(u"qtcraft:furnace"_s), u"qtcraft:smith"_s);
         QCOMPARE(m_content->villageCatalog().settings().workstations.value(u"qtcraft:barrel"_s), u"qtcraft:fisher"_s);
         QCOMPARE(m_content->villageCatalog().settings().workstations.value(u"qtcraft:brewing_stand"_s), u"qtcraft:cleric"_s);
-        QCOMPARE(m_content->villageCatalog().settings().workstations.size(), 4);
+        QCOMPARE(m_content->villageCatalog().settings().workstations.value(u"qtcraft:grindstone"_s), u"qtcraft:smith"_s);
+        QCOMPARE(m_content->villageCatalog().settings().workstations.size(), 5);
         QCOMPARE(m_content->villagerOfStyle(u"qtcraft:plains"_s), villager);
         QCOMPARE(m_content->villageCatalog().golemOfStyle(u"qtcraft:plains"_s).mob, u"qtcraft:iron_golem"_s);
         QCOMPARE(settings.activityAt(0.75), QcVillagerActivity::Sleep);

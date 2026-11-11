@@ -11,7 +11,10 @@
         "c": "chest[facing=north]",
         "F": "oak_fence",
         "k": "chest[facing=north]",
-        "b": "barrel[facing=north]"
+        "b": "barrel[facing=north]",
+        "G": "grindstone[attach=floor,facing=north]",
+        "W": "grindstone[attach=east,facing=east]",
+        "g": "chest[facing=north]"
     },
     "layers": [
         [
@@ -31,7 +34,7 @@
             "  FFFFF  ",
             "         ",
             "  k c b  ",
-            "         ",
+            " G  g  WP",
             "         ",
             " A  C  D ",
             "         "
@@ -238,6 +241,84 @@
                     "name": "Kitchen"
                 }
             ]
+        },
+        {
+            "at": [
+                4,
+                1,
+                5
+            ],
+            "name": "Grindstone",
+            "items": [
+                {
+                    "item": "iron_chestplate",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "binding_curse",
+                            "level": 1
+                        },
+                        {
+                            "name": "protection",
+                            "level": 2
+                        }
+                    ]
+                },
+                {
+                    "item": "diamond_sword",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "sharpness",
+                            "level": 3
+                        },
+                        {
+                            "name": "vanishing_curse",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "iron_pickaxe",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "efficiency",
+                            "level": 2
+                        },
+                        {
+                            "name": "unbreaking",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "iron_pickaxe",
+                    "count": 1
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "unbreaking",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "vanishing_curse",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "grindstone",
+                    "count": 2
+                }
+            ]
         }
     ],
     "mobs": [
@@ -299,6 +380,22 @@
                 4.5
             ],
             "text": "showcase.named_container"
+        },
+        {
+            "at": [
+                1.5,
+                2.4,
+                5.5
+            ],
+            "text": "block.qtcraft.grindstone"
+        },
+        {
+            "at": [
+                7.5,
+                2.4,
+                5.5
+            ],
+            "text": "block.qtcraft.grindstone"
         }
     ]
 }

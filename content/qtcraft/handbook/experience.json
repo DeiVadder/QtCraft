@@ -7,12 +7,14 @@
         "levels",
         "anvil",
         "curses",
+        "grindstone",
         "death",
         "commands"
     ],
     "related": [
         "lapis_ore",
         "furnace",
-        "anvil"
+        "anvil",
+        "grindstone"
     ]
 }

@@ -757,7 +757,11 @@ The anvil adds up its price in levels as in the reference game. Repairing with m
 
 **Curses**
 
-Two enchantments are curses: they come only from chests, never from the enchanting table. Armour with the Curse of Binding cannot be taken off until it breaks (except in creative mode). An item with the Curse of Vanishing is gone when you die instead of dropping. An anvil carries curses over like other enchantments.
+Two enchantments are curses: they come only from chests, never from the enchanting table. Armour with the Curse of Binding cannot be taken off until it breaks (except in creative mode). An item with the Curse of Vanishing is gone when you die instead of dropping. An anvil carries curses over like other enchantments, and a grindstone cannot take them off. Tooltips show curses in red.
+
+**The grindstone**
+
+The grindstone takes enchantments off as in the reference game. One enchanted item or book in either slot loses every enchantment but the curses; a book left without any becomes a plain book. Two items of the same kind (one in each slot) become one: both durabilities plus 5 % of the maximum, at most full, with the curses of both and no other enchantment; two items without durability must be exactly alike and both come out. Afterwards an anvil prices the item as new, apart from one use for each curse it keeps. Every enchantment that goes counts the lowest enchanting level at which the table offers it at its level (Sharpness III: 23); of that sum between half and all drops as experience orbs at the grindstone. Grinding costs nothing, and the grindstone never wears.
 
 **Experience and death**
 
@@ -769,7 +773,7 @@ Operators change experience with /xp add <player> <amount> [points|levels] (a ne
 
 **See also**
 
-[Lapis lazuli ore](blocks.md#block-qtcraft-lapis_ore), [Furnace](blocks.md#block-qtcraft-furnace), [Anvil](blocks.md#block-qtcraft-anvil)
+[Lapis lazuli ore](blocks.md#block-qtcraft-lapis_ore), [Furnace](blocks.md#block-qtcraft-furnace), [Anvil](blocks.md#block-qtcraft-anvil), [Grindstone](blocks.md#block-qtcraft-grindstone)
 
 ### <a id="chapter-qtcraft-nether_start"></a>Starting in the Nether
 

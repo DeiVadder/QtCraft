@@ -203,6 +203,8 @@ struct QcBlockDefinition
     bool opensAnvil = false;
     /*! Using the block opens the smithing table's screen (decision E-1115). */
     bool opensSmithing = false;
+    /*! Using the block opens the grindstone's screen (decision E-1243). */
+    bool opensGrindstone = false;
     /*! The block is a beacon (decision E-1142): using it opens the beacon's screen, and on a
         pyramid of beacon base blocks under open sky it gives the players around it status
         effects (QcBeacon). */

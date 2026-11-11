@@ -96,11 +96,12 @@ private:
         QcServerClient::Anvil *anvil = nullptr;
         QcServerClient::Smithing *smithing = nullptr;
         QcServerClient::Beacon *beacon = nullptr;
+        QcServerClient::Grindstone *grindstone = nullptr;
         int blockSlots = 0;
         QcSlotList combined;
 
         // Writes the block slots of the list back into the open stonecutter, enchanting table, anvil,
-        // smithing table or beacon.
+        // smithing table, beacon or grindstone.
         void storeWorkstationSlots() const;
     };
 

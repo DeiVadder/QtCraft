@@ -275,8 +275,8 @@ void QcStartupHooks::openStartupOverlay()
 
 bool QcStartupHooks::isMachineOverlay(const QString &name)
 {
-    static const QStringList machines{u"furnace"_s,    u"brewing"_s, u"chest"_s,    u"trade"_s,
-                                      u"enchanting"_s, u"anvil"_s,   u"smithing"_s, u"beacon"_s};
+    static const QStringList machines{u"furnace"_s, u"brewing"_s,  u"chest"_s,  u"trade"_s,     u"enchanting"_s,
+                                      u"anvil"_s,   u"smithing"_s, u"beacon"_s, u"grindstone"_s};
     return machines.contains(name);
 }
 

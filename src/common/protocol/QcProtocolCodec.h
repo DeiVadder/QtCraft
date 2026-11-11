@@ -478,6 +478,25 @@ void encode(QDataStream &stream, QcMsg::CloseSmithing m);
 /*! Returns the QcMsg::CloseSmithing read from \a stream, or why it is invalid. */
 [[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::CloseSmithing>, QDataStream &stream);
 
+// The grindstone (QcGrindstoneCodec.cpp)
+
+/*! Writes the payload of \a m (QcMsg::OpenGrindstone) to \a stream. */
+void encode(QDataStream &stream, QcMsg::OpenGrindstone m);
+/*! Writes the payload of \a m (QcMsg::GrindstoneState) to \a stream. */
+void encode(QDataStream &stream, const QcMsg::GrindstoneState &m);
+/*! Writes the payload of \a m (QcMsg::GrindItem) to \a stream. */
+void encode(QDataStream &stream, const QcMsg::GrindItem &m);
+/*! Writes the payload of \a m (QcMsg::CloseGrindstone) to \a stream. */
+void encode(QDataStream &stream, QcMsg::CloseGrindstone m);
+/*! Returns the QcMsg::OpenGrindstone read from \a stream, or why it is invalid. */
+[[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::OpenGrindstone>, QDataStream &stream);
+/*! Returns the QcMsg::GrindstoneState read from \a stream, or why it is invalid. */
+[[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::GrindstoneState>, QDataStream &stream);
+/*! Returns the QcMsg::GrindItem read from \a stream, or why it is invalid. */
+[[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::GrindItem>, QDataStream &stream);
+/*! Returns the QcMsg::CloseGrindstone read from \a stream, or why it is invalid. */
+[[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::CloseGrindstone>, QDataStream &stream);
+
 // The boss bars (QcBossBarCodec.cpp)
 
 /*! Writes the payload of \a m (QcMsg::BossBar) to \a stream. */

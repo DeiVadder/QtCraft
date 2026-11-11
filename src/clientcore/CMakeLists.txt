@@ -186,6 +186,7 @@ target_sources(qc_clientcore PRIVATE
     session/QcClientEnchanting.h session/QcClientEnchanting.cpp
     session/QcClientEntities.h session/QcClientEntities.cpp
     session/QcClientEntity.h
+    session/QcClientGrindstone.h session/QcClientGrindstone.cpp
     session/QcClientLauncher.h session/QcClientLauncher.cpp
     session/QcClientLogin.h session/QcClientLogin.cpp
     session/QcClientMachineScreen.h session/QcClientMachineScreen.cpp

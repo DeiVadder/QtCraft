@@ -16,7 +16,7 @@ import QtCraft
 SlotScreen {
     id: screen
 
-    readonly property var stonecutter: game.stonecutter
+    readonly property var stonecutter: game.workstations.stonecutter
     readonly property int inputRow: InventoryModel.MachineFirst
     readonly property int outputRow: InventoryModel.MachineOutput
 

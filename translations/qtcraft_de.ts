@@ -2939,6 +2939,24 @@ Als Nächstes: %3</translation>
     </message>
 </context>
 <context>
+    <name>GrindstoneScreen</name>
+    <message>
+        <location filename="../src/app/qml/inventory/GrindstoneScreen.qml" line="22"/>
+        <source>Grindstone</source>
+        <translation>Schleifstein</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/inventory/GrindstoneScreen.qml" line="61"/>
+        <source>Removes enchantments except curses · two of a kind repair each other</source>
+        <translation>Entfernt Verzauberungen außer Flüchen · zwei gleiche reparieren sich</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/inventory/GrindstoneScreen.qml" line="70"/>
+        <source>Grind</source>
+        <translation>Schleifen</translation>
+    </message>
+</context>
+<context>
     <name>HandbookLink</name>
     <message>
         <location filename="../src/app/qml/handbook/HandbookLink.qml" line="22"/>
@@ -3463,7 +3481,7 @@ Als Nächstes: %3</translation>
 <context>
     <name>InventorySlot</name>
     <message>
-        <location filename="../src/app/qml/inventory/InventorySlot.qml" line="31"/>
+        <location filename="../src/app/qml/inventory/InventorySlot.qml" line="33"/>
         <source>%1 (open, locked)</source>
         <translation>%1 (offen, gesperrt)</translation>
     </message>
@@ -6594,12 +6612,12 @@ Als Nächstes: %3</translation>
 <context>
     <name>QcInventoryModel</name>
     <message>
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="180"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="192"/>
         <source>%1 × %2</source>
         <translation>%1 × %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="183"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="195"/>
         <source>and %n more</source>
         <translation>
             <numerusform>und %n weiterer</numerusform>
@@ -6607,22 +6625,22 @@ Als Nächstes: %3</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="197"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="209"/>
         <source>Armour: +%1</source>
         <translation>Rüstung: +%1</translation>
     </message>
     <message>
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="201"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="213"/>
         <source>Map #%1</source>
         <translation>Karte Nr. %1</translation>
     </message>
     <message>
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="203"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="215"/>
         <source>Scale 1:%1</source>
         <translation>Maßstab 1:%1</translation>
     </message>
     <message>
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="207"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="219"/>
         <source>Durability: %1 / %2</source>
         <translation>Haltbarkeit: %1 / %2</translation>
     </message>
@@ -7212,17 +7230,17 @@ Jetzt: %2</translation>
         <translation>Hier nicht erlaubt</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcPlayerController.cpp" line="449"/>
+        <location filename="../src/app/controllers/QcPlayerController.cpp" line="451"/>
         <source>Advancement made!</source>
         <translation>Fortschritt erzielt!</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcPlayerController.cpp" line="451"/>
+        <location filename="../src/app/controllers/QcPlayerController.cpp" line="453"/>
         <source>Goal reached!</source>
         <translation>Ziel erreicht!</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcPlayerController.cpp" line="453"/>
+        <location filename="../src/app/controllers/QcPlayerController.cpp" line="455"/>
         <source>Challenge complete!</source>
         <translation>Herausforderung gemeistert!</translation>
     </message>
@@ -8754,19 +8772,19 @@ Jetzt: %2</translation>
         <translation>%1 wurde von %2 erschlagen</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="296"/>
-        <location filename="../src/server/machines/QcBlockScreens.cpp" line="194"/>
+        <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="298"/>
+        <location filename="../src/server/machines/QcBlockScreens.cpp" line="210"/>
         <source>Too many chests in the world (at most %1)</source>
         <translation>Zu viele Truhen in der Welt (höchstens %1)</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="304"/>
+        <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="306"/>
         <source>You have placed as many chunk loaders as you may (%1)</source>
         <translation>Du hast schon so viele Chunk-Lader gesetzt, wie du darfst (%1)</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="310"/>
-        <location filename="../src/server/machines/QcBlockScreens.cpp" line="214"/>
+        <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="312"/>
+        <location filename="../src/server/machines/QcBlockScreens.cpp" line="225"/>
         <source>Too many machines in the world (at most %1)</source>
         <translation>Zu viele Maschinen in der Welt (höchstens %1)</translation>
     </message>

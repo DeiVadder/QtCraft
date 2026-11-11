@@ -52,6 +52,9 @@ QVariant QcInventoryModel::data(const QModelIndex &index, int role) const
     if (role == EmptyRole) {
         return empty;
     }
+    if (role == CurseLinesRole) {
+        return empty ? QVariantList() : tooltipCurseLines(*m_content, stack);
+    }
     if (empty) {
         return role == CountRole ? QVariant(0) : QVariant(QString());
     }
@@ -93,7 +96,7 @@ QHash<int, QByteArray> QcInventoryModel::roleNames() const
 {
     return {{ItemNameRole, "itemName"}, {LabelRole, "label"},           {CountRole, "count"},
             {IconRole, "icon"},         {DurabilityRole, "durability"}, {EmptyRole, "empty"},
-            {TooltipRole, "tooltip"},   {CustomNameRole, "customName"}};
+            {TooltipRole, "tooltip"},   {CustomNameRole, "customName"}, {CurseLinesRole, "curseLines"}};
 }
 
 void QcInventoryModel::setContent(std::shared_ptr<const QcContentRegistry> content, QString language)
@@ -162,6 +165,15 @@ std::optional<int> QcInventoryModel::mapScaleOf(const QcItemDefinition &item, co
         return std::nullopt;
     }
     return m_mapScale(stack.mapId());
+}
+
+QVariantList QcInventoryModel::tooltipCurseLines(const QcContentRegistry &content, const QcItemStack &stack)
+{
+    QVariantList lines;
+    for (const int curse : QcEnchantmentTexts::curseLinesOf(content, stack)) {
+        lines.append(1 + curse);
+    }
+    return lines;
 }
 
 QStringList QcInventoryModel::contentsLines(const QcContentRegistry &content, const QcItemStack &stack, const QString &language)

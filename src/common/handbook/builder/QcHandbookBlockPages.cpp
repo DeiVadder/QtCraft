@@ -423,6 +423,9 @@ void BlockPage::addUseFacts()
     if (block.opensSmithing) {
         addFact(u"smithing"_s, label(u"value.smithingScreen"_s));
     }
+    if (block.opensGrindstone) {
+        addFact(u"grindstone"_s, label(u"value.grindstoneScreen"_s));
+    }
     if (block.opensBeacon) {
         addFact(u"beacon"_s, label(u"value.beaconScreen"_s));
     }

@@ -16,7 +16,7 @@ import QtCraft
 SlotScreen {
     id: screen
 
-    readonly property var smithing: game.smithing
+    readonly property var smithing: game.workstations.smithing
     readonly property int templateRow: InventoryModel.MachineFirst
 
     title: qsTr("Smithing Table")

@@ -18,7 +18,7 @@ class QcStartupHooks;
 class QcTradeController;
 class QcWorldAtlas;
 struct QcSessionParts;
-struct QcWorkstationControllers;
+class QcWorkstationControllers;
 
 // The one place where the signals of a new client session reach the GUI (decision E-530): chunks
 // and blocks go to the mesh scheduler and its meshes to the world view, sounds and ambience to the
@@ -75,6 +75,8 @@ private:
     void connectSmithing();
     // The beacon's screen (decision E-1142).
     void connectBeacon();
+    // The grindstone's screen (decision E-1244).
+    void connectGrindstone();
     void onSessionState(QcClientSession::State state);
     void onContentReady();
     void onDimensionChanged();

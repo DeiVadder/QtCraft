@@ -9,6 +9,7 @@
 #include "common/gameplay/QcBeacon.h"
 #include "common/gameplay/QcEnchanting.h"
 #include "common/gameplay/QcEnchantingTable.h"
+#include "common/gameplay/QcGrindstone.h"
 #include "common/gameplay/QcPortableContainers.h"
 #include "common/gameplay/QcQuickMove.h"
 #include "common/physics/QcPhysics.h"
@@ -21,6 +22,7 @@
 #include "server/machines/QcServerAnvil.h"
 #include "server/machines/QcServerBeacons.h"
 #include "server/machines/QcServerEnchanting.h"
+#include "server/machines/QcServerGrindstone.h"
 #include "server/machines/QcServerSmithing.h"
 
 #include <QtMath>
@@ -96,6 +98,9 @@ void QcServerInventory::send(QcServerClient &client)
     if (client.screen.beacon) {
         client.connection->send(QcServerBeacons::stateOf(m_state, client));
     }
+    if (client.screen.grindstone) {
+        client.connection->send(QcServerGrindstone::stateOf(m_state, client));
+    }
 }
 
 void QcServerInventory::OpenSlots::storeWorkstationSlots() const
@@ -119,11 +124,16 @@ void QcServerInventory::OpenSlots::storeWorkstationSlots() const
     if (beacon) {
         beacon->payment = combined.stacks[machineSlot];
     }
+    if (grindstone) {
+        for (int slot = 0; slot < QcGrindstone::slotCount; ++slot) {
+            grindstone->inputs[static_cast<std::size_t>(slot)] = combined.stacks[machineSlot + slot];
+        }
+    }
 }
 
 QcServerInventory::OpenSlots QcServerInventory::openSlots(QcServerClient &client)
 {
-    OpenSlots open{m_screens.openMachineOf(client), m_screens.openContainerOf(client), nullptr, nullptr, nullptr, nullptr, nullptr, 0, {}};
+    OpenSlots open{m_screens.openMachineOf(client), m_screens.openContainerOf(client), nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0, {}};
     open.combined.stacks = client.inventory.allSlots();
     open.combined.stacks.append(client.crafting.grid);
     if (open.machine) {
@@ -161,6 +171,12 @@ QcServerInventory::OpenSlots QcServerInventory::openSlots(QcServerClient &client
         open.beacon = &*client.screen.beacon;
         open.combined.stacks.append(open.beacon->payment);
         open.blockSlots = 1;
+    } else if (client.screen.grindstone) {
+        // The top and bottom slots (decision E-1244); the output is taken through
+        // QcServerGrindstone.
+        open.grindstone = &*client.screen.grindstone;
+        open.combined.stacks.append(QList<QcItemStack>(open.grindstone->inputs.begin(), open.grindstone->inputs.end()));
+        open.blockSlots = QcGrindstone::slotCount;
     }
     // The armour slots follow at their own numbers; the cells between them stay unusable.
     open.combined.stacks.resize(equipmentSlot);
@@ -265,7 +281,7 @@ void QcServerInventory::quickMove(QcServerClient &client, QcMsg::QuickMoveItem m
     }
     situation.hotbarOnly = client.screen.held.has_value();
     situation.machineOpen = open.machine != nullptr || open.stonecutter != nullptr || open.enchanting != nullptr || open.anvil != nullptr
-                           || open.smithing != nullptr || open.beacon != nullptr;
+                           || open.smithing != nullptr || open.beacon != nullptr || open.grindstone != nullptr;
     situation.freeArmourSlot = freeArmourSlotFor(client, open.combined.stacks[move.slot]);
     if (open.stonecutter) {
         // Stone goes into the stonecutter's input like smeltable items into a furnace's.
@@ -288,6 +304,10 @@ void QcServerInventory::quickMove(QcServerClient &client, QcMsg::QuickMoveItem m
         // Into the slot the recipes take it in (decision E-1115).
         const std::optional<QcSmithing::Slot> slot = QcSmithing::slotFor(m_state.content(), open.combined.stacks[move.slot]);
         situation.workstationSlot = slot ? machineSlot + static_cast<int>(*slot) : -1;
+    }
+    if (open.grindstone && QcGrindstone::accepts(m_state.content(), open.combined.stacks[move.slot])) {
+        // Into the top slot while it is empty, else into the bottom one (decision E-1244).
+        situation.workstationSlot = open.combined.stacks[machineSlot].isEmpty() ? machineSlot : machineSlot + 1;
     }
     if (open.beacon && QcBeacon::isPayment(m_state.content(), open.combined.stacks[move.slot].item) && open.combined.stacks[machineSlot].isEmpty()) {
         // One payment item into the empty payment slot, which holds one (decision E-1142).
@@ -336,6 +356,12 @@ bool QcServerInventory::workstationAccepts(const OpenSlots &open) const
     const QcItemStack &first = open.combined.stacks[machineSlot];
     if (open.beacon) {
         return first.isEmpty() || (first.count == 1 && QcBeacon::isPayment(m_state.content(), first.item));
+    }
+    if (open.grindstone) {
+        // Only items that wear, carry or store enchantments, as in the reference (decision E-1244).
+        const QcItemStack &second = open.combined.stacks[machineSlot + 1];
+        const auto fits = [this](const QcItemStack &stack) { return stack.isEmpty() || QcGrindstone::accepts(m_state.content(), stack); };
+        return fits(first) && fits(second);
     }
     if (!open.enchanting) {
         return true;

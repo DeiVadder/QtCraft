@@ -19,6 +19,8 @@ ItemSlot {
     required property string itemName
     required property string tooltip
     required property string customName
+    // The tooltip's lines that name a curse, shown in red (decision E-1246).
+    required property list<int> curseLines
 
     // Clicks on slots sound like buttons (QcGameInput).
     property bool clickSound: true
@@ -47,6 +49,7 @@ ItemSlot {
         shown: hover.hovered && !slotItem.empty && slotItem.owner.cursor.pickedSlot < 0
         text: slotItem.tooltip
         italicTitle: slotItem.customName !== ""
+        redLines: slotItem.curseLines
     }
 
     HoverHandler {

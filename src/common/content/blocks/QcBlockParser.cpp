@@ -7,6 +7,7 @@
 #include "common/content/blockbehaviour/QcLiquidParser.h"
 #include "common/content/blockbehaviour/QcRailParser.h"
 #include "common/content/blockbehaviour/QcSignalParser.h"
+#include "common/content/blockbehaviour/QcSpawnerParser.h"
 #include "common/content/blocks/QcBlockStateTable.h"
 #include "common/content/blocks/QcBlockTextureParser.h"
 #include "common/content/blocks/QcShapeParser.h"
@@ -83,7 +84,6 @@ private:
     void readMiningFields();
     void readInfested(QcJsonFieldReader &infestedReader);
     void readAnvilSwap(QcJsonFieldReader &swapReader);
-    void readSpawner(QcJsonFieldReader &spawnerReader);
     void readMachine(const QJsonObject &machineJson, QcJsonFieldReader &machineReader);
     void readDrops();
     void readSapling(const QJsonObject &saplingJson, QcJsonFieldReader &saplingReader);
@@ -279,6 +279,7 @@ void BlockReader::readMiningFields()
     m_block.opensEnchanting = m_reader.boolean(u"enchanting"_s, false);
     m_block.opensAnvil = m_reader.boolean(u"anvil"_s, false);
     m_block.opensSmithing = m_reader.boolean(u"smithing"_s, false);
+    m_block.opensGrindstone = m_reader.boolean(u"grindstone"_s, false);
     m_block.opensBeacon = m_reader.boolean(u"beacon"_s, false);
     m_block.beamColour = m_reader.colour(u"beamColour"_s);
     m_block.wearsInto = m_reader.name(u"wearsInto"_s, m_namespace);
@@ -304,29 +305,6 @@ void BlockReader::readAnvilSwap(QcJsonFieldReader &swapReader)
         return;
     }
     m_block.anvilSwap = std::move(swap);
-}
-
-// A monster spawner (decision E-520): its rules; the area's sizes are odd so it centres on the block.
-void BlockReader::readSpawner(QcJsonFieldReader &spawnerReader)
-{
-    using Spawner = QcSpawnerDefinition;
-    Spawner spawner;
-    spawner.isSpawner = true;
-    spawner.mob = spawnerReader.name(u"mob"_s, m_namespace);
-    spawner.range = spawnerReader.number(u"range"_s, spawner.range, 1.0, Spawner::maxRange);
-    spawner.maxNearby = spawnerReader.integer(u"maxNearby"_s, spawner.maxNearby, 1, Spawner::maxNearbyLimit);
-    spawner.nearbyRange = spawnerReader.integer(u"nearbyRange"_s, spawner.nearbyRange, 0, Spawner::maxArea);
-    spawner.count = spawnerReader.integer(u"count"_s, spawner.count, 1, Spawner::maxCount);
-    spawner.minDelay = spawnerReader.number(u"minDelay"_s, spawner.minDelay, 0.05, Spawner::maxDelaySeconds);
-    spawner.maxDelay = spawnerReader.number(u"maxDelay"_s, spawner.maxDelay, spawner.minDelay, Spawner::maxDelaySeconds);
-    spawner.areaX = spawnerReader.integer(u"areaX"_s, spawner.areaX, 1, Spawner::maxArea);
-    spawner.areaY = spawnerReader.integer(u"areaY"_s, spawner.areaY, 1, Spawner::maxArea);
-    spawner.areaZ = spawnerReader.integer(u"areaZ"_s, spawner.areaZ, 1, Spawner::maxArea);
-    spawner.maxLight = spawnerReader.integer(u"maxLight"_s, spawner.maxLight, 0, QcBlockDefinition::maxLightLevel);
-    if (spawnerReader.ok() && (spawner.areaX % 2 == 0 || spawner.areaY % 2 == 0 || spawner.areaZ % 2 == 0)) {
-        spawnerReader.fail(u"the spawn area's sizes must be odd"_s);
-    }
-    m_block.spawner = std::move(spawner);
 }
 
 void BlockReader::readMachine(const QJsonObject &machineJson, QcJsonFieldReader &machineReader)
@@ -620,7 +598,9 @@ void BlockReader::readNamedObjects()
         m_block.campfire = QcCookingParser::parseCampfire(json, nested, m_namespace);
     });
     m_reader.nestedObject(u"bites"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) { m_block.bites = QcCookingParser::parseBites(m_block, nested); });
-    m_reader.nestedObject(u"spawner"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) { readSpawner(nested); });
+    m_reader.nestedObject(u"spawner"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
+        m_block.spawner = QcSpawnerParser::parseSpawner(nested, m_namespace);
+    });
     m_reader.nestedObject(u"sapling"_s, [this](const QJsonObject &object, QcJsonFieldReader &nested) { readSapling(object, nested); });
     m_reader.nestedObject(u"anvilSwap"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) { readAnvilSwap(nested); });
     m_reader.nestedObject(u"sign"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {

@@ -415,7 +415,7 @@ private slots:
         QVERIFY(anyContains(loaded.warnings, u"'workstation' moved to 'workstations'"_s));
         QVERIFY(anyContains(loaded.warnings, u"'workstations' moved to the professions"_s));
         QVERIFY(anyContains(loaded.warnings, u"'villager' names villager settings"_s));
-        QCOMPARE(loaded.content->villageCatalog().settings().workstations.size(), 4);
+        QCOMPARE(loaded.content->villageCatalog().settings().workstations.size(), 5);
     }
 };
 

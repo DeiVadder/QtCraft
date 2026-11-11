@@ -4747,7 +4747,7 @@ Half a block. The clicked half decides whether it lies low or high; a second sla
 
 **Used in**
 
-[Stone vertical slab](#block-qtcraft-stone_vertical_slab)
+[Grindstone](blocks.md#block-qtcraft-grindstone), [Stone vertical slab](#block-qtcraft-stone_vertical_slab)
 
 **Mined with**
 

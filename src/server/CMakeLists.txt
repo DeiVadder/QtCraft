@@ -226,6 +226,7 @@ target_sources(qc_server PRIVATE
     machines/QcServerAnvil.h machines/QcServerAnvil.cpp
     machines/QcServerBeacons.h machines/QcServerBeacons.cpp
     machines/QcServerEnchanting.h machines/QcServerEnchanting.cpp
+    machines/QcServerGrindstone.h machines/QcServerGrindstone.cpp
     machines/QcServerKitchen.h machines/QcServerKitchen.cpp
     machines/QcServerMachines.h machines/QcServerMachines.cpp
     machines/QcServerSmithing.h machines/QcServerSmithing.cpp

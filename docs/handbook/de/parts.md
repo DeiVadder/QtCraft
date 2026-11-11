@@ -4321,7 +4321,7 @@ Ein halber Block. Die angeklickte Hälfte entscheidet, ob sie unten oder oben li
 
 **Wird verwendet für**
 
-[Steinstufe (senkrecht)](#block-qtcraft-stone_vertical_slab)
+[Schleifstein](blocks.md#block-qtcraft-grindstone), [Steinstufe (senkrecht)](#block-qtcraft-stone_vertical_slab)
 
 **Abbaubar mit**
 

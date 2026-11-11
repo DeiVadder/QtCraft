@@ -106,16 +106,9 @@ class QcGameController : public QObject
     Q_PROPERTY(QcTradeController *trade READ trade CONSTANT FINAL)
     // The editor of a sign (decision E-766).
     Q_PROPERTY(QcSignController *sign READ sign CONSTANT FINAL)
-    // The stonecutter's screen (decision E-785).
-    Q_PROPERTY(QcStonecutterController *stonecutter READ stonecutter CONSTANT FINAL)
-    // The enchanting table's screen (decision E-864).
-    Q_PROPERTY(QcEnchantingController *enchanting READ enchanting CONSTANT FINAL)
-    // The anvil's screen (decision E-866).
-    Q_PROPERTY(QcAnvilController *anvil READ anvil CONSTANT FINAL)
-    // The smithing table's screen (decision E-1115).
-    Q_PROPERTY(QcSmithingController *smithing READ smithing CONSTANT FINAL)
-    // The beacon's screen (decision E-1142).
-    Q_PROPERTY(QcBeaconController *beacon READ beacon CONSTANT FINAL)
+    // The screens of the stonecutter, enchanting table, anvil, smithing table, beacon and
+    // grindstone (decision E-1245).
+    Q_PROPERTY(QcWorkstationControllers *workstations READ workstations CONSTANT FINAL)
     // The tree of the adventure guide (decision E-924).
     Q_PROPERTY(QcAdvancementTreeModel *advancements READ advancements CONSTANT FINAL)
     Q_PROPERTY(QcHudState *hud READ hud CONSTANT FINAL)
@@ -173,12 +166,7 @@ public:
     QcPlayerController *player() const { return m_player.get(); }
     QcTradeController *trade() const { return m_trade.get(); }
     QcSignController *sign() const { return m_sign.get(); }
-    const QcWorkstationControllers &workstations() const { return m_workstations; }
-    QcStonecutterController *stonecutter() const { return workstations().stonecutter.get(); }
-    QcEnchantingController *enchanting() const { return workstations().enchanting.get(); }
-    QcAnvilController *anvil() const { return workstations().anvil.get(); }
-    QcSmithingController *smithing() const { return workstations().smithing.get(); }
-    QcBeaconController *beacon() const { return workstations().beacon.get(); }
+    QcWorkstationControllers *workstations() { return &m_workstations; }
     QcAdvancementTreeModel *advancements() const { return m_advancements.get(); }
     QcHudState *hud() const { return m_hud.get(); }
     QcHandbookController *handbook() const { return m_handbook.get(); }

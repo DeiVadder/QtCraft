@@ -63,7 +63,8 @@ bool isSentBy(std::size_t messageIndex, Peer sender)
     if (is.template operator()<QcMsg::Disconnect>() || is.template operator()<QcMsg::CloseMachine>()
         || is.template operator()<QcMsg::CloseTrade>() || is.template operator()<QcMsg::CloseStonecutter>()
         || is.template operator()<QcMsg::CloseEnchanting>() || is.template operator()<QcMsg::CloseAnvil>()
-        || is.template operator()<QcMsg::CloseSmithing>() || is.template operator()<QcMsg::CloseBeacon>()) {
+        || is.template operator()<QcMsg::CloseSmithing>() || is.template operator()<QcMsg::CloseBeacon>()
+        || is.template operator()<QcMsg::CloseGrindstone>()) {
         return true;
     }
 
@@ -86,7 +87,7 @@ bool isSentBy(std::size_t messageIndex, Peer sender)
                                || is.template operator()<QcMsg::ChooseEnchantment>() || is.template operator()<QcMsg::RenameAnvil>()
                                || is.template operator()<QcMsg::ForgeAnvil>() || is.template operator()<QcMsg::PauseRequest>()
                                || is.template operator()<QcMsg::LatencyProbe>() || is.template operator()<QcMsg::ForgeSmithing>()
-                               || is.template operator()<QcMsg::ChooseBeaconEffects>();
+                               || is.template operator()<QcMsg::ChooseBeaconEffects>() || is.template operator()<QcMsg::GrindItem>();
     return clientMessage == (sender == Peer::Client);
 }
 

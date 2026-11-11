@@ -356,6 +356,8 @@ void QcPlayerController::updateInventory()
         block = session.smithing().slotStacks();
     } else if (session.beacon().isOpen()) {
         block = session.beacon().slotStacks();
+    } else if (session.grindstone().isOpen()) {
+        block = session.grindstone().slotStacks();
     }
     m_inventory->setInventory(session.inventory(), session.inventoryMirror().craftingGrid(), session.inventoryMirror().craftingResult(), block,
                               session.inventoryMirror().equipment());

@@ -78,6 +78,7 @@ public:
         Brewing,
         Smithing,
         Beacon,
+        Grindstone,
     };
     Q_ENUM(Overlay)
     // How much of the HUD shows behind the screens (GameController.HudShown in QML, decision
@@ -103,8 +104,8 @@ public:
     // The name of an overlay on the command line (--overlay): "" for none, else "inventory",
     // "creative", "furnace", "chest", "trade", "pause", "settings", "controls", "gamepad", "debug",
     // "texturepacks", "character", "lan", "chat", "sign", "stonecutter", "display", "audio",
-    // "interface", "admin", "enchanting", "anvil", "advancements", "brewing", "smithing" or
-    // "beacon".
+    // "interface", "admin", "enchanting", "anvil", "advancements", "brewing", "smithing",
+    // "beacon" or "grindstone".
     static QString overlayName(Overlay overlay);
     // The pause menu and the screens it opens (settings, character, LAN, manage server) and the
     // advancements (decision E-924): the world waits behind them, and the window draws at the

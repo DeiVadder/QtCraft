@@ -757,7 +757,11 @@ Der Amboss zählt seinen Preis in Stufen wie im Vorbild zusammen. Reparieren mit
 
 **Flüche**
 
-Zwei Verzauberungen sind Flüche: Sie kommen nur aus Truhen, nie vom Zaubertisch. Rüstung mit dem Fluch der Bindung lässt sich nicht ablegen, bis sie zerbricht (außer im Kreativmodus). Ein Gegenstand mit dem Fluch des Verschwindens ist beim Tod weg, statt zu fallen. Ein Amboss überträgt Flüche wie andere Verzauberungen.
+Zwei Verzauberungen sind Flüche: Sie kommen nur aus Truhen, nie vom Zaubertisch. Rüstung mit dem Fluch der Bindung lässt sich nicht ablegen, bis sie zerbricht (außer im Kreativmodus). Ein Gegenstand mit dem Fluch des Verschwindens ist beim Tod weg, statt zu fallen. Ein Amboss überträgt Flüche wie andere Verzauberungen, und ein Schleifstein nimmt sie nicht ab. Tooltips zeigen Flüche rot.
+
+**Der Schleifstein**
+
+Der Schleifstein nimmt Verzauberungen ab wie im Vorbild. Ein verzauberter Gegenstand oder ein verzaubertes Buch in einem der beiden Plätze verliert alle Verzauberungen außer den Flüchen; ein Buch ohne Verzauberungen wird ein einfaches Buch. Zwei Gegenstände derselben Art (einer in jedem Platz) werden einer: beide Haltbarkeiten plus 5 % des Höchstwerts, höchstens voll, mit den Flüchen beider und keiner anderen Verzauberung; zwei Gegenstände ohne Haltbarkeit müssen genau gleich sein, und beide kommen heraus. Danach berechnet ein Amboss den Gegenstand wie neu, bis auf eine Benutzung für jeden Fluch, den er behält. Jede Verzauberung, die geht, zählt die niedrigste Zauberstufe, ab der der Tisch sie in ihrer Stufe anbietet (Schärfe III: 23); von dieser Summe fällt zwischen der Hälfte und allem als Erfahrungskugeln am Schleifstein. Schleifen kostet nichts, und der Schleifstein nutzt sich nie ab.
 
 **Erfahrung und Tod**
 
@@ -769,7 +773,7 @@ Operatoren ändern Erfahrung mit /xp add <Spieler> <Menge> [points|levels] (eine
 
 **Siehe auch**
 
-[Lapislazulierz](blocks.md#block-qtcraft-lapis_ore), [Ofen](blocks.md#block-qtcraft-furnace), [Amboss](blocks.md#block-qtcraft-anvil)
+[Lapislazulierz](blocks.md#block-qtcraft-lapis_ore), [Ofen](blocks.md#block-qtcraft-furnace), [Amboss](blocks.md#block-qtcraft-anvil), [Schleifstein](blocks.md#block-qtcraft-grindstone)
 
 ### <a id="chapter-qtcraft-nether_start"></a>Im Nether beginnen
 

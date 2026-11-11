@@ -34,6 +34,7 @@ target_sources(qc_common PRIVATE
     content/blockbehaviour/QcSignalParser.h content/blockbehaviour/QcSignalParser.cpp
     content/blockbehaviour/QcSpawnerContent.h content/blockbehaviour/QcSpawnerContent.cpp
     content/blockbehaviour/QcSpawnerDefinition.h
+    content/blockbehaviour/QcSpawnerParser.h content/blockbehaviour/QcSpawnerParser.cpp
 )
 target_sources(qc_common PRIVATE
     content/blocks/QcAnchorDefinition.h
@@ -253,6 +254,7 @@ target_sources(qc_common PRIVATE
     gameplay/QcEquipment.h gameplay/QcEquipment.cpp
     gameplay/QcExperience.h gameplay/QcExperience.cpp
     gameplay/QcGameMode.h gameplay/QcGameMode.cpp
+    gameplay/QcGrindstone.h gameplay/QcGrindstone.cpp
     gameplay/QcHanging.h gameplay/QcHanging.cpp
     gameplay/QcInventory.h gameplay/QcInventory.cpp
     gameplay/QcItemStack.h gameplay/QcItemStack.cpp
@@ -337,6 +339,8 @@ target_sources(qc_common PRIVATE
     protocol/QcEntityCodec.cpp
     protocol/QcEntityMessages.h
     protocol/QcFrameReader.h protocol/QcFrameReader.cpp
+    protocol/QcGrindstoneCodec.cpp
+    protocol/QcGrindstoneMessages.h
     protocol/QcInProcessTransport.h protocol/QcInProcessTransport.cpp
     protocol/QcLoginCodec.cpp
     protocol/QcLoginMessages.h

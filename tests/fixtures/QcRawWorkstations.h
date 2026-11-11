@@ -53,6 +53,13 @@ struct QcRawWorkstations
         } else if (std::holds_alternative<QcMsg::CloseBeacon>(message)) {
             beacon.reset();
             beaconState = {};
+        } else if (const auto *grind = std::get_if<QcMsg::OpenGrindstone>(&message)) {
+            grindstone = grind->pos;
+        } else if (const auto *grindState = std::get_if<QcMsg::GrindstoneState>(&message)) {
+            grindstoneState = *grindState;
+        } else if (std::holds_alternative<QcMsg::CloseGrindstone>(message)) {
+            grindstone.reset();
+            grindstoneState = {};
         } else if (const auto *beam = std::get_if<QcMsg::BeaconBeam>(&message)) {
             beams.insert(beam->pos, beam->sections);
         } else {
@@ -77,6 +84,9 @@ struct QcRawWorkstations
     // The open beacon and its state as last sent.
     std::optional<QcBlockPos> beacon;
     QcMsg::BeaconState beaconState;
+    // The open grindstone and its state as last sent.
+    std::optional<QcBlockPos> grindstone;
+    QcMsg::GrindstoneState grindstoneState;
     // The beam last sent for each beacon (no sections: dark).
     QHash<QcBlockPos, QList<QcBeamSection>> beams;
 };

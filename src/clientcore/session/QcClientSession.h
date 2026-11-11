@@ -4,8 +4,9 @@
 #pragma once
 
 // NOLINT(qc-file-length): the session is the client's facade (E-717); one line over with the
-// dimension signal (E-1002) and five over with the beacon's screen (E-1142); moving the screen
-// parts behind an owner of their own is noted as a follow-up of package 83.2.
+// dimension signal (E-1002), 16 over with the screens of the beacon (E-1142), the shade chest
+// and the grindstone (E-1244); moving the screen parts behind an owner of their own is noted as a
+// follow-up of package 83.2.
 
 #include "clientcore/admin/QcClientAdmin.h"
 #include "clientcore/camera/QcViewCamera.h"
@@ -25,6 +26,7 @@
 #include "clientcore/session/QcClientBossBars.h"
 #include "clientcore/session/QcClientDebugSubscription.h"
 #include "clientcore/session/QcClientEnchanting.h"
+#include "clientcore/session/QcClientGrindstone.h"
 #include "clientcore/session/QcClientEntities.h"
 #include "clientcore/session/QcClientLogin.h"
 #include "clientcore/session/QcClientMachineScreen.h"
@@ -218,6 +220,10 @@ public:
     QcClientSmithing &smithing() { return m_smithing; }
     /*! Returns the smithing table's screen the server opened, read-only. */
     const QcClientSmithing &smithing() const { return m_smithing; }
+    /*! Returns the grindstone's screen the server opened (decision E-1244). */
+    QcClientGrindstone &grindstone() { return m_grindstone; }
+    /*! Returns the grindstone's screen the server opened, read-only. */
+    const QcClientGrindstone &grindstone() const { return m_grindstone; }
     /*! Returns the beacon's screen the server opened (decision E-1142). */
     QcClientBeacon &beacon() { return m_beacon; }
     /*! Returns the beacon's screen the server opened, read-only. */
@@ -431,6 +437,7 @@ private:
     QcClientEnchanting m_enchanting;
     QcClientAnvil m_anvil;
     QcClientSmithing m_smithing;
+    QcClientGrindstone m_grindstone;
     QcClientBeacon m_beacon;
     QcClientBossBars m_bossBars;
     QcHandActions m_hand{{m_prediction, m_inventory, m_entities, m_vitals},
