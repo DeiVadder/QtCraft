@@ -495,7 +495,7 @@ slot_broker_changed() {
         git diff --name-only "$BASE_BRANCH...HEAD"
         git diff --name-only HEAD
         git ls-files --others --exclude-standard scripts
-    } | grep -qE '^scripts/(qc-slot\.py|tests/test_qc_slot\.py|wait-quiet\.sh|quiet-lock\.sh|verify\.sh|bench-ab\.sh)$'
+    } | grep -qE '^scripts/(qc-slot\.py|qc_slot_platform\.py|tests/test_qc_slot\.py|wait-quiet\.sh|quiet-lock\.sh|verify\.sh|bench-ab\.sh)$'
 }
 if [ "$MODE" = full ] || slot_broker_changed; then
     step "check-slot-broker" python3 scripts/tests/test_qc_slot.py
