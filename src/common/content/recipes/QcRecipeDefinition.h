@@ -28,6 +28,10 @@ struct QcRecipeDefinition
     QString resultItem;
     /*! Items it makes (\c {"count"} in \c {"result"}, 1 to 64). */
     int resultCount = 1;
+    /*! It takes a filled portable container in place of its empty one and gives that stack's data,
+        contents and all, to its result (\c {"keepsContents"}, a shell box's dyeing, decision
+        E-1215; QcContainerCrafting). Server side only. */
+    bool keepsContents = false;
 
     /*! Returns the width of the pattern; 0 without one. */
     int width() const { return pattern.isEmpty() ? 0 : static_cast<int>(pattern.first().size()); }

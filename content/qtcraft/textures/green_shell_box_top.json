@@ -1,0 +1,31 @@
+{
+    "name": "green_shell_box_top",
+    "pattern": "icon",
+    "primary": "#4a7a28",
+    "variation": 0.0,
+    "seed": 9339,
+    "palette": {
+        "B": "#4a7a28",
+        "L": "#779b5d",
+        "D": "#2d4b18",
+        "S": "#1d3010"
+    },
+    "bitmap": [
+        "DDDDDDDDDDDDDDDD",
+        "DLLLLLLLLLLLLLLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBDDDDDDDDBBLD",
+        "DLBBDBBBBBBDBBLD",
+        "DLBBDBLLLLBDBBLD",
+        "DLBBDBLBBLBDBBLD",
+        "DLBBDBLBBLBDBBLD",
+        "DLBBDBLLLLBDBBLD",
+        "DLBBDBBBBBBDBBLD",
+        "DLBBDDDDDDDDBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLLLLLLLLLLLLLLD",
+        "DDDDDDDDDDDDDDDD"
+    ]
+}

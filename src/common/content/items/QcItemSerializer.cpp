@@ -37,9 +37,10 @@ void writeUses(QDataStream &stream, const QcItemDefinition &item)
     stream << static_cast<quint8>(item.dial);
     // A map (decision E-804): the client sends the use of an empty one and draws a filled one.
     stream << static_cast<quint8>(item.map);
-    // A portable container (a backpack, decision E-832): the client sends its use in the air as
-    // ConsumeItem and lists its contents in the tooltip.
-    stream << item.portableContainer;
+    // A portable container (a backpack, decision E-832): the client lists its contents in the
+    // tooltip and sends the use in the air of one that opens from the hand as ConsumeItem
+    // (decision E-1215).
+    stream << item.portableContainer << item.opensFromHand;
     // An enchanted book (decision E-873): its enchantments do not work while it is held, also in
     // the client's mining prediction (QcEnchanting::levelOf).
     stream << item.storesEnchantments;
@@ -170,7 +171,7 @@ void writeHanging(QDataStream &stream, const std::optional<QcHangingDefinition> 
         return std::nullopt;
     }
     item.map = static_cast<QcMapItem>(map);
-    stream >> item.portableContainer >> item.storesEnchantments;
+    stream >> item.portableContainer >> item.opensFromHand >> item.storesEnchantments;
     return item;
 }
 

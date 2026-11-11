@@ -62,6 +62,8 @@ QcMovementEffects movement(const QcContentRegistry &content, const QList<QcStatu
     moves.speed = static_cast<float>(QcStatusEffects::speedFactor(content, effects));
     const double jump = 1.0 + levelSum(content, effects, [](const QcEffectDefinition &kind) { return kind.jump; });
     moves.jump = static_cast<float>(std::clamp(jump, 0.0, maxJumpFactor));
+    const double rise = levelSum(content, effects, [](const QcEffectDefinition &kind) { return kind.levitation; });
+    moves.rise = static_cast<float>(std::clamp(rise, 0.0, QcEffectDefinition::fastestRise));
     forEachKind(content, effects, [&moves](const QcEffectDefinition &kind, int) {
         const float limit = static_cast<float>(kind.maxFallSpeed);
         if (limit > 0.0f) {

@@ -1,0 +1,31 @@
+{
+    "name": "purple_shell_box_top",
+    "pattern": "icon",
+    "primary": "#7a36a8",
+    "variation": 0.0,
+    "seed": 9333,
+    "palette": {
+        "B": "#7a36a8",
+        "L": "#9b68bd",
+        "D": "#4b2168",
+        "S": "#301543"
+    },
+    "bitmap": [
+        "DDDDDDDDDDDDDDDD",
+        "DLLLLLLLLLLLLLLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBDDDDDDDDBBLD",
+        "DLBBDBBBBBBDBBLD",
+        "DLBBDBLLLLBDBBLD",
+        "DLBBDBLBBLBDBBLD",
+        "DLBBDBLBBLBDBBLD",
+        "DLBBDBLLLLBDBBLD",
+        "DLBBDBBBBBBDBBLD",
+        "DLBBDDDDDDDDBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLLLLLLLLLLLLLLD",
+        "DDDDDDDDDDDDDDDD"
+    ]
+}

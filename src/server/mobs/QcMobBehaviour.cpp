@@ -3,6 +3,8 @@
 
 #include "server/mobs/QcMobBehaviour.h"
 
+#include "common/gameplay/QcEffectRules.h"
+
 #include "server/core/QcServerWorld.h"
 #include "server/mobbrains/QcMobHover.h"
 #include "server/mobbrains/QcMobSteering.h"
@@ -42,6 +44,7 @@ QcMobBehaviour::QcMobBehaviour(std::shared_ptr<const QcContentRegistry> content,
     , m_tameNeutral(m_random, m_paths, m_neutral)
     , m_drifters(m_random)
     , m_hydras(m_random)
+    , m_shells(m_random)
     , m_fish(m_random)
 {
     for (const QcMobDefinition &definition : m_content->mobs()) {
@@ -73,6 +76,9 @@ QcMobBehaviour::QcMobBehaviour(std::shared_ptr<const QcContentRegistry> content,
             break;
         case QcMobDefinition::Ai::Hydra:
             m_brains.push_back(&m_hydras);
+            break;
+        case QcMobDefinition::Ai::Shell:
+            m_brains.push_back(&m_shells);
             break;
         }
         // A tameable kind (passive or neutral, QcMobReader) thinks tame or wild (decision E-480).
@@ -201,7 +207,8 @@ void QcMobBehaviour::update(qsizetype index, QcCreature &mob, const QcMobBrain::
         hover(mob, definition, context, apart(index, mob, steering), yawBefore);
         return;
     }
-    walk(mob, definition, context.world, withCrowd(index, mob, context.world, steering));
+    // A shell sits where it is: no crowd and no player pushes it (decision E-1210).
+    walk(mob, definition, context.world, definition.shell ? steering : withCrowd(index, mob, context.world, steering));
 }
 
 QcPhysics::Steering QcMobBehaviour::adjusted(const QcCreature &mob, const QcMobDefinition &definition, const QcMobBrain::Context &context,
@@ -209,6 +216,8 @@ QcPhysics::Steering QcMobBehaviour::adjusted(const QcCreature &mob, const QcMobD
 {
     if (mob.effects) {
         steering.speed *= mob.effects->speedFactor(*m_content);
+        // Levitation lifts creatures too (decision E-1212).
+        steering.rise = static_cast<double>(QcEffectRules::movement(*m_content, mob.effects->all()).rise);
     }
     // Slimes move by hops (decision E-1055).
     steering.jump = steering.jump || (definition.hops && steering.wish.length() > 0.0);

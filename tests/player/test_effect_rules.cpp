@@ -465,6 +465,33 @@ private slots:
         QVERIFY(player().motion.onGround);
     }
 
+    void levitationLiftsThePlayerAsTheClientPredicts()
+    {
+        stage();
+        give(u"levitation"_s, 60, 2);
+        // The client steps its own copy with the effects it was told, the server the inputs.
+        QcEntityMotion predicted = player().motion;
+        QcPlayerInput intent;
+        intent.effects = QcEffectRules::movement(*m_content, m_client->effects);
+        QCOMPARE(intent.effects.rise, 2.0f);
+        for (int tick = 0; tick < 20; ++tick) {
+            input({});
+            predicted.stepPlayer(intent, m_server->world(), QcPhysics::tickDuration, QcMovement::Walk);
+        }
+        QVERIFY2(player().motion.position.y > m_feet.y + 1.0, qPrintable(QString::number(player().motion.position.y - m_feet.y)));
+        QVERIFY2(std::abs(predicted.position.y - player().motion.position.y) < 1e-6,
+                 qPrintable(u"%1 predicted, %2 on the server"_s.arg(predicted.position.y).arg(player().motion.position.y)));
+
+        // When it ends he falls again.
+        chat(u"/effect clear Raw levitation"_s);
+        ticks(1);
+        QcTestUtil::pump();
+        for (int tick = 0; tick < 5; ++tick) {
+            input({});
+        }
+        QVERIFY2(player().motion.velocity.y < 0.0, qPrintable(QString::number(player().motion.velocity.y)));
+    }
+
     void slowFallingSparesOnlyTheFallItHolds()
     {
         stage();
@@ -676,7 +703,7 @@ private slots:
 
     void theWireCarriesCountAndExtraHealth()
     {
-        QCOMPARE(QcProtocol::version, 98u);
+        QCOMPARE(QcProtocol::version, 99u);
         QcMsg::PlayerHealth health;
         health.absorption = 6.5;
         health.movementEpoch = 300;

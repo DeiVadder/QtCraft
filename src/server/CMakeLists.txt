@@ -258,6 +258,8 @@ target_sources(qc_server PRIVATE
     mobbrains/QcMobSteering.h mobbrains/QcMobSteering.cpp
     mobbrains/QcMobTeleport.h mobbrains/QcMobTeleport.cpp
     mobbrains/QcNeutralBrain.h mobbrains/QcNeutralBrain.cpp
+    mobbrains/QcShellBrain.h mobbrains/QcShellBrain.cpp
+    mobbrains/QcShellState.h mobbrains/QcShellState.cpp
     mobbrains/QcTameBrain.h mobbrains/QcTameBrain.cpp
     mobbrains/QcTameState.h
 )

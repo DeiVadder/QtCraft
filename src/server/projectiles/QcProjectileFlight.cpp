@@ -8,6 +8,7 @@
 
 #include <QtMath>
 
+#include <algorithm>
 #include <cmath>
 #include <optional>
 
@@ -174,6 +175,25 @@ Step step(const QcBlockAccess &world, QcProjectile &projectile, const QcProjecti
 
     motion.position = end;
     return {};
+}
+
+QcVec3 homedVelocity(const QcProjectile &projectile, const QcProjectileDefinition &definition, const QList<Body> &bodies, double dt)
+{
+    const auto target = std::ranges::find(bodies, projectile.homingTarget, &Body::id);
+    const QcVec3 velocity = projectile.motion.velocity;
+    if (target == bodies.end()) {
+        return velocity;
+    }
+    const QcVec3 towards = (target->box.min + target->box.max) * 0.5 - projectile.motion.position;
+    if (towards.length() < 1e-6) {
+        return velocity;
+    }
+    // The same speed, turned a share of the way towards the target per 1/20 s, as the reference's
+    // bullet eases towards its aim.
+    const QcVec3 wanted = towards.normalized() * velocity.length();
+    const double share = 1.0 - std::pow(1.0 - definition.homing, dt * QcPhysics::tickRate);
+    const QcVec3 turned = velocity + (wanted - velocity) * share;
+    return turned.length() < 1e-9 ? wanted : turned.normalized() * velocity.length();
 }
 
 double damageAt(const QcProjectileDefinition &definition, double speed, double factor)

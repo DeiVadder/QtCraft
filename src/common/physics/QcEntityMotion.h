@@ -52,7 +52,7 @@ struct QcEntityMotion
     bool operator==(const QcEntityMotion &) const = default;
 
 private:
-    // The vertical velocity in air after one tick: gravity, jumping and ladders.
+    // The vertical velocity in air after one tick: levitation, or gravity, jumping and ladders.
     [[nodiscard]] double airVelocityY(const QcPhysics::Steering &steering, QcPhysics::BodySize size, const QcBlockAccess &world,
                                       double dt) const;
     // Takes over a move: the new position, standing on ground and the velocity blocked by walls.

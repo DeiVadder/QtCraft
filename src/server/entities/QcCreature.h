@@ -19,6 +19,7 @@
 #include "server/guardians/QcGuardPost.h"
 #include "server/mobbrains/QcArcherState.h"
 #include "server/mobbrains/QcDrifterState.h"
+#include "server/mobbrains/QcShellState.h"
 #include "server/mobbrains/QcTameState.h"
 #include "server/pathing/QcMobPath.h"
 #include "server/villages/QcVillager.h"
@@ -160,6 +161,16 @@ struct QcCreature : QcEntity
     quint32 vehicle = 0;
     /*! The heading and charge of a drifter (QcMobDefinition::Ai::Drifter, decision E-1053). */
     QcComponent<QcDrifterState> drifter;
+    /*! The lid, peeks and shots of a creature in a shell (QcMobDefinition::Ai::Shell, decision
+        E-1210). */
+    QcComponent<QcShellState> shell;
+    /*! The creature it hunts (QcMobDefinition::hunts, a shadewalker's mite, decision E-1213);
+        0 for none. Not saved. */
+    quint32 prey = 0;
+    /*! Seconds it has lived since it came (QcMobDefinition::lifeSeconds, decision E-1213). Not
+        saved: only kept creatures (persistent or named) are saved, and those never reach their
+        end, as the role model's endermite ages only while it is not kept. */
+    double lived = 0.0;
     /*! The charge, heads and targets of a charred hydra (QcMobDefinition::Ai::Hydra, decision
         E-1126). */
     QcComponent<QcHydraState> hydra;
@@ -190,7 +201,7 @@ struct QcCreature : QcEntity
     /*! Owner, sitting and collar of a creature of a tameable kind (QcMobDefinition::tameable,
         decision E-480): a component only tamed creatures have. Saved with it. */
     QcComponent<QcTameState> tame;
-    /*! Whether a player built it, its prey and its anger (QcMobDefinition::Ai::Golem, decision
+    /*! Whether a player built it and its anger (QcMobDefinition::Ai::Golem, decision
         E-471): a component only creatures with the golem AI have. */
     QcComponent<QcGolemState> golem;
     /*! Status effects (decision E-450): a component only creatures that have any carry
@@ -248,6 +259,15 @@ struct QcCreature : QcEntity
     [[nodiscard]] QcHurtWindow::Take wouldTake(double amount) const
     {
         return hydra && hydra->charging() ? QcHurtWindow::Take::Ignored : hurt.wouldTake(amount);
+    }
+    /*! Takes \a amount from its health; a creature in a shell counts the hurt
+        (QcShellState::hurts, decision E-1210). */
+    void loseHealth(double amount)
+    {
+        health -= amount;
+        if (shell && amount > 0.0) {
+            ++shell->hurts;
+        }
     }
     /*! A fresh hurt took: it shows (hurtThisTick, hurtUnsent), and a hydra notes it
         (QcHydraState::noteHurt). */

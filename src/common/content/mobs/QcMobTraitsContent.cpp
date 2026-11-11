@@ -198,6 +198,20 @@ QStringList checkGoldFolk(const QcContentRegistry &content, const QcMobDefinitio
 
 namespace QcMobTraitsContent {
 
+// The kinds of the creatures it hunts (decision E-1213); a name without a creature is left out.
+[[nodiscard]] static Part<QList<QcCreatureKindId>> resolveHunts(const QcContentRegistry &content, const QcMobDefinition &mob)
+{
+    Part<QList<QcCreatureKindId>> result{QList<QcCreatureKindId>{}, {}};
+    for (const QString &prey : std::as_const(mob.hunts)) {
+        if (const std::optional<QcCreatureKindId> kind = content.mobKind(prey)) {
+            result.value->append(*kind);
+        } else {
+            result.warnings.append(u"creature '%1': unknown creature '%2' in 'hunts', left out"_s.arg(mob.name, prey));
+        }
+    }
+    return result;
+}
+
 Resolved resolve(const QcContentRegistry &content, const QcMobDefinition &mob)
 {
     Part<QcTameDefinition> tame = resolveTame(content, mob);
@@ -205,8 +219,14 @@ Resolved resolve(const QcContentRegistry &content, const QcMobDefinition &mob)
     Part<QcMobDrinkDefinition> drinks = resolveDrinks(content, mob);
     Part<QcCarryDefinition> carries = resolveCarries(content, mob);
     Part<QcFamilyDefinition> family = resolveFamily(content, mob);
-    return {std::move(tame.value), std::move(crumbles.value), std::move(drinks.value), std::move(carries.value), std::move(family.value),
-            tame.warnings + crumbles.warnings + drinks.warnings + carries.warnings + family.warnings + checkGoldFolk(content, mob)};
+    const Part<QList<QcCreatureKindId>> hunts = resolveHunts(content, mob);
+    return {std::move(tame.value),
+            std::move(crumbles.value),
+            std::move(drinks.value),
+            std::move(carries.value),
+            std::move(family.value),
+            hunts.value.value_or(QList<QcCreatureKindId>{}),
+            tame.warnings + crumbles.warnings + drinks.warnings + carries.warnings + family.warnings + hunts.warnings + checkGoldFolk(content, mob)};
 }
 
 } // namespace QcMobTraitsContent

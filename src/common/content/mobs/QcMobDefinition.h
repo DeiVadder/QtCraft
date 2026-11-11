@@ -11,6 +11,7 @@
 #include "common/content/mobs/QcHydraDefinition.h"
 #include "common/content/mobs/QcMobDrinkDefinition.h"
 #include "common/content/mobs/QcMobTraits.h"
+#include "common/content/mobs/QcShellDefinition.h"
 #include "common/core/QcCreatureKindId.h"
 #include "common/core/QcIdList.h"
 #include "common/core/QcVec3.h"
@@ -53,6 +54,12 @@ struct QcMobPart
     double spin = 0.0;
     /*! The fastest \c {spin}. */
     static constexpr double maxSpin = 720.0;
+    /*! Metres the box rises while the creature's shell is open, times how far it is open
+        (\c {"lift"}, -maxLift to maxLift; the shellward's lid, decision E-1211): a creature with
+        such a box sends how far its shell is open as its pitch (QcMsg::shellOpenAt). */
+    double lift = 0.0;
+    /*! The largest \c {lift} either way. */
+    static constexpr double maxLift = 2.0;
 };
 
 /*! \brief How a creature finds its way (decision E-423), from its data (\c {abilities}); the path
@@ -157,7 +164,8 @@ struct QcMobDefinition
         guardians keep to the zone they guard and chase only players who come within
         \c {guardLeash} of it (only with \c {hostile}, decision E-594), the hydra flies with three
         heads and shoots skulls at whatever lives and is not undead (only with \c {hostile} and
-        \c {hydra}, decision E-1126). Server side only. */
+        \c {hydra}, decision E-1126), shells sit on a block, open and shoot at players they see
+        (only with \c {hostile}, \c {shell} and \c {archer}, decision E-1210). Server side only. */
     enum class Ai : quint8 {
         Passive, // wanders and flees
         Hostile, // chases players
@@ -167,7 +175,8 @@ struct QcMobDefinition
         Golem, // guards villagers
         Guardian, // guards a zone
         Drifter, // drifts without paths; a hostile one shoots what it sees
-        Hydra // the three-headed boss: flies and shoots skulls
+        Hydra, // the three-headed boss: flies and shoots skulls
+        Shell // sits in a shell, opens and shoots
     };
     /*! Its AI (\c {"ai"}); without the key: Villager for villagers, Hostile for hostile
         creatures, else Passive. */
@@ -200,6 +209,17 @@ struct QcMobDefinition
     std::optional<QcRideDefinition> ride;
     /*! The three-headed boss (\c {"hydra"}, Ai::Hydra, decision E-1125). */
     std::optional<QcHydraDefinition> hydra;
+    /*! Its shell (\c {"shell"}, Ai::Shell, decision E-1210). Server side only. */
+    std::optional<QcShellDefinition> shell;
+    /*! Kinds of creatures it hunts while no player angers it (\c {"hunts"}, a shadewalker's mites,
+        decision E-1213; only the neutral AI), and their kinds (QcContentRegistry::finish leaves
+        out unknown names with a warning). Server side only. \qcshared */
+    QStringList hunts;
+    QList<QcCreatureKindId> huntKinds;
+    /*! Seconds a creature of this kind lives unless it is kept (persistent or named;
+        \c {"lifeSeconds"}, the mite's 120 like the reference's 2400 ticks, decision E-1213); 0
+        for ever. Server side only. */
+    double lifeSeconds = 0.0;
     /*! Its boss bar (\c {"bossBar"}, decision E-1127); none for an ordinary creature. */
     std::optional<QcBossBarDefinition> bossBar;
     /*! What it falls apart into (\c {splits}, decision E-1055). Server side only. */

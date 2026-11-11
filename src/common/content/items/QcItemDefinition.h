@@ -252,6 +252,9 @@ struct QcItemDefinition
         \c {container.portable}): the item carries the block's contents, stacks to one, opens
         from the hand and never goes into a portable container. Reaches the client. */
     bool portableContainer = false;
+    /*! A portable container that opens from the hand (the block's \c {container.fromHand}: a
+        backpack, not a shell box, decision E-1215). Reaches the client. */
+    bool opensFromHand = false;
 
     /*! Returns the \a damage a stack of this item may carry (decision E-798): worn uses below
         the durability, else 0 (the map id of a filled map is item data, decision E-823). */

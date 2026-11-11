@@ -428,6 +428,11 @@ using namespace QcPhysics;
 double QcEntityMotion::airVelocityY(const Steering &steering, BodySize size, const QcBlockAccess &world, double dt) const
 {
     double velocityY = velocity.y;
+    if (steering.rise > 0.0) {
+        // Levitation eases it towards its lift; only out of liquids, as in the role model
+        // (decision E-1212).
+        return velocityY + (steering.rise - velocityY) * (1.0 - std::pow(1.0 - levitationEase, dt * tickRate));
+    }
     if (steering.jump && onGround) {
         // Mud keeps a jump low (decision E-207).
         velocityY = jumpVelocity * surfaceUnder(world, position).jump * steering.jumpFactor;
@@ -627,6 +632,7 @@ void QcEntityMotion::stepPlayer(const QcPlayerInput &input, const QcBlockAccess 
           .push = input.push,
           .keepsToEdges = input.sneak,
           .jumpFactor = static_cast<double>(input.effects.jump),
-          .maxFallSpeed = static_cast<double>(input.effects.maxFallSpeed)},
+          .maxFallSpeed = static_cast<double>(input.effects.maxFallSpeed),
+          .rise = static_cast<double>(input.effects.rise)},
          {playerWidth, playerHeight}, world, dt);
 }

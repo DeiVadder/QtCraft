@@ -209,7 +209,7 @@ A hopper from above fills the ingredient, a hopper from the side fills bottles a
 
 **Base and effects**
 
-Nearly every potion starts as a water bottle with nether wart, which makes an odd potion. An odd potion then takes the ingredient of the effect: sugar for swiftness, gilded melon slice for healing, spider eye for poison, magma cream for fire resistance, golden carrot for night vision, Ember Dust for strength and a wailer tear for regeneration. A fermented spider eye in a water bottle makes a potion of weakness. Other ingredients on water only give a plain potion, glowstone dust a thick one.
+Nearly every potion starts as a water bottle with nether wart, which makes an odd potion. An odd potion then takes the ingredient of the effect: sugar for swiftness, gilded melon slice for healing, spider eye for poison, magma cream for fire resistance, golden carrot for night vision, Ember Dust for strength, a wailer tear for regeneration and void membrane for slow falling. A fermented spider eye in a water bottle makes a potion of weakness. Other ingredients on water only give a plain potion, glowstone dust a thick one.
 
 **Longer, stronger, thrown, turned**
 
@@ -881,9 +881,17 @@ There is no portal back yet: the exit portal in the middle of the main island st
 
 Shadewalkers are at home in the End and appear on its islands in great numbers, wherever no torch shines. They leave you alone as long as you do not look them in the face.
 
+**Shellwards and mites**
+
+Shellwards sit in their shells on the blocks of the End and do not move. Shut, they take little damage and arrows bounce off; they open to look out now and then and fully when they see you, and then they shoot slow sparks that follow you around corners. A spark hurts and makes you levitate for ten seconds: you rise about a block a second and fall when it ends, so fight them near the ground or with a potion of slow falling at hand. A shellward hurt below half its health may teleport a few blocks away. Half of them drop their shell. Shade mites come out of thrown shade pearls, one in twenty, live two minutes and drop void dust; shadewalkers chase them.
+
+**Shell boxes**
+
+Two shellward shells above and below a chest make a shell box with 27 slots. Break it and everything stays inside: it drops as a single item that you can carry, put in a chest and place again elsewhere. It opens only where it stands. Neither a shell box nor a backpack fits into a shell box, and no shell box fits into a backpack. Craft a shell box with a dye to give it one of 16 colours; a filled one keeps its contents.
+
 **See also**
 
-[End Stone](blocks.md#block-qtcraft-end_stone), [Obsidian](blocks.md#block-qtcraft-obsidian), [Bedrock](blocks.md#block-qtcraft-bedrock), [Iron bars](blocks.md#block-qtcraft-iron_bars), [Shade Eye](items.md#item-qtcraft-shade_eye), [End portal frame](blocks.md#block-qtcraft-end_portal_frame), [End portal](blocks.md#block-qtcraft-end_portal)
+[End Stone](blocks.md#block-qtcraft-end_stone), [Obsidian](blocks.md#block-qtcraft-obsidian), [Bedrock](blocks.md#block-qtcraft-bedrock), [Iron bars](blocks.md#block-qtcraft-iron_bars), [Shade Eye](items.md#item-qtcraft-shade_eye), [End portal frame](blocks.md#block-qtcraft-end_portal_frame), [End portal](blocks.md#block-qtcraft-end_portal), [Shell box](blocks.md#block-qtcraft-shell_box), [Shellward Shell](items.md#item-qtcraft-shellward_shell), [Void Membrane](items.md#item-qtcraft-void_membrane)
 
 ### <a id="chapter-qtcraft-creatures"></a>Creatures
 

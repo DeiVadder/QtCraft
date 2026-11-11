@@ -14,7 +14,8 @@
 
     Players and creatures carry effects of these kinds (QcStatusEffects). What the fields add up to
     for a body stands in QcEffectRules (decision E-992). The content sync sends the looks, what the
-    client's prediction steps with (\c {speed}, \c {jump}, \c {maxFallSpeed}), the mining time
+    client's prediction steps with (\c {speed}, \c {jump}, \c {maxFallSpeed}, \c {levitation}), the
+    mining time
     (\c {mining}), \c {nightVision} and \c {visibility}; the rest acts on the server only. */
 struct QcEffectDefinition
 {
@@ -22,6 +23,8 @@ struct QcEffectDefinition
     static constexpr int maxLevel = 10;
     /*! The largest \c {maxFallSpeed} in m/s. */
     static constexpr double fastestFallLimit = 60.0;
+    /*! The largest \c {levitation} per level in m/s. */
+    static constexpr double fastestRise = 10.0;
     /*! The largest \c {food} and \c {saturation} per level. */
     static constexpr int maxFoodPerAct = 20;
 
@@ -92,6 +95,10 @@ struct QcEffectDefinition
     /*! The fastest a player falls in m/s while it lasts, 0 for no limit; a limited fall does no
         damage (\c {"maxFallSpeed"}, slow falling). */
     double maxFallSpeed = 0.0;
+    /*! Upward speed in m/s per level a body is lifted towards while it lasts, without gravity, in
+        air and in liquids (\c {"levitation"}, 0 to fastestRise; levitation: 1.0, the reference's
+        0.05 blocks per tick per level; decision E-1212). Flying players are not lifted. */
+    double levitation = 0.0;
     /*! Share of the mining speed it adds per level (haste: 0.2 like the reference), in [-1, 10]. */
     double mining = 0.0;
     /*! Extra health per level on top of the hearts while it lasts (absorption: 4); blows take it

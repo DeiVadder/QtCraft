@@ -8,6 +8,8 @@
 
 #include <QRandomGenerator>
 
+#include <functional>
+
 class QcPathPlanner;
 
 /*! \brief The brain of passive creatures (QcMobDefinition::Ai::Passive, decision E-423): they
@@ -45,6 +47,29 @@ protected:
         or a blow in melee, in the tick of \a context; a new path only when it \a mayPlan. */
     QcPhysics::Steering chase(QcCreature &mob, const QcMobDefinition &definition, const QcMobManager::PlayerView &target,
                               const Context &context, bool mayPlan);
+    /*! Returns the steering of \a mob of the kind \a definition along a path towards \a target at
+        its chase speed, facing it, in the tick of \a context; a new path only when it \a mayPlan
+        (a golem after its prey, a shadewalker after a mite). */
+    QcPhysics::Steering pursue(QcCreature &mob, const QcMobDefinition &definition, const QcVec3 &target, const Context &context,
+                               bool mayPlan);
+    /*! Returns whether a body of \a body size at \a position is within the reach of \a mob of the
+        kind \a definition and seen from its eyes in \a world. */
+    static bool inReach(const QcCreature &mob, const QcMobDefinition &definition, const QcVec3 &position, QcPhysics::BodySize body,
+                        const QcBlockAccess &world);
+    /*! Turns \a mob of the kind \a definition to \a target and returns whether its blow is ready:
+        then it strikes now and waits its attack cooldown. */
+    static bool readyToStrike(QcCreature &mob, const QcMobDefinition &definition, const QcVec3 &target);
+    /*! Returns the creature \a mob of the kind \a definition hunts in the tick of \a context: its
+        prey (QcCreature::prey) while \a isPrey still holds for it, else, when it \a looks, the
+        nearest creature it sees within its sight range for which \a isPrey holds (nullptr: none),
+        which becomes its prey. */
+    static const QcCreature *hunted(QcCreature &mob, const QcMobDefinition &definition, const Context &context, bool looks,
+                                    const std::function<bool(const QcCreature &)> &isPrey);
+    /*! Returns the steering of \a mob of the kind \a definition after \a hunted in the tick of
+        \a context: a blow when it is in reach, else along a path towards it (a new one only when
+        it \a mayPlan). */
+    QcPhysics::Steering strikeOrPursue(QcCreature &mob, const QcMobDefinition &definition, const QcCreature &hunted, const Context &context,
+                                       bool mayPlan);
 
 private:
     QRandomGenerator &m_random;

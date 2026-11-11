@@ -1,0 +1,12 @@
+{
+    "name": "lime_shell_box_from_dye",
+    "type": "shapeless",
+    "ingredients": [
+        "#shell_boxes",
+        "lime_dye"
+    ],
+    "keepsContents": true,
+    "result": {
+        "item": "lime_shell_box"
+    }
+}

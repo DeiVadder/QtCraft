@@ -16,5 +16,7 @@ void QcCreature::addBrainState(const QcMobDefinition &definition)
         hydra.emplace();
     } else if (definition.ai == Ai::Golem) {
         golem.emplace();
+    } else if (definition.ai == Ai::Shell) {
+        shell.emplace();
     }
 }

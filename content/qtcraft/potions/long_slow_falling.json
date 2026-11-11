@@ -1,0 +1,11 @@
+{
+    "name": "long_slow_falling",
+    "variantOf": "slow_falling",
+    "variant": "long",
+    "effects": [
+        {
+            "effect": "slow_falling",
+            "seconds": 240
+        }
+    ]
+}

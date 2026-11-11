@@ -24,9 +24,10 @@ namespace {
         QcMobPart part;
         quint8 tint = 0;
         stream >> part.from.x >> part.from.y >> part.from.z >> part.to.x >> part.to.y >> part.to.z >> part.texture >> tint >> part.sitOffset.x
-            >> part.sitOffset.y >> part.sitOffset.z >> part.tentacle >> part.saddled >> part.armour >> part.spin;
+            >> part.sitOffset.y >> part.sitOffset.z >> part.tentacle >> part.saddled >> part.armour >> part.spin
+            >> part.lift;
         const bool tinted = tint == static_cast<quint8>(QcTint::None) || tint == static_cast<quint8>(QcTint::Collar);
-        if (!tinted || !(std::abs(part.spin) <= QcMobPart::maxSpin)) {
+        if (!tinted || !(std::abs(part.spin) <= QcMobPart::maxSpin) || !(std::abs(part.lift) <= QcMobPart::maxLift)) {
             return std::nullopt;
         }
         part.tint = static_cast<QcTint>(tint);
@@ -76,7 +77,8 @@ void writeMob(QDataStream &stream, const QcMobDefinition &mob)
            << static_cast<quint32>(mob.parts.size());
     for (const QcMobPart &part : mob.parts) {
         stream << part.from.x << part.from.y << part.from.z << part.to.x << part.to.y << part.to.z << part.texture << static_cast<quint8>(part.tint)
-               << part.sitOffset.x << part.sitOffset.y << part.sitOffset.z << part.tentacle << part.saddled << part.armour << part.spin;
+               << part.sitOffset.x << part.sitOffset.y << part.sitOffset.z << part.tentacle << part.saddled << part.armour << part.spin
+               << part.lift;
     }
     stream << mob.skeleton << mob.outfit << mob.cape << mob.armsForward << mob.villager << mob.ambientSound << mob.hurtSound << mob.deathSound
            << mob.flying << static_cast<qint32>(mob.glow) << mob.catchWith << mob.catchItem << static_cast<quint32>(mob.breeding.food.size());

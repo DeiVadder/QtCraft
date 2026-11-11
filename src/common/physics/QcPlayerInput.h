@@ -20,6 +20,8 @@ struct QcMovementEffects
     float jump = 1.0f;
     /*! The fastest he falls in m/s (slow falling), 0 for no limit. */
     float maxFallSpeed = 0.0f;
+    /*! The upward speed in m/s he is lifted towards (levitation, decision E-1212), 0 for none. */
+    float rise = 0.0f;
 
     bool operator==(const QcMovementEffects &) const = default;
 };

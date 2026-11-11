@@ -50,6 +50,9 @@
         "reach": 2
     },
     "waterDamage": 1.0,
+    "hunts": [
+        "shade_mite"
+    ],
     "spawn": {
         "maxGroup": 1,
         "weight": 10,

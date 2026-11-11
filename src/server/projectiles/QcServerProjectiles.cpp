@@ -259,6 +259,10 @@ bool QcServerProjectiles::hitCreature(const QcProjectileManager::Hit &hit, const
     if (QcHydraRules::shields(m_state.content(), m_state.entities().creatures(), *target, hit.definition, projectile.shooter)) {
         return false;
     }
+    // Arrows bounce off a shut shell (decision E-1211).
+    if (target->shell && target->shell->closed() && hit.definition.sticks) {
+        return false;
+    }
     if (definition.teleport && definition.teleport->dodgesProjectiles) {
         m_state.entities().creatures().teleport(hit.body, m_state.world());
         return false;
@@ -351,9 +355,16 @@ void QcServerProjectiles::spawnWhereBroken(const QcProjectile &projectile, const
         if (!type) {
             continue;
         }
+        // An animal that breeds comes young and is kept (a chick from an egg); any other kind grown
+        // and not kept (a mite from a shade pearl, decision E-1213).
+        const bool breeds = m_state.content().mobs()[*type].breeding.breeds();
         const int count = QcHitEffects::spawnCount(effect, random);
         for (int i = 0; i < count; ++i) {
-            QcServerAnimals::spawnYoung(m_state, *type, projectile.motion.position);
+            if (breeds) {
+                QcServerAnimals::spawnYoung(m_state, *type, projectile.motion.position);
+            } else {
+                m_state.entities().creatures().spawn(*type, projectile.motion.position, m_state.entities().newId());
+            }
         }
     }
 }

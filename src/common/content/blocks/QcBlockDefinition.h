@@ -288,6 +288,10 @@ struct QcBlockDefinition
         drops as one item that carries its contents; it holds no portable container. Its item
         gets QcItemDefinition::portableContainer. Server side only. */
     bool portableContainer = false;
+    /*! A portable container that opens from the hand when used in the air (\c {"fromHand"},
+        true: a backpack, decision E-833; a shell box does not, decision E-1215). Server side
+        only; its item gets QcItemDefinition::opensFromHand. */
+    bool portableFromHand = true;
     /*! Sounds of a storage block opening (its first viewer) and closing (its last one): a
         chest's lid, a barrel's cover, a backpack's flap (\c {"openSound"}, \c {"closeSound"},
         decision E-879); empty for silence. Server side only. \qcshared */

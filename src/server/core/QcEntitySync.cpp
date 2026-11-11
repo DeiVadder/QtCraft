@@ -42,8 +42,9 @@ QcMsg::EntityMove creatureMove(QcMsg::EntityMove now, const QcCreature &creature
     const quint16 breeding = static_cast<quint16>((creature.isYoung() ? QcMsg::Young : 0) | (creature.love > 0.0 ? QcMsg::InLove : 0)
                                      | QcMsg::poseFlags(creature.pose));
     now.yaw = creature.yaw;
-    // A creature that swims in pulses tilts along its way (decision E-974); others send no pitch.
-    now.pitch = creature.tilt;
+    // A creature that swims in pulses tilts along its way (decision E-974); a shellward sends how
+    // far its shell is open (decision E-1211); others send no pitch.
+    now.pitch = creature.shell ? static_cast<float>(creature.shell->open) * QcMsg::shellPitch : creature.tilt;
     now.health = creature.health;
     now.hurt = creature.hurtUnsent;
     now.struck = creature.struckUnsent;

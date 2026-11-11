@@ -1,0 +1,31 @@
+{
+    "name": "gray_shell_box_side",
+    "pattern": "icon",
+    "primary": "#474f52",
+    "variation": 0.0,
+    "seed": 9326,
+    "palette": {
+        "B": "#474f52",
+        "L": "#757b7d",
+        "D": "#2c3032",
+        "S": "#1c1f20"
+    },
+    "bitmap": [
+        "DDDDDDDDDDDDDDDD",
+        "DLLLLLLLLLLLLLLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLLLLLLLLLLLLLLD",
+        "DDDDDDDDDDDDDDDD",
+        "SSSSSSSSSSSSSSSS",
+        "DBBBBBBBBBBBBBBD",
+        "DBBBBBBBBBBBBBBD",
+        "DBBBBBBBBBBBBBBD",
+        "DBBBBBBBBBBBBBBD",
+        "DBBBBBBBBBBBBBBD",
+        "DBBBBBBBBBBBBBBD",
+        "DDDDDDDDDDDDDDDD"
+    ]
+}

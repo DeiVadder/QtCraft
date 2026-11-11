@@ -1,0 +1,9 @@
+{
+    "name": "slow_falling",
+    "effects": [
+        {
+            "effect": "slow_falling",
+            "seconds": 90
+        }
+    ]
+}

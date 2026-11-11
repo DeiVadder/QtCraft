@@ -256,6 +256,7 @@ void QcContentRegistry::createBlockItems()
         item.tags = block.itemTags;
         // A portable container's item carries its contents and so holds one (decision E-832).
         item.portableContainer = block.portableContainer;
+        item.opensFromHand = block.portableContainer && block.portableFromHand;
         if (block.portableContainer) {
             item.maxStack = 1;
         }
@@ -480,6 +481,7 @@ QStringList QcContentRegistry::finish()
         mob.drinks = std::move(traits.drinks);
         mob.carries = std::move(traits.carries);
         mob.family = std::move(traits.family);
+        mob.huntKinds = std::move(traits.huntKinds);
         warnings.append(traits.warnings);
         if (mob.ride && !linkRide(*this, *mob.ride)) {
             warnings.append(u"creature '%1': unknown item in 'ride'"_s.arg(mob.name));

@@ -157,6 +157,7 @@ namespace QcRecipeParser {
         reader.adopt(resultReader);
         reader.fail(u"'result' needs an 'item'"_s);
     }
+    recipe.keepsContents = reader.boolean(u"keepsContents"_s, false);
 
     if (recipe.shaped) {
         recipe.pattern = parsePattern(json, reader);

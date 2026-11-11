@@ -209,7 +209,7 @@ Ein Trichter von oben füllt die Zutat, ein Trichter von der Seite füllt Flasch
 
 **Grundlage und Wirkung**
 
-Fast jeder Trank beginnt als Wasserflasche mit Netherwarze, das ergibt einen seltsamen Trank. Der nimmt dann die Zutat der Wirkung auf: Zucker für Schnelligkeit, vergoldete Melonenscheibe für Heilung, Spinnenauge für Vergiftung, Magmacreme für Feuerresistenz, goldene Karotte für Nachtsicht, Glutstaub für Stärke und eine Klageträne für Regeneration. Ein fermentiertes Spinnenauge in einer Wasserflasche ergibt einen Trank der Schwäche. Andere Zutaten auf Wasser ergeben nur einen schlichten Trank, Leuchtsteinstaub einen dicken.
+Fast jeder Trank beginnt als Wasserflasche mit Netherwarze, das ergibt einen seltsamen Trank. Der nimmt dann die Zutat der Wirkung auf: Zucker für Schnelligkeit, vergoldete Melonenscheibe für Heilung, Spinnenauge für Vergiftung, Magmacreme für Feuerresistenz, goldene Karotte für Nachtsicht, Glutstaub für Stärke, eine Klageträne für Regeneration und Leere-Membran für sanften Fall. Ein fermentiertes Spinnenauge in einer Wasserflasche ergibt einen Trank der Schwäche. Andere Zutaten auf Wasser ergeben nur einen schlichten Trank, Leuchtsteinstaub einen dicken.
 
 **Länger, stärker, geworfen, umgekehrt**
 
@@ -881,9 +881,17 @@ Ein Portal zurück gibt es zunächst nicht: Das Ausgangsportal in der Mitte der 
 
 Schattenwandler sind im Ende zu Hause und erscheinen auf seinen Inseln in großer Zahl, überall, wo keine Fackel leuchtet. Sie lassen dich in Ruhe, solange du ihnen nicht ins Gesicht siehst.
 
+**Schalenwachten und Milben**
+
+Schalenwachten sitzen in ihren Schalen auf den Blöcken des Endes und bewegen sich nicht. Geschlossen nehmen sie wenig Schaden, und Pfeile prallen ab; sie öffnen sich ab und zu, um hinauszuspähen, und ganz, wenn sie dich sehen, und schießen dann langsame Funken, die dir um Ecken folgen. Ein Funke verletzt und lässt dich zehn Sekunden schweben: du steigst etwa einen Block pro Sekunde und fällst, wenn es endet; kämpfe also nah am Boden oder mit einem Trank des sanften Falls zur Hand. Eine Schalenwacht unter halber Gesundheit teleportiert sich manchmal ein paar Blöcke fort. Die Hälfte lässt ihre Schale fallen. Schattenmilben kommen aus geworfenen Schattenperlen, eine von zwanzig, leben zwei Minuten und hinterlassen Leerstaub; Schattenwandler jagen sie.
+
+**Schalenkisten**
+
+Zwei Schalenwacht-Schalen über und unter einer Truhe ergeben eine Schalenkiste mit 27 Plätzen. Baust du sie ab, bleibt alles darin: sie fällt als ein einziger Gegenstand, den du tragen, in eine Truhe legen und anderswo wieder hinstellen kannst. Öffnen lässt sie sich nur, wo sie steht. In eine Schalenkiste passt weder eine Schalenkiste noch ein Rucksack, und in einen Rucksack keine Schalenkiste. Mit einem Farbstoff gefertigt, bekommt eine Schalenkiste eine von 16 Farben; eine gefüllte behält ihren Inhalt.
+
 **Siehe auch**
 
-[Endstein](blocks.md#block-qtcraft-end_stone), [Obsidian](blocks.md#block-qtcraft-obsidian), [Grundgestein](blocks.md#block-qtcraft-bedrock), [Eisengitter](blocks.md#block-qtcraft-iron_bars), [Schattenauge](items.md#item-qtcraft-shade_eye), [Endportalrahmen](blocks.md#block-qtcraft-end_portal_frame), [Endportal](blocks.md#block-qtcraft-end_portal)
+[Endstein](blocks.md#block-qtcraft-end_stone), [Obsidian](blocks.md#block-qtcraft-obsidian), [Grundgestein](blocks.md#block-qtcraft-bedrock), [Eisengitter](blocks.md#block-qtcraft-iron_bars), [Schattenauge](items.md#item-qtcraft-shade_eye), [Endportalrahmen](blocks.md#block-qtcraft-end_portal_frame), [Endportal](blocks.md#block-qtcraft-end_portal), [Schalenkiste](blocks.md#block-qtcraft-shell_box), [Schalenwacht-Schale](items.md#item-qtcraft-shellward_shell), [Leere-Membran](items.md#item-qtcraft-void_membrane)
 
 ### <a id="chapter-qtcraft-creatures"></a>Wesen
 

@@ -1,0 +1,24 @@
+{
+    "name": "orange_shell_box",
+    "sound": "stone",
+    "hardness": 2.0,
+    "lightOpacity": 0,
+    "container": {
+        "slots": 27,
+        "portable": true,
+        "fromHand": false,
+        "openSound": "block.shell_box.open",
+        "closeSound": "block.shell_box.close"
+    },
+    "textures": {
+        "side": "orange_shell_box_side",
+        "top": "orange_shell_box_top",
+        "bottom": "orange_shell_box_top"
+    },
+    "tags": [
+        "shell_boxes"
+    ],
+    "signal": {
+        "comparator": "contents"
+    }
+}

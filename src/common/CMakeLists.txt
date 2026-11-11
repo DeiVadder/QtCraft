@@ -94,11 +94,12 @@ target_sources(qc_common PRIVATE
     content/mobs/QcMobDefinition.h
     content/mobs/QcMobDrinkDefinition.h
     content/mobs/QcMobParser.h content/mobs/QcMobParser.cpp
-    content/mobs/QcMobReader.h content/mobs/QcMobReader.cpp content/mobs/QcMobReaderBoss.cpp content/mobs/QcMobReaderTraits.cpp
+    content/mobs/QcMobReader.h content/mobs/QcMobReader.cpp content/mobs/QcMobReaderBoss.cpp content/mobs/QcMobReaderShell.cpp content/mobs/QcMobReaderTraits.cpp
     content/mobs/QcMobSerializer.h content/mobs/QcMobSerializer.cpp
     content/mobs/QcMobTraits.h
     content/mobs/QcMobTraitsContent.h content/mobs/QcMobTraitsContent.cpp
     content/mobs/QcModelDefinition.h
+    content/mobs/QcShellDefinition.h
     content/mobs/QcSpawnWeights.h content/mobs/QcSpawnWeights.cpp
 )
 target_sources(qc_common PRIVATE
@@ -243,6 +244,7 @@ target_sources(qc_common PRIVATE
     gameplay/QcAnvil.h gameplay/QcAnvil.cpp
     gameplay/QcArmour.h gameplay/QcArmour.cpp
     gameplay/QcBeacon.h gameplay/QcBeacon.cpp
+    gameplay/QcContainerCrafting.h gameplay/QcContainerCrafting.cpp
     gameplay/QcCrafting.h gameplay/QcCrafting.cpp
     gameplay/QcCreativeCatalog.h gameplay/QcCreativeCatalog.cpp
     gameplay/QcEffectRules.h gameplay/QcEffectRules.cpp

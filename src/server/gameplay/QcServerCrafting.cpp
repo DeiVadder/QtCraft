@@ -3,6 +3,7 @@
 
 #include "server/gameplay/QcServerCrafting.h"
 
+#include "common/gameplay/QcContainerCrafting.h"
 #include "common/gameplay/QcCrafting.h"
 #include "common/gameplay/QcRepair.h"
 #include "common/maps/QcMapCrafting.h"
@@ -25,12 +26,8 @@ QcServerCrafting::QcServerCrafting(QcServerState &state, QcServerInventory &inve
 std::optional<QcItemStack> QcServerCrafting::resultOf(const QcServerState &state, const QcServerClient &client)
 {
     const QcContentRegistry &content = state.content();
-    if (const std::optional<qsizetype> recipe = craftingMatch(content, client)) {
-        const QcRecipeDefinition &definition = content.recipes()[*recipe];
-        if (const std::optional<QcItemId> item = content.itemId(definition.resultItem)) {
-            return QcItemStack{*item, definition.resultCount, 0};
-        }
-        return std::nullopt;
+    if (std::optional<QcItemStack> made = recipeResult(content, client)) {
+        return made;
     }
     if (std::optional<QcItemStack> repaired = QcRepair::result(content, craftingView(client))) {
         return repaired;
@@ -95,27 +92,38 @@ bool QcServerCrafting::hasCraftingTableInColumn(QcBlockPos feet, int dx, int dy)
     return false;
 }
 
+std::optional<QcItemStack> QcServerCrafting::recipeResult(const QcContentRegistry &content, const QcServerClient &client)
+{
+    if (std::optional<QcItemStack> carried = QcContainerCrafting::result(content, craftingView(client), client.crafting.size)) {
+        return carried;
+    }
+    const std::optional<qsizetype> recipe = craftingMatch(content, client);
+    if (!recipe) {
+        return std::nullopt;
+    }
+    const QcRecipeDefinition &definition = content.recipes()[*recipe];
+    const std::optional<QcItemId> item = content.itemId(definition.resultItem);
+    return item ? std::optional{QcItemStack{*item, definition.resultCount, 0}} : std::nullopt;
+}
+
 QcServerCrafting::CraftOutcome QcServerCrafting::craftOnce(QcServerClient &client)
 {
     if (client.crafting.size == 3 && !isNearCraftingTable(client)) {
         return CraftOutcome::TooFar;
-    }
-
-    const std::optional<qsizetype> recipe = craftingMatch(m_state.content(), client);
-    if (!client.dead && !recipe) {
-        return repairOnce(client);
     }
     if (client.dead) {
         return CraftOutcome::NoRecipe;
     }
 
     const QcContentRegistry &content = m_state.content();
-    const QcRecipeDefinition &definition = content.recipes()[*recipe];
-    const std::optional<QcItemId> item = content.itemId(definition.resultItem);
+    const std::optional<QcItemStack> made = recipeResult(content, client);
+    if (!made) {
+        return repairOnce(client);
+    }
     // The result and the containers left over need room in the inventory; nothing drops to the
     // floor (decision E-771).
     QcInventory result = client.inventory;
-    if (!item || result.add(*item, definition.resultCount, content) > 0) {
+    if (result.add(*made, content) > 0) {
         return CraftOutcome::NoRoom;
     }
     const QList<QcItemStack> containers = containersForInventory(client);
@@ -127,7 +135,7 @@ QcServerCrafting::CraftOutcome QcServerCrafting::craftOnce(QcServerClient &clien
 
     client.inventory = result;
     takeOneOfEachCell(client);
-    m_state.advancements().trigger(client, {.trigger = QcAdvancementTrigger::ItemCrafted, .item = definition.resultItem});
+    m_state.advancements().trigger(client, {.trigger = QcAdvancementTrigger::ItemCrafted, .item = content.item(made->item).name});
     return CraftOutcome::Crafted;
 }
 

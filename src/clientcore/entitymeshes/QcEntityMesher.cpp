@@ -537,7 +537,8 @@ void appendParts(QcEntityMesh &mesh, const QList<QcMobPart> &parts, const Placem
         if ((part.saddled && !look.saddled) || (part.armour && !look.armoured)) {
             continue;
         }
-        const QcVec3 offset = look.sitting ? part.sitOffset : QcVec3{};
+        // A lid rises as the shell opens (decision E-1211).
+        const QcVec3 offset = (look.sitting ? part.sitOffset : QcVec3{}) + QcVec3{0.0, part.lift * look.opened, 0.0};
         const Tint tint = part.armour ? multiply(shimmer(look.seconds, index), overlay) : overlay;
         const Surface surface{uv(part.texture), multiply(tintFor(part.tint, look.colors), tint), placement.light};
         if (part.spin != 0.0) {

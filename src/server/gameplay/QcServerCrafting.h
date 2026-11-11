@@ -56,6 +56,9 @@ private:
     // The grid of the current size as a size x size list, and the recipe it makes.
     static QList<QcItemStack> craftingView(const QcServerClient &client);
     [[nodiscard]] static std::optional<qsizetype> craftingMatch(const QcContentRegistry &content, const QcServerClient &client);
+    // The stack a recipe makes from the grid: one that carries a container's data on
+    // (QcContainerCrafting, decision E-1215) before an ordinary one.
+    [[nodiscard]] static std::optional<QcItemStack> recipeResult(const QcContentRegistry &content, const QcServerClient &client);
     // Takes the crafting result once.
     CraftOutcome craftOnce(QcServerClient &client);
     // Takes the repair result (QcRepair) once.

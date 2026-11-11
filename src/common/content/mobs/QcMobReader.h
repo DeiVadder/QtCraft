@@ -52,6 +52,8 @@ private:
 
     // QcMobReaderBoss.cpp: "hydra" and "bossBar" (decisions E-1125, E-1127).
     void parseBoss();
+    // QcMobReaderShell.cpp: "shell", "hunts" and "lifeSeconds" (decisions E-1210, E-1213).
+    void parseEndTraits();
 
     const QJsonObject &m_json;
     const QString &m_namespace;

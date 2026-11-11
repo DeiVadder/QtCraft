@@ -99,6 +99,10 @@ struct QcProjectileDefinition
     /*! How it seeks a structure instead of flying ballistically (\c {"seek"}); none for a
         ballistic flight. */
     std::optional<QcSeekDefinition> seek;
+    /*! The share of the gap between its velocity and one of the same speed towards the middle of
+        its target that it closes per 1/20 s (\c {"homing"}, 0 to 1; the shellward's spark: 0.2
+        like the reference's bullet, decision E-1212); 0 flies on without a target. */
+    double homing = 0.0;
 
     /*! Returns the first effect of \a type in onHit, if any. */
     const QcHitEffect *effect(const char *type) const

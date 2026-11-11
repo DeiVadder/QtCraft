@@ -13,6 +13,7 @@
 #include "server/mobbrains/QcDrifterBrain.h"
 #include "server/mobbrains/QcFishSwimming.h"
 #include "server/mobbrains/QcNeutralBrain.h"
+#include "server/mobbrains/QcShellBrain.h"
 #include "server/mobbrains/QcTameBrain.h"
 #include "server/mobs/QcMobCrowd.h"
 #include "server/mobs/QcMobManager.h"
@@ -149,6 +150,7 @@ private:
     QcTameBrain m_tameNeutral;
     QcDrifterBrain m_drifters;
     QcHydraBrain m_hydras;
+    QcShellBrain m_shells;
     // The brain and the path rules of every kind, indexed by type.
     std::vector<QcMobBrain *> m_brains;
     std::vector<QcPathRules> m_rules;

@@ -1,0 +1,31 @@
+{
+    "name": "magenta_shell_box_top",
+    "pattern": "icon",
+    "primary": "#bd44b3",
+    "variation": 0.0,
+    "seed": 9317,
+    "palette": {
+        "B": "#bd44b3",
+        "L": "#cd72c6",
+        "D": "#752a6e",
+        "S": "#4b1b47"
+    },
+    "bitmap": [
+        "DDDDDDDDDDDDDDDD",
+        "DLLLLLLLLLLLLLLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBDDDDDDDDBBLD",
+        "DLBBDBBBBBBDBBLD",
+        "DLBBDBLLLLBDBBLD",
+        "DLBBDBLBBLBDBBLD",
+        "DLBBDBLBBLBDBBLD",
+        "DLBBDBLLLLBDBBLD",
+        "DLBBDBBBBBBDBBLD",
+        "DLBBDDDDDDDDBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLLLLLLLLLLLLLLD",
+        "DDDDDDDDDDDDDDDD"
+    ]
+}

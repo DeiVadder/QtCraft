@@ -1,0 +1,6 @@
+{
+    "name": "slow_falling",
+    "base": "awkward",
+    "ingredient": "void_membrane",
+    "result": "slow_falling"
+}

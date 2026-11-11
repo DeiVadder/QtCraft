@@ -28,6 +28,7 @@ QcEffectDefinition withBodyFields(QcJsonFieldReader &reader, QcEffectDefinition 
     effect.visibility = reader.number(u"visibility"_s, effect.visibility, 0.0, 1.0);
     effect.jump = reader.number(u"jump"_s, effect.jump, 0.0, 2.0);
     effect.maxFallSpeed = reader.number(u"maxFallSpeed"_s, effect.maxFallSpeed, 0.0, QcEffectDefinition::fastestFallLimit);
+    effect.levitation = reader.number(u"levitation"_s, effect.levitation, 0.0, QcEffectDefinition::fastestRise);
     effect.mining = reader.number(u"mining"_s, effect.mining, -1.0, 10.0);
     effect.absorption = reader.number(u"absorption"_s, effect.absorption, 0.0, 1000.0);
     return effect;

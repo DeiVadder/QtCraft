@@ -10,6 +10,12 @@
             "damage": 5.0
         },
         {
+            "type": "spawn",
+            "mob": "shade_mite",
+            "chance": 0.05,
+            "count": 1
+        },
+        {
             "type": "break",
             "sound": "entity.shade_pearl.land"
         }

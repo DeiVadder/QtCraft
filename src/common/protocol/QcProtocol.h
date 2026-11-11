@@ -54,8 +54,10 @@ inline constexpr quint32 firstVersionWithClientText = 65;
     E-1127), 97 the beacon: its screen (OpenBeacon, BeaconState, ChooseBeaconEffects,
     CloseBeacon), its beam (BeaconBeam) and \c {beacon} of blocks in the content (decisions
     E-1142, E-1143), 98 the portals in the content, so the hand puts an eye into a frame
-    (decision E-1201). */
-inline constexpr quint32 version = 98;
+    (decision E-1201), 99 the shellward and the shell box: levitation of effects, the lift of
+    model parts and the portable containers that do not open from the hand in the content
+    (decisions E-1211, E-1212, E-1215). */
+inline constexpr quint32 version = 99;
 /*! The largest frame decode() accepts. */
 inline constexpr int maxFrameBytes = 32 * 1024 * 1024;
 

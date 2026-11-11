@@ -9,7 +9,9 @@
         "pillars",
         "portal",
         "return",
-        "creatures"
+        "creatures",
+        "shellwards",
+        "shell_boxes"
     ],
     "related": [
         "end_stone",
@@ -18,6 +20,9 @@
         "iron_bars",
         "shade_eye",
         "end_portal_frame",
-        "end_portal"
+        "end_portal",
+        "shell_box",
+        "shellward_shell",
+        "void_membrane"
     ]
 }

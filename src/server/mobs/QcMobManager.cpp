@@ -11,6 +11,7 @@
 #include "server/core/QcServerLogging.h"
 #include "server/core/QcServerWorld.h"
 #include "server/mobbrains/QcMobTeleport.h"
+#include "server/mobbrains/QcShellBrain.h"
 #include "server/mobs/QcMobBehaviour.h"
 #include "server/mobs/QcMobDrinking.h"
 #include "server/mobs/QcMobUpkeep.h"
@@ -174,7 +175,8 @@ double QcMobManager::resisted(const QcCreature &mob, double amount) const
 std::optional<QList<QcItemDrop>> QcMobManager::damage(const QcServerCombat::Blow &blow)
 {
     const auto it = std::ranges::find(m_mobs, blow.creature, &QcCreature::id);
-    const double amount = it == m_mobs.end() ? blow.damage : resisted(*it, blow.damage);
+    // A shut shell's armour takes from blows only, as armour does (decision E-1211).
+    const double amount = it == m_mobs.end() ? blow.damage : resisted(*it, QcShellBrain::armoured(*it, m_content->mobs()[it->type], blow.damage));
     const QcHurtWindow::Take take = it == m_mobs.end() ? QcHurtWindow::Take::Ignored : it->wouldTake(amount);
     if (take == QcHurtWindow::Take::Ignored) {
         return std::nullopt;
@@ -184,11 +186,12 @@ std::optional<QList<QcItemDrop>> QcMobManager::damage(const QcServerCombat::Blow
     QcCreature &mob = *it;
     const QcMobDefinition &definition = m_content->mobs()[mob.type];
     const double taken = mob.hurt.take(amount, m_hurtTicks);
-    mob.health -= taken;
+    mob.loseHealth(taken);
     mob.woundedThisTick = mob.woundedThisTick || (take == QcHurtWindow::Take::Fresh && taken > 0.0);
     mob.idleTicks = 0;
     const QcVec3 away = QcVec3{mob.motion.position.x - blow.from.x, 0.0, mob.motion.position.z - blow.from.z}.normalized();
-    const double resisted = 1.0 - definition.golem.knockbackResistance;
+    // A shell is never pushed (decision E-1210).
+    const double resisted = definition.shell ? 0.0 : 1.0 - definition.golem.knockbackResistance;
     if (blow.attacker != 0) {
         mob.struckBy = blow.attacker;
         angerPack(mob, blow.attacker);
@@ -284,7 +287,7 @@ std::optional<QList<QcItemDrop>> QcMobManager::woundAt(qsizetype index, double a
         return std::nullopt;
     }
     const double taken = it->hurt.take(amount, m_hurtTicks);
-    it->health -= taken;
+    it->loseHealth(taken);
     if (take == QcHurtWindow::Take::Fresh) {
         it->noteFreshHurt();
     }
@@ -538,6 +541,7 @@ QList<QcMobManager::PlayerHit> QcMobManager::tick(QcServerWorld &world, const QL
     QList<QcMobUpkeep::Fate> fates;
     fates.reserve(m_mobs.size());
     for (QcCreature &mob : m_mobs) {
+        mob.lived += dt;
         const QcMobUpkeep::Upkeep upkeep = QcMobUpkeep::upkeepOf(mob, m_content->mobs()[mob.type], players, night);
         mob.idleTicks = upkeep.idleTicks;
         fates.append(upkeep.fate);

@@ -219,7 +219,14 @@ struct Steering
     double jumpFactor = 1.0;
     /*! The fastest it falls out of liquids in m/s (slow falling), 0 for terminalVelocity. */
     double maxFallSpeed = 0.0;
+    /*! The upward speed in m/s it is lifted towards out of liquids (levitation, decision E-1212),
+        0 for none: there neither gravity nor a jump or ladder moves it up or down. */
+    double rise = 0.0;
 };
+
+/*! The share of the gap to its lift that a levitating body closes per 1/20 s, as in the role
+    model (decision E-1212). */
+inline constexpr double levitationEase = 0.2;
 
 /*! Returns the share of its horizontal velocity a body on ground of \a slipperiness keeps per
     tick of \a dt seconds: (slipperiness x \a drag) per 1/20 s on slippery ground or for a body

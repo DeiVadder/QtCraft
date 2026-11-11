@@ -7127,3 +7127,63 @@ Die übrigen Werte der Biome (Tempo, Melodieklang, Bordun) bleiben; Ödland und 
 
 - Das Gegenstück zu „Eye Spy“ gibt es seit 90.1 (`stronghold`, Festung betreten). Sein englischer Titel war der des Vorbilds; er heißt jetzt „Under Watch“ (wie das deutsche „Unter Beobachtung“, Regel eigener Namen).
 - Neu `enter_end` („At the End?“ / „Am Ende?“, Gegenstück zu „The End?“): Auslöser `changed_dimension` ins Ende, Elternteil `stronghold`, Rahmen `task`, Symbol Schattenauge, Handbuch-Kapitel `end`.
+
+## E-1210 Schalenwacht, das Wesen im Gehäuse (Paket 93.1) — `QcShellBrain`, `QcShellState`, `QcShellDefinition`, `QcMobDefinition::Ai::Shell`
+
+- **Eigener Name und eigenes Aussehen:** Die Schalenwacht (`shellward`) ist das Wesen des Endes im Gehäuse aus schiefergrünen Platten mit hellem Kern und Auge; Werte und Verhalten folgen dem Vorbild (Regel „Creatures follow vanilla“). Eigene KI `shell` (`QcMobDefinition::Ai::Shell`, braucht `hostile` und `shell`, fliegt und schwebt nicht), Hirn `QcShellBrain`, Zustand `QcShellState` als Komponente des Wesens.
+
+| Wert | alt | neu | Quelle |
+|------|-----|-----|--------|
+| Gesundheit | – | 30 | Vorbild |
+| Rüstung geschlossen | – | 20 (über `QcArmour::reducedDamage`), offen 0 | Vorbild |
+| Spähen | – | Chance 1/40 je Tick (0,5/s), Deckel auf 30 %, 1–3 s | Vorbild |
+| Deckel | – | 0,05 je Tick (1/s) zum Ziel | Vorbild |
+| Schuss | – | alle 1 s + 0–4,5 s (20 + 10 · rand(10) Ticks) | Vorbild |
+| Reichweite | – | 16 Blöcke, Sicht nötig | Vorbild |
+| Teleport | – | getroffen unter halber Gesundheit mit 1/4, sonst wenn der Block darunter fehlt; Radius 8, 5 Versuche (vorhandene `teleport`-Werte) | Vorbild |
+| Rückstoß, Feuer | – | kein Rückstoß, feuerfest | Vorbild |
+| Beute | – | Schale 50 %, 5 EP | Vorbild |
+| Spawnen | – | Gewicht 0 bis zu den Endstädten (92.3); `/summon` und Gehege der Showcase | Plan |
+
+- **Treffer:** Jeder Schaden, der Gesundheit nimmt (Schlag, Geschoss, Feuer, Gift, wie `hurt` im Vorbild), zählt in `QcShellState::hurts` (`QcCreature::loseHealth`); das Hirn würfelt beim nächsten Denken für jeden gezählten Treffer einmal, solange die Wacht unter halber Gesundheit ist.
+- **Erster Schuss:** Ein neues Ziel wartet die volle Abklingzeit (1 s), wie das Vorbild seine Angriffszeit beim Start des Ziels auf 20 Ticks setzt; sonst schösse eine geschlossene Wacht, die einen Spieler wiederfindet, sofort.
+- **Offen:** Anheften an Wände und Decken, Farben der Wachten und das Stehen auf einer Schalenwacht wie auf einem Block (mit den Endstädten, 92.3); Spawn-Eier gibt es im Spiel nicht (offener Punkt).
+
+## E-1211 Schale, Deckel und Panzer (Paket 93.1) — `QcMobPart::lift`, `QcMsg::shellPitch`, `QcMsg::shellOpenAt`
+
+- **Deckel als Modellteil:** Ein Teil des Modells hebt sich um `lift` · Öffnung (höchstens `QcMobPart::maxLift` = 2 Blöcke); die Schalenwacht hebt ihre oberen Teile um 0,5. Der Mesher (`PartLook::opened`) verschiebt nur, kein eigener Animations-Typ.
+- **Öffnung auf der Leitung als Neigung:** Die Flags der Wesen sind belegt; ein Wesen mit Schale sendet `open · 90°` als Neigung (`QcMsg::shellPitch`), der Client liest sie mit `shellOpenAt` zurück und interpoliert wie jede Neigung. Wesen ohne Schale senden ihre Kippung (E-974) wie bisher.
+- **Panzer:** Geschlossen zieht die Schale Rüstung 20 von Schlägen und Geschossen ab (nicht von Feuer, Gift und anderem Schaden, der wie im Vorbild an Rüstung vorbeigeht), und Pfeile, die stecken bleiben (`sticks`), prallen ab (`QcServerProjectiles::hitCreature` liefert „nicht getroffen“).
+- **Verworfen:** ein neues Flag-Bit oder Feld in `EntityMove` (das Protokoll hätte sich für ein einziges Wesen um ein Feld je Bewegung vergrößert).
+
+## E-1212 Schweben und der Funke, der folgt (Paket 93.1) — `QcEffectDefinition::levitation`, `QcMovementEffects::rise`, `QcProjectileFlight::homedVelocity`
+
+- **Effekt `levitation`** (Schweben): jede Stufe hebt um 1 Block/s (Vorbild 0,05 Block je Tick), die Geschwindigkeit nähert sich mit 0,2 je Tick an (`QcPhysics::levitationEase`), Schwerkraft entfällt solange; in Wasser und Lava wirkt es wie im Vorbild nicht (dort gilt die Bewegung in Flüssigkeit). Er wirkt auf Spieler (Vorhersage über `QcMovementEffects::rise`, Server und Client rechnen gleich) und Wesen (`QcMobBehaviour`). Fallschaden danach wie bei jedem Sturz; der Trank des sanften Falls hilft.
+- **Funke `shellward_spark`:** Schaden 4, Schweben 10 s, Flug 3 Blöcke/s, `homing` 0,2: je Tick dreht er 20 % zum Mittelpunkt des Ziels (`QcProjectile::homingTarget`), Betrag bleibt. Das Vorbild steuert achsweise um Blöcke herum; hier gerade Verfolgung (einfacher, wirkt gleich im offenen Ende).
+- **Protokoll 99** (98 reserviert für ein anderes Paket): `levitation` im Effekt, `lift` im Modellteil, `opensFromHand` im Item (E-1215).
+
+## E-1213 Schattenmilbe, Lebensdauer und Jagd der Schattenwandler (Paket 93.1) — `QcMobDefinition::lifeSeconds`, `QcMobDefinition::hunts`, `QcPassiveBrain::hunted`
+
+| Wert | alt | neu | Quelle |
+|------|-----|-----|--------|
+| Gesundheit, Schaden | – | 8, 2 | Vorbild (Endermite) |
+| Lebensdauer | – | 120 s, nicht bei Namen oder `persistent`; nicht gespeichert, weil nur behaltene Wesen gespeichert werden und die nie enden | Vorbild (2400 Ticks, altert nur ohne Persistenz) |
+| Herkunft | – | 5 % je geworfener Schattenperle (`spawn`-Wirkung) | Vorbild |
+| Beute | – | Leerstaub (nur vom Spieler getötet), 3 EP | Plan (Vorbild: keine) |
+| Schattenwandler | greift nur an, wenn angesehen | jagt zusätzlich Milben in Sichtweite (`hunts`) | Vorbild |
+
+- **Beute als Arten:** `hunts` nennt Namen; `QcContentRegistry::finish` löst sie einmal zu `huntKinds` auf (unbekannte mit Warnung).
+- **Jagd verallgemeinert:** Verfolgen, Reichweite und Schlagbereitschaft wanderten aus `QcGolemBrain` nach `QcPassiveBrain` (`hunted`, `strikeOrPursue`); Golem und Schattenwandler teilen sie, die Beute steht im Wesen (`QcCreature::prey`).
+- `spawnWhereBroken` erzeugt Arten, die sich nicht vermehren, als ausgewachsene Wesen (vorher immer Junge).
+
+## E-1214 Leere-Membran, geplatzte Chorusfrucht und sanfter Fall (Paket 93.1)
+
+- **Leere-Membran** (`void_membrane`): formlos aus geplatzter Chorusfrucht und Leerstaub, ergibt 2. Sie ersetzt die Phantommembran des Vorbilds als Braustoff: seltsamer Trank + Membran = Trank des sanften Falls (90 s, lang 240 s wie im Vorbild).
+- **Geplatzte Chorusfrucht** (`popped_chorus_fruit`) gibt es in diesem Paket nur als Item ohne Quelle (Kreativ-Inventar, `/give`); Choruspflanze, Frucht und das Rösten im Ofen kommen mit 92.2.
+
+## E-1215 Schalenkiste (Paket 93.1) — `QcContainerCrafting`, `QcRecipeDefinition::keepsContents`, `QcBlockDefinition::portableFromHand`, `QcItemDefinition::opensFromHand`
+
+- **Block wie der Rucksack** (E-832/E-833): 27 Plätze, tragbar, der Inhalt bleibt beim Abbauen in den Item-Daten. Keine Kiste in einer Kiste, kein Rucksack in einer Kiste, keine Kiste in einem Rucksack: die vorhandene Regel `QcPortableContainers::mayHold` (kein tragbarer Behälter in einem tragbaren) deckt alle drei ab (Plan, Entscheidung 11).
+- **Nicht aus der Hand:** Der Rucksack öffnet aus der Hand, die Schalenkiste wie im Vorbild nur, wo sie steht: Behälter-Feld `fromHand` (Standard wahr), im Item als `opensFromHand`, Client und Server (`QcBlockScreens::openHeld`) prüfen es.
+- **Färben behält den Inhalt:** 16 Farben, formlos aus `#shell_boxes` + Farbstoff. Ein Stapel mit Inhalt passt in kein gewöhnliches Rezept; ein Rezept mit `keepsContents` nimmt genau einen tragbaren Behälter, gefüllt oder leer, und gibt dessen Daten (Inhalt, Name) an das Ergebnis (`QcContainerCrafting::result`, vor dem gewöhnlichen Rezept geprüft, mit denselben Resten und derselben Platzprüfung in `QcServerCrafting::craftOnce`). Rezept der Kiste: Schale, Truhe, Schale übereinander (Vorbild).
+- **Verworfen:** Färben als eigener Rezepttyp (das Muster „ein Stapel trägt seine Daten weiter“ passt auch auf spätere Behälter).

@@ -1,0 +1,12 @@
+{
+    "name": "light_blue_shell_box_from_dye",
+    "type": "shapeless",
+    "ingredients": [
+        "#shell_boxes",
+        "light_blue_dye"
+    ],
+    "keepsContents": true,
+    "result": {
+        "item": "light_blue_shell_box"
+    }
+}

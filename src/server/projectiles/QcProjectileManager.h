@@ -58,6 +58,8 @@ public:
         bool transient = false;
         /*! QcProjectile::target, for a kind that seeks a structure. */
         QcVec3 target{};
+        /*! QcProjectile::homingTarget. */
+        quint32 homingTarget = 0;
     };
 
     /*! \brief A projectile that hit a body this tick.

@@ -21,6 +21,8 @@
 #include <QList>
 #include <QString>
 
+#include <algorithm>
+
 namespace QcMsg {
 
 // Movement and action states of an entity, as bits of EntitySpawn/EntityMove::flags. The client
@@ -76,6 +78,15 @@ inline quint16 poseFlags(QcPose pose)
 inline QcPose poseOf(quint16 flags)
 {
     return (flags & Lying) != 0 ? QcPose::Lying : (flags & Sitting) != 0 ? QcPose::Sitting : QcPose::Standing;
+}
+
+/*! A creature in a shell (one with QcMobPart::lift boxes, decision E-1211) sends how far its shell
+    is open as its pitch: shellPitch degrees when fully open, 0 when closed. */
+inline constexpr float shellPitch = 90.0f;
+/*! Returns how far open (0..1) the shell of a creature that sends \a pitch is. */
+inline double shellOpenAt(float pitch)
+{
+    return std::clamp(static_cast<double>(pitch / shellPitch), 0.0, 1.0);
 }
 
 /*! The size of a young animal relative to a grown one. */

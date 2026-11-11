@@ -46,6 +46,9 @@ struct QcProjectile : QcEntity
     double damageFactor = 1.0;
     /*! The entity that shot it (not saved): it does not hit its shooter while it leaves him. */
     quint32 shooter = 0;
+    /*! The entity a homing projectile (QcProjectileDefinition::homing, decision E-1212) steers
+        towards; 0 for none. Not saved. */
+    quint32 homingTarget = 0;
     /*! Whether it sticks in a block. */
     bool stuck = false;
     /*! The block it sticks in, and that block's state: it falls again when the block changes.

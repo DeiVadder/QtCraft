@@ -84,6 +84,12 @@ void turnAlong(QcProjectile &projectile);
 Step step(const QcBlockAccess &world, QcProjectile &projectile, const QcProjectileDefinition &definition, const QList<Body> &bodies,
           double dt);
 
+/*! Returns the velocity of the homing \a projectile of the kind \a definition after \a dt seconds
+    of steering towards the middle of its target among \a bodies (QcProjectileDefinition::homing,
+    decision E-1212), at the same speed; its velocity as it is when the target is not among them. */
+[[nodiscard]] QcVec3 homedVelocity(const QcProjectile &projectile, const QcProjectileDefinition &definition, const QList<Body> &bodies,
+                                   double dt);
+
 /*! Returns the damage of a hit at \a speed m/s: the damage of \a definition per
     QcProjectileDefinition::damageSpeed, times the projectile's \a factor, rounded up. */
 double damageAt(const QcProjectileDefinition &definition, double speed, double factor);

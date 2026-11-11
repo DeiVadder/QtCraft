@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Angel](#item-qtcraft-fishing_rod) · [Birkenboot](#item-qtcraft-birch_boat) · [Blauer Farbstoff](#item-qtcraft-blue_dye) · [Bogen](#item-qtcraft-bow) · [Brauner Farbstoff](#item-qtcraft-brown_dye) · [Buch](#item-qtcraft-book) · [Diamant](#item-qtcraft-diamond) · [Dicker Trank](#item-qtcraft-thick_potion) · [Ei](#item-qtcraft-egg) · [Eichenboot](#item-qtcraft-oak_boat) · [Eimer](#item-qtcraft-bucket) · [Eisenbarren](#item-qtcraft-iron_ingot) · [Eisennugget](#item-qtcraft-iron_nugget) · [Faden](#item-qtcraft-string) · [Feder](#item-qtcraft-feather) · [Fermentiertes Spinnenauge](#item-qtcraft-fermented_spider_eye) · [Feuerkugel](#item-qtcraft-fireball) · [Feuerstein](#item-qtcraft-flint) · [Feuerzeug](#item-qtcraft-flint_and_steel) · [Fichtenboot](#item-qtcraft-spruce_boat) · [Funkengel](#item-qtcraft-spark_gel) · [Gebranntes Lampengehäuse](#item-qtcraft-fired_lamp_shell) · [Geladener Hydraschädel](#item-qtcraft-charged_hydra_skull) · [Gelber Farbstoff](#item-qtcraft-yellow_dye) · [Gemälde](#item-qtcraft-painting) · [Glasflasche](#item-qtcraft-glass_bottle) · [Glühwürmchen in der Flasche](#item-qtcraft-firefly_bottle) · [Glutrute](#item-qtcraft-ember_rod) · [Glutstaub](#item-qtcraft-ember_dust) · [Goldbarren](#item-qtcraft-gold_ingot) · [Goldnugget](#item-qtcraft-gold_nugget) · [Grauer Farbstoff](#item-qtcraft-gray_dye) · [Grüner Farbstoff](#item-qtcraft-green_dye) · [Heiltrank](#item-qtcraft-healing_potion) · [Hellblauer Farbstoff](#item-qtcraft-light_blue_dye) · [Hellgrauer Farbstoff](#item-qtcraft-light_gray_dye) · [Hellgrüner Farbstoff](#item-qtcraft-lime_dye) · [Holzkohle](#item-qtcraft-charcoal) · [Hydraschädel](#item-qtcraft-hydra_skull) · [Kabeljaueimer](#item-qtcraft-cod_bucket) · [Karte](#item-qtcraft-filled_map) · [Klageträne](#item-qtcraft-wailer_tear) · [Knochen](#item-qtcraft-bone) · [Knochenmehl](#item-qtcraft-bone_meal) · [Kohle](#item-qtcraft-coal) · [Kohlestück](#item-qtcraft-coal_chunk) · [Kompass](#item-qtcraft-compass) · [Kupferbarren](#item-qtcraft-copper_ingot) · [Kupfernugget](#item-qtcraft-copper_nugget) · [Kürbiskerne](#item-qtcraft-pumpkin_seeds) · [Lachseimer](#item-qtcraft-salmon_bucket) · [Lapislazuli](#item-qtcraft-lapis_lazuli) · [Lavaeimer](#item-qtcraft-lava_bucket) · [Leder](#item-qtcraft-leather) · [Lederfetzen](#item-qtcraft-leather_scrap) · [Leere Karte](#item-qtcraft-map) · [Leuchtsteinstaub](#item-qtcraft-glowstone_dust) · [Lore](#item-qtcraft-minecart) · [Magentafarbener Farbstoff](#item-qtcraft-magenta_dye) · [Magmacreme](#item-qtcraft-magma_cream) · [Melonenkerne](#item-qtcraft-melon_seeds) · [Milcheimer](#item-qtcraft-milk_bucket) · [Namensschild](#item-qtcraft-name_tag) · [Netherit-Aufwertung](#item-qtcraft-netherite_upgrade_smithing_template) · [Netheritbarren](#item-qtcraft-netherite_ingot) · [Netheritschrott](#item-qtcraft-netherite_scrap) · [Netherquarz](#item-qtcraft-quartz) · [Netherstern](#item-qtcraft-nether_star) · [Netherwarze](#item-qtcraft-nether_wart) · [Netherziegelstein](#item-qtcraft-nether_brick) · [Orangefarbener Farbstoff](#item-qtcraft-orange_dye) · [Papier](#item-qtcraft-paper) · [Pfeil](#item-qtcraft-arrow) · [Pfeil der Feuerresistenz](#item-qtcraft-fire_resistance_tipped_arrow) · [Pfeil der Feuerresistenz (lang)](#item-qtcraft-long_fire_resistance_tipped_arrow) · [Pfeil der Heilung](#item-qtcraft-healing_tipped_arrow) · [Pfeil der Heilung II](#item-qtcraft-strong_healing_tipped_arrow) · [Pfeil der Langsamkeit](#item-qtcraft-slowness_tipped_arrow) · [Pfeil der Langsamkeit (lang)](#item-qtcraft-long_slowness_tipped_arrow) · [Pfeil der Langsamkeit II](#item-qtcraft-strong_slowness_tipped_arrow) · [Pfeil der Nachtsicht](#item-qtcraft-night_vision_tipped_arrow) · [Pfeil der Nachtsicht (lang)](#item-qtcraft-long_night_vision_tipped_arrow) · [Pfeil der Regeneration](#item-qtcraft-regeneration_tipped_arrow) · [Pfeil der Regeneration (lang)](#item-qtcraft-long_regeneration_tipped_arrow) · [Pfeil der Regeneration II](#item-qtcraft-strong_regeneration_tipped_arrow) · [Pfeil der Schnelligkeit](#item-qtcraft-speed_tipped_arrow) · [Pfeil der Schnelligkeit (lang)](#item-qtcraft-long_speed_tipped_arrow) · [Pfeil der Schnelligkeit II](#item-qtcraft-strong_speed_tipped_arrow) · [Pfeil der Schwäche](#item-qtcraft-weakness_tipped_arrow) · [Pfeil der Schwäche (lang)](#item-qtcraft-long_weakness_tipped_arrow) · [Pfeil der Stärke](#item-qtcraft-strength_tipped_arrow) · [Pfeil der Stärke (lang)](#item-qtcraft-long_strength_tipped_arrow) · [Pfeil der Stärke II](#item-qtcraft-strong_strength_tipped_arrow) · [Pfeil der Unsichtbarkeit](#item-qtcraft-invisibility_tipped_arrow) · [Pfeil der Unsichtbarkeit (lang)](#item-qtcraft-long_invisibility_tipped_arrow) · [Pfeil der Vergiftung](#item-qtcraft-poison_tipped_arrow) · [Pfeil der Vergiftung (lang)](#item-qtcraft-long_poison_tipped_arrow) · [Pfeil der Vergiftung II](#item-qtcraft-strong_poison_tipped_arrow) · [Pfeil der Wasseratmung](#item-qtcraft-water_breathing_tipped_arrow) · [Pfeil der Wasseratmung (lang)](#item-qtcraft-long_water_breathing_tipped_arrow) · [Pfeil des Schadens](#item-qtcraft-harming_tipped_arrow) · [Pfeil des Schadens II](#item-qtcraft-strong_harming_tipped_arrow) · [Rahmen](#item-qtcraft-item_frame) · [Roheisen](#item-qtcraft-raw_iron) · [Rohgold](#item-qtcraft-raw_gold) · [Rohkupfer](#item-qtcraft-raw_copper) · [Rosafarbener Farbstoff](#item-qtcraft-pink_dye) · [Roter Farbstoff](#item-qtcraft-red_dye) · [Rüstungsständer](#item-qtcraft-armor_stand) · [Sattel](#item-qtcraft-saddle) · [Schattenauge](#item-qtcraft-shade_eye) · [Schattenperle](#item-qtcraft-shade_pearl) · [Schere](#item-qtcraft-shears) · [Schleimball](#item-qtcraft-slimeball) · [Schlichter Trank](#item-qtcraft-mundane_potion) · [Schneeball](#item-qtcraft-snowball) · [Schüssel](#item-qtcraft-bowl) · [Schwarzer Farbstoff](#item-qtcraft-black_dye) · [Schwarzpulver](#item-qtcraft-gunpowder) · [Schwimmer](#item-qtcraft-fishing_bobber) · [Seltsamer Trank](#item-qtcraft-awkward_potion) · [Signalstaubstück](#item-qtcraft-signal_dust_chunk) · [Smaragd](#item-qtcraft-emerald) · [Spinnenauge](#item-qtcraft-spider_eye) · [Stock](#item-qtcraft-stick) · [Tintenbeutel](#item-qtcraft-ink_sac) · [Tonklumpen](#item-qtcraft-clay_ball) · [Trank der Feuerresistenz](#item-qtcraft-fire_resistance_potion) · [Trank der Feuerresistenz (lang)](#item-qtcraft-long_fire_resistance_potion) · [Trank der Heilung II](#item-qtcraft-strong_healing_potion) · [Trank der Langsamkeit](#item-qtcraft-slowness_potion) · [Trank der Langsamkeit (lang)](#item-qtcraft-long_slowness_potion) · [Trank der Langsamkeit II](#item-qtcraft-strong_slowness_potion) · [Trank der Nachtsicht](#item-qtcraft-night_vision_potion) · [Trank der Nachtsicht (lang)](#item-qtcraft-long_night_vision_potion) · [Trank der Regeneration](#item-qtcraft-regeneration_potion) · [Trank der Regeneration (lang)](#item-qtcraft-long_regeneration_potion) · [Trank der Regeneration II](#item-qtcraft-strong_regeneration_potion) · [Trank der Schnelligkeit](#item-qtcraft-speed_potion) · [Trank der Schnelligkeit (lang)](#item-qtcraft-long_speed_potion) · [Trank der Schnelligkeit II](#item-qtcraft-strong_speed_potion) · [Trank der Schwäche](#item-qtcraft-weakness_potion) · [Trank der Schwäche (lang)](#item-qtcraft-long_weakness_potion) · [Trank der Stärke](#item-qtcraft-strength_potion) · [Trank der Stärke (lang)](#item-qtcraft-long_strength_potion) · [Trank der Stärke II](#item-qtcraft-strong_strength_potion) · [Trank der Unsichtbarkeit](#item-qtcraft-invisibility_potion) · [Trank der Unsichtbarkeit (lang)](#item-qtcraft-long_invisibility_potion) · [Trank der Vergiftung](#item-qtcraft-poison_potion) · [Trank der Vergiftung (lang)](#item-qtcraft-long_poison_potion) · [Trank der Vergiftung II](#item-qtcraft-strong_poison_potion) · [Trank der Wasseratmung](#item-qtcraft-water_breathing_potion) · [Trank der Wasseratmung (lang)](#item-qtcraft-long_water_breathing_potion) · [Trank des Schadens](#item-qtcraft-harming_potion) · [Trank des Schadens II](#item-qtcraft-strong_harming_potion) · [Trichterlore](#item-qtcraft-hopper_minecart) · [Tropenholzboot](#item-qtcraft-jungle_boat) · [Truhenlore](#item-qtcraft-chest_minecart) · [Türkiser Farbstoff](#item-qtcraft-cyan_dye) · [Uhr](#item-qtcraft-clock) · [Ungebranntes Lampengehäuse](#item-qtcraft-unfired_lamp_shell) · [Vergoldete Melonenscheibe](#item-qtcraft-gilded_melon_slice) · [Verweiltrank der Dicke](#item-qtcraft-thick_lingering_potion) · [Verweiltrank der Feuerresistenz](#item-qtcraft-fire_resistance_lingering_potion) · [Verweiltrank der Feuerresistenz (lang)](#item-qtcraft-long_fire_resistance_lingering_potion) · [Verweiltrank der Heilung](#item-qtcraft-healing_lingering_potion) · [Verweiltrank der Heilung II](#item-qtcraft-strong_healing_lingering_potion) · [Verweiltrank der Langsamkeit](#item-qtcraft-slowness_lingering_potion) · [Verweiltrank der Langsamkeit (lang)](#item-qtcraft-long_slowness_lingering_potion) · [Verweiltrank der Langsamkeit II](#item-qtcraft-strong_slowness_lingering_potion) · [Verweiltrank der Nachtsicht](#item-qtcraft-night_vision_lingering_potion) · [Verweiltrank der Nachtsicht (lang)](#item-qtcraft-long_night_vision_lingering_potion) · [Verweiltrank der Regeneration](#item-qtcraft-regeneration_lingering_potion) · [Verweiltrank der Regeneration (lang)](#item-qtcraft-long_regeneration_lingering_potion) · [Verweiltrank der Regeneration II](#item-qtcraft-strong_regeneration_lingering_potion) · [Verweiltrank der Schlichtheit](#item-qtcraft-mundane_lingering_potion) · [Verweiltrank der Schnelligkeit](#item-qtcraft-speed_lingering_potion) · [Verweiltrank der Schnelligkeit (lang)](#item-qtcraft-long_speed_lingering_potion) · [Verweiltrank der Schnelligkeit II](#item-qtcraft-strong_speed_lingering_potion) · [Verweiltrank der Schwäche](#item-qtcraft-weakness_lingering_potion) · [Verweiltrank der Schwäche (lang)](#item-qtcraft-long_weakness_lingering_potion) · [Verweiltrank der Seltsamkeit](#item-qtcraft-awkward_lingering_potion) · [Verweiltrank der Stärke](#item-qtcraft-strength_lingering_potion) · [Verweiltrank der Stärke (lang)](#item-qtcraft-long_strength_lingering_potion) · [Verweiltrank der Stärke II](#item-qtcraft-strong_strength_lingering_potion) · [Verweiltrank der Unsichtbarkeit](#item-qtcraft-invisibility_lingering_potion) · [Verweiltrank der Unsichtbarkeit (lang)](#item-qtcraft-long_invisibility_lingering_potion) · [Verweiltrank der Vergiftung](#item-qtcraft-poison_lingering_potion) · [Verweiltrank der Vergiftung (lang)](#item-qtcraft-long_poison_lingering_potion) · [Verweiltrank der Vergiftung II](#item-qtcraft-strong_poison_lingering_potion) · [Verweiltrank der Wasseratmung](#item-qtcraft-water_breathing_lingering_potion) · [Verweiltrank der Wasseratmung (lang)](#item-qtcraft-long_water_breathing_lingering_potion) · [Verweiltrank des Schadens](#item-qtcraft-harming_lingering_potion) · [Verweiltrank des Schadens II](#item-qtcraft-strong_harming_lingering_potion) · [Verzaubertes Buch](#item-qtcraft-enchanted_book) · [Violetter Farbstoff](#item-qtcraft-purple_dye) · [Wassereimer](#item-qtcraft-water_bucket) · [Wasserflasche](#item-qtcraft-water_bottle) · [Weizen](#item-qtcraft-wheat) · [Weizenkörner](#item-qtcraft-wheat_seeds) · [Weißer Farbstoff](#item-qtcraft-white_dye) · [Wirrpilz an der Angel](#item-qtcraft-fungus_on_a_stick) · [Wurftrank der Dicke](#item-qtcraft-thick_splash_potion) · [Wurftrank der Feuerresistenz](#item-qtcraft-fire_resistance_splash_potion) · [Wurftrank der Feuerresistenz (lang)](#item-qtcraft-long_fire_resistance_splash_potion) · [Wurftrank der Heilung](#item-qtcraft-healing_splash_potion) · [Wurftrank der Heilung II](#item-qtcraft-strong_healing_splash_potion) · [Wurftrank der Langsamkeit](#item-qtcraft-slowness_splash_potion) · [Wurftrank der Langsamkeit (lang)](#item-qtcraft-long_slowness_splash_potion) · [Wurftrank der Langsamkeit II](#item-qtcraft-strong_slowness_splash_potion) · [Wurftrank der Nachtsicht](#item-qtcraft-night_vision_splash_potion) · [Wurftrank der Nachtsicht (lang)](#item-qtcraft-long_night_vision_splash_potion) · [Wurftrank der Regeneration](#item-qtcraft-regeneration_splash_potion) · [Wurftrank der Regeneration (lang)](#item-qtcraft-long_regeneration_splash_potion) · [Wurftrank der Regeneration II](#item-qtcraft-strong_regeneration_splash_potion) · [Wurftrank der Schlichtheit](#item-qtcraft-mundane_splash_potion) · [Wurftrank der Schnelligkeit](#item-qtcraft-speed_splash_potion) · [Wurftrank der Schnelligkeit (lang)](#item-qtcraft-long_speed_splash_potion) · [Wurftrank der Schnelligkeit II](#item-qtcraft-strong_speed_splash_potion) · [Wurftrank der Schwäche](#item-qtcraft-weakness_splash_potion) · [Wurftrank der Schwäche (lang)](#item-qtcraft-long_weakness_splash_potion) · [Wurftrank der Seltsamkeit](#item-qtcraft-awkward_splash_potion) · [Wurftrank der Stärke](#item-qtcraft-strength_splash_potion) · [Wurftrank der Stärke (lang)](#item-qtcraft-long_strength_splash_potion) · [Wurftrank der Stärke II](#item-qtcraft-strong_strength_splash_potion) · [Wurftrank der Unsichtbarkeit](#item-qtcraft-invisibility_splash_potion) · [Wurftrank der Unsichtbarkeit (lang)](#item-qtcraft-long_invisibility_splash_potion) · [Wurftrank der Vergiftung](#item-qtcraft-poison_splash_potion) · [Wurftrank der Vergiftung (lang)](#item-qtcraft-long_poison_splash_potion) · [Wurftrank der Vergiftung II](#item-qtcraft-strong_poison_splash_potion) · [Wurftrank der Wasseratmung](#item-qtcraft-water_breathing_splash_potion) · [Wurftrank der Wasseratmung (lang)](#item-qtcraft-long_water_breathing_splash_potion) · [Wurftrank des Schadens](#item-qtcraft-harming_splash_potion) · [Wurftrank des Schadens II](#item-qtcraft-strong_harming_splash_potion) · [Ziegelstein](#item-qtcraft-brick) · [Zucker](#item-qtcraft-sugar)
+**QtCraft:** [Angel](#item-qtcraft-fishing_rod) · [Birkenboot](#item-qtcraft-birch_boat) · [Blauer Farbstoff](#item-qtcraft-blue_dye) · [Bogen](#item-qtcraft-bow) · [Brauner Farbstoff](#item-qtcraft-brown_dye) · [Buch](#item-qtcraft-book) · [Diamant](#item-qtcraft-diamond) · [Dicker Trank](#item-qtcraft-thick_potion) · [Ei](#item-qtcraft-egg) · [Eichenboot](#item-qtcraft-oak_boat) · [Eimer](#item-qtcraft-bucket) · [Eisenbarren](#item-qtcraft-iron_ingot) · [Eisennugget](#item-qtcraft-iron_nugget) · [Faden](#item-qtcraft-string) · [Feder](#item-qtcraft-feather) · [Fermentiertes Spinnenauge](#item-qtcraft-fermented_spider_eye) · [Feuerkugel](#item-qtcraft-fireball) · [Feuerstein](#item-qtcraft-flint) · [Feuerzeug](#item-qtcraft-flint_and_steel) · [Fichtenboot](#item-qtcraft-spruce_boat) · [Funkengel](#item-qtcraft-spark_gel) · [Gebranntes Lampengehäuse](#item-qtcraft-fired_lamp_shell) · [Geladener Hydraschädel](#item-qtcraft-charged_hydra_skull) · [Gelber Farbstoff](#item-qtcraft-yellow_dye) · [Gemälde](#item-qtcraft-painting) · [Geplatzte Chorusfrucht](#item-qtcraft-popped_chorus_fruit) · [Glasflasche](#item-qtcraft-glass_bottle) · [Glühwürmchen in der Flasche](#item-qtcraft-firefly_bottle) · [Glutrute](#item-qtcraft-ember_rod) · [Glutstaub](#item-qtcraft-ember_dust) · [Goldbarren](#item-qtcraft-gold_ingot) · [Goldnugget](#item-qtcraft-gold_nugget) · [Grauer Farbstoff](#item-qtcraft-gray_dye) · [Grüner Farbstoff](#item-qtcraft-green_dye) · [Heiltrank](#item-qtcraft-healing_potion) · [Hellblauer Farbstoff](#item-qtcraft-light_blue_dye) · [Hellgrauer Farbstoff](#item-qtcraft-light_gray_dye) · [Hellgrüner Farbstoff](#item-qtcraft-lime_dye) · [Holzkohle](#item-qtcraft-charcoal) · [Hydraschädel](#item-qtcraft-hydra_skull) · [Kabeljaueimer](#item-qtcraft-cod_bucket) · [Karte](#item-qtcraft-filled_map) · [Klageträne](#item-qtcraft-wailer_tear) · [Knochen](#item-qtcraft-bone) · [Knochenmehl](#item-qtcraft-bone_meal) · [Kohle](#item-qtcraft-coal) · [Kohlestück](#item-qtcraft-coal_chunk) · [Kompass](#item-qtcraft-compass) · [Kupferbarren](#item-qtcraft-copper_ingot) · [Kupfernugget](#item-qtcraft-copper_nugget) · [Kürbiskerne](#item-qtcraft-pumpkin_seeds) · [Lachseimer](#item-qtcraft-salmon_bucket) · [Lapislazuli](#item-qtcraft-lapis_lazuli) · [Lavaeimer](#item-qtcraft-lava_bucket) · [Leder](#item-qtcraft-leather) · [Lederfetzen](#item-qtcraft-leather_scrap) · [Leere Karte](#item-qtcraft-map) · [Leere-Membran](#item-qtcraft-void_membrane) · [Leerstaub](#item-qtcraft-void_dust) · [Leuchtsteinstaub](#item-qtcraft-glowstone_dust) · [Lore](#item-qtcraft-minecart) · [Magentafarbener Farbstoff](#item-qtcraft-magenta_dye) · [Magmacreme](#item-qtcraft-magma_cream) · [Melonenkerne](#item-qtcraft-melon_seeds) · [Milcheimer](#item-qtcraft-milk_bucket) · [Namensschild](#item-qtcraft-name_tag) · [Netherit-Aufwertung](#item-qtcraft-netherite_upgrade_smithing_template) · [Netheritbarren](#item-qtcraft-netherite_ingot) · [Netheritschrott](#item-qtcraft-netherite_scrap) · [Netherquarz](#item-qtcraft-quartz) · [Netherstern](#item-qtcraft-nether_star) · [Netherwarze](#item-qtcraft-nether_wart) · [Netherziegelstein](#item-qtcraft-nether_brick) · [Orangefarbener Farbstoff](#item-qtcraft-orange_dye) · [Papier](#item-qtcraft-paper) · [Pfeil](#item-qtcraft-arrow) · [Pfeil der Feuerresistenz](#item-qtcraft-fire_resistance_tipped_arrow) · [Pfeil der Feuerresistenz (lang)](#item-qtcraft-long_fire_resistance_tipped_arrow) · [Pfeil der Heilung](#item-qtcraft-healing_tipped_arrow) · [Pfeil der Heilung II](#item-qtcraft-strong_healing_tipped_arrow) · [Pfeil der Langsamkeit](#item-qtcraft-slowness_tipped_arrow) · [Pfeil der Langsamkeit (lang)](#item-qtcraft-long_slowness_tipped_arrow) · [Pfeil der Langsamkeit II](#item-qtcraft-strong_slowness_tipped_arrow) · [Pfeil der Nachtsicht](#item-qtcraft-night_vision_tipped_arrow) · [Pfeil der Nachtsicht (lang)](#item-qtcraft-long_night_vision_tipped_arrow) · [Pfeil der Regeneration](#item-qtcraft-regeneration_tipped_arrow) · [Pfeil der Regeneration (lang)](#item-qtcraft-long_regeneration_tipped_arrow) · [Pfeil der Regeneration II](#item-qtcraft-strong_regeneration_tipped_arrow) · [Pfeil der Schnelligkeit](#item-qtcraft-speed_tipped_arrow) · [Pfeil der Schnelligkeit (lang)](#item-qtcraft-long_speed_tipped_arrow) · [Pfeil der Schnelligkeit II](#item-qtcraft-strong_speed_tipped_arrow) · [Pfeil der Schwäche](#item-qtcraft-weakness_tipped_arrow) · [Pfeil der Schwäche (lang)](#item-qtcraft-long_weakness_tipped_arrow) · [Pfeil der Stärke](#item-qtcraft-strength_tipped_arrow) · [Pfeil der Stärke (lang)](#item-qtcraft-long_strength_tipped_arrow) · [Pfeil der Stärke II](#item-qtcraft-strong_strength_tipped_arrow) · [Pfeil der Unsichtbarkeit](#item-qtcraft-invisibility_tipped_arrow) · [Pfeil der Unsichtbarkeit (lang)](#item-qtcraft-long_invisibility_tipped_arrow) · [Pfeil der Vergiftung](#item-qtcraft-poison_tipped_arrow) · [Pfeil der Vergiftung (lang)](#item-qtcraft-long_poison_tipped_arrow) · [Pfeil der Vergiftung II](#item-qtcraft-strong_poison_tipped_arrow) · [Pfeil der Wasseratmung](#item-qtcraft-water_breathing_tipped_arrow) · [Pfeil der Wasseratmung (lang)](#item-qtcraft-long_water_breathing_tipped_arrow) · [Pfeil des sanften Falls](#item-qtcraft-slow_falling_tipped_arrow) · [Pfeil des sanften Falls (lang)](#item-qtcraft-long_slow_falling_tipped_arrow) · [Pfeil des Schadens](#item-qtcraft-harming_tipped_arrow) · [Pfeil des Schadens II](#item-qtcraft-strong_harming_tipped_arrow) · [Rahmen](#item-qtcraft-item_frame) · [Roheisen](#item-qtcraft-raw_iron) · [Rohgold](#item-qtcraft-raw_gold) · [Rohkupfer](#item-qtcraft-raw_copper) · [Rosafarbener Farbstoff](#item-qtcraft-pink_dye) · [Roter Farbstoff](#item-qtcraft-red_dye) · [Rüstungsständer](#item-qtcraft-armor_stand) · [Sattel](#item-qtcraft-saddle) · [Schalenwacht-Funke](#item-qtcraft-shellward_spark) · [Schalenwacht-Schale](#item-qtcraft-shellward_shell) · [Schattenauge](#item-qtcraft-shade_eye) · [Schattenperle](#item-qtcraft-shade_pearl) · [Schere](#item-qtcraft-shears) · [Schleimball](#item-qtcraft-slimeball) · [Schlichter Trank](#item-qtcraft-mundane_potion) · [Schneeball](#item-qtcraft-snowball) · [Schüssel](#item-qtcraft-bowl) · [Schwarzer Farbstoff](#item-qtcraft-black_dye) · [Schwarzpulver](#item-qtcraft-gunpowder) · [Schwimmer](#item-qtcraft-fishing_bobber) · [Seltsamer Trank](#item-qtcraft-awkward_potion) · [Signalstaubstück](#item-qtcraft-signal_dust_chunk) · [Smaragd](#item-qtcraft-emerald) · [Spinnenauge](#item-qtcraft-spider_eye) · [Stock](#item-qtcraft-stick) · [Tintenbeutel](#item-qtcraft-ink_sac) · [Tonklumpen](#item-qtcraft-clay_ball) · [Trank der Feuerresistenz](#item-qtcraft-fire_resistance_potion) · [Trank der Feuerresistenz (lang)](#item-qtcraft-long_fire_resistance_potion) · [Trank der Heilung II](#item-qtcraft-strong_healing_potion) · [Trank der Langsamkeit](#item-qtcraft-slowness_potion) · [Trank der Langsamkeit (lang)](#item-qtcraft-long_slowness_potion) · [Trank der Langsamkeit II](#item-qtcraft-strong_slowness_potion) · [Trank der Nachtsicht](#item-qtcraft-night_vision_potion) · [Trank der Nachtsicht (lang)](#item-qtcraft-long_night_vision_potion) · [Trank der Regeneration](#item-qtcraft-regeneration_potion) · [Trank der Regeneration (lang)](#item-qtcraft-long_regeneration_potion) · [Trank der Regeneration II](#item-qtcraft-strong_regeneration_potion) · [Trank der Schnelligkeit](#item-qtcraft-speed_potion) · [Trank der Schnelligkeit (lang)](#item-qtcraft-long_speed_potion) · [Trank der Schnelligkeit II](#item-qtcraft-strong_speed_potion) · [Trank der Schwäche](#item-qtcraft-weakness_potion) · [Trank der Schwäche (lang)](#item-qtcraft-long_weakness_potion) · [Trank der Stärke](#item-qtcraft-strength_potion) · [Trank der Stärke (lang)](#item-qtcraft-long_strength_potion) · [Trank der Stärke II](#item-qtcraft-strong_strength_potion) · [Trank der Unsichtbarkeit](#item-qtcraft-invisibility_potion) · [Trank der Unsichtbarkeit (lang)](#item-qtcraft-long_invisibility_potion) · [Trank der Vergiftung](#item-qtcraft-poison_potion) · [Trank der Vergiftung (lang)](#item-qtcraft-long_poison_potion) · [Trank der Vergiftung II](#item-qtcraft-strong_poison_potion) · [Trank der Wasseratmung](#item-qtcraft-water_breathing_potion) · [Trank der Wasseratmung (lang)](#item-qtcraft-long_water_breathing_potion) · [Trank des sanften Falls](#item-qtcraft-slow_falling_potion) · [Trank des sanften Falls (lang)](#item-qtcraft-long_slow_falling_potion) · [Trank des Schadens](#item-qtcraft-harming_potion) · [Trank des Schadens II](#item-qtcraft-strong_harming_potion) · [Trichterlore](#item-qtcraft-hopper_minecart) · [Tropenholzboot](#item-qtcraft-jungle_boat) · [Truhenlore](#item-qtcraft-chest_minecart) · [Türkiser Farbstoff](#item-qtcraft-cyan_dye) · [Uhr](#item-qtcraft-clock) · [Ungebranntes Lampengehäuse](#item-qtcraft-unfired_lamp_shell) · [Vergoldete Melonenscheibe](#item-qtcraft-gilded_melon_slice) · [Verweiltrank der Dicke](#item-qtcraft-thick_lingering_potion) · [Verweiltrank der Feuerresistenz](#item-qtcraft-fire_resistance_lingering_potion) · [Verweiltrank der Feuerresistenz (lang)](#item-qtcraft-long_fire_resistance_lingering_potion) · [Verweiltrank der Heilung](#item-qtcraft-healing_lingering_potion) · [Verweiltrank der Heilung II](#item-qtcraft-strong_healing_lingering_potion) · [Verweiltrank der Langsamkeit](#item-qtcraft-slowness_lingering_potion) · [Verweiltrank der Langsamkeit (lang)](#item-qtcraft-long_slowness_lingering_potion) · [Verweiltrank der Langsamkeit II](#item-qtcraft-strong_slowness_lingering_potion) · [Verweiltrank der Nachtsicht](#item-qtcraft-night_vision_lingering_potion) · [Verweiltrank der Nachtsicht (lang)](#item-qtcraft-long_night_vision_lingering_potion) · [Verweiltrank der Regeneration](#item-qtcraft-regeneration_lingering_potion) · [Verweiltrank der Regeneration (lang)](#item-qtcraft-long_regeneration_lingering_potion) · [Verweiltrank der Regeneration II](#item-qtcraft-strong_regeneration_lingering_potion) · [Verweiltrank der Schlichtheit](#item-qtcraft-mundane_lingering_potion) · [Verweiltrank der Schnelligkeit](#item-qtcraft-speed_lingering_potion) · [Verweiltrank der Schnelligkeit (lang)](#item-qtcraft-long_speed_lingering_potion) · [Verweiltrank der Schnelligkeit II](#item-qtcraft-strong_speed_lingering_potion) · [Verweiltrank der Schwäche](#item-qtcraft-weakness_lingering_potion) · [Verweiltrank der Schwäche (lang)](#item-qtcraft-long_weakness_lingering_potion) · [Verweiltrank der Seltsamkeit](#item-qtcraft-awkward_lingering_potion) · [Verweiltrank der Stärke](#item-qtcraft-strength_lingering_potion) · [Verweiltrank der Stärke (lang)](#item-qtcraft-long_strength_lingering_potion) · [Verweiltrank der Stärke II](#item-qtcraft-strong_strength_lingering_potion) · [Verweiltrank der Unsichtbarkeit](#item-qtcraft-invisibility_lingering_potion) · [Verweiltrank der Unsichtbarkeit (lang)](#item-qtcraft-long_invisibility_lingering_potion) · [Verweiltrank der Vergiftung](#item-qtcraft-poison_lingering_potion) · [Verweiltrank der Vergiftung (lang)](#item-qtcraft-long_poison_lingering_potion) · [Verweiltrank der Vergiftung II](#item-qtcraft-strong_poison_lingering_potion) · [Verweiltrank der Wasseratmung](#item-qtcraft-water_breathing_lingering_potion) · [Verweiltrank der Wasseratmung (lang)](#item-qtcraft-long_water_breathing_lingering_potion) · [Verweiltrank des sanften Falls](#item-qtcraft-slow_falling_lingering_potion) · [Verweiltrank des sanften Falls (lang)](#item-qtcraft-long_slow_falling_lingering_potion) · [Verweiltrank des Schadens](#item-qtcraft-harming_lingering_potion) · [Verweiltrank des Schadens II](#item-qtcraft-strong_harming_lingering_potion) · [Verzaubertes Buch](#item-qtcraft-enchanted_book) · [Violetter Farbstoff](#item-qtcraft-purple_dye) · [Wassereimer](#item-qtcraft-water_bucket) · [Wasserflasche](#item-qtcraft-water_bottle) · [Weizen](#item-qtcraft-wheat) · [Weizenkörner](#item-qtcraft-wheat_seeds) · [Weißer Farbstoff](#item-qtcraft-white_dye) · [Wirrpilz an der Angel](#item-qtcraft-fungus_on_a_stick) · [Wurftrank der Dicke](#item-qtcraft-thick_splash_potion) · [Wurftrank der Feuerresistenz](#item-qtcraft-fire_resistance_splash_potion) · [Wurftrank der Feuerresistenz (lang)](#item-qtcraft-long_fire_resistance_splash_potion) · [Wurftrank der Heilung](#item-qtcraft-healing_splash_potion) · [Wurftrank der Heilung II](#item-qtcraft-strong_healing_splash_potion) · [Wurftrank der Langsamkeit](#item-qtcraft-slowness_splash_potion) · [Wurftrank der Langsamkeit (lang)](#item-qtcraft-long_slowness_splash_potion) · [Wurftrank der Langsamkeit II](#item-qtcraft-strong_slowness_splash_potion) · [Wurftrank der Nachtsicht](#item-qtcraft-night_vision_splash_potion) · [Wurftrank der Nachtsicht (lang)](#item-qtcraft-long_night_vision_splash_potion) · [Wurftrank der Regeneration](#item-qtcraft-regeneration_splash_potion) · [Wurftrank der Regeneration (lang)](#item-qtcraft-long_regeneration_splash_potion) · [Wurftrank der Regeneration II](#item-qtcraft-strong_regeneration_splash_potion) · [Wurftrank der Schlichtheit](#item-qtcraft-mundane_splash_potion) · [Wurftrank der Schnelligkeit](#item-qtcraft-speed_splash_potion) · [Wurftrank der Schnelligkeit (lang)](#item-qtcraft-long_speed_splash_potion) · [Wurftrank der Schnelligkeit II](#item-qtcraft-strong_speed_splash_potion) · [Wurftrank der Schwäche](#item-qtcraft-weakness_splash_potion) · [Wurftrank der Schwäche (lang)](#item-qtcraft-long_weakness_splash_potion) · [Wurftrank der Seltsamkeit](#item-qtcraft-awkward_splash_potion) · [Wurftrank der Stärke](#item-qtcraft-strength_splash_potion) · [Wurftrank der Stärke (lang)](#item-qtcraft-long_strength_splash_potion) · [Wurftrank der Stärke II](#item-qtcraft-strong_strength_splash_potion) · [Wurftrank der Unsichtbarkeit](#item-qtcraft-invisibility_splash_potion) · [Wurftrank der Unsichtbarkeit (lang)](#item-qtcraft-long_invisibility_splash_potion) · [Wurftrank der Vergiftung](#item-qtcraft-poison_splash_potion) · [Wurftrank der Vergiftung (lang)](#item-qtcraft-long_poison_splash_potion) · [Wurftrank der Vergiftung II](#item-qtcraft-strong_poison_splash_potion) · [Wurftrank der Wasseratmung](#item-qtcraft-water_breathing_splash_potion) · [Wurftrank der Wasseratmung (lang)](#item-qtcraft-long_water_breathing_splash_potion) · [Wurftrank des sanften Falls](#item-qtcraft-slow_falling_splash_potion) · [Wurftrank des sanften Falls (lang)](#item-qtcraft-long_slow_falling_splash_potion) · [Wurftrank des Schadens](#item-qtcraft-harming_splash_potion) · [Wurftrank des Schadens II](#item-qtcraft-strong_harming_splash_potion) · [Ziegelstein](#item-qtcraft-brick) · [Zucker](#item-qtcraft-sugar)
 
 ## QtCraft
 
@@ -75,7 +75,7 @@ Aus Kornblumen.
 
 **Wird verwendet für**
 
-[Blaue Terrakotta](blocks.md#block-qtcraft-blue_terracotta), [Blaue Wolle](blocks.md#block-qtcraft-blue_wool), [Blaues Betonpulver](blocks.md#block-qtcraft-blue_concrete_powder), [Blaues Bett](blocks.md#block-qtcraft-blue_bed), [Blaues Glas](blocks.md#block-qtcraft-blue_stained_glass), [Türkiser Farbstoff](#item-qtcraft-cyan_dye), [Violetter Farbstoff](#item-qtcraft-purple_dye)
+[Blaue Schalenkiste](blocks.md#block-qtcraft-blue_shell_box), [Blaue Terrakotta](blocks.md#block-qtcraft-blue_terracotta), [Blaue Wolle](blocks.md#block-qtcraft-blue_wool), [Blaues Betonpulver](blocks.md#block-qtcraft-blue_concrete_powder), [Blaues Bett](blocks.md#block-qtcraft-blue_bed), [Blaues Glas](blocks.md#block-qtcraft-blue_stained_glass), [Türkiser Farbstoff](#item-qtcraft-cyan_dye), [Violetter Farbstoff](#item-qtcraft-purple_dye)
 
 ### <a id="item-qtcraft-bow"></a>Bogen
 
@@ -117,7 +117,7 @@ Färbt Wolle, Glas, Terrakotta und Beton braun.
 
 **Wird verwendet für**
 
-[Braune Terrakotta](blocks.md#block-qtcraft-brown_terracotta), [Braune Wolle](blocks.md#block-qtcraft-brown_wool), [Braunes Betonpulver](blocks.md#block-qtcraft-brown_concrete_powder), [Braunes Bett](blocks.md#block-qtcraft-brown_bed), [Braunes Glas](blocks.md#block-qtcraft-brown_stained_glass)
+[Braune Schalenkiste](blocks.md#block-qtcraft-brown_shell_box), [Braune Terrakotta](blocks.md#block-qtcraft-brown_terracotta), [Braune Wolle](blocks.md#block-qtcraft-brown_wool), [Braunes Betonpulver](blocks.md#block-qtcraft-brown_concrete_powder), [Braunes Bett](blocks.md#block-qtcraft-brown_bed), [Braunes Glas](blocks.md#block-qtcraft-brown_stained_glass)
 
 ### <a id="item-qtcraft-book"></a>Buch
 
@@ -497,7 +497,7 @@ Aus Löwenzahn.
 
 **Wird verwendet für**
 
-[Gelbe Terrakotta](blocks.md#block-qtcraft-yellow_terracotta), [Gelbe Wolle](blocks.md#block-qtcraft-yellow_wool), [Gelbes Betonpulver](blocks.md#block-qtcraft-yellow_concrete_powder), [Gelbes Bett](blocks.md#block-qtcraft-yellow_bed), [Gelbes Glas](blocks.md#block-qtcraft-yellow_stained_glass), [Orangefarbener Farbstoff](#item-qtcraft-orange_dye)
+[Gelbe Schalenkiste](blocks.md#block-qtcraft-yellow_shell_box), [Gelbe Terrakotta](blocks.md#block-qtcraft-yellow_terracotta), [Gelbe Wolle](blocks.md#block-qtcraft-yellow_wool), [Gelbes Betonpulver](blocks.md#block-qtcraft-yellow_concrete_powder), [Gelbes Bett](blocks.md#block-qtcraft-yellow_bed), [Gelbes Glas](blocks.md#block-qtcraft-yellow_stained_glass), [Orangefarbener Farbstoff](#item-qtcraft-orange_dye)
 
 ### <a id="item-qtcraft-painting"></a>Gemälde
 
@@ -517,6 +517,19 @@ Lässt sich an die Seite eines festen Blocks hängen: Es nimmt eines der größt
 | [Stock](#item-qtcraft-stick) | [Stock](#item-qtcraft-stick) | [Stock](#item-qtcraft-stick) | [Gemälde](#item-qtcraft-painting) |
 | [Stock](#item-qtcraft-stick) | [Beliebige Wolle](tags.md#tag-qtcraft-wool) | [Stock](#item-qtcraft-stick) |  |
 | [Stock](#item-qtcraft-stick) | [Stock](#item-qtcraft-stick) | [Stock](#item-qtcraft-stick) |  |
+
+### <a id="item-qtcraft-popped_chorus_fruit"></a>Geplatzte Chorusfrucht
+
+Chorusfrucht, in der Hitze eines Ofens aufgeplatzt. Mit Leerstaub ergibt sie Leere-Membran. Die Choruspflanze selbst wartet noch auf den äußeren Inseln des Endes.
+
+| | |
+|---|---|
+| ID | `qtcraft:popped_chorus_fruit` |
+| Stapelgröße | 64 |
+
+**Wird verwendet für**
+
+[Leere-Membran](#item-qtcraft-void_membrane)
 
 ### <a id="item-qtcraft-glass_bottle"></a>Glasflasche
 
@@ -700,7 +713,7 @@ Färbt Wolle, Glas, Terrakotta und Beton grau.
 
 **Wird verwendet für**
 
-[Graue Terrakotta](blocks.md#block-qtcraft-gray_terracotta), [Graue Wolle](blocks.md#block-qtcraft-gray_wool), [Graues Betonpulver](blocks.md#block-qtcraft-gray_concrete_powder), [Graues Bett](blocks.md#block-qtcraft-gray_bed), [Graues Glas](blocks.md#block-qtcraft-gray_stained_glass), [Hellgrauer Farbstoff](#item-qtcraft-light_gray_dye)
+[Graue Schalenkiste](blocks.md#block-qtcraft-gray_shell_box), [Graue Terrakotta](blocks.md#block-qtcraft-gray_terracotta), [Graue Wolle](blocks.md#block-qtcraft-gray_wool), [Graues Betonpulver](blocks.md#block-qtcraft-gray_concrete_powder), [Graues Bett](blocks.md#block-qtcraft-gray_bed), [Graues Glas](blocks.md#block-qtcraft-gray_stained_glass), [Hellgrauer Farbstoff](#item-qtcraft-light_gray_dye)
 
 ### <a id="item-qtcraft-green_dye"></a>Grüner Farbstoff
 
@@ -726,7 +739,7 @@ Aus Kaktus im Ofen.
 
 **Wird verwendet für**
 
-[Grüne Terrakotta](blocks.md#block-qtcraft-green_terracotta), [Grüne Wolle](blocks.md#block-qtcraft-green_wool), [Grünes Betonpulver](blocks.md#block-qtcraft-green_concrete_powder), [Grünes Bett](blocks.md#block-qtcraft-green_bed), [Grünes Glas](blocks.md#block-qtcraft-green_stained_glass), [Hellgrüner Farbstoff](#item-qtcraft-lime_dye), [Türkiser Farbstoff](#item-qtcraft-cyan_dye)
+[Grüne Schalenkiste](blocks.md#block-qtcraft-green_shell_box), [Grüne Terrakotta](blocks.md#block-qtcraft-green_terracotta), [Grüne Wolle](blocks.md#block-qtcraft-green_wool), [Grünes Betonpulver](blocks.md#block-qtcraft-green_concrete_powder), [Grünes Bett](blocks.md#block-qtcraft-green_bed), [Grünes Glas](blocks.md#block-qtcraft-green_stained_glass), [Hellgrüner Farbstoff](#item-qtcraft-lime_dye), [Türkiser Farbstoff](#item-qtcraft-cyan_dye)
 
 ### <a id="item-qtcraft-healing_potion"></a>Heiltrank
 
@@ -758,7 +771,7 @@ Färbt Wolle, Glas, Terrakotta und Beton hellblau.
 
 **Wird verwendet für**
 
-[Hellblaue Terrakotta](blocks.md#block-qtcraft-light_blue_terracotta), [Hellblaue Wolle](blocks.md#block-qtcraft-light_blue_wool), [Hellblaues Betonpulver](blocks.md#block-qtcraft-light_blue_concrete_powder), [Hellblaues Bett](blocks.md#block-qtcraft-light_blue_bed), [Hellblaues Glas](blocks.md#block-qtcraft-light_blue_stained_glass)
+[Hellblaue Schalenkiste](blocks.md#block-qtcraft-light_blue_shell_box), [Hellblaue Terrakotta](blocks.md#block-qtcraft-light_blue_terracotta), [Hellblaue Wolle](blocks.md#block-qtcraft-light_blue_wool), [Hellblaues Betonpulver](blocks.md#block-qtcraft-light_blue_concrete_powder), [Hellblaues Bett](blocks.md#block-qtcraft-light_blue_bed), [Hellblaues Glas](blocks.md#block-qtcraft-light_blue_stained_glass)
 
 ### <a id="item-qtcraft-light_gray_dye"></a>Hellgrauer Farbstoff
 
@@ -786,7 +799,7 @@ Färbt Wolle, Glas, Terrakotta und Beton hellgrau.
 
 **Wird verwendet für**
 
-[Hellgraue Terrakotta](blocks.md#block-qtcraft-light_gray_terracotta), [Hellgraue Wolle](blocks.md#block-qtcraft-light_gray_wool), [Hellgraues Betonpulver](blocks.md#block-qtcraft-light_gray_concrete_powder), [Hellgraues Bett](blocks.md#block-qtcraft-light_gray_bed), [Hellgraues Glas](blocks.md#block-qtcraft-light_gray_stained_glass)
+[Hellgraue Schalenkiste](blocks.md#block-qtcraft-light_gray_shell_box), [Hellgraue Terrakotta](blocks.md#block-qtcraft-light_gray_terracotta), [Hellgraue Wolle](blocks.md#block-qtcraft-light_gray_wool), [Hellgraues Betonpulver](blocks.md#block-qtcraft-light_gray_concrete_powder), [Hellgraues Bett](blocks.md#block-qtcraft-light_gray_bed), [Hellgraues Glas](blocks.md#block-qtcraft-light_gray_stained_glass)
 
 ### <a id="item-qtcraft-lime_dye"></a>Hellgrüner Farbstoff
 
@@ -808,7 +821,7 @@ Färbt Wolle, Glas, Terrakotta und Beton hellgrün.
 
 **Wird verwendet für**
 
-[Hellgrüne Terrakotta](blocks.md#block-qtcraft-lime_terracotta), [Hellgrüne Wolle](blocks.md#block-qtcraft-lime_wool), [Hellgrünes Betonpulver](blocks.md#block-qtcraft-lime_concrete_powder), [Hellgrünes Bett](blocks.md#block-qtcraft-lime_bed), [Hellgrünes Glas](blocks.md#block-qtcraft-lime_stained_glass)
+[Hellgrüne Schalenkiste](blocks.md#block-qtcraft-lime_shell_box), [Hellgrüne Terrakotta](blocks.md#block-qtcraft-lime_terracotta), [Hellgrüne Wolle](blocks.md#block-qtcraft-lime_wool), [Hellgrünes Betonpulver](blocks.md#block-qtcraft-lime_concrete_powder), [Hellgrünes Bett](blocks.md#block-qtcraft-lime_bed), [Hellgrünes Glas](blocks.md#block-qtcraft-lime_stained_glass)
 
 ### <a id="item-qtcraft-charcoal"></a>Holzkohle
 
@@ -1314,6 +1327,40 @@ Benutze sie, um das Land um dich zu zeichnen: Sie wird eine Karte eines Quadrats
 | [Papier](#item-qtcraft-paper) | [Kompass](#item-qtcraft-compass) | [Papier](#item-qtcraft-paper) |  |
 | [Papier](#item-qtcraft-paper) | [Papier](#item-qtcraft-paper) | [Papier](#item-qtcraft-paper) |  |
 
+### <a id="item-qtcraft-void_membrane"></a>Leere-Membran
+
+Eine dünne, zähe Haut aus geplatzter Chorusfrucht und Leerstaub, zwei auf einmal. In einem seltsamen Trank braut sie einen Trank des sanften Falls.
+
+| | |
+|---|---|
+| ID | `qtcraft:void_membrane` |
+| Stapelgröße | 64 |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Geplatzte Chorusfrucht](#item-qtcraft-popped_chorus_fruit) | [Leerstaub](#item-qtcraft-void_dust) | 2 × [Leere-Membran](#item-qtcraft-void_membrane) |
+
+### <a id="item-qtcraft-void_dust"></a>Leerstaub
+
+Der Staub, den eine Schattenmilbe hinterlässt, wenn du sie tötest. Mit geplatzter Chorusfrucht ergibt er Leere-Membran.
+
+| | |
+|---|---|
+| ID | `qtcraft:void_dust` |
+| Stapelgröße | 64 |
+
+**Wird verwendet für**
+
+[Leere-Membran](#item-qtcraft-void_membrane)
+
+**Droppt aus**
+
+[Schattenmilbe](creatures.md#mob-qtcraft-shade_mite) (nur wenn ein Spieler tötet)
+
 ### <a id="item-qtcraft-glowstone_dust"></a>Leuchtsteinstaub
 
 Leuchtender Staub aus Leuchtstein; vier davon ergeben einen Leuchtsteinblock.
@@ -1373,7 +1420,7 @@ Färbt Wolle, Glas, Terrakotta und Beton magentafarben.
 
 **Wird verwendet für**
 
-[Magentafarbene Terrakotta](blocks.md#block-qtcraft-magenta_terracotta), [Magentafarbene Wolle](blocks.md#block-qtcraft-magenta_wool), [Magentafarbenes Betonpulver](blocks.md#block-qtcraft-magenta_concrete_powder), [Magentafarbenes Bett](blocks.md#block-qtcraft-magenta_bed), [Magentafarbenes Glas](blocks.md#block-qtcraft-magenta_stained_glass)
+[Magentafarbene Schalenkiste](blocks.md#block-qtcraft-magenta_shell_box), [Magentafarbene Terrakotta](blocks.md#block-qtcraft-magenta_terracotta), [Magentafarbene Wolle](blocks.md#block-qtcraft-magenta_wool), [Magentafarbenes Betonpulver](blocks.md#block-qtcraft-magenta_concrete_powder), [Magentafarbenes Bett](blocks.md#block-qtcraft-magenta_bed), [Magentafarbenes Glas](blocks.md#block-qtcraft-magenta_stained_glass)
 
 ### <a id="item-qtcraft-magma_cream"></a>Magmacreme
 
@@ -1628,7 +1675,7 @@ Aus orangen Tulpen oder aus rotem und gelbem Farbstoff gemischt.
 
 **Wird verwendet für**
 
-[Orangefarbene Terrakotta](blocks.md#block-qtcraft-orange_terracotta), [Orangefarbene Wolle](blocks.md#block-qtcraft-orange_wool), [Orangefarbenes Betonpulver](blocks.md#block-qtcraft-orange_concrete_powder), [Orangefarbenes Bett](blocks.md#block-qtcraft-orange_bed), [Orangefarbenes Glas](blocks.md#block-qtcraft-orange_stained_glass)
+[Orangefarbene Schalenkiste](blocks.md#block-qtcraft-orange_shell_box), [Orangefarbene Terrakotta](blocks.md#block-qtcraft-orange_terracotta), [Orangefarbene Wolle](blocks.md#block-qtcraft-orange_wool), [Orangefarbenes Betonpulver](blocks.md#block-qtcraft-orange_concrete_powder), [Orangefarbenes Bett](blocks.md#block-qtcraft-orange_bed), [Orangefarbenes Glas](blocks.md#block-qtcraft-orange_stained_glass)
 
 ### <a id="item-qtcraft-paper"></a>Papier
 
@@ -1673,7 +1720,7 @@ Wird mit dem Bogen geschossen. Sein Schaden wächst mit seiner Geschwindigkeit; 
 
 **Wird verwendet für**
 
-[Pfeil der Feuerresistenz](#item-qtcraft-fire_resistance_tipped_arrow), [Pfeil der Feuerresistenz (lang)](#item-qtcraft-long_fire_resistance_tipped_arrow), [Pfeil der Heilung](#item-qtcraft-healing_tipped_arrow), [Pfeil der Heilung II](#item-qtcraft-strong_healing_tipped_arrow), [Pfeil der Langsamkeit](#item-qtcraft-slowness_tipped_arrow), [Pfeil der Langsamkeit (lang)](#item-qtcraft-long_slowness_tipped_arrow), [Pfeil der Langsamkeit II](#item-qtcraft-strong_slowness_tipped_arrow), [Pfeil der Nachtsicht](#item-qtcraft-night_vision_tipped_arrow), [Pfeil der Nachtsicht (lang)](#item-qtcraft-long_night_vision_tipped_arrow), [Pfeil der Regeneration](#item-qtcraft-regeneration_tipped_arrow), [Pfeil der Regeneration (lang)](#item-qtcraft-long_regeneration_tipped_arrow), [Pfeil der Regeneration II](#item-qtcraft-strong_regeneration_tipped_arrow), [Pfeil der Schnelligkeit](#item-qtcraft-speed_tipped_arrow), [Pfeil der Schnelligkeit (lang)](#item-qtcraft-long_speed_tipped_arrow), [Pfeil der Schnelligkeit II](#item-qtcraft-strong_speed_tipped_arrow), [Pfeil der Schwäche](#item-qtcraft-weakness_tipped_arrow), [Pfeil der Schwäche (lang)](#item-qtcraft-long_weakness_tipped_arrow), [Pfeil der Stärke](#item-qtcraft-strength_tipped_arrow), [Pfeil der Stärke (lang)](#item-qtcraft-long_strength_tipped_arrow), [Pfeil der Stärke II](#item-qtcraft-strong_strength_tipped_arrow), [Pfeil der Unsichtbarkeit](#item-qtcraft-invisibility_tipped_arrow), [Pfeil der Unsichtbarkeit (lang)](#item-qtcraft-long_invisibility_tipped_arrow), [Pfeil der Vergiftung](#item-qtcraft-poison_tipped_arrow), [Pfeil der Vergiftung (lang)](#item-qtcraft-long_poison_tipped_arrow), [Pfeil der Vergiftung II](#item-qtcraft-strong_poison_tipped_arrow), [Pfeil der Wasseratmung](#item-qtcraft-water_breathing_tipped_arrow), [Pfeil der Wasseratmung (lang)](#item-qtcraft-long_water_breathing_tipped_arrow), [Pfeil des Schadens](#item-qtcraft-harming_tipped_arrow), [Pfeil des Schadens II](#item-qtcraft-strong_harming_tipped_arrow)
+[Pfeil der Feuerresistenz](#item-qtcraft-fire_resistance_tipped_arrow), [Pfeil der Feuerresistenz (lang)](#item-qtcraft-long_fire_resistance_tipped_arrow), [Pfeil der Heilung](#item-qtcraft-healing_tipped_arrow), [Pfeil der Heilung II](#item-qtcraft-strong_healing_tipped_arrow), [Pfeil der Langsamkeit](#item-qtcraft-slowness_tipped_arrow), [Pfeil der Langsamkeit (lang)](#item-qtcraft-long_slowness_tipped_arrow), [Pfeil der Langsamkeit II](#item-qtcraft-strong_slowness_tipped_arrow), [Pfeil der Nachtsicht](#item-qtcraft-night_vision_tipped_arrow), [Pfeil der Nachtsicht (lang)](#item-qtcraft-long_night_vision_tipped_arrow), [Pfeil der Regeneration](#item-qtcraft-regeneration_tipped_arrow), [Pfeil der Regeneration (lang)](#item-qtcraft-long_regeneration_tipped_arrow), [Pfeil der Regeneration II](#item-qtcraft-strong_regeneration_tipped_arrow), [Pfeil der Schnelligkeit](#item-qtcraft-speed_tipped_arrow), [Pfeil der Schnelligkeit (lang)](#item-qtcraft-long_speed_tipped_arrow), [Pfeil der Schnelligkeit II](#item-qtcraft-strong_speed_tipped_arrow), [Pfeil der Schwäche](#item-qtcraft-weakness_tipped_arrow), [Pfeil der Schwäche (lang)](#item-qtcraft-long_weakness_tipped_arrow), [Pfeil der Stärke](#item-qtcraft-strength_tipped_arrow), [Pfeil der Stärke (lang)](#item-qtcraft-long_strength_tipped_arrow), [Pfeil der Stärke II](#item-qtcraft-strong_strength_tipped_arrow), [Pfeil der Unsichtbarkeit](#item-qtcraft-invisibility_tipped_arrow), [Pfeil der Unsichtbarkeit (lang)](#item-qtcraft-long_invisibility_tipped_arrow), [Pfeil der Vergiftung](#item-qtcraft-poison_tipped_arrow), [Pfeil der Vergiftung (lang)](#item-qtcraft-long_poison_tipped_arrow), [Pfeil der Vergiftung II](#item-qtcraft-strong_poison_tipped_arrow), [Pfeil der Wasseratmung](#item-qtcraft-water_breathing_tipped_arrow), [Pfeil der Wasseratmung (lang)](#item-qtcraft-long_water_breathing_tipped_arrow), [Pfeil des sanften Falls](#item-qtcraft-slow_falling_tipped_arrow), [Pfeil des sanften Falls (lang)](#item-qtcraft-long_slow_falling_tipped_arrow), [Pfeil des Schadens](#item-qtcraft-harming_tipped_arrow), [Pfeil des Schadens II](#item-qtcraft-strong_harming_tipped_arrow)
 
 **Droppt aus**
 
@@ -2219,6 +2266,46 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Wasseratmung (lang)](#item-qtcraft-long_water_breathing_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
+### <a id="item-qtcraft-slow_falling_tipped_arrow"></a>Pfeil des sanften Falls
+
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+
+| | |
+|---|---|
+| ID | `qtcraft:slow_falling_tipped_arrow` |
+| Stapelgröße | 64 |
+| Gruppen | [Beliebiger Pfeil](tags.md#tag-qtcraft-arrows) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil des sanften Falls](#item-qtcraft-slow_falling_tipped_arrow) |
+| [Pfeil](#item-qtcraft-arrow) | [Wurftrank des sanften Falls](#item-qtcraft-slow_falling_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
+
+### <a id="item-qtcraft-long_slow_falling_tipped_arrow"></a>Pfeil des sanften Falls (lang)
+
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+
+| | |
+|---|---|
+| ID | `qtcraft:long_slow_falling_tipped_arrow` |
+| Stapelgröße | 64 |
+| Gruppen | [Beliebiger Pfeil](tags.md#tag-qtcraft-arrows) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil des sanften Falls (lang)](#item-qtcraft-long_slow_falling_tipped_arrow) |
+| [Pfeil](#item-qtcraft-arrow) | [Wurftrank des sanften Falls (lang)](#item-qtcraft-long_slow_falling_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
+
 ### <a id="item-qtcraft-harming_tipped_arrow"></a>Pfeil des Schadens
 
 Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
@@ -2415,7 +2502,7 @@ Färbt Wolle, Glas, Terrakotta und Beton rosafarben.
 
 **Wird verwendet für**
 
-[Rosafarbene Terrakotta](blocks.md#block-qtcraft-pink_terracotta), [Rosafarbene Wolle](blocks.md#block-qtcraft-pink_wool), [Rosafarbenes Betonpulver](blocks.md#block-qtcraft-pink_concrete_powder), [Rosafarbenes Bett](blocks.md#block-qtcraft-pink_bed), [Rosafarbenes Glas](blocks.md#block-qtcraft-pink_stained_glass)
+[Rosafarbene Schalenkiste](blocks.md#block-qtcraft-pink_shell_box), [Rosafarbene Terrakotta](blocks.md#block-qtcraft-pink_terracotta), [Rosafarbene Wolle](blocks.md#block-qtcraft-pink_wool), [Rosafarbenes Betonpulver](blocks.md#block-qtcraft-pink_concrete_powder), [Rosafarbenes Bett](blocks.md#block-qtcraft-pink_bed), [Rosafarbenes Glas](blocks.md#block-qtcraft-pink_stained_glass)
 
 ### <a id="item-qtcraft-red_dye"></a>Roter Farbstoff
 
@@ -2437,7 +2524,7 @@ Aus Mohn.
 
 **Wird verwendet für**
 
-[Bett](blocks.md#block-qtcraft-bed), [Orangefarbener Farbstoff](#item-qtcraft-orange_dye), [Rosafarbener Farbstoff](#item-qtcraft-pink_dye), [Rote Terrakotta](blocks.md#block-qtcraft-red_terracotta), [Rote Wolle](blocks.md#block-qtcraft-red_wool), [Rotes Betonpulver](blocks.md#block-qtcraft-red_concrete_powder), [Rotes Glas](blocks.md#block-qtcraft-red_stained_glass), [Violetter Farbstoff](#item-qtcraft-purple_dye)
+[Bett](blocks.md#block-qtcraft-bed), [Orangefarbener Farbstoff](#item-qtcraft-orange_dye), [Rosafarbener Farbstoff](#item-qtcraft-pink_dye), [Rote Schalenkiste](blocks.md#block-qtcraft-red_shell_box), [Rote Terrakotta](blocks.md#block-qtcraft-red_terracotta), [Rote Wolle](blocks.md#block-qtcraft-red_wool), [Rotes Betonpulver](blocks.md#block-qtcraft-red_concrete_powder), [Rotes Glas](blocks.md#block-qtcraft-red_stained_glass), [Violetter Farbstoff](#item-qtcraft-purple_dye)
 
 ### <a id="item-qtcraft-armor_stand"></a>Rüstungsständer
 
@@ -2476,6 +2563,32 @@ Kommt auf eine Lavastelze, damit sie dich trägt. Aus Leder, Faden und einem Eis
 | [Leder](#item-qtcraft-leather) | [Leder](#item-qtcraft-leather) | [Leder](#item-qtcraft-leather) | [Sattel](#item-qtcraft-saddle) |
 | [Faden](#item-qtcraft-string) | · | [Faden](#item-qtcraft-string) |  |
 | [Eisennugget](#item-qtcraft-iron_nugget) | · | [Eisennugget](#item-qtcraft-iron_nugget) |  |
+
+### <a id="item-qtcraft-shellward_spark"></a>Schalenwacht-Funke
+
+Der leuchtende Funke, den eine Schalenwacht schießt. Er folgt seinem Ziel, verletzt es und lässt es eine Weile nach oben schweben.
+
+| | |
+|---|---|
+| ID | `qtcraft:shellward_spark` |
+| Stapelgröße | 64 |
+
+### <a id="item-qtcraft-shellward_shell"></a>Schalenwacht-Schale
+
+Die Schalenplatte einer Schalenwacht. Zwei davon um eine Truhe ergeben eine Schalenkiste.
+
+| | |
+|---|---|
+| ID | `qtcraft:shellward_shell` |
+| Stapelgröße | 64 |
+
+**Wird verwendet für**
+
+[Schalenkiste](blocks.md#block-qtcraft-shell_box)
+
+**Droppt aus**
+
+[Schalenwacht](creatures.md#mob-qtcraft-shellward) (50 %)
 
 ### <a id="item-qtcraft-shade_eye"></a>Schattenauge
 
@@ -2632,7 +2745,7 @@ Aus Kohle oder einem Tintenbeutel; färbt Wolle schwarz.
 
 **Wird verwendet für**
 
-[Grauer Farbstoff](#item-qtcraft-gray_dye), [Schwarze Terrakotta](blocks.md#block-qtcraft-black_terracotta), [Schwarze Wolle](blocks.md#block-qtcraft-black_wool), [Schwarzes Betonpulver](blocks.md#block-qtcraft-black_concrete_powder), [Schwarzes Bett](blocks.md#block-qtcraft-black_bed), [Schwarzes Glas](blocks.md#block-qtcraft-black_stained_glass)
+[Grauer Farbstoff](#item-qtcraft-gray_dye), [Schwarze Schalenkiste](blocks.md#block-qtcraft-black_shell_box), [Schwarze Terrakotta](blocks.md#block-qtcraft-black_terracotta), [Schwarze Wolle](blocks.md#block-qtcraft-black_wool), [Schwarzes Betonpulver](blocks.md#block-qtcraft-black_concrete_powder), [Schwarzes Bett](blocks.md#block-qtcraft-black_bed), [Schwarzes Glas](blocks.md#block-qtcraft-black_stained_glass)
 
 ### <a id="item-qtcraft-gunpowder"></a>Schwarzpulver
 
@@ -3081,6 +3194,26 @@ Trinke ihn mit der Benutzen-Taste; die Flasche bleibt.
 | Stapelgröße | 1 |
 | Danach | [Glasflasche](#item-qtcraft-glass_bottle) |
 
+### <a id="item-qtcraft-slow_falling_potion"></a>Trank des sanften Falls
+
+Trinke ihn mit der Benutzen-Taste; die Flasche bleibt.
+
+| | |
+|---|---|
+| ID | `qtcraft:slow_falling_potion` |
+| Stapelgröße | 1 |
+| Danach | [Glasflasche](#item-qtcraft-glass_bottle) |
+
+### <a id="item-qtcraft-long_slow_falling_potion"></a>Trank des sanften Falls (lang)
+
+Trinke ihn mit der Benutzen-Taste; die Flasche bleibt.
+
+| | |
+|---|---|
+| ID | `qtcraft:long_slow_falling_potion` |
+| Stapelgröße | 1 |
+| Danach | [Glasflasche](#item-qtcraft-glass_bottle) |
+
 ### <a id="item-qtcraft-harming_potion"></a>Trank des Schadens
 
 Trinke ihn mit der Benutzen-Taste; die Flasche bleibt.
@@ -3174,7 +3307,7 @@ Färbt Wolle, Glas, Terrakotta und Beton türkis.
 
 **Wird verwendet für**
 
-[Türkise Terrakotta](blocks.md#block-qtcraft-cyan_terracotta), [Türkise Wolle](blocks.md#block-qtcraft-cyan_wool), [Türkises Betonpulver](blocks.md#block-qtcraft-cyan_concrete_powder), [Türkises Bett](blocks.md#block-qtcraft-cyan_bed), [Türkises Glas](blocks.md#block-qtcraft-cyan_stained_glass)
+[Türkise Schalenkiste](blocks.md#block-qtcraft-cyan_shell_box), [Türkise Terrakotta](blocks.md#block-qtcraft-cyan_terracotta), [Türkise Wolle](blocks.md#block-qtcraft-cyan_wool), [Türkises Betonpulver](blocks.md#block-qtcraft-cyan_concrete_powder), [Türkises Bett](blocks.md#block-qtcraft-cyan_bed), [Türkises Glas](blocks.md#block-qtcraft-cyan_stained_glass)
 
 ### <a id="item-qtcraft-clock"></a>Uhr
 
@@ -3515,6 +3648,24 @@ Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit
 | ID | `qtcraft:long_water_breathing_lingering_potion` |
 | Stapelgröße | 1 |
 
+### <a id="item-qtcraft-slow_falling_lingering_potion"></a>Verweiltrank des sanften Falls
+
+Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+
+| | |
+|---|---|
+| ID | `qtcraft:slow_falling_lingering_potion` |
+| Stapelgröße | 1 |
+
+### <a id="item-qtcraft-long_slow_falling_lingering_potion"></a>Verweiltrank des sanften Falls (lang)
+
+Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+
+| | |
+|---|---|
+| ID | `qtcraft:long_slow_falling_lingering_potion` |
+| Stapelgröße | 1 |
+
 ### <a id="item-qtcraft-harming_lingering_potion"></a>Verweiltrank des Schadens
 
 Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
@@ -3562,7 +3713,7 @@ Aus rotem und blauem Farbstoff gemischt.
 
 **Wird verwendet für**
 
-[Violette Terrakotta](blocks.md#block-qtcraft-purple_terracotta), [Violette Wolle](blocks.md#block-qtcraft-purple_wool), [Violettes Betonpulver](blocks.md#block-qtcraft-purple_concrete_powder), [Violettes Bett](blocks.md#block-qtcraft-purple_bed), [Violettes Glas](blocks.md#block-qtcraft-purple_stained_glass)
+[Violette Schalenkiste](blocks.md#block-qtcraft-purple_shell_box), [Violette Terrakotta](blocks.md#block-qtcraft-purple_terracotta), [Violette Wolle](blocks.md#block-qtcraft-purple_wool), [Violettes Betonpulver](blocks.md#block-qtcraft-purple_concrete_powder), [Violettes Bett](blocks.md#block-qtcraft-purple_bed), [Violettes Glas](blocks.md#block-qtcraft-purple_stained_glass)
 
 ### <a id="item-qtcraft-water_bucket"></a>Wassereimer
 
@@ -3652,7 +3803,7 @@ Färbt Wolle, Glas, Terrakotta und Beton weiß.
 
 **Wird verwendet für**
 
-[Grauer Farbstoff](#item-qtcraft-gray_dye), [Hellgrauer Farbstoff](#item-qtcraft-light_gray_dye), [Hellgrüner Farbstoff](#item-qtcraft-lime_dye), [Rosafarbener Farbstoff](#item-qtcraft-pink_dye), [Weiße Terrakotta](blocks.md#block-qtcraft-white_terracotta), [Weißes Betonpulver](blocks.md#block-qtcraft-white_concrete_powder), [Weißes Bett](blocks.md#block-qtcraft-white_bed), [Weißes Glas](blocks.md#block-qtcraft-white_stained_glass)
+[Grauer Farbstoff](#item-qtcraft-gray_dye), [Hellgrauer Farbstoff](#item-qtcraft-light_gray_dye), [Hellgrüner Farbstoff](#item-qtcraft-lime_dye), [Rosafarbener Farbstoff](#item-qtcraft-pink_dye), [Weiße Schalenkiste](blocks.md#block-qtcraft-white_shell_box), [Weiße Terrakotta](blocks.md#block-qtcraft-white_terracotta), [Weißes Betonpulver](blocks.md#block-qtcraft-white_concrete_powder), [Weißes Bett](blocks.md#block-qtcraft-white_bed), [Weißes Glas](blocks.md#block-qtcraft-white_stained_glass)
 
 ### <a id="item-qtcraft-fungus_on_a_stick"></a>Wirrpilz an der Angel
 
@@ -4048,6 +4199,32 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 **Wird verwendet für**
 
 [Pfeil der Wasseratmung (lang)](#item-qtcraft-long_water_breathing_tipped_arrow)
+
+### <a id="item-qtcraft-slow_falling_splash_potion"></a>Wurftrank des sanften Falls
+
+Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er zerbricht, mit der Entfernung schwächer.
+
+| | |
+|---|---|
+| ID | `qtcraft:slow_falling_splash_potion` |
+| Stapelgröße | 1 |
+
+**Wird verwendet für**
+
+[Pfeil des sanften Falls](#item-qtcraft-slow_falling_tipped_arrow)
+
+### <a id="item-qtcraft-long_slow_falling_splash_potion"></a>Wurftrank des sanften Falls (lang)
+
+Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er zerbricht, mit der Entfernung schwächer.
+
+| | |
+|---|---|
+| ID | `qtcraft:long_slow_falling_splash_potion` |
+| Stapelgröße | 1 |
+
+**Wird verwendet für**
+
+[Pfeil des sanften Falls (lang)](#item-qtcraft-long_slow_falling_tipped_arrow)
 
 ### <a id="item-qtcraft-harming_splash_potion"></a>Wurftrank des Schadens
 

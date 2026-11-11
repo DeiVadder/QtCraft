@@ -36,3 +36,4 @@ qc_add_test(test_kjut_measure SOURCES mobs/test_kjut_measure.cpp fixtures/QcServ
 qc_add_test(test_shadewalkers SOURCES mobs/test_shadewalkers.cpp mobs/QcShadewalkerFixture.h fixtures/QcServerTestFixture.h fixtures/QcTestWorld.h LIBRARIES qc_server TIMEOUT 300)
 qc_add_test(test_shadewalker_rules SOURCES mobs/test_shadewalker_rules.cpp mobs/QcShadewalkerFixture.h fixtures/QcServerTestFixture.h fixtures/QcTestWorld.h LIBRARIES qc_server TIMEOUT 600)
 qc_add_test(test_creature_minds SOURCES mobs/test_creature_minds.cpp mobs/QcShadewalkerFixture.h fixtures/QcServerTestFixture.h fixtures/QcTestWorld.h LIBRARIES qc_server TIMEOUT 300)
+qc_add_test(test_shellwards SOURCES mobs/test_shellwards.cpp mobs/QcShadewalkerFixture.h fixtures/QcServerTestFixture.h fixtures/QcTestWorld.h LIBRARIES qc_server TIMEOUT 300)

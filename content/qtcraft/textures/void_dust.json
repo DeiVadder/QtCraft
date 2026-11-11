@@ -1,0 +1,8 @@
+{
+    "name": "void_dust",
+    "pattern": "dust",
+    "primary": "#6a5a8e",
+    "secondary": "#2a2340",
+    "variation": 0.15,
+    "seed": 9302
+}

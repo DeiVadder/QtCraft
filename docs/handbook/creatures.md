@@ -2,7 +2,7 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [Bristleboar](#mob-qtcraft-bristleboar) · [Caped mannequin](#mob-qtcraft-caped_mannequin) · [Cat](#mob-qtcraft-cat) · [Cave spider](#mob-qtcraft-cave_spider) · [Charred Hydra](#mob-qtcraft-charred_hydra) · [Charred Skeleton](#mob-qtcraft-charred_skeleton) · [Chicken](#mob-qtcraft-chicken) · [Cod](#mob-qtcraft-cod) · [Cow](#mob-qtcraft-cow) · [Dog](#mob-qtcraft-dog) · [Drowned](#mob-qtcraft-drowned) · [Ember Wraith](#mob-qtcraft-ember_wraith) · [Firefly](#mob-qtcraft-firefly) · [Husk](#mob-qtcraft-husk) · [Iron golem](#mob-qtcraft-iron_golem) · [Kjut](#mob-qtcraft-kjut) · [Lava Wader](#mob-qtcraft-lava_wader) · [Little Kjut](#mob-qtcraft-kjut_child) · [Little Magma Slime](#mob-qtcraft-magma_slime_small) · [Magma Slime](#mob-qtcraft-magma_slime) · [Mannequin](#mob-qtcraft-mannequin) · [Ocelot](#mob-qtcraft-ocelot) · [Pig](#mob-qtcraft-pig) · [Rottusk](#mob-qtcraft-rottusk) · [Salmon](#mob-qtcraft-salmon) · [Sand golem](#mob-qtcraft-sand_golem) · [Shadewalker](#mob-qtcraft-shadewalker) · [Sheep](#mob-qtcraft-sheep) · [Silverfish](#mob-qtcraft-silverfish) · [Skeleton](#mob-qtcraft-skeleton) · [Slime](#mob-qtcraft-slime) · [Spider](#mob-qtcraft-spider) · [Squid](#mob-qtcraft-squid) · [Stray](#mob-qtcraft-stray) · [Tuskling](#mob-qtcraft-tuskling) · [Tuskling Bruiser](#mob-qtcraft-tuskling_bruiser) · [Villager](#mob-qtcraft-villager) · [Wailer](#mob-qtcraft-wailer) · [Witch](#mob-qtcraft-witch) · [Wolf](#mob-qtcraft-wolf) · [Zombie](#mob-qtcraft-zombie)
+**QtCraft:** [Bristleboar](#mob-qtcraft-bristleboar) · [Caped mannequin](#mob-qtcraft-caped_mannequin) · [Cat](#mob-qtcraft-cat) · [Cave spider](#mob-qtcraft-cave_spider) · [Charred Hydra](#mob-qtcraft-charred_hydra) · [Charred Skeleton](#mob-qtcraft-charred_skeleton) · [Chicken](#mob-qtcraft-chicken) · [Cod](#mob-qtcraft-cod) · [Cow](#mob-qtcraft-cow) · [Dog](#mob-qtcraft-dog) · [Drowned](#mob-qtcraft-drowned) · [Ember Wraith](#mob-qtcraft-ember_wraith) · [Firefly](#mob-qtcraft-firefly) · [Husk](#mob-qtcraft-husk) · [Iron golem](#mob-qtcraft-iron_golem) · [Kjut](#mob-qtcraft-kjut) · [Lava Wader](#mob-qtcraft-lava_wader) · [Little Kjut](#mob-qtcraft-kjut_child) · [Little Magma Slime](#mob-qtcraft-magma_slime_small) · [Magma Slime](#mob-qtcraft-magma_slime) · [Mannequin](#mob-qtcraft-mannequin) · [Ocelot](#mob-qtcraft-ocelot) · [Pig](#mob-qtcraft-pig) · [Rottusk](#mob-qtcraft-rottusk) · [Salmon](#mob-qtcraft-salmon) · [Sand golem](#mob-qtcraft-sand_golem) · [Shade Mite](#mob-qtcraft-shade_mite) · [Shadewalker](#mob-qtcraft-shadewalker) · [Sheep](#mob-qtcraft-sheep) · [Shellward](#mob-qtcraft-shellward) · [Silverfish](#mob-qtcraft-silverfish) · [Skeleton](#mob-qtcraft-skeleton) · [Slime](#mob-qtcraft-slime) · [Spider](#mob-qtcraft-spider) · [Squid](#mob-qtcraft-squid) · [Stray](#mob-qtcraft-stray) · [Tuskling](#mob-qtcraft-tuskling) · [Tuskling Bruiser](#mob-qtcraft-tuskling_bruiser) · [Villager](#mob-qtcraft-villager) · [Wailer](#mob-qtcraft-wailer) · [Witch](#mob-qtcraft-witch) · [Wolf](#mob-qtcraft-wolf) · [Zombie](#mob-qtcraft-zombie)
 
 ## QtCraft
 
@@ -642,6 +642,22 @@ A golem of sand that guards the cellar of a desert temple and attacks whoever cl
 | Appears | never by itself (/summon, showcase world) |
 | Drops | [Sand](blocks.md#block-qtcraft-sand) (2×), [Sand](blocks.md#block-qtcraft-sand) (50 %), [Gold nugget](items.md#item-qtcraft-gold_nugget) (30 %) |
 
+### <a id="mob-qtcraft-shade_mite"></a>Shade Mite
+
+A tiny pest of the End. Now and then one crawls out where a thrown shade pearl lands, one in twenty. It bites, lives only two minutes and then crumbles away, unless it has a name. Shadewalkers hate mites and hunt them. Killed by a player, it leaves void dust.
+
+| | |
+|---|---|
+| ID | `qtcraft:shade_mite` |
+| Behaviour | hostile: chases and attacks players |
+| Health | 8 health points |
+| Size | 0.4 m wide, 0.3 m tall |
+| Speed | 1.2 m/s walking, 3.5 m/s chasing |
+| Attack | 2 damage within 1 m, every 1 s |
+| Sees players within | 16 m |
+| Appears | never by itself (/summon, showcase world) |
+| Drops | [Void Dust](items.md#item-qtcraft-void_dust) (player kills only) |
+
 ### <a id="mob-qtcraft-shadewalker"></a>Shadewalker
 
 A tall, dark wanderer of the night. It leaves you alone until you look straight at its head or hurt it; then it chases you and hits hard. It teleports away when an arrow or a snowball hits it (they do not hurt it), and water and rain hurt it, so it keeps out of water and jumps away from it. Now and then it picks up a block such as grass, dirt or sand, carries it around in its hand and puts it down somewhere else; it drops it when it dies. Sometimes drops a shade pearl.
@@ -710,6 +726,21 @@ Peaceful animal of grassy land; drops wool.
 **Appears in biomes**
 
 All biomes.
+
+### <a id="mob-qtcraft-shellward"></a>Shellward
+
+A creature of the End that sits in a shell of slate-green plates on a block and never walks. Shut, its shell takes most of the damage of a blow and arrows bounce off it. Now and then it lifts its lid a little and peeks out; when it sees you within 16 blocks it opens fully and shoots sparks that follow you. A spark hurts and lifts you up for ten seconds. Hurt below half its health it may teleport away, and it does when the block under it is gone. Drops its shell half of the time.
+
+| | |
+|---|---|
+| ID | `qtcraft:shellward` |
+| Behaviour | hostile: chases and attacks players |
+| Health | 30 health points |
+| Size | 1 m wide, 1 m tall |
+| Speed | 0 m/s |
+| Sees players within | 16 m |
+| Appears | never by itself (/summon, showcase world) |
+| Drops | [Shellward Shell](items.md#item-qtcraft-shellward_shell) (50 %) |
 
 ### <a id="mob-qtcraft-silverfish"></a>Silverfish
 

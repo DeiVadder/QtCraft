@@ -1,0 +1,31 @@
+{
+    "name": "light_gray_shell_box_top",
+    "pattern": "icon",
+    "primary": "#9d9d97",
+    "variation": 0.0,
+    "seed": 9329,
+    "palette": {
+        "B": "#9d9d97",
+        "L": "#b5b5b1",
+        "D": "#61615d",
+        "S": "#3e3e3c"
+    },
+    "bitmap": [
+        "DDDDDDDDDDDDDDDD",
+        "DLLLLLLLLLLLLLLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBDDDDDDDDBBLD",
+        "DLBBDBBBBBBDBBLD",
+        "DLBBDBLLLLBDBBLD",
+        "DLBBDBLBBLBDBBLD",
+        "DLBBDBLBBLBDBBLD",
+        "DLBBDBLLLLBDBBLD",
+        "DLBBDBBBBBBDBBLD",
+        "DLBBDDDDDDDDBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLLLLLLLLLLLLLLD",
+        "DDDDDDDDDDDDDDDD"
+    ]
+}

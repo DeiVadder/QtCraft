@@ -52,6 +52,7 @@ bool QcProjectileManager::launch(const Launch &shot, quint32 id)
     projectile.damageFactor = shot.damageFactor;
     projectile.transient = shot.transient;
     projectile.target = shot.target;
+    projectile.homingTarget = shot.homingTarget;
     QcProjectileFlight::turnAlong(projectile);
     return add(std::move(projectile));
 }
@@ -128,6 +129,9 @@ bool QcProjectileManager::update(QcProjectile &projectile, const QcProjectileDef
     }
     if (projectile.age >= definition.flightSeconds || QcWorld::isInVoid(projectile.motion.position.y)) {
         return false;
+    }
+    if (definition.homing > 0.0 && projectile.homingTarget != 0) {
+        projectile.motion.velocity = QcProjectileFlight::homedVelocity(projectile, definition, pass.bodies, pass.dt);
     }
     return fly(projectile, definition, pass);
 }

@@ -1,0 +1,31 @@
+{
+    "name": "yellow_shell_box_top",
+    "pattern": "icon",
+    "primary": "#e6c628",
+    "variation": 0.0,
+    "seed": 9321,
+    "palette": {
+        "B": "#e6c628",
+        "L": "#ecd45d",
+        "D": "#8e7a18",
+        "S": "#5c4f10"
+    },
+    "bitmap": [
+        "DDDDDDDDDDDDDDDD",
+        "DLLLLLLLLLLLLLLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBDDDDDDDDBBLD",
+        "DLBBDBBBBBBDBBLD",
+        "DLBBDBLLLLBDBBLD",
+        "DLBBDBLBBLBDBBLD",
+        "DLBBDBLBBLBDBBLD",
+        "DLBBDBLLLLBDBBLD",
+        "DLBBDBBBBBBDBBLD",
+        "DLBBDDDDDDDDBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLLLLLLLLLLLLLLD",
+        "DDDDDDDDDDDDDDDD"
+    ]
+}

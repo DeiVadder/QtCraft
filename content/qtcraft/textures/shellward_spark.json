@@ -1,0 +1,25 @@
+{
+    "name": "shellward_spark",
+    "pattern": "icon",
+    "primary": "#ffffff",
+    "variation": 0.0,
+    "seed": 9305,
+    "palette": {
+        "W": "#ffffff",
+        "C": "#bff6f0",
+        "T": "#4fc8bc"
+    },
+    "bitmap": [
+        "",
+        "",
+        "",
+        "",
+        "       T",
+        "      TCT",
+        "     TCWCT",
+        "    TCWWWCT",
+        "     TCWCT",
+        "      TCT",
+        "       T"
+    ]
+}

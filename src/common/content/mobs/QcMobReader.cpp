@@ -19,7 +19,7 @@ using namespace Qt::StringLiterals;
 namespace {
 
 // The tint and the sitting offset of a model part (decision E-480): "tint" none or collar,
-// "sitOffset" three numbers within 1 m; "tentacle" (decision E-974); "spin" (decision E-1056).
+// "sitOffset" three numbers within 1 m; "tentacle" (decision E-974); "spin" (decision E-1056); "lift" (decision E-1211).
 [[nodiscard]] std::optional<QcMobPart> partLook(QcMobPart part, const QJsonObject &json, QcJsonFieldReader &reader)
 {
     const QString tint = json.value(u"tint"_s).toString(u"none"_s);
@@ -43,6 +43,12 @@ namespace {
     part.spin = json.value(u"spin"_s).toDouble(0.0);
     if (std::abs(part.spin) > QcMobPart::maxSpin) {
         reader.fail(u"a model part's 'spin' must lie within %1 degrees a second"_s.arg(QcMobPart::maxSpin));
+        return std::nullopt;
+    }
+    // The lid of a shell (decision E-1211).
+    part.lift = json.value(u"lift"_s).toDouble(0.0);
+    if (std::abs(part.lift) > QcMobPart::maxLift) {
+        reader.fail(u"a model part's 'lift' must lie within %1 m"_s.arg(QcMobPart::maxLift));
         return std::nullopt;
     }
     return part;
@@ -357,9 +363,10 @@ void QcMobReader::parseFighting()
     m_reader.nestedObject(u"archer"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
         m_mob.archer = parseArcher(nested, m_namespace);
     });
-    const bool shoots = m_mob.ai == QcMobDefinition::Ai::Archer || (m_mob.ai == QcMobDefinition::Ai::Drifter && m_mob.hostile);
+    const bool shoots = m_mob.ai == QcMobDefinition::Ai::Archer || m_mob.ai == QcMobDefinition::Ai::Shell
+                        || (m_mob.ai == QcMobDefinition::Ai::Drifter && m_mob.hostile);
     if (m_reader.ok() && m_json.contains(u"archer"_s) != shoots) {
-        m_reader.fail(u"the archer AI and a hostile drifter go with 'archer' settings, and they with them"_s);
+        m_reader.fail(u"the archer and shell AIs and a hostile drifter go with 'archer' settings, and they with them"_s);
     }
     m_reader.nestedObject(u"golem"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
         m_mob.golem = parseGolem(nested, m_namespace);
@@ -400,6 +407,7 @@ QcResult<QcMobDefinition> QcMobReader::read()
     parseMobSounds();
     parseFamily();
     parseBoss();
+    parseEndTraits();
     if (m_reader.ok() && (m_mob.ai == QcMobDefinition::Ai::Drifter) != (m_mob.hover && m_json.contains(u"drift"_s))) {
         m_reader.fail(u"the drifter AI goes with 'hover' and 'drift', and 'drift' with it"_s);
     }
@@ -436,19 +444,21 @@ void QcMobReader::parseAi()
     static const QHash<QString, Ai> names = {
         {u"passive"_s, Ai::Passive}, {u"hostile"_s, Ai::Hostile}, {u"villager"_s, Ai::Villager}, {u"archer"_s, Ai::Archer},
         {u"neutral"_s, Ai::Neutral}, {u"golem"_s, Ai::Golem}, {u"guardian"_s, Ai::Guardian}, {u"drifter"_s, Ai::Drifter},
-        {u"hydra"_s, Ai::Hydra}};
+        {u"hydra"_s, Ai::Hydra}, {u"shell"_s, Ai::Shell}};
     const Ai fallback = m_mob.villager ? Ai::Villager : m_mob.hostile ? Ai::Hostile : Ai::Passive;
     const QString name = m_reader.string(u"ai"_s, names.key(fallback));
     if (!names.contains(name)) {
-        m_reader.fail(u"'ai' must be passive, hostile, villager, archer, neutral, golem, guardian, drifter or hydra"_s);
+        m_reader.fail(u"'ai' must be passive, hostile, villager, archer, neutral, golem, guardian, drifter, hydra or shell"_s);
         return;
     }
 
     m_mob.ai = names.value(name);
     if ((m_mob.ai == Ai::Villager) != m_mob.villager) {
         m_reader.fail(u"the villager AI goes with 'villager' settings, and they with it"_s);
-    } else if ((m_mob.ai == Ai::Hostile || m_mob.ai == Ai::Archer || m_mob.ai == Ai::Guardian || m_mob.ai == Ai::Hydra) && !m_mob.hostile) {
-        m_reader.fail(u"the hostile, archer, guardian and hydra AIs need 'hostile': true"_s);
+    } else if ((m_mob.ai == Ai::Hostile || m_mob.ai == Ai::Archer || m_mob.ai == Ai::Guardian || m_mob.ai == Ai::Hydra
+                || m_mob.ai == Ai::Shell)
+               && !m_mob.hostile) {
+        m_reader.fail(u"the hostile, archer, guardian, hydra and shell AIs need 'hostile': true"_s);
     } else if (m_mob.ai == Ai::Golem && (m_mob.hostile || m_mob.flying)) {
         m_reader.fail(u"the golem AI is for peaceful walkers"_s);
     }

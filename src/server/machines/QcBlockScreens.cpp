@@ -96,7 +96,8 @@ std::optional<QList<QcItemStack>> QcBlockScreens::openHeld(QcServerClient &clien
 {
     const int slot = client.inventory.selectedHotbarSlot();
     const QcItemStack stack = client.inventory.slot(slot);
-    if (client.dead || !QcPortableContainers::isPortable(m_state.content(), stack.item)) {
+    // A shell box opens only where it stands (decision E-1215).
+    if (client.dead || !QcPortableContainers::isPortable(m_state.content(), stack.item) || !m_state.content().item(stack.item).opensFromHand) {
         return std::nullopt;
     }
 

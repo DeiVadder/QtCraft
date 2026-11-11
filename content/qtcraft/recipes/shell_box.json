@@ -1,0 +1,16 @@
+{
+    "name": "shell_box",
+    "type": "shaped",
+    "pattern": [
+        "S",
+        "C",
+        "S"
+    ],
+    "key": {
+        "S": "shellward_shell",
+        "C": "chest"
+    },
+    "result": {
+        "item": "shell_box"
+    }
+}

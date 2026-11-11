@@ -1,0 +1,26 @@
+{
+    "name": "mob.shellward.death",
+    "volume": 0.7,
+    "variants": 2,
+    "pitchVariation": 0.12,
+    "layers": [
+        {
+            "wave": "sine",
+            "duration": 0.9,
+            "frequency": 340,
+            "endFrequency": 90,
+            "attack": 0.01,
+            "curve": 1.5,
+            "gain": 0.5
+        },
+        {
+            "wave": "noise",
+            "duration": 0.4,
+            "attack": 0.002,
+            "curve": 3,
+            "bandpass": 900,
+            "resonance": 1.5,
+            "gain": 0.4
+        }
+    ]
+}

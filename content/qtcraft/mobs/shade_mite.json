@@ -1,0 +1,123 @@
+{
+    "name": "shade_mite",
+    "sounds": {
+        "ambient": "mob.shade_mite.ambient",
+        "hurt": "mob.shade_mite.hurt",
+        "death": "mob.shade_mite.death"
+    },
+    "health": 8,
+    "width": 0.4,
+    "height": 0.3,
+    "walkSpeed": 1.2,
+    "chaseSpeed": 3.5,
+    "hostile": true,
+    "attackDamage": 2,
+    "attackRange": 1.0,
+    "attackCooldown": 1.0,
+    "sightRange": 16,
+    "lifeSeconds": 120,
+    "spawn": {
+        "weight": 0
+    },
+    "model": [
+        {
+            "from": [
+                -0.1,
+                0.0,
+                -0.36
+            ],
+            "to": [
+                0.1,
+                0.14,
+                -0.2
+            ],
+            "texture": "shade_mite_body"
+        },
+        {
+            "from": [
+                -0.17,
+                0.0,
+                -0.2
+            ],
+            "to": [
+                0.17,
+                0.22,
+                0.02
+            ],
+            "texture": "shade_mite_body"
+        },
+        {
+            "from": [
+                -0.15,
+                0.0,
+                0.02
+            ],
+            "to": [
+                0.15,
+                0.2,
+                0.2
+            ],
+            "texture": "shade_mite_body"
+        },
+        {
+            "from": [
+                -0.09,
+                0.0,
+                0.2
+            ],
+            "to": [
+                0.09,
+                0.12,
+                0.32
+            ],
+            "texture": "shade_mite_body"
+        },
+        {
+            "from": [
+                -0.18,
+                0.22,
+                -0.16
+            ],
+            "to": [
+                0.18,
+                0.27,
+                0.16
+            ],
+            "texture": "shade_mite_back"
+        },
+        {
+            "from": [
+                -0.09,
+                0.08,
+                -0.46
+            ],
+            "to": [
+                -0.06,
+                0.11,
+                -0.36
+            ],
+            "texture": "shade_mite_back"
+        },
+        {
+            "from": [
+                0.06,
+                0.08,
+                -0.46
+            ],
+            "to": [
+                0.09,
+                0.11,
+                -0.36
+            ],
+            "texture": "shade_mite_back"
+        }
+    ],
+    "drops": [
+        {
+            "item": "void_dust",
+            "chance": 1.0,
+            "byPlayer": true
+        }
+    ],
+    "experience": 3
+}

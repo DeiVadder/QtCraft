@@ -39,6 +39,8 @@ struct Resolved
     std::optional<QcCarryDefinition> carries;
     /*! The family, with the child's index; empty if the child does not qualify. */
     std::optional<QcFamilyDefinition> family;
+    /*! The kinds it hunts (QcMobDefinition::huntKinds); unknown names are left out. */
+    QList<QcCreatureKindId> huntKinds;
     /*! The warnings of all traits, in the order of the traits above. */
     QStringList warnings;
 };
