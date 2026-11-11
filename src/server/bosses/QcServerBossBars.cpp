@@ -67,7 +67,9 @@ QHash<quint32, QcMsg::BossBar> QcServerBossBars::barsFor(const QcServerClient &c
         if (!definition.bossBar || mob.noAi || mob.confined || mob.health <= 0.0) {
             continue;
         }
-        if ((mob.motion.position - client.motion.position).length() <= definition.bossBar->range) {
+        // Measured from its arena when it has one (the shade dragon's main island, decision E-1235).
+        const QcVec3 from = definition.bossBar->around.value_or(mob.motion.position);
+        if ((from - client.motion.position).length() <= definition.bossBar->range) {
             bars.insert(mob.id, barOf(m_state, mob));
         }
     }

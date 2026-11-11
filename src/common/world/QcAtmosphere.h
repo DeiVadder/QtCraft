@@ -21,11 +21,12 @@ enum class QcParticleKind : quint8 {
     Soul, // A glowing blue soul that rises from the ground and fades ("soul").
     DrippingLava, // A glowing drop of lava that hangs, then falls ("dripping_lava").
     DrippingTear, // A glowing purple tear that hangs, then falls ("dripping_tear").
+    DragonBreath, // A glowing violet wisp of a lingering cloud that rises ("dragon_breath", E-1233).
 };
 
 /*! The number of QcParticleKind values. */
-inline constexpr int qcParticleKindCount = 7;
-static_assert(static_cast<int>(QcParticleKind::DrippingTear) + 1 == qcParticleKindCount);
+inline constexpr int qcParticleKindCount = 8;
+static_assert(static_cast<int>(QcParticleKind::DragonBreath) + 1 == qcParticleKindCount);
 
 /*! \brief A particle kind with its chance per sampled cell (decision E-1120). \qcfields */
 struct QcParticleChance

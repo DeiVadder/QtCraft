@@ -59,8 +59,9 @@ inline constexpr quint32 firstVersionWithClientText = 65;
     (decisions E-1211, E-1212, E-1215), 102 the primary items and the treasure and curse
     flags of enchantments in the content (decision E-1240), 103 the grindstone (OpenGrindstone,
     GrindstoneState, GrindItem, CloseGrindstone and \c {grindstone} of blocks in the content,
-    decision E-1244). */
-inline constexpr quint32 version = 103;
+    decision E-1244), 104 the shade dragon: the hitboxes and jointed model
+    parts of creatures in the content (decisions E-1230, E-1237). */
+inline constexpr quint32 version = 104;
 /*! The largest frame decode() accepts. */
 inline constexpr int maxFrameBytes = 32 * 1024 * 1024;
 

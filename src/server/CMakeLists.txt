@@ -57,11 +57,17 @@ target_sources(qc_server PRIVATE
     boats/QcServerBoats.h boats/QcServerBoats.cpp
 )
 target_sources(qc_server PRIVATE
+    bosses/QcDragonBrain.h bosses/QcDragonBrain.cpp
+    bosses/QcDragonFlight.h bosses/QcDragonFlight.cpp
+    bosses/QcDragonPerch.cpp
+    bosses/QcDragonRules.h bosses/QcDragonRules.cpp
+    bosses/QcDragonState.h
     bosses/QcHydraBrain.h bosses/QcHydraBrain.cpp
     bosses/QcHydraRules.h bosses/QcHydraRules.cpp
     bosses/QcHydraState.h
     bosses/QcHydraSummoning.h bosses/QcHydraSummoning.cpp
     bosses/QcServerBossBars.h bosses/QcServerBossBars.cpp
+    bosses/QcServerDragons.h bosses/QcServerDragons.cpp
     bosses/QcServerHydras.h bosses/QcServerHydras.cpp
 )
 target_sources(qc_server PRIVATE
@@ -274,6 +280,7 @@ target_sources(qc_server PRIVATE
     mobs/QcMobBehaviour.h mobs/QcMobBehaviour.cpp
     mobs/QcMobCramming.h mobs/QcMobCramming.cpp
     mobs/QcMobCrowd.h mobs/QcMobCrowd.cpp
+    mobs/QcMobDamageRules.h mobs/QcMobDamageRules.cpp
     mobs/QcMobDrinking.h mobs/QcMobDrinking.cpp
     mobs/QcMobExchange.h
     mobs/QcMobManager.h mobs/QcMobManager.cpp
@@ -318,6 +325,7 @@ target_sources(qc_server PRIVATE
     projectiles/QcProjectileFlight.h projectiles/QcProjectileFlight.cpp
     projectiles/QcProjectileManager.h projectiles/QcProjectileManager.cpp
     projectiles/QcSeekFlight.h projectiles/QcSeekFlight.cpp
+    projectiles/QcServerLingering.h projectiles/QcServerLingering.cpp
     projectiles/QcServerProjectiles.h projectiles/QcServerProjectiles.cpp
 )
 target_sources(qc_server PRIVATE

@@ -5,14 +5,13 @@
 
 #include "common/content/worldgen/QcDimensionDefinition.h"
 #include "common/core/QcWorldConstants.h"
-#include "common/gameplay/QcEffectRules.h"
 #include "common/physics/QcPhysics.h"
 #include "common/world/QcDayCycle.h"
 #include "server/core/QcServerLogging.h"
 #include "server/core/QcServerWorld.h"
 #include "server/mobbrains/QcMobTeleport.h"
-#include "server/mobbrains/QcShellBrain.h"
 #include "server/mobs/QcMobBehaviour.h"
+#include "server/mobs/QcMobDamageRules.h"
 #include "server/mobs/QcMobDrinking.h"
 #include "server/mobs/QcMobUpkeep.h"
 #include "server/spawning/QcNaturalSpawner.h"
@@ -37,21 +36,6 @@ QSet<quint64> loadedUids(const QList<QcCreature> &mobs)
         }
     }
     return uids;
-}
-
-// Gives `mob` the state of the brain of its kind `definition` with what `stored` kept of it: a
-// golem's builder, a summoned hydra's charge (its other state starts afresh).
-void restoreBrainState(QcCreature &mob, const QcMobDefinition &definition, const QcMobManager::Stored &stored)
-{
-    mob.addBrainState(definition);
-    if (mob.golem) {
-        mob.golem->playerBuilt = stored.playerBuilt;
-    }
-    if (mob.hydra && definition.hydra) {
-        // A damaged save cannot make it charge, and so stay unhurt, longer than a summoning does.
-        const auto charge = static_cast<qint32>(std::lround(definition.hydra->chargeSeconds / QcPhysics::tickDuration));
-        mob.hydra->chargeTicks = std::clamp(stored.hydraCharge, 0, charge);
-    }
 }
 
 } // namespace
@@ -167,17 +151,14 @@ QcVec3 QcMobManager::knockbackVelocity(const QcVec3 &away, double strength, doub
     return away * (knockbackSpeed * strength) + QcVec3{0.0, knockbackLift * std::min(strength, 1.0) * lift, 0.0};
 }
 
-double QcMobManager::resisted(const QcCreature &mob, double amount) const
-{
-    return mob.effects ? amount * QcEffectRules::damageShare(*m_content, mob.effects->all()) : amount;
-}
-
 std::optional<QList<QcItemDrop>> QcMobManager::damage(const QcServerCombat::Blow &blow)
 {
     const auto it = std::ranges::find(m_mobs, blow.creature, &QcCreature::id);
-    // A shut shell's armour takes from blows only, as armour does (decision E-1211).
-    const double amount = it == m_mobs.end() ? blow.damage : resisted(*it, QcShellBrain::armoured(*it, m_content->mobs()[it->type], blow.damage));
-    const QcHurtWindow::Take take = it == m_mobs.end() ? QcHurtWindow::Take::Ignored : it->wouldTake(amount);
+    if (it == m_mobs.end()) {
+        return std::nullopt;
+    }
+    const double amount = QcMobDamageRules::ofBlow(*m_content, *it, blow);
+    const QcHurtWindow::Take take = it->wouldTake(amount);
     if (take == QcHurtWindow::Take::Ignored) {
         return std::nullopt;
     }
@@ -222,6 +203,7 @@ std::optional<QList<QcItemDrop>> QcMobManager::damage(const QcServerCombat::Blow
     }
 
     QList<QcItemDrop> drops = dropsOf(mob);
+    noteBurst(mob, blow);
     erase(it, Departure::Died);
     return drops;
 }
@@ -276,12 +258,14 @@ std::optional<QList<QcItemDrop>> QcMobManager::wound(quint32 mobId, double amoun
     if (it == m_mobs.end()) {
         return std::nullopt;
     }
-    return woundAt(it - m_mobs.begin(), resisted(*it, amount));
+    return woundAt(it - m_mobs.begin(), amount);
 }
 
 std::optional<QList<QcItemDrop>> QcMobManager::woundAt(qsizetype index, double amount)
 {
     const auto it = m_mobs.begin() + index;
+    // A wound has neither a player nor an explosion behind it (decision E-1234).
+    amount = QcMobDamageRules::ofWound(*m_content, *it, amount);
     const QcHurtWindow::Take take = it->wouldTake(amount);
     if (take == QcHurtWindow::Take::Ignored) {
         return std::nullopt;
@@ -297,8 +281,18 @@ std::optional<QList<QcItemDrop>> QcMobManager::woundAt(qsizetype index, double a
     }
 
     QList<QcItemDrop> drops = dropsOf(*it);
+    noteBurst(*it, {.creature = it->id, .damage = amount, .from = it->motion.position});
     erase(it, Departure::Died);
     return drops;
+}
+
+void QcMobManager::noteBurst(const QcCreature &mob, const QcServerCombat::Blow &blow)
+{
+    const QcMobDefinition &kind = m_content->mobs()[mob.type];
+    if (!kind.crystal) {
+        return;
+    }
+    m_bursts.append({.crystal = mob.id, .position = mob.motion.position, .power = kind.crystal->blastPower, .attacker = blow.attacker, .byBlast = blow.blast});
 }
 
 QList<QcItemDrop> QcMobManager::dropsOf(const QcCreature &mob) const
@@ -680,7 +674,7 @@ void QcMobManager::restore(const QList<Stored> &mobs, const QSet<QcChunkPos> &po
         *m_nextUid = std::max(*m_nextUid, stored.uid + 1);
         mob.uid = uniqueUid(stored.uid, uids);
         uids.insert(mob.uid);
-        restoreBrainState(mob, m_content->mobs()[stored.type], stored);
+        mob.restoreBrainState(m_content->mobs()[stored.type], stored.playerBuilt, stored.hydraCharge);
         if (m_content->mobs()[stored.type].barter) {
             mob.barter.emplace(stored.barter.value_or(QcBarterState{}));
         }

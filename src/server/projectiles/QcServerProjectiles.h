@@ -9,6 +9,7 @@
 #include "server/projectiles/QcPlayerLaunchers.h"
 #include "server/projectiles/QcPlayerThrows.h"
 #include "server/projectiles/QcProjectileManager.h"
+#include "server/projectiles/QcServerLingering.h"
 
 class QcPlayerHealth;
 class QcServerInventory;
@@ -26,8 +27,9 @@ struct QcServerClient;
     kind's onHit (QcHitEffects, E-427). Creatures that dodge projectiles teleport away unhurt, and a
     projectile that teleports its thrower (a shade pearl) brings them where it breaks (decision
     E-460); a splash (a splash potion, decision E-624) reaches every living body around the place it
-    breaks. Fishing rods cast and reel in their bobbers through QcPlayerFishing (decision E-503); a
-    projectile without hit effects (a bobber) bounces off bodies unhurt. */
+    breaks; a cloud lingers where it was left (QcServerLingering, decision E-1233). Fishing rods
+    cast and reel in their bobbers through QcPlayerFishing (decision E-503); a projectile without
+    hit effects (a bobber) bounces off bodies unhurt. */
 class QcServerProjectiles
 {
 public:
@@ -66,6 +68,9 @@ public:
 
     /*! How far from the eyes (metres) a strike reaches a projectile. */
     static constexpr double deflectReach = 6.0;
+    /*! How long a burning shot (QcEntity::burnTicks of the projectile) sets what it hits alight
+        (the role model's 5 s). */
+    static constexpr int burningShotTicks = 100;
 
 private:
     QList<QcProjectileFlight::Body> bodies() const;
@@ -107,6 +112,7 @@ private:
     QcPlayerLaunchers m_launchers;
     QcPlayerThrows m_throws;
     QcPlayerFishing m_fishing;
+    QcServerLingering m_lingering;
     QcHitEffects m_effects;
     QList<QcServerExplosions::Blast> m_blasts;
     std::function<void(const QcProjectileManager::BlockHit &)> m_blockHit;

@@ -55,6 +55,9 @@ inline constexpr quint16 Lying = 512;
 inline constexpr quint16 Sitting = 1024;
 /*! A player drawing a bow (decision E-425): arms raised to aim in the third person. */
 inline constexpr quint16 Drawing = 2048;
+/*! On a creature with joints the drawing bit tells that its jaw is open (the shade dragon roaring
+    or breathing, decision E-1237): QcMobJoint::gape turns its joints. */
+inline constexpr quint16 Gaping = Drawing;
 /*! A projectile stuck in a block: it no longer turns with its flight. */
 inline constexpr quint16 Stuck = 4096;
 /*! Under an invisibility effect (decision E-992): the body is not drawn, what it wears and holds
@@ -87,6 +90,14 @@ inline constexpr float shellPitch = 90.0f;
 inline double shellOpenAt(float pitch)
 {
     return std::clamp(static_cast<double>(pitch / shellPitch), 0.0, 1.0);
+}
+
+/*! A creature with joints (QcMobDefinition::joints, decision E-1237) sends how far it has settled
+    on its perch as its pitch, on the scale of a shell: shellPitch degrees when it sits, 0 in
+    flight. Returns that share (0..1) of \a pitch. */
+inline double perchedAt(float pitch)
+{
+    return shellOpenAt(pitch);
 }
 
 /*! The size of a young animal relative to a grown one. */

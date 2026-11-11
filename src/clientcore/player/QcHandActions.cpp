@@ -11,6 +11,7 @@
 #include "clientcore/session/QcClientEntities.h"
 #include "clientcore/session/QcClientWorld.h"
 #include "common/blockrules/QcPortalShapes.h"
+#include "common/content/mobs/QcMobHitbox.h"
 #include "common/content/registry/QcSoundKeys.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "common/gameplay/QcEnchanting.h"
@@ -53,6 +54,20 @@ QcAabb targetBoxOf(const QcContentRegistry &content, const QcClientEntity &entit
     const double height = creature ? creature->height : QcPhysics::playerHeight;
     // A villager in its bed is aimed at where it lies (decisions E-411, E-423).
     return QcPoses::boxAt(QcMsg::poseOf(entity.flags), entity.position, entity.yaw, width * scale, height * scale);
+}
+
+// How far along `direction` from `eye` the crosshair meets the entity within `reach`: a creature
+// with a hitbox of parts in one of them (decision E-1230), any other in its box.
+std::optional<double> crosshairDistance(const QcContentRegistry &content, const QcClientEntity &entity, const QcVec3 &eye,
+                                        const QcVec3 &direction, double reach)
+{
+    const QcMobDefinition *creature = entity.creature(content);
+    if (creature && !creature->hitboxes.isEmpty()) {
+        const QList<QcAabb> boxes = QcMobHitboxes::boxes(creature->hitboxes, entity.position, entity.yaw);
+        const std::optional<QcMobHitboxes::Hit> hit = QcMobHitboxes::along(boxes, eye, direction, reach);
+        return hit ? std::optional(hit->distance) : std::nullopt;
+    }
+    return QcRaycast::intersectBox(eye, direction, targetBoxOf(content, entity), reach);
 }
 
 // Whether using `item` on the entity is a use of the creature (UseEntity): food, armour, its
@@ -147,8 +162,7 @@ void QcHandActions::refreshTarget(const QcClientWorld &world, const QcContentReg
             continue;
         }
 
-        const std::optional<double> distance =
-            QcRaycast::intersectBox(eye, direction, targetBoxOf(content, entity), std::min(nearest, attackReach));
+        const std::optional<double> distance = crosshairDistance(content, entity, eye, direction, std::min(nearest, attackReach));
 
         if (distance && *distance < nearest) {
             nearest = *distance;
@@ -434,7 +448,10 @@ QList<QcAabb> QcHandActions::livingBodies(const QcContentRegistry &content) cons
 {
     QList<QcAabb> bodies{QcPhysics::boxAt(m_view.prediction.motion().position, QcPhysics::playerWidth, QcPhysics::playerHeight)};
     for (const QcClientEntity &entity : m_view.entities.all()) {
-        if (entity.isPlayer() || entity.creature(content)) {
+        const QcMobDefinition *creature = entity.creature(content);
+        if (creature && !creature->hitboxes.isEmpty()) {
+            bodies.append(QcMobHitboxes::boxes(creature->hitboxes, entity.position, entity.yaw));
+        } else if (entity.isPlayer() || creature) {
             bodies.append(targetBoxOf(content, entity));
         }
     }

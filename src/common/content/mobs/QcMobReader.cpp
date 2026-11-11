@@ -19,7 +19,8 @@ using namespace Qt::StringLiterals;
 namespace {
 
 // The tint and the sitting offset of a model part (decision E-480): "tint" none or collar,
-// "sitOffset" three numbers within 1 m; "tentacle" (decision E-974); "spin" (decision E-1056); "lift" (decision E-1211).
+// "sitOffset" three numbers within 1 m; "tentacle" (decision E-974); "spin" (decision E-1056); "lift" (decision E-1211);
+// "glow" (decision E-1237).
 [[nodiscard]] std::optional<QcMobPart> partLook(QcMobPart part, const QJsonObject &json, QcJsonFieldReader &reader)
 {
     const QString tint = json.value(u"tint"_s).toString(u"none"_s);
@@ -51,6 +52,8 @@ namespace {
         reader.fail(u"a model part's 'lift' must lie within %1 m"_s.arg(QcMobPart::maxLift));
         return std::nullopt;
     }
+    // The eyes of a dragon (decision E-1237).
+    part.glow = json.value(u"glow"_s).toBool(false);
     return part;
 }
 
@@ -422,8 +425,9 @@ QcResult<QcMobDefinition> QcMobReader::read()
 void QcMobReader::parseMobStats()
 {
     m_mob.maxHealth = m_reader.number(u"health"_s, 10.0, 1.0, 1000.0);
-    m_mob.width = m_reader.number(u"width"_s, 0.6, 0.2, 4.0);
-    m_mob.height = m_reader.number(u"height"_s, 1.8, 0.2, 4.0);
+    // Above QcMobHitbox::maxPlainSize only with "hitboxes" (parseDragon).
+    m_mob.width = m_reader.number(u"width"_s, 0.6, 0.2, QcMobHitbox::maxSize);
+    m_mob.height = m_reader.number(u"height"_s, 1.8, 0.2, QcMobHitbox::maxSize);
     m_mob.walkSpeed = m_reader.number(u"walkSpeed"_s, 1.5, 0.0, 20.0);
     m_mob.chaseSpeed = m_reader.number(u"chaseSpeed"_s, m_mob.walkSpeed * 2.0, 0.0, 20.0);
 
@@ -444,11 +448,11 @@ void QcMobReader::parseAi()
     static const QHash<QString, Ai> names = {
         {u"passive"_s, Ai::Passive}, {u"hostile"_s, Ai::Hostile}, {u"villager"_s, Ai::Villager}, {u"archer"_s, Ai::Archer},
         {u"neutral"_s, Ai::Neutral}, {u"golem"_s, Ai::Golem}, {u"guardian"_s, Ai::Guardian}, {u"drifter"_s, Ai::Drifter},
-        {u"hydra"_s, Ai::Hydra}, {u"shell"_s, Ai::Shell}};
+        {u"hydra"_s, Ai::Hydra}, {u"shell"_s, Ai::Shell}, {u"dragon"_s, Ai::Dragon}, {u"crystal"_s, Ai::Crystal}};
     const Ai fallback = m_mob.villager ? Ai::Villager : m_mob.hostile ? Ai::Hostile : Ai::Passive;
     const QString name = m_reader.string(u"ai"_s, names.key(fallback));
     if (!names.contains(name)) {
-        m_reader.fail(u"'ai' must be passive, hostile, villager, archer, neutral, golem, guardian, drifter, hydra or shell"_s);
+        m_reader.fail(u"'ai' must be passive, hostile, villager, archer, neutral, golem, guardian, drifter, hydra, shell, dragon or crystal"_s);
         return;
     }
 
@@ -456,9 +460,9 @@ void QcMobReader::parseAi()
     if ((m_mob.ai == Ai::Villager) != m_mob.villager) {
         m_reader.fail(u"the villager AI goes with 'villager' settings, and they with it"_s);
     } else if ((m_mob.ai == Ai::Hostile || m_mob.ai == Ai::Archer || m_mob.ai == Ai::Guardian || m_mob.ai == Ai::Hydra
-                || m_mob.ai == Ai::Shell)
+                || m_mob.ai == Ai::Shell || m_mob.ai == Ai::Dragon)
                && !m_mob.hostile) {
-        m_reader.fail(u"the hostile, archer, guardian, hydra and shell AIs need 'hostile': true"_s);
+        m_reader.fail(u"the hostile, archer, guardian, hydra, shell and dragon AIs need 'hostile': true"_s);
     } else if (m_mob.ai == Ai::Golem && (m_mob.hostile || m_mob.flying)) {
         m_reader.fail(u"the golem AI is for peaceful walkers"_s);
     }
@@ -472,6 +476,8 @@ void QcMobReader::parseAi()
 void QcMobReader::parseHostileTraits()
 {
     m_mob.immuneTo = QcContentFields::parseNames(u"immuneTo"_s, m_namespace, m_reader);
+    m_mob.immuneToAllEffects = m_reader.boolean(u"immuneToAllEffects"_s, false);
+    m_mob.effectExceptions = QcContentFields::parseNames(u"effectExceptions"_s, m_namespace, m_reader);
     m_mob.undead = m_reader.boolean(u"undead"_s, false);
     m_mob.blowEffects = parseBlowEffects(m_json, m_reader, m_namespace);
     m_mob.neutralByDay = m_reader.boolean(u"neutralByDay"_s, false);
@@ -582,6 +588,7 @@ void QcMobReader::parseMobModel()
         m_reader.fail(u"'model' has more than 256 parts"_s);
     }
 
+    const QHash<QString, int> joints = parseJoints();
     for (const auto &entry : model) {
         const QJsonObject partJson = entry.toObject();
         const std::optional<QcVec3> from = QcContentFields::vectorField(partJson.value(u"from"_s));
@@ -591,10 +598,12 @@ void QcMobReader::parseMobModel()
             m_reader.fail(u"model parts need 'from' < 'to' (three numbers within 8 m) and a 'texture'"_s);
             break;
         }
-        const std::optional<QcMobPart> part = partLook({*from, *to, texture}, partJson, m_reader);
-        if (!part) {
+        std::optional<QcMobPart> part = partLook({*from, *to, texture}, partJson, m_reader);
+        const std::optional<int> joint = part ? jointOf(partJson, joints) : std::nullopt;
+        if (!part || !joint) {
             break;
         }
+        part->joint = *joint;
         m_mob.parts.append(*part);
     }
 

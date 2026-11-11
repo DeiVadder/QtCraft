@@ -11,7 +11,7 @@ using namespace Qt::StringLiterals;
 namespace {
 
 constexpr auto kindNames = std::to_array<QStringView>({u"ash", u"white_ash", u"crimson_spore", u"warped_spore", u"soul", u"dripping_lava",
-                                                      u"dripping_tear"});
+                                                      u"dripping_tear", u"dragon_breath"});
 static_assert(kindNames.size() == qcParticleKindCount);
 constexpr auto fromNames = std::to_array<QStringView>({u"top", u"bottom", u"faces", u"through"});
 static_assert(fromNames.size() == static_cast<std::size_t>(QcParticleEmitter::From::Through) + 1);

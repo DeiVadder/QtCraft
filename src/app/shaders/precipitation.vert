@@ -46,7 +46,7 @@ layout(std140, binding = 1) uniform Shape {
     vec4 origin;
     // The ambient particles (decision E-1120): rgb their colour, a the least light they show in;
     // entry 0 is unused (rain and snow take their own colours).
-    vec4 palette[8];
+    vec4 palette[16];
 } shape;
 
 const float nearW = 0.01;

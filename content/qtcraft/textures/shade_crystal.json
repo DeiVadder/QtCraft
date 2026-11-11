@@ -1,0 +1,8 @@
+{
+    "name": "shade_crystal",
+    "pattern": "metal_block",
+    "primary": "#e8a6ff",
+    "secondary": "#b45cf0",
+    "variation": 0.08,
+    "seed": 9116
+}

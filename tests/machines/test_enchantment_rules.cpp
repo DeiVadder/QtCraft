@@ -113,7 +113,7 @@ private slots:
         QcContentRegistry registry;
         QVERIFY(QcEnchantmentSerializer::read(in, registry).has_value());
         QCOMPARE(registry.enchantments(), (QList<QcEnchantmentDefinition>{*parsed, *binding}));
-        QCOMPARE(QcProtocol::version, 103u);
+        QCOMPARE(QcProtocol::version, 104u);
     }
 
     void theTableOffersNoTreasureAndOnlyPrimaryItems()

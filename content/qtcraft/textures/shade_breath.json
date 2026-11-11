@@ -1,0 +1,8 @@
+{
+    "name": "shade_breath",
+    "pattern": "dust",
+    "primary": "#b25ae8",
+    "secondary": "#e0b0ff",
+    "variation": 0.1,
+    "seed": 9119
+}

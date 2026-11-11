@@ -1,0 +1,27 @@
+{
+    "name": "mob.shade_crystal.ambient",
+    "volume": 0.4,
+    "variants": 2,
+    "pitchVariation": 0.1,
+    "range": 16,
+    "layers": [
+        {
+            "wave": "sine",
+            "duration": 1.2,
+            "frequency": 440,
+            "endFrequency": 460,
+            "attack": 0.3,
+            "curve": 1.2,
+            "gain": 0.15
+        },
+        {
+            "wave": "sine",
+            "duration": 1.2,
+            "frequency": 1320,
+            "endFrequency": 1380,
+            "attack": 0.4,
+            "curve": 1.4,
+            "gain": 0.05
+        }
+    ]
+}

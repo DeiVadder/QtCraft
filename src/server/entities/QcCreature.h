@@ -11,6 +11,7 @@
 #include "common/gameplay/QcStatusEffects.h"
 #include "common/physics/QcPose.h"
 #include "server/animals/QcBarterState.h"
+#include "server/bosses/QcDragonState.h"
 #include "server/bosses/QcHydraState.h"
 #include "server/entities/QcComponent.h"
 #include "server/entities/QcEntity.h"
@@ -174,6 +175,8 @@ struct QcCreature : QcEntity
     /*! The charge, heads and targets of a charred hydra (QcMobDefinition::Ai::Hydra, decision
         E-1126). */
     QcComponent<QcHydraState> hydra;
+    /*! The phase and flight of a shade dragon (QcMobDefinition::Ai::Dragon, decision E-1231). */
+    QcComponent<QcDragonState> dragon;
     /*! What a creature that barters holds and looks at (QcMobDefinition::barter, decision
         E-1081): a component only creatures of such a kind have. */
     QcComponent<QcBarterState> barter;
@@ -255,18 +258,24 @@ struct QcCreature : QcEntity
         change nothing. */
     bool mayGrief(bool rule) const { return rule && !confined && !noAi; }
     /*! Returns how a hit of \a amount would take now (QcHurtWindow::wouldTake); a charging hydra
-        takes none (decision E-1126). */
+        takes none (decision E-1126), nor does a dragon a hit that deals nothing (decision
+        E-1234: an arrow on a perched one, a blow of a creature). */
     [[nodiscard]] QcHurtWindow::Take wouldTake(double amount) const
     {
-        return hydra && hydra->charging() ? QcHurtWindow::Take::Ignored : hurt.wouldTake(amount);
+        const bool shielded = (hydra && hydra->charging()) || (dragon && amount <= 0.0);
+        return shielded ? QcHurtWindow::Take::Ignored : hurt.wouldTake(amount);
     }
     /*! Takes \a amount from its health; a creature in a shell counts the hurt
-        (QcShellState::hurts, decision E-1210). */
+        (QcShellState::hurts, decision E-1210), a perched dragon the damage towards its takeoff
+        (QcDragonState::perchedDamage, decision E-1231). */
     void loseHealth(double amount)
     {
         health -= amount;
         if (shell && amount > 0.0) {
             ++shell->hurts;
+        }
+        if (dragon && dragon->perched()) {
+            dragon->perchedDamage += std::max(0.0, amount);
         }
     }
     /*! A fresh hurt took: it shows (hurtThisTick, hurtUnsent), and a hydra notes it
@@ -280,6 +289,10 @@ struct QcCreature : QcEntity
         }
     }
     /*! Gives it the state the brain of the kind \a definition keeps (archers, drifters, hydras,
-        golems). */
+        dragons, golems, shells); a shade dragon and its crystals become persistent. */
     void addBrainState(const QcMobDefinition &definition);
+    /*! Gives it the state of the brain of its kind \a definition (addBrainState) with what a save
+        kept of it: whether a player built a golem (\a playerBuilt) and the ticks a summoned
+        hydra still charges (\a hydraCharge); its other state starts afresh. */
+    void restoreBrainState(const QcMobDefinition &definition, bool playerBuilt, qint32 hydraCharge);
 };

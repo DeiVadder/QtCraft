@@ -65,13 +65,15 @@ public:
     /*! \brief A projectile that hit a body this tick.
 
         \qcfields The \c {projectile} with its \c {definition}, the entity id of the \c {body} it
-        hit and the \c {damage} it deals there (QcProjectileFlight::damageAt). */
+        hit, the \c {damage} it deals there (QcProjectileFlight::damageAt) and the \c {part} of the
+        body (QcProjectileFlight::Body::part). */
     struct Hit
     {
         const QcProjectile &projectile;
         const QcProjectileDefinition &definition;
         quint32 body = 0;
         double damage = 0.0;
+        qsizetype part = -1;
     };
 
     /*! \brief A projectile met a block (a target reads where, decision E-768).

@@ -19,7 +19,7 @@ namespace {
 // spores 0.9/0.4/0.5, white ash 0.73/0.69/0.76, dripping lava 1/0.29/0.08 and the obsidian's tear
 // 0.51/0.03/0.89; the warped spores are lighter than the role model's dark blue so that they show
 // in the purple fog, the soul is our own. Drops are drawn 1.75 times a flake's size (our own) so
-// that they show as drops, not specks.
+// that they show as drops, not specks. The dragon's breath is our own violet.
 constexpr auto looks = std::to_array<QcParticleLook>({
     {0.22f, 0.21f, 0.21f, 0.0f, 10, 50, 0.45, 0.15, 0},
     {0.73f, 0.69f, 0.76f, 0.55f, 20, 100, 0.25, 0.6, 0},
@@ -28,6 +28,7 @@ constexpr auto looks = std::to_array<QcParticleLook>({
     {0.55f, 0.85f, 0.95f, 1.0f, 20, 40, -0.6, 0.15, 0},
     {1.0f, 0.2857f, 0.0833f, 1.0f, 200, 200, 0.0, 0.0, 40, 3},
     {0.5117f, 0.0313f, 0.8906f, 1.0f, 200, 200, 0.0, 0.0, 100, 3},
+    {0.75f, 0.35f, 0.95f, 0.8f, 10, 30, -0.3, 0.2, 0, 2},
 });
 static_assert(looks.size() == qcParticleKindCount);
 
@@ -238,6 +239,18 @@ void QcAtmosphereParticles::giveOff(const QcBlockAccess &world, const QcParticle
     }
     const auto across = [&](int axis, double inside) { return axis > 0 ? 1.0 + dropGap : (axis < 0 ? -dropGap : inside); };
     add(emitter.kind, {pos.x + across(face[0], u), pos.y + across(face[1], v), pos.z + across(face[2], face[0] != 0 ? v : u)});
+}
+
+void QcAtmosphereParticles::breathe(const QcVec3 &centre, double radius, double seconds)
+{
+    const double expected = std::numbers::pi * radius * radius * breathPerSquareMetre * seconds / QcPhysics::tickDuration;
+    const int count = static_cast<int>(expected) + (unit() < expected - std::floor(expected) ? 1 : 0);
+    for (int i = 0; i < count; ++i) {
+        // Evenly over the disc.
+        const double distance = radius * std::sqrt(unit());
+        const double angle = 2.0 * std::numbers::pi * unit();
+        add(QcParticleKind::DragonBreath, centre + QcVec3{distance * std::cos(angle), 0.2 * unit(), distance * std::sin(angle)});
+    }
 }
 
 void QcAtmosphereParticles::add(QcParticleKind kind, const QcVec3 &position)

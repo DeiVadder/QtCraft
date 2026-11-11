@@ -4,6 +4,7 @@
 #include "clientcore/entitymeshes/QcEntityMesher.h"
 
 #include "clientcore/entitymeshes/QcHeldItemMesher.h"
+#include "clientcore/entitymeshes/QcJointPose.h"
 #include "clientcore/entitymeshes/QcMeshRotation.h"
 #include "common/core/QcBlockFace.h"
 
@@ -532,6 +533,10 @@ void appendParts(QcEntityMesh &mesh, const QList<QcMobPart> &parts, const Placem
     const double stride = walking ? QcAnimator::legSwing(look.walked, look.speed, look.legs->length() * placement.scale) : 0.0;
     const double swing = walking ? stride * look.legs->maxSwing() / QcAnimator::maxLegSwing : 0.0;
     const bool swimming = look.tilt != 0.0 || look.spread != 0.0;
+    static const QList<QcMobJoint> noJoints;
+    const QcJointPose joints(look.joints ? *look.joints : noJoints, {look.seconds, look.perched, look.gape});
+    // Boxes that glow by themselves (decision E-1237) are lit as emissive faces.
+    const QcEntityLight glowLight(placement.light.sky, QcEntityVertex::emissiveLight);
     for (qsizetype index = 0; index < parts.size(); ++index) {
         const QcMobPart &part = parts.at(index);
         if ((part.saddled && !look.saddled) || (part.armour && !look.armoured)) {
@@ -540,10 +545,12 @@ void appendParts(QcEntityMesh &mesh, const QList<QcMobPart> &parts, const Placem
         // A lid rises as the shell opens (decision E-1211).
         const QcVec3 offset = (look.sitting ? part.sitOffset : QcVec3{}) + QcVec3{0.0, part.lift * look.opened, 0.0};
         const Tint tint = part.armour ? multiply(shimmer(look.seconds, index), overlay) : overlay;
-        const Surface surface{uv(part.texture), multiply(tintFor(part.tint, look.colors), tint), placement.light};
+        const Surface surface{uv(part.texture), multiply(tintFor(part.tint, look.colors), tint), part.glow ? glowLight : placement.light};
         if (part.spin != 0.0) {
             const Turn spin(static_cast<float>(std::fmod(part.spin * look.seconds, 360.0)));
             emitBox(mesh, {part.from + offset, part.to + offset}, [&](const QcVec3 &p) { return place(spin(p)); }, surface);
+        } else if (part.joint >= 0) {
+            emitBox(mesh, {part.from, part.to}, [&](const QcVec3 &p) { return place(joints.place(part.joint, p)); }, surface);
         } else if (walking && index < look.legs->swings().size()) {
             const QcBoxLegs::Swing &leg = look.legs->swings().at(index);
             emitBox(mesh, {part.from, part.to}, [&](const QcVec3 &p) { return place(leg.apply(p, swing) + offset); }, surface);

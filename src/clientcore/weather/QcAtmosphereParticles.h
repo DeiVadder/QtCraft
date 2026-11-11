@@ -83,6 +83,9 @@ public:
         \qcshared */
     static constexpr double dropGravity = 24.0;
     static constexpr double dropDrag = 0.98;
+    /*! Breath particles of a lingering cloud per square metre and tick (our own; the role model
+        spawns about four times as many). */
+    static constexpr double breathPerSquareMetre = 0.08;
     /*! Most ticks of spawning made up in one update (a long frame). */
     static constexpr int maxTicksPerUpdate = 4;
 
@@ -97,6 +100,9 @@ public:
     void update(const QcBlockAccess &world, const QcBiomeAtmosphere &atmosphere, const QcVec3 &eye, double seconds);
     /*! One tick of spawning around \a eye in \a world by \a atmosphere (update() calls it). */
     void spawnTick(const QcBlockAccess &world, const QcBiomeAtmosphere &atmosphere, const QcVec3 &eye);
+    /*! Spawns the breath of a lingering cloud (decision E-1233) on the ground at \a centre within
+        \a radius for \a seconds: breathPerSquareMetre a tick on average. */
+    void breathe(const QcVec3 &centre, double radius, double seconds);
     /*! Lets the block at \a pos of \a world give off its particles, as if it was sampled (tests,
         spawnTick). */
     void sampleBlock(const QcBlockAccess &world, QcBlockPos pos);

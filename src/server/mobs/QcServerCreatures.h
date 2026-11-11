@@ -4,6 +4,7 @@
 #pragma once
 
 #include "server/animals/QcMobFamilies.h"
+#include "server/bosses/QcServerDragons.h"
 #include "server/bosses/QcServerHydras.h"
 #include "server/guardians/QcCrumbling.h"
 #include "server/guardians/QcGuardians.h"
@@ -28,8 +29,8 @@ class QcServerState;
     creatures hiding in blocks (QcInfestation, decision E-453), monster spawners (QcSpawnerRules,
     decision E-520), the guardians of structure zones (QcGuardians, decision E-591), creatures
     that crumble at water (QcCrumbling, decision E-593), creatures that drink to heal
-    (QcMobDrinking, decision E-623) and families of parents and children (QcMobFamilies, decision
-    E-839). */
+    (QcMobDrinking, decision E-623), families of parents and children (QcMobFamilies, decision
+    E-839) and the bosses (QcServerHydras, QcServerDragons). */
 class QcServerCreatures
 {
 public:
@@ -90,4 +91,5 @@ private:
     QcMobDrinking m_drinking;
     QcMobFamilies m_families;
     QcServerHydras m_hydras;
+    QcServerDragons m_dragons;
 };

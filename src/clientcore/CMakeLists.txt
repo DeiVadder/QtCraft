@@ -58,6 +58,7 @@ target_sources(qc_clientcore PRIVATE
     entitymeshes/QcEntityVertex.h
     entitymeshes/QcHangingMesher.h entitymeshes/QcHangingMesher.cpp
     entitymeshes/QcHeldItemMesher.h entitymeshes/QcHeldItemMesher.cpp
+    entitymeshes/QcJointPose.h entitymeshes/QcJointPose.cpp
     entitymeshes/QcMeshRotation.h
     entitymeshes/QcProjectileMesher.h entitymeshes/QcProjectileMesher.cpp
     entitymeshes/QcSignTextCache.h entitymeshes/QcSignTextCache.cpp

@@ -228,7 +228,11 @@ struct HandView
     creature that swims in pulses (decision E-974, QcSwimmerPose) opens its tentacles
     (QcMobPart::tentacle) by \c {spread} degrees and tilts by \c {tilt} degrees (its top
     forwards along its yaw) about the point \c {tiltHeight} metres above its feet. Parts with a
-    QcMobPart::spin stand where the animation clock \c {seconds} turned them (decision E-1056);
+    QcMobPart::spin stand where the animation clock \c {seconds} turned them (decision E-1056),
+    parts on a joint (QcMobPart::joint) where \c {joints} (the creature's QcMobDefinition::joints,
+    not owned; null for none) carry them, moved by that clock, how far the creature has settled
+    on its perch (\c {perched}, 0..1) and how far its jaw is open (\c {gape}, 0..1; decision
+    E-1237);
     QcMobPart::armour parts are drawn only while \c {armoured} (decision E-1126); QcMobPart::lift
     parts rise by their lift times \c {opened}, how far the shell is open (0..1, decision E-1211).
     \qcfields */
@@ -246,6 +250,9 @@ struct PartLook
     double seconds = 0.0;
     bool armoured = false;
     double opened = 0.0;
+    const QList<QcMobJoint> *joints = nullptr;
+    double perched = 0.0;
+    double gape = 0.0;
 };
 
 /*! Appends to \a mesh the static boxes \a parts of a mob definition at \a placement, facing

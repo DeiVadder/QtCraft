@@ -91,11 +91,15 @@ target_sources(qc_common PRIVATE
     content/mobs/QcAppearanceDefinition.h
     content/mobs/QcBarterDefinition.h
     content/mobs/QcBossBarDefinition.h
+    content/mobs/QcDragonDefinition.h
     content/mobs/QcHydraDefinition.h
     content/mobs/QcMobDefinition.h
     content/mobs/QcMobDrinkDefinition.h
+    content/mobs/QcMobHitbox.h content/mobs/QcMobHitbox.cpp
+    content/mobs/QcMobJoint.h
     content/mobs/QcMobParser.h content/mobs/QcMobParser.cpp
-    content/mobs/QcMobReader.h content/mobs/QcMobReader.cpp content/mobs/QcMobReaderBoss.cpp content/mobs/QcMobReaderShell.cpp content/mobs/QcMobReaderTraits.cpp
+    content/mobs/QcMobPart.h
+    content/mobs/QcMobReader.h content/mobs/QcMobReader.cpp content/mobs/QcMobReaderBoss.cpp content/mobs/QcMobReaderDragon.cpp content/mobs/QcMobReaderJoints.cpp content/mobs/QcMobReaderShell.cpp content/mobs/QcMobReaderTraits.cpp
     content/mobs/QcMobSerializer.h content/mobs/QcMobSerializer.cpp
     content/mobs/QcMobTraits.h
     content/mobs/QcMobTraitsContent.h content/mobs/QcMobTraitsContent.cpp

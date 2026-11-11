@@ -2,7 +2,7 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [Bristleboar](#mob-qtcraft-bristleboar) · [Caped mannequin](#mob-qtcraft-caped_mannequin) · [Cat](#mob-qtcraft-cat) · [Cave spider](#mob-qtcraft-cave_spider) · [Charred Hydra](#mob-qtcraft-charred_hydra) · [Charred Skeleton](#mob-qtcraft-charred_skeleton) · [Chicken](#mob-qtcraft-chicken) · [Cod](#mob-qtcraft-cod) · [Cow](#mob-qtcraft-cow) · [Dog](#mob-qtcraft-dog) · [Drowned](#mob-qtcraft-drowned) · [Ember Wraith](#mob-qtcraft-ember_wraith) · [Firefly](#mob-qtcraft-firefly) · [Husk](#mob-qtcraft-husk) · [Iron golem](#mob-qtcraft-iron_golem) · [Kjut](#mob-qtcraft-kjut) · [Lava Wader](#mob-qtcraft-lava_wader) · [Little Kjut](#mob-qtcraft-kjut_child) · [Little Magma Slime](#mob-qtcraft-magma_slime_small) · [Magma Slime](#mob-qtcraft-magma_slime) · [Mannequin](#mob-qtcraft-mannequin) · [Ocelot](#mob-qtcraft-ocelot) · [Pig](#mob-qtcraft-pig) · [Rottusk](#mob-qtcraft-rottusk) · [Salmon](#mob-qtcraft-salmon) · [Sand golem](#mob-qtcraft-sand_golem) · [Shade Mite](#mob-qtcraft-shade_mite) · [Shadewalker](#mob-qtcraft-shadewalker) · [Sheep](#mob-qtcraft-sheep) · [Shellward](#mob-qtcraft-shellward) · [Silverfish](#mob-qtcraft-silverfish) · [Skeleton](#mob-qtcraft-skeleton) · [Slime](#mob-qtcraft-slime) · [Spider](#mob-qtcraft-spider) · [Squid](#mob-qtcraft-squid) · [Stray](#mob-qtcraft-stray) · [Tuskling](#mob-qtcraft-tuskling) · [Tuskling Bruiser](#mob-qtcraft-tuskling_bruiser) · [Villager](#mob-qtcraft-villager) · [Wailer](#mob-qtcraft-wailer) · [Witch](#mob-qtcraft-witch) · [Wolf](#mob-qtcraft-wolf) · [Zombie](#mob-qtcraft-zombie)
+**QtCraft:** [Bristleboar](#mob-qtcraft-bristleboar) · [Caped mannequin](#mob-qtcraft-caped_mannequin) · [Cat](#mob-qtcraft-cat) · [Cave spider](#mob-qtcraft-cave_spider) · [Charred Hydra](#mob-qtcraft-charred_hydra) · [Charred Skeleton](#mob-qtcraft-charred_skeleton) · [Chicken](#mob-qtcraft-chicken) · [Cod](#mob-qtcraft-cod) · [Cow](#mob-qtcraft-cow) · [Dog](#mob-qtcraft-dog) · [Drowned](#mob-qtcraft-drowned) · [Ember Wraith](#mob-qtcraft-ember_wraith) · [Firefly](#mob-qtcraft-firefly) · [Husk](#mob-qtcraft-husk) · [Iron golem](#mob-qtcraft-iron_golem) · [Kjut](#mob-qtcraft-kjut) · [Lava Wader](#mob-qtcraft-lava_wader) · [Little Kjut](#mob-qtcraft-kjut_child) · [Little Magma Slime](#mob-qtcraft-magma_slime_small) · [Magma Slime](#mob-qtcraft-magma_slime) · [Mannequin](#mob-qtcraft-mannequin) · [Ocelot](#mob-qtcraft-ocelot) · [Pig](#mob-qtcraft-pig) · [Rottusk](#mob-qtcraft-rottusk) · [Salmon](#mob-qtcraft-salmon) · [Sand golem](#mob-qtcraft-sand_golem) · [Shade Crystal](#mob-qtcraft-shade_crystal) · [Shade Dragon](#mob-qtcraft-shade_dragon) · [Shade Mite](#mob-qtcraft-shade_mite) · [Shadewalker](#mob-qtcraft-shadewalker) · [Sheep](#mob-qtcraft-sheep) · [Shellward](#mob-qtcraft-shellward) · [Silverfish](#mob-qtcraft-silverfish) · [Skeleton](#mob-qtcraft-skeleton) · [Slime](#mob-qtcraft-slime) · [Spider](#mob-qtcraft-spider) · [Squid](#mob-qtcraft-squid) · [Stray](#mob-qtcraft-stray) · [Tuskling](#mob-qtcraft-tuskling) · [Tuskling Bruiser](#mob-qtcraft-tuskling_bruiser) · [Villager](#mob-qtcraft-villager) · [Wailer](#mob-qtcraft-wailer) · [Witch](#mob-qtcraft-witch) · [Wolf](#mob-qtcraft-wolf) · [Zombie](#mob-qtcraft-zombie)
 
 ## QtCraft
 
@@ -641,6 +641,38 @@ A golem of sand that guards the cellar of a desert temple and attacks whoever cl
 | Sees players within | 14 m |
 | Appears | never by itself (/summon, showcase world) |
 | Drops | [Sand](blocks.md#block-qtcraft-sand) (2×), [Sand](blocks.md#block-qtcraft-sand) (50 %), [Gold nugget](items.md#item-qtcraft-gold_nugget) (30 %) |
+
+### <a id="mob-qtcraft-shade_crystal"></a>Shade Crystal
+
+A glowing crystal that floats above a pillar of the End and heals the shade dragon near it. One hit breaks it, and it bursts with a strong explosion; the dragon it was healing is hurt.
+
+| | |
+|---|---|
+| ID | `qtcraft:shade_crystal` |
+| Behaviour | still: floats in its place and heals the boss near it |
+| Health | 1 health point |
+| Size | 2 m wide, 2 m tall |
+| Speed | 0 m/s |
+| Appears | never by itself (/summon, showcase world) |
+| Flies | yes |
+| Glows | 15 of 15 |
+| Drops | nothing |
+
+### <a id="mob-qtcraft-shade_dragon"></a>Shade Dragon
+
+The boss of the End: a dragon of dark scales that circles the main island. Now and then it dives at a player and spits a violet flame that leaves a cloud of harming breath on the ground. When it lands on the fountain in the middle it looks around, roars and breathes onto the ground before it. Its head takes full damage, the rest of its body only a quarter. The shade crystals on the pillars heal it; break them first.
+
+| | |
+|---|---|
+| ID | `qtcraft:shade_dragon` |
+| Behaviour | boss: circles its island, dives at players and lands to breathe |
+| Health | 200 health points |
+| Size | 16 m wide, 8 m tall |
+| Speed | 0 m/s |
+| Sees players within | 64 m |
+| Appears | never by itself (/summon, showcase world) |
+| Flies | yes |
+| Drops | nothing |
 
 ### <a id="mob-qtcraft-shade_mite"></a>Shade Mite
 

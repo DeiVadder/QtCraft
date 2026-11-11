@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Borstenkeiler](#mob-qtcraft-bristleboar) · [Dorfbewohner](#mob-qtcraft-villager) · [Eisengolem](#mob-qtcraft-iron_golem) · [Eiswanderer](#mob-qtcraft-stray) · [Ertrunkener](#mob-qtcraft-drowned) · [Gliederpuppe](#mob-qtcraft-mannequin) · [Gliederpuppe mit Umhang](#mob-qtcraft-caped_mannequin) · [Glühwürmchen](#mob-qtcraft-firefly) · [Glutgeist](#mob-qtcraft-ember_wraith) · [Hauerling](#mob-qtcraft-tuskling) · [Hauerling-Recke](#mob-qtcraft-tuskling_bruiser) · [Hexe](#mob-qtcraft-witch) · [Höhlenspinne](#mob-qtcraft-cave_spider) · [Huhn](#mob-qtcraft-chicken) · [Hund](#mob-qtcraft-dog) · [Kabeljau](#mob-qtcraft-cod) · [Katze](#mob-qtcraft-cat) · [Kjut](#mob-qtcraft-kjut) · [Klagegeist](#mob-qtcraft-wailer) · [Kleiner Kjut](#mob-qtcraft-kjut_child) · [Kleiner Magmaschleim](#mob-qtcraft-magma_slime_small) · [Kuh](#mob-qtcraft-cow) · [Lachs](#mob-qtcraft-salmon) · [Lavastelze](#mob-qtcraft-lava_wader) · [Magmaschleim](#mob-qtcraft-magma_slime) · [Moderhauer](#mob-qtcraft-rottusk) · [Ozelot](#mob-qtcraft-ocelot) · [Sandgolem](#mob-qtcraft-sand_golem) · [Schaf](#mob-qtcraft-sheep) · [Schalenwacht](#mob-qtcraft-shellward) · [Schattenmilbe](#mob-qtcraft-shade_mite) · [Schattenwandler](#mob-qtcraft-shadewalker) · [Schleim](#mob-qtcraft-slime) · [Schwein](#mob-qtcraft-pig) · [Silberfischchen](#mob-qtcraft-silverfish) · [Skelett](#mob-qtcraft-skeleton) · [Spinne](#mob-qtcraft-spider) · [Tintenfisch](#mob-qtcraft-squid) · [Verkohlte Hydra](#mob-qtcraft-charred_hydra) · [Verkohltes Skelett](#mob-qtcraft-charred_skeleton) · [Wolf](#mob-qtcraft-wolf) · [Wüstenzombie](#mob-qtcraft-husk) · [Zombie](#mob-qtcraft-zombie)
+**QtCraft:** [Borstenkeiler](#mob-qtcraft-bristleboar) · [Dorfbewohner](#mob-qtcraft-villager) · [Eisengolem](#mob-qtcraft-iron_golem) · [Eiswanderer](#mob-qtcraft-stray) · [Ertrunkener](#mob-qtcraft-drowned) · [Gliederpuppe](#mob-qtcraft-mannequin) · [Gliederpuppe mit Umhang](#mob-qtcraft-caped_mannequin) · [Glühwürmchen](#mob-qtcraft-firefly) · [Glutgeist](#mob-qtcraft-ember_wraith) · [Hauerling](#mob-qtcraft-tuskling) · [Hauerling-Recke](#mob-qtcraft-tuskling_bruiser) · [Hexe](#mob-qtcraft-witch) · [Höhlenspinne](#mob-qtcraft-cave_spider) · [Huhn](#mob-qtcraft-chicken) · [Hund](#mob-qtcraft-dog) · [Kabeljau](#mob-qtcraft-cod) · [Katze](#mob-qtcraft-cat) · [Kjut](#mob-qtcraft-kjut) · [Klagegeist](#mob-qtcraft-wailer) · [Kleiner Kjut](#mob-qtcraft-kjut_child) · [Kleiner Magmaschleim](#mob-qtcraft-magma_slime_small) · [Kuh](#mob-qtcraft-cow) · [Lachs](#mob-qtcraft-salmon) · [Lavastelze](#mob-qtcraft-lava_wader) · [Magmaschleim](#mob-qtcraft-magma_slime) · [Moderhauer](#mob-qtcraft-rottusk) · [Ozelot](#mob-qtcraft-ocelot) · [Sandgolem](#mob-qtcraft-sand_golem) · [Schaf](#mob-qtcraft-sheep) · [Schalenwacht](#mob-qtcraft-shellward) · [Schattendrache](#mob-qtcraft-shade_dragon) · [Schattenkristall](#mob-qtcraft-shade_crystal) · [Schattenmilbe](#mob-qtcraft-shade_mite) · [Schattenwandler](#mob-qtcraft-shadewalker) · [Schleim](#mob-qtcraft-slime) · [Schwein](#mob-qtcraft-pig) · [Silberfischchen](#mob-qtcraft-silverfish) · [Skelett](#mob-qtcraft-skeleton) · [Spinne](#mob-qtcraft-spider) · [Tintenfisch](#mob-qtcraft-squid) · [Verkohlte Hydra](#mob-qtcraft-charred_hydra) · [Verkohltes Skelett](#mob-qtcraft-charred_skeleton) · [Wolf](#mob-qtcraft-wolf) · [Wüstenzombie](#mob-qtcraft-husk) · [Zombie](#mob-qtcraft-zombie)
 
 ## QtCraft
 
@@ -744,6 +744,38 @@ Ein Wesen des Endes, das in einer Schale aus schiefergrünen Platten auf einem B
 | Sieht Spieler bis | 16 m |
 | Erscheint | nie von selbst (/summon, Showcase-Welt) |
 | Beute | [Schalenwacht-Schale](items.md#item-qtcraft-shellward_shell) (50 %) |
+
+### <a id="mob-qtcraft-shade_dragon"></a>Schattendrache
+
+Der Endgegner des Endes: ein Drache aus dunklen Schuppen, der die Hauptinsel umkreist. Ab und zu stößt er auf einen Spieler herab und spuckt eine violette Flamme, die eine Wolke schädlichen Atems auf dem Boden hinterlässt. Landet er auf dem Brunnen in der Mitte, sieht er sich um, brüllt und atmet auf den Boden vor sich. Sein Kopf nimmt vollen Schaden, der übrige Körper nur ein Viertel. Die Schattenkristalle auf den Säulen heilen ihn; zerstöre sie zuerst.
+
+| | |
+|---|---|
+| ID | `qtcraft:shade_dragon` |
+| Verhalten | Endgegner: kreist um seine Insel, stößt auf Spieler herab und landet, um zu speien |
+| Gesundheit | 200 Lebenspunkte |
+| Größe | 16 m breit, 8 m hoch |
+| Geschwindigkeit | 0 m/s |
+| Sieht Spieler bis | 64 m |
+| Erscheint | nie von selbst (/summon, Showcase-Welt) |
+| Fliegt | ja |
+| Beute | nichts |
+
+### <a id="mob-qtcraft-shade_crystal"></a>Schattenkristall
+
+Ein leuchtender Kristall, der über einer Säule des Endes schwebt und den Schattendrachen in seiner Nähe heilt. Ein Treffer zerbricht ihn, und er birst mit einer starken Explosion; der Drache, den er heilte, wird verletzt.
+
+| | |
+|---|---|
+| ID | `qtcraft:shade_crystal` |
+| Verhalten | ruhend: schwebt an seinem Platz und heilt den Endgegner in seiner Nähe |
+| Gesundheit | 1 Lebenspunkt |
+| Größe | 2 m breit, 2 m hoch |
+| Geschwindigkeit | 0 m/s |
+| Erscheint | nie von selbst (/summon, Showcase-Welt) |
+| Fliegt | ja |
+| Leuchtet | 15 von 15 |
+| Beute | nichts |
 
 ### <a id="mob-qtcraft-shade_mite"></a>Schattenmilbe
 

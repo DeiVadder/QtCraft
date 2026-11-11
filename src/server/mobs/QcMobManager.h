@@ -151,6 +151,19 @@ public:
     QList<CreatureHit> takeCreatureHits();
     /*! Returns the blocks the creatures took or put down since the last call (decision E-460). */
     QList<BlockAction> takeBlockActions();
+    /*! \brief A crystal that died (QcMobDefinition::crystal, decision E-1232): its entity id,
+        where it was, the power of its burst, the player who destroyed it (0 for none) and
+        whether an explosion did (then it does not burst). \qcfields */
+    struct Burst
+    {
+        quint32 crystal = 0;
+        QcVec3 position;
+        double power = 0.0;
+        quint32 attacker = 0;
+        bool byBlast = false;
+    };
+    /*! Returns the crystals that died since the last call. */
+    QList<Burst> takeBursts() { return std::exchange(m_bursts, {}); }
     /*! Sets \a random as the sequence the yaws of new creatures come from (the monster spawning's
         own, decision E-836); null returns to the creatures' sequence. It must outlive its use. */
     void setYawRandom(QRandomGenerator *random) { m_yawRandom = random ? random : &m_random; }
@@ -300,8 +313,6 @@ public:
     QcCreature *find(quint32 id);
 
 private:
-    // What is left of a hit of `amount` after the resistance of `mob` (decision E-992).
-    double resisted(const QcCreature &mob, double amount) const;
     // A wild creature of a pack (QcMobDefinition::packRange, decision E-480) struck by `attacker`:
     // the wild ones of its kind within the range turn on that player too.
     void angerPack(const QcCreature &mob, quint32 attacker);
@@ -311,6 +322,8 @@ private:
     void depart(const QcCreature &mob, Departure why);
     // Erases the mob at `it` after its departure.
     void erase(QList<QcCreature>::iterator it, Departure why);
+    // A crystal that dies of `blow` bursts (decision E-1232).
+    void noteBurst(const QcCreature &mob, const QcServerCombat::Blow &blow);
     // The id a loaded creature keeps: its saved one, unless `taken` has it. A copied chunk (by hand
     // or by a tool) brings creatures whose ids are already in the world; the copy gets the next free
     // one, so every id names one creature.
@@ -343,6 +356,7 @@ private:
     float m_rain = 0.0f;
     float m_thunder = 0.0f;
     int m_hurtTicks = QcHurtWindow::defaultTicks;
+    QList<Burst> m_bursts;
     QList<std::pair<DepartureToken, DepartureListener>> m_departureListeners;
     quint64 m_nextDepartureToken = 1;
     // Use m_random and subscribe to departures, so they come last.

@@ -5,6 +5,7 @@
 
 #include "common/core/QcCreatureKindId.h"
 #include "common/physics/QcBodyPush.h"
+#include "server/bosses/QcDragonBrain.h"
 #include "server/bosses/QcHydraBrain.h"
 #include "server/golems/QcGolemBrain.h"
 #include "server/guardians/QcGuardianBrain.h"
@@ -131,6 +132,8 @@ private:
     // faces now at its turn speed.
     void hover(QcCreature &mob, const QcMobDefinition &definition, const QcMobBrain::Context &context, const QcPhysics::Steering &steering,
                float yawBefore) const;
+    // A flying creature's tick: the shade dragon and its crystals by their brain, any other by fly().
+    void airborne(QcMobBrain &brain, QcCreature &mob, const QcMobDefinition &definition, const QcMobBrain::Context &context);
     // Drifting flight without gravity at a few metres above the ground.
     void fly(QcCreature &mob, const QcMobDefinition &definition, QcServerWorld &world, double dt);
 
@@ -151,6 +154,7 @@ private:
     QcDrifterBrain m_drifters;
     QcHydraBrain m_hydras;
     QcShellBrain m_shells;
+    QcDragonBrain m_dragons;
     // The brain and the path rules of every kind, indexed by type.
     std::vector<QcMobBrain *> m_brains;
     std::vector<QcPathRules> m_rules;

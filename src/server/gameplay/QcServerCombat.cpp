@@ -3,6 +3,7 @@
 
 #include "server/gameplay/QcServerCombat.h"
 
+#include "common/content/mobs/QcMobHitbox.h"
 #include "common/content/registry/QcContentLoot.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "common/gameplay/QcEnchanting.h"
@@ -16,6 +17,48 @@
 #include "server/gameplay/QcToolWear.h"
 #include "server/golems/QcGolemGrudges.h"
 #include "server/items/QcServerExperience.h"
+#include "server/mobs/QcMobDamageRules.h"
+#include "server/projectiles/QcProjectileFlight.h"
+
+#include <algorithm>
+
+namespace {
+
+// The box of `mob` that `client` aims at and its part: of a creature with a hitbox of parts the
+// part he looks at, else the nearest one (decision E-1230); of any other its body (part -1).
+struct Aim
+{
+    QcAabb box;
+    qsizetype part = -1;
+};
+
+Aim aimAt(const QcServerClient &client, const QcCreature &mob, const QcMobDefinition &definition)
+{
+    if (definition.hitboxes.isEmpty()) {
+        return {QcPhysics::boxAt(mob.motion.position, definition.width, definition.height)};
+    }
+    const QList<QcAabb> boxes = QcMobHitboxes::boxes(definition.hitboxes, mob.motion.position, mob.yaw);
+    const QcVec3 eye = client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0};
+    const QcVec3 look = QcProjectileFlight::direction(client.yaw, client.pitch);
+    const std::optional<QcMobHitboxes::Hit> hit = QcMobHitboxes::along(boxes, eye, look, QcServerCombat::attackReach + 1.0);
+    const qsizetype part = hit ? hit->part : QcMobHitboxes::nearest(boxes, eye);
+    return {boxes[part], part};
+}
+
+// Whether `aim` at `mob` is within reach of `eye`, with generous slack for its size and its
+// movement since the client aimed.
+bool inReach(const Aim &aim, const QcCreature &mob, const QcMobDefinition &definition, const QcVec3 &eye)
+{
+    if (aim.part < 0) {
+        const QcVec3 centre = mob.motion.position + QcVec3{0.0, definition.height * 0.5, 0.0};
+        return (centre - eye).length() <= QcServerCombat::attackReach + definition.width + 1.0;
+    }
+    const QcAabb &box = aim.box;
+    const QcVec3 nearest{std::clamp(eye.x, box.min.x, box.max.x), std::clamp(eye.y, box.min.y, box.max.y), std::clamp(eye.z, box.min.z, box.max.z)};
+    return (nearest - eye).length() <= QcServerCombat::attackReach + 1.0;
+}
+
+} // namespace
 
 QcServerCombat::QcServerCombat(QcServerState &state, QcServerSounds &sounds, QcServerInventory &inventory)
     : m_state(state)
@@ -38,11 +81,9 @@ void QcServerCombat::attack(QcServerClient &client, quint32 entityId)
 
     const QcMobDefinition &definition = m_state.content().mobs()[mob->type];
     const QcVec3 eye = client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0};
-    const QcVec3 centre = mob->motion.position + QcVec3{0.0, definition.height * 0.5, 0.0};
-
-    // Generous slack for the mob's size and movement since the client aimed; no hits through walls.
-    if ((centre - eye).length() > attackReach + definition.width + 1.0
-        || !QcLineOfSight::canSee(m_state.world(), client, QcPhysics::boxAt(mob->motion.position, definition.width, definition.height))) {
+    const Aim aim = aimAt(client, *mob, definition);
+    // No hits through walls.
+    if (!inReach(aim, *mob, definition, eye) || !QcLineOfSight::canSee(m_state.world(), client, aim.box)) {
         return;
     }
 
@@ -61,7 +102,8 @@ void QcServerCombat::attack(QcServerClient &client, quint32 entityId)
     const double damage = std::max(0.0, weapon + QcEffectRules::attackBonus(m_state.content(), client.effects.all()));
     // A sprint attack pushes harder, as in the reference (decision E-971).
     const double knockback = client.sprinting ? sprintKnockback : 1.0;
-    hurtCreature(m_state, m_sounds, {.creature = entityId, .damage = damage, .from = client.motion.position, .attacker = client.id, .knockback = knockback});
+    hurtCreature(m_state, m_sounds,
+                 {.creature = entityId, .damage = damage, .from = client.motion.position, .attacker = client.id, .knockback = knockback, .part = aim.part});
 
     // Weapons wear like tools, except in creative mode (decision E-282).
     if (held && held->durability > 0 && !client.rules().infiniteItems) {
@@ -87,7 +129,7 @@ bool QcServerCombat::hurtCreature(QcServerState &state, QcServerSounds &sounds, 
 
     // Hits during the short invulnerability after a hit do nothing and make no sound, unless they
     // are stronger: those deal the difference, silently (decision E-429).
-    const QcHurtWindow::Take take = mob->wouldTake(blow.damage);
+    const QcHurtWindow::Take take = mob->wouldTake(QcMobDamageRules::ofBlow(state.content(), *mob, blow));
     if (take != QcHurtWindow::Take::Ignored) {
         const auto attacker = std::ranges::find_if(state.clients(), [&](const auto &client) { return client->id == blow.attacker; });
         const QString name = attacker != state.clients().end() ? (*attacker)->name : QString();
@@ -141,7 +183,7 @@ void QcServerCombat::woundCreature(QcServerState &state, QcServerSounds &sounds,
     // still invulnerable from the last, decision E-429), the death sound and the loot when it dies.
     const QcMobDefinition &definition = state.content().mobs()[mob->type];
     const QcVec3 centre = mob->motion.position + QcVec3{0.0, definition.height * 0.5, 0.0};
-    const bool fresh = mob->wouldTake(amount) == QcHurtWindow::Take::Fresh;
+    const bool fresh = mob->wouldTake(QcMobDamageRules::ofWound(state.content(), *mob, amount)) == QcHurtWindow::Take::Fresh;
     if (const std::optional<QList<QcItemDrop>> drops = state.entities().creatures().wound(id, amount)) {
         sounds.play(definition.deathSound, centre);
         state.entities().noteDeath(id);

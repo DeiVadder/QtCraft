@@ -46,7 +46,7 @@ bool QcServerEffects::giveCreature(const QcContentRegistry &content, QcMobManage
 {
     QcCreature *mob = creatures.find(creature);
     const QcEffectDefinition *kind = content.effect(effect.name);
-    if (!mob || !kind || content.mobs()[mob->type].immuneTo.contains(effect.name)) {
+    if (!mob || !kind || content.mobs()[mob->type].immuneToEffect(effect.name)) {
         return false;
     }
     if (!mob->effects) {

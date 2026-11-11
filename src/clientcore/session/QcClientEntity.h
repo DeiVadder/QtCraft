@@ -43,7 +43,8 @@ struct QcClientEntity
     /*! Where the entity faced at the start of the current client tick. */
     float previousYaw = 0.0f;
     /*! Players and creatures: their health; experience orbs: their value (decision E-398); lit
-        explosives: the ticks left of their fuse. */
+        explosives: the ticks left of their fuse; projectiles: the radius of a lingering cloud
+        (decision E-1233), 0 for any other. */
     double health = 0.0;
     /*! Client ticks left for the hurt flash. */
     int hurtTicks = 0;

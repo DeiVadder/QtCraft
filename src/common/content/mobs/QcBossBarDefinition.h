@@ -3,7 +3,11 @@
 
 #pragma once
 
+#include "common/core/QcVec3.h"
+
 #include <QtGlobal>
+
+#include <optional>
 
 /*! \brief The colour of a boss bar (decision E-1127), the seven colours of the role model's bars;
     the value is what the protocol sends (QcMsg::BossBar). */
@@ -22,12 +26,15 @@ inline constexpr int qcBossBarColours = 7;
 
 /*! \brief A creature with a boss bar (decision E-1127), from its data (\c {bossBar}): every player
     in its dimension within \c {range} metres sees its name and health as a bar of \c {colour} at
-    the top of the view. A showcase's display (without a mind or confined to its pen) shows none.
-    Server side only; the bar itself goes to the clients as QcMsg::BossBar. \qcfields */
+    the top of the view; with \c {around} the range is measured from that point instead of the
+    creature (the shade dragon's main island, decision E-1235). A showcase's display (without a
+    mind or confined to its pen) shows none. Server side only; the bar itself goes to the clients
+    as QcMsg::BossBar. \qcfields */
 struct QcBossBarDefinition
 {
     QcBossBarColour colour = QcBossBarColour::Purple;
     double range = 160.0;
+    std::optional<QcVec3> around;
 
     bool operator==(const QcBossBarDefinition &) const = default;
 };

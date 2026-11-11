@@ -31,6 +31,9 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
+// Server ticks a jaw takes to open (decision E-1237).
+constexpr double gapeTicks = 4.0;
+
 QcVec3 lerp(const QcVec3 &a, const QcVec3 &b, double t)
 {
     return a + (b - a) * t;
@@ -227,8 +230,16 @@ void QcEntityFrameBuilder::appendBoxCreature(QcEntityMesh &mesh, const QcClientE
     const bool pulses = ownParts && creature->pulse;
     const QcBoxLegs *legs = !sitting && !pulses && speed > 0.0 ? &m_legs.of(boxes) : nullptr;
     const QcSwimmerPose::Look swum = pulses ? QcSwimmerPose::of(*creature, entity, frame.alpha, frame.seconds, m_forcedPose.pulse()) : QcSwimmerPose::Look{};
-    QcEntityMesher::appendParts(mesh, boxes, placement, frame.uv, {sitting, (entity.flags & QcMsg::Saddled) != 0, entity.appearance, pose.walkDistance, speed, legs, swum.tilt, swum.height, swum.spread, frame.seconds,
-                                                                    (entity.flags & QcMsg::Armoured) != 0, QcMsg::shellOpenAt(std::lerp(entity.previousPitch, entity.pitch, static_cast<float>(frame.alpha)))});
+    const float pitch = std::lerp(entity.previousPitch, entity.pitch, static_cast<float>(frame.alpha));
+    QcEntityMesher::PartLook look{sitting, (entity.flags & QcMsg::Saddled) != 0, entity.appearance, pose.walkDistance, speed, legs, swum.tilt, swum.height, swum.spread, frame.seconds,
+                                  (entity.flags & QcMsg::Armoured) != 0, QcMsg::shellOpenAt(pitch)};
+    // A creature with joints settles on its perch and opens its jaw (decision E-1237).
+    if (ownParts && !creature->joints.isEmpty()) {
+        look.joints = &creature->joints;
+        look.perched = QcMsg::perchedAt(pitch);
+        look.gape = (entity.flags & QcMsg::Gaping) != 0 ? std::clamp((entity.drawTicks + frame.alpha) / gapeTicks, 0.0, 1.0) : 0.0;
+    }
+    QcEntityMesher::appendParts(mesh, boxes, placement, frame.uv, look);
 }
 
 void QcEntityFrameBuilder::appendBlockEntity(QcEntityMesh &mesh, const QcClientEntity &entity, const EntityFrame &frame)
@@ -521,6 +532,10 @@ void QcEntityFrameBuilder::appendEntity(QcEntityMesh &mesh, const QcClientEntity
     } else if (entity.isExperienceOrb()) {
         QcEntityMesher::appendOrb(mesh, entity, {alpha, frame.seconds, entityLight(frame.world, entity.position)}, uv);
     } else if (entity.isProjectile()) {
+        // A lingering cloud shows as its breath only (QcRenderBridge, decision E-1233).
+        if (entity.health > 0.0) {
+            return;
+        }
         const QcVec3 centre = lerp(entity.previousPosition, entity.position, alpha);
         const QcProjectileMesher::Placement placement{centre, lerpYaw(entity.previousYaw, entity.yaw, alpha),
                                                       entity.previousPitch + (entity.pitch - entity.previousPitch) * alpha,

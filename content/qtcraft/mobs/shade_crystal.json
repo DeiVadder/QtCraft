@@ -1,0 +1,56 @@
+{
+    "name": "shade_crystal",
+    "sounds": {
+        "ambient": "mob.shade_crystal.ambient",
+        "hurt": "mob.shade_crystal.hurt",
+        "death": "mob.shade_crystal.hurt"
+    },
+    "health": 1,
+    "width": 2.0,
+    "height": 2.0,
+    "walkSpeed": 0.0,
+    "chaseSpeed": 0.0,
+    "hostile": false,
+    "flying": true,
+    "ai": "crystal",
+    "fireImmune": true,
+    "breathesUnderWater": true,
+    "immuneToAllEffects": true,
+    "crystal": {
+        "blastPower": 6
+    },
+    "spawn": {
+        "weight": 0
+    },
+    "glow": 15,
+    "model": [
+        {
+            "from": [
+                -0.35,
+                0.65,
+                -0.35
+            ],
+            "to": [
+                0.35,
+                1.35,
+                0.35
+            ],
+            "texture": "shade_crystal",
+            "spin": 180
+        },
+        {
+            "from": [
+                -0.6,
+                0.4,
+                -0.6
+            ],
+            "to": [
+                0.6,
+                1.6,
+                0.6
+            ],
+            "texture": "shade_crystal_frame",
+            "spin": -90
+        }
+    ]
+}

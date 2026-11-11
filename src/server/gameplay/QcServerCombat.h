@@ -50,6 +50,11 @@ public:
         double lift = 1.0;
         /*! The projectile that struck; empty for a blow by hand (decision E-1162). */
         QString projectile = {}; // NOLINT(readability-redundant-member-init): designated initializers may leave it out
+        /*! The part of a creature with a hitbox of parts that was struck (QcMobDefinition::
+            hitboxes, decision E-1230); -1 for its body as a whole. */
+        qsizetype part = -1;
+        /*! Dealt by an explosion: it hurts the shade dragon without a player (decision E-1234). */
+        bool blast = false;
     };
 
     /*! Handles an attack of the player \a client on the entity \a entityId; a sprinting

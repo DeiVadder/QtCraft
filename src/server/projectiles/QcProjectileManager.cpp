@@ -111,6 +111,8 @@ void QcProjectileManager::tick(const QcBlockAccess &world, const QList<QcProject
 bool QcProjectileManager::update(QcProjectile &projectile, const QcProjectileDefinition &definition, const Pass &pass)
 {
     projectile.age += pass.dt;
+    // A burning shot (one that bounced off a perched shade dragon) burns out.
+    projectile.burnTicks = std::max(0, projectile.burnTicks - 1);
     if (projectile.stuck) {
         // Its block changed (mined, burnt, moved, opened): it falls again from where it is. Another
         // state of the same block with the same boxes (a target giving its signal and releasing it,
@@ -126,6 +128,10 @@ bool QcProjectileManager::update(QcProjectile &projectile, const QcProjectileDef
 
     if (definition.seek) {
         return seek(projectile, definition, pass);
+    }
+    // A cloud stays where it is until its time is up (QcServerLingering, decision E-1233).
+    if (definition.linger) {
+        return projectile.age < definition.linger->waitSeconds + definition.linger->seconds;
     }
     if (projectile.age >= definition.flightSeconds || QcWorld::isInVoid(projectile.motion.position.y)) {
         return false;
@@ -145,7 +151,7 @@ bool QcProjectileManager::fly(QcProjectile &projectile, const QcProjectileDefini
         return true;
     case QcProjectileFlight::Outcome::HitBody: {
         const double speed = projectile.motion.velocity.length();
-        const Hit hit{projectile, definition, step.body, QcProjectileFlight::damageAt(definition, speed, projectile.damageFactor)};
+        const Hit hit{projectile, definition, step.body, QcProjectileFlight::damageAt(definition, speed, projectile.damageFactor), step.part};
         const bool took = pass.handlers.hit(hit);
         if (definition.breaks()) {
             pass.handlers.broken(projectile, definition);

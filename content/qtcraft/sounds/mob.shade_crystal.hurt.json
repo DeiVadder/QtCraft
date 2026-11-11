@@ -1,0 +1,26 @@
+{
+    "name": "mob.shade_crystal.hurt",
+    "volume": 1.0,
+    "variants": 2,
+    "pitchVariation": 0.08,
+    "range": 48,
+    "layers": [
+        {
+            "wave": "sine",
+            "duration": 0.4,
+            "frequency": 1800,
+            "endFrequency": 1200,
+            "attack": 0.005,
+            "curve": 1.6,
+            "gain": 0.3
+        },
+        {
+            "wave": "noise",
+            "duration": 0.3,
+            "attack": 0.005,
+            "curve": 1.8,
+            "bandpass": 3000,
+            "gain": 0.25
+        }
+    ]
+}

@@ -1,0 +1,29 @@
+{
+    "name": "mob.shade_dragon.ambient",
+    "volume": 1.0,
+    "variants": 2,
+    "pitchVariation": 0.08,
+    "range": 96,
+    "layers": [
+        {
+            "wave": "saw",
+            "duration": 1.6,
+            "frequency": 55,
+            "endFrequency": 42,
+            "attack": 0.3,
+            "curve": 0.9,
+            "tremoloRate": 5,
+            "tremoloDepth": 0.4,
+            "lowpass": 700,
+            "gain": 0.45
+        },
+        {
+            "wave": "noise",
+            "duration": 1.4,
+            "attack": 0.3,
+            "curve": 1.0,
+            "bandpass": 400,
+            "gain": 0.25
+        }
+    ]
+}

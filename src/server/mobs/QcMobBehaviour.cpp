@@ -45,6 +45,7 @@ QcMobBehaviour::QcMobBehaviour(std::shared_ptr<const QcContentRegistry> content,
     , m_drifters(m_random)
     , m_hydras(m_random)
     , m_shells(m_random)
+    , m_dragons(m_random)
     , m_fish(m_random)
 {
     for (const QcMobDefinition &definition : m_content->mobs()) {
@@ -79,6 +80,10 @@ QcMobBehaviour::QcMobBehaviour(std::shared_ptr<const QcContentRegistry> content,
             break;
         case QcMobDefinition::Ai::Shell:
             m_brains.push_back(&m_shells);
+            break;
+        case QcMobDefinition::Ai::Dragon:
+        case QcMobDefinition::Ai::Crystal:
+            m_brains.push_back(&m_dragons);
             break;
         }
         // A tameable kind (passive or neutral, QcMobReader) thinks tame or wild (decision E-480).
@@ -167,8 +172,7 @@ void QcMobBehaviour::update(qsizetype index, QcCreature &mob, const QcMobBrain::
         return;
     }
     if (definition.flying) {
-        ++m_tiers.full;
-        fly(mob, definition, context.world, context.dt);
+        airborne(brain, mob, definition, context);
         return;
     }
 
@@ -209,6 +213,17 @@ void QcMobBehaviour::update(qsizetype index, QcCreature &mob, const QcMobBrain::
     }
     // A shell sits where it is: no crowd and no player pushes it (decision E-1210).
     walk(mob, definition, context.world, definition.shell ? steering : withCrowd(index, mob, context.world, steering));
+}
+
+void QcMobBehaviour::airborne(QcMobBrain &brain, QcCreature &mob, const QcMobDefinition &definition, const QcMobBrain::Context &context)
+{
+    ++m_tiers.full;
+    // The shade dragon flies itself, its crystals float where they are (decision E-1231).
+    if (definition.dragon || definition.crystal) {
+        brain.think(mob, definition, context, 1);
+        return;
+    }
+    fly(mob, definition, context.world, context.dt);
 }
 
 QcPhysics::Steering QcMobBehaviour::adjusted(const QcCreature &mob, const QcMobDefinition &definition, const QcMobBrain::Context &context,

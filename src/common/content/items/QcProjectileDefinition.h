@@ -40,6 +40,35 @@ struct QcSeekDefinition
     bool operator==(const QcSeekDefinition &) const = default;
 };
 
+/*! \brief How a projectile lingers as a cloud where it rests (\c {"linger"} of a projectile,
+    decision E-1233; the shade dragon's breath, the role model's area effect cloud).
+
+    It does not move or hit. For \c {waitSeconds} it only shows; then for \c {seconds} its
+    radius grows from \c {radius} by \c {growth} metres a second, and every living body but its
+    shooter whose feet lie within the radius sideways and whose box reaches into the \c {height}
+    above its centre gets \c {effect} of \c {level} at \c {strength} (an instant effect deals
+    that share), each body at most every \c {reapplySeconds}. \qcfields */
+struct QcLingerDefinition
+{
+    double radius = 3.0;
+    double growth = 0.0;
+    double height = 0.5;
+    double waitSeconds = 1.0;
+    double seconds = 30.0;
+    double reapplySeconds = 1.0;
+    QString effect;
+    int level = 1;
+    double strength = 1.0;
+
+    /*! Seconds between two looks for bodies (the role model's 5 ticks). */
+    static constexpr double checkSeconds = 0.25;
+
+    /*! Returns its radius when it is \a age seconds old. */
+    [[nodiscard]] double radiusAt(double age) const { return std::max(0.0, radius + growth * std::max(0.0, age - waitSeconds)); }
+
+    bool operator==(const QcLingerDefinition &) const = default;
+};
+
 /*! \brief A kind of projectile (decision E-425), from projectiles/<name>.json; server side only.
 
     Its flight is ballistic: gravity pulls it down and drag takes a share of its speed every
@@ -103,6 +132,11 @@ struct QcProjectileDefinition
         its target that it closes per 1/20 s (\c {"homing"}, 0 to 1; the shellward's spark: 0.2
         like the reference's bullet, decision E-1212); 0 flies on without a target. */
     double homing = 0.0;
+    /*! How it lingers as a cloud (\c {"linger"}, decision E-1233); none for a flying one. */
+    std::optional<QcLingerDefinition> linger;
+    /*! The lingering projectile it leaves where it breaks (\c {"leaves"}, decision E-1233; the
+        dragon's fireball leaves its breath); empty for none. */
+    QString leaves;
 
     /*! Returns the first effect of \a type in onHit, if any. */
     const QcHitEffect *effect(const char *type) const
@@ -112,11 +146,11 @@ struct QcProjectileDefinition
     }
     /*! Returns whether it goes at a hit instead of bouncing off a body or sticking in a block;
         one that teleports its thrower (decision E-460) or splashes (decision E-624) always goes
-        where it lands. */
+        where it lands, and so does one that leaves a cloud (decision E-1233). */
     bool breaks() const
     {
         return effect(QcHitEffect::breaks) != nullptr || effect(QcHitEffect::teleport) != nullptr
-            || effect(QcHitEffect::splash) != nullptr || effect(QcHitEffect::explode) != nullptr;
+            || effect(QcHitEffect::splash) != nullptr || effect(QcHitEffect::explode) != nullptr || !leaves.isEmpty();
     }
 };
 

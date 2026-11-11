@@ -7235,6 +7235,116 @@ Die übrigen Werte der Biome (Tempo, Melodieklang, Bordun) bleiben; Ödland und 
 - **Spielerdatei Version 14:** am Ende die Zahl der Plätze (höchstens 27) und die Stapel wie im Inventar. Dateien bis Version 13 laden mit leerer Schattentruhe; eine zu große Zahl ist eine beschädigte Datei. Unbekannte Items fallen wie im Inventar mit Warnung weg; was ein Platz über die Stapelgrenze hält, kommt in freie Plätze (E-1066), was keinen findet, fällt mit Warnung weg.
 - **Je Welt:** Die Spielerdatei liegt im Weltordner (`players/`), also hat jede Welt ihre eigene Schattentruhe je Spieler (Mensch, Entscheidung 13). Tod und Wechsel des Spielmodus berühren sie nicht (Vorbild).
 
+## E-1230 Trefferkörper aus Teilen (Paket 91.1a) — `QcMobHitbox`, `QcMobHitboxes`, `QcMobDefinition::hitboxes`
+
+- **Problem:** Ein Wesen hatte einen Kasten. Der Schattendrache ist 16 × 8 groß; ein Kasten dieser Größe wäre fast überall ein Treffer, und der Kopf (voller Schaden) wäre nicht zu unterscheiden.
+- **Lösung:** `"hitboxes"` (1–16 Teile) im Inhalt: je Teil `at` (Punkt über den Füßen, nach Norden blickend, dreht mit dem Gierwinkel wie das Modell), `width`, `height`, `weak` (der Kopf: voller Schaden) und `touch` (`none`, `bite`, `buffet`; nur Server). `QcMobHitboxes::boxes`, `along` (Strahl, nächster Teil) und `nearest` sind reine Funktionen in `common`.
+- **Wer sie nutzt:** Geschosse fliegen gegen jeden Teil als eigenen Körper (`QcProjectileFlight::Body::part`, `Step::part`, `QcProjectileManager::Hit::part`) und treffen nie einen Teil des eigenen Schützen. Der Nahkampf (`QcServerCombat::attack`) nimmt den Teil, auf den der Blick zeigt, sonst den nächsten, prüft Reichweite und Sicht gegen diesen Teil und gibt ihn als `Blow::part` weiter. Das Fadenkreuz des Clients (`QcHandActions`) und die Körper, die das Setzen von Blöcken verhindern, nehmen die Teile.
+- **Flügelschlag:** über die Gelenke des Modells (E-1237).
+- **Protokoll 104 (auf dem Branch 101, beim Merge nach 102 und 103 umnummeriert):** Die Trefferkörper (ohne `touch`) gehen mit den Wesen zum Client (`QcMobSerializer`).
+- **Verworfen:** eigene Entitäten je Teil wie im Vorbild (jede bräuchte Sync, Speichern und Zuordnung; die Teile hängen ohnehin starr am Körper).
+- **Test:** `thePartsTurnWithTheDragon`, `theHeadTakesTheBlowInFull`, `aShotHitsThePartItMeets`, `theHitboxesReachTheClient` (`test_dragon`).
+
+## E-1231 Schattendrache: Flug und Phasen (Paket 91.1a) — `QcDragonBrain`, `QcDragonFlight`, `QcDragonState`, `QcDragonPhase`, `QcServerDragons`
+
+- **Flug:** Der Drache fliegt durch Blöcke und bewegt sich selbst (`QcMobBehaviour` ruft nur das Gehirn, keine Physik; als `flying` kein Gedränge und kein Schieben durch Spieler). `QcDragonFlight::step` ist der Flug des Vorbilds je Tick: Steigen begrenzt (0,6, Landung 1,5, Sturzflug 3,0), Drehen mit Trägheit (höchstens 50° zum Ziel je Tick, Drehrate 0,7/g/f bzw. 1/g/f bei der Landung), Schub 0,06 entlang der Blickrichtung, Bremsen waagrecht 0,8–0,95 nach Ausrichtung, senkrecht 0,91.
+- **Knoten:** 24 Knoten um den Ursprung (12 außen r 60 +5 über Grund, 8 Mitte r 40 +15, 4 innen r 20 +5, nie unter 10); Ziel ist ein Knoten plus 0–20 nach oben, erreicht unter 10 m oder aufgegeben über 150 m. Wege laufen über die Ringe (`pathBetween`). `QcDragonBrain::learnArena` misst rein aus der Welt; ist die Säule eines Knotens oder des Ursprungs nicht geladen, bleibt sie ungemessen (über der Sitzstelle bzw. bei 10 geschätzt) und wird alle 20 Ticks neu gemessen (`QcDragonState::unmeasured`, `perchUnmeasured`, `surveyRetryTicks`), nicht jeden Tick.
+- **Neues Ziel beim Kreisen** ohne Reichweitengrenze (Vorbild `NEW_TARGET_TARGETING`); 128 gilt nur für den Landeanflug. **Angriff** zuerst über die Knoten zum Knoten nächst dem Spieler (Vorbild `setTarget`), danach auf ihn; ist er erreicht, eine Runde über den äußeren Ring, ohne Kristalle über den mittleren (Vorbild `crystals > 0`), Kreisen immer außen.
+- **Atem im Sitzen** 2,5 m vor dem Kopf, abwärts gesucht ab der Mitte des Kopfes; ohne Block darunter auf Höhe des Kopfes.
+- **Kettenreaktion:** `QcServerDragons::burst` arbeitet die Warteschlange ab, bis sie leer ist (höchstens so viele Runden wie Kristalle): Ein Kristall, den das Bersten eines anderen zerstört, verletzt den Drachen, den er heilte, im selben Tick.
+- **Phasen** wie im Vorbild: Kreisen (Richtungswechsel 1/8, an jedem Knoten Landen mit 1/(Kristalle + 3), Angriff auf den Spieler nächst dem Portal bis 128 m mit 1/(d²/512 + 2) oder 1/(Kristalle + 2)), Angriff mit Feuerball (5 Ticks Sicht bis 64 m, höchstens 10° Abweichung), Anflug, Landung (bis 1 m), Ausschau (Spieler bis 20 m seitlich und 10 m hoch länger als 25 Ticks: Brüllen; 100 Ticks niemand: Sturzflug auf einen Spieler bis 150 m, sonst Abflug), Brüllen 40 Ticks, Atem 200 Ticks mit der Wolke im 10. Tick, nach 4 Atemzügen Abflug, Abflug bis 10 m vom Portal, Sturzflug endet 10 Ticks nach Ankunft.
+- **Berührung:** Kopf und Hals beißen (`headDamage` 10), Flügel stoßen weg (`wingPush` 20 m/s, +4 nach oben) und verletzen im Flug (`wingDamage` 5); andere Drachen und Kristalle nicht.
+- **Brüllen:** Das Gehirn setzt `roarDue`, `QcServerDragons` spielt `roarSound`.
+- **Ein eingesperrter Drache** (Pferch einer Ausstellung) fliegt und kämpft nicht; die Ausstellung baut 91.1b.
+- **Nicht gespeichert:** Ein neu geladener Drache kreist von vorn. Der Kampf startet in 91.1a nur mit `/summon`; Start in neuen Enden und Zustand des Kampfes sind 91.1b.
+- **Gespeichert** werden Drache und Kristalle als dauerhafte Wesen; sie verschwinden nicht fern von Spielern.
+- **Test:** `itPerchesRoarsAndBreathes`, `hurtOnItsPerchItTakesOff`, `itStrafesWithAFlameThatLeavesACloud`, `itLearnsItsArenaFromTheTerrain`, `theDragonAndItsCrystalsAreSaved` (`test_dragon`).
+
+## E-1232 Schattenkristalle (Paket 91.1a) — `QcCrystalDefinition`, `QcMobManager::Burst`, `QcServerDragons`
+
+- Ein Kristall ist ein Wesen (`"ai": "crystal"`, `"crystal": {"blastPower"}`), das schwebt, sich nicht bewegt und mit einem Treffer stirbt.
+- **Heilen:** Mit 1/10 je Tick sucht der Drache den nächsten Kristall in seinem Kasten plus 32 m; er heilt alle 10 Ticks um `crystalHeal` × 0,5 s (1 Punkt wie im Vorbild). Der Heilstrahl ist Darstellung und kommt mit 94.1.
+- **Bersten:** Stirbt ein Kristall, merkt `QcMobManager` ihn vor (`takeBursts`), `QcServerDragons` setzt danach die Explosion (Stärke 6, bricht Blöcke nach `explosionBlockDamage`, nicht nach mobGriefing; keine eigene, wenn eine Explosion ihn zerstörte). Der Drache, den er heilte, nimmt `crystalHurt` (10) am Kopf, ausgeteilt vom Spieler, und greift ihn an, wenn er kreist. Die Warteschlange vermeidet verschachtelte Explosionen. `QcServerDragons::burst` läuft am Anfang des Ticks, bevor die Wesen denken: Der Drache vergisst einen verschwundenen Kristall beim Heilen und wüsste sonst nicht mehr, dass er ihn heilte.
+- **Test:** `aCrystalHealsAndBursts`, `aCrystalKilledByAWoundBursts`; Immunität `onlyInvisibilityAndInstantEffectsTakeOnIt` (E-1236).
+
+## E-1233 Liegende Wolken (Paket 91.1a) — `QcLingerDefinition`, `QcProjectileDefinition::linger`, `QcProjectileDefinition::leaves`, `QcServerLingering`
+
+- **Lösung:** Eine Wolke ist ein Geschoss, das liegen bleibt: `"linger": {"radius", "growth", "height", "waitSeconds", "seconds", "reapplySeconds", "effect", "level", "strength"}`. Es fliegt nicht, geht nach Warten plus Dauer, und `QcServerLingering` gibt alle 0,25 s jedem wachen Wesen und Spieler außer dem Schützen, dessen Kasten in die Höhe der Wolke reicht und dessen Füße seitlich im Radius stehen, die Wirkung, jedem Körper erneut erst nach `reapplySeconds`.
+- `"leaves"`: Ein Geschoss, das bricht, hinterlässt die genannte Wolke (Feuerball des Drachen); sie entsteht nach dem Durchgang der Geschosse.
+- **Werte:** Feuerballwolke Radius 3 → 7 über 30 s, Warten 1 s, Sofortschaden II halbe Stärke (6), erneut nach 1 s; Atem auf dem Brunnen Radius 5, Sofortschaden I halbe Stärke (3), 8,5 s (Vorbild: bis Tick 190 der Atemphase).
+- **Client:** Der Radius geht als `health` der Geschoss-Entität (`QcEntitySync`; Zählung in halben Metern, so kommt eine wachsende Wolke neu); der Client zeichnet die Wolke nicht als Item, sondern als violette Teilchen (`QcParticleKind::DragonBreath`, `QcAtmosphereParticles::breathe`; Palette des Niederschlags auf 16 Einträge).
+- **Verworfen:** eine neue Entitätsart „Wolke“ (Sync, Speichern und Prüfung wären neu; ein Geschoss hat das alles schon).
+- **Test:** `itStrafesWithAFlameThatLeavesACloud`, `theDragonKeepsItsNumbers`.
+
+## E-1234 Schaden am Schattendrachen (Paket 91.1a) — `QcDragonRules::taken`, `QcServerCombat::Blow::part`, `QcServerCombat::Blow::blast`, `QcMobDamageRules`
+
+- Nur Spieler und Explosionen verletzen ihn (`Blow::attacker` oder `Blow::blast`, das `QcBlastBodies` setzt); alles andere nimmt er nicht, und es zählt nicht als Treffer (`QcCreature::wouldTake`).
+- **Wunden** (Ersticken, Kontaktschaden, Brennen, Austrocknen, Ertrinken, Gedränge: `QcMobManager::wound`/`woundAt`/`hurt`) haben weder Spieler noch Explosion und nehmen ihm nichts. Alle Regeln eines Treffers stehen in `QcMobDamageRules` (`ofBlow`: Drache, Panzer der Schale, Resistenz; `ofWound`: Drache, Resistenz); `QcServerCombat` spielt den Klang des Treffers nach demselben Wert. Ein Kristall, den eine Wunde tötet, birst wie nach einem Schlag (`noteBurst` in `woundAt`).
+- Der schwache Teil (Kopf) nimmt den Schaden ganz, jeder andere `d · partShare + min(d, 1)` (Vorbild d/4 + min(d, 1)); ein Schlag ohne Teil zählt als anderer Teil.
+- **Explosionen** treffen bei Wesen mit Trefferkörpern den Teil mit der stärksten Wirkung (Abstand und Sicht je Teil, `QcBlastBodies`) und geben ihn als `Blow::part` weiter; wie im Vorbild, wo jeder Teil eine eigene Entität ist und der stärkste Treffer zählt.
+- Sitzend prallen Geschosse mit `sticks` und Schaden (Pfeile) ab und fangen 1 s Feuer (`QcDragonRules::bouncesOff`, `arrowBurnTicks`); ein brennendes Geschoss setzt, was es trifft, 5 s in Brand (`QcServerProjectiles::burningShotTicks`, Vorbild). Schaden im Sitzen zählt (`QcCreature::loseHealth`); über `perchedShare` (1/4) der Gesundheit hebt er ab.
+- **Berührung** wie im Vorbild nur, solange er nicht frisch verletzt ist (`QcHurtWindow::active`). In Blöcken (Teile außer den Flügeln; Vorbild Kopf, Hals, Körper) behält er 0,8 seiner Bewegung (`wallShare`); er bricht keine Blöcke (E-1231).
+- **Test:** `theHeadTakesTheBlowInFull`, `hurtOnItsPerchItTakesOff`, `aWoundDoesNotHurtIt`, `aCrystalKilledByAWoundBursts`, `anExplosionAtTheHeadHurtsInFull`, `aBlowStrikesThePartAimedAt`.
+
+## E-1235 Bossleiste um einen festen Ort (Paket 91.1a) — `QcBossBarDefinition::around`
+
+- `"bossBar": {"around": [x, y, z]}` misst die Reichweite von diesem Punkt statt vom Wesen: Alle Spieler auf der Hauptinsel sehen die Leiste des Drachen, wo er auch fliegt (Entscheidung 14 des Menschen: wie im Vorbild, feste Werte unabhängig von der Zahl der Spieler). Drache: rosa, 192 m um (0, 128, 0).
+- **Test:** `theBarIsMeasuredFromTheIsland`.
+
+## E-1236 Werte des Schattendrachen nach dem Vorbild (Paket 91.1a)
+
+Name und Aussehen sind eigen (Schattendrache, Schattenkristall, Schattenflamme, Schattenatem); Verhalten und Werte folgen dem Vorbild.
+
+| Wert | alt | neu | Quelle |
+|------|-----|-----|--------|
+| Gesundheit | – | 200 | Vorbild, sicher |
+| Größe | – | 16 × 8 | Vorbild, sicher |
+| Teile | – | Kopf 1 × 1 (schwach), Hals 3 × 3, Körper 5 × 3, Flügel 4 × 2 bei ±4,5, drei Schwanzteile 2 × 2 | Vorbild, sicher; Kopf 7 m statt 6,5 m vorn und Hals 5 m statt 5,5 m, damit der Kopf vor dem Hals liegt (das Vorbild hebt den Kopf mit dem Flug), Abweichung |
+| Schaden an anderen Teilen | – | d/4 + min(d, 1) | Vorbild, sicher |
+| Abheben nach Schaden im Sitzen | – | mehr als 1/4 der Gesundheit | Vorbild, sicher |
+| Biss Kopf/Hals | – | 10 | Vorbild, sicher |
+| Flügel | – | Stoß weg, 5 Schaden nur im Flug | Vorbild, sicher; Stoßstärke 20 m/s + 4 m/s hoch abgeleitet, unsicher |
+| Kristall heilt | – | +1 je 10 Ticks, Suche 1/10 je Tick, Kasten + 32 | Vorbild, sicher |
+| Kristall zerstört | – | 10 Schaden am Kopf, Angriff auf den Spieler | Vorbild, sicher |
+| Kristall birst | – | Explosion 6 | Vorbild, sicher |
+| Feuerball | – | 20 m/s gleichförmig, 10 s Flug | Vorbild beschleunigt (0,1 b/t², Trägheit 0,95), gemittelt, unsicher |
+| Feuerballwolke | – | r 3 → 7 über 30 s, 1 s Warten, Sofortschaden II halbe Stärke (6), alle 1 s | Vorbild, sicher |
+| Atem auf dem Brunnen | – | r 5, Sofortschaden I halbe Stärke (3), bis Tick 190 | Vorbild, sicher |
+| Atemzüge bis Abflug | – | 4 | Vorbild, sicher |
+| Phasenzeiten | – | Ausschau 25/100, Brüllen 40, Atem 200 (Wolke Tick 10), Sturzflug +10 | Vorbild, sicher |
+| Reichweiten | – | Angriff 128, Ausschau 20/10, Sturzflug 150, Feuerball 64, Abflug 10 | Vorbild, sicher |
+| Bossleiste | – | rosa, 192 m um (0, 128, 0) | Vorbild, sicher |
+| Immun | – | Feuer, Ertrinken, alle Statuswirkungen (auch die von Mods: `immuneToAllEffects`) außer Unsichtbarkeit und den Sofortwirkungen (`effectExceptions`); Kristalle gegen alle | Vorbild ohne Statuswirkungen (`addEffect` des Drachen nimmt keine; die Kristalle sind keine Lebewesen); Unsichtbarkeit wirkt nach Entscheidung des Menschen vom 2026-11-11 („wenn man ihn mit Unsichtbarkeit bewirft, Pech gehabt“), Abweichung |
+| Sofortschaden und Sofortheilung | – | wirken: Sofortschaden eines Spielers (Wurftrank) trifft den Körper (d/4 + min(d, 1)), ohne Spieler nichts; Sofortheilung heilt | Vorbild: Wurf- und Verweiltränke wenden Sofortwirkungen direkt an (`applyInstantenousEffect`, an `addEffect` vorbei), der Schaden zählt als indirekte Magie mit dem Werfer als Quelle, also als Spieler; Heilung ohne Bedingung; aus dem Code des Vorbilds, sicher. Dafür gibt ein Wurftrank eines Spielers seine Wirkungen jetzt als seine (`QcStatusEffect::giver`), wie es Pfeile schon taten |
+| Klang des Todes | – | Reichweite 128 | Vorbild weltweit; Grenze der Klänge ist 128, Abweichung (91.1b kann ihn weltweit spielen) |
+| Klang des Kristalls | – | leises Summen (Reichweite 16) als Umgebungsklang | Vorbild ohne; jedes Wesen braucht einen Umgebungsklang, Abweichung |
+| Leuchten | – | Drache: nur die Augen (E-1237), Kristall 15 | Vorbild, sicher; der fast schwarze Körper hebt sich vom helleren Himmel und Nebel des Endes ab |
+| Erfahrung, Tod, Abspann | – | (91.1b) | – |
+
+## E-1237 Gelenke für Kastenmodelle; Aussehen des Schattendrachen (Paket 91.1a) — `QcMobJoint`, `QcMobPart::joint`, `QcMobPart::glow`, `QcJointPose`, `QcDragonState::settled`
+
+- **Problem:** Der erste Drache war eine flache braune Kiste mit Stummelbeinen, Höckern und zwei rosa Brettern als Flügeln; er leuchtete ganz (Glühen 10). Der Mensch lehnte die Bilder ab. Das Kastenmodell kannte nur starre Teile mit Sonderbewegungen (`spin`, `lift`, `tentacle`, `flap`); Hals und Schwanz aus Gliedern, die sich biegen, ließen sich nicht ausdrücken.
+- **Lösung (allgemein, nur Client):** `"joints"` im Wesen (bis 64): ein Gelenk hat `pivot`, optional `parent` (steht davor) und Winkel um x, y, z (Reihenfolge von `QcEntityMesher::Rotate`): `rest` immer, `flight` × (1 − Sitzen), `perched` × Sitzen, `gape` × offenes Maul, `wave` × sin(2π (t / 1,6 s − `phase`)), im Sitzen auf `perchedWave` gedämpft. Ein Teil nennt sein Gelenk (`"joint"`); `QcJointPose` rechnet die Drehungen einmal je Bild und trägt jeden Punkt über die Gelenkkette bis zur Wurzel. Eine Kette mit wachsender Phase biegt sich wie eine Welle: Hals und Schwanz folgen einer analytischen Kurve, ohne Verlauf des Flugs. `QcMobPart::flap` entfällt (nur der Drache nutzte es, gleicher Zweig).
+- **Leuchten je Teil:** `"glow": true` an einem Teil zeichnet ihn selbstleuchtend (`QcEntityVertex::emissiveLight`, wie der Strahl des Leuchtfeuers); der Drache hat kein Glühen mehr, nur seine Augen leuchten violett.
+- **Sitzen und Maul ohne neues Protokollfeld:** Der Server führt `QcDragonState::settled` (0..1, je Tick 1/20 zum Ziel: 1 auf dem Brunnen, sonst 0) und sendet es wie die Schale des Schalenwächters als Pitch (`QcMsg::perchedAt`); beim Brüllen und Atmen setzt er das Zeichenbit `QcMsg::Gaping` (= `Drawing`), der Client öffnet das Maul über 4 Ticks (`drawTicks`). Das Format der Nachrichten bleibt; Gelenke und Teile gehen mit dem Wesen (`QcMobSerializer`, Protokoll 101 dieses Zweigs).
+- **Modell nach dem Vorbild, zweiter Bau** (eigene Maße innerhalb der Trefferkörper von E-1236, die bleiben; 53 Gelenke, 241 Kästen): Der erste Bau wurde abgelehnt (offenes Maul wie eine Rampe mit Sprossen und runden Zähnen, Rumpf als Kiste, Tischbeine, gestreifte Bretter als Flügel, Schwanz im Flugbild verdeckt). Jetzt:
+  - **Rumpf** aus Brust (Wurzel, mit Brustbein), Taille und Hüfte auf eigenen Gelenken, jede schmaler und flacher als die davor (2,6 → 2,0 → 1,64 breit); je Glied helle Bauchplatten (eine Platte je Kasten, die Textur zeigt eine Platte mit dunkler Fuge).
+  - **Kopf:** Schädel mit Wangen, Schnauze in zwei Stufen verjüngt, Nasenrücken, Brauenwülste über den Augen, Nüstern, zwei nach hinten geschwungene Hörner (eigene Gelenke) und kleine Hörner hinter den Wangen; dunkler Gaumen und Rachen. **Unterkiefer** als schmaler Keil aus drei Kästen, die nach vorn schmaler und flacher werden, schmaler als der Oberkiefer (er schließt in ihn hinein); spitze Zähne aus Wurzel und dünnerer Spitze an den Rändern oben (Fangzahn vorn) und unten, dunkler Mundboden, Zunge mit gespaltener Spitze; er öffnet sich um 30° (dazu hebt sich der Kopf um 8°).
+  - **Beine** abgewinkelt aus Oberschenkel (nach vorn), Unterschenkel (nach hinten) und flachem Fuß mit drei Krallen vorn und einer Sporne hinten, je drei Gelenke; Hinterbeine größer (Faktor 1,1 zu 0,8) und an der Hüfte; im Flug angezogen.
+  - **Flügel:** Oberarm und Unterarm, Daumenkralle am Handgelenk, vier lange Fingerknochen (10°, 36°, 62°, 88° nach hinten gefächert); Flughaut als dünne Kästen: je Lücke zwischen zwei Fingern ein Fächer auf eigenem Gelenk in der Mitte der Lücke, aus gestuften Streifen mit nach innen gebogener Hinterkante, dazu die innere Haut hinter Ober- und Unterarm bis zur Flanke, ebenfalls mit gebogener Hinterkante. Die Haut ist heller und leicht violett mit Adern, die Knochen dunkler (nur Textur, keine Transparenz). Im Sitzen hebt sich der Flügel steil über den Rücken, der Unterarm klappt nach hinten, die Finger rücken zusammen.
+  - **Schwanz** aus 12 Gliedern, die sich auf ein Viertel verjüngen, Stacheln an jedem zweiten Glied, eine Klinge am Ende; im Flug leicht abgesenkt (im Flugbild von der Seite und leicht unten sichtbar), im Sitzen bis auf den Boden gelegt.
+  - **Texturen** prozedural (`emblem`): versetzte Schuppenreihen auf Rumpf, Hals, Kopf und Schwanz; Bauchplatten; Flughaut mit verzweigten Adern und helleren dünnen Stellen; fast schwarz und dunkelgrau, Augen violett; neu `shade_dragon_mouth` und `shade_dragon_tongue`.
+  - **Vorlagen nur für Proportionen:** Der Mensch gab zwei freie Modelle als Anschauung frei, „Simple 3D Dragon Model“ von MattBas (CC-BY-SA 4.0; Flugpose, Flügelbau, schlanker Leib, angezogene Beine) und „Cethiel's Dragon 3D“ von Drummyfish (CC0; Kopf und Kiefer, S-Hals, abgewinkelte Beine, Bauchplatten, Stacheln). Gemessen wurden nur Verhältnisse (Kopf zu Rumpf etwa 0,36, Schwanz etwa so lang wie der Rumpf, Beine etwa 0,6 der Rumpflänge); keine Datei, kein Netz und keine Textur wurde übernommen, das Modell bleibt ein eigenes Kastenmodell mit prozeduraler Textur. Darum braucht das Spiel keine Namensnennung.
+  - **Trefferkörper** bleiben: Kopf, Hals, Rumpf, innere Flügel und Schwanz liegen wie vorher in ihnen; die Flügelspitzen reichen wie im ersten Bau darüber hinaus (bis 9 m statt 8 m).
+  - Die Kästen erzeugt ein Skript außerhalb des Repositorys; Grenzen des Lesers: 64 Gelenke, 256 Kästen, Ecken innerhalb 8 m (lange Ketten werden darum entlang der Achse gebaut und vom Gelenk gedreht).
+- **Verworfen:** Pose aus dem Flugverlauf des Körpers (bräuchte Zustand je Wesen auf dem Client, und der Drache ändert die Richtung langsam: die Welle sieht gleich aus); eigener Drachen-Mesher (nicht wiederverwendbar); eine Pose-Art im Protokoll (Pitch und Zeichenbit reichen).
+- **Test:** `test_joint_pose` (Winkel, Kette, Flügelschlag, Anlegen im Sitzen, Maul, nur die Augen leuchten), `itPerchesRoarsAndBreathes`, `theHitboxesReachTheClient` (`test_dragon`). Abnahmebilder `docs/screenshots/91-1-flight.jpg` (von der Seite und leicht unten), `91-1-perched.jpg`, `91-1-head.jpg`, `91-1-front.jpg` (Kopf und Kiefer von vorn, leicht seitlich), `91-1-bossbar.jpg` (mit Nachtsicht der Kamera, damit das Modell sichtbar ist; der Himmel bleibt unverändert).
+
+## E-1238 Himmel des Endes unter Windows (Paket 91.1a)
+
+- **Befund:** Der Himmel des Endes (E-1186, `src/app/shaders/sky.frag:131-152`, `addVoidField`) ist analytisch: Kachel 16 × 16, 16-mal je Würfelseite, Rauschen aus `hash3`, ohne Textur, Abtastung oder Ableitungen. Eine Aufnahme mit der Kamera von `90-3-island-sky` unter Windows (D3D11, offscreen) zeigt dieselbe Kachel in derselben Größe (etwa 5 Pixel je Texel bei 1600 × 900) und denselben Farben wie das Mac-Bild; die vergrößerten Ausschnitte der alten Bilder `91-1-*` zeigen sie ebenfalls gleich groß.
+- **Ursache des Eindrucks:** Die alten Bilder blickten schräg nach oben und unten; das grobe 4 × 4-Muster des Entwurfs (`coarse`) und die starke JPEG-Kompression dunkler Flächen ließen den Himmel fleckiger wirken. Kein Unterschied zwischen den Plattformen, daher keine Änderung am Shader und am Entwurf.
+
 ## E-1240 Regelwerk der Verzauberungen: Hauptgegenstände, Schätze, Flüche, Tags (Paket 95.1) — `QcEnchantmentDefinition::tableItems`, `QcEnchantmentDefinition::treasure`, `QcEnchantmentDefinition::curse`, `QcEnchanting::isPrimaryItem`, `QcEnchantmentParser::maxKindLength`
 
 - **Ausgangslage:** E-864 hatte schon höchste Stufe, Gewicht, Item-Arten, Konflikte und Kraftbereiche je Stufe; der Zaubertisch rechnete wie im Vorbild. Es fehlten die Unterscheidung „passt am Amboss“ und „wird am Tisch angeboten“ (Vorbild: `supported_items` und `primary_items`), Schatz-Verzauberungen und Flüche.

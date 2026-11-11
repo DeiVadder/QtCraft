@@ -3,6 +3,7 @@
 
 #include "server/explosions/QcBlastBodies.h"
 
+#include "common/content/mobs/QcMobHitbox.h"
 #include "server/core/QcServerState.h"
 #include "server/explosions/QcBlastField.h"
 #include "server/explosions/QcExplosionRays.h"
@@ -19,6 +20,27 @@ namespace {
 QcVec3 middleOf(const QcAabb &box)
 {
     return (box.min + box.max) * 0.5;
+}
+
+// The impact of a blast of `power` at `centre` on a body and the part it strikes: the part with
+// the strongest impact of a creature with a hitbox of parts (decision E-1230), else its box.
+struct PartImpact
+{
+    double strength = 0.0;
+    qsizetype part = -1;
+};
+
+PartImpact strongest(QcBlastField &field, const QcVec3 &centre, double power, const QList<QcAabb> &boxes)
+{
+    PartImpact best;
+    for (qsizetype i = 0; i < boxes.size(); ++i) {
+        const double distance = (middleOf(boxes[i]) - centre).length();
+        const double strength = QcBlastBodies::impact(distance, power, QcExplosionRays::exposure(field, centre, boxes[i]));
+        if (strength > best.strength) {
+            best = {strength, i};
+        }
+    }
+    return best;
 }
 
 } // namespace
@@ -89,18 +111,28 @@ int QcBlastBodies::hurtCreatures(QcBlastField &field, const QcVec3 &centre, doub
     // Hurting may remove a creature, so the blows are worked out first.
     QList<QcServerCombat::Blow> blows;
     for (const QcCreature &mob : m_state.entities().creatures().mobs()) {
-        if (mob.dormant || mob.type == spares || (mob.motion.position - centre).length() >= QcExplosionRays::reachFactor * power + 2.0) {
+        const QcMobDefinition &definition = m_state.content().mobs()[mob.type];
+        // A creature of parts reaches as far as its widest part from its feet.
+        const double size = definition.hitboxes.isEmpty() ? 0.0 : std::max(definition.width, definition.height);
+        if (mob.dormant || mob.type == spares || (mob.motion.position - centre).length() >= QcExplosionRays::reachFactor * power + 2.0 + size) {
             continue;
         }
         const std::optional<QcAabb> box = m_state.entities().boxOf(mob);
         if (!box) {
             continue;
         }
-        const double distance = (middleOf(*box) - centre).length();
-        const double strength = impact(distance, power, QcExplosionRays::exposure(field, centre, *box));
-        if (strength > 0.0) {
-            blows.append({.creature = mob.id, .damage = damageOf(strength, power), .from = centre, .knockback = strength * blastKnockback});
+        const QList<QcAabb> parts = definition.hitboxes.isEmpty() ? QList<QcAabb>{*box} : QcMobHitboxes::boxes(definition.hitboxes, mob.motion.position, mob.yaw);
+        const PartImpact hit = strongest(field, centre, power, parts);
+        if (hit.strength <= 0.0) {
+            continue;
         }
+        const qsizetype part = definition.hitboxes.isEmpty() ? -1 : hit.part;
+        blows.append({.creature = mob.id,
+                      .damage = damageOf(hit.strength, power),
+                      .from = centre,
+                      .knockback = hit.strength * blastKnockback,
+                      .part = part,
+                      .blast = true});
     }
 
     for (const QcServerCombat::Blow &blow : std::as_const(blows)) {

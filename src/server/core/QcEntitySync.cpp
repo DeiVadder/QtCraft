@@ -43,8 +43,12 @@ QcMsg::EntityMove creatureMove(QcMsg::EntityMove now, const QcCreature &creature
                                      | QcMsg::poseFlags(creature.pose));
     now.yaw = creature.yaw;
     // A creature that swims in pulses tilts along its way (decision E-974); a shellward sends how
-    // far its shell is open (decision E-1211); others send no pitch.
+    // far its shell is open (decision E-1211), a shade dragon how far it has settled on its perch
+    // (decision E-1237); others send no pitch.
     now.pitch = creature.shell ? static_cast<float>(creature.shell->open) * QcMsg::shellPitch : creature.tilt;
+    if (creature.dragon) {
+        now.pitch = static_cast<float>(creature.dragon->settled) * QcMsg::shellPitch;
+    }
     now.health = creature.health;
     now.hurt = creature.hurtUnsent;
     now.struck = creature.struckUnsent;
@@ -54,6 +58,9 @@ QcMsg::EntityMove creatureMove(QcMsg::EntityMove now, const QcCreature &creature
     now.held = heldBy(creature, kind);
     if (creature.archer.has() && creature.archer->drawing()) {
         now.flags = static_cast<quint16>(now.flags | QcMsg::Drawing);
+    }
+    if (creature.dragon && creature.dragon->gaping()) {
+        now.flags = static_cast<quint16>(now.flags | QcMsg::Gaping);
     }
     return now;
 }
@@ -114,6 +121,13 @@ int boatCount(const QcBoat &boat)
     return static_cast<int>(std::lround(boat.yaw * 10.0f)) * 2 + (paddled(boat) ? 1 : 0);
 }
 
+// The count a client knows a projectile by: whether it sticks, and a cloud's `radius` in half
+// metres (decision E-1233), so that a growing cloud is sent anew.
+int projectileCount(const QcProjectile &projectile, double radius)
+{
+    return (projectile.stuck ? 1 : 0) + 2 * static_cast<int>(std::lround(radius * 2.0));
+}
+
 // What a client needs to know of a projectile: stuck in something, or open to a blow (decision
 // E-1053).
 quint16 flagsOf(const QcProjectile &projectile, const QcContentRegistry &content)
@@ -123,6 +137,18 @@ quint16 flagsOf(const QcProjectile &projectile, const QcContentRegistry &content
     }
     const QcProjectileDefinition *kind = content.projectile(projectile.type);
     return kind && kind->deflectable ? QcMsg::Deflectable : quint16{0};
+}
+
+// What a client sees of `projectile`: turned along its flight, a stuck one where it points
+// (decision E-425), and a cloud's radius (decision E-1233), by which the client draws its breath.
+QcMsg::EntityMove projectileMove(QcMsg::EntityMove now, const QcProjectile &projectile, const QcContentRegistry &content)
+{
+    now.yaw = projectile.yaw;
+    now.pitch = projectile.pitch;
+    now.flags = flagsOf(projectile, content);
+    const QcProjectileDefinition *definition = content.projectile(projectile.type);
+    now.health = definition && definition->linger ? definition->linger->radiusAt(projectile.age) : 0.0;
+    return now;
 }
 
 } // namespace
@@ -194,14 +220,9 @@ QcMsg::EntityMove QcEntitySync::seen(const QcEntity &entity) const
         // The client draws an orb by its value (decision E-398).
         now.health = entity.as<QcExperienceOrb>().value;
         break;
-    case QcEntityKind::Projectile: {
-        // Turned along its flight; a stuck one keeps where it points (decision E-425).
-        const auto &projectile = entity.as<QcProjectile>();
-        now.yaw = projectile.yaw;
-        now.pitch = projectile.pitch;
-        now.flags = flagsOf(projectile, m_state.content());
+    case QcEntityKind::Projectile:
+        now = projectileMove(now, entity.as<QcProjectile>(), m_state.content());
         break;
-    }
     case QcEntityKind::PrimedExplosive:
         // The client flashes it by the ticks left (decision E-604).
         now.health = entity.as<QcPrimedExplosive>().fuse;
@@ -305,7 +326,7 @@ void QcEntitySync::Pass::consider(const QcEntity &entity)
     const int count = orb ? entity.as<QcExperienceOrb>().value
                       : item ? entity.as<QcItemEntity>().stack.count
                       : entity.kind == QcEntityKind::Boat ? boatCount(entity.as<QcBoat>())
-                             : projectile && entity.as<QcProjectile>().stuck ? 1 : 0;
+                             : projectile ? projectileCount(entity.as<QcProjectile>(), now.health) : 0;
     const auto known = client.view.known.find(entity.id);
     if (known == client.view.known.end()) {
         client.view.known.insert(entity.id, {count, now.position});

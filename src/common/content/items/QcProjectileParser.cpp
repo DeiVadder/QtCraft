@@ -95,6 +95,30 @@ std::optional<QcSeekDefinition> parseSeek(const QString &packNamespace, QcJsonFi
     return found;
 }
 
+// "linger": {"radius", "growth", "height", "waitSeconds", "seconds", "reapplySeconds", "effect",
+// "level", "strength"} (decision E-1233).
+std::optional<QcLingerDefinition> parseLinger(const QString &packNamespace, QcJsonFieldReader &reader)
+{
+    std::optional<QcLingerDefinition> found;
+    reader.nestedObject(u"linger"_s, [&](const QJsonObject &, QcJsonFieldReader &nested) {
+        QcLingerDefinition linger;
+        linger.radius = nested.number(u"radius"_s, linger.radius, 0.1, 32.0);
+        linger.growth = nested.number(u"growth"_s, linger.growth, -8.0, 8.0);
+        linger.height = nested.number(u"height"_s, linger.height, 0.1, 8.0);
+        linger.waitSeconds = nested.number(u"waitSeconds"_s, linger.waitSeconds, 0.0, 60.0);
+        linger.seconds = nested.number(u"seconds"_s, linger.seconds, 0.05, 3600.0);
+        linger.reapplySeconds = nested.number(u"reapplySeconds"_s, linger.reapplySeconds, 0.05, 60.0);
+        linger.effect = nested.name(u"effect"_s, packNamespace);
+        linger.level = static_cast<int>(nested.number(u"level"_s, linger.level, 1.0, 10.0));
+        linger.strength = nested.number(u"strength"_s, linger.strength, 0.0, 1.0);
+        if (linger.effect.isEmpty()) {
+            nested.fail(u"'effect' is required"_s);
+        }
+        found = linger;
+    });
+    return found;
+}
+
 } // namespace
 
 namespace QcProjectileParser {
@@ -133,6 +157,11 @@ namespace QcProjectileParser {
         projectile.damage += effect.is(QcHitEffect::damage) ? effect.number : 0.0;
     }
     projectile.seek = parseSeek(packNamespace, reader);
+    projectile.linger = parseLinger(packNamespace, reader);
+    projectile.leaves = reader.name(u"leaves"_s, packNamespace);
+    if (reader.ok() && projectile.linger && (projectile.seek || !projectile.leaves.isEmpty())) {
+        reader.fail(u"a lingering projectile neither seeks nor leaves another"_s);
+    }
     projectile.hitSound = reader.name(u"hitSound"_s, packNamespace);
     projectile.stickSound = reader.name(u"stickSound"_s, packNamespace);
     if (!reader.ok()) {

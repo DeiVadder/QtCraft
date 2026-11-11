@@ -22,7 +22,7 @@ constexpr std::array<float, 12> quadCorners = {-1.0f, -1.0f, 1.0f, -1.0f, 1.0f, 
 
 // Entries of the palette: 0 unused (rain and snow have their own colours), then one per kind of
 // ambient particle (decision E-1120).
-constexpr int paletteSize = 8;
+constexpr int paletteSize = 16;
 static_assert(1 + qcParticleKindCount <= paletteSize);
 
 // The Shape block of precipitation.vert (std140: five vec4 and the palette).

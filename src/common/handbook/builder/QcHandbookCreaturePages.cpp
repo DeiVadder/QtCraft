@@ -28,9 +28,13 @@ QString kindOf(const QcMobDefinition &mob)
 // The behaviour label: the category, "archer" for hostile creatures that shoot (decision E-426) or
 // "neutral" for those a player has to provoke (decision E-460; "neutralGaze" for those a look at
 // their head provokes too), "golem" for the protectors of villages (decision E-471) or "guardian"
-// for creatures that keep to a zone they guard (decision E-594).
+// for creatures that keep to a zone they guard (decision E-594), "dragon" and "crystal" for the
+// shade dragon and the crystals that heal it (decision E-1231).
 QString behaviourOf(const QcMobDefinition &mob)
 {
+    if (mob.ai == QcMobDefinition::Ai::Dragon || mob.ai == QcMobDefinition::Ai::Crystal) {
+        return mob.ai == QcMobDefinition::Ai::Dragon ? u"dragon"_s : u"crystal"_s;
+    }
     if (mob.ai == QcMobDefinition::Ai::Neutral) {
         return mob.gaze ? u"neutralGaze"_s : u"neutral"_s;
     }

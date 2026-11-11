@@ -3,12 +3,14 @@
 
 #include "server/projectiles/QcServerProjectiles.h"
 
+#include "common/content/mobs/QcMobHitbox.h"
 #include "common/content/registry/QcSoundKeys.h"
 #include "common/gameplay/QcArmour.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "common/physics/QcPhysics.h"
 #include "server/animals/QcPetOwners.h"
 #include "server/animals/QcServerAnimals.h"
+#include "server/bosses/QcDragonRules.h"
 #include "server/bosses/QcHydraRules.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"
@@ -48,6 +50,7 @@ QcServerProjectiles::QcServerProjectiles(QcServerState &state, QcServerSounds &s
     , m_launchers(state, sounds, inventory, *this)
     , m_throws(state, sounds, inventory, *this)
     , m_fishing(state, sounds, inventory)
+    , m_lingering(state)
 {
 }
 
@@ -98,6 +101,7 @@ void QcServerProjectiles::tick()
                 m_sounds.play(effect->sound, projectile.motion.position);
             }
             spawnWhereBroken(projectile, definition);
+            m_lingering.leave(projectile, definition);
             if (const QcHitEffect *splash = definition.effect(QcHitEffect::splash)) {
                 splashCreatures(projectile, definition, splash->number);
                 splashPlayers(projectile, definition, splash->number);
@@ -122,6 +126,7 @@ void QcServerProjectiles::tick()
     for (const QcServerExplosions::Blast &blast : blasts) {
         m_explosions.explode(blast);
     }
+    m_lingering.tick();
 }
 
 void QcServerProjectiles::endSeek(const QcProjectile &projectile, const QcProjectileDefinition &definition)
@@ -183,7 +188,14 @@ QList<QcProjectileFlight::Body> QcServerProjectiles::bodies() const
     const QcEntities &entities = m_state.entities();
     QList<QcProjectileFlight::Body> bodies;
     for (const QcCreature &mob : entities.creatures().mobs()) {
-        if (const std::optional<QcAabb> box = mob.dormant ? std::nullopt : entities.boxOf(mob)) {
+        const QcMobDefinition &kind = m_state.content().mobs()[mob.type];
+        // A creature with a hitbox of parts is hit part by part (decision E-1230).
+        if (!mob.dormant && !kind.hitboxes.isEmpty()) {
+            const QList<QcAabb> parts = QcMobHitboxes::boxes(kind.hitboxes, mob.motion.position, mob.yaw);
+            for (qsizetype part = 0; part < parts.size(); ++part) {
+                bodies.append({mob.id, parts[part], part});
+            }
+        } else if (const std::optional<QcAabb> box = mob.dormant ? std::nullopt : entities.boxOf(mob)) {
             bodies.append({mob.id, *box});
         }
     }
@@ -215,7 +227,11 @@ bool QcServerProjectiles::hit(const QcProjectileManager::Hit &hit)
     const QcProjectile &projectile = hit.projectile;
     // Pushed along the flight, as if struck from behind.
     const QcVec3 along = QcVec3{projectile.motion.velocity.x, 0.0, projectile.motion.velocity.z}.normalized();
-    const QcHitEffects::Impact impact = m_effects.impactOf(hit.definition, hit.damage);
+    QcHitEffects::Impact impact = m_effects.impactOf(hit.definition, hit.damage);
+    // A burning shot sets what it hits alight (the role model's arrow on fire).
+    if (projectile.burnTicks > 0) {
+        impact.burnTicks = std::max(impact.burnTicks, burningShotTicks);
+    }
     bool took = false;
     if (m_state.entities().creatures().find(hit.body)) {
         took = hitCreature(hit, impact, along);
@@ -263,6 +279,13 @@ bool QcServerProjectiles::hitCreature(const QcProjectileManager::Hit &hit, const
     if (target->shell && target->shell->closed() && hit.definition.sticks) {
         return false;
     }
+    // A perched shade dragon sets arrows alight, and they bounce off (decision E-1234).
+    if (QcDragonRules::bouncesOff(*target, hit.definition)) {
+        if (QcProjectile *shot = m_state.entities().projectiles().find(projectile.id)) {
+            shot->burnTicks = std::max(shot->burnTicks, QcDragonRules::arrowBurnTicks);
+        }
+        return false;
+    }
     if (definition.teleport && definition.teleport->dodgesProjectiles) {
         m_state.entities().creatures().teleport(hit.body, m_state.world());
         return false;
@@ -282,7 +305,8 @@ bool QcServerProjectiles::hitCreature(const QcProjectileManager::Hit &hit, const
                                                          .from = projectile.motion.position - along,
                                                          .attacker = byPlayer ? projectile.shooter : 0,
                                                          .knockback = impact.knockback,
-                                                         .projectile = hit.definition.name});
+                                                         .projectile = hit.definition.name,
+                                                         .part = hit.part});
     // The hit may have killed it.
     QcCreature *mob = took ? m_state.entities().creatures().find(hit.body) : nullptr;
     if (mob) {
@@ -381,13 +405,17 @@ void QcServerProjectiles::splashCreatures(const QcProjectile &projectile, const 
         }
     }
 
+    // A player's splash gives its effects as his: his instant damage hurts the shade dragon
+    // (decision E-1236).
+    const bool byPlayer = std::ranges::any_of(m_state.clients(), [&](const auto &client) { return client->id == projectile.shooter; });
     // Hurting may remove a creature from the list it was found in: deal after the search.
     for (const auto &[id, share] : std::as_const(creatures)) {
         const QcHitEffects::Impact impact = QcHitEffects::splashImpact(definition, share);
         const bool took = impact.damage <= 0.0
                           || QcServerCombat::hurtCreature(m_state, m_sounds, {.creature = id, .damage = impact.damage, .from = at, .knockback = 0.0});
         if (took && entities.creatures().find(id)) {
-            for (const QcStatusEffect &effect : impact.effects) {
+            for (QcStatusEffect effect : impact.effects) {
+                effect.giver = byPlayer ? projectile.shooter : 0;
                 QcServerEffects::giveCreature(m_state.content(), entities.creatures(), id, effect);
             }
         }

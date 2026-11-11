@@ -147,6 +147,12 @@ void QcRenderBridge::updateWeather(const QcVec3 &eye, double frameSeconds)
     // While the world is paused nothing new drifts in; what floats stays where it is.
     const double atmosphereSeconds = session.serverPaused() ? 0.0 : frameSeconds;
     m_atmosphere.update(*session.world(), session.worldMirror().atmosphere().current(), eye, atmosphereSeconds);
+    // Lingering clouds breathe (decision E-1233).
+    for (const QcClientEntity &entity : session.entities()) {
+        if (entity.isProjectile() && entity.health > 0.0) {
+            m_atmosphere.breathe(entity.position, entity.health, atmosphereSeconds);
+        }
+    }
     if (m_precipitation.particles().isEmpty() && m_atmosphere.particles().isEmpty()) {
         m_parts.view->setPrecipitation(nullptr, QcVec3{});
         return;
