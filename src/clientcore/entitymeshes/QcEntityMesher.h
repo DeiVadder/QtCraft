@@ -93,6 +93,11 @@ struct ItemLook
     /*! The shape the grip is taken from, if not \c {shape}: a draw stage is held where the resting
         sprite is, so the bow does not shift in the hand from stage to stage. */
     std::shared_ptr<const QcSpriteShape> gripShape;
+    /*! It shimmers like an enchanted item (decision E-1270): its triangles also go to
+        QcEntityMesh::glintIndices. QcFigureLook::item sets it for an item that always glints
+        (QcItemDefinition::glint); for an enchanted one the caller sets it from the stack it draws
+        (QcFigureLook::glinting). */
+    bool glint = false;
 };
 
 /*! \brief What a skeleton model looks like: the model, an outfit, an optional hair style and
@@ -126,13 +131,15 @@ struct ModelLook
     Armour layers and parts are attachments (QcArmourLook, decision E-235); anything else worn on
     the body can use them too. \c {front}, when set, textures the face looking forward (-Z)
     instead of \c {texture}. Attachments on a bone the model lacks follow the whole body.
-    \qcfields */
+    \c {glint} lets the box shimmer like an enchanted item (decision E-1270): the piece of armour
+    it belongs to is enchanted. \qcfields */
 struct Attachment
 {
     QcBoneRole bone = QcBoneRole::Body;
     QcAabb box;
     QString texture;
     QString front;
+    bool glint = false;
 };
 
 /*! Returns the bit of bone \a role in Figure::hiddenBones. */

@@ -42,14 +42,17 @@ struct QcGpuBuffers
     std::unique_ptr<QRhiBuffer> vertices;
     std::unique_ptr<QRhiBuffer> indices;
     quint32 indexCount = 0;
+    // The mesh's glint (QcEntityMesh::glintIndices, decision E-1270): that many indices after the
+    // first indexCount in the same index buffer; 0 for none.
+    quint32 glintCount = 0;
     QRhiCommandBuffer::IndexFormat indexFormat = QRhiCommandBuffer::IndexUInt32;
     // The uploaded mesh's origin (QcEntityMesh::origin), the vertices being relative to it.
     QcVec3 origin;
     quint64 bytes() const { return (vertices ? vertices->size() : 0) + (indices ? indices->size() : 0); }
     QcGpuList list() const { return {vertices.get(), indices.get(), 0, 0, indexCount, indexFormat}; }
 
-    // Uploads an entity mesh into dynamic buffers that grow on demand and are reused every frame;
-    // nothing to draw without a mesh. The bytes uploaded.
+    // Uploads an entity mesh into dynamic buffers that grow on demand and are reused every frame,
+    // its glint indices after its own ones; nothing to draw without a mesh. The bytes uploaded.
     [[nodiscard]] quint32 uploadDynamic(QRhi *rhi, QRhiResourceUpdateBatch *updates, const QcEntityMesh *mesh);
 };
 

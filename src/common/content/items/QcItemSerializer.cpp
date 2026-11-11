@@ -44,6 +44,8 @@ void writeUses(QDataStream &stream, const QcItemDefinition &item)
     // An enchanted book (decision E-873): its enchantments do not work while it is held, also in
     // the client's mining prediction (QcEnchanting::levelOf).
     stream << item.storesEnchantments;
+    // An item that always glints (decision E-1273): the client draws the shimmer.
+    stream << item.glint;
 }
 
 // What the item hangs on a block face (decision E-790): the client targets and draws frames and
@@ -171,7 +173,7 @@ void writeHanging(QDataStream &stream, const std::optional<QcHangingDefinition> 
         return std::nullopt;
     }
     item.map = static_cast<QcMapItem>(map);
-    stream >> item.portableContainer >> item.opensFromHand >> item.storesEnchantments;
+    stream >> item.portableContainer >> item.opensFromHand >> item.storesEnchantments >> item.glint;
     return item;
 }
 

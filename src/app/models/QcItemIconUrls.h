@@ -13,13 +13,16 @@ class QQmlEngine;
 // The URLs of item icons (QcItemIconProvider) as image://items/<item name>?g=<generation>, for C++
 // and for QML as the singleton `ItemIcons` (decision E-650). The generation grows whenever the
 // provider gets new icons, so QML's pixmap cache never shows an icon of earlier content or one asked
-// for before the content arrived. One instance per process, like the provider it describes.
+// for before the content arrived. It also carries the time the glint of enchanted icons runs on
+// (ItemGlint.qml, decision E-1272), the world's. One instance per process, like the provider it
+// describes.
 class QcItemIconUrls : public QObject
 {
     Q_OBJECT
     QML_NAMED_ELEMENT(ItemIcons)
     QML_SINGLETON
     Q_PROPERTY(int generation READ generation NOTIFY generationChanged FINAL)
+    Q_PROPERTY(float glintSeconds READ glintSeconds NOTIFY glintSecondsChanged FINAL)
 
 public:
     static QcItemIconUrls *instance();
@@ -33,12 +36,19 @@ public:
     Q_INVOKABLE QString source(const QString &itemName, int generation) const;
     // Called from the GUI thread after the provider's icons were replaced.
     void advance();
+    // The glint's time in seconds (QcGlint::seconds), the world's of this frame: every icon
+    // shimmers in step with the others and the world, and the test hook QTCRAFT_ANIMATION_TICK
+    // holds it. Called from the GUI thread each frame.
+    [[nodiscard]] float glintSeconds() const { return m_glintSeconds; }
+    void setGlintSeconds(float seconds);
 
 signals:
     void generationChanged();
+    void glintSecondsChanged();
 
 private:
     QcItemIconUrls() = default;
 
     int m_generation = 0;
+    float m_glintSeconds = 0.0f;
 };

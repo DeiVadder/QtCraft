@@ -110,7 +110,7 @@ void appendFrame(QcEntityMesh &mesh, const QcClientEntity &entity, const QcConte
     }
 
     // The item lies on the frame, turned an eighth per step clockwise as seen from the front.
-    const QcEntityMesher::ItemLook look = QcFigureLook::item(content, entity.item.item);
+    const QcEntityMesher::ItemLook look = QcFigureLook::glinting(QcFigureLook::item(content, entity.item.item), entity.item);
     const double angle = -qDegreesToRadians(45.0 * entity.hanging.rotation);
     const QcVec3 itemRight = axes.right * std::cos(angle) + axes.up * std::sin(angle);
     const QcVec3 itemUp = axes.up * std::cos(angle) - axes.right * std::sin(angle);
@@ -120,7 +120,11 @@ void appendFrame(QcEntityMesh &mesh, const QcClientEntity &entity, const QcConte
     const QcEntityMesher::PlaceFunction place = [&](const QcVec3 &local) {
         return centre + itemRight * local.x + itemUp * (local.y - drop) + axes.out * local.z;
     };
+    const qsizetype first = mesh.indices.size();
     QcEntityMesher::appendPlacedItem(mesh, look, place, light, uv);
+    if (look.glint) {
+        mesh.addGlint(first);
+    }
 }
 
 void appendPainting(QcEntityMesh &mesh, const QcClientEntity &entity, const QcHangingDefinition &definition, QcEntityLight light,

@@ -25,6 +25,8 @@ qc_add_test(test_hand_swing SOURCES meshing/test_hand_swing.cpp LIBRARIES qc_cli
 qc_add_test(test_held_item SOURCES meshing/test_held_item.cpp LIBRARIES qc_base_content qc_clientcore)
 # Dropped items on the ground: one solid turning item (decision E-991).
 qc_add_test(test_dropped_item SOURCES meshing/test_dropped_item.cpp LIBRARIES qc_base_content qc_clientcore)
+# The glint of enchanted items (decision E-1270): which stacks shimmer and the meshes' glint indices.
+qc_add_test(test_glint SOURCES meshing/test_glint.cpp LIBRARIES qc_base_content qc_clientcore)
 qc_add_test(test_sprite_resolution SOURCES meshing/test_sprite_resolution.cpp LIBRARIES qc_base_content qc_clientcore)
 qc_add_test(test_hold_content SOURCES meshing/test_hold_content.cpp LIBRARIES qc_base_content qc_clientcore)
 qc_add_test(test_boat_look SOURCES meshing/test_boat_look.cpp LIBRARIES qc_clientcore)

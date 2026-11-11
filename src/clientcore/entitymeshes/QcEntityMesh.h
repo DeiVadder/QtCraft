@@ -23,8 +23,21 @@ struct QcEntityMesh
     QList<QcEntityVertex> vertices;
     /*! Indices into vertices, three per triangle. */
     QList<quint32> indices;
+    /*! Indices of the triangles that shimmer like enchanted items (decision E-1270), three per
+        triangle, a copy of some of \c {indices}: the renderer draws them a second time with the
+        glint added on top, and not at all while the list is empty. */
+    QList<quint32> glintIndices;
     /*! World position the vertex positions are relative to. */
     QcVec3 origin;
+
+    /*! Lets the triangles appended since \a firstIndex (a size of \c {indices} taken before them)
+        shimmer: copies their indices to \c {glintIndices}. */
+    void addGlint(qsizetype firstIndex)
+    {
+        if (firstIndex < indices.size()) {
+            glintIndices.append(indices.sliced(firstIndex));
+        }
+    }
 
     /*! Returns a vertex at \a world relative to \c {origin}, subtracted in double; the rest at its
         defaults. */

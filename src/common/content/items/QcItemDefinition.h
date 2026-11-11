@@ -131,6 +131,9 @@ struct QcItemDefinition
         on to the item in its left slot. Sent to the client with the content (its mining
         prediction). */
     bool storesEnchantments = false;
+    /*! It always shimmers like an enchanted item, without enchantments (the nether star, decision
+        E-1273). Sent to the client with the content (it draws the glint). */
+    bool glint = false;
     /*! What repairs it at the anvil (decision E-866): an item name or "#tag"; empty for none.
         Each item restores a quarter of the durability. Server side only. */
     QString repairWith;

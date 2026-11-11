@@ -449,7 +449,7 @@ void QcEntityFrameBuilder::appendLocalPlayer(QcEntityMesh &mesh, const EntityFra
     const QcClientSession &session = *m_parts.session;
     const QcItemStack &selected = session.inventory().selectedStack();
     QcEntityPose pose = localPose(frame.alpha);
-    const std::optional<QcEntityMesher::ItemLook> held = heldLook(selected.isEmpty() ? qcNoItem : selected.item, pose.drawProgress);
+    const std::optional<QcEntityMesher::ItemLook> held = QcFigureLook::glinting(heldLook(selected.isEmpty() ? qcNoItem : selected.item, pose.drawProgress), selected);
     const QcFigureLook::Dressed dressed = QcFigureLook::armour(frame.content, session.inventoryMirror().equipment(), playerLook(m_settings.character()->appearance()));
     QcVec3 feet = lerp(session.prediction().previousMotion().position, session.playerMotion().position, frame.alpha);
     double yaw = static_cast<double>(session.intent().yaw);
@@ -527,7 +527,7 @@ void QcEntityFrameBuilder::appendEntity(QcEntityMesh &mesh, const QcClientEntity
     const double alpha = frame.alpha;
     const QcEntityMesher::UvLookup &uv = frame.uv;
     if (entity.isItem()) {
-        QcEntityMesher::appendItem(mesh, entity, QcFigureLook::dropped(frame.content, entity.item.item, m_spriteShapes, m_atlas),
+        QcEntityMesher::appendItem(mesh, entity, QcFigureLook::glinting(QcFigureLook::dropped(frame.content, entity.item.item, m_spriteShapes, m_atlas), entity.item),
                                    {alpha, frame.seconds, entityLight(frame.world, entity.position)}, uv);
     } else if (entity.isExperienceOrb()) {
         QcEntityMesher::appendOrb(mesh, entity, {alpha, frame.seconds, entityLight(frame.world, entity.position)}, uv);
@@ -677,7 +677,7 @@ std::shared_ptr<QcEntityMesh> QcEntityFrameBuilder::buildHand(double alpha, cons
     const QcEntityMesher::UvLookup uv = [this, animationTicks](const QString &texture) { return m_atlas->uvAt(texture, animationTicks); };
     const QcItemStack &selected = session.inventory().selectedStack();
     const QcEntityPose pose = localPose(alpha);
-    const std::optional<QcEntityMesher::ItemLook> held = heldLook(selected.isEmpty() ? qcNoItem : selected.item, pose.drawProgress);
+    const std::optional<QcEntityMesher::ItemLook> held = QcFigureLook::glinting(heldLook(selected.isEmpty() ? qcNoItem : selected.item, pose.drawProgress), selected);
     QcHandTimers timers = session.handTimers(alpha);
     // Screenshot hook: a frozen "swing" is a moment of the mining swing.
     timers.mining = timers.mining || m_forcedPose.swings();

@@ -5,6 +5,7 @@
 
 #include "app/models/QcEnchantmentTexts.h"
 #include "app/models/QcItemIconUrls.h"
+#include "clientcore/entitymeshes/QcGlint.h"
 
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/maps/QcMapData.h"
@@ -30,30 +31,40 @@ int QcInventoryModel::rowCount(const QModelIndex &parent) const
     return parent.isValid() ? 0 : rowCountTotal;
 }
 
+QcItemStack QcInventoryModel::stackAt(int row) const
+{
+    if (row < gridFirstRow) {
+        return m_inventory.slot(row);
+    }
+    if (row < resultRow) {
+        return m_craftingGrid.value(row - gridFirstRow);
+    }
+    if (row >= equipmentFirstRow) {
+        return m_equipment.stacks[static_cast<std::size_t>(row - equipmentFirstRow)];
+    }
+    if (row >= machineFirstRow) {
+        return m_machine.value(row - machineFirstRow);
+    }
+    return m_craftingResult;
+}
+
 QVariant QcInventoryModel::data(const QModelIndex &index, int role) const
 {
     if (!index.isValid() || index.row() >= rowCountTotal) {
         return {};
     }
 
-    const int row = index.row();
-    QcItemStack stack = m_craftingResult;
-    if (row < gridFirstRow) {
-        stack = m_inventory.slot(row);
-    } else if (row < resultRow) {
-        stack = m_craftingGrid.value(row - gridFirstRow);
-    } else if (row >= equipmentFirstRow) {
-        stack = m_equipment.stacks[static_cast<std::size_t>(row - equipmentFirstRow)];
-    } else if (row >= machineFirstRow) {
-        stack = m_machine.value(row - machineFirstRow);
-    }
-
+    const QcItemStack stack = stackAt(index.row());
     const bool empty = stack.isEmpty() || !m_content || !m_content->isValidItem(stack.item);
     if (role == EmptyRole) {
         return empty;
     }
     if (role == CurseLinesRole) {
         return empty ? QVariantList() : tooltipCurseLines(*m_content, stack);
+    }
+    if (role == GlintRole) {
+        // An enchanted stack and an item that always glints shimmer (decisions E-1270, E-1273).
+        return !empty && QcGlint::shows(*m_content, stack);
     }
     if (empty) {
         return role == CountRole ? QVariant(0) : QVariant(QString());
@@ -96,7 +107,8 @@ QHash<int, QByteArray> QcInventoryModel::roleNames() const
 {
     return {{ItemNameRole, "itemName"}, {LabelRole, "label"},           {CountRole, "count"},
             {IconRole, "icon"},         {DurabilityRole, "durability"}, {EmptyRole, "empty"},
-            {TooltipRole, "tooltip"},   {CustomNameRole, "customName"}, {CurseLinesRole, "curseLines"}};
+            {TooltipRole, "tooltip"},   {CustomNameRole, "customName"}, {CurseLinesRole, "curseLines"},
+            {GlintRole, "glint"}};
 }
 
 void QcInventoryModel::setContent(std::shared_ptr<const QcContentRegistry> content, QString language)

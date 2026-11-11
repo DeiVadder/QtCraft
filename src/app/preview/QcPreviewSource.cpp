@@ -128,14 +128,14 @@ QcEquipment QcPreviewSource::equipment() const
     return m_parts.session ? m_parts.session->inventoryMirror().equipment() : QcEquipment();
 }
 
-QcItemId QcPreviewSource::heldItem(bool mining)
+QcItemStack QcPreviewSource::heldStack(bool mining)
 {
     if (m_parts.session) {
-        const QcItemStack &selected = m_parts.session->inventory().selectedStack();
-        return selected.isEmpty() ? qcNoItem : selected.item;
+        return m_parts.session->inventory().selectedStack();
     }
     if (!mining || !content()) {
-        return qcNoItem;
+        return {};
     }
-    return m_content->itemId(u"qtcraft:iron_pickaxe"_s).value_or(qcNoItem);
+    const std::optional<QcItemId> pickaxe = m_content->itemId(u"qtcraft:iron_pickaxe"_s);
+    return pickaxe ? QcItemStack{*pickaxe, 1, 0} : QcItemStack();
 }

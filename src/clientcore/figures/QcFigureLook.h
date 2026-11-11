@@ -64,6 +64,12 @@ QcAnimator::BodyPose standBody(const QcStandPose &pose, double seconds);
     does not know looks like nothing (an empty look). How a hand holds it comes from the item's \c
     {hold}, then its block's, then its category's defaults (decision E-831). */
 QcEntityMesher::ItemLook item(const QcContentRegistry &content, QcItemId item);
+/*! Returns \a look of the item of \a stack with ItemLook::glint set when \a stack is enchanted
+    (QcGlint::enchanted); a look of an item that always glints (item()) keeps it (decisions E-1270,
+    E-1273). */
+[[nodiscard]] QcEntityMesher::ItemLook glinting(QcEntityMesher::ItemLook look, const QcItemStack &stack);
+/*! Returns \a look, when there is one, as glinting() does; none without one. */
+[[nodiscard]] std::optional<QcEntityMesher::ItemLook> glinting(std::optional<QcEntityMesher::ItemLook> look, const QcItemStack &stack);
 /*! Returns the look of \a item of \a content in a figure's hand (world and preview): none for no
     item or one the content does not know. */
 [[nodiscard]] std::optional<QcEntityMesher::ItemLook> held(const QcContentRegistry &content, QcItemId item);

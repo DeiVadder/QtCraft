@@ -35,7 +35,8 @@ struct FrameUniforms
     // Animated textures (decision E-878): x: the time in ticks, wrapped where every animation of
     // the atlas starts over (QcTextureAtlas::animationCycleTicks); y: the gain of light sources and
     // lava in block.vert (1 in the classic mode, glowGain in the realistic one, decision E-899);
-    // z: the number of moving lights in `lights` (0 in the classic mode, decision E-902); w unused.
+    // z: the number of moving lights in `lights` (0 in the classic mode, decision E-902); w: the
+    // time of the enchanted items' glint in seconds (QcGlint::seconds, decision E-1270).
     float animation[4];
     // xyz: the camera's offset from the render anchor (QcDrawOrigins::follow, decision E-883), which
     // the block and entity shaders subtract from their draws' origins; w unused.
@@ -74,5 +75,11 @@ std::unique_ptr<QRhiGraphicsPipeline> createEntityPipeline(QRhi *rhi, QRhiRender
 // no depth, so glows overlap without hiding each other.
 std::unique_ptr<QRhiGraphicsPipeline> createGlowPipeline(QRhi *rhi, QRhiRenderTarget *target, QRhiShaderResourceBindings *bindings,
                                                          const QShader &vertexShader, const QShader &fragmentShader);
+
+// The glint of enchanted items (decision E-1270): like createGlowPipeline, but blended
+// premultiplied over the colour below (the shader's alpha covers it), drawn over the triangles of
+// the same mesh drawn just before (depth test less or equal), so it shows only where they do.
+std::unique_ptr<QRhiGraphicsPipeline> createGlintPipeline(QRhi *rhi, QRhiRenderTarget *target, QRhiShaderResourceBindings *bindings,
+                                                          const QShader &vertexShader, const QShader &fragmentShader);
 
 } // namespace QcRenderPipelines

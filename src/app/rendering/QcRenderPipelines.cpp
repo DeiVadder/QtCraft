@@ -14,7 +14,7 @@
 
 namespace {
 
-// The parts the entity and the glow pipelines share: shaders, the entity vertex input, depth test,
+// The parts the entity, the glow and the glint pipelines share: shaders, the entity vertex input, depth test,
 // back faces culled.
 std::unique_ptr<QRhiGraphicsPipeline> entityBase(QRhi *rhi, QRhiRenderTarget *target, QRhiShaderResourceBindings *bindings,
                                                  const QShader &vertexShader, const QShader &fragmentShader)
@@ -28,6 +28,32 @@ std::unique_ptr<QRhiGraphicsPipeline> entityBase(QRhi *rhi, QRhiRenderTarget *ta
     pipeline->setDepthTest(true);
     pipeline->setFrontFace(QRhiGraphicsPipeline::CCW);
     pipeline->setCullMode(QRhiGraphicsPipeline::Back);
+    return pipeline;
+}
+
+// `pipeline` adding its colour to the target's, which keeps `kept` of its own, without writing
+// depth (glows: all of it; the glint: premultiplied over, one minus the shader's alpha).
+std::unique_ptr<QRhiGraphicsPipeline> added(std::unique_ptr<QRhiGraphicsPipeline> pipeline,
+                                            QRhiGraphicsPipeline::BlendFactor kept = QRhiGraphicsPipeline::One)
+{
+    pipeline->setDepthWrite(false);
+    QRhiGraphicsPipeline::TargetBlend add;
+    add.enable = true;
+    add.srcColor = QRhiGraphicsPipeline::One;
+    add.dstColor = kept;
+    add.srcAlpha = QRhiGraphicsPipeline::Zero;
+    add.dstAlpha = QRhiGraphicsPipeline::One;
+    pipeline->setTargetBlends({add});
+    return pipeline;
+}
+
+// `pipeline` once created; null, with a message naming `what`, when that fails.
+std::unique_ptr<QRhiGraphicsPipeline> created(std::unique_ptr<QRhiGraphicsPipeline> pipeline, const char *what)
+{
+    if (!pipeline->create()) {
+        qCCritical(lcRenderer) << "Cannot create" << what << "pipeline";
+        return {};
+    }
     return pipeline;
 }
 
@@ -89,20 +115,18 @@ std::unique_ptr<QRhiGraphicsPipeline> createEntityPipeline(QRhi *rhi, QRhiRender
 std::unique_ptr<QRhiGraphicsPipeline> createGlowPipeline(QRhi *rhi, QRhiRenderTarget *target, QRhiShaderResourceBindings *bindings,
                                                          const QShader &vertexShader, const QShader &fragmentShader)
 {
-    std::unique_ptr<QRhiGraphicsPipeline> pipeline = entityBase(rhi, target, bindings, vertexShader, fragmentShader);
-    pipeline->setDepthWrite(false);
-    QRhiGraphicsPipeline::TargetBlend add;
-    add.enable = true;
-    add.srcColor = QRhiGraphicsPipeline::One;
-    add.dstColor = QRhiGraphicsPipeline::One;
-    add.srcAlpha = QRhiGraphicsPipeline::Zero;
-    add.dstAlpha = QRhiGraphicsPipeline::One;
-    pipeline->setTargetBlends({add});
-    if (!pipeline->create()) {
-        qCCritical(lcRenderer) << "Cannot create glow pipeline";
-        return {};
-    }
-    return pipeline;
+    return created(added(entityBase(rhi, target, bindings, vertexShader, fragmentShader)), "glow");
+}
+
+std::unique_ptr<QRhiGraphicsPipeline> createGlintPipeline(QRhi *rhi, QRhiRenderTarget *target, QRhiShaderResourceBindings *bindings,
+                                                          const QShader &vertexShader, const QShader &fragmentShader)
+{
+    // Premultiplied over: the shader's alpha says how much of the colour below it covers.
+    std::unique_ptr<QRhiGraphicsPipeline> pipeline =
+        added(entityBase(rhi, target, bindings, vertexShader, fragmentShader), QRhiGraphicsPipeline::OneMinusSrcAlpha);
+    // Over the triangles drawn just before with the same vertex shader: their own depth passes.
+    pipeline->setDepthOp(QRhiGraphicsPipeline::LessOrEqual);
+    return created(std::move(pipeline), "glint");
 }
 
 } // namespace QcRenderPipelines

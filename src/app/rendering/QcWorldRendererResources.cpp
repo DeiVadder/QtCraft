@@ -245,9 +245,15 @@ void QcWorldPassResources::createAtlasPipelines(QRhi *rhi, QRhiRenderTarget *tar
     waterPipeline = blocks.build(fragmentShader, true);
 
     const QShader entityFragment = shader(u"entity"_s);
-    entityPipeline = QcRenderPipelines::createEntityPipeline(rhi, target, atlasBindings, vertexShader(u"entity"_s), entityFragment);
-    handPipeline = QcRenderPipelines::createEntityPipeline(rhi, target, atlasBindings, vertexShader(u"hand"_s), entityFragment);
-    glowPipeline = QcRenderPipelines::createGlowPipeline(rhi, target, atlasBindings, vertexShader(u"entity"_s), shader(u"entity_glow"_s));
+    const QShader entityVertex = vertexShader(u"entity"_s);
+    const QShader handVertex = vertexShader(u"hand"_s);
+    entityPipeline = QcRenderPipelines::createEntityPipeline(rhi, target, atlasBindings, entityVertex, entityFragment);
+    handPipeline = QcRenderPipelines::createEntityPipeline(rhi, target, atlasBindings, handVertex, entityFragment);
+    glowPipeline = QcRenderPipelines::createGlowPipeline(rhi, target, atlasBindings, entityVertex, shader(u"entity_glow"_s));
+    // One glint shader for both modes: it reads neither the light nor the shadows.
+    const QShader glint = loadShader(u":/shaders/glint.frag.qsb"_s, lcRenderer());
+    glintPipeline = QcRenderPipelines::createGlintPipeline(rhi, target, atlasBindings, entityVertex, glint);
+    handGlintPipeline = QcRenderPipelines::createGlintPipeline(rhi, target, atlasBindings, handVertex, glint);
     renderPass.reset(target->renderPassDescriptor()->newCompatibleRenderPassDescriptor());
     sampleCount = target->sampleCount();
 }
@@ -292,5 +298,7 @@ void QcWorldPassResources::releaseAtlasPipelines()
     entityPipeline.reset();
     handPipeline.reset();
     glowPipeline.reset();
+    glintPipeline.reset();
+    handGlintPipeline.reset();
     atlasPipelinesTried = false;
 }

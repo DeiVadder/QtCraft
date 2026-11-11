@@ -8,7 +8,10 @@
 #include "app/preview/QcPreviewAtlasCache.h"
 #include "app/rendering/QcAtlasTexture.h"
 #include "app/rendering/QcRenderPipelines.h"
+#include "clientcore/entitymeshes/QcGlint.h"
+#include "clientcore/textures/QcAtlasLayout.h"
 #include "common/core/QcDowncast.h"
+#include "common/physics/QcPhysics.h"
 
 
 #include <algorithm>
@@ -42,16 +45,15 @@ QcCharacterPreviewRenderer::~QcCharacterPreviewRenderer()
 void QcCharacterPreviewRenderer::releaseResources()
 {
     m_pipeline.reset();
+    m_glintPipeline.reset();
     m_pipelineRenderPass.reset();
     m_bindings.reset();
     m_atlasTexture.reset();
     m_sampler.reset();
     m_uniforms.reset();
-    m_vertices.reset();
-    m_indices.reset();
+    m_buffers = {};
     m_origins.reset();
     m_uploadedMesh.reset();
-    m_indexCount = 0;
     m_uploadedAtlasVersion = 0;
     m_pipelineFailed = false;
 }
@@ -65,6 +67,7 @@ void QcCharacterPreviewRenderer::initialize(QRhiCommandBuffer *commandBuffer)
     }
     if (m_pipelineRenderPass && !m_pipelineRenderPass->isCompatible(renderTarget()->renderPassDescriptor())) {
         m_pipeline.reset();
+        m_glintPipeline.reset();
         m_pipelineFailed = false;
     }
 
@@ -80,9 +83,12 @@ void QcCharacterPreviewRenderer::synchronize(QQuickRhiItem *item)
     const auto *preview = qcDowncast<QcCharacterPreview>(item);
     m_mesh = preview->m_mesh;
     m_camera = preview->m_viewCamera;
+    m_glintSeconds = QcGlint::seconds(preview->m_seconds * QcPhysics::tickRate);
     if (preview->m_atlasVersion != m_atlasVersion) {
         m_atlasVersion = preview->m_atlasVersion;
         m_atlasLevels = preview->m_atlas;
+        // The glint measures its streaks in atlas cells (glint.frag).
+        m_atlasGrid = m_atlasLevels.isEmpty() ? QSize(1, 1) : QcAtlasLayout::gridOf(m_atlasLevels.back().size());
     }
 }
 
@@ -99,6 +105,7 @@ void QcCharacterPreviewRenderer::prepare(QRhiResourceUpdateBatch *updates)
             }
             m_bindings.reset();
             m_pipeline.reset();
+            m_glintPipeline.reset();
             m_pipelineFailed = false;
         }
         m_uploadedAtlasVersion = m_atlasVersion;
@@ -117,9 +124,11 @@ void QcCharacterPreviewRenderer::prepare(QRhiResourceUpdateBatch *updates)
         m_bindings->create();
     }
     if (!m_pipeline && !m_pipelineFailed) {
-        m_pipeline = QcRenderPipelines::createEntityPipeline(m_rhi, renderTarget(), m_bindings.get(),
-                                                             QcRenderPipelines::loadShader(u":/shaders/entity.vert.qsb"_s, lcPreview()),
+        const QShader vertexShader = QcRenderPipelines::loadShader(u":/shaders/entity.vert.qsb"_s, lcPreview());
+        m_pipeline = QcRenderPipelines::createEntityPipeline(m_rhi, renderTarget(), m_bindings.get(), vertexShader,
                                                              QcRenderPipelines::loadShader(u":/shaders/entity.frag.qsb"_s, lcPreview()));
+        m_glintPipeline = QcRenderPipelines::createGlintPipeline(m_rhi, renderTarget(), m_bindings.get(), vertexShader,
+                                                                 QcRenderPipelines::loadShader(u":/shaders/glint.frag.qsb"_s, lcPreview()));
         m_pipelineRenderPass.reset(renderTarget()->renderPassDescriptor()->newCompatibleRenderPassDescriptor());
         m_pipelineFailed = !m_pipeline;
     }
@@ -131,25 +140,8 @@ void QcCharacterPreviewRenderer::uploadMesh(QRhiResourceUpdateBatch *updates)
         return;
     }
     m_uploadedMesh = m_mesh;
-    m_indexCount = 0;
-    if (!m_mesh || m_mesh->indices.isEmpty()) {
-        return;
-    }
-
-    const auto vertexBytes = static_cast<quint32>(m_mesh->vertices.size() * static_cast<qsizetype>(sizeof(QcEntityVertex)));
-    const auto indexBytes = static_cast<quint32>(m_mesh->indices.size() * static_cast<qsizetype>(sizeof(quint32)));
-    // Buffers grow on demand and are reused for every frame.
-    if (!m_vertices || m_vertices->size() < vertexBytes) {
-        m_vertices.reset(m_rhi->newBuffer(QRhiBuffer::Dynamic, QRhiBuffer::VertexBuffer, vertexBytes));
-        m_vertices->create();
-    }
-    if (!m_indices || m_indices->size() < indexBytes) {
-        m_indices.reset(m_rhi->newBuffer(QRhiBuffer::Dynamic, QRhiBuffer::IndexBuffer, indexBytes));
-        m_indices->create();
-    }
-    updates->updateDynamicBuffer(m_vertices.get(), 0, vertexBytes, m_mesh->vertices.constData());
-    updates->updateDynamicBuffer(m_indices.get(), 0, indexBytes, m_mesh->indices.constData());
-    m_indexCount = static_cast<quint32>(m_mesh->indices.size());
+    // The preview counts no uploaded bytes.
+    static_cast<void>(m_buffers.uploadDynamic(m_rhi, updates, m_mesh.get()));
 }
 
 void QcCharacterPreviewRenderer::uploadUniforms(QRhiResourceUpdateBatch *updates)
@@ -181,6 +173,9 @@ void QcCharacterPreviewRenderer::uploadUniforms(QRhiResourceUpdateBatch *updates
     uniforms.drawCamera[0] = drawCamera.x();
     uniforms.drawCamera[1] = drawCamera.y();
     uniforms.drawCamera[2] = drawCamera.z();
+    uniforms.atlas[0] = static_cast<float>(m_atlasGrid.width());
+    uniforms.atlas[1] = static_cast<float>(m_atlasGrid.height());
+    uniforms.animation[3] = m_glintSeconds;
     updates->updateDynamicBuffer(m_uniforms.get(), 0, sizeof(uniforms), &uniforms);
 }
 
@@ -194,14 +189,21 @@ void QcCharacterPreviewRenderer::render(QRhiCommandBuffer *commandBuffer)
     }
 
     commandBuffer->beginPass(renderTarget(), Qt::transparent, {1.0f, 0}, updates);
-    if (m_pipeline && m_indexCount > 0) {
+    if (m_pipeline && m_buffers.indexCount > 0) {
         const QSize size = renderTarget()->pixelSize();
         commandBuffer->setGraphicsPipeline(m_pipeline.get());
         commandBuffer->setViewport(QRhiViewport(0, 0, static_cast<float>(size.width()), static_cast<float>(size.height())));
         commandBuffer->setShaderResources();
-        const std::array<QRhiCommandBuffer::VertexInput, 2> inputs{QRhiCommandBuffer::VertexInput(m_vertices.get(), 0), m_origins.inputAt(m_origin, false)};
-        commandBuffer->setVertexInput(0, static_cast<int>(inputs.size()), inputs.data(), m_indices.get(), 0, QRhiCommandBuffer::IndexUInt32);
-        commandBuffer->drawIndexed(m_indexCount);
+        const std::array<QRhiCommandBuffer::VertexInput, 2> inputs{QRhiCommandBuffer::VertexInput(m_buffers.vertices.get(), 0), m_origins.inputAt(m_origin, false)};
+        commandBuffer->setVertexInput(0, static_cast<int>(inputs.size()), inputs.data(), m_buffers.indices.get(), 0, QRhiCommandBuffer::IndexUInt32);
+        commandBuffer->drawIndexed(m_buffers.indexCount);
+        // The glint indices follow the mesh's own (decision E-1270).
+        if (m_glintPipeline && m_buffers.glintCount > 0) {
+            commandBuffer->setGraphicsPipeline(m_glintPipeline.get());
+            commandBuffer->setShaderResources();
+            commandBuffer->setVertexInput(0, static_cast<int>(inputs.size()), inputs.data(), m_buffers.indices.get(), 0, QRhiCommandBuffer::IndexUInt32);
+            commandBuffer->drawIndexed(m_buffers.glintCount, 1, m_buffers.indexCount);
+        }
     }
     commandBuffer->endPass();
 }

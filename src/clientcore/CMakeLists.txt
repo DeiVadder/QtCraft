@@ -56,6 +56,7 @@ target_sources(qc_clientcore PRIVATE
     entitymeshes/QcEntityMesh.h
     entitymeshes/QcEntityMesher.h entitymeshes/QcEntityMesher.cpp
     entitymeshes/QcEntityVertex.h
+    entitymeshes/QcGlint.h entitymeshes/QcGlint.cpp
     entitymeshes/QcHangingMesher.h entitymeshes/QcHangingMesher.cpp
     entitymeshes/QcHeldItemMesher.h entitymeshes/QcHeldItemMesher.cpp
     entitymeshes/QcJointPose.h entitymeshes/QcJointPose.cpp

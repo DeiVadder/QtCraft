@@ -123,6 +123,9 @@ private:
     // E-906): those of the sections with water, all of them while the eye is under water.
     void drawTranslucentBehindWater(QRhiCommandBuffer *commandBuffer, const FrameView &view);
     void drawOutlineAndHand(QRhiCommandBuffer *commandBuffer);
+    // The glint of the enchanted items in `buffers` (QcGpuBuffers::glintCount, decision E-1270)
+    // with `pipeline`, placed by `origin`; nothing while none is drawn.
+    void drawGlint(QRhiCommandBuffer *commandBuffer, const QcGpuBuffers &buffers, QRhiGraphicsPipeline *pipeline, quint32 origin);
     // Sets the pipeline with its shader resources (the pipeline's own without `resources`) and
     // forgets the bound vertex input.
     void usePipeline(QRhiCommandBuffer *commandBuffer, QRhiGraphicsPipeline *pipeline, QRhiShaderResourceBindings *resources = nullptr);

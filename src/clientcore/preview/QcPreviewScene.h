@@ -9,6 +9,7 @@
 #include "clientcore/figures/QcEntityPose.h"
 #include "common/content/mobs/QcAppearance.h"
 #include "common/gameplay/QcEquipment.h"
+#include "common/gameplay/QcItemStack.h"
 
 class QcContentRegistry;
 
@@ -22,8 +23,9 @@ struct Figure
 {
     /*! Outfit, hair, cape and colours. */
     QcAppearance appearance;
-    /*! In the right hand; qcNoItem for none. */
-    QcItemId held = qcNoItem;
+    /*! In the right hand, the whole stack so that an enchanted one shimmers (decision E-1273);
+        empty for none. */
+    QcItemStack held;
     /*! The pose; the preview fills it from QcPreviewPose. */
     QcEntityPose pose;
     /*! QcPreviewCamera::modelYaw(). */

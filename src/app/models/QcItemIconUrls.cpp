@@ -41,3 +41,13 @@ void QcItemIconUrls::advance()
     ++m_generation;
     emit generationChanged();
 }
+
+void QcItemIconUrls::setGlintSeconds(float seconds)
+{
+    // The same time (a held animation tick, a paused world): no change to tell.
+    if (seconds == m_glintSeconds) {
+        return;
+    }
+    m_glintSeconds = seconds;
+    emit glintSecondsChanged();
+}

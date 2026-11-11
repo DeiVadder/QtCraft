@@ -3,6 +3,7 @@
 
 #include "clientcore/figures/QcFigureLook.h"
 
+#include "clientcore/entitymeshes/QcGlint.h"
 #include "clientcore/entitymeshes/QcSpriteShapes.h"
 #include "clientcore/figures/QcArmourLook.h"
 #include "clientcore/figures/QcCapeSwing.h"
@@ -177,6 +178,8 @@ QcEntityMesher::ItemLook item(const QcContentRegistry &content, QcItemId item)
     const QcItemDefinition &definition = content.item(item);
     look.sprite = definition.texture;
     look.launcher = definition.launcher.has_value();
+    // An item that always glints (decision E-1273), also in the hands of others.
+    look.glint = definition.glint;
     const std::optional<QcBlockId> block = content.blockId(definition.placesBlock);
     if (block) {
         look.glow = static_cast<float>(content.block(*block).lightLevel) / static_cast<float>(QcLightVolume::maxLevel);
@@ -248,6 +251,21 @@ std::optional<QcEntityMesher::ItemLook> heldAtDraw(const QcContentRegistry &cont
         look->shape = shapes.shape(atlas, look->sprite);
     }
     return look;
+}
+
+QcEntityMesher::ItemLook glinting(QcEntityMesher::ItemLook look, const QcItemStack &stack)
+{
+    // An item that always glints keeps it (QcFigureLook::item); an enchanted stack adds it.
+    look.glint = look.glint || QcGlint::enchanted(stack);
+    return look;
+}
+
+std::optional<QcEntityMesher::ItemLook> glinting(std::optional<QcEntityMesher::ItemLook> look, const QcItemStack &stack)
+{
+    if (!look) {
+        return look;
+    }
+    return glinting(*std::move(look), stack);
 }
 
 QcEntityMesher::ItemLook dropped(const QcContentRegistry &content, QcItemId item, QcSpriteShapes &shapes, const std::shared_ptr<const QcTextureAtlas> &atlas)

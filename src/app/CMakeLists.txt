@@ -262,6 +262,7 @@ qt_add_qml_module(qc_app_core
         qml/controls/GameSwitch.qml
         qml/controls/GameTextField.qml
         qml/controls/Hint.qml
+        qml/controls/ItemGlint.qml
         qml/controls/ItemSlot.qml
         qml/controls/KeyBadge.qml
         qml/controls/KeyHintRow.qml
@@ -497,6 +498,7 @@ qt_add_shaders(qtcraft "qtcraft_shaders"
         ${CMAKE_CURRENT_SOURCE_DIR}/shaders/precipitation.frag
         ${CMAKE_CURRENT_SOURCE_DIR}/shaders/entity.vert
         ${CMAKE_CURRENT_SOURCE_DIR}/shaders/entity.frag
+        ${CMAKE_CURRENT_SOURCE_DIR}/shaders/glint.frag
         ${CMAKE_CURRENT_SOURCE_DIR}/shaders/hand.vert
         ${CMAKE_CURRENT_SOURCE_DIR}/shaders/sky.vert
         ${CMAKE_CURRENT_SOURCE_DIR}/shaders/sky.frag
@@ -628,6 +630,18 @@ qt_add_shaders(qtcraft "qtcraft_glow_shadow_shaders"
         ${CMAKE_CURRENT_SOURCE_DIR}/shaders/entity.frag
     OUTPUTS
         shaders/entity_glow_shadow.frag.qsb
+)
+
+# The glint of enchanted items over the item icons of the screens (decision E-1270): the world's
+# glint shader built for a ShaderEffect, in the QML module that uses it (ItemGlint.qml).
+qt_add_shaders(qc_app_core "qc_app_core_glint_shaders"
+    BASE ${CMAKE_CURRENT_SOURCE_DIR}
+    PREFIX "/"
+    DEFINES QC_ICON=1
+    FILES
+        ${CMAKE_CURRENT_SOURCE_DIR}/shaders/glint.frag
+    OUTPUTS
+        shaders/item_glint.frag.qsb
 )
 
 qt_add_translations(qtcraft

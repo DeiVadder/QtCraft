@@ -223,6 +223,7 @@ Rectangle {
             required property int count
             required property real durability
             required property bool empty
+            required property bool glint
 
             objectName: "carriedStack"
             z: 100
@@ -235,6 +236,7 @@ Rectangle {
             slotCount: count
             slotDurability: durability
             slotEmpty: empty
+            slotGlint: glint
         }
     }
 }

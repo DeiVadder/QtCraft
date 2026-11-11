@@ -34,7 +34,7 @@ class QcInventoryModel : public QAbstractListModel
 
 public:
     enum Role { ItemNameRole = Qt::UserRole + 1, LabelRole, CountRole, IconRole, DurabilityRole, EmptyRole, TooltipRole, CustomNameRole,
-                CurseLinesRole };
+                CurseLinesRole, GlintRole };
 
     explicit QcInventoryModel(QObject *parent = nullptr);
 
@@ -97,6 +97,8 @@ signals:
     void selectedLabelChanged();
 
 private:
+    // The stack shown in model row `row` (inventory, crafting grid, result, machine or equipment).
+    [[nodiscard]] QcItemStack stackAt(int row) const;
     // Whether two stacks show the same name over the hotbar: both empty, or the same item with the
     // same custom name.
     static bool sameItem(const QcItemStack &a, const QcItemStack &b);

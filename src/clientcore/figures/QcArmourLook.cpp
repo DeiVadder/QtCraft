@@ -3,6 +3,8 @@
 
 #include "clientcore/figures/QcArmourLook.h"
 
+#include "clientcore/entitymeshes/QcGlint.h"
+
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/gameplay/QcArmour.h"
 
@@ -79,11 +81,17 @@ QList<QcEntityMesher::Attachment> attachments(const QcContentRegistry &content, 
             continue;
         }
 
+        // An enchanted piece shimmers with all its boxes (decision E-1270).
+        const bool glint = QcGlint::shows(content, stack);
+        const qsizetype first = result.size();
         if (reference) {
             result.append(layers(*armour, *reference));
         }
         for (const QcArmourPart &part : armour->parts) {
             result.append({part.bone, {part.from, part.to}, part.texture, part.front});
+        }
+        for (qsizetype index = first; index < result.size(); ++index) {
+            result[index].glint = glint;
         }
     }
     return result;

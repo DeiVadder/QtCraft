@@ -26,6 +26,8 @@ qc_add_test(test_setting_controls SOURCES controls/test_setting_controls.cpp LIB
 qc_add_test(test_modal_dialog SOURCES controls/test_modal_dialog.cpp LIBRARIES qc_app_qml)
 # A shown tooltip has a size and its text, its lines wrap at Ui.size.tooltip (E-874).
 qc_add_test(test_themed_tooltip SOURCES controls/test_themed_tooltip.cpp LIBRARIES qc_app_qml)
+# A slot loads the glint over its icon only for a stack that glints (ItemGlint, E-1272).
+qc_add_test(test_item_slot SOURCES controls/test_item_slot.cpp LIBRARIES qc_app_qml)
 # The control palette of the windows (decision E-279).
 qc_add_test(test_control_palette SOURCES controls/test_control_palette.cpp LIBRARIES qc_app_core)
 # The screens that exist only while shown and a while after (LazyScreen.qml, decision E-691),

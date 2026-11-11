@@ -130,6 +130,9 @@ struct QcWorldPassResources
     std::unique_ptr<QRhiGraphicsPipeline> handPipeline;
     // The glows of the beacon beams: entity meshes added to the colour without writing depth.
     std::unique_ptr<QRhiGraphicsPipeline> glowPipeline;
+    // The glint of enchanted items (decision E-1270), added over the entities and over the hand.
+    std::unique_ptr<QRhiGraphicsPipeline> glintPipeline;
+    std::unique_ptr<QRhiGraphicsPipeline> handGlintPipeline;
     QcSkyRenderer skyRenderer;
     QcDebugLineRenderer debugLineRenderer;
     // Rain and snow, one instance per particle (decisions E-395, E-397).

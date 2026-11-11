@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "app/rendering/QcRenderBridge.h"
+#include "app/models/QcItemIconUrls.h"
 
 #include "app/session/QcSessionParts.h"
 #include "app/settings/QcSettingsController.h"
@@ -130,6 +131,8 @@ void QcRenderBridge::updateAnimations(double frameSeconds)
 {
     m_animationClock.advance(frameSeconds, m_parts.session->serverSpeed());
     m_parts.view->setAnimationTime(m_animationClock.ticks());
+    // The icons' glint runs on the world's (decision E-1272).
+    QcItemIconUrls::instance()->setGlintSeconds(m_parts.view->glintSeconds());
 }
 
 void QcRenderBridge::updateWeather(const QcVec3 &eye, double frameSeconds)

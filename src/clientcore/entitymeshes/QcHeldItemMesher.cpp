@@ -108,6 +108,15 @@ QcVec3 spriteGrip(const ItemLook &look, double size)
 
 void HeldItemPainter::paint(const ItemLook &look, const HeldPlacement &placement, const PlaceFunction &place) const
 {
+    const qsizetype first = m_mesh.indices.size();
+    paintShape(look, placement, place);
+    if (look.glint) {
+        m_mesh.addGlint(first);
+    }
+}
+
+void HeldItemPainter::paintShape(const ItemLook &look, const HeldPlacement &placement, const PlaceFunction &place) const
+{
     const Turn turn(placement.rotate.y);
     const Rotate rotate(placement.rotate.x, placement.rotate.z);
     const QcVec3 &scale = placement.scale;

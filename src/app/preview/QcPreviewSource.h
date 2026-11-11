@@ -8,6 +8,7 @@
 #include "common/content/mobs/QcAppearance.h"
 #include "common/core/QcMailbox.h"
 #include "common/gameplay/QcEquipment.h"
+#include "common/gameplay/QcItemStack.h"
 
 #include <QElapsedTimer>
 #include <QObject>
@@ -57,9 +58,9 @@ public:
     quint64 version() const { return m_version; }
 
     const QcAppearance &appearance() const;
-    // The item in the player's hand: the selected hotbar stack in a world; in the menu a pickaxe
-    // while mining, so the swing reads as mining.
-    QcItemId heldItem(bool mining);
+    // The stack in the player's hand: the selected hotbar stack in a world; in the menu a pickaxe
+    // while mining, so the swing reads as mining; empty for none.
+    QcItemStack heldStack(bool mining);
     // What the player wears in a world; nothing in the menu.
     QcEquipment equipment() const;
 

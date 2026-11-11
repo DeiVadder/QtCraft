@@ -582,10 +582,14 @@ void appendModel(QcEntityMesh &mesh, const Figure &figure, const QcAnimator::Bod
             if (isHidden(figure, attachment.bone)) {
                 continue;
             }
+            const qsizetype first = mesh.indices.size();
             if (bone) {
                 emitAttachment(paint, attachment, toWorld.bone(*bone));
             } else {
                 emitAttachment(paint, attachment, toWorld);
+            }
+            if (attachment.glint) {
+                mesh.addGlint(first);
             }
         }
     }
@@ -613,6 +617,7 @@ void appendItem(QcEntityMesh &mesh, const QcClientEntity &entity, const ItemLook
     const QcVec3 centre{0.0, look.cube ? itemCubeSize * 0.5 : 0.0, 0.0};
     const bool solid = !look.cube && look.shape && !look.shape->isEmpty();
 
+    const qsizetype first = mesh.indices.size();
     for (int copy = 0; copy < copies; ++copy) {
         const QcVec3 origin = position + QcVec3{copy * 0.07, bob + copy * 0.05, copy * -0.06};
         const auto place = [&](const QcVec3 &p) { return origin + turn(p + centre); };
@@ -621,6 +626,9 @@ void appendItem(QcEntityMesh &mesh, const QcClientEntity &entity, const ItemLook
         } else {
             emitItem(mesh, look, place, frame.light, uv);
         }
+    }
+    if (look.glint) {
+        mesh.addGlint(first);
     }
 }
 

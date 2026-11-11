@@ -22,6 +22,9 @@ qc_add_test(test_graphics_guard SOURCES rendering/test_graphics_guard.cpp LIBRAR
 # The frame limit on the world's frames: QcFrameDriver::onFrame with a session and a fake clock
 # (decision E-835).
 qc_add_test(test_frame_driver SOURCES rendering/test_frame_driver.cpp LIBRARIES qc_server qc_app_core qc_worlds)
+# The glint in the app (decisions E-1270, E-1272, E-1273): the inventory model's role, the GPU
+# buffers on the Null backend and the local player's held item in the frame builder's meshes.
+qc_add_test(test_glint_render SOURCES rendering/test_glint_render.cpp LIBRARIES qc_server qc_app_core qc_worlds qc_base_content)
 # The baked shader variants of the game (decision E-332): read from the game's build tree.
 qc_add_test(test_shader_variants SOURCES rendering/test_shader_variants.cpp LIBRARIES Qt::Gui Qt::GuiPrivate)
 target_compile_definitions(test_shader_variants PRIVATE QTCRAFT_QSB_DIR="${PROJECT_BINARY_DIR}/src/app/.qsb/shaders")

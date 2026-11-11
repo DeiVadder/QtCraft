@@ -28,11 +28,13 @@ Repeater {
         required property real durability
         required property bool empty
         required property string label
+        required property bool glint
         objectName: output.slotName
         slotIcon: icon
         slotCount: count
         slotDurability: durability
         slotEmpty: empty
+        slotGlint: glint
         slotLabel: label
         infoEnabled: false
     }

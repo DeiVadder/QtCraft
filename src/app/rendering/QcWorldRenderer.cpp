@@ -317,6 +317,7 @@ void QcWorldRenderer::uploadFrameUniforms(QRhiResourceUpdateBatch *updates, cons
     const int lightCount = plan().postProcessed() ? m_frame.render.movingLights() : 0;
     const QcPackedLights lights = QcMovingLights::pack(m_frame.movingLights, m_frame.camera.position, lightCount);
     uniforms.animation[2] = static_cast<float>(lights.count);
+    uniforms.animation[3] = m_frame.glintSeconds;
     for (std::size_t i = 0; i < lights.lights.size(); ++i) {
         std::ranges::copy(lights.lights[i], uniforms.lights[i]);
     }
@@ -474,6 +475,17 @@ void QcWorldRenderer::drawOutlineAndHand(QRhiCommandBuffer *commandBuffer)
         usePipeline(commandBuffer, m_pass.handPipeline.get());
         drawBuffers(commandBuffer, m_device.handBuffers.list(), m_handOrigin);
     }
+    drawGlint(commandBuffer, m_device.handBuffers, m_pass.handGlintPipeline.get(), m_handOrigin);
+}
+
+void QcWorldRenderer::drawGlint(QRhiCommandBuffer *commandBuffer, const QcGpuBuffers &buffers, QRhiGraphicsPipeline *pipeline, quint32 origin)
+{
+    // Only while an enchanted item is drawn (decision E-1270): no pipeline change and no draw else.
+    if (buffers.glintCount == 0 || !pipeline) {
+        return;
+    }
+    usePipeline(commandBuffer, pipeline);
+    drawBuffers(commandBuffer, buffers.list(), origin, buffers.indexCount, buffers.glintCount);
 }
 
 float QcWorldRenderer::distanceSquared(const QcGpuMesh &mesh, const QcDrawOrigins &origins, QVector3D camera)
@@ -558,6 +570,7 @@ void QcWorldRenderer::drawEntities(QRhiCommandBuffer *commandBuffer)
         usePipeline(commandBuffer, m_pass.entityPipeline.get());
         drawBuffers(commandBuffer, m_device.entityBuffers.list(), m_entityOrigin);
     }
+    drawGlint(commandBuffer, m_device.entityBuffers, m_pass.glintPipeline.get(), m_entityOrigin);
     // The maps in item frames: the same pipeline with the framed-map texture (decision E-809), whose
     // bindings must have the pipeline's layout (decision E-896): with the receivers' bindings when
     // the pipeline receives the sun shadows (decision E-903).
