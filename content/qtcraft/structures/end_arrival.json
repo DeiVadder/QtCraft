@@ -1,0 +1,48 @@
+{
+    "name": "end_arrival",
+    "palette": {
+        "S": "end_stone",
+        "B": "bedrock",
+        "P": "end_portal",
+        "F": "end_portal_frame[facing=south,eye=true]",
+        "f": "end_portal_frame[facing=south,eye=false]"
+    },
+    "layers": [
+        [
+            "SSSSSSSSSSSSSSSSS",
+            "SSSSSSSSSSSSSSSSS",
+            "SSSSSSSSSSSSSSSSS",
+            "SSSSSSSSSSSSSSSSS",
+            "SSSSSS     SBBBBB",
+            "SSSSSS     SBPPPB",
+            "SSSSSS     SBPPPB",
+            "SSSSSS     SBPPPB",
+            "SSSSSS     SBBBBB",
+            "SSSSSSSSSSSSSSSSS",
+            "SSSSSSSSSSSSSSSSS",
+            "SSSSSSSSSSSSSSSSS",
+            "SSSSSSSSSSSSSSSSS"
+        ],
+        [
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "  fF             ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 "
+        ]
+    ],
+    "labels": [
+        { "at": [8.5, 4.0, 6.5], "text": "structure.qtcraft.end_arrival" },
+        { "at": [14.5, 2.6, 6.5], "text": "structure.qtcraft.end_arrival.exit" },
+        { "at": [3.0, 2.6, 6.5], "text": "structure.qtcraft.end_arrival.eyes" },
+        { "at": [2.5, 1.6, 10.5], "text": "block.qtcraft.end_stone" }
+    ]
+}

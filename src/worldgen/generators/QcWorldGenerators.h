@@ -36,7 +36,8 @@ inline constexpr auto nether = "nether";
 /*! The name of the end's generator (QcEndGenerator, decision E-1180): a dimension can use it, a
     world cannot be created as it. */
 inline constexpr auto end = "end";
-/*! The option of a demonstration world's nether: it builds the arrival station. */
+/*! The option of a demonstration world's nether and end: it builds the arrival station (decisions
+    E-1034, E-1203). */
 inline constexpr auto netherStation = "station";
 
 /*! Returns the names of the world types in the order of the menu. */

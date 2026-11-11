@@ -6,13 +6,17 @@
         "frame",
         "lighting",
         "travel",
-        "linking"
+        "linking",
+        "end"
     ],
     "related": [
         "obsidian",
         "crying_obsidian",
         "flint_and_steel",
         "fire",
-        "netherrack"
+        "netherrack",
+        "end_portal_frame",
+        "end_portal",
+        "shade_eye"
     ]
 }

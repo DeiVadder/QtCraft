@@ -56,6 +56,8 @@ public:
         double damageFactor = 1.0;
         /*! QcProjectile::transient. */
         bool transient = false;
+        /*! QcProjectile::target, for a kind that seeks a structure. */
+        QcVec3 target{};
     };
 
     /*! \brief A projectile that hit a body this tick.
@@ -90,7 +92,8 @@ public:
         \qcfields \c {hit}: a hit (true when the body took it; otherwise the projectile bounces,
         unless it breaks); \c {pickup}: a stuck projectile a player touches (true when they took
         it); \c {stuck}: a projectile that stuck this tick; \c {broken}: one that broke at a hit
-        (decision E-427); \c {blockHit}: every block a projectile met (optional). */
+        (decision E-427); \c {blockHit}: every block a projectile met (optional); \c {sought}:
+        one that sought a structure ended its flight (decision E-1200; optional). */
     struct Handlers
     {
         std::function<bool(const Hit &)> hit;
@@ -98,6 +101,7 @@ public:
         std::function<void(const QcProjectile &, const QcProjectileDefinition &)> stuck;
         std::function<void(const QcProjectile &, const QcProjectileDefinition &)> broken;
         std::function<void(const BlockHit &)> blockHit;
+        std::function<void(const QcProjectile &, const QcProjectileDefinition &)> sought;
     };
 
     /*! \brief A player as the tick sees them for pickups.
@@ -161,6 +165,8 @@ private:
     // One projectile's tick; false when it goes.
     static bool update(QcProjectile &projectile, const QcProjectileDefinition &definition, const Pass &pass);
     static bool fly(QcProjectile &projectile, const QcProjectileDefinition &definition, const Pass &pass);
+    // The flight of a projectile that seeks a structure (decision E-1200); false when it ended.
+    static bool seek(QcProjectile &projectile, const QcProjectileDefinition &definition, const Pass &pass);
     static bool touches(const QcProjectile &projectile, const PlayerView &player);
     // Removes the oldest stuck projectiles of the chunks in `chunks` beyond the per-chunk bound.
     void thinChunks(const QList<QcChunkPos> &chunks);

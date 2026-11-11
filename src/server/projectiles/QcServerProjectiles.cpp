@@ -46,7 +46,7 @@ QcServerProjectiles::QcServerProjectiles(QcServerState &state, QcServerSounds &s
     , m_inventory(inventory)
     , m_explosions(explosions)
     , m_launchers(state, sounds, inventory, *this)
-    , m_throws(state, inventory, *this)
+    , m_throws(state, sounds, inventory, *this)
     , m_fishing(state, sounds, inventory)
 {
 }
@@ -114,12 +114,36 @@ void QcServerProjectiles::tick()
                                  QcHydraRules::sparedBy(m_state.content(), m_state.entities().creatures(), projectile.shooter)});
             }
         },
-        m_blockHit};
+        m_blockHit,
+        [this](const QcProjectile &projectile, const QcProjectileDefinition &definition) { endSeek(projectile, definition); }};
     const QList<QcProjectileFlight::Body> bodies = projectiles.anyFlying() ? this->bodies() : QList<QcProjectileFlight::Body>();
     projectiles.tick(m_state.world(), bodies, collectors(), QcPhysics::tickDuration, handlers);
     const QList<QcServerExplosions::Blast> blasts = std::exchange(m_blasts, {});
     for (const QcServerExplosions::Blast &blast : blasts) {
         m_explosions.explode(blast);
+    }
+}
+
+void QcServerProjectiles::endSeek(const QcProjectile &projectile, const QcProjectileDefinition &definition)
+{
+    if (!definition.seek) {
+        return;
+    }
+    const QcSeekDefinition &seek = *definition.seek;
+    const QcVec3 &at = projectile.motion.position;
+    if (!seek.sound.isEmpty()) {
+        m_sounds.play(seek.sound, at);
+    }
+    // A creative throw used no item (QcProjectilePickup::Remove): nothing comes back from it.
+    const std::optional<QcItemId> item = m_state.content().itemId(definition.item);
+    const bool kept = m_state.random().generateDouble() < seek.keepChance;
+    if (kept && item && projectile.pickup == QcProjectilePickup::Item) {
+        QcItemEntityManager::Drop drop;
+        drop.stack = {*item, 1, 0};
+        drop.position = at;
+        m_state.entities().items().spawn(drop, m_state.entities().newId());
+    } else if (!kept && !seek.breakSound.isEmpty()) {
+        m_sounds.play(seek.breakSound, at);
     }
 }
 

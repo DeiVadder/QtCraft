@@ -12,6 +12,7 @@
 #include "common/protocol/QcMessages.h"
 
 #include <QList>
+#include <QString>
 
 #include <functional>
 #include <optional>
@@ -93,6 +94,11 @@ public:
         the mining sounds go; \a predict: where predicted blocks go (all the session's, never
         empty). */
     QcHandActions(const View &view, QcClientGameMode &gameMode, Sender send, Cue cue, Predictor predict);
+
+    /*! Returns the name of the dimension the player is in (where portal frames take inserts). */
+    const QString &dimension() const { return m_dimension; }
+    /*! The player is in the dimension named \a name (the session sets it before aiming). */
+    void setDimension(const QString &name) { m_dimension = name; }
 
     /*! Returns the block the player looks at (within reach); nothing without one. */
     const std::optional<QcRaycastHit> &target() const { return m_target; }
@@ -190,6 +196,10 @@ private:
     bool repeatsUse(const QcClientWorld &world, const QcContentRegistry &content) const;
     // Uses the held item on the targeted entity; None when the entity does not take it.
     HandEffect useOnEntity(const QcContentRegistry &content, const QcItemDefinition *item);
+    // Whether `item` goes into the frame block aimed at within reach of `eye` (a shade eye into an
+    // end portal frame, decision E-1201) instead of being thrown.
+    [[nodiscard]] bool insertsIntoFrame(const QcClientWorld &world, const QcContentRegistry &content, const QcItemDefinition *item,
+                                        const QcVec3 &eye) const;
 
     View m_view;
     QcClientGameMode &m_gameMode;
@@ -205,4 +215,5 @@ private:
     QcClientLauncher m_launcher;
     bool m_useHeld = false;
     int m_useTicks = 0;
+    QString m_dimension;
 };

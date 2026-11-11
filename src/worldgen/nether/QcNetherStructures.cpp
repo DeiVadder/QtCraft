@@ -177,18 +177,7 @@ QcChunkFurnishing QcNetherStructures::furnishingIn(QcChunkPos pos) const
 
 QList<QcWorldLabel> QcNetherStructures::labelsIn(QcChunkPos pos) const
 {
-    QList<QcWorldLabel> labels;
-    if (!station() || !station()->overlaps(pos)) {
-        return labels;
-    }
-    for (const QcStructure::Label &label : station()->structure().labels) {
-        const QcVec3 at = station()->toWorld(label.at);
-        const QcBlockPos cell{static_cast<int>(std::floor(at.x)), static_cast<int>(std::floor(at.y)), static_cast<int>(std::floor(at.z))};
-        if (cell.chunk() == pos) {
-            labels.append({at, label.text, label.detail, label.heading});
-        }
-    }
-    return labels;
+    return station() ? station()->labelsIn(pos) : QList<QcWorldLabel>();
 }
 
 QStringList QcNetherStructures::names() const

@@ -50,15 +50,21 @@ public:
     {
     }
 
-    // Whether the cell may be inside the frame.
+    // Whether the cell may be inside the frame. A ring lights whatever its inside holds except
+    // its own frame blocks and overwrites it, as the role model's end portal does (decision E-1202);
+    // a standing frame wants air or fire.
     bool accepts(QcBlockPos pos) const
     {
         const std::optional<QcBlockId> block = m_world.blockAt(pos);
         if (!block || !m_content.isValidBlock(*block)) {
             return false;
         }
+        const QString &name = m_content.block(*block).name;
         if (m_inside == QcPortalShapes::Inside::Lit) {
-            return m_content.block(*block).name == m_portal.block;
+            return name == m_portal.block;
+        }
+        if (m_portal.shape == QcPortalDefinition::Shape::Ring) {
+            return name != m_portal.frame;
         }
         return *block == qcAirBlockId || m_content.block(*block).fire.isFire;
     }
@@ -121,11 +127,25 @@ private:
         return 0;
     }
 
+    // A frame block at `pos` that, when the portal asks for it, faces the inside: `inward` is its
+    // facing then (a ring lies along x and z, so the inside of its north side is to the south).
+    bool isSide(QcBlockPos pos, QStringView inward) const
+    {
+        if (!isFrame(pos)) {
+            return false;
+        }
+        if (!m_portal.facesInward) {
+            return true;
+        }
+        const std::optional<QcBlockId> block = m_world.blockAt(pos);
+        return block && m_content.property(*block, u"facing"_s) == inward;
+    }
+
     // Whether every inner cell is accepted and the four sides are frame blocks (corners free).
     bool isComplete(const QcPortalFrame &frame) const
     {
         for (int across = 0; across < frame.width; ++across) {
-            if (!isFrame(frame.at(across, -1)) || !isFrame(frame.at(across, frame.height))) {
+            if (!isSide(frame.at(across, -1), u"south") || !isSide(frame.at(across, frame.height), u"north")) {
                 return false;
             }
             for (int up = 0; up < frame.height; ++up) {
@@ -135,7 +155,7 @@ private:
             }
         }
         for (int up = 0; up < frame.height; ++up) {
-            if (!isFrame(frame.at(-1, up)) || !isFrame(frame.at(frame.width, up))) {
+            if (!isSide(frame.at(-1, up), u"east") || !isSide(frame.at(frame.width, up), u"west")) {
                 return false;
             }
         }
@@ -247,6 +267,16 @@ bool isFrame(const QcContentRegistry &content, const QcPortalDefinition &portal,
         return false;
     }
     return !needsInsert || content.property(block, portal.insertProperty) == portal.insertValue;
+}
+
+const QcPortalDefinition *takesInsert(const QcContentRegistry &content, const QString &item, QcBlockId block, const QString &dimension)
+{
+    const QList<QcPortalDefinition> &portals = content.worldgen().portals();
+    const auto it = std::ranges::find_if(portals, [&](const QcPortalDefinition &portal) {
+        const bool byItem = portal.trigger == QcPortalDefinition::Trigger::Item && portal.triggerItem == item && portal.lightsIn(dimension);
+        return byItem && isFrame(content, portal, block, false) && !isFrame(content, portal, block, true);
+    });
+    return it != portals.end() ? &*it : nullptr;
 }
 
 const QcPortalDefinition *portalOfBlock(const QcContentRegistry &content, QcBlockId block)

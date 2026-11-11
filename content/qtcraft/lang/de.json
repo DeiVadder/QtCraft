@@ -1152,7 +1152,7 @@
     "advancement.qtcraft.beaconator": "Leuchtturmwärter",
     "advancement.qtcraft.beaconator.description": "Betreibe ein Leuchtfeuer mit einer vollen Pyramide aus vier Stufen",
     "structure.qtcraft.beacon_pyramid": "Leuchtfeuer: eine volle Pyramide aus vier Stufen gemischter Blöcke, das Leuchtfeuer strahlt",
-    "structure.qtcraft.stronghold_portal": "Festung: die zwölf Endportalrahmen eines Portalraums um ihr Lavabecken, drei mit einem Auge",
+    "structure.qtcraft.stronghold_portal": "Festung: die zwölf Endportalrahmen eines Portalraums um ihr Lavabecken, mit Augen gefüllt: das Endportal führt ins Ende",
     "advancement.qtcraft.obsidian": "Erkaltetes Feuer",
     "advancement.qtcraft.obsidian.description": "Besorge dir einen Block Obsidian",
     "advancement.qtcraft.enter_nether": "Jenseits des Rahmens",
@@ -1172,5 +1172,12 @@
     "advancement.qtcraft.barter": "Gold gegen Ware",
     "advancement.qtcraft.barter.description": "Gib einem Hauerling Gold aus deiner Hand und nimm, was er dir zuwirft",
     "advancement.qtcraft.nether_biomes": "Rundreise durchs Feuer",
-    "advancement.qtcraft.nether_biomes.description": "Besuche alle fünf Biome des Nethers"
+    "advancement.qtcraft.nether_biomes.description": "Besuche alle fünf Biome des Nethers",
+    "item.qtcraft.shade_eye": "Schattenauge",
+    "block.qtcraft.end_portal": "Endportal",
+    "advancement.qtcraft.enter_end": "Am Ende?",
+    "advancement.qtcraft.enter_end.description": "Fülle die Rahmen eines Portalraums mit Augen und betritt das Ende",
+    "structure.qtcraft.end_arrival": "Ankunft im Ende: die Plattform aus Obsidian entsteht bei jeder Ankunft neu",
+    "structure.qtcraft.end_arrival.exit": "Ausgangsportal, offen: führt zurück zum Spawn der Welt (im echten Ende erst nach dem Sieg über den Wächter)",
+    "structure.qtcraft.end_arrival.eyes": "Schattenauge: Schattenperle und Lohenstaub; geworfen fliegt es zur nächsten Festung"
 }

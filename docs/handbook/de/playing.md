@@ -689,9 +689,13 @@ Bleib 4 Sekunden im Portal stehen, um zu reisen; im Kreativmodus reist du sofort
 
 Ein Block im Nether steht für 8 in der Oberwelt. Das Portal sucht ein Netherportal nahe dem passenden Punkt auf der anderen Seite, im Umkreis von 128 Oberwelt-Blöcken (16 im Nether), und führt dorthin. Gibt es keines, baut es dort einen neuen Rahmen, auf festem Boden im Umkreis von 16 Blöcken, wenn es einen findet, sonst genau am Punkt auf einem kleinen Boden aus Obsidian mit Platz ringsum, auch über Lava oder dem Nichts. Portale, die du entzündet, benutzt oder bei der Ankunft gefunden hast, merkt sich die Welt, so findet der Rückweg das Portal, durch das du gekommen bist. Bis der richtige Nether kommt, ist er eine flache Ebene aus Netherrack.
 
+**Das Endportal**
+
+Das Endportal baut man nicht von Grund auf: Seine zwölf Rahmen stehen im Portalraum einer Festung und lassen sich nicht abbauen. Fülle sie alle mit Schattenaugen; mit dem letzten Auge leuchtet der Ring auf und füllt seine Mitte von 3 × 3. Es bringt dich sofort, ohne Warten, ins Ende, auf die Plattform aus Obsidian 100 Blöcke östlich der Mitte des Endes, die bei jeder Ankunft neu entsteht, mit Platz darüber. Auf der anderen Seite entsteht kein Portal; der Rückweg ist ein anderer (siehe das Kapitel über das Ende).
+
 **Siehe auch**
 
-[Obsidian](blocks.md#block-qtcraft-obsidian), [Weinender Obsidian](blocks.md#block-qtcraft-crying_obsidian), [Feuerzeug](items.md#item-qtcraft-flint_and_steel), [Feuer](blocks.md#block-qtcraft-fire), [Netherrack](blocks.md#block-qtcraft-netherrack)
+[Obsidian](blocks.md#block-qtcraft-obsidian), [Weinender Obsidian](blocks.md#block-qtcraft-crying_obsidian), [Feuerzeug](items.md#item-qtcraft-flint_and_steel), [Feuer](blocks.md#block-qtcraft-fire), [Netherrack](blocks.md#block-qtcraft-netherrack), [Endportalrahmen](blocks.md#block-qtcraft-end_portal_frame), [Endportal](blocks.md#block-qtcraft-end_portal), [Schattenauge](items.md#item-qtcraft-shade_eye)
 
 ### <a id="chapter-qtcraft-nether"></a>Der Nether
 
@@ -857,6 +861,10 @@ Das Ende ist eine dunkle Leere, in der Inseln aus Endstein schweben. Es gibt kei
 
 Jeder Reisende kommt auf einer kleinen Plattform aus Obsidian an, 100 Blöcke östlich der Mitte auf Höhe 48, vor dem Rand der Hauptinsel. Sie entsteht bei jeder Ankunft neu, und der Raum darüber wird frei geräumt, damit niemand in einer Wand ankommt. Von dort baust oder kletterst du hinüber zur Insel.
 
+**Der Weg dorthin**
+
+Jede Festung verbirgt einen Portalraum mit zwölf Endportalrahmen um ein Lavabecken; jeder Rahmen trägt mit einer Chance von eins zu zehn schon ein Auge. Stelle Schattenaugen aus Schattenperlen und Lohenstaub her und wirf sie in der Oberwelt: Jedes fliegt etwa 12 Blöcke in Richtung der nächsten Festung, wer ihnen folgt, findet sie; über der Festung sinken sie in den Boden. Setze in jeden leeren Rahmen ein Auge ein (das Auge auf den Rahmen anwenden). Mit dem zwölften Auge füllt sich das Innere des Rings mit dem Endportal, sofern alle Rahmen wie in einer Festung zum Ring hin schauen. Tritt hinein, um ins Ende zu gelangen.
+
 **Die Obsidiansäulen**
 
 Zehn Säulen aus Obsidian stehen auf einem Kreis mit Radius 42 um die Mitte der Hauptinsel, vom Boden der Welt bis auf Höhen zwischen 76 und 103; welche Säule wie hoch und wie dick ist, bestimmt der Seed der Welt. Oben auf jeder steht ein Block Grundgestein, der Platz eines Endkristalls. Zwei der niedrigeren Säulen tragen um ihre Spitze einen Käfig aus Eisengittern.
@@ -865,13 +873,17 @@ Zehn Säulen aus Obsidian stehen auf einem Kreis mit Radius 42 um die Mitte der 
 
 In der Mitte der Hauptinsel steht ein Becken aus Grundgestein mit einer Säule und vier Fackeln in der Mitte: das Ausgangsportal. Es bleibt vorerst leer; es öffnet sich, sobald der Wächter des Endes besiegt ist.
 
+**Der Weg zurück**
+
+Ein Portal zurück gibt es zunächst nicht: Das Ausgangsportal in der Mitte der Hauptinsel bleibt geschlossen, bis der Wächter des Endes besiegt ist. Bis dahin führt nur der Tod nach Hause. Du erscheinst wieder an deinem Bett oder Seelenanker in der Oberwelt oder am Spawn der Welt, und deine Sachen bleiben im Ende liegen. Plane die erste Reise so, dass du das verschmerzen kannst, oder nimm Blöcke für einen sicheren Platz mit.
+
 **Schattenwandler**
 
 Schattenwandler sind im Ende zu Hause und erscheinen auf seinen Inseln in großer Zahl, überall, wo keine Fackel leuchtet. Sie lassen dich in Ruhe, solange du ihnen nicht ins Gesicht siehst.
 
 **Siehe auch**
 
-[Endstein](blocks.md#block-qtcraft-end_stone), [Obsidian](blocks.md#block-qtcraft-obsidian), [Grundgestein](blocks.md#block-qtcraft-bedrock), [Eisengitter](blocks.md#block-qtcraft-iron_bars)
+[Endstein](blocks.md#block-qtcraft-end_stone), [Obsidian](blocks.md#block-qtcraft-obsidian), [Grundgestein](blocks.md#block-qtcraft-bedrock), [Eisengitter](blocks.md#block-qtcraft-iron_bars), [Schattenauge](items.md#item-qtcraft-shade_eye), [Endportalrahmen](blocks.md#block-qtcraft-end_portal_frame), [Endportal](blocks.md#block-qtcraft-end_portal)
 
 ### <a id="chapter-qtcraft-creatures"></a>Wesen
 

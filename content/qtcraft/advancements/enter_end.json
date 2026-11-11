@@ -1,0 +1,15 @@
+{
+    "name": "enter_end",
+    "parent": "stronghold",
+    "icon": "shade_eye",
+    "frame": "task",
+    "handbook": "chapter:end",
+    "criteria": {
+        "entered": {
+            "trigger": "changed_dimension",
+            "conditions": {
+                "dimension": "end"
+            }
+        }
+    }
+}

@@ -6,6 +6,7 @@
 #include "worldgen/structures/QcStateRotation.h"
 
 #include <algorithm>
+#include <cmath>
 
 QcStructurePlacement::QcStructurePlacement(std::shared_ptr<const QcStructure> structure, QcBlockPos origin, int turns,
                                            const QcContentRegistry &content)
@@ -119,6 +120,22 @@ void QcStructurePlacement::writeColumn(QcChunk &chunk, int worldX, int worldZ) c
                            m_palette[index]);
         }
     }
+}
+
+QList<QcWorldLabel> QcStructurePlacement::labelsIn(QcChunkPos pos) const
+{
+    QList<QcWorldLabel> labels;
+    if (!overlaps(pos)) {
+        return labels;
+    }
+    for (const QcStructure::Label &label : structure().labels) {
+        const QcVec3 at = toWorld(label.at);
+        const QcBlockPos cell{static_cast<int>(std::floor(at.x)), static_cast<int>(std::floor(at.y)), static_cast<int>(std::floor(at.z))};
+        if (cell.chunk() == pos) {
+            labels.append({at, label.text, label.detail, label.heading});
+        }
+    }
+    return labels;
 }
 
 void QcStructurePlacement::writeInto(QcChunk &chunk) const

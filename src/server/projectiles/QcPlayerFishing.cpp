@@ -3,6 +3,8 @@
 
 #include "server/projectiles/QcPlayerFishing.h"
 
+#include "common/content/items/QcItemDefinition.h"
+#include "common/content/registry/QcContentRegistry.h"
 #include "common/core/QcWeightedChoice.h"
 #include "common/physics/QcPhysics.h"
 #include "server/core/QcServerSounds.h"
@@ -170,7 +172,16 @@ void QcPlayerFishing::removeStrays()
     for (const auto &client : m_state.clients()) {
         cast.insert(client->fishing.bobber);
     }
-    all.removeIf([&cast](const QcProjectile &projectile) { return projectile.transient && !cast.contains(projectile.id); });
+    // Only bobbers: other projectiles are transient too (a shade eye, decision E-1200).
+    QSet<QString> bobbers;
+    for (const QcItemDefinition &item : m_state.content().items()) {
+        if (item.fishing) {
+            bobbers.insert(item.fishing->bobber);
+        }
+    }
+    all.removeIf([&cast, &bobbers](const QcProjectile &projectile) {
+        return projectile.transient && bobbers.contains(projectile.type) && !cast.contains(projectile.id);
+    });
 }
 
 bool QcPlayerFishing::tickBobber(QcServerClient &client, QcProjectile &bobber, const QcFishingDefinition &rod)

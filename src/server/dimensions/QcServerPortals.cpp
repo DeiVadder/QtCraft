@@ -71,28 +71,28 @@ bool QcServerPortals::use(QcServerClient &client, const QcMsg::UseItem &message)
     }
 
     const QcContentRegistry &content = m_state.content();
-    for (const QcPortalDefinition &portal : content.worldgen().portals()) {
-        const bool empty = QcPortalShapes::isFrame(content, portal, *clicked, false) && !QcPortalShapes::isFrame(content, portal, *clicked, true);
-        if (portal.trigger != QcPortalDefinition::Trigger::Item || portal.triggerItem != held->name || !empty) {
-            continue;
-        }
-        if (!portal.lightsIn(m_state.current().name()) || !QcLineOfSight::isWithinReach(client, message.target)) {
-            return true;
-        }
-        m_blocks.setAndBroadcast(message.target, content.withProperty(*clicked, portal.insertProperty, portal.insertValue));
-        if (!client.rules().infiniteItems) {
-            client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-        }
-        m_inventory.send(client);
-        if (const std::optional<QcPortalFrame> ring = QcPortalShapes::ringBeside(m_state.world(), portal, message.target)) {
-            m_links.light(portal, *ring);
-            if (!portal.litSound.isEmpty()) {
-                m_sounds.play(portal.litSound, ring->centre());
-            }
-        }
+    const QcPortalDefinition *portal = QcPortalShapes::takesInsert(content, held->name, *clicked, m_state.current().name());
+    if (portal == nullptr) {
+        return false;
+    }
+    if (!QcLineOfSight::isWithinReach(client, message.target)) {
         return true;
     }
-    return false;
+
+    m_blocks.setAndBroadcast(message.target, content.withProperty(*clicked, portal->insertProperty, portal->insertValue));
+    if (!portal->insertSound.isEmpty()) {
+        m_sounds.play(portal->insertSound, middleOf(message.target));
+    }
+    if (!client.rules().infiniteItems) {
+        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
+    }
+    m_inventory.send(client);
+
+    const std::optional<QcPortalFrame> ring = QcPortalShapes::ringBeside(m_state.world(), *portal, message.target);
+    if (ring && m_links.light(*portal, *ring) && !portal->litSound.isEmpty()) {
+        m_sounds.play(portal->litSound, ring->centre());
+    }
+    return true;
 }
 
 void QcServerPortals::tick()

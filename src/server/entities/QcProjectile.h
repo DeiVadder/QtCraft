@@ -55,4 +55,7 @@ struct QcProjectile : QcEntity
     /*! Never saved (a fishing rod's bobber, decision E-503): left out of the chunk's records
         (QcEntityRecords), so it goes with its chunk. */
     bool transient = false;
+    /*! Where a projectile that seeks a structure flies (QcSeekDefinition, decision E-1200); unused
+        by a ballistic one. */
+    QcVec3 target{};
 };

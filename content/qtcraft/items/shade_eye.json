@@ -1,0 +1,11 @@
+{
+    "name": "shade_eye",
+    "texture": "shade_eye",
+    "maxStack": 64,
+    "projectile": "shade_eye",
+    "throwable": {
+        "speed": 1.0,
+        "cooldownSeconds": 0.0,
+        "inaccuracyDegrees": 0.0
+    }
+}

@@ -11,6 +11,34 @@
 
 #include <algorithm>
 #include <cmath>
+#include <optional>
+
+/*! \brief How a projectile that seeks a structure flies (\c {"seek"} of a projectile, decision
+    E-1200; a shade eye, the role model's eye of ender).
+
+    Thrown, it aims at the nearest structure of its kind, or at a point \c {reach} blocks towards
+    it and \c {rise} blocks above its start when the structure is further; it flies there through
+    blocks and bodies alike (QcSeekFlight) until its flightSeconds end, then plays \c {sound} and
+    drops as its item with \c {keepChance}, else breaks with \c {breakSound}. A throw that finds
+    no such structure (another dimension) does not leave the hand. */
+struct QcSeekDefinition
+{
+    /*! The word /locate takes for the structure (\c {"structure"}, required). */
+    QString structure;
+    /*! Horizontal blocks it aims ahead at most (\c {"reach"}, 1 to 64). */
+    double reach = 12.0;
+    /*! Blocks above its start it aims at when the structure is beyond reach (\c {"rise"}, 0 to
+        32). */
+    double rise = 8.0;
+    /*! The chance it drops as its item at the end of its flight (\c {"keepChance"}, 0 to 1). */
+    double keepChance = 0.8;
+    /*! Sound keys at the end of the flight, and when it breaks (\c {"sound"},
+        \c {"breakSound"}); empty for none. \qcshared */
+    QString sound;
+    QString breakSound;
+
+    bool operator==(const QcSeekDefinition &) const = default;
+};
 
 /*! \brief A kind of projectile (decision E-425), from projectiles/<name>.json; server side only.
 
@@ -68,6 +96,9 @@ struct QcProjectileDefinition
         (\c {"blastResistanceLimit"}, 0 to 100; below 0, the default, no limit): a charged skull
         breaks obsidian (decision E-1128). */
     double blastResistanceLimit = -1.0;
+    /*! How it seeks a structure instead of flying ballistically (\c {"seek"}); none for a
+        ballistic flight. */
+    std::optional<QcSeekDefinition> seek;
 
     /*! Returns the first effect of \a type in onHit, if any. */
     const QcHitEffect *effect(const char *type) const

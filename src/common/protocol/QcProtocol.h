@@ -53,8 +53,9 @@ inline constexpr quint32 firstVersionWithClientText = 65;
     bars (BossBar), the Armoured flag and armour model parts in the content (decisions E-1126,
     E-1127), 97 the beacon: its screen (OpenBeacon, BeaconState, ChooseBeaconEffects,
     CloseBeacon), its beam (BeaconBeam) and \c {beacon} of blocks in the content (decisions
-    E-1142, E-1143). */
-inline constexpr quint32 version = 97;
+    E-1142, E-1143), 98 the portals in the content, so the hand puts an eye into a frame
+    (decision E-1201). */
+inline constexpr quint32 version = 98;
 /*! The largest frame decode() accepts. */
 inline constexpr int maxFrameBytes = 32 * 1024 * 1024;
 

@@ -1,0 +1,20 @@
+{
+    "name": "end_portal",
+    "sound": "glass",
+    "shape": "end_portal",
+    "render": "translucent",
+    "opaque": false,
+    "solid": false,
+    "lightOpacity": 0,
+    "light": 15,
+    "hardness": -1,
+    "blastResistance": 3600000.0,
+    "drops": [],
+    "item": false,
+    "signal": {
+        "movable": "immovable"
+    },
+    "textures": {
+        "all": "end_portal"
+    }
+}

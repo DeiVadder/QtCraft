@@ -312,6 +312,7 @@ target_sources(qc_server PRIVATE
     projectiles/QcPlayerThrows.h projectiles/QcPlayerThrows.cpp
     projectiles/QcProjectileFlight.h projectiles/QcProjectileFlight.cpp
     projectiles/QcProjectileManager.h projectiles/QcProjectileManager.cpp
+    projectiles/QcSeekFlight.h projectiles/QcSeekFlight.cpp
     projectiles/QcServerProjectiles.h projectiles/QcServerProjectiles.cpp
 )
 target_sources(qc_server PRIVATE

@@ -35,6 +35,7 @@ target_sources(qc_worldgen PRIVATE
     end/QcEndMap.h end/QcEndMap.cpp
     end/QcEndPillars.h end/QcEndPillars.cpp
     end/QcEndPodium.h end/QcEndPodium.cpp
+    end/QcEndStation.h end/QcEndStation.cpp
 )
 target_sources(qc_worldgen PRIVATE
     fortress/QcFortressBlocks.h fortress/QcFortressBlocks.cpp

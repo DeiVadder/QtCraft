@@ -78,6 +78,12 @@ enum class Inside : quint8 {
 /*! Returns whether \a block of \a content is a frame block of \a portal; with \a needsInsert
     only with its insert. */
 bool isFrame(const QcContentRegistry &content, const QcPortalDefinition &portal, QcBlockId block, bool needsInsert);
+/*! Returns the portal of \a content, lit by the item named \a item and lit in the dimension
+    named \a dimension, whose insert that item puts into \a block, a frame block of the portal
+    without its insert; nullptr when there is none (the server and the client's hand ask the
+    same). */
+[[nodiscard]] const QcPortalDefinition *takesInsert(const QcContentRegistry &content, const QString &item, QcBlockId block,
+                                                   const QString &dimension);
 /*! Returns the first portal of \a content whose block \a block is (any state); null for none. */
 const QcPortalDefinition *portalOfBlock(const QcContentRegistry &content, QcBlockId block);
 /*! Returns whether the portal block \a id at \a pos of \a world still stands (the support

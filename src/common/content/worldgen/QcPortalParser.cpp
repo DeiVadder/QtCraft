@@ -82,7 +82,7 @@ void PortalReading::readShape()
     }
 }
 
-// "frame": "<block>" or {"block", "insert": {"property", "value"}}.
+// "frame": "<block>" or {"block", "insert": {"property", "value"}, "facing": "inward"}.
 void PortalReading::readFrame()
 {
     if (m_reader.json.value(u"frame"_s).isString()) {
@@ -98,6 +98,11 @@ void PortalReading::readFrame()
                 insert.fail(u"'property' and 'value' are required"_s);
             }
         });
+        const QString facing = nested.string(u"facing"_s);
+        m_portal.facesInward = facing == u"inward"_s;
+        if (!facing.isEmpty() && !m_portal.facesInward) {
+            nested.fail(u"'facing' must be inward"_s);
+        }
     });
 }
 
@@ -152,6 +157,7 @@ void PortalReading::readTimesAndSounds()
         m_portal.ambientSound = nested.name(u"ambient"_s, m_namespace);
         m_portal.travelSound = nested.name(u"travel"_s, m_namespace);
         m_portal.litSound = nested.name(u"lit"_s, m_namespace);
+        m_portal.insertSound = nested.name(u"insert"_s, m_namespace);
     });
 }
 
@@ -173,6 +179,9 @@ QcResult<Definition> PortalReading::read()
     readTimesAndSounds();
     if (m_reader.ok() && (m_portal.to.isEmpty() || m_portal.block.isEmpty() || m_portal.frame.isEmpty())) {
         m_reader.fail(u"'to', 'block' and 'frame' are required"_s);
+    }
+    if (m_reader.ok() && m_portal.facesInward && m_portal.shape != Definition::Shape::Ring) {
+        m_reader.fail(u"only the frame of a ring can face inward"_s);
     }
     if (m_reader.ok() && m_portal.to == m_portal.from) {
         m_reader.fail(u"'to' must not be 'from'"_s);

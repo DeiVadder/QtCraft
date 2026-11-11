@@ -1,0 +1,25 @@
+{
+    "name": "entity.shade_eye.shatter",
+    "volume": 0.8,
+    "variants": 3,
+    "pitchVariation": 0.15,
+    "layers": [
+        {
+            "wave": "noise",
+            "duration": 0.35,
+            "attack": 0.002,
+            "curve": 3,
+            "highpass": 2500,
+            "gain": 0.5
+        },
+        {
+            "wave": "triangle",
+            "duration": 0.2,
+            "frequency": 1900,
+            "endFrequency": 1200,
+            "attack": 0.002,
+            "curve": 3,
+            "gain": 0.25
+        }
+    ]
+}

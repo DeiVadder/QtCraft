@@ -95,6 +95,9 @@ private:
     // within `radius` but its thrower takes the splash's share (QcHitEffects::splashImpact).
     void splashCreatures(const QcProjectile &projectile, const QcProjectileDefinition &definition, double radius);
     void splashPlayers(const QcProjectile &projectile, const QcProjectileDefinition &definition, double radius);
+    // A projectile that sought a structure ended its flight (decision E-1200): it drops as its item
+    // or breaks.
+    void endSeek(const QcProjectile &projectile, const QcProjectileDefinition &definition);
 
     QcServerState &m_state;
     QcServerSounds &m_sounds;

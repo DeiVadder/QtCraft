@@ -75,6 +75,26 @@ QList<QcHitEffect> parseOnHit(const QString &packNamespace, double damage, QcJso
     return effects;
 }
 
+// "seek": {"structure", "reach", "rise", "keepChance", "sound", "breakSound"} (decision E-1200).
+std::optional<QcSeekDefinition> parseSeek(const QString &packNamespace, QcJsonFieldReader &reader)
+{
+    std::optional<QcSeekDefinition> found;
+    reader.nestedObject(u"seek"_s, [&](const QJsonObject &, QcJsonFieldReader &nested) {
+        QcSeekDefinition seek;
+        seek.structure = nested.string(u"structure"_s);
+        if (seek.structure.isEmpty()) {
+            nested.fail(u"'structure' is required"_s);
+        }
+        seek.reach = nested.number(u"reach"_s, seek.reach, 1.0, 64.0);
+        seek.rise = nested.number(u"rise"_s, seek.rise, 0.0, 32.0);
+        seek.keepChance = nested.number(u"keepChance"_s, seek.keepChance, 0.0, 1.0);
+        seek.sound = nested.name(u"sound"_s, packNamespace);
+        seek.breakSound = nested.name(u"breakSound"_s, packNamespace);
+        found = seek;
+    });
+    return found;
+}
+
 } // namespace
 
 namespace QcProjectileParser {
@@ -111,6 +131,7 @@ namespace QcProjectileParser {
     for (const QcHitEffect &effect : std::as_const(projectile.onHit)) {
         projectile.damage += effect.is(QcHitEffect::damage) ? effect.number : 0.0;
     }
+    projectile.seek = parseSeek(packNamespace, reader);
     projectile.hitSound = reader.name(u"hitSound"_s, packNamespace);
     projectile.stickSound = reader.name(u"stickSound"_s, packNamespace);
     if (!reader.ok()) {

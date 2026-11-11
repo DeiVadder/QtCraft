@@ -468,6 +468,7 @@ void QcClientSession::updateSounds()
 
 void QcClientSession::refreshTarget()
 {
+    m_hand.setDimension(m_worldMirror.dimension().name);
     if (m_worldMirror.world()) {
         m_hand.refreshTarget(*m_worldMirror.world(), *m_worldMirror.content());
     } else {

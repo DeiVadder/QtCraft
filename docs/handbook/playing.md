@@ -689,9 +689,13 @@ Stand in the portal for 4 seconds to travel; in creative mode you travel at once
 
 One block in the Nether stands for 8 in the overworld. The portal looks for a nether portal near the matching point on the other side, within 128 overworld blocks (16 in the Nether), and leads there. If there is none, it builds a new frame there, on solid ground within 16 blocks if it can, else right at the point on a small floor of obsidian with room around it, also over lava or nothing. Portals you lit, used or arrived at are remembered with the world, so the way back finds the portal you came through. Until the real Nether arrives, it is a flat place of netherrack.
 
+**The end portal**
+
+The end portal is no frame you build from scratch: its twelve frames stand in the portal room of a stronghold and cannot be mined. Fill all of them with shade eyes; the ring lights with the last eye and fills its 3 by 3 middle. It takes you to the End at once, without waiting, to the platform of obsidian 100 blocks east of the middle of the End, which is built anew with room above it on every arrival. No portal is made on the other side, so the way back is a different one (see the chapter on the End).
+
 **See also**
 
-[Obsidian](blocks.md#block-qtcraft-obsidian), [Crying obsidian](blocks.md#block-qtcraft-crying_obsidian), [Flint and steel](items.md#item-qtcraft-flint_and_steel), [Fire](blocks.md#block-qtcraft-fire), [Netherrack](blocks.md#block-qtcraft-netherrack)
+[Obsidian](blocks.md#block-qtcraft-obsidian), [Crying obsidian](blocks.md#block-qtcraft-crying_obsidian), [Flint and steel](items.md#item-qtcraft-flint_and_steel), [Fire](blocks.md#block-qtcraft-fire), [Netherrack](blocks.md#block-qtcraft-netherrack), [End portal frame](blocks.md#block-qtcraft-end_portal_frame), [End portal](blocks.md#block-qtcraft-end_portal), [Shade Eye](items.md#item-qtcraft-shade_eye)
 
 ### <a id="chapter-qtcraft-death"></a>Death and respawn
 
@@ -857,6 +861,10 @@ The End is a dark void with islands of end stone floating in it. There is no sun
 
 Every traveller arrives on a small platform of obsidian 100 blocks east of the middle, at height 48, off the edge of the main island. It is built anew on each arrival, and the room above it is cleared, so nobody arrives inside a wall. From there you build or climb your way over to the island.
 
+**The way there**
+
+Every stronghold hides a portal room with twelve end portal frames round a pool of lava; each frame holds an eye already with a chance of one in ten. Craft shade eyes from shade pearls and ember dust and throw them in the overworld: each one flies about 12 blocks towards the nearest stronghold, so following them leads you there; over the stronghold they sink into the ground. Put an eye into every empty frame (use it on the frame). With the twelfth eye the inside of the ring fills with the end portal, provided all frames face into the ring as they do in a stronghold. Step in to reach the End.
+
 **The obsidian pillars**
 
 Ten pillars of obsidian stand on a circle of radius 42 around the middle of the main island, from the bottom of the world up to heights between 76 and 103; which pillar is how tall and how thick follows the seed of the world. On the top of each one stands a block of bedrock, the place of an end crystal. Two of the lower pillars carry a cage of iron bars around their top.
@@ -865,13 +873,17 @@ Ten pillars of obsidian stand on a circle of radius 42 around the middle of the 
 
 In the middle of the main island stands a basin of bedrock with a column and four torches in its centre: the exit portal. It stays empty for now; it opens once the guardian of the End has been beaten.
 
+**The way back**
+
+There is no portal back yet: the exit portal in the middle of the main island stays closed until the guardian of the End is beaten. Until then the only way home is to die. You respawn at your bed or respawn anchor in the overworld, or at the world spawn, and leave your belongings behind in the End. Plan your first trip so that you can afford that, or bring the blocks to build a safe place.
+
 **Shadewalkers**
 
 Shadewalkers are at home in the End and appear on its islands in great numbers, wherever no torch shines. They leave you alone as long as you do not look them in the face.
 
 **See also**
 
-[End Stone](blocks.md#block-qtcraft-end_stone), [Obsidian](blocks.md#block-qtcraft-obsidian), [Bedrock](blocks.md#block-qtcraft-bedrock), [Iron bars](blocks.md#block-qtcraft-iron_bars)
+[End Stone](blocks.md#block-qtcraft-end_stone), [Obsidian](blocks.md#block-qtcraft-obsidian), [Bedrock](blocks.md#block-qtcraft-bedrock), [Iron bars](blocks.md#block-qtcraft-iron_bars), [Shade Eye](items.md#item-qtcraft-shade_eye), [End portal frame](blocks.md#block-qtcraft-end_portal_frame), [End portal](blocks.md#block-qtcraft-end_portal)
 
 ### <a id="chapter-qtcraft-creatures"></a>Creatures
 

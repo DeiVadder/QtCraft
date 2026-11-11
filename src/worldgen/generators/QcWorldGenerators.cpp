@@ -60,7 +60,7 @@ std::unique_ptr<QcWorldGenerator> makeGenerator(const QString &type, std::shared
         return std::make_unique<QcNetherGenerator>(std::move(content), seed, station);
     }
     if (type == QLatin1StringView(end)) {
-        return std::make_unique<QcEndGenerator>(content, seed);
+        return std::make_unique<QcEndGenerator>(content, seed, options == QLatin1StringView(netherStation));
     }
     return nullptr;
 }
@@ -103,7 +103,7 @@ bool isKnown(const QString &type)
         }
         return {};
     }
-    if (type == QLatin1StringView(nether) && options == QLatin1StringView(netherStation)) {
+    if ((type == QLatin1StringView(nether) || type == QLatin1StringView(end)) && options == QLatin1StringView(netherStation)) {
         return {};
     }
     return qcError(u"The world type '%1' takes no options"_s.arg(type));
@@ -156,7 +156,7 @@ int versionForNewWorld(const QcDimensionDefinition &dimension)
 std::unique_ptr<QcWorldGenerator> createDimension(const QcDimensionDefinition &dimension, std::shared_ptr<const QcContentRegistry> content, qint64 seed,
                                                   int version, bool demonstration)
 {
-    const bool station = demonstration && dimension.generatorType == QLatin1StringView(nether);
+    const bool station = demonstration && (dimension.generatorType == QLatin1StringView(nether) || dimension.generatorType == QLatin1StringView(end));
     const QString options = station ? QString::fromLatin1(netherStation) : dimension.generatorOptions;
     return create(dimension.generatorType, std::move(content), seed, options, version);
 }

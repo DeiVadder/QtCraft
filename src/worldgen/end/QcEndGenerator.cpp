@@ -24,13 +24,17 @@ int podiumFloor(const QcEndIslands &islands)
 
 } // namespace
 
-QcEndGenerator::QcEndGenerator(const std::shared_ptr<const QcContentRegistry> &content, qint64 seed)
+QcEndGenerator::QcEndGenerator(const std::shared_ptr<const QcContentRegistry> &content, qint64 seed, bool station)
     : m_blocks(*content)
     , m_islands(endSeed(seed))
     , m_pillars(endSeed(seed))
     , m_podium(podiumFloor(m_islands))
 {
     m_warnings = m_blocks.warnings();
+    if (station) {
+        m_station.emplace(*content, arrival);
+        m_warnings.append(m_station->warnings());
+    }
 }
 
 std::shared_ptr<QcChunk> QcEndGenerator::generate(QcChunkPos pos) const
@@ -39,6 +43,9 @@ std::shared_ptr<QcChunk> QcEndGenerator::generate(QcChunkPos pos) const
     islands().fill(*chunk, blocks().rock());
     pillars().build(*chunk, blocks());
     podium().build(*chunk, blocks());
+    if (station() != nullptr) {
+        station()->build(*chunk);
+    }
     return chunk;
 }
 

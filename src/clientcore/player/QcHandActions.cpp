@@ -10,6 +10,7 @@
 #include "clientcore/player/QcPrediction.h"
 #include "clientcore/session/QcClientEntities.h"
 #include "clientcore/session/QcClientWorld.h"
+#include "common/blockrules/QcPortalShapes.h"
 #include "common/content/registry/QcSoundKeys.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "common/gameplay/QcEnchanting.h"
@@ -313,6 +314,17 @@ QcHandActions::HandEffect QcHandActions::useOnEntity(const QcContentRegistry &co
     return HandEffect::None;
 }
 
+bool QcHandActions::insertsIntoFrame(const QcClientWorld &world, const QcContentRegistry &content, const QcItemDefinition *item,
+                                     const QcVec3 &eye) const
+{
+    if (!item || !target()) {
+        return false;
+    }
+    const QcBlockPos block = target()->block;
+    const std::optional<QcBlockId> state = world.blockAt(block);
+    return state && QcPortalShapes::takesInsert(content, item->name, *state, dimension()) != nullptr && QcRaycast::isWithinReach(eye, block);
+}
+
 QcHandActions::HandEffect QcHandActions::use(const QcClientWorld &world, const QcContentRegistry &content)
 {
     if (!m_gameMode.rules().interacts) {
@@ -333,8 +345,10 @@ QcHandActions::HandEffect QcHandActions::use(const QcClientWorld &world, const Q
     }
 
     // A launcher draws while the button is held (decision E-425), releaseUse shoots; a throwable
-    // item is thrown at once (decision E-427).
-    if (item && !opensScreen && QcClientLauncher::uses(*item)) {
+    // item is thrown at once (decision E-427), unless it goes into the frame block aimed at (a shade
+    // eye into an end portal frame, decision E-1201).
+    const bool inserts = insertsIntoFrame(world, content, item, eye);
+    if (item && !opensScreen && !inserts && QcClientLauncher::uses(*item)) {
         const QcInventory &inventory = m_view.inventory.inventory();
         const std::optional<QcMessage> message =
             m_launcher.use(m_view.inventory.heldItem(), *item, inventory, content, m_gameMode.rules().infiniteItems);

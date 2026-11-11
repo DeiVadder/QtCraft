@@ -134,6 +134,7 @@ target_sources(qc_common PRIVATE
     content/registry/QcJsonFieldReader.h content/registry/QcJsonFieldReader.cpp
     content/registry/QcNamedList.h
     content/registry/QcPackReference.h
+    content/registry/QcPortalSerializer.h content/registry/QcPortalSerializer.cpp
     content/registry/QcSoundDefinition.h content/registry/QcSoundDefinition.cpp
     content/registry/QcSoundKeys.h content/registry/QcSoundKeys.cpp
     content/registry/QcSoundParser.h content/registry/QcSoundParser.cpp

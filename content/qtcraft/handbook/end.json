@@ -5,14 +5,19 @@
     "sections": [
         "landscape",
         "arrival",
+        "eyes",
         "pillars",
         "portal",
+        "return",
         "creatures"
     ],
     "related": [
         "end_stone",
         "obsidian",
         "bedrock",
-        "iron_bars"
+        "iron_bars",
+        "shade_eye",
+        "end_portal_frame",
+        "end_portal"
     ]
 }

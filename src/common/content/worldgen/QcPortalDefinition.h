@@ -82,6 +82,9 @@ struct QcPortalDefinition
         \c {"property"} and \c {"value"}); empty for a frame without inserts. \qcshared */
     QString insertProperty;
     QString insertValue;
+    /*! Whether every frame block of a ring must face the inside with its \c {facing} property
+        (\c {"frame"}/\c {"facing"}: \c {"inward"}), as the frames of an end portal. */
+    bool facesInward = false;
     /*! The block that fills a lit frame (\c {"block"}, required); its \c {axis} property, when it
         has one, follows a vertical frame (x or z). */
     QString block;
@@ -119,11 +122,13 @@ struct QcPortalDefinition
     /*! Seconds after a journey before a creature, item or minecart may travel again
         (\c {"cooldown"}); a player has to step out of the portal first. */
     double cooldown = 15.0;
-    /*! The sounds (\c {"sounds"}/\c {"ambient"}, \c {"travel"} and \c {"lit"}, qualified sound
-        keys); empty: none. \qcshared */
+    /*! The sounds (\c {"sounds"}/\c {"ambient"}, \c {"travel"}, \c {"lit"} and \c {"insert"},
+        the last when an insert goes into a frame block; qualified sound keys); empty: none.
+        \qcshared */
     QString ambientSound;
     QString travelSound;
     QString litSound;
+    QString insertSound;
 
     /*! Returns the inner size from outside to inside: \a outer minus the two frame blocks. */
     static constexpr int innerOf(int outer) { return outer - 2; }

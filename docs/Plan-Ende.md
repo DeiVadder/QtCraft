@@ -87,7 +87,7 @@ Größe je Paket: ein Agent, höchstens rund 400k Tokens. Größen S/M/L wie in 
 
 | Paket | Inhalt | Hängt ab von | Größe |
 |-------|--------|--------------|-------|
-| 91.1 | Drache: Wesen, Trefferbox aus Teilen, Phasen-Automat, Kristall-Heilung, Feuerball und Atem-Wolke (Schaden), Sieg (Erfahrung, Ei, Ausgangsportal, eigener kurzer Abspann, überspringbar), Zerstörung unter `mobGriefing`, Bossleiste, Kampf-Zustand in den Weltdaten; Drachenkopf als Beute der Endstädte (Block, mit 92.3) | 90.3 | L |
+| 91.1 | Drache: Wesen, Trefferbox aus Teilen, Phasen-Automat, Kristall-Heilung, Feuerball und Atem-Wolke (Schaden), Sieg (Erfahrung, Ei, Ausgangsportal, eigener kurzer Abspann, überspringbar; das Ausgangsportal bringt wie im Vorbild zum Bett oder Seelenanker des Spielers statt zum Spawn der Welt, heute `back: spawn`, E-1204), Zerstörung unter `mobGriefing`, Bossleiste, Kampf-Zustand in den Weltdaten; Drachenkopf als Beute der Endstädte (Block, mit 92.3) | 90.3 | L |
 | 91.2 | Wiederbelebung mit vier Endkristallen (Rezept Glas + Endauge + Ghastträne), Säulen und Kristalle neu aufbauen; Endtransitportale je Sieg (Block, Teleport zu den äußeren Inseln, Plattform am Ziel erzeugen); Drachenei (teleportiert beim Anklicken) | 91.1 | M |
 | 91.3 | Verweiltränke: Drachenatem in Flaschen (aus der Atem-Wolke), Verweiltrank-Items für alle Trank-Arten aus der Registry, Wolke als Entität (Radius, Dauer, Wirkung je Kontakt), getränkte Pfeile aus Verweiltränken wie im Vorbild (ersetzt den Weg aus 85.3 oder ergänzt ihn) | 91.1 | M |
 

@@ -7,6 +7,7 @@
 #include "common/core/QcWorldConstants.h"
 #include "common/physics/QcPhysics.h"
 #include "common/world/QcBlockAccess.h"
+#include "server/projectiles/QcSeekFlight.h"
 
 #include <QHash>
 
@@ -50,6 +51,7 @@ bool QcProjectileManager::launch(const Launch &shot, quint32 id)
     projectile.pickup = shot.pickup;
     projectile.damageFactor = shot.damageFactor;
     projectile.transient = shot.transient;
+    projectile.target = shot.target;
     QcProjectileFlight::turnAlong(projectile);
     return add(std::move(projectile));
 }
@@ -121,6 +123,9 @@ bool QcProjectileManager::update(QcProjectile &projectile, const QcProjectileDef
         return projectile.stuck ? projectile.age < definition.despawnSeconds : true;
     }
 
+    if (definition.seek) {
+        return seek(projectile, definition, pass);
+    }
     if (projectile.age >= definition.flightSeconds || QcWorld::isInVoid(projectile.motion.position.y)) {
         return false;
     }
@@ -173,6 +178,20 @@ bool QcProjectileManager::fly(QcProjectile &projectile, const QcProjectileDefini
     projectile.motion.velocity = {};
     projectile.age = 0.0;
     pass.handlers.stuck(projectile, definition);
+    return true;
+}
+
+bool QcProjectileManager::seek(QcProjectile &projectile, const QcProjectileDefinition &definition, const Pass &pass)
+{
+    // It ends its flight where it is, even in the void (the role model's eye flies on there).
+    if (projectile.age >= definition.flightSeconds) {
+        if (pass.handlers.sought) {
+            pass.handlers.sought(projectile, definition);
+        }
+        return false;
+    }
+    projectile.motion = QcSeekFlight::step(projectile.motion, projectile.target, pass.dt);
+    QcProjectileFlight::turnAlong(projectile);
     return true;
 }
 
