@@ -191,11 +191,13 @@ foreach(entry IN ITEMS
         test_pet_rules:COST:70
         test_progression_reachability:TIMEOUT:660
         test_server_login:COST:80
+        test_shade_chest:TIMEOUT:150
         test_showcase_world:TIMEOUT:330
         test_signal_hoppers:COST:60
         test_signal_showcase:TIMEOUT:300
         test_taming:COST:70
         test_texture_atlas:TIMEOUT:180
+        test_tool_enchantments:TIMEOUT:150
         test_world_map_nether:TIMEOUT:360
         test_world_map_preview:TIMEOUT:750
 )
