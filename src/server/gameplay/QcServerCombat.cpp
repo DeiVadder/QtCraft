@@ -5,6 +5,7 @@
 
 #include "common/content/mobs/QcMobHitbox.h"
 #include "common/content/registry/QcContentLoot.h"
+#include "common/gameplay/QcDropRolls.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "common/gameplay/QcEnchanting.h"
 #include "common/physics/QcPhysics.h"
@@ -56,6 +57,21 @@ bool inReach(const Aim &aim, const QcCreature &mob, const QcMobDefinition &defin
     const QcAabb &box = aim.box;
     const QcVec3 nearest{std::clamp(eye.x, box.min.x, box.max.x), std::clamp(eye.y, box.min.y, box.max.y), std::clamp(eye.z, box.min.z, box.max.z)};
     return (nearest - eye).length() <= QcServerCombat::attackReach + 1.0;
+}
+
+// The level of looting on the stack in the hand of the player with entity id `attacker`; 0 for
+// no player.
+int lootingOf(const QcServerState &state, quint32 attacker)
+{
+    if (attacker == 0) {
+        return 0;
+    }
+    for (const auto &client : state.clients()) {
+        if (client->id == attacker) {
+            return QcEnchanting::levelOf(state.content(), client->inventory.selectedStack(), QcEnchantmentEffect::Looting);
+        }
+    }
+    return 0;
 }
 
 } // namespace
@@ -147,7 +163,10 @@ bool QcServerCombat::hurtCreature(QcServerState &state, QcServerSounds &sounds, 
     if (drops) {
         // Like block drops (decision E-028) the loot falls where the mob died; only a grown
         // creature a player killed gives experience (decisions E-398, E-399).
-        dropLoot(state, *drops, lootPosition, blow.attacker != 0);
+        // Looting on the weapon of a blow by hand (decision E-1253); a shot has none, as in the
+        // reference, where it counts the bow.
+        const int looting = blow.projectile.isEmpty() ? lootingOf(state, blow.attacker) : 0;
+        dropLoot(state, *drops, lootPosition, blow.attacker != 0, looting);
         if (!young && blow.attacker != 0) {
             QcServerExperience::drop(state, QcServerExperience::roll(state, definition.experience), lootPosition);
         }
@@ -193,10 +212,10 @@ void QcServerCombat::woundCreature(QcServerState &state, QcServerSounds &sounds,
     }
 }
 
-void QcServerCombat::dropLoot(QcServerState &state, const QList<QcItemDrop> &drops, const QcVec3 &position, bool byPlayer)
+void QcServerCombat::dropLoot(QcServerState &state, const QList<QcItemDrop> &drops, const QcVec3 &position, bool byPlayer, int looting)
 {
     for (const QcItemDrop &drop : drops) {
-        if ((drop.byPlayer && !byPlayer) || (drop.chance < 1.0 && state.random().generateDouble() >= drop.chance)) {
+        if ((drop.byPlayer && !byPlayer) || !QcDropRolls::drops(drop, looting, state.random())) {
             continue;
         }
         // A drop with a table gives one draw of the loot table (decision E-1106).
@@ -207,12 +226,12 @@ void QcServerCombat::dropLoot(QcServerState &state, const QList<QcItemDrop> &dro
             }
             continue;
         }
-        // A drop with a maxCount gives between count and maxCount items, chosen evenly.
-        const int extra = drop.mostCount() > drop.count
-            ? static_cast<int>(state.random().bounded(static_cast<quint32>(drop.mostCount() - drop.count + 1))) : 0;
+        // A drop with a maxCount gives between count and maxCount items, chosen evenly, and
+        // looting adds its bonus (decision E-1253).
         const std::optional<QcItemId> item = state.content().itemId(drop.item);
-        if (item && drop.count + extra > 0) {
-            state.entities().items().spawnScattered({*item, drop.count + extra, 0}, position, state.entities().newId());
+        const int count = item ? QcDropRolls::count(drop, looting, state.random()) : 0;
+        if (count > 0) {
+            state.entities().items().spawnScattered({*item, count, 0}, position, state.entities().newId());
         }
     }
 }

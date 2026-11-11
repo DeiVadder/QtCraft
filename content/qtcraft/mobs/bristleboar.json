@@ -280,11 +280,18 @@
         {
             "item": "raw_porkchop",
             "count": 2,
-            "maxCount": 4
+            "maxCount": 4,
+            "looting": {
+                "rounded": 1
+            }
         },
         {
             "item": "leather",
-            "chance": 0.5
+            "count": 0,
+            "maxCount": 1,
+            "looting": {
+                "rounded": 1
+            }
         }
     ],
     "experience": 5

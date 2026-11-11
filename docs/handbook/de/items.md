@@ -276,7 +276,7 @@ Geschmolzenes Eisen für Werkzeuge, Eimer und mehr.
 
 **Droppt aus**
 
-[Eisengolem](creatures.md#mob-qtcraft-iron_golem) (3×, 50 %)
+[Eisengolem](creatures.md#mob-qtcraft-iron_golem) (3×, 50 %), [Wüstenzombie](creatures.md#mob-qtcraft-husk) (2,5 %, nur wenn ein Spieler tötet), [Zombie](creatures.md#mob-qtcraft-zombie) (2,5 %, nur wenn ein Spieler tötet)
 
 ### <a id="item-qtcraft-iron_nugget"></a>Eisennugget
 
@@ -315,7 +315,7 @@ Faden aus einem Spinnennetz; vier ergeben weiße Wolle.
 
 **Droppt aus**
 
-[Höhlenspinne](creatures.md#mob-qtcraft-cave_spider), [Katze](creatures.md#mob-qtcraft-cat) (50 %), [Lavastelze](creatures.md#mob-qtcraft-lava_wader) (2×, 50 %), [Spinne](creatures.md#mob-qtcraft-spider) (50 %), [Spinnennetz](blocks.md#block-qtcraft-cobweb), [Stolperdraht](blocks.md#block-qtcraft-tripwire)
+[Höhlenspinne](creatures.md#mob-qtcraft-cave_spider) (0–2×), [Katze](creatures.md#mob-qtcraft-cat) (0–2×), [Lavastelze](creatures.md#mob-qtcraft-lava_wader) (2–5×), [Spinne](creatures.md#mob-qtcraft-spider) (0–2×), [Spinnennetz](blocks.md#block-qtcraft-cobweb), [Stolperdraht](blocks.md#block-qtcraft-tripwire)
 
 ### <a id="item-qtcraft-feather"></a>Feder
 
@@ -332,7 +332,7 @@ Leicht und weich. Hühner lassen sie fallen. Mit Feuerstein und einem Stock wird
 
 **Droppt aus**
 
-[Huhn](creatures.md#mob-qtcraft-chicken) (50 %)
+[Huhn](creatures.md#mob-qtcraft-chicken) (0–2×)
 
 ### <a id="item-qtcraft-fermented_spider_eye"></a>Fermentiertes Spinnenauge
 
@@ -591,7 +591,7 @@ Der heiße Kern eines Glutgeists, nur von einem, den ein Spieler besiegt. Im Ofe
 
 **Droppt aus**
 
-[Glutgeist](creatures.md#mob-qtcraft-ember_wraith) (50 %, nur wenn ein Spieler tötet)
+[Glutgeist](creatures.md#mob-qtcraft-ember_wraith) (0–1×, nur wenn ein Spieler tötet)
 
 ### <a id="item-qtcraft-ember_dust"></a>Glutstaub
 
@@ -666,7 +666,7 @@ Geschmolzenes Gold.
 
 **Droppt aus**
 
-[Moderhauer](creatures.md#mob-qtcraft-rottusk) (2,5 %)
+[Moderhauer](creatures.md#mob-qtcraft-rottusk) (2,5 %, nur wenn ein Spieler tötet)
 
 ### <a id="item-qtcraft-gold_nugget"></a>Goldnugget
 
@@ -691,7 +691,7 @@ Ein Neuntel eines Goldbarrens.
 
 **Droppt aus**
 
-[Moderhauer](creatures.md#mob-qtcraft-rottusk) (60 %, 30 %), [Nethergolderz](blocks.md#block-qtcraft-nether_gold_ore) (2–6×), [Sandgolem](creatures.md#mob-qtcraft-sand_golem) (30 %)
+[Golddurchzogener Schwarzstein](blocks.md#block-qtcraft-gilded_blackstone) (2–5×, 10 %), [Moderhauer](creatures.md#mob-qtcraft-rottusk) (0–1×), [Nethergolderz](blocks.md#block-qtcraft-nether_gold_ore) (2–6×), [Sandgolem](creatures.md#mob-qtcraft-sand_golem) (30 %)
 
 ### <a id="item-qtcraft-gray_dye"></a>Grauer Farbstoff
 
@@ -986,7 +986,7 @@ Die Träne eines Klagegeists, das Einzige, was von ihm bleibt. Sie fällt über 
 
 **Droppt aus**
 
-[Klagegeist](creatures.md#mob-qtcraft-wailer) (50 %)
+[Klagegeist](creatures.md#mob-qtcraft-wailer) (0–1×)
 
 ### <a id="item-qtcraft-bone"></a>Knochen
 
@@ -1003,7 +1003,7 @@ Lassen Skelette fallen. Daraus wird Knochenmehl.
 
 **Droppt aus**
 
-[Eiswanderer](creatures.md#mob-qtcraft-stray) (50 %), [Skelett](creatures.md#mob-qtcraft-skeleton) (50 %), [Verkohltes Skelett](creatures.md#mob-qtcraft-charred_skeleton) (0–2×)
+[Eiswanderer](creatures.md#mob-qtcraft-stray) (0–2×), [Skelett](creatures.md#mob-qtcraft-skeleton) (0–2×), [Verkohltes Skelett](creatures.md#mob-qtcraft-charred_skeleton) (0–2×)
 
 ### <a id="item-qtcraft-bone_meal"></a>Knochenmehl
 
@@ -1159,7 +1159,7 @@ Geschmolzenes Kupfer für Türen, Gitter, Ketten und Laternen.
 
 **Droppt aus**
 
-[Ertrunkener](creatures.md#mob-qtcraft-drowned) (11 %)
+[Ertrunkener](creatures.md#mob-qtcraft-drowned) (11 %, nur wenn ein Spieler tötet)
 
 ### <a id="item-qtcraft-copper_nugget"></a>Kupfernugget
 
@@ -1281,7 +1281,7 @@ Zähe Haut für Bücher; vorerst nur aus Fetzen zusammengesetzt.
 
 **Droppt aus**
 
-[Borstenkeiler](creatures.md#mob-qtcraft-bristleboar) (50 %), [Kuh](creatures.md#mob-qtcraft-cow) (50 %)
+[Borstenkeiler](creatures.md#mob-qtcraft-bristleboar) (0–1×), [Kuh](creatures.md#mob-qtcraft-cow) (0–2×)
 
 ### <a id="item-qtcraft-leather_scrap"></a>Lederfetzen
 
@@ -1724,7 +1724,7 @@ Wird mit dem Bogen geschossen. Sein Schaden wächst mit seiner Geschwindigkeit; 
 
 **Droppt aus**
 
-[Eiswanderer](creatures.md#mob-qtcraft-stray) (50 %), [Skelett](creatures.md#mob-qtcraft-skeleton) (50 %)
+[Eiswanderer](creatures.md#mob-qtcraft-stray) (0–2×), [Skelett](creatures.md#mob-qtcraft-skeleton) (0–2×)
 
 ### <a id="item-qtcraft-fire_resistance_tipped_arrow"></a>Pfeil der Feuerresistenz
 
@@ -2644,7 +2644,7 @@ Lassen Schattenwandler fallen. Mit der Benutzen-Taste geworfen, bringt sie dich 
 
 **Droppt aus**
 
-[Schattenwandler](creatures.md#mob-qtcraft-shadewalker) (50 %)
+[Schattenwandler](creatures.md#mob-qtcraft-shadewalker) (0–1×)
 
 ### <a id="item-qtcraft-shears"></a>Schere
 
@@ -2689,7 +2689,7 @@ Fällt von Schleimen.
 
 **Droppt aus**
 
-[Schleim](creatures.md#mob-qtcraft-slime)
+[Schleim](creatures.md#mob-qtcraft-slime) (0–2×)
 
 ### <a id="item-qtcraft-mundane_potion"></a>Schlichter Trank
 
@@ -2798,7 +2798,7 @@ Aus Kohle und Feuerstein, ergiebiger aus Funkengel und Kohle. Auch verpuffende k
 
 **Droppt aus**
 
-[Hexe](creatures.md#mob-qtcraft-witch) (0–2×), [Klagegeist](creatures.md#mob-qtcraft-wailer) (65 %, 30 %)
+[Hexe](creatures.md#mob-qtcraft-witch) (0–2×), [Klagegeist](creatures.md#mob-qtcraft-wailer) (0–2×)
 
 ### <a id="item-qtcraft-fishing_bobber"></a>Schwimmer
 
@@ -2881,7 +2881,7 @@ Spinnen lassen manchmal eines fallen. Sein Bild steht für Vergiftung neben den 
 
 **Droppt aus**
 
-[Hexe](creatures.md#mob-qtcraft-witch) (0–2×), [Höhlenspinne](creatures.md#mob-qtcraft-cave_spider) (33 %), [Spinne](creatures.md#mob-qtcraft-spider) (33 %)
+[Hexe](creatures.md#mob-qtcraft-witch) (0–2×), [Höhlenspinne](creatures.md#mob-qtcraft-cave_spider) (33,33 %, nur wenn ein Spieler tötet), [Spinne](creatures.md#mob-qtcraft-spider) (33,33 %, nur wenn ein Spieler tötet)
 
 ### <a id="item-qtcraft-stick"></a>Stock
 
@@ -2908,7 +2908,7 @@ Griff für Werkzeuge und Fackeln.
 
 **Droppt aus**
 
-[Hexe](creatures.md#mob-qtcraft-witch) (0–2×), [Toter Busch](blocks.md#block-qtcraft-dead_bush) (50 %)
+[Birkenlaub](blocks.md#block-qtcraft-birch_leaves) (1–2×, 2 %), [Dschungellaub](blocks.md#block-qtcraft-jungle_leaves) (1–2×, 2 %), [Eichenlaub](blocks.md#block-qtcraft-oak_leaves) (1–2×, 2 %), [Fichtennadeln](blocks.md#block-qtcraft-spruce_leaves) (1–2×, 2 %), [Hexe](creatures.md#mob-qtcraft-witch) (0–2×), [Toter Busch](blocks.md#block-qtcraft-dead_bush) (50 %)
 
 ### <a id="item-qtcraft-ink_sac"></a>Tintenbeutel
 
@@ -3803,7 +3803,7 @@ Findet sich in hohem Gras. Auf Ackerboden gepflanzt wachsen sie zu Weizen; auf f
 
 **Droppt aus**
 
-[Hohes Gras](blocks.md#block-qtcraft-tall_grass) (12,5 %), [Weizenpflanze](blocks.md#block-qtcraft-wheat_crop) (50 %)
+[Hohes Gras](blocks.md#block-qtcraft-tall_grass) (12,5 %), [Weizenpflanze](blocks.md#block-qtcraft-wheat_crop) (1–4×)
 
 ### <a id="item-qtcraft-white_dye"></a>Weißer Farbstoff
 

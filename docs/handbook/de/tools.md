@@ -460,7 +460,7 @@ Sehr schnell, aber weich: nach wenigen Einsätzen verbraucht und nur so stark wi
 
 **Droppt aus**
 
-[Hauerling-Recke](creatures.md#mob-qtcraft-tuskling_bruiser) (8,5 %)
+[Hauerling-Recke](creatures.md#mob-qtcraft-tuskling_bruiser) (8,5 %, nur wenn ein Spieler tötet)
 
 ### <a id="item-qtcraft-golden_leggings"></a>Goldbeinschutz
 
@@ -605,7 +605,7 @@ Weiches Gold: trifft wie ein Holzschwert und bricht bald.
 
 **Droppt aus**
 
-[Hauerling](creatures.md#mob-qtcraft-tuskling) (8,5 %), [Moderhauer](creatures.md#mob-qtcraft-rottusk) (4 %)
+[Hauerling](creatures.md#mob-qtcraft-tuskling) (8,5 %, nur wenn ein Spieler tötet), [Moderhauer](creatures.md#mob-qtcraft-rottusk) (8,5 %, nur wenn ein Spieler tötet)
 
 ### <a id="item-qtcraft-golden_pickaxe"></a>Goldspitzhacke
 

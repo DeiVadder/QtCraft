@@ -6,14 +6,23 @@
     "tool": "shovel",
     "drops": [
         {
-            "item": "gravel"
+            "item": "flint",
+            "fortune": {
+                "chances": [
+                    0.1,
+                    0.14285715,
+                    0.25,
+                    1.0
+                ]
+            }
         },
         {
-            "item": "flint",
-            "chance": 0.1
+            "item": "gravel",
+            "otherwise": true
         }
     ],
     "textures": {
         "all": "gravel"
-    }
+    },
+    "silkTouch": true
 }

@@ -31,5 +31,6 @@
     "itemTexture": "green_stained_glass",
     "textures": {
         "all": "green_stained_glass"
-    }
+    },
+    "silkTouch": true
 }

@@ -17,5 +17,6 @@
     ],
     "textures": {
         "all": "snow"
-    }
+    },
+    "silkTouch": true
 }

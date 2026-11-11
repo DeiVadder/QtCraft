@@ -78,7 +78,11 @@
     "drops": [
         {
             "item": "slimeball",
-            "count": 1
+            "count": 0,
+            "maxCount": 2,
+            "looting": {
+                "rounded": 1
+            }
         }
     ],
     "experience": [

@@ -15,5 +15,6 @@
         "top": "crimson_nylium",
         "bottom": "netherrack",
         "side": "crimson_nylium_side"
-    }
+    },
+    "silkTouch": true
 }

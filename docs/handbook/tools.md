@@ -246,7 +246,7 @@ Very fast but soft: it wears out after a few uses and only mines what wood can.
 
 **Dropped by**
 
-[Tuskling Bruiser](creatures.md#mob-qtcraft-tuskling_bruiser) (8.5 %)
+[Tuskling Bruiser](creatures.md#mob-qtcraft-tuskling_bruiser) (8.5 %, player kills only)
 
 ### <a id="item-qtcraft-golden_boots"></a>Golden boots
 
@@ -440,7 +440,7 @@ Soft gold: hits like a wooden sword and breaks soon.
 
 **Dropped by**
 
-[Rottusk](creatures.md#mob-qtcraft-rottusk) (4 %), [Tuskling](creatures.md#mob-qtcraft-tuskling) (8.5 %)
+[Rottusk](creatures.md#mob-qtcraft-rottusk) (8.5 %, player kills only), [Tuskling](creatures.md#mob-qtcraft-tuskling) (8.5 %, player kills only)
 
 ### <a id="item-qtcraft-iron_axe"></a>Iron axe
 

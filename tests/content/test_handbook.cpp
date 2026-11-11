@@ -609,9 +609,9 @@ private slots:
         QCOMPARE(fact(*zombie, u"Spawn light"_s)->value, u"block light up to 0"_s);
         QCOMPARE(fact(*zombie, u"Limit"_s)->value, u"all monsters together: 70 per 289 loaded chunks around the players"_s);
         QCOMPARE(fact(*zombie, u"Attack"_s)->value, u"3 damage within 1.6 m, every 1 s"_s);
-        // Rarely a carrot or a potato as well (decision E-294).
+        // Rarely an iron ingot, a carrot or a potato as well (decisions E-294, E-1253).
         QCOMPARE(targets(fact(*zombie, u"Drops"_s)->links),
-                 (QStringList{u"item:qtcraft:rotten_flesh"_s, u"item:qtcraft:carrot"_s, u"item:qtcraft:potato"_s}));
+                 (QStringList{u"item:qtcraft:rotten_flesh"_s, u"item:qtcraft:iron_ingot"_s, u"item:qtcraft:carrot"_s, u"item:qtcraft:potato"_s}));
         QVERIFY(section(*zombie, u"Appears on"_s)->links.isEmpty());
         QCOMPARE(section(*zombie, u"Appears on"_s)->text, u"Any solid, opaque block with a full top (no glass, leaves, ice or lower slab)."_s);
 

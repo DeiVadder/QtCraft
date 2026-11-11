@@ -4,17 +4,20 @@
 #include "server/items/QcServerExperience.h"
 
 #include "common/content/registry/QcSoundKeys.h"
+#include "common/gameplay/QcMending.h"
 #include "common/physics/QcPhysics.h"
 #include "server/core/QcServerClient.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"
+#include "server/gameplay/QcServerInventory.h"
 
 #include <algorithm>
 #include <cmath>
 
-QcServerExperience::QcServerExperience(QcServerState &state, QcServerSounds &sounds)
+QcServerExperience::QcServerExperience(QcServerState &state, QcServerSounds &sounds, QcServerInventory &inventory)
     : m_state(state)
     , m_sounds(sounds)
+    , m_inventory(inventory)
 {
 }
 
@@ -41,9 +44,31 @@ void QcServerExperience::collected(quint32 entityId, int points)
     for (const auto &client : m_state.clients()) {
         if (client->id == entityId) {
             m_sounds.play(QString::fromLatin1(QcSoundKeys::experienceOrb), client->motion.position, 0.5f);
-            givePoints(*client, points);
+            givePoints(*client, mend(*client, points));
         }
     }
+}
+
+int QcServerExperience::mend(QcServerClient &client, int points)
+{
+    // The reference's equipment slots: the hand and the armour (there is no second hand).
+    QList<QcItemStack> stacks{client.inventory.selectedStack()};
+    for (const QcItemStack &piece : client.equipment.stacks) {
+        stacks.append(piece);
+    }
+    const QcMending::Repair repaired = QcMending::repair(m_state.content(), stacks, points, m_state.random());
+    if (repaired.stacks == stacks) {
+        return repaired.points;
+    }
+
+    client.inventory.setSlot(client.inventory.selectedHotbarSlot(), repaired.stacks.at(0));
+    QcEquipment equipment = client.equipment;
+    for (std::size_t slot = 0; slot < QcEquipment::slotCount; ++slot) {
+        equipment.stacks.at(slot) = repaired.stacks.at(static_cast<qsizetype>(slot) + 1);
+    }
+    m_inventory.setEquipment(client, equipment);
+    m_inventory.send(client);
+    return repaired.points;
 }
 
 void QcServerExperience::givePoints(QcServerClient &client, qint64 points)

@@ -3,6 +3,7 @@
 
 #include "common/content/mobs/QcMobReader.h"
 
+#include "common/content/blocks/QcDropBonusParser.h"
 #include "common/content/items/QcEffectDefinition.h"
 #include "common/content/registry/QcContentFields.h"
 #include "common/content/registry/QcContentNames.h"
@@ -72,12 +73,14 @@ QList<QcItemDrop> parseDrops(const QJsonValue &drops, const QString &packNamespa
     for (const auto &entry : list) {
         const QJsonObject dropJson = entry.toObject();
         QcJsonFieldReader dropReader{dropJson, reader.context, {}};
-        const QcItemDrop drop{.item = dropReader.name(u"item"_s, packNamespace),
-                              .count = dropReader.integer(u"count"_s, 1, 0, 64),
-                              .chance = dropReader.number(u"chance"_s, 1.0, 0.0, 1.0),
-                              .maxCount = dropReader.integer(u"maxCount"_s, 0, 0, 64),
-                              .byPlayer = dropReader.boolean(u"byPlayer"_s, false),
-                              .table = dropReader.name(u"table"_s, packNamespace)};
+        const QcItemDrop plain{.item = dropReader.name(u"item"_s, packNamespace),
+                               .count = dropReader.integer(u"count"_s, 1, 0, 64),
+                               .chance = dropReader.number(u"chance"_s, 1.0, 0.0, 1.0),
+                               .maxCount = dropReader.integer(u"maxCount"_s, 0, 0, 64),
+                               .byPlayer = dropReader.boolean(u"byPlayer"_s, false),
+                               .table = dropReader.name(u"table"_s, packNamespace)};
+        // Looting raises it (decision E-1253).
+        const QcItemDrop drop = QcDropBonusParser::withBonus(plain, dropReader, u"looting"_s);
         if (!entry.isObject() || !dropReader.ok() || drop.item.isEmpty() == drop.table.isEmpty()) {
             // A problem inside the entry comes first; it names the place itself.
             reader.adopt(dropReader);

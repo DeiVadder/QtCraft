@@ -1,0 +1,59 @@
+{
+    "name": "fishing_junk",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "item": "lily_pad",
+                    "weight": 17
+                },
+                {
+                    "item": "leather_boots",
+                    "weight": 10
+                },
+                {
+                    "item": "leather",
+                    "weight": 10
+                },
+                {
+                    "item": "bone",
+                    "weight": 10
+                },
+                {
+                    "item": "water_bottle",
+                    "weight": 10
+                },
+                {
+                    "item": "string",
+                    "weight": 5
+                },
+                {
+                    "item": "fishing_rod",
+                    "weight": 2
+                },
+                {
+                    "item": "bowl",
+                    "weight": 10
+                },
+                {
+                    "item": "stick",
+                    "weight": 5
+                },
+                {
+                    "item": "ink_sac",
+                    "weight": 1,
+                    "count": 10
+                },
+                {
+                    "item": "tripwire_hook",
+                    "weight": 10
+                },
+                {
+                    "item": "rotten_flesh",
+                    "weight": 10
+                }
+            ]
+        }
+    ]
+}

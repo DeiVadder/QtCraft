@@ -10,6 +10,7 @@
 #include "common/content/blockbehaviour/QcSpawnerDefinition.h"
 #include "common/content/blocks/QcAnchorDefinition.h"
 #include "common/content/blocks/QcBlockProperty.h"
+#include "common/content/blocks/QcItemDrop.h"
 #include "common/content/blocks/QcShapeCondition.h"
 #include "common/content/blocks/QcShapeDefinition.h"
 #include "common/content/items/QcAnvilSwap.h"
@@ -95,33 +96,6 @@ enum class QcBlockSoundAction : quint8 {
 /*! Number of values of QcBlockSoundAction. */
 inline constexpr int qcBlockSoundActionCount = 4;
 
-/*! \brief An item that a block (or other content) drops, with count, chance and conditions. */
-struct QcItemDrop
-{
-    /*! Qualified name of the dropped item (\c {"item"}). */
-    QString item;
-    /*! Number of items dropped (\c {"count"}, 1 to 64 for blocks). */
-    int count = 1;
-    /*! Probability in [0, 1] that this drop appears at all. */
-    double chance = 1.0;
-    /*! Block drops only: states that drop it (every condition holds); empty for all states.
-        Server side only (crops drop their harvest only when ripe, decision E-289). */
-    QList<QcShapeCondition> when = {}; // NOLINT(readability-redundant-member-init): keeps aggregate initialisations warning-free
-    /*! More than \c {count} items, chosen evenly between \c {count} and this (lapis lazuli drops
-        4 to 9, a squid 1 to 3 ink sacs); 0 for exactly \c {count}. A later fortune enchantment
-        raises it. */
-    int maxCount = 0;
-    /*! Creature drops only: it drops only when a player dealt the killing blow (\c {"byPlayer"},
-        decision E-1059). Server side only. */
-    bool byPlayer = false;
-    /*! Creature drops only: the loot table (QcLootTables) drawn instead of an \c {item}
-        (\c {"table"}, decision E-1106; the witch's draws). Server side only. */
-    QString table = {}; // NOLINT(readability-redundant-member-init): keeps aggregate initialisations warning-free
-
-    /*! Returns the most items this drop gives. */
-    int mostCount() const { return std::max(count, maxCount); }
-};
-
 /*! \brief A sign (decision E-766): \c {lines} lines of at most \c {lineLength} characters that
     players write and everyone sees (QcSignTexts on the server, QcMsg::SignText); 0 lines: no sign.
 
@@ -185,6 +159,11 @@ struct QcBlockDefinition
     int toolLevel = 0;
     /*! Items dropped when broken (\c {"drops"}, at most 64 entries). */
     QList<QcItemDrop> drops;
+    /*! The item it drops instead of its drops when a tool with silk touch mines it
+        (\c {"silkTouch"}: \c {true} for its own item, or an item name; decision E-1250), without
+        experience and without letting an infested creature out; empty: silk touch changes
+        nothing. Server side only. */
+    QString silkTouchDrop;
     /*! Experience points mining it gives as orbs, with a tool that gets its drops (ores;
         decision E-398). Server side only. */
     QcExperienceDrop experience;

@@ -621,7 +621,7 @@ Laub zerfällt nach und nach, wenn kein Stamm mehr in der Nähe ist. Manchmal f�
 | ID | `qtcraft:birch_leaves` |
 | Härte | 0,2 |
 | Abbauen mit der Hand | 0,3 s |
-| Beute | [Birkensetzling](#block-qtcraft-birch_sapling) (8 %) |
+| Beute | [Birkensetzling](#block-qtcraft-birch_sapling) (5 %), [Stock](items.md#item-qtcraft-stick) (1–2×, 2 %) |
 | Lichtdämpfung | 1 von 15 |
 | Brennbar | fängt Feuer 30, brennt ab 60 (0 bis 100) |
 | Klang | Gras und Pflanzen |
@@ -686,7 +686,7 @@ Auf Gras oder Erde gepflanzt wächst er nach einer Weile zu einer Birke.
 
 **Droppt aus**
 
-[Birkenlaub](#block-qtcraft-birch_leaves) (8 %)
+[Birkenlaub](#block-qtcraft-birch_leaves) (5 %)
 
 ### <a id="block-qtcraft-birch_log"></a>Birkenstamm
 
@@ -1047,7 +1047,7 @@ Neun Packeis, zum rutschigsten Block gepresst: Körper, Items und Loren rutschen
 | Abbauen mit der Hand | 4,2 s |
 | Werkzeug | Spitzhacke (schneller, nicht nötig) |
 | Abbauen mit dem besten Werkzeug | 0,35 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
-| Beute | [Blaues Eis](#block-qtcraft-blue_ice) |
+| Beute | nichts |
 | Rutschig: Tempo, das je Tick darauf bleibt | 90 % |
 | Klang | Glas |
 
@@ -1757,7 +1757,7 @@ Laub zerfällt nach und nach, wenn kein Stamm mehr in der Nähe ist. Manchmal f�
 | ID | `qtcraft:jungle_leaves` |
 | Härte | 0,2 |
 | Abbauen mit der Hand | 0,3 s |
-| Beute | [Dschungelsetzling](#block-qtcraft-jungle_sapling) (2,5 %) |
+| Beute | [Dschungelsetzling](#block-qtcraft-jungle_sapling) (2,5 %), [Stock](items.md#item-qtcraft-stick) (1–2×, 2 %) |
 | Lichtdämpfung | 1 von 15 |
 | Brennbar | fängt Feuer 30, brennt ab 60 (0 bis 100) |
 | Klang | Gras und Pflanzen |
@@ -2086,7 +2086,7 @@ Laub zerfällt nach und nach, wenn kein Stamm mehr in der Nähe ist. Manchmal f�
 | ID | `qtcraft:oak_leaves` |
 | Härte | 0,2 |
 | Abbauen mit der Hand | 0,3 s |
-| Beute | [Eichensetzling](#block-qtcraft-oak_sapling) (8 %), [Apfel](food.md#item-qtcraft-apple) (2 %) |
+| Beute | [Eichensetzling](#block-qtcraft-oak_sapling) (5 %), [Stock](items.md#item-qtcraft-stick) (1–2×, 2 %), [Apfel](food.md#item-qtcraft-apple) (0,5 %) |
 | Lichtdämpfung | 1 von 15 |
 | Brennbar | fängt Feuer 30, brennt ab 60 (0 bis 100) |
 | Klang | Gras und Pflanzen |
@@ -2151,7 +2151,7 @@ Auf Gras oder Erde gepflanzt wächst er nach einer Weile zu einer Eiche.
 
 **Droppt aus**
 
-[Eichenlaub](#block-qtcraft-oak_leaves) (8 %)
+[Eichenlaub](#block-qtcraft-oak_leaves) (5 %)
 
 ### <a id="block-qtcraft-oak_log"></a>Eichenstamm
 
@@ -3303,7 +3303,7 @@ Laub zerfällt nach und nach, wenn kein Stamm mehr in der Nähe ist. Manchmal f�
 | ID | `qtcraft:spruce_leaves` |
 | Härte | 0,2 |
 | Abbauen mit der Hand | 0,3 s |
-| Beute | [Fichtensetzling](#block-qtcraft-spruce_sapling) (8 %) |
+| Beute | [Fichtensetzling](#block-qtcraft-spruce_sapling) (5 %), [Stock](items.md#item-qtcraft-stick) (1–2×, 2 %) |
 | Lichtdämpfung | 1 von 15 |
 | Brennbar | fängt Feuer 30, brennt ab 60 (0 bis 100) |
 | Klang | Gras und Pflanzen |
@@ -3368,7 +3368,7 @@ Auf Gras, Erde oder Schnee gepflanzt wächst er nach einer Weile zu einer Fichte
 
 **Droppt aus**
 
-[Fichtennadeln](#block-qtcraft-spruce_leaves) (8 %)
+[Fichtennadeln](#block-qtcraft-spruce_leaves) (5 %)
 
 ### <a id="block-qtcraft-spruce_log"></a>Fichtenstamm
 
@@ -4489,7 +4489,7 @@ Neun Goldbarren als Block; zurück ergibt er alle neun.
 
 ### <a id="block-qtcraft-gilded_blackstone"></a>Golddurchzogener Schwarzstein
 
-Schwarzstein mit Goldadern. Abgebaut lässt er sich selbst fallen.
+Schwarzstein mit Goldadern. Abgebaut gibt er mit 10 % Wahrscheinlichkeit zwei bis fünf Goldklumpen (mit Glück öfter), sonst sich selbst.
 
 | | |
 |---|---|
@@ -4498,7 +4498,7 @@ Schwarzstein mit Goldadern. Abgebaut lässt er sich selbst fallen.
 | Abbauen mit der Hand | 7,5 s |
 | Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
 | Abbauen mit dem besten Werkzeug | 0,19 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
-| Beute | [Golddurchzogener Schwarzstein](#block-qtcraft-gilded_blackstone) |
+| Beute | [Goldnugget](items.md#item-qtcraft-gold_nugget) (2–5×, 10 %), [Golddurchzogener Schwarzstein](#block-qtcraft-gilded_blackstone) (sonst) |
 | Beute ohne passendes Werkzeug | nichts |
 | Klang | Schwarzstein |
 
@@ -6321,14 +6321,14 @@ Niedriger Bewuchs auf den Böden der Netherwälder.
 
 ### <a id="block-qtcraft-carrot_crop"></a>Karottenpflanze
 
-Wächst aus einer Karotte auf Ackerboden in vier Stufen. Reife Pflanzen geben zwei bis vier Karotten.
+Wächst aus einer Karotte auf Ackerboden in vier Stufen. Reife Pflanzen geben zwei bis fünf Karotten.
 
 | | |
 |---|---|
 | ID | `qtcraft:carrot_crop` |
 | Härte | 0 |
 | Abbauen mit der Hand | 0,05 s |
-| Beute | [Karotte](food.md#item-qtcraft-carrot) (solange unreif), [Karotte](food.md#item-qtcraft-carrot) (2×, wenn reif), [Karotte](food.md#item-qtcraft-carrot) (50 %, wenn reif), [Karotte](food.md#item-qtcraft-carrot) (50 %, wenn reif) |
+| Beute | [Karotte](food.md#item-qtcraft-carrot) (solange unreif), [Karotte](food.md#item-qtcraft-carrot) (2–5×, wenn reif) |
 | Lichtdämpfung | 0 von 15 |
 | Fest | nein |
 | Braucht Halt | steht nur auf: [Ackerboden](#block-qtcraft-farmland) |
@@ -6341,14 +6341,14 @@ Wächst aus einer Karotte auf Ackerboden in vier Stufen. Reife Pflanzen geben zw
 
 ### <a id="block-qtcraft-potato_crop"></a>Kartoffelpflanze
 
-Wächst aus einer Kartoffel auf Ackerboden in vier Stufen. Reife Pflanzen geben zwei bis vier Kartoffeln.
+Wächst aus einer Kartoffel auf Ackerboden in vier Stufen. Reife Pflanzen geben zwei bis fünf Kartoffeln.
 
 | | |
 |---|---|
 | ID | `qtcraft:potato_crop` |
 | Härte | 0 |
 | Abbauen mit der Hand | 0,05 s |
-| Beute | [Kartoffel](food.md#item-qtcraft-potato) (solange unreif), [Kartoffel](food.md#item-qtcraft-potato) (2×, wenn reif), [Kartoffel](food.md#item-qtcraft-potato) (50 %, wenn reif), [Kartoffel](food.md#item-qtcraft-potato) (50 %, wenn reif) |
+| Beute | [Kartoffel](food.md#item-qtcraft-potato) (solange unreif), [Kartoffel](food.md#item-qtcraft-potato) (2–5×, wenn reif) |
 | Lichtdämpfung | 0 von 15 |
 | Fest | nein |
 | Braucht Halt | steht nur auf: [Ackerboden](#block-qtcraft-farmland) |
@@ -6422,7 +6422,7 @@ Eine Eisenkette, die entlang der Fläche verläuft, auf die du sie setzt: aufrec
 
 ### <a id="block-qtcraft-gravel"></a>Kies
 
-Lose Steine, die fallen, wenn nichts sie hält. Ab und zu fällt dabei auch ein Feuerstein heraus.
+Lose Steine, die fallen, wenn nichts sie hält. Abgebaut lässt er sich selbst fallen, ab und zu stattdessen einen Feuerstein (mit Glück III immer).
 
 | | |
 |---|---|
@@ -6431,7 +6431,7 @@ Lose Steine, die fallen, wenn nichts sie hält. Ab und zu fällt dabei auch ein 
 | Abbauen mit der Hand | 0,9 s |
 | Werkzeug | Schaufel (schneller, nicht nötig) |
 | Abbauen mit dem besten Werkzeug | 0,08 s: [Goldschaufel](tools.md#item-qtcraft-golden_shovel) |
-| Beute | [Kies](#block-qtcraft-gravel), [Feuerstein](items.md#item-qtcraft-flint) (10 %) |
+| Beute | [Feuerstein](items.md#item-qtcraft-flint) (10 %), [Kies](#block-qtcraft-gravel) (sonst) |
 | Fällt ohne Stütze | ja |
 | Klang | Kies |
 
@@ -7771,7 +7771,7 @@ Wächst neben einem Melonenstängel und wild in Wäldern und Sümpfen. Zerfällt
 | Abbauen mit der Hand | 1,5 s |
 | Werkzeug | Axt (schneller, nicht nötig) |
 | Abbauen mit dem besten Werkzeug | 0,13 s: [Goldaxt](tools.md#item-qtcraft-golden_axe) |
-| Beute | [Melonenscheibe](food.md#item-qtcraft-melon_slice) (3×), [Melonenscheibe](food.md#item-qtcraft-melon_slice) (50 %), [Melonenscheibe](food.md#item-qtcraft-melon_slice) (50 %), [Melonenscheibe](food.md#item-qtcraft-melon_slice) (50 %), [Melonenscheibe](food.md#item-qtcraft-melon_slice) (50 %) |
+| Beute | [Melonenscheibe](food.md#item-qtcraft-melon_slice) (3–7×) |
 | Klang | Holz |
 
 **Herstellung**
@@ -9112,7 +9112,7 @@ So fest gepresstes Eis, dass es weder Licht durchlässt noch schmilzt. Rutschig 
 | Abbauen mit der Hand | 0,75 s |
 | Werkzeug | Spitzhacke (schneller, nicht nötig) |
 | Abbauen mit dem besten Werkzeug | 0,06 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
-| Beute | [Packeis](#block-qtcraft-packed_ice) |
+| Beute | nichts |
 | Rutschig: Tempo, das je Tick darauf bleibt | 89,18 % |
 | Klang | Glas |
 
@@ -11962,7 +11962,7 @@ Erz tief unten, das Signalstaub gibt; braucht eine Eisenspitzhacke.
 | Abbauen mit der Hand | 15 s |
 | Werkzeug | Spitzhacke, Stufe 2 oder besser (nötig für Beute) |
 | Abbauen mit dem besten Werkzeug | 0,5 s: [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) |
-| Beute | [Signalstaub](#block-qtcraft-signal_dust) (4×), [Signalstaub](#block-qtcraft-signal_dust) (50 %) |
+| Beute | [Signalstaub](#block-qtcraft-signal_dust) (4–5×) |
 | Beute ohne passendes Werkzeug | nichts |
 | Klang | Stein |
 
@@ -12195,7 +12195,7 @@ Die Leitung jeder Schaltung. Sie trägt ein Signal der Stärke 15 von einer Quel
 
 **Droppt aus**
 
-[Hexe](creatures.md#mob-qtcraft-witch) (0–2×), [Signalerz](#block-qtcraft-signal_ore) (4×, 50 %)
+[Hexe](creatures.md#mob-qtcraft-witch) (0–2×), [Signalerz](#block-qtcraft-signal_ore) (4–5×)
 
 ### <a id="block-qtcraft-signal_dust_block"></a>Signalstaubblock
 
@@ -13644,7 +13644,7 @@ Wächst aus Weizenkörnern auf Ackerboden in acht Stufen. Reifer Weizen gibt Wei
 | ID | `qtcraft:wheat_crop` |
 | Härte | 0 |
 | Abbauen mit der Hand | 0,05 s |
-| Beute | [Weizenkörner](items.md#item-qtcraft-wheat_seeds) (solange unreif), [Weizen](items.md#item-qtcraft-wheat) (wenn reif), [Weizenkörner](items.md#item-qtcraft-wheat_seeds) (wenn reif), [Weizenkörner](items.md#item-qtcraft-wheat_seeds) (50 %, wenn reif), [Weizenkörner](items.md#item-qtcraft-wheat_seeds) (50 %, wenn reif) |
+| Beute | [Weizenkörner](items.md#item-qtcraft-wheat_seeds) (solange unreif), [Weizen](items.md#item-qtcraft-wheat) (wenn reif), [Weizenkörner](items.md#item-qtcraft-wheat_seeds) (1–4×, wenn reif) |
 | Lichtdämpfung | 0 von 15 |
 | Fest | nein |
 | Braucht Halt | steht nur auf: [Ackerboden](#block-qtcraft-farmland) |
@@ -13815,7 +13815,7 @@ Weicher Block vom Schaf; jede Wolle lässt sich mit einem Farbstoff färben.
 
 **Droppt aus**
 
-[Schaf](creatures.md#mob-qtcraft-sheep) (50 %)
+[Schaf](creatures.md#mob-qtcraft-sheep)
 
 ### <a id="block-qtcraft-white_concrete"></a>Weißer Beton
 

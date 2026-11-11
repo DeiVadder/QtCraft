@@ -18,7 +18,7 @@ Eichenlaub lässt hin und wieder einen fallen.
 
 **Droppt aus**
 
-[Eichenlaub](blocks.md#block-qtcraft-oak_leaves) (2 %)
+[Eichenlaub](blocks.md#block-qtcraft-oak_leaves) (0,5 %)
 
 ### <a id="item-qtcraft-bread"></a>Brot
 
@@ -185,7 +185,7 @@ Ein Happen und die Saat von Karottenpflanzen. Schweine lieben sie.
 
 **Droppt aus**
 
-[Karottenpflanze](blocks.md#block-qtcraft-carrot_crop) (2×, 50 %), [Wilde Karotten](blocks.md#block-qtcraft-wild_carrots) (50 %), [Wüstenzombie](creatures.md#mob-qtcraft-husk) (2,5 %), [Zombie](creatures.md#mob-qtcraft-zombie) (2,5 %)
+[Karottenpflanze](blocks.md#block-qtcraft-carrot_crop) (2–5×), [Wilde Karotten](blocks.md#block-qtcraft-wild_carrots) (50 %), [Wüstenzombie](creatures.md#mob-qtcraft-husk) (2,5 %, nur wenn ein Spieler tötet), [Zombie](creatures.md#mob-qtcraft-zombie) (2,5 %, nur wenn ein Spieler tötet)
 
 ### <a id="item-qtcraft-potato"></a>Kartoffel
 
@@ -212,7 +212,7 @@ Roh kaum sättigend; auf Ackerboden pflanzen oder im Ofen backen.
 
 **Droppt aus**
 
-[Kartoffelpflanze](blocks.md#block-qtcraft-potato_crop) (2×, 50 %), [Wilde Kartoffeln](blocks.md#block-qtcraft-wild_potatoes) (50 %), [Wüstenzombie](creatures.md#mob-qtcraft-husk) (2,5 %), [Zombie](creatures.md#mob-qtcraft-zombie) (2,5 %)
+[Kartoffelpflanze](blocks.md#block-qtcraft-potato_crop) (2–5×), [Wilde Kartoffeln](blocks.md#block-qtcraft-wild_potatoes) (50 %), [Wüstenzombie](creatures.md#mob-qtcraft-husk) (2,5 %, nur wenn ein Spieler tötet), [Zombie](creatures.md#mob-qtcraft-zombie) (2,5 %, nur wenn ein Spieler tötet)
 
 ### <a id="item-qtcraft-pumpkin_pie"></a>Kürbiskuchen
 
@@ -249,7 +249,7 @@ Ein saftiger Bissen; neun ergeben wieder eine ganze Melone.
 
 **Droppt aus**
 
-[Melone](blocks.md#block-qtcraft-melon) (3×, 50 %)
+[Melone](blocks.md#block-qtcraft-melon) (3–7×)
 
 ### <a id="item-qtcraft-baked_potato"></a>Ofenkartoffel
 
@@ -369,7 +369,7 @@ Fleisch eines Schafs; im Ofen gebraten besser.
 
 **Droppt aus**
 
-[Schaf](creatures.md#mob-qtcraft-sheep) (50 %)
+[Schaf](creatures.md#mob-qtcraft-sheep) (1–2×)
 
 ### <a id="item-qtcraft-raw_chicken"></a>Rohes Hühnchen
 
@@ -421,7 +421,7 @@ Fleisch einer Kuh; im Ofen gebraten wird ein sättigendes Steak daraus.
 
 **Droppt aus**
 
-[Kuh](creatures.md#mob-qtcraft-cow) (50 %)
+[Kuh](creatures.md#mob-qtcraft-cow) (1–3×)
 
 ### <a id="item-qtcraft-raw_porkchop"></a>Rohes Schweinefleisch
 
@@ -447,7 +447,7 @@ Nahrung vom Schwein; im Ofen gebraten sättigt es mehr.
 
 **Droppt aus**
 
-[Borstenkeiler](creatures.md#mob-qtcraft-bristleboar) (2–4×), [Schwein](creatures.md#mob-qtcraft-pig) (2×)
+[Borstenkeiler](creatures.md#mob-qtcraft-bristleboar) (2–4×), [Schwein](creatures.md#mob-qtcraft-pig) (1–3×)
 
 ### <a id="item-qtcraft-cooked_beef"></a>Steak
 
@@ -495,4 +495,4 @@ Fällt von Zombies. Kaum Nahrung.
 
 **Droppt aus**
 
-[Ertrunkener](creatures.md#mob-qtcraft-drowned), [Moderhauer](creatures.md#mob-qtcraft-rottusk), [Wüstenzombie](creatures.md#mob-qtcraft-husk), [Zombie](creatures.md#mob-qtcraft-zombie)
+[Ertrunkener](creatures.md#mob-qtcraft-drowned) (0–2×), [Moderhauer](creatures.md#mob-qtcraft-rottusk) (0–1×), [Wüstenzombie](creatures.md#mob-qtcraft-husk) (0–2×), [Zombie](creatures.md#mob-qtcraft-zombie) (0–2×)

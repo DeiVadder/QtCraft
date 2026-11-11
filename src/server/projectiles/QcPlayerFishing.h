@@ -5,6 +5,7 @@
 
 #include "common/content/items/QcProjectileDefinition.h"
 #include "common/core/QcBlockPos.h"
+#include "common/gameplay/QcItemStack.h"
 
 #include <QRandomGenerator>
 
@@ -51,11 +52,12 @@ public:
     void tick();
 
     /*! Returns the ticks of a wait drawn from \a random for \a rod, in rain when \a raining (at
-        least one tick). */
-    static int waitTicks(const QcFishingDefinition &rod, bool raining, QRandomGenerator &random);
-    /*! Returns the loot entry of \a rod that \a random draws by weight; nullptr for an empty
-        table. */
-    static const QcFishingLoot *draw(const QcFishingDefinition &rod, QRandomGenerator &random);
+        least one tick); \a lure (its level on the rod, decision E-1255) takes
+        QcEnchanting::lureSeconds per level off, down to QcEnchanting::lureShortestSeconds. */
+    static int waitTicks(const QcFishingDefinition &rod, bool raining, QRandomGenerator &random, int lure = 0);
+    /*! Returns the loot entry of \a rod that \a random draws by weight at \a luck (luck of the
+        sea, QcFishingLoot::weightAt, decision E-1255); nullptr for an empty table. */
+    static const QcFishingLoot *draw(const QcFishingDefinition &rod, QRandomGenerator &random, int luck = 0);
 
 private:
     bool cast(QcServerClient &client, const QcFishingDefinition &rod);
@@ -65,6 +67,8 @@ private:
     void bite(QcServerClient &client, QcProjectile &bobber, const QcFishingDefinition &rod);
     // Throws the catch from the bobber towards the player.
     void land(const QcServerClient &client, const QcProjectile &bobber, const QcFishingLoot &loot);
+    // Throws `stack` from the bobber to the player.
+    void throwCatch(const QcServerClient &client, const QcProjectile &bobber, const QcItemStack &stack);
     // The rod in the player's hand, while it is still the slot the bobber was cast from.
     const QcFishingDefinition *rodOf(const QcServerClient &client) const;
     QcProjectile *bobberOf(const QcServerClient &client);

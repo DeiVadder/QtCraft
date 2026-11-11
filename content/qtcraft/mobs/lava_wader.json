@@ -268,15 +268,11 @@
     "drops": [
         {
             "item": "string",
-            "count": 2
-        },
-        {
-            "item": "string",
-            "chance": 0.5
-        },
-        {
-            "item": "string",
-            "chance": 0.5
+            "count": 2,
+            "maxCount": 5,
+            "looting": {
+                "rounded": 1
+            }
         }
     ],
     "experience": 3

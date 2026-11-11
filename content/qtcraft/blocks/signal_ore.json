@@ -7,12 +7,11 @@
     "drops": [
         {
             "item": "signal_dust",
-            "count": 4
-        },
-        {
-            "item": "signal_dust",
-            "count": 1,
-            "chance": 0.5
+            "count": 4,
+            "maxCount": 5,
+            "fortune": {
+                "uniform": 1
+            }
         }
     ],
     "experience": [
@@ -21,5 +20,6 @@
     ],
     "textures": {
         "all": "signal_ore"
-    }
+    },
+    "silkTouch": true
 }

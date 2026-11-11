@@ -11,5 +11,6 @@
     },
     "textures": {
         "all": "stone_bricks"
-    }
+    },
+    "silkTouch": "stone_bricks"
 }

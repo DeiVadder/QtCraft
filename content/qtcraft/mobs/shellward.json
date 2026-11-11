@@ -162,7 +162,10 @@
     "drops": [
         {
             "item": "shellward_shell",
-            "chance": 0.5
+            "chance": 0.5,
+            "looting": {
+                "chancePerLevel": 0.0625
+            }
         }
     ],
     "experience": 5

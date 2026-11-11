@@ -515,7 +515,9 @@ private slots:
         QVERIFY(m_client->sounds.contains(definition.deathSound));
         const std::optional<QcItemId> loot = m_content->itemId(definition.drops.constFirst().item);
         QVERIFY(loot);
-        QCOMPARE(droppedCount(*loot), definition.drops.constFirst().count);
+        // 1 to 3 porkchops (decision E-1253).
+        const QcItemDrop &drop = definition.drops.constFirst();
+        QVERIFY(droppedCount(*loot) >= drop.count && droppedCount(*loot) <= drop.mostCount());
     }
 
     // Flint and steel on magma lights an eternal fire: it needs no room in the caps and keeps none,

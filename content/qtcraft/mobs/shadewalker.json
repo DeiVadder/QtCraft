@@ -83,7 +83,11 @@
     "drops": [
         {
             "item": "shade_pearl",
-            "chance": 0.5
+            "count": 0,
+            "maxCount": 1,
+            "looting": {
+                "rounded": 1
+            }
         }
     ],
     "experience": 5

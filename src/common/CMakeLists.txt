@@ -45,6 +45,8 @@ target_sources(qc_common PRIVATE
     content/blocks/QcBlockState.h
     content/blocks/QcBlockStateTable.h content/blocks/QcBlockStateTable.cpp
     content/blocks/QcBlockTextureParser.h content/blocks/QcBlockTextureParser.cpp
+    content/blocks/QcDropBonusParser.h content/blocks/QcDropBonusParser.cpp
+    content/blocks/QcItemDrop.h
     content/blocks/QcMaterialDefinition.h
     content/blocks/QcMaterialParser.h content/blocks/QcMaterialParser.cpp
     content/blocks/QcPartFamily.h
@@ -252,6 +254,7 @@ target_sources(qc_common PRIVATE
     gameplay/QcContainerCrafting.h gameplay/QcContainerCrafting.cpp
     gameplay/QcCrafting.h gameplay/QcCrafting.cpp
     gameplay/QcCreativeCatalog.h gameplay/QcCreativeCatalog.cpp
+    gameplay/QcDropRolls.h gameplay/QcDropRolls.cpp
     gameplay/QcEffectRules.h gameplay/QcEffectRules.cpp
     gameplay/QcEnchanting.h gameplay/QcEnchanting.cpp
     gameplay/QcEnchantingTable.h gameplay/QcEnchantingTable.cpp
@@ -264,6 +267,7 @@ target_sources(qc_common PRIVATE
     gameplay/QcItemStack.h gameplay/QcItemStack.cpp
     gameplay/QcKeyBindings.h gameplay/QcKeyBindings.cpp
     gameplay/QcLootEnchanting.h gameplay/QcLootEnchanting.cpp
+    gameplay/QcMending.h gameplay/QcMending.cpp
     gameplay/QcMining.h gameplay/QcMining.cpp
     gameplay/QcPortableContainers.h gameplay/QcPortableContainers.cpp
     gameplay/QcQuickMove.h gameplay/QcQuickMove.cpp

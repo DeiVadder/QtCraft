@@ -29,10 +29,25 @@ enum class QcEnchantmentEffect : quint8 {
     /*! Curse of vanishing (decision E-1242): the item is gone when the player dies instead of
         dropping. */
     Vanishing,
+    /*! Silk touch (decision E-1250): a mined block drops itself (QcBlockDefinition::silkTouchDrop)
+        instead of its drops, without experience. */
+    SilkTouch,
+    /*! Fortune (decision E-1251): more block drops by the drop's bonus (QcDropBonus). */
+    Fortune,
+    /*! Looting (decision E-1253): more creature drops by the drop's bonus, for blows by hand. */
+    Looting,
+    /*! Mending (decision E-1254): collected experience repairs the item, 2 durability per point
+        (QcMending). */
+    Mending,
+    /*! Luck of the sea (decision E-1255): the catch's luck, 1 per level, shifts the rod's loot
+        towards treasure (QcFishingLoot::quality). */
+    LuckOfTheSea,
+    /*! Lure (decision E-1255): a fish bites QcEnchanting::lureSeconds sooner per level. */
+    Lure,
 };
 
 /*! The last effect (QcEnchantmentEffect), for checks of a number read from a stream. */
-inline constexpr QcEnchantmentEffect qcLastEnchantmentEffect = QcEnchantmentEffect::Vanishing;
+inline constexpr QcEnchantmentEffect qcLastEnchantmentEffect = QcEnchantmentEffect::Lure;
 
 /*! \brief An enchantment (enchantments/<name>.json, decision E-864), as in the reference game.
 
@@ -67,8 +82,8 @@ struct QcEnchantmentDefinition
     /*! Item kinds it applies to at the anvil and on loot (QcEnchanting::kindsOf), 1 to
         maxItemKinds of: a tool category ("pickaxe", "axe", "shovel", "hoe", "shears"), "digger"
         (pickaxe, axe, shovel, hoe), "weapon", "armour", "armour_head" … "armour_feet",
-        "launcher", "durable", or an item tag as \c {"#<tag>"}, qualified with the pack's
-        namespace when it names none (decision E-1240). */
+        "launcher", "durable", "fishing_rod" (decision E-1255), or an item tag as \c {"#<tag>"},
+        qualified with the pack's namespace when it names none (decision E-1240). */
     QStringList items;
     /*! The kinds the enchanting table offers it for (\c {"tableItems"}, the reference's primary
         items; same entries as items, at most maxItemKinds); empty: the same as items. */

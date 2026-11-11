@@ -434,8 +434,12 @@
     "drops": [
         {
             "item": "ember_rod",
-            "chance": 0.5,
-            "byPlayer": true
+            "count": 0,
+            "maxCount": 1,
+            "byPlayer": true,
+            "looting": {
+                "rounded": 1
+            }
         }
     ],
     "experience": 10

@@ -314,12 +314,12 @@ private slots:
         }
         QVERIFY(items.contains(u"qtcraft:bone"_s) && items.contains(u"qtcraft:arrow"_s));
 
-        // Chances of creature drops come from the data (the zombie's carrot; feathers come from
-        // chickens, decision E-452).
+        // Chances of creature drops come from the data (the zombie's rare drop: a carrot, a potato
+        // or an iron ingot, decision E-1253; feathers come from chickens, decision E-452).
         const QList<QcItemDrop> &zombie = m_content->mobs()[type("zombie")].drops;
-        const auto carrot = std::ranges::find(zombie, u"qtcraft:carrot"_s, &QcItemDrop::item);
-        QVERIFY(carrot != zombie.end());
-        QCOMPARE(carrot->chance, 0.025);
+        const auto rare = std::ranges::find(zombie, u"qtcraft:zombie_rare"_s, &QcItemDrop::table);
+        QVERIFY(rare != zombie.end());
+        QCOMPARE(rare->chance, 0.025);
     }
 
     void boneMealGrowsCropsAndSaplings()

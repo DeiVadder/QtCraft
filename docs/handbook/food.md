@@ -18,7 +18,7 @@ Now and then an oak leaf block drops one.
 
 **Dropped by**
 
-[Oak leaves](blocks.md#block-qtcraft-oak_leaves) (2 %)
+[Oak leaves](blocks.md#block-qtcraft-oak_leaves) (0.5 %)
 
 ### <a id="item-qtcraft-baked_potato"></a>Baked potato
 
@@ -77,7 +77,7 @@ A snack and the seed of carrot plants. Pigs follow their love for it.
 
 **Dropped by**
 
-[Carrot crop](blocks.md#block-qtcraft-carrot_crop) (2×, 50 %), [Husk](creatures.md#mob-qtcraft-husk) (2.5 %), [Wild carrots](blocks.md#block-qtcraft-wild_carrots) (50 %), [Zombie](creatures.md#mob-qtcraft-zombie) (2.5 %)
+[Carrot crop](blocks.md#block-qtcraft-carrot_crop) (2–5×), [Husk](creatures.md#mob-qtcraft-husk) (2.5 %, player kills only), [Wild carrots](blocks.md#block-qtcraft-wild_carrots) (50 %), [Zombie](creatures.md#mob-qtcraft-zombie) (2.5 %, player kills only)
 
 ### <a id="item-qtcraft-cooked_chicken"></a>Cooked chicken
 
@@ -225,7 +225,7 @@ A juicy bite; nine make a whole melon again.
 
 **Dropped by**
 
-[Melon](blocks.md#block-qtcraft-melon) (3×, 50 %)
+[Melon](blocks.md#block-qtcraft-melon) (3–7×)
 
 ### <a id="item-qtcraft-mushroom_stew"></a>Mushroom stew
 
@@ -272,7 +272,7 @@ Barely filling raw; plant it on farmland or bake it in a furnace.
 
 **Dropped by**
 
-[Husk](creatures.md#mob-qtcraft-husk) (2.5 %), [Potato crop](blocks.md#block-qtcraft-potato_crop) (2×, 50 %), [Wild potatoes](blocks.md#block-qtcraft-wild_potatoes) (50 %), [Zombie](creatures.md#mob-qtcraft-zombie) (2.5 %)
+[Husk](creatures.md#mob-qtcraft-husk) (2.5 %, player kills only), [Potato crop](blocks.md#block-qtcraft-potato_crop) (2–5×), [Wild potatoes](blocks.md#block-qtcraft-wild_potatoes) (50 %), [Zombie](creatures.md#mob-qtcraft-zombie) (2.5 %, player kills only)
 
 ### <a id="item-qtcraft-pumpkin_pie"></a>Pumpkin pie
 
@@ -317,7 +317,7 @@ Meat of a cow; cook it in a furnace for a filling steak.
 
 **Dropped by**
 
-[Cow](creatures.md#mob-qtcraft-cow) (50 %)
+[Cow](creatures.md#mob-qtcraft-cow) (1–3×)
 
 ### <a id="item-qtcraft-raw_chicken"></a>Raw chicken
 
@@ -395,7 +395,7 @@ Meat of a sheep; better cooked in a furnace.
 
 **Dropped by**
 
-[Sheep](creatures.md#mob-qtcraft-sheep) (50 %)
+[Sheep](creatures.md#mob-qtcraft-sheep) (1–2×)
 
 ### <a id="item-qtcraft-raw_porkchop"></a>Raw porkchop
 
@@ -421,7 +421,7 @@ Food from pigs; cook it in the furnace for more.
 
 **Dropped by**
 
-[Bristleboar](creatures.md#mob-qtcraft-bristleboar) (2–4×), [Pig](creatures.md#mob-qtcraft-pig) (2×)
+[Bristleboar](creatures.md#mob-qtcraft-bristleboar) (2–4×), [Pig](creatures.md#mob-qtcraft-pig) (1–3×)
 
 ### <a id="item-qtcraft-raw_salmon"></a>Raw salmon
 
@@ -473,7 +473,7 @@ Dropped by zombies. Barely food.
 
 **Dropped by**
 
-[Drowned](creatures.md#mob-qtcraft-drowned), [Husk](creatures.md#mob-qtcraft-husk), [Rottusk](creatures.md#mob-qtcraft-rottusk), [Zombie](creatures.md#mob-qtcraft-zombie)
+[Drowned](creatures.md#mob-qtcraft-drowned) (0–2×), [Husk](creatures.md#mob-qtcraft-husk) (0–2×), [Rottusk](creatures.md#mob-qtcraft-rottusk) (0–1×), [Zombie](creatures.md#mob-qtcraft-zombie) (0–2×)
 
 ### <a id="item-qtcraft-cooked_beef"></a>Steak
 

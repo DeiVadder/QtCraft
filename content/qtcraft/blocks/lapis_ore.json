@@ -8,11 +8,16 @@
         {
             "item": "lapis_lazuli",
             "count": 4,
-            "maxCount": 9
+            "maxCount": 9,
+            "fortune": "ore"
         }
     ],
-    "experience": [2, 5],
+    "experience": [
+        2,
+        5
+    ],
     "textures": {
         "all": "lapis_ore"
-    }
+    },
+    "silkTouch": true
 }

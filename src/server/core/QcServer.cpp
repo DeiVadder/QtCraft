@@ -89,7 +89,7 @@ QcServer::QcServer(QcServerConfig config, std::shared_ptr<const QcContentRegistr
     , m_interaction(m_state, {m_sounds, m_blocks, m_inventory, m_crafting, m_screens, m_stands, m_vehicles.minecarts(), m_vehicles.boats(), m_animals, m_plants, m_health, m_circuits,
                               m_ignition, m_portals, m_golems, m_kitchen, m_workstations, m_explosions})
     , m_items(m_state, m_sounds, m_inventory)
-    , m_experience(m_state, m_sounds)
+    , m_experience(m_state, m_sounds, m_inventory)
     , m_combat(m_state, m_sounds, m_inventory)
     , m_creatures(m_state, m_sounds, m_health, m_blocks, m_explosions)
     , m_projectiles(m_state, m_sounds, m_health, m_inventory, m_explosions)

@@ -103,8 +103,11 @@ QString QcHandbookText::toolName(const QString &tool) const
 QString QcHandbookText::dropNote(const QcItemDrop &drop) const
 {
     QStringList parts;
-    if (drop.mostCount() > drop.count) {
-        parts.append(label(u"unit.count"_s).arg(u"%1–%2"_s.arg(drop.count).arg(drop.mostCount())));
+    // A binomial bonus draws its extra trials without an enchantment too (decision E-1251).
+    const bool binomial = drop.bonus.formula == QcDropBonus::Formula::Binomial;
+    const int most = drop.mostCount() + (binomial ? drop.bonus.extra : 0);
+    if (most > drop.count) {
+        parts.append(label(u"unit.count"_s).arg(u"%1–%2"_s.arg(drop.count).arg(most)));
     } else if (drop.count != 1) {
         parts.append(label(u"unit.count"_s).arg(drop.count));
     }
@@ -113,6 +116,10 @@ QString QcHandbookText::dropNote(const QcItemDrop &drop) const
     }
     if (drop.byPlayer) {
         parts.append(label(u"value.byPlayer"_s));
+    }
+    // Only when the entry before it did not drop (decision E-1252).
+    if (drop.otherwise) {
+        parts.append(label(u"value.otherwise"_s));
     }
     return parts.join(u", "_s);
 }

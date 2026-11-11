@@ -10,6 +10,7 @@
 #include "common/content/blockbehaviour/QcSpawnerParser.h"
 #include "common/content/blocks/QcBlockStateTable.h"
 #include "common/content/blocks/QcBlockTextureParser.h"
+#include "common/content/blocks/QcDropBonusParser.h"
 #include "common/content/blocks/QcShapeParser.h"
 #include "common/content/items/QcHoldParser.h"
 #include "common/content/recipes/QcCookingParser.h"
@@ -317,6 +318,7 @@ void BlockReader::readMachine(const QJsonObject &machineJson, QcJsonFieldReader 
 
 void BlockReader::readDrops()
 {
+    m_block.silkTouchDrop = QcDropBonusParser::silkTouchDrop(m_reader, m_block.name, m_namespace);
     const QJsonValue drops = m_json.value(u"drops"_s);
     if (drops.isUndefined()) {
         m_block.drops = {{m_block.name, 1}};
@@ -336,9 +338,12 @@ void BlockReader::readDrops()
         }
         const QJsonObject dropJson = entry.toObject();
         QcJsonFieldReader dropReader{dropJson, m_reader.context, {}};
-        const QcItemDrop drop{dropReader.name(u"item"_s, m_namespace), dropReader.integer(u"count"_s, 1, 1, 64),
-                              dropReader.number(u"chance"_s, 1.0, 0.0, 1.0), QcShapeParser::parseConditions(dropJson, dropReader),
-                              dropReader.integer(u"maxCount"_s, 0, 0, 64)};
+        const QcItemDrop plain{dropReader.name(u"item"_s, m_namespace), dropReader.integer(u"count"_s, 1, 1, 64),
+                               dropReader.number(u"chance"_s, 1.0, 0.0, 1.0), QcShapeParser::parseConditions(dropJson, dropReader),
+                               dropReader.integer(u"maxCount"_s, 0, 0, 64)};
+        // Fortune and the reference's alternatives (decisions E-1251, E-1252).
+        QcItemDrop drop = QcDropBonusParser::withBonus(plain, dropReader, u"fortune"_s);
+        drop.otherwise = dropReader.boolean(u"otherwise"_s, false);
         if (!dropReader.ok() || drop.item.isEmpty()) {
             // A problem inside the entry comes first; it names the place itself.
             m_reader.adopt(dropReader);

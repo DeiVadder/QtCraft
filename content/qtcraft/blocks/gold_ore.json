@@ -6,10 +6,12 @@
     "toolLevel": 3,
     "drops": [
         {
-            "item": "raw_gold"
+            "item": "raw_gold",
+            "fortune": "ore"
         }
     ],
     "textures": {
         "all": "gold_ore"
-    }
+    },
+    "silkTouch": true
 }

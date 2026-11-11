@@ -72,8 +72,9 @@ public:
     static void woundCreature(QcServerState &state, QcServerSounds &sounds, quint32 id, double amount);
     /*! Drops the loot \a drops of a creature of \a state that died at \a position, each drop by
         its chance (also burn deaths, QcBodyBurning), a drop with a loot table as one draw of it
-        (decision E-1106); those for a player's kill only with \a byPlayer. */
-    static void dropLoot(QcServerState &state, const QList<QcItemDrop> &drops, const QcVec3 &position, bool byPlayer = false);
+        (decision E-1106); those for a player's kill only with \a byPlayer. \a looting is the
+        level of looting on the killing weapon (decision E-1253). */
+    static void dropLoot(QcServerState &state, const QList<QcItemDrop> &drops, const QcVec3 &position, bool byPlayer = false, int looting = 0);
     /*! Tells every player of \a state that the creature named \a name died (decision E-866);
         nothing for no name. */
     static void tellNamedDeath(QcServerState &state, const QString &name);

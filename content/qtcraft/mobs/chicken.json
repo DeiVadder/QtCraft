@@ -181,14 +181,17 @@
     "drops": [
         {
             "item": "feather",
-            "chance": 0.5
+            "count": 0,
+            "maxCount": 2,
+            "looting": {
+                "rounded": 1
+            }
         },
         {
-            "item": "feather",
-            "chance": 0.5
-        },
-        {
-            "item": "raw_chicken"
+            "item": "raw_chicken",
+            "looting": {
+                "rounded": 1
+            }
         }
     ],
     "experience": [

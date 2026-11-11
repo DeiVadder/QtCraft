@@ -25,7 +25,7 @@ Ein schweres Hauertier der Karmesinwälder mit einem hellen Kamm aus Borsten. Es
 | Obergrenze | alle Monster zusammen: 70 je 289 geladene Chunks um die Spieler |
 | Vermehrt sich mit | [Karmesinpilz](blocks.md#block-qtcraft-crimson_fungus) |
 | Nachwuchs | wieder nach 5 min, Junge wachsen in 20 min heran |
-| Beute | [Rohes Schweinefleisch](food.md#item-qtcraft-raw_porkchop) (2–4×), [Leder](items.md#item-qtcraft-leather) (50 %) |
+| Beute | [Rohes Schweinefleisch](food.md#item-qtcraft-raw_porkchop) (2–4×), [Leder](items.md#item-qtcraft-leather) (0–1×) |
 
 **Erscheint auf**
 
@@ -85,7 +85,7 @@ Das Skelett der verschneiten Ebenen (Tundra): Es kommt nachts unter offenem Himm
 | Gruppengröße | bis 2 |
 | Erscheinungsgewicht | 80 |
 | Obergrenze | alle Monster zusammen: 70 je 289 geladene Chunks um die Spieler |
-| Beute | [Knochen](items.md#item-qtcraft-bone), [Knochen](items.md#item-qtcraft-bone) (50 %), [Pfeil](items.md#item-qtcraft-arrow), [Pfeil](items.md#item-qtcraft-arrow) (50 %) |
+| Beute | [Knochen](items.md#item-qtcraft-bone) (0–2×), [Pfeil](items.md#item-qtcraft-arrow) (0–2×) |
 
 **Erscheint auf**
 
@@ -117,7 +117,7 @@ Ein Zombie, der unter Wasser lebt. Er erscheint im dunklen Wasser von Flüssen u
 | Gruppengröße | bis 1 |
 | Erscheinungsgewicht | 5 |
 | Obergrenze | alle Monster zusammen: 70 je 289 geladene Chunks um die Spieler |
-| Beute | [Verrottetes Fleisch](food.md#item-qtcraft-rotten_flesh), [Kupferbarren](items.md#item-qtcraft-copper_ingot) (11 %) |
+| Beute | [Verrottetes Fleisch](food.md#item-qtcraft-rotten_flesh) (0–2×), [Kupferbarren](items.md#item-qtcraft-copper_ingot) (11 %, nur wenn ein Spieler tötet) |
 
 **Erscheint auf**
 
@@ -208,7 +208,7 @@ Ein Stapel glühender Kohle hinter einer Maske, umringt von Platten, die sich vo
 | Sieht Spieler bis | 48 m |
 | Erscheint | nie von selbst (/summon, Showcase-Welt) |
 | Leuchtet | 15 von 15 |
-| Beute | [Glutrute](items.md#item-qtcraft-ember_rod) (50 %, nur wenn ein Spieler tötet) |
+| Beute | [Glutrute](items.md#item-qtcraft-ember_rod) (0–1×, nur wenn ein Spieler tötet) |
 
 ### <a id="mob-qtcraft-tuskling"></a>Hauerling
 
@@ -227,7 +227,7 @@ Das lebende Keilervolk der Wüsten und Karmesinwälder, mit breitem Rüssel, nac
 | Gruppengröße | bis 4 |
 | Erscheinungsgewicht | 15 |
 | Obergrenze | alle Monster zusammen: 70 je 289 geladene Chunks um die Spieler |
-| Beute | [Goldschwert](tools.md#item-qtcraft-golden_sword) (8,5 %) |
+| Beute | [Goldschwert](tools.md#item-qtcraft-golden_sword) (8,5 %, nur wenn ein Spieler tötet) |
 | Rudel | schlägst du einen, jagen dich auch die anderen im Umkreis von 16 m |
 
 **Erscheint auf**
@@ -258,7 +258,7 @@ Der Veteran der Hauerlinge, in dunkler Rüstung und schwerem Gold, mit einer gol
 | Angriff | 7 Schaden bis 1,6 m, alle 1 s |
 | Sieht Spieler bis | 16 m |
 | Erscheint | nie von selbst (/summon, Showcase-Welt) |
-| Beute | [Goldaxt](tools.md#item-qtcraft-golden_axe) (8,5 %) |
+| Beute | [Goldaxt](tools.md#item-qtcraft-golden_axe) (8,5 %, nur wenn ein Spieler tötet) |
 
 ### <a id="mob-qtcraft-witch"></a>Hexe
 
@@ -303,7 +303,7 @@ Eine kleine, blaue Spinne der Höhlen und Minenschächte, wo Spawner sie hervorb
 | Angriff | 2 Schaden bis 1,2 m, alle 1 s |
 | Sieht Spieler bis | 16 m |
 | Erscheint | nie von selbst (/summon, Showcase-Welt) |
-| Beute | [Faden](items.md#item-qtcraft-string), [Spinnenauge](items.md#item-qtcraft-spider_eye) (33 %) |
+| Beute | [Faden](items.md#item-qtcraft-string) (0–2×), [Spinnenauge](items.md#item-qtcraft-spider_eye) (33,33 %, nur wenn ein Spieler tötet) |
 
 ### <a id="mob-qtcraft-chicken"></a>Huhn
 
@@ -324,7 +324,7 @@ Ein kleiner Vogel der Wiesen. Statt zu fallen, flattert es sanft hinab, und alle
 | Vermehrt sich mit | [Weizenkörner](items.md#item-qtcraft-wheat_seeds), [Melonenkerne](items.md#item-qtcraft-melon_seeds), [Kürbiskerne](items.md#item-qtcraft-pumpkin_seeds) |
 | Nachwuchs | wieder nach 5 min, Junge wachsen in 20 min heran |
 | Legt | alle 5–10 min: [Ei](items.md#item-qtcraft-egg) |
-| Beute | [Feder](items.md#item-qtcraft-feather) (50 %), [Feder](items.md#item-qtcraft-feather) (50 %), [Rohes Hühnchen](food.md#item-qtcraft-raw_chicken) |
+| Beute | [Feder](items.md#item-qtcraft-feather) (0–2×), [Rohes Hühnchen](food.md#item-qtcraft-raw_chicken) |
 
 **Erscheint auf**
 
@@ -391,7 +391,7 @@ Eine Katze der Dörfer, einige in jedem Dorf. Füttere sie mit rohem Kabeljau: J
 | Größe | 0,6 m breit, 0,7 m hoch |
 | Geschwindigkeit | 1,4 m/s beim Gehen, 4 m/s auf der Flucht |
 | Erscheint | nie von selbst, lebt aber in Dörfern (auch /summon, Showcase-Welt) |
-| Beute | [Faden](items.md#item-qtcraft-string) (50 %) |
+| Beute | [Faden](items.md#item-qtcraft-string) (0–2×) |
 | Gezähmt mit | 33,33 % je Stück: [Roher Kabeljau](food.md#item-qtcraft-raw_cod) |
 | Als Haustier | folgt seinem Besitzer, setzt sich, wenn der Besitzer es benutzt, und teleportiert sich aus der Ferne zum Besitzer |
 | Geheilt durch | [Roher Kabeljau](food.md#item-qtcraft-raw_cod), [Gebratener Kabeljau](food.md#item-qtcraft-cooked_cod) |
@@ -452,7 +452,7 @@ Ein riesiges leeres Leichentuch hinter einer bleichen Maske, das hoch über der 
 | Erscheinungsgewicht | 50 |
 | Obergrenze | alle Monster zusammen: 70 je 289 geladene Chunks um die Spieler |
 | Leuchtet | 4 von 15 |
-| Beute | [Klageträne](items.md#item-qtcraft-wailer_tear) (50 %), [Schwarzpulver](items.md#item-qtcraft-gunpowder) (65 %), [Schwarzpulver](items.md#item-qtcraft-gunpowder) (30 %) |
+| Beute | [Klageträne](items.md#item-qtcraft-wailer_tear) (0–1×), [Schwarzpulver](items.md#item-qtcraft-gunpowder) (0–2×) |
 
 **Erscheint auf**
 
@@ -520,7 +520,7 @@ Ein ruhiges Weidetier der Wiesen. Ein leerer Eimer an einer ausgewachsenen Kuh m
 | Obergrenze | alle friedlichen Wesen zusammen: 6 pro Spieler |
 | Vermehrt sich mit | [Weizen](items.md#item-qtcraft-wheat) |
 | Nachwuchs | wieder nach 5 min, Junge wachsen in 20 min heran |
-| Beute | [Leder](items.md#item-qtcraft-leather), [Leder](items.md#item-qtcraft-leather) (50 %), [Rohes Rindfleisch](food.md#item-qtcraft-raw_beef), [Rohes Rindfleisch](food.md#item-qtcraft-raw_beef), [Rohes Rindfleisch](food.md#item-qtcraft-raw_beef) (50 %) |
+| Beute | [Leder](items.md#item-qtcraft-leather) (0–2×), [Rohes Rindfleisch](food.md#item-qtcraft-raw_beef) (1–3×) |
 
 **Erscheint auf**
 
@@ -573,7 +573,7 @@ Ein langbeiniger Vogel der Lavameere, der auf der Schmelze wie auf einem Boden s
 | Gruppengröße | bis 2 |
 | Erscheinungsgewicht | 0 |
 | Obergrenze | alle friedlichen Wesen zusammen: 6 pro Spieler |
-| Beute | [Faden](items.md#item-qtcraft-string) (2×), [Faden](items.md#item-qtcraft-string) (50 %), [Faden](items.md#item-qtcraft-string) (50 %) |
+| Beute | [Faden](items.md#item-qtcraft-string) (2–5×) |
 
 **Erscheint auf**
 
@@ -640,7 +640,7 @@ Ein gebeugtes, längst gestorbenes Keilervolk mit blanken Hauern, Knochenkragen 
 | Gruppengröße | bis 4 |
 | Erscheinungsgewicht | 100 |
 | Obergrenze | alle Monster zusammen: 70 je 289 geladene Chunks um die Spieler |
-| Beute | [Verrottetes Fleisch](food.md#item-qtcraft-rotten_flesh), [Goldnugget](items.md#item-qtcraft-gold_nugget) (60 %), [Goldnugget](items.md#item-qtcraft-gold_nugget) (30 %), [Goldbarren](items.md#item-qtcraft-gold_ingot) (2,5 %), [Goldschwert](tools.md#item-qtcraft-golden_sword) (4 %) |
+| Beute | [Verrottetes Fleisch](food.md#item-qtcraft-rotten_flesh) (0–1×), [Goldnugget](items.md#item-qtcraft-gold_nugget) (0–1×), [Goldbarren](items.md#item-qtcraft-gold_ingot) (2,5 %, nur wenn ein Spieler tötet), [Goldschwert](tools.md#item-qtcraft-golden_sword) (8,5 %, nur wenn ein Spieler tötet) |
 | Rudel | schlägst du einen, jagen dich auch die anderen im Umkreis von 24 m |
 
 **Erscheint auf**
@@ -720,7 +720,7 @@ Friedliches Tier des Graslands; lässt Wolle fallen.
 | Obergrenze | alle friedlichen Wesen zusammen: 6 pro Spieler |
 | Vermehrt sich mit | [Weizen](items.md#item-qtcraft-wheat) |
 | Nachwuchs | wieder nach 5 min, Junge wachsen in 20 min heran |
-| Beute | [Weiße Wolle](blocks.md#block-qtcraft-white_wool), [Weiße Wolle](blocks.md#block-qtcraft-white_wool) (50 %), [Rohes Hammelfleisch](food.md#item-qtcraft-raw_mutton), [Rohes Hammelfleisch](food.md#item-qtcraft-raw_mutton) (50 %) |
+| Beute | [Weiße Wolle](blocks.md#block-qtcraft-white_wool), [Rohes Hammelfleisch](food.md#item-qtcraft-raw_mutton) (1–2×) |
 
 **Erscheint auf**
 
@@ -812,7 +812,7 @@ Ein großer, dunkler Wanderer der Nacht. Er lässt dich in Ruhe, bis du ihm dire
 | Gruppengröße | bis 1 |
 | Erscheinungsgewicht | 10 |
 | Obergrenze | alle Monster zusammen: 70 je 289 geladene Chunks um die Spieler |
-| Beute | [Schattenperle](items.md#item-qtcraft-shade_pearl) (50 %) |
+| Beute | [Schattenperle](items.md#item-qtcraft-shade_pearl) (0–1×) |
 
 **Erscheint auf**
 
@@ -854,7 +854,7 @@ Ein hüpfender Klumpen, schwach, aber hartnäckig. Unter der Erde lebt er tief u
 | Gruppengröße | bis 2 |
 | Erscheinungsgewicht | 100 |
 | Obergrenze | alle Monster zusammen: 70 je 289 geladene Chunks um die Spieler |
-| Beute | [Schleimball](items.md#item-qtcraft-slimeball) |
+| Beute | [Schleimball](items.md#item-qtcraft-slimeball) (0–2×) |
 
 **Erscheint auf**
 
@@ -888,7 +888,7 @@ Friedliches Tier des Graslands; lässt Schweinefleisch fallen.
 | Obergrenze | alle friedlichen Wesen zusammen: 6 pro Spieler |
 | Vermehrt sich mit | [Karotte](food.md#item-qtcraft-carrot), [Kartoffel](food.md#item-qtcraft-potato) |
 | Nachwuchs | wieder nach 5 min, Junge wachsen in 20 min heran |
-| Beute | [Rohes Schweinefleisch](food.md#item-qtcraft-raw_porkchop) (2×) |
+| Beute | [Rohes Schweinefleisch](food.md#item-qtcraft-raw_porkchop) (1–3×) |
 
 **Erscheint auf**
 
@@ -940,7 +940,7 @@ Kommt nachts heraus und lebt in Höhlen. Hält Abstand, umkreist dich und schie�
 | Gruppengröße | bis 2 |
 | Erscheinungsgewicht | 100 |
 | Obergrenze | alle Monster zusammen: 70 je 289 geladene Chunks um die Spieler |
-| Beute | [Knochen](items.md#item-qtcraft-bone), [Knochen](items.md#item-qtcraft-bone) (50 %), [Pfeil](items.md#item-qtcraft-arrow), [Pfeil](items.md#item-qtcraft-arrow) (50 %) |
+| Beute | [Knochen](items.md#item-qtcraft-bone) (0–2×), [Pfeil](items.md#item-qtcraft-arrow) (0–2×) |
 
 **Erscheint auf**
 
@@ -980,7 +980,7 @@ Klettert senkrecht Wände hinauf und wieder hinunter und springt seine Beute an.
 | Gruppengröße | bis 1 |
 | Erscheinungsgewicht | 100 |
 | Obergrenze | alle Monster zusammen: 70 je 289 geladene Chunks um die Spieler |
-| Beute | [Faden](items.md#item-qtcraft-string), [Faden](items.md#item-qtcraft-string) (50 %), [Spinnenauge](items.md#item-qtcraft-spider_eye) (33 %) |
+| Beute | [Faden](items.md#item-qtcraft-string) (0–2×), [Spinnenauge](items.md#item-qtcraft-spider_eye) (33,33 %, nur wenn ein Spieler tötet) |
 
 **Erscheint auf**
 
@@ -1100,7 +1100,7 @@ Der Zombie der Wüste: Er kommt nachts unter offenem Himmel in Wüsten heraus un
 | Gruppengröße | bis 3 |
 | Erscheinungsgewicht | 80 |
 | Obergrenze | alle Monster zusammen: 70 je 289 geladene Chunks um die Spieler |
-| Beute | [Verrottetes Fleisch](food.md#item-qtcraft-rotten_flesh), [Karotte](food.md#item-qtcraft-carrot) (2,5 %), [Kartoffel](food.md#item-qtcraft-potato) (2,5 %) |
+| Beute | [Verrottetes Fleisch](food.md#item-qtcraft-rotten_flesh) (0–2×), [Eisenbarren](items.md#item-qtcraft-iron_ingot) (2,5 %, nur wenn ein Spieler tötet), [Karotte](food.md#item-qtcraft-carrot) (2,5 %, nur wenn ein Spieler tötet), [Kartoffel](food.md#item-qtcraft-potato) (2,5 %, nur wenn ein Spieler tötet) |
 
 **Erscheint auf**
 
@@ -1130,7 +1130,7 @@ Kommt nachts heraus und lebt in Höhlen. Verfolgt Spieler, die er sieht, und sch
 | Gruppengröße | bis 3 |
 | Erscheinungsgewicht | 100 |
 | Obergrenze | alle Monster zusammen: 70 je 289 geladene Chunks um die Spieler |
-| Beute | [Verrottetes Fleisch](food.md#item-qtcraft-rotten_flesh), [Karotte](food.md#item-qtcraft-carrot) (2,5 %), [Kartoffel](food.md#item-qtcraft-potato) (2,5 %) |
+| Beute | [Verrottetes Fleisch](food.md#item-qtcraft-rotten_flesh) (0–2×), [Eisenbarren](items.md#item-qtcraft-iron_ingot) (2,5 %, nur wenn ein Spieler tötet), [Karotte](food.md#item-qtcraft-carrot) (2,5 %, nur wenn ein Spieler tötet), [Kartoffel](food.md#item-qtcraft-potato) (2,5 %, nur wenn ein Spieler tötet) |
 
 **Erscheint auf**
 

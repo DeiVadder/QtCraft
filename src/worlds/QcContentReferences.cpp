@@ -144,6 +144,10 @@ bool knowsSound(const QcContentRegistry &content, const QString &name)
             warnings.append(u"block %1: unknown drop '%2'"_s.arg(block.name, drop.item));
         }
     }
+    // What silk touch gives (decision E-1250).
+    if (!block.silkTouchDrop.isEmpty() && !knowsItem(content, block.silkTouchDrop)) {
+        warnings.append(u"block %1: unknown silk touch drop '%2'"_s.arg(block.name, block.silkTouchDrop));
+    }
 
     // Silent at run time; the author should know.
     for (int action = 0; action < qcBlockSoundActionCount; ++action) {

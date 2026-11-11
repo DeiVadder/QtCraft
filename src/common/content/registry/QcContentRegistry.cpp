@@ -307,9 +307,10 @@ struct ResolvedFishing
         return result;
     }
     result.fishing->loot.removeIf([&](const QcFishingLoot &loot) {
-        const bool known = content.itemId(loot.item).has_value();
+        // An entry may draw a loot table instead (decision E-1255).
+        const bool known = loot.table.isEmpty() ? content.itemId(loot.item).has_value() : content.lootTables().find(loot.table) != nullptr;
         if (!known) {
-            result.warnings.append(u"item '%1': fishing loot names no item '%2'; left out"_s.arg(item.name, loot.item));
+            result.warnings.append(u"item '%1': fishing loot names no item or table '%2'; left out"_s.arg(item.name, loot.table.isEmpty() ? loot.item : loot.table));
         }
         return !known;
     });

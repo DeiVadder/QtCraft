@@ -35,7 +35,7 @@
             "         ",
             "  k c b  ",
             " G  g  WP",
-            "         ",
+            "    b    ",
             " A  C  D ",
             "         "
         ],
@@ -319,6 +319,176 @@
                     "count": 2
                 }
             ]
+        },
+        {
+            "at": [
+                4,
+                1,
+                6
+            ],
+            "name": "Tool Enchantments",
+            "items": [
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "silk_touch",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "fortune",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "looting",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "mending",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "luck_of_the_sea",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "lure",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "diamond_pickaxe",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "silk_touch",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "diamond_pickaxe",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "fortune",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "diamond_shovel",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "silk_touch",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "diamond_sword",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "looting",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "iron_pickaxe",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "mending",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "iron_chestplate",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "mending",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "fishing_rod",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "luck_of_the_sea",
+                            "level": 3
+                        },
+                        {
+                            "name": "lure",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "diamond_ore",
+                    "count": 8
+                },
+                {
+                    "item": "coal_ore",
+                    "count": 8
+                },
+                {
+                    "item": "glowstone",
+                    "count": 8
+                },
+                {
+                    "item": "gravel",
+                    "count": 16
+                },
+                {
+                    "item": "glass",
+                    "count": 8
+                },
+                {
+                    "item": "bookshelf",
+                    "count": 4
+                },
+                {
+                    "item": "oak_leaves",
+                    "count": 16
+                },
+                {
+                    "item": "grass_block",
+                    "count": 8
+                }
+            ]
         }
     ],
     "mobs": [
@@ -396,6 +566,14 @@
                 5.5
             ],
             "text": "block.qtcraft.grindstone"
+        },
+        {
+            "at": [
+                4.5,
+                2.4,
+                6.5
+            ],
+            "text": "showcase.tool_enchantments"
         }
     ]
 }

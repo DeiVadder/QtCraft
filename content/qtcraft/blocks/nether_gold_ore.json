@@ -8,7 +8,8 @@
         {
             "item": "gold_nugget",
             "count": 2,
-            "maxCount": 6
+            "maxCount": 6,
+            "fortune": "ore"
         }
     ],
     "experience": [
@@ -17,5 +18,6 @@
     ],
     "textures": {
         "all": "nether_gold_ore"
-    }
+    },
+    "silkTouch": true
 }

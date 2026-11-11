@@ -15,5 +15,6 @@
     ],
     "textures": {
         "all": "cobweb"
-    }
+    },
+    "silkTouch": true
 }

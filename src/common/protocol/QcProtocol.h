@@ -60,8 +60,10 @@ inline constexpr quint32 firstVersionWithClientText = 65;
     flags of enchantments in the content (decision E-1240), 103 the grindstone (OpenGrindstone,
     GrindstoneState, GrindItem, CloseGrindstone and \c {grindstone} of blocks in the content,
     decision E-1244), 104 the shade dragon: the hitboxes and jointed model
-    parts of creatures in the content (decisions E-1230, E-1237). */
-inline constexpr quint32 version = 104;
+    parts of creatures in the content (decisions E-1230, E-1237), 105 the effects of the tool,
+    loot and rod enchantments in the content (silk touch, fortune, looting, mending, luck of the
+    sea, lure; decision E-1256). */
+inline constexpr quint32 version = 105;
 /*! The largest frame decode() accepts. */
 inline constexpr int maxFrameBytes = 32 * 1024 * 1024;
 

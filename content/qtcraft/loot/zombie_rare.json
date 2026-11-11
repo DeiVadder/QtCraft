@@ -1,0 +1,13 @@
+{
+    "name": "zombie_rare",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                { "item": "iron_ingot" },
+                { "item": "carrot" },
+                { "item": "potato" }
+            ]
+        }
+    ]
+}

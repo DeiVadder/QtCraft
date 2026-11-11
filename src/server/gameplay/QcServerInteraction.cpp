@@ -102,7 +102,7 @@ void QcServerInteraction::finishMining(QcServerClient &client, QcBlockPos pos)
 
     // Drops fall into the world as items (decision E-028).
     disarmCutWire();
-    m_parts.blocks.breakBlock(pos, QcMining::canHarvest(definition, held));
+    m_parts.blocks.breakBlock(pos, QcMining::canHarvest(definition, held), heldStack);
     m_state.advancements().trigger(client, {.trigger = QcAdvancementTrigger::BlockBroken, .block = definition.name});
     // Gold and containers the creatures that barter guard (decision E-1081).
     m_parts.animals.barter().alarm(client, definition.name, false);

@@ -219,15 +219,24 @@ struct QcThrowableDefinition
 };
 
 /*! \brief One entry of a fishing rod's loot table (decision E-503): \c {count} of \c {item},
-    drawn with \c {weight} against the weights of the other entries.
+    or one draw of the loot table \c {table} (decision E-1255), drawn with \c {weight} against the
+    weights of the other entries.
 
-    Read from the keys of the same names: \c {"item"} (qualified, required), \c {"weight"} (1 to
-    10000) and \c {"count"} (1 to 64). \qcfields */
+    Read from the keys of the same names: \c {"item"} or \c {"table"} (qualified, one of them
+    required), \c {"weight"} (1 to 10000), \c {"count"} (1 to 64, items only) and
+    \c {"quality"} (-100 to 100): as in the reference, the catch's luck (luck of the sea) changes
+    the weight to weight + quality × luck, at least 0, so treasure gains and junk loses.
+    \qcfields */
 struct QcFishingLoot
 {
     QString item;
     int weight = 1;
     int count = 1;
+    QString table;
+    int quality = 0;
+
+    /*! Returns the weight at \a luck: weight + quality × luck, at least 0. */
+    int weightAt(int luck) const { return std::max(0, weight + quality * luck); }
 
     bool operator==(const QcFishingLoot &) const = default;
 };

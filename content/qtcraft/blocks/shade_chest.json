@@ -16,8 +16,16 @@
         "closeSound": "block.shade_chest.close"
     },
     "states": {
-        "facing": ["north", "east", "south", "west"],
-        "lid": ["closed", "open"]
+        "facing": [
+            "north",
+            "east",
+            "south",
+            "west"
+        ],
+        "lid": [
+            "closed",
+            "open"
+        ]
     },
     "textures": {
         "side": "shade_chest_side",
@@ -25,6 +33,14 @@
         "top": "shade_chest_top",
         "bottom": "shade_chest_top"
     },
-    "drops": [{ "item": "obsidian", "count": 8 }],
-    "signal": { "movable": "immovable" }
+    "drops": [
+        {
+            "item": "obsidian",
+            "count": 8
+        }
+    ],
+    "signal": {
+        "movable": "immovable"
+    },
+    "silkTouch": true
 }

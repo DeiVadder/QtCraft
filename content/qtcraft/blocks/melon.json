@@ -6,28 +6,18 @@
     "drops": [
         {
             "item": "melon_slice",
-            "count": 3
-        },
-        {
-            "item": "melon_slice",
-            "chance": 0.5
-        },
-        {
-            "item": "melon_slice",
-            "chance": 0.5
-        },
-        {
-            "item": "melon_slice",
-            "chance": 0.5
-        },
-        {
-            "item": "melon_slice",
-            "chance": 0.5
+            "count": 3,
+            "maxCount": 7,
+            "fortune": {
+                "uniform": 1,
+                "limit": 9
+            }
         }
     ],
     "textures": {
         "top": "melon_top",
         "bottom": "melon_top",
         "side": "melon_side"
-    }
+    },
+    "silkTouch": true
 }

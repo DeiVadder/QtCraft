@@ -8,10 +8,12 @@
         {
             "item": "raw_copper",
             "count": 2,
-            "maxCount": 5
+            "maxCount": 5,
+            "fortune": "ore"
         }
     ],
     "textures": {
         "all": "copper_ore"
-    }
+    },
+    "silkTouch": true
 }

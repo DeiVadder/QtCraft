@@ -7,5 +7,25 @@
     "blastResistance": 6.0,
     "textures": {
         "all": "gilded_blackstone"
-    }
+    },
+    "drops": [
+        {
+            "item": "gold_nugget",
+            "count": 2,
+            "maxCount": 5,
+            "fortune": {
+                "chances": [
+                    0.1,
+                    0.14285715,
+                    0.25,
+                    1.0
+                ]
+            }
+        },
+        {
+            "item": "gilded_blackstone",
+            "otherwise": true
+        }
+    ],
+    "silkTouch": true
 }

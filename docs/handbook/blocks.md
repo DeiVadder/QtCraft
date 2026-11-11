@@ -386,7 +386,7 @@ Leaves decay a few at a time once no log is near. They sometimes drop a sapling.
 | ID | `qtcraft:birch_leaves` |
 | Hardness | 0.2 |
 | Breaking by hand | 0.3 s |
-| Drops | [Birch sapling](#block-qtcraft-birch_sapling) (8 %) |
+| Drops | [Birch sapling](#block-qtcraft-birch_sapling) (5 %), [Stick](items.md#item-qtcraft-stick) (1–2×, 2 %) |
 | Light blocked | 1 of 15 |
 | Flammable | catches fire 30, burns away 60 (0 to 100) |
 | Sound | grass and plants |
@@ -509,7 +509,7 @@ Plant it on grass or earth and it grows into a birch after a while.
 
 **Dropped by**
 
-[Birch leaves](#block-qtcraft-birch_leaves) (8 %)
+[Birch leaves](#block-qtcraft-birch_leaves) (5 %)
 
 ### <a id="block-qtcraft-birch_sign"></a>Birch Sign
 
@@ -1753,7 +1753,7 @@ Nine packed ice pressed into the most slippery block: bodies, items and minecart
 | Breaking by hand | 4.2 s |
 | Tool | Pickaxe (faster, not needed) |
 | Breaking with the best tool | 0.35 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
-| Drops | [Blue ice](#block-qtcraft-blue_ice) |
+| Drops | nothing |
 | Slippery: speed kept per tick on top | 90 % |
 | Sound | glass |
 
@@ -2557,14 +2557,14 @@ Gives light and cooks: use raw meat, fish or a potato on it to lay it on the fir
 
 ### <a id="block-qtcraft-carrot_crop"></a>Carrot crop
 
-Grows from a carrot on farmland in four stages. Ripe plants give two to four carrots.
+Grows from a carrot on farmland in four stages. Ripe plants give two to five carrots.
 
 | | |
 |---|---|
 | ID | `qtcraft:carrot_crop` |
 | Hardness | 0 |
 | Breaking by hand | 0.05 s |
-| Drops | [Carrot](food.md#item-qtcraft-carrot) (while growing), [Carrot](food.md#item-qtcraft-carrot) (2×, when ripe), [Carrot](food.md#item-qtcraft-carrot) (50 %, when ripe), [Carrot](food.md#item-qtcraft-carrot) (50 %, when ripe) |
+| Drops | [Carrot](food.md#item-qtcraft-carrot) (while growing), [Carrot](food.md#item-qtcraft-carrot) (2–5×, when ripe) |
 | Light blocked | 0 of 15 |
 | Solid | no |
 | Needs support | stands only on: [Farmland](#block-qtcraft-farmland) |
@@ -5180,7 +5180,7 @@ Smelts raw metal, sand, clay and food while fuel burns: input on top, fuel below
 
 ### <a id="block-qtcraft-gilded_blackstone"></a>Gilded blackstone
 
-Blackstone with veins of gold. Mined, it drops itself.
+Blackstone with veins of gold. Mined, it drops two to five gold nuggets with a chance of 10 % (more with fortune), or else itself.
 
 | | |
 |---|---|
@@ -5189,7 +5189,7 @@ Blackstone with veins of gold. Mined, it drops itself.
 | Breaking by hand | 7.5 s |
 | Tool | Pickaxe, level 1 or better (needed for drops) |
 | Breaking with the best tool | 0.19 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
-| Drops | [Gilded blackstone](#block-qtcraft-gilded_blackstone) |
+| Drops | [Gold nugget](items.md#item-qtcraft-gold_nugget) (2–5×, 10 %), [Gilded blackstone](#block-qtcraft-gilded_blackstone) (otherwise) |
 | Drops without the right tool | nothing |
 | Sound | blackstone |
 
@@ -5333,7 +5333,7 @@ Earth covered with grass, the surface of most land.
 
 ### <a id="block-qtcraft-gravel"></a>Gravel
 
-Loose stones that fall when nothing holds them. Now and then it drops a flint as well.
+Loose stones that fall when nothing holds them. Mined, it drops itself, or now and then a flint instead (always with fortune III).
 
 | | |
 |---|---|
@@ -5342,7 +5342,7 @@ Loose stones that fall when nothing holds them. Now and then it drops a flint as
 | Breaking by hand | 0.9 s |
 | Tool | Shovel (faster, not needed) |
 | Breaking with the best tool | 0.08 s: [Golden shovel](tools.md#item-qtcraft-golden_shovel) |
-| Drops | [Gravel](#block-qtcraft-gravel), [Flint](items.md#item-qtcraft-flint) (10 %) |
+| Drops | [Flint](items.md#item-qtcraft-flint) (10 %), [Gravel](#block-qtcraft-gravel) (otherwise) |
 | Falls without support | yes |
 | Sound | gravel |
 
@@ -6246,7 +6246,7 @@ Leaves decay a few at a time once no log is near. They sometimes drop a sapling.
 | ID | `qtcraft:jungle_leaves` |
 | Hardness | 0.2 |
 | Breaking by hand | 0.3 s |
-| Drops | [Jungle sapling](#block-qtcraft-jungle_sapling) (2.5 %) |
+| Drops | [Jungle sapling](#block-qtcraft-jungle_sapling) (2.5 %), [Stick](items.md#item-qtcraft-stick) (1–2×, 2 %) |
 | Light blocked | 1 of 15 |
 | Flammable | catches fire 30, burns away 60 (0 to 100) |
 | Sound | grass and plants |
@@ -7768,7 +7768,7 @@ Grows next to a melon stem and wild in forests and swamps. Breaks into three to 
 | Breaking by hand | 1.5 s |
 | Tool | Axe (faster, not needed) |
 | Breaking with the best tool | 0.13 s: [Golden axe](tools.md#item-qtcraft-golden_axe) |
-| Drops | [Melon slice](food.md#item-qtcraft-melon_slice) (3×), [Melon slice](food.md#item-qtcraft-melon_slice) (50 %), [Melon slice](food.md#item-qtcraft-melon_slice) (50 %), [Melon slice](food.md#item-qtcraft-melon_slice) (50 %), [Melon slice](food.md#item-qtcraft-melon_slice) (50 %) |
+| Drops | [Melon slice](food.md#item-qtcraft-melon_slice) (3–7×) |
 | Sound | wood |
 
 **How to make it**
@@ -8533,7 +8533,7 @@ Leaves decay a few at a time once no log is near. They sometimes drop a sapling.
 | ID | `qtcraft:oak_leaves` |
 | Hardness | 0.2 |
 | Breaking by hand | 0.3 s |
-| Drops | [Oak sapling](#block-qtcraft-oak_sapling) (8 %), [Apple](food.md#item-qtcraft-apple) (2 %) |
+| Drops | [Oak sapling](#block-qtcraft-oak_sapling) (5 %), [Stick](items.md#item-qtcraft-stick) (1–2×, 2 %), [Apple](food.md#item-qtcraft-apple) (0.5 %) |
 | Light blocked | 1 of 15 |
 | Flammable | catches fire 30, burns away 60 (0 to 100) |
 | Sound | grass and plants |
@@ -8686,7 +8686,7 @@ Plant it on grass or earth and it grows into an oak after a while.
 
 **Dropped by**
 
-[Oak leaves](#block-qtcraft-oak_leaves) (8 %)
+[Oak leaves](#block-qtcraft-oak_leaves) (5 %)
 
 ### <a id="block-qtcraft-oak_sign"></a>Oak Sign
 
@@ -9151,7 +9151,7 @@ Ice pressed so hard that it no longer lets light through or melts. As slippery a
 | Breaking by hand | 0.75 s |
 | Tool | Pickaxe (faster, not needed) |
 | Breaking with the best tool | 0.06 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
-| Drops | [Packed ice](#block-qtcraft-packed_ice) |
+| Drops | nothing |
 | Slippery: speed kept per tick on top | 89.18 % |
 | Sound | glass |
 
@@ -9901,14 +9901,14 @@ A red flower; gives red dye.
 
 ### <a id="block-qtcraft-potato_crop"></a>Potato crop
 
-Grows from a potato on farmland in four stages. Ripe plants give two to four potatoes.
+Grows from a potato on farmland in four stages. Ripe plants give two to five potatoes.
 
 | | |
 |---|---|
 | ID | `qtcraft:potato_crop` |
 | Hardness | 0 |
 | Breaking by hand | 0.05 s |
-| Drops | [Potato](food.md#item-qtcraft-potato) (while growing), [Potato](food.md#item-qtcraft-potato) (2×, when ripe), [Potato](food.md#item-qtcraft-potato) (50 %, when ripe), [Potato](food.md#item-qtcraft-potato) (50 %, when ripe) |
+| Drops | [Potato](food.md#item-qtcraft-potato) (while growing), [Potato](food.md#item-qtcraft-potato) (2–5×, when ripe) |
 | Light blocked | 0 of 15 |
 | Solid | no |
 | Needs support | stands only on: [Farmland](#block-qtcraft-farmland) |
@@ -11102,7 +11102,7 @@ The wire of every circuit. It carries a signal of strength 15 from a source and 
 
 **Dropped by**
 
-[Signal ore](#block-qtcraft-signal_ore) (4×, 50 %), [Witch](creatures.md#mob-qtcraft-witch) (0–2×)
+[Signal ore](#block-qtcraft-signal_ore) (4–5×), [Witch](creatures.md#mob-qtcraft-witch) (0–2×)
 
 ### <a id="block-qtcraft-signal_hopper"></a>Signal Hopper
 
@@ -11269,7 +11269,7 @@ Ore deep below that gives Signal Dust; needs an iron pickaxe.
 | Breaking by hand | 15 s |
 | Tool | Pickaxe, level 2 or better (needed for drops) |
 | Breaking with the best tool | 0.5 s: [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) |
-| Drops | [Signal Dust](#block-qtcraft-signal_dust) (4×), [Signal Dust](#block-qtcraft-signal_dust) (50 %) |
+| Drops | [Signal Dust](#block-qtcraft-signal_dust) (4–5×) |
 | Drops without the right tool | nothing |
 | Sound | stone |
 
@@ -12244,7 +12244,7 @@ Leaves decay a few at a time once no log is near. They sometimes drop a sapling.
 | ID | `qtcraft:spruce_leaves` |
 | Hardness | 0.2 |
 | Breaking by hand | 0.3 s |
-| Drops | [Spruce sapling](#block-qtcraft-spruce_sapling) (8 %) |
+| Drops | [Spruce sapling](#block-qtcraft-spruce_sapling) (5 %), [Stick](items.md#item-qtcraft-stick) (1–2×, 2 %) |
 | Light blocked | 1 of 15 |
 | Flammable | catches fire 30, burns away 60 (0 to 100) |
 | Sound | grass and plants |
@@ -12367,7 +12367,7 @@ Plant it on grass, earth or snow and it grows into a spruce after a while. Four 
 
 **Dropped by**
 
-[Spruce leaves](#block-qtcraft-spruce_leaves) (8 %)
+[Spruce leaves](#block-qtcraft-spruce_leaves) (5 %)
 
 ### <a id="block-qtcraft-spruce_sign"></a>Spruce Sign
 
@@ -13906,7 +13906,7 @@ Grows from wheat seeds on farmland in eight stages. Ripe wheat gives wheat and s
 | ID | `qtcraft:wheat_crop` |
 | Hardness | 0 |
 | Breaking by hand | 0.05 s |
-| Drops | [Wheat seeds](items.md#item-qtcraft-wheat_seeds) (while growing), [Wheat](items.md#item-qtcraft-wheat) (when ripe), [Wheat seeds](items.md#item-qtcraft-wheat_seeds) (when ripe), [Wheat seeds](items.md#item-qtcraft-wheat_seeds) (50 %, when ripe), [Wheat seeds](items.md#item-qtcraft-wheat_seeds) (50 %, when ripe) |
+| Drops | [Wheat seeds](items.md#item-qtcraft-wheat_seeds) (while growing), [Wheat](items.md#item-qtcraft-wheat) (when ripe), [Wheat seeds](items.md#item-qtcraft-wheat_seeds) (1–4×, when ripe) |
 | Light blocked | 0 of 15 |
 | Solid | no |
 | Needs support | stands only on: [Farmland](#block-qtcraft-farmland) |
@@ -14194,7 +14194,7 @@ Soft block from sheep; dye any wool with a dye to colour it.
 
 **Dropped by**
 
-[Sheep](creatures.md#mob-qtcraft-sheep) (50 %)
+[Sheep](creatures.md#mob-qtcraft-sheep)
 
 ### <a id="block-qtcraft-wild_carrots"></a>Wild carrots
 

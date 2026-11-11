@@ -51,7 +51,7 @@ Shot from a bow. Its damage grows with its speed; armour takes part of it. Arrow
 
 **Dropped by**
 
-[Skeleton](creatures.md#mob-qtcraft-skeleton) (50 %), [Stray](creatures.md#mob-qtcraft-stray) (50 %)
+[Skeleton](creatures.md#mob-qtcraft-skeleton) (0–2×), [Stray](creatures.md#mob-qtcraft-stray) (0–2×)
 
 ### <a id="item-qtcraft-fire_resistance_tipped_arrow"></a>Arrow of fire resistance
 
@@ -763,7 +763,7 @@ Dropped by skeletons. Crafted into bone meal.
 
 **Dropped by**
 
-[Charred Skeleton](creatures.md#mob-qtcraft-charred_skeleton) (0–2×), [Skeleton](creatures.md#mob-qtcraft-skeleton) (50 %), [Stray](creatures.md#mob-qtcraft-stray) (50 %)
+[Charred Skeleton](creatures.md#mob-qtcraft-charred_skeleton) (0–2×), [Skeleton](creatures.md#mob-qtcraft-skeleton) (0–2×), [Stray](creatures.md#mob-qtcraft-stray) (0–2×)
 
 ### <a id="item-qtcraft-bone_meal"></a>Bone meal
 
@@ -1260,7 +1260,7 @@ Smelted copper for doors, bars, chains and lanterns.
 
 **Dropped by**
 
-[Drowned](creatures.md#mob-qtcraft-drowned) (11 %)
+[Drowned](creatures.md#mob-qtcraft-drowned) (11 %, player kills only)
 
 ### <a id="item-qtcraft-copper_nugget"></a>Copper nugget
 
@@ -1381,7 +1381,7 @@ The hot core of an ember wraith, dropped only when a player brings it down. It b
 
 **Dropped by**
 
-[Ember Wraith](creatures.md#mob-qtcraft-ember_wraith) (50 %, player kills only)
+[Ember Wraith](creatures.md#mob-qtcraft-ember_wraith) (0–1×, player kills only)
 
 ### <a id="item-qtcraft-emerald"></a>Emerald
 
@@ -1452,7 +1452,7 @@ Light and soft. Chickens drop them. With flint and a stick it makes arrows.
 
 **Dropped by**
 
-[Chicken](creatures.md#mob-qtcraft-chicken) (50 %)
+[Chicken](creatures.md#mob-qtcraft-chicken) (0–2×)
 
 ### <a id="item-qtcraft-fermented_spider_eye"></a>Fermented spider eye
 
@@ -1734,7 +1734,7 @@ Smelted gold.
 
 **Dropped by**
 
-[Rottusk](creatures.md#mob-qtcraft-rottusk) (2.5 %)
+[Rottusk](creatures.md#mob-qtcraft-rottusk) (2.5 %, player kills only)
 
 ### <a id="item-qtcraft-gold_nugget"></a>Gold nugget
 
@@ -1759,7 +1759,7 @@ A ninth of a gold ingot.
 
 **Dropped by**
 
-[Nether gold ore](blocks.md#block-qtcraft-nether_gold_ore) (2–6×), [Rottusk](creatures.md#mob-qtcraft-rottusk) (60 %, 30 %), [Sand golem](creatures.md#mob-qtcraft-sand_golem) (30 %)
+[Gilded blackstone](blocks.md#block-qtcraft-gilded_blackstone) (2–5×, 10 %), [Nether gold ore](blocks.md#block-qtcraft-nether_gold_ore) (2–6×), [Rottusk](creatures.md#mob-qtcraft-rottusk) (0–1×), [Sand golem](creatures.md#mob-qtcraft-sand_golem) (30 %)
 
 ### <a id="item-qtcraft-gray_dye"></a>Gray dye
 
@@ -1838,7 +1838,7 @@ Made from coal and flint, or richer from spark gel and coal. Popping little Kjut
 
 **Dropped by**
 
-[Wailer](creatures.md#mob-qtcraft-wailer) (65 %, 30 %), [Witch](creatures.md#mob-qtcraft-witch) (0–2×)
+[Wailer](creatures.md#mob-qtcraft-wailer) (0–2×), [Witch](creatures.md#mob-qtcraft-witch) (0–2×)
 
 ### <a id="item-qtcraft-hydra_skull"></a>Hydra Skull
 
@@ -1910,7 +1910,7 @@ Smelted iron for tools, buckets and more.
 
 **Dropped by**
 
-[Iron golem](creatures.md#mob-qtcraft-iron_golem) (3×, 50 %)
+[Husk](creatures.md#mob-qtcraft-husk) (2.5 %, player kills only), [Iron golem](creatures.md#mob-qtcraft-iron_golem) (3×, 50 %), [Zombie](creatures.md#mob-qtcraft-zombie) (2.5 %, player kills only)
 
 ### <a id="item-qtcraft-iron_nugget"></a>Iron nugget
 
@@ -2033,7 +2033,7 @@ Tough hide for books; for now it can only be pieced together from scraps.
 
 **Dropped by**
 
-[Bristleboar](creatures.md#mob-qtcraft-bristleboar) (50 %), [Cow](creatures.md#mob-qtcraft-cow) (50 %)
+[Bristleboar](creatures.md#mob-qtcraft-bristleboar) (0–1×), [Cow](creatures.md#mob-qtcraft-cow) (0–2×)
 
 ### <a id="item-qtcraft-leather_scrap"></a>Leather scrap
 
@@ -3460,7 +3460,7 @@ Dropped by shadewalkers. Thrown with the use button, it carries you to where it 
 
 **Dropped by**
 
-[Shadewalker](creatures.md#mob-qtcraft-shadewalker) (50 %)
+[Shadewalker](creatures.md#mob-qtcraft-shadewalker) (0–1×)
 
 ### <a id="item-qtcraft-shears"></a>Shears
 
@@ -3552,7 +3552,7 @@ Dropped by slimes.
 
 **Dropped by**
 
-[Slime](creatures.md#mob-qtcraft-slime)
+[Slime](creatures.md#mob-qtcraft-slime) (0–2×)
 
 ### <a id="item-qtcraft-snowball"></a>Snowball
 
@@ -3603,7 +3603,7 @@ Spiders sometimes drop one. Its picture marks poison next to the hearts.
 
 **Dropped by**
 
-[Cave spider](creatures.md#mob-qtcraft-cave_spider) (33 %), [Spider](creatures.md#mob-qtcraft-spider) (33 %), [Witch](creatures.md#mob-qtcraft-witch) (0–2×)
+[Cave spider](creatures.md#mob-qtcraft-cave_spider) (33.33 %, player kills only), [Spider](creatures.md#mob-qtcraft-spider) (33.33 %, player kills only), [Witch](creatures.md#mob-qtcraft-witch) (0–2×)
 
 ### <a id="item-qtcraft-fire_resistance_splash_potion"></a>Splash potion of fire resistance
 
@@ -4079,7 +4079,7 @@ Handle of tools and torches.
 
 **Dropped by**
 
-[Dead bush](blocks.md#block-qtcraft-dead_bush) (50 %), [Witch](creatures.md#mob-qtcraft-witch) (0–2×)
+[Birch leaves](blocks.md#block-qtcraft-birch_leaves) (1–2×, 2 %), [Dead bush](blocks.md#block-qtcraft-dead_bush) (50 %), [Jungle leaves](blocks.md#block-qtcraft-jungle_leaves) (1–2×, 2 %), [Oak leaves](blocks.md#block-qtcraft-oak_leaves) (1–2×, 2 %), [Spruce leaves](blocks.md#block-qtcraft-spruce_leaves) (1–2×, 2 %), [Witch](creatures.md#mob-qtcraft-witch) (0–2×)
 
 ### <a id="item-qtcraft-string"></a>String
 
@@ -4097,7 +4097,7 @@ Thread from a cobweb; four make white wool.
 
 **Dropped by**
 
-[Cat](creatures.md#mob-qtcraft-cat) (50 %), [Cave spider](creatures.md#mob-qtcraft-cave_spider), [Cobweb](blocks.md#block-qtcraft-cobweb), [Lava Wader](creatures.md#mob-qtcraft-lava_wader) (2×, 50 %), [Spider](creatures.md#mob-qtcraft-spider) (50 %), [Tripwire](blocks.md#block-qtcraft-tripwire)
+[Cat](creatures.md#mob-qtcraft-cat) (0–2×), [Cave spider](creatures.md#mob-qtcraft-cave_spider) (0–2×), [Cobweb](blocks.md#block-qtcraft-cobweb), [Lava Wader](creatures.md#mob-qtcraft-lava_wader) (2–5×), [Spider](creatures.md#mob-qtcraft-spider) (0–2×), [Tripwire](blocks.md#block-qtcraft-tripwire)
 
 ### <a id="item-qtcraft-sugar"></a>Sugar
 
@@ -4210,7 +4210,7 @@ The tear of a wailer, the only thing left of it. It falls over lava as easily as
 
 **Dropped by**
 
-[Wailer](creatures.md#mob-qtcraft-wailer) (50 %)
+[Wailer](creatures.md#mob-qtcraft-wailer) (0–1×)
 
 ### <a id="item-qtcraft-water_bottle"></a>Water bottle
 
@@ -4278,7 +4278,7 @@ Found in tall grass. Planted on farmland they grow into wheat; dropped onto free
 
 **Dropped by**
 
-[Tall grass](blocks.md#block-qtcraft-tall_grass) (12.5 %), [Wheat crop](blocks.md#block-qtcraft-wheat_crop) (50 %)
+[Tall grass](blocks.md#block-qtcraft-tall_grass) (12.5 %), [Wheat crop](blocks.md#block-qtcraft-wheat_crop) (1–4×)
 
 ### <a id="item-qtcraft-white_dye"></a>White dye
 

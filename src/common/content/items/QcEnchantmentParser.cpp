@@ -49,7 +49,7 @@ namespace QcEnchantmentParser {
 
 std::optional<QcEnchantmentEffect> effectOf(const QString &text)
 {
-    static constexpr std::array<std::pair<QLatin1StringView, QcEnchantmentEffect>, 7> effects{{
+    static constexpr std::array<std::pair<QLatin1StringView, QcEnchantmentEffect>, 13> effects{{
         {QLatin1StringView("efficiency"), QcEnchantmentEffect::Efficiency},
         {QLatin1StringView("unbreaking"), QcEnchantmentEffect::Unbreaking},
         {QLatin1StringView("sharpness"), QcEnchantmentEffect::Sharpness},
@@ -57,6 +57,12 @@ std::optional<QcEnchantmentEffect> effectOf(const QString &text)
         {QLatin1StringView("feather_falling"), QcEnchantmentEffect::FeatherFalling},
         {QLatin1StringView("binding"), QcEnchantmentEffect::Binding},
         {QLatin1StringView("vanishing"), QcEnchantmentEffect::Vanishing},
+        {QLatin1StringView("silk_touch"), QcEnchantmentEffect::SilkTouch},
+        {QLatin1StringView("fortune"), QcEnchantmentEffect::Fortune},
+        {QLatin1StringView("looting"), QcEnchantmentEffect::Looting},
+        {QLatin1StringView("mending"), QcEnchantmentEffect::Mending},
+        {QLatin1StringView("luck_of_the_sea"), QcEnchantmentEffect::LuckOfTheSea},
+        {QLatin1StringView("lure"), QcEnchantmentEffect::Lure},
     }};
     for (const auto &[name, effect] : effects) {
         if (text == name) {
@@ -72,12 +78,12 @@ bool isItemKind(const QString &kind)
     if (kind.startsWith(u'#')) {
         return kind.size() > 1 && kind.size() <= maxKindLength;
     }
-    static constexpr std::array<QLatin1StringView, 14> kinds{
+    static constexpr std::array<QLatin1StringView, 15> kinds{
         QLatin1StringView("pickaxe"),     QLatin1StringView("axe"),         QLatin1StringView("shovel"),
         QLatin1StringView("hoe"),         QLatin1StringView("shears"),      QLatin1StringView("digger"),
         QLatin1StringView("weapon"),      QLatin1StringView("armour"),      QLatin1StringView("armour_head"),
         QLatin1StringView("armour_chest"), QLatin1StringView("armour_legs"), QLatin1StringView("armour_feet"),
-        QLatin1StringView("launcher"),    QLatin1StringView("durable"),
+        QLatin1StringView("launcher"),    QLatin1StringView("durable"),     QLatin1StringView("fishing_rod"),
     };
     return std::ranges::find(kinds, kind) != kinds.end();
 }

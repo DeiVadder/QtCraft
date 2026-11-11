@@ -31,5 +31,6 @@
     "itemTexture": "pink_stained_glass",
     "textures": {
         "all": "pink_stained_glass"
-    }
+    },
+    "silkTouch": true
 }

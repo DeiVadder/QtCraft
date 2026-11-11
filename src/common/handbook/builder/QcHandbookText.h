@@ -59,8 +59,9 @@ public:
     /*! Returns the name of the tool category \a tool; the category itself without a
         translation. */
     QString toolName(const QString &tool) const;
-    /*! Returns the note of a link to the source of \a drop: its count or range when not 1 and its
-        chance when below 1; empty otherwise. */
+    /*! Returns the note of a link to the source of \a drop: its count or range when not 1 (with
+        the extra trials of a binomial bonus), its chance when below 1, whether only a player's
+        kill drops it and whether it drops only when the entry before did not; empty otherwise. */
     QString dropNote(const QcItemDrop &drop) const;
 
     /*! Returns the rule value \a name (server rules and content values, see addContentValues()). */

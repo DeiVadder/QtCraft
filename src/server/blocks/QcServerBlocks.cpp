@@ -5,6 +5,8 @@
 
 #include "common/blockrules/QcBlockRules.h"
 #include "common/blockrules/QcRails.h"
+#include "common/gameplay/QcDropRolls.h"
+#include "common/gameplay/QcEnchanting.h"
 #include "server/blocks/QcBlockUpdateQueue.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"
@@ -83,7 +85,7 @@ void QcServerBlocks::dropSpills()
     }
 }
 
-void QcServerBlocks::breakBlock(QcBlockPos pos, bool drops)
+void QcServerBlocks::breakBlock(QcBlockPos pos, bool drops, const QcItemStack &tool)
 {
     const std::optional<QcBlockId> previous = m_state.world().blockAt(pos);
     if (!previous || *previous == qcAirBlockId) {
@@ -107,7 +109,7 @@ void QcServerBlocks::breakBlock(QcBlockPos pos, bool drops)
     }
 
     if (paired) {
-        breakBlock(QcBlockRules::otherHalf(m_state.world(), pos, *previous), drops);
+        breakBlock(QcBlockRules::otherHalf(m_state.world(), pos, *previous), drops, tool);
     }
 
     m_sounds.playBlock(definition, QcBlockSoundAction::Break, pos);
@@ -116,46 +118,75 @@ void QcServerBlocks::breakBlock(QcBlockPos pos, bool drops)
     const bool secondHalf = (definition.door && content.property(*previous, u"half"_s) == u"top"_s)
                             || (definition.bed && content.property(*previous, u"part"_s) == u"head"_s);
     if (drops && !secondHalf && !carriesContents) {
-        dropBlockItems(*previous, pos, name);
+        dropBlockItems(*previous, pos, name, tool);
         if (doubleSlab) {
-            dropBlockItems(*previous, pos);
+            dropBlockItems(*previous, pos, {}, tool);
         }
-        // An infested block lets its creature out (decision E-453).
-        QcInfestation::release(m_state, definition, pos);
+        // An infested block lets its creature out (decision E-453), unless silk touch took it
+        // whole (decision E-1250).
+        if (!takesWhole(*previous, tool)) {
+            QcInfestation::release(m_state, definition, pos);
+        }
     }
 
     m_state.plants().blockRemoved(pos, *previous, m_state.world());
 }
 
-void QcServerBlocks::dropBlockItems(QcBlockId block, QcBlockPos pos, const QString &name)
+void QcServerBlocks::dropBlockItems(QcBlockId block, QcBlockPos pos, const QString &name, const QcItemStack &tool)
 {
-    dropItemsWithoutExperience(block, pos, name);
+    dropItemsWithoutExperience(block, pos, name, tool);
 
-    // Ores give experience with their drops (decision E-398).
+    // Ores give experience with their drops (decision E-398), not when silk touch took them whole.
+    if (takesWhole(block, tool)) {
+        return;
+    }
     const QcVec3 centre{pos.x + 0.5, pos.y + 0.5, pos.z + 0.5};
     QcServerExperience::drop(m_state, QcServerExperience::roll(m_state, m_state.content().block(block).experience), centre);
 }
 
-void QcServerBlocks::dropItemsWithoutExperience(QcBlockId block, QcBlockPos pos, const QString &name)
+void QcServerBlocks::dropItemsWithoutExperience(QcBlockId block, QcBlockPos pos, const QString &name, const QcItemStack &tool)
 {
     const QcContentRegistry &content = m_state.content();
     const QcVec3 centre{pos.x + 0.5, pos.y + 0.5, pos.z + 0.5};
+    const auto spawn = [&](QcItemId item, int count) {
+        const QcItemStack stack{item, count, 0};
+        m_state.entities().items().spawnScattered(holdsName(item) && !name.isEmpty() ? stack.withName(name) : stack, centre, m_state.entities().newId());
+    };
+    // Silk touch takes the block whole (decision E-1250).
+    if (takesWhole(block, tool)) {
+        if (const std::optional<QcItemId> item = content.itemId(content.block(block).silkTouchDrop)) {
+            spawn(*item, 1);
+        }
+        return;
+    }
+
+    const int fortune = QcEnchanting::levelOf(content, tool, QcEnchantmentEffect::Fortune);
+    bool previousDropped = false;
     for (const QcItemDrop &drop : content.block(block).drops) {
-        // Crops give their harvest only when ripe (decision E-289).
+        // Crops give their harvest only when ripe (decision E-289); an "otherwise" entry only
+        // when the one before it did not drop (decision E-1252).
         const bool applies = std::ranges::all_of(drop.when, [&](const QcShapeCondition &condition) {
             return condition.values.contains(content.property(block, condition.property));
         });
-        if (!applies || (drop.chance < 1.0 && m_state.random().generateDouble() >= drop.chance)) {
+        if (!applies || (drop.otherwise && previousDropped)) {
+            previousDropped = false;
             continue;
         }
-        if (const std::optional<QcItemId> item = m_state.content().itemId(drop.item)) {
-            const int extra = drop.mostCount() > drop.count
-                ? static_cast<int>(m_state.random().bounded(static_cast<quint32>(drop.mostCount() - drop.count + 1))) : 0;
-            const QcItemStack stack{*item, drop.count + extra, 0};
-            m_state.entities().items().spawnScattered(holdsName(*item) && !name.isEmpty() ? stack.withName(name) : stack, centre,
-                                                      m_state.entities().newId());
+        previousDropped = QcDropRolls::drops(drop, fortune, m_state.random());
+        const std::optional<QcItemId> item = previousDropped ? content.itemId(drop.item) : std::nullopt;
+        if (item) {
+            const int count = QcDropRolls::count(drop, fortune, m_state.random());
+            if (count > 0) {
+                spawn(*item, count);
+            }
         }
     }
+}
+
+bool QcServerBlocks::takesWhole(QcBlockId block, const QcItemStack &tool) const
+{
+    const QcContentRegistry &content = m_state.content();
+    return !content.block(block).silkTouchDrop.isEmpty() && QcEnchanting::levelOf(content, tool, QcEnchantmentEffect::SilkTouch) > 0;
 }
 
 bool QcServerBlocks::holdsName(QcItemId item) const

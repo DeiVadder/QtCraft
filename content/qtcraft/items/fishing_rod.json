@@ -13,14 +13,21 @@
         "castSound": "item.bow.shoot",
         "biteSound": "water.splash",
         "loot": [
-            { "item": "raw_cod", "weight": 60 },
-            { "item": "raw_salmon", "weight": 25 },
-            { "item": "stick", "weight": 4 },
-            { "item": "string", "weight": 3 },
-            { "item": "leather", "weight": 3 },
-            { "item": "bone", "weight": 3 },
-            { "item": "bowl", "weight": 1 },
-            { "item": "bow", "weight": 1 }
+            {
+                "table": "fishing_fish",
+                "weight": 85,
+                "quality": -1
+            },
+            {
+                "table": "fishing_junk",
+                "weight": 10,
+                "quality": -2
+            },
+            {
+                "table": "fishing_treasure",
+                "weight": 5,
+                "quality": 2
+            }
         ]
     }
 }

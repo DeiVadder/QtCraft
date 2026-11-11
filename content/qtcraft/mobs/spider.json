@@ -332,15 +332,19 @@
     "drops": [
         {
             "item": "string",
-            "count": 1
-        },
-        {
-            "item": "string",
-            "chance": 0.5
+            "count": 0,
+            "maxCount": 2,
+            "looting": {
+                "rounded": 1
+            }
         },
         {
             "item": "spider_eye",
-            "chance": 0.33
+            "chance": 0.3333333,
+            "byPlayer": true,
+            "looting": {
+                "rounded": 1
+            }
         }
     ],
     "experience": 5

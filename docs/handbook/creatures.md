@@ -25,7 +25,7 @@ A heavy tusked beast of the crimson forests with a pale crest of bristles. It ch
 | Limit | all monsters together: 70 per 289 loaded chunks around the players |
 | Breeds when fed | [Crimson fungus](blocks.md#block-qtcraft-crimson_fungus) |
 | Breeding | again after 5 min, young grow up in 20 min |
-| Drops | [Raw porkchop](food.md#item-qtcraft-raw_porkchop) (2–4×), [Leather](items.md#item-qtcraft-leather) (50 %) |
+| Drops | [Raw porkchop](food.md#item-qtcraft-raw_porkchop) (2–4×), [Leather](items.md#item-qtcraft-leather) (0–1×) |
 
 **Appears on**
 
@@ -61,7 +61,7 @@ A cat of the villages, a few in every village. Feed it raw cod: each fish tames 
 | Size | 0.6 m wide, 0.7 m tall |
 | Speed | 1.4 m/s walking, 4 m/s fleeing |
 | Appears | never by itself, but lives in villages (also /summon, showcase world) |
-| Drops | [String](items.md#item-qtcraft-string) (50 %) |
+| Drops | [String](items.md#item-qtcraft-string) (0–2×) |
 | Tamed with | 33.33 % per item: [Raw cod](food.md#item-qtcraft-raw_cod) |
 | As a pet | follows its owner, sits when its owner uses it and teleports to its owner from afar |
 | Healed by | [Raw cod](food.md#item-qtcraft-raw_cod), [Cooked cod](food.md#item-qtcraft-cooked_cod) |
@@ -86,7 +86,7 @@ A small, blue spider of caves and mine shafts, where spawners bring it forth. It
 | Attack | 2 damage within 1.2 m, every 1 s |
 | Sees players within | 16 m |
 | Appears | never by itself (/summon, showcase world) |
-| Drops | [String](items.md#item-qtcraft-string), [Spider eye](items.md#item-qtcraft-spider_eye) (33 %) |
+| Drops | [String](items.md#item-qtcraft-string) (0–2×), [Spider eye](items.md#item-qtcraft-spider_eye) (33.33 %, player kills only) |
 
 ### <a id="mob-qtcraft-charred_hydra"></a>Charred Hydra
 
@@ -139,7 +139,7 @@ A small bird of the meadows. It flutters down gently instead of falling and lays
 | Breeds when fed | [Wheat seeds](items.md#item-qtcraft-wheat_seeds), [Melon seeds](items.md#item-qtcraft-melon_seeds), [Pumpkin seeds](items.md#item-qtcraft-pumpkin_seeds) |
 | Breeding | again after 5 min, young grow up in 20 min |
 | Lays | every 5–10 min: [Egg](items.md#item-qtcraft-egg) |
-| Drops | [Feather](items.md#item-qtcraft-feather) (50 %), [Feather](items.md#item-qtcraft-feather) (50 %), [Raw chicken](food.md#item-qtcraft-raw_chicken) |
+| Drops | [Feather](items.md#item-qtcraft-feather) (0–2×), [Raw chicken](food.md#item-qtcraft-raw_chicken) |
 
 **Appears on**
 
@@ -194,7 +194,7 @@ A calm grazer of the meadows. Use an empty bucket on a grown cow to milk it; whe
 | Limit | all peaceful creatures together: 6 per player |
 | Breeds when fed | [Wheat](items.md#item-qtcraft-wheat) |
 | Breeding | again after 5 min, young grow up in 20 min |
-| Drops | [Leather](items.md#item-qtcraft-leather), [Leather](items.md#item-qtcraft-leather) (50 %), [Raw beef](food.md#item-qtcraft-raw_beef), [Raw beef](food.md#item-qtcraft-raw_beef), [Raw beef](food.md#item-qtcraft-raw_beef) (50 %) |
+| Drops | [Leather](items.md#item-qtcraft-leather) (0–2×), [Raw beef](food.md#item-qtcraft-raw_beef) (1–3×) |
 
 **Appears on**
 
@@ -244,7 +244,7 @@ A zombie that lives under water. It appears in the dark water of rivers and, mor
 | Group size | up to 1 |
 | Spawn weight | 5 |
 | Limit | all monsters together: 70 per 289 loaded chunks around the players |
-| Drops | [Rotten flesh](food.md#item-qtcraft-rotten_flesh), [Copper ingot](items.md#item-qtcraft-copper_ingot) (11 %) |
+| Drops | [Rotten flesh](food.md#item-qtcraft-rotten_flesh) (0–2×), [Copper ingot](items.md#item-qtcraft-copper_ingot) (11 %, player kills only) |
 
 **Appears on**
 
@@ -279,7 +279,7 @@ A stack of glowing coal behind a mask, ringed by plates that turn on their own. 
 | Sees players within | 48 m |
 | Appears | never by itself (/summon, showcase world) |
 | Glows | 15 of 15 |
-| Drops | [Ember Rod](items.md#item-qtcraft-ember_rod) (50 %, player kills only) |
+| Drops | [Ember Rod](items.md#item-qtcraft-ember_rod) (0–1×, player kills only) |
 
 ### <a id="mob-qtcraft-firefly"></a>Firefly
 
@@ -329,7 +329,7 @@ The zombie of the desert: it comes out at night under the open sky of deserts an
 | Group size | up to 3 |
 | Spawn weight | 80 |
 | Limit | all monsters together: 70 per 289 loaded chunks around the players |
-| Drops | [Rotten flesh](food.md#item-qtcraft-rotten_flesh), [Carrot](food.md#item-qtcraft-carrot) (2.5 %), [Potato](food.md#item-qtcraft-potato) (2.5 %) |
+| Drops | [Rotten flesh](food.md#item-qtcraft-rotten_flesh) (0–2×), [Iron ingot](items.md#item-qtcraft-iron_ingot) (2.5 %, player kills only), [Carrot](food.md#item-qtcraft-carrot) (2.5 %, player kills only), [Potato](food.md#item-qtcraft-potato) (2.5 %, player kills only) |
 
 **Appears on**
 
@@ -404,7 +404,7 @@ A long-legged bird of the lava seas that steps on the melt as on a floor and doe
 | Group size | up to 2 |
 | Spawn weight | 0 |
 | Limit | all peaceful creatures together: 6 per player |
-| Drops | [String](items.md#item-qtcraft-string) (2×), [String](items.md#item-qtcraft-string) (50 %), [String](items.md#item-qtcraft-string) (50 %) |
+| Drops | [String](items.md#item-qtcraft-string) (2–5×) |
 
 **Appears on**
 
@@ -549,7 +549,7 @@ Peaceful farm animal of grassy land; drops porkchops.
 | Limit | all peaceful creatures together: 6 per player |
 | Breeds when fed | [Carrot](food.md#item-qtcraft-carrot), [Potato](food.md#item-qtcraft-potato) |
 | Breeding | again after 5 min, young grow up in 20 min |
-| Drops | [Raw porkchop](food.md#item-qtcraft-raw_porkchop) (2×) |
+| Drops | [Raw porkchop](food.md#item-qtcraft-raw_porkchop) (1–3×) |
 
 **Appears on**
 
@@ -582,7 +582,7 @@ A hunched boar folk long past dying, with bare tusks, a bone collar and a golden
 | Group size | up to 4 |
 | Spawn weight | 100 |
 | Limit | all monsters together: 70 per 289 loaded chunks around the players |
-| Drops | [Rotten flesh](food.md#item-qtcraft-rotten_flesh), [Gold nugget](items.md#item-qtcraft-gold_nugget) (60 %), [Gold nugget](items.md#item-qtcraft-gold_nugget) (30 %), [Gold ingot](items.md#item-qtcraft-gold_ingot) (2.5 %), [Golden sword](tools.md#item-qtcraft-golden_sword) (4 %) |
+| Drops | [Rotten flesh](food.md#item-qtcraft-rotten_flesh) (0–1×), [Gold nugget](items.md#item-qtcraft-gold_nugget) (0–1×), [Gold ingot](items.md#item-qtcraft-gold_ingot) (2.5 %, player kills only), [Golden sword](tools.md#item-qtcraft-golden_sword) (8.5 %, player kills only) |
 | Pack | strike one and the others within 24 m chase you too |
 
 **Appears on**
@@ -709,7 +709,7 @@ A tall, dark wanderer of the night. It leaves you alone until you look straight 
 | Group size | up to 1 |
 | Spawn weight | 10 |
 | Limit | all monsters together: 70 per 289 loaded chunks around the players |
-| Drops | [Shade Pearl](items.md#item-qtcraft-shade_pearl) (50 %) |
+| Drops | [Shade Pearl](items.md#item-qtcraft-shade_pearl) (0–1×) |
 
 **Appears on**
 
@@ -749,7 +749,7 @@ Peaceful animal of grassy land; drops wool.
 | Limit | all peaceful creatures together: 6 per player |
 | Breeds when fed | [Wheat](items.md#item-qtcraft-wheat) |
 | Breeding | again after 5 min, young grow up in 20 min |
-| Drops | [White wool](blocks.md#block-qtcraft-white_wool), [White wool](blocks.md#block-qtcraft-white_wool) (50 %), [Raw mutton](food.md#item-qtcraft-raw_mutton), [Raw mutton](food.md#item-qtcraft-raw_mutton) (50 %) |
+| Drops | [White wool](blocks.md#block-qtcraft-white_wool), [Raw mutton](food.md#item-qtcraft-raw_mutton) (1–2×) |
 
 **Appears on**
 
@@ -810,7 +810,7 @@ Comes out at night and lives in caves. Keeps its distance, circles you and shoot
 | Group size | up to 2 |
 | Spawn weight | 100 |
 | Limit | all monsters together: 70 per 289 loaded chunks around the players |
-| Drops | [Bone](items.md#item-qtcraft-bone), [Bone](items.md#item-qtcraft-bone) (50 %), [Arrow](items.md#item-qtcraft-arrow), [Arrow](items.md#item-qtcraft-arrow) (50 %) |
+| Drops | [Bone](items.md#item-qtcraft-bone) (0–2×), [Arrow](items.md#item-qtcraft-arrow) (0–2×) |
 
 **Appears on**
 
@@ -850,7 +850,7 @@ A bouncing blob, weak but persistent. Underground it lives deep down and only in
 | Group size | up to 2 |
 | Spawn weight | 100 |
 | Limit | all monsters together: 70 per 289 loaded chunks around the players |
-| Drops | [Slimeball](items.md#item-qtcraft-slimeball) |
+| Drops | [Slimeball](items.md#item-qtcraft-slimeball) (0–2×) |
 
 **Appears on**
 
@@ -886,7 +886,7 @@ Climbs straight up walls and down again and leaps at its prey. By day in the ope
 | Group size | up to 1 |
 | Spawn weight | 100 |
 | Limit | all monsters together: 70 per 289 loaded chunks around the players |
-| Drops | [String](items.md#item-qtcraft-string), [String](items.md#item-qtcraft-string) (50 %), [Spider eye](items.md#item-qtcraft-spider_eye) (33 %) |
+| Drops | [String](items.md#item-qtcraft-string) (0–2×), [Spider eye](items.md#item-qtcraft-spider_eye) (33.33 %, player kills only) |
 
 **Appears on**
 
@@ -943,7 +943,7 @@ The skeleton of the snowy plains (tundra): it comes out at night under the open 
 | Group size | up to 2 |
 | Spawn weight | 80 |
 | Limit | all monsters together: 70 per 289 loaded chunks around the players |
-| Drops | [Bone](items.md#item-qtcraft-bone), [Bone](items.md#item-qtcraft-bone) (50 %), [Arrow](items.md#item-qtcraft-arrow), [Arrow](items.md#item-qtcraft-arrow) (50 %) |
+| Drops | [Bone](items.md#item-qtcraft-bone) (0–2×), [Arrow](items.md#item-qtcraft-arrow) (0–2×) |
 
 **Appears on**
 
@@ -970,7 +970,7 @@ The living boar folk of the wastes and the crimson forests, with a broad snout, 
 | Group size | up to 4 |
 | Spawn weight | 15 |
 | Limit | all monsters together: 70 per 289 loaded chunks around the players |
-| Drops | [Golden sword](tools.md#item-qtcraft-golden_sword) (8.5 %) |
+| Drops | [Golden sword](tools.md#item-qtcraft-golden_sword) (8.5 %, player kills only) |
 | Pack | strike one and the others within 16 m chase you too |
 
 **Appears on**
@@ -1001,7 +1001,7 @@ The veteran of the Tusklings, in dark plate and heavy gold, with a golden axe. A
 | Attack | 7 damage within 1.6 m, every 1 s |
 | Sees players within | 16 m |
 | Appears | never by itself (/summon, showcase world) |
-| Drops | [Golden axe](tools.md#item-qtcraft-golden_axe) (8.5 %) |
+| Drops | [Golden axe](tools.md#item-qtcraft-golden_axe) (8.5 %, player kills only) |
 
 ### <a id="mob-qtcraft-villager"></a>Villager
 
@@ -1034,7 +1034,7 @@ A huge empty shroud behind a pale mask, drifting high over the lava. Its cry car
 | Spawn weight | 50 |
 | Limit | all monsters together: 70 per 289 loaded chunks around the players |
 | Glows | 4 of 15 |
-| Drops | [Wailer Tear](items.md#item-qtcraft-wailer_tear) (50 %), [Gunpowder](items.md#item-qtcraft-gunpowder) (65 %), [Gunpowder](items.md#item-qtcraft-gunpowder) (30 %) |
+| Drops | [Wailer Tear](items.md#item-qtcraft-wailer_tear) (0–1×), [Gunpowder](items.md#item-qtcraft-gunpowder) (0–2×) |
 
 **Appears on**
 
@@ -1130,7 +1130,7 @@ Comes out at night and lives in caves. Chases players it sees and hits hard. Bur
 | Group size | up to 3 |
 | Spawn weight | 100 |
 | Limit | all monsters together: 70 per 289 loaded chunks around the players |
-| Drops | [Rotten flesh](food.md#item-qtcraft-rotten_flesh), [Carrot](food.md#item-qtcraft-carrot) (2.5 %), [Potato](food.md#item-qtcraft-potato) (2.5 %) |
+| Drops | [Rotten flesh](food.md#item-qtcraft-rotten_flesh) (0–2×), [Iron ingot](items.md#item-qtcraft-iron_ingot) (2.5 %, player kills only), [Carrot](food.md#item-qtcraft-carrot) (2.5 %, player kills only), [Potato](food.md#item-qtcraft-potato) (2.5 %, player kills only) |
 
 **Appears on**
 

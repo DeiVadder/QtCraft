@@ -13,7 +13,10 @@
     "drops": [
         {
             "item": "wheat_seeds",
-            "chance": 0.125
+            "chance": 0.125,
+            "fortune": {
+                "uniform": 2
+            }
         }
     ],
     "flammable": {

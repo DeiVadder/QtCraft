@@ -6,7 +6,8 @@
     "toolLevel": 1,
     "drops": [
         {
-            "item": "coal"
+            "item": "coal",
+            "fortune": "ore"
         }
     ],
     "experience": [
@@ -15,5 +16,6 @@
     ],
     "textures": {
         "all": "coal_ore"
-    }
+    },
+    "silkTouch": true
 }

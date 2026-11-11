@@ -196,7 +196,8 @@ void ItemReader::parseContainerUses()
     }
 }
 
-// The loot table of a fishing rod: [{"item", "weight", "count"}, ...] (decision E-503).
+// The loot table of a fishing rod: [{"item" | "table", "weight", "count", "quality"}, ...]
+// (decisions E-503, E-1255).
 QList<QcFishingLoot> parseFishingLoot(const QString &packNamespace, QcJsonFieldReader &reader)
 {
     const QJsonValue value = reader.json.value(u"loot"_s);
@@ -211,11 +212,17 @@ QList<QcFishingLoot> parseFishingLoot(const QString &packNamespace, QcJsonFieldR
         QcJsonFieldReader nested{entry.toObject(), reader.context + u" loot"_s, {}};
         QcFishingLoot one;
         one.item = nested.name(u"item"_s, packNamespace);
-        if (!entry.isObject() || one.item.isEmpty()) {
-            nested.fail(u"every entry needs an 'item'"_s);
+        one.table = nested.name(u"table"_s, packNamespace);
+        if (!entry.isObject() || one.item.isEmpty() == one.table.isEmpty()) {
+            nested.fail(u"every entry needs an 'item' or a 'table'"_s);
+        }
+        // A table draws its own counts (decision E-1255).
+        if (!one.table.isEmpty() && entry.toObject().contains(u"count"_s)) {
+            nested.fail(u"an entry with a 'table' takes no 'count'"_s);
         }
         one.weight = nested.integer(u"weight"_s, one.weight, 1, 10000);
         one.count = nested.integer(u"count"_s, one.count, 1, 64);
+        one.quality = nested.integer(u"quality"_s, 0, -100, 100);
         reader.adopt(nested);
         loot.append(one);
     }

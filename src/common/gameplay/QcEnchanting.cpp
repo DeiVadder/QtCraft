@@ -43,6 +43,10 @@ QStringList kindsOf(const QcItemDefinition &item)
     if (item.durability > 0) {
         kinds.append(u"durable"_s);
     }
+    // Rods (decision E-1255).
+    if (item.fishing) {
+        kinds.append(u"fishing_rod"_s);
+    }
     return kinds;
 }
 

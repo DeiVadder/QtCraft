@@ -12,5 +12,6 @@
     },
     "textures": {
         "all": "ice"
-    }
+    },
+    "silkTouch": true
 }
