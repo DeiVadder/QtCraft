@@ -193,6 +193,8 @@ Erfüllung (Endstand, Werte aus der Schlussmessung und dem Perf-Check):
 | 12 Chunks | 117–119 FPS | 13,1–15,6 ms | 1,4–1,9 ms | 428–490 MB | erfüllt (vorher Speicher bis 566 MB) |
 | 16 Chunks | 118–119 FPS | 12,4–14,4 ms | 2,2–2,4 ms | 602–692 MB | erfüllt (vorher sprint 780–810 MB, über dem Ziel) |
 
+**Längere Sichtweiten (Paket 99.1, E-1320, E-1321):** die Einstellung reicht seit 99.1 bis 32 Chunks, mit „Extreme Sichtweite“ und über `--view-distance` bis 64. Ziele und Werte für 24, 32 und 48 Chunks sind **noch nicht gemessen**; zu messen sind Bildrate, Frame-Kosten (Draw-Calls wachsen mit der Fläche, bei 16 Chunks schon der größte Posten des Render-Threads), Spitzenspeicher (Client und In-Process-Server: rund (2r+3)² Chunks), Zeit bis zur vollen Sicht (Server sendet ab 33 Chunks Radius das Doppelte, ab 65 das Vierfache von `chunksPerTick`, E-1321) und Server-Tick (Laden und Halten der Chunks um den Spieler, Zufalls-Ticks in allen geladenen Chunks). Bis dahin gelten die Ziele oben nur bis 16 Chunks.
+
 Die Erfüllung oben ist der Endstand von Etappe 16. Seit 2026-10-14 (E-370) prüft jede Messung neben alt gegen neu auch diese Ziele; ein verfehltes Ziel steht unten als Befund, bis eine Messung es wieder erfüllt.
 
 ### Befunde: verfehlte Ziele

@@ -21,6 +21,7 @@ target_compile_definitions(test_block_entity_compare PRIVATE QTCRAFT_COMPARE_GOL
 qc_add_test(test_entity_compare SOURCES servercore/test_entity_compare.cpp fixtures/QcMachineFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h fixtures/QcRawClient.h LIBRARIES qc_server TIMEOUT 300)
 target_compile_definitions(test_entity_compare PRIVATE QTCRAFT_COMPARE_GOLDEN="${CMAKE_CURRENT_SOURCE_DIR}/data/entity-compare-before-31-2.txt")
 qc_add_test(test_chunk_tools SOURCES servercore/test_chunk_tools.cpp fixtures/QcMachineFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server TIMEOUT 600)
+qc_add_test(test_view_distance SOURCES servercore/test_view_distance.cpp fixtures/QcServerTestFixture.h fixtures/QcRawClient.h LIBRARIES qc_server TIMEOUT 60)
 qc_add_test(test_chunk_unloading SOURCES servercore/test_chunk_unloading.cpp fixtures/QcMachineFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h fixtures/QcBlockEntityDump.h LIBRARIES qc_server TIMEOUT 600)
 qc_add_test(test_entity_model SOURCES servercore/test_entity_model.cpp fixtures/QcMachineFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server TIMEOUT 300)
 qc_add_test(test_entity_measure SOURCES servercore/test_entity_measure.cpp fixtures/QcServerTestFixture.h LIBRARIES qc_server TIMEOUT 300)

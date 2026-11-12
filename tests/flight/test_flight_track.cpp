@@ -149,8 +149,8 @@ private slots:
         QTest::newRow("nether version") << two << uR"({"version": 2, "dimension": "nether"})"_s << u"version"_s;
         QTest::newRow("end") << two << uR"({"version": 1, "dimension": "end"})"_s << u"no frozen version"_s;
         QTest::newRow("weather") << two << uR"({"version": 1, "weather": "snow"})"_s << u"weather"_s;
-        // No more than a player can set.
-        QTest::newRow("view distance") << two << uR"({"version": 1, "viewDistance": 17})"_s << u"viewDistance"_s;
+        // No more than a player can set without the extreme view distance (decision E-1320).
+        QTest::newRow("view distance") << two << uR"({"version": 1, "viewDistance": 33})"_s << u"viewDistance"_s;
         QTest::newRow("broken seed") << two << uR"({"version": 1, "seed": 1.5})"_s << u"seed"_s;
         QTest::newRow("nan fov") << uR"([{"time": 0, "position": [0, 70, 0], "fov": "nan"}, {"time": 1, "position": [1, 70, 0]}])"_s
                                  << v1 << u"fov"_s;
@@ -175,11 +175,11 @@ private slots:
 
     void dimensionsHaveTheirSeries()
     {
-        const QcFlightTrack nether = track(parsed(R"({"name": "n", "world": {"version": 1, "dimension": "nether", "viewDistance": 16},
+        const QcFlightTrack nether = track(parsed(R"({"name": "n", "world": {"version": 1, "dimension": "nether", "viewDistance": 32},
             "waypoints": [{"time": 0, "position": [0, 70, 0]}, {"time": 1, "position": [1, 70, 0]}]})"));
         QCOMPARE(nether.world.dimension, u"qtcraft:nether"_s);
         QCOMPARE(nether.world.generatorVersion, QcGeneratorVersion::nether.lastFrozen);
-        QCOMPARE(nether.world.viewDistance, 16);
+        QCOMPARE(nether.world.viewDistance, 32);
     }
 
     void singleKeyAndOvershoot()

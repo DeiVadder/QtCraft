@@ -2811,7 +2811,7 @@ Als Nächstes: %3</translation>
         <translation>Ein niedrigeres Limit hält die Grafikkarte kühler und leiser</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="106"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="104"/>
         <source>In menus and in the background</source>
         <translation>In Menüs und im Hintergrund</translation>
     </message>
@@ -2820,32 +2820,41 @@ Als Nächstes: %3</translation>
         <translation type="vanished">Hinter dem Pausenmenü, in Charaktervorschauen und solange ein anderes Fenster den Fokus hat</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="107"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="105"/>
         <source>Behind the pause menu and while another window has the focus</source>
         <translation>Hinter dem Pausenmenü und solange ein anderes Fenster den Fokus hat</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="118"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="114"/>
         <source>This run places its window itself (a test or measurement); the choices apply at the next normal start.</source>
         <translation>Dieser Lauf platziert sein Fenster selbst (ein Test oder eine Messung); die Auswahl gilt beim nächsten normalen Start.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="123"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="119"/>
         <source>World</source>
         <translation>Welt</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="126"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="124"/>
         <source>View distance</source>
         <translation>Sichtweite</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="127"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="125"/>
         <source>from the next world start</source>
         <translation>ab Weltstart</translation>
     </message>
+    <message>
+        <source>heavy load</source>
+        <translation type="vanished">hohe Last</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="125"/>
+        <source>heavy load, from the next world start</source>
+        <translation>hohe Last, ab Weltstart</translation>
+    </message>
     <message numerus="yes">
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="133"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="131"/>
         <source>%n chunk(s)</source>
         <translation>
             <numerusform>%n Chunk</numerusform>
@@ -2853,85 +2862,95 @@ Als Nächstes: %3</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="138"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="136"/>
+        <source>Extreme view distance</source>
+        <translation>Extreme Sichtweite</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="137"/>
+        <source>Up to %1 chunks, for strong computers: needs much memory</source>
+        <translation>Bis %1 Chunks, für starke Rechner: braucht viel Speicher</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="143"/>
         <source>Field of view</source>
         <translation>Sichtfeld</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="143"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="148"/>
         <source>%1°</source>
         <translation>%1°</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="150"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="155"/>
         <source>Movement and comfort</source>
         <translation>Bewegung und Komfort</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="155"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="160"/>
         <source>Field of view when sprinting</source>
         <translation>Sichtfeld beim Sprinten</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="156"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="161"/>
         <source>How much the view widens; 0 % keeps it still</source>
         <translation>Wie weit sich die Sicht öffnet; 0 % hält sie ruhig</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="161"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="166"/>
         <source>%1 %</source>
         <translation>%1 %</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="168"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="173"/>
         <source>Camera shake</source>
         <translation>Kamerawackeln</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="169"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="174"/>
         <source>Explosions nearby shake the view</source>
         <translation>Explosionen in der Nähe lassen die Ansicht wackeln</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="176"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="181"/>
         <source>Quality</source>
         <translation>Qualität</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="182"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="187"/>
         <source>Texture filtering</source>
         <translation>Texturfilterung</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="183"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="188"/>
         <source>Keeps distant ground sharp; more costs more GPU time</source>
         <translation>Hält entfernten Boden scharf; mehr kostet mehr Grafikleistung</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="185"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="190"/>
         <source>Off</source>
         <translation>Aus</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="186"/>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="187"/>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="188"/>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="232"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="191"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="192"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="193"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="237"/>
         <source>%1×</source>
         <translation>%1×</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="199"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="204"/>
         <source>Render mode</source>
         <translation>Darstellung</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="200"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="205"/>
         <source>Realistic adds sun shadows, valley fog, glow, soft shade and light from held torches; it costs more GPU time</source>
         <translation>Realistisch bringt Sonnenschatten, Dunst in Tälern, Leuchten, sanften Schatten und Licht von gehaltenen Fackeln; das kostet mehr Grafikleistung</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="212"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="217"/>
         <source>Higher shows more glow, finer shadows and more moving lights</source>
         <translation>Höher zeigt mehr Leuchten, feinere Schatten und mehr bewegte Lichter</translation>
     </message>
@@ -2952,17 +2971,17 @@ Als Nächstes: %3</translation>
         <translation type="vanished">Realistisch bringt Dunst in Tälern, Leuchten und reicheres Licht; das kostet mehr Grafikleistung</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="202"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="207"/>
         <source>Classic</source>
         <translation>Klassisch</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="203"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="208"/>
         <source>Realistic</source>
         <translation>Realistisch</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="211"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="216"/>
         <source>Realistic quality</source>
         <translation>Realistische Qualität</translation>
     </message>
@@ -2971,27 +2990,27 @@ Als Nächstes: %3</translation>
         <translation type="vanished">Niedrig ohne Leuchten, Hoch mit dem weitesten Leuchten</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="215"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="220"/>
         <source>Low</source>
         <translation>Niedrig</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="216"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="221"/>
         <source>Medium</source>
         <translation>Mittel</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="217"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="222"/>
         <source>High</source>
         <translation>Hoch</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="225"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="230"/>
         <source>Exposure</source>
         <translation>Belichtung</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="226"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="231"/>
         <source>Brightness of the realistic mode</source>
         <translation>Helligkeit des realistischen Modus</translation>
     </message>
@@ -8819,33 +8838,33 @@ Jetzt: %2</translation>
         <translation>Automatisches Speichern fehlgeschlagen: %1</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="45"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="54"/>
         <source>%1 fell out of the world</source>
         <translation>%1 fiel aus der Welt</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="47"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="56"/>
         <source>%1 died of a status effect</source>
         <translation>%1 ist an einem Statuseffekt gestorben</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="49"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="58"/>
         <source>%1 drowned</source>
         <translation>%1 ist ertrunken</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="57"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="66"/>
         <location filename="../src/server/gameplay/QcServerCombat.cpp" line="190"/>
         <source>%1 died</source>
         <translation>%1 ist gestorben</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="219"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="228"/>
         <source>%1 was shot by %2</source>
         <translation>%1 wurde von %2 erschossen</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="220"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="229"/>
         <source>%1 was slain by %2</source>
         <translation>%1 wurde von %2 erschlagen</translation>
     </message>

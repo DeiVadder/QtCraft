@@ -3,6 +3,7 @@
 
 #include "common/content/loader/QcBaseContent.h"
 #include "fixtures/QcStoredWorld.h"
+#include "fixtures/QcTestFiles.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/core/QcServer.h"
 #include "server/storage/QcComponentFrames.h"
@@ -40,19 +41,6 @@ std::shared_ptr<const QcContentRegistry> contentWithMod()
     }
     content->registerMob(beetle);
     return content;
-}
-
-bool copyTree(const QString &from, const QString &to)
-{
-    QDirIterator files(from, QDir::Files, QDirIterator::Subdirectories);
-    while (files.hasNext()) {
-        const QString source = files.next();
-        const QString target = QDir(to).filePath(QDir(from).relativeFilePath(source));
-        if (!QDir().mkpath(QFileInfo(target).path()) || !QFile::copy(source, target)) {
-            return false;
-        }
-    }
-    return true;
 }
 
 // Every file below `directory` with its bytes, to prove nothing changed.
@@ -582,7 +570,7 @@ private slots:
         // E-356), and the world list shows it as too old.
         QTemporaryDir root;
         const QString directory = root.filePath(u"Old"_s);
-        QVERIFY(copyTree(QStringLiteral(QTCRAFT_OLD_WORLD), directory));
+        QVERIFY(QcTestFiles::copyDirectory(QStringLiteral(QTCRAFT_OLD_WORLD), directory));
         const QStringList before = snapshot(directory);
 
         QcServerConfig config;

@@ -36,6 +36,13 @@ QcChunkPos QcChunkStreaming::chunkOf(const QcVec3 &position)
     return QcBlockPos{static_cast<int>(std::floor(position.x)), 0, static_cast<int>(std::floor(position.z))}.chunk();
 }
 
+int QcChunkStreaming::chunksPerTickFor(int base, int radius)
+{
+    // Rounded down, so the usual views (up to 16 chunks plus the ring for meshing) keep the base:
+    // 33 chunks get twice, 65 four times the budget.
+    return base * std::max(1, radius / budgetRadius);
+}
+
 int QcChunkStreaming::radiusOf(const QcServerClient &client) const
 {
     return client.view.distance > 0 ? client.view.distance : m_state.config().viewDistance;
@@ -100,10 +107,11 @@ void QcChunkStreaming::stream(QcServerClient &client)
 
     // A slow network client gets new chunks only once most of the sent ones have left (E-251).
     int sent = 0;
+    const int budget = chunksPerTickFor(m_state.config().chunksPerTick, radius);
     const bool backlog = client.connection->pendingBytes() > maxPendingChunkBytes;
     for (const QcChunkPos &pos : std::as_const(missing)) {
         if (const std::shared_ptr<const QcChunk> chunk = m_state.world().chunk(pos)) {
-            if (sent < m_state.config().chunksPerTick && !backlog) {
+            if (sent < budget && !backlog) {
                 client.connection->send(QcMsg::ChunkData{chunk});
                 sendLabels(client, pos);
                 sendSpawners(client, pos);

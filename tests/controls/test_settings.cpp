@@ -550,6 +550,30 @@ private slots:
         QCOMPARE(options.materials(), (QcRenderOptions::Materials{.maps = true, .lightHighlights = true}));
     }
 
+    // The usual view distances reach 32 chunks, the extreme ones 64 (decision E-1320); a file
+    // keeps an extreme view distance only with its switch.
+    void extremeViewDistancesNeedTheirSwitch()
+    {
+        QCOMPARE(QcGameSettings::maxViewDistance, 32);
+        QCOMPARE(QcGameSettings::extremeMaxViewDistance, 64);
+        QCOMPARE(QcGameSettings::defaultViewDistance, 8);
+        QCOMPARE(QcGameSettings::clampViewDistance(48), 32);
+        QCOMPARE(QcGameSettings::clampViewDistance(48, true), 48);
+        QCOMPARE(QcGameSettings::clampViewDistance(99, true), 64);
+        QCOMPARE(QcGameSettings::clampViewDistance(1, true), QcGameSettings::minViewDistance);
+
+        QTemporaryDir dir;
+        const QString path = dir.filePath(u"settings.ini"_s);
+        QcGameSettings settings;
+        settings.viewDistance = 48;
+        settings.extremeViewDistance = true;
+        QVERIFY(settings.save(path).has_value());
+        QCOMPARE(QcGameSettings::load(path), settings);
+
+        QSettings(path, QSettings::IniFormat).setValue(u"extremeViewDistance"_s, false);
+        QCOMPARE(QcGameSettings::load(path).viewDistance, QcGameSettings::maxViewDistance);
+    }
+
     void clampHelpers()
     {
         QCOMPARE(QcGameSettings::clampViewDistance(0), QcGameSettings::minViewDistance);

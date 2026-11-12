@@ -41,6 +41,14 @@ class QcSettingsController : public QObject
     QML_NAMED_ELEMENT(GameSettings)
     QML_UNCREATABLE("Provided by GameController.settings")
     Q_PROPERTY(int viewDistance READ viewDistance WRITE setViewDistance NOTIFY viewDistanceChanged FINAL)
+    // The range of the view distance slider (decision E-1320): from the shortest to the longest
+    // usual one, or to the extreme one with extremeViewDistance; beyond longestUsualViewDistance
+    // the screen warns about memory and graphics load.
+    Q_PROPERTY(int minViewDistance READ minViewDistance CONSTANT FINAL)
+    Q_PROPERTY(int longestUsualViewDistance READ longestUsualViewDistance CONSTANT FINAL)
+    Q_PROPERTY(int extremeMaxViewDistance READ extremeMaxViewDistance CONSTANT FINAL)
+    Q_PROPERTY(int maxViewDistance READ maxViewDistance NOTIFY viewDistanceLimitChanged FINAL)
+    Q_PROPERTY(bool extremeViewDistance READ extremeViewDistance WRITE setExtremeViewDistance NOTIFY viewDistanceLimitChanged FINAL)
     Q_PROPERTY(double fieldOfView READ fieldOfView WRITE setFieldOfView NOTIFY settingsChanged FINAL)
     // Share (0..1) of the field-of-view widening while sprinting (decision E-280).
     Q_PROPERTY(double fovEffects READ fovEffects WRITE setFovEffects NOTIFY settingsChanged FINAL)
@@ -115,11 +123,20 @@ public:
     // The camera mode and debug display set since the load are the run's scene options (command
     // line): used, but the stored values are written in their place until the player changes each.
     void keepSceneOptionsUnsaved();
-    // View distance from the command line: used now, but not written to the settings.
+    // View distance from the command line: used now, but not written to the settings. It may be
+    // extreme without the setting (a measurement on a strong computer).
     void overrideViewDistance(int chunks);
 
     int viewDistance() const { return m_viewDistance; }
+    // Clamped to minViewDistance..maxViewDistance.
     void setViewDistance(int chunks);
+    int minViewDistance() const { return QcGameSettings::minViewDistance; }
+    int longestUsualViewDistance() const { return QcGameSettings::maxViewDistance; }
+    int extremeMaxViewDistance() const { return QcGameSettings::extremeMaxViewDistance; }
+    int maxViewDistance() const { return QcViewDistance::longestFor(extremeViewDistance()); }
+    bool extremeViewDistance() const { return m_extremeViewDistance; }
+    // Switched off, a longer view distance comes back to the longest usual one.
+    void setExtremeViewDistance(bool extreme);
     double fieldOfView() const { return m_fieldOfView; }
     void setFieldOfView(double degrees);
     double fovEffects() const { return m_fovEffects; }
@@ -173,6 +190,7 @@ public:
 signals:
     void settingsChanged();
     void viewDistanceChanged();
+    void viewDistanceLimitChanged();
     void contentLanguageChanged();
     // The application installs the translator for `language` ("" = system) and retranslates.
     void languageChangeRequested(const QString &language);
@@ -184,6 +202,18 @@ private:
     void scheduleSave() { m_saveTimer.start(); }
     // Stores the settings when they differ from the stored ones.
     void saveIfChanged();
+    // Sets the view distance clamped to the range with or without the extreme ones.
+    void changeViewDistance(int chunks, bool extreme);
+    // Sets one of the plain settings (a number already clamped, a switch) and tells QML when it
+    // changed: the one place that writes them.
+    template<typename T>
+    void setValue(T QcSettingsController::*setting, T value)
+    {
+        if (this->*setting != value) {
+            this->*setting = value;
+            emit settingsChanged();
+        }
+    }
 
     const QcSessionParts &m_parts;
     QcKeyControls *m_keyControls = nullptr;
@@ -196,6 +226,7 @@ private:
     QcGamepadOptions *m_gamepad = nullptr;
     QcRenderSettings *m_rendering = nullptr;
     int m_viewDistance = QcGameSettings::defaultViewDistance;
+    bool m_extremeViewDistance = false;
     double m_fieldOfView = QcCamera::defaultFieldOfView;
     double m_fovEffects = QcGameSettings::defaultFovEffects;
     double m_mouseSensitivity = QcGameSettings::defaultMouseSensitivity;

@@ -87,26 +87,22 @@ SettingsPage {
             onToggled: page.display.vsync = checked
         }
 
-        SettingDropdown {
+        FrameLimitDropdown {
             id: limitBox
 
             objectName: "frameLimitBox"
             label: qsTr("Frame rate limit")
             help: qsTr("A lower limit keeps the graphics card cooler and quieter")
-            textRole: "text"
-            valueRole: "value"
             model: page.limitModel
             onActivated: page.display.frameLimit = currentValue
         }
 
-        SettingDropdown {
+        FrameLimitDropdown {
             id: backgroundLimitBox
 
             objectName: "backgroundFrameLimitBox"
             label: qsTr("In menus and in the background")
             help: qsTr("Behind the pause menu and while another window has the focus")
-            textRole: "text"
-            valueRole: "value"
             model: page.limitModel
             onActivated: page.display.backgroundFrameLimit = currentValue
         }
@@ -122,16 +118,25 @@ SettingsPage {
     SettingGroup {
         title: qsTr("World")
 
+        // The range comes from the settings (decision E-1320); beyond the usual longest one the
+        // badge warns of the load.
         SettingSlider {
             label: qsTr("View distance")
-            badge: qsTr("from the next world start")
-            from: 2
-            to: 16
+            badge: value > page.game.settings.longestUsualViewDistance ? qsTr("heavy load, from the next world start") : qsTr("from the next world start")
+            from: page.game.settings.minViewDistance
+            to: page.game.settings.maxViewDistance
             stepSize: 1
             snapMode: Slider.SnapAlways
             value: page.game.settings.viewDistance
             valueText: qsTr("%n chunk(s)", "", Math.round(value))
             onMoved: page.game.settings.viewDistance = value
+        }
+
+        SettingSwitch {
+            label: qsTr("Extreme view distance")
+            help: qsTr("Up to %1 chunks, for strong computers: needs much memory").arg(page.game.settings.extremeMaxViewDistance)
+            checked: page.game.settings.extremeViewDistance
+            onToggled: page.game.settings.extremeViewDistance = checked
         }
 
         SettingSlider {

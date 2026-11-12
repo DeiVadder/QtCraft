@@ -28,8 +28,10 @@ struct QcGameSettings
     static constexpr int defaultViewDistance = QcViewDistance::standard;
     /*! Shortest view distance that can be set, in chunks. */
     static constexpr int minViewDistance = QcViewDistance::shortest;
-    /*! Longest view distance that can be set, in chunks. */
+    /*! Longest usual view distance that can be set, in chunks. */
     static constexpr int maxViewDistance = QcViewDistance::longest;
+    /*! Longest view distance with extremeViewDistance on, in chunks (decision E-1320). */
+    static constexpr int extremeMaxViewDistance = QcViewDistance::extreme;
     /*! Vertical field of view of a new setting, in degrees. */
     static constexpr double defaultFieldOfView = 70.0;
     /*! Narrowest field of view that can be set, in degrees. */
@@ -48,8 +50,12 @@ struct QcGameSettings
         2, 4 or 8. */
     static constexpr int defaultTextureFiltering = 4;
 
-    /*! Chunks to stream around the player (minViewDistance..maxViewDistance). */
+    /*! Chunks to stream around the player (minViewDistance..maxViewDistance, up to
+        extremeMaxViewDistance with extremeViewDistance). */
     int viewDistance = defaultViewDistance;
+    /*! The view distance may go beyond maxViewDistance up to extremeMaxViewDistance, for strong
+        computers and measurements (decision E-1320). */
+    bool extremeViewDistance = false;
     /*! Vertical field of view in degrees (minFieldOfView..maxFieldOfView). */
     double fieldOfView = defaultFieldOfView;
     /*! Share of the field-of-view widening while sprinting, 0..1. */
@@ -104,8 +110,9 @@ struct QcGameSettings
     /*! Most active texture packs. */
     static constexpr int maxTexturePacks = 16;
 
-    /*! Returns \a chunks clamped to minViewDistance..maxViewDistance. */
-    static int clampViewDistance(int chunks);
+    /*! Returns \a chunks clamped to minViewDistance..maxViewDistance, or up to
+        extremeMaxViewDistance when \a extreme. */
+    static int clampViewDistance(int chunks, bool extreme = false);
     /*! Returns whether \a samples is one of the texture filtering choices (1, 2, 4 or 8). */
     static bool isTextureFiltering(int samples) { return samples == 1 || samples == 2 || samples == 4 || samples == 8; }
     /*! Returns \a degrees clamped to minFieldOfView..maxFieldOfView; non-finite values give the

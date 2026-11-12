@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "fixtures/QcServerTestFixture.h"
+#include "fixtures/QcTestFiles.h"
 #include "fixtures/QcTestUtil.h"
 #include "fixtures/QcTestWorldFiles.h"
 #include "server/blockentities/QcBlockEntityChecks.h"
@@ -36,19 +37,6 @@ std::shared_ptr<const QcContentRegistry> contentWithMod()
 }
 
 // Copies a directory tree.
-bool copyTree(const QString &from, const QString &to)
-{
-    QDirIterator files(from, QDir::Files, QDirIterator::Subdirectories);
-    while (files.hasNext()) {
-        const QString source = files.next();
-        const QString target = QDir(to).filePath(QDir(from).relativeFilePath(source));
-        if (!QDir().mkpath(QFileInfo(target).path()) || !QFile::copy(source, target)) {
-            return false;
-        }
-    }
-    return true;
-}
-
 } // namespace
 
 // Saving block entities per chunk (stage 31.1, decision E-358): records with ticks counted from the
@@ -404,7 +392,7 @@ private slots:
         // containers.qce and signals.qce, saplings in entities.qce. It is refused with a clear
         // message, nothing of it is loaded and no file changes (decision E-356).
         QTemporaryDir dir;
-        QVERIFY(copyTree(QStringLiteral(QTCRAFT_OLD_WORLD), dir.path()));
+        QVERIFY(QcTestFiles::copyDirectory(QStringLiteral(QTCRAFT_OLD_WORLD), dir.path()));
         QStringList before;
         QDirIterator files(dir.path(), QDir::Files, QDirIterator::Subdirectories);
         while (files.hasNext()) {

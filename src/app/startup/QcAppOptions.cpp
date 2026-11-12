@@ -39,7 +39,7 @@ QList<QCommandLineOption> commandLineOptions()
          u"name"_s},
         {u"handbook"_s, u"Open the handbook at an entry ('block:qtcraft:stone', 'zombie') or with a search, once the world is loaded (at once without --play)."_s,
          u"entry"_s},
-        {u"view-distance"_s, u"View distance in chunks."_s, u"chunks"_s},
+        {u"view-distance"_s, u"View distance in chunks for this run, 2 to 64 (decision E-1320; not stored)."_s, u"chunks"_s},
         {u"language"_s, u"UI language, e.g. 'de'."_s, u"locale"_s},
         {u"mods-dir"_s, u"Directory with mods (default: the game's mods directory)."_s, u"dir"_s},
         {u"no-mods"_s, u"Load only the base game."_s},

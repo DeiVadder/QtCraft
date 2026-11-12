@@ -32,6 +32,14 @@ void warnIfClamped(const char *setting, double requested, double used)
     }
 }
 
+// Returns `requested` clamped by `clamp`, with a warning when it was out of range.
+[[nodiscard]] double clamped(const char *setting, double requested, double (*clamp)(double))
+{
+    const double used = clamp(requested);
+    warnIfClamped(setting, requested, used);
+    return used;
+}
+
 } // namespace
 
 QcSettingsController::QcSettingsController(const QcSessionParts &parts, const QcWorldLibraryController &library,
@@ -62,6 +70,7 @@ QcSettingsController::QcSettingsController(const QcSessionParts &parts, const Qc
     connect(&m_saveTimer, &QTimer::timeout, this, &QcSettingsController::saveIfChanged);
     connect(this, &QcSettingsController::settingsChanged, this, &QcSettingsController::scheduleSave);
     connect(this, &QcSettingsController::viewDistanceChanged, this, &QcSettingsController::scheduleSave);
+    connect(this, &QcSettingsController::viewDistanceLimitChanged, this, &QcSettingsController::scheduleSave);
     connect(m_audio, &QcAudioSettings::changed, this, &QcSettingsController::scheduleSave);
     // A change of the debug display releases what the scene held of it (QcSceneOverrides).
     connect(m_debug, &QcDebugSettings::levelChanged, this, [this] {
@@ -98,6 +107,7 @@ QString QcSettingsController::storedLanguage()
 void QcSettingsController::loadSettings()
 {
     m_storedSettings = QcGameSettings::load(settingsPath());
+    setExtremeViewDistance(m_storedSettings.extremeViewDistance);
     setViewDistance(m_storedSettings.viewDistance);
     setFieldOfView(m_storedSettings.fieldOfView);
     setFovEffects(m_storedSettings.fovEffects);
@@ -129,14 +139,15 @@ void QcSettingsController::loadSettings()
 
 void QcSettingsController::overrideViewDistance(int chunks)
 {
-    setViewDistance(chunks);
+    changeViewDistance(chunks, true);
     m_sceneOverrides.holdViewDistance();
 }
 
 QcGameSettings QcSettingsController::currentSettings() const
 {
     QcGameSettings settings;
-    settings.viewDistance = m_viewDistance;
+    settings.viewDistance = viewDistance();
+    settings.extremeViewDistance = extremeViewDistance();
     settings.fieldOfView = m_fieldOfView;
     settings.fovEffects = m_fovEffects;
     settings.mouseSensitivity = m_mouseSensitivity;
@@ -199,10 +210,28 @@ void QcSettingsController::flushPendingSave()
 
 void QcSettingsController::setViewDistance(int chunks)
 {
+    changeViewDistance(chunks, extremeViewDistance());
+}
+
+void QcSettingsController::setExtremeViewDistance(bool extreme)
+{
+    if (m_extremeViewDistance == extreme) {
+        return;
+    }
+
+    m_extremeViewDistance = extreme;
+    emit viewDistanceLimitChanged();
+    if (viewDistance() > maxViewDistance()) {
+        setViewDistance(maxViewDistance());
+    }
+}
+
+void QcSettingsController::changeViewDistance(int chunks, bool extreme)
+{
     const auto requested = chunks;
-    chunks = QcGameSettings::clampViewDistance(chunks);
+    chunks = QcGameSettings::clampViewDistance(chunks, extreme);
     warnIfClamped("viewDistance", requested, chunks);
-    if (m_viewDistance == chunks) {
+    if (viewDistance() == chunks) {
         return;
     }
 
@@ -213,75 +242,42 @@ void QcSettingsController::setViewDistance(int chunks)
 
 void QcSettingsController::setFieldOfView(double degrees)
 {
-    const auto requested = degrees;
-    degrees = QcGameSettings::clampFieldOfView(degrees);
-    warnIfClamped("fieldOfView", requested, degrees);
-    if (m_fieldOfView != degrees) {
-        m_fieldOfView = degrees;
-        emit settingsChanged();
-    }
+    setValue(&QcSettingsController::m_fieldOfView, clamped("fieldOfView", degrees, QcGameSettings::clampFieldOfView));
 }
 
 void QcSettingsController::setFovEffects(double share)
 {
-    const auto requested = share;
-    share = QcGameSettings::clampFovEffects(share);
-    warnIfClamped("fovEffects", requested, share);
-    if (m_fovEffects != share) {
-        m_fovEffects = share;
-        emit settingsChanged();
-    }
+    setValue(&QcSettingsController::m_fovEffects, clamped("fovEffects", share, QcGameSettings::clampFovEffects));
 }
 
 void QcSettingsController::setMouseSensitivity(double sensitivity)
 {
-    const auto requested = sensitivity;
-    sensitivity = QcGameSettings::clampMouseSensitivity(sensitivity);
-    warnIfClamped("mouseSensitivity", requested, sensitivity);
-    if (m_mouseSensitivity != sensitivity) {
-        m_mouseSensitivity = sensitivity;
-        emit settingsChanged();
-    }
+    setValue(&QcSettingsController::m_mouseSensitivity, clamped("mouseSensitivity", sensitivity, QcGameSettings::clampMouseSensitivity));
 }
 
 void QcSettingsController::setInvertMouse(bool invert)
 {
-    if (m_invertMouse != invert) {
-        m_invertMouse = invert;
-        emit settingsChanged();
-    }
+    setValue(&QcSettingsController::m_invertMouse, invert);
 }
 
 void QcSettingsController::setShowLabels(bool show)
 {
-    if (m_showLabels != show) {
-        m_showLabels = show;
-        emit settingsChanged();
-    }
+    setValue(&QcSettingsController::m_showLabels, show);
 }
 
 void QcSettingsController::setPhotoHidesHand(bool hides)
 {
-    if (m_photoHidesHand != hides) {
-        m_photoHidesHand = hides;
-        emit settingsChanged();
-    }
+    setValue(&QcSettingsController::m_photoHidesHand, hides);
 }
 
 void QcSettingsController::setPauseOnFocusLoss(bool pause)
 {
-    if (m_pauseOnFocusLoss != pause) {
-        m_pauseOnFocusLoss = pause;
-        emit settingsChanged();
-    }
+    setValue(&QcSettingsController::m_pauseOnFocusLoss, pause);
 }
 
 void QcSettingsController::setCameraShake(bool shake)
 {
-    if (m_cameraShake != shake) {
-        m_cameraShake = shake;
-        emit settingsChanged();
-    }
+    setValue(&QcSettingsController::m_cameraShake, shake);
 }
 
 void QcSettingsController::requestLanguage(const QString &requested)

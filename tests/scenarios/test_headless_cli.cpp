@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "common/protocol/QcProtocol.h"
+#include "fixtures/QcTestFiles.h"
 
 #include <QDir>
 #include <QDirIterator>
@@ -25,19 +26,6 @@ constexpr int timeoutMs = 30000;
 // The longest wait for one answer: beyond the minute `waitUntilReady` gives the world itself, so
 // the program's own answer arrives first even when a TSan run starts many tests at once.
 constexpr int answerTimeoutMs = 90000;
-
-bool copyDirectory(const QString &from, const QString &to)
-{
-    QDirIterator it(from, QDir::Files, QDirIterator::Subdirectories);
-    while (it.hasNext()) {
-        const QString source = it.next();
-        const QString target = QDir(to).filePath(QDir(from).relativeFilePath(source));
-        if (!QDir().mkpath(QFileInfo(target).path()) || !QFile::copy(source, target)) {
-            return false;
-        }
-    }
-    return true;
-}
 
 // Ends a dedicated server: SIGTERM where there is one; Windows sends a program without a window
 // nothing it reacts to, so the process is killed there (the tests check nothing after the stop).
@@ -163,7 +151,7 @@ private slots:
 
         // A data directory with the example mod: the export still documents only the base game.
         QTemporaryDir data;
-        QVERIFY(copyDirectory(QStringLiteral(QTCRAFT_MODS_SOURCE_DIR), QDir(data.path()).filePath(u"mods"_s)));
+        QVERIFY(QcTestFiles::copyDirectory(QStringLiteral(QTCRAFT_MODS_SOURCE_DIR), QDir(data.path()).filePath(u"mods"_s)));
         m_process.setArguments({u"--data-dir"_s, data.path(), u"--export-handbook"_s, dir.path(), u"--language"_s, u"de"_s});
         m_process.start();
         QVERIFY(m_process.waitForFinished(timeoutMs));

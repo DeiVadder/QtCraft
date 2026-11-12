@@ -1729,5 +1729,8 @@
     "Chunks loaded for camera flights per tick": "Für Kameraflüge geladene Chunks je Tick",
     "Chunks loaded for camera flights": "Für Kameraflüge geladene Chunks",
     "chunks loaded at once ahead of camera flights": "vor Kameraflügen zugleich geladene Chunks",
-    "chunks loaded per tick ahead of camera flights": "vor Kameraflügen je Tick geladene Chunks"
+    "chunks loaded per tick ahead of camera flights": "vor Kameraflügen je Tick geladene Chunks",
+    "Extreme view distance": "Extreme Sichtweite",
+    "Up to %1 chunks, for strong computers: needs much memory": "Bis %1 Chunks, für starke Rechner: braucht viel Speicher",
+    "heavy load, from the next world start": "hohe Last, ab Weltstart"
 }

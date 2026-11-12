@@ -373,6 +373,7 @@ qt_add_qml_module(qc_app_core
         qml/settings/AudioPage.qml
         qml/settings/ControlsPage.qml
         qml/settings/DiagnosticsSection.qml
+        qml/settings/FrameLimitDropdown.qml
         qml/settings/GamepadBindingRow.qml
         qml/settings/GamepadPage.qml
         qml/settings/GamepadValues.qml

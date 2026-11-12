@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "common/auth/QcLoginCrypto.h"
+#include "common/world/QcViewDistance.h"
 #include "fixtures/QcServerTestFixture.h"
 #include "fixtures/QcTestProtocol.h"
 #include "fixtures/QcTestUtil.h"
@@ -493,6 +494,36 @@ private slots:
         for (const QcChunkPos &pos : std::as_const(near->chunks)) {
             QVERIFY(std::abs(pos.x - centre.x) <= 1 && std::abs(pos.z - centre.z) <= 1);
         }
+    }
+
+    // Long view distances (decision E-1320): a dedicated server keeps its admin's limit, the world
+    // a game hosts for an extreme view distance lets its players have it, and what goes over the
+    // protocol stays within its largest view distance.
+    void longViewDistancesFollowTheServersLimit()
+    {
+        QcServerConfig dedicated;
+        dedicated.viewDistance = 16;
+        startServer(dedicated);
+        const auto limited = connect(Login{u"Far"_s, key('f'), {}, {}, 49, true});
+        QCOMPARE(limited->challenge->maxViewDistance, 16);
+        QCOMPARE(limited->viewDistanceGranted, 16);
+
+        // The game hosts a world for a view distance of 48 (one extra ring for meshing).
+        QcServerConfig hosted;
+        hosted.viewDistance = 48 + 1;
+        startServer(hosted);
+        QCOMPARE(connect(Login{u"Lan"_s, key('l'), {}, {}, 49, true})->viewDistanceGranted, 49);
+        QCOMPARE(connect(Login{u"Host"_s, key('h'), {}, {}, 0, true}, QcServer::ClientOrigin::Local)->viewDistanceGranted, 49);
+
+        // An extreme view distance of 64 streams 65 chunks to the host; the protocol carries 64.
+        QcServerConfig extreme;
+        extreme.viewDistance = QcViewDistance::extreme + 1;
+        startServer(extreme);
+        const auto lan = connect(Login{u"Lan"_s, key('l'), {}, {}, QcMsg::Welcome::maxViewDistance, true});
+        QCOMPARE(lan->challenge->maxViewDistance, QcMsg::Welcome::maxViewDistance);
+        QCOMPARE(lan->viewDistanceGranted, QcMsg::Welcome::maxViewDistance);
+        QCOMPARE(connect(Login{u"Host"_s, key('h'), {}, {}, 0, true}, QcServer::ClientOrigin::Local)->viewDistanceGranted,
+                 QcMsg::Welcome::maxViewDistance);
     }
 
     void everyoneGetsThePlayerList()
