@@ -7,6 +7,7 @@
 #include "fixtures/QcTestUtil.h"
 #include "server/gameplay/QcServerCombat.h"
 #include "server/gameplay/QcServerStands.h"
+#include "server/gameplay/QcStandProperties.h"
 #include "server/storage/QcEntityCodec.h"
 #include "server/storage/QcRegionFile.h"
 #include "server/storage/QcSaveFile.h"
@@ -330,6 +331,21 @@ private slots:
         QCOMPARE(stand(id)->pose, QcStandPose());
     }
 
+    // "enchant" enchants the held item: only an item that takes it, a known enchantment, a level
+    // within its own and not twice (decision E-1275).
+    void theEnchantPropertyEnchantsTheHeldItem()
+    {
+        QcArmourStand stand;
+        QVERIFY(!QcStandProperties::applyLine(*m_content, stand, u"enchant sharpness 2"_s));
+        QVERIFY(QcStandProperties::applyLine(*m_content, stand, u"equip iron_sword"_s));
+        QVERIFY(!QcStandProperties::applyLine(*m_content, stand, u"enchant sharpness 99"_s));
+        QVERIFY(!QcStandProperties::applyLine(*m_content, stand, u"enchant nonsense 1"_s));
+        QVERIFY(!QcStandProperties::applyLine(*m_content, stand, u"enchant protection 1"_s));
+        QVERIFY(QcStandProperties::applyLine(*m_content, stand, u"enchant sharpness 2"_s));
+        QCOMPARE(stand.held.enchantments(), (QList<QcEnchantment>{{u"qtcraft:sharpness"_s, 2}}));
+        QVERIFY(!QcStandProperties::applyLine(*m_content, stand, u"enchant sharpness 1"_s));
+    }
+
     void summonTakesProperties()
     {
         join();
@@ -379,6 +395,33 @@ private slots:
         send(QcMsg::AttackEntity{id});
         ticks(2);
         QVERIFY(!m_client->entities.contains(id));
+    }
+
+    // An enchanted item put into the stand's hand glints for the clients (decision E-1275): the
+    // spawn sent again carries the bit; a plain item in its place clears it.
+    void anEnchantedItemInTheStandsHandGlints()
+    {
+        join();
+        const quint32 id = placeStand();
+        chat(u"/give diamond_sword"_s);
+        send(QcMsg::SelectHotbarSlot{slotOf(item("qtcraft:diamond_sword"))});
+        chat(u"/enchant sharpness 1"_s);
+        send(QcMsg::UseEntity{id});
+        ticks(2);
+        QVERIFY(!stand(id)->held.enchantments().isEmpty());
+        QCOMPARE(m_client->spawns.value(id).held, item("qtcraft:diamond_sword"));
+        QVERIFY(m_client->spawns.value(id).heldGlints);
+
+        // Taken back with an empty hand, then a plain sword goes in.
+        send(QcMsg::SelectHotbarSlot{8});
+        send(QcMsg::UseEntity{id});
+        QVERIFY(stand(id)->held.isEmpty());
+        chat(u"/give iron_sword"_s);
+        send(QcMsg::SelectHotbarSlot{slotOf(item("qtcraft:iron_sword"))});
+        send(QcMsg::UseEntity{id});
+        ticks(2);
+        QCOMPARE(m_client->spawns.value(id).held, item("qtcraft:iron_sword"));
+        QVERIFY(!m_client->spawns.value(id).heldGlints);
     }
 
     void standsAreSavedWithTheWorld()
@@ -598,6 +641,9 @@ private slots:
         for (const QString &set : sets) {
             QVERIFY2(equipped.contains(set), qPrintable(set));
         }
+        // One sword is enchanted and glints, the other is plain (decision E-1275).
+        const auto enchanted = [](const QcWorldSetup::Stand &stand) { return stand.properties.contains(u"enchant qtcraft:sharpness 3"_s); };
+        QCOMPARE(std::ranges::count_if(plan.setup.stands, enchanted), 1);
         // The pose demo brings its own stands.
         QVERIFY(plan.setup.stands.size() >= QcShowcaseArmourArea::sets(*m_content).size() + 5);
         QVERIFY(std::ranges::any_of(plan.areas, [](const auto &area) { return area.name == u"armour"_s; }));

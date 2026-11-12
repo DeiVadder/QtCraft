@@ -122,7 +122,40 @@ private slots:
         orb.health = 37.0;
         QCOMPARE(roundTrip(orb).kind, QcEntityKind::ExperienceOrb);
         QCOMPARE(roundTrip(orb).health, 37.0);
-        QCOMPARE(QcProtocol::version, 106u);
+        QVERIFY(QcProtocol::version >= 107u);
+    }
+
+    void theHeldItemTellsWhetherItGlints()
+    {
+        // Protocol 107 (decision E-1275): the bit travels with the held item in spawns and moves.
+        QcMsg::EntitySpawn spawn;
+        spawn.id = 6;
+        spawn.kind = QcEntityKind::Player;
+        spawn.name = u"Ann"_s;
+        spawn.held = 12;
+        QVERIFY(!roundTrip(spawn).heldGlints);
+        spawn.heldGlints = true;
+        const QcMsg::EntitySpawn copy = roundTrip(spawn);
+        QVERIFY(copy.heldGlints);
+        QCOMPARE(copy.held, QcItemId(12));
+        QCOMPARE(copy.name, u"Ann"_s);
+
+        QcMsg::EntityMoves moves;
+        moves.timeMs = 50;
+        QcMsg::EntityMove shiny;
+        shiny.id = 6;
+        shiny.held = 12;
+        shiny.heldGlints = true;
+        QcMsg::EntityMove plain = shiny;
+        plain.id = 7;
+        plain.heldGlints = false;
+        moves.moves = {shiny, plain};
+        const QcMsg::EntityMoves movesCopy = roundTrip(moves);
+        QCOMPARE(movesCopy.moves.size(), 2);
+        QVERIFY(movesCopy.moves.at(0).heldGlints);
+        QCOMPARE(movesCopy.moves.at(0).held, QcItemId(12));
+        QVERIFY(!movesCopy.moves.at(1).heldGlints);
+        QCOMPARE(movesCopy.moves.at(1).id, 7u);
     }
 
     void blockEntitiesCarryTheirBlock()

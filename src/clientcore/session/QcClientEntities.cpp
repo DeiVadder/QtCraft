@@ -92,6 +92,7 @@ QcClientEntity entityFromSpawn(const QcMsg::EntitySpawn &spawn, const QcContentR
     entity.pitch = entity.previousPitch = spawn.pitch;
     entity.flags = spawn.flags;
     entity.held = spawn.held;
+    entity.heldGlints = spawn.heldGlints;
     entity.id = spawn.id;
     entity.kind = spawn.kind;
     entity.creatureType = creatureTypeOf(spawn);
@@ -121,6 +122,7 @@ bool QcClientEntities::spawn(const QcMsg::EntitySpawn &spawn, const QcContentReg
         known->stand = standOf(spawn);
         known->hanging = hangingOf(spawn);
         known->held = spawn.held;
+        known->heldGlints = spawn.heldGlints;
         known->name = spawn.name;
         // An orb sent again grew by merging.
         known->health = spawn.health;
@@ -168,6 +170,7 @@ void QcClientEntities::applyMove(const QcMsg::EntityMove &move, double serverMs)
     }
     it->flags = move.flags;
     it->held = move.held;
+    it->heldGlints = move.heldGlints;
 
     if ((move.flags & QcMsg::Swing) != 0) {
         it->swingTicks = 0;

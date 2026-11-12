@@ -131,6 +131,34 @@ private slots:
         QCOMPARE(droppedCount(item("qtcraft:item_frame")), 1);
     }
 
+    // A frame and a painting name their own item in `held` and never send the glint bit (decision
+    // E-1275): an enchanted stack in a frame comes whole in `item` and glints from there.
+    void framesAndPaintingsSendNoHeldGlint()
+    {
+        join();
+        buildWall(7, 4);
+        hold(u"painting"_s);
+        const QcHangingEntity *painting = useOn(m_feet.offset(0, 1, -2), QcBlockFace::South);
+        QVERIFY(painting);
+        const quint32 paintingId = painting->id;
+        hold(u"item_frame"_s);
+        const QcHangingEntity *onFloor = useOn(m_feet.offset(1, -1, -1), QcBlockFace::Up);
+        QVERIFY(onFloor);
+        const quint32 frameId = onFloor->id;
+        hold(u"diamond_sword"_s);
+        chat(u"/enchant sharpness 1"_s);
+        send(QcMsg::UseEntity{frameId});
+        ticks(2);
+
+        const QcMsg::EntitySpawn frame = m_client->spawns.value(frameId);
+        QCOMPARE(frame.held, item("qtcraft:item_frame"));
+        QCOMPARE(frame.item.item, item("qtcraft:diamond_sword"));
+        QVERIFY(!frame.item.enchantments().isEmpty());
+        QVERIFY(!frame.heldGlints);
+        QCOMPARE(m_client->spawns.value(paintingId).held, item("qtcraft:painting"));
+        QVERIFY(!m_client->spawns.value(paintingId).heldGlints);
+    }
+
     void framesFallOffWhenTheirBlockGoesOrTheirCellFills()
     {
         join();

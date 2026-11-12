@@ -5,9 +5,9 @@
 
 #include "app/models/QcEnchantmentTexts.h"
 #include "app/models/QcItemIconUrls.h"
-#include "clientcore/entitymeshes/QcGlint.h"
 
 #include "common/content/registry/QcContentRegistry.h"
+#include "common/gameplay/QcGlintRule.h"
 #include "common/maps/QcMapData.h"
 #include "common/protocol/QcMessages.h"
 
@@ -64,7 +64,7 @@ QVariant QcInventoryModel::data(const QModelIndex &index, int role) const
     }
     if (role == GlintRole) {
         // An enchanted stack and an item that always glints shimmer (decisions E-1270, E-1273).
-        return !empty && QcGlint::shows(*m_content, stack);
+        return !empty && QcGlintRule::shows(*m_content, stack);
     }
     if (empty) {
         return role == CountRole ? QVariant(0) : QVariant(QString());

@@ -3,13 +3,13 @@
 
 #include "clientcore/figures/QcFigureLook.h"
 
-#include "clientcore/entitymeshes/QcGlint.h"
 #include "clientcore/entitymeshes/QcSpriteShapes.h"
 #include "clientcore/figures/QcArmourLook.h"
 #include "clientcore/figures/QcCapeSwing.h"
 #include "clientcore/textures/QcTextureAtlas.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/gameplay/QcArmour.h"
+#include "common/gameplay/QcGlintRule.h"
 #include "common/world/QcLightVolume.h"
 
 #include <algorithm>
@@ -256,7 +256,7 @@ std::optional<QcEntityMesher::ItemLook> heldAtDraw(const QcContentRegistry &cont
 QcEntityMesher::ItemLook glinting(QcEntityMesher::ItemLook look, const QcItemStack &stack)
 {
     // An item that always glints keeps it (QcFigureLook::item); an enchanted stack adds it.
-    look.glint = look.glint || QcGlint::enchanted(stack);
+    look.glint = look.glint || QcGlintRule::enchanted(stack);
     return look;
 }
 

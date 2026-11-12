@@ -108,12 +108,14 @@ float shine(vec2 cell, float time)
 }
 
 // The colour blended over the item (premultiplied: the item keeps 1 - alpha of its own colour):
-// it turns the item towards the purple, so the glint shows on bright items too, and adds the
-// streaks' light on top.
+// it turns the item a little towards the purple, so the glint shows on bright items too, and adds
+// the streaks' light on top. The tint stays weak (at most 0.18) so the item keeps its colour and
+// the streaks dominate, as in the reference (decision E-1275).
 vec4 glinted(float strength)
 {
-    float cover = min(0.25 * strength, 0.5);
-    return vec4(glintColour * strength, cover);
+    float cover = min(0.25 * strength, 0.18);
+    // The streaks' light is scaled so that bright items keep their colour (decision E-1275).
+    return vec4(glintColour * strength * 0.45, cover);
 }
 
 #ifdef QC_ICON

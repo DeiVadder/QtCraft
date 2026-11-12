@@ -261,6 +261,7 @@ target_sources(qc_common PRIVATE
     gameplay/QcEquipment.h gameplay/QcEquipment.cpp
     gameplay/QcExperience.h gameplay/QcExperience.cpp
     gameplay/QcGameMode.h gameplay/QcGameMode.cpp
+    gameplay/QcGlintRule.h gameplay/QcGlintRule.cpp
     gameplay/QcGrindstone.h gameplay/QcGrindstone.cpp
     gameplay/QcHanging.h gameplay/QcHanging.cpp
     gameplay/QcInventory.h gameplay/QcInventory.cpp

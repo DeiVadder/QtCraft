@@ -77,6 +77,7 @@ struct QcRawWorldRecord
         for (const QcMsg::EntityMove &move : moves.moves) {
             flags[move.id] |= move.flags;
             held[move.id] = move.held;
+            heldGlints[move.id] = move.heldGlints;
             if (move.hurt) {
                 hurt.insert(move.id);
             }
@@ -118,8 +119,9 @@ struct QcRawWorldRecord
     QHash<quint32, QcMsg::EntitySpawn> spawns;
     QSet<quint32> died;
     QHash<quint32, quint16> flags;
-    // The latest held item per entity.
+    // The latest held item per entity and whether it glints (decision E-1275).
     QHash<quint32, QcItemId> held;
+    QHash<quint32, bool> heldGlints;
     // Entities reported hurt in any move.
     QSet<quint32> hurt;
     // Entities a move said were struck by a blow (EntityMove::struck, decision E-974).

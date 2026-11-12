@@ -165,6 +165,9 @@ private:
     QcEntityMesher::ModelLook playerLook(const QcAppearance &appearance) const;
     // What a hand holds: a sprite with its shape (decision E-831).
     [[nodiscard]] std::optional<QcEntityMesher::ItemLook> heldLook(QcItemId item, double drawProgress = -1.0) const;
+    // What another player, a creature or a stand holds: heldLook() glinting as the server tells
+    // (QcClientEntity::heldGlints, decision E-1275).
+    [[nodiscard]] std::optional<QcEntityMesher::ItemLook> heldBy(const QcClientEntity &entity, double drawProgress = -1.0) const;
 
     const QcSessionParts &m_parts;
     const QcSettingsController &m_settings;

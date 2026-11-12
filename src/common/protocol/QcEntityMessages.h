@@ -134,6 +134,9 @@ struct EntitySpawn
     float pitch = 0.0f;
     quint16 flags = 0;
     QcItemId held = qcNoItem;
+    /*! The held item glints (decision E-1275): its stack is enchanted, or the item always glints
+        (QcItemDefinition::glint); \c {held} alone does not tell the enchantments. */
+    bool heldGlints = false;
     /*! The block of a falling or moving block entity; air otherwise. */
     QcBlockId block = qcAirBlockId;
     /*! Players and armour stands: what they wear, so others draw it (decision E-234); empty for
@@ -170,6 +173,8 @@ struct EntityMove
     float pitch = 0.0f;
     quint16 flags = 0;
     QcItemId held = qcNoItem;
+    /*! As EntitySpawn::heldGlints. */
+    bool heldGlints = false;
 };
 
 /*! \brief Server -> client: positions of all visible entities that changed this tick, with the

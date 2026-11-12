@@ -289,6 +289,13 @@ private slots:
         pollOthers(&alice(), command(u"entities"_s), [](const QJsonObject &answer) {
             return playersSeen(answer).value(u"Alice"_s)[u"armour"_s][u"head"_s] == u"qtcraft:iron_helmet"_s;
         });
+        // An enchanted item in the hand glints for the others (decision E-1275).
+        QVERIFY(alice().request(command(u"chat"_s, {{u"text"_s, u"/give qtcraft:diamond_sword"_s}}))[u"ok"_s].toBool());
+        QVERIFY(alice().request(command(u"chat"_s, {{u"text"_s, u"/enchant sharpness 1"_s}}))[u"ok"_s].toBool());
+        pollOthers(&alice(), command(u"entities"_s), [](const QJsonObject &answer) {
+            const QJsonObject seen = playersSeen(answer).value(u"Alice"_s);
+            return seen[u"held"_s] == u"qtcraft:diamond_sword"_s && seen[u"heldGlints"_s].toBool();
+        });
         pollOthers(&bob(), command(u"entities"_s), [](const QJsonObject &answer) {
             const QJsonObject look = playersSeen(answer).value(u"Bob"_s)[u"appearance"_s].toObject();
             return look[u"shirtColor"_s] == u"#c03020"_s && look[u"hair"_s] == u""_s;

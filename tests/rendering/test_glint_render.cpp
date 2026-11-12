@@ -20,7 +20,9 @@
 
 #include <QTest>
 
+#include <algorithm>
 #include <memory>
+#include <utility>
 
 using namespace Qt::StringLiterals;
 
@@ -33,7 +35,8 @@ constexpr int timeoutMs = 30000;
 // The glint of enchanted items in the app (decisions E-1270, E-1272, E-1273): the inventory
 // model's glint role, the glint indices in the dynamic GPU buffers (on the Null backend), and the
 // frame builder's meshes of the running session: the item in the local player's hand seen from
-// outside and in first person shimmers once it is enchanted.
+// outside and in first person shimmers once it is enchanted, and so does the one another player
+// holds (decision E-1275).
 class TestGlintRender : public QObject
 {
     Q_OBJECT
@@ -74,7 +77,7 @@ private slots:
         QcServerConfig config;
         config.viewDistance = 2;
         config.worldName = u"Glint"_s;
-        config.operators = {u"Shiny"_s};
+        config.operators = {u"Shiny"_s, u"Other"_s};
         m_parts.server = std::make_unique<QcLocalServerHost>(config, m_content, std::make_unique<QcTestTerrainGenerator>(m_content));
         m_parts.session = std::make_unique<QcClientSession>(m_parts.server->connectClient(), u"Shiny"_s);
         session().start();
@@ -178,6 +181,44 @@ private slots:
         // In first person the figure is not drawn, nor its glint.
         const std::shared_ptr<QcEntityMesh> firstPerson = builder.buildEntities(1.0, QcCameraMode::FirstPerson, 0.0);
         QVERIFY(firstPerson && firstPerson->glintIndices.isEmpty());
+    }
+
+    // Another player's figure (first person: the local one is not drawn): glint indices once the
+    // sword in that player's hand is enchanted, which the server tells with the held item.
+    void anotherPlayersEnchantedItemShimmers()
+    {
+        QcClientSession other(m_parts.server->connectClient(), u"Other"_s);
+        other.start();
+        QVERIFY(QTest::qWaitFor([&other] { return other.state() == QcClientSession::State::Playing; }, timeoutMs));
+        const auto seen = [this] {
+            const QHash<quint32, QcClientEntity> &entities = session().entities();
+            return std::ranges::any_of(entities, [](const QcClientEntity &entity) { return entity.name == u"Other"_s; });
+        };
+        QVERIFY(QTest::qWaitFor(seen, timeoutMs));
+
+        const auto atlas = std::make_shared<const QcTextureAtlas>(QcTextureAtlas::build(*m_content));
+        QcEntityFrameBuilder builder(m_parts, *m_settings);
+        builder.setAtlas(atlas, std::make_shared<const QcBlockRenderTable>(*m_content, *atlas));
+        const auto othersHeld = [this] {
+            for (const QcClientEntity &entity : session().entities()) {
+                if (entity.name == u"Other"_s) {
+                    return std::pair{entity.held, entity.heldGlints};
+                }
+            }
+            return std::pair{qcNoItem, false};
+        };
+
+        other.sendChat(u"/give qtcraft:diamond_sword"_s);
+        QVERIFY(QTest::qWaitFor([&] { return othersHeld() == std::pair{item(u"diamond_sword"_s), false}; }, timeoutMs));
+        const std::shared_ptr<QcEntityMesh> plain = builder.buildEntities(1.0, QcCameraMode::FirstPerson, 0.0);
+        QVERIFY(plain && !plain->indices.isEmpty());
+        QVERIFY(plain->glintIndices.isEmpty());
+
+        other.sendChat(u"/enchant sharpness 2"_s);
+        QVERIFY(QTest::qWaitFor([&] { return othersHeld() == std::pair{item(u"diamond_sword"_s), true}; }, timeoutMs));
+        const std::shared_ptr<QcEntityMesh> shiny = builder.buildEntities(1.0, QcCameraMode::FirstPerson, 0.0);
+        QVERIFY(shiny && !shiny->glintIndices.isEmpty());
+        QVERIFY(shiny->glintIndices.size() < shiny->indices.size());
     }
 };
 

@@ -9,6 +9,7 @@
 #include "clientcore/figures/QcFigureLook.h"
 #include "clientcore/preview/QcPreviewScene.h"
 #include "clientcore/session/QcClientEntities.h"
+#include "common/gameplay/QcGlintRule.h"
 #include "fixtures/QcTestUtil.h"
 
 #include <QTest>
@@ -73,15 +74,15 @@ class TestGlint : public QObject
 private slots:
     void enchantedStacksAndBooksShimmer()
     {
-        QVERIFY(!QcGlint::shows(*m_content, {}));
-        QVERIFY(!QcGlint::shows(*m_content, {item(u"diamond_sword"_s), 1, 0}));
-        QVERIFY(QcGlint::shows(*m_content, enchanted(u"diamond_sword"_s, u"sharpness"_s)));
+        QVERIFY(!QcGlintRule::shows(*m_content, {}));
+        QVERIFY(!QcGlintRule::shows(*m_content, {item(u"diamond_sword"_s), 1, 0}));
+        QVERIFY(QcGlintRule::shows(*m_content, enchanted(u"diamond_sword"_s, u"sharpness"_s)));
         // An enchanted book stores its enchantments in the same list.
-        QVERIFY(QcGlint::shows(*m_content, enchanted(u"enchanted_book"_s, u"mending"_s)));
+        QVERIFY(QcGlintRule::shows(*m_content, enchanted(u"enchanted_book"_s, u"mending"_s)));
         // A curse alone shimmers too, as in the reference.
-        QVERIFY(QcGlint::shows(*m_content, enchanted(u"iron_helmet"_s, u"binding_curse"_s)));
-        QVERIFY(QcGlint::enchanted(enchanted(u"diamond_sword"_s, u"sharpness"_s)));
-        QVERIFY(!QcGlint::enchanted({item(u"diamond_sword"_s), 1, 0}));
+        QVERIFY(QcGlintRule::shows(*m_content, enchanted(u"iron_helmet"_s, u"binding_curse"_s)));
+        QVERIFY(QcGlintRule::enchanted(enchanted(u"diamond_sword"_s, u"sharpness"_s)));
+        QVERIFY(!QcGlintRule::enchanted({item(u"diamond_sword"_s), 1, 0}));
     }
 
     // Items with "glint": true shimmer without enchantments (decision E-1273), as the nether star
@@ -95,9 +96,9 @@ private slots:
         QVERIFY(!m_content->item(item(u"book"_s)).glint);
 
         const QcItemStack star{item(u"nether_star"_s), 1, 0};
-        QVERIFY(!QcGlint::enchanted(star));
-        QVERIFY(QcGlint::shows(*m_content, star));
-        QVERIFY(!QcGlint::shows(*m_content, {item(u"book"_s), 1, 0}));
+        QVERIFY(!QcGlintRule::enchanted(star));
+        QVERIFY(QcGlintRule::shows(*m_content, star));
+        QVERIFY(!QcGlintRule::shows(*m_content, {item(u"book"_s), 1, 0}));
         QVERIFY(QcFigureLook::item(*m_content, star.item).glint);
         QVERIFY(QcFigureLook::glinting(QcFigureLook::item(*m_content, star.item), star).glint);
         QVERIFY(!QcFigureLook::item(*m_content, item(u"diamond_sword"_s)).glint);

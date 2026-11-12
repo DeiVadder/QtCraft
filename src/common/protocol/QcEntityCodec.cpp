@@ -57,7 +57,7 @@ void encode(QDataStream &stream, const QcMsg::EntitySpawn &m)
     }
     stream << m.name << m.position << m.yaw << m.health;
     writeStack(stream, m.item);
-    stream << m.appearance << m.pitch << m.flags << m.held << m.block;
+    stream << m.appearance << m.pitch << m.flags << m.held << m.heldGlints << m.block;
     writeEquipment(stream, m.equipment);
     if (m.kind == QcEntityKind::ArmourStand) {
         writeStandPose(stream, m.stand);
@@ -71,7 +71,7 @@ void encode(QDataStream &stream, const QcMsg::EntityMoves &m)
 {
     stream << m.timeMs << static_cast<quint32>(m.moves.size());
     for (const QcMsg::EntityMove &move : m.moves) {
-        stream << move.id << move.position << move.yaw << move.health << move.hurt << move.struck << move.pitch << move.flags << move.held;
+        stream << move.id << move.position << move.yaw << move.health << move.hurt << move.struck << move.pitch << move.flags << move.held << move.heldGlints;
     }
 }
 
@@ -117,7 +117,7 @@ void encode(QDataStream &stream, QcMsg::UseEntity m)
     }
     m.appearance = std::move(*appearance);
 
-    stream >> m.pitch >> m.flags >> m.held >> m.block;
+    stream >> m.pitch >> m.flags >> m.held >> m.heldGlints >> m.block;
     m.equipment = readEquipment(stream);
     if (m.kind == QcEntityKind::ArmourStand) {
         m.stand = readStandPose(stream);
@@ -149,7 +149,7 @@ void encode(QDataStream &stream, QcMsg::UseEntity m)
 
     for (quint32 i = 0; i < *count; ++i) {
         QcMsg::EntityMove move;
-        stream >> move.id >> move.position >> move.yaw >> move.health >> move.hurt >> move.struck >> move.pitch >> move.flags >> move.held;
+        stream >> move.id >> move.position >> move.yaw >> move.health >> move.hurt >> move.struck >> move.pitch >> move.flags >> move.held >> move.heldGlints;
         if (!isFinite(move.position) || !std::isfinite(move.yaw) || !std::isfinite(move.health) || !std::isfinite(move.pitch)) {
             return qcError(u"Non-finite entity data"_s);
         }

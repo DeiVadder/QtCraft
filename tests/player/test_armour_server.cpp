@@ -279,6 +279,45 @@ private slots:
         QVERIFY(spawnOfRaw()->equipment.isEmpty());
     }
 
+    // What another player holds glints for the others when its stack is enchanted (decision
+    // E-1275): the bit comes with the held item in the moves, and the spawn sent again carries it.
+    void othersSeeWhetherTheHeldItemGlints()
+    {
+        join();
+        auto [serverEnd, clientEnd] = QcInProcessTransport::createPair();
+        m_server->addClient(std::move(serverEnd));
+        RawClient other(std::move(clientEnd));
+        other.hello(u"Other"_s);
+        QcTestUtil::pump();
+        ticks(3);
+        quint32 raw = 0;
+        for (const QcMsg::EntitySpawn &spawn : std::as_const(other.spawns)) {
+            raw = spawn.kind == QcEntityKind::Player && spawn.name == u"Raw"_s ? spawn.id : raw;
+        }
+        QVERIFY(raw != 0);
+
+        giveAndHold("qtcraft:diamond_sword");
+        ticks(2);
+        QCOMPARE(other.held.value(raw), item("qtcraft:diamond_sword"));
+        QVERIFY(other.heldGlints.contains(raw));
+        QVERIFY(!other.heldGlints.value(raw));
+
+        chat(u"/enchant sharpness 2"_s);
+        ticks(2);
+        QCOMPARE(other.held.value(raw), item("qtcraft:diamond_sword"));
+        QVERIFY(other.heldGlints.value(raw));
+        // Armour put on sends the spawn again; it tells the glint too.
+        chat(u"/equip iron_helmet"_s);
+        ticks(2);
+        QVERIFY(other.spawns.value(raw).heldGlints);
+
+        // An item that always glints (QcItemDefinition::glint) sends the bit unenchanted.
+        giveAndHold("qtcraft:nether_star");
+        ticks(2);
+        QCOMPARE(other.held.value(raw), item("qtcraft:nether_star"));
+        QVERIFY(other.heldGlints.value(raw));
+    }
+
     void playerFileKeepsArmourAndOlderFilesAreRefused()
     {
         QTemporaryDir dir;

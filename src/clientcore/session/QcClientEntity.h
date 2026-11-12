@@ -63,6 +63,8 @@ struct QcClientEntity
     quint16 flags = 0;
     /*! The held item; \c {qcNoItem} for none. */
     QcItemId held = qcNoItem;
+    /*! The held item glints (QcMsg::EntitySpawn::heldGlints, decision E-1275). */
+    bool heldGlints = false;
     /*! Players and armour stands: their armour slots. */
     QcEquipment equipment;
     /*! Armour stands: pose and what they show. */

@@ -88,6 +88,16 @@ std::optional<QcEntityMesher::ItemLook> QcEntityFrameBuilder::heldLook(QcItemId 
     return content ? QcFigureLook::heldAtDraw(*content, item, drawProgress, m_spriteShapes, m_atlas) : std::nullopt;
 }
 
+std::optional<QcEntityMesher::ItemLook> QcEntityFrameBuilder::heldBy(const QcClientEntity &entity, double drawProgress) const
+{
+    std::optional<QcEntityMesher::ItemLook> look = heldLook(entity.held, drawProgress);
+    // The client knows only the item of others; whether its stack is enchanted comes along.
+    if (look && entity.heldGlints) {
+        look->glint = true;
+    }
+    return look;
+}
+
 QcEntityMesher::ModelLook QcEntityFrameBuilder::playerLook(const QcAppearance &appearance) const
 {
     return QcFigureLook::player(*m_parts.session->content(), appearance);
@@ -206,7 +216,7 @@ void QcEntityFrameBuilder::appendCreature(QcEntityMesh &mesh, const QcClientEnti
         body.capeLift = cape.lift;
         body.capeSway = cape.sway;
     }
-    const std::optional<QcEntityMesher::ItemLook> held = heldLook(entity.held, pose.drawProgress);
+    const std::optional<QcEntityMesher::ItemLook> held = heldBy(entity, pose.drawProgress);
     const QcFigureLook::Dressed dressed = QcFigureLook::armour(frame.content, entity.equipment, std::move(look));
     const bool invisible = (entity.flags & QcMsg::Invisible) != 0;
     QcEntityMesher::appendModel(mesh, {dressed.look, held ? &*held : nullptr, &dressed.armour, 0, invisible}, body, placement, frame.uv);
@@ -425,7 +435,7 @@ void QcEntityFrameBuilder::appendStand(QcEntityMesh &mesh, const QcClientEntity 
     }
 
     look.cape = QcFigureLook::cape(frame.content, entity.appearance.cape);
-    const std::optional<QcEntityMesher::ItemLook> held = entity.stand.arms ? heldLook(entity.held) : std::nullopt;
+    const std::optional<QcEntityMesher::ItemLook> held = entity.stand.arms ? heldBy(entity) : std::nullopt;
     const QcFigureLook::Dressed dressed = QcFigureLook::standArmour(frame.content, entity.equipment, std::move(look));
     QcEntityMesher::appendModel(mesh, {dressed.look, held ? &*held : nullptr, &dressed.armour, QcFigureLook::standHiddenBones(entity.stand)},
                                 QcFigureLook::standBody(entity.stand, frame.seconds), placement, frame.uv);

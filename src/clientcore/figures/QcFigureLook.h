@@ -65,8 +65,8 @@ QcAnimator::BodyPose standBody(const QcStandPose &pose, double seconds);
     {hold}, then its block's, then its category's defaults (decision E-831). */
 QcEntityMesher::ItemLook item(const QcContentRegistry &content, QcItemId item);
 /*! Returns \a look of the item of \a stack with ItemLook::glint set when \a stack is enchanted
-    (QcGlint::enchanted); a look of an item that always glints (item()) keeps it (decisions E-1270,
-    E-1273). */
+    (QcGlintRule::enchanted); a look of an item that always glints (item()) keeps it (decisions
+    E-1270, E-1273). */
 [[nodiscard]] QcEntityMesher::ItemLook glinting(QcEntityMesher::ItemLook look, const QcItemStack &stack);
 /*! Returns \a look, when there is one, as glinting() does; none without one. */
 [[nodiscard]] std::optional<QcEntityMesher::ItemLook> glinting(std::optional<QcEntityMesher::ItemLook> look, const QcItemStack &stack);
