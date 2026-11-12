@@ -24,6 +24,11 @@ constexpr double waterLiftPerSpeed = 3.0;
 // Walking backwards the legs swing back into the cape (up to 38 degrees at walking speed): on the
 // ground it stands off the back at least this far at walking speed, less when slower.
 constexpr double backstepLift = 24.0;
+// The most the speed forwards lifts it and the most falling lifts or rising presses it, as the
+// role model caps them (half of 150 degrees forwards, about 30 up and down): a fast flight carries
+// the cape out behind the figure, never over its head (decision E-1296).
+constexpr double maxSpeedLift = 75.0;
+constexpr double maxVerticalLift = 30.0;
 // Degrees of sway per m/s sideways (the cape trails behind a sidestep).
 constexpr double swayPerSpeed = 5.0;
 // From this speed on the cape flutters fully instead of swaying at rest.
@@ -40,6 +45,17 @@ constexpr double maxAngularSpeed = 720.0;
 // Frame times are not exact multiples of the step (1/60 s is two steps up to rounding).
 constexpr double stepTolerance = 1e-9;
 
+// A gliding body lies along its flight (decision E-1297): the air streams from the head to the
+// feet, so the cape trails along the back at its rest lift, fluttering quickly as the figure flies
+// and swaying with a sidestep, whatever the pitch of the body; it never stands off the back.
+QcCapeSwing::Angles glidingTarget(const QcCapeDrive &drive, double time)
+{
+    const double moving = std::min(1.0, std::hypot(drive.forwardSpeed, drive.sideSpeed, drive.verticalSpeed) / flutterSpeed);
+    const double lift = QcCapeSwing::restLift + moving * 2.5 * std::sin(time * 10.0);
+    const double sway = drive.sideSpeed * swayPerSpeed + moving * 1.5 * std::sin(time * 7.0 + 0.5);
+    return {std::clamp(lift, QcCapeSwing::minLift, QcCapeSwing::maxLift), std::clamp(sway, -QcCapeSwing::maxSway, QcCapeSwing::maxSway)};
+}
+
 } // namespace
 
 QcCapeDrive QcCapeDrive::from(const QcVec3 &velocity, double yaw, const QcEntityPose &pose)
@@ -52,6 +68,7 @@ QcCapeDrive QcCapeDrive::from(const QcVec3 &velocity, double yaw, const QcEntity
     drive.onGround = pose.onGround;
     drive.inWater = pose.inWater;
     drive.sneaking = pose.sneaking;
+    drive.gliding = pose.glide.has_value();
     return drive;
 }
 
@@ -61,6 +78,9 @@ QcCapeSwing::Angles QcCapeSwing::target(const QcCapeDrive &drive, double time)
         // Lies flat on the bent back.
         return {minLift, 0.0};
     }
+    if (drive.gliding) {
+        return glidingTarget(drive, time);
+    }
 
     const double forward = std::max(0.0, drive.forwardSpeed);
     const double backward = std::max(0.0, -drive.forwardSpeed);
@@ -68,10 +88,11 @@ QcCapeSwing::Angles QcCapeSwing::target(const QcCapeDrive &drive, double time)
     if (drive.inWater && !drive.onGround) {
         lift += forward * waterLiftPerSpeed;
     } else {
-        lift += forward * liftPerSpeed + std::max(0.0, forward - QcPhysics::walkSpeed) * sprintLiftPerSpeed;
+        const double speedLift = forward * liftPerSpeed + std::max(0.0, forward - QcPhysics::walkSpeed) * sprintLiftPerSpeed;
+        lift += std::min(speedLift, maxSpeedLift);
         lift -= backward * pressPerSpeed;
-        lift += std::max(0.0, -drive.verticalSpeed) * fallLiftPerSpeed;
-        lift -= std::max(0.0, drive.verticalSpeed) * risePressPerSpeed;
+        const double verticalLift = std::max(0.0, -drive.verticalSpeed) * fallLiftPerSpeed - std::max(0.0, drive.verticalSpeed) * risePressPerSpeed;
+        lift += std::clamp(verticalLift, -maxVerticalLift, maxVerticalLift);
         if (drive.onGround) {
             lift = std::max(lift, backstepLift * std::min(1.0, backward / QcPhysics::walkSpeed));
         }

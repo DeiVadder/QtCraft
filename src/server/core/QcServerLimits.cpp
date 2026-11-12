@@ -26,7 +26,7 @@ constexpr const char *plantsGroup = QT_TRANSLATE_NOOP("QcServerLimits", "Plants"
 constexpr const char *chunksGroup = QT_TRANSLATE_NOOP("QcServerLimits", "Chunks");
 constexpr const char *villagesGroup = QT_TRANSLATE_NOOP("QcServerLimits", "Villages");
 
-constexpr std::array<QcServerLimits::Field, 73> table{{
+constexpr std::array<QcServerLimits::Field, 75> table{{
     {"signalBudget", QT_TRANSLATE_NOOP("QcServerLimits", "Signal Dust work per tick"), 256, qint64{1} << 22, &QcServerLimits::signalBudget, signalGroup},
     {"signalScheduleReservePercent", QT_TRANSLATE_NOOP("QcServerLimits", "share of the signal budget kept for due scheduled ticks"), 0, 90,
      &QcServerLimits::signalScheduleReservePercent, signalGroup},
@@ -96,6 +96,8 @@ constexpr std::array<QcServerLimits::Field, 73> table{{
     {"forcedChunks", QT_TRANSLATE_NOOP("QcServerLimits", "chunks kept loaded by /forceload"), 0, 65536, &QcServerLimits::forcedChunks, chunksGroup},
     {"chunkLoadersPerPlayer", QT_TRANSLATE_NOOP("QcServerLimits", "chunk loaders a player may place"), 0, 1024, &QcServerLimits::chunkLoadersPerPlayer, chunksGroup},
     {"chunkLoaders", QT_TRANSLATE_NOOP("QcServerLimits", "chunk loaders that work in the world"), 0, 65536, &QcServerLimits::chunkLoaders, chunksGroup},
+    {"flightChunksPerTick", QT_TRANSLATE_NOOP("QcServerLimits", "chunks loaded per tick ahead of camera flights"), 0, 1024, &QcServerLimits::flightChunksPerTick, chunksGroup},
+    {"flightChunks", QT_TRANSLATE_NOOP("QcServerLimits", "chunks loaded at once ahead of camera flights"), 0, 65536, &QcServerLimits::flightChunks, chunksGroup},
     {"villages", QT_TRANSLATE_NOOP("QcServerLimits", "villages the world keeps"), 0, 65536, &QcServerLimits::villages, villagesGroup},
     {"villageBeds", QT_TRANSLATE_NOOP("QcServerLimits", "beds listed per village"), 0, 1024, &QcServerLimits::villageBeds, villagesGroup},
     {"villageWorkstations", QT_TRANSLATE_NOOP("QcServerLimits", "workstations listed per village"), 0, 1024, &QcServerLimits::villageWorkstations, villagesGroup},

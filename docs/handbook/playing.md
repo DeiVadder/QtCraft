@@ -1215,6 +1215,7 @@ Operators, bans and the whitelist are saved with the world. The host of a world 
 - `/tick query`: rate, measured rate, freezing and the time per tick phase
 Rate and freezing are not saved; a world always opens normally.
 - `/forceload add <x> <z> [<x2> <z2>]`, `/forceload remove <x> <z> [<x2> <z2>]|all`, `/forceload query [<x> <z>]`: keeps chunks loaded although no player is near them (block coordinates of a chunk or of the corners of an area, at most 256 chunks at once and `forcedChunks` in the world), lets them go or lists them; circuits connected to a forced chunk stay loaded with it
+- `/flight start <track> [<seconds>]`, `/flight stop`, `/flight`: flies yourself along a camera flight of the content, or holds you at that many seconds of it; `/flight` lists the tracks. It needs a game mode that flies and the dimension of the track; the time of day and the weather of the track hold during the flight, and the world gets its own back afterwards. Death, another game mode or dimension and leaving end it.
 
 **Items, creatures and armour**
 

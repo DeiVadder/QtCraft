@@ -225,6 +225,8 @@ QcStatus QcServer::stop()
             m_inventory.returnScreenInputs(*client);
             // One in the credits is saved at home (decision E-1265).
             m_portals.goHome(*client);
+            // A flight puts the world's rules, time and weather back before the save.
+            m_commands.playerLeft(*client);
         }
     }
 
@@ -296,11 +298,12 @@ void QcServer::handleMessage(Client &client, const QcMessage &message)
         return;
     }
 
-    // The dead neither mine nor use items; their mining state is dropped.
+    // The dead neither mine nor use items; their mining state is dropped. Nor does a player on a
+    // camera flight (decision E-1296): his figure only flies the track.
     const bool worldAction = std::holds_alternative<QcMsg::StartMining>(message)
                              || std::holds_alternative<QcMsg::FinishMining>(message)
                              || std::holds_alternative<QcMsg::UseItem>(message) || std::holds_alternative<QcMsg::UseEntity>(message);
-    if (client.dead && worldAction) {
+    if ((client.dead || client.flight) && worldAction) {
         client.mining.pos.reset();
         return;
     }
@@ -562,7 +565,9 @@ void QcServer::handleInput(Client &client, const QcMsg::PlayerInput &message)
         return;
     }
 
-    if (client.dead || client.inCredits) {
+    // A dead player, one in the credits and one on a camera flight (decision E-1292) do not move
+    // by their inputs.
+    if (client.dead || client.inCredits || client.flight) {
         // Acknowledge without moving so the client's queue of predicted inputs drains.
         client.input.lastSequence = message.input.sequence;
         client.stateDirty = true;

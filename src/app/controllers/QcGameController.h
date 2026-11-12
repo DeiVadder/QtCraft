@@ -15,6 +15,7 @@
 #include "app/controllers/QcWorldOptionsController.h"
 #include "app/controllers/QcWorldPause.h"
 #include "app/display/QcGraphicsGuard.h"
+#include "app/hooks/QcFlightRun.h"
 #include "app/hooks/QcStartupHooks.h"
 #include "app/input/QcGameInput.h"
 #include "app/input/QcGamepadUi.h"
@@ -175,6 +176,8 @@ public:
     QcPreviewSource *preview() const { return m_preview.get(); }
     // Command line test hooks and the benchmark.
     QcStartupHooks *startup() const { return m_startup.get(); }
+    // The camera flight of the run (--flight, decision E-1295).
+    QcFlightRun *flight() { return &m_flight; }
     // Joining and hosting network games (decision E-251).
     QcMultiplayerController *multiplayer() const { return m_multiplayer.get(); }
     QcPhotoMode *photo() const { return m_photo.get(); }
@@ -301,6 +304,7 @@ private:
     std::unique_ptr<QcGameInput> m_input;
     std::unique_ptr<QcPreviewSource> m_preview;
     std::unique_ptr<QcBenchmarkRun> m_benchmark;
+    QcFlightRun m_flight;
     std::unique_ptr<QcStartupHooks> m_startup;
     std::unique_ptr<QcMultiplayerController> m_multiplayer;
     std::unique_ptr<QcAdminController> m_admin;

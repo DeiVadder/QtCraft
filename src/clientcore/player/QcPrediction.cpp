@@ -84,6 +84,7 @@ QcPrediction::Reconciled QcPrediction::reconcile(const QcMsg::PlayerState &state
         return Reconciled::Ignored;
     }
 
+    m_flight = state.flight;
     // The first state places the player in the world: it corrects no prediction.
     const bool placed = !m_hasServerState;
     m_lastAcknowledged = state.lastInputSequence;

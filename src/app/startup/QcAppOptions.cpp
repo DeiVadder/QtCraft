@@ -24,6 +24,9 @@ QList<QCommandLineOption> commandLineOptions()
         {u"game-mode"_s, u"Game mode for --play: survival (default), creative or adventure."_s, u"mode"_s, u"survival"_s},
         {u"start-dimension"_s, u"Dimension the world of --play starts in, e.g. 'qtcraft:nether' (default: the overworld)."_s, u"name"_s},
         {u"showcase"_s, u"Start an unsaved showcase world immediately: every block, creature and item on show (same as --world-type showcase)."_s},
+        {u"flight"_s, u"Fly a camera flight of the content ('overworld_tour') in the unsaved world its track names (implies --play); --camera behind follows the own figure."_s,
+         u"track"_s},
+        {u"flight-at"_s, u"With --flight: hold at this moment of the track, in seconds (pictures at fixed times)."_s, u"seconds"_s},
         {u"world"_s, u"World name for --play."_s, u"name"_s, u"Test World"_s},
         {u"seed"_s, u"World seed for --play."_s, u"seed"_s, u"0"_s},
         {u"look"_s, u"Initial view direction 'yaw,pitch' in degrees."_s, u"yaw,pitch"_s},
@@ -86,6 +89,24 @@ QString debugOptionsError(const QcAppOptions &options)
     return {};
 }
 
+// The first error of the options that need no parser any more; empty when they fit together.
+QString optionsError(const QcAppOptions &options, bool flatLayersSet)
+{
+    if (const QString error = worldTypeError(options, flatLayersSet); !error.isEmpty()) {
+        return error;
+    }
+    if (!QcGameModes::parse(options.gameMode)) {
+        return u"Unknown game mode '%1' (survival, creative, adventure or spectator)"_s.arg(options.gameMode);
+    }
+    if (const QString error = debugOptionsError(options); !error.isEmpty()) {
+        return error;
+    }
+    if (options.flightAt && !options.flight) {
+        return u"--flight-at needs --flight"_s;
+    }
+    return {};
+}
+
 } // namespace
 
 QcAppOptions QcAppOptions::parse(const QGuiApplication &app)
@@ -105,7 +126,9 @@ QcAppOptions QcAppOptions::parse(const QGuiApplication &app)
     options.flatLayers = parser.value(u"flat-layers"_s);
     options.gameMode = parser.value(u"game-mode"_s);
     options.startDimension = parser.value(u"start-dimension"_s);
-    options.play = parser.isSet(u"play"_s) || !options.worldType.isEmpty();
+    options.flight = optional(u"flight"_s);
+    options.flightAt = optional(u"flight-at"_s);
+    options.play = parser.isSet(u"play"_s) || !options.worldType.isEmpty() || options.flight.has_value();
     options.world = parser.value(u"world"_s);
     options.seed = parser.value(u"seed"_s);
     options.camera = optional(u"camera"_s);
@@ -131,13 +154,7 @@ QcAppOptions QcAppOptions::parse(const QGuiApplication &app)
     if (parser.isSet(u"host-lan"_s)) {
         options.hostLan = parser.value(u"host-lan"_s).toInt();
     }
-    options.error = worldTypeError(options, parser.isSet(u"flat-layers"_s));
-    if (options.error.isEmpty() && !QcGameModes::parse(options.gameMode)) {
-        options.error = u"Unknown game mode '%1' (survival, creative, adventure or spectator)"_s.arg(options.gameMode);
-    }
-    if (options.error.isEmpty()) {
-        options.error = debugOptionsError(options);
-    }
+    options.error = optionsError(options, parser.isSet(u"flat-layers"_s));
     if (QcResult<QcDiagnosticsSetup> diagnostics = diagnosticsOptions.read(parser); !diagnostics) {
         options.error = options.error.isEmpty() ? diagnostics.error() : options.error;
     } else {

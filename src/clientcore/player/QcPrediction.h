@@ -67,6 +67,8 @@ public:
     bool hasServerState() const { return m_hasServerState; }
     /*! Returns the minecart the player rides or the boat they drive. */
     const QcClientRiding &riding() const { return m_riding; }
+    /*! Returns the camera flight the latest state of the server reported (decision E-1296). */
+    const QcMsg::FlightStatus &flight() const { return m_flight; }
     /*! Returns whether the player crouches: he sneaks on foot, not flying (sneak descends then,
         decision E-284) and not riding. */
     [[nodiscard]] bool crouches() const;
@@ -144,4 +146,5 @@ private:
     QcClientRiding m_riding;
     std::optional<QcBoatState> m_boat;
     std::optional<QcBoatState> m_previousBoat;
+    QcMsg::FlightStatus m_flight;
 };

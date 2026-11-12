@@ -111,7 +111,7 @@ QcGameController::QcGameController(QObject *parent)
     , m_render(m_parts, *m_settings)
     , m_worldAtlas(m_parts, {*m_settings->texturePacks(), m_icons, *m_preview, m_render, *m_hud->heldMap()})
     , m_wiring(m_parts, {*m_audio, *m_hud, *m_player, *m_trade, m_workstations, *m_advancements, m_screens, *m_startup, m_worldAtlas})
-    , m_frame(m_parts, {*m_settings, *m_input, m_gamepad, *m_preview, m_render, *m_hud, *m_benchmark, *m_startup}, [this] { return m_screens.playing(); })
+    , m_frame(m_parts, {*m_settings, *m_input, m_gamepad, *m_preview, m_render, *m_hud, *m_benchmark, *m_startup, m_flight}, [this] { return m_screens.playing(); })
 {
     connect(m_handbook.get(), &QcHandbookController::opening, this, [this] {
         m_input->clearKeys();
@@ -389,6 +389,8 @@ void QcGameController::startSingleplayer(const QString &worldName, const QString
     world.generatorOptions = setup.value(u"options"_s).toString().trimmed();
     world.defaultGameMode = QcGameModes::parse(setup.value(u"gameMode"_s).toString()).value_or(QcGameMode::Survival);
     world.startDimension = setup.value(u"startDimension"_s).toString();
+    // A camera flight names the frozen version of its world (decision E-1295).
+    world.generatorVersion = generatorVersionOf(setup).value_or(QcGeneratorVersion::current);
     startWorld({}, world, QcLoadingProgress::Kind::NewWorld);
 }
 
@@ -573,6 +575,7 @@ void QcGameController::onWorldReady()
     // The test hooks plan their steps once per world start, not again after a dimension.
     if (loading()->kind() != QcLoadingProgress::Kind::Dimension) {
         m_startup->worldPlaying();
+        m_flight.worldPlaying(*m_parts.session);
     }
 }
 
@@ -616,6 +619,8 @@ bool QcGameController::startServer(const std::shared_ptr<const QcContentRegistry
 void QcGameController::connectPhotoMode()
 {
     connect(m_input.get(), &QcGameInput::hudToggleRequested, m_photo.get(), &QcPhotoMode::toggleHud);
+    // A camera flight shows the world without the HUD (decision E-1296).
+    m_flight.setShowingChanged([this](bool showing) { m_photo->holdHudHidden(showing); });
     // The notice and the log say where it went or why it failed.
     connect(m_input.get(), &QcGameInput::screenshotRequested, this, [this] { std::ignore = m_photo->takeScreenshot(); });
     connect(m_photo.get(), &QcPhotoMode::handHiddenChanged, this, [this] { m_render.setPhotoMode(m_photo->hudHidden(), m_photo->handHidden()); });

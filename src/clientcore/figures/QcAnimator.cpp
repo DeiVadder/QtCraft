@@ -4,6 +4,7 @@
 #include "clientcore/figures/QcAnimator.h"
 
 #include "clientcore/entitymeshes/QcBoatModel.h"
+#include "clientcore/figures/QcGlidePose.h"
 #include "clientcore/figures/QcHandSwing.h"
 
 #include "common/physics/QcPhysics.h"
@@ -155,6 +156,9 @@ BodyPose animateBody(const QcEntityPose &pose, double time)
     // The head follows the view pitch: looking up tilts its top backwards, looking down forwards.
     result.bone(QcBoneRole::Head).pitch = std::clamp(static_cast<double>(pose.headPitch), -80.0, 80.0);
     result.bone(QcBoneRole::Head).yaw = std::clamp(static_cast<double>(pose.headYaw), -maxHeadYaw, maxHeadYaw);
+    if (pose.glide) {
+        result = QcGlidePose::posed(result, *pose.glide);
+    }
     if (pose.body == QcPose::Lying) {
         result.lieOnBack(idle);
     }

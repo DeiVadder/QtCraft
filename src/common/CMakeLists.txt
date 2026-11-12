@@ -245,6 +245,12 @@ target_sources(qc_common PRIVATE
     diagnostics/QcThreadCpuClock.h diagnostics/QcThreadCpuClock.cpp
 )
 target_sources(qc_common PRIVATE
+    flight/QcFlightPath.h flight/QcFlightPath.cpp
+    flight/QcFlightSpline.h flight/QcFlightSpline.cpp
+    flight/QcFlightTrack.h
+    flight/QcFlightTrackParser.h flight/QcFlightTrackParser.cpp
+)
+target_sources(qc_common PRIVATE
     gameplay/QcAdvancementProgress.h gameplay/QcAdvancementProgress.cpp
     gameplay/QcAdventureRules.h gameplay/QcAdventureRules.cpp
     gameplay/QcAirSupply.h gameplay/QcAirSupply.cpp
@@ -399,6 +405,7 @@ target_sources(qc_common PRIVATE
     world/QcPrecipitationTable.h world/QcPrecipitationTable.cpp
     world/QcSignText.h world/QcSignText.cpp
     world/QcVegetationTable.h world/QcVegetationTable.cpp
+    world/QcViewDistance.h
     world/QcWeather.h world/QcWeather.cpp
     world/QcWorldInfo.h world/QcWorldInfo.cpp
     world/QcWorldLabel.h world/QcWorldLabel.cpp

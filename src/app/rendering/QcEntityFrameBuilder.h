@@ -4,6 +4,7 @@
 #pragma once
 
 #include "app/rendering/QcForcedPose.h"
+#include "clientcore/camera/QcFlightPlayback.h"
 #include "clientcore/camera/QcViewCamera.h"
 #include "clientcore/entitymeshes/QcBoatRiders.h"
 #include "clientcore/entitymeshes/QcEntityCulling.h"
@@ -57,6 +58,10 @@ public:
     // Test hook: freezes the local player's pose for screenshots (QcForcedPose); the cape then rests
     // on its target for that movement.
     void setForcedPose(const QString &pose) { m_forcedPose.set(pose); }
+    // The camera flight of this frame (decision E-1294): the local figure flies its track.
+    void setFlight(const std::optional<QcFlightPlayback::View> &flight) { m_flight = flight; }
+    // The camera flight of this frame; none without one.
+    const std::optional<QcFlightPlayback::View> &flight() const { return m_flight; }
 
     // The local player's pose at `alpha` between the last two ticks, or the forced pose.
     QcEntityPose localPose(double alpha) const;
@@ -177,6 +182,7 @@ private:
     // thread only: frames are built there, and the cache is not locked.
     mutable QcSpriteShapes m_spriteShapes;
     QcForcedPose m_forcedPose;
+    std::optional<QcFlightPlayback::View> m_flight;
     // Cape swings of the drawn figures and the clock that advances them (decision E-240).
     QcCapeTracker m_capes;
     // The other players on boats' driver seats this frame, by player id (QcBoatRiders::seats).

@@ -1714,5 +1714,20 @@
     "Takes a creature's mind away or gives it back, or kills it.": "Nimmt einem Wesen den eigenen Willen oder gibt ihn zurück, oder tötet es.",
     "%1 %2 was killed": "%1 %2 wurde getötet",
     "%1 %2 is dying": "%1 %2 stirbt",
-    "%1 %2 took no harm": "%1 %2 nahm keinen Schaden"
+    "%1 %2 took no harm": "%1 %2 nahm keinen Schaden",
+    "Usage: /flight start <track> [<seconds>], /flight stop or /flight": "Verwendung: /flight start <Strecke> [<Sekunden>], /flight stop oder /flight",
+    "Flies a camera flight of the content along its track, or holds at one moment of it.": "Fliegt einen Kameraflug des Inhalts entlang seiner Strecke oder hält an einem Moment davon.",
+    "Tracks: %1": "Strecken: %1",
+    "There is no camera flight %1": "Es gibt keinen Kameraflug %1",
+    "The moment must be from 0 to %1 s": "Der Moment muss zwischen 0 und %1 s liegen",
+    "Flight %1 started (%2 s)": "Flug %1 gestartet (%2 s)",
+    "You are not on a camera flight": "Du bist auf keinem Kameraflug",
+    "Flight stopped": "Flug beendet",
+    "A camera flight needs a game mode that lets you fly": "Ein Kameraflug braucht einen Spielmodus, in dem du fliegen kannst",
+    "The camera flight %1 runs in the dimension %2": "Der Kameraflug %1 läuft in der Dimension %2",
+    "The camera flight %1 needs a prepared world, which this game cannot build yet": "Der Kameraflug %1 braucht eine vorbereitete Welt, die dieses Spiel noch nicht bauen kann",
+    "Chunks loaded for camera flights per tick": "Für Kameraflüge geladene Chunks je Tick",
+    "Chunks loaded for camera flights": "Für Kameraflüge geladene Chunks",
+    "chunks loaded at once ahead of camera flights": "vor Kameraflügen zugleich geladene Chunks",
+    "chunks loaded per tick ahead of camera flights": "vor Kameraflügen je Tick geladene Chunks"
 }

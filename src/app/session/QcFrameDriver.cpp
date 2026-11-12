@@ -6,6 +6,7 @@
 #include "app/controllers/QcHudState.h"
 #include "app/display/QcFrameLimiter.h"
 #include "app/hooks/QcBenchmarkRun.h"
+#include "app/hooks/QcFlightRun.h"
 #include "app/hooks/QcStartupHooks.h"
 #include "app/input/QcGameInput.h"
 #include "app/preview/QcPreviewSource.h"
@@ -116,10 +117,17 @@ void QcFrameDriver::onFrame()
     m_targets.gamepad.applyFrame(*m_parts.session, frameSeconds, m_targets.input.worldFocused());
 
     const double alpha = std::clamp(static_cast<double>(m_sinceTick.elapsed()) / (QcPhysics::tickDuration * 1000.0), 0.0, 1.0);
-    const QcVec3 feet = lerp(m_parts.session->prediction().previousMotion().position, m_parts.session->playerMotion().position, alpha);
-    const QcVec3 eye = feet + QcVec3{0.0, m_eyeHeight.advance(m_parts.session->prediction().eyeHeight(), frameSeconds), 0.0};
+    QcVec3 feet = lerp(m_parts.session->prediction().previousMotion().position, m_parts.session->playerMotion().position, alpha);
+    QcVec3 eye = feet + QcVec3{0.0, m_eyeHeight.advance(m_parts.session->prediction().eyeHeight(), frameSeconds), 0.0};
     // The control interface may switch the view too; the session holds the current mode.
     const QcCameraMode mode = m_parts.session->isDead() ? QcCameraMode::FirstPerson : m_parts.session->cameraMode();
+    // A camera flight carries camera and figure along its track (decision E-1294).
+    const std::optional<QcFlightPlayback::View> flight = m_targets.flight.frame(m_parts.session->prediction().flight(), m_parts.session->tickCount(), alpha, mode);
+    if (flight) {
+        feet = flight->feet;
+        eye = flight->sample.eye;
+    }
+    m_targets.render.setFlight(flight);
     m_targets.render.placeCamera(eye, mode, frameSeconds, alpha);
 
     // The animation time first: the entities pick the frames of their animated textures at it.

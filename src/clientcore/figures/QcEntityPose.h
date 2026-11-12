@@ -5,6 +5,20 @@
 
 #include "common/physics/QcPose.h"
 
+#include <optional>
+
+/*! \brief How a gliding figure lies in the air (decision E-1297, QcGlidePose): \c {pitch} of its
+    flight in degrees (positive climbs), \c {roll} the bank in degrees (positive to its right, into
+    a right turn), \c {centre} the height of the middle of its body above its feet in metres and
+    \c {amount} how far the glide has come in (0 upright, 1 fully lying). \qcfields */
+struct QcGlide
+{
+    double pitch = 0.0;
+    double roll = 0.0;
+    double centre = 0.9;
+    double amount = 1.0;
+};
+
 /*! \brief What the animator needs to know about an entity in one frame.
 
     Movement states come from the server; progress values are advanced by the client. */
@@ -23,6 +37,9 @@ struct QcEntityPose
     bool sprinting = false;
     /*! Flying in creative mode (decision E-284); only the local player's view uses it so far. */
     bool flying = false;
+    /*! Gliding (decision E-1297): the body lies along the flight (QcGlidePose::posed); none
+        otherwise. A camera flight glides; elytra (stage 93.2) will. */
+    std::optional<QcGlide> glide = {}; // NOLINT(readability-redundant-member-init): keeps aggregate initialisation warning-free
     /*! Sitting in a minecart (decision E-382): the legs point forward. */
     bool riding = false;
     /*! Driving a boat (decision E-920): sitting low with the thighs level, the hands on the

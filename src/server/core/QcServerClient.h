@@ -22,6 +22,7 @@
 #include "server/entities/QcHurtWindow.h"
 #include "server/gameplay/QcHunger.h"
 #include "server/gameplay/QcMovementEpochs.h"
+#include "server/gameplay/QcServerFlight.h"
 #include "server/storage/QcPlayerReturn.h"
 
 #include <QElapsedTimer>
@@ -258,6 +259,10 @@ struct QcServerClient : QcEntity
     bool dead = false;
     /*! Highest point of the current fall, for fall damage. */
     double fallPeak = 0.0;
+    /*! The camera flight that moves the player (/flight, decision E-1292); none otherwise. */
+    std::optional<QcServerFlight> flight;
+    /*! The /flight starts of the player the server handled, accepted or refused (PlayerState). */
+    quint32 flightStarts = 0;
     /*! Food, saturation and exhaustion (QcPlayerHealth). */
     QcHunger hunger;
     /*! Food points last sent to the client; -1 before the first message. */

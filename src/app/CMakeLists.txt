@@ -52,6 +52,7 @@ target_sources(qc_app_core PRIVATE
 target_sources(qc_app_core PRIVATE
     hooks/QcAccessibilityCheck.h hooks/QcAccessibilityCheck.cpp
     hooks/QcBenchmarkRun.h hooks/QcBenchmarkRun.cpp
+    hooks/QcFlightRun.h hooks/QcFlightRun.cpp
     hooks/QcFrameMonitor.h hooks/QcFrameMonitor.cpp
     hooks/QcFrameProfile.h hooks/QcFrameProfile.cpp
     hooks/QcLayoutCheck.h hooks/QcLayoutCheck.cpp

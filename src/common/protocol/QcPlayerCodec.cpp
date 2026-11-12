@@ -4,6 +4,7 @@
 // Payloads of the player messages (QcPlayerMessages.h): input and state, inventory, crafting,
 // health, food and appearance.
 
+#include "common/flight/QcFlightTrackParser.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "common/gameplay/QcExperience.h"
 #include "common/gameplay/QcInventory.h"
@@ -28,6 +29,7 @@ void encode(QDataStream &stream, const QcMsg::PlayerState &m)
 {
     stream << m.lastInputSequence << m.motion.position << m.motion.velocity << m.motion.onGround << m.motion.inWater << m.motion.flying
            << m.vehicle << m.usingItem << m.boat.has_value();
+    stream << m.flight.starts << m.flight.seconds.has_value() << m.flight.seconds.value_or(0.0);
     if (const std::optional<QcBoatState> &boat = m.boat) {
         stream << boat->motion.position << boat->motion.velocity << boat->motion.onGround << boat->motion.inWater << boat->yaw << boat->spin;
     }
@@ -151,9 +153,16 @@ void encode(QDataStream &stream, QcMsg::DrawLauncher m)
     bool driving = false;
     stream >> m.lastInputSequence >> m.motion.position >> m.motion.velocity >> m.motion.onGround >> m.motion.inWater >> m.motion.flying
         >> m.vehicle >> m.usingItem >> driving;
+    bool flying = false;
+    double seconds = 0.0;
+    stream >> m.flight.starts >> flying >> seconds;
     if (!isFinite(m.motion.position) || !isFinite(m.motion.velocity)) {
         return qcError(u"Non-finite player state"_s);
     }
+    if (!std::isfinite(seconds) || seconds < 0.0 || seconds > QcFlightTrackParser::maxDuration) {
+        return qcError(u"Invalid flight in the player state"_s);
+    }
+    m.flight.seconds = flying ? std::optional<double>(seconds) : std::nullopt;
     if (driving) {
         QcBoatState boat;
         stream >> boat.motion.position >> boat.motion.velocity >> boat.motion.onGround >> boat.motion.inWater >> boat.yaw >> boat.spin;

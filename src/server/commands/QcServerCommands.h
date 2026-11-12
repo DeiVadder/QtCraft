@@ -14,6 +14,7 @@
 #include "server/commands/QcEffectCommands.h"
 #include "server/commands/QcEnchantCommands.h"
 #include "server/commands/QcExperienceCommands.h"
+#include "server/commands/QcFlightCommands.h"
 #include "server/commands/QcLimitCommands.h"
 #include "server/commands/QcMobCommands.h"
 #include "server/commands/QcPendingCommands.h"
@@ -78,8 +79,11 @@ public:
     void waitForBackups() { m_world.waitForBackup(); }
     /*! Returns the runner of background backups. */
     QcBackupRunner &backups() { return m_world.backups(); }
-    /*! The player \a entityId left: his pending confirmation goes. */
-    void playerLeft(quint32 entityId) { m_pending.forget(entityId); }
+    /*! The player \a client left or the server stops: his pending confirmation and his camera
+        flight go. */
+    void playerLeft(QcServerClient &client);
+    /*! Returns the camera flights of the players (decision E-1296). */
+    QcServerFlights &flights() { return m_flights.flights(); }
 
     /*! Returns the registry of the commands. */
     const QcCommandRegistry &registry() const { return m_registry; }
@@ -103,8 +107,9 @@ private:
     QcCommandRegistry m_registry;
     QcPendingCommands m_pending;
     QcChatLog m_chatLog;
-    // Before the cheats, which take the parts it reads.
+    // Before the cheats, which take the parts they read.
     QcAdventureCommands m_adventure;
+    QcFlightCommands m_flights;
     QcCheatCommands m_cheats;
     QcBlockCommands m_blocks;
     QcPlayerCommands m_players;

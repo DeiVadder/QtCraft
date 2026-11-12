@@ -9,6 +9,7 @@
 #include "common/content/worldgen/QcNetherParser.h"
 #include "common/content/worldgen/QcWorldOptionParser.h"
 #include "common/content/worldgen/QcWorldTypeParser.h"
+#include "common/flight/QcFlightTrackParser.h"
 #include "common/protocol/QcStreamLimits.h"
 
 #include <QDir>
@@ -161,7 +162,7 @@ QStringList QcContentPackLoader::contentFiles(const QString &directory)
     const QDir root(directory);
     QStringList files;
     for (const char *folder :
-         {"textures", "shapes", "parts", "materials", "blocks", "items", "recipes", "smelting", "stonecutting", "smithing", "mobs", "models", "appearance", "biomes", "features", "ores", "lang", "sounds", "handbook", "structures", "commands", "villages", "trades", "professions", "villagers", "projectiles", "effects", "potions", "brewing", "enchantments", "loot", "advancements", "dimensions", "portals", "progression"}) {
+         {"textures", "shapes", "parts", "materials", "blocks", "items", "recipes", "smelting", "stonecutting", "smithing", "mobs", "models", "appearance", "biomes", "features", "ores", "lang", "sounds", "handbook", "structures", "commands", "villages", "trades", "professions", "villagers", "projectiles", "effects", "potions", "brewing", "enchantments", "loot", "advancements", "dimensions", "portals", "progression", "flights"}) {
         files += filesIn(root.filePath(QString::fromLatin1(folder)), u"*.json"_s);
     }
 
@@ -505,6 +506,8 @@ void PackReader::loadLaterDefinitions()
                     [this](QcAdvancementDefinition advancement) { m_registry.advancements().add(std::move(advancement)); });
     loadDefinitions(u"commands"_s, QcContentParser::parseCommandMacro,
                     [this](QcCommandMacroDefinition macro) { m_registry.registerCommandMacro(std::move(macro)); });
+    loadDefinitions(u"flights"_s, QcFlightTrackParser::parseFlight,
+                    [this](QcFlightTrack track) { m_registry.registerFlight(std::move(track)); });
 }
 
 void PackReader::loadWorldgenSettings()

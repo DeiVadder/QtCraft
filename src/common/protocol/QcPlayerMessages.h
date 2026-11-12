@@ -20,6 +20,8 @@
 #include <QList>
 #include <QString>
 
+#include <optional>
+
 namespace QcMsg {
 
 /*! \brief Client -> server: one tick of movement intent. */
@@ -27,6 +29,18 @@ struct PlayerInput
 {
     /*! The input of the tick, with its sequence number. */
     QcPlayerInput input;
+};
+
+/*! \brief The camera flight of the player in PlayerState (decisions E-1292, E-1296): how many of
+    his /flight starts the server handled, accepted or refused (a client that asked for one sees
+    the count grow and whether a flight came of it), and the track's seconds at this state while
+    a flight moves him (none otherwise); the client plays its track by them. \qcfields */
+struct FlightStatus
+{
+    quint32 starts = 0;
+    std::optional<double> seconds;
+
+    bool operator==(const FlightStatus &) const = default;
 };
 
 /*! \brief Server -> client: authoritative state of the receiving player.
@@ -50,6 +64,8 @@ struct PlayerState
     /*! The server knows the player to draw a launcher (decision E-986). False after an input the
         client sent as drawing: the server refused the draw or ended it, the client lets go. */
     bool usingItem = false;
+    /*! The camera flight that moves the player (see the struct). */
+    FlightStatus flight = {}; // NOLINT(readability-redundant-member-init): keeps aggregate initialisation warning-free
 };
 
 /*! \brief Client -> server: the player selected another hotbar slot. */

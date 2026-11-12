@@ -139,6 +139,8 @@ public:
     void setBeams(std::shared_ptr<const QcEntityMesh> core, std::shared_ptr<const QcEntityMesh> glow);
     // First-person arm and held item; drawn in front of everything else. Null hides it.
     void setHandMesh(std::shared_ptr<const QcEntityMesh> mesh);
+    // Whether the frame draws the first-person hand.
+    [[nodiscard]] bool showsHand() const { return m_frame.handMesh != nullptr; }
     // Sky dome, fog colour (its horizon) and the daylight factor of the shaders.
     void setSky(const QcSkyState &sky);
     // The view distance in blocks, the end of the clear fog (QcSkyState::fogStart and fogEnd are

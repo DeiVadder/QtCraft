@@ -13,6 +13,8 @@
 #include "app/startup/QcAppOptions.h"
 #include "clientcore/camera/QcViewCamera.h"
 #include "clientcore/debug/QcStatsLog.h"
+#include "common/content/registry/QcContentNames.h"
+#include "common/content/registry/QcContentRegistry.h"
 #include "common/core/QcConsole.h"
 #include "worlds/QcBundledMods.h"
 #include "worlds/QcModLoader.h"
@@ -22,6 +24,7 @@
 #include <QQuickWindow>
 
 #include <algorithm>
+#include <cmath>
 #include <memory>
 #include <print>
 
@@ -175,6 +178,48 @@ void startNetworkRun(QcGameController &game, const QcAppOptions &options)
     }
 }
 
+// Ends the run like a bad option, once the event loop runs.
+void refuseRun(const QString &reason)
+{
+    QcConsole::printErrorLine(u"qtcraft: "_s + reason);
+    QMetaObject::invokeMethod(qApp, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
+}
+
+// --flight <track> [--flight-at <seconds>]: the unsaved world of the camera flight `asked` of the
+// content with the player on its track (decision E-1295).
+void startFlight(QcGameController &game, const QString &asked, const QcAppOptions &options)
+{
+    const QString name = QcContentNames::qualify(asked, u"qtcraft"_s);
+    const QcFlightTrack *track = game.library()->content().flight(name);
+    if (track == nullptr) {
+        refuseRun(u"There is no camera flight '%1'"_s.arg(asked));
+        return;
+    }
+    if (!track->world.prepared.isEmpty()) {
+        refuseRun(u"The camera flight '%1' needs the prepared world '%2', which this game cannot build yet"_s.arg(name, track->world.prepared));
+        return;
+    }
+    std::optional<double> hold;
+    if (options.flightAt) {
+        bool ok = false;
+        hold = options.flightAt->toDouble(&ok);
+        if (!ok || !std::isfinite(*hold) || *hold < 0.0 || *hold > track->duration()) {
+            refuseRun(u"--flight-at needs seconds from 0 to %1 for '%2'"_s.arg(track->duration()).arg(name));
+            return;
+        }
+    }
+
+    game.flight()->configure(*track, hold);
+    if (!options.spawn) {
+        const std::array<int, 2> column = game.flight()->spawnColumn();
+        game.startup()->setSpawnColumn(column[0], column[1]);
+    }
+    if (!options.viewDistance) {
+        game.settings()->overrideViewDistance(track->world.viewDistance);
+    }
+    game.startSingleplayer(u"Flight"_s, QString::number(track->world.seed), game.flight()->worldSetup());
+}
+
 // Audio, the startup script, the benchmark and the world or handbook to open at once.
 void startScriptedRun(QcGameController &game, const QcAppOptions &options, QcScreenshotHook *screenshot)
 {
@@ -220,6 +265,10 @@ void startScriptedRun(QcGameController &game, const QcAppOptions &options, QcScr
             Qt::QueuedConnection);
         game.startup()->setScreenshotHook(screenshot);
         startNetworkRun(game, options);
+        if (options.flight) {
+            startFlight(game, *options.flight, options);
+            return;
+        }
         game.startSingleplayer(options.world, options.seed,
                                {{u"generator"_s, options.worldType.isEmpty() ? u"terrain"_s : options.worldType},
                                 {u"options"_s, options.flatLayers},

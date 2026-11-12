@@ -107,7 +107,9 @@ private slots:
         constexpr QcTickSystems::When always = QcTickSystems::When::Always;
         constexpr QcTickSystems::When simulating = QcTickSystems::When::Simulating;
         const std::vector<std::pair<QcTickPhase, QcTickSystems::When>> expected{
-            {Players, always},        {Saving, always},       {Saving, always},        {ChunkLoading, always},
+            // The players, then those on a camera flight (decision E-1292).
+            {Players, always},        {Players, always},      {Saving, always},        {Saving, always},
+            {ChunkLoading, always},
             {BlockUpdates, simulating}, {Signal, simulating}, {Liquids, simulating},   {Fire, simulating},
             // The world's weather, then what it does in each dimension (decision E-988).
             {Weather, simulating},    {Weather, simulating},

@@ -27,6 +27,7 @@
 #include "common/content/worldgen/QcWeatherDefinition.h"
 #include "common/content/worldgen/QcWorldgenCatalog.h"
 #include "common/core/QcResult.h"
+#include "common/flight/QcFlightTrack.h"
 #include "common/handbook/QcHandbookChapter.h"
 
 #include <QDataStream>
@@ -258,6 +259,13 @@ public:
     const QList<QcEnchantmentDefinition> &enchantments() const { return m_enchantments.items(); }
     /*! Returns the enchantment named \a name, or null if there is none. */
     const QcEnchantmentDefinition *enchantment(const QString &name) const { return m_enchantments.find(name); }
+    /*! Registers the camera flight \a track (decision E-1290), replacing one of the same name; the
+        game reads the tracks of its own content, they are not synchronised. */
+    void registerFlight(QcFlightTrack track) { m_flights.set(std::move(track)); }
+    /*! Returns the camera flights in registration order. */
+    const QList<QcFlightTrack> &flights() const { return m_flights.items(); }
+    /*! Returns the camera flight named \a name, or null if there is none. */
+    const QcFlightTrack *flight(const QString &name) const { return m_flights.find(name); }
     /*! Returns the advancements of the adventure guide (decision E-923), replaced or switched off
         by name; they reach the client without the triggers of their criteria. */
     QcAdvancementCatalog &advancements() { return m_advancements; }
@@ -323,6 +331,7 @@ private:
     QcNamedList<QcProjectileDefinition> m_projectiles;
     QcNamedList<QcEffectDefinition> m_effects;
     QcNamedList<QcEnchantmentDefinition> m_enchantments;
+    QcNamedList<QcFlightTrack> m_flights;
     QcLootTables m_lootTables;
     QcAdvancementCatalog m_advancements;
     QcNamedList<QcHandbookChapter> m_handbookChapters;

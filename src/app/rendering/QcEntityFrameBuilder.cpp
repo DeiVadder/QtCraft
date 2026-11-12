@@ -110,8 +110,10 @@ QcEntityPose QcEntityFrameBuilder::creaturePose(const QcClientEntity &entity, do
 
 QcEntityPose QcEntityFrameBuilder::localPose(double alpha) const
 {
-    // Screenshot hook: a fixed moment of an animation, independent of the real movement.
-    return m_forcedPose.local(m_parts.session->localPose(alpha));
+    // Screenshot hook: a fixed moment of an animation, independent of the real movement; on a
+    // camera flight the figure glides along the track (decisions E-1294, E-1297).
+    const QcEntityPose pose = m_forcedPose.local(m_parts.session->localPose(alpha));
+    return flight() ? QcFlightPlayback::figurePose(pose, *flight()) : pose;
 }
 
 float QcEntityFrameBuilder::skyExposure(const QcClientWorld &world, QcBlockPos pos)
@@ -139,9 +141,9 @@ QcEntityLight QcEntityFrameBuilder::entityLight(const QcClientWorld &world, cons
 QcCapeDrive QcEntityFrameBuilder::localCapeDrive(const QcEntityPose &pose) const
 {
     const QcClientSession &session = *m_parts.session;
-    const double yaw = static_cast<double>(session.intent().yaw);
+    const double yaw = flight() ? flight()->heading : static_cast<double>(session.intent().yaw);
     if (!m_forcedPose.isSet()) {
-        return QcCapeDrive::from(session.playerMotion().velocity, yaw, pose);
+        return QcCapeDrive::from(flight() ? flight()->sample.velocity : session.playerMotion().velocity, yaw, pose);
     }
     return m_forcedPose.capeDrive(pose, yaw);
 }
@@ -461,8 +463,8 @@ void QcEntityFrameBuilder::appendLocalPlayer(QcEntityMesh &mesh, const EntityFra
     QcEntityPose pose = localPose(frame.alpha);
     const std::optional<QcEntityMesher::ItemLook> held = QcFigureLook::glinting(heldLook(selected.isEmpty() ? qcNoItem : selected.item, pose.drawProgress), selected);
     const QcFigureLook::Dressed dressed = QcFigureLook::armour(frame.content, session.inventoryMirror().equipment(), playerLook(m_settings.character()->appearance()));
-    QcVec3 feet = lerp(session.prediction().previousMotion().position, session.playerMotion().position, frame.alpha);
-    double yaw = static_cast<double>(session.intent().yaw);
+    QcVec3 feet = flight() ? flight()->feet : lerp(session.prediction().previousMotion().position, session.playerMotion().position, frame.alpha);
+    double yaw = flight() ? flight()->heading : static_cast<double>(session.intent().yaw);
     if (const std::optional<QcBoatRiders::Drawn> boat = ownBoat(session.prediction().riding().vehicle(), frame.alpha, frame.seconds)) {
         // Driving: on the seat of the boat as drawn, facing its way, the head following the view.
         const QcBoatRiders::Seated seated = QcBoatRiders::seated(pose, QcBoatRiders::seatIn(session.prediction().riding().vehicle(), *boat), yaw);

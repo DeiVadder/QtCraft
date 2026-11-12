@@ -75,6 +75,7 @@ All files are optional. Names without a namespace get the pack id (`ruby` in pac
 | `trades/` | set of offers of a profession | What villagers of a profession buy and sell (stage 37.2c); see "Trading". |
 | `progression/` | progression goal | Something every world must let a player reach, checked by a test; see below. |
 | `commands/` | command macro | A chat and console command made of other commands; see below. |
+| `flights/` | camera flight | A track of waypoints and the world it runs in, flown with `--flight` or `/flight` (decisions E-1290 to E-1296; read by the game from its own content, not synchronised); see Camera flights below. |
 | `advancements/` | advancement | A step of the adventure guide: place in the tree, icon, texts, handbook link, criteria; add, replace or switch off by name; see below. |
 | `worldgen/terrain.json` | – | Global terrain settings (replaces the earlier one). |
 | `structures/` | structure | Buildings from block layers with creatures, armour stands, contents, labels; a `showcase` entry makes it a demo of the showcase world; see below. |
@@ -923,6 +924,29 @@ Mods cannot run code, so they add commands as **macros** (decision E-248): `comm
 - `usage` and `description` are shown by `/help` as they are (not translated); `/help` lists macros in the group `other` (`/help other`).
 
 Code that is compiled into the game (not mods) adds real commands through the registry: `QcServer::commands().add(QcCommandSpec{...})` with a name, the group `/help` lists it under (`category`, a `QcCommandCategory`; without one it lands in `other`), aliases, the permission (`QcPermission::Player`, `Operator`, `Console`), whether it needs a player, the minimum number of words, usage and description (English texts marked with `QT_TRANSLATE_NOOP("QcServerMessages", …)`) and a handler that receives a `QcCommandContext` (source, words, whole line); optionally `names`, a function giving the words a `<structure>` or `<biome>` placeholder takes in this world, which `/help <command>` shows in `namesLine` and the command picker of "Manage server" offers. Taken names are refused. See `src/server/commands/QcCommandRegistry.h` and the command groups next to it.
+
+### Camera flights (stage 97)
+
+`flights/overworld_tour.json` (decisions E-1290 to E-1296):
+
+```json
+{
+    "name": "overworld_tour",
+    "world": {"generator": "terrain", "version": 3, "seed": 1, "timeOfDay": 0.12, "weather": "clear", "viewDistance": 12},
+    "preloadSeconds": 6,
+    "waypoints": [
+        {"time": 0, "position": [-60, 92, -420], "look": [180, -8], "distance": 5, "orbit": [0, 15]},
+        {"time": 14, "position": [-60, 90, -205]},
+        {"speed": 8, "position": [-88, 122, -118], "lookAt": [-60, 80, -100], "fov": 75}
+    ]
+}
+```
+
+- `name`: namespaced like other content; a later pack replaces a track of the same name.
+- `world`: `generator` (`terrain`, `flat`, `void`, `showcase`) or `prepared` (a prepared world, not built yet: the flight is refused), `version` (required: a frozen generator version of the series of the dimension, overworld, nether or end; a series without a frozen version takes no flight yet), `seed` (a whole number), `dimension` (default `qtcraft:overworld`), `timeOfDay` (0–1, the phase of the day: 0 sunrise, 0.25 noon), `weather` (`clear`, `rain`, `thunder`), `viewDistance` (2–16 chunks, as a player can set). `--flight` creates an unsaved world of this kind.
+- `preloadSeconds` (0–60, default 6): seconds of the track ahead whose chunks the server loads, ring by ring, in its own ticket pool (limits `flightChunks` and `flightChunksPerTick`).
+- `waypoints`: 2 to 256. Each has `position` (`[x, y, z]`, the eye) and either `time` (seconds, strictly increasing; the first waypoint has time 0) or `speed` (0.01–100 blocks per second from the waypoint before; not on the first). `look` (`[yaw, pitch]`, yaw 0 north, 90 east) or `lookAt` (`[x, y, z]`), without both the view follows the track; `fov` (30–110), `distance` (0.5–64 m, third-person camera) and `orbit` (`[yaw, pitch]` of the third-person camera around the figure) carry over to the next waypoints. Every value is a spline over time; a track lasts at most 3600 s.
+- `/flight start <track> [<seconds>]` needs a game mode that flies (creative or spectator), the track's dimension and a world the track can run in. During the flight the server holds the time and weather of the track and gives back the rules, time and weather of the world when the last flight ends (`/flight stop`, death, another game mode or dimension, leaving). The world stays the same for a given track up to the creatures that spawn. `/time`, `/weather` and `/gamerule daylightCycle` or `weatherCycle` given during a flight are overwritten by the world's own values when the flight ends; with two players flying different tracks, the time and weather of the track started last apply to both.
 
 ### Replacing existing content
 

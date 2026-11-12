@@ -9,6 +9,7 @@
 #include "app/controllers/QcWorldLibraryController.h"
 #include "app/display/QcDisplaySettings.h"
 #include "app/hooks/QcBenchmarkRun.h"
+#include "app/hooks/QcFlightRun.h"
 #include "app/hooks/QcStartupHooks.h"
 #include "app/input/QcGameInput.h"
 #include "app/models/QcItemIcons.h"
@@ -63,6 +64,7 @@ private:
     std::unique_ptr<QcRenderBridge> m_render;
     std::unique_ptr<QcHudState> m_hud;
     std::unique_ptr<QcBenchmarkRun> m_benchmark;
+    QcFlightRun m_flight;
     std::unique_ptr<QcPlayerController> m_player;
     QcLoadingProgress m_loading;
     std::unique_ptr<QcStartupHooks> m_startup;
@@ -109,7 +111,7 @@ private slots:
         m_startup = std::make_unique<QcStartupHooks>(QcStartupHooks::Screens{*m_screens, *m_handbook, *m_input, m_loading, *m_player->slotCursor(), *m_library->upgrade()}, m_parts, m_benchmark.get());
         m_driver = std::make_unique<QcFrameDriver>(m_parts,
                                                    QcFrameDriver::Targets{*m_settings, *m_input, m_gamepad, *m_preview, *m_render, *m_hud,
-                                                                          *m_benchmark, *m_startup},
+                                                                          *m_benchmark, *m_startup, m_flight},
                                                    [] { return true; });
 
         // A window handed to the display settings: its frames are limited.

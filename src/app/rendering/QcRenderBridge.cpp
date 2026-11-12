@@ -43,7 +43,7 @@ void QcRenderBridge::placeCamera(const QcVec3 &eye, QcCameraMode mode, double fr
     const double widening = m_fov.advance({.sprinting = sprinting, .flying = pose.flying, .draw = QcFovEffect::drawShare(pose.drawProgress)}, frameSeconds);
 
     const QcClientSession &session = *m_parts.session;
-    const QcViewCamera::Placement placed = QcViewCamera::place(eye, session.intent().yaw, session.intent().pitch, mode, *session.world());
+    const QcViewCamera::Placement placed = flight() ? flight()->camera : QcViewCamera::place(eye, session.intent().yaw, session.intent().pitch, mode, *session.world());
     QcCamera camera = m_parts.view->camera();
     camera.position = placed.position;
     camera.yaw = placed.yaw;
@@ -64,7 +64,9 @@ void QcRenderBridge::placeCamera(const QcVec3 &eye, QcCameraMode mode, double fr
         camera.pitch = std::clamp(camera.pitch + static_cast<float>(tilt.pitch), -maxShakenPitch, maxShakenPitch);
         camera.roll = static_cast<float>(tilt.roll);
     }
-    camera.fieldOfView = static_cast<float>(std::min(m_settings.fieldOfView() * widening, maxWidenedFieldOfView));
+    // A flight's field of view is the track's, the same in every run.
+    const double fieldOfView = flight() ? flight()->sample.fieldOfView : std::min(m_settings.fieldOfView() * widening, maxWidenedFieldOfView);
+    camera.fieldOfView = static_cast<float>(fieldOfView);
     m_parts.view->setCamera(camera);
 }
 
@@ -80,8 +82,8 @@ void QcRenderBridge::updateEntities(double alpha, QcCameraMode mode)
 
 void QcRenderBridge::updateHand(double alpha, const QcVec3 &eye, QcCameraMode mode)
 {
-    // A spectator has no hand (decision E-730).
-    const bool shown = mode == QcCameraMode::FirstPerson && !m_handHidden && m_parts.session->gameMode().rules().tangible;
+    // A spectator has no hand (decision E-730), nor has a camera flight.
+    const bool shown = mode == QcCameraMode::FirstPerson && !m_handHidden && !flight() && m_parts.session->gameMode().rules().tangible;
     m_parts.view->setHandMesh(shown ? m_entities.buildHand(alpha, eye, m_parts.view->animationTicks()) : nullptr);
 }
 
@@ -130,7 +132,10 @@ void QcRenderBridge::updateSky(double alpha)
 void QcRenderBridge::updateAnimations(double frameSeconds)
 {
     m_animationClock.advance(frameSeconds, m_parts.session->serverSpeed());
-    m_parts.view->setAnimationTime(m_animationClock.ticks());
+    // A flight held at a moment (pictures) shows the animations at that moment of the track, the
+    // same in every run (decision E-1296).
+    const bool held = flight() && flight()->held;
+    m_parts.view->setAnimationTime(held ? flight()->sample.seconds / QcPhysics::tickDuration : m_animationClock.ticks());
     // The icons' glint runs on the world's (decision E-1272).
     QcItemIconUrls::instance()->setGlintSeconds(m_parts.view->glintSeconds());
 }
@@ -170,7 +175,8 @@ void QcRenderBridge::updateSelection()
     const QcClientSession &session = *m_parts.session;
     const std::optional<QcRaycastHit> &target = session.hand().target();
     QList<QcAabb> selection;
-    if (target && !session.hand().targetEntity() && !m_outlineHidden) {
+    // A camera flight shows the world without the outline of a block (decision E-1296).
+    if (target && !session.hand().targetEntity() && !m_outlineHidden && !flight()) {
         const std::optional<QcBlockId> block = session.world()->blockAt(target->block);
         const QcVec3 corner{static_cast<double>(target->block.x), static_cast<double>(target->block.y), static_cast<double>(target->block.z)};
         if (block && session.content()->isValidBlock(*block)) {

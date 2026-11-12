@@ -25,6 +25,10 @@ struct QcAppOptions
     QString gameMode;
     // --start-dimension: the dimension the world --play starts begins in (decision E-1110).
     QString startDimension;
+    // --flight and --flight-at: the camera flight of the content the run flies (implies --play),
+    // held at that moment for pictures (decision E-1295).
+    std::optional<QString> flight;
+    std::optional<QString> flightAt;
     QString world;
     QString seed;
     std::optional<QString> camera;

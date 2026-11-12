@@ -1215,6 +1215,7 @@ Operatoren, Sperren und die Whitelist werden mit der Welt gespeichert. Der Gastg
 - `/tick query`: Rate, gemessene Rate, Einfrieren und die Zeit pro Tick-Phase
 Rate und Einfrieren werden nicht gespeichert; eine Welt öffnet immer normal.
 - `/forceload add <x> <z> [<x2> <z2>]`, `/forceload remove <x> <z> [<x2> <z2>]|all`, `/forceload query [<x> <z>]`: hält Chunks geladen, auch wenn kein Spieler in der Nähe ist (Blockkoordinaten eines Chunks oder der Ecken eines Bereichs, höchstens 256 Chunks auf einmal und `forcedChunks` in der Welt), gibt sie frei oder listet sie; mit einem erzwungenen Chunk verbundene Schaltungen bleiben mit ihm geladen
+- `/flight start <Strecke> [<Sekunden>]`, `/flight stop`, `/flight`: fliegt dich einen Kameraflug des Inhalts entlang oder hält dich bei so vielen Sekunden davon an; `/flight` listet die Strecken. Er braucht einen Spielmodus, der fliegt, und die Dimension der Strecke; während des Flugs gelten Tageszeit und Wetter der Strecke, danach bekommt die Welt ihre eigenen zurück. Tod, ein anderer Spielmodus oder eine andere Dimension und das Verlassen beenden ihn.
 
 **Items, Wesen und Rüstung**
 

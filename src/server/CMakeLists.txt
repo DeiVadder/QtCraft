@@ -87,6 +87,7 @@ target_sources(qc_server PRIVATE
     chunks/QcChunkLinks.h chunks/QcChunkLinks.cpp
     chunks/QcChunkLoaders.h chunks/QcChunkLoaders.cpp
     chunks/QcChunkLoading.h chunks/QcChunkLoading.cpp
+    chunks/QcChunkLoadingNeeds.cpp
     chunks/QcChunkSaveState.h chunks/QcChunkSaveState.cpp
     chunks/QcChunkStreaming.h chunks/QcChunkStreaming.cpp
     chunks/QcChunkTickets.h chunks/QcChunkTickets.cpp
@@ -106,6 +107,7 @@ target_sources(qc_server PRIVATE
     commands/QcEffectCommands.h commands/QcEffectCommands.cpp
     commands/QcEnchantCommands.h commands/QcEnchantCommands.cpp
     commands/QcExperienceCommands.h commands/QcExperienceCommands.cpp
+    commands/QcFlightCommands.h commands/QcFlightCommands.cpp
     commands/QcGameRules.h commands/QcGameRules.cpp
     commands/QcLimitCommands.h commands/QcLimitCommands.cpp
     commands/QcMobCommands.h commands/QcMobCommands.cpp
@@ -185,6 +187,7 @@ target_sources(qc_server PRIVATE
     gameplay/QcBodyBurning.h gameplay/QcBodyBurning.cpp
     gameplay/QcDrowning.h gameplay/QcDrowning.cpp
     gameplay/QcEnvironmentDamage.h gameplay/QcEnvironmentDamage.cpp
+    gameplay/QcFlightPilot.h gameplay/QcFlightPilot.cpp
     gameplay/QcHunger.h gameplay/QcHunger.cpp
     gameplay/QcLineOfSight.h gameplay/QcLineOfSight.cpp
     gameplay/QcMovementEpochs.h gameplay/QcMovementEpochs.cpp
@@ -193,6 +196,8 @@ target_sources(qc_server PRIVATE
     gameplay/QcServerCombat.h gameplay/QcServerCombat.cpp
     gameplay/QcServerCrafting.h gameplay/QcServerCrafting.cpp
     gameplay/QcServerEffects.h gameplay/QcServerEffects.cpp
+    gameplay/QcServerFlight.h
+    gameplay/QcServerFlights.h gameplay/QcServerFlights.cpp
     gameplay/QcServerGameModes.h gameplay/QcServerGameModes.cpp
     gameplay/QcServerInteraction.h gameplay/QcServerInteraction.cpp
     gameplay/QcServerInventory.h gameplay/QcServerInventory.cpp

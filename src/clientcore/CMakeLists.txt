@@ -11,6 +11,8 @@ target_sources(qc_clientcore PRIVATE
 target_sources(qc_clientcore PRIVATE
     camera/QcCamera.h camera/QcCamera.cpp
     camera/QcEyeHeight.h camera/QcEyeHeight.cpp
+    camera/QcFlightCamera.h camera/QcFlightCamera.cpp
+    camera/QcFlightPlayback.h camera/QcFlightPlayback.cpp
     camera/QcFovEffect.h camera/QcFovEffect.cpp
     camera/QcFrustum.h camera/QcFrustum.cpp
     camera/QcHurtTilt.h camera/QcHurtTilt.cpp
@@ -77,6 +79,7 @@ target_sources(qc_clientcore PRIVATE
     figures/QcCapeTracker.h figures/QcCapeTracker.cpp
     figures/QcEntityPose.h
     figures/QcFigureLook.h figures/QcFigureLook.cpp
+    figures/QcGlidePose.h figures/QcGlidePose.cpp
     figures/QcHandSwing.h figures/QcHandSwing.cpp
     figures/QcSwimmerPose.h figures/QcSwimmerPose.cpp
 )

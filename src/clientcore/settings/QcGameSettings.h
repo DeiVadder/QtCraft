@@ -13,6 +13,7 @@
 #include "common/content/mobs/QcAppearance.h"
 #include "common/core/QcResult.h"
 #include "common/gameplay/QcKeyBindings.h"
+#include "common/world/QcViewDistance.h"
 
 #include <QString>
 #include <QStringList>
@@ -24,11 +25,11 @@
 struct QcGameSettings
 {
     /*! View distance of a new setting, in chunks. */
-    static constexpr int defaultViewDistance = 8;
+    static constexpr int defaultViewDistance = QcViewDistance::standard;
     /*! Shortest view distance that can be set, in chunks. */
-    static constexpr int minViewDistance = 2;
+    static constexpr int minViewDistance = QcViewDistance::shortest;
     /*! Longest view distance that can be set, in chunks. */
-    static constexpr int maxViewDistance = 16;
+    static constexpr int maxViewDistance = QcViewDistance::longest;
     /*! Vertical field of view of a new setting, in degrees. */
     static constexpr double defaultFieldOfView = 70.0;
     /*! Narrowest field of view that can be set, in degrees. */

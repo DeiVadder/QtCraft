@@ -5681,56 +5681,66 @@ Als Nächstes: %3</translation>
     </message>
     <message>
         <location filename="../src/app/admin/QcAdminSettingNames.cpp" line="103"/>
+        <source>Chunks loaded for camera flights per tick</source>
+        <translation>Für Kameraflüge geladene Chunks je Tick</translation>
+    </message>
+    <message>
+        <location filename="../src/app/admin/QcAdminSettingNames.cpp" line="104"/>
+        <source>Chunks loaded for camera flights</source>
+        <translation>Für Kameraflüge geladene Chunks</translation>
+    </message>
+    <message>
+        <location filename="../src/app/admin/QcAdminSettingNames.cpp" line="105"/>
         <source>Villages</source>
         <translation>Dörfer</translation>
     </message>
     <message>
-        <location filename="../src/app/admin/QcAdminSettingNames.cpp" line="104"/>
+        <location filename="../src/app/admin/QcAdminSettingNames.cpp" line="106"/>
         <source>Beds per village</source>
         <translation>Betten je Dorf</translation>
     </message>
     <message>
-        <location filename="../src/app/admin/QcAdminSettingNames.cpp" line="105"/>
+        <location filename="../src/app/admin/QcAdminSettingNames.cpp" line="107"/>
         <source>Workstations per village</source>
         <translation>Arbeitsplätze je Dorf</translation>
     </message>
     <message>
-        <location filename="../src/app/admin/QcAdminSettingNames.cpp" line="106"/>
+        <location filename="../src/app/admin/QcAdminSettingNames.cpp" line="108"/>
         <source>Water creatures per player</source>
         <translation>Wasserwesen je Spieler</translation>
     </message>
     <message>
-        <location filename="../src/app/admin/QcAdminSettingNames.cpp" line="107"/>
+        <location filename="../src/app/admin/QcAdminSettingNames.cpp" line="109"/>
         <source>Large water creatures per player</source>
         <translation>Große Wasserwesen je Spieler</translation>
     </message>
     <message>
-        <location filename="../src/app/admin/QcAdminSettingNames.cpp" line="108"/>
+        <location filename="../src/app/admin/QcAdminSettingNames.cpp" line="110"/>
         <source>Villagers per village</source>
         <translation>Dorfbewohner je Dorf</translation>
     </message>
     <message>
-        <location filename="../src/app/admin/QcAdminSettingNames.cpp" line="109"/>
+        <location filename="../src/app/admin/QcAdminSettingNames.cpp" line="111"/>
         <source>Villagers</source>
         <translation>Dorfbewohner</translation>
     </message>
     <message>
-        <location filename="../src/app/admin/QcAdminSettingNames.cpp" line="110"/>
+        <location filename="../src/app/admin/QcAdminSettingNames.cpp" line="112"/>
         <source>Villager decisions per tick</source>
         <translation>Entscheidungen der Dorfbewohner je Tick</translation>
     </message>
     <message>
-        <location filename="../src/app/admin/QcAdminSettingNames.cpp" line="111"/>
+        <location filename="../src/app/admin/QcAdminSettingNames.cpp" line="113"/>
         <source>Villager route legs per tick</source>
         <translation>Wegabschnitte der Dorfbewohner je Tick</translation>
     </message>
     <message>
-        <location filename="../src/app/admin/QcAdminSettingNames.cpp" line="112"/>
+        <location filename="../src/app/admin/QcAdminSettingNames.cpp" line="114"/>
         <source>Villager harvests per tick</source>
         <translation>Ernten der Dorfbewohner je Tick</translation>
     </message>
     <message>
-        <location filename="../src/app/admin/QcAdminSettingNames.cpp" line="113"/>
+        <location filename="../src/app/admin/QcAdminSettingNames.cpp" line="115"/>
         <source>Iron golems</source>
         <translation>Eisengolems</translation>
     </message>
@@ -6247,24 +6257,24 @@ Als Nächstes: %3</translation>
     <name>QcGameController</name>
     <message>
         <location filename="../src/app/controllers/QcGameController.cpp" line="386"/>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="440"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="442"/>
         <source>New World</source>
         <translation>Neue Welt</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="402"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="404"/>
         <source>Cannot create the world: unknown world type or game mode</source>
         <translation>Die Welt kann nicht erstellt werden: unbekannter Welttyp oder Spielmodus</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="412"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="414"/>
         <source>Cannot create the world: the game has no world generator version %1</source>
         <translation>Die Welt kann nicht erstellt werden: Das Spiel hat keine Weltgenerator-Version %1</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="425"/>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="435"/>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="445"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="427"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="437"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="447"/>
         <source>Cannot create the world: %1</source>
         <translation>Die Welt kann nicht erstellt werden: %1</translation>
     </message>
@@ -6273,12 +6283,12 @@ Als Nächstes: %3</translation>
         <translation type="vanished">Showcase</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="464"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="466"/>
         <source>World not found</source>
         <translation>Welt nicht gefunden</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="464"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="466"/>
         <source>Cannot load the world: %1</source>
         <translation>Die Welt kann nicht geladen werden: %1</translation>
     </message>
@@ -6335,7 +6345,7 @@ Als Nächstes: %3</translation>
         <translation type="vanished">Welt wird erzeugt …</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="682"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="688"/>
         <source>The world could not be saved: %1</source>
         <translation>Die Welt konnte nicht gespeichert werden: %1</translation>
     </message>
@@ -7265,12 +7275,12 @@ Jetzt: %2</translation>
 <context>
     <name>QcPhotoMode</name>
     <message>
-        <location filename="../src/app/controllers/QcPhotoMode.cpp" line="52"/>
+        <location filename="../src/app/controllers/QcPhotoMode.cpp" line="63"/>
         <source>Screenshot not saved: cannot write to %1</source>
         <translation>Bildschirmfoto nicht gespeichert: %1 ist nicht beschreibbar</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcPhotoMode.cpp" line="58"/>
+        <location filename="../src/app/controllers/QcPhotoMode.cpp" line="69"/>
         <source>Screenshot not saved: cannot write %1</source>
         <translation>Bildschirmfoto nicht gespeichert: %1 lässt sich nicht schreiben</translation>
     </message>
@@ -7288,17 +7298,17 @@ Jetzt: %2</translation>
         <translation>Hier nicht erlaubt</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcPlayerController.cpp" line="463"/>
+        <location filename="../src/app/controllers/QcPlayerController.cpp" line="468"/>
         <source>Advancement made!</source>
         <translation>Fortschritt erzielt!</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcPlayerController.cpp" line="465"/>
+        <location filename="../src/app/controllers/QcPlayerController.cpp" line="470"/>
         <source>Goal reached!</source>
         <translation>Ziel erreicht!</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcPlayerController.cpp" line="467"/>
+        <location filename="../src/app/controllers/QcPlayerController.cpp" line="472"/>
         <source>Challenge complete!</source>
         <translation>Herausforderung gemeistert!</translation>
     </message>
@@ -7680,56 +7690,66 @@ Jetzt: %2</translation>
     </message>
     <message>
         <location filename="../src/server/core/QcServerLimits.cpp" line="99"/>
+        <source>chunks loaded per tick ahead of camera flights</source>
+        <translation>vor Kameraflügen je Tick geladene Chunks</translation>
+    </message>
+    <message>
+        <location filename="../src/server/core/QcServerLimits.cpp" line="100"/>
+        <source>chunks loaded at once ahead of camera flights</source>
+        <translation>vor Kameraflügen zugleich geladene Chunks</translation>
+    </message>
+    <message>
+        <location filename="../src/server/core/QcServerLimits.cpp" line="101"/>
         <source>villages the world keeps</source>
         <translation>Dörfer, die die Welt behält</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServerLimits.cpp" line="100"/>
+        <location filename="../src/server/core/QcServerLimits.cpp" line="102"/>
         <source>beds listed per village</source>
         <translation>je Dorf geführte Betten</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServerLimits.cpp" line="101"/>
+        <location filename="../src/server/core/QcServerLimits.cpp" line="103"/>
         <source>workstations listed per village</source>
         <translation>je Dorf geführte Arbeitsplätze</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServerLimits.cpp" line="102"/>
+        <location filename="../src/server/core/QcServerLimits.cpp" line="104"/>
         <source>water creatures (fish) spawning per player</source>
         <translation>erscheinende Wasserwesen (Fische) je Spieler</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServerLimits.cpp" line="103"/>
+        <location filename="../src/server/core/QcServerLimits.cpp" line="105"/>
         <source>large water creatures (squid) spawning per player</source>
         <translation>erscheinende große Wasserwesen (Tintenfische) je Spieler</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServerLimits.cpp" line="104"/>
+        <location filename="../src/server/core/QcServerLimits.cpp" line="106"/>
         <source>villagers living in one village</source>
         <translation>Dorfbewohner in einem Dorf</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServerLimits.cpp" line="105"/>
+        <location filename="../src/server/core/QcServerLimits.cpp" line="107"/>
         <source>villagers living in the world</source>
         <translation>Dorfbewohner in der Welt</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServerLimits.cpp" line="106"/>
+        <location filename="../src/server/core/QcServerLimits.cpp" line="108"/>
         <source>villagers deciding what to do per tick</source>
         <translation>Dorfbewohner, die je Tick entscheiden, was sie tun</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServerLimits.cpp" line="107"/>
+        <location filename="../src/server/core/QcServerLimits.cpp" line="109"/>
         <source>legs of villagers&apos; long walks planned per tick</source>
         <translation>je Tick geplante Abschnitte langer Wege von Dorfbewohnern</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServerLimits.cpp" line="108"/>
+        <location filename="../src/server/core/QcServerLimits.cpp" line="110"/>
         <source>crops villagers harvest per tick</source>
         <translation>Feldfrüchte, die Dorfbewohner je Tick ernten</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServerLimits.cpp" line="109"/>
+        <location filename="../src/server/core/QcServerLimits.cpp" line="111"/>
         <source>iron golems in the world beyond which villagers summon none</source>
         <translation>Eisengolems in der Welt, ab denen Dorfbewohner keine mehr rufen</translation>
     </message>
@@ -7749,62 +7769,62 @@ Jetzt: %2</translation>
         <translation type="vanished">Listet die Befehle, die du verwenden darfst, oder erklärt einen.</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="99"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="107"/>
         <source>Usage: /help [command], /help &lt;general|players|items|creatures|building|world|finding|server|other&gt; [page]</source>
         <translation>Verwendung: /help [Befehl], /help &lt;general|players|items|creatures|building|world|finding|server|other&gt; [Seite]</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="101"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="109"/>
         <source>Lists the commands you may use by group, or explains one.</source>
         <translation>Listet die Befehle, die du verwenden darfst, nach Gruppen oder erklärt einen.</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="104"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="112"/>
         <source>Usage: /confirm</source>
         <translation>Verwendung: /confirm</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="105"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="113"/>
         <source>Runs the destructive command you started last.</source>
         <translation>Führt den zuletzt begonnenen zerstörenden Befehl aus.</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="108"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="116"/>
         <source>Usage: /cancel</source>
         <translation>Verwendung: /cancel</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="109"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="117"/>
         <source>Drops the command waiting for /confirm.</source>
         <translation>Verwirft den Befehl, der auf /confirm wartet.</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="112"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="120"/>
         <source>Usage: /say &lt;message&gt;</source>
         <translation>Verwendung: /say &lt;Nachricht&gt;</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="113"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="121"/>
         <source>Sends a chat line to everyone as the server.</source>
         <translation>Schickt allen eine Chatzeile als Server.</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="160"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="168"/>
         <source>[Server] %1</source>
         <translation>[Server] %1</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="180"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="188"/>
         <source>Only the server console can use /%1</source>
         <translation>Nur die Server-Konsole darf /%1 verwenden</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="199"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="207"/>
         <source>Unknown command: %1</source>
         <translation>Unbekannter Befehl: %1</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="208"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="216"/>
         <source>Only players can use /%1</source>
         <translation>Nur Spieler können /%1 verwenden</translation>
     </message>
@@ -7849,7 +7869,7 @@ Jetzt: %2</translation>
         <location filename="../src/server/commands/QcCheatCommands.cpp" line="451"/>
         <location filename="../src/server/commands/QcCheatCommands.cpp" line="478"/>
         <location filename="../src/server/commands/QcCheatCommands.cpp" line="499"/>
-        <location filename="../src/server/commands/QcServerCommands.cpp" line="181"/>
+        <location filename="../src/server/commands/QcServerCommands.cpp" line="189"/>
         <location filename="../src/server/commands/QcWeatherCommands.cpp" line="91"/>
         <source>Only operators can use /%1</source>
         <translation>Nur Operatoren dürfen /%1 verwenden</translation>
@@ -8754,22 +8774,22 @@ Jetzt: %2</translation>
         <translation>%1 × %2 gegeben</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServer.cpp" line="236"/>
+        <location filename="../src/server/core/QcServer.cpp" line="241"/>
         <source>The server stopped</source>
         <translation>Der Server wurde beendet</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServer.cpp" line="502"/>
+        <location filename="../src/server/core/QcServer.cpp" line="517"/>
         <source>Expected Hello</source>
         <translation>Anmeldung erwartet</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServer.cpp" line="533"/>
+        <location filename="../src/server/core/QcServer.cpp" line="548"/>
         <source>The host stopped sharing the world</source>
         <translation>Der Gastgeber teilt die Welt nicht mehr</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServerTick.cpp" line="340"/>
+        <location filename="../src/server/core/QcServerTick.cpp" line="343"/>
         <source>The saved data of the chunk at %1 %2 is damaged: it plays as generated and its changes are not saved. /regenerate there gives the data up.</source>
         <translation>Die gespeicherten Daten des Chunks bei %1 %2 sind beschädigt: Er spielt wie neu erzeugt, und seine Änderungen werden nicht gespeichert. /regenerate dort gibt die Daten auf.</translation>
     </message>
@@ -8830,18 +8850,18 @@ Jetzt: %2</translation>
         <translation>%1 wurde von %2 erschlagen</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="298"/>
+        <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="305"/>
         <location filename="../src/server/machines/QcBlockScreens.cpp" line="210"/>
         <source>Too many chests in the world (at most %1)</source>
         <translation>Zu viele Truhen in der Welt (höchstens %1)</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="306"/>
+        <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="313"/>
         <source>You have placed as many chunk loaders as you may (%1)</source>
         <translation>Du hast schon so viele Chunk-Lader gesetzt, wie du darfst (%1)</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="312"/>
+        <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="319"/>
         <location filename="../src/server/machines/QcBlockScreens.cpp" line="225"/>
         <source>Too many machines in the world (at most %1)</source>
         <translation>Zu viele Maschinen in der Welt (höchstens %1)</translation>
@@ -9293,7 +9313,7 @@ Jetzt: %2</translation>
         <translation>Spielernamen dürfen weder &lt;, &gt; noch &amp; enthalten</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServer.cpp" line="280"/>
+        <location filename="../src/server/core/QcServer.cpp" line="285"/>
         <location filename="../src/server/login/QcServerLogin.cpp" line="99"/>
         <source>Unexpected login message</source>
         <translation>Unerwartete Anmeldenachricht</translation>
@@ -9921,6 +9941,62 @@ Jetzt: %2</translation>
         <location filename="../src/server/commands/QcEnchantCommands.cpp" line="77"/>
         <source>Enchanted the item in your hand with %1 %2</source>
         <translation>Gegenstand in deiner Hand mit %1 %2 verzaubert</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcFlightCommands.cpp" line="18"/>
+        <source>Usage: /flight start &lt;track&gt; [&lt;seconds&gt;], /flight stop or /flight</source>
+        <translation>Verwendung: /flight start &lt;Strecke&gt; [&lt;Sekunden&gt;], /flight stop oder /flight</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcFlightCommands.cpp" line="31"/>
+        <source>Flies a camera flight of the content along its track, or holds at one moment of it.</source>
+        <translation>Fliegt einen Kameraflug des Inhalts entlang seiner Strecke oder hält an einem Moment davon.</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcFlightCommands.cpp" line="34"/>
+        <location filename="../src/server/commands/QcFlightCommands.cpp" line="51"/>
+        <source>Tracks: %1</source>
+        <translation>Strecken: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcFlightCommands.cpp" line="65"/>
+        <source>A camera flight needs a game mode that lets you fly</source>
+        <translation>Ein Kameraflug braucht einen Spielmodus, in dem du fliegen kannst</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcFlightCommands.cpp" line="69"/>
+        <source>The camera flight %1 runs in the dimension %2</source>
+        <translation>Der Kameraflug %1 läuft in der Dimension %2</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcFlightCommands.cpp" line="73"/>
+        <source>The camera flight %1 needs a prepared world, which this game cannot build yet</source>
+        <translation>Der Kameraflug %1 braucht eine vorbereitete Welt, die dieses Spiel noch nicht bauen kann</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcFlightCommands.cpp" line="88"/>
+        <source>There is no camera flight %1</source>
+        <translation>Es gibt keinen Kameraflug %1</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcFlightCommands.cpp" line="96"/>
+        <source>The moment must be from 0 to %1 s</source>
+        <translation>Der Moment muss zwischen 0 und %1 s liegen</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcFlightCommands.cpp" line="106"/>
+        <source>Flight %1 started (%2 s)</source>
+        <translation>Flug %1 gestartet (%2 s)</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcFlightCommands.cpp" line="113"/>
+        <source>You are not on a camera flight</source>
+        <translation>Du bist auf keinem Kameraflug</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcFlightCommands.cpp" line="117"/>
+        <source>Flight stopped</source>
+        <translation>Flug beendet</translation>
     </message>
 </context>
 <context>

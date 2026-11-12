@@ -102,6 +102,8 @@ struct QcRawWorldRecord
     // (decision E-1265).
     int credits = 0;
     int quietCredits = 0;
+    // The camera flight of the latest PlayerState (decision E-1296; QcRawClient records it).
+    QcMsg::FlightStatus flight;
     // The boss bar messages (decision E-1127), oldest first.
     QList<QcMsg::BossBar> bossBars;
     // The kind of each entity the client knows.

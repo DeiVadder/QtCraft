@@ -448,6 +448,35 @@ if(NOT QC_SANITIZERS AND NOT WIN32)
     set_tests_properties(app_offscreen_admin_layout PROPERTIES TIMEOUT 750 COST 60
         REQUIRED_FILES "${CMAKE_CURRENT_SOURCE_DIR}/ui/test_admin_layout.sh")
 endif()
+# Camera flights (decision E-1295): an unknown track ends the run like a wrong option, and a held
+# moment of the base game's tour draws the own figure from behind without a shown window.
+add_test(NAME app_flight_unknown_track_fails
+    COMMAND ${CMAKE_COMMAND}
+        "-DCOMMAND=$<TARGET_FILE:qtcraft>;--flight;nowhere;--screen;builtin;--background;--no-audio"
+        -DEXPECTED_EXIT_CODE=1
+        "-DEXPECTED_ERROR=There is no camera flight 'nowhere'"
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/expect_exit_code.cmake)
+set_tests_properties(app_flight_unknown_track_fails PROPERTIES TIMEOUT 60
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QTCRAFT_DATA_DIR=${CMAKE_BINARY_DIR}/test-data/app_flight_unknown_track_fails;QTCRAFT_SCREENSHOT=${CMAKE_CURRENT_BINARY_DIR}/flight-refused.png")
+# A moment that is no number is refused before any world starts.
+add_test(NAME app_flight_nan_moment_fails
+    COMMAND ${CMAKE_COMMAND}
+        "-DCOMMAND=$<TARGET_FILE:qtcraft>;--flight;overworld_tour;--flight-at;nan;--screen;builtin;--background;--no-audio"
+        -DEXPECTED_EXIT_CODE=1
+        "-DEXPECTED_ERROR=--flight-at needs seconds from 0 to"
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/expect_exit_code.cmake)
+set_tests_properties(app_flight_nan_moment_fails PROPERTIES TIMEOUT 60
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QTCRAFT_DATA_DIR=${CMAKE_BINARY_DIR}/test-data/app_flight_nan_moment_fails;QTCRAFT_SCREENSHOT=${CMAKE_CURRENT_BINARY_DIR}/flight-nan.png")
+add_test(NAME app_offscreen_flight_screenshot
+    COMMAND ${CMAKE_COMMAND}
+        "-DCOMMAND=$<TARGET_FILE:qtcraft>;--flight;overworld_tour;--flight-at;30;--camera;behind;--view-distance;3;--no-audio"
+        -DEXPECTED_EXIT_CODE=0
+        "-DEXPECTED_ERROR=Flight qtcraft:overworld_tour started at tick [0-9]+, 30 s into the track"
+        -DEXPECTED_FILE=${CMAKE_CURRENT_BINARY_DIR}/offscreen-flight.png
+        -DEXPECTED_MIN_SIZE=200000
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/expect_exit_code.cmake)
+set_tests_properties(app_offscreen_flight_screenshot PROPERTIES TIMEOUT 180
+    ENVIRONMENT "QTCRAFT_OFFSCREEN=1;QTCRAFT_DATA_DIR=${CMAKE_BINARY_DIR}/test-data/app_offscreen_flight_screenshot;QTCRAFT_SCREENSHOT=${CMAKE_CURRENT_BINARY_DIR}/offscreen-flight.png;QTCRAFT_SCREENSHOT_FRAMES=30")
 # qtcraft is a GUI program on Windows (WIN32_EXECUTABLE): without a console, Qt sends its messages to
 # the debugger (OutputDebugString) instead of standard error, and the checks above would see none.
 if(WIN32)

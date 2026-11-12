@@ -1,0 +1,83 @@
+// SPDX-FileCopyrightText: 2026 the QtCraft authors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+#pragma once
+
+#include "clientcore/camera/QcFlightPlayback.h"
+#include "common/flight/QcFlightTrack.h"
+#include "common/protocol/QcPlayerMessages.h"
+
+#include <QVariantMap>
+
+#include <array>
+#include <functional>
+#include <optional>
+#include <utility>
+
+class QcClientSession;
+
+// The camera flight of the run (--flight <track>, --flight-at <seconds>; decisions E-1294 to
+// E-1296): the world the track names, the start of the flight once the world plays (/flight start
+// on the server) and the flight of every frame, which QcFrameDriver hands to the render bridge in
+// place of the player's own camera and figure. The playback follows the server: it begins when the
+// player state reports the flight, keeps to the server's seconds and stops when the server ends
+// the flight or the track's end is reached; a refused start ends the run with code 1.
+class QcFlightRun
+{
+public:
+    // Where the flight of the run is.
+    enum class Phase {
+        // No flight asked for (yet).
+        Idle,
+        // /flight start sent, the server has not answered.
+        Asked,
+        // The server flies the player; the playback runs.
+        Flying,
+        // The flight ended or was refused; the camera is the player's again.
+        Over,
+    };
+
+    // Called with true when the flight begins to show and with false when it stops: the game hides
+    // the HUD meanwhile (decision E-1296).
+    void setShowingChanged(std::function<void(bool showing)> changed) { m_showingChanged = std::move(changed); }
+    // The track to fly and, for pictures, the moment to hold at.
+    void configure(const QcFlightTrack &track, std::optional<double> holdSeconds);
+    // Whether the run flies a track.
+    [[nodiscard]] bool wanted() const { return track().has_value(); }
+    // The track of the run; none without one.
+    [[nodiscard]] const std::optional<QcFlightTrack> &track() const { return m_track; }
+    // The setup of the unsaved world the track names (QcGameController::startSingleplayer): its
+    // generator and version, the creative mode and the dimension.
+    [[nodiscard]] QVariantMap worldSetup() const;
+    // The block column the player spawns above: the one of the first moment shown.
+    [[nodiscard]] std::array<int, 2> spawnColumn() const;
+    // The world plays: asks the server to fly the player along the track (once per run).
+    void worldPlaying(QcClientSession &session);
+    // The flight shown in this frame (`alpha`: the frame's fraction of a tick) for the view
+    // `mode`; none without a running flight. Follows the flight the session's player state
+    // reports (`flight`) at its tick `tick`.
+    [[nodiscard]] std::optional<QcFlightPlayback::View> frame(const QcMsg::FlightStatus &flight, quint64 tick, double alpha, QcCameraMode mode);
+    // Where the flight of the run is.
+    [[nodiscard]] Phase phase() const { return m_phase; }
+    // The playback, for its progress.
+    [[nodiscard]] const QcFlightPlayback &playback() const { return m_playback; }
+
+private:
+    // Follows the server's report `flight` on the track `flown` at tick `tick`: starts, resyncs or
+    // stops the playback.
+    void follow(const QcFlightTrack &flown, const QcMsg::FlightStatus &flight, quint64 tick);
+    void setPhase(Phase phase);
+    // The moment the run holds at; none for a running flight.
+    [[nodiscard]] std::optional<double> holdSeconds() const { return m_holdSeconds; }
+    void setHoldSeconds(std::optional<double> seconds) { m_holdSeconds = seconds; }
+    // The playback the run starts, moves and stops.
+    QcFlightPlayback &ownPlayback() { return m_playback; }
+
+    std::optional<QcFlightTrack> m_track;
+    std::optional<double> m_holdSeconds;
+    QcFlightPlayback m_playback;
+    Phase m_phase = Phase::Idle;
+    std::function<void(bool showing)> m_showingChanged;
+    // The starts the server had handled when the run asked for its flight.
+    quint32 m_startsBefore = 0;
+};

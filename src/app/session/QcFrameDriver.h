@@ -13,6 +13,7 @@
 #include <memory>
 
 class QcBenchmarkRun;
+class QcFlightRun;
 class QcGamepadControls;
 class QcHealthLog;
 class QcGameInput;
@@ -45,6 +46,8 @@ public:
         QcHudState &hud;
         QcBenchmarkRun &benchmark;
         QcStartupHooks &startup;
+        // The camera flight (decision E-1295): while it runs, camera and figure follow its track.
+        QcFlightRun &flight;
     };
 
     // `playing` says whether the game shows the running world (QcGameController::Phase::Playing).

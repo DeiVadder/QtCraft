@@ -4,6 +4,7 @@
 #pragma once
 
 #include "app/rendering/QcEntityFrameBuilder.h"
+#include "clientcore/camera/QcFlightPlayback.h"
 #include "clientcore/camera/QcFovEffect.h"
 #include "clientcore/camera/QcViewCamera.h"
 #include "clientcore/textures/QcAnimationClock.h"
@@ -14,6 +15,7 @@
 
 #include <array>
 #include <memory>
+#include <optional>
 #include <utility>
 
 class QcSettingsController;
@@ -38,6 +40,15 @@ public:
     // cape then rests on its target for that movement.
     void setForcedPose(const QString &pose) { m_entities.setForcedPose(pose); }
 
+    // The camera flight of this frame (decision E-1294): its camera and field of view replace the
+    // player's, its figure the local player's, and the first-person hand hides; none without one.
+    void setFlight(const std::optional<QcFlightPlayback::View> &flight)
+    {
+        m_flight = flight;
+        m_entities.setFlight(flight);
+    }
+    // The camera flight of this frame; none without one.
+    const std::optional<QcFlightPlayback::View> &flight() const { return m_flight; }
     // The camera at the eye, with the field of view widened while sprinting (decision E-280) and
     // shaken by explosions nearby and tilted by a hurt when the settings allow (decisions E-879,
     // E-971); `frameSeconds` advances
@@ -90,4 +101,5 @@ private:
     QcAnimationClock m_animationClock;
     bool m_outlineHidden = false;
     bool m_handHidden = false;
+    std::optional<QcFlightPlayback::View> m_flight;
 };

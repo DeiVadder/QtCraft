@@ -59,6 +59,7 @@ QString cutLine(const QString &text)
 QcServerCommands::QcServerCommands(QcServerState &state, Parts parts)
     : m_state(state)
     , m_adventure(state, parts.cheats.gameModes)
+    , m_flights(state, parts.weather, parts.cheats.setWorldTime)
     , m_cheats(state, std::move(parts.cheats))
     , m_blocks(state, parts.blocks, parts.updates, m_pending)
     , m_players(state, m_pending)
@@ -77,6 +78,7 @@ QcServerCommands::QcServerCommands(QcServerState &state, Parts parts)
 {
     addBuiltIns();
     m_cheats.addTo(m_registry);
+    m_flights.addTo(m_registry);
     m_blocks.addTo(m_registry);
     m_players.addTo(m_registry);
     m_world.addTo(m_registry);
@@ -91,6 +93,12 @@ QcServerCommands::QcServerCommands(QcServerState &state, Parts parts)
     m_mobs.addTo(m_registry);
     m_adventure.addTo(m_registry);
     m_limits.addTo(m_registry);
+}
+
+void QcServerCommands::playerLeft(QcServerClient &client)
+{
+    m_pending.forget(client.id);
+    m_flights.flights().end(client, "the player left");
 }
 
 void QcServerCommands::addBuiltIns()

@@ -1,0 +1,19 @@
+{
+    "name": "overworld_tour",
+    "world": {"generator": "terrain", "version": 3, "seed": 1, "timeOfDay": 0.12, "weather": "clear", "viewDistance": 12},
+    "preloadSeconds": 6,
+    "waypoints": [
+        {"time": 0, "position": [-60, 92, -420], "look": [180, -8], "distance": 5, "orbit": [0, 15]},
+        {"time": 14, "position": [-60, 90, -205], "look": [185, -10]},
+        {"time": 21, "position": [-88, 122, -118]},
+        {"time": 27, "position": [-62, 106, -48], "fov": 75},
+        {"time": 34, "position": [-112, 122, 40], "distance": 6, "orbit": [20, 18]},
+        {"time": 44, "position": [-200, 142, 160]},
+        {"time": 52, "position": [-238, 150, 262], "fov": 80, "distance": 7, "orbit": [-25, 20]},
+        {"time": 63, "position": [-80, 140, 302]},
+        {"time": 74, "position": [60, 102, 290], "fov": 70, "distance": 5, "orbit": [0, 15]},
+        {"time": 80, "position": [140, 94, 300], "lookAt": [183, 70, 278]},
+        {"time": 86, "position": [200, 92, 330], "lookAt": [183, 70, 278], "distance": 6, "orbit": [35, 20]},
+        {"time": 93, "position": [232, 96, 252], "lookAt": [183, 70, 278]}
+    ]
+}
