@@ -1,0 +1,8 @@
+{
+    "name": "honeycomb",
+    "pattern": "gem",
+    "primary": "#f0b030",
+    "secondary": "#b07010",
+    "variation": 0.1,
+    "seed": 9812
+}

@@ -60,6 +60,8 @@ Params paramsOf(const QcContentRegistry &content, const QcFeatureDefinition &fea
     params.vines = vinesOf(content, content.blockId(feature.vinesBlock).value_or(qcAirBlockId));
     params.glow = content.blockId(feature.glowBlock).value_or(qcAirBlockId);
     params.hanging = content.blockId(feature.hangingBlock).value_or(qcAirBlockId);
+    const std::optional<QcBlockId> nest = content.blockId(feature.nestBlock);
+    params.nest = nest ? content.withProperty(*nest, u"facing"_s, u"south"_s) : qcAirBlockId;
     return params;
 }
 

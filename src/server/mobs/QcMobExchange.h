@@ -11,6 +11,7 @@
 #include "common/core/QcVec3.h"
 #include "common/gameplay/QcStatusEffects.h"
 #include "server/animals/QcBarterState.h"
+#include "server/bees/QcBeeState.h"
 #include "server/bosses/QcDragonState.h"
 #include "server/entities/QcEntityComponent.h"
 #include "server/mobbrains/QcTameState.h"
@@ -87,6 +88,9 @@ struct Stored
     /*! What it holds and looks at when it barters (QcCreature::barter, decision E-1081); none
         when it holds nothing. */
     std::optional<QcBarterState> barter = {}; // NOLINT(readability-redundant-member-init): keeps aggregate initialisation warning-free
+    /*! A bee's hive, pollen and sting (QcCreature::bee, decision E-1281); none for other
+        creatures. */
+    std::optional<QcBeeRecord> bee = {}; // NOLINT(readability-redundant-member-init): keeps aggregate initialisation warning-free
 
     bool operator==(const Stored &) const = default;
 };

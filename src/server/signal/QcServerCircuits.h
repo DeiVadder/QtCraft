@@ -77,6 +77,8 @@ public:
     void setEquipPlayer(QcDispenserActions::EquipPlayer equip) { m_dispensers.setEquipPlayer(std::move(equip)); }
     /*! Sets \a ignite, how a dispenser lights fire with flint and steel. */
     void setIgnite(QcDispenserActions::Ignite ignite) { m_dispensers.setIgnite(std::move(ignite)); }
+    /*! Sets \a harvest, how a dispenser harvests a hive (QcHiveHarvest::dispense). */
+    void setHarvestHive(QcDispenserActions::HarvestHive harvest) { m_dispensers.setHarvestHive(std::move(harvest)); }
     /*! Sets \a light, how a powered igniter lights its explosive (QcServerExplosions::light,
         decision E-601). */
     void setLight(QcDispenserActions::Ignite light) { m_light = std::move(light); }

@@ -37,6 +37,9 @@ void write(QDataStream &stream, const QcItemData &data, const QcContentRegistry 
         components.add(static_cast<quint16>(QcItemData::Component::PriorWork), version,
                        [&data](QDataStream &out) { out << static_cast<quint16>(data.priorWork); });
     }
+    if (!data.hive.isEmpty()) {
+        components.add(static_cast<quint16>(QcItemData::Component::Hive), version, [&data](QDataStream &out) { data.hive.write(out); });
+    }
     components.finish();
 }
 

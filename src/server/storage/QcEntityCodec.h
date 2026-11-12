@@ -95,6 +95,9 @@ enum class Component : quint16 {
     /*! The phase of a shade dragon (QcDragonPhase as a byte) and the ticks in it (version 1,
         decision E-1262); a dragon saved while it dies dies on. */
     Dragon = 26,
+    /*! A bee's record (version 1, decision E-1281): whether it has a hive and the hive's cell,
+        pollen, stung, crops grown and ticks it stays out of a hive. */
+    Bee = 27,
 };
 
 /*! Returns the blob of \a record, names after \a content. */

@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Erste Schritte](#chapter-qtcraft-basics) · [Abenteuer-Leitfaden](#chapter-qtcraft-advancements) · [Steuerung](#chapter-qtcraft-controls) · [Abbauen](#chapter-qtcraft-mining) · [Bauen](#chapter-qtcraft-building) · [Herstellen](#chapter-qtcraft-crafting) · [Ofen und Brennstoff](#chapter-qtcraft-smelting) · [Brauen](#chapter-qtcraft-brewing) · [Nahrung und Hunger](#chapter-qtcraft-hunger) · [Landwirtschaft](#chapter-qtcraft-farming) · [Boote](#chapter-qtcraft-boats) · [Signalstaub](#chapter-qtcraft-signal) · [Schienen und Loren](#chapter-qtcraft-rails) · [Gesundheit und Schaden](#chapter-qtcraft-health) · [Feuer](#chapter-qtcraft-fire) · [Wetter](#chapter-qtcraft-weather) · [Dörfer](#chapter-qtcraft-villages) · [Dorfbewohner](#chapter-qtcraft-villagers) · [Handel](#chapter-qtcraft-trading) · [Bogenschießen](#chapter-qtcraft-archery) · [Sprengstoff](#chapter-qtcraft-explosives) · [Nether-Blöcke](#chapter-qtcraft-nether_blocks) · [Portale](#chapter-qtcraft-portals) · [Der Nether](#chapter-qtcraft-nether) · [Tod und Wiederbeleben](#chapter-qtcraft-death) · [Erfahrung](#chapter-qtcraft-experience) · [Im Nether beginnen](#chapter-qtcraft-nether_start) · [Netherit](#chapter-qtcraft-netherite) · [Die Verkohlte Hydra](#chapter-qtcraft-charred_hydra) · [Das Leuchtfeuer](#chapter-qtcraft-beacon) · [Das Ende](#chapter-qtcraft-end) · [Wesen](#chapter-qtcraft-creatures) · [Die Welt](#chapter-qtcraft-world) · [Karten](#chapter-qtcraft-maps) · [Welt auf neuen Generator umstellen](#chapter-qtcraft-generator_switch) · [Rucksack](#chapter-qtcraft-backpack) · [Kreativmodus](#chapter-qtcraft-creative) · [Zuschauermodus](#chapter-qtcraft-spectator) · [Abenteuermodus](#chapter-qtcraft-adventure) · [Spielregeln](#chapter-qtcraft-rules) · [Befehle](#chapter-qtcraft-commands) · [Mehrspieler](#chapter-qtcraft-multiplayer) · [Texturpakete](#chapter-qtcraft-texture_packs) · [Musik](#chapter-qtcraft-music)
+**QtCraft:** [Erste Schritte](#chapter-qtcraft-basics) · [Abenteuer-Leitfaden](#chapter-qtcraft-advancements) · [Steuerung](#chapter-qtcraft-controls) · [Abbauen](#chapter-qtcraft-mining) · [Bauen](#chapter-qtcraft-building) · [Herstellen](#chapter-qtcraft-crafting) · [Ofen und Brennstoff](#chapter-qtcraft-smelting) · [Brauen](#chapter-qtcraft-brewing) · [Nahrung und Hunger](#chapter-qtcraft-hunger) · [Landwirtschaft](#chapter-qtcraft-farming) · [Bienen und Honig](#chapter-qtcraft-bees) · [Boote](#chapter-qtcraft-boats) · [Signalstaub](#chapter-qtcraft-signal) · [Schienen und Loren](#chapter-qtcraft-rails) · [Gesundheit und Schaden](#chapter-qtcraft-health) · [Feuer](#chapter-qtcraft-fire) · [Wetter](#chapter-qtcraft-weather) · [Dörfer](#chapter-qtcraft-villages) · [Dorfbewohner](#chapter-qtcraft-villagers) · [Handel](#chapter-qtcraft-trading) · [Bogenschießen](#chapter-qtcraft-archery) · [Sprengstoff](#chapter-qtcraft-explosives) · [Nether-Blöcke](#chapter-qtcraft-nether_blocks) · [Portale](#chapter-qtcraft-portals) · [Der Nether](#chapter-qtcraft-nether) · [Tod und Wiederbeleben](#chapter-qtcraft-death) · [Erfahrung](#chapter-qtcraft-experience) · [Im Nether beginnen](#chapter-qtcraft-nether_start) · [Netherit](#chapter-qtcraft-netherite) · [Die Verkohlte Hydra](#chapter-qtcraft-charred_hydra) · [Das Leuchtfeuer](#chapter-qtcraft-beacon) · [Das Ende](#chapter-qtcraft-end) · [Wesen](#chapter-qtcraft-creatures) · [Die Welt](#chapter-qtcraft-world) · [Karten](#chapter-qtcraft-maps) · [Welt auf neuen Generator umstellen](#chapter-qtcraft-generator_switch) · [Rucksack](#chapter-qtcraft-backpack) · [Kreativmodus](#chapter-qtcraft-creative) · [Zuschauermodus](#chapter-qtcraft-spectator) · [Abenteuermodus](#chapter-qtcraft-adventure) · [Spielregeln](#chapter-qtcraft-rules) · [Befehle](#chapter-qtcraft-commands) · [Mehrspieler](#chapter-qtcraft-multiplayer) · [Texturpakete](#chapter-qtcraft-texture_packs) · [Musik](#chapter-qtcraft-music)
 
 ## QtCraft
 
@@ -286,6 +286,32 @@ Brot aus drei Weizen, Ofenkartoffeln aus dem Ofen, Kürbiskuchen aus Kürbis, Zu
 **Siehe auch**
 
 [Holzhacke](tools.md#item-qtcraft-wooden_hoe), [Ackerboden](blocks.md#block-qtcraft-farmland), [Weizenkörner](items.md#item-qtcraft-wheat_seeds), [Weizenpflanze](blocks.md#block-qtcraft-wheat_crop), [Karotte](food.md#item-qtcraft-carrot), [Kartoffel](food.md#item-qtcraft-potato), [Kürbisstängel](blocks.md#block-qtcraft-pumpkin_stem), [Melonenstängel](blocks.md#block-qtcraft-melon_stem), [Knochenmehl](items.md#item-qtcraft-bone_meal), [Brot](food.md#item-qtcraft-bread), [Schwein](creatures.md#mob-qtcraft-pig), [Schaf](creatures.md#mob-qtcraft-sheep)
+
+### <a id="chapter-qtcraft-bees"></a>Bienen und Honig
+
+**Bienen**
+
+**Bienen** wohnen in **Bienennestern** an Eichen und Birken, am häufigsten in der Ebene und im Blumental. Bei Tag ohne Regen fliegen sie zu Blumen in der Nähe ihres Nests, schweben an einer, bis sie gelben **Pollen** tragen, und bringen ihn heim; unterwegs lässt eine Biene mit Pollen ab und zu eine Pflanze unter sich wachsen. Bei Nacht und Regen bleiben sie drinnen. Eine Biene folgt dir, wenn du eine Blume hältst, und zwei mit Blumen gefütterte Bienen bekommen ein Junges.
+
+**Nester und Bienenstöcke**
+
+Ein Nest oder **Bienenstock** fasst bis zu drei Bienen. Einen Bienenstock stellst du aus drei Brettern, drei **Honigwaben** und drei Brettern her; Bienen ohne Zuhause ziehen ein, wenn sie ihn finden. Jede Biene, die mit Pollen heimkommt, füllt den Stock mit Honig, bis zu fünf Stufen; ein Komparator liest die Stufe.
+
+**Ernte**
+
+Bei der fünften Stufe ist ein Stock voll. Nimm die **Schere** für drei Honigwaben oder eine **Glasflasche** für eine **Honigflasche**; danach ist der Stock wieder leer. Eine Honigflasche stillt sechs Punkte Hunger und heilt **Gift**. Ein Werfer mit Schere oder Flaschen erntet einen vollen Stock vor ihm.
+
+**Rauch und Wut**
+
+Erntest du einen Stock ohne **brennendes Lagerfeuer** höchstens fünf Blöcke darunter, kommen die Bienen heraus und greifen dich an, zusammen mit allen Bienen ringsum. Eine Biene, die du schlägst, ruft die anderen ebenfalls. Eine wütende Biene sticht einmal und vergiftet dich; danach hat sie ihren Stachel verloren und stirbt innerhalb einer Minute. Der Rauch steigt nur durch Blöcke ohne feste Form.
+
+**Einen Stock umziehen**
+
+Baust du ein Nest oder einen Bienenstock mit einem Werkzeug mit **Behutsamkeit** ab, bleiben Bienen und Honig in seinem Gegenstand; wieder gesetzt, hat der Stock sie zurück. Ohne Behutsamkeit kommen die Bienen heraus, und die Bienen ringsum greifen dich an, auch über einem Lagerfeuer; ein Nest lässt nichts fallen. Kolben bewegen Stöcke nicht.
+
+**Siehe auch**
+
+[Bienennest](blocks.md#block-qtcraft-bee_nest), [Bienenstock](blocks.md#block-qtcraft-beehive), [Honigwabe](items.md#item-qtcraft-honeycomb), [Honigflasche](food.md#item-qtcraft-honey_bottle), [Schere](items.md#item-qtcraft-shears), [Glasflasche](items.md#item-qtcraft-glass_bottle), [Lagerfeuer](blocks.md#block-qtcraft-campfire)
 
 ### <a id="chapter-qtcraft-boats"></a>Boote
 

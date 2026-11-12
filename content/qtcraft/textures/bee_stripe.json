@@ -1,0 +1,8 @@
+{
+    "name": "bee_stripe",
+    "pattern": "noise",
+    "primary": "#2a1e14",
+    "secondary": "#14100a",
+    "variation": 0.08,
+    "seed": 9802
+}

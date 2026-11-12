@@ -25,8 +25,9 @@
     have no collision with each other; this push is all that keeps them apart.
 
     Hoverers that chase someone (decision E-839) form a crowd of their own (Members::Hoverers): only
-    the push keeps them apart (the same cells, by the block their feet are in), the tiers and
-    cramming are the walkers'. Children orbiting their parent chase nobody and take no part, so the
+    the push keeps them apart (the same cells, by the block their feet are in), cramming is the
+    walkers'. The AI tiers of hoverers come from a count of every awake hoverer
+    (Members::HoverTiers). Children orbiting their parent chase nobody and take no part, so the
     parent in the middle of their circle is not pushed.
 
     The number in a creature's cell also decides its AI tier (Tier, thresholds QcServerLimits
@@ -61,7 +62,10 @@ public:
         /*! The awake walkers. */
         Walkers,
         /*! The awake hoverers that chase someone. */
-        Hoverers
+        Hoverers,
+        /*! Every awake hoverer, counted only for the AI tiers of hovering creatures (bees in a
+            crowd think in turns, decision E-1280). */
+        HoverTiers
     };
 
     explicit QcMobCrowd(Members members = Members::Walkers)

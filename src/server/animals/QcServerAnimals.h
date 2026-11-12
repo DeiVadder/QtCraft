@@ -8,7 +8,9 @@
 #include "server/animals/QcMobBreeding.h"
 #include "server/animals/QcPetCare.h"
 #include "server/animals/QcServerBarter.h"
+#include "server/bees/QcServerBees.h"
 
+class QcServerBlocks;
 class QcServerInventory;
 class QcServerSounds;
 struct QcServerClient;
@@ -31,7 +33,7 @@ public:
         Fed,
     };
 
-    QcServerAnimals(QcServerState &state, QcServerSounds &sounds, QcServerInventory &inventory);
+    QcServerAnimals(QcServerState &state, QcServerSounds &sounds, QcServerInventory &inventory, QcServerBlocks &blocks);
 
     /*! Feeds the creature \a mobId with the item held by the player of \a client when it eats
         that (in love or growing up) and returns what came of it. */
@@ -41,6 +43,8 @@ public:
     bool tend(QcServerClient &client, quint32 mobId) { return m_pets.use(client, mobId); }
     /*! Returns the bartering of creatures that love gold (decision E-1081). */
     QcServerBarter &barter() { return m_barter; }
+    /*! Returns the bees and their hives (decision E-1283). */
+    QcServerBees &bees() { return m_bees; }
     /*! Milks the grown creature \a mobId with the milking item held by the player of \a client
         (a cow and a bucket, decision E-500): one of the items becomes QcMobDefinition::milkItem.
         Returns false when the held item does not milk it. */
@@ -48,7 +52,7 @@ public:
     /*! Returns the box players see and aim at of \a mob of the kind \a definition: young animals
         at QcMsg::youngScale (collision stays adult). */
     static QcAabb shownBox(const QcMobDefinition &definition, const QcCreature &mob);
-    /*! Breeding timers, births and laid eggs of one simulated tick. */
+    /*! Breeding timers, births, laid eggs, bees and hives of one simulated tick. */
     void tick();
     /*! Spawns in \a state a young one of \a type at \a position that is kept with the world (an
         egg's chick, decision E-450), within the same limits as births (QcServerLimits
@@ -78,4 +82,5 @@ private:
     QcMobBreeding m_breeding;
     QcPetCare m_pets;
     QcServerBarter m_barter;
+    QcServerBees m_bees;
 };

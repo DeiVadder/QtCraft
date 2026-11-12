@@ -329,6 +329,7 @@ quint64 variantKey(const QcBlockDefinition &block, const QcShapeDefinition &shap
         for (const QcAabb &box : part.boxes) {
             state.boxes.append(place(box));
             state.boxTextures.append(partTexture(block, part, index));
+            state.boxTextureFaces.append(part.textureFaces);
             state.boxStretch.append(part.stretch);
         }
         for (const QcAabb &box : part.crosses) {
@@ -555,6 +556,7 @@ QcBlockState QcBlockStateTable::compute(const QcBlockDefinition &block, const Qc
     if (shape.isEmpty()) {
         state.boxes = {unitBox};
         state.boxTextures = {QString()};
+        state.boxTextureFaces = {QcShapePart::allFaces};
         state.boxStretch = {false};
     }
 

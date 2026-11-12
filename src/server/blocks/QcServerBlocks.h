@@ -52,6 +52,9 @@ private:
     // Whether `tool` mines `block` whole: it carries silk touch and the block has a
     // QcBlockDefinition::silkTouchDrop (decision E-1250).
     [[nodiscard]] bool takesWhole(QcBlockId block, const QcItemStack &tool) const;
+    // The honey and bees of the nest or hive `block` at `pos` when `tool` takes it whole (silk
+    // touch, decision E-1283), taken out of the hive table; none for other blocks and tools.
+    [[nodiscard]] std::optional<QcHiveData> takeHive(QcBlockPos pos, QcBlockId block, const QcItemStack &tool);
     // Whether `item` places a block that holds a container or machine, so its drop takes the
     // block's custom name (decision E-873).
     bool holdsName(QcItemId item) const;

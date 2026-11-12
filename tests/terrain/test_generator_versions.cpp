@@ -10,6 +10,7 @@
 #include "worldgen/terrain/QcRiverField.h"
 #include "worldgen/terrain/QcSurfaceLakes.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
+#include "worldgen/terrain/QcTreeNests.h"
 
 #include <QCryptographicHash>
 #include <QFile>
@@ -33,7 +34,8 @@ using namespace Qt::StringLiterals;
 // data), dungeon, mine shaft (with the chunks around it and its way up), coastal tower and of every
 // surface structure /locate knows (all chunks under it), the nearest columns of rivers, deltas,
 // frozen rivers, swamps, deserts and snowy land (a coarse biome search) and of a lake inland: their
-// blocks by state name, furnishing and biomes. The worlds with version 1's default options also have
+// blocks by state name, furnishing and biomes. From version 4 on a further world hashes the chunk of
+// a bee nest (decision E-1282). The worlds with version 1's default options also have
 // a checksum of their rivers ("<world> rivers"): the distance to a built river of each column on a
 // coarse grid, which shows which pieces of rivers are built (decisions E-851, E-935); few of them
 // lie in the hashed chunks. The seeds and options are fixed (no seed drawn per run
@@ -65,6 +67,8 @@ struct Case
     // default options; the others only the fixed chunks and the places, which is where their
     // options act and keeps the run short).
     bool explore = false;
+    // Further chunks it hashes: where something rare lies (a bee nest, decision E-1282).
+    QList<QcChunkPos> chunks = {}; // NOLINT(readability-redundant-member-init): the aggregate inits below leave it out; without it -Wmissing-field-initializers fails
 };
 
 // What the terrain worlds of one version covered, for the coverage checks.
@@ -171,7 +175,7 @@ QList<QcChunkPos> biomeChunks(const QcWorldGenerator &generator)
         missing.append(nearest.at(i) ? QStringList() : wantedBiomes.at(i));
     }
     const QList<std::optional<QcBlockPos>> further = nearestOnGrid(generator, missing, wideBiomeReach, wideBiomeStep);
-    QList<QcChunkPos> chunks;
+    QList<QcChunkPos> chunks = {};
     for (qsizetype i = 0; i < wantedBiomes.size(); ++i) {
         if (const std::optional<QcBlockPos> at = nearest.at(i) ? nearest.at(i) : further.at(i)) {
             chunks.append(at->chunk());
@@ -203,11 +207,12 @@ std::optional<QcChunkPos> lakeChunk(const QcTerrainGenerator &generator)
 class Sampler
 {
 public:
-    Sampler(const QcWorldGenerator &generator, const QcContentRegistry &content, Coverage &coverage, bool explore)
+    Sampler(const QcWorldGenerator &generator, const QcContentRegistry &content, Coverage &coverage, const Case &world)
         : m_generator(generator)
         , m_hash(content)
         , m_coverage(coverage)
-        , m_explore(explore)
+        , m_explore(world.explore)
+        , m_extra(world.chunks)
     {
     }
 
@@ -216,6 +221,9 @@ public:
         m_hash.addBlockPos(m_generator.spawnPoint());
         m_hash.addSetup(m_generator.setup());
         for (const QcChunkPos pos : fixedChunks) {
+            add(pos);
+        }
+        for (const QcChunkPos pos : m_extra) {
             add(pos);
         }
         if (dynamic_cast<const QcTerrainGenerator *>(&m_generator)) {
@@ -368,6 +376,7 @@ private:
     Coverage &m_coverage;
     QList<QcChunkPos> m_chunks;
     const bool m_explore;
+    const QList<QcChunkPos> m_extra;
 };
 
 } // namespace
@@ -379,8 +388,10 @@ class TestGeneratorVersions : public QObject
 private:
     std::shared_ptr<const QcContentRegistry> m_content = QcTestUtil::loadContent();
 
-    // The worlds of the reference, with the options a new world of version 1 stores.
-    static QList<Case> cases()
+    // The worlds of the reference of `version`, with the options a new world of version 1 stores.
+    // From version 4 on a world with a bee nest on a birch (seed 1234, the nest at 46 74 185)
+    // hashes its chunk: the hashed chunks of the other worlds happen to hold none.
+    static QList<Case> cases(int version)
     {
         const QString flat = QString::fromLatin1(QcWorldGenerators::flat);
         const QString empty = QString::fromLatin1(QcWorldGenerators::empty);
@@ -393,7 +404,7 @@ private:
         wilderness.insert(u"qtcraft:rivers"_s, false);
         wilderness.insert(u"qtcraft:village_chance"_s, 0);
         wilderness.insert(u"qtcraft:dungeons"_s, 0);
-        return {
+        QList<Case> worlds{
             {u"terrain 42"_s, terrain, {}, version1Options, 42, true},
             {u"terrain 7"_s, terrain, {}, version1Options, 7, true},
             {u"terrain 20261017"_s, terrain, {}, version1Options, 20261017, true},
@@ -403,6 +414,10 @@ private:
             {u"flat layers"_s, flat, u"bedrock,2*dirt,grass_block"_s, {}, 3},
             {u"void default"_s, empty, u"platform=qtcraft:stone,radius=2,y=63"_s, {}, 3},
         };
+        if (version >= QcTreeNests::firstVersion) {
+            worlds.append({u"terrain 1234 nest"_s, terrain, {}, version1Options, 1234, false, {QcBlockPos{46, 74, 185}.chunk()}});
+        }
+        return worlds;
     }
 
     // The nether's worlds of the reference.
@@ -439,7 +454,7 @@ private:
                 checksums.insert(world.name, u"no generator"_s);
                 continue;
             }
-            Sampler sampler(*generator, *applied.content, coverage, world.explore);
+            Sampler sampler(*generator, *applied.content, coverage, world);
             checksums.insert(world.name, sampler.checksum());
             if (const auto *terrainGenerator = dynamic_cast<const QcTerrainGenerator *>(generator.get()); terrainGenerator && world.explore) {
                 const Rivers rivers = riversOf(*terrainGenerator);
@@ -545,7 +560,7 @@ private slots:
     void versionsKeepTheirWorlds()
     {
         QFETCH(int, version);
-        const Run run = checksumsOf(cases(), version);
+        const Run run = checksumsOf(cases(version), version);
         const Checksums &actual = run.checksums;
         qInfo().noquote() << u"version %1 on %2:\n%3"_s.arg(version).arg(platform(), QString::fromUtf8(QJsonDocument(actual).toJson()));
         checkCoverage(run.coverage, version);
@@ -684,6 +699,8 @@ private:
         }
         QVERIFY(coverage.caveCells > 0);
         QVERIFY(coverage.riverColumns > 0);
+        // Trees have bee nests from their version on (decision E-1282).
+        QCOMPARE(seen(u"bee_nest"), version >= QcTreeNests::firstVersion);
     }
 };
 

@@ -273,6 +273,7 @@ void ItemReader::parseBaseFields()
     // Whole food points; larger values (older content) fill the bar completely.
     m_item.food = static_cast<int>(std::lround(std::min(m_reader.number(u"food"_s, 0.0, 0.0, 100.0), static_cast<double>(QcItemDefinition::maxFood))));
     m_item.saturation = m_reader.number(u"saturation"_s, QcItemDefinition::defaultSaturationModifier, 0.0, QcItemDefinition::maxSaturationModifier);
+    m_item.cures = QcContentFields::parseNames(u"cures"_s, m_namespace, m_reader);
     m_item.fuelSeconds = m_reader.number(u"fuelSeconds"_s, 0.0, 0.0, QcContentFields::maxFuelSeconds);
     m_item.tags = QcContentFields::parseTags(m_json.value(u"tags"_s), m_namespace, m_reader);
     m_item.scoops = m_reader.boolean(u"scoops"_s, false);

@@ -29,6 +29,21 @@ int compareKept(const QcKeptComponents &a, const QcKeptComponents &b)
     return 0;
 }
 
+// Hives in a fixed order: by honey level, then number of bees, then each bee (decision E-1283).
+int compareHives(const QcHiveData &a, const QcHiveData &b)
+{
+    if (a.honeyLevel != b.honeyLevel || a.bees.size() != b.bees.size()) {
+        return std::tuple{a.honeyLevel, a.bees.size()} < std::tuple{b.honeyLevel, b.bees.size()} ? -1 : 1;
+    }
+    for (qsizetype i = 0; i < a.bees.size(); ++i) {
+        const auto key = [](const QcHiveBee &bee) { return std::tuple{bee.pollen, bee.health, bee.growUp, bee.ticksInHive, bee.minTicks, bee.name}; };
+        if (key(a.bees[i]) != key(b.bees[i])) {
+            return key(a.bees[i]) < key(b.bees[i]) ? -1 : 1;
+        }
+    }
+    return 0;
+}
+
 } // namespace
 
 QcItemStack QcItemStack::withData(const QcItemData &next) const
@@ -96,6 +111,13 @@ QcItemStack QcItemStack::withPriorWork(int uses) const
     return withData(next);
 }
 
+QcItemStack QcItemStack::withHive(QcHiveData contents) const
+{
+    QcItemData next = itemData();
+    next.hive = std::move(contents);
+    return withData(next);
+}
+
 QcItemStack QcItemStack::withoutKept() const
 {
     if (itemData().kept.isEmpty()) {
@@ -116,6 +138,7 @@ QcItemStack QcItemStack::forDisplay() const
     shown.name = name();
     shown.enchantments = enchantments();
     shown.priorWork = priorWork();
+    shown.hive = itemData().hive;
     return withData(shown);
 }
 
@@ -199,7 +222,7 @@ bool QcItemData::fitsLimits() const
     };
     return name.size() <= maxNameLength && contents.size() <= maxContents && depth() <= maxDepth && stacksInside() <= maxStacksInside
            && enchantments.size() <= maxEnchantments && std::ranges::all_of(enchantments, validEnchantment) && priorWork >= 0
-           && priorWork <= maxPriorWork;
+           && priorWork <= maxPriorWork && hive.fitsLimits(maxNameLength);
 }
 
 int QcItemData::compare(const QcItemData &a, const QcItemData &b)
@@ -222,6 +245,9 @@ int QcItemData::compare(const QcItemData &a, const QcItemData &b)
     if (a.priorWork != b.priorWork) {
         return a.priorWork < b.priorWork ? -1 : 1;
     }
+    if (a.hive != b.hive) {
+        return compareHives(a.hive, b.hive);
+    }
     if (a.contents.size() != b.contents.size()) {
         return a.contents.size() < b.contents.size() ? -1 : 1;
     }
@@ -235,5 +261,6 @@ int QcItemData::compare(const QcItemData &a, const QcItemData &b)
 
 bool QcItemData::operator==(const QcItemData &other) const
 {
-    return mapId == other.mapId && name == other.name && enchantments == other.enchantments && priorWork == other.priorWork && contents == other.contents && kept == other.kept;
+    return mapId == other.mapId && name == other.name && enchantments == other.enchantments && priorWork == other.priorWork && hive == other.hive && contents == other.contents
+           && kept == other.kept;
 }

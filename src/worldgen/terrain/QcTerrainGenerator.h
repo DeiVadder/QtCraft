@@ -294,7 +294,9 @@ private:
     enum class Spot : quint8 { Land, Shore, Water };
     // The first feature of the column's biome that grows there by density, patches and spot.
     [[nodiscard]] std::optional<int> chosenFeature(const Column &column, int x, int z, Spot spot) const;
-    void placeFeature(QcChunk &chunk, const Feature &feature, QcBlockPos base, double random) const;
+    // Builds the feature on `base`; a tree gets its bee nest with the chance `nests` (from version 4
+    // on, decision E-1282).
+    void placeFeature(QcChunk &chunk, const Feature &feature, QcBlockPos base, double random, double nests) const;
     // The search for the spawn point (defined in the source), which keeps the last chunk it generated.
     class SpawnSearch;
 

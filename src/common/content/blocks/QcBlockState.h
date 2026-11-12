@@ -24,6 +24,9 @@ struct QcBlockState
     QList<QcAabb> boxes;
     /*! Texture slot per box (parallel to \c {boxes}); empty means the face textures. */
     QList<QString> boxTextures;
+    /*! The faces of each box that show its texture slot (parallel to \c {boxes}): bits of the
+        faces of the definition (QcShapePart::textureFaces), matched through \c {faceSource}. */
+    QList<quint8> boxTextureFaces;
     /*! Whether a box's faces stretch the whole texture over themselves (parallel to \c {boxes}). */
     QList<bool> boxStretch;
     /*! Regions of crossed planes (plants), turned into place like \c {boxes}. */

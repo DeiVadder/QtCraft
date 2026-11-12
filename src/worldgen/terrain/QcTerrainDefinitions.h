@@ -131,6 +131,8 @@ struct QcTerrainDefinitions
         QList<std::pair<int, double>> giants;
         /*! The patches of each vegetation layer (decision E-814). */
         std::array<VegetationPatches, VegetationLayers> patches;
+        /*! The chance that a tree with a nest block gets its bee nest (decision E-1282). */
+        double beeNests = 0.0;
 
         /*! Whether the biome belongs to another dimension's generator (decision E-1030). */
         bool elsewhere = false;

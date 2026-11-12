@@ -39,6 +39,8 @@ public:
 
 private:
     void readPool();
+    // The kind of feature ("type"); trees without one.
+    void readType();
 
     const QJsonObject &m_json;
     const QString &m_namespace;
@@ -77,14 +79,8 @@ void FeatureReader::readPool()
     }
 }
 
-QcResult<QcFeatureDefinition> FeatureReader::read()
+void FeatureReader::readType()
 {
-    m_feature.name = m_reader.name(u"name"_s, m_namespace);
-    if (m_feature.name.isEmpty()) {
-        return qcError(m_reader.ok() ? u"feature: 'name' is required"_s : m_reader.error);
-    }
-
-    m_reader.context = u"feature '%1'"_s.arg(m_feature.name);
     const QString type = m_reader.string(u"type"_s, u"tree"_s);
     if (type == u"tree"_s) {
         m_feature.type = QcFeatureDefinition::Type::Tree;
@@ -97,6 +93,17 @@ QcResult<QcFeatureDefinition> FeatureReader::read()
     } else {
         m_reader.fail(u"'type' must be tree, column, plant or pool"_s);
     }
+}
+
+QcResult<QcFeatureDefinition> FeatureReader::read()
+{
+    m_feature.name = m_reader.name(u"name"_s, m_namespace);
+    if (m_feature.name.isEmpty()) {
+        return qcError(m_reader.ok() ? u"feature: 'name' is required"_s : m_reader.error);
+    }
+
+    m_reader.context = u"feature '%1'"_s.arg(m_feature.name);
+    readType();
 
     const bool singleBlock = m_feature.type == QcFeatureDefinition::Type::Plant || m_feature.type == QcFeatureDefinition::Type::Pool;
     m_feature.trunkBlock = m_reader.name(singleBlock ? u"block"_s : u"trunk"_s, m_namespace);
@@ -107,6 +114,7 @@ QcResult<QcFeatureDefinition> FeatureReader::read()
 
     m_feature.glowBlock = m_reader.name(u"glow"_s, m_namespace);
     m_feature.hangingBlock = m_reader.name(u"hanging"_s, m_namespace);
+    m_feature.nestBlock = m_reader.name(u"nest"_s, m_namespace);
     m_feature.fromRoof = m_reader.boolean(u"fromRoof"_s, false);
     m_feature.nearWater = m_reader.boolean(u"nearWater"_s, false);
     m_feature.onWater = m_reader.boolean(u"onWater"_s, false);
@@ -254,6 +262,7 @@ QcBiomeDefinition withNestedParts(QcBiomeDefinition biome, QcJsonFieldReader &re
     reader.nestedObject(u"atmosphere"_s, [&biome, &packNamespace](const QJsonObject &object, QcJsonFieldReader &nested) {
         biome.atmosphere = QcAtmosphereParser::parseAtmosphere(object, nested, packNamespace);
     });
+    biome.beeNests = reader.number(u"beeNests"_s, 0.0, 0.0, 1.0);
     return biome;
 }
 

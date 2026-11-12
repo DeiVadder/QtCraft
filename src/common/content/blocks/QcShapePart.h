@@ -29,10 +29,17 @@ struct QcShapePart
         hit gets a flat box over the whole cell (tripwire). Once a part of a state has them, only
         these boxes of all its parts are pointed at. */
     QList<QcAabb> target;
-    /*! Texture slot of the block used for all faces of these boxes; empty uses the face
+    /*! All faces of a block as drawn facing north: textureFaces of a part that sets none. */
+    static constexpr quint8 allFaces = 0x3f;
+
+    /*! Texture slot of the block used for the faces of these boxes; empty uses the face
         textures. "$<property>" takes the slot named by the state's value of that property (the
         lens colour of the signal indicator light, decision E-765). */
     QString texture;
+    /*! The faces that show \c {texture} (\c {"faces"}), one bit per QcBlockFace of the shape as
+        drawn facing north, so they turn with the block; the others keep the face textures (the
+        front of a full nest or hive, decision E-1283). */
+    quint8 textureFaces = allFaces;
     /*! Each face shows the whole texture stretched over it (torches) instead of the part of the
         texture where the face lies in the cell. */
     bool stretch = false;

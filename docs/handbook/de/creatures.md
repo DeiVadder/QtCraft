@@ -2,9 +2,26 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Borstenkeiler](#mob-qtcraft-bristleboar) · [Dorfbewohner](#mob-qtcraft-villager) · [Eisengolem](#mob-qtcraft-iron_golem) · [Eiswanderer](#mob-qtcraft-stray) · [Ertrunkener](#mob-qtcraft-drowned) · [Gliederpuppe](#mob-qtcraft-mannequin) · [Gliederpuppe mit Umhang](#mob-qtcraft-caped_mannequin) · [Glühwürmchen](#mob-qtcraft-firefly) · [Glutgeist](#mob-qtcraft-ember_wraith) · [Hauerling](#mob-qtcraft-tuskling) · [Hauerling-Recke](#mob-qtcraft-tuskling_bruiser) · [Hexe](#mob-qtcraft-witch) · [Höhlenspinne](#mob-qtcraft-cave_spider) · [Huhn](#mob-qtcraft-chicken) · [Hund](#mob-qtcraft-dog) · [Kabeljau](#mob-qtcraft-cod) · [Katze](#mob-qtcraft-cat) · [Kjut](#mob-qtcraft-kjut) · [Klagegeist](#mob-qtcraft-wailer) · [Kleiner Kjut](#mob-qtcraft-kjut_child) · [Kleiner Magmaschleim](#mob-qtcraft-magma_slime_small) · [Kuh](#mob-qtcraft-cow) · [Lachs](#mob-qtcraft-salmon) · [Lavastelze](#mob-qtcraft-lava_wader) · [Magmaschleim](#mob-qtcraft-magma_slime) · [Moderhauer](#mob-qtcraft-rottusk) · [Ozelot](#mob-qtcraft-ocelot) · [Sandgolem](#mob-qtcraft-sand_golem) · [Schaf](#mob-qtcraft-sheep) · [Schalenwacht](#mob-qtcraft-shellward) · [Schattendrache](#mob-qtcraft-shade_dragon) · [Schattenkristall](#mob-qtcraft-shade_crystal) · [Schattenmilbe](#mob-qtcraft-shade_mite) · [Schattenwandler](#mob-qtcraft-shadewalker) · [Schleim](#mob-qtcraft-slime) · [Schwein](#mob-qtcraft-pig) · [Silberfischchen](#mob-qtcraft-silverfish) · [Skelett](#mob-qtcraft-skeleton) · [Spinne](#mob-qtcraft-spider) · [Tintenfisch](#mob-qtcraft-squid) · [Verkohlte Hydra](#mob-qtcraft-charred_hydra) · [Verkohltes Skelett](#mob-qtcraft-charred_skeleton) · [Wolf](#mob-qtcraft-wolf) · [Wüstenzombie](#mob-qtcraft-husk) · [Zombie](#mob-qtcraft-zombie)
+**QtCraft:** [Biene](#mob-qtcraft-bee) · [Borstenkeiler](#mob-qtcraft-bristleboar) · [Dorfbewohner](#mob-qtcraft-villager) · [Eisengolem](#mob-qtcraft-iron_golem) · [Eiswanderer](#mob-qtcraft-stray) · [Ertrunkener](#mob-qtcraft-drowned) · [Gliederpuppe](#mob-qtcraft-mannequin) · [Gliederpuppe mit Umhang](#mob-qtcraft-caped_mannequin) · [Glühwürmchen](#mob-qtcraft-firefly) · [Glutgeist](#mob-qtcraft-ember_wraith) · [Hauerling](#mob-qtcraft-tuskling) · [Hauerling-Recke](#mob-qtcraft-tuskling_bruiser) · [Hexe](#mob-qtcraft-witch) · [Höhlenspinne](#mob-qtcraft-cave_spider) · [Huhn](#mob-qtcraft-chicken) · [Hund](#mob-qtcraft-dog) · [Kabeljau](#mob-qtcraft-cod) · [Katze](#mob-qtcraft-cat) · [Kjut](#mob-qtcraft-kjut) · [Klagegeist](#mob-qtcraft-wailer) · [Kleiner Kjut](#mob-qtcraft-kjut_child) · [Kleiner Magmaschleim](#mob-qtcraft-magma_slime_small) · [Kuh](#mob-qtcraft-cow) · [Lachs](#mob-qtcraft-salmon) · [Lavastelze](#mob-qtcraft-lava_wader) · [Magmaschleim](#mob-qtcraft-magma_slime) · [Moderhauer](#mob-qtcraft-rottusk) · [Ozelot](#mob-qtcraft-ocelot) · [Sandgolem](#mob-qtcraft-sand_golem) · [Schaf](#mob-qtcraft-sheep) · [Schalenwacht](#mob-qtcraft-shellward) · [Schattendrache](#mob-qtcraft-shade_dragon) · [Schattenkristall](#mob-qtcraft-shade_crystal) · [Schattenmilbe](#mob-qtcraft-shade_mite) · [Schattenwandler](#mob-qtcraft-shadewalker) · [Schleim](#mob-qtcraft-slime) · [Schwein](#mob-qtcraft-pig) · [Silberfischchen](#mob-qtcraft-silverfish) · [Skelett](#mob-qtcraft-skeleton) · [Spinne](#mob-qtcraft-spider) · [Tintenfisch](#mob-qtcraft-squid) · [Verkohlte Hydra](#mob-qtcraft-charred_hydra) · [Verkohltes Skelett](#mob-qtcraft-charred_skeleton) · [Wolf](#mob-qtcraft-wolf) · [Wüstenzombie](#mob-qtcraft-husk) · [Zombie](#mob-qtcraft-zombie)
 
 ## QtCraft
+
+### <a id="mob-qtcraft-bee"></a>Biene
+
+Ein kleines gestreiftes Insekt, das in Nestern und Stöcken lebt, Blumen bestäubt und Honig macht. Es ist friedlich, bis du es schlägst oder seinen Stock ohne Rauch beraubst; dann sticht es einmal, vergiftet dich und stirbt bald darauf.
+
+| | |
+|---|---|
+| ID | `qtcraft:bee` |
+| Verhalten | neutral: lässt Spieler in Ruhe, bis einer es verletzt, dann verfolgt und greift es ihn an |
+| Gesundheit | 10 Lebenspunkte |
+| Größe | 0,7 m breit, 0,6 m hoch |
+| Geschwindigkeit | 2 m/s beim Gehen, 3 m/s auf der Flucht |
+| Erscheint | nie von selbst (/summon, Showcase-Welt) |
+| Vermehrt sich mit | [Löwenzahn](blocks.md#block-qtcraft-dandelion), [Mohn](blocks.md#block-qtcraft-poppy), [Blaue Orchidee](blocks.md#block-qtcraft-blue_orchid), [Zierlauch](blocks.md#block-qtcraft-allium), [Orange Tulpe](blocks.md#block-qtcraft-orange_tulip), [Rosa Tulpe](blocks.md#block-qtcraft-pink_tulip), [Margerite](blocks.md#block-qtcraft-oxeye_daisy), [Kornblume](blocks.md#block-qtcraft-cornflower), [Maiglöckchen](blocks.md#block-qtcraft-lily_of_the_valley) |
+| Nachwuchs | wieder nach 5 min, Junge wachsen in 20 min heran |
+| Beute | nichts |
+| Rudel | schlägst du einen, jagen dich auch die anderen im Umkreis von 48 m |
 
 ### <a id="mob-qtcraft-bristleboar"></a>Borstenkeiler
 

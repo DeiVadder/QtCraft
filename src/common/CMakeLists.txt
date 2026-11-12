@@ -264,6 +264,7 @@ target_sources(qc_common PRIVATE
     gameplay/QcGlintRule.h gameplay/QcGlintRule.cpp
     gameplay/QcGrindstone.h gameplay/QcGrindstone.cpp
     gameplay/QcHanging.h gameplay/QcHanging.cpp
+    gameplay/QcHiveBees.h gameplay/QcHiveBees.cpp
     gameplay/QcInventory.h gameplay/QcInventory.cpp
     gameplay/QcItemStack.h gameplay/QcItemStack.cpp
     gameplay/QcKeyBindings.h gameplay/QcKeyBindings.cpp

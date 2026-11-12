@@ -151,6 +151,9 @@ struct QcItemDefinition
         maxSaturationModifier, default 0.6): eating gives food × saturation × 2 hidden saturation,
         like the reference (bread 0.6, cooked beef 0.8, raw cod 0.1). Server side only. */
     double saturation = defaultSaturationModifier;
+    /*! Status effects eating it ends (\c {"cures"}, effect names; a honey bottle's poison,
+        decision E-1284). Server side only. */
+    QStringList cures;
     /*! Seconds the item burns as fuel in a machine; 0 for items that are no fuel. */
     double fuelSeconds = 0.0;
     /*! Groups the item belongs to ("qtcraft:planks"); recipes accept any member of "#group". */

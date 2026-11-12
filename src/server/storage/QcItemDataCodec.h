@@ -27,7 +27,7 @@ inline constexpr qsizetype maxSavedName = 1024;
 /*! Writes the components of \a data that are set to \a stream (item ids of \a content): the map
     id (quint32), the contents (quint16 count, then the stacks by QcSaveFile::writeStack), the
     name, the enchantments (quint16 count, then name and quint16 level of each), the anvil uses
-    (quint16), then the kept ones. */
+    (quint16), the honey and bees of a hive (QcHiveData::write), then the kept ones. */
 void write(QDataStream &stream, const QcItemData &data, const QcContentRegistry &content);
 
 } // namespace QcItemDataCodec

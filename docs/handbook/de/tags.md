@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [#beacon_base](#tag-qtcraft-beacon_base) · [#beacon_payment](#tag-qtcraft-beacon_payment) · [#fire_resistant](#tag-qtcraft-fire_resistant) · [#shell_boxes](#tag-qtcraft-shell_boxes) · [#wooden_slabs](#tag-qtcraft-wooden_slabs) · [Beliebige Bretter](#tag-qtcraft-planks) · [Beliebige glasierte Terrakotta](#tag-qtcraft-glazed_terracotta) · [Beliebige Terrakotta](#tag-qtcraft-terracotta) · [Beliebige Wolle](#tag-qtcraft-wool) · [Beliebiger Chunk-Lader](#tag-qtcraft-chunk_loaders) · [Beliebiger Farbstoff](#tag-qtcraft-dyes) · [Beliebiger Pfeil](#tag-qtcraft-arrows) · [Beliebiger Stamm oder beliebiges Holz](#tag-qtcraft-logs) · [Beliebiges Bett](#tag-qtcraft-beds) · [Bruchstein oder Schwarzstein](#tag-qtcraft-stone_crafting_materials) · [Kohle oder Holzkohle](#tag-qtcraft-coals) · [Seelensand oder Seelenerde](#tag-qtcraft-soul_blocks)
+**QtCraft:** [#beacon_base](#tag-qtcraft-beacon_base) · [#beacon_payment](#tag-qtcraft-beacon_payment) · [#fire_resistant](#tag-qtcraft-fire_resistant) · [#flowers](#tag-qtcraft-flowers) · [#shell_boxes](#tag-qtcraft-shell_boxes) · [#wooden_slabs](#tag-qtcraft-wooden_slabs) · [Beliebige Bretter](#tag-qtcraft-planks) · [Beliebige glasierte Terrakotta](#tag-qtcraft-glazed_terracotta) · [Beliebige Terrakotta](#tag-qtcraft-terracotta) · [Beliebige Wolle](#tag-qtcraft-wool) · [Beliebiger Chunk-Lader](#tag-qtcraft-chunk_loaders) · [Beliebiger Farbstoff](#tag-qtcraft-dyes) · [Beliebiger Pfeil](#tag-qtcraft-arrows) · [Beliebiger Stamm oder beliebiges Holz](#tag-qtcraft-logs) · [Beliebiges Bett](#tag-qtcraft-beds) · [Bruchstein oder Schwarzstein](#tag-qtcraft-stone_crafting_materials) · [Kohle oder Holzkohle](#tag-qtcraft-coals) · [Seelensand oder Seelenerde](#tag-qtcraft-soul_blocks)
 
 ## QtCraft
 
@@ -41,6 +41,18 @@ Rezepte, die diese Gruppe verlangen, nehmen jedes ihrer Items.
 **Items dieser Gruppe**
 
 [Antiker Schrott](blocks.md#block-qtcraft-ancient_debris), [Netheritaxt](tools.md#item-qtcraft-netherite_axe), [Netheritbarren](items.md#item-qtcraft-netherite_ingot), [Netheritbeinschutz](tools.md#item-qtcraft-netherite_leggings), [Netheritblock](blocks.md#block-qtcraft-netherite_block), [Netheritbrustplatte](tools.md#item-qtcraft-netherite_chestplate), [Netherithacke](tools.md#item-qtcraft-netherite_hoe), [Netherithelm](tools.md#item-qtcraft-netherite_helmet), [Netheritschaufel](tools.md#item-qtcraft-netherite_shovel), [Netheritschrott](items.md#item-qtcraft-netherite_scrap), [Netheritschwert](tools.md#item-qtcraft-netherite_sword), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe), [Netheritstiefel](tools.md#item-qtcraft-netherite_boots), [Netherstern](items.md#item-qtcraft-nether_star)
+
+### <a id="tag-qtcraft-flowers"></a>#flowers
+
+Rezepte, die diese Gruppe verlangen, nehmen jedes ihrer Items.
+
+| | |
+|---|---|
+| ID | `#qtcraft:flowers` |
+
+**Items dieser Gruppe**
+
+[Blaue Orchidee](blocks.md#block-qtcraft-blue_orchid), [Kornblume](blocks.md#block-qtcraft-cornflower), [Löwenzahn](blocks.md#block-qtcraft-dandelion), [Maiglöckchen](blocks.md#block-qtcraft-lily_of_the_valley), [Margerite](blocks.md#block-qtcraft-oxeye_daisy), [Mohn](blocks.md#block-qtcraft-poppy), [Orange Tulpe](blocks.md#block-qtcraft-orange_tulip), [Rosa Tulpe](blocks.md#block-qtcraft-pink_tulip), [Zierlauch](blocks.md#block-qtcraft-allium)
 
 ### <a id="tag-qtcraft-shell_boxes"></a>#shell_boxes
 
@@ -88,7 +100,7 @@ Rezepte, die diese Gruppe verlangen, nehmen jedes ihrer Items.
 
 **Wird verwendet für**
 
-[Bett](blocks.md#block-qtcraft-bed), [Blaues Bett](blocks.md#block-qtcraft-blue_bed), [Braunes Bett](blocks.md#block-qtcraft-brown_bed), [Bücherregal](blocks.md#block-qtcraft-bookshelf), [Fass](blocks.md#block-qtcraft-barrel), [Gelbes Bett](blocks.md#block-qtcraft-yellow_bed), [Graues Bett](blocks.md#block-qtcraft-gray_bed), [Grünes Bett](blocks.md#block-qtcraft-green_bed), [Hellblaues Bett](blocks.md#block-qtcraft-light_blue_bed), [Hellgraues Bett](blocks.md#block-qtcraft-light_gray_bed), [Hellgrünes Bett](blocks.md#block-qtcraft-lime_bed), [Holzaxt](tools.md#item-qtcraft-wooden_axe), [Holzhacke](tools.md#item-qtcraft-wooden_hoe), [Holzschaufel](tools.md#item-qtcraft-wooden_shovel), [Holzschwert](tools.md#item-qtcraft-wooden_sword), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe), [Komposter](blocks.md#block-qtcraft-composter), [Magentafarbenes Bett](blocks.md#block-qtcraft-magenta_bed), [Notenblock](blocks.md#block-qtcraft-note_block), [Orangefarbenes Bett](blocks.md#block-qtcraft-orange_bed), [Rosafarbenes Bett](blocks.md#block-qtcraft-pink_bed), [Schleifstein](blocks.md#block-qtcraft-grindstone), [Schmiedetisch](blocks.md#block-qtcraft-smithing_table), [Schüssel](items.md#item-qtcraft-bowl), [Schwarzes Bett](blocks.md#block-qtcraft-black_bed), [Signalkolben](blocks.md#block-qtcraft-signal_piston), [Stock](items.md#item-qtcraft-stick), [Stolperdrahthaken](blocks.md#block-qtcraft-tripwire_hook), [Truhe](blocks.md#block-qtcraft-chest), [Türkises Bett](blocks.md#block-qtcraft-cyan_bed), [Violettes Bett](blocks.md#block-qtcraft-purple_bed), [Weißes Bett](blocks.md#block-qtcraft-white_bed), [Werkbank](blocks.md#block-qtcraft-crafting_table)
+[Bett](blocks.md#block-qtcraft-bed), [Bienenstock](blocks.md#block-qtcraft-beehive), [Blaues Bett](blocks.md#block-qtcraft-blue_bed), [Braunes Bett](blocks.md#block-qtcraft-brown_bed), [Bücherregal](blocks.md#block-qtcraft-bookshelf), [Fass](blocks.md#block-qtcraft-barrel), [Gelbes Bett](blocks.md#block-qtcraft-yellow_bed), [Graues Bett](blocks.md#block-qtcraft-gray_bed), [Grünes Bett](blocks.md#block-qtcraft-green_bed), [Hellblaues Bett](blocks.md#block-qtcraft-light_blue_bed), [Hellgraues Bett](blocks.md#block-qtcraft-light_gray_bed), [Hellgrünes Bett](blocks.md#block-qtcraft-lime_bed), [Holzaxt](tools.md#item-qtcraft-wooden_axe), [Holzhacke](tools.md#item-qtcraft-wooden_hoe), [Holzschaufel](tools.md#item-qtcraft-wooden_shovel), [Holzschwert](tools.md#item-qtcraft-wooden_sword), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe), [Komposter](blocks.md#block-qtcraft-composter), [Magentafarbenes Bett](blocks.md#block-qtcraft-magenta_bed), [Notenblock](blocks.md#block-qtcraft-note_block), [Orangefarbenes Bett](blocks.md#block-qtcraft-orange_bed), [Rosafarbenes Bett](blocks.md#block-qtcraft-pink_bed), [Schleifstein](blocks.md#block-qtcraft-grindstone), [Schmiedetisch](blocks.md#block-qtcraft-smithing_table), [Schüssel](items.md#item-qtcraft-bowl), [Schwarzes Bett](blocks.md#block-qtcraft-black_bed), [Signalkolben](blocks.md#block-qtcraft-signal_piston), [Stock](items.md#item-qtcraft-stick), [Stolperdrahthaken](blocks.md#block-qtcraft-tripwire_hook), [Truhe](blocks.md#block-qtcraft-chest), [Türkises Bett](blocks.md#block-qtcraft-cyan_bed), [Violettes Bett](blocks.md#block-qtcraft-purple_bed), [Weißes Bett](blocks.md#block-qtcraft-white_bed), [Werkbank](blocks.md#block-qtcraft-crafting_table)
 
 ### <a id="tag-qtcraft-glazed_terracotta"></a>Beliebige glasierte Terrakotta
 

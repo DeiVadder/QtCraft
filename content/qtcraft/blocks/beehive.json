@@ -1,0 +1,53 @@
+{
+    "name": "beehive",
+    "sound": "wood",
+    "shape": "hive",
+    "facing": "toward",
+    "hardness": 0.6,
+    "tool": "axe",
+    "states": {
+        "facing": [
+            "north",
+            "east",
+            "south",
+            "west"
+        ],
+        "honey_level": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+        ]
+    },
+    "hive": {
+        "bees": 3
+    },
+    "drops": [
+        {
+            "item": "beehive"
+        }
+    ],
+    "silkTouch": true,
+    "flammable": {
+        "ignite": 5,
+        "burn": 20
+    },
+    "textures": {
+        "top": "beehive_top",
+        "bottom": "beehive_top",
+        "side": "beehive_side",
+        "north": "beehive_front",
+        "slots": {
+            "full": "beehive_front_honey"
+        }
+    },
+    "signal": {
+        "comparator": {
+            "property": "honey_level",
+            "scaled": false
+        },
+        "movable": "immovable"
+    }
+}

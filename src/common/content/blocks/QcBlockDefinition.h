@@ -327,6 +327,10 @@ struct QcBlockDefinition
     QcCauldronDefinition cauldron;
     /*! A soul anchor (decision E-1112). Server side only. */
     QcAnchorDefinition anchor;
+    /*! A bee nest or hive (\c {"hive": {"bees": 3}}, decision E-1283): it houses this many
+        bees at most (1 to QcHiveData::maxBees; 0: no hive) and keeps its honey in the property
+        \c {honey_level}. Server side only. */
+    int hiveBees = 0;
     /*! A liquid flowing into the block breaks it with its drops (plants, torches). Server side
         only. */
     bool washable = false;

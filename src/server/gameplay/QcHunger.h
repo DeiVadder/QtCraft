@@ -90,6 +90,9 @@ public:
         saturation, like the reference). Returns \c false (nothing eaten) when the player is
         full. */
     bool eat(int points, double modifier);
+    /*! Returns the saturation a meal of \a points with the saturation \a modifier of the item
+        gives: points × modifier × 2, like the reference. */
+    [[nodiscard]] static double mealSaturation(int points, double modifier);
     /*! Adds \a points of food and \a saturation even to a full bar (the saturation effect);
         nothing while frozen. */
     void feed(int points, double saturation);

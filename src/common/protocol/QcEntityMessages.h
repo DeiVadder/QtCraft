@@ -68,6 +68,9 @@ inline constexpr quint16 Saddled = 16384;
 /*! On a projectile the saddle bit tells that a player can strike it (decision E-1053): the
     crosshair finds it. */
 inline constexpr quint16 Deflectable = Saddled;
+/*! On a bee the saddle bit tells that it carries pollen (decision E-1280): its saddle parts are
+    the pollen. */
+inline constexpr quint16 Pollen = Saddled;
 /*! A charred hydra in its armour (decision E-1126): its QcMobPart::armour parts are drawn; while it
     charges the bit blinks. */
 inline constexpr quint16 Armoured = 32768;

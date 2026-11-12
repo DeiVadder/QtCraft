@@ -165,6 +165,9 @@ struct QcBiomeDefinition
     /*! Biomes of the nether: the size in blocks of the patches of \c {surfacePatches}
         (\c {"patchScale"}, decision E-1047); 0 chooses column by column. */
     double patchScale = 0.0;
+    /*! The chance in [0, 1] that a tree of the biome with a nest block gets its bee nest
+        (\c {"beeNests"}, decision E-1282). */
+    double beeNests = 0.0;
     /*! The features the biome places, with their densities (\c {"features"}, at most 64). */
     QList<QcFeaturePlacement> features;
     /*! Grass and flowers (decision E-814): placed after the listed features, used by bone meal. */
@@ -217,6 +220,9 @@ struct QcFeatureDefinition
         (\c {"hanging"}, a block growing downwards); empty for none. \qcshared */
     QString glowBlock;
     QString hangingBlock;
+    /*! Trees: the bee nest hung on the trunk of those the biome's \c {beeNests} chooses
+        (\c {"nest"}, a block with the state \c {facing}; decision E-1282); empty for none. */
+    QString nestBlock;
     /*! Columns in the nether: hangs from a roof instead of standing on a floor (\c {"fromRoof"},
         decision E-1046). */
     bool fromRoof = false;

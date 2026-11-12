@@ -83,7 +83,7 @@ QcServer::QcServer(QcServerConfig config, std::shared_ptr<const QcContentRegistr
     , m_vehicles(m_state, m_sounds, m_inventory, m_screens)
     , m_gameModes(m_state, m_inventory, m_crafting, m_vehicles)
     , m_stands(m_state, m_sounds, m_inventory)
-    , m_animals(m_state, m_sounds, m_inventory)
+    , m_animals(m_state, m_sounds, m_inventory, m_blocks)
     , m_plants(m_state, m_sounds, m_blocks, m_inventory)
     , m_golems(m_state, m_sounds, m_blocks, m_inventory)
     , m_interaction(m_state, {m_sounds, m_blocks, m_inventory, m_crafting, m_screens, m_stands, m_vehicles.minecarts(), m_vehicles.boats(), m_animals, m_plants, m_health, m_circuits,
@@ -125,6 +125,7 @@ QcServer::QcServer(QcServerConfig config, std::shared_ptr<const QcContentRegistr
     m_tickTimer->setSingleShot(true);
     connect(m_tickTimer, &QTimer::timeout, this, &QcServer::runDueTicks);
     m_circuits.setIgnite([this](QcBlockPos pos) { return m_ignition.strike(pos); });
+    m_circuits.setHarvestHive([this](QcBlockPos pos, const QcItemStack &tool) { return m_animals.bees().harvest().dispense(pos, tool); });
     m_blockSimulation.setIgnition(&m_ignition);
     // Explosives catch from flint and steel, fire and power (decision E-601); unlit campfires only from
     // flint and steel and dispensers (decision E-772).

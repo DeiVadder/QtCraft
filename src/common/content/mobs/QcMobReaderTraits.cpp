@@ -311,8 +311,8 @@ void QcMobReader::parseCompanions()
     m_mob.frightens = m_reader.boolean(u"frightens"_s, false);
     m_mob.scaredOfCats = m_reader.boolean(u"scaredOfCats"_s, false);
 
-    if (m_reader.ok() && m_mob.packRange > 0.0 && m_mob.ai != QcMobDefinition::Ai::Neutral) {
-        m_reader.fail(u"'packRange' goes with the neutral AI"_s);
+    if (m_reader.ok() && m_mob.packRange > 0.0 && m_mob.ai != QcMobDefinition::Ai::Neutral && m_mob.ai != QcMobDefinition::Ai::Bee) {
+        m_reader.fail(u"'packRange' goes with the neutral or the bee AI"_s);
     }
     const bool walks = m_mob.ai == QcMobDefinition::Ai::Passive || m_mob.ai == QcMobDefinition::Ai::Neutral;
     if (m_reader.ok() && (m_mob.tameable || m_mob.shy) && (!walks || m_mob.flying || m_mob.hostile)) {

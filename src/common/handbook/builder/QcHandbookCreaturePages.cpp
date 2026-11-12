@@ -35,7 +35,8 @@ QString behaviourOf(const QcMobDefinition &mob)
     if (mob.ai == QcMobDefinition::Ai::Dragon || mob.ai == QcMobDefinition::Ai::Crystal) {
         return mob.ai == QcMobDefinition::Ai::Dragon ? u"dragon"_s : u"crystal"_s;
     }
-    if (mob.ai == QcMobDefinition::Ai::Neutral) {
+    // A bee is neutral: it stings only who angers it (decision E-1280).
+    if (mob.ai == QcMobDefinition::Ai::Neutral || mob.ai == QcMobDefinition::Ai::Bee) {
         return mob.gaze ? u"neutralGaze"_s : u"neutral"_s;
     }
     if (mob.ai == QcMobDefinition::Ai::Golem) {

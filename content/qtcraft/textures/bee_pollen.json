@@ -1,0 +1,29 @@
+{
+    "name": "bee_pollen",
+    "pattern": "icon",
+    "primary": "#f8e070",
+    "variation": 0.0,
+    "seed": 9805,
+    "palette": {
+        "P": "#fbe46a",
+        "Q": "#f0c838"
+    },
+    "bitmap": [
+        " P           Q",
+        "     Q    P P",
+        "  P  Q        P",
+        "PP           Q",
+        "P  P  PP   P P P",
+        " PP   P      P",
+        "   P       PP",
+        " P     PQ",
+        "   P P Q",
+        " Q  Q          Q",
+        " QP     P QP",
+        "PQ P  Q    P  P",
+        "PP   P  P    Q Q",
+        "P     Q  Q",
+        "   P       P   P",
+        "        P P P P"
+    ]
+}

@@ -198,6 +198,7 @@ void QcBlockEntityRecord::pruneKept()
     note(Table::Campfires, campfires);
     note(Table::Signs, signs);
     note(Table::Beacons, beacons);
+    note(Table::Hives, hives);
 
     for (auto it = entries.begin(); it != entries.end();) {
         const QcBlockPos pos = it.key();

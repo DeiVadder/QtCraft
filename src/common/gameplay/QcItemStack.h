@@ -5,6 +5,7 @@
 
 #include "common/content/items/QcItemDefinition.h"
 #include "common/core/QcKeptComponent.h"
+#include "common/gameplay/QcHiveBees.h"
 
 #include <QExplicitlySharedDataPointer>
 #include <QList>
@@ -74,6 +75,8 @@ struct QcItemStack
     /*! Returns the same stack with \a uses anvil uses, clamped to 0..QcItemData::maxPriorWork
         (withData). */
     [[nodiscard]] QcItemStack withPriorWork(int uses) const;
+    /*! Returns the same stack carrying the honey and bees \a contents of a hive (withData). */
+    [[nodiscard]] QcItemStack withHive(QcHiveData contents) const;
     /*! Returns the same stack with \a next as its data, or nothing (with the warning of
         withData) when the data is beyond the limits. Callers that take items out of slots to put
         them into the data (filling a backpack) ask first, so a refusal loses and doubles nothing
@@ -139,6 +142,9 @@ public:
         Enchantments = 4,
         /*! The anvil uses (priorWork). */
         PriorWork = 5,
+        /*! The honey level and bees of a nest or hive taken with silk touch (hive, decision
+            E-1283). */
+        Hive = 6,
     };
     /*! The first component id that belongs to mods. */
     static constexpr quint16 firstModId = 0x8000;
@@ -178,11 +184,17 @@ public:
     QList<QcEnchantment> enchantments;
     /*! How often the stack went through an anvil (decision E-866); 0 for never. */
     int priorWork = 0;
+    /*! The honey level and bees of a nest or hive taken with silk touch (decision E-1283); empty
+        for none. */
+    QcHiveData hive;
     /*! Components read from a save this version does not know, written back as read. */
     QcKeptComponents kept;
 
     /*! Returns whether it holds no component. */
-    bool isEmpty() const { return mapId == 0 && contents.isEmpty() && name.isEmpty() && enchantments.isEmpty() && priorWork == 0 && kept.isEmpty(); }
+    bool isEmpty() const
+    {
+        return mapId == 0 && contents.isEmpty() && name.isEmpty() && enchantments.isEmpty() && priorWork == 0 && hive.isEmpty() && kept.isEmpty();
+    }
     /*! Returns the same data with trailing empty slots of the contents left out. */
     [[nodiscard]] QcItemData normalized() const;
     /*! Returns how deep its contents nest: 0 without contents, 1 for contents without contents,

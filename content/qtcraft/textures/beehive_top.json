@@ -1,0 +1,8 @@
+{
+    "name": "beehive_top",
+    "pattern": "barrel_top",
+    "primary": "#b89050",
+    "secondary": "#7a5a30",
+    "variation": 0.08,
+    "seed": 9810
+}

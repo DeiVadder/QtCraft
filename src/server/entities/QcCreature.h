@@ -11,6 +11,7 @@
 #include "common/gameplay/QcStatusEffects.h"
 #include "common/physics/QcPose.h"
 #include "server/animals/QcBarterState.h"
+#include "server/bees/QcBeeState.h"
 #include "server/bosses/QcDragonState.h"
 #include "server/bosses/QcHydraState.h"
 #include "server/entities/QcComponent.h"
@@ -241,6 +242,9 @@ struct QcCreature : QcEntity
     /*! Game ticks a hovering creature (QcMobDefinition::hover) still rises after a wall stopped
         it (QcMobHover); not saved. */
     int climbTicks = 0;
+    /*! The hive, pollen, flower and sting of a bee (QcMobDefinition::Ai::Bee, decision E-1280): a
+        component only bees have; its QcBeeRecord is saved with it. */
+    QcComponent<QcBeeState> bee;
 
     /*! Returns whether it is young (still growing up). */
     bool isYoung() const { return growUp > 0.0; }
@@ -319,10 +323,10 @@ struct QcCreature : QcEntity
         }
     }
     /*! Gives it the state the brain of the kind \a definition keeps (archers, drifters, hydras,
-        dragons, golems, shells); a shade dragon and its crystals become persistent. */
+        dragons, golems, shells, bees); a shade dragon, its crystals and bees become persistent. */
     void addBrainState(const QcMobDefinition &definition);
     /*! Gives it the state of the brain of its kind \a definition (addBrainState) with what a save
-        kept of it: whether a player built a golem (\a playerBuilt) and the ticks a summoned
-        hydra still charges (\a hydraCharge); its other state starts afresh. */
-    void restoreBrainState(const QcMobDefinition &definition, bool playerBuilt, qint32 hydraCharge);
+        kept of it: whether a player built a golem (\a playerBuilt), the ticks a summoned hydra
+        still charges (\a hydraCharge) and a bee's \a record; its other state starts afresh. */
+    void restoreBrainState(const QcMobDefinition &definition, bool playerBuilt, qint32 hydraCharge, const std::optional<QcBeeRecord> &record);
 };

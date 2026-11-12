@@ -13,13 +13,14 @@
 #include "server/gameplay/QcServerInventory.h"
 #include "server/items/QcServerExperience.h"
 
-QcServerAnimals::QcServerAnimals(QcServerState &state, QcServerSounds &sounds, QcServerInventory &inventory)
+QcServerAnimals::QcServerAnimals(QcServerState &state, QcServerSounds &sounds, QcServerInventory &inventory, QcServerBlocks &blocks)
     : m_state(state)
     , m_sounds(sounds)
     , m_inventory(inventory)
     , m_breeding(state.contentPointer())
     , m_pets(state, sounds, inventory)
     , m_barter(state, sounds, inventory)
+    , m_bees(state, sounds, blocks, inventory)
 {
 }
 
@@ -157,6 +158,7 @@ void QcServerAnimals::creditBreeding(const QcMobBreeding::Birth &birth)
 
 void QcServerAnimals::tick()
 {
+    m_bees.tick();
     m_breeding.setLimits(m_state.config().limits.breedingCrowd, m_state.config().limits.bredPerKind);
     const QList<QcMobBreeding::Birth> births = m_breeding.tick(m_state.world(), m_state.entities().creatures(), QcPhysics::tickDuration);
     for (const QcMobBreeding::Birth &birth : births) {

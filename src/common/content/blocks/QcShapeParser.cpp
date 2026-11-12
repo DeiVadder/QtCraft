@@ -50,6 +50,33 @@ QList<QcAabb> parseShapeBoxes(const QJsonValue &value, double maxY, const QStrin
     return boxes;
 }
 
+// The faces a part's texture covers ("faces": names of the texture faces, as for a block facing
+// north); every face without the key.
+quint8 parseTextureFaces(const QJsonValue &value, QcJsonFieldReader &reader)
+{
+    if (value.isUndefined()) {
+        return QcShapePart::allFaces;
+    }
+    // In the order of QcBlockFace.
+    static constexpr std::array<QStringView, 6> names{u"east", u"west", u"top", u"bottom", u"south", u"north"};
+    quint8 faces = 0;
+    const QJsonArray list = value.toArray();
+    for (const auto &entry : list) {
+        const QString name = entry.toString();
+        const auto found = std::ranges::find(names, QStringView(name));
+        if (found == names.end()) {
+            reader.fail(u"'faces' must list east, west, top, bottom, south or north"_s);
+            return QcShapePart::allFaces;
+        }
+        faces |= static_cast<quint8>(1U << (found - names.begin()));
+    }
+    if (!value.isArray() || faces == 0) {
+        reader.fail(u"'faces' must be a non-empty array of face names"_s);
+        return QcShapePart::allFaces;
+    }
+    return faces;
+}
+
 QcShapePart parseShapePart(const QJsonObject &json, QcJsonFieldReader &reader)
 {
     QcShapePart part;
@@ -63,6 +90,7 @@ QcShapePart parseShapePart(const QJsonObject &json, QcJsonFieldReader &reader)
     part.target = parseShapeBoxes(json.value(u"target"_s), 1.0, u"target"_s, partReader);
     part.texture = partReader.string(u"texture"_s);
     part.stretch = partReader.string(u"uv"_s, u"cell"_s) == u"box"_s;
+    part.textureFaces = parseTextureFaces(json.value(u"faces"_s), partReader);
 
     if (partReader.string(u"uv"_s, u"cell"_s) != u"cell"_s && !part.stretch) {
         partReader.fail(u"'uv' must be cell or box"_s);

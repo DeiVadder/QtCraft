@@ -73,8 +73,13 @@ bool QcHunger::eat(int points, double modifier)
     if (points <= 0 || food() >= maxFood) {
         return false;
     }
-    feed(points, points * std::max(0.0, finiteOrZero(modifier)) * 2.0);
+    feed(points, mealSaturation(points, modifier));
     return true;
+}
+
+double QcHunger::mealSaturation(int points, double modifier)
+{
+    return points * std::max(0.0, finiteOrZero(modifier)) * 2.0;
 }
 
 void QcHunger::feed(int points, double saturation)

@@ -2,7 +2,7 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [Getting started](#chapter-qtcraft-basics) · [Adventure guide](#chapter-qtcraft-advancements) · [Controls](#chapter-qtcraft-controls) · [Mining](#chapter-qtcraft-mining) · [Building](#chapter-qtcraft-building) · [Crafting](#chapter-qtcraft-crafting) · [Furnace and fuel](#chapter-qtcraft-smelting) · [Brewing](#chapter-qtcraft-brewing) · [Food and hunger](#chapter-qtcraft-hunger) · [Farming](#chapter-qtcraft-farming) · [Boats](#chapter-qtcraft-boats) · [Signal Dust](#chapter-qtcraft-signal) · [Rails and Minecarts](#chapter-qtcraft-rails) · [Health and damage](#chapter-qtcraft-health) · [Fire](#chapter-qtcraft-fire) · [Weather](#chapter-qtcraft-weather) · [Villages](#chapter-qtcraft-villages) · [Villagers](#chapter-qtcraft-villagers) · [Trading](#chapter-qtcraft-trading) · [Archery](#chapter-qtcraft-archery) · [Explosives](#chapter-qtcraft-explosives) · [Nether blocks](#chapter-qtcraft-nether_blocks) · [Portals](#chapter-qtcraft-portals) · [Death and respawn](#chapter-qtcraft-death) · [The Nether](#chapter-qtcraft-nether) · [Experience](#chapter-qtcraft-experience) · [Starting in the Nether](#chapter-qtcraft-nether_start) · [Netherite](#chapter-qtcraft-netherite) · [The Charred Hydra](#chapter-qtcraft-charred_hydra) · [The Beacon](#chapter-qtcraft-beacon) · [The End](#chapter-qtcraft-end) · [Creatures](#chapter-qtcraft-creatures) · [The world](#chapter-qtcraft-world) · [Maps](#chapter-qtcraft-maps) · [Switching a world to a new generator](#chapter-qtcraft-generator_switch) · [Backpack](#chapter-qtcraft-backpack) · [Creative mode](#chapter-qtcraft-creative) · [Spectator mode](#chapter-qtcraft-spectator) · [Adventure mode](#chapter-qtcraft-adventure) · [Game rules](#chapter-qtcraft-rules) · [Commands](#chapter-qtcraft-commands) · [Multiplayer](#chapter-qtcraft-multiplayer) · [Texture packs](#chapter-qtcraft-texture_packs) · [Music](#chapter-qtcraft-music)
+**QtCraft:** [Getting started](#chapter-qtcraft-basics) · [Adventure guide](#chapter-qtcraft-advancements) · [Controls](#chapter-qtcraft-controls) · [Mining](#chapter-qtcraft-mining) · [Building](#chapter-qtcraft-building) · [Crafting](#chapter-qtcraft-crafting) · [Furnace and fuel](#chapter-qtcraft-smelting) · [Brewing](#chapter-qtcraft-brewing) · [Food and hunger](#chapter-qtcraft-hunger) · [Farming](#chapter-qtcraft-farming) · [Bees and Honey](#chapter-qtcraft-bees) · [Boats](#chapter-qtcraft-boats) · [Signal Dust](#chapter-qtcraft-signal) · [Rails and Minecarts](#chapter-qtcraft-rails) · [Health and damage](#chapter-qtcraft-health) · [Fire](#chapter-qtcraft-fire) · [Weather](#chapter-qtcraft-weather) · [Villages](#chapter-qtcraft-villages) · [Villagers](#chapter-qtcraft-villagers) · [Trading](#chapter-qtcraft-trading) · [Archery](#chapter-qtcraft-archery) · [Explosives](#chapter-qtcraft-explosives) · [Nether blocks](#chapter-qtcraft-nether_blocks) · [Portals](#chapter-qtcraft-portals) · [Death and respawn](#chapter-qtcraft-death) · [The Nether](#chapter-qtcraft-nether) · [Experience](#chapter-qtcraft-experience) · [Starting in the Nether](#chapter-qtcraft-nether_start) · [Netherite](#chapter-qtcraft-netherite) · [The Charred Hydra](#chapter-qtcraft-charred_hydra) · [The Beacon](#chapter-qtcraft-beacon) · [The End](#chapter-qtcraft-end) · [Creatures](#chapter-qtcraft-creatures) · [The world](#chapter-qtcraft-world) · [Maps](#chapter-qtcraft-maps) · [Switching a world to a new generator](#chapter-qtcraft-generator_switch) · [Backpack](#chapter-qtcraft-backpack) · [Creative mode](#chapter-qtcraft-creative) · [Spectator mode](#chapter-qtcraft-spectator) · [Adventure mode](#chapter-qtcraft-adventure) · [Game rules](#chapter-qtcraft-rules) · [Commands](#chapter-qtcraft-commands) · [Multiplayer](#chapter-qtcraft-multiplayer) · [Texture packs](#chapter-qtcraft-texture_packs) · [Music](#chapter-qtcraft-music)
 
 ## QtCraft
 
@@ -286,6 +286,32 @@ Bread from three wheat, baked potatoes from the furnace, pumpkin pie from a pump
 **See also**
 
 [Wooden hoe](tools.md#item-qtcraft-wooden_hoe), [Farmland](blocks.md#block-qtcraft-farmland), [Wheat seeds](items.md#item-qtcraft-wheat_seeds), [Wheat crop](blocks.md#block-qtcraft-wheat_crop), [Carrot](food.md#item-qtcraft-carrot), [Potato](food.md#item-qtcraft-potato), [Pumpkin stem](blocks.md#block-qtcraft-pumpkin_stem), [Melon stem](blocks.md#block-qtcraft-melon_stem), [Bone meal](items.md#item-qtcraft-bone_meal), [Bread](food.md#item-qtcraft-bread), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep)
+
+### <a id="chapter-qtcraft-bees"></a>Bees and Honey
+
+**Bees**
+
+**Bees** live in **bee nests** on oak and birch trees, most often in the plains and the flower valley. By day without rain they fly to flowers near their nest, hover at one until they carry yellow **pollen** and bring it home; on the way a bee with pollen now and then makes a crop below it grow. At night and in the rain they stay inside. A bee follows you when you hold a flower, and two bees fed with flowers get a young one.
+
+**Nests and beehives**
+
+A nest or **beehive** holds up to three bees. Craft a beehive from three planks, three **honeycombs** and three planks; bees without a home move in when they find it. Each bee that comes home with pollen fills the hive with honey, up to five levels; a comparator reads the level.
+
+**Harvest**
+
+A hive is full at the fifth level. Use **shears** on it for three honeycombs, or a **glass bottle** for a **honey bottle**; the hive is empty again. A honey bottle stills six points of hunger and cures **poison**. A dispenser with shears or bottles harvests a full hive in front of it.
+
+**Smoke and anger**
+
+Harvest a hive without a **lit campfire** at most five blocks below it, and the bees come out and attack you, together with every bee around. A bee you hit calls the others too. An angry bee stings once and poisons you; then it has lost its sting and dies within a minute. The smoke rises only through blocks without a solid shape.
+
+**Moving a hive**
+
+Break a nest or beehive with a **silk touch** tool to keep the bees and the honey inside its item; placed again, the hive has them back. Without silk touch the bees come out and the bees around attack you, even over a campfire, and a nest drops nothing. Pistons do not move hives.
+
+**See also**
+
+[Bee nest](blocks.md#block-qtcraft-bee_nest), [Beehive](blocks.md#block-qtcraft-beehive), [Honeycomb](items.md#item-qtcraft-honeycomb), [Honey bottle](food.md#item-qtcraft-honey_bottle), [Shears](items.md#item-qtcraft-shears), [Glass bottle](items.md#item-qtcraft-glass_bottle), [Campfire](blocks.md#block-qtcraft-campfire)
 
 ### <a id="chapter-qtcraft-boats"></a>Boats
 

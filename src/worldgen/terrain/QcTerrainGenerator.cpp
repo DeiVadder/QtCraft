@@ -11,6 +11,7 @@
 #include "worldgen/terrain/QcOreVeins.h"
 #include "worldgen/terrain/QcTerrainColumnGrid.h"
 #include "worldgen/terrain/QcTerrainMath.h"
+#include "worldgen/terrain/QcTreeNests.h"
 #include "worldgen/terrain/QcTreeShape.h"
 #include "worldgen/towers/QcCoastalTowerGenerator.h"
 #include "worldgen/villages/QcVillageGenerator.h"
@@ -475,9 +476,12 @@ void QcTerrainGenerator::placeOres(QcChunk &chunk, const QcTerrainColumnGrid &co
     }
 }
 
-void QcTerrainGenerator::placeFeature(QcChunk &chunk, const Feature &feature, QcBlockPos base, double random) const
+void QcTerrainGenerator::placeFeature(QcChunk &chunk, const Feature &feature, QcBlockPos base, double random, double nests) const
 {
     QcTreeShape::buildInChunk(chunk, feature.shape, base, random, m_seed);
+    if (version() >= QcTreeNests::firstVersion && QcTreeNests::chosen(nests, feature.seed, base)) {
+        QcTreeNests::placeInChunk(chunk, feature.shape, base, random, m_seed);
+    }
 }
 
 std::optional<int> QcTerrainGenerator::chosenFeature(const Column &column, int x, int z, Spot spot) const
@@ -561,7 +565,7 @@ void QcTerrainGenerator::placeFeatureInColumn(QcChunk &chunk, const QcTerrainCol
         }
         return;
     }
-    placeFeature(chunk, feature, {x, top + 1, z}, qcPositionRandom(feature.seed, x, 1, z));
+    placeFeature(chunk, feature, {x, top + 1, z}, qcPositionRandom(feature.seed, x, 1, z), m_definitions.biomes[info.biome].beeNests);
 }
 
 void QcTerrainGenerator::placeFeatureOnWater(QcChunk &chunk, const Column &column, const QList<bool> &carved, int x, int z) const
@@ -587,7 +591,7 @@ void QcTerrainGenerator::placeFeatureOnWater(QcChunk &chunk, const Column &colum
     if ((!feature.ground.isEmpty() && !feature.ground.contains(surface)) || chunk.block(localX, seaLevel(), localZ) != qcAirBlockId) {
         return;
     }
-    placeFeature(chunk, feature, {x, seaLevel(), z}, qcPositionRandom(feature.seed, x, 1, z));
+    placeFeature(chunk, feature, {x, seaLevel(), z}, qcPositionRandom(feature.seed, x, 1, z), 0.0);
 }
 
 void QcTerrainGenerator::placeFeatures(QcChunk &chunk, const QcTerrainColumnGrid &columns, const QList<bool> &carved,

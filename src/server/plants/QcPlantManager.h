@@ -16,6 +16,7 @@
 
 #include <functional>
 #include <memory>
+#include <utility>
 
 /*! \brief Living plants on the server: leaves of trees decay when no trunk is near any more, and
     planted saplings grow into the tree feature they name.
@@ -80,6 +81,10 @@ public:
         \a dt seconds in \a world, with \a actions. */
     void tick(const QcBlockAccess &world, QcBlockEntities &entities, double dt, const Actions &actions);
 
+    /*! Returns the bee nests that trees grown since the last call hung on their trunks (decision
+        E-1282) and forgets them; QcServerBees moves bees into them. */
+    [[nodiscard]] QList<QcBlockPos> takeGrownNests() { return std::exchange(m_grownNests, {}); }
+
     /*! Returns the number of leaf checks waiting. */
     qsizetype pendingCheckCount() const { return m_pending.size(); }
     /*! Sets the leaf limits: \a decays and \a checks per tick and \a pending checks waiting. */
@@ -114,6 +119,11 @@ private:
     // Grows `tree` on `base` where the `saplings` stand; false without room.
     bool growTree(const QcTreeShape::Params &tree, QcBlockPos base, const QList<QcBlockPos> &saplings, const QcBlockAccess &world,
                   const SetBlock &setBlock);
+    // Hangs the bee nest of `tree` grown on `base` with `random` when a flower grows near
+    // (QcTreeNests::saplingChance).
+    void hangNest(const QcTreeShape::Params &tree, QcBlockPos base, double random, const QcBlockAccess &world, const SetBlock &setBlock);
+    // Whether a flower grows in the 5×5 cells around `base`, from a block below to one above.
+    [[nodiscard]] bool flowerNear(QcBlockPos base, const QcBlockAccess &world) const;
 
     std::shared_ptr<const QcContentRegistry> m_content;
     quint64 m_seed = 0;
@@ -131,4 +141,5 @@ private:
     qint64 m_checksPerTick = maxChecksPerTick;
     qint64 m_pendingLimit = maxPendingChecks;
     double m_time = 0.0;
+    QList<QcBlockPos> m_grownNests;
 };

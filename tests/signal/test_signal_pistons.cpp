@@ -257,6 +257,28 @@ private slots:
         QCOMPARE(droppedCount(item("qtcraft:torch")), 1);
     }
 
+    void pistonsDoNotMoveHives()
+    {
+        // Nests and hives keep their bees in place: pistons neither push nor pull them (decision
+        // E-1283).
+        buildArea();
+        put(0, 0, 3, u"lever[attach=floor]"_s);
+        put(1, 0, 3, u"signal_piston[facing=east]"_s);
+        put(2, 0, 3, u"beehive[facing=south,honey_level=2]"_s);
+        put(0, 0, 6, u"lever[attach=floor]"_s);
+        put(1, 0, 6, u"signal_piston[facing=east]"_s);
+        put(2, 0, 6, u"bee_nest[facing=south,honey_level=0]"_s);
+        ticks(1);
+
+        flip(0, 0, 3);
+        flip(0, 0, 6);
+        ticks(2);
+        QVERIFY(!flag(1, 0, 3, u"extended"_s));
+        QVERIFY(!flag(1, 0, 6, u"extended"_s));
+        QVERIFY(isBlock(2, 0, 3, "beehive"));
+        QVERIFY(isBlock(2, 0, 6, "bee_nest"));
+    }
+
     void stickyPistonPullsItsBlockBack()
     {
         buildArea();

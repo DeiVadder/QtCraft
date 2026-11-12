@@ -142,8 +142,10 @@ QList<QcDispenserActions::Shot> QcDispenserActions::use(const QList<Shot> &shots
     QHash<QcBlockPos, int> actionsOn;
     for (const Shot &shot : shots) {
         const bool uses = content.block(m_state.world().blockAt(shot.dispenser).value_or(qcAirBlockId)).signal.usesItems;
-        const QcDispenseAction action = content.item(shot.unit.item).dispense;
-        acts.append(uses && action != QcDispenseAction::Throw);
+        const QcItemDefinition &item = content.item(shot.unit.item);
+        const QcDispenseAction action = item.dispense;
+        // Shears and bottles try a hive in front first (harvestHive), else they are thrown.
+        acts.append(uses && (action != QcDispenseAction::Throw || item.carves || item.bottles));
         // A shot needs no cell of its own: arrows of two dispensers may fly through the same one.
         if (acts.constLast() && action != QcDispenseAction::Shoot) {
             ++actionsOn[qcNeighbour(shot.dispenser, shot.facing)];
@@ -175,6 +177,9 @@ QList<QcDispenserActions::Shot> QcDispenserActions::use(const QList<Shot> &shots
 
 bool QcDispenserActions::useOne(const Shot &shot, QcInventoryAccess &access)
 {
+    if (harvestHive(shot, access)) {
+        return true;
+    }
     switch (m_state.content().item(shot.unit.item).dispense) {
     case QcDispenseAction::PlaceLiquid:
         return placeLiquid(shot, access);
@@ -304,23 +309,49 @@ bool QcDispenserActions::equip(const Shot &shot, QcInventoryAccess &access)
 
 bool QcDispenserActions::ignite(const Shot &shot, QcInventoryAccess &access)
 {
-    const QcItemDefinition &item = m_state.content().item(shot.unit.item);
     if (!m_ignite || !m_ignite(qcNeighbour(shot.dispenser, shot.facing))) {
         return false;
     }
 
+    wear(shot, access);
+    return true;
+}
+
+void QcDispenserActions::wear(const Shot &shot, QcInventoryAccess &access)
+{
     // The shot's slot is the one aim() found filled, so taking from it cannot fail; the worn tool
     // goes back into it (a stack of one, so the slot is empty now).
     [[maybe_unused]] const bool taken = access.take(shot.dispenser, shot.slot, 1);
+    const QcItemDefinition &item = m_state.content().item(shot.unit.item);
     QcItemStack worn = shot.unit;
     if (item.durability > 0 && ++worn.damage >= item.durability) {
-        return true;
+        return;
     }
     if (!access.put(shot.dispenser, shot.slot, worn)) {
         Shot rest = shot;
         rest.unit = worn;
         rest.slot = -1;
         throwItem(rest, access);
+    }
+}
+
+bool QcDispenserActions::harvestHive(const Shot &shot, QcInventoryAccess &access)
+{
+    const QcItemDefinition &item = m_state.content().item(shot.unit.item);
+    if (!m_harvestHive || (!item.carves && !item.bottles)) {
+        return false;
+    }
+    const QcBlockPos front = qcNeighbour(shot.dispenser, shot.facing);
+    const QList<QcItemStack> taken = m_harvestHive(front, shot.unit);
+    if (taken.isEmpty()) {
+        return false;
+    }
+
+    if (item.bottles) {
+        exchange(shot, m_state.content().item(taken.first().item).name, access);
+    } else {
+        wear(shot, access);
+        m_blocks.dropStacks(taken, front);
     }
     return true;
 }

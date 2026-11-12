@@ -152,6 +152,15 @@ bool insideShape(const QList<QcAabb> &boxes, const QcAabb &box, QcBlockFace face
     });
 }
 
+// The texture slot the face `face` (of the world) of box `box` of `state` shows; empty for the face
+// texture. A part's slot covers only its faces (QcShapePart::textureFaces), as drawn facing north.
+QString slotOf(const QcBlockState &state, qsizetype box, QcBlockFace face)
+{
+    const auto source = static_cast<unsigned>(state.faceSource[static_cast<std::size_t>(face)]);
+    const unsigned faces = state.boxTextureFaces.value(box, QcShapePart::allFaces);
+    return (faces & (1U << source)) != 0 ? state.boxTextures.value(box) : QString();
+}
+
 // Quads, side covers and crosses of a state that is not the full cube.
 struct Shape
 {
@@ -168,12 +177,12 @@ struct Shape
     Shape shape;
     for (qsizetype b = 0; b < state.boxes.size(); ++b) {
         const QcAabb &box = state.boxes[b];
-        const QString slot = state.boxTextures.value(b);
         const bool stretch = state.boxStretch.value(b);
         for (const QcBlockFace face : qcAllBlockFaces) {
             if (insideShape(state.boxes, box, face)) {
                 continue;
             }
+            const QString slot = slotOf(state, b, face);
             const QRectF uv = slot.isEmpty() ? faceUv[static_cast<std::size_t>(face)] : atlas.uv(block.slotTexture(slot));
             const std::size_t turns = lockTextures ? 0 : state.faceUvTurns[static_cast<std::size_t>(face)];
             const QcBlockRenderTable::Quad quad = makeQuad(box, face, uv, stretch, turns);
@@ -286,8 +295,11 @@ Entry entryOf(const QcContentRegistry &content, const QcTextureAtlas &atlas, QcB
     entry.lightBlockedFaces = state.lightBlockedFaces;
     entry.lightLevel = block.lightLevel;
     entry.material = materialOf(entry);
+    // A full cube shows the slot of its one box where that box has one (the front of a full hive).
     for (const QcBlockFace face : qcAllBlockFaces) {
-        entry.faceUv[static_cast<std::size_t>(face)] = atlas.uv(block.texture(state.faceSource[static_cast<std::size_t>(face)]));
+        const QString slot = state.fullCube ? slotOf(state, 0, face) : QString();
+        const QString &texture = slot.isEmpty() ? block.texture(state.faceSource[static_cast<std::size_t>(face)]) : block.slotTexture(slot);
+        entry.faceUv[static_cast<std::size_t>(face)] = atlas.uv(texture);
     }
     entry.faceUvTurns = state.faceUvTurns;
 

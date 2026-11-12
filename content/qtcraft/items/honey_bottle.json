@@ -1,0 +1,10 @@
+{
+    "name": "honey_bottle",
+    "maxStack": 16,
+    "food": 6,
+    "saturation": 0.1,
+    "cures": [
+        "poison"
+    ],
+    "emptiesTo": "glass_bottle"
+}

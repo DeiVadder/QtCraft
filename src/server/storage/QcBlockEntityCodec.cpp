@@ -119,6 +119,7 @@ public:
         const auto campfires = entriesOf(Table::Campfires, &RecordReader::campfire);
         const auto signs = entriesOf(Table::Signs, &RecordReader::sign);
         const auto beacons = entriesOf(Table::Beacons, &RecordReader::beacon);
+        const auto hives = entriesOf(Table::Hives, &RecordReader::hive);
         const auto furnished = [this](QDataStream &, quint16) {
             m_record.furnished = true;
             return true;
@@ -129,7 +130,7 @@ public:
              known(Table::Memories, memories), known(Table::Scheduled, scheduled), known(Table::Wakes, wakes),
              known(Table::SignalWakes, signalWakes), known(Table::BlockUpdates, updates), known(Table::Fires, fires),
              known(Table::Spawners, spawners), known(Table::Furnished, furnished), known(Table::Campfires, campfires),
-             known(Table::Signs, signs), known(Table::Beacons, beacons)},
+             known(Table::Signs, signs), known(Table::Beacons, beacons), known(Table::Hives, hives)},
             maxTableLength);
         if (!tables) {
             return std::nullopt;
@@ -457,6 +458,15 @@ private:
                && m_beacons.add(entry.pos);
     }
 
+    // The bees in a nest or hive (decision E-1283).
+    bool hive()
+    {
+        const std::optional<QcBlockPos> placed = at();
+        const std::optional<QcHiveData> read = QcHiveData::read(m_stream, QcItemData::maxNameLength);
+        m_record.hives.append({placed.value_or(QcBlockPos()), read ? read->bees : QList<QcHiveBee>()});
+        return placed && read && m_hives.add(*placed);
+    }
+
     QDataStream &m_stream;
     QcStackReader &m_stacks;
     QcBlockEntityRecord &m_record;
@@ -473,6 +483,7 @@ private:
     SeenPositions m_campfires;
     SeenPositions m_signs;
     SeenPositions m_beacons;
+    SeenPositions m_hives;
     quint32 m_tails = 0;
     int m_droppedTails = 0;
 };

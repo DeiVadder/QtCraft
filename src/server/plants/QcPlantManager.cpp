@@ -3,8 +3,9 @@
 
 #include "server/plants/QcPlantManager.h"
 
+#include "server/bees/QcBeeRules.h"
 #include "server/core/QcServerLogging.h"
-
+#include "worldgen/terrain/QcTreeNests.h"
 
 #include <algorithm>
 
@@ -252,7 +253,29 @@ bool QcPlantManager::growTree(const QcTreeShape::Params &tree, QcBlockPos base, 
     for (const Placement &placement : std::as_const(placements)) {
         setBlock(placement.pos, placement.block);
     }
+    hangNest(tree, base, random, world, setBlock);
     return true;
+}
+
+void QcPlantManager::hangNest(const QcTreeShape::Params &tree, QcBlockPos base, double random, const QcBlockAccess &world,
+                              const SetBlock &setBlock)
+{
+    if (tree.nest == qcAirBlockId || !flowerNear(base, world) || m_random.generateDouble() >= QcTreeNests::saplingChance) {
+        return;
+    }
+    const std::optional<QcBlockPos> nest = QcTreeNests::spot(tree, base, random, m_seed);
+    if (nest && world.blockAt(*nest) == qcAirBlockId && setBlock(*nest, tree.nest)) {
+        m_grownNests.append(*nest);
+    }
+}
+
+bool QcPlantManager::flowerNear(QcBlockPos base, const QcBlockAccess &world) const
+{
+    static const QList<QcBlockPos> offsets = QcBeeRules::offsetsWithin(2, 1);
+    return std::ranges::any_of(offsets, [&](QcBlockPos offset) {
+        const std::optional<QcBlockId> block = world.blockAt(base.offset(offset.x, offset.y, offset.z));
+        return block && m_content->block(*block).itemTags.contains(QcBeeRules::flowerTag);
+    });
 }
 
 void QcPlantManager::tick(const QcBlockAccess &world, QcBlockEntities &entities, double dt, const Actions &actions)

@@ -30,6 +30,9 @@ bool QcMobCrowd::takesPart(const QcCreature &mob, const QcMobDefinition &definit
     if (m_kind == Members::Hoverers) {
         return definition.hover.has_value() && mob.chasing != 0;
     }
+    if (m_kind == Members::HoverTiers) {
+        return definition.hover.has_value();
+    }
     return !definition.flying && !definition.hover && !definition.aquatic;
 }
 

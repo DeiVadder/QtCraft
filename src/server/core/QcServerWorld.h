@@ -10,6 +10,7 @@
 #include "common/light/QcLightEngine.h"
 #include "common/world/QcBlockAccess.h"
 #include "common/world/QcChunk.h"
+#include "server/bees/QcBeehives.h"
 #include "server/blockentities/QcBlockEntities.h"
 #include "server/blockentities/QcBlockEntityExtras.h"
 #include "server/blockentities/QcSignTexts.h"
@@ -117,6 +118,11 @@ public:
     QcBeacons &beacons() { return m_beacons; }
     /*! Returns the beacons, read-only. */
     const QcBeacons &beacons() const { return m_beacons; }
+    /*! Returns the bee nests and hives of the loaded chunks with their bees (decision E-1283), kept
+        in step like the beacons. */
+    QcBeehives &beehives() { return m_beehives; }
+    /*! Returns the nests and hives, read-only. */
+    const QcBeehives &beehives() const { return m_beehives; }
     /*! Returns which loaded chunks were furnished and the parts of their saved block entities this
         version does not read (decisions E-520, E-440); kept in step with every block set here. */
     QcBlockEntityExtras &blockEntityExtras() { return m_blockEntityExtras; }
@@ -273,6 +279,7 @@ private:
     QcCampfires m_campfires;
     QcSignTexts m_signs;
     QcBeacons m_beacons;
+    QcBeehives m_beehives;
     QcBlockEntityExtras m_blockEntityExtras;
     QHash<QcChunkPos, std::shared_ptr<QcChunk>> m_chunks;
     // Reads the chunks of m_chunks in place (told about every replaced copy).

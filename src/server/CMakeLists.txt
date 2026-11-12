@@ -30,6 +30,15 @@ target_sources(qc_server PRIVATE
     backup/QcChunkRegeneration.h backup/QcChunkRegeneration.cpp
     backup/QcWorldBackup.h backup/QcWorldBackup.cpp
 )
+
+target_sources(qc_server PRIVATE
+    bees/QcBeeBrain.h bees/QcBeeBrain.cpp
+    bees/QcBeehives.h bees/QcBeehives.cpp
+    bees/QcBeeRules.h
+    bees/QcBeeState.h
+    bees/QcHiveHarvest.h bees/QcHiveHarvest.cpp
+    bees/QcServerBees.h bees/QcServerBees.cpp
+)
 target_sources(qc_server PRIVATE
     blockentities/QcBlockEntities.h blockentities/QcBlockEntities.cpp
     blockentities/QcBlockEntityChecks.h blockentities/QcBlockEntityChecks.cpp

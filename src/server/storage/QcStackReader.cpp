@@ -11,6 +11,32 @@
 
 using namespace Qt::StringLiterals;
 
+namespace {
+
+// Reads the enchantments of an item (decision E-864): names the content does not know stay on the
+// item; they do nothing. None for a damaged list.
+std::optional<QList<QcEnchantment>> readEnchantments(QDataStream &in)
+{
+    quint16 count = 0;
+    in >> count;
+    if (count > QcItemData::maxEnchantments) {
+        return std::nullopt;
+    }
+    QList<QcEnchantment> enchantments;
+    for (quint16 i = 0; i < count && in.status() == QDataStream::Ok; ++i) {
+        const std::optional<QString> name = QcComponentFrames::readText(in, QcItemData::maxEnchantmentName);
+        quint16 level = 0;
+        in >> level;
+        if (!name || name->isEmpty() || level == 0) {
+            return std::nullopt;
+        }
+        enchantments.append({*name, std::min(static_cast<int>(level), QcItemData::maxEnchantmentLevel)});
+    }
+    return enchantments;
+}
+
+} // namespace
+
 QcStackReader::QcStackReader(const QcContentRegistry &content, QString path, QcLoadWarnings &warnings)
     : m_content(content)
     , m_path(std::move(path))
@@ -122,23 +148,10 @@ std::optional<QcItemData> QcStackReader::readData(QDataStream &stream, int depth
         data.name = text.value_or(QString());
         return text.has_value();
     };
-    // Enchantments (decision E-864): names the content does not know stay on the item; they do nothing.
     const auto enchantments = [&data](QDataStream &in, quint16) {
-        quint16 count = 0;
-        in >> count;
-        if (count > QcItemData::maxEnchantments) {
-            return false;
-        }
-        for (quint16 i = 0; i < count && in.status() == QDataStream::Ok; ++i) {
-            const std::optional<QString> name = QcComponentFrames::readText(in, QcItemData::maxEnchantmentName);
-            quint16 level = 0;
-            in >> level;
-            if (!name || name->isEmpty() || level == 0) {
-                return false;
-            }
-            data.enchantments.append({*name, std::min(static_cast<int>(level), QcItemData::maxEnchantmentLevel)});
-        }
-        return true;
+        const std::optional<QList<QcEnchantment>> read = readEnchantments(in);
+        data.enchantments = read.value_or(QList<QcEnchantment>{});
+        return read.has_value();
     };
     // Anvil uses (decision E-866), capped like everything the anvil writes.
     const auto priorWork = [&data](QDataStream &in, quint16) {
@@ -147,13 +160,20 @@ std::optional<QcItemData> QcStackReader::readData(QDataStream &stream, int depth
         data.priorWork = std::min(static_cast<int>(uses), QcItemData::maxPriorWork);
         return true;
     };
+    // The honey and bees of a hive taken with silk touch (decision E-1283).
+    const auto hive = [&data](QDataStream &in, quint16) {
+        const std::optional<QcHiveData> read = QcHiveData::read(in, QcItemData::maxNameLength);
+        data.hive = read.value_or(QcHiveData{});
+        return read.has_value();
+    };
     const quint16 version = QcItemDataCodec::version;
     std::optional<QcComponentFrames::ReadComponents> components =
         QcComponentFrames::read(stream, {{static_cast<quint16>(QcItemData::Component::MapId), version, mapId},
                                          {static_cast<quint16>(QcItemData::Component::Contents), version, contents},
                                          {static_cast<quint16>(QcItemData::Component::Name), version, name},
                                          {static_cast<quint16>(QcItemData::Component::Enchantments), version, enchantments},
-                                         {static_cast<quint16>(QcItemData::Component::PriorWork), version, priorWork}});
+                                         {static_cast<quint16>(QcItemData::Component::PriorWork), version, priorWork},
+                                         {static_cast<quint16>(QcItemData::Component::Hive), version, hive}});
     if (!components) {
         return std::nullopt;
     }

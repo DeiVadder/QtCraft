@@ -338,11 +338,26 @@ void QcPlayerHealth::consume(QcServerClient &client)
     }
 
     // Full players do not eat (decision E-039), nor do players with frozen hunger (creative mode,
-    // decision E-282): the survival values stay as they are and the food is not used up.
-    if (client.dead || client.hunger.frozen() || !held || held->food <= 0 || !client.hunger.eat(held->food, held->saturation)) {
+    // decision E-282): the survival values stay as they are and the food is not used up. Food that
+    // cures (honey, decision E-1284) is taken at full hunger too, as the role model's honey bottle.
+    if (client.dead || client.hunger.frozen() || !held || held->food <= 0) {
         return;
     }
+    if (!client.hunger.eat(held->food, held->saturation)) {
+        if (held->cures.isEmpty()) {
+            return;
+        }
+        client.hunger.feed(0, QcHunger::mealSaturation(held->food, held->saturation));
+    }
 
+    // Honey ends poison (decision E-1284); the client hears of it with its health.
+    bool cured = false;
+    for (const QString &effect : held->cures) {
+        cured = client.effects.remove(effect) || cured;
+    }
+    if (cured) {
+        sendHealth(client);
+    }
     // Soup leaves its bowl behind (decision E-212).
     if (!held->emptiesTo.isEmpty() && m_state.content().itemId(held->emptiesTo)) {
         m_inventory.exchangeHeld(client, held->emptiesTo);

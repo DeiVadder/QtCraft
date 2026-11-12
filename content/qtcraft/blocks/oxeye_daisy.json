@@ -14,5 +14,8 @@
     },
     "textures": {
         "all": "oxeye_daisy"
-    }
+    },
+    "tags": [
+        "flowers"
+    ]
 }

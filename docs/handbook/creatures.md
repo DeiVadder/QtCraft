@@ -2,9 +2,26 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [Bristleboar](#mob-qtcraft-bristleboar) · [Caped mannequin](#mob-qtcraft-caped_mannequin) · [Cat](#mob-qtcraft-cat) · [Cave spider](#mob-qtcraft-cave_spider) · [Charred Hydra](#mob-qtcraft-charred_hydra) · [Charred Skeleton](#mob-qtcraft-charred_skeleton) · [Chicken](#mob-qtcraft-chicken) · [Cod](#mob-qtcraft-cod) · [Cow](#mob-qtcraft-cow) · [Dog](#mob-qtcraft-dog) · [Drowned](#mob-qtcraft-drowned) · [Ember Wraith](#mob-qtcraft-ember_wraith) · [Firefly](#mob-qtcraft-firefly) · [Husk](#mob-qtcraft-husk) · [Iron golem](#mob-qtcraft-iron_golem) · [Kjut](#mob-qtcraft-kjut) · [Lava Wader](#mob-qtcraft-lava_wader) · [Little Kjut](#mob-qtcraft-kjut_child) · [Little Magma Slime](#mob-qtcraft-magma_slime_small) · [Magma Slime](#mob-qtcraft-magma_slime) · [Mannequin](#mob-qtcraft-mannequin) · [Ocelot](#mob-qtcraft-ocelot) · [Pig](#mob-qtcraft-pig) · [Rottusk](#mob-qtcraft-rottusk) · [Salmon](#mob-qtcraft-salmon) · [Sand golem](#mob-qtcraft-sand_golem) · [Shade Crystal](#mob-qtcraft-shade_crystal) · [Shade Dragon](#mob-qtcraft-shade_dragon) · [Shade Mite](#mob-qtcraft-shade_mite) · [Shadewalker](#mob-qtcraft-shadewalker) · [Sheep](#mob-qtcraft-sheep) · [Shellward](#mob-qtcraft-shellward) · [Silverfish](#mob-qtcraft-silverfish) · [Skeleton](#mob-qtcraft-skeleton) · [Slime](#mob-qtcraft-slime) · [Spider](#mob-qtcraft-spider) · [Squid](#mob-qtcraft-squid) · [Stray](#mob-qtcraft-stray) · [Tuskling](#mob-qtcraft-tuskling) · [Tuskling Bruiser](#mob-qtcraft-tuskling_bruiser) · [Villager](#mob-qtcraft-villager) · [Wailer](#mob-qtcraft-wailer) · [Witch](#mob-qtcraft-witch) · [Wolf](#mob-qtcraft-wolf) · [Zombie](#mob-qtcraft-zombie)
+**QtCraft:** [Bee](#mob-qtcraft-bee) · [Bristleboar](#mob-qtcraft-bristleboar) · [Caped mannequin](#mob-qtcraft-caped_mannequin) · [Cat](#mob-qtcraft-cat) · [Cave spider](#mob-qtcraft-cave_spider) · [Charred Hydra](#mob-qtcraft-charred_hydra) · [Charred Skeleton](#mob-qtcraft-charred_skeleton) · [Chicken](#mob-qtcraft-chicken) · [Cod](#mob-qtcraft-cod) · [Cow](#mob-qtcraft-cow) · [Dog](#mob-qtcraft-dog) · [Drowned](#mob-qtcraft-drowned) · [Ember Wraith](#mob-qtcraft-ember_wraith) · [Firefly](#mob-qtcraft-firefly) · [Husk](#mob-qtcraft-husk) · [Iron golem](#mob-qtcraft-iron_golem) · [Kjut](#mob-qtcraft-kjut) · [Lava Wader](#mob-qtcraft-lava_wader) · [Little Kjut](#mob-qtcraft-kjut_child) · [Little Magma Slime](#mob-qtcraft-magma_slime_small) · [Magma Slime](#mob-qtcraft-magma_slime) · [Mannequin](#mob-qtcraft-mannequin) · [Ocelot](#mob-qtcraft-ocelot) · [Pig](#mob-qtcraft-pig) · [Rottusk](#mob-qtcraft-rottusk) · [Salmon](#mob-qtcraft-salmon) · [Sand golem](#mob-qtcraft-sand_golem) · [Shade Crystal](#mob-qtcraft-shade_crystal) · [Shade Dragon](#mob-qtcraft-shade_dragon) · [Shade Mite](#mob-qtcraft-shade_mite) · [Shadewalker](#mob-qtcraft-shadewalker) · [Sheep](#mob-qtcraft-sheep) · [Shellward](#mob-qtcraft-shellward) · [Silverfish](#mob-qtcraft-silverfish) · [Skeleton](#mob-qtcraft-skeleton) · [Slime](#mob-qtcraft-slime) · [Spider](#mob-qtcraft-spider) · [Squid](#mob-qtcraft-squid) · [Stray](#mob-qtcraft-stray) · [Tuskling](#mob-qtcraft-tuskling) · [Tuskling Bruiser](#mob-qtcraft-tuskling_bruiser) · [Villager](#mob-qtcraft-villager) · [Wailer](#mob-qtcraft-wailer) · [Witch](#mob-qtcraft-witch) · [Wolf](#mob-qtcraft-wolf) · [Zombie](#mob-qtcraft-zombie)
 
 ## QtCraft
+
+### <a id="mob-qtcraft-bee"></a>Bee
+
+A small striped insect that lives in nests and hives, pollinates flowers and makes honey. It is peaceful until you hit it or rob its hive without smoke; then it stings once, poisons you and dies soon after.
+
+| | |
+|---|---|
+| ID | `qtcraft:bee` |
+| Behaviour | neutral: leaves players alone until one hurts it, then chases and attacks them |
+| Health | 10 health points |
+| Size | 0.7 m wide, 0.6 m tall |
+| Speed | 2 m/s walking, 3 m/s fleeing |
+| Appears | never by itself (/summon, showcase world) |
+| Breeds when fed | [Dandelion](blocks.md#block-qtcraft-dandelion), [Poppy](blocks.md#block-qtcraft-poppy), [Blue orchid](blocks.md#block-qtcraft-blue_orchid), [Allium](blocks.md#block-qtcraft-allium), [Orange tulip](blocks.md#block-qtcraft-orange_tulip), [Pink tulip](blocks.md#block-qtcraft-pink_tulip), [Oxeye daisy](blocks.md#block-qtcraft-oxeye_daisy), [Cornflower](blocks.md#block-qtcraft-cornflower), [Lily of the valley](blocks.md#block-qtcraft-lily_of_the_valley) |
+| Breeding | again after 5 min, young grow up in 20 min |
+| Drops | nothing |
+| Pack | strike one and the others within 48 m chase you too |
 
 ### <a id="mob-qtcraft-bristleboar"></a>Bristleboar
 

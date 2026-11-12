@@ -1,0 +1,8 @@
+{
+    "name": "bee_body",
+    "pattern": "noise",
+    "primary": "#e8b830",
+    "secondary": "#c8901c",
+    "variation": 0.12,
+    "seed": 9801
+}

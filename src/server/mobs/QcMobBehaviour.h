@@ -5,6 +5,7 @@
 
 #include "common/core/QcCreatureKindId.h"
 #include "common/physics/QcBodyPush.h"
+#include "server/bees/QcBeeBrain.h"
 #include "server/bosses/QcDragonBrain.h"
 #include "server/bosses/QcHydraBrain.h"
 #include "server/golems/QcGolemBrain.h"
@@ -48,7 +49,11 @@ public:
     const QcPathPlanner &paths() const { return m_paths; }
     /*! Sets the thresholds of the AI tiers to \a throttled and \a idle (QcServerLimits
         crowdThrottled, crowdIdle). */
-    void setCrowdLimits(qint64 throttled, qint64 idle) { m_crowd.setThresholds(throttled, idle); }
+    void setCrowdLimits(qint64 throttled, qint64 idle)
+    {
+        m_crowd.setThresholds(throttled, idle);
+        m_hoverTiers.setThresholds(throttled, idle);
+    }
     /*! Returns the crowds as the last tick counted them. */
     const QcMobCrowd &crowd() const { return m_crowd; }
     /*! \brief Creatures that thought fully, throttled and not at all in the last tick (tests,
@@ -155,12 +160,16 @@ private:
     QcHydraBrain m_hydras;
     QcShellBrain m_shells;
     QcDragonBrain m_dragons;
+    // Bees (decision E-1280); they ask the villagers' weather whether it rains on them.
+    QcBeeBrain m_bees;
     // The brain and the path rules of every kind, indexed by type.
     std::vector<QcMobBrain *> m_brains;
     std::vector<QcPathRules> m_rules;
     QcMobCrowd m_crowd;
     // Hoverers push apart among themselves (decision E-839).
     QcMobCrowd m_hoverers{QcMobCrowd::Members::Hoverers};
+    // The AI tiers of hoverers, by the number of hoverers in their cell (decision E-1280).
+    QcMobCrowd m_hoverTiers{QcMobCrowd::Members::HoverTiers};
     // Water creatures (decision E-502).
     QcFishSwimming m_fish;
     // The bodies of the players that push walkers in this tick (decision E-882): alive, not in a

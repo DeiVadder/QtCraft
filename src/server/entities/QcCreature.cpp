@@ -24,16 +24,22 @@ void QcCreature::addBrainState(const QcMobDefinition &definition)
         golem.emplace();
     } else if (definition.ai == Ai::Shell) {
         shell.emplace();
+    } else if (definition.ai == Ai::Bee) {
+        bee.emplace();
     }
-    // The shade dragon and its crystals stay with the world (decision E-1231).
-    if (definition.ai == Ai::Dragon || definition.ai == Ai::Crystal) {
+    // The shade dragon and its crystals stay with the world (decision E-1231), so do bees, which
+    // never despawn in the role model (decision E-1281).
+    if (definition.ai == Ai::Dragon || definition.ai == Ai::Crystal || definition.ai == Ai::Bee) {
         persistent = true;
     }
 }
 
-void QcCreature::restoreBrainState(const QcMobDefinition &definition, bool playerBuilt, qint32 hydraCharge)
+void QcCreature::restoreBrainState(const QcMobDefinition &definition, bool playerBuilt, qint32 hydraCharge, const std::optional<QcBeeRecord> &record)
 {
     addBrainState(definition);
+    if (bee && record) {
+        bee->restore(*record);
+    }
     if (golem) {
         golem->playerBuilt = playerBuilt;
     }

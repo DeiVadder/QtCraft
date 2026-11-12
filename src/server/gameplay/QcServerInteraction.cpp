@@ -100,8 +100,10 @@ void QcServerInteraction::finishMining(QcServerClient &client, QcBlockPos pos)
         return;
     }
 
-    // Drops fall into the world as items (decision E-028).
+    // Drops fall into the world as items (decision E-028). The bees of a nest or hive come out at
+    // the player before it goes (decision E-1283).
     disarmCutWire();
+    m_parts.animals.bees().brokenBy(pos, client.id, heldStack);
     m_parts.blocks.breakBlock(pos, QcMining::canHarvest(definition, held), heldStack);
     m_state.advancements().trigger(client, {.trigger = QcAdvancementTrigger::BlockBroken, .block = definition.name});
     // Gold and containers the creatures that barter guard (decision E-1081).
@@ -235,6 +237,11 @@ bool QcServerInteraction::useClickedBlock(QcServerClient &client, QcBlockPos tar
         return true;
     }
 
+    // Shears and glass bottles harvest full nests and hives (decision E-1283).
+    if (clickedBlock && !client.sneaking && QcLineOfSight::isWithinReach(client, target) && m_parts.animals.bees().harvest().use(client, target)) {
+        return true;
+    }
+
     // Levers, buttons and repeaters (decision E-339); a spammed switch is ignored beyond its budget.
     if (clickedBlock && m_state.content().block(*clickedBlock).signal.isUsable() && !client.sneaking && QcLineOfSight::isWithinReach(client, target)) {
         if (client.input.rateLimiter.allow(QcRateLimiter::Kind::Switch, m_state.clock().playerTimeNs())) {
@@ -345,6 +352,8 @@ void QcServerInteraction::applyPlacement(QcServerClient &client, const QcItemDef
     if (placedStack.hasContents()) {
         m_parts.blocks.dropStacks(m_state.blockEntities().fillPortable(target, placedStack), target);
     }
+    // A nest or hive taken with silk touch gets its honey and bees back (decision E-1283).
+    m_parts.animals.bees().harvest().placed(target, placedStack);
     // A chest or furnace placed from a named item keeps the name (decision E-873).
     if (!placedStack.name().isEmpty()) {
         m_state.blockEntities().setName(target, placedStack.name());

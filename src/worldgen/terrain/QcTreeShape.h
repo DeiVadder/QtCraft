@@ -57,6 +57,8 @@ struct Params
         none. \qcshared */
     QcBlockId glow = qcAirBlockId;
     QcBlockId hanging = qcAirBlockId;
+    /*! Trees: the bee nest facing south that QcTreeNests hangs on the trunk; air for none. */
+    QcBlockId nest = qcAirBlockId;
 
     /*! Returns whether the crown is a giant one. Giant trees stand on four trunk blocks:
         \c {base} and the blocks east, south and south-east of it. */

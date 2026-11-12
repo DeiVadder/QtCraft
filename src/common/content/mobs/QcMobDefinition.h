@@ -134,7 +134,9 @@ struct QcMobDefinition
         (only with \c {hostile}, \c {shell} and \c {archer}, decision E-1210), the dragon flies
         through blocks in the phases of its fight (only with \c {hostile}, \c {flying} and
         \c {dragon}, decision E-1231), crystals float where they are and heal it (only with
-        \c {flying} and \c {crystal}, decision E-1232). Server side only. */
+        \c {flying} and \c {crystal}, decision E-1232), bees fly between flowers and their hive
+        and sting who angers them (only with \c {hover} and without \c {hostile}, decision
+        E-1280). Server side only. */
     enum class Ai : quint8 {
         Passive, // wanders and flees
         Hostile, // chases players
@@ -147,7 +149,8 @@ struct QcMobDefinition
         Hydra, // the three-headed boss: flies and shoots skulls
         Shell, // sits in a shell, opens and shoots
         Dragon, // the boss of the End: flies through blocks in phases
-        Crystal // floats where it is and heals the dragon
+        Crystal, // floats where it is and heals the dragon
+        Bee // flies between flowers and its hive, stings when angry
     };
     /*! Its AI (\c {"ai"}); without the key: Villager for villagers, Hostile for hostile
         creatures, else Passive. */

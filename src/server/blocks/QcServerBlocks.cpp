@@ -7,9 +7,12 @@
 #include "common/blockrules/QcRails.h"
 #include "common/gameplay/QcDropRolls.h"
 #include "common/gameplay/QcEnchanting.h"
+#include "server/bees/QcBeehives.h"
+#include "server/bees/QcBeeRules.h"
 #include "server/blocks/QcBlockUpdateQueue.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"
+#include "server/core/QcServerWorld.h"
 #include "server/items/QcServerExperience.h"
 #include "server/mobs/QcInfestation.h"
 
@@ -102,6 +105,8 @@ void QcServerBlocks::breakBlock(QcBlockPos pos, bool drops, const QcItemStack &t
     const bool carriesContents = m_state.blockEntities().carriesContents(pos, *previous);
     // A named chest or furnace drops its item with the name (decision E-873).
     const QString name = m_state.blockEntities().nameAt(pos);
+    // A nest or hive taken whole keeps its honey and bees; else they come out (decision E-1283).
+    const std::optional<QcHiveData> hive = drops ? takeHive(pos, *previous, tool) : std::nullopt;
 
     setAndBroadcast(pos, qcAirBlockId);
     if (m_state.world().blockAt(pos) != qcAirBlockId) {
@@ -117,7 +122,10 @@ void QcServerBlocks::breakBlock(QcBlockPos pos, bool drops, const QcItemStack &t
     // The upper half of a door and the head of a bed drop nothing: the other half carries the item.
     const bool secondHalf = (definition.door && content.property(*previous, u"half"_s) == u"top"_s)
                             || (definition.bed && content.property(*previous, u"part"_s) == u"head"_s);
-    if (drops && !secondHalf && !carriesContents) {
+    const std::optional<QcItemId> hiveItem = hive ? content.itemId(definition.silkTouchDrop) : std::nullopt;
+    if (hiveItem) {
+        dropStacks({QcItemStack{*hiveItem, 1, 0}.withHive(*hive)}, pos);
+    } else if (drops && !secondHalf && !carriesContents) {
         dropBlockItems(*previous, pos, name, tool);
         if (doubleSlab) {
             dropBlockItems(*previous, pos, {}, tool);
@@ -181,6 +189,16 @@ void QcServerBlocks::dropItemsWithoutExperience(QcBlockId block, QcBlockPos pos,
             }
         }
     }
+}
+
+std::optional<QcHiveData> QcServerBlocks::takeHive(QcBlockPos pos, QcBlockId block, const QcItemStack &tool)
+{
+    QcBeehives &hives = m_state.world().beehives();
+    if (!hives.isHive(block) || !takesWhole(block, tool)) {
+        return std::nullopt;
+    }
+    const int honey = m_state.content().property(block, QString(QcBeeRules::honeyProperty)).toInt();
+    return QcHiveData{.honeyLevel = std::clamp(honey, 0, QcHiveData::maxHoney), .bees = hives.takeWhole(pos)};
 }
 
 bool QcServerBlocks::takesWhole(QcBlockId block, const QcItemStack &tool) const

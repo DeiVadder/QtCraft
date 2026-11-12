@@ -213,6 +213,9 @@ QcMsg::EntityMove QcEntitySync::seen(const QcEntity &entity) const
         if (creature.saddled) {
             now.flags = static_cast<quint16>(now.flags | QcMsg::Saddled);
         }
+        if (creature.bee && creature.bee->pollen) {
+            now.flags = static_cast<quint16>(now.flags | QcMsg::Pollen);
+        }
         if (creature.hydra && QcHydraRules::showsArmour(creature, m_state.content().mobs()[creature.type])) {
             now.flags = static_cast<quint16>(now.flags | QcMsg::Armoured);
         }

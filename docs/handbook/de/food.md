@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Apfel](#item-qtcraft-apple) · [Brot](#item-qtcraft-bread) · [Gebratener Kabeljau](#item-qtcraft-cooked_cod) · [Gebratener Lachs](#item-qtcraft-cooked_salmon) · [Gebratenes Hammelfleisch](#item-qtcraft-cooked_mutton) · [Gebratenes Hühnchen](#item-qtcraft-cooked_chicken) · [Gebratenes Schweinefleisch](#item-qtcraft-cooked_porkchop) · [Goldene Karotte](#item-qtcraft-golden_carrot) · [Karotte](#item-qtcraft-carrot) · [Kartoffel](#item-qtcraft-potato) · [Kürbiskuchen](#item-qtcraft-pumpkin_pie) · [Melonenscheibe](#item-qtcraft-melon_slice) · [Ofenkartoffel](#item-qtcraft-baked_potato) · [Pilzsuppe](#item-qtcraft-mushroom_stew) · [Roher Kabeljau](#item-qtcraft-raw_cod) · [Roher Lachs](#item-qtcraft-raw_salmon) · [Rohes Hammelfleisch](#item-qtcraft-raw_mutton) · [Rohes Hühnchen](#item-qtcraft-raw_chicken) · [Rohes Rindfleisch](#item-qtcraft-raw_beef) · [Rohes Schweinefleisch](#item-qtcraft-raw_porkchop) · [Steak](#item-qtcraft-cooked_beef) · [Verrottetes Fleisch](#item-qtcraft-rotten_flesh)
+**QtCraft:** [Apfel](#item-qtcraft-apple) · [Brot](#item-qtcraft-bread) · [Gebratener Kabeljau](#item-qtcraft-cooked_cod) · [Gebratener Lachs](#item-qtcraft-cooked_salmon) · [Gebratenes Hammelfleisch](#item-qtcraft-cooked_mutton) · [Gebratenes Hühnchen](#item-qtcraft-cooked_chicken) · [Gebratenes Schweinefleisch](#item-qtcraft-cooked_porkchop) · [Goldene Karotte](#item-qtcraft-golden_carrot) · [Honigflasche](#item-qtcraft-honey_bottle) · [Karotte](#item-qtcraft-carrot) · [Kartoffel](#item-qtcraft-potato) · [Kürbiskuchen](#item-qtcraft-pumpkin_pie) · [Melonenscheibe](#item-qtcraft-melon_slice) · [Ofenkartoffel](#item-qtcraft-baked_potato) · [Pilzsuppe](#item-qtcraft-mushroom_stew) · [Roher Kabeljau](#item-qtcraft-raw_cod) · [Roher Lachs](#item-qtcraft-raw_salmon) · [Rohes Hammelfleisch](#item-qtcraft-raw_mutton) · [Rohes Hühnchen](#item-qtcraft-raw_chicken) · [Rohes Rindfleisch](#item-qtcraft-raw_beef) · [Rohes Schweinefleisch](#item-qtcraft-raw_porkchop) · [Steak](#item-qtcraft-cooked_beef) · [Verrottetes Fleisch](#item-qtcraft-rotten_flesh)
 
 ## QtCraft
 
@@ -167,6 +167,17 @@ Eine Karotte in acht Goldnuggets. Sie macht gut satt und ist die Zutat für Trä
 | [Goldnugget](items.md#item-qtcraft-gold_nugget) | [Goldnugget](items.md#item-qtcraft-gold_nugget) | [Goldnugget](items.md#item-qtcraft-gold_nugget) | [Goldene Karotte](#item-qtcraft-golden_carrot) |
 | [Goldnugget](items.md#item-qtcraft-gold_nugget) | [Karotte](#item-qtcraft-carrot) | [Goldnugget](items.md#item-qtcraft-gold_nugget) |  |
 | [Goldnugget](items.md#item-qtcraft-gold_nugget) | [Goldnugget](items.md#item-qtcraft-gold_nugget) | [Goldnugget](items.md#item-qtcraft-gold_nugget) |  |
+
+### <a id="item-qtcraft-honey_bottle"></a>Honigflasche
+
+Honig aus einem vollen Stock, mit einer Glasflasche genommen. Er stillt Hunger und heilt Gift; die Flasche bleibt.
+
+| | |
+|---|---|
+| ID | `qtcraft:honey_bottle` |
+| Stapelgröße | 16 |
+| Nahrung | 6 Nahrungspunkte |
+| Danach | [Glasflasche](items.md#item-qtcraft-glass_bottle) |
 
 ### <a id="item-qtcraft-carrot"></a>Karotte
 

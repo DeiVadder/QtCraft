@@ -20,6 +20,7 @@
 #include "common/content/registry/QcJsonFieldReader.h"
 #include "common/content/registry/QcSoundKeys.h"
 #include "common/content/worldgen/QcAtmosphereParser.h"
+#include "common/gameplay/QcHiveBees.h"
 
 #include <QJsonArray>
 
@@ -598,6 +599,9 @@ void BlockReader::readNamedObjects()
         m_block.anchor.charged = nested.name(u"charged"_s, m_namespace);
         m_block.anchor.spent = nested.name(u"spent"_s, m_namespace);
         m_block.anchor.fuel = nested.name(u"fuel"_s, m_namespace);
+    });
+    m_reader.nestedObject(u"hive"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
+        m_block.hiveBees = nested.integer(u"bees"_s, 3, 1, QcHiveData::maxBees);
     });
     m_reader.nestedObject(u"campfire"_s, [this](const QJsonObject &json, QcJsonFieldReader &nested) {
         m_block.campfire = QcCookingParser::parseCampfire(json, nested, m_namespace);

@@ -58,6 +58,7 @@ QcMobManager::Stored QcMobManager::storedOf(const QcCreature &mob)
     stored.kept = mob.kept;
     stored.playerBuilt = mob.golem && mob.golem->playerBuilt;
     stored.hydraCharge = mob.hydra ? mob.hydra->chargeTicks : 0;
+    stored.bee = mob.bee ? std::optional<QcBeeRecord>(mob.bee->record()) : std::nullopt;
     if (mob.dragon) {
         stored.dragonPhase = mob.dragon->phase;
         stored.dragonTicks = mob.dragon->phaseTicks;
@@ -134,7 +135,7 @@ void QcMobManager::restore(const QList<Stored> &mobs, const QSet<QcChunkPos> &po
         *m_nextUid = std::max(*m_nextUid, stored.uid + 1);
         mob.uid = uniqueUid(stored.uid, uids);
         uids.insert(mob.uid);
-        mob.restoreBrainState(m_content->mobs()[stored.type], stored.playerBuilt, stored.hydraCharge);
+        mob.restoreBrainState(m_content->mobs()[stored.type], stored.playerBuilt, stored.hydraCharge, stored.bee);
         if (dying) {
             mob.resumeDeath(stored.dragonTicks);
         }

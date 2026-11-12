@@ -8,6 +8,7 @@
 #include "server/storage/QcEntityCodec.h"
 #include "server/storage/QcVillagerCodec.h"
 
+#include <algorithm>
 #include <tuple>
 #include <utility>
 
@@ -46,6 +47,40 @@ auto field(auto &value)
     };
 }
 
+// The reader of a component that always reads: `value` takes what `readValue(stream)` returns.
+auto readInto(auto &value, auto readValue)
+{
+    return [&value, readValue](QDataStream &in, quint16) {
+        value = readValue(in);
+        return true;
+    };
+}
+
+// Writes a bee's record (decision E-1281).
+void writeBee(QDataStream &out, const QcBeeRecord &bee)
+{
+    const QcBlockPos hive = bee.hive.value_or(QcBlockPos{});
+    out << bee.hive.has_value() << static_cast<qint32>(hive.x) << static_cast<qint32>(hive.y) << static_cast<qint32>(hive.z) << bee.pollen
+        << bee.stung << static_cast<qint32>(bee.cropsGrown) << static_cast<qint32>(bee.stayOutTicks);
+}
+
+// Reads what writeBee() wrote.
+QcBeeRecord readBee(QDataStream &in)
+{
+    QcBeeRecord bee;
+    bool hasHive = false;
+    qint32 x = 0;
+    qint32 y = 0;
+    qint32 z = 0;
+    qint32 crops = 0;
+    qint32 stayOut = 0;
+    in >> hasHive >> x >> y >> z >> bee.pollen >> bee.stung >> crops >> stayOut;
+    bee.hive = hasHive ? std::optional<QcBlockPos>(QcBlockPos{x, y, z}) : std::nullopt;
+    bee.cropsGrown = std::max(0, crops);
+    bee.stayOutTicks = std::max(0, stayOut);
+    return bee;
+}
+
 // Adds the components that set flags or a single field of the creature; returns `components`.
 [[nodiscard]] QcComponentFrames::Writer &addMarks(QcComponentFrames::Writer &components, const QcMobManager::Stored &mob)
 {
@@ -74,6 +109,9 @@ auto field(auto &value)
     }
     if (!mob.name.isEmpty()) {
         components.add(static_cast<quint16>(Component::Name), kindVersion, [&mob](QDataStream &out) { out << mob.name; });
+    }
+    if (mob.bee) {
+        components.add(static_cast<quint16>(Component::Bee), kindVersion, [&mob](QDataStream &out) { writeBee(out, *mob.bee); });
     }
     if (mob.parentUid != 0) {
         components.add(static_cast<quint16>(Component::Family), kindVersion, [&mob](QDataStream &out) {
@@ -183,7 +221,8 @@ std::optional<Read> read(QDataStream &stream, QcMobManager::Stored mob, QcStackR
                                          known(Component::NoAi, kindVersion, mark(mob.noAi)), known(Component::Family, kindVersion, family),
                                          known(Component::Name, kindVersion, name), known(Component::Saddle, kindVersion, mark(mob.saddled)),
                                          known(Component::Barter, kindVersion, bartered), known(Component::Hydra, kindVersion, field(mob.hydraCharge)),
-                                         known(Component::Dragon, dragonVersion, dragon)});
+                                         known(Component::Dragon, dragonVersion, dragon),
+                                         known(Component::Bee, kindVersion, readInto(mob.bee, readBee))});
     if (!components) {
         return std::nullopt;
     }

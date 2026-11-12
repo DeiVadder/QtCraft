@@ -106,6 +106,17 @@ public:
         positions(Table::Wakes, m_record.wakes);
         positions(Table::SignalWakes, m_record.signalWakes);
         positions(Table::BlockUpdates, m_record.blockUpdates);
+        writeBlockTables();
+        if (m_record.furnished || hasTail(Table::Furnished)) {
+            m_tables.add(static_cast<quint16>(Table::Furnished), tableVersion, [](QDataStream &) {});
+        }
+        m_tables.finish();
+    }
+
+private:
+    // The tables of fires, spawners, campfires, signs, beacons and hives.
+    void writeBlockTables()
+    {
         entries(Table::Fires, m_record.fires, [this](const QcFireQueue::Saved &fire) {
             writePos(m_stream, fire.pos);
             writePos(m_stream, fire.origin);
@@ -134,13 +145,12 @@ public:
             writePos(m_stream, beacon.pos);
             m_stream << beacon.primary << beacon.secondary;
         });
-        if (m_record.furnished || hasTail(Table::Furnished)) {
-            m_tables.add(static_cast<quint16>(Table::Furnished), tableVersion, [](QDataStream &) {});
-        }
-        m_tables.finish();
+        entries(Table::Hives, m_record.hives, [this](const QcBeehives::Entry &hive) {
+            writePos(m_stream, hive.pos);
+            QcHiveData{0, hive.bees}.write(m_stream);
+        });
     }
 
-private:
     void writeMachine(const QcBlockEntities::Machine &machine)
     {
         writePos(m_stream, machine.pos);

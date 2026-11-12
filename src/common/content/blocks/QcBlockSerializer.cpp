@@ -65,7 +65,7 @@ void writeShape(QDataStream &stream, const QcShapeDefinition &shape)
         stream << part.customCollision;
         writeAabbs(stream, part.collision);
         writeAabbs(stream, part.target);
-        stream << part.texture << part.stretch;
+        stream << part.texture << part.stretch << part.textureFaces;
     }
 }
 
@@ -117,7 +117,10 @@ void writeShape(QDataStream &stream, const QcShapeDefinition &shape)
     part.crosses = std::move(*crosses);
     part.collision = std::move(*collision);
     part.target = std::move(*target);
-    stream >> part.texture >> part.stretch;
+    stream >> part.texture >> part.stretch >> part.textureFaces;
+    if ((part.textureFaces & ~QcShapePart::allFaces) != 0) {
+        return std::nullopt;
+    }
     return part;
 }
 

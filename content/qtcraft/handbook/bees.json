@@ -1,0 +1,21 @@
+{
+    "name": "bees",
+    "order": 76,
+    "icon": "beehive",
+    "sections": [
+        "bees",
+        "hives",
+        "harvest",
+        "smoke",
+        "moving"
+    ],
+    "related": [
+        "bee_nest",
+        "beehive",
+        "honeycomb",
+        "honey_bottle",
+        "shears",
+        "glass_bottle",
+        "campfire"
+    ]
+}

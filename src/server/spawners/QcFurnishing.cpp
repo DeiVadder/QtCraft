@@ -5,6 +5,8 @@
 
 #include "common/blockrules/QcRails.h"
 #include "common/content/registry/QcContentLoot.h"
+#include "server/bees/QcBeehives.h"
+#include "server/bees/QcServerBees.h"
 #include "server/core/QcServerLogging.h"
 #include "server/core/QcServerState.h"
 #include "server/minecarts/QcMinecartMotion.h"
@@ -75,23 +77,41 @@ void placeResident(QcServerState &state, const QcChunkFurnishing::Resident &resi
     state.entities().creatures().spawn(*type, feet, state.entities().newId(), false, true);
 }
 
+// Gives the empty nests of the chunk at `pos`, furnished now for the first time, their bees
+// (decision E-1282); a chunk furnished before keeps the bees it has, also when its blocks are
+// generated again while its bees are out.
+void populateNests(QcServerState &state, QcChunkPos pos)
+{
+    QcBeehives &hives = state.world().beehives();
+    const QList<QcBlockPos> nests = hives.positionsIn(pos);
+    for (const QcBlockPos &at : nests) {
+        if (QcBeehives::Entry *nest = hives.at(at); nest && nest->bees.isEmpty()) {
+            nest->bees = QcServerBees::wildBees(state.random());
+        }
+    }
+}
+
 // What the generator has for the chunk at `pos` when it should be furnished now; none when it is
-// furnished already, not loaded or has nothing to put in.
+// furnished already, not loaded or has nothing to put in. A chunk with nests or hives is furnished
+// even when the generator has nothing for it (the furnishing is then empty): its nests get their
+// bees once.
 std::optional<QcChunkFurnishing> furnishingDue(QcServerState &state, QcChunkPos pos)
 {
     QcServerWorld &world = state.world();
     if (world.blockEntityExtras().isFurnished(pos) || !world.chunk(pos)) {
         return std::nullopt;
     }
-    // Without a spawner, a block with storage, a rail or a resident there is nothing to put in; most
-    // chunks end here, before the generator is asked (this runs on the tick thread).
+    // Without a spawner, a block with storage, a rail or a resident the generator has nothing to put
+    // in; most chunks end here, before the generator is asked (this runs on the tick thread). A
+    // chunk with only nests or hives is furnished with nothing but their bees, also without asking.
     const QcSectionMarks &marks = world.marks();
+    const bool hives = !world.beehives().positionsIn(pos).isEmpty();
     if (marks.sectionsOf(pos, QcBlockTrait::Spawner) == 0 && marks.sectionsOf(pos, QcBlockTrait::BlockEntity) == 0
         && marks.sectionsOf(pos, QcBlockTrait::Rail) == 0 && !world.generator().hasResidentsIn(pos)) {
-        return std::nullopt;
+        return hives ? std::optional<QcChunkFurnishing>(QcChunkFurnishing{}) : std::nullopt;
     }
     QcChunkFurnishing furnishing = world.generator().furnishingIn(pos);
-    if (furnishing.isEmpty()) {
+    if (furnishing.isEmpty() && !hives) {
         // Furnished with nothing: a chunk whose blocks come back unchanged (generated again) does not
         // ask again.
         world.blockEntityExtras().noteFurnished(pos);
@@ -130,6 +150,7 @@ void furnish(QcServerState &state, QcChunkPos pos)
     if (!furnishing) {
         return;
     }
+    populateNests(state, pos);
     placeThings(state, *furnishing, pos);
     for (const QcChunkFurnishing::Resident &resident : furnishing->residents) {
         if (resident.at.chunk() == pos) {
@@ -145,6 +166,7 @@ void furnishAgain(QcServerState &state, QcChunkPos pos)
     if (!furnishing) {
         return;
     }
+    populateNests(state, pos);
     placeThings(state, *furnishing, pos);
     state.world().blockEntityExtras().noteFurnished(pos);
 }

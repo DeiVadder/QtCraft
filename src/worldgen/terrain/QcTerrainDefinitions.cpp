@@ -151,6 +151,10 @@ Feature Loader::feature(const QcFeatureDefinition &definition, quint64 patchSeed
     if (!definition.vinesBlock.isEmpty()) {
         feature.shape.vines = QcTreeShape::vinesOf(m_content, resolve(definition.vinesBlock, qcAirBlockId));
     }
+    // The bee nest faces south like the role model's (decision E-1282).
+    if (!definition.nestBlock.isEmpty()) {
+        feature.shape.nest = m_content.withProperty(resolve(definition.nestBlock, qcAirBlockId), u"facing"_s, u"south"_s);
+    }
     feature.nearWater = definition.nearWater;
     feature.onWater = definition.onWater;
     feature.patchSize = definition.patchSize;
@@ -192,6 +196,7 @@ Biome Loader::biome(const QcBiomeDefinition &definition, QcBlockId stone, QcBloc
     biome.snow = definition.snowBlock.isEmpty() ? biome.surface : resolve(definition.snowBlock, biome.surface);
     biome.river = definition.river;
     biome.delta = definition.delta;
+    biome.beeNests = definition.beeNests;
 
     // Giant trees are placed per cell (decision E-822): their density per column becomes the chance
     // of one in a whole cell.
