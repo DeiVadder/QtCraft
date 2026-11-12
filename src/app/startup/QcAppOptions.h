@@ -29,6 +29,11 @@ struct QcAppOptions
     // held at that moment for pictures (decision E-1295).
     std::optional<QString> flight;
     std::optional<QString> flightAt;
+    // --benchmark, --benchmark-seconds and --benchmark-result: the game's benchmark on a track, its
+    // result saved, then the game quits (decision E-1314).
+    std::optional<QString> benchmark;
+    std::optional<QString> benchmarkSeconds;
+    QString benchmarkResult;
     QString world;
     QString seed;
     std::optional<QString> camera;
@@ -66,5 +71,5 @@ struct QcAppOptions
     // The command line of `app`; handles --help and --version itself (and quits).
     static QcAppOptions parse(const QGuiApplication &app);
     // Why an offscreen run (E-229) cannot run as set up; empty when it can.
-    static QString offscreenRunError();
+    QString offscreenRunError() const;
 };

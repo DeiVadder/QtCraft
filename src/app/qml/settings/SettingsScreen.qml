@@ -11,7 +11,7 @@ import QtCraft
 // The game settings (decision E-845, docs/UI-Leitfaden.md 8 and 8b): one level down the side bar
 // (SidebarScreen), with a back entry and the categories (graphics with the display options of
 // decision E-835, audio, controls, controller, interface, texture packs, advanced with debug and
-// diagnostics, about with the credits) in the bar and the chosen page on the right, scrolling as a
+// diagnostics, the benchmark of decision E-1310, about with the credits) in the bar and the chosen page on the right, scrolling as a
 // whole. Changes apply at once and the settings store them themselves. The back entry, Esc and the
 // pad's B close it; the pad's shoulders and Ctrl+Tab switch the category. The main menu and the
 // pause menu show the same screen.
@@ -114,11 +114,13 @@ SidebarScreen {
 
             objectName: "settingsNav"
             Layout.fillWidth: true
+            // "click:settingsSection7" opens the benchmark (screenshots).
+            entryName: "settingsSection"
             onSwitched: screen.focusPage()
             // In the order of GameController.SettingsPage (QcScreenState::SettingsPage) and of the
             // pages below: startPage indexes both.
             model: [qsTr("Graphics"), qsTr("Audio"), qsTr("Controls"), qsTr("Controller"), qsTr("Interface"),
-                qsTr("Texture packs"), qsTr("Advanced"), qsTr("About")]
+                qsTr("Texture packs"), qsTr("Advanced"), qsTr("Benchmark"), qsTr("About")]
         },
         // Keeps the categories at the top.
         Item {
@@ -154,6 +156,9 @@ SidebarScreen {
             game: screen.game
         }
         AdvancedPage {
+            game: screen.game
+        }
+        BenchmarkPage {
             game: screen.game
         }
         AboutPage {

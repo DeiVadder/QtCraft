@@ -103,6 +103,7 @@ QcGameController::QcGameController(QObject *parent)
     , m_preview(std::make_unique<QcPreviewSource>(m_parts, *m_library, *m_settings->character(), *m_settings->texturePacks()))
     , m_benchmark(std::make_unique<QcBenchmarkRun>(m_screens, m_parts, *m_input, *m_settings))
     , m_startup(std::make_unique<QcStartupHooks>(QcStartupHooks::Screens{m_screens, *m_handbook, *m_input, m_loading, *m_player->slotCursor(), *m_library->upgrade()}, m_parts, m_benchmark.get()))
+    , m_benchmarkUi(std::make_unique<QcBenchmarkController>(QcBenchmarkController::Parts{*m_benchmark, m_flight, *m_startup, *m_settings, *m_library, m_screens, m_parts}))
     , m_multiplayer(std::make_unique<QcMultiplayerController>(m_parts, m_worlds, *m_settings, *m_library))
     , m_admin(std::make_unique<QcAdminController>())
     , m_pause(std::make_unique<QcWorldPause>(m_parts, m_screens, *m_settings))
@@ -125,6 +126,9 @@ QcGameController::QcGameController(QObject *parent)
     connect(m_input.get(), &QcGameInput::handbookRequested, this, [this] { m_handbook->open(m_hud->targetName()); });
     connectPhotoMode();
     connectFrameLimit();
+    // The game's benchmark starts and leaves its worlds (decision E-1314).
+    connect(m_benchmarkUi.get(), &QcBenchmarkController::worldRequested, this, &QcGameController::startSingleplayer);
+    connect(m_benchmarkUi.get(), &QcBenchmarkController::leaveRequested, this, &QcGameController::leaveGame);
     // A world made with an older generator opens once its question is answered (decision E-1014).
     m_library->upgrade()->setLanguage([this] { return m_settings->contentLanguage(); });
     connect(m_library->upgrade(), &QcGeneratorUpgradeController::playRequested, this, &QcGameController::playWorld);
@@ -619,8 +623,12 @@ bool QcGameController::startServer(const std::shared_ptr<const QcContentRegistry
 void QcGameController::connectPhotoMode()
 {
     connect(m_input.get(), &QcGameInput::hudToggleRequested, m_photo.get(), &QcPhotoMode::toggleHud);
-    // A camera flight shows the world without the HUD (decision E-1296).
-    m_flight.setShowingChanged([this](bool showing) { m_photo->holdHudHidden(showing); });
+    // A camera flight shows the world without the HUD (decision E-1296) and is what a benchmark
+    // of a track measures (decision E-1311).
+    m_flight.setShowingChanged([this](bool showing) {
+        m_photo->holdHudHidden(showing);
+        m_benchmark->flightShown(showing);
+    });
     // The notice and the log say where it went or why it failed.
     connect(m_input.get(), &QcGameInput::screenshotRequested, this, [this] { std::ignore = m_photo->takeScreenshot(); });
     connect(m_photo.get(), &QcPhotoMode::handHiddenChanged, this, [this] { m_render.setPhotoMode(m_photo->hudHidden(), m_photo->handHidden()); });

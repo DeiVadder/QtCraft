@@ -4,6 +4,7 @@
 #pragma once
 
 #include "app/admin/QcAdminController.h"
+#include "app/benchmark/QcBenchmarkController.h"
 #include "app/controllers/QcHandbookController.h"
 #include "app/controllers/QcHudState.h"
 #include "app/controllers/QcMultiplayerController.h"
@@ -126,6 +127,8 @@ class QcGameController : public QObject
     Q_PROPERTY(QcAdminController *admin READ admin CONSTANT FINAL)
     // The pause of a world hosted here (decision E-877).
     Q_PROPERTY(QcWorldPause *pause READ pause CONSTANT FINAL)
+    // The game's benchmark: tracks, runs and results (decision E-1314).
+    Q_PROPERTY(QcBenchmarkController *benchmark READ benchmark CONSTANT FINAL)
 
 public:
     // What the window shows (QcScreenState::Phase); QML compares against GameController.Phase.Playing etc.
@@ -183,6 +186,7 @@ public:
     QcPhotoMode *photo() const { return m_photo.get(); }
     QcWorldPause *pause() const { return m_pause.get(); }
     QcAdminController *admin() const { return m_admin.get(); }
+    QcBenchmarkController *benchmark() const { return m_benchmarkUi.get(); }
     // Plays the world of a network server: takes over a logged-in session (QcNetworkClient).
     void startRemoteSession(std::unique_ptr<QcClientSession> session);
     // The mods that went into the content of the running world.
@@ -306,6 +310,7 @@ private:
     std::unique_ptr<QcBenchmarkRun> m_benchmark;
     QcFlightRun m_flight;
     std::unique_ptr<QcStartupHooks> m_startup;
+    std::unique_ptr<QcBenchmarkController> m_benchmarkUi;
     std::unique_ptr<QcMultiplayerController> m_multiplayer;
     std::unique_ptr<QcAdminController> m_admin;
     std::unique_ptr<QcWorldPause> m_pause;

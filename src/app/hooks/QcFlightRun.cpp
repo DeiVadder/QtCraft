@@ -14,8 +14,29 @@ using namespace Qt::StringLiterals;
 
 void QcFlightRun::configure(const QcFlightTrack &track, std::optional<double> holdSeconds)
 {
-    m_track = track;
+    setTrack(track);
     setHoldSeconds(holdSeconds);
+    setReachedEnd(false);
+    // A run may fly again (the benchmark from the menu): the next world asks anew.
+    ownPlayback().stop();
+    setPhase(Phase::Idle);
+}
+
+void QcFlightRun::abandon()
+{
+    ownPlayback().stop();
+    if (phase() == Phase::Asked || phase() == Phase::Flying) {
+        setPhase(Phase::Over);
+    }
+}
+
+void QcFlightRun::clear()
+{
+    ownPlayback().stop();
+    setTrack(std::nullopt);
+    setHoldSeconds(std::nullopt);
+    setReachedEnd(false);
+    setPhase(Phase::Idle);
 }
 
 QVariantMap QcFlightRun::worldSetup() const
@@ -113,6 +134,7 @@ std::optional<QcFlightPlayback::View> QcFlightRun::frame(const QcMsg::FlightStat
     if (view && view->finished) {
         // At the end the camera is the player's again, where the track left him.
         qCInfo(lcStartup).noquote() << u"Flight %1 finished after %2 s"_s.arg(flown.name).arg(view->sample.seconds);
+        setReachedEnd(true);
         ownPlayback().stop();
         setPhase(Phase::Over);
         return std::nullopt;

@@ -24,9 +24,14 @@ QList<QCommandLineOption> commandLineOptions()
         {u"game-mode"_s, u"Game mode for --play: survival (default), creative or adventure."_s, u"mode"_s, u"survival"_s},
         {u"start-dimension"_s, u"Dimension the world of --play starts in, e.g. 'qtcraft:nether' (default: the overworld)."_s, u"name"_s},
         {u"showcase"_s, u"Start an unsaved showcase world immediately: every block, creature and item on show (same as --world-type showcase)."_s},
+        // NOLINT(qc-duplicate): rows of the option table, alike in shape only
         {u"flight"_s, u"Fly a camera flight of the content ('overworld_tour') in the unsaved world its track names (implies --play); --camera behind follows the own figure."_s,
          u"track"_s},
         {u"flight-at"_s, u"With --flight: hold at this moment of the track, in seconds (pictures at fixed times)."_s, u"seconds"_s},
+        {u"benchmark"_s, u"Run the game's benchmark on a camera flight of the content ('overworld_tour'): measure the frames, save the result in <data>/benchmarks and quit; the own figure is seen from behind, --camera first flies in its eyes."_s,
+         u"track"_s},
+        {u"benchmark-seconds"_s, u"With --benchmark: stop after this many seconds instead of at the track's end."_s, u"seconds"_s},
+        {u"benchmark-result"_s, u"With --benchmark: also write the result as JSON to this file."_s, u"file"_s},
         {u"world"_s, u"World name for --play."_s, u"name"_s, u"Test World"_s},
         {u"seed"_s, u"World seed for --play."_s, u"seed"_s, u"0"_s},
         {u"look"_s, u"Initial view direction 'yaw,pitch' in degrees."_s, u"yaw,pitch"_s},
@@ -104,6 +109,12 @@ QString optionsError(const QcAppOptions &options, bool flatLayersSet)
     if (options.flightAt && !options.flight) {
         return u"--flight-at needs --flight"_s;
     }
+    if ((options.benchmarkSeconds || !options.benchmarkResult.isEmpty()) && !options.benchmark) {
+        return u"--benchmark-seconds and --benchmark-result need --benchmark"_s;
+    }
+    if (options.benchmark && options.play) {
+        return u"--benchmark starts the world of its track; leave out --play, --flight and --world-type"_s;
+    }
     return {};
 }
 
@@ -128,6 +139,9 @@ QcAppOptions QcAppOptions::parse(const QGuiApplication &app)
     options.startDimension = parser.value(u"start-dimension"_s);
     options.flight = optional(u"flight"_s);
     options.flightAt = optional(u"flight-at"_s);
+    options.benchmark = optional(u"benchmark"_s);
+    options.benchmarkSeconds = optional(u"benchmark-seconds"_s);
+    options.benchmarkResult = parser.value(u"benchmark-result"_s);
     options.play = parser.isSet(u"play"_s) || !options.worldType.isEmpty() || options.flight.has_value();
     options.world = parser.value(u"world"_s);
     options.seed = parser.value(u"seed"_s);
@@ -168,12 +182,13 @@ QcAppOptions QcAppOptions::parse(const QGuiApplication &app)
     return options;
 }
 
-QString QcAppOptions::offscreenRunError()
+QString QcAppOptions::offscreenRunError() const
 {
     if (qEnvironmentVariableIntValue("QTCRAFT_BENCHMARK") > 0) {
         return u"Benchmarks measure the real window and do not run offscreen (set QTCRAFT_OFFSCREEN=0, decision E-229)"_s;
     }
-    if (qEnvironmentVariableIsEmpty("QTCRAFT_SCREENSHOT")) {
+    // The game's benchmark ends the run itself (tests and pictures of its pages, decision E-1314).
+    if (qEnvironmentVariableIsEmpty("QTCRAFT_SCREENSHOT") && !benchmark) {
         return u"An offscreen run needs QTCRAFT_SCREENSHOT: without a window nothing would end it"_s;
     }
     return {};

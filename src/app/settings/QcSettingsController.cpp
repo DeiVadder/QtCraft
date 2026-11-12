@@ -143,6 +143,12 @@ void QcSettingsController::overrideViewDistance(int chunks)
     m_sceneOverrides.holdViewDistance();
 }
 
+void QcSettingsController::overrideCameraMode(QcCameraMode mode)
+{
+    setCameraModeValue(mode);
+    m_sceneOverrides.holdCameraMode();
+}
+
 QcGameSettings QcSettingsController::currentSettings() const
 {
     QcGameSettings settings;

@@ -57,16 +57,26 @@ public:
     // `mode`; none without a running flight. Follows the flight the session's player state
     // reports (`flight`) at its tick `tick`.
     [[nodiscard]] std::optional<QcFlightPlayback::View> frame(const QcMsg::FlightStatus &flight, quint64 tick, double alpha, QcCameraMode mode);
+    // The world ends under the flight (a benchmark run is cancelled, decision E-1314): the playback
+    // stops and the run is over.
+    void abandon();
+    // Forgets the track (the benchmark run ended or was cancelled before its world played): the
+    // playback stops, the next own world flies nothing.
+    void clear();
     // Where the flight of the run is.
     [[nodiscard]] Phase phase() const { return m_phase; }
     // The playback, for its progress.
     [[nodiscard]] const QcFlightPlayback &playback() const { return m_playback; }
+    // Whether the flight reached the track's end (not stopped by the server before).
+    [[nodiscard]] bool reachedEnd() const { return m_reachedEnd; }
 
 private:
     // Follows the server's report `flight` on the track `flown` at tick `tick`: starts, resyncs or
     // stops the playback.
     void follow(const QcFlightTrack &flown, const QcMsg::FlightStatus &flight, quint64 tick);
     void setPhase(Phase phase);
+    void setTrack(const std::optional<QcFlightTrack> &track) { m_track = track; }
+    void setReachedEnd(bool reached) { m_reachedEnd = reached; }
     // The moment the run holds at; none for a running flight.
     [[nodiscard]] std::optional<double> holdSeconds() const { return m_holdSeconds; }
     void setHoldSeconds(std::optional<double> seconds) { m_holdSeconds = seconds; }
@@ -80,4 +90,5 @@ private:
     std::function<void(bool showing)> m_showingChanged;
     // The starts the server had handled when the run asked for its flight.
     quint32 m_startsBefore = 0;
+    bool m_reachedEnd = false;
 };

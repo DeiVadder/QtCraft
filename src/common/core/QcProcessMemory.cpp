@@ -5,6 +5,8 @@
 
 #include <QtGlobal>
 
+#include <cstddef>
+#include <cstdint>
 #include <optional>
 
 #if defined(Q_OS_UNIX)
@@ -12,6 +14,7 @@
 #endif
 #if defined(Q_OS_DARWIN)
 #include <mach/mach.h>
+#include <sys/sysctl.h>
 #elif defined(Q_OS_LINUX)
 #include <QFile>
 #include <unistd.h>
@@ -123,6 +126,25 @@ double peakFootprintMb()
     return info ? static_cast<double>(info->ledger_phys_footprint_peak) / bytesPerMb : 0.0;
 #else
     return peakMb();
+#endif
+}
+
+double machineMb()
+{
+#if defined(Q_OS_DARWIN)
+    std::uint64_t bytes = 0;
+    std::size_t size = sizeof(bytes);
+    return sysctlbyname("hw.memsize", &bytes, &size, nullptr, 0) == 0 ? static_cast<double>(bytes) / bytesPerMb : 0.0;
+#elif defined(Q_OS_LINUX)
+    const long pages = sysconf(_SC_PHYS_PAGES);
+    const long pageSize = sysconf(_SC_PAGE_SIZE);
+    return pages > 0 && pageSize > 0 ? static_cast<double>(pages) * static_cast<double>(pageSize) / bytesPerMb : 0.0;
+#elif defined(Q_OS_WIN)
+    MEMORYSTATUSEX status{};
+    status.dwLength = sizeof(status);
+    return GlobalMemoryStatusEx(&status) ? static_cast<double>(status.ullTotalPhys) / bytesPerMb : 0.0;
+#else
+    return 0.0;
 #endif
 }
 

@@ -59,7 +59,7 @@ set(qc_concurrency_tests
     app_offscreen_world_screenshot app_offscreen_view_hidden_keeps_sections test_chunk_store test_generated_chunks test_version_map test_generator_switch test_generator_upgrade test_generator_blend test_chunk_unloading test_chunk_tools
     test_explore_measure test_scenario_measure test_server_light test_session_tick test_session_thread test_section_snapshots
     test_block_prediction test_block_prediction_measure test_session_audio test_world_map_preview test_world_map_nether test_web_handbook
-    test_music_player test_flight_server test_flight_view app_offscreen_flight_screenshot)
+    test_music_player test_flight_server test_flight_view app_offscreen_flight_screenshot app_offscreen_benchmark)
 set_tests_properties(${qc_concurrency_tests} PROPERTIES LABELS concurrency)
 
 # Parallel runs (`ctest -j`, decision E-380): every test has its own data directory, ports are
@@ -131,7 +131,7 @@ set_property(TEST test_interpolation test_latency test_creative_client test_adve
     test_minecart_bots test_machine_bots test_boat_bots test_session_tick test_session_thread app_offscreen_pad_inventory
     app_offscreen_pad_radial app_offscreen_pad_keyboard app_offscreen_pad_menu app_offscreen_pad_playstation
     app_offscreen_pad_settings app_offscreen_pad_bind app_offscreen_pad_lazy_menu app_offscreen_pad_lazy_advancements app_offscreen_advancements_return
-    app_offscreen_subscreen_return test_pause_keepalive APPEND PROPERTY LABELS realtime)
+    app_offscreen_subscreen_return test_pause_keepalive app_offscreen_benchmark APPEND PROPERTY LABELS realtime)
 
 # Inputs a test reads at run time beside its own binary: `scripts/verify.sh --changed` runs the test
 # again when one of them changes (decision E-405). Tests that start qtcraft-headless name it here;

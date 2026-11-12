@@ -7,6 +7,8 @@
 #include "app/controllers/QcNewWorldDraft.h"
 #include "app/controllers/QcWorldOptionsController.h"
 #include "app/debug/QcAppLogging.h"
+#include "app/display/QcDisplaySettings.h"
+#include "app/display/QcGraphicsDevice.h"
 #include "app/hooks/QcMenuPreselect.h"
 #include "app/hooks/QcOffscreenRender.h"
 #include "app/hooks/QcScriptedRun.h"
@@ -67,6 +69,7 @@ QString graphicsApiName()
 void describeDevice(const QRhi &rhi, DeviceLog log)
 {
     const QRhiDriverInfo driver = rhi.driverInfo();
+    QcGraphicsDevice::record({QString::fromLatin1(rhi.backendName()), QString::fromUtf8(driver.deviceName)});
     const QString prefix = log == DeviceLog::Recreated ? u"Graphics: QRhi recreated: "_s : u"Graphics: "_s;
     qCInfo(lcStartup).noquote() << prefix
                                        + u"%1 on %2 (device id 0x%3, vendor id 0x%4)"_s.arg(QString::fromLatin1(rhi.backendName()),
@@ -181,15 +184,25 @@ QcResult<std::unique_ptr<QcOffscreenRender>> QcAppWindow::startWindowOrOffscreen
     applyControlPalette(window);
     placeWindow(&window, options.screen);
     QcMenuPreselect::newWorld(*game.worldOptions()->draft(), qEnvironmentVariable("QTCRAFT_MENU_WORLD_TYPE"), qEnvironmentVariable("QTCRAFT_MENU_GAME_MODE"));
+    // GPU time per frame everywhere; a --benchmark run without a limit makes its window without
+    // VSync (decision E-1315).
+    QcGraphicsDevice::enableTimestamps(window);
+    QcDisplaySettings &display = *game.settings()->display();
+    if (options.benchmark && game.benchmark()->uncapped()) {
+        display.makeWindowWithoutVsync();
+    }
 
     if (!offscreen) {
         // The player's window mode, screen and frame limits (decision E-835), unless a scripted run
         // or a window hook (--screen, QTCRAFT_WINDOW_SIZE) placed the window.
         const bool placedByHook = options.background || !options.screen.isEmpty() || qEnvironmentVariableIsSet("QTCRAFT_WINDOW_SIZE");
         if (placedByHook) {
+            if (options.benchmark) {
+                display.applyVsync(window);
+            }
             window.show();
         } else {
-            game.settings()->display()->showWindow(window);
+            display.showWindow(window);
         }
         return nullptr;
     }
@@ -203,6 +216,11 @@ QcResult<std::unique_ptr<QcOffscreenRender>> QcAppWindow::startWindowOrOffscreen
     if (!render->start()) {
         return std::unexpected(u"Cannot render offscreen"_s);
     }
+    // Offscreen frames come at the refresh rate like VSync; a benchmark run without a limit lets
+    // them come as fast as they can.
+    QcOffscreenRender *rendering = render.get();
+    QObject::connect(&display, &QcDisplaySettings::uncappedHeldChanged, rendering,
+                     [rendering, &display] { rendering->setPaced(!display.uncappedHeld()); });
     return render;
 }
 

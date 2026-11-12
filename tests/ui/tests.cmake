@@ -477,6 +477,30 @@ add_test(NAME app_offscreen_flight_screenshot
         -P ${CMAKE_CURRENT_SOURCE_DIR}/expect_exit_code.cmake)
 set_tests_properties(app_offscreen_flight_screenshot PROPERTIES TIMEOUT 180
     ENVIRONMENT "QTCRAFT_OFFSCREEN=1;QTCRAFT_DATA_DIR=${CMAKE_BINARY_DIR}/test-data/app_offscreen_flight_screenshot;QTCRAFT_SCREENSHOT=${CMAKE_CURRENT_BINARY_DIR}/offscreen-flight.png;QTCRAFT_SCREENSHOT_FRAMES=30")
+# The game's benchmark (decision E-1314): a short run of the base game's tour without a shown
+# window saves its result in the data folder and writes it to the file asked for; an unknown track
+# ends the run like a wrong option.
+add_test(NAME app_offscreen_benchmark
+    COMMAND ${CMAKE_COMMAND}
+        "-DCOMMAND=$<TARGET_FILE:qtcraft>;--benchmark;overworld_tour;--benchmark-seconds;3;--view-distance;3;--benchmark-result;${CMAKE_CURRENT_BINARY_DIR}/offscreen-benchmark.json;--no-audio"
+        -DEXPECTED_EXIT_CODE=0
+        "-DEXPECTED_ERROR=Benchmark qtcraft:overworld_tour: [0-9]+ frames in [0-9.]+ s, mean [0-9.]+ FPS, 1 % low [0-9.]+ FPS, p99 [0-9.]+ ms; saved as .*Benchmark result written to"
+        -DEXPECTED_FILE=${CMAKE_CURRENT_BINARY_DIR}/offscreen-benchmark.json
+        -DEXPECTED_MIN_SIZE=2000
+        -DCLEAN_DIR=${CMAKE_BINARY_DIR}/test-data/app_offscreen_benchmark/benchmarks
+        -DEXPECTED_GLOB=${CMAKE_BINARY_DIR}/test-data/app_offscreen_benchmark/benchmarks/*.json
+        -DEXPECTED_GLOB_COUNT=1
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/expect_exit_code.cmake)
+set_tests_properties(app_offscreen_benchmark PROPERTIES TIMEOUT 180
+    ENVIRONMENT "QTCRAFT_OFFSCREEN=1;QTCRAFT_DATA_DIR=${CMAKE_BINARY_DIR}/test-data/app_offscreen_benchmark")
+add_test(NAME app_benchmark_unknown_track_fails
+    COMMAND ${CMAKE_COMMAND}
+        "-DCOMMAND=$<TARGET_FILE:qtcraft>;--benchmark;nowhere;--language;en;--screen;builtin;--background;--no-audio"
+        -DEXPECTED_EXIT_CODE=1
+        "-DEXPECTED_ERROR=There is no camera flight 'nowhere'"
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/expect_exit_code.cmake)
+set_tests_properties(app_benchmark_unknown_track_fails PROPERTIES TIMEOUT 60
+    ENVIRONMENT "QTCRAFT_OFFSCREEN=1;QTCRAFT_DATA_DIR=${CMAKE_BINARY_DIR}/test-data/app_benchmark_unknown_track_fails")
 # qtcraft is a GUI program on Windows (WIN32_EXECUTABLE): without a console, Qt sends its messages to
 # the debugger (OutputDebugString) instead of standard error, and the checks above would see none.
 if(WIN32)

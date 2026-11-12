@@ -5,6 +5,7 @@
 
 #include "common/core/QcTickPhase.h"
 
+#include <QString>
 #include <QtGlobal>
 
 #include <array>
@@ -28,4 +29,8 @@ struct QcTickSummary
         \qcshared */
     std::array<double, QcTickPhases::count> phaseAverageMs{};
     std::array<double, QcTickPhases::count> phaseWorstMs{};
+
+    /*! Returns the mean and longest time of every phase as "key=value" pairs for a BENCH line
+        (tick_<phase>_avg_ms, tick_<phase>_max_ms), separated by spaces. */
+    [[nodiscard]] QString phasePairs() const;
 };

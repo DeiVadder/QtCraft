@@ -126,6 +126,8 @@ public:
     // View distance from the command line: used now, but not written to the settings. It may be
     // extreme without the setting (a measurement on a strong computer).
     void overrideViewDistance(int chunks);
+    // Camera mode of a benchmark run (decision E-1314): used now, not written to the settings.
+    void overrideCameraMode(QcCameraMode mode);
 
     int viewDistance() const { return m_viewDistance; }
     // Clamped to minViewDistance..maxViewDistance.

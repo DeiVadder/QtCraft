@@ -3,6 +3,7 @@
 
 #include "app/hooks/QcFrameProfile.h"
 
+#include "app/benchmark/QcFrameTimeStats.h"
 #include "common/core/QcProcessMemory.h"
 
 #include <algorithm>
@@ -44,14 +45,15 @@ double QcFrameProfile::average(const QList<double> &values)
     return total / static_cast<double>(values.size());
 }
 
-double QcFrameProfile::percentile99(QList<double> values)
+double QcFrameProfile::percentile99(const QList<double> &values)
 {
     if (values.isEmpty()) {
         return 0.0;
     }
 
-    std::ranges::sort(values);
-    return values[std::min(values.size() - 1, values.size() * 99 / 100)];
+    QList<double> sorted = values;
+    std::ranges::sort(sorted);
+    return QcFrameTimeStats::percentile(sorted, 0.99);
 }
 
 QString QcFrameProfile::summary() const

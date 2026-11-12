@@ -46,6 +46,8 @@ protected:
             }
         }
         qFatal("the player is in no dimension");
+        // MSVC does not take qFatal for noreturn in release builds (C4715).
+        Q_UNREACHABLE();
     }
 
     const QcMobDefinition &dragonKind() const { return m_content->mobs()[*m_content->mobKind(dragonName)]; }

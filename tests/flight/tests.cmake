@@ -5,6 +5,12 @@
 # Included by tests/CMakeLists.txt (decision E-417): paths are relative to tests/, and the test
 # properties at the end of that file (labels, costs, required files) apply to these tests.
 
+# The game's benchmark on a track (decisions E-1311 to E-1313): statistics, results, comparison.
+# What a benchmark run holds and gives back, the page's switch "Measure uncapped" (E-1315).
+# How a cancelled run gives the settings back and forgets its flight (E-1314).
+qc_add_test(test_benchmark_cancel SOURCES flight/test_benchmark_cancel.cpp LIBRARIES qc_app_qml qc_worlds qc_base_content)
+qc_add_test(test_benchmark_overrides SOURCES flight/test_benchmark_overrides.cpp LIBRARIES qc_app_qml qc_worlds qc_base_content)
+qc_add_test(test_benchmark_result SOURCES flight/test_benchmark_result.cpp LIBRARIES qc_app_core)
 qc_add_test(test_flight_playback SOURCES flight/test_flight_playback.cpp LIBRARIES qc_clientcore)
 qc_add_test(test_flight_server SOURCES flight/test_flight_server.cpp fixtures/QcServerTestFixture.h fixtures/QcRawClient.h LIBRARIES qc_server TIMEOUT 180)
 qc_add_test(test_flight_track SOURCES flight/test_flight_track.cpp LIBRARIES qc_common qc_base_content)

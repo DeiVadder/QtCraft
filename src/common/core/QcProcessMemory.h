@@ -22,5 +22,7 @@ double peakMb();
 double footprintMb();
 /*! Returns the highest physical footprint so far (macOS; elsewhere the highest resident memory). */
 double peakFootprintMb();
+/*! Returns the physical memory of the machine (the benchmark's hardware, decision E-1312). */
+double machineMb();
 
 } // namespace QcProcessMemory

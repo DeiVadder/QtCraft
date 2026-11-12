@@ -26,7 +26,7 @@ public:
 
     static double average(const QList<double> &values);
     // Value below which 99 % of the values lie (nearest rank); 0 for no values.
-    static double percentile99(QList<double> values);
+    static double percentile99(const QList<double> &values);
 
 private:
     QList<double> m_guiCpuMs;

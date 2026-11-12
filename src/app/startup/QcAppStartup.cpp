@@ -63,7 +63,7 @@ void logFirstFrame(QQuickWindow &window)
 // script ("@<ms> open:<objectName>", "@<ms> hover:<x>,<y>").
 void openMenuScreen(const QQuickWindow &window, QcGameController &game, const QcAppOptions &options)
 {
-    if (options.play) {
+    if (options.play || options.benchmark) {
         return;
     }
     game.startup()->menuShown();
@@ -220,6 +220,32 @@ void startFlight(QcGameController &game, const QString &asked, const QcAppOption
     game.startSingleplayer(u"Flight"_s, QString::number(track->world.seed), game.flight()->worldSetup());
 }
 
+// --benchmark <track> [--benchmark-seconds <s>] [--benchmark-result <file>]: the game's benchmark on
+// the track, its result saved, then the game quits (decision E-1314); the view distance of the
+// command line replaces the track's.
+void startBenchmark(QcGameController &game, const QString &track, const QcAppOptions &options)
+{
+    QcBenchmarkRequest request;
+    request.track = track;
+    request.camera = options.camera ? QcViewCamera::fromName(*options.camera).value_or(QcCameraMode::Behind) : QcCameraMode::Behind;
+    if (options.benchmarkSeconds) {
+        bool ok = false;
+        request.seconds = options.benchmarkSeconds->toInt(&ok);
+        if (!ok || request.seconds < 1 || request.seconds > 3600) {
+            refuseRun(u"--benchmark-seconds needs whole seconds from 1 to 3600"_s);
+            return;
+        }
+    }
+    if (options.viewDistance) {
+        request.viewDistance = game.settings()->viewDistance();
+    }
+    request.resultFile = options.benchmarkResult;
+    request.quitWhenDone = true;
+    if (const QcStatus started = game.benchmark()->start(request); !started) {
+        refuseRun(started.error());
+    }
+}
+
 // Audio, the startup script, the benchmark and the world or handbook to open at once.
 void startScriptedRun(QcGameController &game, const QcAppOptions &options, QcScreenshotHook *screenshot)
 {
@@ -230,7 +256,7 @@ void startScriptedRun(QcGameController &game, const QcAppOptions &options, QcScr
     game.startAudio(audio);
     // Screenshot runs take no input and a benchmark walks by itself, so a pad lying on the desk
     // cannot steer it; QTCRAFT_GAMEPAD=0 keeps the pads out of any run.
-    const bool benchmark = qEnvironmentVariableIsSet("QTCRAFT_BENCHMARK");
+    const bool benchmark = qEnvironmentVariableIsSet("QTCRAFT_BENCHMARK") || options.benchmark;
     game.startGamepads(screenshot == nullptr && !benchmark && qEnvironmentVariable("QTCRAFT_GAMEPAD") != u"0"_s);
     // "@<ms> pad:<step>" lines play a virtual pad instead (decision E-583).
     if (QcScriptedPad::wanted(options.overlays)) {
@@ -254,7 +280,7 @@ void startScriptedRun(QcGameController &game, const QcAppOptions &options, QcScr
                                            qEnvironmentVariable("QTCRAFT_BENCHMARK_SCENARIO"),
                                            qEnvironmentVariable("QTCRAFT_BENCHMARK_PACK_SWITCH").split(u',', Qt::SkipEmptyParts));
 
-    if (options.play) {
+    if (options.play || options.benchmark) {
         // Layers that do not fit the content end a run from the command line like a bad option.
         QObject::connect(
             &game, &QcGameController::worldRefused, qApp,
@@ -263,6 +289,11 @@ void startScriptedRun(QcGameController &game, const QcAppOptions &options, QcScr
                 QCoreApplication::exit(1);
             },
             Qt::QueuedConnection);
+        if (options.benchmark) {
+            // The benchmark ends the run; a screenshot would end it first.
+            startBenchmark(game, *options.benchmark, options);
+            return;
+        }
         game.startup()->setScreenshotHook(screenshot);
         startNetworkRun(game, options);
         if (options.flight) {

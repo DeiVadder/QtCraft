@@ -16,6 +16,16 @@ target_sources(qc_app_core PRIVATE
     admin/QcAdminViews.h admin/QcAdminViews.cpp
 )
 target_sources(qc_app_core PRIVATE
+    benchmark/QcBenchmarkComparison.h benchmark/QcBenchmarkComparison.cpp
+    benchmark/QcBenchmarkController.h benchmark/QcBenchmarkController.cpp
+    benchmark/QcBenchmarkMachineInfo.h benchmark/QcBenchmarkMachineInfo.cpp
+    benchmark/QcBenchmarkOverrides.h benchmark/QcBenchmarkOverrides.cpp
+    benchmark/QcBenchmarkResult.h benchmark/QcBenchmarkResult.cpp
+    benchmark/QcBenchmarkRows.h benchmark/QcBenchmarkRows.cpp
+    benchmark/QcBenchmarkStore.h benchmark/QcBenchmarkStore.cpp
+    benchmark/QcFrameTimeStats.h benchmark/QcFrameTimeStats.cpp
+)
+target_sources(qc_app_core PRIVATE
     controllers/QcAdvancementQueue.h controllers/QcAdvancementQueue.cpp
     controllers/QcChatFeed.h controllers/QcChatFeed.cpp
     controllers/QcChatInputHistory.h controllers/QcChatInputHistory.cpp
@@ -46,6 +56,7 @@ target_sources(qc_app_core PRIVATE
 target_sources(qc_app_core PRIVATE
     display/QcDisplaySettings.h display/QcDisplaySettings.cpp
     display/QcFrameLimiter.h display/QcFrameLimiter.cpp
+    display/QcGraphicsDevice.h display/QcGraphicsDevice.cpp
     display/QcGraphicsGuard.h display/QcGraphicsGuard.cpp
     display/QcWindowPlacement.h display/QcWindowPlacement.cpp
 )
@@ -371,6 +382,8 @@ qt_add_qml_module(qc_app_core
         qml/settings/AboutPage.qml
         qml/settings/AdvancedPage.qml
         qml/settings/AudioPage.qml
+        qml/settings/BenchmarkPage.qml
+        qml/settings/BenchmarkTable.qml
         qml/settings/ControlsPage.qml
         qml/settings/DiagnosticsSection.qml
         qml/settings/FrameLimitDropdown.qml

@@ -221,7 +221,7 @@ target_sources(qc_common PRIVATE
     core/QcResult.h
     core/QcSectionKey.h
     core/QcTickPhase.h
-    core/QcTickSummary.h
+    core/QcTickSummary.h core/QcTickSummary.cpp
     core/QcVec3.h
     core/QcWeightedChoice.h
     core/QcWorkerPool.h core/QcWorkerPool.cpp

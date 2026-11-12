@@ -1307,6 +1307,118 @@ Als Nächstes: %3</translation>
     </message>
 </context>
 <context>
+    <name>BenchmarkPage</name>
+    <message>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="22"/>
+        <source>Benchmark</source>
+        <translation>Benchmark</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="27"/>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="112"/>
+        <source>Run</source>
+        <translation>Ausführen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="31"/>
+        <source>Track</source>
+        <translation>Strecke</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="32"/>
+        <source>A camera flight through a world made from its seed: the same picture on every machine</source>
+        <translation>Ein Kameraflug durch eine Welt aus ihrem Seed: auf jedem Rechner dasselbe Bild</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="43"/>
+        <source>View</source>
+        <translation>Ansicht</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="45"/>
+        <source>Third person</source>
+        <translation>Dritte Person</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="46"/>
+        <source>First person</source>
+        <translation>Ich-Perspektive</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="55"/>
+        <source>Measure uncapped</source>
+        <translation>Ohne Begrenzung messen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="56"/>
+        <source>Without VSync and frame rate limit for the run; your settings come back afterwards</source>
+        <translation>Ohne VSync und Bildratenbegrenzung für den Lauf; deine Einstellungen kommen danach zurück</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="66"/>
+        <source>This window keeps VSync until the game restarts: switch VSync off under Graphics and restart to measure without it. The frame rate limit is lifted.</source>
+        <translation>Dieses Fenster behält VSync bis zum Neustart des Spiels: schalte VSync unter Grafik aus und starte neu, um ohne VSync zu messen. Die Bildratenbegrenzung entfällt.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="70"/>
+        <source>Measure</source>
+        <translation>Messen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="71"/>
+        <source>Uses the track&apos;s view distance; Esc cancels the run</source>
+        <translation>Nimmt die Sichtweite der Strecke; Esc bricht den Lauf ab</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="75"/>
+        <source>Start benchmark</source>
+        <translation>Benchmark starten</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="88"/>
+        <source>Leave the world to run a benchmark; the results stay readable here.</source>
+        <translation>Verlasse die Welt, um einen Benchmark zu starten; die Ergebnisse bleiben hier lesbar.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="100"/>
+        <source>Result</source>
+        <translation>Ergebnis</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="106"/>
+        <source>No benchmark has run yet. The results are kept in the folder benchmarks of the game&apos;s data.</source>
+        <translation>Es lief noch kein Benchmark. Die Ergebnisse liegen im Ordner benchmarks der Spieldaten.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="123"/>
+        <source>Compare with</source>
+        <translation>Vergleichen mit</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="148"/>
+        <source>Machine and settings</source>
+        <translation>Rechner und Einstellungen</translation>
+    </message>
+</context>
+<context>
+    <name>BenchmarkTable</name>
+    <message>
+        <location filename="../src/app/qml/settings/BenchmarkTable.qml" line="37"/>
+        <source>This run</source>
+        <translation>Dieser Lauf</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/settings/BenchmarkTable.qml" line="37"/>
+        <source>Compared run</source>
+        <translation>Verglichener Lauf</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/settings/BenchmarkTable.qml" line="37"/>
+        <source>Change</source>
+        <translation>Ändern</translation>
+    </message>
+</context>
+<context>
     <name>BrewingScreen</name>
     <message>
         <location filename="../src/app/qml/inventory/BrewingScreen.qml" line="21"/>
@@ -5841,6 +5953,341 @@ Als Nächstes: %3</translation>
     </message>
 </context>
 <context>
+    <name>QcBenchmarkComparison</name>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkComparison.cpp" line="18"/>
+        <source>Frame rate (mean)</source>
+        <translation>Bildrate (Mittel)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkComparison.cpp" line="19"/>
+        <source>1 % low</source>
+        <translation>1-%-Tief</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkComparison.cpp" line="20"/>
+        <source>0.1 % low</source>
+        <translation>0,1-%-Tief</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkComparison.cpp" line="21"/>
+        <source>Frame time (mean)</source>
+        <translation>Bildzeit (Mittel)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkComparison.cpp" line="22"/>
+        <source>Frame time (median)</source>
+        <translation>Bildzeit (Median)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkComparison.cpp" line="23"/>
+        <source>Frame time (95th percentile)</source>
+        <translation>Bildzeit (95. Perzentil)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkComparison.cpp" line="24"/>
+        <source>Frame time (99th percentile)</source>
+        <translation>Bildzeit (99. Perzentil)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkComparison.cpp" line="25"/>
+        <source>Longest frame</source>
+        <translation>Längstes Bild</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkComparison.cpp" line="26"/>
+        <source>CPU per frame, game thread</source>
+        <translation>CPU je Bild, Spiel-Thread</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkComparison.cpp" line="27"/>
+        <source>CPU per frame, render thread</source>
+        <translation>CPU je Bild, Render-Thread</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkComparison.cpp" line="28"/>
+        <source>GPU per frame</source>
+        <translation>GPU je Bild</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkComparison.cpp" line="29"/>
+        <source>Server tick (mean)</source>
+        <translation>Server-Tick (Mittel)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkComparison.cpp" line="30"/>
+        <source>Server tick (longest)</source>
+        <translation>Server-Tick (längster)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkComparison.cpp" line="31"/>
+        <source>Peak memory</source>
+        <translation>Höchster Speicher</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkComparison.cpp" line="32"/>
+        <source>Chunks loaded at the end</source>
+        <translation>Geladene Chunks am Ende</translation>
+    </message>
+</context>
+<context>
+    <name>QcBenchmarkController</name>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="124"/>
+        <source>No comparison</source>
+        <translation>Kein Vergleich</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="215"/>
+        <source>A benchmark runs from the main menu only.</source>
+        <translation>Ein Benchmark startet nur aus dem Hauptmenü.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="220"/>
+        <source>There is no camera flight &apos;%1&apos;</source>
+        <translation>Es gibt keinen Kameraflug „%1“</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="223"/>
+        <source>The camera flight &apos;%1&apos; needs a prepared world, which this game cannot build yet</source>
+        <translation>Der Kameraflug „%1“ braucht eine vorbereitete Welt, die dieses Spiel noch nicht bauen kann</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="254"/>
+        <source>The benchmark drew no frames.</source>
+        <translation>Der Benchmark hat keine Bilder gezeichnet.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="293"/>
+        <source>The result could not be saved: %1</source>
+        <translation>Das Ergebnis ließ sich nicht speichern: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="318"/>
+        <source>The benchmark was cancelled.</source>
+        <translation>Der Benchmark wurde abgebrochen.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="324"/>
+        <source>The benchmark ended with its world.</source>
+        <translation>Der Benchmark endete mit seiner Welt.</translation>
+    </message>
+</context>
+<context>
+    <name>QcBenchmarkRows</name>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="24"/>
+        <source>First person</source>
+        <translation>Ich-Perspektive</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="24"/>
+        <source>Third person</source>
+        <translation>Dritte Person</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="30"/>
+        <source>%1 s, the whole track</source>
+        <translation>%1 s, die ganze Strecke</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="31"/>
+        <source>%1 s of %2 s (cut short)</source>
+        <translation>%1 s von %2 s (vorzeitig beendet)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="51"/>
+        <source>%1, %2 threads</source>
+        <translation>%1, %2 Threads</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="56"/>
+        <source>%1 GiB</source>
+        <translation>%1 GiB</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="56"/>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="61"/>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="66"/>
+        <source>unknown</source>
+        <translation>unbekannt</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="72"/>
+        <source>Classic</source>
+        <translation>Klassisch</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="74"/>
+        <source>Realistic, low</source>
+        <translation>Realistisch, niedrig</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="75"/>
+        <source>Realistic, medium</source>
+        <translation>Realistisch, mittel</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="76"/>
+        <source>Realistic, high</source>
+        <translation>Realistisch, hoch</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="82"/>
+        <source>%1 chunks</source>
+        <translation>%1 Chunks</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="92"/>
+        <source>On</source>
+        <translation>An</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="92"/>
+        <source>Off</source>
+        <translation>Aus</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="97"/>
+        <source>Offscreen (a test run)</source>
+        <translation>Offscreen (ein Testlauf)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="97"/>
+        <source>In the window</source>
+        <translation>Im Fenster</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="102"/>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="160"/>
+        <source>%1 FPS</source>
+        <translation>%1 FPS</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="102"/>
+        <source>Unlimited</source>
+        <translation>Unbegrenzt</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="113"/>
+        <source>View</source>
+        <translation>Ansicht</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="114"/>
+        <source>Measured</source>
+        <translation>Gemessen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="124"/>
+        <source>VSync during the run</source>
+        <translation>VSync während des Laufs</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="125"/>
+        <source>Frame rate limit during the run</source>
+        <translation>Bildratenbegrenzung während des Laufs</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="199"/>
+        <source>Frames</source>
+        <translation>Bilder</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="115"/>
+        <source>Game version</source>
+        <translation>Spielversion</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="116"/>
+        <source>Operating system</source>
+        <translation>Betriebssystem</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="117"/>
+        <source>Processor</source>
+        <translation>Prozessor</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="118"/>
+        <source>Memory</source>
+        <translation>Speicher</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="119"/>
+        <source>Graphics adapter</source>
+        <translation>Grafikkarte</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="120"/>
+        <source>Graphics API</source>
+        <translation>Grafik-API</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="121"/>
+        <source>Render mode</source>
+        <translation>Darstellung</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="122"/>
+        <source>View distance</source>
+        <translation>Sichtweite</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="123"/>
+        <source>Picture size</source>
+        <translation>Bildgröße</translation>
+    </message>
+    <message>
+        <source>VSync</source>
+        <translation type="vanished">VSync</translation>
+    </message>
+    <message>
+        <source>Frame rate limit</source>
+        <translation type="vanished">Bildraten-Limit</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="126"/>
+        <source>Drawn</source>
+        <translation>Gezeichnet</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="162"/>
+        <source>%1 ms</source>
+        <translation>%1 ms</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="164"/>
+        <source>%1 MiB</source>
+        <translation>%1 MiB</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="194"/>
+        <source>Track</source>
+        <translation>Strecke</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="195"/>
+        <source>Time</source>
+        <translation>Zeit</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="211"/>
+        <source>The two runs differ in VSync or frame rate limit: their frame rates do not compare.</source>
+        <translation>Die beiden Läufe unterscheiden sich in VSync oder Bildratenbegrenzung: ihre Bildraten sind nicht vergleichbar.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="214"/>
+        <source>This run had VSync or a frame rate limit: its frame rate stops at that limit.</source>
+        <translation>Dieser Lauf hatte VSync oder eine Bildratenbegrenzung: seine Bildrate endet an dieser Grenze.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="221"/>
+        <source>%1 · %2 · %3</source>
+        <translation>%1 · %2 · %3</translation>
+    </message>
+</context>
+<context>
     <name>QcCharacterProfile</name>
     <message>
         <location filename="../src/clientcore/settings/QcCharacterProfile.cpp" line="64"/>
@@ -6275,25 +6722,25 @@ Als Nächstes: %3</translation>
 <context>
     <name>QcGameController</name>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="386"/>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="442"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="390"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="446"/>
         <source>New World</source>
         <translation>Neue Welt</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="404"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="408"/>
         <source>Cannot create the world: unknown world type or game mode</source>
         <translation>Die Welt kann nicht erstellt werden: unbekannter Welttyp oder Spielmodus</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="414"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="418"/>
         <source>Cannot create the world: the game has no world generator version %1</source>
         <translation>Die Welt kann nicht erstellt werden: Das Spiel hat keine Weltgenerator-Version %1</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="427"/>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="437"/>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="447"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="431"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="441"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="451"/>
         <source>Cannot create the world: %1</source>
         <translation>Die Welt kann nicht erstellt werden: %1</translation>
     </message>
@@ -6302,12 +6749,12 @@ Als Nächstes: %3</translation>
         <translation type="vanished">Showcase</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="466"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="470"/>
         <source>World not found</source>
         <translation>Welt nicht gefunden</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="466"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="470"/>
         <source>Cannot load the world: %1</source>
         <translation>Die Welt kann nicht geladen werden: %1</translation>
     </message>
@@ -6364,7 +6811,7 @@ Als Nächstes: %3</translation>
         <translation type="vanished">Welt wird erzeugt …</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="688"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="696"/>
         <source>The world could not be saved: %1</source>
         <translation>Die Welt konnte nicht gespeichert werden: %1</translation>
     </message>
@@ -10538,7 +10985,7 @@ Jetzt: %2</translation>
         <translation type="vanished">Allgemein</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/SettingsScreen.qml" line="120"/>
+        <location filename="../src/app/qml/settings/SettingsScreen.qml" line="122"/>
         <source>Controls</source>
         <translation>Steuerung</translation>
     </message>
@@ -10599,39 +11046,44 @@ Jetzt: %2</translation>
         <translation>%1 erneut drücken, um diese Seite auf die Standardwerte zurückzusetzen.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/SettingsScreen.qml" line="120"/>
+        <location filename="../src/app/qml/settings/SettingsScreen.qml" line="122"/>
         <source>Controller</source>
         <translation>Controller</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/SettingsScreen.qml" line="120"/>
+        <location filename="../src/app/qml/settings/SettingsScreen.qml" line="122"/>
         <source>Graphics</source>
         <translation>Grafik</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/SettingsScreen.qml" line="120"/>
+        <location filename="../src/app/qml/settings/SettingsScreen.qml" line="122"/>
         <source>Audio</source>
         <translation>Audio</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/SettingsScreen.qml" line="120"/>
+        <location filename="../src/app/qml/settings/SettingsScreen.qml" line="122"/>
         <source>Interface</source>
         <translation>Oberfläche</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/SettingsScreen.qml" line="121"/>
+        <location filename="../src/app/qml/settings/SettingsScreen.qml" line="123"/>
         <source>Texture packs</source>
         <translation>Texturpakete</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/SettingsScreen.qml" line="121"/>
+        <location filename="../src/app/qml/settings/SettingsScreen.qml" line="123"/>
         <source>Advanced</source>
         <translation>Erweitert</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/SettingsScreen.qml" line="121"/>
+        <location filename="../src/app/qml/settings/SettingsScreen.qml" line="123"/>
         <source>About</source>
         <translation>Über</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/settings/SettingsScreen.qml" line="123"/>
+        <source>Benchmark</source>
+        <translation>Benchmark</translation>
     </message>
     <message>
         <source>Close</source>

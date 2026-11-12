@@ -327,6 +327,16 @@ Rectangle {
         }
     }
 
+    // A benchmark run from the settings is over: its result shows on the benchmark page (decision
+    // E-1314).
+    Connections {
+        target: menu.game.benchmark
+
+        function onResultShown() {
+            menu.openSettings(GameController.SettingsPage.Benchmark, null);
+        }
+    }
+
     GeneratorUpgradeDialog {
         id: upgradeDialog
 
