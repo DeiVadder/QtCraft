@@ -1,0 +1,24 @@
+{
+    "name": "honey_block",
+    "sound": "honey",
+    "hardness": 0.0,
+    "shape": "honey_block",
+    "render": "translucent",
+    "opaque": false,
+    "lightOpacity": 0,
+    "surface": {
+        "speed": 0.4,
+        "jump": 0.5,
+        "slide": true,
+        "fall": 0.2
+    },
+    "signal": {
+        "glue": "honey"
+    },
+    "textures": {
+        "all": "honey_block",
+        "slots": {
+            "core": "honey_block_core"
+        }
+    }
+}

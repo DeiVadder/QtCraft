@@ -1,0 +1,8 @@
+{
+    "name": "honey_block_core",
+    "pattern": "slime",
+    "primary": "#e8a020d8",
+    "secondary": "#c87c10e8",
+    "variation": 0.05,
+    "seed": 9822
+}

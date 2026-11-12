@@ -179,6 +179,19 @@ Honig aus einem vollen Stock, mit einer Glasflasche genommen. Er stillt Hunger u
 | Nahrung | 6 Nahrungspunkte |
 | Danach | [Glasflasche](items.md#item-qtcraft-glass_bottle) |
 
+**Herstellung**
+
+*Werkbank (3 × 3), beliebige Anordnung*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Honigblock](blocks.md#block-qtcraft-honey_block) | [Glasflasche](items.md#item-qtcraft-glass_bottle) | [Glasflasche](items.md#item-qtcraft-glass_bottle) | 4 × [Honigflasche](#item-qtcraft-honey_bottle) |
+| [Glasflasche](items.md#item-qtcraft-glass_bottle) | [Glasflasche](items.md#item-qtcraft-glass_bottle) | · |  |
+
+**Wird verwendet für**
+
+[Honigblock](blocks.md#block-qtcraft-honey_block), [Zucker](items.md#item-qtcraft-sugar)
+
 ### <a id="item-qtcraft-carrot"></a>Karotte
 
 Ein Happen und die Saat von Karottenpflanzen. Schweine lieben sie.

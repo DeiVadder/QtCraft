@@ -309,9 +309,17 @@ Erntest du einen Stock ohne **brennendes Lagerfeuer** höchstens fünf Blöcke d
 
 Baust du ein Nest oder einen Bienenstock mit einem Werkzeug mit **Behutsamkeit** ab, bleiben Bienen und Honig in seinem Gegenstand; wieder gesetzt, hat der Stock sie zurück. Ohne Behutsamkeit kommen die Bienen heraus, und die Bienen ringsum greifen dich an, auch über einem Lagerfeuer; ein Nest lässt nichts fallen. Kolben bewegen Stöcke nicht.
 
+**Honigblöcke**
+
+Vier Honigflaschen ergeben einen **Honigblock**, und ein Honigblock mit vier Glasflaschen gibt sie zurück. Auf Honig gehst du mit zwei Fünfteln deiner Geschwindigkeit und springst nur halb so hoch, und ein Sturz darauf schadet nur ein Fünftel so viel. Drückst du dich im Fallen an seine Seite, rutschst du langsam hinab, und der Sturz beginnt erst dort neu, wo du ihn verlässt. Eine Honigflasche ergibt auch drei **Zucker**, und vier Honigwaben ergeben einen **Honigwabenblock**.
+
+**Honig, Schleim und Kolben**
+
+Wie ein **Schleimblock** nimmt ein Honigblock, den ein Kolben bewegt, jeden Block neben sich mit, und ein klebriger Kolben zieht die ganze Gruppe zurück, bis zu 12 Blöcke. Honig und Schleim kleben nicht aneinander: eine Maschine aus einer Schleimhälfte und einer Honighälfte geht auseinander, wenn nur eine Hälfte geschoben wird. Blöcke, die statt bewegt zu werden zerbrechen, unbewegliche Blöcke und Stöcke bleiben zurück.
+
 **Siehe auch**
 
-[Bienennest](blocks.md#block-qtcraft-bee_nest), [Bienenstock](blocks.md#block-qtcraft-beehive), [Honigwabe](items.md#item-qtcraft-honeycomb), [Honigflasche](food.md#item-qtcraft-honey_bottle), [Schere](items.md#item-qtcraft-shears), [Glasflasche](items.md#item-qtcraft-glass_bottle), [Lagerfeuer](blocks.md#block-qtcraft-campfire)
+[Bienennest](blocks.md#block-qtcraft-bee_nest), [Bienenstock](blocks.md#block-qtcraft-beehive), [Honigwabe](items.md#item-qtcraft-honeycomb), [Honigflasche](food.md#item-qtcraft-honey_bottle), [Schere](items.md#item-qtcraft-shears), [Glasflasche](items.md#item-qtcraft-glass_bottle), [Lagerfeuer](blocks.md#block-qtcraft-campfire), [Honigblock](blocks.md#block-qtcraft-honey_block), [Honigwabenblock](blocks.md#block-qtcraft-honeycomb_block), [Schleimblock](blocks.md#block-qtcraft-slime_block), [Klebriger Signalkolben](blocks.md#block-qtcraft-sticky_signal_piston)
 
 ### <a id="chapter-qtcraft-boats"></a>Boote
 
@@ -359,7 +367,7 @@ Was auf ein Signal reagiert, heißt Slot. Eine Signallampe leuchtet sofort und e
 
 **Kolben**
 
-Ein versorgter Signalkolben schiebt bis zu 12 Blöcke vor sich um einen weiter. Truhen, Fässer und Öfen wandern samt Inhalt mit. Pflanzen, Fackeln, Staub und Flüssigkeiten im Weg gehen kaputt; Grundgestein, Obsidian und ausgefahrene Kolben halten ihn auf. Spieler, Wesen, Gegenstände und Rüstungsständer im Weg werden mitgeschoben. Ein klebriger Signalkolben zieht den Block vor seinem Kopf beim Einfahren zurück. Durch seine Vorderseite wird ein Kolben nicht versorgt. Hebel, Knöpfe, Fackeln und Staub an seiner Rückseite, seinen Seiten, oben oder unten bleiben, wenn er ausfährt; was am ersten geschobenen oder an einem gezogenen Block hängt, fällt ab; an weiter geschobenen Blöcken bleibt es derzeit hängen.
+Ein versorgter Signalkolben schiebt bis zu 12 Blöcke vor sich um einen weiter. Truhen, Fässer und Öfen wandern samt Inhalt mit. Pflanzen, Fackeln, Staub und Flüssigkeiten im Weg gehen kaputt; Grundgestein, Obsidian und ausgefahrene Kolben halten ihn auf. Spieler, Wesen, Gegenstände und Rüstungsständer im Weg werden mitgeschoben. Ein klebriger Signalkolben zieht den Block vor seinem Kopf beim Einfahren zurück. Ein Schleim- oder Honigblock, den er bewegt, nimmt die Blöcke neben sich mit; Schleim und Honig kleben nicht aneinander. Durch seine Vorderseite wird ein Kolben nicht versorgt. Hebel, Knöpfe, Fackeln und Staub an seiner Rückseite, seinen Seiten, oben oder unten bleiben, wenn er ausfährt; was am ersten geschobenen oder an einem gezogenen Block hängt, fällt ab; an weiter geschobenen Blöcken bleibt es derzeit hängen.
 
 **Trichter**
 

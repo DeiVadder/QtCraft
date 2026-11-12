@@ -358,6 +358,7 @@ target_sources(qc_server PRIVATE
     signal/QcNoteBudget.h signal/QcNoteBudget.cpp
     signal/QcPistonMover.h signal/QcPistonMover.cpp
     signal/QcPistonPlanner.h signal/QcPistonPlanner.cpp
+    signal/QcPistonStructure.h signal/QcPistonStructure.cpp
     signal/QcServerCircuits.h signal/QcServerCircuits.cpp
     signal/QcServerHoppers.h signal/QcServerHoppers.cpp
     signal/QcSignalPower.h signal/QcSignalPower.cpp

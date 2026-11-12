@@ -49,4 +49,4 @@ qc_add_test(test_generator_versions SOURCES terrain/test_generator_versions.cpp 
 target_compile_definitions(test_generator_versions PRIVATE QTCRAFT_GENERATOR_REFERENCE="${CMAKE_CURRENT_SOURCE_DIR}/data/generator-versions.json")
 qc_add_test(test_generator_version_worlds SOURCES terrain/test_generator_version_worlds.cpp LIBRARIES qc_server qc_worlds)
 qc_add_test(test_vegetation SOURCES terrain/test_vegetation.cpp fixtures/QcServerTestFixture.h fixtures/QcRawClient.h LIBRARIES qc_server TIMEOUT 300)
-qc_add_test(test_ores_metals SOURCES terrain/test_ores_metals.cpp fixtures/QcServerTestFixture.h fixtures/QcRawClient.h LIBRARIES qc_server TIMEOUT 180)
+qc_add_test(test_ores_metals SOURCES terrain/test_ores_metals.cpp fixtures/QcServerTestFixture.h fixtures/QcTestCrafting.h fixtures/QcRawClient.h LIBRARIES qc_server TIMEOUT 180)

@@ -28,11 +28,11 @@ enum class QcSignalKind : quint8 {
         lock it. */
     Repeater,
     /*! Slots: a lamp lights while powered; an opener (door, trapdoor, gate) opens on rising and
-        closes on falling power; a piston pushes up to \c {pushLimit} blocks and pulls one back
-        when sticky. */
+        closes on falling power; a piston pushes up to \c {pushLimit} blocks and, sticky, pulls
+        the block in front of its head back with every block glued to it (decision E-1303). */
     Lamp,
     Opener, // A door, trapdoor or gate that opens on rising and closes on falling power.
-    Piston, // Pushes up to \c {pushLimit} blocks while powered; pulls one back when sticky.
+    Piston, // Pushes up to \c {pushLimit} blocks while powered; sticky, pulls back a glued group too.
     /*! The head of an extended piston; it belongs to the piston behind it. */
     PistonHead,
     /*! Stage 29.2 (decision E-342 ff.). A diode that reads the block behind it (container
@@ -186,6 +186,10 @@ struct QcSignalDefinition
     /*! How the block reacts to a piston pushing it (\c {"movable"}: default, push, immovable or
         breaks). */
     QcPistonMobility mobility = QcPistonMobility::Default;
+    /*! The glue of a block that takes the blocks beside it along when a piston moves it
+        (\c {"glue"}: slime, honey; decision E-1303); empty for none. Two blocks of different
+        glues do not stick to each other. */
+    QString glue;
     /*! Whether a full solid block passes power through (strongly and weakly powered blocks).
         Lamps and stone conduct; pistons do not. */
     bool conducts = true;

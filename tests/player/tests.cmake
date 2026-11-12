@@ -18,7 +18,7 @@ qc_add_test(test_death_messages SOURCES player/test_death_messages.cpp fixtures/
 qc_add_test(test_experience SOURCES player/test_experience.cpp fixtures/QcServerTestFixture.h fixtures/QcTestWorld.h LIBRARIES qc_server qc_clientcore TIMEOUT 300)
 qc_add_test(test_draw_speed SOURCES player/test_draw_speed.cpp fixtures/QcServerTestFixture.h LIBRARIES qc_server)
 qc_add_test(test_ammunition SOURCES player/test_ammunition.cpp fixtures/QcServerTestFixture.h LIBRARIES qc_server qc_clientcore TIMEOUT 300)
-qc_add_test(test_effect_rules SOURCES player/test_effect_rules.cpp fixtures/QcServerTestFixture.h LIBRARIES qc_server qc_clientcore TIMEOUT 300)
+qc_add_test(test_effect_rules SOURCES player/test_effect_rules.cpp fixtures/QcServerTestFixture.h fixtures/QcTestStage.h LIBRARIES qc_server qc_clientcore TIMEOUT 300)
 qc_add_test(test_status_effects SOURCES player/test_status_effects.cpp fixtures/QcServerTestFixture.h LIBRARIES qc_server TIMEOUT 300)
 qc_add_test(test_fishing SOURCES player/test_fishing.cpp fixtures/QcServerTestFixture.h LIBRARIES qc_server TIMEOUT 300)
 qc_add_test(test_tipped_arrows SOURCES player/test_tipped_arrows.cpp fixtures/QcMachineFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server qc_clientcore qc_base_content TIMEOUT 300)

@@ -66,8 +66,9 @@ inline constexpr quint32 firstVersionWithClientText = 65;
     Respawn; decision E-1265), 107 whether the item an entity holds glints
     (EntitySpawn::heldGlints, EntityMove::heldGlints; decision E-1275), 108 bees: the hive data of
     items, the Pollen flag and the faces a shape part's texture covers in the content (decision
-    E-1283), 109 the camera flight in PlayerState (decision E-1296). */
-inline constexpr quint32 version = 109;
+    E-1283), 109 the camera flight in PlayerState (decision E-1296), 110 the slide of blocks in the
+    content (decision E-1301). */
+inline constexpr quint32 version = 110;
 /*! The largest frame decode() accepts. */
 inline constexpr int maxFrameBytes = 32 * 1024 * 1024;
 

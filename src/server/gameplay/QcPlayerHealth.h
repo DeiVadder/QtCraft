@@ -94,7 +94,12 @@ public:
     void sendFood(QcServerClient &client);
 
 private:
+    // Ticks between two reports of a player sliding down a block (decision E-1304).
+    static constexpr quint64 slideReportTicks = 20;
+
     void tickPlayer(QcServerClient &client, double dt);
+    // Reports a slide of `client` down a block to the advancements now and then.
+    void noteSlide(QcServerClient &client);
     void applyVoidDamage(QcServerClient &client);
     void die(QcServerClient &client, DamageKind kind, quint32 creature);
     // The chat line that tells the player of the death: with the creature that dealt the killing

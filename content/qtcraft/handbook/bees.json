@@ -7,7 +7,9 @@
         "hives",
         "harvest",
         "smoke",
-        "moving"
+        "moving",
+        "honey_block",
+        "machines"
     ],
     "related": [
         "bee_nest",
@@ -16,6 +18,10 @@
         "honey_bottle",
         "shears",
         "glass_bottle",
-        "campfire"
+        "campfire",
+        "honey_block",
+        "honeycomb_block",
+        "slime_block",
+        "sticky_signal_piston"
     ]
 }

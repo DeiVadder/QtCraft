@@ -550,6 +550,10 @@ Nachts im Sumpf auf ein Glühwürmchen angewandt fängt sie es.
 | [Glas](blocks.md#block-qtcraft-glass) | · | [Glas](blocks.md#block-qtcraft-glass) | 3 × [Glasflasche](#item-qtcraft-glass_bottle) |
 | · | [Glas](blocks.md#block-qtcraft-glass) | · |  |
 
+**Wird verwendet für**
+
+[Honigflasche](food.md#item-qtcraft-honey_bottle)
+
 **Droppt aus**
 
 [Hexe](creatures.md#mob-qtcraft-witch) (0–2×)
@@ -953,7 +957,7 @@ Wachs aus einem vollen Stock, mit der Schere genommen. Daraus stellst du Bienens
 
 **Wird verwendet für**
 
-[Bienenstock](blocks.md#block-qtcraft-beehive)
+[Bienenstock](blocks.md#block-qtcraft-beehive), [Honigwabenblock](blocks.md#block-qtcraft-honeycomb_block)
 
 ### <a id="item-qtcraft-hydra_skull"></a>Hydraschädel
 
@@ -4328,6 +4332,12 @@ Aus Zuckerrohr gemacht; süßt einen Kürbiskuchen.
 | 1 | → |
 |---|---|
 | [Zuckerrohr](blocks.md#block-qtcraft-sugar_cane) | [Zucker](#item-qtcraft-sugar) |
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | → |
+|---|---|
+| [Honigflasche](food.md#item-qtcraft-honey_bottle) | 3 × [Zucker](#item-qtcraft-sugar) |
 
 **Wird verwendet für**
 

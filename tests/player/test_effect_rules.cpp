@@ -11,6 +11,7 @@
 #include "common/protocol/QcProtocol.h"
 #include "common/world/QcDayCycle.h"
 #include "fixtures/QcServerTestFixture.h"
+#include "fixtures/QcTestStage.h"
 #include "server/gameplay/QcMovementEpochs.h"
 #include "server/gameplay/QcPlayerHealth.h"
 #include "server/gameplay/QcServerEffects.h"
@@ -33,14 +34,7 @@ private:
     void stage()
     {
         join();
-        for (int dx = -14; dx <= 14; ++dx) {
-            for (int dz = -14; dz <= 14; ++dz) {
-                m_server->world().setBlock(m_feet.offset(dx, -1, dz), id("qtcraft:stone"));
-                for (int dy = 0; dy <= 3; ++dy) {
-                    m_server->world().setBlock(m_feet.offset(dx, dy, dz), qcAirBlockId);
-                }
-            }
-        }
+        QcTestUtil::clearStage(*m_server, m_feet, 14, 3, id("qtcraft:stone"));
         chat(u"/gamerule mobSpawning false"_s);
         chat(u"/gamemode survival"_s);
         // By night: the sun burns the undead (QcBodyBurning) and would blur what they are dealt.

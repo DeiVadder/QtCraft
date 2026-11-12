@@ -179,6 +179,7 @@ void SignalReader::readMobility()
     } else if (movable != u"default"_s) {
         m_reader.fail(u"'movable' must be default, push, immovable or breaks"_s);
     }
+    m_signal.glue = m_reader.string(u"glue"_s);
 }
 
 void SignalReader::readKindFields()

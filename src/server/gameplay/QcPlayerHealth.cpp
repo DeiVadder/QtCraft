@@ -10,6 +10,7 @@
 #include "common/gameplay/QcEnchanting.h"
 #include "common/physics/QcPhysics.h"
 #include "common/protocol/QcChatText.h"
+#include "server/advancements/QcServerAdvancements.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"
 #include "server/dimensions/QcPlayerTravel.h"
@@ -26,6 +27,14 @@
 using namespace Qt::StringLiterals;
 
 namespace {
+
+// The share of fall damage a landing on the block under `feet` deals (honey, hay: decision E-1302).
+double fallFactorUnder(const QcBlockAccess &world, const QcVec3 &feet)
+{
+    const std::optional<QcBlockId> block = world.blockAt(QcPhysics::blockContaining(feet - QcVec3{0.0, 0.01, 0.0}));
+    const QcContentRegistry &content = world.content();
+    return block && content.isValidBlock(*block) ? content.block(*block).fallDamage : 1.0;
+}
 
 // The world yaw in degrees looking along `direction` (yaw 0 along -Z, positive turning right);
 // none without a horizontal direction.
@@ -277,7 +286,10 @@ void QcPlayerHealth::afterMove(QcServerClient &client, bool wasOnGround, bool wa
     const bool wading = QcPhysics::feetInLiquid(m_state.world(), client.motion.position);
     // So does a fall that slow falling holds back, by the effects the step ran with (decision E-992).
     const bool floats = fallHeldBack(maxFallSpeed);
-    if (client.motion.inWater || wasInWater || wading || client.motion.climbing || client.motion.slowed || client.motion.flying || floats) {
+    // Sliding down a honey block too (decision E-1301).
+    noteSlide(client);
+    const bool held = client.motion.climbing || client.motion.slowed || client.motion.slideWall.has_value() || client.motion.flying || floats;
+    if (client.motion.inWater || wasInWater || wading || held) {
         client.fallPeak = client.motion.position.y;
     } else if (!client.motion.onGround) {
         client.fallPeak = wasOnGround ? std::max(previousY, client.motion.position.y)
@@ -289,12 +301,27 @@ void QcPlayerHealth::afterMove(QcServerClient &client, bool wasOnGround, bool wa
         if (height > harmless) {
             // Protection and feather falling soften a fall (decision E-864).
             const int protection = QcEnchanting::protectionPoints(m_state.content(), client.equipment, true);
-            const double fall = QcEnchanting::reducedDamage(std::floor(height - harmless), protection);
+            // Honey and hay soften it first, rounded up as in the role model (decision E-1302).
+            const double share = fallFactorUnder(m_state.world(), client.motion.position);
+            const double fall = QcEnchanting::reducedDamage(std::ceil(std::floor(height - harmless) * share), protection);
             if (fall > 0.0) {
                 damage(client, fall, {});
             }
         }
         client.fallPeak = client.motion.position.y;
+    }
+}
+
+void QcPlayerHealth::noteSlide(QcServerClient &client)
+{
+    // As often as the role model's trigger: once a second while he slides (decision E-1304).
+    const std::optional<QcBlockPos> wall = client.motion.slideWall;
+    if (!wall || m_state.clock().tick() % slideReportTicks != 0) {
+        return;
+    }
+    const QcBlockAccess &world = m_state.world();
+    if (const std::optional<QcBlockId> block = world.blockAt(*wall)) {
+        m_state.advancements().trigger(client, {.trigger = QcAdvancementTrigger::SlideDownBlock, .block = world.content().block(*block).name});
     }
 }
 

@@ -6,6 +6,7 @@
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/content/registry/QcSoundKeys.h"
 #include "common/gameplay/QcItemStack.h"
+#include "server/advancements/QcServerAdvancements.h"
 #include "server/bees/QcBeehives.h"
 #include "server/bees/QcBeeRules.h"
 #include "server/bees/QcServerBees.h"
@@ -90,15 +91,22 @@ bool QcHiveHarvest::use(QcServerClient &client, QcBlockPos pos)
     }
     m_inventory.send(client);
 
+    // Over smoke the bees stay calm, which an advancement asks for (decision E-1304).
+    if (smoked(pos)) {
+        const QcBlockId hive = m_state.world().blockAt(pos).value_or(qcAirBlockId);
+        const QcContentRegistry &content = m_state.content();
+        m_state.advancements().trigger(client, {.trigger = QcAdvancementTrigger::SafelyHarvestHoney, .item = content.item(tool.item).name,
+                                                .block = content.block(hive).name});
+        return true;
+    }
+
     // Without smoke the swarm around an occupied hive turns on the player, and the bees inside
     // come out at him (the role model's order: angerNearbyBees, then the release).
-    if (!smoked(pos)) {
-        const QcBeehives::Entry *hive = m_state.world().beehives().at(pos);
-        if (hive && !hive->bees.isEmpty()) {
-            m_bees.angerSwarm(pos, client.id);
-        }
-        m_bees.releaseAll(pos, client.id, false);
+    const QcBeehives::Entry *hive = m_state.world().beehives().at(pos);
+    if (hive && !hive->bees.isEmpty()) {
+        m_bees.angerSwarm(pos, client.id);
     }
+    m_bees.releaseAll(pos, client.id, false);
     return true;
 }
 

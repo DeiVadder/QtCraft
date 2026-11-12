@@ -23,7 +23,8 @@ struct QcPistonPlan
     /*! It is a sticky piston. */
     bool sticky = false;
     /*! Blocks that move one cell along \c {facing} (extending) or back against it (a sticky
-        piston pulling), nearest to the piston first. */
+        piston pulling), nearest to the piston along \c {facing} first: the line in front of it
+        and the blocks stuck to slime and honey (QcPistonStructure, decision E-1303). */
     QList<QcBlockPos> moved;
     /*! Blocks in the way that break with their drops (plants, torches, dust, liquids). */
     QList<QcBlockPos> broken;
@@ -40,16 +41,17 @@ struct QcPistonPlan
 namespace QcPistonPlanner {
 
 /*! Returns the push of the \a piston of \a definition at \a base, as \a power sees the world: the
-    line of blocks in front of it up to air or a block that breaks. std::nullopt when it is longer
-    than the push limit, holds an immovable block (bedrock, an extended piston, a piston head) or
-    reaches into an unloaded chunk or out of the world. */
-[[nodiscard]] std::optional<QcPistonPlan> extension(QcSignalPower power, QcBlockPos base, QcSignalState piston,
+    line of blocks in front of it up to air or a block that breaks, with the blocks stuck to glue
+    blocks on it (QcPistonStructure). std::nullopt when they are more than the push limit, meet an
+    immovable block (bedrock, an extended piston, a piston head) or reach into an unloaded chunk or
+    out of the world. */
+[[nodiscard]] std::optional<QcPistonPlan> extension(QcSignalPower power, QcBlockPos base, const QcSignalState &piston,
                                       const QcSignalDefinition &definition);
 /*! Returns the retraction of the \a piston of \a definition at \a base, as \a power sees the
     world: a sticky piston pulls the block two cells in front of it back into its head's
-    cell unless \a letGo (its extension had not finished: block spitting) or that block cannot
-    move. */
-QcPistonPlan retraction(QcSignalPower power, QcBlockPos base, QcSignalState piston, const QcSignalDefinition &definition,
+    cell, with the blocks stuck to it (QcPistonStructure), unless \a letGo (its extension had not
+    finished: block spitting) or they cannot move. */
+QcPistonPlan retraction(QcSignalPower power, QcBlockPos base, const QcSignalState &piston, const QcSignalDefinition &definition,
                         bool letGo);
 
 /*! Returns \a plans without every plan that touches a cell another plan of the same step touches:

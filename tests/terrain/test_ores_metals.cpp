@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/gameplay/QcCrafting.h"
 #include "common/gameplay/QcMining.h"
 #include "fixtures/QcServerTestFixture.h"
+#include "fixtures/QcTestCrafting.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
 #include <QMap>
@@ -65,15 +65,7 @@ private:
     // cells; an empty name and 0 when no recipe matches.
     std::pair<QString, int> crafted(const QList<std::pair<int, const char *>> &cells, int size) const
     {
-        QList<QcItemStack> grid(static_cast<qsizetype>(size) * size);
-        for (const auto &[cell, name] : cells) {
-            grid[cell] = {baseItem(name), 1, 0};
-        }
-        const std::optional<qsizetype> recipe = QcCrafting::match(*m_content, grid, size);
-        if (!recipe) {
-            return {};
-        }
-        return {m_content->recipes()[*recipe].resultItem, m_content->recipes()[*recipe].resultCount};
+        return QcTestUtil::crafted(*m_content, cells, size);
     }
 
     static QList<std::pair<int, const char *>> filled(const char *name, int cells)

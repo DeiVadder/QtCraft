@@ -220,6 +220,19 @@ Honey from a full hive, taken with a glass bottle. It stills hunger and cures po
 | Food | 6 food points |
 | Afterwards | [Glass bottle](items.md#item-qtcraft-glass_bottle) |
 
+**How to make it**
+
+*Crafting table (3 × 3), any arrangement*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Honey block](blocks.md#block-qtcraft-honey_block) | [Glass bottle](items.md#item-qtcraft-glass_bottle) | [Glass bottle](items.md#item-qtcraft-glass_bottle) | 4 × [Honey bottle](#item-qtcraft-honey_bottle) |
+| [Glass bottle](items.md#item-qtcraft-glass_bottle) | [Glass bottle](items.md#item-qtcraft-glass_bottle) | · |  |
+
+**Used in**
+
+[Honey block](blocks.md#block-qtcraft-honey_block), [Sugar](items.md#item-qtcraft-sugar)
+
 ### <a id="item-qtcraft-melon_slice"></a>Melon slice
 
 A juicy bite; nine make a whole melon again.

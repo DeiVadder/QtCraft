@@ -312,6 +312,12 @@ struct QcBlockDefinition
         E-430): the default 0.6 grips, ice 0.98; above 0.6 bodies keep their momentum
         (QcEntityMotion::step). Reaches the client. */
     double slipperiness = grippingSlipperiness;
+    /*! Bodies pressed against its side while falling slide down it slowly and gather no fall
+        (the honey block, decision E-1301; \c {"surface"}: \c {"slide"}). Reaches the client. */
+    bool slidesDown = false;
+    /*! Factor on the fall damage of a body landing on the block (honey, hay; \c {"surface"}:
+        \c {"fall"}, 0 to 1, decision E-1302). Server side only. */
+    double fallDamage = 1.0;
     /*! Touching a block named \c {hardensWith} (any state, e.g. water) turns this block into
         \c {hardensInto} (concrete powder into concrete). Server side only. \qcshared */
     QString hardensWith;

@@ -1657,6 +1657,10 @@ Use it on a firefly at night in a swamp to catch it.
 | [Glass](blocks.md#block-qtcraft-glass) | · | [Glass](blocks.md#block-qtcraft-glass) | 3 × [Glass bottle](#item-qtcraft-glass_bottle) |
 | · | [Glass](blocks.md#block-qtcraft-glass) | · |  |
 
+**Used in**
+
+[Honey bottle](food.md#item-qtcraft-honey_bottle)
+
 **Dropped by**
 
 [Witch](creatures.md#mob-qtcraft-witch) (0–2×)
@@ -1851,7 +1855,7 @@ Wax from a full hive, taken with shears. It is used to craft beehives.
 
 **Used in**
 
-[Beehive](blocks.md#block-qtcraft-beehive)
+[Beehive](blocks.md#block-qtcraft-beehive), [Honeycomb block](blocks.md#block-qtcraft-honeycomb_block)
 
 ### <a id="item-qtcraft-hydra_skull"></a>Hydra Skull
 
@@ -4128,6 +4132,12 @@ Made from sugar cane; sweetens a pumpkin pie.
 | 1 | → |
 |---|---|
 | [Sugar cane](blocks.md#block-qtcraft-sugar_cane) | [Sugar](#item-qtcraft-sugar) |
+
+*Crafting grid, any arrangement*
+
+| 1 | → |
+|---|---|
+| [Honey bottle](food.md#item-qtcraft-honey_bottle) | 3 × [Sugar](#item-qtcraft-sugar) |
 
 **Used in**
 

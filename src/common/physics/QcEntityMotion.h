@@ -3,8 +3,11 @@
 
 #pragma once
 
+#include "common/core/QcBlockPos.h"
 #include "common/core/QcVec3.h"
 #include "common/gameplay/QcGameMode.h"
+
+#include <optional>
 
 class QcBlockAccess;
 struct QcPlayerInput;
@@ -35,6 +38,10 @@ struct QcEntityMotion
     /*! Inside a block that slows bodies (cobweb) during the last step; breaks a fall like a
         ladder. */
     bool slowed = false;
+    /*! The cell of the block the body slid down the side of (honey) during the last step
+        (QcWallSlide, decision E-1301), none when it did not slide; a slide breaks a fall like a
+        ladder. */
+    std::optional<QcBlockPos> slideWall;
     /*! Flying in creative mode (decision E-284): no gravity, up and down with jump and sneak;
         ends on landing. Only players fly this way; a spectator always flies (decision E-730). */
     bool flying = false;

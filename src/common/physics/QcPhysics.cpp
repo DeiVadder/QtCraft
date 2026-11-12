@@ -5,6 +5,7 @@
 
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/core/QcWorldConstants.h"
+#include "common/physics/QcWallSlide.h"
 
 #include <QVarLengthArray>
 #include <QtMath>
@@ -496,6 +497,14 @@ MoveResult QcEntityMotion::step(const Steering &steering, BodySize size, const Q
         // Sinks slowly through a cobweb and hardly jumps in it.
         velocity.y *= inside;
     }
+    // Against the side of a honey block a fall slows to a slide (decision E-1301).
+    slideWall.reset();
+    if (!inWater && !onGround && velocity.y < QcWallSlide::slidingBelow) {
+        slideWall = QcWallSlide::wallBeside(world, position, size.width, size.height);
+    }
+    if (slideWall) {
+        velocity = QcWallSlide::slid(velocity);
+    }
 
     QcVec3 delta = (velocity + QcVec3{steering.push.x, 0.0, steering.push.z}) * dt;
     // A sneaking player on the ground stops at an edge, also in shallow water as in the role model;
@@ -527,6 +536,7 @@ void QcEntityMotion::stepFlying(const QcPlayerInput &input, const QcVec3 &wish, 
     const double inside = slowdownInside(world, body);
     climbing = false;
     slowed = inside < 1.0;
+    slideWall.reset();
 
     const double liquid = inWater ? liquidFactorAt(world, blockContaining(position + QcVec3{0.0, 0.4, 0.0})) : 1.0;
     const double factor = liquid * inside;
@@ -554,6 +564,7 @@ void QcEntityMotion::stepNoClip(const QcPlayerInput &input, const QcVec3 &wish, 
     inWater = false;
     climbing = false;
     slowed = false;
+    slideWall.reset();
 
     const double factor = static_cast<double>(std::clamp(input.flySpeed, QcPlayerInput::minFlySpeed, QcPlayerInput::maxFlySpeed))
                           / static_cast<double>(QcPlayerInput::normalFlySpeed);

@@ -5,6 +5,8 @@
 
 #include "common/content/registry/QcContentRegistry.h"
 
+#include <QHash>
+
 #include <algorithm>
 #include <utility>
 
@@ -112,13 +114,28 @@ QcSignalTable::QcSignalTable(const QcContentRegistry &content)
 {
     const auto count = static_cast<std::size_t>(content.stateCount());
     m_states.reserve(count);
+    // Glues get numbers in the order they turn up, from 1 (decision E-1303).
+    QHash<QString, quint8> glues;
+    const auto glueNumber = [&glues](const QString &glue) -> quint8 {
+        if (glue.isEmpty()) {
+            return 0;
+        }
+        if (!glues.contains(glue)) {
+            glues.insert(glue, static_cast<quint8>(std::min<qsizetype>(glues.size() + 1, 255)));
+        }
+        return glues.value(glue);
+    };
     for (std::size_t id = 0; id < count; ++id) {
-        m_states.push_back(decode(content, static_cast<QcBlockId>(id)));
+        const QcBlockId block = static_cast<QcBlockId>(id);
+        QcSignalState state = decode(content, block);
+        state.glue = content.isValidBlock(block) ? glueNumber(content.block(block).signal.glue) : quint8{0};
+        m_states.push_back(state);
     }
 
     for (qsizetype type = 0; type < content.blocks().size(); ++type) {
         if (content.blocks()[type].signal.kind == QcSignalKind::Dust) {
-            if (const std::optional<DustLayout> layout = dustLayout(content, static_cast<quint32>(type))) {
+            const QcBlockId first = content.stateTable().firstState(static_cast<quint32>(type));
+            if (const std::optional<DustLayout> layout = dustLayout(content.blocks()[type], first)) {
                 m_dust.insert(static_cast<quint32>(type), *layout);
             }
         }
@@ -147,12 +164,10 @@ bool QcSignalTable::DustLayout::place(const QcBlockProperty &property, int strid
     return true;
 }
 
-std::optional<QcSignalTable::DustLayout> QcSignalTable::dustLayout(const QcContentRegistry &content, quint32 type)
+std::optional<QcSignalTable::DustLayout> QcSignalTable::dustLayout(const QcBlockDefinition &block, QcBlockId first)
 {
-    Q_ASSERT_X(std::cmp_less(type, content.blocks().size()), "QcSignalTable::dustLayout", "block type out of range");
-    const QcBlockDefinition &block = content.blocks()[static_cast<qsizetype>(type)];
     DustLayout layout;
-    layout.first = content.stateTable().firstState(type);
+    layout.first = first;
     int stride = 1;
     int found = 0;
 

@@ -484,6 +484,8 @@ void BlockReader::readMovementFields()
         m_block.surfaceJump = nested.number(u"jump"_s, 1.0, 0.1, 2.0);
         m_block.slipperiness = nested.number(u"slipperiness"_s, QcBlockDefinition::grippingSlipperiness,
                                              QcBlockDefinition::grippingSlipperiness, QcBlockDefinition::maxSlipperiness);
+        m_block.slidesDown = nested.boolean(u"slide"_s, false);
+        m_block.fallDamage = nested.number(u"fall"_s, 1.0, 0.0, 1.0);
     });
     m_reader.nestedObject(u"hardens"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
         m_block.hardensWith = nested.name(u"with"_s, m_namespace);

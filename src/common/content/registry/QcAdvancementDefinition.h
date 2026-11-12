@@ -60,6 +60,12 @@ enum class QcAdvancementTrigger : quint8 {
     /*! A creature of kind \c {entity} bartered an item matching \c {item} that the player gave
         it from his hand (decision E-1163). */
     Bartered,
+    /*! The player slides down the side of a block matching \c {block} (every 20 ticks while he
+        slides, decision E-1304). */
+    SlideDownBlock,
+    /*! The player harvested a full hive matching \c {block} with an item matching \c {item} over
+        smoke, so the bees stay calm (decision E-1304). */
+    SafelyHarvestHoney,
 };
 
 /*! \brief What an event must show for a criterion to be met; empty fields accept anything.

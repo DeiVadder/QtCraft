@@ -309,9 +309,17 @@ Harvest a hive without a **lit campfire** at most five blocks below it, and the 
 
 Break a nest or beehive with a **silk touch** tool to keep the bees and the honey inside its item; placed again, the hive has them back. Without silk touch the bees come out and the bees around attack you, even over a campfire, and a nest drops nothing. Pistons do not move hives.
 
+**Honey blocks**
+
+Four honey bottles make a **honey block**, and a honey block with four glass bottles gives them back. On honey you walk at two fifths of your speed and jump only half as high, and a fall onto it hurts only a fifth as much. Pressed against its side while you fall, you slide down slowly and the fall starts again where you leave it. One honey bottle also makes three **sugar**, and four honeycombs make a **honeycomb block**.
+
+**Honey, slime and pistons**
+
+Like a **slime block**, a honey block that a piston moves takes every block beside it along, and a sticky piston pulls the whole group back, up to 12 blocks. Honey and slime do not stick to each other: a machine made of a slime half and a honey half comes apart when only one half is pushed. Blocks that break instead of moving, immovable ones and hives stay behind.
+
 **See also**
 
-[Bee nest](blocks.md#block-qtcraft-bee_nest), [Beehive](blocks.md#block-qtcraft-beehive), [Honeycomb](items.md#item-qtcraft-honeycomb), [Honey bottle](food.md#item-qtcraft-honey_bottle), [Shears](items.md#item-qtcraft-shears), [Glass bottle](items.md#item-qtcraft-glass_bottle), [Campfire](blocks.md#block-qtcraft-campfire)
+[Bee nest](blocks.md#block-qtcraft-bee_nest), [Beehive](blocks.md#block-qtcraft-beehive), [Honeycomb](items.md#item-qtcraft-honeycomb), [Honey bottle](food.md#item-qtcraft-honey_bottle), [Shears](items.md#item-qtcraft-shears), [Glass bottle](items.md#item-qtcraft-glass_bottle), [Campfire](blocks.md#block-qtcraft-campfire), [Honey block](blocks.md#block-qtcraft-honey_block), [Honeycomb block](blocks.md#block-qtcraft-honeycomb_block), [Slime block](blocks.md#block-qtcraft-slime_block), [Sticky Signal Piston](blocks.md#block-qtcraft-sticky_signal_piston)
 
 ### <a id="chapter-qtcraft-boats"></a>Boats
 
@@ -359,7 +367,7 @@ What reacts to a signal is called a slot. A Signal Lamp lights at once and goes 
 
 **Pistons**
 
-A powered Signal Piston pushes up to 12 blocks in front of it by one. Chests, barrels and furnaces move with everything in them. Plants, torches, dust and liquids in the way break; bedrock, obsidian and extended pistons stop it. Players, creatures, items and armour stands in the way are pushed along. A Sticky Signal Piston pulls the block in front of its head back when it retracts. A piston is not powered through its front. Levers, buttons, torches and dust on its back, sides, top or bottom stay when it extends; what hangs on the first pushed block or on a pulled block drops; on blocks further along it currently stays.
+A powered Signal Piston pushes up to 12 blocks in front of it by one. Chests, barrels and furnaces move with everything in them. Plants, torches, dust and liquids in the way break; bedrock, obsidian and extended pistons stop it. Players, creatures, items and armour stands in the way are pushed along. A Sticky Signal Piston pulls the block in front of its head back when it retracts. A slime or honey block it moves takes the blocks beside it along; slime and honey do not stick to each other. A piston is not powered through its front. Levers, buttons, torches and dust on its back, sides, top or bottom stay when it extends; what hangs on the first pushed block or on a pulled block drops; on blocks further along it currently stays.
 
 **Hoppers**
 

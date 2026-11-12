@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "common/content/registry/QcAdvancementDefinition.h"
 #include "common/gameplay/QcMining.h"
 #include "common/physics/QcPhysics.h"
 #include "fixtures/QcServerTestFixture.h"
@@ -307,6 +308,43 @@ private slots:
         useOn(hive);
         QCOMPARE(countOf(item("qtcraft:honey_bottle")), 2);
         QCOMPARE(bees(), 2);
+    }
+
+    void aBottleOverSmokeEarnsBeeOurGuest()
+    {
+        // The advancement of a calm harvest (decision E-1304): a bottle on a full hive over smoke.
+        joinDay();
+        const QcBlockPos hive = hivePos().offset(0, 2, 0);
+        const QString full = QString::number(QcHiveData::maxHoney);
+        const auto refill = [&] {
+            const QcBlockId block = *m_server->world().blockAt(hive);
+            m_server->world().setBlock(hive, m_content->withProperty(block, QString(QcBeeRules::honeyProperty), full));
+        };
+        const QcAdvancementDefinition *guest = m_content->advancements().find(u"qtcraft:bee_our_guest"_s);
+        QVERIFY(guest);
+        placeHive(hive, QcHiveData::maxHoney);
+        chat(u"/give glass_bottle 2"_s);
+        chat(u"/give shears"_s);
+
+        // Without smoke it does not count.
+        hold("qtcraft:glass_bottle");
+        useOn(hive);
+        QCOMPARE(countOf(item("qtcraft:honey_bottle")), 1);
+        QVERIFY(!player().advancements.progress.isDone(*guest));
+
+        // Over a campfire shears do not count either.
+        m_server->world().setBlock(hivePos(), id("qtcraft:campfire"));
+        refill();
+        hold("qtcraft:shears");
+        useOn(hive);
+        QCOMPARE(honeyAt(hive), 0);
+        QVERIFY(!player().advancements.progress.isDone(*guest));
+
+        refill();
+        hold("qtcraft:glass_bottle");
+        useOn(hive);
+        QCOMPARE(countOf(item("qtcraft:honey_bottle")), 2);
+        QVERIFY(player().advancements.progress.isDone(*guest));
     }
 
     void silkTouchKeepsTheBeesAndTheHoney()

@@ -109,15 +109,13 @@ void QcPistonMover::retract(const QcPistonPlan &plan)
     // The head goes at once (decision E-885): a head still sliding out (a short pulse) stops sliding
     // and never arrives, and the clients see its cell empty before a pulled block slides into it.
     m_state.entities().movingBlocks().cancelTo(head);
+    const bool hasHead = headBlock && m_table.at(*headBlock).kind == QcSignalKind::PistonHead;
     if (!plan.moved.isEmpty()) {
-        const QcBlockPos pulled = plan.moved.constFirst();
-        const QcBlockId block = m_state.world().blockAt(pulled).value_or(qcAirBlockId);
-        if (headBlock && m_table.at(*headBlock).kind == QcSignalKind::PistonHead) {
+        if (hasHead) {
             m_blocks.sendBlock(head, qcAirBlockId);
         }
-        moveBlock(pulled, head, block);
-        m_blocks.setAndBroadcast(pulled, qcAirBlockId);
-    } else if (headBlock && m_table.at(*headBlock).kind == QcSignalKind::PistonHead) {
+        pull(plan);
+    } else if (hasHead) {
         m_blocks.setAndBroadcast(head, qcAirBlockId);
     }
 
@@ -128,6 +126,29 @@ void QcPistonMover::retract(const QcPistonPlan &plan)
         m_state.blockEntities().memoryAt(plan.base).extendingSince.reset();
     }
     m_sounds.play(QString::fromLatin1(QcSoundKeys::pistonIn), centreOf(plan.base));
+}
+
+void QcPistonMover::pull(const QcPistonPlan &plan)
+{
+    for (const QcBlockPos &cell : plan.broken) {
+        m_blocks.breakBlock(cell, true);
+    }
+
+    // Read every block first, then move from the near end, so each lands in a cell already emptied
+    // (the head's cell first).
+    const QcBlockFace back = QcBlockRules::opposite(plan.facing);
+    QList<QcBlockId> blocks;
+    QList<QcBlockPos> targets;
+    for (const QcBlockPos &cell : plan.moved) {
+        blocks.append(m_state.world().blockAt(cell).value_or(qcAirBlockId));
+        targets.append(qcNeighbour(cell, back));
+    }
+    for (qsizetype i = 0; i < plan.moved.size(); ++i) {
+        moveBlock(plan.moved[i], targets[i], blocks[i]);
+    }
+
+    // moveBlock emptied every source cell, also for the clients: those no block moved into stay so.
+    pushBodies(targets, back);
 }
 
 void QcPistonMover::moveBlock(QcBlockPos from, QcBlockPos to, QcBlockId block)

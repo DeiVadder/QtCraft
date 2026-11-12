@@ -1,0 +1,8 @@
+{
+    "name": "honeycomb_block",
+    "pattern": "pored_stem",
+    "primary": "#e8a028",
+    "secondary": "#b06c10",
+    "variation": 0.08,
+    "seed": 9823
+}

@@ -1,0 +1,15 @@
+{
+    "name": "honey_bottle_from_honey_block",
+    "type": "shapeless",
+    "ingredients": [
+        "honey_block",
+        "glass_bottle",
+        "glass_bottle",
+        "glass_bottle",
+        "glass_bottle"
+    ],
+    "result": {
+        "item": "honey_bottle",
+        "count": 4
+    }
+}

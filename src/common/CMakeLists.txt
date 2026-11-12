@@ -334,6 +334,7 @@ target_sources(qc_common PRIVATE
     physics/QcPose.h physics/QcPose.cpp
     physics/QcRaycast.h physics/QcRaycast.cpp
     physics/QcSpawnGround.h physics/QcSpawnGround.cpp
+    physics/QcWallSlide.h physics/QcWallSlide.cpp
 )
 target_sources(qc_common PRIVATE
     protocol/QcAdminCodec.h protocol/QcAdminCodec.cpp

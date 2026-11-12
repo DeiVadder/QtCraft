@@ -297,7 +297,8 @@ void writeShape(QDataStream &stream, const QcShapeDefinition &shape)
     qint32 flowDistance = 0;
     stream >> containerSlots >> containerColumns >> flowDistance >> block.flow.movementFactor;
     quint8 signalKind = 0;
-    stream >> block.slowsInside >> block.surfaceSpeed >> block.surfaceJump >> block.slipperiness >> signalKind >> block.fire.isFire;
+    stream >> block.slowsInside >> block.surfaceSpeed >> block.surfaceJump >> block.slipperiness >> block.slidesDown >> signalKind
+        >> block.fire.isFire;
     quint8 signLines = 0;
     quint8 signLength = 0;
     qint32 biteFood = 0;
@@ -397,7 +398,8 @@ void writeBlock(QDataStream &stream, const QcBlockDefinition &block, const QcSha
     }
     stream << static_cast<qint32>(block.containerSlots) << static_cast<qint32>(block.containerColumns)
         << static_cast<qint32>(block.flow.distance) << block.flow.movementFactor;
-    stream << block.slowsInside << block.surfaceSpeed << block.surfaceJump << block.slipperiness << static_cast<quint8>(block.signal.kind);
+    stream << block.slowsInside << block.surfaceSpeed << block.surfaceJump << block.slipperiness << block.slidesDown
+           << static_cast<quint8>(block.signal.kind);
     // Whether it is fire: the client shows the default fire around burning bodies.
     stream << block.fire.isFire;
     // Signs: the client draws their text and offers the editor (decision E-766).
