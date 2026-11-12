@@ -78,7 +78,8 @@ int QcBlastBodies::hurtPlayers(QcBlastField &field, const QcVec3 &centre, double
 {
     int hit = 0;
     for (const auto &client : m_state.clients()) {
-        if (client->state != QcServerClient::State::Playing || client->dead || client->rules().invulnerable) {
+        // Without a body (dead, a spectator, in the credits) nothing hurts or knocks him.
+        if (!client->hasBody() || client->rules().invulnerable) {
             continue;
         }
         const std::optional<QcAabb> box = m_state.entities().boxOf(*client);
@@ -98,7 +99,7 @@ int QcBlastBodies::hurtPlayers(QcBlastField &field, const QcVec3 &centre, double
 
         ++hit;
         m_health.damage(*client, damageOf(strength, power), away, QcPlayerHealth::DamageKind::Armoured);
-        if (!client->dead) {
+        if (client->hasBody()) {
             QcPlayerHealth::knock(*client, away, strength * blastKnockback);
         }
         m_health.sendHealth(*client);

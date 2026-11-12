@@ -747,7 +747,7 @@ Ein Wesen des Endes, das in einer Schale aus schiefergrünen Platten auf einem B
 
 ### <a id="mob-qtcraft-shade_dragon"></a>Schattendrache
 
-Der Endgegner des Endes: ein Drache aus dunklen Schuppen, der die Hauptinsel umkreist. Ab und zu stößt er auf einen Spieler herab und spuckt eine violette Flamme, die eine Wolke schädlichen Atems auf dem Boden hinterlässt. Landet er auf dem Brunnen in der Mitte, sieht er sich um, brüllt und atmet auf den Boden vor sich. Sein Kopf nimmt vollen Schaden, der übrige Körper nur ein Viertel. Die Schattenkristalle auf den Säulen heilen ihn; zerstöre sie zuerst.
+Der Endgegner des Endes: ein Drache aus dunklen Schuppen, der die Hauptinsel umkreist. Er kommt mit dem ersten Spieler, der das Ende betritt, und mit ihm ein Schattenkristall auf jeder Säule. Ab und zu stößt er auf einen Spieler herab und spuckt eine violette Flamme, die eine Wolke schädlichen Atems auf dem Boden hinterlässt. Landet er auf dem Brunnen in der Mitte, sieht er sich um, brüllt und atmet auf den Boden vor sich. Sein Kopf nimmt vollen Schaden, der übrige Körper nur ein Viertel. Die Schattenkristalle auf den Säulen heilen ihn; zerstöre sie zuerst. Kopf, Hals und Körper zerbrechen jeden Block, durch den sie fliegen (Flügel und Schwanz keinen), außer Endstein, Obsidian, Grundgestein, Eisengittern und den Blöcken der Portale (nicht mit der Spielregel mobGriefing false). Nach dem letzten Schlag fliegt er erst über das Ausgangsportal, wo ihm nichts mehr schadet; dann steigt er zehn Sekunden lang mit offenem Maul auf, blitzt und zerplatzt und lässt beim ersten Mal 12000 Erfahrung fallen, danach 500; dann öffnet sich das Ausgangsportal.
 
 | | |
 |---|---|

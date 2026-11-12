@@ -342,7 +342,7 @@ target_sources(qc_common PRIVATE
     protocol/QcConnection.h protocol/QcConnection.cpp
     protocol/QcDebugCodec.cpp
     protocol/QcDebugMessages.h
-    protocol/QcDimensionCodec.cpp
+    protocol/QcDimensionCodec.h protocol/QcDimensionCodec.cpp
     protocol/QcDimensionMessages.h
     protocol/QcEntityCodec.cpp
     protocol/QcEntityMessages.h

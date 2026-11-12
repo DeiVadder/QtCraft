@@ -92,6 +92,9 @@ enum class Component : quint16 {
     /*! The ticks a summoned charred hydra still charges (version 1, decision E-1126); only while
         it charges. */
     Hydra = 25,
+    /*! The phase of a shade dragon (QcDragonPhase as a byte) and the ticks in it (version 1,
+        decision E-1262); a dragon saved while it dies dies on. */
+    Dragon = 26,
 };
 
 /*! Returns the blob of \a record, names after \a content. */

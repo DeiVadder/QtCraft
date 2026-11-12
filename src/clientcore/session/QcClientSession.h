@@ -284,6 +284,11 @@ public:
     const QcClientVitals &vitals() const { return m_vitals; }
     /*! Returns whether the local player is dead (vitals()). */
     bool isDead() const { return m_vitals.isDead(); }
+    /*! Returns whether the credits show (QcMsg::Credits, decision E-1265) until closeCredits(). */
+    bool creditsShown() const { return m_creditsShown; }
+    /*! Ends the credits: they ran out or the player skipped them; the server then sends the
+        player home (QcMsg::Respawn). */
+    void closeCredits();
     /*! Returns the progress in the adventure guide as the server last reported it (decision
         E-923). */
     const QcClientAdvancements &advancements() const { return m_advancements; }
@@ -358,6 +363,8 @@ signals:
     void gameModeChanged();
     /*! The server's ticks paused or resumed (serverPaused()). */
     void serverPauseChanged();
+    /*! The credits began or ended (creditsShown()). */
+    void creditsChanged();
     /*! The mode refused a mining or use of the player (adventure allow-lists); at most once
         every QcRefusalThrottle::reportTicks. */
     void actionRefused();
@@ -383,6 +390,7 @@ private:
     void closeWithError(const QString &reason, QcSessionEnding ending);
     void setEnding(QcSessionEnding ending);
     void setState(State state);
+    void setCreditsShown(bool shown);
     // One event of the tick core, in the core's order.
     void onEvent(const QcSessionEvent &event);
     // A tick of the core: the parts tick, the player as predicted; on foot (or flying) the stride,
@@ -416,6 +424,7 @@ private:
     QcClientLogin m_login;
     QList<QcMsg::PlayerList::Entry> m_players;
     bool m_serverPaused = false;
+    bool m_creditsShown = false;
     // The server's Welcome: world, seed, view distance and our entity (all zero before it came).
     QcMsg::Welcome m_welcome;
     QcWorldMirror m_worldMirror;

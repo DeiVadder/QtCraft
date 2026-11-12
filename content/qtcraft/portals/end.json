@@ -11,7 +11,8 @@
     "shape": { "type": "ring", "min": [5, 5], "max": [5, 5] },
     "trigger": { "type": "item", "item": "shade_eye" },
     "link": { "type": "fixed" },
-    "back": "spawn",
+    "back": "respawn",
+    "credits": true,
     "wait": { "survival": 0, "creative": 0 },
     "cooldown": 15,
     "sounds": {

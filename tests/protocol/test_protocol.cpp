@@ -744,6 +744,14 @@ private slots:
         QVERIFY(!QcProtocol::decode(QcProtocol::encode(QcMsg::QuickMoveItem{3}), QcProtocol::Peer::Server).has_value());
     }
 
+    // The credits after the End, shown or answered at once, from the server only (decision E-1265).
+    void creditsRoundTrip()
+    {
+        QCOMPARE(roundTrip(QcMsg::Credits{.show = true}).show, true);
+        QCOMPARE(roundTrip(QcMsg::Credits{.show = false}).show, false);
+        QVERIFY(!QcProtocol::decode(QcProtocol::encode(QcMsg::Credits{.show = true}), QcProtocol::Peer::Client).has_value());
+    }
+
     void contentSyncCarriesLiquidsBucketsAndCreatures()
     {
         auto content = std::make_shared<QcContentRegistry>();

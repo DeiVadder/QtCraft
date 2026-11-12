@@ -20,6 +20,7 @@ using QcEntityCodec::maxTypeName;
 // The current versions of the creature components beyond Creature (Component::Effects, Laying).
 constexpr quint16 effectsVersion = 1;
 constexpr quint16 layingVersion = 1;
+constexpr quint16 dragonVersion = 1;
 
 // A component this version reads, by its id, with its reader (`read(stream, version)`).
 QcComponentFrames::Known known(Component id, quint16 version, QcComponentFrames::FieldReader read)
@@ -60,6 +61,10 @@ auto field(auto &value)
     if (mob.playerBuilt) {
         components.add(static_cast<quint16>(Component::Golem), kindVersion, [&mob](QDataStream &out) { out << mob.playerBuilt; });
     }
+    if (mob.dragonPhase != QcDragonPhase::Circling || mob.dragonTicks != 0) {
+        components.add(static_cast<quint16>(Component::Dragon), dragonVersion,
+                       [&mob](QDataStream &out) { out << static_cast<quint8>(mob.dragonPhase) << mob.dragonTicks; });
+    }
     if (mob.hydraCharge > 0) {
         components.add(static_cast<quint16>(Component::Hydra), kindVersion, [&mob](QDataStream &out) { out << mob.hydraCharge; });
     }
@@ -88,6 +93,25 @@ std::pair<quint64, std::optional<QcChunkPos>> readFamily(QDataStream &in)
     qint32 z = 0;
     in >> parentUid >> known >> x >> z;
     return {parentUid, known ? std::optional<QcChunkPos>(QcChunkPos{x, z}) : std::nullopt};
+}
+
+// Where a dragon stood in its phases when it was saved: the phase and the ticks in it.
+struct DragonMarks
+{
+    QcDragonPhase phase = QcDragonPhase::Circling;
+    qint32 ticks = 0;
+};
+
+// Reads the dragon component; none for a phase this version does not know or negative ticks.
+std::optional<DragonMarks> readDragon(QDataStream &in)
+{
+    quint8 phase = 0;
+    qint32 ticks = 0;
+    in >> phase >> ticks;
+    if (phase > static_cast<quint8>(QcDragonPhase::Dying) || ticks < 0) {
+        return std::nullopt;
+    }
+    return DragonMarks{static_cast<QcDragonPhase>(phase), ticks};
 }
 
 // Reads the tame component (owner, sitting, collar); nothing without an owner, since a tame
@@ -139,6 +163,14 @@ std::optional<Read> read(QDataStream &stream, QcMobManager::Stored mob, QcStackR
         return !mob.name.isEmpty();
     };
 
+    const auto dragon = [&mob](QDataStream &in, quint16) {
+        const std::optional<DragonMarks> marks = readDragon(in);
+        if (marks) {
+            mob.dragonPhase = marks->phase;
+            mob.dragonTicks = marks->ticks;
+        }
+        return marks.has_value();
+    };
     const auto bartered = [&mob, &stacks](QDataStream &in, quint16) {
         mob.barter = QcBarterCodec::read(in, stacks);
         return mob.barter.has_value();
@@ -150,7 +182,8 @@ std::optional<Read> read(QDataStream &stream, QcMobManager::Stored mob, QcStackR
                                          known(Component::Laying, layingVersion, field(mob.layTimer)), known(Component::Tame, kindVersion, tame),
                                          known(Component::NoAi, kindVersion, mark(mob.noAi)), known(Component::Family, kindVersion, family),
                                          known(Component::Name, kindVersion, name), known(Component::Saddle, kindVersion, mark(mob.saddled)),
-                                         known(Component::Barter, kindVersion, bartered), known(Component::Hydra, kindVersion, field(mob.hydraCharge))});
+                                         known(Component::Barter, kindVersion, bartered), known(Component::Hydra, kindVersion, field(mob.hydraCharge)),
+                                         known(Component::Dragon, dragonVersion, dragon)});
     if (!components) {
         return std::nullopt;
     }

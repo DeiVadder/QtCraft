@@ -196,6 +196,9 @@ public:
     // The player died (screens close, held keys and buttons are forgotten, the mouse is freed for
     // the death screen) or respawned (the world takes the mouse back).
     void healthChanged(bool dead);
+    // The credits began or ended (decision E-1265): like a death and a respawn for the screens,
+    // but credits that end while the player is dead leave the mouse to the death screen.
+    void creditsChanged(bool shown);
     // The session ended with `reason` (translated, E-094): the disconnect screen, unless the menu
     // is shown already.
     void sessionDisconnected(const QString &reason);

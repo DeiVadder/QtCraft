@@ -297,6 +297,23 @@ void QcPlayerController::respawn() const
     }
 }
 
+void QcPlayerController::closeCredits() const
+{
+    if (m_parts.session) {
+        m_parts.session->closeCredits();
+    }
+}
+
+bool QcPlayerController::creditsShown() const
+{
+    return m_parts.session && m_parts.session->creditsShown();
+}
+
+void QcPlayerController::sessionChanged()
+{
+    emit creditsChanged();
+}
+
 int QcPlayerController::armour() const
 {
     const auto content = m_parts.session ? m_parts.session->content() : nullptr;

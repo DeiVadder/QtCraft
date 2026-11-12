@@ -22,10 +22,11 @@ qsizetype weakPart(const QcMobDefinition &definition)
 
 } // namespace
 
-QcServerDragons::QcServerDragons(QcServerState &state, QcServerSounds &sounds, QcServerExplosions &explosions)
+QcServerDragons::QcServerDragons(QcServerState &state, QcServerSounds &sounds, QcServerExplosions &explosions, QcServerBlocks &blocks)
     : m_state(state)
     , m_sounds(sounds)
     , m_explosions(explosions)
+    , m_fight(state, sounds, blocks)
 {
 }
 
@@ -37,6 +38,7 @@ void QcServerDragons::tick()
             m_sounds.play(definition.dragon->roarSound, mob.motion.position); // NOLINT(bugprone-unchecked-optional-access): only creatures of Ai::Dragon carry its state, their kinds its data
         }
     }
+    m_fight.tick();
 }
 
 void QcServerDragons::burst()

@@ -12,6 +12,26 @@
 #include <cmath>
 #include <limits>
 
+namespace {
+
+// The cells of the blocks `box` reaches.
+QList<QcBlockPos> cellsOf(const QcAabb &box)
+{
+    QList<QcBlockPos> cells;
+    const QcBlockPos low = QcPhysics::blockContaining(box.min);
+    const QcBlockPos high = QcPhysics::blockContaining(box.max);
+    for (int x = low.x; x <= high.x; ++x) {
+        for (int y = low.y; y <= high.y; ++y) {
+            for (int z = low.z; z <= high.z; ++z) {
+                cells.append({x, y, z});
+            }
+        }
+    }
+    return cells;
+}
+
+} // namespace
+
 namespace QcMobHitboxes {
 
 QList<QcAabb> boxes(const QList<QcMobHitbox> &hitboxes, const QcVec3 &feet, double yawDegrees)
@@ -68,6 +88,17 @@ qsizetype nearest(const QList<QcAabb> &boxes, const QcVec3 &point)
         }
     }
     return best;
+}
+
+QList<QcBlockPos> bodyCells(const QList<QcMobHitbox> &hitboxes, const QList<QcAabb> &boxes)
+{
+    QList<QcBlockPos> cells;
+    for (qsizetype i = 0; i < boxes.size() && i < hitboxes.size(); ++i) {
+        if (hitboxes[i].breaks) {
+            cells.append(cellsOf(boxes[i]));
+        }
+    }
+    return cells;
 }
 
 } // namespace QcMobHitboxes

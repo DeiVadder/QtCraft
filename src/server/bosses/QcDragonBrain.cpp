@@ -74,11 +74,12 @@ bool boxInWall(const QcBlockAccess &world, const QcAabb &box)
     return false;
 }
 
-// Whether one of `boxes` but the wings of `hitboxes` overlaps a solid block.
+// Whether one of `boxes` of the parts of `hitboxes` that break blocks overlaps a solid block: one
+// they did not break (QcServerDragons::breakWalls runs before it moves).
 bool inWall(const QcBlockAccess &world, const QList<QcMobHitbox> &hitboxes, const QList<QcAabb> &boxes)
 {
     for (qsizetype i = 0; i < boxes.size(); ++i) {
-        if (hitboxes[i].touch != QcMobHitbox::Touch::Buffet && boxInWall(world, boxes[i])) {
+        if (hitboxes[i].breaks && boxInWall(world, boxes[i])) {
             return true;
         }
     }
@@ -106,6 +107,16 @@ QcPhysics::Steering QcDragonBrain::think(QcCreature &mob, const QcMobDefinition 
         return {{}, 0.0};
     }
     QcDragonState &state = *mob.dragon;
+    // A dying one neither fights nor heals; once its death runs QcServerDragonFight moves it
+    // (decision E-1262).
+    if (state.dying()) {
+        mob.chasing = 0;
+        if (!mob.deathRuns()) {
+            survey(mob, context);
+            flyToDeath(mob, definition, context);
+        }
+        return {{}, 0.0};
+    }
     survey(mob, context);
     heal(mob, definition, context);
     // A confined one (a showcase's pen) neither flies nor fights.
@@ -162,14 +173,29 @@ void QcDragonBrain::runPhase(QcCreature &mob, const QcMobDefinition &definition,
     case QcDragonPhase::Charging:
         charge(mob);
         break;
+    case QcDragonPhase::Dying:
+        // think() leaves a dying one to QcServerDragonFight.
+        break;
     }
 }
 
-void QcDragonBrain::fly(QcCreature &mob, const QcMobDefinition &definition, const Context &context) const
+void QcDragonBrain::flyToDeath(QcCreature &mob, const QcMobDefinition &definition, const Context &context) const
+{
+    QcDragonState &state = *mob.dragon;
+    state.target = state.perch;
+    const bool walled = fly(mob, definition, context);
+    const double distance = (state.perch - mob.motion.position).length();
+    // The role model holds it at 1 health until then; its death counts from there.
+    mob.health = distance < deathNear || distance > deathFar || walled ? 0.0 : 1.0;
+    state.phaseTicks = 0;
+    mob.lastSpeed = state.velocity.length() / QcPhysics::tickDuration;
+}
+
+bool QcDragonBrain::fly(QcCreature &mob, const QcMobDefinition &definition, const Context &context) const
 {
     QcDragonState &state = *mob.dragon;
     if (!state.target) {
-        return;
+        return false;
     }
     const bool landing = state.phase == QcDragonPhase::Landing;
     const double rise = landing ? QcDragonFlight::landingRise
@@ -184,6 +210,7 @@ void QcDragonBrain::fly(QcCreature &mob, const QcMobDefinition &definition, cons
     state.velocity = next.velocity;
     state.yawSpeed = next.yawSpeed;
     mob.motion.velocity = {};
+    return walled;
 }
 
 QcDragonBrain::Arena QcDragonBrain::learnArena(const QcBlockAccess &world, const QcDragonState &known)

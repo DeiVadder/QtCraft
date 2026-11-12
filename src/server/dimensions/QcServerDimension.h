@@ -5,6 +5,7 @@
 
 #include "common/content/worldgen/QcDimensionDefinition.h"
 #include "server/blocks/QcLiquidFlow.h"
+#include "server/bosses/QcDragonFight.h"
 #include "server/core/QcServerWorld.h"
 #include "server/dimensions/QcPortalIndex.h"
 #include "server/entities/QcEntities.h"
@@ -82,6 +83,11 @@ public:
     QcPortalIndex &portals() { return m_portals; }
     /*! Returns the lit portals the dimension knows, read-only. */
     const QcPortalIndex &portals() const { return m_portals; }
+    /*! Returns the dragon fight of the dimension (decision E-1261); one that never begins where
+        the definition names no \c {boss}. */
+    QcDragonFight &fight() { return m_fight; }
+    /*! Returns the dragon fight of the dimension, read-only. */
+    const QcDragonFight &fight() const { return m_fight; }
 
 private:
     QcDimensionDefinition m_definition;
@@ -94,4 +100,5 @@ private:
     QcCircuitState m_circuits;
     QcHopperQueue m_hoppers;
     QcPortalIndex m_portals;
+    QcDragonFight m_fight;
 };

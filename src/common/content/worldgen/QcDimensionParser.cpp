@@ -179,6 +179,7 @@ QcResult<QcDimensionDefinition> parseDimension(const QJsonObject &json, const QS
     dimension.floor = floorOf(reader);
     dimension.voidDamage = reader.number(u"voidDamage"_s, dimension.voidDamage, 0.0, Definition::maxVoidDamage);
     dimension.arrival = arrivalOf(reader, packNamespace);
+    dimension.boss = reader.name(u"boss"_s, packNamespace);
     if (!reader.ok()) {
         return qcError(reader.error);
     }

@@ -5,6 +5,7 @@
 
 #include "common/protocol/QcAdminCodec.h"
 #include "common/protocol/QcBeaconCodec.h"
+#include "common/protocol/QcDimensionCodec.h"
 
 #include <QDataStream>
 #include <QIODevice>

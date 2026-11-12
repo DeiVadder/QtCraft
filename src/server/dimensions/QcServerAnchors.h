@@ -45,6 +45,10 @@ public:
     /*! Returns where the dead \a client respawns at his anchor and takes its charge; none when he
         has none, or it is gone, empty or blocked (then he is told and the anchor forgotten). */
     std::optional<Respawn> respawnAt(QcServerClient &client);
+    /*! Returns where \a client would respawn at his anchor in \a state now, without taking a
+        charge or forgetting the anchor (the way home through the exit portal of the End,
+        decision E-1264); none without a charged anchor with room beside it. */
+    [[nodiscard]] static std::optional<Respawn> anchorPlace(QcServerState &state, const QcServerClient &client);
 
 private:
     // A use of the anchor `block` at `pos`.
@@ -57,11 +61,13 @@ private:
     bool useBed(QcBlockPos pos, QcBlockId block);
     // Removes the block at `pos` (and `other`, the other half of a bed) and sets off the blast.
     void blowUp(QcBlockPos pos, std::optional<QcBlockPos> other);
-    // The anchor at `pos` of the current dimension, if it holds a charge.
-    std::optional<QcBlockId> chargedAnchor(QcBlockPos pos) const;
+    // Where a respawn at the charged anchor at `pos` of `dimension` puts a player; none without one.
+    static std::optional<Respawn> placeAt(QcServerState &state, QcServerDimension &dimension, QcBlockPos pos);
+    // The anchor at `pos` of the current dimension of `state`, if it holds a charge.
+    static std::optional<QcBlockId> chargedAnchor(const QcServerState &state, QcBlockPos pos);
     // Feet of a respawn beside the anchor at `pos`: around it at its height, below and above it,
     // then on top of it.
-    std::optional<QcVec3> besideAnchor(QcBlockPos pos) const;
+    static std::optional<QcVec3> besideAnchor(QcServerState &state, QcBlockPos pos);
     // Tells `client` that his anchor is of no use and forgets it.
     void forget(QcServerClient &client);
 

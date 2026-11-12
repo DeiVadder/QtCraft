@@ -5,6 +5,7 @@
 
 #include "server/blocks/QcBlockUpdateQueue.h"
 #include "server/blocks/QcServerBlocks.h"
+#include "server/bosses/QcServerDragonFight.h"
 #include "server/chunks/QcChunkStreaming.h"
 #include "server/core/QcServerLogging.h"
 #include "server/core/QcServerState.h"
@@ -301,6 +302,12 @@ template<typename Visit>
 void QcChunkLoading::forKeptChunks(Visit visit) const
 {
     forSpawnChunks(visit);
+    // The arena of a dragon fight while players are there (decision E-1260; the neededInputs of
+    // the players cover it).
+    const QList<QcChunkPos> arena = QcServerDragonFight::arenaChunks(m_state);
+    for (const QcChunkPos &chunk : arena) {
+        visit(chunk);
+    }
     // world.json keeps the forced chunks of the overworld (decision E-988).
     const QList<QcChunkPos> forced = m_state.current().isOverworld() ? m_state.info().forcedChunks : QList<QcChunkPos>();
     for (const QcChunkPos &chunk : forced) {

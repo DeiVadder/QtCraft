@@ -55,3 +55,11 @@ QString QcEndGenerator::biomeAt(int x, int z) const
     Q_UNUSED(z);
     return QString::fromLatin1(biome);
 }
+
+std::optional<QcBossArena> QcEndGenerator::bossArena(QcBlockId portal) const
+{
+    if (station() != nullptr) {
+        return std::nullopt;
+    }
+    return QcBossArena{.crystals = pillars().crystals(), .openPortal = podium().blocks(blocks(), portal), .egg = podium().eggCell()};
+}

@@ -11,6 +11,7 @@
 #include "common/core/QcVec3.h"
 #include "common/gameplay/QcStatusEffects.h"
 #include "server/animals/QcBarterState.h"
+#include "server/bosses/QcDragonState.h"
 #include "server/entities/QcEntityComponent.h"
 #include "server/mobbrains/QcTameState.h"
 #include "server/villages/QcVillager.h"
@@ -61,6 +62,10 @@ struct Stored
     /*! The ticks a summoned charred hydra still charges (QcHydraState::chargeTicks, decision
         E-1126); 0 for none. */
     qint32 hydraCharge = 0;
+    /*! The phase of a shade dragon and the ticks in it (QcDragonState, decision E-1262): a dragon
+        saved while it dies dies on; the other phases start afresh. \qcshared */
+    QcDragonPhase dragonPhase = QcDragonPhase::Circling;
+    qint32 dragonTicks = 0;
     /*! The block it carries, whether it is kept only for that block and whether it stays in its
         enclosure (decision E-460). \qcshared */
     QcBlockId carried = qcAirBlockId;

@@ -10,6 +10,7 @@
 #include "server/core/QcServerState.h"
 #include "server/dimensions/QcEntityTravel.h"
 #include "server/dimensions/QcPlayerTravel.h"
+#include "server/dimensions/QcServerAnchors.h"
 #include "server/gameplay/QcLineOfSight.h"
 #include "server/gameplay/QcServerInventory.h"
 
@@ -232,7 +233,13 @@ void QcServerPortals::carry(const Departure &departure)
     if (const std::optional<QcPortalFrame> frame = QcPortalShapes::find(m_state.world(), *departure.portal, departure.cell, QcPortalShapes::Inside::Lit)) {
         m_state.current().portals().add({departure.portal->name, *frame});
     }
-    const std::optional<QcPortalLinks::Destination> destination = m_links.destination(*departure.portal, middleOf(departure.cell));
+    const bool home = player != nullptr && goesHome(*departure.portal);
+    // Through the exit portal of the End he waits for his way home until the credits end.
+    if (home && departure.portal->credits) {
+        awaitHome(*player);
+        return;
+    }
+    const std::optional<QcPortalLinks::Destination> destination = home ? homeOf(*player) : m_links.destination(*departure.portal, middleOf(departure.cell));
     if (!destination) {
         if (player != nullptr) {
             tellRefusal(*player, departure);
@@ -253,6 +260,45 @@ void QcServerPortals::carry(const Departure &departure)
         const QcServerState::Scope there(m_state, *destination->dimension);
         m_sounds.play(departure.portal->travelSound, destination->position);
     }
+}
+
+void QcServerPortals::awaitHome(QcServerClient &player)
+{
+    // As in the role model he leaves the End now, shown the credits the first time, and the place
+    // he goes home to is worked out when they end (decision E-1265).
+    player.inCredits = true;
+    m_state.closeScreens(player);
+    m_travellers.playerArrived(player.id);
+    player.connection->send(QcMsg::Credits{.show = !player.seenCredits});
+    player.seenCredits = true;
+}
+
+bool QcServerPortals::goHome(QcServerClient &player)
+{
+    if (!player.inCredits) {
+        return false;
+    }
+    player.inCredits = false;
+    const QcPortalLinks::Destination home = homeOf(player);
+    QcPlayerTravel::move(m_state, player, *home.dimension, home.position);
+    m_travellers.playerArrived(player.id);
+    return true;
+}
+
+bool QcServerPortals::goesHome(const QcPortalDefinition &portal) const
+{
+    return portal.back == QcPortalDefinition::Back::Respawn && m_state.current().name() == portal.to;
+}
+
+QcPortalLinks::Destination QcServerPortals::homeOf(const QcServerClient &player)
+{
+    // His soul anchor keeps its charge: he does not respawn, he goes home (decision E-1264).
+    if (const std::optional<QcServerAnchors::Respawn> anchor = QcServerAnchors::anchorPlace(m_state, player)) {
+        return *anchor;
+    }
+    QcServerDimension &spawn = m_state.spawnDimension();
+    const QcServerState::Scope scope(m_state, spawn);
+    return {&spawn, m_state.spawnPoint().position()};
 }
 
 QcServerClient *QcServerPortals::playerOf(const Departure &departure)

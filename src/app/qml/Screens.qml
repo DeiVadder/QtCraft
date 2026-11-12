@@ -176,6 +176,13 @@ Item {
         }
     }
 
+    // The credits after the first way home from the End (decision E-1265).
+    OverlayScreen {
+        open: screens.game.player.creditsShown
+
+        screen: CreditsScreen { game: screens.game }
+    }
+
     // Only in the menu phase: in the world its objects are given back once the keep-alive time ran out.
     OverlayScreen {
         phase: GameController.Phase.Menu

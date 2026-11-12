@@ -43,6 +43,8 @@ struct QcRawWorldRecord
             unloaded.append(unload->pos);
         } else if (const auto *dimension = std::get_if<QcMsg::DimensionChange>(&message)) {
             dimensions.append(dimension->dimension.name);
+        } else if (const auto *shown = std::get_if<QcMsg::Credits>(&message)) {
+            ++(shown->show ? credits : quietCredits);
         } else if (const auto *labels = std::get_if<QcMsg::ChunkLabels>(&message)) {
             chunkLabels.insert(labels->pos, labels->labels);
         } else if (const auto *time = std::get_if<QcMsg::WorldTime>(&message)) {
@@ -95,6 +97,10 @@ struct QcRawWorldRecord
     QList<QcChunkPos> unloaded;
     // The dimensions the server put the player in (decision E-1002), oldest first.
     QStringList dimensions;
+    // How often the server showed the credits, and how often it sent them not to be shown
+    // (decision E-1265).
+    int credits = 0;
+    int quietCredits = 0;
     // The boss bar messages (decision E-1127), oldest first.
     QList<QcMsg::BossBar> bossBars;
     // The kind of each entity the client knows.

@@ -88,6 +88,11 @@ QList<QcPlacedBlock> QcEndPodium::blocks(const QcEndBlocks &states, std::optiona
     return placed;
 }
 
+QcBlockPos QcEndPodium::eggCell() const
+{
+    return {0, floor() + columnHeight, 0};
+}
+
 QList<QcBlockPos> QcEndPodium::portalCells() const
 {
     QList<QcBlockPos> cells;

@@ -79,6 +79,8 @@ struct QcPlayerData
     std::optional<QcPlayerReturn> returnTo;
     /*! The soul anchor he respawns at (decision E-1112); none in files before version 13. */
     std::optional<QcRespawnAnchor> anchor;
+    /*! Whether he saw the credits (decision E-1265); not in files before version 15. */
+    bool seenCredits = false;
 };
 
 /*! \brief The player files of a world directory (players/<name>-<hash>.qcp, decision E-093):

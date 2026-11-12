@@ -40,6 +40,10 @@ public:
     bool isNaturalGround(QcBlockId block) const override { return block == blocks().rock(); }
     [[nodiscard]] std::optional<QcBlockId> platformBlock() const override { return blocks().pillar(); }
     QList<QcWorldLabel> labelsIn(QcChunkPos pos) const override { return station() ? station()->labelsIn(pos) : QList<QcWorldLabel>(); }
+    /*! Returns the crystals on the pillars, the open exit portal of block \a portal and the egg's
+        cell on its column; none in a demonstration world, whose dragon stands in a pen of the
+        showcase. */
+    [[nodiscard]] std::optional<QcBossArena> bossArena(QcBlockId portal) const override;
 
     /*! Returns the islands. */
     const QcEndIslands &islands() const { return m_islands; }

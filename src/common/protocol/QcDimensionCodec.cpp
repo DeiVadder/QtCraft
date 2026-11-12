@@ -1,10 +1,11 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// Payload of the dimension messages (QcDimensionMessages.h, decision E-1002): the client's part of
-// the dimension's definition, every field checked against the parser's limits.
+// Payload of the dimension messages (QcDimensionMessages.h, decisions E-1002, E-1265): the client's
+// part of the dimension's definition, every field checked against the parser's limits, the
+// atmosphere and the credits.
 
-#include "common/protocol/QcProtocolCodec.h"
+#include "common/protocol/QcDimensionCodec.h"
 
 #include <cmath>
 
@@ -79,10 +80,6 @@ void encode(QDataStream &stream, const QcMsg::DimensionChange &m)
     return m;
 }
 
-} // namespace QcProtocolCodec
-
-namespace QcProtocolCodec {
-
 void encode(QDataStream &stream, const QcMsg::Atmosphere &m)
 {
     QcAtmosphere::write(stream, m.atmosphere);
@@ -95,6 +92,18 @@ void encode(QDataStream &stream, const QcMsg::Atmosphere &m)
         return qcError(u"Invalid atmosphere"_s);
     }
     return QcMsg::Atmosphere{std::move(*atmosphere)};
+}
+
+void encode(QDataStream &stream, QcMsg::Credits m)
+{
+    stream << m.show;
+}
+
+[[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::Credits>, QDataStream &stream)
+{
+    QcMsg::Credits m;
+    stream >> m.show;
+    return m;
 }
 
 } // namespace QcProtocolCodec

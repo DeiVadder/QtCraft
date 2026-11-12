@@ -59,3 +59,5 @@ qc_add_test(test_chat_input_history SOURCES screens/test_chat_input_history.cpp 
 # screen, debug graph scales, durations, the "Manage server" texts; with a session the game modes.
 qc_add_test(test_hud_rules SOURCES screens/test_hud_rules.cpp LIBRARIES qc_app_core qc_worlds)
 qc_add_test(test_player_hud SOURCES screens/test_player_hud.cpp LIBRARIES qc_server qc_app_core qc_worlds TIMEOUT 150)
+# The credits overlay closes with its session, a new one starts without it (decision E-1265).
+qc_add_test(test_credits_overlay SOURCES screens/test_credits_overlay.cpp LIBRARIES qc_app_qml qc_worlds qc_base_content TIMEOUT 150)

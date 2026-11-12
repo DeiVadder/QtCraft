@@ -29,12 +29,13 @@ namespace {
 // one byte array, so a later format of it is skipped as a whole), version 10 the air under water
 // (decision E-955), version 11 the dimension and the return location (decisions E-978, E-989),
 // version 12 the extra health of absorption and the saturation (decisions E-992, E-1001), version 13
-// the soul anchor (decision E-1112), version 14 the slots of the shade chests (decision E-1222).
+// the soul anchor (decision E-1112), version 14 the slots of the shade chests (decision E-1222),
+// version 15 whether the player saw the credits (decision E-1265).
 // Version 5 is read without effects, 5 and 6 without seeds, 7 without rune seed, 5 to 9 with a
 // full breath, 5 to 10 in the overworld, 5 to 11 without extra health and with the saturation of a
 // new player, 5 to 13 with empty shade chests; files of older development versions are refused
 // (decision E-356).
-constexpr quint16 playerVersion = 14;
+constexpr quint16 playerVersion = 15;
 constexpr quint16 oldestReadVersion = 5;
 constexpr QByteArrayView playerMagic("QCPL");
 
@@ -145,6 +146,9 @@ public:
         }
         if (version >= 14) {
             player.personalStorage = readPersonalStorage();
+        }
+        if (version >= 15) {
+            m_stream >> player.seenCredits;
         }
         return player;
     }
@@ -384,6 +388,7 @@ QByteArray QcPlayerStorage::bytes(const QcPlayerData &player) const
     for (const QcItemStack &stack : player.personalStorage) {
         QcSaveFile::writeStack(stream, stack, *m_content);
     }
+    stream << player.seenCredits;
     return QcSaveFile::bytes(playerMagic, payload, playerVersion);
 }
 

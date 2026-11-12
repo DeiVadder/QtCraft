@@ -16,7 +16,8 @@ class QcStackReader;
 /*! \brief The components of a creature entry in the entities of a chunk (QcEntityCodec, decision
     E-420): health and breeding (Creature), the villager record, status effects, the carried
     block, the enclosure, the golem's builder, the laying timer, the tame state, a creature
-    without a mind and the parent of a child of a kept family (decision E-839). */
+    without a mind, the parent of a child of a kept family (decision E-839) and the phase of a
+    shade dragon (decision E-1262). */
 namespace QcCreatureComponents {
 
 /*! \brief A creature read from its components, the carried block still by name (the caller

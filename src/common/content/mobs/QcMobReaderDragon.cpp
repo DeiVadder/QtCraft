@@ -16,7 +16,8 @@ namespace {
 
 // "dragon": {"fireball", "fireballSpeed", "fireballRange", "breath", "flames", "crystalReach",
 // "crystalHeal", "crystalHurt", "partShare", "perchedShare", "headDamage", "wingDamage",
-// "wingPush", "roarSound"}.
+// "wingPush", "roarSound", "crystals", "experience", "laterExperience", "deathSeconds", "deathRise",
+// "exitPortal", "egg", "spares"}.
 QcDragonDefinition parseDragonFight(QcJsonFieldReader &reader, const QString &packNamespace)
 {
     QcDragonDefinition dragon;
@@ -34,6 +35,14 @@ QcDragonDefinition parseDragonFight(QcJsonFieldReader &reader, const QString &pa
     dragon.wingDamage = reader.number(u"wingDamage"_s, dragon.wingDamage, 0.0, 1000.0);
     dragon.wingPush = reader.number(u"wingPush"_s, dragon.wingPush, 0.0, 100.0);
     dragon.roarSound = reader.name(u"roarSound"_s, packNamespace);
+    dragon.crystals = reader.name(u"crystals"_s, packNamespace);
+    dragon.experience = reader.integer(u"experience"_s, dragon.experience, 0, 100000);
+    dragon.laterExperience = reader.integer(u"laterExperience"_s, dragon.laterExperience, 0, 100000);
+    dragon.deathSeconds = reader.number(u"deathSeconds"_s, dragon.deathSeconds, 0.05, 60.0);
+    dragon.deathRise = reader.number(u"deathRise"_s, dragon.deathRise, 0.0, 20.0);
+    dragon.exitPortal = reader.name(u"exitPortal"_s, packNamespace);
+    dragon.egg = reader.name(u"egg"_s, packNamespace);
+    dragon.spares = QcContentFields::parseNames(u"spares"_s, packNamespace, reader);
     if (reader.ok() && (dragon.fireball.isEmpty() || dragon.breath.isEmpty())) {
         reader.fail(u"'dragon' needs a 'fireball' and a 'breath'"_s);
     }
@@ -41,7 +50,7 @@ QcDragonDefinition parseDragonFight(QcJsonFieldReader &reader, const QString &pa
 }
 
 // One entry of "hitboxes": {"at": [x, y, z], "width", "height", "weak", "touch": "none", "bite" or
-// "buffet"}.
+// "buffet", "breaks"}.
 std::optional<QcMobHitbox> parseHitbox(const QJsonValue &value, QcJsonFieldReader &reader)
 {
     const QJsonObject json = value.toObject();
@@ -50,6 +59,7 @@ std::optional<QcMobHitbox> parseHitbox(const QJsonValue &value, QcJsonFieldReade
     part.width = json.value(u"width"_s).toDouble(0.0);
     part.height = json.value(u"height"_s).toDouble(0.0);
     part.weak = json.value(u"weak"_s).toBool(false);
+    part.breaks = json.value(u"breaks"_s).toBool(false);
     const QString touch = json.value(u"touch"_s).toString(u"none"_s);
     part.touch = touch == u"bite"_s ? QcMobHitbox::Touch::Bite : touch == u"buffet"_s ? QcMobHitbox::Touch::Buffet : QcMobHitbox::Touch::None;
     if (touch != u"none"_s && part.touch == QcMobHitbox::Touch::None) {

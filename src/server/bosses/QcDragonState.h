@@ -33,6 +33,9 @@ enum class QcDragonPhase : quint8 {
     TakingOff,
     /*! It dives at a player (charging player). */
     Charging,
+    /*! At no health it rises and dies (the role model's death, decision E-1262); QcServerDragonFight
+        moves it and ends it. */
+    Dying,
 };
 
 /*! \brief What a shade dragon (QcMobDefinition::Ai::Dragon, decision E-1231) keeps between
@@ -81,8 +84,13 @@ struct QcDragonState
     {
         return phase == QcDragonPhase::Scanning || phase == QcDragonPhase::Roaring || phase == QcDragonPhase::Breathing;
     }
-    /*! Returns whether its jaw is open: while it roars or breathes (decision E-1237). */
-    [[nodiscard]] bool gaping() const { return phase == QcDragonPhase::Roaring || phase == QcDragonPhase::Breathing; }
+    /*! Returns whether its jaw is open: while it roars, breathes (decision E-1237) or dies. */
+    [[nodiscard]] bool gaping() const
+    {
+        return phase == QcDragonPhase::Roaring || phase == QcDragonPhase::Breathing || phase == QcDragonPhase::Dying;
+    }
+    /*! Returns whether it is dying (decision E-1262): nothing hurts it any more. */
+    [[nodiscard]] bool dying() const { return phase == QcDragonPhase::Dying; }
     /*! Moves \c {settled} one tick towards 1 while perched, towards 0 otherwise. */
     void settle()
     {

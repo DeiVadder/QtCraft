@@ -13,6 +13,7 @@
     "bedsExplode": true,
     "floor": "void",
     "voidDamage": 8,
+    "boss": "shade_dragon",
     "arrival": {
         "x": 100,
         "y": 49,

@@ -17,8 +17,8 @@ class QcEndBlocks;
     column of bedrock four blocks high in its middle with a torch on each side, and the room above
     cleared.
 
-    The generator builds it empty (inactive); the dragon fight (stage 91.1) fills its middle with
-    portal blocks once the dragon is beaten, from blocks() with a portal. */
+    The generator builds it empty (inactive); the dragon fight (decision E-1262) fills its
+    middle with portal blocks once the dragon is beaten, from blocks() with a portal. */
 class QcEndPodium
 {
 public:
@@ -31,6 +31,9 @@ public:
     /*! Returns every block of the podium in world coordinates with \a states; with \a portal its
         middle is filled with that block (active), otherwise with air. */
     [[nodiscard]] QList<QcPlacedBlock> blocks(const QcEndBlocks &states, std::optional<QcBlockId> portal = std::nullopt) const;
+    /*! Returns the cell on the top of its column, where the egg of the first victory over the
+        dragon lies (decision E-1262). */
+    [[nodiscard]] QcBlockPos eggCell() const;
     /*! Returns the cells portal blocks fill when the portal opens. */
     [[nodiscard]] QList<QcBlockPos> portalCells() const;
     /*! Builds the inactive podium's blocks that lie in \a chunk with \a states. */

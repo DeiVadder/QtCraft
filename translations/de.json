@@ -1698,5 +1698,21 @@
     "Scott Buckley tracks": "Stücke von Scott Buckley",
     "Generated": "Erzeugt",
     "Videos or streams that contain these tracks may get a YouTube Content ID claim. If you record or stream, switch to generated music.": "Videos oder Streams mit diesen Stücken können auf YouTube eine Content-ID-Meldung bekommen. Wer aufnimmt oder streamt, stellt auf erzeugte Musik um.",
-    "Tracks released under CC-BY 4.0 are licensed under the Creative Commons Attribution 4.0 International licence: %1. Its text comes with the game as CC-BY-4.0.txt.": "Stücke mit CC-BY 4.0 stehen unter der Lizenz Creative Commons Namensnennung 4.0 International: %1. Ihr Text liegt dem Spiel als CC-BY-4.0.txt bei."
+    "Tracks released under CC-BY 4.0 are licensed under the Creative Commons Attribution 4.0 International licence: %1. Its text comes with the game as CC-BY-4.0.txt.": "Stücke mit CC-BY 4.0 stehen unter der Lizenz Creative Commons Namensnennung 4.0 International: %1. Ihr Text liegt dem Spiel als CC-BY-4.0.txt bei.",
+    "The shade dragon has fallen.": "Der Schattendrache ist gefallen.",
+    "The way home is open, and the End lies open behind you.": "Der Weg nach Hause ist frei, und das Ende liegt offen hinter dir.",
+    "Made by": "Gemacht von",
+    "The QtCraft authors": "Den Autoren von QtCraft",
+    "Built with": "Gebaut mit",
+    "Qt and C++": "Qt und C++",
+    "Textures, sounds and music made by the game itself": "Texturen, Klänge und Musik, die das Spiel selbst erzeugt",
+    "Inspired by": "Inspiriert von",
+    "The block games that came before": "Den Blockspielen, die vorher kamen",
+    "Thank you for playing": "Danke fürs Spielen",
+    "Skip": "Überspringen",
+    "Usage: /mob <nearest|looking|id|creature> noai <on|off> or /mob <nearest|looking|id|creature> kill": "Verwendung: /mob <nearest|looking|id|Wesen> noai <on|off> oder /mob <nearest|looking|id|Wesen> kill",
+    "Takes a creature's mind away or gives it back, or kills it.": "Nimmt einem Wesen den eigenen Willen oder gibt ihn zurück, oder tötet es.",
+    "%1 %2 was killed": "%1 %2 wurde getötet",
+    "%1 %2 is dying": "%1 %2 stirbt",
+    "%1 %2 took no harm": "%1 %2 nahm keinen Schaden"
 }

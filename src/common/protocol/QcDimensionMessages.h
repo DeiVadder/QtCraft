@@ -41,4 +41,15 @@ struct Atmosphere
     friend bool operator==(const Atmosphere &, const Atmosphere &) = default;
 };
 
+/*! \brief Server -> client: the player went through the exit portal of the End and waits for
+    his way home (decision E-1265, the role model's game event \c {WIN_GAME}). With \c {show}
+    (the first time) the client shows the credits until they end or the player skips them, then
+    answers with QcMsg::Respawn; without, it answers at once. Until that answer the player is in
+    no place of the world: nothing hurts or notices him. \qcfields */
+struct Credits
+{
+    bool show = false;
+    friend bool operator==(const Credits &, const Credits &) = default;
+};
+
 } // namespace QcMsg

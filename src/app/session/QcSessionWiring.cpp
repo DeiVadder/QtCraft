@@ -100,6 +100,9 @@ void QcSessionWiring::connectPlayer()
     connect(session, &QcClientSession::airChanged, player, &QcPlayerController::airChanged);
     connect(session, &QcClientSession::gameModeChanged, player, &QcPlayerController::gameModeChanged);
     connect(session, &QcClientSession::actionRefused, player, &QcPlayerController::reportRefusal);
+    connect(session, &QcClientSession::creditsChanged, player, &QcPlayerController::creditsChanged);
+    connect(session, &QcClientSession::creditsChanged, this, [this, session] { m_targets.screens.creditsChanged(session->creditsShown()); });
+    m_targets.player.sessionChanged();
     connect(session, &QcClientSession::advancementReached, &m_targets.player, &QcPlayerController::announceAdvancement);
     connect(session, &QcClientSession::advancementsChanged, &m_targets.advancements, &QcAdvancementTreeModel::update);
     connect(session, &QcClientSession::gameModeChanged, this, [this, session] { m_targets.screens.gameModeChanged(session->gameMode().rules()); });

@@ -887,11 +887,11 @@ Ten pillars of obsidian stand on a circle of radius 42 around the middle of the 
 
 **The exit portal**
 
-In the middle of the main island stands a basin of bedrock with a column and four torches in its centre: the exit portal. It stays empty for now; it opens once the guardian of the End has been beaten.
+In the middle of the main island stands a basin of bedrock with a column and four torches in its centre: the exit portal. It stays empty while the guardian of the End lives. When the shade dragon dies, the basin fills with the end portal, and the first time the dragon falls a shade egg appears on top of the column.
 
 **The way back**
 
-There is no portal back yet: the exit portal in the middle of the main island stays closed until the guardian of the End is beaten. Until then the only way home is to die. You respawn at your bed or respawn anchor in the overworld, or at the world spawn, and leave your belongings behind in the End. Plan your first trip so that you can afford that, or bring the blocks to build a safe place.
+Until the guardian of the End is beaten, the only way home is to die: you respawn at your soul anchor or at the world spawn and leave your belongings behind in the End, so plan your first trip so that you can afford that. Once the shade dragon is dead, the exit portal in the middle of the main island takes you home with all you carry: to your soul anchor, without using one of its charges, or to the world spawn. Stepping in, you leave the End for the credits, which roll the first time (skip them with Esc or the button); nothing can hurt you meanwhile, and you arrive home when they end.
 
 **Shadewalkers**
 
@@ -1194,7 +1194,7 @@ Rate and freezing are not saved; a world always opens normally.
 
 - `/give <item> [count]`, `/spawnitem <item> [count]`
 - `/summon <creature> [count] [noai]` (at most 64 awake summoned creatures, server limit `summonLimit`; creatures of the world do not count), `/kill`, `/heal`, `/feed [points]`
-- `/mob <nearest|looking|id> noai <on|off>` takes a creature's mind away or gives it back, like `noai` in `/summon`: without a mind it neither walks, swims, attacks nor teleports and changes no block, but it still falls, is pushed and takes damage; it stays with the world.
+- `/mob <nearest|looking|id|creature> noai <on|off>` takes a creature's mind away or gives it back, like `noai` in `/summon`: without a mind it neither walks, swims, attacks nor teleports and changes no block, but it still falls, is pushed and takes damage; it stays with the world. `/mob <nearest|looking|id|creature> kill` kills it without loot. A kind of creature (`shade_dragon`) picks the nearest one of it at any distance.
 - `/equip <set|armour|clear>` puts on armour (`/equip iron`)
 - `/enchant <enchantment> [level]` enchants the item in your hand (`/enchant sharpness 5`) up to the enchantment's highest level, if it fits the item and is neither on it already nor conflicts with one that is; an enchanted book takes any
 - `/summon armor_stand [property=value …]` and `/armorstand <nearest|looking|id> <property> [values]` place and change armour stands. Properties: `pose <head|body|left_arm|right_arm|left_leg|right_leg> <x> <y> <z>` (degrees), `rotation <degrees>`, `arms`, `plate`, `small`, `showname` with `true|false`, `name [text]`, `equip <set|item>`, `cape <cape|none>`, `clear`, `reset`; `info` lists them. Stand ids are only valid until the world is loaded again; scripts use `nearest` or `looking`. In `/summon` values follow `=` separated by commas: `/summon armor_stand equip=iron pose=right_arm,90,0,0 small`.

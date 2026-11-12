@@ -24,6 +24,7 @@ qc_add_test(test_network_client SOURCES network/test_network_client.cpp fixtures
 qc_add_test(test_adventure_client SOURCES network/test_adventure_client.cpp fixtures/QcLatencyTransport.h LIBRARIES qc_server qc_worlds qc_clientcore TIMEOUT 180)
 qc_add_test(test_backpack_control SOURCES network/test_backpack_control.cpp LIBRARIES qc_server qc_worlds qc_clientcore TIMEOUT 120)
 qc_add_test(test_creative_client SOURCES network/test_creative_client.cpp fixtures/QcLatencyTransport.h LIBRARIES qc_server qc_worlds qc_clientcore TIMEOUT 180)
+qc_add_test(test_credits_client SOURCES network/test_credits_client.cpp LIBRARIES qc_base_content qc_server qc_worlds qc_clientcore TIMEOUT 300)
 qc_add_test(test_void_client SOURCES network/test_void_client.cpp fixtures/QcLatencyTransport.h LIBRARIES qc_server qc_worlds qc_clientcore TIMEOUT 300)
 qc_add_test(test_ice_client SOURCES network/test_ice_client.cpp fixtures/QcLatencyTransport.h LIBRARIES qc_server qc_worlds qc_clientcore TIMEOUT 300)
 qc_add_test(test_effects_client SOURCES network/test_effects_client.cpp fixtures/QcLatencyTransport.h LIBRARIES qc_server qc_worlds qc_clientcore TIMEOUT 300)

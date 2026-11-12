@@ -62,8 +62,9 @@ inline constexpr quint32 firstVersionWithClientText = 65;
     decision E-1244), 104 the shade dragon: the hitboxes and jointed model
     parts of creatures in the content (decisions E-1230, E-1237), 105 the effects of the tool,
     loot and rod enchantments in the content (silk touch, fortune, looting, mending, luck of the
-    sea, lure; decision E-1256). */
-inline constexpr quint32 version = 105;
+    sea, lure; decision E-1256), 106 the credits after the End (Credits with \c {show}, answered by
+    Respawn; decision E-1265). */
+inline constexpr quint32 version = 106;
 /*! The largest frame decode() accepts. */
 inline constexpr int maxFrameBytes = 32 * 1024 * 1024;
 

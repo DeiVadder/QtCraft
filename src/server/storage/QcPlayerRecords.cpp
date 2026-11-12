@@ -48,6 +48,7 @@ Record of(const QcServerClient &client, const QcContentRegistry &content)
     player.dimension = client.dimension;
     player.returnTo = client.returnTo;
     player.anchor = client.anchor;
+    player.seenCredits = client.seenCredits;
     return record;
 }
 
@@ -75,6 +76,7 @@ void restore(QcServerClient &client, const QcPlayerData &player)
     client.dimension = player.dimension;
     client.returnTo = player.returnTo;
     client.anchor = player.anchor;
+    client.seenCredits = player.seenCredits;
     QcServerGameModes::applyRules(client);
 }
 

@@ -168,6 +168,7 @@ QcStatus QcServerPersistence::open()
     }
     m_villagesSaved = restoreVillages(storage);
     restorePortals(storage.directory());
+    restoreFight(storage.directory());
 
     qCInfo(lcServer) << "Opened world" << m_state.info().name << "with" << m_state.world().saves().storedChunkCount() << "stored chunks";
     return {};
@@ -271,6 +272,7 @@ QcStatus QcServerPersistence::openDimension(QcServerDimension &dimension)
         }
         villagesSaved = restoreVillages(storage);
         restorePortals(directory);
+        restoreFight(directory);
     }
     dimensionStores().push_back({&dimension, std::move(io), villagesSaved});
 
@@ -307,46 +309,6 @@ QcStatus QcServerPersistence::applyVersionMap(QcServerDimension &dimension, cons
     added.removeIf([&before](const QString &warning) { return before.contains(warning); });
     noteWarnings(added);
     return {};
-}
-
-std::optional<quint64> QcServerPersistence::restoreVillages(const QcWorldStorage &storage)
-{
-    QcVillages &villages = m_state.world().villages();
-    const QcVillages::Limits &limits = villages.limits();
-    // A plan never leaves its region, and a village grows (decision E-490) at most to limits.extent.
-    const int extent = std::max(m_state.content().villageCatalog().settings().spacing, limits.extent);
-    const QcVillage::ReadLimits read{extent, limits.beds, limits.workstations};
-    const QcResult<QList<QcVillage>> stored = storage.readVillages(read);
-    if (stored) {
-        villages.restore(*stored);
-        return villages.changes();
-    }
-
-    // The villages follow from the generator's plans again as their chunks load; what only the file
-    // knew (claims, population) starts over. The next save writes a new file.
-    villages.restore({});
-    const QString path = QDir(storage.directory()).filePath(QString::fromLatin1(QcWorldStorage::villagesFileName));
-    const QString copy = QcSaveFile::keepAside(path);
-    if (copy.isEmpty()) {
-        noteWarnings({u"%1; the villages start anew from the world generator, and the file could not be kept aside: the next save replaces it"_s.arg(
-            stored.error())});
-        return std::nullopt;
-    }
-    QFile::remove(path);
-    noteWarnings({u"%1; the villages start anew from the world generator, the damaged file was kept as %2"_s.arg(stored.error(),
-                                                                                                               QFileInfo(copy).fileName())});
-    return std::nullopt;
-}
-
-void QcServerPersistence::restorePortals(const QString &directory)
-{
-    const QcResult<QList<QcPortalIndex::Entry>> stored = QcPortalIndex::read(directory);
-    if (stored) {
-        m_state.current().portals().restore(*stored);
-        return;
-    }
-    // Portals light again and are found again as they are used; the next save writes a new file.
-    noteWarnings({u"%1; the portals of the dimension are found again as they are used"_s.arg(stored.error())});
 }
 
 QcStatus QcServerPersistence::createInfo(const QcWorldStorage &storage)
@@ -512,6 +474,11 @@ QcResult<QList<QcChunkStore::WholeFile>> QcServerPersistence::dimensionFiles(std
     const QcPortalIndex &portals = m_state.current().portals();
     if (!portals.entries().isEmpty() || portals.changes() > 0) {
         files.append({QString::fromLatin1(QcPortalIndex::fileName), portals.bytes()});
+    }
+    // The dragon fight (decision E-1261), once it began.
+    const QcDragonFight &fight = m_state.current().fight();
+    if (fight.state().begun || fight.changes() > 0) {
+        files.append({QString::fromLatin1(QcDragonFight::fileName), fight.bytes()});
     }
     return files;
 }

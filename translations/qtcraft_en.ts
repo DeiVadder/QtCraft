@@ -177,7 +177,7 @@
 <context>
     <name>QcInventoryModel</name>
     <message numerus="yes">
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="195"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="208"/>
         <source>and %n more</source>
         <translation>
             <numerusform>and %n more</numerusform>

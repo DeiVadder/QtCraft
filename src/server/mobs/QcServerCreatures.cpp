@@ -53,7 +53,7 @@ QcServerCreatures::QcServerCreatures(QcServerState &state, QcServerSounds &sound
     , m_drinking(state, sounds)
     , m_families(state, sounds)
     , m_hydras(state, blocks, sounds, explosions)
-    , m_dragons(state, sounds, explosions)
+    , m_dragons(state, sounds, explosions, blocks)
 {
 }
 
@@ -103,6 +103,7 @@ void QcServerCreatures::tick()
     m_infestation.tick();
     m_families.tick();
     m_dragons.burst();
+    m_dragons.breakWalls();
     const QList<QcMobManager::PlayerHit> hits =
         m_state.entities().creatures().tick(m_state.world(), players, m_state.info().worldTime, dt, [this] { return m_state.entities().newId(); });
     m_villagers.apply();

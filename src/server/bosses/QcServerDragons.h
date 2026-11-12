@@ -3,8 +3,11 @@
 
 #pragma once
 
+#include "server/bosses/QcServerDragonFight.h"
+
 #include <QtGlobal>
 
+class QcServerBlocks;
 class QcServerExplosions;
 class QcServerSounds;
 class QcServerState;
@@ -19,18 +22,24 @@ struct QcVec3;
     blocks when explosions do (the game rule explosionBlockDamage, not mobGriefing: the role
     model's crystal is no creature's griefing). A dragon healed by that crystal takes
     QcDragonDefinition::crystalHurt on its weak part, dealt by the player who destroyed it, and,
-    circling, strafes him. */
+    circling, strafes him. The fight itself (its start, the death and the victory, the blocks a
+    dragon breaks) is QcServerDragonFight's. */
 class QcServerDragons
 {
 public:
-    QcServerDragons(QcServerState &state, QcServerSounds &sounds, QcServerExplosions &explosions);
+    QcServerDragons(QcServerState &state, QcServerSounds &sounds, QcServerExplosions &explosions, QcServerBlocks &blocks);
 
     /*! Sets off the bursts of the crystals that died since the last tick. Runs before the
         creatures think: a dragon forgets a crystal that is gone, so it must still remember the
         one that hurts it. */
     void burst();
+    /*! The dragons break what their bodies reach (QcServerDragonFight::breakWalls). Runs before
+        the creatures move, so a dragon is slowed only by blocks it could not break, as in the role
+        model. */
+    void breakWalls() { m_fight.breakWalls(); }
 
-    /*! Plays the roars the dragons raised this tick. */
+    /*! Plays the roars the dragons raised this tick, then the fight's tick
+        (QcServerDragonFight::tick). */
     void tick();
 
 private:
@@ -40,4 +49,5 @@ private:
     QcServerState &m_state;
     QcServerSounds &m_sounds;
     QcServerExplosions &m_explosions;
+    QcServerDragonFight m_fight;
 };

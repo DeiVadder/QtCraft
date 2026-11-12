@@ -169,7 +169,9 @@ std::optional<QcPortalLinks::Destination> QcPortalLinks::destination(const QcPor
     if (!outward && here != portal.to) {
         return std::nullopt;
     }
-    if (!outward && portal.back == QcPortalDefinition::Back::Spawn) {
+    // A player going to where he respawns is QcServerPortals' (decision E-1264); anything else goes
+    // to the world spawn.
+    if (!outward && portal.back != QcPortalDefinition::Back::Linked) {
         QcServerDimension &home = m_state.spawnDimension();
         const QcServerState::Scope scope(m_state, home);
         return Destination{&home, m_state.spawnPoint().position()};

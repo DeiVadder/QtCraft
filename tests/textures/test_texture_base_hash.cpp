@@ -30,7 +30,7 @@ namespace {
 
 // The recorded hash (SHA-1, hex) of the 16 x 16 textures per platform.
 constexpr std::array<std::pair<const char *, const char *>, 1> recorded = {{
-    {"darwin-arm64", "57bd592375c9a19a2c2e9107990d01927a1a0f92"},
+    {"darwin-arm64", "3aff032b4fad672ec23ebcf2a15af2f3f69f7357"},
 }};
 
 QString platform()

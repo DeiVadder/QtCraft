@@ -4,6 +4,7 @@
 #pragma once
 
 #include <QString>
+#include <QStringList>
 
 /*! \brief The flying boss of the End (the shade dragon, decisions E-1230 to E-1236; the role
     model's ender dragon), from its data (\c {dragon}; the dragon AI).
@@ -23,6 +24,14 @@
     \li Its head and neck deal \c {headDamage} to living bodies they touch, its wings push them
         away at \c {wingPush} m/s and, while it flies, deal \c {wingDamage}. \c {roarSound} plays
         before it breathes.
+    \li Its fight (decisions E-1260 to E-1263): when a player first enters a dimension whose
+        \c {boss} it is, it comes with a creature of the kind \c {crystals} on every pillar.
+        At no health it dies for \c {deathSeconds}, rising at \c {deathRise} m/s, and gives
+        \c {experience} points (\c {laterExperience} after the first death of the dimension's
+        dragon); then the exit portal fills with \c {exitPortal} and, after the first death,
+        the block \c {egg} lies on top of its column. Under the game rule mobGriefing its parts
+        that break blocks (QcMobHitbox::breaks) break every block they reach except those in
+        \c {spares}.
     \endlist
 
     Server side only. \qcfields */
@@ -42,6 +51,14 @@ struct QcDragonDefinition
     double wingDamage = 5.0;
     double wingPush = 20.0;
     QString roarSound;
+    QString crystals;
+    int experience = 12000;
+    int laterExperience = 500;
+    double deathSeconds = 10.0;
+    double deathRise = 2.0;
+    QString exitPortal;
+    QString egg;
+    QStringList spares;
 
     bool operator==(const QcDragonDefinition &) const = default;
 };

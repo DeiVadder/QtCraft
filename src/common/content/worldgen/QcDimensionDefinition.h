@@ -149,6 +149,10 @@ struct QcDimensionDefinition
     double voidDamage = 4.0;
     /*! The fixed arrival point, if any. */
     std::optional<Arrival> arrival;
+    /*! The creature whose fight begins when a player first enters (\c {"boss"}, qualified name,
+        decision E-1260): the shade dragon of the End with its crystals on the pillars the
+        generator names; empty for none. Server side only. */
+    QString boss;
 
     /*! Returns whether this is the overworld. */
     bool isOverworld() const { return name == QLatin1StringView(overworldName); }

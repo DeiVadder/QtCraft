@@ -100,6 +100,15 @@ Größe je Paket: ein Agent, höchstens rund 400k Tokens. Größen S/M/L wie in 
 - **Flug und Gehirn:** Der Drache passt nicht in `QcMobHover` (Höhe über Grund) und nicht in die Pfadsuche. Er bekommt ein eigenes Gehirn mit eigener Bewegung nach den Gleichungen des Vorbilds (Beschleunigung nach vorn, Drehrate, Dämpfung), ohne Kollision; `QcMobBehaviour` ruft es ohne Physik auf (wie die Fische). Die Wege laufen über die 24 Knoten des Vorbilds (Ringe 60/40/20 um den Ursprung); das Ausgangsportal liegt fest am Ursprung (`QcEndPodium`).
 - **Schnitt:** wie im Auftrag. 91.1a startet den Kampf nur über `/summon` (Drache, Kristalle); der Beginn in neuen Enden gehört zum Kampf-Zustand (91.1b). Der Heilstrahl als Bild kommt mit den Partikeln in 94.1.
 
+**Karte 91.1b (2026-11-11, vor 91.1b):**
+
+- **Tick:** `QcServerCreatures::tick` ruft je Dimension `QcServerDragons::burst` vor dem Denken und `QcServerDragons::tick` am Ende; dort hängt der Kampf (`QcServerDragonFight`: Beginn, Sterben, Sieg, Zerbrechen). Ein tödlicher Schlag lief bisher über `QcMobManager::damage`/`woundAt` → entfernt (`Departure::Died`); der Drache geht dort jetzt in die Phase `Dying` (`QcCreature::beginDeath`).
+- **Speichern:** je Dimension eine JSON-Datei wie `portals.json` (`QcServerPersistence::dimensionFiles`, `restorePortals`), neu `fight.json` (`QcDragonFight` in `QcServerDimension`). Drache und Kristalle bleiben dauerhafte Wesen ihrer Chunks.
+- **Arena:** `QcEndGenerator` kennt Säulen (`QcEndPillars::crystals`) und Podest (`QcEndPodium::blocks` mit Portal, `eggCell`); nach außen über `QcWorldGenerator::bossArena` (durch `QcVersionedGenerator` gereicht).
+- **Heimweg:** `QcServerPortals::carry` und `QcPortalLinks`; Wiedereinstieg über `QcServerAnchors` (Anker, sonst Spawn; Betten setzen keinen). Neu `Back::Respawn` und `credits` im Portal, `seenCredits` in der Spielerdatei (Version 15), `QcMsg::Credits` (Protokoll 106).
+- **Client:** `QcClientSession::creditsShown` → `QcSessionWiring` → `QcPlayerController` und `QcScreenState` (wie der Tod: Maus frei, Welt-Eingabe aus) → `CreditsScreen.qml` als `OverlayScreen` in `Screens.qml`.
+- **Schnitt:** ein Paket; der Drachenkopf wartet auf 92.3.
+
 ### Etappe 92: Äußere Inseln
 
 | Paket | Inhalt | Hängt ab von | Größe |

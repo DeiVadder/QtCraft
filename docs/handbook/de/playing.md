@@ -887,11 +887,11 @@ Zehn Säulen aus Obsidian stehen auf einem Kreis mit Radius 42 um die Mitte der 
 
 **Das Ausgangsportal**
 
-In der Mitte der Hauptinsel steht ein Becken aus Grundgestein mit einer Säule und vier Fackeln in der Mitte: das Ausgangsportal. Es bleibt vorerst leer; es öffnet sich, sobald der Wächter des Endes besiegt ist.
+In der Mitte der Hauptinsel steht ein Becken aus Grundgestein mit einer Säule und vier Fackeln in der Mitte: das Ausgangsportal. Es bleibt leer, solange der Wächter des Endes lebt. Stirbt der Schattendrache, füllt sich das Becken mit dem Endportal, und beim ersten Sieg erscheint oben auf der Säule ein Schattenei.
 
 **Der Weg zurück**
 
-Ein Portal zurück gibt es zunächst nicht: Das Ausgangsportal in der Mitte der Hauptinsel bleibt geschlossen, bis der Wächter des Endes besiegt ist. Bis dahin führt nur der Tod nach Hause. Du erscheinst wieder an deinem Bett oder Seelenanker in der Oberwelt oder am Spawn der Welt, und deine Sachen bleiben im Ende liegen. Plane die erste Reise so, dass du das verschmerzen kannst, oder nimm Blöcke für einen sicheren Platz mit.
+Solange der Wächter des Endes lebt, führt nur der Tod nach Hause: Du erscheinst wieder an deinem Seelenanker oder am Spawn der Welt, und deine Sachen bleiben im Ende liegen; plane die erste Reise so, dass du das verschmerzen kannst. Ist der Schattendrache tot, bringt dich das Ausgangsportal in der Mitte der Hauptinsel mit allem, was du trägst, nach Hause: zu deinem Seelenanker, ohne eine seiner Ladungen zu verbrauchen, oder zum Spawn der Welt. Trittst du hinein, verlässt du das Ende für die Credits, die beim ersten Mal laufen (Esc oder die Schaltfläche überspringen sie); solange kann dir nichts schaden, und du kommst an, wenn sie enden.
 
 **Schattenwandler**
 
@@ -1194,7 +1194,7 @@ Rate und Einfrieren werden nicht gespeichert; eine Welt öffnet immer normal.
 
 - `/give <item> [anzahl]`, `/spawnitem <item> [anzahl]`
 - `/summon <wesen> [anzahl] [noai]` (höchstens 64 wache gerufene Wesen, Server-Grenze `summonLimit`; Wesen der Welt zählen nicht), `/kill`, `/heal`, `/feed [punkte]`
-- `/mob <nearest|looking|id> noai <on|off>` nimmt einem Wesen den eigenen Willen oder gibt ihn zurück, wie `noai` bei `/summon`: ohne Willen läuft, schwimmt, greift und teleportiert es nicht und verändert keinen Block, fällt aber weiter, lässt sich schieben und nimmt Schaden; es bleibt in der Welt.
+- `/mob <nearest|looking|id|creature> noai <on|off>` nimmt einem Wesen den eigenen Willen oder gibt ihn zurück, wie `noai` bei `/summon`: ohne Willen läuft, schwimmt, greift und teleportiert es nicht und verändert keinen Block, fällt aber weiter, lässt sich schieben und nimmt Schaden; es bleibt in der Welt. `/mob <nearest|looking|id|creature> kill` tötet es ohne Beute. Eine Wesensart (`shade_dragon`) wählt das nächste Wesen dieser Art in jeder Entfernung.
 - `/equip <satz|rüstung|clear>` legt Rüstung an (`/equip iron`)
 - `/enchant <verzauberung> [stufe]` verzaubert den Gegenstand in der Hand (`/enchant sharpness 5`) bis zur höchsten Stufe der Verzauberung, wenn sie zum Gegenstand passt, nicht schon darauf ist und keiner vorhandenen widerspricht; ein verzaubertes Buch nimmt jede
 - `/summon armor_stand [eigenschaft=wert …]` und `/armorstand <nearest|looking|id> <eigenschaft> [werte]` stellen und ändern Rüstungsständer. Eigenschaften: `pose <head|body|left_arm|right_arm|left_leg|right_leg> <x> <y> <z>` (Grad), `rotation <grad>`, `arms`, `plate`, `small`, `showname` mit `true|false`, `name [text]`, `equip <satz|item>`, `cape <umhang|none>`, `clear`, `reset`; `info` listet sie. Ständer-Ids gelten nur bis zum nächsten Laden der Welt; Skripte nutzen `nearest` oder `looking`. In `/summon` folgen Werte auf `=`, durch Kommas getrennt: `/summon armor_stand equip=iron pose=right_arm,90,0,0 small`.

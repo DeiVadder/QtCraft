@@ -4,6 +4,7 @@
 #pragma once
 
 #include "common/core/QcAabb.h"
+#include "common/core/QcBlockPos.h"
 #include "common/core/QcVec3.h"
 
 #include <QList>
@@ -14,8 +15,9 @@
     shade dragon, like the role model's dragon parts): a box \c {width} wide and \c {height} high
     standing on \c {at}, a point relative to the creature's feet facing north (-z) that turns with
     its yaw; the box itself stays upright and square. \c {weak}: a hit there counts in full
-    (QcDragonDefinition::partShare). \c {touch}: what the part does to living bodies it touches
-    (server side only, not sent). \qcfields */
+    (QcDragonDefinition::partShare). \c {touch}: what the part does to living bodies it touches,
+    \c {breaks}: whether it breaks the blocks it reaches and stops in those it cannot (the role
+    model's head, neck and body; decision E-1263); both server side only, not sent. \qcfields */
 struct QcMobHitbox
 {
     /*! \brief What a part does to the living bodies it touches (\c {"touch"}; the shade dragon,
@@ -35,6 +37,7 @@ struct QcMobHitbox
     double height = 1.0;
     bool weak = false;
     Touch touch = Touch::None;
+    bool breaks = false;
 
     /*! The widest and highest part, and the widest and highest creature with hitboxes. */
     static constexpr double maxSize = 16.0;
@@ -69,5 +72,10 @@ struct Hit
 [[nodiscard]] std::optional<Hit> along(const QList<QcAabb> &boxes, const QcVec3 &from, const QcVec3 &direction, double reach);
 /*! Returns the index of the box of \a boxes nearest to \a point (0 inside); -1 for none. */
 [[nodiscard]] qsizetype nearest(const QList<QcAabb> &boxes, const QcVec3 &point);
+/*! Returns the cells of blocks the \a boxes of the parts of \a hitboxes (in the same order) that
+    break blocks reach (QcMobHitbox::breaks; the shade dragon's head, neck and body): those it
+    breaks and those where it is in a wall (decisions E-1234, E-1263). A cell two parts reach
+    comes once per part. */
+[[nodiscard]] QList<QcBlockPos> bodyCells(const QList<QcMobHitbox> &hitboxes, const QList<QcAabb> &boxes);
 
 } // namespace QcMobHitboxes

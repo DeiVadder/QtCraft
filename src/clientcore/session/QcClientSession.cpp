@@ -164,6 +164,16 @@ void QcClientSession::handleMessage(const QcMessage &message)
     }
 }
 
+void QcClientSession::setCreditsShown(bool shown)
+{
+    // The same again (credits sent twice, closed twice) changes nothing.
+    if (shown == m_creditsShown) {
+        return;
+    }
+    m_creditsShown = shown;
+    emit creditsChanged();
+}
+
 void QcClientSession::setEnding(QcSessionEnding ending)
 {
     m_ending = ending;
@@ -194,6 +204,13 @@ bool QcClientSession::handleConnectionMessage(const QcMessage &message)
             m_entities.restartClock();
         }
         emit serverPauseChanged();
+    } else if (const auto *credits = std::get_if<QcMsg::Credits>(&message)) {
+        // Credits seen before end at once: the server waits for the answer to send him home.
+        if (credits->show) {
+            setCreditsShown(true);
+        } else {
+            sendToServer(QcMsg::Respawn{});
+        }
     } else {
         return false;
     }
@@ -585,6 +602,16 @@ bool QcClientSession::dropItem(bool wholeStack)
     }
     sendToServer(QcMsg::DropItem{wholeStack});
     return true;
+}
+
+void QcClientSession::closeCredits()
+{
+    // Closed twice (the animation ended as the player skipped) answers once.
+    if (!m_creditsShown) {
+        return;
+    }
+    setCreditsShown(false);
+    sendToServer(QcMsg::Respawn{});
 }
 
 void QcClientSession::respawn()

@@ -660,7 +660,7 @@ A glowing crystal that floats above a pillar of the End and heals the shade drag
 
 ### <a id="mob-qtcraft-shade_dragon"></a>Shade Dragon
 
-The boss of the End: a dragon of dark scales that circles the main island. Now and then it dives at a player and spits a violet flame that leaves a cloud of harming breath on the ground. When it lands on the fountain in the middle it looks around, roars and breathes onto the ground before it. Its head takes full damage, the rest of its body only a quarter. The shade crystals on the pillars heal it; break them first.
+The boss of the End: a dragon of dark scales that circles the main island. It comes with the first player to enter the End, together with a shade crystal on every pillar. Now and then it dives at a player and spits a violet flame that leaves a cloud of harming breath on the ground. When it lands on the fountain in the middle it looks around, roars and breathes onto the ground before it. Its head takes full damage, the rest of its body only a quarter. The shade crystals on the pillars heal it; break them first. Its head, neck and body break every block they fly through (its wings and tail none) except end stone, obsidian, bedrock, iron bars and the blocks of the portals (not under the game rule mobGriefing false). Dealt its last blow, it first flies over the exit portal, where nothing hurts it any more; then it rises for ten seconds with its jaw open, bursting and flashing, and drops 12000 experience the first time and 500 after that; then the exit portal opens.
 
 | | |
 |---|---|

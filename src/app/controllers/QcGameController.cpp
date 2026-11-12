@@ -654,6 +654,7 @@ QcStatus QcGameController::stopSession()
     if (m_parts.session) {
         m_parts.session->disconnectFromServer();
         m_parts.session.reset();
+        m_player->sessionChanged();
     }
     if (m_parts.server) {
         saved = m_parts.server->shutdown();

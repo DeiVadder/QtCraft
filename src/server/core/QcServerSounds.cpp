@@ -36,6 +36,22 @@ void QcServerSounds::play(const QString &key, const QcVec3 &position, float volu
     }
 }
 
+void QcServerSounds::playEverywhere(const QString &key, const QcVec3 &source)
+{
+    if (m_ticks.sprinting() || key.isEmpty() || !m_state.content().assets().sound(key)) {
+        return;
+    }
+    // The role model's global events reach every player of every dimension.
+    for (const auto &client : m_state.allClients()) {
+        if (client->state != QcServerClient::State::Playing) {
+            continue;
+        }
+        const QcVec3 ears = client->motion.position;
+        const QcVec3 towards = (source - ears).normalized();
+        client->connection->send(QcMsg::SoundEvent{key, ears + towards * globalDistance, 1.0f, 1.0f});
+    }
+}
+
 void QcServerSounds::playBlock(const QcBlockDefinition &definition, QcBlockSoundAction action, QcBlockPos pos)
 {
     play(QcSoundKeys::blockSound(definition, action), {pos.x + 0.5, pos.y + 0.5, pos.z + 0.5});

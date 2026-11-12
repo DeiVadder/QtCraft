@@ -39,7 +39,16 @@
         "headDamage": 10,
         "wingDamage": 5,
         "wingPush": 20,
-        "roarSound": "mob.shade_dragon.roar"
+        "roarSound": "mob.shade_dragon.roar",
+        "crystals": "shade_crystal",
+        "experience": 12000,
+        "laterExperience": 500,
+        "deathSeconds": 10,
+        "deathRise": 2.0,
+        "exitPortal": "end_portal",
+        "egg": "shade_egg",
+        "spares": ["bedrock", "end_stone", "obsidian", "crying_obsidian", "iron_bars", "end_portal", "end_portal_frame",
+                   "soul_anchor", "fire", "soul_fire"]
     },
     "hitboxes": [
         {
@@ -50,6 +59,7 @@
             ],
             "width": 1.0,
             "height": 1.0,
+            "breaks": true,
             "weak": true,
             "touch": "bite"
         },
@@ -61,6 +71,7 @@
             ],
             "width": 3.0,
             "height": 3.0,
+            "breaks": true,
             "touch": "bite"
         },
         {
@@ -70,7 +81,8 @@
                 0.5
             ],
             "width": 5.0,
-            "height": 3.0
+            "height": 3.0,
+            "breaks": true
         },
         {
             "at": [

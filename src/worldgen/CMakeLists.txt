@@ -49,6 +49,7 @@ target_sources(qc_worldgen PRIVATE
 )
 target_sources(qc_worldgen PRIVATE
     generators/QcBiomeMap.h generators/QcBiomeMap.cpp
+    generators/QcBossArena.h
     generators/QcChunkCanvas.h generators/QcChunkCanvas.cpp
     generators/QcChunkFurnishing.h
     generators/QcDimensionMaps.h generators/QcDimensionMaps.cpp

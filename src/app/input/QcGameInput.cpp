@@ -356,10 +356,10 @@ bool QcGameInput::handleMouseMove(const QMouseEvent &mouse)
 
 bool QcGameInput::worldInput() const
 {
-    // Overlays (inventory, pause menu, chat), the handbook and the death screen are QML items that
-    // take keyboard and mouse themselves.
+    // Overlays (inventory, pause menu, chat), the handbook, the death screen and the credits are QML
+    // items that take keyboard and mouse themselves.
     return m_parts.session && m_screens.state.playing() && m_screens.state.inputEnabled() && m_screens.state.overlay() == QcScreenState::Overlay::None
-           && !m_screens.handbook.isOpen() && !m_parts.session->isDead();
+           && !m_screens.handbook.isOpen() && !m_parts.session->isDead() && !m_parts.session->creditsShown();
 }
 
 bool QcGameInput::worldFocused() const

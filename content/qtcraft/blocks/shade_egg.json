@@ -1,0 +1,16 @@
+{
+    "name": "shade_egg",
+    "sound": "stone",
+    "shape": "egg",
+    "render": "cutout",
+    "solid": true,
+    "opaque": false,
+    "lightOpacity": 0,
+    "light": 1,
+    "hardness": 3.0,
+    "blastResistance": 9.0,
+    "falls": true,
+    "textures": {
+        "all": "shade_egg"
+    }
+}

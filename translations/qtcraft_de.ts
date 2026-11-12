@@ -1921,6 +1921,64 @@ Als Nächstes: %3</translation>
     </message>
 </context>
 <context>
+    <name>CreditsScreen</name>
+    <message>
+        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="24"/>
+        <source>The shade dragon has fallen.</source>
+        <translation>Der Schattendrache ist gefallen.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="25"/>
+        <source>The way home is open, and the End lies open behind you.</source>
+        <translation>Der Weg nach Hause ist frei, und das Ende liegt offen hinter dir.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="27"/>
+        <source>Made by</source>
+        <translation>Gemacht von</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="28"/>
+        <source>The QtCraft authors</source>
+        <translation>Den Autoren von QtCraft</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="30"/>
+        <source>Built with</source>
+        <translation>Gebaut mit</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="31"/>
+        <source>Qt and C++</source>
+        <translation>Qt und C++</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="32"/>
+        <source>Textures, sounds and music made by the game itself</source>
+        <translation>Texturen, Klänge und Musik, die das Spiel selbst erzeugt</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="34"/>
+        <source>Inspired by</source>
+        <translation>Inspiriert von</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="35"/>
+        <source>The block games that came before</source>
+        <translation>Den Blockspielen, die vorher kamen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="37"/>
+        <source>Thank you for playing</source>
+        <translation>Danke fürs Spielen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="92"/>
+        <source>Skip</source>
+        <translation>Überspringen</translation>
+    </message>
+</context>
+<context>
     <name>DeathScreen</name>
     <message>
         <location filename="../src/app/qml/menus/DeathScreen.qml" line="37"/>
@@ -3190,7 +3248,7 @@ Als Nächstes: %3</translation>
 <context>
     <name>HotbarRadial</name>
     <message>
-        <location filename="../src/app/qml/gamepad/HotbarRadial.qml" line="76"/>
+        <location filename="../src/app/qml/gamepad/HotbarRadial.qml" line="78"/>
         <source>Empty hand</source>
         <translation>Leere Hand</translation>
     </message>
@@ -3202,62 +3260,62 @@ Als Nächstes: %3</translation>
         <translation type="vanished">RT: abbauen/angreifen  LT: benutzen/setzen  B: fallen lassen  X: Block wählen  LB/RB oder ◀ halten: auswählen  Y: Inventar  ▼: Chat  Start: Menü</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="501"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="503"/>
         <source>Spectator: fly through blocks  %1/%2: up/down  wheel: flight speed ×%3  %4: chat  Esc: menu</source>
         <translation>Zuschauer: durch Blöcke fliegen  %1/%2: hoch/runter  Mausrad: Fluggeschwindigkeit ×%3  %4: Chat  Esc: Menü</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="504"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="506"/>
         <source>Left: mine/attack  %1: mine  Right/%2: place  %3: drop  %4–%5/wheel: select  %6: inventory  %7: chat  Esc: menu</source>
         <translation>Links: abbauen/angreifen  %1: abbauen  Rechts/%2: setzen  %3: werfen  %4–%5/Mausrad: wählen  %6: Inventar  %7: Chat  Esc: Menü</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="506"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="508"/>
         <source>Click to look around. %1%2%3%4 to move, %5 to jump, %6 to sneak.</source>
         <translation>Klicken, um dich umzusehen. %1%2%3%4 bewegt, %5 springt, %6 schleicht.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="529"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="531"/>
         <source>mine/attack</source>
         <translation>abbauen/angreifen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="530"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="532"/>
         <source>use/place</source>
         <translation>benutzen/setzen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="531"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="533"/>
         <source>drop</source>
         <translation>fallen lassen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="532"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="534"/>
         <source>pick block</source>
         <translation>Block wählen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="534"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="536"/>
         <source>select</source>
         <translation>auswählen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="535"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="537"/>
         <source>hold: all slots</source>
         <translation>halten: alle Felder</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="536"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="538"/>
         <source>inventory</source>
         <translation>Inventar</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="537"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="539"/>
         <source>chat</source>
         <translation>Chat</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="538"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="540"/>
         <source>menu</source>
         <translation>Menü</translation>
     </message>
@@ -3481,7 +3539,7 @@ Als Nächstes: %3</translation>
 <context>
     <name>InventorySlot</name>
     <message>
-        <location filename="../src/app/qml/inventory/InventorySlot.qml" line="33"/>
+        <location filename="../src/app/qml/inventory/InventorySlot.qml" line="35"/>
         <source>%1 (open, locked)</source>
         <translation>%1 (offen, gesperrt)</translation>
     </message>
@@ -3489,17 +3547,17 @@ Als Nächstes: %3</translation>
 <context>
     <name>ItemSlot</name>
     <message>
-        <location filename="../src/app/qml/controls/ItemSlot.qml" line="52"/>
+        <location filename="../src/app/qml/controls/ItemSlot.qml" line="55"/>
         <source>Empty slot</source>
         <translation>Leeres Feld</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/controls/ItemSlot.qml" line="52"/>
+        <location filename="../src/app/qml/controls/ItemSlot.qml" line="55"/>
         <source>%1, %2 items</source>
         <translation>%1, %2 Stück</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/controls/ItemSlot.qml" line="115"/>
+        <location filename="../src/app/qml/controls/ItemSlot.qml" line="130"/>
         <source>Handbook page of %1</source>
         <translation>Handbuchseite zu %1</translation>
     </message>
@@ -6612,12 +6670,12 @@ Als Nächstes: %3</translation>
 <context>
     <name>QcInventoryModel</name>
     <message>
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="192"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="205"/>
         <source>%1 × %2</source>
         <translation>%1 × %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="195"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="208"/>
         <source>and %n more</source>
         <translation>
             <numerusform>und %n weiterer</numerusform>
@@ -6625,22 +6683,22 @@ Als Nächstes: %3</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="209"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="222"/>
         <source>Armour: +%1</source>
         <translation>Rüstung: +%1</translation>
     </message>
     <message>
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="213"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="226"/>
         <source>Map #%1</source>
         <translation>Karte Nr. %1</translation>
     </message>
     <message>
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="215"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="228"/>
         <source>Scale 1:%1</source>
         <translation>Maßstab 1:%1</translation>
     </message>
     <message>
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="219"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="232"/>
         <source>Durability: %1 / %2</source>
         <translation>Haltbarkeit: %1 / %2</translation>
     </message>
@@ -7230,17 +7288,17 @@ Jetzt: %2</translation>
         <translation>Hier nicht erlaubt</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcPlayerController.cpp" line="451"/>
+        <location filename="../src/app/controllers/QcPlayerController.cpp" line="463"/>
         <source>Advancement made!</source>
         <translation>Fortschritt erzielt!</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcPlayerController.cpp" line="453"/>
+        <location filename="../src/app/controllers/QcPlayerController.cpp" line="465"/>
         <source>Goal reached!</source>
         <translation>Ziel erreicht!</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcPlayerController.cpp" line="455"/>
+        <location filename="../src/app/controllers/QcPlayerController.cpp" line="467"/>
         <source>Challenge complete!</source>
         <translation>Herausforderung gemeistert!</translation>
     </message>
@@ -8701,12 +8759,12 @@ Jetzt: %2</translation>
         <translation>Der Server wurde beendet</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServer.cpp" line="501"/>
+        <location filename="../src/server/core/QcServer.cpp" line="502"/>
         <source>Expected Hello</source>
         <translation>Anmeldung erwartet</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServer.cpp" line="532"/>
+        <location filename="../src/server/core/QcServer.cpp" line="533"/>
         <source>The host stopped sharing the world</source>
         <translation>Der Gastgeber teilt die Welt nicht mehr</translation>
     </message>
@@ -8757,17 +8815,17 @@ Jetzt: %2</translation>
     </message>
     <message>
         <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="57"/>
-        <location filename="../src/server/gameplay/QcServerCombat.cpp" line="129"/>
+        <location filename="../src/server/gameplay/QcServerCombat.cpp" line="190"/>
         <source>%1 died</source>
         <translation>%1 ist gestorben</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="214"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="219"/>
         <source>%1 was shot by %2</source>
         <translation>%1 wurde von %2 erschossen</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="215"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="220"/>
         <source>%1 was slain by %2</source>
         <translation>%1 wurde von %2 erschlagen</translation>
     </message>
@@ -9564,29 +9622,56 @@ Jetzt: %2</translation>
         <translation>%1 hat keinen solchen Effekt</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcMobCommands.cpp" line="20"/>
         <source>Usage: /mob &lt;nearest|looking|id&gt; noai &lt;on|off&gt;</source>
-        <translation>Verwendung: /mob &lt;nearest|looking|id&gt; noai &lt;on|off&gt;</translation>
+        <translation type="vanished">Verwendung: /mob &lt;nearest|looking|id&gt; noai &lt;on|off&gt;</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcMobCommands.cpp" line="35"/>
         <source>Takes a creature&apos;s mind away or gives it back.</source>
-        <translation>Nimmt einem Wesen den eigenen Willen oder gibt ihn zurück.</translation>
+        <translation type="vanished">Nimmt einem Wesen den eigenen Willen oder gibt ihn zurück.</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcMobCommands.cpp" line="60"/>
+        <source>Usage: /mob &lt;nearest|looking|id&gt; noai &lt;on|off&gt; or /mob &lt;nearest|looking|id&gt; kill</source>
+        <translation type="vanished">Verwendung: /mob &lt;nearest|looking|id&gt; noai &lt;on|off&gt; oder /mob &lt;nearest|looking|id&gt; kill</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcMobCommands.cpp" line="21"/>
+        <source>Usage: /mob &lt;nearest|looking|id|creature&gt; noai &lt;on|off&gt; or /mob &lt;nearest|looking|id|creature&gt; kill</source>
+        <translation>Verwendung: /mob &lt;nearest|looking|id|Wesen&gt; noai &lt;on|off&gt; oder /mob &lt;nearest|looking|id|Wesen&gt; kill</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcMobCommands.cpp" line="38"/>
+        <source>Takes a creature&apos;s mind away or gives it back, or kills it.</source>
+        <translation>Nimmt einem Wesen den eigenen Willen oder gibt ihn zurück, oder tötet es.</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcMobCommands.cpp" line="64"/>
         <source>No creature found: %1</source>
         <translation>Kein Wesen gefunden: %1</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcMobCommands.cpp" line="66"/>
+        <location filename="../src/server/commands/QcMobCommands.cpp" line="74"/>
         <source>%1 %2 has no mind now</source>
         <translation>%1 %2 hat jetzt keinen eigenen Willen</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcMobCommands.cpp" line="68"/>
+        <location filename="../src/server/commands/QcMobCommands.cpp" line="76"/>
         <source>%1 %2 has its mind back</source>
         <translation>%1 %2 hat seinen eigenen Willen zurück</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcMobCommands.cpp" line="89"/>
+        <source>%1 %2 was killed</source>
+        <translation>%1 %2 wurde getötet</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcMobCommands.cpp" line="94"/>
+        <source>%1 %2 is dying</source>
+        <translation>%1 %2 stirbt</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcMobCommands.cpp" line="96"/>
+        <source>%1 %2 took no harm</source>
+        <translation>%1 %2 nahm keinen Schaden</translation>
     </message>
     <message>
         <location filename="../src/server/hanging/QcServerHanging.cpp" line="64"/>
@@ -9793,7 +9878,7 @@ Jetzt: %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/server/dimensions/QcServerPortals.cpp" line="219"/>
+        <location filename="../src/server/dimensions/QcServerPortals.cpp" line="220"/>
         <source>This portal leads nowhere: %1</source>
         <translation>Dieses Portal führt nirgendwohin: %1</translation>
     </message>
@@ -9803,7 +9888,7 @@ Jetzt: %2</translation>
         <translation>Wiederbelebungspunkt gesetzt</translation>
     </message>
     <message>
-        <location filename="../src/server/dimensions/QcServerAnchors.cpp" line="183"/>
+        <location filename="../src/server/dimensions/QcServerAnchors.cpp" line="198"/>
         <source>You have no charged soul anchor, or it was blocked</source>
         <translation>Du hast keinen geladenen Seelenanker, oder er war zugestellt</translation>
     </message>

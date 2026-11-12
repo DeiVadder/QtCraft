@@ -38,6 +38,11 @@ namespace QcTestUtil {
 // The bytes version 14 of a player file adds at its end for shade chests with only empty slots
 // (decision E-1222): the slot count, and per slot an empty name, a count and a damage.
 inline constexpr qsizetype emptyPersonalStorageBytes = 4 + QcBlockDefinition::personalContainerSlots * (4 + 4 + 4);
+// The bytes versions 14 and 15 of a player file add at its end: the empty shade chests and the flag
+// of the credits seen (decision E-1265).
+inline constexpr qsizetype playerFileTailBytes = emptyPersonalStorageBytes + 1;
+// The version of the player files the server writes.
+inline constexpr int playerFileVersion = 15;
 
 // The base content pack alone (no mods), as the game loads it before mods, with its warnings, or why
 // it does not load.

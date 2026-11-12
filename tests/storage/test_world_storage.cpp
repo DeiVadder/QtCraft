@@ -423,11 +423,12 @@ private slots:
         QCOMPARE(read->player->absorption, 2.0);
 
         // The same file as version 11: without the extra health, the saturation and the flag of
-        // the soul anchor (version 13) and the shade chests (version 14) at its end.
+        // the soul anchor (version 13), the shade chests (version 14) and the credits (version 15)
+        // at its end.
         QFile file(dir.filePath(u"players/"_s + QcWorldStorage::playerFileName(u"Fed"_s)));
         QVERIFY(file.open(QIODevice::ReadOnly));
         constexpr qsizetype headerSize = 4 + 2 + 4 + 4;
-        const QByteArray payload = file.readAll().mid(headerSize).chopped(2 * sizeof(double) + 1 + QcTestUtil::emptyPersonalStorageBytes);
+        const QByteArray payload = file.readAll().mid(headerSize).chopped(2 * sizeof(double) + 1 + QcTestUtil::playerFileTailBytes);
         file.close();
         QByteArray old("QCPL");
         QDataStream header(&old, QIODevice::Append);

@@ -82,6 +82,10 @@ void QcPlayerHealth::tickPlayer(QcServerClient &client, double dt)
     client.hurt.tick();
     client.attackCooldown = std::max(0.0, client.attackCooldown - dt);
 
+    // Waiting for his way home from the End he is in no place: no hunger, no void (decision E-1265).
+    if (client.inCredits) {
+        return;
+    }
     if (!client.dead) {
         // Regeneration at high food, starvation at none (decision E-039). Starving is a hurt like
         // any other: it respects the invulnerability after a hurt and opens it, as in the reference
@@ -125,7 +129,8 @@ QcHurtWindow::Take QcPlayerHealth::damage(QcServerClient &client, double amount,
     }
     // Nothing reaches a spectator, not even /kill: he would drop his survival inventory unseen
     // (decision E-730).
-    if (!client.rules().tangible) {
+    // Nor a player waiting for his way home from the End (decision E-1265).
+    if (!client.rules().tangible || client.inCredits) {
         return QcHurtWindow::Take::Ignored;
     }
 

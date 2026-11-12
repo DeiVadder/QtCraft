@@ -54,4 +54,5 @@ using QcMessage = std::variant<QcMsg::Hello, QcMsg::Welcome, QcMsg::ContentSync,
                                QcMsg::OpenSmithing, QcMsg::SmithingState, QcMsg::ForgeSmithing, QcMsg::CloseSmithing,
                                QcMsg::Atmosphere, QcMsg::BossBar, QcMsg::OpenBeacon, QcMsg::BeaconState,
                                QcMsg::ChooseBeaconEffects, QcMsg::CloseBeacon, QcMsg::BeaconBeam,
-                               QcMsg::OpenGrindstone, QcMsg::GrindstoneState, QcMsg::GrindItem, QcMsg::CloseGrindstone>;
+                               QcMsg::OpenGrindstone, QcMsg::GrindstoneState, QcMsg::GrindItem, QcMsg::CloseGrindstone,
+                               QcMsg::Credits>;

@@ -39,7 +39,7 @@ private slots:
         QCOMPARE(portal.triggerItem, u"qtcraft:shade_eye"_s);
         QVERIFY(portal.facesInward);
         QCOMPARE(portal.link, QcPortalDefinition::Link::Fixed);
-        QCOMPARE(portal.back, QcPortalDefinition::Back::Spawn);
+        QCOMPARE(portal.back, QcPortalDefinition::Back::Respawn);
         QCOMPARE(portal.survivalWait, 0.0);
         QCOMPARE(portal.insertSound, u"qtcraft:block.end_portal_frame.fill"_s);
 
@@ -256,10 +256,14 @@ private slots:
         QCOMPARE(m_client->dimensions.last(), overworldName());
         QVERIFY(std::hypot(m_client->motion.position.x - spawn.x, m_client->motion.position.z - spawn.z) < 3.0);
 
-        // An end portal block in the End (the exit portal once the guardian is beaten) leads home.
+        // An end portal block in the End (the exit portal once the guardian is beaten) leads home
+        // once the client answers the credits (decision E-1265).
         QVERIFY(end.world().setBlock({104, 48, 0}, id("qtcraft:end_portal")));
         chat(u"/tp 104.5 48 0.5 in qtcraft:end"_s);
         idle(3);
+        QCOMPARE(m_client->dimensions.last(), endName());
+        send(QcMsg::Respawn{});
+        idle(2);
         QCOMPARE(m_client->dimensions.last(), overworldName());
         QVERIFY(std::hypot(m_client->motion.position.x - spawn.x, m_client->motion.position.z - spawn.z) < 3.0);
 

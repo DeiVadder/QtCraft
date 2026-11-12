@@ -58,6 +58,7 @@ target_sources(qc_server PRIVATE
 )
 target_sources(qc_server PRIVATE
     bosses/QcDragonBrain.h bosses/QcDragonBrain.cpp
+    bosses/QcDragonFight.h bosses/QcDragonFight.cpp
     bosses/QcDragonFlight.h bosses/QcDragonFlight.cpp
     bosses/QcDragonPerch.cpp
     bosses/QcDragonRules.h bosses/QcDragonRules.cpp
@@ -67,6 +68,7 @@ target_sources(qc_server PRIVATE
     bosses/QcHydraState.h
     bosses/QcHydraSummoning.h bosses/QcHydraSummoning.cpp
     bosses/QcServerBossBars.h bosses/QcServerBossBars.cpp
+    bosses/QcServerDragonFight.h bosses/QcServerDragonFight.cpp
     bosses/QcServerDragons.h bosses/QcServerDragons.cpp
     bosses/QcServerHydras.h bosses/QcServerHydras.cpp
 )
@@ -284,6 +286,7 @@ target_sources(qc_server PRIVATE
     mobs/QcMobDrinking.h mobs/QcMobDrinking.cpp
     mobs/QcMobExchange.h
     mobs/QcMobManager.h mobs/QcMobManager.cpp
+    mobs/QcMobManagerStorage.cpp
     mobs/QcMobUpkeep.h mobs/QcMobUpkeep.cpp
     mobs/QcNameTags.h mobs/QcNameTags.cpp
     mobs/QcServerCreatures.h mobs/QcServerCreatures.cpp
@@ -388,6 +391,7 @@ target_sources(qc_server PRIVATE
     storage/QcRegionFile.h storage/QcRegionFile.cpp
     storage/QcSaveFile.h storage/QcSaveFile.cpp
     storage/QcServerPersistence.h storage/QcServerPersistence.cpp
+    storage/QcServerPersistenceRestore.cpp
     storage/QcStackReader.h storage/QcStackReader.cpp
     storage/QcVillagerCodec.h storage/QcVillagerCodec.cpp
     storage/QcWorldStorage.h storage/QcWorldStorage.cpp

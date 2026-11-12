@@ -259,11 +259,41 @@ struct QcCreature : QcEntity
     bool mayGrief(bool rule) const { return rule && !confined && !noAi; }
     /*! Returns how a hit of \a amount would take now (QcHurtWindow::wouldTake); a charging hydra
         takes none (decision E-1126), nor does a dragon a hit that deals nothing (decision
-        E-1234: an arrow on a perched one, a blow of a creature). */
+        E-1234: an arrow on a perched one, a blow of a creature) or any hit while it dies
+        (decision E-1262). */
     [[nodiscard]] QcHurtWindow::Take wouldTake(double amount) const
     {
-        const bool shielded = (hydra && hydra->charging()) || (dragon && amount <= 0.0);
+        const bool shielded = (hydra && hydra->charging()) || (dragon && (amount <= 0.0 || dragon->dying()));
         return shielded ? QcHurtWindow::Take::Ignored : hurt.wouldTake(amount);
+    }
+    /*! Returns whether it stays in the world at no health to die slowly: a shade dragon begins
+        its death (QcDragonPhase::Dying, decision E-1262). Like the role model's it first flies
+        over the exit portal held at 1 health (QcDragonBrain), unless it is perched, confined or
+        without a mind: then its death runs at once where it is (deathRuns(); QcServerDragonFight
+        ends it). */
+    [[nodiscard]] bool beginDeath()
+    {
+        if (!dragon) {
+            return false;
+        }
+        if (!dragon->dying()) {
+            const bool inPlace = dragon->perched() || confined || noAi;
+            dragon->enter(QcDragonPhase::Dying);
+            health = inPlace ? 0.0 : 1.0;
+        }
+        return true;
+    }
+    /*! Returns whether the death of a shade dragon runs: dying at no health it rises and dies,
+        breaks nothing and touches nobody (decision E-1262). */
+    [[nodiscard]] bool deathRuns() const { return dragon && dragon->dying() && health <= 0.0; }
+    /*! A shade dragon saved while it died dies on: its death had run for \a ticks (decision
+        E-1262). */
+    void resumeDeath(qint32 ticks)
+    {
+        if (dragon) {
+            dragon->enter(QcDragonPhase::Dying);
+            dragon->phaseTicks = std::max(0, ticks);
+        }
     }
     /*! Takes \a amount from its health; a creature in a shell counts the hurt
         (QcShellState::hurts, decision E-1210), a perched dragon the damage towards its takeoff

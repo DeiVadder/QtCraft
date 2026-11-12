@@ -36,12 +36,15 @@ struct QcDragonDefinition;
         player within chargeRange or takes off.
     \li TakingOff: up to the first node ahead until it is takeoffReach from the portal. Charging:
         straight at where the player was, circling again chargeEndTicks after it got there.
+    \li Dying (decision E-1262): held at 1 health it flies over the top of the exit portal; its
+        death (QcCreature::deathRuns, run by QcServerDragonFight) begins within deathNear of it,
+        beyond deathFar or in a wall. It neither fights nor heals.
     \endlist
     Every tick it is not hurt anew (QcHurtWindow::active) its head and neck bite and its wings
-    buffet what they touch (QcMobHitbox::touch). Its parts but the wings in blocks keep wallShare
-    of its movement. The nearest crystal within QcDragonDefinition::crystalReach, looked for by the
-    chance 1/crystalLookChance a tick, heals it. A confined dragon (a showcase's pen) neither flies
-    nor fights. */
+    buffet what they touch (QcMobHitbox::touch). Its parts that break blocks (QcMobHitbox::breaks:
+    head, neck, body) in blocks they did not break keep wallShare of its movement. The nearest
+    crystal within QcDragonDefinition::crystalReach, looked for by the chance 1/crystalLookChance
+    a tick, heals it. A confined dragon (a showcase's pen) neither flies nor fights. */
 class QcDragonBrain final : public QcMobBrain
 {
 public:
@@ -69,6 +72,10 @@ public:
         \qcshared */
     static constexpr int fireballTicks = 5;
     static constexpr double fireballAim = 10.0;
+    /*! A dying dragon's death begins within deathNear metres of the top of the exit portal or
+        beyond deathFar (the role model's 10 and 150). \qcshared */
+    static constexpr double deathNear = 10.0;
+    static constexpr double deathFar = 150.0;
     /*! How far from the exit portal it must be to circle again after its takeoff. */
     static constexpr double takeoffReach = 10.0;
     /*! The share of its movement it keeps while its head, neck or body is in blocks (the role
@@ -130,9 +137,12 @@ private:
     void breathe(QcCreature &mob, const QcMobDefinition &definition, const Context &context);
     void takeOff(QcCreature &mob, const Context &context);
     void charge(QcCreature &mob);
+    // A dying one held at 1 health flies over the exit portal until its death begins.
+    void flyToDeath(QcCreature &mob, const QcMobDefinition &definition, const Context &context) const;
     // One tick of the phase, then the flight towards its point.
     void runPhase(QcCreature &mob, const QcMobDefinition &definition, const Context &context);
-    void fly(QcCreature &mob, const QcMobDefinition &definition, const Context &context) const;
+    // Returns whether its parts that break blocks were in a wall.
+    bool fly(QcCreature &mob, const QcMobDefinition &definition, const Context &context) const;
     // The way to the next node of a ring from `feet` and the way round it goes, turning back by
     // the chance 1/8: the outer ring, or the middle one when `toMiddle` (strafing without
     // crystals); without crystals it starts from the nearest node off the outer ring.

@@ -318,10 +318,11 @@ private slots:
         const QcPlayerStorage storage(dir.path(), m_content);
         QcPlayerData player;
         player.motion.position = {0.5, 70.0, 0.5};
-        const QcResult<QcSaveFile::Payload> payload = QcSaveFile::parse(storage.bytes(player), u"p"_s, "QCPL", 14);
-        QVERIFY(payload && payload->version == 14);
-        // Version 13 is the same without the slots at its end.
-        const QByteArray older = payload->bytes.chopped(QcTestUtil::emptyPersonalStorageBytes);
+        const QcResult<QcSaveFile::Payload> payload = QcSaveFile::parse(storage.bytes(player), u"p"_s, "QCPL", 15);
+        QVERIFY(payload && payload->version == 15);
+        // Version 13 is the same without the slots and the flag of the credits (version 15) at its
+        // end.
+        const QByteArray older = payload->bytes.chopped(QcTestUtil::playerFileTailBytes);
         const QcPlayerStorage::Result read = storage.parse(u"Old"_s, QcSaveFile::bytes("QCPL", older, 13));
         QVERIFY2(read && read->player, qPrintable(read ? QString() : read.error().error));
         QCOMPARE(read->player->personalStorage, QList<QcItemStack>(QcBlockDefinition::personalContainerSlots));

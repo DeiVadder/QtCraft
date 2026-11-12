@@ -63,8 +63,9 @@ QHash<quint32, QcMsg::BossBar> QcServerBossBars::barsFor(const QcServerClient &c
     QHash<quint32, QcMsg::BossBar> bars;
     for (const QcCreature &mob : m_state.entities().creatures().mobs()) {
         const QcMobDefinition &definition = m_state.content().mobs()[mob.type];
-        // A showcase's display (without a mind or in its pen) shows none.
-        if (!definition.bossBar || mob.noAi || mob.confined || mob.health <= 0.0) {
+        // A showcase's display (without a mind or in its pen) shows none. A dying dragon keeps its
+        // bar until the fight notes its death (decision E-1262).
+        if (!definition.bossBar || mob.noAi || mob.confined || (mob.health <= 0.0 && !(mob.dragon && mob.dragon->dying()))) {
             continue;
         }
         // Measured from its arena when it has one (the shade dragon's main island, decision E-1235).

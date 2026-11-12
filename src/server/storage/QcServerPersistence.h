@@ -103,6 +103,10 @@ private:
     // Restores the known portals of the current dimension from portals.json in `directory`
     // (decision E-1023); a damaged file is reported and the dimension starts without known portals.
     void restorePortals(const QString &directory);
+    // Restores the dragon fight of the current dimension from fight.json in `directory` (decision
+    // E-1261); a damaged file is reported and kept aside, and the fight counts as begun and won
+    // before, so that neither a second dragon nor a second egg comes.
+    void restoreFight(const QString &directory);
     // Opens what is stored of `dimension`, the current one, which is not the overworld: its chunks,
     // block updates, villages and dimension.json; a dimension opened for the first time gets the
     // one-time setup of its generator (decision E-988).

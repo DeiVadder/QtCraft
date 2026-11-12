@@ -233,10 +233,10 @@ struct QcServerClient : QcEntity
     QcEquipment keptEquipment;
     /*! Returns the rules of the player's game mode. */
     QcGameModes::Rules rules() const { return QcGameModes::rules(gameMode); }
-    /*! Returns whether the player's body is in the world: playing, alive and no spectator
-        (decision E-730). Only such a body is seen by others, noticed by creatures, hit, pushed
-        and pressing plates. */
-    [[nodiscard]] bool hasBody() const { return state == State::Playing && !dead && rules().tangible; }
+    /*! Returns whether the player's body is in the world: playing, alive, no spectator (decision
+        E-730) and not waiting for his way home from the End (inCredits). Only such a body is seen
+        by others, noticed by creatures, hit, pushed and pressing plates. */
+    [[nodiscard]] bool hasBody() const { return state == State::Playing && !dead && rules().tangible && !inCredits; }
 
     /*! The dimension the player is in (decision E-978), by name; saved in his file. */
     QString dimension = QString::fromLatin1(QcDimensionDefinition::overworldName);
@@ -244,6 +244,14 @@ struct QcServerClient : QcEntity
     std::optional<QcPlayerReturn> returnTo;
     /*! The soul anchor he respawns at (decision E-1112); saved in his file. */
     std::optional<QcRespawnAnchor> anchor;
+    /*! Whether he saw the credits after going home from the End (decision E-1265); saved in his
+        file. */
+    bool seenCredits = false;
+    /*! Whether he went through the exit portal of the End and waits for his way home until his
+        client answers the credits (QcMsg::Credits, decision E-1265; the role model's player
+        removed from his level): no body in the world, no hurt, no hunger. Not saved: a player who
+        leaves meanwhile is saved at home. */
+    bool inCredits = false;
 
     /*! Health points and whether the player is dead (QcPlayerHealth). \qcshared */
     double health = maxHealth;

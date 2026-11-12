@@ -7,6 +7,7 @@
 #include "common/world/QcChunk.h"
 #include "common/world/QcGeneratorVersion.h"
 #include "common/world/QcWorldLabel.h"
+#include "worldgen/generators/QcBossArena.h"
 #include "worldgen/generators/QcChunkFurnishing.h"
 #include "worldgen/generators/QcLocatedPlace.h"
 #include "worldgen/generators/QcStructureSites.h"
@@ -181,6 +182,13 @@ public:
     {
         Q_UNUSED(pos);
         return {};
+    }
+    /*! Returns the arena of the dimension's boss fight (decision E-1260) with \a portal as the
+        block of its open exit portal; none for generators without a fight. */
+    [[nodiscard]] virtual std::optional<QcBossArena> bossArena(QcBlockId portal) const
+    {
+        Q_UNUSED(portal);
+        return std::nullopt;
     }
     /*! Returns what could not be resolved when the generator was made (unknown blocks or
         structures, replaced by fallbacks or left out); its creator reports it. */

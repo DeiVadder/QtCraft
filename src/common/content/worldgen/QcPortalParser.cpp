@@ -140,9 +140,12 @@ void PortalReading::readLink()
     const QString back = m_reader.string(u"back"_s, u"linked"_s);
     if (back == u"spawn"_s) {
         m_portal.back = Definition::Back::Spawn;
+    } else if (back == u"respawn"_s) {
+        m_portal.back = Definition::Back::Respawn;
     } else if (back != u"linked"_s) {
-        m_reader.fail(u"'back' must be linked or spawn"_s);
+        m_reader.fail(u"'back' must be linked, spawn or respawn"_s);
     }
+    m_portal.credits = m_reader.boolean(u"credits"_s, false);
 }
 
 // "wait": {"survival", "creative"}, "cooldown" and "sounds": {"ambient", "travel", "lit"}.

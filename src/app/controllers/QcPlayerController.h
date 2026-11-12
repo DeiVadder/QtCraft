@@ -34,6 +34,8 @@ class QcPlayerController : public QObject, public QcSlotActions
     Q_PROPERTY(double health READ health NOTIFY healthChanged FINAL)
     Q_PROPERTY(double maxHealth READ maxHealth NOTIFY healthChanged FINAL)
     Q_PROPERTY(bool dead READ dead NOTIFY healthChanged FINAL)
+    // The credits after the End show (decision E-1265) until they end or the player skips them.
+    Q_PROPERTY(bool creditsShown READ creditsShown NOTIFY creditsChanged FINAL)
     // On fire (decision E-393): the HUD shows flames at the bottom of the view.
     Q_PROPERTY(bool burning READ burning NOTIFY healthChanged FINAL)
     // Status effects (decision E-450): {name, label, icon, colour, seconds, level, levelName, text}
@@ -147,6 +149,12 @@ public:
     Q_INVOKABLE void selectHotbarSlot(int slot) const;
     Q_INVOKABLE void craftRecipe(const QString &recipe) const;
     Q_INVOKABLE void respawn() const;
+    // Ends the credits (they ran out, or the player skipped them).
+    Q_INVOKABLE void closeCredits() const;
+    bool creditsShown() const;
+    // The session began or ended (QcGameController, QcSessionWiring): the credits of an ended one
+    // close with it, a new one starts without them.
+    void sessionChanged();
     // The game mode refused a mining or use (QcClientSession::actionRefused): tells the HUD why.
     void reportRefusal();
 
@@ -182,6 +190,7 @@ signals:
     void machineChanged();
     void craftingChanged();
     void gameModeChanged();
+    void creditsChanged();
     // The game mode refused a mining or use (adventure allow-lists, decision E-735), at most once
     // every QcRefusalThrottle::reportTicks; the HUD shows `text` (translated) as a notice.
     void actionRefused(const QString &text);

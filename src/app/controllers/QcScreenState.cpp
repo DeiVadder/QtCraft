@@ -464,6 +464,14 @@ void QcScreenState::healthChanged(bool dead)
     }
 }
 
+void QcScreenState::creditsChanged(bool shown)
+{
+    if (!shown && m_parts.session && m_parts.session->isDead()) {
+        return;
+    }
+    healthChanged(shown);
+}
+
 void QcScreenState::sessionDisconnected(const QString &reason)
 {
     if (m_phase != Phase::Menu) {

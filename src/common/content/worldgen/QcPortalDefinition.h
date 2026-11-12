@@ -57,6 +57,9 @@ struct QcPortalDefinition
         Linked,
         /*! To the world spawn (\c {"spawn"}). */
         Spawn,
+        /*! A player to where he respawns: his soul anchor, without taking a charge, else the
+            world spawn; anything else to the world spawn (\c {"respawn"}, decision E-1264). */
+        Respawn,
     };
 
     /*! How a traveller arrives through the portal (arrivalIn()). */
@@ -114,6 +117,9 @@ struct QcPortalDefinition
     QString platform;
     /*! Where the portal leads when used in \c {to}. */
     Back back = Back::Linked;
+    /*! Whether a player who goes back through it in \c {to} for the first time sees the credits
+        (\c {"credits"}, decision E-1265; the exit portal of the End). Server side only. */
+    bool credits = false;
     /*! Seconds a player in survival or adventure mode stands in the portal before he travels
         (\c {"wait"}/\c {"survival"}), and in creative mode (\c {"wait"}/\c {"creative"}). Other
         travellers go at once. \qcshared */

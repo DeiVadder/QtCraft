@@ -29,7 +29,9 @@ Pen penFor(const QcMobDefinition &mob)
     // the witch, reaches nobody).
     const double reachBeyondGlass = std::max(0.0, mob.attackRange - mob.width / 2.0);
     pen.wall = mob.hostile && mob.attackDamage > 0.0 ? static_cast<int>(std::floor(reachBeyondGlass)) + 1 : 1;
-    pen.height = mob.flying ? 5 : std::max(3, static_cast<int>(std::ceil(mob.height)) + 1);
+    // Flying creatures get room to rise; one taller than that (the shade dragon) its own height.
+    const int standing = static_cast<int>(std::ceil(mob.height)) + 1;
+    pen.height = mob.flying ? std::max(5, standing) : std::max(3, standing);
     return pen;
 }
 

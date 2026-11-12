@@ -188,7 +188,8 @@ struct PlayerHealth
     quint16 movementEpoch = 0;
 };
 
-/*! \brief Client -> server: leave the death screen. */
+/*! \brief Client -> server: leave the death screen, or, after QcMsg::Credits, the credits
+    (decision E-1265; the role model's \c {PERFORM_RESPAWN} serves both). */
 struct Respawn
 {
 };

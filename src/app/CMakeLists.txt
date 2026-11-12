@@ -339,6 +339,7 @@ qt_add_qml_module(qc_app_core
         qml/inventory/WorkbenchOutput.qml
         qml/menus/CharacterPage.qml
         qml/menus/ContinueCard.qml
+        qml/menus/CreditsScreen.qml
         qml/menus/DeathScreen.qml
         qml/menus/DeleteWorldDialog.qml
         qml/menus/DisconnectScreen.qml

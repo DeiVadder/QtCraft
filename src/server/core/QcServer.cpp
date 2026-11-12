@@ -222,6 +222,8 @@ QcStatus QcServer::stop()
             const QcServerState::Scope scope(m_state, m_state.dimensionOf(*client));
             m_crafting.returnCraftingGrid(*client);
             m_inventory.returnScreenInputs(*client);
+            // One in the credits is saved at home (decision E-1265).
+            m_portals.goHome(*client);
         }
     }
 
@@ -299,6 +301,15 @@ void QcServer::handleMessage(Client &client, const QcMessage &message)
                              || std::holds_alternative<QcMsg::UseItem>(message) || std::holds_alternative<QcMsg::UseEntity>(message);
     if (client.dead && worldAction) {
         client.mining.pos.reset();
+        return;
+    }
+
+    // In the credits he has no body (decision E-1265): what acts on the world or the inventory is
+    // dropped; his inputs are acknowledged without moving (handleInput), the rest counts.
+    if (client.inCredits && QcSpectatorRules::acts(message)) {
+        if (std::holds_alternative<QcMsg::StartMining>(message) || std::holds_alternative<QcMsg::FinishMining>(message)) {
+            client.mining.pos.reset();
+        }
         return;
     }
 
@@ -394,8 +405,9 @@ bool QcServer::handlePlayerMessage(Client &client, const QcMessage &message)
             m_interaction.useEntity(client, useEntity->id);
         }
     } else if (std::holds_alternative<QcMsg::Respawn>(message)) {
-        // Only the dead respawn; asking the anchor first would spend a charge for a living player.
-        if (client.dead) {
+        // After the credits he goes home (decision E-1265). Only the dead respawn; asking the anchor
+        // first would spend a charge for a living player.
+        if (!m_portals.goHome(client) && client.dead) {
             m_health.respawn(client, m_interaction.anchors().respawnAt(client));
         }
     } else if (const auto *chat = std::get_if<QcMsg::ChatInput>(&message)) {
@@ -549,7 +561,7 @@ void QcServer::handleInput(Client &client, const QcMsg::PlayerInput &message)
         return;
     }
 
-    if (client.dead) {
+    if (client.dead || client.inCredits) {
         // Acknowledge without moving so the client's queue of predicted inputs drains.
         client.input.lastSequence = message.input.sequence;
         client.stateDirty = true;

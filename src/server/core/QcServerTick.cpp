@@ -410,6 +410,8 @@ void QcServer::removeClosedClients()
         if (client->state == Client::State::Closed && client->joined) {
             // Only a player who was on the list changes it; refused logins do not.
             m_state.notePlayerListChanged();
+            // One who leaves while the credits run is saved at home (decision E-1265).
+            m_portals.goHome(*client);
             const QcServerState::Scope scope(m_state, m_state.dimensionOf(*client));
             m_crafting.returnCraftingGrid(*client);
             m_workstations.leave(*client);
