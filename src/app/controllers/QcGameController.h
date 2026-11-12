@@ -194,7 +194,8 @@ public:
 
     // A world that is not saved (test hooks --play and --showcase). `setup` holds "generator" (the
     // generator type, QcWorldGenerators; terrain without it), its "options", "gameMode" of the
-    // player ("survival", "creative") and "startDimension" (decision E-1110; empty: the overworld).
+    // player ("survival", "creative"), "startDimension" (decision E-1110; empty: the overworld),
+    // "generatorVersion" and "dimensionVersions" (dimension name -> version, decision E-1335).
     Q_INVOKABLE void startSingleplayer(const QString &worldName, const QString &seedText, const QVariantMap &setup = {});
     // Creates a saved world in the library and starts it. `setup` holds "worldType" (a
     // WorldLibrary.WorldType; E-221, E-223), "layers" of a flat world (empty: the default),

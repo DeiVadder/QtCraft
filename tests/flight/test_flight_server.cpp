@@ -14,6 +14,7 @@
 #include "server/dimensions/QcServerDimension.h"
 #include "server/gameplay/QcFlightPilot.h"
 #include "server/weather/QcServerWeather.h"
+#include "worldgen/generators/QcWorldGenerators.h"
 
 #include <QJsonDocument>
 #include <QTemporaryDir>
@@ -350,6 +351,27 @@ private slots:
         chat(u"/flight start test_line"_s);
         QCOMPARE(lastReply(), u"The camera flight %1 runs in the dimension %2"_s);
         QVERIFY(!player().flight);
+    }
+
+    // A prepared world's track flies only in that world (decision E-1331).
+    void aPreparedTrackFliesOnlyInItsWorld()
+    {
+        joinWithTrack();
+        chat(u"/flight start horde_arena"_s);
+        QCOMPARE(lastReply(), u"The camera flight %1 runs in the prepared world %2"_s);
+        QVERIFY(!player().flight);
+        m_client.reset();
+        m_server.reset();
+
+        QcServerConfig config;
+        config.generator = QString::fromLatin1(QcWorldGenerators::benchmark);
+        config.generatorOptions = u"horde"_s;
+        config.generatorVersion = QcGeneratorVersion::lastFrozen;
+        join(config, QcWorldGenerators::create(config.generator, m_content, 0, config.generatorOptions, config.generatorVersion));
+        chat(u"/gamemode creative"_s);
+        chat(u"/flight start horde_arena"_s);
+        QCOMPARE(lastReply(), u"Flight %1 started (%2 s)"_s);
+        QVERIFY(player().flight);
     }
 
     void leavingMidFlightPutsTheWorldBackAndRejoinsWithoutAFall()

@@ -7,7 +7,7 @@
         {"time": 14, "position": [-60, 90, -205], "look": [185, -10]},
         {"time": 21, "position": [-88, 122, -118]},
         {"time": 27, "position": [-62, 106, -48], "fov": 75},
-        {"time": 34, "position": [-112, 122, 40], "distance": 6, "orbit": [20, 18]},
+        {"time": 34, "position": [-112, 128, 40], "distance": 6, "orbit": [20, 18]},
         {"time": 44, "position": [-200, 142, 160]},
         {"time": 52, "position": [-238, 150, 262], "fov": 80, "distance": 7, "orbit": [-25, 20]},
         {"time": 63, "position": [-80, 140, 302]},

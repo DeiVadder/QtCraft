@@ -155,6 +155,14 @@
 #              set, third person unless TRACK_CAMERA=first|behind|front|side. The run's BENCH line
 #              is the same as the other scenarios'; the game also keeps the result as JSON in the
 #              run's data directory. Window only (no headless form)
+#   prepared-horde - the server side of the prepared horde world of track-horde_arena (stage 97.3,
+#              decision E-1336): 1000 zombies at midnight in a walled arena of 64 x 64 m that
+#              neither burn nor despawn, the player in creative mode in the middle. Headless only
+#              (the window form is track-horde_arena)
+#   prepared-machines - the server side of the prepared machines world of track-machines_race: eight
+#              slime flying machines start at /time set day and fly east, one block every 6 ticks
+#              (pistons, observers, sticky blocks). Headless only (the window form is
+#              track-machines_race)
 #
 # TEXTURE_PACKS=<ids> runs with these texture packs (QTCRAFT_TEXTURE_PACKS, stage 28, decision E-304),
 # highest priority first, e.g. builtin:qtcraft_hd_32, builtin:qtcraft_hd_64, builtin:qtcraft_hd_128,
@@ -639,7 +647,7 @@ light_ring_chat() {
 
 # Sets the scene of a scenario: what the game (run_game) and the headless measurement
 # (scripts/bench-headless.sh) start. Usage: scene_of <qtcraft-headless> <scenario> <seconds> <chat file>
-# Sets SCENE_WORLD (terrain, flat, void or showcase), SCENE_LAYERS (layers of a flat world or empty),
+# Sets SCENE_WORLD (terrain, flat, void, showcase or benchmark), SCENE_LAYERS (layers of a flat world or empty),
 # SCENE_SPAWN ("x,z" or empty), SCENE_LOOK ("yaw,pitch"), SCENE_WALK (movement of the game's
 # benchmark: stand, walk, sprint, light, liquids), SCENE_ARMOUR (crowd, walk or empty) and
 # SCENE_WINDOW (options only the game knows: overlay, handbook page, camera), SCENE_TRACK (the flight
@@ -662,6 +670,16 @@ scene_of() {
         SCENE_TRACK=${scenario#track-}
         SCENE_WINDOW="--camera ${TRACK_CAMERA:-behind}"
         : >"$4"
+        return 0
+        ;;
+    prepared-*)
+        # The prepared worlds of the benchmark tracks (generator benchmark, E-1331): built from code
+        # at the start, the player in creative mode so the horde does not end the run.
+        SCENE_WORLD=benchmark
+        SCENE_LAYERS=${scenario#prepared-}
+        SCENE_LOOK=0,-20
+        printf '%s\n' "/gamemode creative" >"$4"
+        [ "$SCENE_LAYERS" = machines ] && printf '%s\n' "/time set day" >>"$4"
         return 0
         ;;
     flat-* | void-*)
@@ -755,6 +773,10 @@ run_game() {
     log=$6
     chat="$log.chat"
     scene_of "$(headless_of "$app")" "$2" "$seconds" "$chat" || return 0
+    if [ "$SCENE_WORLD" = benchmark ]; then
+        echo "Scenario $2 is headless only; the window form is the matching track-<name>" >&2
+        return 0
+    fi
     shift 6
     wrapper="$*"
     if [ -n "$SCENE_TRACK" ]; then

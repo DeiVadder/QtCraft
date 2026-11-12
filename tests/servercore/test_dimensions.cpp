@@ -17,6 +17,7 @@
 #include <QFile>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QRegularExpression>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -461,6 +462,30 @@ private slots:
         QCOMPARE(open.forLateDimension(), 1);
         constexpr QcGeneratorVersion::Series frozen{1, 3, 2};
         QCOMPARE(frozen.forLateDimension(), 2);
+    }
+
+    // The dimension versions a camera flight asks for reach a new world (decision E-1335); one its
+    // dimension's series does not have, or of a dimension the content lacks, is left out with a
+    // warning, and that dimension gets the current version.
+    void aNewWorldTakesTheAskedDimensionVersions()
+    {
+        QTemporaryDir dir;
+        const std::shared_ptr<const QcContentRegistry> content = contentWithTestDimensions();
+        QcServerConfig config = configIn(dir.path());
+        config.dimensionGeneratorVersions = {{u"qtcraft:nether"_s, 1}, {u"test:empty"_s, 1}, {u"test:end_like"_s, 99}, {u"test:missing"_s, 1}};
+        QTest::ignoreMessage(QtWarningMsg, QRegularExpression(u"no generator version 99 for the dimension \"test:end_like\""_s));
+        QTest::ignoreMessage(QtWarningMsg, QRegularExpression(u"no generator version 1 for the dimension \"test:missing\""_s));
+        {
+            QcServer server(config, content, std::make_unique<QcTestTerrainGenerator>(content));
+            QVERIFY(server.openWorld().has_value());
+            QVERIFY(server.save().has_value());
+        }
+        const QcResult<QcWorldInfo> read = QcTestWorldFiles(dir.path(), content).readInfo();
+        QVERIFY2(read, qPrintable(read ? QString() : read.error()));
+        QCOMPARE(read->dimensionGeneratorVersions.value(u"qtcraft:nether"_s), 1);
+        QCOMPARE(read->dimensionGeneratorVersions.value(u"test:empty"_s), 1);
+        QCOMPARE(read->dimensionGeneratorVersions.value(u"test:end_like"_s), QcGeneratorVersion::current);
+        QVERIFY(!read->dimensionGeneratorVersions.contains(u"test:missing"_s));
     }
 
     void newWorldsGiveEveryDimensionTheCurrentVersion()

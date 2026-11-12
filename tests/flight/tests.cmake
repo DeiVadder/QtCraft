@@ -11,6 +11,9 @@
 qc_add_test(test_benchmark_cancel SOURCES flight/test_benchmark_cancel.cpp LIBRARIES qc_app_qml qc_worlds qc_base_content)
 qc_add_test(test_benchmark_overrides SOURCES flight/test_benchmark_overrides.cpp LIBRARIES qc_app_qml qc_worlds qc_base_content)
 qc_add_test(test_benchmark_result SOURCES flight/test_benchmark_result.cpp LIBRARIES qc_app_core)
+# The prepared benchmark worlds and the base content's tracks through open air (E-1331 to E-1335).
+qc_add_test(test_benchmark_tracks SOURCES flight/test_benchmark_tracks.cpp LIBRARIES qc_clientcore qc_worldgen qc_base_content TIMEOUT 300)
+qc_add_test(test_benchmark_worlds SOURCES flight/test_benchmark_worlds.cpp fixtures/QcServerTestFixture.h fixtures/QcRawClient.h LIBRARIES qc_server TIMEOUT 300)
 qc_add_test(test_flight_playback SOURCES flight/test_flight_playback.cpp LIBRARIES qc_clientcore)
 qc_add_test(test_flight_server SOURCES flight/test_flight_server.cpp fixtures/QcServerTestFixture.h fixtures/QcRawClient.h LIBRARIES qc_server TIMEOUT 180)
 qc_add_test(test_flight_track SOURCES flight/test_flight_track.cpp LIBRARIES qc_common qc_base_content)

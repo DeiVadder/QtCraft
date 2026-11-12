@@ -1,0 +1,13 @@
+{
+    "name": "wide_view",
+    "world": {"generator": "terrain", "version": 3, "seed": 1, "timeOfDay": 0.15, "weather": "clear", "viewDistance": 32},
+    "preloadSeconds": 8,
+    "waypoints": [
+        {"time": 0, "position": [-190, 175, 430], "look": [355, -14], "distance": 6, "orbit": [0, 15], "fov": 75},
+        {"time": 14, "position": [-160, 180, 260]},
+        {"time": 28, "position": [-130, 170, 40], "look": [5, -10]},
+        {"time": 42, "position": [-110, 150, -200], "look": [0, -8]},
+        {"time": 56, "position": [-80, 150, -440], "look": [20, -8]},
+        {"time": 70, "position": [20, 160, -640], "look": [40, -10]}
+    ]
+}

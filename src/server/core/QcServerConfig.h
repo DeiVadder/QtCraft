@@ -10,6 +10,7 @@
 #include "server/core/QcServerLimits.h"
 
 #include <QJsonObject>
+#include <QMap>
 #include <QString>
 #include <QStringList>
 
@@ -35,6 +36,11 @@ struct QcServerConfig
     /*! The version of the world generator (decision E-922, QcWorldInfo::generatorVersion); a
         saved world must have been made with it, a new one keeps it. */
     int generatorVersion = QcGeneratorVersion::current;
+    /*! The generator versions a new world gives its other dimensions by name, each of the series
+        of its dimension's generator (a camera flight's frozen nether version, decision E-1335);
+        a dimension without one gets the current version of its series. A saved world keeps its
+        own. */
+    QMap<QString, int> dimensionGeneratorVersions;
     /*! The dimension a new world starts in (decision E-1110, QcWorldInfo::startDimension); empty
         for the overworld. A saved world keeps the one it was created with. */
     QString startDimension;

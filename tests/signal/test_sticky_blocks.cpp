@@ -80,25 +80,9 @@ private:
 private slots:
     void initTestCase() { m_content = QcTestUtil::loadContent(); }
 
-    void initTestCase_data()
-    {
-        QTest::addColumn<int>("turns");
-        for (int turns = 0; turns < 4; ++turns) {
-            QTest::addRow("turns %d", turns) << turns;
-        }
-    }
-
-    void init()
-    {
-        QFETCH_GLOBAL(int, turns);
-        m_turns = turns;
-    }
-
-    void cleanup()
-    {
-        m_client.reset();
-        m_server.reset();
-    }
+    void initTestCase_data() { addTurnRows(); }
+    void init() { takeTurns(); }
+    void cleanup() { closeWorld(); }
 
     void slimeTakesItsNeighboursAlong()
     {

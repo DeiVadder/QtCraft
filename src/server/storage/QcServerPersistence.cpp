@@ -40,6 +40,24 @@ int versionOf(const QcServerConfig &config)
     return config.generator == QLatin1StringView(QcWorldGenerators::showcase) ? QcGeneratorVersion::current : config.generatorVersion;
 }
 
+// `info` of a new world with the generator versions `config` asks for its other dimensions
+// (decision E-1335); one its dimension's series does not have, or of a dimension `content` lacks,
+// is left out with a warning (the dimension then gets the current one).
+QcWorldInfo withAskedVersions(QcWorldInfo info, const QcServerConfig &config, const QcContentRegistry &content)
+{
+    for (auto it = config.dimensionGeneratorVersions.cbegin(); it != config.dimensionGeneratorVersions.cend(); ++it) {
+        const QcDimensionDefinition *dimension = content.worldgen().dimension(it.key());
+        const bool known = dimension != nullptr && !dimension->isOverworld()
+                           && QcWorldGenerators::versionSeries(QcDimensions::generatorTypeIn(info, *dimension)).isKnown(it.value());
+        if (!known) {
+            qCWarning(lcServer) << "New world: no generator version" << it.value() << "for the dimension" << it.key() << "- it gets the current one";
+            continue;
+        }
+        info = QcDimensions::withVersion(std::move(info), *dimension, it.value());
+    }
+    return info;
+}
+
 // A world option value as a message shows it: the number or true/false, "none" when it is missing.
 QString optionText(const QJsonValue &value)
 {
@@ -120,6 +138,7 @@ QcStatus QcServerPersistence::open()
     m_state.info().worldOptions = m_state.config().worldOptions;
     m_state.info().startDimension = m_state.config().startDimension;
     m_state.info().generatorVersion = versionOf(m_state.config());
+    m_state.info() = withAskedVersions(std::move(m_state.info()), m_state.config(), m_state.content());
     m_state.info() = QcDimensions::withVersionsForNewWorld(m_state.content(), std::move(m_state.info()));
     m_state.info().setupDone = false;
 

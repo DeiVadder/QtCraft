@@ -58,6 +58,29 @@ protected:
         m_server->circuitState().clear();
     }
 
+    // The rows "turns 0" to "turns 3" of a test's initTestCase_data(): every case in all four turns.
+    static void addTurnRows()
+    {
+        QTest::addColumn<int>("turns");
+        for (int turns = 0; turns < 4; ++turns) {
+            QTest::addRow("turns %d", turns) << turns;
+        }
+    }
+
+    // Takes the turns of the current global row (addTurnRows()) for the case, in init().
+    void takeTurns()
+    {
+        QFETCH_GLOBAL(int, turns);
+        m_turns = turns;
+    }
+
+    // Drops the client and the server of a case, in cleanup().
+    void closeWorld()
+    {
+        m_client.reset();
+        m_server.reset();
+    }
+
     // The world position of local (x, y, z), turned clockwise by m_turns about the area's centre.
     QcBlockPos at(int x, int y, int z) const
     {

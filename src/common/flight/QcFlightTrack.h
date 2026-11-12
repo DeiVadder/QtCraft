@@ -55,8 +55,9 @@ struct QcFlightWorld
     int generatorVersion = 1;
     /*! The world's seed. */
     qint64 seed = 0;
-    /*! A prepared world built at the start (stage 97.3) instead of a generated one; empty for a
-        generated world. */
+    /*! The prepared world built at the start instead of a generated one ("horde", "machines":
+        generator "benchmark" of QcWorldGenerators, decision E-1331); empty for a generated world.
+        A prepared world is built by the current code, its version and seed are not used. */
     QString prepared;
     /*! The dimension the flight runs in. */
     QString dimension = QStringLiteral("qtcraft:overworld");

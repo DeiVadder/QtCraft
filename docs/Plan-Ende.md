@@ -202,7 +202,7 @@ Wunsch des Menschen (2026-11-11): ein fester Flug durch die Welt, echt gerendert
 
 **Offen:**
 
-- **Flugmaschinen:** Ob die Kolben heute Schleimblock-Gruppen samt Beobachter-Takt tragen, also ob Flugmaschinen gehen, prüft die Karte von 97.3 zuerst. Fehlt es, wird es ein eigenes Vorpaket.
+- **Flugmaschinen:** Gehen mit den Kolben von heute (97.3 geprüft, E-1330, `test_flying_machine`); kein Vorpaket nötig.
 - **Hauptmenü:** entschieden, der Flug läuft auch als Hintergrund des Hauptmenüs (Mensch 2026-11-11). Er ist abschaltbar, hat eine Grenze für die Bildrate und pausiert, wenn das Fenster nicht sichtbar ist.
 
 ### Etappe 98: Bienen und Honig

@@ -5,6 +5,9 @@
 
 #include "app/debug/QcAppLogging.h"
 #include "clientcore/session/QcClientSession.h"
+#include "common/content/worldgen/QcDimensionDefinition.h"
+#include "common/world/QcGeneratorVersion.h"
+#include "worldgen/generators/QcWorldGenerators.h"
 
 #include <QCoreApplication>
 
@@ -45,10 +48,21 @@ QVariantMap QcFlightRun::worldSetup() const
         return {};
     }
     const QcFlightWorld &world = track()->world;
-    return {{u"generator"_s, world.generator},
-            {u"generatorVersion"_s, world.generatorVersion},
-            {u"gameMode"_s, u"creative"_s},
-            {u"startDimension"_s, world.dimension}};
+    QVariantMap setup{{u"generator"_s, world.generator}, {u"gameMode"_s, u"creative"_s}, {u"startDimension"_s, world.dimension}};
+    // A prepared world (decision E-1331) is the benchmark type with the world's name as options.
+    if (!world.prepared.isEmpty()) {
+        setup.insert(u"generator"_s, QString::fromLatin1(QcWorldGenerators::benchmark));
+        setup.insert(u"options"_s, world.prepared);
+    }
+    // The track's version is one of its dimension's series (decision E-1335): the overworld's
+    // own, or that of the dimension, while the overworld takes its newest frozen one.
+    if (world.dimension == QLatin1StringView(QcDimensionDefinition::overworldName)) {
+        setup.insert(u"generatorVersion"_s, world.generatorVersion);
+    } else {
+        setup.insert(u"generatorVersion"_s, QcGeneratorVersion::lastFrozen);
+        setup.insert(u"dimensionVersions"_s, QVariantMap{{world.dimension, world.generatorVersion}});
+    }
+    return setup;
 }
 
 std::array<int, 2> QcFlightRun::spawnColumn() const

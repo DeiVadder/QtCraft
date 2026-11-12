@@ -47,7 +47,8 @@ public:
     // The track of the run; none without one.
     [[nodiscard]] const std::optional<QcFlightTrack> &track() const { return m_track; }
     // The setup of the unsaved world the track names (QcGameController::startSingleplayer): its
-    // generator and version, the creative mode and the dimension.
+    // generator (the benchmark type for a prepared world) and versions (the track's for its
+    // dimension, decision E-1335), the creative mode and the dimension.
     [[nodiscard]] QVariantMap worldSetup() const;
     // The block column the player spawns above: the one of the first moment shown.
     [[nodiscard]] std::array<int, 2> spawnColumn() const;

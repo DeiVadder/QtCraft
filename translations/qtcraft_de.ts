@@ -6048,9 +6048,13 @@ Als Nächstes: %3</translation>
         <translation>Es gibt keinen Kameraflug „%1“</translation>
     </message>
     <message>
-        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="223"/>
         <source>The camera flight &apos;%1&apos; needs a prepared world, which this game cannot build yet</source>
-        <translation>Der Kameraflug „%1“ braucht eine vorbereitete Welt, die dieses Spiel noch nicht bauen kann</translation>
+        <translation type="vanished">Der Kameraflug „%1“ braucht eine vorbereitete Welt, die dieses Spiel noch nicht bauen kann</translation>
+    </message>
+    <message>
+        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="223"/>
+        <source>The camera flight &apos;%1&apos; needs the prepared world &apos;%2&apos;, which this game does not have</source>
+        <translation>Der Kameraflug „%1“ braucht die vorbereitete Welt „%2“, die dieses Spiel nicht hat</translation>
     </message>
     <message>
         <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="254"/>
@@ -6723,24 +6727,24 @@ Als Nächstes: %3</translation>
     <name>QcGameController</name>
     <message>
         <location filename="../src/app/controllers/QcGameController.cpp" line="390"/>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="446"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="451"/>
         <source>New World</source>
         <translation>Neue Welt</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="408"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="413"/>
         <source>Cannot create the world: unknown world type or game mode</source>
         <translation>Die Welt kann nicht erstellt werden: unbekannter Welttyp oder Spielmodus</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="418"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="423"/>
         <source>Cannot create the world: the game has no world generator version %1</source>
         <translation>Die Welt kann nicht erstellt werden: Das Spiel hat keine Weltgenerator-Version %1</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="431"/>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="441"/>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="451"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="436"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="446"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="456"/>
         <source>Cannot create the world: %1</source>
         <translation>Die Welt kann nicht erstellt werden: %1</translation>
     </message>
@@ -6749,12 +6753,12 @@ Als Nächstes: %3</translation>
         <translation type="vanished">Showcase</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="470"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="475"/>
         <source>World not found</source>
         <translation>Welt nicht gefunden</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="470"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="475"/>
         <source>Cannot load the world: %1</source>
         <translation>Die Welt kann nicht geladen werden: %1</translation>
     </message>
@@ -6811,7 +6815,7 @@ Als Nächstes: %3</translation>
         <translation type="vanished">Welt wird erzeugt …</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="696"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="701"/>
         <source>The world could not be saved: %1</source>
         <translation>Die Welt konnte nicht gespeichert werden: %1</translation>
     </message>
@@ -10409,58 +10413,62 @@ Jetzt: %2</translation>
         <translation>Gegenstand in deiner Hand mit %1 %2 verzaubert</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcFlightCommands.cpp" line="18"/>
+        <location filename="../src/server/commands/QcFlightCommands.cpp" line="19"/>
         <source>Usage: /flight start &lt;track&gt; [&lt;seconds&gt;], /flight stop or /flight</source>
         <translation>Verwendung: /flight start &lt;Strecke&gt; [&lt;Sekunden&gt;], /flight stop oder /flight</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcFlightCommands.cpp" line="31"/>
+        <location filename="../src/server/commands/QcFlightCommands.cpp" line="32"/>
         <source>Flies a camera flight of the content along its track, or holds at one moment of it.</source>
         <translation>Fliegt einen Kameraflug des Inhalts entlang seiner Strecke oder hält an einem Moment davon.</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcFlightCommands.cpp" line="34"/>
-        <location filename="../src/server/commands/QcFlightCommands.cpp" line="51"/>
+        <location filename="../src/server/commands/QcFlightCommands.cpp" line="35"/>
+        <location filename="../src/server/commands/QcFlightCommands.cpp" line="52"/>
         <source>Tracks: %1</source>
         <translation>Strecken: %1</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcFlightCommands.cpp" line="65"/>
+        <location filename="../src/server/commands/QcFlightCommands.cpp" line="66"/>
         <source>A camera flight needs a game mode that lets you fly</source>
         <translation>Ein Kameraflug braucht einen Spielmodus, in dem du fliegen kannst</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcFlightCommands.cpp" line="69"/>
+        <location filename="../src/server/commands/QcFlightCommands.cpp" line="70"/>
         <source>The camera flight %1 runs in the dimension %2</source>
         <translation>Der Kameraflug %1 läuft in der Dimension %2</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcFlightCommands.cpp" line="73"/>
-        <source>The camera flight %1 needs a prepared world, which this game cannot build yet</source>
-        <translation>Der Kameraflug %1 braucht eine vorbereitete Welt, die dieses Spiel noch nicht bauen kann</translation>
+        <location filename="../src/server/commands/QcFlightCommands.cpp" line="77"/>
+        <source>The camera flight %1 runs in the prepared world %2</source>
+        <translation>Der Kameraflug %1 läuft in der vorbereiteten Welt %2</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcFlightCommands.cpp" line="88"/>
+        <source>The camera flight %1 needs a prepared world, which this game cannot build yet</source>
+        <translation type="vanished">Der Kameraflug %1 braucht eine vorbereitete Welt, die dieses Spiel noch nicht bauen kann</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcFlightCommands.cpp" line="92"/>
         <source>There is no camera flight %1</source>
         <translation>Es gibt keinen Kameraflug %1</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcFlightCommands.cpp" line="96"/>
+        <location filename="../src/server/commands/QcFlightCommands.cpp" line="100"/>
         <source>The moment must be from 0 to %1 s</source>
         <translation>Der Moment muss zwischen 0 und %1 s liegen</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcFlightCommands.cpp" line="106"/>
+        <location filename="../src/server/commands/QcFlightCommands.cpp" line="110"/>
         <source>Flight %1 started (%2 s)</source>
         <translation>Flug %1 gestartet (%2 s)</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcFlightCommands.cpp" line="113"/>
+        <location filename="../src/server/commands/QcFlightCommands.cpp" line="117"/>
         <source>You are not on a camera flight</source>
         <translation>Du bist auf keinem Kameraflug</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcFlightCommands.cpp" line="117"/>
+        <location filename="../src/server/commands/QcFlightCommands.cpp" line="121"/>
         <source>Flight stopped</source>
         <translation>Flug beendet</translation>
     </message>

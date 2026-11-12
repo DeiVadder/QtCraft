@@ -7798,3 +7798,47 @@ Name und Aussehen sind eigen (Schattendrache, Schattenkristall, Schattenflamme, 
 - **Was:** `QcChunkStreaming::stream` sendet einem Client je Tick höchstens `chunksPerTickFor(chunksPerTick, radius)` = `chunksPerTick · max(1, radius / 16)`: bis 31 Chunks Radius wie bisher 32, ab 32 das Doppelte, ab 48 das Dreifache, ab 64 das Vierfache. So wächst die Zeit bis zur vollen Sicht mit dem Radius statt mit der Fläche (Radius 33: rund 3,5 s statt 7 s bei 20 Ticks/s; 65: rund 6,7 s statt 27 s), soweit die Generierung mitkommt.
 - **Grenzen bleiben:** ein Netz-Client mit mehr als 4 MiB wartenden Bytes bekommt weiter nichts (E-251); höchstens 48 Chunks warten auf die Generierung (`maxPendingGeneration`).
 - **Test:** `test_view_distance` (Budget je Radius; bei 33 Chunks Radius gehen mit genug geladenen Chunks genau 16 statt 8 in einem Tick hinaus; ein Client mit 3 Chunks Radius bekommt jeden Chunk seiner Sicht genau einmal).
+
+## E-1330 Flugmaschinen gehen mit den Kolben von heute (Paket 97.3) — `QcFlyingMachine`, `test_flying_machine`
+
+- **Frage aus dem Plan:** Tragen Kolben Schleim- und Honiggruppen samt Beobachter-Takt, also gehen Flugmaschinen? Ja, ohne Änderung am Server: Kolben bewegen Blöcke sofort (E-337), Schleim und Honig kleben nicht aneinander (E-1303), Beobachter melden zwei Ticks später für zwei Ticks (E-346).
+- **Bauart (`QcFlyingMachine::parts`):** hintere Hälfte aus Schleim mit einem normalen Kolben nach Osten und einem Beobachter nach Süden, der auf seinen eigenen Schleim schaut; vordere Hälfte aus Honig mit einem klebrigen Kolben nach Westen und einem Beobachter nach Süden auf seinen Honig. Jede Hälfte schiebt bzw. zieht die andere, der Beobachter der bewegten Hälfte zündet den nächsten Schritt: ein Block alle 6 Ticks (`ticksPerBlock`). Vor einem unbeweglichen Block bleibt die Maschine ganz stehen.
+- **Start (`starter`):** Tageslichtsensor auf Stein, dahinter ein Beobachter nach Westen; die Welt beginnt um Mitternacht, der Sensor schaltet bei Tag (Intervall 20 Ticks) und der Beobachter stößt den hinteren Kolben an.
+- **Tests:** `test_flying_machine` (steht ohne Start, fährt 5 und 8 Blöcke in der erwarteten Zeit, bleibt ganz vor Obsidian stehen).
+
+## E-1331 Vorbereitete Welten als Generator `benchmark` (Paket 97.3) — `QcBenchmarkGenerator`, `QcBenchmarkPlan`, `QcBenchmarkWorlds`, `QcFlightCommands::mayStart`
+
+- **Bauweise:** wie die Schauwelt aus Code und Daten beim Start, nicht als gespeicherte Welt. Generator-Typ `benchmark` (nicht in `QcWorldGenerators::types()`, also nicht im Menü), Optionen = Name der Welt (`horde`, `machines`). Flacher Boden (Grundgestein, Stein, Stein, Erde, Gras; Oberkante y = 4) und ein Plan (`QcBenchmarkPlan`: Blöcke je Chunk, Spawn, einmalige Einrichtung `QcWorldSetup` mit Wesen und Spielregeln). Unbekannter Name: nackter Boden und eine Warnung; `checkOptions` lehnt ihn vorher ab.
+- **Version:** Eine vorbereitete Welt baut immer der aktuelle Code; `version` und `seed` der Strecke zählen nicht. Ändert sich der Inhalt (z. B. Zombies), ändert sich die Welt mit – gewollt, sie misst das Spiel von heute. Keine Prüfsummen in `test_generator_versions`.
+- **Strecke:** `world.prepared` startet `--flight`/`--benchmark` mit `benchmark`/<Name>; `/flight start` läuft eine vorbereitete Strecke nur in einer Welt mit diesem Generator und diesen Optionen („The camera flight %1 runs in the prepared world %2“). Die Benchmark-Seite listet vorbereitete Strecken, deren Welt das Spiel kennt.
+- **Tests:** `test_benchmark_worlds` (Namen, Plan und Mauern der Arena, Horde nach 200 Ticks, Maschinen nachts still, bei Tag 5–6 Blöcke weiter), `test_benchmark_tracks` (jede Strecke des Basisinhalts: Auge und Kamera hinter der Figur alle 0,25 s in freier Luft).
+
+## E-1332 Welt „Horde“ und Strecke `horde_arena` (Paket 97.3) — `QcHordeArena`
+
+- **Welt:** Arena 64 × 64 Blöcke (innen −32 … 31), Mauer aus Steinziegeln 3 hoch mit Glowstone alle 8 Blöcke, Glowstone-Raster im Boden; 1000 Zombies (`QcHordeArena::zombies`) im Raster mit 2 Blöcken Abstand und Versatz. Mitternacht ohne Tag-, Wetter- und Spawn-Zyklus: kein Zombie brennt, keiner verschwindet, keiner kommt dazu.
+- **Strecke:** 48 s im Kreis um die Arena, Sicht 8. Misst Wesen auf dem Server (Wegsuche, Physik, Gedränge) und Wesen-Rendering im Client.
+- **Kopflose Messung (Windows, 28 Threads, Release, 400 Ticks):** Tick 4,04 ms im Mittel, p99 4,44 ms, schlechtester 4,56 ms; davon Wesen 3,74 ms; 1000 Wesen bis zum Ende.
+
+## E-1333 Welt „Maschinen“ und Strecke `machines_race` (Paket 97.3) — `QcMachineField`
+
+- **Welt:** acht Flugmaschinen (E-1330) in drei Staffeln (x = 0, −5, −10), zwei Höhen (16 und 21 über dem Boden), Abstand 6 in z; jede mit eigenem Starter. Mitternacht, keine Zyklen, kein Spawnen. Die Strecke stellt Tag ein (`timeOfDay` 0,2), die Maschinen fahren los und ziehen nach Osten.
+- **Strecke:** 45 s Wettflug neben den Maschinen von x = −30 bis 152 (etwa 4 Blöcke/s, die Maschinen 3,3), Sicht 10. Misst Signal, bewegte Blöcke und Neuvernetzung der Chunks, durch die sie fahren.
+- **Kopflose Messung:** Tick 0,39 ms im Mittel, p99 1,06 ms, schlechtester 1,20 ms; davon Signal 0,31 ms. Szenario `prepared-machines` sendet `/time set day`.
+- **`--flight-at`** hält Server und Client am Zeitpunkt der Strecke, simuliert die Welt aber nicht bis dorthin: ein Bild bei 24 s zeigt die Maschinen noch am Start. Bild darum bei 3 s.
+
+## E-1334 Welt „Weite“: Strecke `wide_view` mit Sicht 32 (Paket 97.3)
+
+- **Strecke:** Gelände Version 3, Seed 1, 70 s von (−190, 175, 430) nach Norden über das Gebirge bis aufs Meer bei (20, 160, −640), 8 s Vorladen. Misst Generierung, Licht und Meshing bei größter Sicht.
+- **Sicht 32:** Die Strecke nimmt 32 Chunks wie im Plan; das ist die längste übliche Sichtweite seit Paket 99.1 (E-1320, `QcViewDistance::longest`, Parser der Strecken 2–32).
+
+## E-1335 Welt „Nether“: Strecke `nether_lava` und Versionen anderer Dimensionen (Paket 97.3) — `QcFlightRun::worldSetup`, `QcServerConfig::dimensionGeneratorVersions`
+
+- **Strecke:** Nether Version 1, Seed 1, 40 s über das Lavameer bei z ≈ −136 von x = −310 nach −110, in 50–68 m Höhe über einen Wirrwald und an einer Festung vorbei, Sicht 10. Misst Nebel, Lava und dichte Nether-Chunks. Gewählt nach einem Raster freier Zellen; `test_benchmark_tracks` hält sie frei.
+- **Versionsfehler aus 97.1:** `QcFlightRun::worldSetup` gab die Version der Strecke als Oberwelt-Version weiter, auch für eine Nether- oder End-Strecke. Jetzt: Oberwelt-Strecke wie bisher; sonst Oberwelt mit `QcGeneratorVersion::lastFrozen` und `dimensionVersions` = {Dimension: Version}. Der Weg: `QcGameController::startSingleplayer` → `QcWorldInfo::dimensionGeneratorVersions` → `QcServerConfig::dimensionGeneratorVersions` → `QcServerPersistence` (`withAskedVersions`: nur bekannte Nicht-Oberwelt-Dimensionen, deren Reihe die Version kennt, sonst Warnung). Kein Protokoll.
+- **Ende:** ausgelassen, Etappe 92 ist noch geplant. Kommt mit 92 als eigene Strecke.
+
+## E-1336 Kopflose Szenarien der vorbereiteten Welten (Paket 97.3) — `scripts/bench-common.sh`
+
+- **Szenarien** `prepared-horde` und `prepared-machines`: Welt `benchmark` mit dem Namen als Optionen, der Spieler im Kreativmodus (die Horde soll den Lauf nicht beenden), Maschinen mit `/time set day`. Nur kopflos; im Fenster sind es `track-horde_arena` und `track-machines_race`, `run_game` lehnt sie mit einem Hinweis ab.
+- **Messung auf Windows:** `bench-headless.sh` erwartet die Pfade des Mac-Baums (`tests/test_scenario_measure` ohne `.exe`); gemessen wurde darum direkt mit `test_scenario_measure.exe` und denselben Umgebungsvariablen (`QTCRAFT_SCENARIO_WORLD=benchmark`, `_LAYERS=<name>`, 20 s, Sicht 8). Zahlen in E-1332 und E-1333.
+- **Nebenbei:** Die Strecke `overworld_tour` (97.1) ging bei 33 s durch Stein; der Wegpunkt bei 34 s liegt jetzt 6 m höher (122 → 128). `test_benchmark_tracks` findet so etwas künftig.

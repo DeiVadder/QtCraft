@@ -5,6 +5,8 @@
 
 #include "common/content/worldgen/QcDimensionDefinition.h"
 #include "common/content/worldgen/QcWorldTypeParser.h"
+#include "worldgen/benchmark/QcBenchmarkGenerator.h"
+#include "worldgen/benchmark/QcBenchmarkWorlds.h"
 #include "worldgen/end/QcEndGenerator.h"
 #include "worldgen/generators/QcFlatGenerator.h"
 #include "worldgen/generators/QcVoidGenerator.h"
@@ -62,6 +64,9 @@ std::unique_ptr<QcWorldGenerator> makeGenerator(const QString &type, std::shared
     if (type == QLatin1StringView(end)) {
         return std::make_unique<QcEndGenerator>(content, seed, options == QLatin1StringView(netherStation));
     }
+    if (type == QLatin1StringView(benchmark)) {
+        return std::make_unique<QcBenchmarkGenerator>(*content, options);
+    }
     return nullptr;
 }
 
@@ -81,6 +86,12 @@ bool isKnown(const QString &type)
 
 [[nodiscard]] QcStatus checkOptions(const QString &type, const QString &options, const QcContentRegistry &content)
 {
+    if (type == QLatin1StringView(benchmark)) {
+        if (!QcBenchmarkWorlds::isKnown(options)) {
+            return qcError(u"No prepared world '%1' (%2)"_s.arg(options, QcBenchmarkWorlds::names().join(u", "_s)));
+        }
+        return {};
+    }
     if (!isKnown(type) && type != QLatin1StringView(nether) && type != QLatin1StringView(end)) {
         return qcError(u"Unknown world type '%1' (%2)"_s.arg(type, types().join(u", "_s)));
     }
@@ -141,7 +152,9 @@ std::unique_ptr<QcWorldGenerator> create(const QString &type, std::shared_ptr<co
     }
     std::unique_ptr<QcWorldGenerator> generator = makeGenerator(type, std::move(content), seed, options);
     // Every version so far generates with the same code (decision E-922): a version that changes
-    // the output branches on version() where it does. The showcase is always the current one.
+    // the output branches on version() where it does. The showcase and the prepared benchmark
+    // worlds always build with the current code; a benchmark world keeps the version it was asked
+    // for, which only its other dimensions use.
     if (generator) {
         generator->setVersion(type == QLatin1StringView(showcase) ? QcGeneratorVersion::current : version);
     }

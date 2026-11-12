@@ -17,6 +17,7 @@
 #include "app/settings/QcSettingsController.h"
 #include "common/content/registry/QcContentNames.h"
 #include "common/content/registry/QcContentRegistry.h"
+#include "worldgen/benchmark/QcBenchmarkWorlds.h"
 
 #include <QCoreApplication>
 #include <QSettings>
@@ -193,8 +194,8 @@ void QcBenchmarkController::refreshTracks()
 {
     QStringList names;
     for (const QcFlightTrack &track : m_parts.library.content().flights()) {
-        // Prepared worlds (stage 97.3) cannot be built yet.
-        if (track.world.prepared.isEmpty()) {
+        // Tracks of a prepared world this game does not have (a mod's) are left out.
+        if (track.world.prepared.isEmpty() || QcBenchmarkWorlds::isKnown(track.world.prepared)) {
             names.append(track.name);
         }
     }
@@ -248,8 +249,8 @@ QcStatus QcBenchmarkController::start(const QcBenchmarkRequest &asked)
     if (track == nullptr) {
         return qcError(tr("There is no camera flight '%1'").arg(asked.track));
     }
-    if (!track->world.prepared.isEmpty()) {
-        return qcError(tr("The camera flight '%1' needs a prepared world, which this game cannot build yet").arg(name));
+    if (!track->world.prepared.isEmpty() && !QcBenchmarkWorlds::isKnown(track->world.prepared)) {
+        return qcError(tr("The camera flight '%1' needs the prepared world '%2', which this game does not have").arg(name, track->world.prepared));
     }
 
     m_request = asked;

@@ -8,6 +8,7 @@
 #include "app/hooks/QcStartupHooks.h"
 #include "app/settings/QcSettingsController.h"
 #include "clientcore/settings/QcGameSettings.h"
+#include "common/world/QcGeneratorVersion.h"
 
 #include <QSignalSpy>
 #include <QTemporaryDir>
@@ -19,6 +20,7 @@ using namespace Qt::StringLiterals;
 // the loading screen left for the menu, a world that fails. Each gives the player's settings back
 // and forgets the flight, so the next own world flies nothing; settings saved during a run keep the
 // player's values. The run's world is not started: the test plays the screens' phases itself.
+// A track of a prepared world or of the nether asks for its world (decisions E-1331, E-1335).
 class TestBenchmarkCancel : public QObject
 {
     Q_OBJECT
@@ -78,7 +80,38 @@ private slots:
         QCOMPARE(shown.count(), 0);
     }
 
+    // A prepared world's track runs in the benchmark type with the world's name; a nether track
+    // starts the overworld at its newest frozen version and the nether at the track's.
+    void tracksAskForTheirWorld()
+    {
+        const QVariantMap horde = requestedWorld(u"horde_arena"_s);
+        QCOMPARE(horde.value(u"generator"_s).toString(), u"benchmark"_s);
+        QCOMPARE(horde.value(u"options"_s).toString(), u"horde"_s);
+        QVERIFY(!horde.contains(u"dimensionVersions"_s));
+
+        const QVariantMap nether = requestedWorld(u"nether_lava"_s);
+        QCOMPARE(nether.value(u"startDimension"_s).toString(), u"qtcraft:nether"_s);
+        QCOMPARE(nether.value(u"generatorVersion"_s).toInt(), QcGeneratorVersion::lastFrozen);
+        QCOMPARE(nether.value(u"dimensionVersions"_s).toMap(), (QVariantMap{{u"qtcraft:nether"_s, 1}}));
+    }
+
 private:
+    // The world setup a benchmark run of `track` asks for; the world itself is not started.
+    static QVariantMap requestedWorld(const QString &track)
+    {
+        QcGameController game;
+        disconnect(game.benchmark(), &QcBenchmarkController::worldRequested, &game, nullptr);
+        QSignalSpy requested(game.benchmark(), &QcBenchmarkController::worldRequested);
+        QcBenchmarkRequest request;
+        request.track = track;
+        const QcStatus started = game.benchmark()->start(request);
+        if (!started) {
+            qWarning() << started.error();
+            return {};
+        }
+        return requested.isEmpty() ? QVariantMap() : requested.constFirst().at(2).toMap();
+    }
+
     // The player's values, a run of the base game's tour with others, saved settings meanwhile.
     void prepare(QcGameController &game)
     {

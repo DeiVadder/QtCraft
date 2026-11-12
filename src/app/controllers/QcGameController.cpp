@@ -393,8 +393,13 @@ void QcGameController::startSingleplayer(const QString &worldName, const QString
     world.generatorOptions = setup.value(u"options"_s).toString().trimmed();
     world.defaultGameMode = QcGameModes::parse(setup.value(u"gameMode"_s).toString()).value_or(QcGameMode::Survival);
     world.startDimension = setup.value(u"startDimension"_s).toString();
-    // A camera flight names the frozen version of its world (decision E-1295).
+    // A camera flight names the frozen version of its world (decisions E-1295, E-1335), for
+    // another dimension than the overworld in "dimensionVersions".
     world.generatorVersion = generatorVersionOf(setup).value_or(QcGeneratorVersion::current);
+    const QVariantMap dimensions = setup.value(u"dimensionVersions"_s).toMap();
+    for (auto it = dimensions.cbegin(); it != dimensions.cend(); ++it) {
+        world.dimensionGeneratorVersions.insert(it.key(), it.value().toInt());
+    }
     startWorld({}, world, QcLoadingProgress::Kind::NewWorld);
 }
 

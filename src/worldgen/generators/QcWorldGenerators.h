@@ -36,6 +36,9 @@ inline constexpr auto nether = "nether";
 /*! The name of the end's generator (QcEndGenerator, decision E-1180): a dimension can use it, a
     world cannot be created as it. */
 inline constexpr auto end = "end";
+/*! The name of the prepared benchmark worlds' type (QcBenchmarkGenerator, decision E-1331): its
+    options name the world (QcBenchmarkWorlds); a camera flight's world, not a type of the menu. */
+inline constexpr auto benchmark = "benchmark";
 /*! The option of a demonstration world's nether and end: it builds the arrival station (decisions
     E-1034, E-1203). */
 inline constexpr auto netherStation = "station";
@@ -53,8 +56,9 @@ inline constexpr qsizetype maxOptionsLength = 4096;
 
 /*! Returns whether \a options suit the world type \a type (an error also for an unknown type),
     with the blocks of \a content: the layer preset of a flat world, the platform of a
-    void world (QcVoidGenerator::parseOptions; empty: the defaults); the other types take no
-    options. The length limit applies to the text as given. */
+    void world (QcVoidGenerator::parseOptions; empty: the defaults), the name of a prepared
+    benchmark world (QcBenchmarkWorlds); the other types take no options. The length limit
+    applies to the text as given. */
 [[nodiscard]] QcStatus checkOptions(const QString &type, const QString &options, const QcContentRegistry &content);
 /*! Returns the options a new world of \a type stores for \a options: checked, with the current
     defaults of \a content filled in (the flat preset, the void platform), so that later changes

@@ -36,8 +36,8 @@ using namespace Qt::StringLiterals;
 // Environment (scripts/bench-headless.sh sets it from scripts/bench-common.sh):
 //   QTCRAFT_SCENARIO_MEASURE  file with the chat lines; unset: a short built-in scene (every test run)
 //   QTCRAFT_SCENARIO_SECONDS  measured game seconds (default 20)
-//   QTCRAFT_SCENARIO_WORLD    terrain, flat, void or showcase (default terrain); _LAYERS the options
-//                             of a flat world
+//   QTCRAFT_SCENARIO_WORLD    terrain, flat, void, showcase or benchmark (default terrain); _LAYERS
+//                             the options of a flat world or the name of a prepared one
 //   QTCRAFT_SCENARIO_SPAWN    "x,z" spawn column; _LOOK "yaw,pitch" (default 45,-10); _VIEW view
 //                             distance (default 8); _SEED (default 42)
 //   QTCRAFT_SCENARIO_SAMPLE   game seconds between SAMPLE lines (memory, chunks, creatures; 0: none)

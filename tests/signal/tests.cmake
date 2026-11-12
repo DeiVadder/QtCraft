@@ -23,6 +23,7 @@ qc_add_test(test_signal_bodies SOURCES signal/test_signal_bodies.cpp fixtures/Qc
 qc_add_test(test_signal_pistons SOURCES signal/test_signal_pistons.cpp fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server TIMEOUT 300)
 qc_add_test(test_signal_parity SOURCES signal/test_signal_parity.cpp fixtures/QcMachineFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server TIMEOUT 300)
 qc_add_test(test_signal_hoppers SOURCES signal/test_signal_hoppers.cpp fixtures/QcMachineFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server TIMEOUT 300)
+qc_add_test(test_flying_machine SOURCES signal/test_flying_machine.cpp fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server TIMEOUT 300)
 qc_add_test(test_sticky_blocks SOURCES signal/test_sticky_blocks.cpp fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server TIMEOUT 300)
 qc_add_test(test_temple_traps SOURCES signal/test_temple_traps.cpp fixtures/QcServerTestFixture.h LIBRARIES qc_server TIMEOUT 300)
 qc_add_test(test_signal_rails SOURCES signal/test_signal_rails.cpp fixtures/QcRailFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server TIMEOUT 300)

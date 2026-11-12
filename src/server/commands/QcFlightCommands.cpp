@@ -7,6 +7,7 @@
 #include "common/content/registry/QcContentRegistry.h"
 #include "server/core/QcServerClient.h"
 #include "server/core/QcServerState.h"
+#include "worldgen/generators/QcWorldGenerators.h"
 
 #include <cmath>
 #include <utility>
@@ -69,8 +70,11 @@ bool QcFlightCommands::mayStart(const QcCommandContext &context, const QcFlightT
         context.reply(QT_TRANSLATE_NOOP("QcServerMessages", "The camera flight %1 runs in the dimension %2"), {track.name, track.world.dimension});
         return false;
     }
-    if (!track.world.prepared.isEmpty()) {
-        context.reply(QT_TRANSLATE_NOOP("QcServerMessages", "The camera flight %1 needs a prepared world, which this game cannot build yet"), {track.name});
+    // A prepared world's track flies only in that world (decision E-1331).
+    const bool preparedHere = m_state.config().generator == QLatin1StringView(QcWorldGenerators::benchmark)
+                              && m_state.config().generatorOptions == track.world.prepared;
+    if (!track.world.prepared.isEmpty() && !preparedHere) {
+        context.reply(QT_TRANSLATE_NOOP("QcServerMessages", "The camera flight %1 runs in the prepared world %2"), {track.name, track.world.prepared});
         return false;
     }
     return true;

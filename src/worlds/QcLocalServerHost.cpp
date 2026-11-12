@@ -34,6 +34,7 @@ namespace {
     config.worldOptions = start.world.worldOptions;
     config.startDimension = start.world.startDimension;
     config.generatorVersion = start.world.generatorVersion;
+    config.dimensionGeneratorVersions = start.world.dimensionGeneratorVersions;
     config.worldDirectory = start.directory;
     // One extra ring: sections are meshed only once their neighbours are known.
     config.viewDistance = start.viewDistance + 1;

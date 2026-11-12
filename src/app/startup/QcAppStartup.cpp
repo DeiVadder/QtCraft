@@ -16,6 +16,7 @@
 #include "common/content/registry/QcContentNames.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/core/QcConsole.h"
+#include "worldgen/benchmark/QcBenchmarkWorlds.h"
 #include "worlds/QcBundledMods.h"
 #include "worlds/QcModLoader.h"
 
@@ -195,8 +196,8 @@ void startFlight(QcGameController &game, const QString &asked, const QcAppOption
         refuseRun(u"There is no camera flight '%1'"_s.arg(asked));
         return;
     }
-    if (!track->world.prepared.isEmpty()) {
-        refuseRun(u"The camera flight '%1' needs the prepared world '%2', which this game cannot build yet"_s.arg(name, track->world.prepared));
+    if (!track->world.prepared.isEmpty() && !QcBenchmarkWorlds::isKnown(track->world.prepared)) {
+        refuseRun(u"The camera flight '%1' needs the prepared world '%2', which this game does not have"_s.arg(name, track->world.prepared));
         return;
     }
     std::optional<double> hold;

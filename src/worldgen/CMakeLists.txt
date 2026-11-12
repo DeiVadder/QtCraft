@@ -17,6 +17,14 @@ target_sources(qc_worldgen PRIVATE
     bastion/QcBastionSketch.h bastion/QcBastionSketch.cpp
 )
 target_sources(qc_worldgen PRIVATE
+    benchmark/QcBenchmarkGenerator.h benchmark/QcBenchmarkGenerator.cpp
+    benchmark/QcBenchmarkPlan.h benchmark/QcBenchmarkPlan.cpp
+    benchmark/QcBenchmarkWorlds.h benchmark/QcBenchmarkWorlds.cpp
+    benchmark/QcFlyingMachine.h benchmark/QcFlyingMachine.cpp
+    benchmark/QcHordeArena.h benchmark/QcHordeArena.cpp
+    benchmark/QcMachineField.h benchmark/QcMachineField.cpp
+)
+target_sources(qc_worldgen PRIVATE
     blending/QcBlendedChunk.h blending/QcBlendedChunk.cpp
     blending/QcBlendField.h blending/QcBlendField.cpp
     blending/QcBlendGrid.h blending/QcBlendGrid.cpp
