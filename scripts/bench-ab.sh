@@ -187,11 +187,22 @@ settings_word() {
     echo "${word:--}"
 }
 
+# A program of build directory $1 that CMake puts in the subfolder $2 as $3: there on macOS and
+# Linux, in the build directory itself as $3.exe on Windows (where MSVC builds collect all programs).
+# Prints the first that exists, else the macOS/Linux path. Usage: build_tool <build dir> <subdir> <name>
+build_tool() {
+    if [ ! -x "$1/$2/$3" ] && [ -f "$1/$3.exe" ]; then
+        echo "$1/$3.exe"
+    else
+        echo "$1/$2/$3"
+    fi
+}
+
 # Whether the target of a build argument exists: the qtcraft executable, or for --headless a build
-# directory with tests/test_scenario_measure.
+# directory with test_scenario_measure (tests/ on macOS and Linux, the build directory on Windows).
 check_target() {
     if [ "$HEADLESS" -eq 1 ]; then
-        [ -x "$1/tests/test_scenario_measure" ] || { echo "not a build directory with tests/test_scenario_measure: $1" >&2 && exit 2; }
+        [ -x "$(build_tool "$1" tests test_scenario_measure)" ] || { echo "not a build directory with test_scenario_measure: $1" >&2 && exit 2; }
     else
         [ -f "$1" ] && [ -x "$1" ] || { echo "not an executable file: $1" >&2 && exit 2; }
     fi
@@ -241,12 +252,17 @@ fi
 # keeps bench.lock for it (its holder is QC_BENCH_LOCK_PID). Exit code 211 of the client: no broker
 # reachable, go on with the lock alone. QC_SLOT=0 switches the broker off.
 # Only a held bench slot covers the series; inside any other slot it asks the broker for one.
+# The first Python that runs: on Windows python3 can be the store's placeholder, which only fails.
+# The series runs as "sh" from PATH, since on Windows the broker starts it without a POSIX shell.
+PYTHON=$(for candidate in python3 python; do
+    "$candidate" -c '' >/dev/null 2>&1 && echo "$candidate" && break
+done)
 if [ "${QC_SLOT:-1}" != 0 ] && { [ -z "${QC_SLOT_ID:-}" ] || [ "${QC_SLOT_KIND:-}" != bench ]; } &&
-    command -v python3 >/dev/null 2>&1; then
+    [ -n "$PYTHON" ]; then
     (
         eval "set -- $ORIGINAL_ARGS"
-        exec python3 "$PROJECT_DIR/scripts/qc-slot.py" run --no-fallback --kind bench \
-            --who "$TOOL $(basename "$RESULT")" -- /bin/sh "$PROJECT_DIR/scripts/bench-ab.sh" "$@"
+        exec "$PYTHON" "$PROJECT_DIR/scripts/qc-slot.py" run --no-fallback --kind bench \
+            --who "$TOOL $(basename "$RESULT")" -- sh "$PROJECT_DIR/scripts/bench-ab.sh" "$@"
     )
     status=$?
     [ "$status" -eq 211 ] || exit "$status"
@@ -307,14 +323,33 @@ take_lock() {
     HAVE_LOCK=1
 }
 
-# 1-minute load average.
+# 1-minute load average: sysctl on macOS, /proc/loadavg on Linux. On Windows Git Bash's /proc/loadavg
+# counts waiting threads of the whole system (about 18 on an idle 28-thread PC), so the value comes
+# from the slot broker's status (Windows load after the formula of the broker's core, decision
+# E-1206), and from /proc/loadavg only when no broker answers.
 load_now() {
-    sysctl -n vm.loadavg | awk '{ print $2 }'
+    case "$(uname -s)" in
+        MINGW* | MSYS* | CYGWIN*)
+            load=$("${PYTHON:-python}" "$PROJECT_DIR/scripts/qc-slot.py" status 2>/dev/null |
+                sed -n 's/^broker pid [0-9]*, up [^;]*; load \([0-9.]*\) (1 min).*/\1/p')
+            [ -n "$load" ] && echo "$load" && return
+            awk '{ print $1 }' /proc/loadavg
+            ;;
+        *)
+            if command -v sysctl >/dev/null 2>&1; then
+                sysctl -n vm.loadavg | awk '{ print $2 }'
+            else
+                awk '{ print $1 }' /proc/loadavg
+            fi
+            ;;
+    esac
 }
 
 # Foreign processes as name:percent (blanks in names as "_"), or "-": 80 % CPU or more except the
-# window server and kernel_task, and every qtcraft process.
+# window server and kernel_task, and every qtcraft process. Git Bash's ps has no CPU column: there
+# it is always "-", and the load average alone guards the runs.
 busy_now() {
+    ps -Ao pcpu=,comm= >/dev/null 2>&1 || { echo "-" && return; }
     busy=$(ps -Ao pcpu=,comm= | awk '{
         cpu = $1
         name = $0
@@ -367,7 +402,7 @@ EOF
 # gets the game's torch ring as timed chat lines (light_ring_chat).
 # Usage: run_headless <build dir> <scenario> <seconds> <log>. Prints the BENCH line.
 run_headless() {
-    scene_of "$1/src/headless/qtcraft-headless" "$2" "$3" "$4.chat" || return 0
+    scene_of "$(build_tool "$1" src/headless qtcraft-headless)" "$2" "$3" "$4.chat" || return 0
     if [ "$SCENE_WALK" = light ]; then
         light_ring_chat "$3" >>"$4.chat"
         SCENE_WALK=stand
@@ -377,12 +412,25 @@ run_headless() {
         return 0
     fi
     stats=${STATS:-0}
+    measure=$(build_tool "$1" tests test_scenario_measure)
+    chat=$4.chat
+    output=
+    # On Windows the test is a native program: it gets Windows paths, and a release QtTest there
+    # writes nothing to a redirected stdout, so its report goes to a file (-o) beside the log.
+    case "$measure" in
+        *.exe)
+            chat=$(cygpath -m "$4.chat")
+            output="-o $(cygpath -m "$4.txt"),txt"
+            ;;
+    esac
     # Every chat line is logged as a message: scenes of thousands of lines (signal-stress,
     # forest-fire) would reach QtTest's limit of 2000 and lose the BENCH line without -maxwarnings 0.
-    env QTCRAFT_SCENARIO_MEASURE="$4.chat" QTCRAFT_SCENARIO_SECONDS="$3" QTCRAFT_SCENARIO_WORLD="$SCENE_WORLD" \
+    # shellcheck disable=SC2086 # $output is empty or the two words "-o <file>,txt"
+    env QTCRAFT_SCENARIO_MEASURE="$chat" QTCRAFT_SCENARIO_SECONDS="$3" QTCRAFT_SCENARIO_WORLD="$SCENE_WORLD" \
         QTCRAFT_SCENARIO_LAYERS="$SCENE_LAYERS" QTCRAFT_SCENARIO_SPAWN="$SCENE_SPAWN" QTCRAFT_SCENARIO_LOOK="$SCENE_LOOK" \
         QTCRAFT_SCENARIO_VIEW="${VIEW:-8}" QTCRAFT_SCENARIO_SAMPLE=$((stats / 1000)) \
-        perl -e 'alarm shift; exec @ARGV or die' "${RUN_LIMIT:-600}" "$1/tests/test_scenario_measure" -maxwarnings 0 >"$4" 2>&1
+        perl -e 'alarm shift; exec @ARGV or die' "${RUN_LIMIT:-600}" "$measure" -maxwarnings 0 $output >"$4" 2>&1
+    [ -z "$output" ] || cat "$4.txt" >>"$4" 2>/dev/null
     grep -o 'BENCH .*' "$4" | tail -1
 }
 

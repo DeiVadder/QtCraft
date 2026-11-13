@@ -543,9 +543,13 @@ stress_clock() {
     echo "/setblock ~$x ~ ~$((z + 1)) signal_repeater[facing=north,delay=4]"
 }
 
-# The qtcraft-headless of the build of app $1 (the qtcraft executable of a build directory).
+# The qtcraft-headless of the build of app $1 (the qtcraft executable of a build directory): beside
+# qtcraft.exe on Windows, in src/headless next to the app bundle on macOS.
 headless_of() {
-    echo "${1%/app/qtcraft.app/Contents/MacOS/qtcraft}/headless/qtcraft-headless"
+    case "$1" in
+        *.exe) echo "${1%/*}/qtcraft-headless.exe" ;;
+        *) echo "${1%/app/qtcraft.app/Contents/MacOS/qtcraft}/headless/qtcraft-headless" ;;
+    esac
 }
 
 # The camera stop "demo-<demo>" of the showcase tour as "x z yaw pitch", from qtcraft-headless $1

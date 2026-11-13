@@ -11,7 +11,8 @@
 # seconds instead of minutes, needs no screen and no quiet desktop beyond the load check.
 # Usage: scripts/bench-headless.sh [--check] <result file> [<rounds>] [<game seconds>] <label>=<build dir>[:<VAR>=<value>...] ...
 #   <build dir> is a release build directory (build/release of each checkout) with the targets
-#   test_scenario_measure and qtcraft-headless (the showcase stops). A build from before this
+#   test_scenario_measure and qtcraft-headless (the showcase stops; on Windows both as .exe in the
+#   build directory itself, found by build_tool in scripts/bench-ab.sh). A build from before this
 #   script gets tests/scenarios/test_scenario_measure.cpp and its line in tests/scenarios/tests.cmake
 #   copied into its checkout (as the measure tests of stage 31.3 were).
 #   <rounds>: auto (default, adaptive 3 to 6), <min>-<max> or a number; <game seconds>: default 60.
