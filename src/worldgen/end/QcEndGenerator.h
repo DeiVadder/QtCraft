@@ -10,20 +10,23 @@
 #include "worldgen/end/QcEndPillars.h"
 #include "worldgen/end/QcEndPodium.h"
 #include "worldgen/end/QcEndStation.h"
+#include "worldgen/endcity/QcEndCities.h"
 #include "worldgen/generators/QcWorldGenerator.h"
 
 #include <array>
 #include <memory>
 
-/*! \brief World generator of the end (decisions E-1180 to E-1184, E-1350 to E-1352, E-1364): a
-    void with islands of end stone, the main island around the origin with ten obsidian pillars and
-    the exit portal in its middle, beyond an empty ring the outer islands in their four biomes, with
-    chorus plants on the highlands (QcEndChorus).
+/*! \brief World generator of the end (decisions E-1180 to E-1184, E-1350 to E-1352, E-1364,
+    E-1370): a void with islands of end stone, the main island around the origin with ten obsidian
+    pillars and the exit portal in its middle, beyond an empty ring the outer islands in their four
+    biomes, with chorus plants on the highlands (QcEndChorus) and end cities on the highlands and
+    midlands (QcEndCities).
 
     Its versions are those of QcGeneratorVersion::end. Travellers arrive on the platform the
     dimension's \c {arrival} makes (dimensions/end.json), which the generator does not build.
     A demonstration world's end builds a station round the platform (QcEndStation, decision
-    E-1203). Deterministic per seed and thread-safe. */
+    E-1203) and a small end city beside it (decision E-1374). Deterministic per seed and
+    thread-safe. */
 class QcEndGenerator : public QcWorldGenerator
 {
 public:
@@ -48,7 +51,15 @@ public:
     [[nodiscard]] static QString biomeName(QcEndBiome kind);
     bool isNaturalGround(QcBlockId block) const override { return block == blocks().rock(); }
     [[nodiscard]] std::optional<QcBlockId> platformBlock() const override { return blocks().pillar(); }
-    QList<QcWorldLabel> labelsIn(QcChunkPos pos) const override { return station() ? station()->labelsIn(pos) : QList<QcWorldLabel>(); }
+    QList<QcWorldLabel> labelsIn(QcChunkPos pos) const override;
+    QcChunkFurnishing furnishingIn(QcChunkPos pos) const override { return cities().furnishingIn(pos); }
+    [[nodiscard]] bool hasResidentsIn(QcChunkPos pos) const override { return cities().hasResidentsIn(pos); }
+    QcStructureSites structureSitesNear(QcBlockPos from, int reach) const override;
+    [[nodiscard]] std::optional<QcStructureSites> plannedStructureSitesNear(QcBlockPos from, int reach) const override;
+    QStringList locatableNames() const override { return {QcEndCities::locatable.toString()}; }
+    [[nodiscard]] QcLocateResult locate(QStringView kind, QcBlockPos from, int reach) const override;
+    [[nodiscard]] std::optional<QString> structureAt(QcBlockPos at) const override;
+    [[nodiscard]] QList<QcXzRect> structuresTouching(QcChunkPos pos) const override;
     /*! Returns the crystals on the pillars, the open exit portal of block \a portal and the egg's
         cell on its column; none in a demonstration world, whose dragon stands in a pen of the
         showcase. */
@@ -58,6 +69,8 @@ public:
     const QcEndIslands &islands() const { return m_islands; }
     /*! Returns the chorus plants of the highlands. */
     const QcEndChorus &chorus() const { return m_chorus; }
+    /*! Returns the end cities. */
+    const QcEndCities &cities() const { return m_cities; }
     /*! Returns the obsidian pillars and where their crystals stand. */
     const QcEndPillars &pillars() const { return m_pillars; }
     /*! Returns the exit portal. */
@@ -71,6 +84,7 @@ private:
     QcEndBlocks m_blocks;
     QcEndIslands m_islands;
     QcEndChorus m_chorus;
+    QcEndCities m_cities;
     QcEndPillars m_pillars;
     QcEndPodium m_podium;
     std::optional<QcEndStation> m_station;

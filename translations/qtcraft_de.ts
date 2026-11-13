@@ -1314,88 +1314,88 @@ Als Nächstes: %3</translation>
         <translation>Benchmark</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="27"/>
-        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="112"/>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="28"/>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="113"/>
         <source>Run</source>
         <translation>Ausführen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="31"/>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="32"/>
         <source>Track</source>
         <translation>Strecke</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="32"/>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="33"/>
         <source>A camera flight through a world made from its seed: the same picture on every machine</source>
         <translation>Ein Kameraflug durch eine Welt aus ihrem Seed: auf jedem Rechner dasselbe Bild</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="43"/>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="44"/>
         <source>View</source>
         <translation>Ansicht</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="45"/>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="46"/>
         <source>Third person</source>
         <translation>Dritte Person</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="46"/>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="47"/>
         <source>First person</source>
         <translation>Ich-Perspektive</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="55"/>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="56"/>
         <source>Measure uncapped</source>
         <translation>Ohne Begrenzung messen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="56"/>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="57"/>
         <source>Without VSync and frame rate limit for the run; your settings come back afterwards</source>
         <translation>Ohne VSync und Bildratenbegrenzung für den Lauf; deine Einstellungen kommen danach zurück</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="66"/>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="67"/>
         <source>This window keeps VSync until the game restarts: switch VSync off under Graphics and restart to measure without it. The frame rate limit is lifted.</source>
         <translation>Dieses Fenster behält VSync bis zum Neustart des Spiels: schalte VSync unter Grafik aus und starte neu, um ohne VSync zu messen. Die Bildratenbegrenzung entfällt.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="70"/>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="71"/>
         <source>Measure</source>
         <translation>Messen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="71"/>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="72"/>
         <source>Uses the track&apos;s view distance; Esc cancels the run</source>
         <translation>Nimmt die Sichtweite der Strecke; Esc bricht den Lauf ab</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="75"/>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="76"/>
         <source>Start benchmark</source>
         <translation>Benchmark starten</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="88"/>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="89"/>
         <source>Leave the world to run a benchmark; the results stay readable here.</source>
         <translation>Verlasse die Welt, um einen Benchmark zu starten; die Ergebnisse bleiben hier lesbar.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="100"/>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="101"/>
         <source>Result</source>
         <translation>Ergebnis</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="106"/>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="107"/>
         <source>No benchmark has run yet. The results are kept in the folder benchmarks of the game&apos;s data.</source>
         <translation>Es lief noch kein Benchmark. Die Ergebnisse liegen im Ordner benchmarks der Spieldaten.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="123"/>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="124"/>
         <source>Compare with</source>
         <translation>Vergleichen mit</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="148"/>
+        <location filename="../src/app/qml/settings/BenchmarkPage.qml" line="149"/>
         <source>Machine and settings</source>
         <translation>Rechner und Einstellungen</translation>
     </message>
@@ -6033,17 +6033,17 @@ Als Nächstes: %3</translation>
 <context>
     <name>QcBenchmarkController</name>
     <message>
-        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="124"/>
+        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="132"/>
         <source>No comparison</source>
         <translation>Kein Vergleich</translation>
     </message>
     <message>
-        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="215"/>
+        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="245"/>
         <source>A benchmark runs from the main menu only.</source>
         <translation>Ein Benchmark startet nur aus dem Hauptmenü.</translation>
     </message>
     <message>
-        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="220"/>
+        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="250"/>
         <source>There is no camera flight &apos;%1&apos;</source>
         <translation>Es gibt keinen Kameraflug „%1“</translation>
     </message>
@@ -6052,27 +6052,27 @@ Als Nächstes: %3</translation>
         <translation type="vanished">Der Kameraflug „%1“ braucht eine vorbereitete Welt, die dieses Spiel noch nicht bauen kann</translation>
     </message>
     <message>
-        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="223"/>
+        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="253"/>
         <source>The camera flight &apos;%1&apos; needs the prepared world &apos;%2&apos;, which this game does not have</source>
         <translation>Der Kameraflug „%1“ braucht die vorbereitete Welt „%2“, die dieses Spiel nicht hat</translation>
     </message>
     <message>
-        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="254"/>
+        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="284"/>
         <source>The benchmark drew no frames.</source>
         <translation>Der Benchmark hat keine Bilder gezeichnet.</translation>
     </message>
     <message>
-        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="293"/>
+        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="330"/>
         <source>The result could not be saved: %1</source>
         <translation>Das Ergebnis ließ sich nicht speichern: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="318"/>
+        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="355"/>
         <source>The benchmark was cancelled.</source>
         <translation>Der Benchmark wurde abgebrochen.</translation>
     </message>
     <message>
-        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="324"/>
+        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="361"/>
         <source>The benchmark ended with its world.</source>
         <translation>Der Benchmark endete mit seiner Welt.</translation>
     </message>
@@ -6193,7 +6193,7 @@ Als Nächstes: %3</translation>
         <translation>Bildratenbegrenzung während des Laufs</translation>
     </message>
     <message>
-        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="199"/>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="200"/>
         <source>Frames</source>
         <translation>Bilder</translation>
     </message>
@@ -6266,27 +6266,27 @@ Als Nächstes: %3</translation>
         <translation>%1 MiB</translation>
     </message>
     <message>
-        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="194"/>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="195"/>
         <source>Track</source>
         <translation>Strecke</translation>
     </message>
     <message>
-        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="195"/>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="196"/>
         <source>Time</source>
         <translation>Zeit</translation>
     </message>
     <message>
-        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="211"/>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="212"/>
         <source>The two runs differ in VSync or frame rate limit: their frame rates do not compare.</source>
         <translation>Die beiden Läufe unterscheiden sich in VSync oder Bildratenbegrenzung: ihre Bildraten sind nicht vergleichbar.</translation>
     </message>
     <message>
-        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="214"/>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="215"/>
         <source>This run had VSync or a frame rate limit: its frame rate stops at that limit.</source>
         <translation>Dieser Lauf hatte VSync oder eine Bildratenbegrenzung: seine Bildrate endet an dieser Grenze.</translation>
     </message>
     <message>
-        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="221"/>
+        <location filename="../src/app/benchmark/QcBenchmarkRows.cpp" line="222"/>
         <source>%1 · %2 · %3</source>
         <translation>%1 · %2 · %3</translation>
     </message>
@@ -9289,38 +9289,38 @@ Jetzt: %2</translation>
         <translation>Automatisches Speichern fehlgeschlagen: %1</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="54"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="55"/>
         <source>%1 fell out of the world</source>
         <translation>%1 fiel aus der Welt</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="56"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="57"/>
         <source>%1 died of a status effect</source>
         <translation>%1 ist an einem Statuseffekt gestorben</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="58"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="59"/>
         <source>%1 drowned</source>
         <translation>%1 ist ertrunken</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="60"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="61"/>
         <source>%1 experienced kinetic energy</source>
         <translation>%1 hat kinetische Energie erfahren</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="68"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="69"/>
         <location filename="../src/server/gameplay/QcServerCombat.cpp" line="190"/>
         <source>%1 died</source>
         <translation>%1 ist gestorben</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="230"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="231"/>
         <source>%1 was shot by %2</source>
         <translation>%1 wurde von %2 erschossen</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="231"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="232"/>
         <source>%1 was slain by %2</source>
         <translation>%1 wurde von %2 erschlagen</translation>
     </message>
@@ -10342,6 +10342,11 @@ Jetzt: %2</translation>
         <location filename="../src/server/commands/QcVillageCommands.h" line="46"/>
         <source>Stronghold</source>
         <translation>Festung</translation>
+    </message>
+    <message>
+        <location filename="../src/server/commands/QcVillageCommands.h" line="47"/>
+        <source>End city</source>
+        <translation>Endstadt</translation>
     </message>
     <message>
         <location filename="../src/server/boats/QcServerBoats.cpp" line="149"/>

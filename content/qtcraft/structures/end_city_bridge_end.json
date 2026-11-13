@@ -1,0 +1,35 @@
+{
+    "name": "end_city_bridge_end",
+    "palette": {
+        ".": "air",
+        "I": "purpur_pillar[axis=y]",
+        "P": "purpur_block",
+        "t": "purpur_slab[type=top]"
+    },
+    "layers": [
+        [
+            " ttt ",
+            "     "
+        ],
+        [
+            "PPPPP",
+            "PPPPP"
+        ],
+        [
+            "I...I",
+            " ... "
+        ],
+        [
+            "I...I",
+            " ... "
+        ],
+        [
+            "I...I",
+            " ... "
+        ],
+        [
+            "PPPPP",
+            "     "
+        ]
+    ]
+}

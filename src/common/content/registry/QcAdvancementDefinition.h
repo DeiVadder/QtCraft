@@ -82,8 +82,8 @@ struct QcAdvancementConditions
     QString entity = {}; // NOLINT(readability-redundant-member-init): designated initializers may leave it out
     /*! A biome name (Location). */
     QString biome = {}; // NOLINT(readability-redundant-member-init): designated initializers may leave it out
-    /*! "village", "fortress", "bastion" or "stronghold": inside the area of such a structure
-        (Location, decisions E-1160, E-1173). */
+    /*! "village", "fortress", "bastion", "stronghold" or "end_city": inside the area of such a
+        structure (Location, decisions E-1160, E-1173, E-1374). */
     QString structure = {}; // NOLINT(readability-redundant-member-init): designated initializers may leave it out
     /*! "minecart" or "boat". */
     QString vehicle = {}; // NOLINT(readability-redundant-member-init): designated initializers may leave it out

@@ -931,6 +931,10 @@ Im Hochland des Endes, den breiten Mitten der äußeren Inseln, wachsen Choruspf
 
 Geschmolzene Chorusfrucht platzt auf. Vier geplatzte Früchte ergeben vier Purpurblöcke, und daraus entstehen Purpurstufen, -treppen und -säulen. Endstein ergibt Endsteinziegel, daraus Stufen, Treppen und Mauern. Ein Endstab, eine Glutrute über einer geplatzten Frucht, ist eine schlanke Lichtquelle, so hell wie eine Fackel, die von dem Block wegzeigt, auf dem sie steht.
 
+**Endstädte**
+
+Auf dem Hochland und Mittelland der äußeren Inseln stehen Endstädte, höchstens eine in jedem Quadrat von 320 Blöcken, und nur dort, wo der Endstein mindestens 60 Blöcke hoch liegt. Eine Stadt wächst aus einem Haus mit drei Stockwerken: Aus seinem Dach steigt ein Turm, und von den Türmen führen Brücken über die Leere zu weiteren Häusern mit eigenen Türmen, oder ein breiter Turm mit weiteren Brücken krönt einen Turm. Alles ist aus Purpur, Endsteinziegeln und magentafarbenem Glas gebaut und von Endstäben erhellt; in den Türmen führen Leitern nach oben. Die Kronen der breiten Türme und die dritten Stockwerke der Häuser bergen je zwei Truhen mit Diamanten, Eisen, Gold, Smaragden, einem Sattel und verzauberter Ausrüstung aus Eisen und Diamant. In den Kronen der Türme und der breiten Türme und in den dritten Stockwerken halten Schalenwachen Wache. `/locate end_city` nennt die nächste Stadt.
+
 **Das Ausgangsportal**
 
 In der Mitte der Hauptinsel steht ein Becken aus Grundgestein mit einer Säule und vier Fackeln in der Mitte: das Ausgangsportal. Es bleibt leer, solange der Wächter des Endes lebt. Stirbt der Schattendrache, füllt sich das Becken mit dem Endportal, und beim ersten Sieg erscheint oben auf der Säule ein Schattenei.

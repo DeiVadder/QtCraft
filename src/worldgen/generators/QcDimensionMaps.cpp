@@ -15,6 +15,8 @@
 #include <algorithm>
 #include <array>
 
+using namespace Qt::StringLiterals;
+
 namespace {
 
 using Sampler = QcDimensionMaps::Sampler;
@@ -40,13 +42,23 @@ Sampler mapUnderARoof(const QcWorldGenerator &generator, const QcContentRegistry
             kinds, std::nullopt};
 }
 
-// A view from above on the islands of the end, without sites (decision E-1185).
+// A view from above on the islands of the end (decision E-1185) with its cities as sites
+// (decision E-1374).
 Sampler islandMap(const QcWorldGenerator &generator, const QcContentRegistry &content)
 {
     const QcEndGenerator &end = *qcDowncast<const QcEndGenerator>(&generator);
+    const QString kind = u"qtcraft:end_city"_s;
+    const auto placeOf = [&end, kind](int regionX, int regionZ) -> std::optional<QcBiomeMap::Site> {
+        const std::shared_ptr<const QcEndCityPlan> plan = end.cities().planOf(regionX, regionZ);
+        if (!plan) {
+            return std::nullopt;
+        }
+        return QcBiomeMap::Site{QcBiomeMap::Site::Kind::Structure, plan->middle().x, plan->middle().z, kind};
+    };
+    const QList<QcBiomeMap::SiteRule> rules{{kind, QcEndCities::regionSize, placeOf}};
     return {[&end, &content](QcBiomeMap::Area area, const QcBiomeMap::Cancelled &cancelled) { return QcEndMap::sample(end, content, area, cancelled); },
-            [](QcBiomeMap::Area, const QcBiomeMap::Cancelled &) { return std::optional<QList<QcBiomeMap::Site>>(QList<QcBiomeMap::Site>{}); }, {},
-            QcEndMap::reliefBase};
+            [rules](QcBiomeMap::Area area, const QcBiomeMap::Cancelled &cancelled) { return QcBiomeMap::sitesOf(rules, area, cancelled); },
+            {kind}, QcEndMap::reliefBase};
 }
 
 struct MapKind

@@ -1,0 +1,40 @@
+{
+    "name": "end_city_treasure",
+    "pools": [
+        {
+            "rolls": [2, 6],
+            "entries": [
+                {"item": "diamond", "weight": 5, "count": [2, 7]},
+                {"item": "iron_ingot", "weight": 10, "count": [4, 8]},
+                {"item": "gold_ingot", "weight": 15, "count": [2, 7]},
+                {"item": "emerald", "weight": 2, "count": [2, 6]},
+                {"pending": "beetroot_seeds", "weight": 5, "count": [1, 10]},
+                {"item": "saddle", "weight": 3},
+                {"pending": "iron_horse_armor", "weight": 1},
+                {"pending": "golden_horse_armor", "weight": 1},
+                {"pending": "diamond_horse_armor", "weight": 1},
+                {"item": "diamond_sword", "weight": 3, "enchant": {"levels": [20, 39], "treasure": true}},
+                {"item": "diamond_boots", "weight": 3, "enchant": {"levels": [20, 39], "treasure": true}},
+                {"item": "diamond_chestplate", "weight": 3, "enchant": {"levels": [20, 39], "treasure": true}},
+                {"item": "diamond_leggings", "weight": 3, "enchant": {"levels": [20, 39], "treasure": true}},
+                {"item": "diamond_helmet", "weight": 3, "enchant": {"levels": [20, 39], "treasure": true}},
+                {"item": "diamond_pickaxe", "weight": 3, "enchant": {"levels": [20, 39], "treasure": true}},
+                {"item": "diamond_shovel", "weight": 3, "enchant": {"levels": [20, 39], "treasure": true}},
+                {"item": "iron_sword", "weight": 3, "enchant": {"levels": [20, 39], "treasure": true}},
+                {"item": "iron_boots", "weight": 3, "enchant": {"levels": [20, 39], "treasure": true}},
+                {"item": "iron_chestplate", "weight": 3, "enchant": {"levels": [20, 39], "treasure": true}},
+                {"item": "iron_leggings", "weight": 3, "enchant": {"levels": [20, 39], "treasure": true}},
+                {"item": "iron_helmet", "weight": 3, "enchant": {"levels": [20, 39], "treasure": true}},
+                {"item": "iron_pickaxe", "weight": 3, "enchant": {"levels": [20, 39], "treasure": true}},
+                {"item": "iron_shovel", "weight": 3, "enchant": {"levels": [20, 39], "treasure": true}}
+            ]
+        },
+        {
+            "rolls": 1,
+            "entries": [
+                {"pending": "spire_armor_trim_smithing_template", "weight": 1},
+                {"weight": 14}
+            ]
+        }
+    ]
+}

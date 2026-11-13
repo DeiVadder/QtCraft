@@ -1,0 +1,123 @@
+{
+    "name": "end_city_second_floor_1",
+    "palette": {
+        "E": "end_stone_bricks",
+        "G": "magenta_stained_glass",
+        "I": "purpur_pillar[axis=y]",
+        "P": "purpur_block"
+    },
+    "layers": [
+        [
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            "
+        ],
+        [
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            "
+        ],
+        [
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            "
+        ],
+        [
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            ",
+            "            "
+        ],
+        [
+            "IEEEEEEEEEEI",
+            "EPPPPPPPPPPE",
+            "EPPPPPPPPPPE",
+            "EPPPPPPPPPPE",
+            "EPPPPPPPPPPE",
+            "EPPPPPPPPPPE",
+            "EPPPPPPPPPPE",
+            "EPPPPPPPPPPE",
+            "EPPPPPPPPPPE",
+            "EPPPPPPPPPPE",
+            "EPPPPPPPPPPE",
+            "IEEEEEEEEEEI"
+        ],
+        [
+            "IPPPPPPPPPPI",
+            "P          P",
+            "P          P",
+            "P          P",
+            "P          P",
+            "P          P",
+            "P          P",
+            "P          P",
+            "P          P",
+            "P          P",
+            "P          P",
+            "IPPPPPPPPPPI"
+        ],
+        [
+            "IPPGPPPPGPPI",
+            "P          P",
+            "P          P",
+            "G          G",
+            "P          P",
+            "P          P",
+            "P          P",
+            "P          P",
+            "G          G",
+            "P          P",
+            "P          P",
+            "IPPGPPPPGPPI"
+        ],
+        [
+            "IPPPPPPPPPPI",
+            "P          P",
+            "P          P",
+            "P          P",
+            "P          P",
+            "P          P",
+            "P          P",
+            "P          P",
+            "P          P",
+            "P          P",
+            "P          P",
+            "IPPPPPPPPPPI"
+        ]
+    ]
+}

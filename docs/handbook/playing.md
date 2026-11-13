@@ -931,6 +931,10 @@ On the End Highlands, the broad middles of the outer islands, chorus plants grow
 
 Smelted chorus fruit pops. Four popped fruits make four purpur blocks, and from those come purpur slabs, stairs and pillars. End stone gives end stone bricks, which make slabs, stairs and walls. An end rod, an ember rod over a popped fruit, is a slim light source as bright as a torch that points away from the block it stands on.
 
+**End cities**
+
+On the highlands and midlands of the outer islands stand end cities, at most one in every square of 320 blocks, and only where the end stone lies at least 60 blocks high. A city grows from a house of three floors: a tower rises from its roof, and from the towers bridges lead over the void to further houses with towers of their own, or a broad tower with more bridges crowns a tower. Everything is built of purpur, end stone bricks and magenta glass, lit by end rods; ladders run up inside the towers. The crowns of the broad towers and the third floors of the houses hold two chests each with diamonds, iron, gold, emeralds, a saddle and enchanted iron and diamond gear. Shellwards keep watch in the crowns of the towers and the broad towers and in the third floors. `/locate end_city` names the nearest city.
+
 **The exit portal**
 
 In the middle of the main island stands a basin of bedrock with a column and four torches in its centre: the exit portal. It stays empty while the guardian of the End lives. When the shade dragon dies, the basin fills with the end portal, and the first time the dragon falls a shade egg appears on top of the column.

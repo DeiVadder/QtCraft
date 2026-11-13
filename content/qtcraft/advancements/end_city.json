@@ -1,0 +1,16 @@
+{
+    "name": "end_city",
+    "parent": "enter_end",
+    "icon": "purpur_block",
+    "frame": "task",
+    "handbook": "chapter:end",
+    "criteria": {
+        "city": {
+            "trigger": "location",
+            "conditions": {
+                "dimension": "end",
+                "structure": "end_city"
+            }
+        }
+    }
+}

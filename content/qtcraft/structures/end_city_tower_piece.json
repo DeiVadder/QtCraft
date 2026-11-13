@@ -1,0 +1,48 @@
+{
+    "name": "end_city_tower_piece",
+    "palette": {
+        ".": "air",
+        "G": "magenta_stained_glass",
+        "I": "purpur_pillar[axis=y]",
+        "L": "ladder[attach=east]",
+        "P": "purpur_block"
+    },
+    "layers": [
+        [
+            "IPPPPPI",
+            "PPPPPPP",
+            "PPPPPPP",
+            "PPPPPPP",
+            "PPPPPPP",
+            "PPPPPLP",
+            "IPPPPPI"
+        ],
+        [
+            "IPPPPPI",
+            "P.....P",
+            "P.....P",
+            "P.....P",
+            "P.....P",
+            "P....LP",
+            "IPPPPPI"
+        ],
+        [
+            "IPPGPPI",
+            "P.....P",
+            "P.....P",
+            "G.....G",
+            "P.....P",
+            "P....LP",
+            "IPPGPPI"
+        ],
+        [
+            "IPPPPPI",
+            "P.....P",
+            "P.....P",
+            "P.....P",
+            "P.....P",
+            "P....LP",
+            "IPPPPPI"
+        ]
+    ]
+}

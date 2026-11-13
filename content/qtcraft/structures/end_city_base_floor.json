@@ -1,0 +1,60 @@
+{
+    "name": "end_city_base_floor",
+    "palette": {
+        ".": "air",
+        "E": "end_stone_bricks",
+        "G": "magenta_stained_glass",
+        "I": "purpur_pillar[axis=y]",
+        "P": "purpur_block"
+    },
+    "layers": [
+        [
+            "EEEEEEEEEE",
+            "EEEEEEEEEE",
+            "EEEEEEEEEE",
+            "EEEEEEEEEE",
+            "EEEEEEEEEE",
+            "EEEEEEEEEE",
+            "EEEEEEEEEE",
+            "EEEEEEEEEE",
+            "EEEEEEEEEE",
+            "EEEEEEEEEE"
+        ],
+        [
+            "IPPP..PPPI",
+            "P........P",
+            "P........P",
+            "P........P",
+            "..........",
+            "..........",
+            "P........P",
+            "P........P",
+            "P........P",
+            "IPPP..PPPI"
+        ],
+        [
+            "IPGP..PGPI",
+            "P........P",
+            "G........G",
+            "P........P",
+            "..........",
+            "..........",
+            "P........P",
+            "G........G",
+            "P........P",
+            "IPGP..PGPI"
+        ],
+        [
+            "IPPPPPPPPI",
+            "P........P",
+            "P........P",
+            "P........P",
+            "P........P",
+            "P........P",
+            "P........P",
+            "P........P",
+            "P........P",
+            "IPPPPPPPPI"
+        ]
+    ]
+}

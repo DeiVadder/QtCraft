@@ -1,0 +1,39 @@
+{
+    "name": "end_city_base_roof",
+    "palette": {
+        "I": "purpur_pillar[axis=y]",
+        "P": "purpur_block",
+        "R": "end_rod[facing=up]",
+        "s": "purpur_slab[type=bottom]"
+    },
+    "layers": [
+        [
+            "IPPPPPPPPPPI",
+            "PPPPPPPPPPPP",
+            "PPPPPPPPPPPP",
+            "PPPPPPPPPPPP",
+            "PPPPPPPPPPPP",
+            "PPPPPPPPPPPP",
+            "PPPPPPPPPPPP",
+            "PPPPPPPPPPPP",
+            "PPPPPPPPPPPP",
+            "PPPPPPPPPPPP",
+            "PPPPPPPPPPPP",
+            "IPPPPPPPPPPI"
+        ],
+        [
+            "RssssPPssssR",
+            "s          s",
+            "s          s",
+            "s          s",
+            "s          s",
+            "P          P",
+            "P          P",
+            "s          s",
+            "s          s",
+            "s          s",
+            "s          s",
+            "RssssPPssssR"
+        ]
+    ]
+}

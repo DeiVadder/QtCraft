@@ -62,7 +62,7 @@ const std::array<TriggerEntry, 24> &triggerTable()
 // words /locate takes for the great structures of the nether and the stronghold (decision E-1173).
 const QStringList &structureWords()
 {
-    static const QStringList words{u"village"_s, u"fortress"_s, u"bastion"_s, u"stronghold"_s};
+    static const QStringList words{u"village"_s, u"fortress"_s, u"bastion"_s, u"stronghold"_s, u"end_city"_s};
     return words;
 }
 

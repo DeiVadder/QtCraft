@@ -1,0 +1,48 @@
+{
+    "name": "end_city_bridge_piece",
+    "palette": {
+        ".": "air",
+        "P": "purpur_block",
+        "R": "end_rod[facing=up]",
+        "s": "purpur_slab[type=bottom]",
+        "t": "purpur_slab[type=top]"
+    },
+    "layers": [
+        [
+            " ttt ",
+            " ttt ",
+            " ttt ",
+            " ttt "
+        ],
+        [
+            "PPPPP",
+            "PPPPP",
+            "PPPPP",
+            "PPPPP"
+        ],
+        [
+            "R...R",
+            "s...s",
+            "s...s",
+            "s...s"
+        ],
+        [
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... "
+        ],
+        [
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... "
+        ],
+        [
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... "
+        ]
+    ]
+}

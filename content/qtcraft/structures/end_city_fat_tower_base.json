@@ -1,0 +1,73 @@
+{
+    "name": "end_city_fat_tower_base",
+    "palette": {
+        ".": "air",
+        "E": "end_stone_bricks",
+        "G": "magenta_stained_glass",
+        "I": "purpur_pillar[axis=y]",
+        "L": "ladder[attach=east]",
+        "P": "purpur_block"
+    },
+    "layers": [
+        [
+            "IEEEEEEEEEEEI",
+            "EPPPPPPPPPPPE",
+            "EPPPPPPPPPPPE",
+            "EPPPPPPPPPPPE",
+            "EPPPPPPPPPPPE",
+            "EPPPPPPPPPPPE",
+            "EPPPPPPPPPPPE",
+            "EPPPPPPPPPPPE",
+            "EPPPPPPPLIPPE",
+            "EPPPPPPPPPPPE",
+            "EPPPPPPPPPPPE",
+            "EPPPPPPPPPPPE",
+            "IEEEEEEEEEEEI"
+        ],
+        [
+            "IPPPPPPPPPPPI",
+            "P...........P",
+            "P...........P",
+            "P...........P",
+            "P...........P",
+            "P...........P",
+            "P...........P",
+            "P...........P",
+            "P.......LI..P",
+            "P...........P",
+            "P...........P",
+            "P...........P",
+            "IPPPPPPPPPPPI"
+        ],
+        [
+            "IPPGPPGPPGPPI",
+            "P...........P",
+            "P...........P",
+            "G...........G",
+            "P...........P",
+            "P...........P",
+            "G...........G",
+            "P...........P",
+            "P.......LI..P",
+            "G...........G",
+            "P...........P",
+            "P...........P",
+            "IPPGPPGPPGPPI"
+        ],
+        [
+            "IPPPPPPPPPPPI",
+            "P...........P",
+            "P...........P",
+            "P...........P",
+            "P...........P",
+            "P...........P",
+            "P...........P",
+            "P...........P",
+            "P.......LI..P",
+            "P...........P",
+            "P...........P",
+            "P...........P",
+            "IPPPPPPPPPPPI"
+        ]
+    ]
+}

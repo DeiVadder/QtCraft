@@ -1,0 +1,80 @@
+{
+    "name": "end_city_tower_top",
+    "palette": {
+        ".": "air",
+        "E": "end_stone_bricks",
+        "G": "magenta_stained_glass",
+        "I": "purpur_pillar[axis=y]",
+        "L": "ladder[attach=east]",
+        "P": "purpur_block",
+        "R": "end_rod[facing=up]",
+        "s": "purpur_slab[type=bottom]"
+    },
+    "layers": [
+        [
+            "IEEEEEEEI",
+            "EPPPPPPPE",
+            "EPPPPPPPE",
+            "EPPPPPPPE",
+            "EPPPPPPPE",
+            "EPPPPPPPE",
+            "EPPPPPLPE",
+            "EPPPPPPPE",
+            "IEEEEEEEI"
+        ],
+        [
+            "IPPPPPPPI",
+            "P.......P",
+            "P.......P",
+            "P.......P",
+            "P.......P",
+            "P.......P",
+            "P.....LPP",
+            "P.......P",
+            "IPPPPPPPI"
+        ],
+        [
+            "IPGPPPGPI",
+            "P.......P",
+            "G.......G",
+            "P.......P",
+            "P.......P",
+            "P.......P",
+            "G.....LPG",
+            "P.......P",
+            "IPGPPPGPI"
+        ],
+        [
+            "PPPPPPPPP",
+            "PPPPPPPPP",
+            "PPPPPPPPP",
+            "PPPPPPPPP",
+            "PPPPPPPPP",
+            "PPPPPPPPP",
+            "PPPPPPPPP",
+            "PPPPPPPPP",
+            "PPPPPPPPP"
+        ],
+        [
+            "RssPPsssR",
+            "s       s",
+            "s       s",
+            "P       P",
+            "P   R   P",
+            "s       s",
+            "s       s",
+            "s       s",
+            "RssPPsssR"
+        ]
+    ],
+    "mobs": [
+        {
+            "mob": "shellward",
+            "at": [
+                2.5,
+                1.0,
+                2.5
+            ]
+        }
+    ]
+}

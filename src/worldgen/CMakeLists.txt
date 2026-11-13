@@ -53,6 +53,13 @@ target_sources(qc_worldgen PRIVATE
     end/QcEndStation.h end/QcEndStation.cpp
 )
 target_sources(qc_worldgen PRIVATE
+    endcity/QcEndCities.h endcity/QcEndCities.cpp
+    endcity/QcEndCityPiece.h
+    endcity/QcEndCityPlan.h
+    endcity/QcEndCityPlanner.h endcity/QcEndCityPlanner.cpp
+    endcity/QcEndCityTemplates.h endcity/QcEndCityTemplates.cpp
+)
+target_sources(qc_worldgen PRIVATE
     fortress/QcFortressBlocks.h fortress/QcFortressBlocks.cpp
     fortress/QcFortressBuilder.h fortress/QcFortressBuilder.cpp
     fortress/QcFortressCanvas.h fortress/QcFortressCanvas.cpp
