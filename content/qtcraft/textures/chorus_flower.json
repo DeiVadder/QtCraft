@@ -1,0 +1,8 @@
+{
+    "name": "chorus_flower",
+    "pattern": "petal_cells",
+    "primary": "#dfb8df",
+    "secondary": "#8c4e93",
+    "variation": 0.05,
+    "seed": 9311
+}

@@ -1377,7 +1377,7 @@ The hot core of an ember wraith, dropped only when a player brings it down. It b
 
 **Used in**
 
-[Brewing stand](blocks.md#block-qtcraft-brewing_stand), [Ember Dust](#item-qtcraft-ember_dust)
+[Brewing stand](blocks.md#block-qtcraft-brewing_stand), [Ember Dust](#item-qtcraft-ember_dust), [End rod](blocks.md#block-qtcraft-end_rod)
 
 **Dropped by**
 
@@ -2959,16 +2959,28 @@ Drink it with the use button; the bottle stays.
 
 ### <a id="item-qtcraft-popped_chorus_fruit"></a>Popped Chorus Fruit
 
-Chorus fruit popped in the heat of a furnace. With void dust it makes void membrane. The chorus plant itself still waits on the outer islands of the End.
+Chorus fruit popped in the heat of a furnace. Four make four purpur blocks, one under an ember rod four end rods, and with void dust it makes void membrane.
 
 | | |
 |---|---|
 | ID | `qtcraft:popped_chorus_fruit` |
 | Stack size | 64 |
 
+**Made in a furnace**
+
+*Furnace: 10 s per item, needs fuel*
+
+| 1 | → |
+|---|---|
+| [Chorus fruit](food.md#item-qtcraft-chorus_fruit) | [Popped Chorus Fruit](#item-qtcraft-popped_chorus_fruit) |
+
+[Furnace](blocks.md#block-qtcraft-furnace)
+
+[Fuels](tables.md#table-fuels)
+
 **Used in**
 
-[Void Membrane](#item-qtcraft-void_membrane)
+[End rod](blocks.md#block-qtcraft-end_rod), [Purpur block](blocks.md#block-qtcraft-purpur_block), [Void Membrane](#item-qtcraft-void_membrane)
 
 ### <a id="item-qtcraft-fire_resistance_potion"></a>Potion of fire resistance
 

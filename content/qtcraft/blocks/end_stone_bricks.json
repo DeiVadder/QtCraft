@@ -1,0 +1,11 @@
+{
+    "name": "end_stone_bricks",
+    "sound": "stone",
+    "hardness": 3.0,
+    "blastResistance": 9.0,
+    "tool": "pickaxe",
+    "toolLevel": 1,
+    "textures": {
+        "all": "end_stone_bricks"
+    }
+}

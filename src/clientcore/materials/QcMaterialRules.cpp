@@ -51,7 +51,7 @@ constexpr std::array<Surface, 21> surfaces{{
 
 // The relief patterns (decision E-1043) say their finish themselves; words of the texture's name
 // do not change it.
-constexpr std::array<Surface, 32> reliefSurfaces{{
+constexpr std::array<Surface, 34> reliefSurfaces{{
     {"fused_rock", 0.14f, 10, 1.4f, 0.45f},
     {"quartz_ore", 0.14f, 10, 1.4f, 0.45f},
     {"gold_vein_ore", 0.14f, 10, 1.4f, 0.45f},
@@ -84,6 +84,8 @@ constexpr std::array<Surface, 32> reliefSurfaces{{
     {"wart_lumps", 0.36f, 10, 1.4f, 0.55f},
     {"wart_folds", 0.36f, 10, 1.4f, 0.55f},
     {"glow_lobes", 0.5f, 10, 0.6f, 0.0f},
+    {"mottled_stem", 0.3f, 10, 1.2f, 0.35f},
+    {"petal_cells", 0.28f, 10, 1.0f, 0.3f},
 }};
 
 // The metal a name speaks of, Iron for metal parts without one (bars, rails, lanterns).

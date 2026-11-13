@@ -3,10 +3,13 @@
 
 #include "worldgen/end/QcEndBlocks.h"
 
+#include "common/blockrules/QcBlockRules.h"
 #include "worldgen/generators/QcStateResolver.h"
 
 #include <QString>
+#include <QStringList>
 
+#include <algorithm>
 #include <iterator>
 
 using namespace Qt::StringLiterals;
@@ -35,7 +38,27 @@ QcEndBlocks::QcEndBlocks(const QcContentRegistry &content)
     for (std::size_t side = 0; side < sides.size(); ++side) {
         m_torches[side] = states.state(u"qtcraft:torch[attach=%1]"_s.arg(QLatin1StringView(sides[side])));
     }
+    for (int joined = 0; joined < std::ssize(m_chorusStems); ++joined) {
+        QStringList joins;
+        for (std::size_t face = 0; face < qcAllBlockFaces.size(); ++face) {
+            joins.append(u"%1=%2"_s.arg(QcBlockRules::faceName(qcAllBlockFaces[face]), flag((joined & (1 << face)) != 0)));
+        }
+        m_chorusStems[static_cast<std::size_t>(joined)] = states.state(u"qtcraft:chorus_plant[%1]"_s.arg(joins.join(u',')));
+    }
+    for (std::size_t age = 0; age < m_chorusFlowers.size(); ++age) {
+        m_chorusFlowers[age] = states.state(u"qtcraft:chorus_flower[age=%1]"_s.arg(age));
+    }
     m_warnings = states.warnings();
+}
+
+QcBlockId QcEndBlocks::chorusStem(int joined) const
+{
+    return m_chorusStems[static_cast<std::size_t>(joined) % m_chorusStems.size()];
+}
+
+QcBlockId QcEndBlocks::chorusFlower(int age) const
+{
+    return m_chorusFlowers[static_cast<std::size_t>(std::clamp(age, 0, QcChorusSketch::deadAge))];
 }
 
 QcBlockId QcEndBlocks::bars(bool north, bool east, bool south, bool west) const

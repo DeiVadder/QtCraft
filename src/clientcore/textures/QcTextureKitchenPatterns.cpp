@@ -8,6 +8,7 @@
 #include <array>
 #include <cmath>
 #include <numbers>
+#include <optional>
 #include <utility>
 
 namespace {
@@ -104,12 +105,79 @@ QColor paintLilyPad(const QcTextureSpec &spec, int x, int y, QColor color)
     return color;
 }
 
-constexpr std::array<std::pair<Pattern, Painter>, 5> painters = {{
+// The outside of the knobbly fruit at pixel (x, y), a round body with five low lobes: clear around
+// it, its dark rim (secondary) at its edge; unset inside, where each fruit paints its own.
+std::optional<QColor> fruitOutline(const QcTextureSpec &spec, int x, int y)
+{
+    const double dx = x - 7.5;
+    const double dy = y - 8.0;
+    const double radius = 5.8 + 0.3 * std::cos(5.0 * std::atan2(dy, dx) + 4.7);
+    const double depth = radius - std::sqrt(dx * dx + dy * dy);
+    if (depth < 0.0) {
+        return clear();
+    }
+    if (depth < 1.0) {
+        return varied(spec, spec.secondary, x, y, 3);
+    }
+    return std::nullopt;
+}
+
+// Whether pixel (x, y) lies on one of the fruit's pale knobs: unset off the knobs, otherwise
+// whether it lies in the knob's light (its top left), so a knob reads round.
+std::optional<bool> knobAt(int x, int y)
+{
+    static constexpr std::array<std::array<double, 2>, 6> knobs = {{{5.0, 5.5}, {9.5, 5.0}, {11.0, 9.0}, {7.5, 9.0}, {4.5, 10.0}, {8.5, 12.0}}};
+    for (const auto &[cx, cy] : knobs) {
+        const double dx = x - cx;
+        const double dy = y - cy;
+        if (dx * dx + dy * dy <= 1.7) {
+            return dx + dy < -0.4;
+        }
+    }
+    return std::nullopt;
+}
+
+QColor paintKnobbedFruit(const QcTextureSpec &spec, int x, int y, QColor color)
+{
+    // A knobbly round fruit (primary) with pale knobs, a dark rim (secondary) and shade towards
+    // the bottom right.
+    if (const std::optional<QColor> outline = fruitOutline(spec, x, y)) {
+        return *outline;
+    }
+    const std::optional<bool> knobLit = knobAt(x, y);
+    if (knobLit) {
+        return scaled(color, *knobLit ? 1.5 : 1.28);
+    }
+    return scaled(color, 1.06 - 0.03 * (x + y - 16));
+}
+
+QColor paintPoppedFruit(const QcTextureSpec &spec, int x, int y, QColor color)
+{
+    // The knobbly fruit (primary) burst open in its middle: a pale inside behind a jagged dark rim
+    // (secondary), the skin peeled back around it.
+    if (const std::optional<QColor> outline = fruitOutline(spec, x, y)) {
+        return *outline;
+    }
+    const double dx = (x - 7.5) / 3.2;
+    const double dy = (y - 7.0) / 2.6;
+    const double fromMiddle = std::sqrt(dx * dx + dy * dy) + 0.12 * noise(spec.seed + 9, x, y);
+    if (fromMiddle < 0.75) {
+        return scaled(QColor(236, 220, 214), 1.02 - 0.08 * (dx + dy));
+    }
+    if (fromMiddle < 1.05) {
+        return varied(spec, spec.secondary, x, y, 5);
+    }
+    return scaled(color, fromMiddle < 1.4 ? 1.25 : 1.05 - 0.03 * (x + y - 16));
+}
+
+constexpr std::array<std::pair<Pattern, Painter>, 7> painters = {{
     {Pattern::CakeTop, paintCakeTop},
     {Pattern::CakeSide, paintCakeSide},
     {Pattern::CakeItem, paintCakeItem},
     {Pattern::CampfireItem, paintCampfireItem},
     {Pattern::LilyPad, paintLilyPad},
+    {Pattern::KnobbedFruit, paintKnobbedFruit},
+    {Pattern::PoppedFruit, paintPoppedFruit},
 }};
 
 } // namespace

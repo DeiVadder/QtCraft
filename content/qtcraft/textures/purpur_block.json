@@ -1,0 +1,8 @@
+{
+    "name": "purpur_block",
+    "pattern": "ashlar",
+    "primary": "#a97ca9",
+    "secondary": "#7c587e",
+    "variation": 0.05,
+    "seed": 9320
+}

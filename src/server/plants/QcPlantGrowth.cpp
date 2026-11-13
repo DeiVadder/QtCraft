@@ -4,11 +4,15 @@
 #include "server/plants/QcPlantGrowth.h"
 
 #include "common/blockrules/QcBlockRules.h"
+#include "common/blockrules/QcChorusRules.h"
+#include "common/core/QcBlockFace.h"
 #include "server/core/QcServerWorld.h"
 
 #include <QList>
 
 #include <algorithm>
+
+using namespace Qt::StringLiterals;
 
 QcPlantGrowth::QcPlantGrowth(std::shared_ptr<const QcContentRegistry> content, quint64 seed)
     : m_content(std::move(content))
@@ -37,7 +41,7 @@ void QcPlantGrowth::forRandomPlants(const QcChunk &chunk, quint32 sections, Visi
             const int x = cell % 16;
             const int z = cell / 16 % 16;
             const int y = index * QcWorld::sectionHeight + cell / 256;
-            if (m_growing.contains(chunk.block(x, y, z))) {
+            if (growing().contains(chunk.block(x, y, z))) {
                 visit(QcBlockPos{pos.x * QcWorld::chunkSize + x, y, pos.z * QcWorld::chunkSize + z});
             }
         }
@@ -49,7 +53,7 @@ void QcPlantGrowth::tick(const QcServerWorld &world, const SetBlock &setBlock)
     // Only sections that may hold a growing plant: a scan of every loaded section per tick cost
     // more than the rest of the tick.
     const QcSectionMarks &marks = world.marks();
-    if (m_growing.isEmpty() || marks.isEmpty(QcBlockTrait::RandomTicks)) {
+    if (growing().isEmpty() || marks.isEmpty(QcBlockTrait::RandomTicks)) {
         return;
     }
 
@@ -73,8 +77,11 @@ void QcPlantGrowth::tick(const QcServerWorld &world, const SetBlock &setBlock)
 bool QcPlantGrowth::randomTick(const QcServerWorld &world, QcBlockPos pos, const SetBlock &setBlock)
 {
     const std::optional<QcBlockId> block = world.blockAt(pos);
-    if (!block || !m_growing.contains(*block)) {
+    if (!block || !growing().contains(*block)) {
         return false;
+    }
+    if (m_content->block(*block).chorus.isFlower()) {
+        return growChorus(world, pos, *block, setBlock);
     }
     if (!m_content->block(*block).growth.grows()) {
         return m_crops.randomTick(world, pos, *block, m_random, setBlock);
@@ -91,7 +98,7 @@ bool QcPlantGrowth::randomTick(const QcServerWorld &world, QcBlockPos pos, const
 std::optional<QcBlockPos> QcPlantGrowth::growthTarget(const QcBlockAccess &world, QcBlockPos pos) const
 {
     const std::optional<QcBlockId> block = world.blockAt(pos);
-    if (!block || !m_growing.contains(*block) || !m_content->block(*block).growth.grows()) {
+    if (!block || !growing().contains(*block) || !m_content->block(*block).growth.grows()) {
         return std::nullopt;
     }
 
@@ -120,6 +127,41 @@ std::optional<QcBlockPos> QcPlantGrowth::growthTarget(const QcBlockAccess &world
     return tip;
 }
 
+bool QcPlantGrowth::growChorus(const QcServerWorld &world, QcBlockPos pos, QcBlockId flower, const SetBlock &setBlock)
+{
+    // Every random tick of a living flower grows the plant, dies or waits for room (decision E-1360).
+    const QcBlockDefinition &definition = m_content->block(flower);
+    QcChorusSketch sketch(QcChorusRules::look(world, definition));
+    sketch.growFlower(pos, m_content->property(flower, u"age"_s).toInt(), [this](int bound) { return static_cast<int>(m_random.bounded(static_cast<quint32>(bound))); });
+
+    // All cells change before the block updates check what holds them.
+    bool changed = false;
+    for (const QcChorusSketch::Grown &grown : sketch.grown()) {
+        if (const std::optional<QcBlockId> block = QcChorusRules::blockOf(*m_content, flower, grown)) {
+            changed = setBlock(grown.pos, *block) || changed;
+        }
+    }
+
+    // Then the stems among the cells and beside them join what lies around them now.
+    for (const QcChorusSketch::Grown &grown : sketch.grown()) {
+        changed = joinStem(world, grown.pos, setBlock) || changed;
+        for (const QcBlockFace face : qcAllBlockFaces) {
+            changed = joinStem(world, qcNeighbour(grown.pos, face), setBlock) || changed;
+        }
+    }
+    return changed;
+}
+
+bool QcPlantGrowth::joinStem(const QcServerWorld &world, QcBlockPos pos, const SetBlock &setBlock) const
+{
+    const std::optional<QcBlockId> block = world.blockAt(pos);
+    if (!block || !m_content->block(*block).chorus.isStem()) {
+        return false;
+    }
+    const QcBlockId joined = QcChorusRules::connectedState(world, pos, *block);
+    return joined != *block && setBlock(pos, joined);
+}
+
 double QcPlantGrowth::growthChance(QcBlockId block) const
 {
     const QcGrowthDefinition &growth = m_content->block(block).growth;
@@ -132,5 +174,5 @@ bool QcPlantGrowth::mayHoldPlants(const QcChunkSection &section) const
         return false;
     }
     const QList<QcBlockId> &palette = section.palette();
-    return std::ranges::any_of(palette, [this](QcBlockId id) { return m_growing.contains(id); });
+    return std::ranges::any_of(palette, [this](QcBlockId id) { return growing().contains(id); });
 }

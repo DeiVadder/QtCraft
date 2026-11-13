@@ -1,0 +1,8 @@
+{
+    "name": "end_rod",
+    "pattern": "noise",
+    "primary": "#f6f2ea",
+    "secondary": "#ddd2ea",
+    "variation": 0.04,
+    "seed": 9340
+}

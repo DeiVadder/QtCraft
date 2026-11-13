@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Bemooste Bruchsteinmauer](#block-qtcraft-mossy_cobblestone_wall) · [Bemooste Bruchsteinstufe](#block-qtcraft-mossy_cobblestone_slab) · [Bemooste Bruchsteinstufe (senkrecht)](#block-qtcraft-mossy_cobblestone_vertical_slab) · [Bemooste Bruchsteintreppe](#block-qtcraft-mossy_cobblestone_stairs) · [Bemooste Steinziegelmauer](#block-qtcraft-mossy_stone_bricks_wall) · [Bemooste Steinziegelstufe](#block-qtcraft-mossy_stone_bricks_slab) · [Bemooste Steinziegelstufe (senkrecht)](#block-qtcraft-mossy_stone_bricks_vertical_slab) · [Bemooste Steinziegeltreppe](#block-qtcraft-mossy_stone_bricks_stairs) · [Birkenholzdruckplatte](#block-qtcraft-birch_pressure_plate) · [Birkenholzknopf](#block-qtcraft-birch_button) · [Birkenstufe](#block-qtcraft-birch_slab) · [Birkenstufe (senkrecht)](#block-qtcraft-birch_vertical_slab) · [Birkentreppe](#block-qtcraft-birch_stairs) · [Birkenzaun](#block-qtcraft-birch_fence) · [Birkenzauntor](#block-qtcraft-birch_fence_gate) · [Blauer Teppich](#block-qtcraft-blue_wool_carpet) · [Brauner Teppich](#block-qtcraft-brown_wool_carpet) · [Bruchsteinmauer](#block-qtcraft-cobblestone_wall) · [Bruchsteinstufe](#block-qtcraft-cobblestone_slab) · [Bruchsteinstufe (senkrecht)](#block-qtcraft-cobblestone_vertical_slab) · [Bruchsteintreppe](#block-qtcraft-cobblestone_stairs) · [Dschungelholzdruckplatte](#block-qtcraft-jungle_pressure_plate) · [Dschungelholzknopf](#block-qtcraft-jungle_button) · [Dschungelstufe](#block-qtcraft-jungle_slab) · [Dschungelstufe (senkrecht)](#block-qtcraft-jungle_vertical_slab) · [Dschungeltreppe](#block-qtcraft-jungle_stairs) · [Dschungelzaun](#block-qtcraft-jungle_fence) · [Dschungelzauntor](#block-qtcraft-jungle_fence_gate) · [Eichenstufe](#block-qtcraft-oak_slab) · [Eichenstufe (senkrecht)](#block-qtcraft-oak_vertical_slab) · [Eichentreppe](#block-qtcraft-oak_stairs) · [Eichenzaun](#block-qtcraft-oak_fence) · [Eichenzauntor](#block-qtcraft-oak_fence_gate) · [Fichtenholzdruckplatte](#block-qtcraft-spruce_pressure_plate) · [Fichtenholzknopf](#block-qtcraft-spruce_button) · [Fichtenstufe](#block-qtcraft-spruce_slab) · [Fichtenstufe (senkrecht)](#block-qtcraft-spruce_vertical_slab) · [Fichtentreppe](#block-qtcraft-spruce_stairs) · [Fichtenzaun](#block-qtcraft-spruce_fence) · [Fichtenzauntor](#block-qtcraft-spruce_fence_gate) · [Gelber Teppich](#block-qtcraft-yellow_wool_carpet) · [Geschnittene Sandsteinstufe](#block-qtcraft-cut_sandstone_slab) · [Geschnittene Sandsteinstufe (senkrecht)](#block-qtcraft-cut_sandstone_vertical_slab) · [Glatte Quarzstufe](#block-qtcraft-smooth_quartz_slab) · [Glatte Quarzstufe (senkrecht)](#block-qtcraft-smooth_quartz_vertical_slab) · [Glatte Quarztreppe](#block-qtcraft-smooth_quartz_stairs) · [Glatte Steinstufe](#block-qtcraft-smooth_stone_slab) · [Glatte Steinstufe (senkrecht)](#block-qtcraft-smooth_stone_vertical_slab) · [Glatter Sandsteinmauer](#block-qtcraft-smooth_sandstone_wall) · [Glatter Sandsteinstufe](#block-qtcraft-smooth_sandstone_slab) · [Glatter Sandsteinstufe (senkrecht)](#block-qtcraft-smooth_sandstone_vertical_slab) · [Glatter Sandsteintreppe](#block-qtcraft-smooth_sandstone_stairs) · [Glattsteinstufe](#block-qtcraft-polished_stone_slab) · [Glattsteinstufe (senkrecht)](#block-qtcraft-polished_stone_vertical_slab) · [Glattsteintreppe](#block-qtcraft-polished_stone_stairs) · [Grauer Teppich](#block-qtcraft-gray_wool_carpet) · [Grüner Teppich](#block-qtcraft-green_wool_carpet) · [Hellblauer Teppich](#block-qtcraft-light_blue_wool_carpet) · [Hellgrauer Teppich](#block-qtcraft-light_gray_wool_carpet) · [Hellgrüner Teppich](#block-qtcraft-lime_wool_carpet) · [Karmesinholzdruckplatte](#block-qtcraft-crimson_pressure_plate) · [Karmesinholzknopf](#block-qtcraft-crimson_button) · [Karmesinstufe](#block-qtcraft-crimson_slab) · [Karmesinstufe (senkrecht)](#block-qtcraft-crimson_vertical_slab) · [Karmesintreppe](#block-qtcraft-crimson_stairs) · [Karmesinzaun](#block-qtcraft-crimson_fence) · [Karmesinzauntor](#block-qtcraft-crimson_fence_gate) · [Lehmziegelmauer](#block-qtcraft-mud_bricks_wall) · [Lehmziegelstufe](#block-qtcraft-mud_bricks_slab) · [Lehmziegelstufe (senkrecht)](#block-qtcraft-mud_bricks_vertical_slab) · [Lehmziegeltreppe](#block-qtcraft-mud_bricks_stairs) · [Magentafarbener Teppich](#block-qtcraft-magenta_wool_carpet) · [Netherziegelmauer](#block-qtcraft-nether_brick_wall) · [Netherziegelstufe](#block-qtcraft-nether_brick_slab) · [Netherziegelstufe (senkrecht)](#block-qtcraft-nether_brick_vertical_slab) · [Netherziegeltreppe](#block-qtcraft-nether_brick_stairs) · [Orangefarbener Teppich](#block-qtcraft-orange_wool_carpet) · [Polierte Schwarzsteinmauer](#block-qtcraft-polished_blackstone_wall) · [Polierte Schwarzsteinstufe](#block-qtcraft-polished_blackstone_slab) · [Polierte Schwarzsteinstufe (senkrecht)](#block-qtcraft-polished_blackstone_vertical_slab) · [Polierte Schwarzsteintreppe](#block-qtcraft-polished_blackstone_stairs) · [Polierte Schwarzsteinziegelmauer](#block-qtcraft-polished_blackstone_brick_wall) · [Polierte Schwarzsteinziegelstufe](#block-qtcraft-polished_blackstone_brick_slab) · [Polierte Schwarzsteinziegelstufe (senkrecht)](#block-qtcraft-polished_blackstone_brick_vertical_slab) · [Polierte Schwarzsteinziegeltreppe](#block-qtcraft-polished_blackstone_brick_stairs) · [Quarzstufe](#block-qtcraft-quartz_slab) · [Quarzstufe (senkrecht)](#block-qtcraft-quartz_vertical_slab) · [Quarztreppe](#block-qtcraft-quartz_stairs) · [Rosafarbener Teppich](#block-qtcraft-pink_wool_carpet) · [Rote Netherziegelmauer](#block-qtcraft-red_nether_brick_wall) · [Rote Netherziegelstufe](#block-qtcraft-red_nether_brick_slab) · [Rote Netherziegelstufe (senkrecht)](#block-qtcraft-red_nether_brick_vertical_slab) · [Rote Netherziegeltreppe](#block-qtcraft-red_nether_brick_stairs) · [Roter Teppich](#block-qtcraft-red_wool_carpet) · [Sandsteinmauer](#block-qtcraft-sandstone_wall) · [Sandsteinstufe](#block-qtcraft-sandstone_slab) · [Sandsteinstufe (senkrecht)](#block-qtcraft-sandstone_vertical_slab) · [Sandsteintreppe](#block-qtcraft-sandstone_stairs) · [Schwarzer Teppich](#block-qtcraft-black_wool_carpet) · [Schwarzsteinmauer](#block-qtcraft-blackstone_wall) · [Schwarzsteinstufe](#block-qtcraft-blackstone_slab) · [Schwarzsteinstufe (senkrecht)](#block-qtcraft-blackstone_vertical_slab) · [Schwarzsteintreppe](#block-qtcraft-blackstone_stairs) · [Steinstufe](#block-qtcraft-stone_slab) · [Steinstufe (senkrecht)](#block-qtcraft-stone_vertical_slab) · [Steintreppe](#block-qtcraft-stone_stairs) · [Steinziegelmauer](#block-qtcraft-stone_bricks_wall) · [Steinziegelstufe](#block-qtcraft-stone_bricks_slab) · [Steinziegelstufe (senkrecht)](#block-qtcraft-stone_bricks_vertical_slab) · [Steinziegeltreppe](#block-qtcraft-stone_bricks_stairs) · [Türkiser Teppich](#block-qtcraft-cyan_wool_carpet) · [Violetter Teppich](#block-qtcraft-purple_wool_carpet) · [Weißer Teppich](#block-qtcraft-white_wool_carpet) · [Wirrholzdruckplatte](#block-qtcraft-warped_pressure_plate) · [Wirrholzknopf](#block-qtcraft-warped_button) · [Wirrstufe](#block-qtcraft-warped_slab) · [Wirrstufe (senkrecht)](#block-qtcraft-warped_vertical_slab) · [Wirrtreppe](#block-qtcraft-warped_stairs) · [Wirrzaun](#block-qtcraft-warped_fence) · [Wirrzauntor](#block-qtcraft-warped_fence_gate) · [Ziegelmauer](#block-qtcraft-brick_wall) · [Ziegelstufe](#block-qtcraft-brick_slab) · [Ziegelstufe (senkrecht)](#block-qtcraft-brick_vertical_slab) · [Ziegeltreppe](#block-qtcraft-brick_stairs)
+**QtCraft:** [Bemooste Bruchsteinmauer](#block-qtcraft-mossy_cobblestone_wall) · [Bemooste Bruchsteinstufe](#block-qtcraft-mossy_cobblestone_slab) · [Bemooste Bruchsteinstufe (senkrecht)](#block-qtcraft-mossy_cobblestone_vertical_slab) · [Bemooste Bruchsteintreppe](#block-qtcraft-mossy_cobblestone_stairs) · [Bemooste Steinziegelmauer](#block-qtcraft-mossy_stone_bricks_wall) · [Bemooste Steinziegelstufe](#block-qtcraft-mossy_stone_bricks_slab) · [Bemooste Steinziegelstufe (senkrecht)](#block-qtcraft-mossy_stone_bricks_vertical_slab) · [Bemooste Steinziegeltreppe](#block-qtcraft-mossy_stone_bricks_stairs) · [Birkenholzdruckplatte](#block-qtcraft-birch_pressure_plate) · [Birkenholzknopf](#block-qtcraft-birch_button) · [Birkenstufe](#block-qtcraft-birch_slab) · [Birkenstufe (senkrecht)](#block-qtcraft-birch_vertical_slab) · [Birkentreppe](#block-qtcraft-birch_stairs) · [Birkenzaun](#block-qtcraft-birch_fence) · [Birkenzauntor](#block-qtcraft-birch_fence_gate) · [Blauer Teppich](#block-qtcraft-blue_wool_carpet) · [Brauner Teppich](#block-qtcraft-brown_wool_carpet) · [Bruchsteinmauer](#block-qtcraft-cobblestone_wall) · [Bruchsteinstufe](#block-qtcraft-cobblestone_slab) · [Bruchsteinstufe (senkrecht)](#block-qtcraft-cobblestone_vertical_slab) · [Bruchsteintreppe](#block-qtcraft-cobblestone_stairs) · [Dschungelholzdruckplatte](#block-qtcraft-jungle_pressure_plate) · [Dschungelholzknopf](#block-qtcraft-jungle_button) · [Dschungelstufe](#block-qtcraft-jungle_slab) · [Dschungelstufe (senkrecht)](#block-qtcraft-jungle_vertical_slab) · [Dschungeltreppe](#block-qtcraft-jungle_stairs) · [Dschungelzaun](#block-qtcraft-jungle_fence) · [Dschungelzauntor](#block-qtcraft-jungle_fence_gate) · [Eichenstufe](#block-qtcraft-oak_slab) · [Eichenstufe (senkrecht)](#block-qtcraft-oak_vertical_slab) · [Eichentreppe](#block-qtcraft-oak_stairs) · [Eichenzaun](#block-qtcraft-oak_fence) · [Eichenzauntor](#block-qtcraft-oak_fence_gate) · [Endsteinziegelmauer](#block-qtcraft-end_stone_brick_wall) · [Endsteinziegelstufe](#block-qtcraft-end_stone_brick_slab) · [Endsteinziegelstufe (senkrecht)](#block-qtcraft-end_stone_brick_vertical_slab) · [Endsteinziegeltreppe](#block-qtcraft-end_stone_brick_stairs) · [Fichtenholzdruckplatte](#block-qtcraft-spruce_pressure_plate) · [Fichtenholzknopf](#block-qtcraft-spruce_button) · [Fichtenstufe](#block-qtcraft-spruce_slab) · [Fichtenstufe (senkrecht)](#block-qtcraft-spruce_vertical_slab) · [Fichtentreppe](#block-qtcraft-spruce_stairs) · [Fichtenzaun](#block-qtcraft-spruce_fence) · [Fichtenzauntor](#block-qtcraft-spruce_fence_gate) · [Gelber Teppich](#block-qtcraft-yellow_wool_carpet) · [Geschnittene Sandsteinstufe](#block-qtcraft-cut_sandstone_slab) · [Geschnittene Sandsteinstufe (senkrecht)](#block-qtcraft-cut_sandstone_vertical_slab) · [Glatte Quarzstufe](#block-qtcraft-smooth_quartz_slab) · [Glatte Quarzstufe (senkrecht)](#block-qtcraft-smooth_quartz_vertical_slab) · [Glatte Quarztreppe](#block-qtcraft-smooth_quartz_stairs) · [Glatte Steinstufe](#block-qtcraft-smooth_stone_slab) · [Glatte Steinstufe (senkrecht)](#block-qtcraft-smooth_stone_vertical_slab) · [Glatter Sandsteinmauer](#block-qtcraft-smooth_sandstone_wall) · [Glatter Sandsteinstufe](#block-qtcraft-smooth_sandstone_slab) · [Glatter Sandsteinstufe (senkrecht)](#block-qtcraft-smooth_sandstone_vertical_slab) · [Glatter Sandsteintreppe](#block-qtcraft-smooth_sandstone_stairs) · [Glattsteinstufe](#block-qtcraft-polished_stone_slab) · [Glattsteinstufe (senkrecht)](#block-qtcraft-polished_stone_vertical_slab) · [Glattsteintreppe](#block-qtcraft-polished_stone_stairs) · [Grauer Teppich](#block-qtcraft-gray_wool_carpet) · [Grüner Teppich](#block-qtcraft-green_wool_carpet) · [Hellblauer Teppich](#block-qtcraft-light_blue_wool_carpet) · [Hellgrauer Teppich](#block-qtcraft-light_gray_wool_carpet) · [Hellgrüner Teppich](#block-qtcraft-lime_wool_carpet) · [Karmesinholzdruckplatte](#block-qtcraft-crimson_pressure_plate) · [Karmesinholzknopf](#block-qtcraft-crimson_button) · [Karmesinstufe](#block-qtcraft-crimson_slab) · [Karmesinstufe (senkrecht)](#block-qtcraft-crimson_vertical_slab) · [Karmesintreppe](#block-qtcraft-crimson_stairs) · [Karmesinzaun](#block-qtcraft-crimson_fence) · [Karmesinzauntor](#block-qtcraft-crimson_fence_gate) · [Lehmziegelmauer](#block-qtcraft-mud_bricks_wall) · [Lehmziegelstufe](#block-qtcraft-mud_bricks_slab) · [Lehmziegelstufe (senkrecht)](#block-qtcraft-mud_bricks_vertical_slab) · [Lehmziegeltreppe](#block-qtcraft-mud_bricks_stairs) · [Magentafarbener Teppich](#block-qtcraft-magenta_wool_carpet) · [Netherziegelmauer](#block-qtcraft-nether_brick_wall) · [Netherziegelstufe](#block-qtcraft-nether_brick_slab) · [Netherziegelstufe (senkrecht)](#block-qtcraft-nether_brick_vertical_slab) · [Netherziegeltreppe](#block-qtcraft-nether_brick_stairs) · [Orangefarbener Teppich](#block-qtcraft-orange_wool_carpet) · [Polierte Schwarzsteinmauer](#block-qtcraft-polished_blackstone_wall) · [Polierte Schwarzsteinstufe](#block-qtcraft-polished_blackstone_slab) · [Polierte Schwarzsteinstufe (senkrecht)](#block-qtcraft-polished_blackstone_vertical_slab) · [Polierte Schwarzsteintreppe](#block-qtcraft-polished_blackstone_stairs) · [Polierte Schwarzsteinziegelmauer](#block-qtcraft-polished_blackstone_brick_wall) · [Polierte Schwarzsteinziegelstufe](#block-qtcraft-polished_blackstone_brick_slab) · [Polierte Schwarzsteinziegelstufe (senkrecht)](#block-qtcraft-polished_blackstone_brick_vertical_slab) · [Polierte Schwarzsteinziegeltreppe](#block-qtcraft-polished_blackstone_brick_stairs) · [Purpurstufe](#block-qtcraft-purpur_slab) · [Purpurstufe (senkrecht)](#block-qtcraft-purpur_vertical_slab) · [Purpurtreppe](#block-qtcraft-purpur_stairs) · [Quarzstufe](#block-qtcraft-quartz_slab) · [Quarzstufe (senkrecht)](#block-qtcraft-quartz_vertical_slab) · [Quarztreppe](#block-qtcraft-quartz_stairs) · [Rosafarbener Teppich](#block-qtcraft-pink_wool_carpet) · [Rote Netherziegelmauer](#block-qtcraft-red_nether_brick_wall) · [Rote Netherziegelstufe](#block-qtcraft-red_nether_brick_slab) · [Rote Netherziegelstufe (senkrecht)](#block-qtcraft-red_nether_brick_vertical_slab) · [Rote Netherziegeltreppe](#block-qtcraft-red_nether_brick_stairs) · [Roter Teppich](#block-qtcraft-red_wool_carpet) · [Sandsteinmauer](#block-qtcraft-sandstone_wall) · [Sandsteinstufe](#block-qtcraft-sandstone_slab) · [Sandsteinstufe (senkrecht)](#block-qtcraft-sandstone_vertical_slab) · [Sandsteintreppe](#block-qtcraft-sandstone_stairs) · [Schwarzer Teppich](#block-qtcraft-black_wool_carpet) · [Schwarzsteinmauer](#block-qtcraft-blackstone_wall) · [Schwarzsteinstufe](#block-qtcraft-blackstone_slab) · [Schwarzsteinstufe (senkrecht)](#block-qtcraft-blackstone_vertical_slab) · [Schwarzsteintreppe](#block-qtcraft-blackstone_stairs) · [Steinstufe](#block-qtcraft-stone_slab) · [Steinstufe (senkrecht)](#block-qtcraft-stone_vertical_slab) · [Steintreppe](#block-qtcraft-stone_stairs) · [Steinziegelmauer](#block-qtcraft-stone_bricks_wall) · [Steinziegelstufe](#block-qtcraft-stone_bricks_slab) · [Steinziegelstufe (senkrecht)](#block-qtcraft-stone_bricks_vertical_slab) · [Steinziegeltreppe](#block-qtcraft-stone_bricks_stairs) · [Türkiser Teppich](#block-qtcraft-cyan_wool_carpet) · [Violetter Teppich](#block-qtcraft-purple_wool_carpet) · [Weißer Teppich](#block-qtcraft-white_wool_carpet) · [Wirrholzdruckplatte](#block-qtcraft-warped_pressure_plate) · [Wirrholzknopf](#block-qtcraft-warped_button) · [Wirrstufe](#block-qtcraft-warped_slab) · [Wirrstufe (senkrecht)](#block-qtcraft-warped_vertical_slab) · [Wirrtreppe](#block-qtcraft-warped_stairs) · [Wirrzaun](#block-qtcraft-warped_fence) · [Wirrzauntor](#block-qtcraft-warped_fence_gate) · [Ziegelmauer](#block-qtcraft-brick_wall) · [Ziegelstufe](#block-qtcraft-brick_slab) · [Ziegelstufe (senkrecht)](#block-qtcraft-brick_vertical_slab) · [Ziegeltreppe](#block-qtcraft-brick_stairs)
 
 ## QtCraft
 
@@ -1296,6 +1296,222 @@ Ein Tor im Zaun: Benutzen öffnet oder schließt es. Offene Tore lassen alles du
 **Schneller mit**
 
 [Goldaxt](tools.md#item-qtcraft-golden_axe) (Stufe 1), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Stufe 1), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Stufe 2), [Eisenaxt](tools.md#item-qtcraft-iron_axe) (Stufe 3), [Diamantaxt](tools.md#item-qtcraft-diamond_axe) (Stufe 4), [Netheritaxt](tools.md#item-qtcraft-netherite_axe) (Stufe 5)
+
+### <a id="block-qtcraft-end_stone_brick_wall"></a>Endsteinziegelmauer
+
+Mauern verbinden sich miteinander und mit vollen festen Blöcken; in geraden Reihen fehlt der Pfosten. Niemand springt darüber.
+
+| | |
+|---|---|
+| ID | `qtcraft:end_stone_brick_wall` |
+| Härte | 3 |
+| Abbauen mit der Hand | 15 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,38 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Endsteinziegelmauer](#block-qtcraft-end_stone_brick_wall) |
+| Beute ohne passendes Werkzeug | nichts |
+| Lichtdämpfung | 0 von 15 |
+| Hergestellt aus | [Endsteinziegel](blocks.md#block-qtcraft-end_stone_bricks) |
+| Art des Bauteils | Mauer |
+| Verbindet sich mit | Mauern, volle feste Blöcke |
+| Klang | Stein |
+| Zustände | east (false, true); north (false, true); south (false, true); up (true, false); west (false, true) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Endsteinziegel](blocks.md#block-qtcraft-end_stone_bricks) | [Endsteinziegel](blocks.md#block-qtcraft-end_stone_bricks) | [Endsteinziegel](blocks.md#block-qtcraft-end_stone_bricks) | 6 × [Endsteinziegelmauer](#block-qtcraft-end_stone_brick_wall) |
+| [Endsteinziegel](blocks.md#block-qtcraft-end_stone_bricks) | [Endsteinziegel](blocks.md#block-qtcraft-end_stone_bricks) | [Endsteinziegel](blocks.md#block-qtcraft-end_stone_bricks) |  |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Endsteinziegel](blocks.md#block-qtcraft-end_stone_bricks) | [Endsteinziegelmauer](#block-qtcraft-end_stone_brick_wall) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Endstein](blocks.md#block-qtcraft-end_stone) | [Endsteinziegelmauer](#block-qtcraft-end_stone_brick_wall) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-end_stone_brick_slab"></a>Endsteinziegelstufe
+
+Ein halber Block. Die angeklickte Hälfte entscheidet, ob sie unten oder oben liegt; eine zweite Stufe auf der freien Hälfte ergibt eine volle Doppelstufe.
+
+| | |
+|---|---|
+| ID | `qtcraft:end_stone_brick_slab` |
+| Härte | 3 |
+| Abbauen mit der Hand | 15 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,38 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Endsteinziegelstufe](#block-qtcraft-end_stone_brick_slab) |
+| Beute ohne passendes Werkzeug | nichts |
+| Lichtdämpfung | nur an den Seiten, die seine Form ganz bedeckt |
+| Hergestellt aus | [Endsteinziegel](blocks.md#block-qtcraft-end_stone_bricks) |
+| Art des Bauteils | Stufe |
+| Klang | Stein |
+| Zustände | type (bottom, top, double) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Endsteinziegel](blocks.md#block-qtcraft-end_stone_bricks) | [Endsteinziegel](blocks.md#block-qtcraft-end_stone_bricks) | [Endsteinziegel](blocks.md#block-qtcraft-end_stone_bricks) | 6 × [Endsteinziegelstufe](#block-qtcraft-end_stone_brick_slab) |
+
+*Handwerksraster*
+
+| 1 | → |
+|---|---|
+| [Endsteinziegelstufe (senkrecht)](#block-qtcraft-end_stone_brick_vertical_slab) | [Endsteinziegelstufe](#block-qtcraft-end_stone_brick_slab) |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Endsteinziegel](blocks.md#block-qtcraft-end_stone_bricks) | 2 × [Endsteinziegelstufe](#block-qtcraft-end_stone_brick_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Endstein](blocks.md#block-qtcraft-end_stone) | 2 × [Endsteinziegelstufe](#block-qtcraft-end_stone_brick_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+**Wird verwendet für**
+
+[Endsteinziegelstufe (senkrecht)](#block-qtcraft-end_stone_brick_vertical_slab)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-end_stone_brick_vertical_slab"></a>Endsteinziegelstufe (senkrecht)
+
+Ein halber Block, aufrecht an einer Seite seiner Zelle: Er lehnt an der angeklickten Fläche, auf Boden oder Decke steht er auf der Seite in Blickrichtung. Ein zweiter, der in die andere Richtung zeigt, füllt die Zelle. Drei übereinander gelegte Stufen ergeben drei senkrechte Stufen, eine senkrechte Stufe ergibt wieder eine Stufe.
+
+| | |
+|---|---|
+| ID | `qtcraft:end_stone_brick_vertical_slab` |
+| Härte | 3 |
+| Abbauen mit der Hand | 15 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,38 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Endsteinziegelstufe (senkrecht)](#block-qtcraft-end_stone_brick_vertical_slab) |
+| Beute ohne passendes Werkzeug | nichts |
+| Lichtdämpfung | nur an den Seiten, die seine Form ganz bedeckt |
+| Hergestellt aus | [Endsteinziegel](blocks.md#block-qtcraft-end_stone_bricks) |
+| Art des Bauteils | Vertical slab |
+| Klang | Stein |
+| Zustände | double (false, true); facing (north, east, south, west) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | → |
+|---|---|
+| [Endsteinziegelstufe](#block-qtcraft-end_stone_brick_slab) | 3 × [Endsteinziegelstufe (senkrecht)](#block-qtcraft-end_stone_brick_vertical_slab) |
+| [Endsteinziegelstufe](#block-qtcraft-end_stone_brick_slab) |  |
+| [Endsteinziegelstufe](#block-qtcraft-end_stone_brick_slab) |  |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Endsteinziegel](blocks.md#block-qtcraft-end_stone_bricks) | 2 × [Endsteinziegelstufe (senkrecht)](#block-qtcraft-end_stone_brick_vertical_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Endstein](blocks.md#block-qtcraft-end_stone) | 2 × [Endsteinziegelstufe (senkrecht)](#block-qtcraft-end_stone_brick_vertical_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+**Wird verwendet für**
+
+[Endsteinziegelstufe](#block-qtcraft-end_stone_brick_slab)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-end_stone_brick_stairs"></a>Endsteinziegeltreppe
+
+Treppen zeigen beim Setzen von dir weg; auf der oberen Hälfte einer Fläche gesetzt hängen sie kopfüber. Man geht sie ohne Springen hinauf. Neben anderen Treppen bilden sie Ecken: eine quer gestellte Treppe vor einer Treppe ergibt eine Außenecke, eine quer gestellte dahinter eine Innenecke, wie bei Dächern.
+
+| | |
+|---|---|
+| ID | `qtcraft:end_stone_brick_stairs` |
+| Härte | 3 |
+| Abbauen mit der Hand | 15 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,38 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Endsteinziegeltreppe](#block-qtcraft-end_stone_brick_stairs) |
+| Beute ohne passendes Werkzeug | nichts |
+| Lichtdämpfung | nur an den Seiten, die seine Form ganz bedeckt |
+| Hergestellt aus | [Endsteinziegel](blocks.md#block-qtcraft-end_stone_bricks) |
+| Art des Bauteils | Treppe |
+| Klang | Stein |
+| Zustände | facing (north, east, south, west); half (bottom, top); shape (straight, inner_left, inner_right, outer_left, outer_right) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Endsteinziegel](blocks.md#block-qtcraft-end_stone_bricks) | · | · | 4 × [Endsteinziegeltreppe](#block-qtcraft-end_stone_brick_stairs) |
+| [Endsteinziegel](blocks.md#block-qtcraft-end_stone_bricks) | [Endsteinziegel](blocks.md#block-qtcraft-end_stone_bricks) | · |  |
+| [Endsteinziegel](blocks.md#block-qtcraft-end_stone_bricks) | [Endsteinziegel](blocks.md#block-qtcraft-end_stone_bricks) | [Endsteinziegel](blocks.md#block-qtcraft-end_stone_bricks) |  |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Endsteinziegel](blocks.md#block-qtcraft-end_stone_bricks) | [Endsteinziegeltreppe](#block-qtcraft-end_stone_brick_stairs) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Endstein](blocks.md#block-qtcraft-end_stone) | [Endsteinziegeltreppe](#block-qtcraft-end_stone_brick_stairs) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
 
 ### <a id="block-qtcraft-spruce_pressure_plate"></a>Fichtenholzdruckplatte
 
@@ -3498,6 +3714,147 @@ Treppen zeigen beim Setzen von dir weg; auf der oberen Hälfte einer Fläche ges
 | 1 | → |
 |---|---|
 | [Polierter Schwarzstein](blocks.md#block-qtcraft-polished_blackstone) | [Polierte Schwarzsteinziegeltreppe](#block-qtcraft-polished_blackstone_brick_stairs) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-purpur_slab"></a>Purpurstufe
+
+Ein halber Block. Die angeklickte Hälfte entscheidet, ob sie unten oder oben liegt; eine zweite Stufe auf der freien Hälfte ergibt eine volle Doppelstufe.
+
+| | |
+|---|---|
+| ID | `qtcraft:purpur_slab` |
+| Härte | 1,5 |
+| Abbauen mit der Hand | 7,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,19 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Purpurstufe](#block-qtcraft-purpur_slab) |
+| Beute ohne passendes Werkzeug | nichts |
+| Lichtdämpfung | nur an den Seiten, die seine Form ganz bedeckt |
+| Hergestellt aus | [Purpurblock](blocks.md#block-qtcraft-purpur_block) |
+| Art des Bauteils | Stufe |
+| Klang | Stein |
+| Zustände | type (bottom, top, double) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Purpurblock](blocks.md#block-qtcraft-purpur_block) | [Purpurblock](blocks.md#block-qtcraft-purpur_block) | [Purpurblock](blocks.md#block-qtcraft-purpur_block) | 6 × [Purpurstufe](#block-qtcraft-purpur_slab) |
+
+*Handwerksraster*
+
+| 1 | → |
+|---|---|
+| [Purpurstufe (senkrecht)](#block-qtcraft-purpur_vertical_slab) | [Purpurstufe](#block-qtcraft-purpur_slab) |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Purpurblock](blocks.md#block-qtcraft-purpur_block) | 2 × [Purpurstufe](#block-qtcraft-purpur_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+**Wird verwendet für**
+
+[Purpursäule](blocks.md#block-qtcraft-purpur_pillar), [Purpurstufe (senkrecht)](#block-qtcraft-purpur_vertical_slab)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-purpur_vertical_slab"></a>Purpurstufe (senkrecht)
+
+Ein halber Block, aufrecht an einer Seite seiner Zelle: Er lehnt an der angeklickten Fläche, auf Boden oder Decke steht er auf der Seite in Blickrichtung. Ein zweiter, der in die andere Richtung zeigt, füllt die Zelle. Drei übereinander gelegte Stufen ergeben drei senkrechte Stufen, eine senkrechte Stufe ergibt wieder eine Stufe.
+
+| | |
+|---|---|
+| ID | `qtcraft:purpur_vertical_slab` |
+| Härte | 1,5 |
+| Abbauen mit der Hand | 7,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,19 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Purpurstufe (senkrecht)](#block-qtcraft-purpur_vertical_slab) |
+| Beute ohne passendes Werkzeug | nichts |
+| Lichtdämpfung | nur an den Seiten, die seine Form ganz bedeckt |
+| Hergestellt aus | [Purpurblock](blocks.md#block-qtcraft-purpur_block) |
+| Art des Bauteils | Vertical slab |
+| Klang | Stein |
+| Zustände | double (false, true); facing (north, east, south, west) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | → |
+|---|---|
+| [Purpurstufe](#block-qtcraft-purpur_slab) | 3 × [Purpurstufe (senkrecht)](#block-qtcraft-purpur_vertical_slab) |
+| [Purpurstufe](#block-qtcraft-purpur_slab) |  |
+| [Purpurstufe](#block-qtcraft-purpur_slab) |  |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Purpurblock](blocks.md#block-qtcraft-purpur_block) | 2 × [Purpurstufe (senkrecht)](#block-qtcraft-purpur_vertical_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+**Wird verwendet für**
+
+[Purpurstufe](#block-qtcraft-purpur_slab)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-purpur_stairs"></a>Purpurtreppe
+
+Treppen zeigen beim Setzen von dir weg; auf der oberen Hälfte einer Fläche gesetzt hängen sie kopfüber. Man geht sie ohne Springen hinauf. Neben anderen Treppen bilden sie Ecken: eine quer gestellte Treppe vor einer Treppe ergibt eine Außenecke, eine quer gestellte dahinter eine Innenecke, wie bei Dächern.
+
+| | |
+|---|---|
+| ID | `qtcraft:purpur_stairs` |
+| Härte | 1,5 |
+| Abbauen mit der Hand | 7,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,19 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Purpurtreppe](#block-qtcraft-purpur_stairs) |
+| Beute ohne passendes Werkzeug | nichts |
+| Lichtdämpfung | nur an den Seiten, die seine Form ganz bedeckt |
+| Hergestellt aus | [Purpurblock](blocks.md#block-qtcraft-purpur_block) |
+| Art des Bauteils | Treppe |
+| Klang | Stein |
+| Zustände | facing (north, east, south, west); half (bottom, top); shape (straight, inner_left, inner_right, outer_left, outer_right) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Purpurblock](blocks.md#block-qtcraft-purpur_block) | · | · | 4 × [Purpurtreppe](#block-qtcraft-purpur_stairs) |
+| [Purpurblock](blocks.md#block-qtcraft-purpur_block) | [Purpurblock](blocks.md#block-qtcraft-purpur_block) | · |  |
+| [Purpurblock](blocks.md#block-qtcraft-purpur_block) | [Purpurblock](blocks.md#block-qtcraft-purpur_block) | [Purpurblock](blocks.md#block-qtcraft-purpur_block) |  |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Purpurblock](blocks.md#block-qtcraft-purpur_block) | [Purpurtreppe](#block-qtcraft-purpur_stairs) |
 
 [Steinschneider](blocks.md#block-qtcraft-stonecutter)
 

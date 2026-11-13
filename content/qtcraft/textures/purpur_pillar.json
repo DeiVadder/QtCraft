@@ -1,0 +1,8 @@
+{
+    "name": "purpur_pillar",
+    "pattern": "log_side",
+    "primary": "#b48ab4",
+    "secondary": "#8b648c",
+    "variation": 0.04,
+    "seed": 9321
+}

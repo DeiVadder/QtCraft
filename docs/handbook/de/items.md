@@ -573,16 +573,28 @@ Lässt sich an die Seite eines festen Blocks hängen: Es nimmt eines der größt
 
 ### <a id="item-qtcraft-popped_chorus_fruit"></a>Geplatzte Chorusfrucht
 
-Chorusfrucht, in der Hitze eines Ofens aufgeplatzt. Mit Leerstaub ergibt sie Leere-Membran. Die Choruspflanze selbst wartet noch auf den äußeren Inseln des Endes.
+Chorusfrucht, in der Hitze eines Ofens aufgeplatzt. Vier ergeben vier Purpurblöcke, eine unter einer Glutrute vier Endstäbe, und mit Leerstaub ergibt sie Leere-Membran.
 
 | | |
 |---|---|
 | ID | `qtcraft:popped_chorus_fruit` |
 | Stapelgröße | 64 |
 
+**Im Ofen hergestellt**
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Chorusfrucht](food.md#item-qtcraft-chorus_fruit) | [Geplatzte Chorusfrucht](#item-qtcraft-popped_chorus_fruit) |
+
+[Ofen](blocks.md#block-qtcraft-furnace)
+
+[Brennstoffe](tables.md#table-fuels)
+
 **Wird verwendet für**
 
-[Leere-Membran](#item-qtcraft-void_membrane)
+[Endstab](blocks.md#block-qtcraft-end_rod), [Leere-Membran](#item-qtcraft-void_membrane), [Purpurblock](blocks.md#block-qtcraft-purpur_block)
 
 ### <a id="item-qtcraft-glass_bottle"></a>Glasflasche
 
@@ -644,7 +656,7 @@ Der heiße Kern eines Glutgeists, nur von einem, den ein Spieler besiegt. Im Ofe
 
 **Wird verwendet für**
 
-[Braustand](blocks.md#block-qtcraft-brewing_stand), [Glutstaub](#item-qtcraft-ember_dust)
+[Braustand](blocks.md#block-qtcraft-brewing_stand), [Endstab](blocks.md#block-qtcraft-end_rod), [Glutstaub](#item-qtcraft-ember_dust)
 
 **Droppt aus**
 

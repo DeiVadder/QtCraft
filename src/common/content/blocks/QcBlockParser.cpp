@@ -26,6 +26,8 @@
 
 #include <algorithm>
 #include <array>
+#include <optional>
+#include <utility>
 
 using namespace Qt::StringLiterals;
 
@@ -54,6 +56,14 @@ bool isCross(const QcBlockDefinition &block)
 }
 
 
+// The value `name` stands for in `table`; none when it names none.
+template<typename Value, std::size_t count>
+[[nodiscard]] std::optional<Value> named(const std::array<std::pair<QStringView, Value>, count> &table, const QString &name)
+{
+    const auto found = std::ranges::find_if(table, [&name](const auto &entry) { return entry.first == name; });
+    return found != table.end() ? std::optional<Value>(found->second) : std::nullopt;
+}
+
 // Whether the block has the state property `name` with all of `values`.
 bool hasValues(const QcBlockDefinition &block, const QString &name, const QStringList &values)
 {
@@ -69,7 +79,7 @@ public:
     BlockReader(const QJsonObject &json, const QString &packNamespace)
         : m_json(json)
         , m_namespace(packNamespace)
-        , m_reader{json, u"block"_s, {}}
+        , m_reader(json, u"block"_s, {})
     {
     }
 
@@ -101,8 +111,8 @@ private:
 
     const QJsonObject &m_json;
     const QString &m_namespace;
-    QcJsonFieldReader m_reader;
-    QcBlockDefinition m_block;
+    QcJsonFieldReader m_reader; // NOLINT(qc-member-access): the field reader of this parse; every read step goes through it
+    QcBlockDefinition m_block; // NOLINT(qc-member-access): the definition this parse fills field by field and returns
 };
 
 // "cube" and "cross" always name the base shapes; other names resolve in the pack's namespace.
@@ -192,15 +202,12 @@ void BlockReader::readPlacementFields()
         m_reader.fail(u"a bed needs the states 'part' (foot, head) and 'facing' (north, east, south, west)"_s);
     }
 
-    const QString facing = m_reader.string(u"facing"_s, u"away"_s);
-    if (facing == u"toward"_s) {
-        m_block.facingRule = QcFacingRule::Toward;
-    } else if (facing == u"into"_s) {
-        m_block.facingRule = QcFacingRule::Into;
-    } else if (facing == u"against"_s) {
-        m_block.facingRule = QcFacingRule::Against;
-    } else if (facing != u"away"_s) {
-        m_reader.fail(u"'facing' must be away, toward, into or against"_s);
+    static constexpr std::array<std::pair<QStringView, QcFacingRule>, 5> facings{
+        {{u"away", QcFacingRule::Away}, {u"toward", QcFacingRule::Toward}, {u"into", QcFacingRule::Into}, {u"against", QcFacingRule::Against}, {u"out", QcFacingRule::Out}}};
+    const std::optional<QcFacingRule> facing = named(facings, m_reader.string(u"facing"_s, u"away"_s));
+    m_block.facingRule = facing.value_or(QcFacingRule::Away);
+    if (!facing) {
+        m_reader.fail(u"'facing' must be away, toward, into, against or out"_s);
     }
 
     static constexpr std::array<QStringView, 5> stairShapes{u"straight", u"inner_left", u"inner_right", u"outer_left", u"outer_right"};
@@ -208,16 +215,12 @@ void BlockReader::readPlacementFields()
     m_block.stairs = stairShape && hasValues(m_block, u"half"_s, {u"bottom"_s, u"top"_s})
                      && hasValues(m_block, u"facing"_s, {u"north"_s, u"east"_s, u"south"_s, u"west"_s});
 
-    const QString support = m_reader.string(u"support"_s, isCross(m_block) ? u"below"_s : u"none"_s);
-    if (support == u"below"_s) {
-        m_block.support = QcBlockSupport::Below;
-    } else if (support == u"above"_s) {
-        m_block.support = QcBlockSupport::Above;
-    } else if (support == u"attached"_s) {
-        m_block.support = QcBlockSupport::Attached;
-    } else if (support == u"portal"_s) {
-        m_block.support = QcBlockSupport::Portal;
-    } else if (support != u"none"_s) {
+    static constexpr std::array<std::pair<QStringView, QcBlockSupport>, 5> supports{
+        {{u"none", QcBlockSupport::None}, {u"below", QcBlockSupport::Below}, {u"above", QcBlockSupport::Above},
+         {u"attached", QcBlockSupport::Attached}, {u"portal", QcBlockSupport::Portal}}};
+    const std::optional<QcBlockSupport> support = named(supports, m_reader.string(u"support"_s, isCross(m_block) ? u"below"_s : u"none"_s));
+    m_block.support = support.value_or(QcBlockSupport::None);
+    if (!support) {
         m_reader.fail(u"'support' must be none, below, above, attached or portal"_s);
     }
 }
@@ -517,8 +520,8 @@ void BlockReader::readGround()
     }
 
     m_block.groundLiquid = m_reader.name(u"groundLiquid"_s, m_namespace);
-    if ((!m_block.groundBlocks.isEmpty() || !m_block.groundLiquid.isEmpty()) && m_block.support != QcBlockSupport::Below) {
-        m_reader.fail(u"'ground' and 'groundLiquid' need 'support': \"below\""_s);
+    if ((!m_block.groundBlocks.isEmpty() || !m_block.groundLiquid.isEmpty()) && m_block.support != QcBlockSupport::Below && !m_block.chorus.isChorus()) {
+        m_reader.fail(u"'ground' and 'groundLiquid' need 'support': \"below\" or 'chorus'"_s);
     }
 }
 
@@ -613,6 +616,10 @@ void BlockReader::readNamedObjects()
         m_block.spawner = QcSpawnerParser::parseSpawner(nested, m_namespace);
     });
     m_reader.nestedObject(u"sapling"_s, [this](const QJsonObject &object, QcJsonFieldReader &nested) { readSapling(object, nested); });
+    m_reader.nestedObject(u"chorus"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
+        m_block.chorus.flower = nested.boolean(u"flower"_s, false);
+        m_block.chorus.plant = nested.name(u"plant"_s, m_namespace, m_block.name);
+    });
     m_reader.nestedObject(u"anvilSwap"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) { readAnvilSwap(nested); });
     m_reader.nestedObject(u"sign"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
         m_block.sign.lines = nested.integer(u"lines"_s, QcSignDefinition::maxLines, 1, QcSignDefinition::maxLines);

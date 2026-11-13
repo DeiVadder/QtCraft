@@ -1,8 +1,8 @@
 {
     "name": "popped_chorus_fruit",
-    "pattern": "lump",
-    "primary": "#b48ab4",
-    "secondary": "#6e4a72",
-    "variation": 0.1,
+    "pattern": "popped_fruit",
+    "primary": "#b58eb6",
+    "secondary": "#5a3a5e",
+    "variation": 0.08,
     "seed": 9304
 }

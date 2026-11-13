@@ -7,12 +7,12 @@ Everything the game contains, generated from the game's content data by `qtcraft
 ## Contents
 
 - [Basics](playing.md) – 45 entries
-- [Blocks](blocks.md) – 434 entries
-- [Building parts](parts.md) – 124 entries
+- [Blocks](blocks.md) – 440 entries
+- [Building parts](parts.md) – 131 entries
 - [Liquids](liquids.md) – 2 entries
 - [Items](items.md) – 255 entries
 - [Tools and armour](tools.md) – 51 entries
-- [Food](food.md) – 23 entries
+- [Food](food.md) – 24 entries
 - [Creatures](creatures.md) – 46 entries
 - [Biomes](biomes.md) – 28 entries
 - [World generation](worldgen.md) – 46 entries

@@ -13,6 +13,8 @@ target_sources(qc_common PRIVATE
 )
 target_sources(qc_common PRIVATE
     blockrules/QcBlockRules.h blockrules/QcBlockRules.cpp
+    blockrules/QcChorusRules.h blockrules/QcChorusRules.cpp
+    blockrules/QcChorusSketch.h blockrules/QcChorusSketch.cpp
     blockrules/QcPortalShapes.h blockrules/QcPortalShapes.cpp
     blockrules/QcRails.h blockrules/QcRails.cpp
     blockrules/QcSafeStand.h blockrules/QcSafeStand.cpp
@@ -22,6 +24,7 @@ target_sources(qc_common PRIVATE
 target_sources(qc_common PRIVATE
     content/blockbehaviour/QcBlastDefinition.h
     content/blockbehaviour/QcBlastParser.h content/blockbehaviour/QcBlastParser.cpp
+    content/blockbehaviour/QcChorusDefinition.h
     content/blockbehaviour/QcFireDefinition.h
     content/blockbehaviour/QcHangingDefinition.h
     content/blockbehaviour/QcHangingParser.h content/blockbehaviour/QcHangingParser.cpp

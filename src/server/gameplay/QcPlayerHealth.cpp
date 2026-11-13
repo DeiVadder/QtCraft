@@ -14,6 +14,7 @@
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"
 #include "server/dimensions/QcPlayerTravel.h"
+#include "server/gameplay/QcSafeSpot.h"
 #include "server/gameplay/QcServerEffects.h"
 #include "server/gameplay/QcServerInventory.h"
 #include "server/gameplay/QcToolWear.h"
@@ -368,12 +369,17 @@ void QcPlayerHealth::consume(QcServerClient &client)
 
     // Full players do not eat (decision E-039), nor do players with frozen hunger (creative mode,
     // decision E-282): the survival values stay as they are and the food is not used up. Food that
-    // cures (honey, decision E-1284) is taken at full hunger too, as the role model's honey bottle.
-    if (client.dead || client.hunger.frozen() || !held || held->food <= 0) {
+    // cures (honey, decision E-1284) is taken at full hunger too, as the role model's honey bottle;
+    // food that is always edible (chorus fruit, decision E-1361) also with frozen hunger.
+    if (client.dead || !held || held->food <= 0 || (client.hunger.frozen() && !held->alwaysEdible)) {
         return;
     }
-    if (!client.hunger.eat(held->food, held->saturation)) {
-        if (held->cures.isEmpty()) {
+    const QcItemId item = client.inventory.slot(client.inventory.selectedHotbarSlot()).item;
+    if (held->teleports && m_state.clock().tick() < client.throwReady.value(item, 0)) {
+        return;
+    }
+    if (!client.hunger.frozen() && !client.hunger.eat(held->food, held->saturation)) {
+        if (held->cures.isEmpty() && !held->alwaysEdible) {
             return;
         }
         client.hunger.feed(0, QcHunger::mealSaturation(held->food, held->saturation));
@@ -387,15 +393,38 @@ void QcPlayerHealth::consume(QcServerClient &client)
     if (cured) {
         sendHealth(client);
     }
-    // Soup leaves its bowl behind (decision E-212).
+    // Soup leaves its bowl behind (decision E-212). Creative players keep what they eat.
     if (!held->emptiesTo.isEmpty() && m_state.content().itemId(held->emptiesTo)) {
         m_inventory.exchangeHeld(client, held->emptiesTo);
-    } else {
+    } else if (!client.rules().infiniteItems) {
         client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
     }
     m_sounds.play(QString::fromLatin1(QcSoundKeys::playerEat), client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0});
+    if (held->teleports) {
+        teleportEater(client, *held->teleports, item);
+    }
     sendFood(client);
     m_inventory.send(client);
+}
+
+void QcPlayerHealth::teleportEater(QcServerClient &client, const QcEatTeleport &teleport, QcItemId item)
+{
+    // The cooldown starts whether a place is found or not, as in the role model.
+    client.throwReady.insert(item, m_state.clock().tick() + static_cast<quint64>(std::lround(teleport.cooldownSeconds / QcPhysics::tickDuration)));
+
+    QcServerDimension &dimension = m_state.dimensionOf(client);
+    const QcSafeSpot::Search search{.range = teleport.range, .attempts = teleport.attempts, .cells = QcSafeSpot::cellsOf(QcPhysics::playerHeight)};
+    const std::optional<QcVec3> place = QcSafeSpot::randomAround(dimension.world(), client.motion.position, search, m_state.random());
+    if (!place) {
+        return;
+    }
+    if (!teleport.sound.isEmpty()) {
+        m_sounds.play(teleport.sound, client.motion.position);
+    }
+    QcPlayerTravel::move(m_state, client, dimension, *place);
+    if (!teleport.sound.isEmpty()) {
+        m_sounds.play(teleport.sound, *place);
+    }
 }
 
 void QcPlayerHealth::drink(QcServerClient &client, const QcItemDefinition &held)

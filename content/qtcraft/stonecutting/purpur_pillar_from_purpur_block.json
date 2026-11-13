@@ -1,0 +1,8 @@
+{
+    "name": "purpur_pillar_from_purpur_block",
+    "input": "purpur_block",
+    "result": {
+        "item": "purpur_pillar",
+        "count": 1
+    }
+}

@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "common/blockrules/QcChorusSketch.h"
 #include "common/content/blocks/QcBlockDefinition.h"
 
 #include <QStringList>
@@ -12,7 +13,8 @@
 class QcContentRegistry;
 
 /*! \brief The block states the generator of the end places (decision E-1181), looked up once by
-    name in the content: the rock of the islands, the pillars, the exit portal and the cages.
+    name in the content: the rock of the islands, the pillars, the exit portal, the cages
+    and the chorus plants.
 
     A state the content lacks becomes air and is named in warnings. */
 class QcEndBlocks
@@ -44,6 +46,11 @@ public:
 
     /*! Returns the torch hanging on the wall on side \a side of it. */
     [[nodiscard]] QcBlockId wallTorch(Side side) const;
+    /*! Returns the chorus stem joined to the sides whose bits \a joined sets: bit \c i for the
+        face \c {qcAllBlockFaces[i]} (decision E-1364). */
+    [[nodiscard]] QcBlockId chorusStem(int joined) const;
+    /*! Returns the chorus flower of \a age (0 to QcChorusSketch::deadAge). */
+    [[nodiscard]] QcBlockId chorusFlower(int age) const;
     /*! Returns what could not be found. */
     [[nodiscard]] const QStringList &warnings() const { return m_warnings; }
 
@@ -54,5 +61,7 @@ private:
     // Indexed by north + 2 east + 4 south + 8 west.
     std::array<QcBlockId, 16> m_bars{};
     std::array<QcBlockId, 4> m_torches{};
+    std::array<QcBlockId, 64> m_chorusStems{};
+    std::array<QcBlockId, QcChorusSketch::deadAge + 1> m_chorusFlowers{};
     QStringList m_warnings;
 };

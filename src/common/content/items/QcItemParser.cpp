@@ -29,7 +29,7 @@ public:
     ItemReader(const QJsonObject &json, const QString &packNamespace)
         : m_json(json)
         , m_namespace(packNamespace)
-        , m_reader{json, u"item"_s, {}}
+        , m_reader(json, u"item"_s, {})
     {
     }
 
@@ -47,8 +47,8 @@ private:
 
     const QJsonObject &m_json;
     const QString &m_namespace;
-    QcJsonFieldReader m_reader;
-    QcItemDefinition m_item;
+    QcJsonFieldReader m_reader; // NOLINT(qc-member-access): the field reader of this parse; every read step goes through it
+    QcItemDefinition m_item; // NOLINT(qc-member-access): the definition this parse fills field by field and returns
 };
 
 // What it does used on a block besides placing one: hoe, shovel, flint and steel, bone meal.
@@ -289,6 +289,16 @@ void ItemReader::parseBaseFields()
     m_item.food = static_cast<int>(std::lround(std::min(m_reader.number(u"food"_s, 0.0, 0.0, 100.0), static_cast<double>(QcItemDefinition::maxFood))));
     m_item.saturation = m_reader.number(u"saturation"_s, QcItemDefinition::defaultSaturationModifier, 0.0, QcItemDefinition::maxSaturationModifier);
     m_item.cures = QcContentFields::parseNames(u"cures"_s, m_namespace, m_reader);
+    m_item.alwaysEdible = m_reader.boolean(u"alwaysEdible"_s, false);
+    m_reader.nestedObject(u"teleports"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
+        m_item.teleports = QcEatTeleport{.range = nested.number(u"range"_s, 8.0, 1.0, 64.0),
+                                         .attempts = nested.integer(u"attempts"_s, 16, 1, 64),
+                                         .cooldownSeconds = nested.number(u"cooldownSeconds"_s, 1.0, 0.0, 60.0),
+                                         .sound = nested.name(u"sound"_s, m_namespace)};
+    });
+    if (m_item.teleports && m_item.food <= 0) {
+        m_reader.fail(u"'teleports' needs 'food'"_s);
+    }
     m_item.fuelSeconds = m_reader.number(u"fuelSeconds"_s, 0.0, 0.0, QcContentFields::maxFuelSeconds);
     m_item.tags = QcContentFields::parseTags(m_json.value(u"tags"_s), m_namespace, m_reader);
     m_item.scoops = m_reader.boolean(u"scoops"_s, false);

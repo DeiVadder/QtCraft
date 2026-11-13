@@ -2,7 +2,7 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [Apple](#item-qtcraft-apple) · [Baked potato](#item-qtcraft-baked_potato) · [Bread](#item-qtcraft-bread) · [Carrot](#item-qtcraft-carrot) · [Cooked chicken](#item-qtcraft-cooked_chicken) · [Cooked cod](#item-qtcraft-cooked_cod) · [Cooked mutton](#item-qtcraft-cooked_mutton) · [Cooked porkchop](#item-qtcraft-cooked_porkchop) · [Cooked salmon](#item-qtcraft-cooked_salmon) · [Golden carrot](#item-qtcraft-golden_carrot) · [Honey bottle](#item-qtcraft-honey_bottle) · [Melon slice](#item-qtcraft-melon_slice) · [Mushroom stew](#item-qtcraft-mushroom_stew) · [Potato](#item-qtcraft-potato) · [Pumpkin pie](#item-qtcraft-pumpkin_pie) · [Raw beef](#item-qtcraft-raw_beef) · [Raw chicken](#item-qtcraft-raw_chicken) · [Raw cod](#item-qtcraft-raw_cod) · [Raw mutton](#item-qtcraft-raw_mutton) · [Raw porkchop](#item-qtcraft-raw_porkchop) · [Raw salmon](#item-qtcraft-raw_salmon) · [Rotten flesh](#item-qtcraft-rotten_flesh) · [Steak](#item-qtcraft-cooked_beef)
+**QtCraft:** [Apple](#item-qtcraft-apple) · [Baked potato](#item-qtcraft-baked_potato) · [Bread](#item-qtcraft-bread) · [Carrot](#item-qtcraft-carrot) · [Chorus fruit](#item-qtcraft-chorus_fruit) · [Cooked chicken](#item-qtcraft-cooked_chicken) · [Cooked cod](#item-qtcraft-cooked_cod) · [Cooked mutton](#item-qtcraft-cooked_mutton) · [Cooked porkchop](#item-qtcraft-cooked_porkchop) · [Cooked salmon](#item-qtcraft-cooked_salmon) · [Golden carrot](#item-qtcraft-golden_carrot) · [Honey bottle](#item-qtcraft-honey_bottle) · [Melon slice](#item-qtcraft-melon_slice) · [Mushroom stew](#item-qtcraft-mushroom_stew) · [Potato](#item-qtcraft-potato) · [Pumpkin pie](#item-qtcraft-pumpkin_pie) · [Raw beef](#item-qtcraft-raw_beef) · [Raw chicken](#item-qtcraft-raw_chicken) · [Raw cod](#item-qtcraft-raw_cod) · [Raw mutton](#item-qtcraft-raw_mutton) · [Raw porkchop](#item-qtcraft-raw_porkchop) · [Raw salmon](#item-qtcraft-raw_salmon) · [Rotten flesh](#item-qtcraft-rotten_flesh) · [Steak](#item-qtcraft-cooked_beef)
 
 ## QtCraft
 
@@ -78,6 +78,32 @@ A snack and the seed of carrot plants. Pigs follow their love for it.
 **Dropped by**
 
 [Carrot crop](blocks.md#block-qtcraft-carrot_crop) (2–5×), [Husk](creatures.md#mob-qtcraft-husk) (2.5 %, player kills only), [Wild carrots](blocks.md#block-qtcraft-wild_carrots) (50 %), [Zombie](creatures.md#mob-qtcraft-zombie) (2.5 %, player kills only)
+
+### <a id="item-qtcraft-chorus_fruit"></a>Chorus fruit
+
+The fruit of the chorus plant. You can eat it even when you are full; it restores four food points and teleports you to a random place within eight blocks where you can stand, with sixteen tries. Afterwards it waits a second before you can eat the next one. Smelted, it pops.
+
+| | |
+|---|---|
+| ID | `qtcraft:chorus_fruit` |
+| Stack size | 64 |
+| Food | 4 food points |
+
+**Smelts into**
+
+*Furnace: 10 s per item, needs fuel*
+
+| 1 | → |
+|---|---|
+| [Chorus fruit](#item-qtcraft-chorus_fruit) | [Popped Chorus Fruit](items.md#item-qtcraft-popped_chorus_fruit) |
+
+[Furnace](blocks.md#block-qtcraft-furnace)
+
+[Fuels](tables.md#table-fuels)
+
+**Dropped by**
+
+[Chorus plant](blocks.md#block-qtcraft-chorus_plant) (50 %)
 
 ### <a id="item-qtcraft-cooked_chicken"></a>Cooked chicken
 

@@ -1,0 +1,21 @@
+{
+    "name": "end_rod",
+    "sound": "wood",
+    "shape": "end_rod",
+    "render": "cutout",
+    "opaque": false,
+    "lightOpacity": 0,
+    "light": 14,
+    "hardness": 0.0,
+    "facing": "out",
+    "states": {
+        "facing": ["up", "down", "north", "south", "east", "west"]
+    },
+    "itemTexture": "end_rod_item",
+    "textures": {
+        "all": "end_rod",
+        "slots": {
+            "base": "end_rod_base"
+        }
+    }
+}

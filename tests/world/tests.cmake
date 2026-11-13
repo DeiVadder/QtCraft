@@ -17,6 +17,7 @@ qc_add_test(test_body_push SOURCES world/test_body_push.cpp fixtures/QcTestWorld
 qc_add_test(test_flight SOURCES world/test_flight.cpp fixtures/QcTestWorld.h LIBRARIES qc_common)
 qc_add_test(test_glide_physics SOURCES world/test_glide_physics.cpp fixtures/QcTestWorld.h LIBRARIES qc_common)
 qc_add_test(test_plant_growth SOURCES world/test_plant_growth.cpp LIBRARIES qc_server TIMEOUT 300)
+qc_add_test(test_chorus_growth SOURCES world/test_chorus_growth.cpp fixtures/QcServerTestFixture.h LIBRARIES qc_server TIMEOUT 300)
 qc_add_test(test_honey_block SOURCES world/test_honey_block.cpp fixtures/QcServerTestFixture.h fixtures/QcTestCrafting.h fixtures/QcTestStage.h fixtures/QcTestWorld.h LIBRARIES qc_server TIMEOUT 300)
 qc_add_test(test_farming SOURCES world/test_farming.cpp LIBRARIES qc_server TIMEOUT 300)
 qc_add_test(test_server_light SOURCES world/test_server_light.cpp LIBRARIES qc_server TIMEOUT 600)

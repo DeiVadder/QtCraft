@@ -3,6 +3,7 @@
 
 #include "clientcore/textures/QcTextureRelief.h"
 
+#include "clientcore/textures/QcTextureEndPatterns.h"
 #include "clientcore/textures/QcTextureFungalPatterns.h"
 #include "clientcore/textures/QcTextureMasonryPatterns.h"
 #include "clientcore/textures/QcTextureRockPatterns.h"
@@ -26,7 +27,7 @@ constexpr double darkest = 0.6;
 
 Painter painterOf(QcTextureSpec::Pattern pattern)
 {
-    for (const std::span<const Entry> table : {qcRockSurfaces(), qcStoneSurfaces(), qcMasonrySurfaces(), qcFungalSurfaces()}) {
+    for (const std::span<const Entry> table : {qcRockSurfaces(), qcStoneSurfaces(), qcMasonrySurfaces(), qcFungalSurfaces(), qcEndSurfaces()}) {
         const auto it = std::ranges::find(table, pattern, &Entry::pattern);
         if (it != table.end()) {
             return it->painter;

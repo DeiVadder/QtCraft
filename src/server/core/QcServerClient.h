@@ -216,7 +216,8 @@ struct QcServerClient : QcEntity
     quint64 drawStart = 0;
     int drawSlot = -1;
     /*! The tick from which each thrown item may be thrown again (decision E-427,
-        QcPlayerThrows). */
+        QcPlayerThrows) and each item that teleports its eater may be eaten again (decision
+        E-1361). */
     QHash<QcItemId, quint64> throwReady;
     /*! The player's look: skin, cape and the rest others see. */
     QcAppearance appearance;

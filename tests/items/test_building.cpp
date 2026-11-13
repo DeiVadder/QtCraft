@@ -203,12 +203,12 @@ private slots:
         }
         for (const QString &stone : {u"cobblestone"_s, u"brick"_s, u"sandstone"_s, u"mud_bricks"_s, u"smooth_sandstone"_s, u"stone_bricks"_s,
                                      u"mossy_stone_bricks"_s, u"mossy_cobblestone"_s, u"nether_brick"_s, u"red_nether_brick"_s,
-                                     u"blackstone"_s, u"polished_blackstone"_s, u"polished_blackstone_brick"_s}) {
+                                     u"blackstone"_s, u"polished_blackstone"_s, u"polished_blackstone_brick"_s, u"end_stone_brick"_s}) {
             for (const QString &part : {u"stairs"_s, u"slab"_s, u"vertical_slab"_s, u"wall"_s}) {
                 expected.append(u"qtcraft:%1_%2"_s.arg(stone, part));
             }
         }
-        for (const QString &stone : {u"stone"_s, u"polished_stone"_s, u"quartz"_s, u"smooth_quartz"_s}) {
+        for (const QString &stone : {u"stone"_s, u"polished_stone"_s, u"quartz"_s, u"smooth_quartz"_s, u"purpur"_s}) {
             for (const QString &part : {u"stairs"_s, u"slab"_s, u"vertical_slab"_s}) {
                 expected.append(u"qtcraft:%1_%2"_s.arg(stone, part));
             }

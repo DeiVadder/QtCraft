@@ -2,7 +2,7 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [Birch button](#block-qtcraft-birch_button) · [Birch fence](#block-qtcraft-birch_fence) · [Birch fence gate](#block-qtcraft-birch_fence_gate) · [Birch pressure plate](#block-qtcraft-birch_pressure_plate) · [Birch slab](#block-qtcraft-birch_slab) · [Birch stairs](#block-qtcraft-birch_stairs) · [Birch vertical slab](#block-qtcraft-birch_vertical_slab) · [Black carpet](#block-qtcraft-black_wool_carpet) · [Blackstone slab](#block-qtcraft-blackstone_slab) · [Blackstone stairs](#block-qtcraft-blackstone_stairs) · [Blackstone vertical slab](#block-qtcraft-blackstone_vertical_slab) · [Blackstone wall](#block-qtcraft-blackstone_wall) · [Blue carpet](#block-qtcraft-blue_wool_carpet) · [Brick slab](#block-qtcraft-brick_slab) · [Brick stairs](#block-qtcraft-brick_stairs) · [Brick vertical slab](#block-qtcraft-brick_vertical_slab) · [Brick wall](#block-qtcraft-brick_wall) · [Brown carpet](#block-qtcraft-brown_wool_carpet) · [Cobblestone slab](#block-qtcraft-cobblestone_slab) · [Cobblestone stairs](#block-qtcraft-cobblestone_stairs) · [Cobblestone vertical slab](#block-qtcraft-cobblestone_vertical_slab) · [Cobblestone wall](#block-qtcraft-cobblestone_wall) · [Crimson button](#block-qtcraft-crimson_button) · [Crimson fence](#block-qtcraft-crimson_fence) · [Crimson fence gate](#block-qtcraft-crimson_fence_gate) · [Crimson pressure plate](#block-qtcraft-crimson_pressure_plate) · [Crimson slab](#block-qtcraft-crimson_slab) · [Crimson stairs](#block-qtcraft-crimson_stairs) · [Crimson vertical slab](#block-qtcraft-crimson_vertical_slab) · [Cut sandstone slab](#block-qtcraft-cut_sandstone_slab) · [Cut sandstone vertical slab](#block-qtcraft-cut_sandstone_vertical_slab) · [Cyan carpet](#block-qtcraft-cyan_wool_carpet) · [Gray carpet](#block-qtcraft-gray_wool_carpet) · [Green carpet](#block-qtcraft-green_wool_carpet) · [Jungle button](#block-qtcraft-jungle_button) · [Jungle fence](#block-qtcraft-jungle_fence) · [Jungle fence gate](#block-qtcraft-jungle_fence_gate) · [Jungle pressure plate](#block-qtcraft-jungle_pressure_plate) · [Jungle slab](#block-qtcraft-jungle_slab) · [Jungle stairs](#block-qtcraft-jungle_stairs) · [Jungle vertical slab](#block-qtcraft-jungle_vertical_slab) · [Light blue carpet](#block-qtcraft-light_blue_wool_carpet) · [Light gray carpet](#block-qtcraft-light_gray_wool_carpet) · [Lime carpet](#block-qtcraft-lime_wool_carpet) · [Magenta carpet](#block-qtcraft-magenta_wool_carpet) · [Mossy cobblestone slab](#block-qtcraft-mossy_cobblestone_slab) · [Mossy cobblestone stairs](#block-qtcraft-mossy_cobblestone_stairs) · [Mossy cobblestone vertical slab](#block-qtcraft-mossy_cobblestone_vertical_slab) · [Mossy cobblestone wall](#block-qtcraft-mossy_cobblestone_wall) · [Mossy stone brick slab](#block-qtcraft-mossy_stone_bricks_slab) · [Mossy stone brick stairs](#block-qtcraft-mossy_stone_bricks_stairs) · [Mossy stone brick vertical slab](#block-qtcraft-mossy_stone_bricks_vertical_slab) · [Mossy stone brick wall](#block-qtcraft-mossy_stone_bricks_wall) · [Mud brick slab](#block-qtcraft-mud_bricks_slab) · [Mud brick stairs](#block-qtcraft-mud_bricks_stairs) · [Mud brick vertical slab](#block-qtcraft-mud_bricks_vertical_slab) · [Mud brick wall](#block-qtcraft-mud_bricks_wall) · [Nether brick slab](#block-qtcraft-nether_brick_slab) · [Nether brick stairs](#block-qtcraft-nether_brick_stairs) · [Nether brick vertical slab](#block-qtcraft-nether_brick_vertical_slab) · [Nether brick wall](#block-qtcraft-nether_brick_wall) · [Oak fence](#block-qtcraft-oak_fence) · [Oak fence gate](#block-qtcraft-oak_fence_gate) · [Oak slab](#block-qtcraft-oak_slab) · [Oak stairs](#block-qtcraft-oak_stairs) · [Oak vertical slab](#block-qtcraft-oak_vertical_slab) · [Orange carpet](#block-qtcraft-orange_wool_carpet) · [Pink carpet](#block-qtcraft-pink_wool_carpet) · [Polished blackstone brick slab](#block-qtcraft-polished_blackstone_brick_slab) · [Polished blackstone brick stairs](#block-qtcraft-polished_blackstone_brick_stairs) · [Polished blackstone brick vertical slab](#block-qtcraft-polished_blackstone_brick_vertical_slab) · [Polished blackstone brick wall](#block-qtcraft-polished_blackstone_brick_wall) · [Polished blackstone slab](#block-qtcraft-polished_blackstone_slab) · [Polished blackstone stairs](#block-qtcraft-polished_blackstone_stairs) · [Polished blackstone vertical slab](#block-qtcraft-polished_blackstone_vertical_slab) · [Polished blackstone wall](#block-qtcraft-polished_blackstone_wall) · [Polished stone slab](#block-qtcraft-polished_stone_slab) · [Polished stone stairs](#block-qtcraft-polished_stone_stairs) · [Polished stone vertical slab](#block-qtcraft-polished_stone_vertical_slab) · [Purple carpet](#block-qtcraft-purple_wool_carpet) · [Quartz slab](#block-qtcraft-quartz_slab) · [Quartz stairs](#block-qtcraft-quartz_stairs) · [Quartz vertical slab](#block-qtcraft-quartz_vertical_slab) · [Red carpet](#block-qtcraft-red_wool_carpet) · [Red nether brick slab](#block-qtcraft-red_nether_brick_slab) · [Red nether brick stairs](#block-qtcraft-red_nether_brick_stairs) · [Red nether brick vertical slab](#block-qtcraft-red_nether_brick_vertical_slab) · [Red nether brick wall](#block-qtcraft-red_nether_brick_wall) · [Sandstone slab](#block-qtcraft-sandstone_slab) · [Sandstone stairs](#block-qtcraft-sandstone_stairs) · [Sandstone vertical slab](#block-qtcraft-sandstone_vertical_slab) · [Sandstone wall](#block-qtcraft-sandstone_wall) · [Smooth quartz slab](#block-qtcraft-smooth_quartz_slab) · [Smooth quartz stairs](#block-qtcraft-smooth_quartz_stairs) · [Smooth quartz vertical slab](#block-qtcraft-smooth_quartz_vertical_slab) · [Smooth sandstone slab](#block-qtcraft-smooth_sandstone_slab) · [Smooth sandstone stairs](#block-qtcraft-smooth_sandstone_stairs) · [Smooth sandstone vertical slab](#block-qtcraft-smooth_sandstone_vertical_slab) · [Smooth sandstone wall](#block-qtcraft-smooth_sandstone_wall) · [Smooth stone slab](#block-qtcraft-smooth_stone_slab) · [Smooth stone vertical slab](#block-qtcraft-smooth_stone_vertical_slab) · [Spruce button](#block-qtcraft-spruce_button) · [Spruce fence](#block-qtcraft-spruce_fence) · [Spruce fence gate](#block-qtcraft-spruce_fence_gate) · [Spruce pressure plate](#block-qtcraft-spruce_pressure_plate) · [Spruce slab](#block-qtcraft-spruce_slab) · [Spruce stairs](#block-qtcraft-spruce_stairs) · [Spruce vertical slab](#block-qtcraft-spruce_vertical_slab) · [Stone brick slab](#block-qtcraft-stone_bricks_slab) · [Stone brick stairs](#block-qtcraft-stone_bricks_stairs) · [Stone brick vertical slab](#block-qtcraft-stone_bricks_vertical_slab) · [Stone brick wall](#block-qtcraft-stone_bricks_wall) · [Stone slab](#block-qtcraft-stone_slab) · [Stone stairs](#block-qtcraft-stone_stairs) · [Stone vertical slab](#block-qtcraft-stone_vertical_slab) · [Warped button](#block-qtcraft-warped_button) · [Warped fence](#block-qtcraft-warped_fence) · [Warped fence gate](#block-qtcraft-warped_fence_gate) · [Warped pressure plate](#block-qtcraft-warped_pressure_plate) · [Warped slab](#block-qtcraft-warped_slab) · [Warped stairs](#block-qtcraft-warped_stairs) · [Warped vertical slab](#block-qtcraft-warped_vertical_slab) · [White carpet](#block-qtcraft-white_wool_carpet) · [Yellow carpet](#block-qtcraft-yellow_wool_carpet)
+**QtCraft:** [Birch button](#block-qtcraft-birch_button) · [Birch fence](#block-qtcraft-birch_fence) · [Birch fence gate](#block-qtcraft-birch_fence_gate) · [Birch pressure plate](#block-qtcraft-birch_pressure_plate) · [Birch slab](#block-qtcraft-birch_slab) · [Birch stairs](#block-qtcraft-birch_stairs) · [Birch vertical slab](#block-qtcraft-birch_vertical_slab) · [Black carpet](#block-qtcraft-black_wool_carpet) · [Blackstone slab](#block-qtcraft-blackstone_slab) · [Blackstone stairs](#block-qtcraft-blackstone_stairs) · [Blackstone vertical slab](#block-qtcraft-blackstone_vertical_slab) · [Blackstone wall](#block-qtcraft-blackstone_wall) · [Blue carpet](#block-qtcraft-blue_wool_carpet) · [Brick slab](#block-qtcraft-brick_slab) · [Brick stairs](#block-qtcraft-brick_stairs) · [Brick vertical slab](#block-qtcraft-brick_vertical_slab) · [Brick wall](#block-qtcraft-brick_wall) · [Brown carpet](#block-qtcraft-brown_wool_carpet) · [Cobblestone slab](#block-qtcraft-cobblestone_slab) · [Cobblestone stairs](#block-qtcraft-cobblestone_stairs) · [Cobblestone vertical slab](#block-qtcraft-cobblestone_vertical_slab) · [Cobblestone wall](#block-qtcraft-cobblestone_wall) · [Crimson button](#block-qtcraft-crimson_button) · [Crimson fence](#block-qtcraft-crimson_fence) · [Crimson fence gate](#block-qtcraft-crimson_fence_gate) · [Crimson pressure plate](#block-qtcraft-crimson_pressure_plate) · [Crimson slab](#block-qtcraft-crimson_slab) · [Crimson stairs](#block-qtcraft-crimson_stairs) · [Crimson vertical slab](#block-qtcraft-crimson_vertical_slab) · [Cut sandstone slab](#block-qtcraft-cut_sandstone_slab) · [Cut sandstone vertical slab](#block-qtcraft-cut_sandstone_vertical_slab) · [Cyan carpet](#block-qtcraft-cyan_wool_carpet) · [End stone brick slab](#block-qtcraft-end_stone_brick_slab) · [End stone brick stairs](#block-qtcraft-end_stone_brick_stairs) · [End stone brick vertical slab](#block-qtcraft-end_stone_brick_vertical_slab) · [End stone brick wall](#block-qtcraft-end_stone_brick_wall) · [Gray carpet](#block-qtcraft-gray_wool_carpet) · [Green carpet](#block-qtcraft-green_wool_carpet) · [Jungle button](#block-qtcraft-jungle_button) · [Jungle fence](#block-qtcraft-jungle_fence) · [Jungle fence gate](#block-qtcraft-jungle_fence_gate) · [Jungle pressure plate](#block-qtcraft-jungle_pressure_plate) · [Jungle slab](#block-qtcraft-jungle_slab) · [Jungle stairs](#block-qtcraft-jungle_stairs) · [Jungle vertical slab](#block-qtcraft-jungle_vertical_slab) · [Light blue carpet](#block-qtcraft-light_blue_wool_carpet) · [Light gray carpet](#block-qtcraft-light_gray_wool_carpet) · [Lime carpet](#block-qtcraft-lime_wool_carpet) · [Magenta carpet](#block-qtcraft-magenta_wool_carpet) · [Mossy cobblestone slab](#block-qtcraft-mossy_cobblestone_slab) · [Mossy cobblestone stairs](#block-qtcraft-mossy_cobblestone_stairs) · [Mossy cobblestone vertical slab](#block-qtcraft-mossy_cobblestone_vertical_slab) · [Mossy cobblestone wall](#block-qtcraft-mossy_cobblestone_wall) · [Mossy stone brick slab](#block-qtcraft-mossy_stone_bricks_slab) · [Mossy stone brick stairs](#block-qtcraft-mossy_stone_bricks_stairs) · [Mossy stone brick vertical slab](#block-qtcraft-mossy_stone_bricks_vertical_slab) · [Mossy stone brick wall](#block-qtcraft-mossy_stone_bricks_wall) · [Mud brick slab](#block-qtcraft-mud_bricks_slab) · [Mud brick stairs](#block-qtcraft-mud_bricks_stairs) · [Mud brick vertical slab](#block-qtcraft-mud_bricks_vertical_slab) · [Mud brick wall](#block-qtcraft-mud_bricks_wall) · [Nether brick slab](#block-qtcraft-nether_brick_slab) · [Nether brick stairs](#block-qtcraft-nether_brick_stairs) · [Nether brick vertical slab](#block-qtcraft-nether_brick_vertical_slab) · [Nether brick wall](#block-qtcraft-nether_brick_wall) · [Oak fence](#block-qtcraft-oak_fence) · [Oak fence gate](#block-qtcraft-oak_fence_gate) · [Oak slab](#block-qtcraft-oak_slab) · [Oak stairs](#block-qtcraft-oak_stairs) · [Oak vertical slab](#block-qtcraft-oak_vertical_slab) · [Orange carpet](#block-qtcraft-orange_wool_carpet) · [Pink carpet](#block-qtcraft-pink_wool_carpet) · [Polished blackstone brick slab](#block-qtcraft-polished_blackstone_brick_slab) · [Polished blackstone brick stairs](#block-qtcraft-polished_blackstone_brick_stairs) · [Polished blackstone brick vertical slab](#block-qtcraft-polished_blackstone_brick_vertical_slab) · [Polished blackstone brick wall](#block-qtcraft-polished_blackstone_brick_wall) · [Polished blackstone slab](#block-qtcraft-polished_blackstone_slab) · [Polished blackstone stairs](#block-qtcraft-polished_blackstone_stairs) · [Polished blackstone vertical slab](#block-qtcraft-polished_blackstone_vertical_slab) · [Polished blackstone wall](#block-qtcraft-polished_blackstone_wall) · [Polished stone slab](#block-qtcraft-polished_stone_slab) · [Polished stone stairs](#block-qtcraft-polished_stone_stairs) · [Polished stone vertical slab](#block-qtcraft-polished_stone_vertical_slab) · [Purple carpet](#block-qtcraft-purple_wool_carpet) · [Purpur slab](#block-qtcraft-purpur_slab) · [Purpur stairs](#block-qtcraft-purpur_stairs) · [Purpur vertical slab](#block-qtcraft-purpur_vertical_slab) · [Quartz slab](#block-qtcraft-quartz_slab) · [Quartz stairs](#block-qtcraft-quartz_stairs) · [Quartz vertical slab](#block-qtcraft-quartz_vertical_slab) · [Red carpet](#block-qtcraft-red_wool_carpet) · [Red nether brick slab](#block-qtcraft-red_nether_brick_slab) · [Red nether brick stairs](#block-qtcraft-red_nether_brick_stairs) · [Red nether brick vertical slab](#block-qtcraft-red_nether_brick_vertical_slab) · [Red nether brick wall](#block-qtcraft-red_nether_brick_wall) · [Sandstone slab](#block-qtcraft-sandstone_slab) · [Sandstone stairs](#block-qtcraft-sandstone_stairs) · [Sandstone vertical slab](#block-qtcraft-sandstone_vertical_slab) · [Sandstone wall](#block-qtcraft-sandstone_wall) · [Smooth quartz slab](#block-qtcraft-smooth_quartz_slab) · [Smooth quartz stairs](#block-qtcraft-smooth_quartz_stairs) · [Smooth quartz vertical slab](#block-qtcraft-smooth_quartz_vertical_slab) · [Smooth sandstone slab](#block-qtcraft-smooth_sandstone_slab) · [Smooth sandstone stairs](#block-qtcraft-smooth_sandstone_stairs) · [Smooth sandstone vertical slab](#block-qtcraft-smooth_sandstone_vertical_slab) · [Smooth sandstone wall](#block-qtcraft-smooth_sandstone_wall) · [Smooth stone slab](#block-qtcraft-smooth_stone_slab) · [Smooth stone vertical slab](#block-qtcraft-smooth_stone_vertical_slab) · [Spruce button](#block-qtcraft-spruce_button) · [Spruce fence](#block-qtcraft-spruce_fence) · [Spruce fence gate](#block-qtcraft-spruce_fence_gate) · [Spruce pressure plate](#block-qtcraft-spruce_pressure_plate) · [Spruce slab](#block-qtcraft-spruce_slab) · [Spruce stairs](#block-qtcraft-spruce_stairs) · [Spruce vertical slab](#block-qtcraft-spruce_vertical_slab) · [Stone brick slab](#block-qtcraft-stone_bricks_slab) · [Stone brick stairs](#block-qtcraft-stone_bricks_stairs) · [Stone brick vertical slab](#block-qtcraft-stone_bricks_vertical_slab) · [Stone brick wall](#block-qtcraft-stone_bricks_wall) · [Stone slab](#block-qtcraft-stone_slab) · [Stone stairs](#block-qtcraft-stone_stairs) · [Stone vertical slab](#block-qtcraft-stone_vertical_slab) · [Warped button](#block-qtcraft-warped_button) · [Warped fence](#block-qtcraft-warped_fence) · [Warped fence gate](#block-qtcraft-warped_fence_gate) · [Warped pressure plate](#block-qtcraft-warped_pressure_plate) · [Warped slab](#block-qtcraft-warped_slab) · [Warped stairs](#block-qtcraft-warped_stairs) · [Warped vertical slab](#block-qtcraft-warped_vertical_slab) · [White carpet](#block-qtcraft-white_wool_carpet) · [Yellow carpet](#block-qtcraft-yellow_wool_carpet)
 
 ## QtCraft
 
@@ -1265,6 +1265,222 @@ A thin layer of wool that needs a block below.
 | 1 | 2 | → |
 |---|---|---|
 | [Cyan wool](blocks.md#block-qtcraft-cyan_wool) | [Cyan wool](blocks.md#block-qtcraft-cyan_wool) | 3 × [Cyan carpet](#block-qtcraft-cyan_wool_carpet) |
+
+### <a id="block-qtcraft-end_stone_brick_slab"></a>End stone brick slab
+
+Half a block. The clicked half decides whether it lies low or high; a second slab on the open half makes a full double slab.
+
+| | |
+|---|---|
+| ID | `qtcraft:end_stone_brick_slab` |
+| Hardness | 3 |
+| Breaking by hand | 15 s |
+| Tool | Pickaxe, level 1 or better (needed for drops) |
+| Breaking with the best tool | 0.38 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
+| Drops | [End stone brick slab](#block-qtcraft-end_stone_brick_slab) |
+| Drops without the right tool | nothing |
+| Light blocked | only at the sides its shape covers fully |
+| Made from | [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks) |
+| Kind of part | Slab |
+| Sound | stone |
+| States | type (bottom, top, double) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks) | [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks) | [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks) | 6 × [End stone brick slab](#block-qtcraft-end_stone_brick_slab) |
+
+*Crafting grid*
+
+| 1 | → |
+|---|---|
+| [End stone brick vertical slab](#block-qtcraft-end_stone_brick_vertical_slab) | [End stone brick slab](#block-qtcraft-end_stone_brick_slab) |
+
+**Cut in the stonecutter from**
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks) | 2 × [End stone brick slab](#block-qtcraft-end_stone_brick_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [End Stone](blocks.md#block-qtcraft-end_stone) | 2 × [End stone brick slab](#block-qtcraft-end_stone_brick_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+**Used in**
+
+[End stone brick vertical slab](#block-qtcraft-end_stone_brick_vertical_slab)
+
+**Mined with**
+
+[Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
+
+### <a id="block-qtcraft-end_stone_brick_stairs"></a>End stone brick stairs
+
+Stairs turn away from you when placed; place them on the upper half of a face to hang them upside down. You walk up them without jumping. Next to other stairs they form corners: one turned across in front of a stair makes an outer corner, one turned across behind it an inner corner, as for roofs.
+
+| | |
+|---|---|
+| ID | `qtcraft:end_stone_brick_stairs` |
+| Hardness | 3 |
+| Breaking by hand | 15 s |
+| Tool | Pickaxe, level 1 or better (needed for drops) |
+| Breaking with the best tool | 0.38 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
+| Drops | [End stone brick stairs](#block-qtcraft-end_stone_brick_stairs) |
+| Drops without the right tool | nothing |
+| Light blocked | only at the sides its shape covers fully |
+| Made from | [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks) |
+| Kind of part | Stairs |
+| Sound | stone |
+| States | facing (north, east, south, west); half (bottom, top); shape (straight, inner_left, inner_right, outer_left, outer_right) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks) | · | · | 4 × [End stone brick stairs](#block-qtcraft-end_stone_brick_stairs) |
+| [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks) | [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks) | · |  |
+| [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks) | [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks) | [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks) |  |
+
+**Cut in the stonecutter from**
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks) | [End stone brick stairs](#block-qtcraft-end_stone_brick_stairs) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [End Stone](blocks.md#block-qtcraft-end_stone) | [End stone brick stairs](#block-qtcraft-end_stone_brick_stairs) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+**Mined with**
+
+[Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
+
+### <a id="block-qtcraft-end_stone_brick_vertical_slab"></a>End stone brick vertical slab
+
+Half a block standing upright against one side of its cell: it leans against the face you click, on the floor or ceiling it stands on the far side as you look. A second one facing the other way fills the cell. Three slabs on top of each other make three vertical slabs, one vertical slab gives a slab back.
+
+| | |
+|---|---|
+| ID | `qtcraft:end_stone_brick_vertical_slab` |
+| Hardness | 3 |
+| Breaking by hand | 15 s |
+| Tool | Pickaxe, level 1 or better (needed for drops) |
+| Breaking with the best tool | 0.38 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
+| Drops | [End stone brick vertical slab](#block-qtcraft-end_stone_brick_vertical_slab) |
+| Drops without the right tool | nothing |
+| Light blocked | only at the sides its shape covers fully |
+| Made from | [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks) |
+| Kind of part | Vertical slab |
+| Sound | stone |
+| States | double (false, true); facing (north, east, south, west) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | → |
+|---|---|
+| [End stone brick slab](#block-qtcraft-end_stone_brick_slab) | 3 × [End stone brick vertical slab](#block-qtcraft-end_stone_brick_vertical_slab) |
+| [End stone brick slab](#block-qtcraft-end_stone_brick_slab) |  |
+| [End stone brick slab](#block-qtcraft-end_stone_brick_slab) |  |
+
+**Cut in the stonecutter from**
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks) | 2 × [End stone brick vertical slab](#block-qtcraft-end_stone_brick_vertical_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [End Stone](blocks.md#block-qtcraft-end_stone) | 2 × [End stone brick vertical slab](#block-qtcraft-end_stone_brick_vertical_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+**Used in**
+
+[End stone brick slab](#block-qtcraft-end_stone_brick_slab)
+
+**Mined with**
+
+[Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
+
+### <a id="block-qtcraft-end_stone_brick_wall"></a>End stone brick wall
+
+Walls connect to each other and to full solid blocks; in straight runs they leave out the post. Nobody jumps over them.
+
+| | |
+|---|---|
+| ID | `qtcraft:end_stone_brick_wall` |
+| Hardness | 3 |
+| Breaking by hand | 15 s |
+| Tool | Pickaxe, level 1 or better (needed for drops) |
+| Breaking with the best tool | 0.38 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
+| Drops | [End stone brick wall](#block-qtcraft-end_stone_brick_wall) |
+| Drops without the right tool | nothing |
+| Light blocked | 0 of 15 |
+| Made from | [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks) |
+| Kind of part | Wall |
+| Connects to | walls, full solid blocks |
+| Sound | stone |
+| States | east (false, true); north (false, true); south (false, true); up (true, false); west (false, true) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks) | [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks) | [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks) | 6 × [End stone brick wall](#block-qtcraft-end_stone_brick_wall) |
+| [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks) | [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks) | [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks) |  |
+
+**Cut in the stonecutter from**
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks) | [End stone brick wall](#block-qtcraft-end_stone_brick_wall) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [End Stone](blocks.md#block-qtcraft-end_stone) | [End stone brick wall](#block-qtcraft-end_stone_brick_wall) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+**Mined with**
+
+[Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
 
 ### <a id="block-qtcraft-gray_wool_carpet"></a>Gray carpet
 
@@ -3275,6 +3491,147 @@ A thin layer of wool that needs a block below.
 | 1 | 2 | → |
 |---|---|---|
 | [Purple wool](blocks.md#block-qtcraft-purple_wool) | [Purple wool](blocks.md#block-qtcraft-purple_wool) | 3 × [Purple carpet](#block-qtcraft-purple_wool_carpet) |
+
+### <a id="block-qtcraft-purpur_slab"></a>Purpur slab
+
+Half a block. The clicked half decides whether it lies low or high; a second slab on the open half makes a full double slab.
+
+| | |
+|---|---|
+| ID | `qtcraft:purpur_slab` |
+| Hardness | 1.5 |
+| Breaking by hand | 7.5 s |
+| Tool | Pickaxe, level 1 or better (needed for drops) |
+| Breaking with the best tool | 0.19 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
+| Drops | [Purpur slab](#block-qtcraft-purpur_slab) |
+| Drops without the right tool | nothing |
+| Light blocked | only at the sides its shape covers fully |
+| Made from | [Purpur block](blocks.md#block-qtcraft-purpur_block) |
+| Kind of part | Slab |
+| Sound | stone |
+| States | type (bottom, top, double) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Purpur block](blocks.md#block-qtcraft-purpur_block) | [Purpur block](blocks.md#block-qtcraft-purpur_block) | [Purpur block](blocks.md#block-qtcraft-purpur_block) | 6 × [Purpur slab](#block-qtcraft-purpur_slab) |
+
+*Crafting grid*
+
+| 1 | → |
+|---|---|
+| [Purpur vertical slab](#block-qtcraft-purpur_vertical_slab) | [Purpur slab](#block-qtcraft-purpur_slab) |
+
+**Cut in the stonecutter from**
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Purpur block](blocks.md#block-qtcraft-purpur_block) | 2 × [Purpur slab](#block-qtcraft-purpur_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+**Used in**
+
+[Purpur pillar](blocks.md#block-qtcraft-purpur_pillar), [Purpur vertical slab](#block-qtcraft-purpur_vertical_slab)
+
+**Mined with**
+
+[Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
+
+### <a id="block-qtcraft-purpur_stairs"></a>Purpur stairs
+
+Stairs turn away from you when placed; place them on the upper half of a face to hang them upside down. You walk up them without jumping. Next to other stairs they form corners: one turned across in front of a stair makes an outer corner, one turned across behind it an inner corner, as for roofs.
+
+| | |
+|---|---|
+| ID | `qtcraft:purpur_stairs` |
+| Hardness | 1.5 |
+| Breaking by hand | 7.5 s |
+| Tool | Pickaxe, level 1 or better (needed for drops) |
+| Breaking with the best tool | 0.19 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
+| Drops | [Purpur stairs](#block-qtcraft-purpur_stairs) |
+| Drops without the right tool | nothing |
+| Light blocked | only at the sides its shape covers fully |
+| Made from | [Purpur block](blocks.md#block-qtcraft-purpur_block) |
+| Kind of part | Stairs |
+| Sound | stone |
+| States | facing (north, east, south, west); half (bottom, top); shape (straight, inner_left, inner_right, outer_left, outer_right) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Purpur block](blocks.md#block-qtcraft-purpur_block) | · | · | 4 × [Purpur stairs](#block-qtcraft-purpur_stairs) |
+| [Purpur block](blocks.md#block-qtcraft-purpur_block) | [Purpur block](blocks.md#block-qtcraft-purpur_block) | · |  |
+| [Purpur block](blocks.md#block-qtcraft-purpur_block) | [Purpur block](blocks.md#block-qtcraft-purpur_block) | [Purpur block](blocks.md#block-qtcraft-purpur_block) |  |
+
+**Cut in the stonecutter from**
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Purpur block](blocks.md#block-qtcraft-purpur_block) | [Purpur stairs](#block-qtcraft-purpur_stairs) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+**Mined with**
+
+[Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
+
+### <a id="block-qtcraft-purpur_vertical_slab"></a>Purpur vertical slab
+
+Half a block standing upright against one side of its cell: it leans against the face you click, on the floor or ceiling it stands on the far side as you look. A second one facing the other way fills the cell. Three slabs on top of each other make three vertical slabs, one vertical slab gives a slab back.
+
+| | |
+|---|---|
+| ID | `qtcraft:purpur_vertical_slab` |
+| Hardness | 1.5 |
+| Breaking by hand | 7.5 s |
+| Tool | Pickaxe, level 1 or better (needed for drops) |
+| Breaking with the best tool | 0.19 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
+| Drops | [Purpur vertical slab](#block-qtcraft-purpur_vertical_slab) |
+| Drops without the right tool | nothing |
+| Light blocked | only at the sides its shape covers fully |
+| Made from | [Purpur block](blocks.md#block-qtcraft-purpur_block) |
+| Kind of part | Vertical slab |
+| Sound | stone |
+| States | double (false, true); facing (north, east, south, west) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | → |
+|---|---|
+| [Purpur slab](#block-qtcraft-purpur_slab) | 3 × [Purpur vertical slab](#block-qtcraft-purpur_vertical_slab) |
+| [Purpur slab](#block-qtcraft-purpur_slab) |  |
+| [Purpur slab](#block-qtcraft-purpur_slab) |  |
+
+**Cut in the stonecutter from**
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Purpur block](blocks.md#block-qtcraft-purpur_block) | 2 × [Purpur vertical slab](#block-qtcraft-purpur_vertical_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+**Used in**
+
+[Purpur slab](#block-qtcraft-purpur_slab)
+
+**Mined with**
+
+[Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
 
 ### <a id="block-qtcraft-quartz_slab"></a>Quartz slab
 

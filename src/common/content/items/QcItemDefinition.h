@@ -76,6 +76,21 @@ struct QcDrinkDefinition
     bool operator==(const QcDrinkDefinition &) const = default;
 };
 
+/*! \brief Eating the item teleports the eater (chorus fruit, decision E-1361; \c {"teleports"}):
+    to a random place within \c {range} blocks where he can stand (QcSafeSpot::randomAround), at
+    most \c {attempts} tries, after which the item waits \c {cooldownSeconds} before it can be
+    eaten again, whether he went or not; \c {sound} plays where he leaves and where he arrives.
+    Server side only. \qcfields */
+struct QcEatTeleport
+{
+    double range = 8.0;
+    int attempts = 16;
+    double cooldownSeconds = 1.0;
+    QString sound;
+
+    bool operator==(const QcEatTeleport &) const = default;
+};
+
 /*! \brief An item kind of a content pack (items/<name>.json, QcItemParser): its stack size, tool,
     food and fuel values and all the ways it can be used.
 
@@ -165,6 +180,12 @@ struct QcItemDefinition
     /*! Status effects eating it ends (\c {"cures"}, effect names; a honey bottle's poison,
         decision E-1284). Server side only. */
     QStringList cures;
+    /*! Eaten even by a player whose food bar is full (\c {"alwaysEdible"}, chorus fruit). Server
+        side only. */
+    bool alwaysEdible = false;
+    /*! Where eating it sends the eater (decision E-1361); none for other items. Server side
+        only. */
+    std::optional<QcEatTeleport> teleports;
     /*! Seconds the item burns as fuel in a machine; 0 for items that are no fuel. */
     double fuelSeconds = 0.0;
     /*! Groups the item belongs to ("qtcraft:planks"); recipes accept any member of "#group". */

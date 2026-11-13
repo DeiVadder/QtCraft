@@ -27,6 +27,7 @@ int podiumFloor(const QcEndIslands &islands)
 QcEndGenerator::QcEndGenerator(const std::shared_ptr<const QcContentRegistry> &content, qint64 seed, bool station)
     : m_blocks(*content)
     , m_islands(endSeed(seed))
+    , m_chorus(endSeed(seed))
     , m_pillars(endSeed(seed))
     , m_podium(podiumFloor(m_islands))
 {
@@ -41,6 +42,7 @@ std::shared_ptr<QcChunk> QcEndGenerator::generate(QcChunkPos pos) const
 {
     auto chunk = std::make_shared<QcChunk>(pos);
     islands().fill(*chunk, blocks().rock());
+    m_chorus.build(*chunk, islands(), blocks());
     pillars().build(*chunk, blocks());
     podium().build(*chunk, blocks());
     if (station() != nullptr) {

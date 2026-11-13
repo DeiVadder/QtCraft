@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Apfel](#item-qtcraft-apple) · [Brot](#item-qtcraft-bread) · [Gebratener Kabeljau](#item-qtcraft-cooked_cod) · [Gebratener Lachs](#item-qtcraft-cooked_salmon) · [Gebratenes Hammelfleisch](#item-qtcraft-cooked_mutton) · [Gebratenes Hühnchen](#item-qtcraft-cooked_chicken) · [Gebratenes Schweinefleisch](#item-qtcraft-cooked_porkchop) · [Goldene Karotte](#item-qtcraft-golden_carrot) · [Honigflasche](#item-qtcraft-honey_bottle) · [Karotte](#item-qtcraft-carrot) · [Kartoffel](#item-qtcraft-potato) · [Kürbiskuchen](#item-qtcraft-pumpkin_pie) · [Melonenscheibe](#item-qtcraft-melon_slice) · [Ofenkartoffel](#item-qtcraft-baked_potato) · [Pilzsuppe](#item-qtcraft-mushroom_stew) · [Roher Kabeljau](#item-qtcraft-raw_cod) · [Roher Lachs](#item-qtcraft-raw_salmon) · [Rohes Hammelfleisch](#item-qtcraft-raw_mutton) · [Rohes Hühnchen](#item-qtcraft-raw_chicken) · [Rohes Rindfleisch](#item-qtcraft-raw_beef) · [Rohes Schweinefleisch](#item-qtcraft-raw_porkchop) · [Steak](#item-qtcraft-cooked_beef) · [Verrottetes Fleisch](#item-qtcraft-rotten_flesh)
+**QtCraft:** [Apfel](#item-qtcraft-apple) · [Brot](#item-qtcraft-bread) · [Chorusfrucht](#item-qtcraft-chorus_fruit) · [Gebratener Kabeljau](#item-qtcraft-cooked_cod) · [Gebratener Lachs](#item-qtcraft-cooked_salmon) · [Gebratenes Hammelfleisch](#item-qtcraft-cooked_mutton) · [Gebratenes Hühnchen](#item-qtcraft-cooked_chicken) · [Gebratenes Schweinefleisch](#item-qtcraft-cooked_porkchop) · [Goldene Karotte](#item-qtcraft-golden_carrot) · [Honigflasche](#item-qtcraft-honey_bottle) · [Karotte](#item-qtcraft-carrot) · [Kartoffel](#item-qtcraft-potato) · [Kürbiskuchen](#item-qtcraft-pumpkin_pie) · [Melonenscheibe](#item-qtcraft-melon_slice) · [Ofenkartoffel](#item-qtcraft-baked_potato) · [Pilzsuppe](#item-qtcraft-mushroom_stew) · [Roher Kabeljau](#item-qtcraft-raw_cod) · [Roher Lachs](#item-qtcraft-raw_salmon) · [Rohes Hammelfleisch](#item-qtcraft-raw_mutton) · [Rohes Hühnchen](#item-qtcraft-raw_chicken) · [Rohes Rindfleisch](#item-qtcraft-raw_beef) · [Rohes Schweinefleisch](#item-qtcraft-raw_porkchop) · [Steak](#item-qtcraft-cooked_beef) · [Verrottetes Fleisch](#item-qtcraft-rotten_flesh)
 
 ## QtCraft
 
@@ -37,6 +37,32 @@ Aus drei Weizen gebacken; eine gute Mahlzeit.
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Weizen](items.md#item-qtcraft-wheat) | [Weizen](items.md#item-qtcraft-wheat) | [Weizen](items.md#item-qtcraft-wheat) | [Brot](#item-qtcraft-bread) |
+
+### <a id="item-qtcraft-chorus_fruit"></a>Chorusfrucht
+
+Die Frucht der Choruspflanze. Du kannst sie auch satt essen; sie gibt vier Hungerpunkte und teleportiert dich an einen zufälligen Ort im Umkreis von acht Blöcken, an dem du stehen kannst, mit sechzehn Versuchen. Danach wartet sie eine Sekunde, bis du die nächste essen kannst. Geschmolzen platzt sie auf.
+
+| | |
+|---|---|
+| ID | `qtcraft:chorus_fruit` |
+| Stapelgröße | 64 |
+| Nahrung | 4 Nahrungspunkte |
+
+**Wird im Ofen zu**
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Chorusfrucht](#item-qtcraft-chorus_fruit) | [Geplatzte Chorusfrucht](items.md#item-qtcraft-popped_chorus_fruit) |
+
+[Ofen](blocks.md#block-qtcraft-furnace)
+
+[Brennstoffe](tables.md#table-fuels)
+
+**Droppt aus**
+
+[Choruspflanze](blocks.md#block-qtcraft-chorus_plant) (50 %)
 
 ### <a id="item-qtcraft-cooked_cod"></a>Gebratener Kabeljau
 

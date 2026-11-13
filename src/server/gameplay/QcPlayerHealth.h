@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "common/content/items/QcItemDefinition.h"
 #include "common/core/QcVec3.h"
 #include "common/protocol/QcSessionMessages.h"
 #include "server/dimensions/QcPortalLinks.h"
@@ -11,7 +12,6 @@
 #include <QtGlobal>
 
 class QcServerInventory;
-struct QcItemDefinition;
 class QcServerSounds;
 struct QcServerClient;
 class QcServerState;
@@ -101,6 +101,9 @@ private:
     static constexpr quint64 slideReportTicks = 20;
 
     void tickPlayer(QcServerClient &client, double dt);
+    // Sends the eater of food that teleports (decision E-1361) to a random place near him and
+    // starts the cooldown of `item`.
+    void teleportEater(QcServerClient &client, const QcEatTeleport &teleport, QcItemId item);
     // Reports a slide of `client` down a block to the advancements now and then.
     void noteSlide(QcServerClient &client);
     void applyVoidDamage(QcServerClient &client);

@@ -1,0 +1,15 @@
+{
+    "name": "purpur_block",
+    "type": "shaped",
+    "pattern": [
+        "##",
+        "##"
+    ],
+    "key": {
+        "#": "popped_chorus_fruit"
+    },
+    "result": {
+        "item": "purpur_block",
+        "count": 4
+    }
+}

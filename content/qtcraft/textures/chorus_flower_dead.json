@@ -1,0 +1,8 @@
+{
+    "name": "chorus_flower_dead",
+    "pattern": "petal_cells",
+    "primary": "#8e7482",
+    "secondary": "#4d3a48",
+    "variation": 0.05,
+    "seed": 9312
+}

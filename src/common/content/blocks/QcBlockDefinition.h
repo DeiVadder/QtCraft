@@ -4,6 +4,7 @@
 #pragma once
 
 #include "common/content/blockbehaviour/QcBlastDefinition.h"
+#include "common/content/blockbehaviour/QcChorusDefinition.h"
 #include "common/content/blockbehaviour/QcFireDefinition.h"
 #include "common/content/blockbehaviour/QcLiquidDefinition.h"
 #include "common/content/blockbehaviour/QcSignalDefinition.h"
@@ -62,6 +63,7 @@ enum class QcBlockSupport : quint8 {
 };
 
 /*! \brief How a placed block's \c {facing} follows the player's horizontal view direction. */
+// NOLINT(qc-duplicate): three enums of the block, alike in shape only
 enum class QcFacingRule : quint8 {
     /*! Facing where the player looks (stairs climb away, doors open away). */
     Away,
@@ -72,6 +74,8 @@ enum class QcFacingRule : quint8 {
     /*! Towards the clicked block on a side face, where the player looks on the top or bottom (a
         vertical slab lying against the clicked block, decision E-755). */
     Against,
+    /*! Out of the clicked face; on an end rod of the same facing, back (decision E-1363). */
+    Out,
 };
 
 /*! \brief What a rail does to the minecarts on it (decision E-384): a powered rail speeds them
@@ -333,6 +337,8 @@ struct QcBlockDefinition
     QcCauldronDefinition cauldron;
     /*! A soul anchor (decision E-1112). Server side only. */
     QcAnchorDefinition anchor;
+    /*! A stem or flower of a chorus plant (decision E-1360). Server side only. */
+    QcChorusDefinition chorus;
     /*! A bee nest or hive (\c {"hive": {"bees": 3}}, decision E-1283): it houses this many
         bees at most (1 to QcHiveData::maxBees; 0: no hive) and keeps its honey in the property
         \c {honey_level}. Server side only. */
@@ -431,8 +437,9 @@ struct QcBlockDefinition
     bool isWater() const { return liquid && fire.setsAlightSeconds == 0; }
     /*! Returns whether it is a liquid that sets bodies alight: lava (decision E-1051). */
     bool isLava() const { return liquid && fire.setsAlightSeconds > 0; }
-    /*! Returns whether the server gives the block random ticks (growing plants, crops, soil). */
-    bool hasRandomTicks() const { return growth.grows() || crop.isCrop() || soil.isSoil(); }
+    /*! Returns whether the server gives the block random ticks (growing plants, crops, soil,
+        chorus flowers). */
+    bool hasRandomTicks() const { return growth.grows() || crop.isCrop() || soil.isSoil() || chorus.isFlower(); }
     /*! Returns the texture name of the block's \a face. */
     const QString &texture(QcBlockFace face) const { return faceTextures[static_cast<std::size_t>(face)]; }
     /*! Returns the texture of the named \a slot, or an empty string. */

@@ -69,8 +69,9 @@ inline constexpr quint32 firstVersionWithClientText = 65;
     E-1283), 109 the camera flight in PlayerState (decision E-1296), 110 the slide of blocks in the
     content (decision E-1301), 111 gliding with wings: the glide and rocket of PlayerInput, the
     glide and boost of PlayerState, the Gliding flag, wings and rockets of items in the content
-    (decisions E-1340, E-1342). */
-inline constexpr quint32 version = 111;
+    (decisions E-1340, E-1342), 113 the facing rule \c {out} of blocks in the content (the end
+    rod, decision E-1363; 112 stays unused). */
+inline constexpr quint32 version = 113;
 /*! The largest frame decode() accepts. */
 inline constexpr int maxFrameBytes = 32 * 1024 * 1024;
 

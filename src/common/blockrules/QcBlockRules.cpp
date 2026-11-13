@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "common/blockrules/QcBlockRules.h"
-#include "common/blockrules/QcPortalShapes.h"
 
+#include "common/blockrules/QcChorusRules.h"
+#include "common/blockrules/QcPortalShapes.h"
 #include "common/blockrules/QcRails.h"
 #include "common/blockrules/QcSlabRules.h"
 #include "common/blockrules/QcStairShapes.h"
@@ -218,6 +219,9 @@ QString facingFor(const QcBlockDefinition &definition, float yaw, float pitch, Q
         const bool side = face != QcBlockFace::Up && face != QcBlockFace::Down;
         return side ? faceName(opposite(face)) : lookDirection(yaw);
     }
+    if (definition.facingRule == QcFacingRule::Out) {
+        return faceName(face);
+    }
     if (definition.facingRule == QcFacingRule::Into) {
         // Into the clicked block; where that is not allowed (a hopper under a ceiling), down.
         const QString into = faceName(opposite(face));
@@ -333,6 +337,41 @@ SlabOutcome slabOutcome(const QcBlockAccess &world, QcBlockId state, const Aim &
     return assigned(world.content(), state, u"part"_s, u"foot"_s);
 }
 
+// A block standing on the block below it: on any top face that holds it, or on its ground blocks,
+// with the liquid it needs beside them.
+bool belowSupported(const QcBlockAccess &world, QcBlockPos pos, QcBlockId id)
+{
+    const QcContentRegistry &content = world.content();
+    const QcBlockDefinition &definition = content.block(id);
+
+    // Unloaded neighbours never break anything.
+    const QcBlockPos below = pos.offset(0, -1, 0);
+    const std::optional<QcBlockId> ground = world.blockAt(below);
+    if (!ground) {
+        return true;
+    }
+
+    if (definition.groundBlocks.isEmpty() && definition.groundLiquid.isEmpty()) {
+        return holdsOnFace(world, below, QcBlockFace::Up, id) || (content.isValidBlock(*ground) && content.block(*ground).supportsAbove);
+    }
+
+    if (!content.isValidBlock(*ground)) {
+        return false;
+    }
+
+    const bool groundOk = definition.groundBlocks.isEmpty() ? hasSolidFace(world, below, QcBlockFace::Up)
+                                                            : definition.groundBlocks.contains(content.block(*ground).name);
+    if (!groundOk || definition.groundLiquid.isEmpty() || content.isSameBlock(*ground, id)) {
+        return groundOk;
+    }
+
+    // The liquid has to touch the ground block from a side (water next to the sand of a cane).
+    return std::ranges::any_of(horizontal, [&](QcBlockFace face) {
+        const std::optional<QcBlockId> side = world.blockAt(qcNeighbour(below, face));
+        return !side || (content.isValidBlock(*side) && content.block(*side).name == definition.groundLiquid);
+    });
+}
+
 // A door half needs its partner and the lower one a floor; a bed half only its partner (the floor
 // is checked when it is placed).
 bool pairSupported(const QcBlockAccess &world, QcBlockPos pos, QcBlockId id)
@@ -381,7 +420,12 @@ bool pairSupported(const QcBlockAccess &world, QcBlockPos pos, QcBlockId id)
         return std::nullopt;
     }
 
-    const QString facing = facingFor(definition, aim.yaw, aim.pitch, face);
+    QString facing = facingFor(definition, aim.yaw, aim.pitch, face);
+    // An end rod clicked on the end of one facing the same way points back at it (decision E-1363).
+    if (definition.facingRule == QcFacingRule::Out && !intoClicked && clickedBlock && content.isValidBlock(*clickedBlock)
+        && content.isSameBlock(*clickedBlock, block) && content.property(*clickedBlock, u"facing"_s) == facing) {
+        facing = faceName(opposite(face));
+    }
     std::optional<QcBlockId> oriented = orientedState(content, state, facing, face, upper);
     if (oriented) {
         oriented = rotatedState(content, *oriented, aim.yaw);
@@ -424,6 +468,9 @@ QcBlockId connectedState(const QcBlockAccess &world, QcBlockPos pos, QcBlockId i
     if (definition.stairs) {
         return QcStairShapes::shapedState(world, pos, id);
     }
+    if (definition.chorus.isStem()) {
+        return QcChorusRules::connectedState(world, pos, id);
+    }
     if (definition.connectsTo.isEmpty()) {
         return id;
     }
@@ -455,38 +502,15 @@ bool isSupported(const QcBlockAccess &world, QcBlockPos pos, QcBlockId id)
     if (definition.door || definition.bed) {
         return pairSupported(world, pos, id);
     }
+    if (definition.chorus.isChorus()) {
+        return QcChorusRules::isHeld(world, pos, id);
+    }
 
     switch (definition.support) {
     case QcBlockSupport::None:
         return true;
-    case QcBlockSupport::Below: {
-        // Unloaded neighbours never break anything.
-        const QcBlockPos below = pos.offset(0, -1, 0);
-        const std::optional<QcBlockId> ground = world.blockAt(below);
-        if (!ground) {
-            return true;
-        }
-
-        if (definition.groundBlocks.isEmpty() && definition.groundLiquid.isEmpty()) {
-            return holdsOnFace(world, below, QcBlockFace::Up, id) || (content.isValidBlock(*ground) && content.block(*ground).supportsAbove);
-        }
-
-        if (!content.isValidBlock(*ground)) {
-            return false;
-        }
-
-        const bool groundOk = definition.groundBlocks.isEmpty() ? hasSolidFace(world, below, QcBlockFace::Up)
-                                                                : definition.groundBlocks.contains(content.block(*ground).name);
-        if (!groundOk || definition.groundLiquid.isEmpty() || content.isSameBlock(*ground, id)) {
-            return groundOk;
-        }
-
-        // The liquid has to touch the ground block from a side (water next to the sand of a cane).
-        return std::ranges::any_of(horizontal, [&](QcBlockFace face) {
-            const std::optional<QcBlockId> side = world.blockAt(qcNeighbour(below, face));
-            return !side || (content.isValidBlock(*side) && content.block(*side).name == definition.groundLiquid);
-        });
-    }
+    case QcBlockSupport::Below:
+        return belowSupported(world, pos, id);
     case QcBlockSupport::Above: {
         const QcBlockPos above = pos.offset(0, 1, 0);
         const std::optional<QcBlockId> holder = world.blockAt(above);

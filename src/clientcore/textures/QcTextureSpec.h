@@ -369,6 +369,16 @@ struct QcTextureSpec
         WartFolds,
         /*! Glowing lobes (primary, pale in their middle) in a thin skin (secondary). */
         GlowLobes,
+        /*! The end's chorus plants (decision E-1366). Fleshy stem (primary) mottled with pale
+            blotches (secondary) and a few dark winding veins. */
+        MottledStem,
+        /*! A bud of pale petals (primary) in cells, divided by thin lines and darkening towards
+            the rim of the face (secondary). */
+        PetalCells,
+        /*! A knobbly round fruit (primary) with pale knobs and a dark rim (secondary). */
+        KnobbedFruit,
+        /*! The knobbly fruit (primary) burst open at its top, a dark rim (secondary). */
+        PoppedFruit,
     };
 
     /*! Emblem and Icon only: up to 16 rows of up to 16 characters, top row first. \qcshared */

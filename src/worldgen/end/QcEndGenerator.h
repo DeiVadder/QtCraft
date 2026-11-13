@@ -5,6 +5,7 @@
 
 #include "common/content/registry/QcContentRegistry.h"
 #include "worldgen/end/QcEndBlocks.h"
+#include "worldgen/end/QcEndChorus.h"
 #include "worldgen/end/QcEndIslands.h"
 #include "worldgen/end/QcEndPillars.h"
 #include "worldgen/end/QcEndPodium.h"
@@ -14,9 +15,10 @@
 #include <array>
 #include <memory>
 
-/*! \brief World generator of the end (decisions E-1180 to E-1184, E-1350 to E-1352): a void with
-    islands of end stone, the main island around the origin with ten obsidian pillars and the exit
-    portal in its middle, beyond an empty ring the outer islands in their four biomes.
+/*! \brief World generator of the end (decisions E-1180 to E-1184, E-1350 to E-1352, E-1364): a
+    void with islands of end stone, the main island around the origin with ten obsidian pillars and
+    the exit portal in its middle, beyond an empty ring the outer islands in their four biomes, with
+    chorus plants on the highlands (QcEndChorus).
 
     Its versions are those of QcGeneratorVersion::end. Travellers arrive on the platform the
     dimension's \c {arrival} makes (dimensions/end.json), which the generator does not build.
@@ -54,6 +56,8 @@ public:
 
     /*! Returns the islands. */
     const QcEndIslands &islands() const { return m_islands; }
+    /*! Returns the chorus plants of the highlands. */
+    const QcEndChorus &chorus() const { return m_chorus; }
     /*! Returns the obsidian pillars and where their crystals stand. */
     const QcEndPillars &pillars() const { return m_pillars; }
     /*! Returns the exit portal. */
@@ -66,6 +70,7 @@ public:
 private:
     QcEndBlocks m_blocks;
     QcEndIslands m_islands;
+    QcEndChorus m_chorus;
     QcEndPillars m_pillars;
     QcEndPodium m_podium;
     std::optional<QcEndStation> m_station;

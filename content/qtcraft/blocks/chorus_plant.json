@@ -1,0 +1,31 @@
+{
+    "name": "chorus_plant",
+    "sound": "wood",
+    "shape": "chorus_plant",
+    "opaque": false,
+    "lightOpacity": 0,
+    "hardness": 0.4,
+    "tool": "axe",
+    "ground": [
+        "end_stone"
+    ],
+    "chorus": {},
+    "states": {
+        "north": [false, true],
+        "east": [false, true],
+        "south": [false, true],
+        "west": [false, true],
+        "up": [false, true],
+        "down": [false, true]
+    },
+    "drops": [
+        {
+            "item": "chorus_fruit",
+            "chance": 0.5
+        }
+    ],
+    "itemTexture": "chorus_plant",
+    "textures": {
+        "all": "chorus_plant"
+    }
+}

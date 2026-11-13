@@ -75,12 +75,14 @@ private:
 };
 
 // The rock one chunk of the end holds, column by column: rock where the density is above zero
-// and the small islands that reach into it.
+// and the small islands that reach into it, and elsewhere air or the chorus of the highlands
+// (decision E-1364).
 class ChunkCheck
 {
 public:
-    ChunkCheck(const QcEndGenerator &end, QcChunkPos pos)
+    ChunkCheck(const QcEndGenerator &end, const QcContentRegistry &content, QcChunkPos pos)
         : m_end(end)
+        , m_content(content)
         , m_pos(pos)
         , m_field(end.islands().fieldFor(QcXzRect::ofChunk(pos)))
         , m_density(end.islands().outer(), m_field, pos)
@@ -90,7 +92,8 @@ public:
     }
 
     // Checks that the column `x`, `z` of the chunk holds rock exactly where the density is above
-    // zero or a small island lies, and that columnAt() names its highest rock.
+    // zero or a small island lies and only air or chorus elsewhere, and that columnAt() names its
+    // highest rock.
     void column(int x, int z) const
     {
         const int bx = m_pos.x * 16 + x;
@@ -100,7 +103,8 @@ public:
         int highest = -1;
         for (int y = 0; y < QcWorld::worldHeight; ++y) {
             const bool solid = m_density.at(x, y, z) > 0.0 || floating(bx, bz, y);
-            wrong += (m_chunk->block(x, y, z) == rock) != solid ? 1 : 0;
+            const QcBlockId block = m_chunk->block(x, y, z);
+            wrong += (solid ? block == rock : open(block)) ? 0 : 1;
             highest = solid ? y : highest;
         }
         QVERIFY2(wrong == 0, qPrintable(u"%1 wrong blocks at %2 %3"_s.arg(wrong).arg(bx).arg(bz)));
@@ -114,6 +118,9 @@ public:
     }
 
 private:
+    // Whether `block` is open space: air, or a stem or flower of chorus, which grows on the rock.
+    [[nodiscard]] bool open(QcBlockId block) const { return block == qcAirBlockId || m_content.block(block).chorus.isChorus(); }
+
     // Whether a small island holds the block `bx`, `y`, `bz`.
     [[nodiscard]] bool floating(int bx, int bz, int y) const
     {
@@ -124,6 +131,7 @@ private:
     }
 
     const QcEndGenerator &m_end;
+    const QcContentRegistry &m_content;
     QcChunkPos m_pos;
     QcEndIslandField m_field;
     ChunkDensity m_density;
@@ -324,9 +332,9 @@ private:
 
     // Checks that the chunk `pos` holds rock exactly where the density is above zero or a small
     // island lies.
-    static void verifyChunk(const QcEndGenerator &end, QcChunkPos pos)
+    void verifyChunk(const QcEndGenerator &end, QcChunkPos pos) const
     {
-        const ChunkCheck check(end, pos);
+        const ChunkCheck check(end, *m_content, pos);
         for (int x = 0; x < 16; ++x) {
             for (int z = 0; z < 16; ++z) {
                 check.column(x, z);
@@ -335,6 +343,21 @@ private:
                 }
             }
         }
+    }
+
+    // Whether `chunk` holds a stem or flower of chorus.
+    [[nodiscard]] bool holdsChorus(const QcChunk &chunk) const
+    {
+        for (int y = 0; y < QcWorld::worldHeight; ++y) {
+            for (int z = 0; z < 16; ++z) {
+                for (int x = 0; x < 16; ++x) {
+                    if (m_content->block(chunk.block(x, y, z)).chorus.isChorus()) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     // The first column of the chunk `pos` that a small island of a chunk beside it covers.
@@ -570,6 +593,28 @@ private slots:
         qInfo("a small island reaches into chunk %d %d at %d %d %d", pos.x, pos.z, crossing->x, crossing->y, crossing->z);
         QCOMPARE(end.generate(pos)->block(crossing->localX(), crossing->y, crossing->localZ()), end.blocks().rock());
         verifyChunk(end, pos);
+    }
+
+    // The chorus of the highlands (decision E-1364) grows on the rock and leaves it whole: the
+    // first highland chunk of the band with chorus holds rock exactly where the density says and
+    // only air or chorus elsewhere.
+    void chorusLeavesTheRock_data() { addSeeds(); }
+    void chorusLeavesTheRock()
+    {
+        QFETCH(qint64, seed);
+        const QcEndGenerator end = generator(seed);
+        const QcXzRect chunks = bandChunks(false);
+        for (int cx = chunks.minX; cx <= chunks.maxX; ++cx) {
+            for (int cz = chunks.minZ; cz <= chunks.maxZ; ++cz) {
+                if (end.islands().biomeAt(cx * 16, cz * 16) != QcEndChorus::biome || !holdsChorus(*end.generate({cx, cz}))) {
+                    continue;
+                }
+                qInfo("chorus in chunk %d %d", cx, cz);
+                verifyChunk(end, {cx, cz});
+                return;
+            }
+        }
+        QFAIL("no chorus in the band");
     }
 
     // The same seed makes the same chunks in any order; another seed other islands.

@@ -923,6 +923,14 @@ Ten pillars of obsidian stand on a circle of radius 42 around the middle of the 
 
 Around the main island lies an empty ring of void about a thousand blocks wide. Beyond it, as far as the End goes, the outer islands float: large islands of end stone, often well over a hundred blocks across, with gently rolling tops at heights of about 56 to 70, sides that bulge and slope, steep in places, and undersides that narrow downwards like a bowl to about height 10 in their middles. Their broad middles are the *End Highlands*, their slopes the *End Midlands* and their bare edges the *End Barrens*. In the void between them, the *Small End Islands*, small floating islands of a few blocks hang at heights of 55 to 70, about one in every fourteen chunks. Shadewalkers appear on all of them. Every seed has its own islands; the map of a new world shows them when you switch it to the End and zoom out, and `/locatebiome end_highlands` names the nearest highlands.
 
+**Chorus plants**
+
+On the End Highlands, the broad middles of the outer islands, chorus plants grow in forests of up to four plants a chunk: violet stems that branch out up to seven blocks from where they stand, with a dead flower at the end of each branch. A chorus flower planted on end stone grows a whole plant by itself with random ticks; it climbs while the stems below it are short, then branches out to the sides, each new flower a stage older, and dies at the fifth stage. Every part needs the part below it or a stem beside it that stands: break the stem at the bottom and the whole plant falls. Stems drop chorus fruit, which teleports whoever eats it a few blocks away; flowers drop themselves.
+
+**Purpur and end rods**
+
+Smelted chorus fruit pops. Four popped fruits make four purpur blocks, and from those come purpur slabs, stairs and pillars. End stone gives end stone bricks, which make slabs, stairs and walls. An end rod, an ember rod over a popped fruit, is a slim light source as bright as a torch that points away from the block it stands on.
+
 **The exit portal**
 
 In the middle of the main island stands a basin of bedrock with a column and four torches in its centre: the exit portal. It stays empty while the guardian of the End lives. When the shade dragon dies, the basin fills with the end portal, and the first time the dragon falls a shade egg appears on top of the column.
@@ -957,7 +965,7 @@ Paper and one to three gunpowder make three firework rockets; more gunpowder bur
 
 **See also**
 
-[End Stone](blocks.md#block-qtcraft-end_stone), [Obsidian](blocks.md#block-qtcraft-obsidian), [Bedrock](blocks.md#block-qtcraft-bedrock), [Iron bars](blocks.md#block-qtcraft-iron_bars), [Shade Eye](items.md#item-qtcraft-shade_eye), [End portal frame](blocks.md#block-qtcraft-end_portal_frame), [End portal](blocks.md#block-qtcraft-end_portal), [Shell box](blocks.md#block-qtcraft-shell_box), [Shellward Shell](items.md#item-qtcraft-shellward_shell), [Void Membrane](items.md#item-qtcraft-void_membrane), [Shade chest](blocks.md#block-qtcraft-shade_chest), [Shade Wings](tools.md#item-qtcraft-shade_wings), [Firework Rocket (Flight 1)](items.md#item-qtcraft-firework_rocket), [Firework Rocket (Flight 2)](items.md#item-qtcraft-firework_rocket_2), [Firework Rocket (Flight 3)](items.md#item-qtcraft-firework_rocket_3)
+[End Stone](blocks.md#block-qtcraft-end_stone), [Obsidian](blocks.md#block-qtcraft-obsidian), [Bedrock](blocks.md#block-qtcraft-bedrock), [Iron bars](blocks.md#block-qtcraft-iron_bars), [Shade Eye](items.md#item-qtcraft-shade_eye), [End portal frame](blocks.md#block-qtcraft-end_portal_frame), [End portal](blocks.md#block-qtcraft-end_portal), [Shell box](blocks.md#block-qtcraft-shell_box), [Shellward Shell](items.md#item-qtcraft-shellward_shell), [Void Membrane](items.md#item-qtcraft-void_membrane), [Shade chest](blocks.md#block-qtcraft-shade_chest), [Shade Wings](tools.md#item-qtcraft-shade_wings), [Firework Rocket (Flight 1)](items.md#item-qtcraft-firework_rocket), [Firework Rocket (Flight 2)](items.md#item-qtcraft-firework_rocket_2), [Firework Rocket (Flight 3)](items.md#item-qtcraft-firework_rocket_3), [Chorus plant](blocks.md#block-qtcraft-chorus_plant), [Chorus flower](blocks.md#block-qtcraft-chorus_flower), [Chorus fruit](food.md#item-qtcraft-chorus_fruit), [Popped Chorus Fruit](items.md#item-qtcraft-popped_chorus_fruit), [Purpur block](blocks.md#block-qtcraft-purpur_block), [Purpur pillar](blocks.md#block-qtcraft-purpur_pillar), [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks), [End rod](blocks.md#block-qtcraft-end_rod)
 
 ### <a id="chapter-qtcraft-creatures"></a>Creatures
 

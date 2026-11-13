@@ -1,0 +1,8 @@
+{
+    "name": "end_rod_item",
+    "pattern": "stick",
+    "primary": "#f7f3ec",
+    "secondary": "#c9b2d4",
+    "variation": 0.05,
+    "seed": 9342
+}

@@ -1,0 +1,15 @@
+{
+    "name": "chorus_flower",
+    "parts": [
+        {
+            "when": { "age": ["0", "1", "2", "3", "4"] },
+            "boxes": [[0, 0, 0, 1, 1, 1]],
+            "texture": "alive"
+        },
+        {
+            "when": { "age": "5" },
+            "boxes": [[0, 0, 0, 1, 1, 1]],
+            "texture": "dead"
+        }
+    ]
+}

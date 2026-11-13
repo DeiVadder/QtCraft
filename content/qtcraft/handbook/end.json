@@ -8,6 +8,8 @@
         "eyes",
         "pillars",
         "outer",
+        "chorus",
+        "purpur",
         "portal",
         "return",
         "creatures",
@@ -32,6 +34,14 @@
         "shade_wings",
         "firework_rocket",
         "firework_rocket_2",
-        "firework_rocket_3"
+        "firework_rocket_3",
+        "chorus_plant",
+        "chorus_flower",
+        "chorus_fruit",
+        "popped_chorus_fruit",
+        "purpur_block",
+        "purpur_pillar",
+        "end_stone_bricks",
+        "end_rod"
     ]
 }

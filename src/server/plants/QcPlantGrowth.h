@@ -27,8 +27,10 @@ class QcServerWorld;
     section that may hold such a block (QcServerWorld::marks, QcBlockTrait::RandomTicks). A
     ticked top block of a plant column grows one block of its kind with the chance that gives its
     \c {averageSeconds} per step, while the column is below \c {maxHeight}, the block above is
-    air and the column's base still has its ground (cane: water next to it). Random ticks run
-    only in loaded chunks; time a chunk spent unloaded is not made up (decision E-289). */
+    air and the column's base still has its ground (cane: water next to it). A chorus flower
+    grows its plant at every random tick as in the role model (QcChorusSketch::growFlower).
+    Random ticks run only in loaded chunks; time a chunk spent unloaded is not made up (decision
+    E-289). */
 class QcPlantGrowth
 {
 public:
@@ -64,13 +66,20 @@ public:
 
 private:
     bool mayHoldPlants(const QcChunkSection &section) const;
+    // One random tick of the chorus flower `flower` at `pos` (decision E-1360).
+    bool growChorus(const QcServerWorld &world, QcBlockPos pos, QcBlockId flower, const SetBlock &setBlock);
+    // Gives the stem at `pos`, if one stands there, the joins to what lies around it.
+    bool joinStem(const QcServerWorld &world, QcBlockPos pos, const SetBlock &setBlock) const;
     // Picks the random cells of the sections of `chunk` marked in `sections` (bit n: section n) and
     // calls `visit(pos)` for those holding a growing plant.
     template<typename Visit>
     void forRandomPlants(const QcChunk &chunk, quint32 sections, Visit visit);
 
-    std::shared_ptr<const QcContentRegistry> m_content;
-    QRandomGenerator m_random;
+    // Every state id of every block with random ticks.
+    [[nodiscard]] const QSet<QcBlockId> &growing() const { return m_growing; }
+
+    std::shared_ptr<const QcContentRegistry> m_content; // NOLINT(qc-member-access): pointer set only in the constructor
+    QRandomGenerator m_random; // NOLINT(qc-member-access): the random source; every use draws from it
     QcCropGrowth m_crops;
     int m_randomTicksPerSection = randomTicksPerSection;
     // Every state id of every block with random ticks.
