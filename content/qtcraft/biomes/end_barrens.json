@@ -1,0 +1,10 @@
+{
+    "name": "end_barrens",
+    "dimension": "end",
+    "icon": "void_dust",
+    "mapColour": "#7f7a52",
+    "temperature": 0.5,
+    "humidity": 0.5,
+    "surface": "end_stone",
+    "subsurface": "end_stone"
+}

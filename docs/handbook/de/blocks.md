@@ -2505,7 +2505,7 @@ Der blasse Stein, aus dem die Inseln des Endes bestehen. Er hält Explosionen be
 
 **Kommt vor in**
 
-[Das Ende](biomes.md#biome-qtcraft-the_end) (Oberfläche, Unter der Oberfläche, Unter Wasser, Strände)
+[Das Ende](biomes.md#biome-qtcraft-the_end) (Oberfläche, Unter der Oberfläche, Unter Wasser, Strände), [Hochland des Endes](biomes.md#biome-qtcraft-end_highlands) (Oberfläche, Unter der Oberfläche, Unter Wasser, Strände), [Kleine Inseln des Endes](biomes.md#biome-qtcraft-end_small_islands) (Oberfläche, Unter der Oberfläche, Unter Wasser, Strände), [Mittelland des Endes](biomes.md#biome-qtcraft-end_midlands) (Oberfläche, Unter der Oberfläche, Unter Wasser, Strände), [Ödland des Endes](biomes.md#biome-qtcraft-end_barrens) (Oberfläche, Unter der Oberfläche, Unter Wasser, Strände)
 
 ### <a id="block-qtcraft-decoupled_sticky_signal_piston"></a>Entkoppelter klebriger Signalkolben
 

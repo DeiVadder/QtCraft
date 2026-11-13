@@ -919,6 +919,10 @@ Every stronghold hides a portal room with twelve end portal frames round a pool 
 
 Ten pillars of obsidian stand on a circle of radius 42 around the middle of the main island, from the bottom of the world up to heights between 76 and 103; which pillar is how tall and how thick follows the seed of the world. On the top of each one stands a block of bedrock, the place of an end crystal. Two of the lower pillars carry a cage of iron bars around their top.
 
+**The outer islands**
+
+Around the main island lies an empty ring of void about a thousand blocks wide. Beyond it, as far as the End goes, the outer islands float: large islands of end stone, often well over a hundred blocks across, with gently rolling tops at heights of about 56 to 70, sides that bulge and slope, steep in places, and undersides that narrow downwards like a bowl to about height 10 in their middles. Their broad middles are the *End Highlands*, their slopes the *End Midlands* and their bare edges the *End Barrens*. In the void between them, the *Small End Islands*, small floating islands of a few blocks hang at heights of 55 to 70, about one in every fourteen chunks. Shadewalkers appear on all of them. Every seed has its own islands; the map of a new world shows them when you switch it to the End and zoom out, and `/locatebiome end_highlands` names the nearest highlands.
+
 **The exit portal**
 
 In the middle of the main island stands a basin of bedrock with a column and four torches in its centre: the exit portal. It stays empty while the guardian of the End lives. When the shade dragon dies, the basin fills with the end portal, and the first time the dragon falls a shade egg appears on top of the column.

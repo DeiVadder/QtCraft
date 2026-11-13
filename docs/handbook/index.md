@@ -14,7 +14,7 @@ Everything the game contains, generated from the game's content data by `qtcraft
 - [Tools and armour](tools.md) – 51 entries
 - [Food](food.md) – 23 entries
 - [Creatures](creatures.md) – 46 entries
-- [Biomes](biomes.md) – 24 entries
+- [Biomes](biomes.md) – 28 entries
 - [World generation](worldgen.md) – 46 entries
 - [Item groups](tags.md) – 18 entries
 - [Overviews](tables.md) – 8 entries

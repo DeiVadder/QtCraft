@@ -919,6 +919,10 @@ Jede Festung verbirgt einen Portalraum mit zwölf Endportalrahmen um ein Lavabec
 
 Zehn Säulen aus Obsidian stehen auf einem Kreis mit Radius 42 um die Mitte der Hauptinsel, vom Boden der Welt bis auf Höhen zwischen 76 und 103; welche Säule wie hoch und wie dick ist, bestimmt der Seed der Welt. Oben auf jeder steht ein Block Grundgestein, der Platz eines Endkristalls. Zwei der niedrigeren Säulen tragen um ihre Spitze einen Käfig aus Eisengittern.
 
+**Die äußeren Inseln**
+
+Um die Hauptinsel liegt ein leerer Ring aus Leere, rund tausend Blöcke breit. Dahinter schweben, so weit das Ende reicht, die äußeren Inseln: große Inseln aus Endstein, oft weit über hundert Blöcke breit, mit sanft gewellten Oberseiten in Höhen von etwa 56 bis 70, gewölbten, stellenweise steilen Seiten und Unterseiten, die sich wie eine Schale nach unten verjüngen und in ihrer Mitte bis etwa auf Höhe 10 hinabreichen. Ihre weiten Mitten sind das *Hochland des Endes*, ihre Hänge das *Mittelland des Endes* und ihre kahlen Ränder das *Ödland des Endes*. In der Leere dazwischen, den *Kleinen Inseln des Endes*, hängen kleine schwebende Inseln von wenigen Blöcken in Höhen von 55 bis 70, etwa in jedem vierzehnten Chunk eine. Auf allen erscheinen Schattenwandler. Jeder Seed hat seine eigenen Inseln; die Karte einer neuen Welt zeigt sie, wenn du sie auf das Ende umschaltest und herauszoomst, und `/locatebiome end_highlands` nennt das nächste Hochland.
+
 **Das Ausgangsportal**
 
 In der Mitte der Hauptinsel steht ein Becken aus Grundgestein mit einer Säule und vier Fackeln in der Mitte: das Ausgangsportal. Es bleibt leer, solange der Wächter des Endes lebt. Stirbt der Schattendrache, füllt sich das Becken mit dem Endportal, und beim ersten Sieg erscheint oben auf der Säule ein Schattenei.

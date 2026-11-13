@@ -331,11 +331,7 @@ private slots:
     void theEndShowsItsIslandsFromAbove()
     {
         const std::shared_ptr<const QcContentRegistry> content = QcTestUtil::loadContent();
-        QcWorldMapRequest asked{content, QcWorldOptions::defaults(*content), QcWorldLibrary::seedFromText(u"1"_s), {0, 0, 256, 4}, false};
-        asked.dimension = u"qtcraft:end"_s;
-        QcWorldMapWorker worker;
-        QList<QcWorldMapResult> results;
-        worker.run(asked, 1, [] { return false; }, [&results](QcWorldMapResult result) { results.append(std::move(result)); });
+        const QList<QcWorldMapResult> results = stepsOf(content, u"qtcraft:end"_s, {0, 0, 256, 4});
         const auto fine = std::ranges::find(results, QcWorldMapResult::Pass::Fine, &QcWorldMapResult::pass);
         QVERIFY(fine != results.end());
         const int size = fine->area.cells();
@@ -352,6 +348,22 @@ private slots:
         const QcDimensionDefinition *end = content->worldgen().dimension(endName);
         QVERIFY(end && end->arrival);
         QCOMPARE(spawn->spawn.column, QPoint(end->arrival->position.x, end->arrival->position.z));
+    }
+
+    // Beyond the empty ring the map of the end shows the outer islands with their biomes in the
+    // legend (decision E-1353).
+    void theEndShowsItsOuterIslands()
+    {
+        const std::shared_ptr<const QcContentRegistry> content = QcTestUtil::loadContent();
+        const QList<QcWorldMapResult> results = stepsOf(content, u"qtcraft:end"_s, {1600, 0, 512, 4});
+        const auto fine = std::ranges::find(results, QcWorldMapResult::Pass::Fine, &QcWorldMapResult::pass);
+        QVERIFY(fine != results.end());
+        const auto &biomes = content->worldgen().biomes();
+        for (const QString &name : {u"qtcraft:end_highlands"_s, u"qtcraft:end_midlands"_s, u"qtcraft:end_barrens"_s}) {
+            const auto at = std::ranges::find(biomes, name, &QcBiomeDefinition::name);
+            QVERIFY2(at != biomes.end() && fine->biomeCells.at(at - biomes.begin()) > 0, qPrintable(name));
+        }
+        QVERIFY(fine->cells.contains(QcWorldMapResult::voidCell));
     }
 
     // The marker of a dimension says what a portal at the world spawn does, as the server's links
@@ -611,10 +623,11 @@ private:
     // The same with the base content.
     QcBlockPos spawnOfSeed(const QString &text) const { return spawnOfSeed(text, m_content); }
 
-    // The steps of a small map of `dimension` of `content` with the seed "1".
-    static QList<QcWorldMapResult> stepsOf(const std::shared_ptr<const QcContentRegistry> &content, const QString &dimension)
+    // The steps of a map of `dimension` of `content` with the seed "1", of `area` or a small one.
+    static QList<QcWorldMapResult> stepsOf(const std::shared_ptr<const QcContentRegistry> &content, const QString &dimension,
+                                           QcBiomeMap::Area area = {0, 0, 64, 1})
     {
-        QcWorldMapRequest asked{content, QcWorldOptions::defaults(*content), QcWorldLibrary::seedFromText(u"1"_s), {0, 0, 64, 1}, false};
+        QcWorldMapRequest asked{content, QcWorldOptions::defaults(*content), QcWorldLibrary::seedFromText(u"1"_s), area, false};
         asked.dimension = dimension;
         QcWorldMapWorker worker;
         QList<QcWorldMapResult> results;

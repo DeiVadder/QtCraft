@@ -154,7 +154,7 @@ private slots:
         // About a disc of radius 100 on a grid of 4 blocks.
         QVERIFY2(columns > 1300 && columns < 2700, qPrintable(QString::number(columns)));
 
-        // The middle is thick; the arrival's chunk and far chunks stay empty.
+        // The middle is thick; the arrival's chunk and chunks in the empty ring stay empty.
         const QcEndColumn middle = *end.islands().columnAt(0, 0);
         QVERIFY(middle.top - middle.bottom > 35);
         const QcEndColumn beside = *end.islands().columnAt(10, 10);
@@ -170,8 +170,8 @@ private slots:
             }
         }
         QCOMPARE(nameAt(end, QcEndGenerator::arrival.offset(0, -1, 0)), u"qtcraft:air"_s);
-        const std::shared_ptr<QcChunk> far = end.generate({70, -3});
-        QVERIFY(QcTestUtil::sameBlocks(*far, QcChunk({70, -3})));
+        const std::shared_ptr<QcChunk> far = end.generate({40, -3});
+        QVERIFY(QcTestUtil::sameBlocks(*far, QcChunk({40, -3})));
     }
 
     void chunksDoNotDependOnTheOrder()

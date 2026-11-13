@@ -746,7 +746,7 @@ day and night
 
 day and night; block light up to 0
 
-[The End](biomes.md#biome-qtcraft-the_end)
+[End Barrens](biomes.md#biome-qtcraft-end_barrens), [End Highlands](biomes.md#biome-qtcraft-end_highlands), [End Midlands](biomes.md#biome-qtcraft-end_midlands), [Small End Islands](biomes.md#biome-qtcraft-end_small_islands), [The End](biomes.md#biome-qtcraft-the_end)
 
 ### <a id="mob-qtcraft-sheep"></a>Sheep
 

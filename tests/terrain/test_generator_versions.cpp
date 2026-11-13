@@ -329,7 +329,9 @@ private:
         }
     }
 
-    // The chunks of the end's pillars and exit portal, and four on the coast of the main island.
+    // The chunks of the end's pillars and exit portal, four on the coast of the main island, and
+    // 3 x 3 round the first chunk east of the empty ring of each outer biome, of the small islands
+    // one with an island (decisions E-1180, E-1353).
     void addEndIsland()
     {
         for (int x = -4; x < 4; ++x) {
@@ -340,6 +342,32 @@ private:
         for (const QcChunkPos coast : {QcChunkPos{6, 0}, QcChunkPos{-7, 0}, QcChunkPos{0, 6}, QcChunkPos{0, -7}}) {
             add(coast);
         }
+        const auto *end = dynamic_cast<const QcEndGenerator *>(&m_generator);
+        QVERIFY(end);
+        for (const QcEndBiome wanted : {QcEndBiome::Highlands, QcEndBiome::Midlands, QcEndBiome::Barrens, QcEndBiome::SmallIslands}) {
+            if (const std::optional<QcChunkPos> found = outerChunk(*end, wanted)) {
+                for (int i = 0; i < 9; ++i) {
+                    add({found->x - 1 + i % 3, found->z - 1 + i / 3});
+                }
+            }
+        }
+    }
+
+    // The first chunk of `wanted` east of the empty ring near z 0, row by row.
+    static std::optional<QcChunkPos> outerChunk(const QcEndGenerator &end, QcEndBiome wanted)
+    {
+        const QcXzRect band{65 * QcWorld::chunkSize, -8 * QcWorld::chunkSize, 160 * QcWorld::chunkSize - 1, 8 * QcWorld::chunkSize - 1};
+        const QcEndIslandField field = end.islands().fieldFor(band);
+        for (int x = 65; x < 160; ++x) {
+            for (int z = -8; z < 8; ++z) {
+                const QcChunkPos pos{x, z};
+                const bool biome = QcEndIslands::biomeAt(field, x * QcWorld::chunkSize, z * QcWorld::chunkSize) == wanted;
+                if (biome && (wanted != QcEndBiome::SmallIslands || !end.islands().smallIslandsNear(field, pos).isEmpty())) {
+                    return pos;
+                }
+            }
+        }
+        return std::nullopt;
     }
 
     // A chunk of the rarer biome of the nether, nearest to the origin on a coarse grid.
@@ -606,6 +634,9 @@ private slots:
         qInfo().noquote() << u"end version %1 on %2:\n%3"_s.arg(version).arg(platform(), QString::fromUtf8(QJsonDocument(run.checksums).toJson()));
         for (const QStringView part : {u"end_stone", u"obsidian", u"bedrock", u"iron_bars", u"torch"}) {
             QVERIFY2(std::ranges::any_of(run.coverage.blocks, [part](const QString &name) { return name.contains(part); }), qPrintable(part.toString()));
+        }
+        for (const char *biome : QcEndGenerator::biomes) {
+            QVERIFY2(run.coverage.biomes.contains(QString::fromLatin1(biome)), biome);
         }
         compareWithReference(QcGeneratorVersion::end, version, run.checksums);
     }

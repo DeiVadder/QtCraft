@@ -70,7 +70,11 @@
             },
             {
                 "biomes": [
-                    "the_end"
+                    "the_end",
+                    "end_highlands",
+                    "end_midlands",
+                    "end_barrens",
+                    "end_small_islands"
                 ],
                 "weight": 10,
                 "darkness": false,

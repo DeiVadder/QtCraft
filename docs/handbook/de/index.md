@@ -14,7 +14,7 @@ Alles, was das Spiel enthält, erzeugt aus den Inhaltsdaten des Spiels mit `qtcr
 - [Werkzeuge und Rüstung](tools.md) – 51 Einträge
 - [Nahrung](food.md) – 23 Einträge
 - [Wesen](creatures.md) – 46 Einträge
-- [Biome](biomes.md) – 24 Einträge
+- [Biome](biomes.md) – 28 Einträge
 - [Weltgenerierung](worldgen.md) – 46 Einträge
 - [Item-Gruppen](tags.md) – 18 Einträge
 - [Übersichten](tables.md) – 8 Einträge

@@ -4594,7 +4594,7 @@ The pale rock the islands of the End are made of. It withstands explosions bette
 
 **Found in**
 
-[The End](biomes.md#biome-qtcraft-the_end) (Surface, Below the surface, Under water, Beaches)
+[End Barrens](biomes.md#biome-qtcraft-end_barrens) (Surface, Below the surface, Under water, Beaches), [End Highlands](biomes.md#biome-qtcraft-end_highlands) (Surface, Below the surface, Under water, Beaches), [End Midlands](biomes.md#biome-qtcraft-end_midlands) (Surface, Below the surface, Under water, Beaches), [Small End Islands](biomes.md#biome-qtcraft-end_small_islands) (Surface, Below the surface, Under water, Beaches), [The End](biomes.md#biome-qtcraft-the_end) (Surface, Below the surface, Under water, Beaches)
 
 ### <a id="block-qtcraft-explosive"></a>Explosive
 

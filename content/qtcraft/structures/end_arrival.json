@@ -43,6 +43,7 @@
         { "at": [8.5, 4.0, 6.5], "text": "structure.qtcraft.end_arrival" },
         { "at": [14.5, 2.6, 6.5], "text": "structure.qtcraft.end_arrival.exit" },
         { "at": [3.0, 2.6, 6.5], "text": "structure.qtcraft.end_arrival.eyes" },
-        { "at": [2.5, 1.6, 10.5], "text": "block.qtcraft.end_stone" }
+        { "at": [2.5, 1.6, 10.5], "text": "block.qtcraft.end_stone" },
+        { "at": [8.5, 2.6, 11.5], "text": "structure.qtcraft.end_arrival.outer" }
     ]
 }

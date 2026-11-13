@@ -45,6 +45,7 @@ target_compile_definitions(test_world_options PRIVATE QTCRAFT_MODS_SOURCE_DIR="$
 qc_add_test(test_nether_forests SOURCES terrain/test_nether_forests.cpp LIBRARIES qc_worldgen qc_base_content TIMEOUT 240)
 qc_add_test(test_nether_generator SOURCES terrain/test_nether_generator.cpp LIBRARIES qc_worldgen qc_base_content TIMEOUT 720)
 qc_add_test(test_end_generator SOURCES terrain/test_end_generator.cpp fixtures/QcTestUtil.h LIBRARIES qc_worldgen qc_base_content TIMEOUT 120)
+qc_add_test(test_end_islands SOURCES terrain/test_end_islands.cpp fixtures/QcTestUtil.h LIBRARIES qc_worldgen qc_base_content TIMEOUT 150)
 qc_add_test(test_generator_versions SOURCES terrain/test_generator_versions.cpp LIBRARIES qc_worldgen qc_base_content TIMEOUT 750)
 target_compile_definitions(test_generator_versions PRIVATE QTCRAFT_GENERATOR_REFERENCE="${CMAKE_CURRENT_SOURCE_DIR}/data/generator-versions.json")
 qc_add_test(test_generator_version_worlds SOURCES terrain/test_generator_version_worlds.cpp LIBRARIES qc_server qc_worlds)

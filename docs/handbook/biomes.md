@@ -2,7 +2,7 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [Basalt deltas](#biome-qtcraft-basalt_deltas) · [Birch Forest](#biome-qtcraft-birch_forest) · [Crimson forest](#biome-qtcraft-crimson_forest) · [Desert](#biome-qtcraft-desert) · [Flower Valley](#biome-qtcraft-flower_valley) · [Forest](#biome-qtcraft-forest) · [Forest Steppe](#biome-qtcraft-forest_steppe) · [Frozen River](#biome-qtcraft-frozen_river) · [Frozen River Delta](#biome-qtcraft-frozen_delta) · [Jungle](#biome-qtcraft-jungle) · [Jungle Edge](#biome-qtcraft-jungle_edge) · [Lush River Delta](#biome-qtcraft-lush_delta) · [Mountains](#biome-qtcraft-mountains) · [Nether Wastes](#biome-qtcraft-nether_wastes) · [Plains](#biome-qtcraft-plains) · [River](#biome-qtcraft-river) · [River Delta](#biome-qtcraft-delta) · [Snowy Taiga](#biome-qtcraft-snowy_taiga) · [Soul Sand Valley](#biome-qtcraft-soul_sand_valley) · [Swamp](#biome-qtcraft-swamp) · [Taiga](#biome-qtcraft-taiga) · [The End](#biome-qtcraft-the_end) · [Tundra](#biome-qtcraft-tundra) · [Warped forest](#biome-qtcraft-warped_forest)
+**QtCraft:** [Basalt deltas](#biome-qtcraft-basalt_deltas) · [Birch Forest](#biome-qtcraft-birch_forest) · [Crimson forest](#biome-qtcraft-crimson_forest) · [Desert](#biome-qtcraft-desert) · [End Barrens](#biome-qtcraft-end_barrens) · [End Highlands](#biome-qtcraft-end_highlands) · [End Midlands](#biome-qtcraft-end_midlands) · [Flower Valley](#biome-qtcraft-flower_valley) · [Forest](#biome-qtcraft-forest) · [Forest Steppe](#biome-qtcraft-forest_steppe) · [Frozen River](#biome-qtcraft-frozen_river) · [Frozen River Delta](#biome-qtcraft-frozen_delta) · [Jungle](#biome-qtcraft-jungle) · [Jungle Edge](#biome-qtcraft-jungle_edge) · [Lush River Delta](#biome-qtcraft-lush_delta) · [Mountains](#biome-qtcraft-mountains) · [Nether Wastes](#biome-qtcraft-nether_wastes) · [Plains](#biome-qtcraft-plains) · [River](#biome-qtcraft-river) · [River Delta](#biome-qtcraft-delta) · [Small End Islands](#biome-qtcraft-end_small_islands) · [Snowy Taiga](#biome-qtcraft-snowy_taiga) · [Soul Sand Valley](#biome-qtcraft-soul_sand_valley) · [Swamp](#biome-qtcraft-swamp) · [Taiga](#biome-qtcraft-taiga) · [The End](#biome-qtcraft-the_end) · [Tundra](#biome-qtcraft-tundra) · [Warped forest](#biome-qtcraft-warped_forest)
 
 ## QtCraft
 
@@ -118,6 +118,60 @@ Sand and sandstone with cacti and little else.
 **Creatures**
 
 [Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+
+### <a id="biome-qtcraft-end_barrens"></a>End Barrens
+
+The bare edges of the outer islands of the End, where they break off into the void.
+
+| | |
+|---|---|
+| ID | `qtcraft:end_barrens` |
+| Climate | temperature 0.5, humidity 0.5, ruggedness 0.2 |
+| Terrain height | around y 68, ± 6 |
+| Surface | [End Stone](blocks.md#block-qtcraft-end_stone) |
+| Below the surface | [End Stone](blocks.md#block-qtcraft-end_stone) (3 blocks) |
+| Under water | [End Stone](blocks.md#block-qtcraft-end_stone) |
+| Beaches | [End Stone](blocks.md#block-qtcraft-end_stone) |
+
+**Monsters (share of the monster list)**
+
+[Shadewalker](creatures.md#mob-qtcraft-shadewalker) (100 %)
+
+### <a id="biome-qtcraft-end_highlands"></a>End Highlands
+
+The broad middles of the outer islands of the End, more than a thousand blocks from the main island: wide plains of end stone with gentle hills.
+
+| | |
+|---|---|
+| ID | `qtcraft:end_highlands` |
+| Climate | temperature 0.5, humidity 0.5, ruggedness 0.2 |
+| Terrain height | around y 68, ± 6 |
+| Surface | [End Stone](blocks.md#block-qtcraft-end_stone) |
+| Below the surface | [End Stone](blocks.md#block-qtcraft-end_stone) (3 blocks) |
+| Under water | [End Stone](blocks.md#block-qtcraft-end_stone) |
+| Beaches | [End Stone](blocks.md#block-qtcraft-end_stone) |
+
+**Monsters (share of the monster list)**
+
+[Shadewalker](creatures.md#mob-qtcraft-shadewalker) (100 %)
+
+### <a id="biome-qtcraft-end_midlands"></a>End Midlands
+
+The slopes of the outer islands of the End, between their highlands and their edges.
+
+| | |
+|---|---|
+| ID | `qtcraft:end_midlands` |
+| Climate | temperature 0.5, humidity 0.5, ruggedness 0.2 |
+| Terrain height | around y 68, ± 6 |
+| Surface | [End Stone](blocks.md#block-qtcraft-end_stone) |
+| Below the surface | [End Stone](blocks.md#block-qtcraft-end_stone) (3 blocks) |
+| Under water | [End Stone](blocks.md#block-qtcraft-end_stone) |
+| Beaches | [End Stone](blocks.md#block-qtcraft-end_stone) |
+
+**Monsters (share of the monster list)**
+
+[Shadewalker](creatures.md#mob-qtcraft-shadewalker) (100 %)
 
 ### <a id="biome-qtcraft-flower_valley"></a>Flower Valley
 
@@ -470,7 +524,7 @@ The water of the winding rivers that run through the land down to the sea or int
 | | |
 |---|---|
 | ID | `qtcraft:river` |
-| Rivers of | [Basalt deltas](#biome-qtcraft-basalt_deltas), [Birch Forest](#biome-qtcraft-birch_forest), [Crimson forest](#biome-qtcraft-crimson_forest), [Desert](#biome-qtcraft-desert), [Flower Valley](#biome-qtcraft-flower_valley), [Forest](#biome-qtcraft-forest), [Forest Steppe](#biome-qtcraft-forest_steppe), [Jungle](#biome-qtcraft-jungle), [Jungle Edge](#biome-qtcraft-jungle_edge), [Mountains](#biome-qtcraft-mountains), [Nether Wastes](#biome-qtcraft-nether_wastes), [Plains](#biome-qtcraft-plains), [Soul Sand Valley](#biome-qtcraft-soul_sand_valley), [Swamp](#biome-qtcraft-swamp), [The End](#biome-qtcraft-the_end), [Warped forest](#biome-qtcraft-warped_forest) |
+| Rivers of | [Basalt deltas](#biome-qtcraft-basalt_deltas), [Birch Forest](#biome-qtcraft-birch_forest), [Crimson forest](#biome-qtcraft-crimson_forest), [Desert](#biome-qtcraft-desert), [End Barrens](#biome-qtcraft-end_barrens), [End Highlands](#biome-qtcraft-end_highlands), [End Midlands](#biome-qtcraft-end_midlands), [Flower Valley](#biome-qtcraft-flower_valley), [Forest](#biome-qtcraft-forest), [Forest Steppe](#biome-qtcraft-forest_steppe), [Jungle](#biome-qtcraft-jungle), [Jungle Edge](#biome-qtcraft-jungle_edge), [Mountains](#biome-qtcraft-mountains), [Nether Wastes](#biome-qtcraft-nether_wastes), [Plains](#biome-qtcraft-plains), [Small End Islands](#biome-qtcraft-end_small_islands), [Soul Sand Valley](#biome-qtcraft-soul_sand_valley), [Swamp](#biome-qtcraft-swamp), [The End](#biome-qtcraft-the_end), [Warped forest](#biome-qtcraft-warped_forest) |
 | Surface | [Sand](blocks.md#block-qtcraft-sand) |
 | Below the surface | [Sand](blocks.md#block-qtcraft-sand) (3 blocks) |
 | Under water | [Sand](blocks.md#block-qtcraft-sand), [Gravel](blocks.md#block-qtcraft-gravel) (35 %), [Clay](blocks.md#block-qtcraft-clay) (10 %) |
@@ -491,7 +545,7 @@ Where a wide river runs through flat land into the sea, it spreads into a fan of
 | | |
 |---|---|
 | ID | `qtcraft:delta` |
-| Deltas of | [Basalt deltas](#biome-qtcraft-basalt_deltas), [Birch Forest](#biome-qtcraft-birch_forest), [Crimson forest](#biome-qtcraft-crimson_forest), [Desert](#biome-qtcraft-desert), [Flower Valley](#biome-qtcraft-flower_valley), [Forest](#biome-qtcraft-forest), [Forest Steppe](#biome-qtcraft-forest_steppe), [Mountains](#biome-qtcraft-mountains), [Nether Wastes](#biome-qtcraft-nether_wastes), [Plains](#biome-qtcraft-plains), [Soul Sand Valley](#biome-qtcraft-soul_sand_valley), [The End](#biome-qtcraft-the_end), [Warped forest](#biome-qtcraft-warped_forest) |
+| Deltas of | [Basalt deltas](#biome-qtcraft-basalt_deltas), [Birch Forest](#biome-qtcraft-birch_forest), [Crimson forest](#biome-qtcraft-crimson_forest), [Desert](#biome-qtcraft-desert), [End Barrens](#biome-qtcraft-end_barrens), [End Highlands](#biome-qtcraft-end_highlands), [End Midlands](#biome-qtcraft-end_midlands), [Flower Valley](#biome-qtcraft-flower_valley), [Forest](#biome-qtcraft-forest), [Forest Steppe](#biome-qtcraft-forest_steppe), [Mountains](#biome-qtcraft-mountains), [Nether Wastes](#biome-qtcraft-nether_wastes), [Plains](#biome-qtcraft-plains), [Small End Islands](#biome-qtcraft-end_small_islands), [Soul Sand Valley](#biome-qtcraft-soul_sand_valley), [The End](#biome-qtcraft-the_end), [Warped forest](#biome-qtcraft-warped_forest) |
 | Surface | [Grass block](blocks.md#block-qtcraft-grass_block) |
 | Below the surface | [Dirt](blocks.md#block-qtcraft-dirt) (2 blocks) |
 | Under water | [Sand](blocks.md#block-qtcraft-sand), [Mud](blocks.md#block-qtcraft-mud) (30 %), [Clay](blocks.md#block-qtcraft-clay) (10 %), [Gravel](blocks.md#block-qtcraft-gravel) (10 %) |
@@ -512,6 +566,24 @@ Where a wide river runs through flat land into the sea, it spreads into a fan of
 **Creatures**
 
 [Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+
+### <a id="biome-qtcraft-end_small_islands"></a>Small End Islands
+
+The void between the outer islands of the End, dotted with small floating islands of end stone a few blocks across.
+
+| | |
+|---|---|
+| ID | `qtcraft:end_small_islands` |
+| Climate | temperature 0.5, humidity 0.5, ruggedness 0.2 |
+| Terrain height | around y 68, ± 6 |
+| Surface | [End Stone](blocks.md#block-qtcraft-end_stone) |
+| Below the surface | [End Stone](blocks.md#block-qtcraft-end_stone) (3 blocks) |
+| Under water | [End Stone](blocks.md#block-qtcraft-end_stone) |
+| Beaches | [End Stone](blocks.md#block-qtcraft-end_stone) |
+
+**Monsters (share of the monster list)**
+
+[Shadewalker](creatures.md#mob-qtcraft-shadewalker) (100 %)
 
 ### <a id="biome-qtcraft-snowy_taiga"></a>Snowy Taiga
 

@@ -51,9 +51,12 @@ std::shared_ptr<QcChunk> QcEndGenerator::generate(QcChunkPos pos) const
 
 QString QcEndGenerator::biomeAt(int x, int z) const
 {
-    Q_UNUSED(x);
-    Q_UNUSED(z);
-    return QString::fromLatin1(biome);
+    return biomeName(islands().biomeAt(x, z));
+}
+
+QString QcEndGenerator::biomeName(QcEndBiome kind)
+{
+    return QString::fromLatin1(biomes.at(static_cast<std::size_t>(kind)));
 }
 
 std::optional<QcBossArena> QcEndGenerator::bossArena(QcBlockId portal) const

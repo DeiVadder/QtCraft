@@ -849,7 +849,7 @@ Tag und Nacht
 
 Tag und Nacht; Blocklicht bis 0
 
-[Das Ende](biomes.md#biome-qtcraft-the_end)
+[Ödland des Endes](biomes.md#biome-qtcraft-end_barrens), [Hochland des Endes](biomes.md#biome-qtcraft-end_highlands), [Mittelland des Endes](biomes.md#biome-qtcraft-end_midlands), [Kleine Inseln des Endes](biomes.md#biome-qtcraft-end_small_islands), [Das Ende](biomes.md#biome-qtcraft-the_end)
 
 ### <a id="mob-qtcraft-slime"></a>Schleim
 

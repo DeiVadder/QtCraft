@@ -11,11 +11,12 @@
 #include "worldgen/end/QcEndStation.h"
 #include "worldgen/generators/QcWorldGenerator.h"
 
+#include <array>
 #include <memory>
 
-/*! \brief World generator of the end (decisions E-1180 to E-1184): a void with islands of end
-    stone, the main island around the origin with ten obsidian pillars and the exit portal in its
-    middle.
+/*! \brief World generator of the end (decisions E-1180 to E-1184, E-1350 to E-1352): a void with
+    islands of end stone, the main island around the origin with ten obsidian pillars and the exit
+    portal in its middle, beyond an empty ring the outer islands in their four biomes.
 
     Its versions are those of QcGeneratorVersion::end. Travellers arrive on the platform the
     dimension's \c {arrival} makes (dimensions/end.json), which the generator does not build.
@@ -24,8 +25,12 @@
 class QcEndGenerator : public QcWorldGenerator
 {
 public:
-    /*! The biome of every column of the end. */
+    /*! The biome of the main island and the empty ring around it. */
     static constexpr auto biome = "qtcraft:the_end";
+    /*! The biomes of the end in the content, indexed by QcEndBiome (decision E-1351). */
+    static constexpr std::array<const char *, 5> biomes{biome, "qtcraft:end_highlands", "qtcraft:end_midlands", "qtcraft:end_barrens",
+                                                        "qtcraft:end_small_islands"};
+    static_assert(biomes.size() == static_cast<std::size_t>(QcEndBiome::SmallIslands) + 1);
     /*! Where travellers arrive, as dimensions/end.json says: their feet above the platform of
         obsidian off the coast of the main island, as in the role model. */
     static constexpr QcBlockPos arrival{100, 49, 0};
@@ -37,6 +42,8 @@ public:
     std::shared_ptr<QcChunk> generate(QcChunkPos pos) const override;
     QcBlockPos spawnPoint() const override { return arrival; }
     QString biomeAt(int x, int z) const override;
+    /*! Returns the name of the biome \a kind in the content. */
+    [[nodiscard]] static QString biomeName(QcEndBiome kind);
     bool isNaturalGround(QcBlockId block) const override { return block == blocks().rock(); }
     [[nodiscard]] std::optional<QcBlockId> platformBlock() const override { return blocks().pillar(); }
     QList<QcWorldLabel> labelsIn(QcChunkPos pos) const override { return station() ? station()->labelsIn(pos) : QList<QcWorldLabel>(); }

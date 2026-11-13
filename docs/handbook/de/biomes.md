@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Basaltdeltas](#biome-qtcraft-basalt_deltas) · [Birkenwald](#biome-qtcraft-birch_forest) · [Blumental](#biome-qtcraft-flower_valley) · [Das Ende](#biome-qtcraft-the_end) · [Dschungel](#biome-qtcraft-jungle) · [Dschungelrand](#biome-qtcraft-jungle_edge) · [Ebene](#biome-qtcraft-plains) · [Fluss](#biome-qtcraft-river) · [Flussdelta](#biome-qtcraft-delta) · [Gebirge](#biome-qtcraft-mountains) · [Gefrorenes Flussdelta](#biome-qtcraft-frozen_delta) · [Karmesinwald](#biome-qtcraft-crimson_forest) · [Netherwüste](#biome-qtcraft-nether_wastes) · [Seelensandtal](#biome-qtcraft-soul_sand_valley) · [Sumpf](#biome-qtcraft-swamp) · [Taiga](#biome-qtcraft-taiga) · [Tundra](#biome-qtcraft-tundra) · [Üppiges Flussdelta](#biome-qtcraft-lush_delta) · [Verschneite Taiga](#biome-qtcraft-snowy_taiga) · [Wald](#biome-qtcraft-forest) · [Waldsteppe](#biome-qtcraft-forest_steppe) · [Wirrwald](#biome-qtcraft-warped_forest) · [Wüste](#biome-qtcraft-desert) · [Zugefrorener Fluss](#biome-qtcraft-frozen_river)
+**QtCraft:** [Basaltdeltas](#biome-qtcraft-basalt_deltas) · [Birkenwald](#biome-qtcraft-birch_forest) · [Blumental](#biome-qtcraft-flower_valley) · [Das Ende](#biome-qtcraft-the_end) · [Dschungel](#biome-qtcraft-jungle) · [Dschungelrand](#biome-qtcraft-jungle_edge) · [Ebene](#biome-qtcraft-plains) · [Fluss](#biome-qtcraft-river) · [Flussdelta](#biome-qtcraft-delta) · [Gebirge](#biome-qtcraft-mountains) · [Gefrorenes Flussdelta](#biome-qtcraft-frozen_delta) · [Hochland des Endes](#biome-qtcraft-end_highlands) · [Karmesinwald](#biome-qtcraft-crimson_forest) · [Kleine Inseln des Endes](#biome-qtcraft-end_small_islands) · [Mittelland des Endes](#biome-qtcraft-end_midlands) · [Netherwüste](#biome-qtcraft-nether_wastes) · [Ödland des Endes](#biome-qtcraft-end_barrens) · [Seelensandtal](#biome-qtcraft-soul_sand_valley) · [Sumpf](#biome-qtcraft-swamp) · [Taiga](#biome-qtcraft-taiga) · [Tundra](#biome-qtcraft-tundra) · [Üppiges Flussdelta](#biome-qtcraft-lush_delta) · [Verschneite Taiga](#biome-qtcraft-snowy_taiga) · [Wald](#biome-qtcraft-forest) · [Waldsteppe](#biome-qtcraft-forest_steppe) · [Wirrwald](#biome-qtcraft-warped_forest) · [Wüste](#biome-qtcraft-desert) · [Zugefrorener Fluss](#biome-qtcraft-frozen_river)
 
 ## QtCraft
 
@@ -224,7 +224,7 @@ Das Wasser der gewundenen Flüsse, die durch das Land bis ins Meer oder in Seen 
 | | |
 |---|---|
 | ID | `qtcraft:river` |
-| Flüsse in | [Basaltdeltas](#biome-qtcraft-basalt_deltas), [Birkenwald](#biome-qtcraft-birch_forest), [Blumental](#biome-qtcraft-flower_valley), [Das Ende](#biome-qtcraft-the_end), [Dschungel](#biome-qtcraft-jungle), [Dschungelrand](#biome-qtcraft-jungle_edge), [Ebene](#biome-qtcraft-plains), [Gebirge](#biome-qtcraft-mountains), [Karmesinwald](#biome-qtcraft-crimson_forest), [Netherwüste](#biome-qtcraft-nether_wastes), [Seelensandtal](#biome-qtcraft-soul_sand_valley), [Sumpf](#biome-qtcraft-swamp), [Wald](#biome-qtcraft-forest), [Waldsteppe](#biome-qtcraft-forest_steppe), [Wirrwald](#biome-qtcraft-warped_forest), [Wüste](#biome-qtcraft-desert) |
+| Flüsse in | [Basaltdeltas](#biome-qtcraft-basalt_deltas), [Birkenwald](#biome-qtcraft-birch_forest), [Blumental](#biome-qtcraft-flower_valley), [Das Ende](#biome-qtcraft-the_end), [Dschungel](#biome-qtcraft-jungle), [Dschungelrand](#biome-qtcraft-jungle_edge), [Ebene](#biome-qtcraft-plains), [Gebirge](#biome-qtcraft-mountains), [Hochland des Endes](#biome-qtcraft-end_highlands), [Karmesinwald](#biome-qtcraft-crimson_forest), [Kleine Inseln des Endes](#biome-qtcraft-end_small_islands), [Mittelland des Endes](#biome-qtcraft-end_midlands), [Netherwüste](#biome-qtcraft-nether_wastes), [Ödland des Endes](#biome-qtcraft-end_barrens), [Seelensandtal](#biome-qtcraft-soul_sand_valley), [Sumpf](#biome-qtcraft-swamp), [Wald](#biome-qtcraft-forest), [Waldsteppe](#biome-qtcraft-forest_steppe), [Wirrwald](#biome-qtcraft-warped_forest), [Wüste](#biome-qtcraft-desert) |
 | Oberfläche | [Sand](blocks.md#block-qtcraft-sand) |
 | Unter der Oberfläche | [Sand](blocks.md#block-qtcraft-sand) (3 Blöcke) |
 | Unter Wasser | [Sand](blocks.md#block-qtcraft-sand), [Kies](blocks.md#block-qtcraft-gravel) (35 %), [Ton](blocks.md#block-qtcraft-clay) (10 %) |
@@ -245,7 +245,7 @@ Wo ein breiter Fluss durch flaches Land ins Meer läuft, fächert er sich in fla
 | | |
 |---|---|
 | ID | `qtcraft:delta` |
-| Deltas in | [Basaltdeltas](#biome-qtcraft-basalt_deltas), [Birkenwald](#biome-qtcraft-birch_forest), [Blumental](#biome-qtcraft-flower_valley), [Das Ende](#biome-qtcraft-the_end), [Ebene](#biome-qtcraft-plains), [Gebirge](#biome-qtcraft-mountains), [Karmesinwald](#biome-qtcraft-crimson_forest), [Netherwüste](#biome-qtcraft-nether_wastes), [Seelensandtal](#biome-qtcraft-soul_sand_valley), [Wald](#biome-qtcraft-forest), [Waldsteppe](#biome-qtcraft-forest_steppe), [Wirrwald](#biome-qtcraft-warped_forest), [Wüste](#biome-qtcraft-desert) |
+| Deltas in | [Basaltdeltas](#biome-qtcraft-basalt_deltas), [Birkenwald](#biome-qtcraft-birch_forest), [Blumental](#biome-qtcraft-flower_valley), [Das Ende](#biome-qtcraft-the_end), [Ebene](#biome-qtcraft-plains), [Gebirge](#biome-qtcraft-mountains), [Hochland des Endes](#biome-qtcraft-end_highlands), [Karmesinwald](#biome-qtcraft-crimson_forest), [Kleine Inseln des Endes](#biome-qtcraft-end_small_islands), [Mittelland des Endes](#biome-qtcraft-end_midlands), [Netherwüste](#biome-qtcraft-nether_wastes), [Ödland des Endes](#biome-qtcraft-end_barrens), [Seelensandtal](#biome-qtcraft-soul_sand_valley), [Wald](#biome-qtcraft-forest), [Waldsteppe](#biome-qtcraft-forest_steppe), [Wirrwald](#biome-qtcraft-warped_forest), [Wüste](#biome-qtcraft-desert) |
 | Oberfläche | [Grasblock](blocks.md#block-qtcraft-grass_block) |
 | Unter der Oberfläche | [Erde](blocks.md#block-qtcraft-dirt) (2 Blöcke) |
 | Unter Wasser | [Sand](blocks.md#block-qtcraft-sand), [Schlamm](blocks.md#block-qtcraft-mud) (30 %), [Ton](blocks.md#block-qtcraft-clay) (10 %), [Kies](blocks.md#block-qtcraft-gravel) (10 %) |
@@ -329,6 +329,24 @@ Ein Flussdelta in kaltem Land (Tundra, verschneite Taiga, Taiga): kahle Inseln a
 
 [Huhn](creatures.md#mob-qtcraft-chicken), [Kabeljau](creatures.md#mob-qtcraft-cod), [Kuh](creatures.md#mob-qtcraft-cow), [Lachs](creatures.md#mob-qtcraft-salmon), [Schaf](creatures.md#mob-qtcraft-sheep), [Schwein](creatures.md#mob-qtcraft-pig), [Tintenfisch](creatures.md#mob-qtcraft-squid)
 
+### <a id="biome-qtcraft-end_highlands"></a>Hochland des Endes
+
+Die weiten Mitten der äußeren Inseln des Endes, mehr als tausend Blöcke von der Hauptinsel entfernt: breite Ebenen aus Endstein mit sanften Hügeln.
+
+| | |
+|---|---|
+| ID | `qtcraft:end_highlands` |
+| Klima | Temperatur 0,5, Feuchte 0,5, Zerklüftung 0,2 |
+| Geländehöhe | um y 68, ± 6 |
+| Oberfläche | [Endstein](blocks.md#block-qtcraft-end_stone) |
+| Unter der Oberfläche | [Endstein](blocks.md#block-qtcraft-end_stone) (3 Blöcke) |
+| Unter Wasser | [Endstein](blocks.md#block-qtcraft-end_stone) |
+| Strände | [Endstein](blocks.md#block-qtcraft-end_stone) |
+
+**Monster (Anteil an der Monsterliste)**
+
+[Schattenwandler](creatures.md#mob-qtcraft-shadewalker) (100 %)
+
 ### <a id="biome-qtcraft-crimson_forest"></a>Karmesinwald
 
 Rote Geflechte auf den Böden, große Pilze mit hohlen Kuppeln, Warzen an den Decken und überall Trauerranken.
@@ -359,6 +377,42 @@ Rote Geflechte auf den Böden, große Pilze mit hohlen Kuppeln, Warzen an den De
 
 [Lavastelze](creatures.md#mob-qtcraft-lava_wader)
 
+### <a id="biome-qtcraft-end_small_islands"></a>Kleine Inseln des Endes
+
+Die Leere zwischen den äußeren Inseln des Endes, übersät mit kleinen schwebenden Inseln aus Endstein, wenige Blöcke breit.
+
+| | |
+|---|---|
+| ID | `qtcraft:end_small_islands` |
+| Klima | Temperatur 0,5, Feuchte 0,5, Zerklüftung 0,2 |
+| Geländehöhe | um y 68, ± 6 |
+| Oberfläche | [Endstein](blocks.md#block-qtcraft-end_stone) |
+| Unter der Oberfläche | [Endstein](blocks.md#block-qtcraft-end_stone) (3 Blöcke) |
+| Unter Wasser | [Endstein](blocks.md#block-qtcraft-end_stone) |
+| Strände | [Endstein](blocks.md#block-qtcraft-end_stone) |
+
+**Monster (Anteil an der Monsterliste)**
+
+[Schattenwandler](creatures.md#mob-qtcraft-shadewalker) (100 %)
+
+### <a id="biome-qtcraft-end_midlands"></a>Mittelland des Endes
+
+Die Hänge der äußeren Inseln des Endes, zwischen ihrem Hochland und ihren Rändern.
+
+| | |
+|---|---|
+| ID | `qtcraft:end_midlands` |
+| Klima | Temperatur 0,5, Feuchte 0,5, Zerklüftung 0,2 |
+| Geländehöhe | um y 68, ± 6 |
+| Oberfläche | [Endstein](blocks.md#block-qtcraft-end_stone) |
+| Unter der Oberfläche | [Endstein](blocks.md#block-qtcraft-end_stone) (3 Blöcke) |
+| Unter Wasser | [Endstein](blocks.md#block-qtcraft-end_stone) |
+| Strände | [Endstein](blocks.md#block-qtcraft-end_stone) |
+
+**Monster (Anteil an der Monsterliste)**
+
+[Schattenwandler](creatures.md#mob-qtcraft-shadewalker) (100 %)
+
 ### <a id="biome-qtcraft-nether_wastes"></a>Netherwüste
 
 Nackter Netherrack mit Bänken aus Kies und Seelensand an der Lava.
@@ -380,6 +434,24 @@ Nackter Netherrack mit Bänken aus Kies und Seelensand an der Lava.
 **Wesen**
 
 [Lavastelze](creatures.md#mob-qtcraft-lava_wader)
+
+### <a id="biome-qtcraft-end_barrens"></a>Ödland des Endes
+
+Die kahlen Ränder der äußeren Inseln des Endes, wo sie in die Leere abbrechen.
+
+| | |
+|---|---|
+| ID | `qtcraft:end_barrens` |
+| Klima | Temperatur 0,5, Feuchte 0,5, Zerklüftung 0,2 |
+| Geländehöhe | um y 68, ± 6 |
+| Oberfläche | [Endstein](blocks.md#block-qtcraft-end_stone) |
+| Unter der Oberfläche | [Endstein](blocks.md#block-qtcraft-end_stone) (3 Blöcke) |
+| Unter Wasser | [Endstein](blocks.md#block-qtcraft-end_stone) |
+| Strände | [Endstein](blocks.md#block-qtcraft-end_stone) |
+
+**Monster (Anteil an der Monsterliste)**
+
+[Schattenwandler](creatures.md#mob-qtcraft-shadewalker) (100 %)
 
 ### <a id="biome-qtcraft-soul_sand_valley"></a>Seelensandtal
 

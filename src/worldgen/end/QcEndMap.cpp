@@ -8,6 +8,8 @@
 
 #include <QHash>
 
+#include <algorithm>
+
 namespace QcEndMap {
 
 std::optional<QcBiomeMap> sample(const QcEndGenerator &generator, const QcContentRegistry &content, QcBiomeMap::Area area,
@@ -18,13 +20,17 @@ std::optional<QcBiomeMap> sample(const QcEndGenerator &generator, const QcConten
     for (qsizetype i = 0; i < biomes.size(); ++i) {
         indices.insert(biomes.at(i).name, static_cast<int>(i));
     }
+    // One field of the outer islands for every cell of the map: each cell shows its north-west column.
+    const int last = std::max(0, area.cells() - 1);
+    const QcEndIslandField field = generator.islands().fieldFor({area.blockX(0), area.blockZ(0), area.blockX(last), area.blockZ(last)});
     const auto cellOf = [&](int x, int z) {
-        const std::optional<QcEndColumn> column = generator.islands().columnAt(x, z);
+        const std::optional<QcEndColumn> column = generator.islands().columnAt(field, x, z);
         if (!column) {
             return QcBiomeMap::Cell{-1, 0, QcBiomeMap::Water::Void, false};
         }
         // The same name QcEndGenerator::biomeAt() gives.
-        return QcBiomeMap::Cell{indices.value(generator.biomeAt(x, z), -1), column->top, QcBiomeMap::Water::Land, false};
+        const QString biome = QcEndGenerator::biomeName(QcEndIslands::biomeAt(field, x, z));
+        return QcBiomeMap::Cell{indices.value(biome, -1), column->top, QcBiomeMap::Water::Land, false};
     };
     return QcBiomeMap::sampleWith(area, cellOf, cancelled);
 }
