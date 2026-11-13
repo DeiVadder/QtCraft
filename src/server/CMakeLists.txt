@@ -199,6 +199,7 @@ target_sources(qc_server PRIVATE
     gameplay/QcServerFlight.h
     gameplay/QcServerFlights.h gameplay/QcServerFlights.cpp
     gameplay/QcServerGameModes.h gameplay/QcServerGameModes.cpp
+    gameplay/QcServerGliding.h gameplay/QcServerGliding.cpp
     gameplay/QcServerInteraction.h gameplay/QcServerInteraction.cpp
     gameplay/QcServerInventory.h gameplay/QcServerInventory.cpp
     gameplay/QcServerStands.h gameplay/QcServerStands.cpp

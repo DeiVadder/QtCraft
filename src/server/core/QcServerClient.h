@@ -278,6 +278,9 @@ struct QcServerClient : QcEntity
     std::optional<QcMsg::PlayerAir> sentAir;
     /*! Ticks spent below the void limit in a row (QcPlayerHealth::applyVoidDamage). */
     int voidTicks = 0;
+    /*! Ticks glided in a row (QcServerGliding, decision E-1341): the wings wear every
+        QcGlideFlight::wearTicks of them. */
+    int glideTicks = 0;
     /*! Set when damage was taken; reported to other clients in this tick's sync. */
     bool hurtThisTick = false;
     /*! The weather last sent to the client (QcServerWeather); none before the first message. */

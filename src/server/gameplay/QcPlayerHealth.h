@@ -54,7 +54,10 @@ public:
         /*! A creature's shot; armoured. */
         Shot,
         /*! Drowning; unblockable, with its own death message. */
-        Drowning
+        Drowning,
+        /*! Hitting a wall while gliding (decision E-1343); unblockable, with its own death
+            message. */
+        Kinetic
     };
 
     QcPlayerHealth(QcServerState &state, QcServerSounds &sounds, QcServerInventory &inventory);

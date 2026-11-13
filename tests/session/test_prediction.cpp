@@ -3,6 +3,7 @@
 
 #include "clientcore/player/QcPrediction.h"
 #include "clientcore/session/QcClientEntities.h"
+#include "common/physics/QcGlideFlight.h"
 #include "common/physics/QcPhysics.h"
 #include "common/protocol/QcProtocol.h"
 #include "fixtures/QcTestWorld.h"
@@ -34,6 +35,18 @@ private:
     void layFloor(QcTestWorld &world) const
     {
         world.fillBox({-8, 0, -8}, {8, 0, 8}, *m_content.blockId(QStringLiteral("test:stone")));
+    }
+
+    // A prediction of the player standing on the floor of `world` (standingState) with the walk
+    // key held.
+    static QcPrediction walkingOn(const QcTestWorld &world)
+    {
+        QcPrediction prediction;
+        prediction.reconcile(standingState(0), &world, QcMovement::Walk);
+        QcPlayerInput intent;
+        intent.forward = 1.0f;
+        prediction.setIntent(intent);
+        return prediction;
     }
 
     // The server's side of one player: it applies the inputs two ticks late with its own speed
@@ -134,11 +147,7 @@ private slots:
     {
         QcTestWorld world(m_content);
         layFloor(world);
-        QcPrediction prediction;
-        prediction.reconcile(standingState(0), &world, QcMovement::Walk);
-        QcPlayerInput intent;
-        intent.forward = 1.0f;
-        prediction.setIntent(intent);
+        QcPrediction prediction = walkingOn(world);
         for (int tick = 0; tick < 3; ++tick) {
             std::ignore = prediction.predict(world, false, QcMovement::Walk);
         }
@@ -158,11 +167,7 @@ private slots:
     {
         QcTestWorld world(m_content);
         layFloor(world);
-        QcPrediction prediction;
-        prediction.reconcile(standingState(0), &world, QcMovement::Walk);
-        QcPlayerInput intent;
-        intent.forward = 1.0f;
-        prediction.setIntent(intent);
+        QcPrediction prediction = walkingOn(world);
 
         for (int tick = 0; tick < 4; ++tick) {
             QCOMPARE(prediction.predict(world, false, QcMovement::Walk).sequence, quint32(tick + 1));
@@ -285,11 +290,7 @@ private slots:
     {
         QcTestWorld world(m_content);
         layFloor(world);
-        QcPrediction prediction;
-        prediction.reconcile(standingState(0), &world, QcMovement::Walk);
-        QcPlayerInput intent;
-        intent.forward = 1.0f;
-        prediction.setIntent(intent);
+        QcPrediction prediction = walkingOn(world);
         LaggingServer server;
         server.motion = standingState(0).motion;
 
@@ -475,6 +476,39 @@ private slots:
         prediction.reconcile(flying, &world, QcMovement::MayFly);
         QVERIFY(!prediction.crouches());
         QCOMPARE(prediction.eyeHeight(), QcPhysics::playerEyeHeight);
+    }
+
+    // A glide with wings and a rocket's push (decisions E-1340, E-1342) ride with the inputs: the
+    // server steps the same ones and the prediction needs no correction.
+    void aGlideAndARocketNeedNoCorrection()
+    {
+        QcTestWorld world(m_content);
+        layFloor(world);
+        QcPrediction prediction;
+        QcMsg::PlayerState high = standingState(0);
+        high.motion.onGround = false;
+        high.motion.position.y = 60.0;
+        prediction.reconcile(high, &world, QcMovement::Walk);
+        prediction.setWings(true);
+        LaggingServer server;
+        server.motion = high.motion;
+
+        QcPlayerInput intent;
+        intent.pitch = 10.0f;
+        prediction.setIntent(intent);
+        QCOMPARE(walk(prediction, server, world, 10), 0.0);
+        QVERIFY(!server.motion.gliding);
+        intent.jump = true;
+        prediction.setIntent(intent);
+        QCOMPARE(walk(prediction, server, world, 5), 0.0);
+        QVERIFY(server.motion.gliding);
+        QCOMPARE(prediction.eyeHeight(), QcGlideFlight::eyeHeight);
+
+        prediction.fireRocket(2);
+        QCOMPARE(walk(prediction, server, world, 30), 0.0);
+        QVERIFY(server.motion.gliding);
+        QVERIFY(server.motion.boostTicks > 0);
+        QVERIFY(server.motion.velocity.length() > 20.0);
     }
 };
 

@@ -61,13 +61,21 @@ struct QcSessionCommand
         QList<QcMsg::BlockUpdate> blocks;
     };
 
+    /*! \brief Fire a firework rocket of \c {flight} in the next input (QcPrediction::fireRocket,
+        decision E-1342). */
+    struct FireRocket
+    {
+        /*! Its flight duration (1 to QcGlideFlight::maxRocketFlight). */
+        quint8 flight = 1;
+    };
+
     /*! \brief Close the connection (after the messages sent before). */
     struct Close
     {
     };
 
     /*! The command. */
-    std::variant<Start, SetIntent, SetFlight, ResetCorrections, Send, PredictBlocks, Close> what;
+    std::variant<Start, SetIntent, SetFlight, ResetCorrections, Send, PredictBlocks, FireRocket, Close> what;
 
     /*! Returns whether the session takes the command's effect back from the core's prediction
         (the wish to fly, the reset of the corrections) and so must wait until the core applied

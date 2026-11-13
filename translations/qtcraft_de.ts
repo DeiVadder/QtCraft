@@ -9244,17 +9244,17 @@ Jetzt: %2</translation>
         <translation>%1 × %2 gegeben</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServer.cpp" line="241"/>
+        <location filename="../src/server/core/QcServer.cpp" line="243"/>
         <source>The server stopped</source>
         <translation>Der Server wurde beendet</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServer.cpp" line="517"/>
+        <location filename="../src/server/core/QcServer.cpp" line="519"/>
         <source>Expected Hello</source>
         <translation>Anmeldung erwartet</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServer.cpp" line="548"/>
+        <location filename="../src/server/core/QcServer.cpp" line="550"/>
         <source>The host stopped sharing the world</source>
         <translation>Der Gastgeber teilt die Welt nicht mehr</translation>
     </message>
@@ -9304,18 +9304,23 @@ Jetzt: %2</translation>
         <translation>%1 ist ertrunken</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="66"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="60"/>
+        <source>%1 experienced kinetic energy</source>
+        <translation>%1 hat kinetische Energie erfahren</translation>
+    </message>
+    <message>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="68"/>
         <location filename="../src/server/gameplay/QcServerCombat.cpp" line="190"/>
         <source>%1 died</source>
         <translation>%1 ist gestorben</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="228"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="230"/>
         <source>%1 was shot by %2</source>
         <translation>%1 wurde von %2 erschossen</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="229"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="231"/>
         <source>%1 was slain by %2</source>
         <translation>%1 wurde von %2 erschlagen</translation>
     </message>
@@ -9783,7 +9788,7 @@ Jetzt: %2</translation>
         <translation>Spielernamen dürfen weder &lt;, &gt; noch &amp; enthalten</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServer.cpp" line="285"/>
+        <location filename="../src/server/core/QcServer.cpp" line="287"/>
         <location filename="../src/server/login/QcServerLogin.cpp" line="99"/>
         <source>Unexpected login message</source>
         <translation>Unerwartete Anmeldenachricht</translation>

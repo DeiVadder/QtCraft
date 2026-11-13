@@ -35,6 +35,30 @@ QcEntityMesher::ModelLook player(const QcContentRegistry &content, const QcAppea
     return look;
 }
 
+namespace {
+
+// `attachments` with their wings in the textures of `cape` (decision E-1344, as the role model
+// draws the cape on the elytra): its outside all round and its inside on the face towards the
+// back; unchanged for a cape without an outside.
+[[nodiscard]] QList<QcEntityMesher::Attachment> wingsInCape(QList<QcEntityMesher::Attachment> attachments, const QcAppearanceDefinition &cape)
+{
+    const QcAppearanceLayer *outside = cape.layer(u"outside"_s);
+    if (!outside) {
+        return attachments;
+    }
+
+    const QcAppearanceLayer *inside = cape.layer(u"inside"_s);
+    for (QcEntityMesher::Attachment &attachment : attachments) {
+        if (attachment.wing != 0) {
+            attachment.texture = outside->texture;
+            attachment.front = inside ? inside->texture : outside->texture;
+        }
+    }
+    return attachments;
+}
+
+} // namespace
+
 Dressed armour(const QcContentRegistry &content, const QcEquipment &equipment, QcEntityMesher::ModelLook look)
 {
     const QcItemStack &head = equipment.at(QcEquipmentSlot::Head);
@@ -42,6 +66,13 @@ Dressed armour(const QcContentRegistry &content, const QcEquipment &equipment, Q
         look.hair = nullptr;
     }
     QList<QcEntityMesher::Attachment> attachments = QcArmourLook::attachments(content, equipment);
+    if (const QcItemStack &chest = equipment.at(QcEquipmentSlot::Chest); !chest.isEmpty() && content.isValidItem(chest.item) && content.item(chest.item).glides()) {
+        // The wings take the cape's place and its look.
+        if (look.cape) {
+            attachments = wingsInCape(std::move(attachments), *look.cape);
+        }
+        look.cape = nullptr;
+    }
     look.capeClearance = look.model ? QcArmourLook::capeClearance(*look.model, attachments) : 0.0;
     return {std::move(look), std::move(attachments)};
 }

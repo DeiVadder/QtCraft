@@ -1,0 +1,26 @@
+{
+    "name": "entity.firework_rocket.launch",
+    "volume": 0.8,
+    "variants": 3,
+    "pitchVariation": 0.12,
+    "range": 32,
+    "layers": [
+        {
+            "wave": "noise",
+            "duration": 0.9,
+            "attack": 0.02,
+            "curve": 1.2,
+            "highpass": 900,
+            "gain": 0.55
+        },
+        {
+            "wave": "sine",
+            "duration": 0.6,
+            "frequency": 300,
+            "endFrequency": 1100,
+            "attack": 0.03,
+            "curve": 1.5,
+            "gain": 0.25
+        }
+    ]
+}

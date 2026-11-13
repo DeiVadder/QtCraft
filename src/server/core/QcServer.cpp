@@ -5,6 +5,7 @@
 
 #include "common/auth/QcProfileValidation.h"
 #include "common/gameplay/QcEffectRules.h"
+#include "common/physics/QcGlideFlight.h"
 #include "common/physics/QcPhysics.h"
 #include "common/protocol/QcChatText.h"
 #include "common/protocol/QcConnection.h"
@@ -15,6 +16,7 @@
 #include "server/core/QcServerLogging.h"
 #include "server/core/QcServerSetup.h"
 #include "server/gameplay/QcLineOfSight.h"
+#include "server/gameplay/QcServerGliding.h"
 #include "server/gameplay/QcSpectatorRules.h"
 #include "server/hanging/QcServerHanging.h"
 #include "server/maps/QcServerMaps.h"
@@ -599,12 +601,18 @@ void QcServer::handleInput(Client &client, const QcMsg::PlayerInput &message)
 
     // The creatures push the player's body out of theirs (decision E-882); a spectator has none.
     input.push = client.hasBody() ? m_state.entities().creatures().pushOnPlayer(client.motion.position, m_state.clock().tick()) : QcVec3{};
+    // Wings in the chest slot carry a glide, a rocket in the hand pushes it (decisions E-1340, E-1342).
+    QcServerGliding gliding(m_state, m_sounds, m_inventory, m_health);
+    input.wings = QcGlideFlight::usableWings(m_state.content(), client.equipment.at(QcEquipmentSlot::Chest));
+    input.rocket = gliding.fireRocket(client, input.rocket);
+    const QcServerGliding::Before before{client.motion.velocity, client.motion.gliding};
     const bool wasOnGround = client.motion.onGround;
     const bool wasInWater = client.motion.inWater;
     const QcVec3 previous = client.motion.position;
     client.previousPosition = previous;
-    client.motion.stepPlayer(input, m_state.world(), QcPhysics::tickDuration, client.rules().movement());
+    const QcPhysics::MoveResult move = client.motion.stepPlayer(input, m_state.world(), QcPhysics::tickDuration, client.rules().movement());
     m_health.afterMove(client, wasOnGround, wasInWater, previous.y, input.effects.maxFallSpeed);
+    gliding.afterStep(client, before, move);
 
     client.yaw = input.yaw;
     client.pitch = input.pitch;
@@ -615,7 +623,8 @@ void QcServer::handleInput(Client &client, const QcMsg::PlayerInput &message)
     client.sprinting = input.sprints() && !input.sneak;
 
     const bool jumped = input.jump && wasOnGround && !client.motion.onGround && client.motion.velocity.y > 0.0;
-    const double distance = walkedDistance(previous, client.motion.position, input.push);
+    // A glide costs no movement exhaustion (decision E-1340).
+    const double distance = move.glided || before.gliding ? 0.0 : walkedDistance(previous, client.motion.position, input.push);
     client.hunger.exhaust(QcHunger::movementExhaustion(distance, client.sprinting, client.motion.inWater, jumped));
 
     client.input.lastSequence = input.sequence;

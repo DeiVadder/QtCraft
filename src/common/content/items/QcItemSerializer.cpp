@@ -7,6 +7,7 @@
 #include "common/content/items/QcArmourSerializer.h"
 #include "common/content/items/QcHoldSerializer.h"
 #include "common/content/items/QcProjectileDefinition.h"
+#include "common/physics/QcGlideFlight.h"
 #include "common/protocol/QcStreamLimits.h"
 
 namespace {
@@ -46,6 +47,8 @@ void writeUses(QDataStream &stream, const QcItemDefinition &item)
     stream << item.storesEnchantments;
     // An item that always glints (decision E-1273): the client draws the shimmer.
     stream << item.glint;
+    // Wings and rockets (decisions E-1340, E-1342): the client predicts the glide and draws the wings.
+    stream << item.glider << static_cast<qint32>(item.rocketFlight);
 }
 
 // What the item hangs on a block face (decision E-790): the client targets and draws frames and
@@ -174,6 +177,13 @@ void writeHanging(QDataStream &stream, const std::optional<QcHangingDefinition> 
     }
     item.map = static_cast<QcMapItem>(map);
     stream >> item.portableContainer >> item.opensFromHand >> item.storesEnchantments >> item.glint;
+    qint32 rocketFlight = 0;
+    stream >> item.glider >> rocketFlight;
+    if (rocketFlight < 0 || rocketFlight > QcGlideFlight::maxRocketFlight) {
+        stream.setStatus(QDataStream::ReadCorruptData);
+        return std::nullopt;
+    }
+    item.rocketFlight = rocketFlight;
     return item;
 }
 

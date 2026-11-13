@@ -69,6 +69,10 @@ Armour is worn in four slots next to the character in the inventory: drag it the
 
 [Netherite helmet](tools.md#item-qtcraft-netherite_helmet) (Head, +3, 407 hits), [Netherite chestplate](tools.md#item-qtcraft-netherite_chestplate) (Chest, +8, 592 hits), [Netherite leggings](tools.md#item-qtcraft-netherite_leggings) (Legs, +6, 555 hits), [Netherite boots](tools.md#item-qtcraft-netherite_boots) (Feet, +3, 481 hits)
 
+**armour_set.qtcraft.shade_wings**
+
+[Shade Wings](tools.md#item-qtcraft-shade_wings) (Chest, +0, 432 hits)
+
 ### <a id="table-smelting"></a>Furnace recipes
 
 Everything machines make, with the time per item.

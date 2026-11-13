@@ -199,6 +199,7 @@ void QcClientEntities::remove(QcMsg::EntityRemove removed)
 void QcClientEntities::advanceDraw(QcClientEntity &entity, double serverTicks)
 {
     entity.drawStep = serverTicks;
+    entity.glideTicks = (entity.flags & QcMsg::Gliding) != 0 && entity.isPlayer() ? entity.glideTicks + serverTicks : 0.0;
     if ((entity.flags & QcMsg::Drawing) == 0) {
         entity.drawTicks = -1.0;
     } else {

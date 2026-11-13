@@ -3,6 +3,7 @@
 
 #include "server/gameplay/QcLineOfSight.h"
 
+#include "common/physics/QcGlideFlight.h"
 #include "common/physics/QcPhysics.h"
 #include "common/physics/QcRaycast.h"
 #include "server/core/QcServerClient.h"
@@ -133,6 +134,10 @@ bool seenFromEyes(const QcBlockAccess &world, const QcServerClient &player, cons
 
 double eyeHeight(const QcServerClient &player)
 {
+    // A glider's eyes lie with his body (decision E-1345), as on the client.
+    if (player.motion.gliding) {
+        return QcGlideFlight::eyeHeight;
+    }
     return QcPhysics::eyeHeight(player.sneaking && !player.motion.flying);
 }
 

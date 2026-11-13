@@ -4,7 +4,8 @@
     "maxLevel": 1,
     "weight": 1,
     "items": [
-        "armour"
+        "armour",
+        "wings"
     ],
     "minPower": 25,
     "powerPerLevel": 0,

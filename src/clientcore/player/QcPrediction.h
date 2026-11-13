@@ -98,6 +98,12 @@ public:
         m_intent.effects = effects;
         m_intent.movementEpoch = epoch;
     }
+    /*! Sets \a wings, whether the player wears wings that still glide (QcGlideFlight::usableWings,
+        decision E-1340), as the server's latest inventory shows; the next inputs step with it. */
+    void setWings(bool wings) { m_intent.wings = wings; }
+    /*! Fires a firework rocket of \a flight (decision E-1342): the next input carries it, so it
+        pushes the predicted glide where the server's does. */
+    void fireRocket(quint8 flight) { m_rocket = flight; }
     /*! Sets \a usingItem, whether the next inputs hold an item in use (draw a bow, decision
         E-986). The inputs keep it, so replaying them moves as predicted. */
     void setUsingItem(bool usingItem);
@@ -134,6 +140,10 @@ private:
 
     QcPlayerInput m_intent;
     quint32 m_nextSequence = 1;
+    // Jump in the latest input: a press anew asks to glide (QcPlayerInput::glide).
+    bool m_jumpBefore = false;
+    // The flight of the rocket the next input fires; 0 for none.
+    quint8 m_rocket = 0;
     // The first input of the running draw.
     quint32 m_usingItemSince = 0;
     QList<QcPlayerInput> m_pendingInputs;

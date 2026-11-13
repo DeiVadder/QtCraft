@@ -2,7 +2,7 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [Diamond axe](#item-qtcraft-diamond_axe) · [Diamond boots](#item-qtcraft-diamond_boots) · [Diamond chestplate](#item-qtcraft-diamond_chestplate) · [Diamond helmet](#item-qtcraft-diamond_helmet) · [Diamond hoe](#item-qtcraft-diamond_hoe) · [Diamond leggings](#item-qtcraft-diamond_leggings) · [Diamond pickaxe](#item-qtcraft-diamond_pickaxe) · [Diamond shovel](#item-qtcraft-diamond_shovel) · [Diamond sword](#item-qtcraft-diamond_sword) · [Golden axe](#item-qtcraft-golden_axe) · [Golden boots](#item-qtcraft-golden_boots) · [Golden chestplate](#item-qtcraft-golden_chestplate) · [Golden helmet](#item-qtcraft-golden_helmet) · [Golden hoe](#item-qtcraft-golden_hoe) · [Golden leggings](#item-qtcraft-golden_leggings) · [Golden pickaxe](#item-qtcraft-golden_pickaxe) · [Golden shovel](#item-qtcraft-golden_shovel) · [Golden sword](#item-qtcraft-golden_sword) · [Iron axe](#item-qtcraft-iron_axe) · [Iron boots](#item-qtcraft-iron_boots) · [Iron chestplate](#item-qtcraft-iron_chestplate) · [Iron helmet](#item-qtcraft-iron_helmet) · [Iron hoe](#item-qtcraft-iron_hoe) · [Iron leggings](#item-qtcraft-iron_leggings) · [Iron pickaxe](#item-qtcraft-iron_pickaxe) · [Iron shovel](#item-qtcraft-iron_shovel) · [Iron sword](#item-qtcraft-iron_sword) · [Leather boots](#item-qtcraft-leather_boots) · [Leather cap](#item-qtcraft-leather_helmet) · [Leather trousers](#item-qtcraft-leather_leggings) · [Leather tunic](#item-qtcraft-leather_chestplate) · [Netherite axe](#item-qtcraft-netherite_axe) · [Netherite boots](#item-qtcraft-netherite_boots) · [Netherite chestplate](#item-qtcraft-netherite_chestplate) · [Netherite helmet](#item-qtcraft-netherite_helmet) · [Netherite hoe](#item-qtcraft-netherite_hoe) · [Netherite leggings](#item-qtcraft-netherite_leggings) · [Netherite pickaxe](#item-qtcraft-netherite_pickaxe) · [Netherite shovel](#item-qtcraft-netherite_shovel) · [Netherite sword](#item-qtcraft-netherite_sword) · [Stone axe](#item-qtcraft-stone_axe) · [Stone hoe](#item-qtcraft-stone_hoe) · [Stone pickaxe](#item-qtcraft-stone_pickaxe) · [Stone shovel](#item-qtcraft-stone_shovel) · [Stone sword](#item-qtcraft-stone_sword) · [Wooden axe](#item-qtcraft-wooden_axe) · [Wooden hoe](#item-qtcraft-wooden_hoe) · [Wooden pickaxe](#item-qtcraft-wooden_pickaxe) · [Wooden shovel](#item-qtcraft-wooden_shovel) · [Wooden sword](#item-qtcraft-wooden_sword)
+**QtCraft:** [Diamond axe](#item-qtcraft-diamond_axe) · [Diamond boots](#item-qtcraft-diamond_boots) · [Diamond chestplate](#item-qtcraft-diamond_chestplate) · [Diamond helmet](#item-qtcraft-diamond_helmet) · [Diamond hoe](#item-qtcraft-diamond_hoe) · [Diamond leggings](#item-qtcraft-diamond_leggings) · [Diamond pickaxe](#item-qtcraft-diamond_pickaxe) · [Diamond shovel](#item-qtcraft-diamond_shovel) · [Diamond sword](#item-qtcraft-diamond_sword) · [Golden axe](#item-qtcraft-golden_axe) · [Golden boots](#item-qtcraft-golden_boots) · [Golden chestplate](#item-qtcraft-golden_chestplate) · [Golden helmet](#item-qtcraft-golden_helmet) · [Golden hoe](#item-qtcraft-golden_hoe) · [Golden leggings](#item-qtcraft-golden_leggings) · [Golden pickaxe](#item-qtcraft-golden_pickaxe) · [Golden shovel](#item-qtcraft-golden_shovel) · [Golden sword](#item-qtcraft-golden_sword) · [Iron axe](#item-qtcraft-iron_axe) · [Iron boots](#item-qtcraft-iron_boots) · [Iron chestplate](#item-qtcraft-iron_chestplate) · [Iron helmet](#item-qtcraft-iron_helmet) · [Iron hoe](#item-qtcraft-iron_hoe) · [Iron leggings](#item-qtcraft-iron_leggings) · [Iron pickaxe](#item-qtcraft-iron_pickaxe) · [Iron shovel](#item-qtcraft-iron_shovel) · [Iron sword](#item-qtcraft-iron_sword) · [Leather boots](#item-qtcraft-leather_boots) · [Leather cap](#item-qtcraft-leather_helmet) · [Leather trousers](#item-qtcraft-leather_leggings) · [Leather tunic](#item-qtcraft-leather_chestplate) · [Netherite axe](#item-qtcraft-netherite_axe) · [Netherite boots](#item-qtcraft-netherite_boots) · [Netherite chestplate](#item-qtcraft-netherite_chestplate) · [Netherite helmet](#item-qtcraft-netherite_helmet) · [Netherite hoe](#item-qtcraft-netherite_hoe) · [Netherite leggings](#item-qtcraft-netherite_leggings) · [Netherite pickaxe](#item-qtcraft-netherite_pickaxe) · [Netherite shovel](#item-qtcraft-netherite_shovel) · [Netherite sword](#item-qtcraft-netherite_sword) · [Shade Wings](#item-qtcraft-shade_wings) · [Stone axe](#item-qtcraft-stone_axe) · [Stone hoe](#item-qtcraft-stone_hoe) · [Stone pickaxe](#item-qtcraft-stone_pickaxe) · [Stone shovel](#item-qtcraft-stone_shovel) · [Stone sword](#item-qtcraft-stone_sword) · [Wooden axe](#item-qtcraft-wooden_axe) · [Wooden hoe](#item-qtcraft-wooden_hoe) · [Wooden pickaxe](#item-qtcraft-wooden_pickaxe) · [Wooden shovel](#item-qtcraft-wooden_shovel) · [Wooden sword](#item-qtcraft-wooden_sword)
 
 ## QtCraft
 
@@ -880,6 +880,19 @@ Upgraded from diamond at the smithing table: lasts longer, works faster and does
 | Durability | 2031 uses |
 | Attack damage | 8 health points |
 | Groups | [#fire_resistant](tags.md#tag-qtcraft-fire_resistant) |
+
+### <a id="item-qtcraft-shade_wings"></a>Shade Wings
+
+Wings for the chest slot that let you glide through the air. They wear while gliding and stop at their last point; an anvil mends them with void membranes.
+
+| | |
+|---|---|
+| ID | `qtcraft:shade_wings` |
+| Stack size | 1 |
+| Worn on | Chest |
+| Armour points | +0: [Armour](tables.md#table-armour) |
+| Set | armour_set.qtcraft.shade_wings |
+| Durability | 432 hits |
 
 ### <a id="item-qtcraft-stone_axe"></a>Stone axe
 

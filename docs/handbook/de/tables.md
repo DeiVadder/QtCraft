@@ -69,6 +69,10 @@ Rüstung trägt man in vier Feldern neben der Figur im Inventar: hineinziehen, p
 
 [Netherithelm](tools.md#item-qtcraft-netherite_helmet) (Kopf, +3, 407 Treffer), [Netheritbrustplatte](tools.md#item-qtcraft-netherite_chestplate) (Brust, +8, 592 Treffer), [Netheritbeinschutz](tools.md#item-qtcraft-netherite_leggings) (Beine, +6, 555 Treffer), [Netheritstiefel](tools.md#item-qtcraft-netherite_boots) (Füße, +3, 481 Treffer)
 
+**armour_set.qtcraft.shade_wings**
+
+[Schattenschwingen](tools.md#item-qtcraft-shade_wings) (Brust, +0, 432 Treffer)
+
 ### <a id="table-smelting"></a>Ofenrezepte
 
 Alles, was Maschinen herstellen, mit der Zeit pro Stück.

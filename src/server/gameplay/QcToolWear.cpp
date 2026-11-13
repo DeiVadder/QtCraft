@@ -14,8 +14,7 @@ QcItemStack worn(QcServerState &state, const QcItemStack &tool)
     if (tool.isEmpty() || !content.isValidItem(tool.item) || content.item(tool.item).durability <= 0) {
         return tool;
     }
-    const int unbreaking = QcEnchanting::levelOf(content, tool, QcEnchantmentEffect::Unbreaking);
-    if (unbreaking > 0 && QcEnchanting::keepsDurability(unbreaking, state.random().generateDouble(), false)) {
+    if (toolKeeps(state, tool)) {
         return tool;
     }
     QcItemStack next = tool;
@@ -23,6 +22,12 @@ QcItemStack worn(QcServerState &state, const QcItemStack &tool)
         return {};
     }
     return next;
+}
+
+bool toolKeeps(QcServerState &state, const QcItemStack &stack)
+{
+    const int unbreaking = QcEnchanting::levelOf(state.content(), stack, QcEnchantmentEffect::Unbreaking);
+    return unbreaking > 0 && QcEnchanting::keepsDurability(unbreaking, state.random().generateDouble(), false);
 }
 
 bool armourKeeps(QcServerState &state, const QcItemStack &stack)

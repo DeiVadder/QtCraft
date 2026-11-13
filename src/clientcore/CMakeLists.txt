@@ -57,6 +57,7 @@ target_sources(qc_clientcore PRIVATE
     entitymeshes/QcEntityCulling.h entitymeshes/QcEntityCulling.cpp
     entitymeshes/QcEntityMesh.h
     entitymeshes/QcEntityMesher.h entitymeshes/QcEntityMesher.cpp
+    entitymeshes/QcEntityMesherParts.cpp
     entitymeshes/QcEntityVertex.h
     entitymeshes/QcGlint.h entitymeshes/QcGlint.cpp
     entitymeshes/QcHangingMesher.h entitymeshes/QcHangingMesher.cpp
@@ -82,6 +83,7 @@ target_sources(qc_clientcore PRIVATE
     figures/QcGlidePose.h figures/QcGlidePose.cpp
     figures/QcHandSwing.h figures/QcHandSwing.cpp
     figures/QcSwimmerPose.h figures/QcSwimmerPose.cpp
+    figures/QcWingPose.h figures/QcWingPose.cpp
 )
 target_sources(qc_clientcore PRIVATE
     icons/QcAppIcon.h icons/QcAppIcon.cpp

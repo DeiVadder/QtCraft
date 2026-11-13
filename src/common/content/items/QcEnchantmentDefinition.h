@@ -82,8 +82,9 @@ struct QcEnchantmentDefinition
     /*! Item kinds it applies to at the anvil and on loot (QcEnchanting::kindsOf), 1 to
         maxItemKinds of: a tool category ("pickaxe", "axe", "shovel", "hoe", "shears"), "digger"
         (pickaxe, axe, shovel, hoe), "weapon", "armour", "armour_head" … "armour_feet",
-        "launcher", "durable", "fishing_rod" (decision E-1255), or an item tag as \c {"#<tag>"},
-        qualified with the pack's namespace when it names none (decision E-1240). */
+        "launcher", "durable", "fishing_rod" (decision E-1255), "wings" (decision E-1341), or an
+        item tag as \c {"#<tag>"}, qualified with the pack's namespace when it names none
+        (decision E-1240). */
     QStringList items;
     /*! The kinds the enchanting table offers it for (\c {"tableItems"}, the reference's primary
         items; same entries as items, at most maxItemKinds); empty: the same as items. */

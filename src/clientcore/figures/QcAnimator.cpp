@@ -6,6 +6,7 @@
 #include "clientcore/entitymeshes/QcBoatModel.h"
 #include "clientcore/figures/QcGlidePose.h"
 #include "clientcore/figures/QcHandSwing.h"
+#include "clientcore/figures/QcWingPose.h"
 
 #include "common/physics/QcPhysics.h"
 #include "common/world/QcBoatBody.h"
@@ -162,6 +163,7 @@ BodyPose animateBody(const QcEntityPose &pose, double time)
     if (pose.body == QcPose::Lying) {
         result.lieOnBack(idle);
     }
+    result.wings = QcWingPose::of(pose);
     if (pose.deathProgress >= 0.0) {
         // Topple sideways around the feet.
         result.bodyPivot = {};

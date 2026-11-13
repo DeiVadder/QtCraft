@@ -7,6 +7,8 @@
 #include "common/core/QcVec3.h"
 #include "common/gameplay/QcGameMode.h"
 
+#include <QtGlobal>
+
 #include <optional>
 
 class QcBlockAccess;
@@ -45,6 +47,14 @@ struct QcEntityMotion
     /*! Flying in creative mode (decision E-284): no gravity, up and down with jump and sneak;
         ends on landing. Only players fly this way; a spectator always flies (decision E-730). */
     bool flying = false;
+    /*! Gliding with wings (decision E-1340, QcGlideFlight): the view steers, lift and drag follow
+        from its pitch and the speed; ends on landing, in a liquid, while flying or levitating or
+        without usable wings. A ladder keeps none from starting but does not end a glide, as in
+        the role model. Only players glide. */
+    bool gliding = false;
+    /*! Ticks a firework rocket still pushes the glide (QcGlideFlight::boosted, decision E-1342);
+        0 for none. */
+    quint8 boostTicks = 0;
 
     /*! Advances any entity by one tick of \a dt seconds as \a steering wishes, a body of \a size
         among the blocks of \a world. The caller updates inWater before the call. Returns the
@@ -53,8 +63,10 @@ struct QcEntityMotion
     QcPhysics::MoveResult step(const QcPhysics::Steering &steering, QcPhysics::BodySize size, const QcBlockAccess &world, double dt);
     /*! Advances a player by one tick of \a dt seconds with \a input among the blocks of \a world.
         \a movement comes from the player's game mode (QcGameModes::Rules::movement): on foot a wish
-        to fly is ignored and a flight ends; NoClip flies through blocks whatever the wish. */
-    void stepPlayer(const QcPlayerInput &input, const QcBlockAccess &world, double dt, QcMovement movement);
+        to fly is ignored and a flight ends; NoClip flies through blocks whatever the wish. Returns
+        the move (the server reads a glider's blocked axes for the damage of hitting a wall,
+        decision E-1343); a spectator's has no blocked axes. */
+    QcPhysics::MoveResult stepPlayer(const QcPlayerInput &input, const QcBlockAccess &world, double dt, QcMovement movement);
 
     bool operator==(const QcEntityMotion &) const = default;
 
@@ -64,6 +76,9 @@ private:
                                       double dt) const;
     // Takes over a move: the new position, standing on ground and the velocity blocked by walls.
     void applyMove(const QcPhysics::MoveResult &move);
+    // One tick of gliding with wings (QcGlideFlight, decision E-1340): a rocket's push, the glide
+    // of the view and the move; landing ends it.
+    QcPhysics::MoveResult stepGliding(const QcPlayerInput &input, const QcBlockAccess &world, double dt);
     // One tick of creative flight towards `wish`.
     void stepFlying(const QcPlayerInput &input, const QcVec3 &wish, const QcBlockAccess &world, double dt);
     // One tick of a spectator's flight towards `wish` (decision E-730): like creative flight, at the

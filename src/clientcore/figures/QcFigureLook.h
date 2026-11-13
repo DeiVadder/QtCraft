@@ -40,9 +40,10 @@ struct Dressed
 };
 
 /*! Returns what a figure wears: the attachments of the armour in \a equipment (QcArmourLook) and \a
-    look with it: under a helmet the hair is left out, so it does not poke through, and a cape hangs
-    outside a chest layer (ModelLook::capeClearance). \a content is the registry the armour comes
-    from. */
+    look with it: under a helmet the hair is left out, so it does not poke through, a cape hangs
+    outside a chest layer (ModelLook::capeClearance) and wings take the place of the cape and its
+    textures (decision E-1344, as in the role model: the cape's outside all round, its inside
+    towards the back). \a content is the registry the armour comes from. */
 [[nodiscard]] Dressed armour(const QcContentRegistry &content, const QcEquipment &equipment, QcEntityMesher::ModelLook look);
 
 /*! Returns the armour stand of \a content in \a pose (decision E-238): the stand model with its

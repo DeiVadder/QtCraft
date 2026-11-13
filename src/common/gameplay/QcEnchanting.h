@@ -30,7 +30,8 @@ inline constexpr double lureShortestSeconds = 1.0;
 
 /*! Returns the item kinds \a item belongs to for QcEnchantmentDefinition::items: its tool
     category and "digger" (pickaxe, axe, shovel, hoe), "weapon" (no digging tool but sword-like
-    damage), "armour" and "armour_<slot>", "launcher", "durable" (it wears) and "fishing_rod". */
+    damage), "armour" and "armour_<slot>" (for wings "wings" instead), "launcher", "durable" (it
+    wears) and "fishing_rod". */
 [[nodiscard]] QStringList kindsOf(const QcItemDefinition &item);
 /*! Returns whether \a enchantment may be on \a item: one of its \c {items} is a kind of the item
     or, as \c {"#<tag>"}, one of the item's tags; an enchanted book takes every enchantment. */

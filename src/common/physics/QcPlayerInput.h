@@ -43,6 +43,18 @@ struct QcPlayerInput
     /*! The player wants to fly (toggled by a double tap of jump); only granted where the game
         mode allows it, and dropped by the physics on landing. */
     bool flying = false;
+    /*! Jump was pressed anew in this input (decision E-1340): in the air, falling, with usable
+        wings, it starts a glide (QcGlideFlight::glides). The client sets it from the edge of
+        \c {jump}; sent. */
+    bool glide = false;
+    /*! The flight duration (1 to QcGlideFlight::maxRocketFlight) of a firework rocket fired in
+        this input to push the glide (decision E-1342), 0 for none. Sent; the server keeps it only
+        when the player glides and holds such a rocket, which it takes. */
+    quint8 rocket = 0;
+    /*! The player wears wings that still glide (QcGlideFlight::usableWings), set like
+        \c {effects} by the side that steps the input: the server from his chest slot, the client
+        from the one the server told it. Never sent. */
+    bool wings = false;
     /*! A spectator's flight speed in tenths of the normal one (minFlySpeed to maxFlySpeed,
         normalFlySpeed by default), set with the mouse wheel (decision E-730); other modes ignore
         it. \qcshared */

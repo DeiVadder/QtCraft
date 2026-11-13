@@ -12,6 +12,7 @@
 #include <QTest>
 
 #include <algorithm>
+#include <iterator>
 #include <limits>
 
 using namespace Qt::StringLiterals;
@@ -271,6 +272,53 @@ private slots:
         }
         QVERIFY(standBack > 0.15);
         QVERIFY2(standFront > standBack + 0.01, qPrintable(u"%1 %2"_s.arg(standFront).arg(standBack)));
+    }
+
+    // Worn wings take the cape's place and its textures (decision E-1344, as the role model draws
+    // the cape on the elytra); without a cape they keep their own.
+    void wingsWearTheCape()
+    {
+        QcEquipment wings;
+        wings.at(QcEquipmentSlot::Chest) = {item("shade_wings"), 1, 0};
+        const auto wingsOf = [](const QcFigureLook::Dressed &dressed) {
+            QList<QcEntityMesher::Attachment> found;
+            std::ranges::copy_if(dressed.armour, std::back_inserter(found), [](const QcEntityMesher::Attachment &a) { return a.wing != 0; });
+            return found;
+        };
+
+        const QcFigureLook::Dressed bare = QcFigureLook::armour(*m_content, wings, QcFigureLook::player(*m_content, {}));
+        const QList<QcEntityMesher::Attachment> bareWings = wingsOf(bare);
+        QCOMPARE(bareWings.size(), 2);
+        for (const QcEntityMesher::Attachment &wing : bareWings) {
+            QCOMPARE(wing.texture, u"qtcraft:shade_wing"_s);
+            QVERIFY(wing.front.isEmpty());
+        }
+
+        QcAppearance appearance;
+        appearance.cape = u"qtcraft:green_cape"_s;
+        const QcFigureLook::Dressed caped = QcFigureLook::armour(*m_content, wings, QcFigureLook::player(*m_content, appearance));
+        QVERIFY(!caped.look.cape);
+        const QList<QcEntityMesher::Attachment> capedWings = wingsOf(caped);
+        QCOMPARE(capedWings.size(), 2);
+        for (const QcEntityMesher::Attachment &wing : capedWings) {
+            QCOMPARE(wing.texture, u"qtcraft:cape_green_outside"_s);
+            QCOMPARE(wing.front, u"qtcraft:cape_green_inside"_s);
+        }
+
+        // In the preview (the same path as players in the world, the cape from their appearance):
+        // the wings in the cape's outside and inside, no cape with its emblem and edges.
+        QcPreviewScene::Figure figure;
+        figure.appearance = appearance;
+        figure.equipment = wings;
+        const QcEntityMesh mesh = QcPreviewScene::build(*m_content, figure, uvOf);
+        QCOMPARE(drawnWith(mesh, {u"qtcraft:cape_green_outside"_s}).size(), 2 * 5 * 4);
+        QCOMPARE(drawnWith(mesh, {u"qtcraft:cape_green_inside"_s}).size(), 2 * 4);
+        QVERIFY(drawnWith(mesh, {u"qtcraft:cape_green_emblem"_s, u"qtcraft:cape_green_edge"_s}).isEmpty());
+        QVERIFY(drawnWith(mesh, {u"qtcraft:shade_wing"_s}).isEmpty());
+
+        // Taking the wings off brings the cape back.
+        figure.equipment = {};
+        QVERIFY(!drawnWith(QcPreviewScene::build(*m_content, figure, uvOf), {u"qtcraft:cape_green_emblem"_s}).isEmpty());
     }
 
     void helmetsOnStandsAreFilledBehindTheFaceOpening()

@@ -132,14 +132,18 @@ struct ModelLook
     the body can use them too. \c {front}, when set, textures the face looking forward (-Z)
     instead of \c {texture}. Attachments on a bone the model lacks follow the whole body.
     \c {glint} lets the box shimmer like an enchanted item (decision E-1270): the piece of armour
-    it belongs to is enchanted. \qcfields */
+    it belongs to is enchanted. A wing (decision E-1344, \c {wing} 1 on the +X side of the back, -1
+    on the other, 0 for any other box) turns about \c {hinge} by BodyPose::wings, mirrored on the
+    -X side. \qcfields */
 struct Attachment
 {
     QcBoneRole bone = QcBoneRole::Body;
     QcAabb box;
     QString texture;
-    QString front;
+    QString front = {}; // NOLINT(readability-redundant-member-init): keeps aggregate initialisation warning-free
     bool glint = false;
+    int wing = 0;
+    QcVec3 hinge = {}; // NOLINT(readability-redundant-member-init): keeps aggregate initialisation warning-free
 };
 
 /*! Returns the bit of bone \a role in Figure::hiddenBones. */

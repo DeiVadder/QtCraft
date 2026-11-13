@@ -943,9 +943,17 @@ Zwei Schalenwacht-Schalen über und unter einer Truhe ergeben eine Schalenkiste 
 
 Acht Obsidian um ein Schattenauge ergeben eine Schattentruhe. Sie hat 27 Plätze, die nur dir gehören: Jede Schattentruhe der Welt, in der Oberwelt, im Nether oder im Ende, öffnet für dich dieselben Plätze, und ein anderer Spieler an derselben Truhe sieht seine eigenen. Baust du die Truhe ab, bekommst du acht Obsidian, und deine Gegenstände bleiben, wo sie sind: in deiner nächsten Schattentruhe. Trichter können nichts herausnehmen und nichts hineinlegen. Schalenkisten und Rucksäcke passen hinein wie in jede Truhe.
 
+**Schattenschwingen**
+
+Schattenschwingen trägst du im Brustplatz statt eines Brustpanzers; sie geben keine Rüstung. Spring von etwas Hohem ab und drück im Fallen noch einmal Springen: Die Schwingen breiten sich aus und du gleitest. Wohin du schaust, dahin lenkst du den Flug. Blickst du nach unten, stürzt du und wirst schneller, blickst du nach oben, steigst du und verlierst die Fahrt wieder; geradeaus sinkst du langsam und gleitest weit. Der Flug endet, wenn du landest oder ins Wasser fällst; eine Leiter hält ihn nicht auf. Fliegst du schnell gegen eine Wand, tut der Aufprall weh, umso mehr, je schneller du warst; ein steiler Sturz auf den Boden schmerzt wie ein Fall, eine sanfte Landung nicht. Beim Gleiten nutzen sich die Schwingen um einen Punkt je Sekunde ab; mit dem letzten Punkt breiten sie sich nicht mehr aus, zerbrechen aber nicht. Am Amboss flickst du sie mit Leere-Membranen, jede gibt ein Viertel zurück. Andere sehen dich mit ausgebreiteten Schwingen in der Luft liegen; trägst du einen Umhang, nehmen die Schwingen sein Aussehen an und der Umhang selbst verschwindet.
+
+**Feuerwerksraketen**
+
+Papier und ein bis drei Schwarzpulver ergeben drei Feuerwerksraketen; mehr Schwarzpulver brennt länger (Flugdauer 1 bis 3). Zünde eine im Gleitflug mit der Benutzen-Taste, und sie schiebt dich in Blickrichtung an, etwa 1,25, 1,75 oder 2,25 Sekunden lang, bis auf etwa 30 Blöcke je Sekunde. Am Boden tut eine Rakete noch nichts.
+
 **Siehe auch**
 
-[Endstein](blocks.md#block-qtcraft-end_stone), [Obsidian](blocks.md#block-qtcraft-obsidian), [Grundgestein](blocks.md#block-qtcraft-bedrock), [Eisengitter](blocks.md#block-qtcraft-iron_bars), [Schattenauge](items.md#item-qtcraft-shade_eye), [Endportalrahmen](blocks.md#block-qtcraft-end_portal_frame), [Endportal](blocks.md#block-qtcraft-end_portal), [Schalenkiste](blocks.md#block-qtcraft-shell_box), [Schalenwacht-Schale](items.md#item-qtcraft-shellward_shell), [Leere-Membran](items.md#item-qtcraft-void_membrane), [Schattentruhe](blocks.md#block-qtcraft-shade_chest)
+[Endstein](blocks.md#block-qtcraft-end_stone), [Obsidian](blocks.md#block-qtcraft-obsidian), [Grundgestein](blocks.md#block-qtcraft-bedrock), [Eisengitter](blocks.md#block-qtcraft-iron_bars), [Schattenauge](items.md#item-qtcraft-shade_eye), [Endportalrahmen](blocks.md#block-qtcraft-end_portal_frame), [Endportal](blocks.md#block-qtcraft-end_portal), [Schalenkiste](blocks.md#block-qtcraft-shell_box), [Schalenwacht-Schale](items.md#item-qtcraft-shellward_shell), [Leere-Membran](items.md#item-qtcraft-void_membrane), [Schattentruhe](blocks.md#block-qtcraft-shade_chest), [Schattenschwingen](tools.md#item-qtcraft-shade_wings), [Feuerwerksrakete (Flugdauer 1)](items.md#item-qtcraft-firework_rocket), [Feuerwerksrakete (Flugdauer 2)](items.md#item-qtcraft-firework_rocket_2), [Feuerwerksrakete (Flugdauer 3)](items.md#item-qtcraft-firework_rocket_3)
 
 ### <a id="chapter-qtcraft-creatures"></a>Wesen
 

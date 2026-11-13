@@ -57,6 +57,9 @@ struct BodyPose
         leaves them 0; QcCapeSwing gives them from the movement. \qcshared */
     double capeLift = 0.0;
     double capeSway = 0.0;
+    /*! Worn wings (decision E-1344) about their hinges on the back: the rotation of the wing on
+        the +X side, mirrored for the other (QcWingPose::of; animateBody sets it). */
+    BoneRotation wings;
 
     /*! Returns the rotation of the bone \a role, read-only. */
     const BoneRotation &bone(QcBoneRole role) const { return bones[static_cast<std::size_t>(role)]; }

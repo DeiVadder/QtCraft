@@ -339,6 +339,24 @@ bool QcHandActions::insertsIntoFrame(const QcClientWorld &world, const QcContent
     return state && QcPortalShapes::takesInsert(content, item->name, *state, dimension()) != nullptr && QcRaycast::isWithinReach(eye, block);
 }
 
+bool QcHandActions::firesRocket(const QcItemDefinition *item) const
+{
+    // A rocket fired while gliding pushes the glide, whatever is aimed at.
+    return item && item->rocketFlight > 0 && m_view.prediction.motion().gliding;
+}
+
+QcHandActions::HandEffect QcHandActions::useLauncher(const QcItemDefinition &item, const QcContentRegistry &content)
+{
+    const QcInventory &inventory = m_view.inventory.inventory();
+    const std::optional<QcMessage> message = m_launcher.use(m_view.inventory.heldItem(), item, inventory, content, m_gameMode.rules().infiniteItems);
+    if (message) {
+        m_send(*message);
+    }
+    // A throw swings the arm from the start (swingAfter gives 0), a draw leaves the swing as it is.
+    constexpr int unchanged = -1;
+    return QcClientLauncher::swingAfter(message, unchanged) == 0 ? HandEffect::Swing : HandEffect::Handled;
+}
+
 QcHandActions::HandEffect QcHandActions::use(const QcClientWorld &world, const QcContentRegistry &content)
 {
     if (!m_gameMode.rules().interacts) {
@@ -354,6 +372,9 @@ QcHandActions::HandEffect QcHandActions::use(const QcClientWorld &world, const Q
     // Out of the server's reach (QcRaycast::isWithinReach) a block does not react, as on the server.
     const QcVec3 eye = m_view.prediction.motion().position + QcVec3{0.0, m_view.prediction.eyeHeight(), 0.0};
     const bool opensScreen = m_target && reactsToUse(targetDefinition, m_view.prediction.intent().sneak) && QcRaycast::isWithinReach(eye, m_target->block);
+    if (firesRocket(item)) {
+        return HandEffect::Rocket;
+    }
     if (const HandEffect onEntity = useOnEntity(content, item); onEntity != HandEffect::None) {
         return onEntity;
     }
@@ -363,15 +384,7 @@ QcHandActions::HandEffect QcHandActions::use(const QcClientWorld &world, const Q
     // eye into an end portal frame, decision E-1201).
     const bool inserts = insertsIntoFrame(world, content, item, eye);
     if (item && !opensScreen && !inserts && QcClientLauncher::uses(*item)) {
-        const QcInventory &inventory = m_view.inventory.inventory();
-        const std::optional<QcMessage> message =
-            m_launcher.use(m_view.inventory.heldItem(), *item, inventory, content, m_gameMode.rules().infiniteItems);
-        if (message) {
-            m_send(*message);
-        }
-        // A throw swings the arm from the start (swingAfter gives 0), a draw leaves the swing as it is.
-        constexpr int unchanged = -1;
-        return QcClientLauncher::swingAfter(message, unchanged) == 0 ? HandEffect::Swing : HandEffect::Handled;
+        return useLauncher(*item, content);
     }
 
     // Food is eaten, drinks drunk (decision E-500) and armour put on (all sent as ConsumeItem) unless

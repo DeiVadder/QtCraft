@@ -78,12 +78,13 @@ bool isItemKind(const QString &kind)
     if (kind.startsWith(u'#')) {
         return kind.size() > 1 && kind.size() <= maxKindLength;
     }
-    static constexpr std::array<QLatin1StringView, 15> kinds{
+    static constexpr std::array<QLatin1StringView, 16> kinds{
         QLatin1StringView("pickaxe"),     QLatin1StringView("axe"),         QLatin1StringView("shovel"),
         QLatin1StringView("hoe"),         QLatin1StringView("shears"),      QLatin1StringView("digger"),
         QLatin1StringView("weapon"),      QLatin1StringView("armour"),      QLatin1StringView("armour_head"),
         QLatin1StringView("armour_chest"), QLatin1StringView("armour_legs"), QLatin1StringView("armour_feet"),
         QLatin1StringView("launcher"),    QLatin1StringView("durable"),     QLatin1StringView("fishing_rod"),
+        QLatin1StringView("wings"),
     };
     return std::ranges::find(kinds, kind) != kinds.end();
 }

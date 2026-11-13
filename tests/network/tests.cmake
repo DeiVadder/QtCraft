@@ -27,8 +27,9 @@ qc_add_test(test_creative_client SOURCES network/test_creative_client.cpp fixtur
 qc_add_test(test_credits_client SOURCES network/test_credits_client.cpp LIBRARIES qc_base_content qc_server qc_worlds qc_clientcore TIMEOUT 300)
 qc_add_test(test_void_client SOURCES network/test_void_client.cpp fixtures/QcLatencyTransport.h LIBRARIES qc_server qc_worlds qc_clientcore TIMEOUT 300)
 qc_add_test(test_ice_client SOURCES network/test_ice_client.cpp fixtures/QcLatencyTransport.h LIBRARIES qc_server qc_worlds qc_clientcore TIMEOUT 300)
-qc_add_test(test_effects_client SOURCES network/test_effects_client.cpp fixtures/QcLatencyTransport.h LIBRARIES qc_server qc_worlds qc_clientcore TIMEOUT 300)
-qc_add_test(test_draw_client SOURCES network/test_draw_client.cpp fixtures/QcLatencyTransport.h LIBRARIES qc_server qc_worlds qc_clientcore TIMEOUT 300)
+qc_add_test(test_effects_client SOURCES network/test_effects_client.cpp fixtures/QcLatencyTransport.h fixtures/QcLatencySession.h LIBRARIES qc_server qc_worlds qc_clientcore TIMEOUT 300)
+qc_add_test(test_glide_client SOURCES network/test_glide_client.cpp fixtures/QcLatencyTransport.h fixtures/QcLatencySession.h LIBRARIES qc_server qc_worlds qc_clientcore TIMEOUT 300)
+qc_add_test(test_draw_client SOURCES network/test_draw_client.cpp fixtures/QcLatencyTransport.h fixtures/QcLatencySession.h LIBRARIES qc_server qc_worlds qc_clientcore TIMEOUT 300)
 qc_add_test(test_push_client SOURCES network/test_push_client.cpp fixtures/QcLatencyTransport.h LIBRARIES qc_server qc_worlds qc_clientcore TIMEOUT 300)
 # Bot clients in their own processes on a dedicated server process (stage 25b, decision E-270).
 qc_add_test(test_multiplayer_bots SOURCES network/test_multiplayer_bots.cpp fixtures/QcBotProcess.h LIBRARIES qc_server TIMEOUT 600)

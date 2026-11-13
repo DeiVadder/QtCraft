@@ -5,6 +5,7 @@
 
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/core/QcWorldConstants.h"
+#include "common/physics/QcGlideFlight.h"
 #include "common/physics/QcWallSlide.h"
 
 #include <QVarLengthArray>
@@ -597,7 +598,7 @@ void QcEntityMotion::keepInsideWorld()
     }
 }
 
-void QcEntityMotion::stepPlayer(const QcPlayerInput &input, const QcBlockAccess &world, double dt, QcMovement movement)
+MoveResult QcEntityMotion::stepPlayer(const QcPlayerInput &input, const QcBlockAccess &world, double dt, QcMovement movement)
 {
     const double yaw = qDegreesToRadians(static_cast<double>(input.yaw));
     const QcVec3 forward{std::sin(yaw), 0.0, -std::cos(yaw)};
@@ -612,15 +613,23 @@ void QcEntityMotion::stepPlayer(const QcPlayerInput &input, const QcBlockAccess 
     }
 
     if (movement == QcMovement::NoClip) {
+        gliding = false;
+        boostTicks = 0;
         stepNoClip(input, wish, dt);
-        return;
+        return {};
     }
 
     inWater = isLiquidAt(world, blockContaining(position + QcVec3{0.0, 0.4, 0.0}));
     flying = input.flying && movement == QcMovement::MayFly;
+    // Wings carry a player who asks for it in the air (decision E-1340).
+    gliding = QcGlideFlight::glides(*this, input);
+    if (gliding) {
+        return stepGliding(input, world, dt);
+    }
+    boostTicks = 0;
     if (flying) {
         stepFlying(input, wish, world, dt);
-        return;
+        return {};
     }
 
     double speed = walkSpeed;
@@ -636,14 +645,14 @@ void QcEntityMotion::stepPlayer(const QcPlayerInput &input, const QcBlockAccess 
         velocity.y = std::max(velocity.y, liquidExitSpeed);
     }
 
-    step({.wish = wish,
-          .speed = speed,
-          .jump = input.jump,
-          .hold = input.sneak,
-          .push = input.push,
-          .keepsToEdges = input.sneak,
-          .jumpFactor = static_cast<double>(input.effects.jump),
-          .maxFallSpeed = static_cast<double>(input.effects.maxFallSpeed),
-          .rise = static_cast<double>(input.effects.rise)},
-         {playerWidth, playerHeight}, world, dt);
+    return step({.wish = wish,
+                 .speed = speed,
+                 .jump = input.jump,
+                 .hold = input.sneak,
+                 .push = input.push,
+                 .keepsToEdges = input.sneak,
+                 .jumpFactor = static_cast<double>(input.effects.jump),
+                 .maxFallSpeed = static_cast<double>(input.effects.maxFallSpeed),
+                 .rise = static_cast<double>(input.effects.rise)},
+                {playerWidth, playerHeight}, world, dt);
 }

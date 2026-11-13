@@ -307,6 +307,7 @@ void QcServerBoats::seatDriver(QcServerClient &client, QcBoat &boat) const
     client.motion.onGround = true;
     client.motion.inWater = false;
     client.motion.flying = false;
+    client.motion.gliding = false;
     client.fallPeak = client.motion.position.y;
     client.stateDirty = true;
 }

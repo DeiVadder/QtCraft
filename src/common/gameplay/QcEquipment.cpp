@@ -24,7 +24,8 @@ QList<QcEquipmentSlot> QcEquipment::wear(const QcContentRegistry &content, doubl
     const int loss = QcArmour::wearOf(damage);
     for (std::size_t i = 0; i < slotCount; ++i) {
         QcItemStack &stack = stacks[i];
-        if (stack.isEmpty() || !content.isValidItem(stack.item) || content.item(stack.item).durability <= 0) {
+        // Wings wear only by gliding, not by hits (decision E-1341, as the role model's elytra).
+        if (stack.isEmpty() || !content.isValidItem(stack.item) || content.item(stack.item).durability <= 0 || content.item(stack.item).glides()) {
             continue;
         }
         if (keeps && keeps(stack)) {

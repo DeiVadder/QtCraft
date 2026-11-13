@@ -56,6 +56,8 @@ const char *deathMessage(QcPlayerHealth::DamageKind kind)
         return QT_TRANSLATE_NOOP("QcServerMessages", "%1 died of a status effect");
     case QcPlayerHealth::DamageKind::Drowning:
         return QT_TRANSLATE_NOOP("QcServerMessages", "%1 drowned");
+    case QcPlayerHealth::DamageKind::Kinetic:
+        return QT_TRANSLATE_NOOP("QcServerMessages", "%1 experienced kinetic energy");
     case QcPlayerHealth::DamageKind::Unblockable:
     case QcPlayerHealth::DamageKind::Armoured:
     case QcPlayerHealth::DamageKind::Command:

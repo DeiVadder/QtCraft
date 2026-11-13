@@ -89,6 +89,9 @@ struct QcClientEntity
         does not draw. \qcshared */
     double drawTicks = -1.0;
     double drawStep = 1.0;
+    /*! Players: server ticks glided in a row (QcMsg::Gliding, decision E-1344); the figure comes
+        into the glide over the first of them. */
+    double glideTicks = 0.0;
 
     /*! Returns whether the entity is a dropped item. */
     bool isItem() const { return kind == QcEntityKind::Item; }

@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Diamantaxt](#item-qtcraft-diamond_axe) · [Diamantbeinschutz](#item-qtcraft-diamond_leggings) · [Diamantbrustplatte](#item-qtcraft-diamond_chestplate) · [Diamanthacke](#item-qtcraft-diamond_hoe) · [Diamanthelm](#item-qtcraft-diamond_helmet) · [Diamantschaufel](#item-qtcraft-diamond_shovel) · [Diamantschwert](#item-qtcraft-diamond_sword) · [Diamantspitzhacke](#item-qtcraft-diamond_pickaxe) · [Diamantstiefel](#item-qtcraft-diamond_boots) · [Eisenaxt](#item-qtcraft-iron_axe) · [Eisenbeinschutz](#item-qtcraft-iron_leggings) · [Eisenbrustplatte](#item-qtcraft-iron_chestplate) · [Eisenhacke](#item-qtcraft-iron_hoe) · [Eisenhelm](#item-qtcraft-iron_helmet) · [Eisenschaufel](#item-qtcraft-iron_shovel) · [Eisenschwert](#item-qtcraft-iron_sword) · [Eisenspitzhacke](#item-qtcraft-iron_pickaxe) · [Eisenstiefel](#item-qtcraft-iron_boots) · [Goldaxt](#item-qtcraft-golden_axe) · [Goldbeinschutz](#item-qtcraft-golden_leggings) · [Goldbrustplatte](#item-qtcraft-golden_chestplate) · [Goldhacke](#item-qtcraft-golden_hoe) · [Goldhelm](#item-qtcraft-golden_helmet) · [Goldschaufel](#item-qtcraft-golden_shovel) · [Goldschwert](#item-qtcraft-golden_sword) · [Goldspitzhacke](#item-qtcraft-golden_pickaxe) · [Goldstiefel](#item-qtcraft-golden_boots) · [Holzaxt](#item-qtcraft-wooden_axe) · [Holzhacke](#item-qtcraft-wooden_hoe) · [Holzschaufel](#item-qtcraft-wooden_shovel) · [Holzschwert](#item-qtcraft-wooden_sword) · [Holzspitzhacke](#item-qtcraft-wooden_pickaxe) · [Lederhose](#item-qtcraft-leather_leggings) · [Lederkappe](#item-qtcraft-leather_helmet) · [Lederstiefel](#item-qtcraft-leather_boots) · [Lederwams](#item-qtcraft-leather_chestplate) · [Netheritaxt](#item-qtcraft-netherite_axe) · [Netheritbeinschutz](#item-qtcraft-netherite_leggings) · [Netheritbrustplatte](#item-qtcraft-netherite_chestplate) · [Netherithacke](#item-qtcraft-netherite_hoe) · [Netherithelm](#item-qtcraft-netherite_helmet) · [Netheritschaufel](#item-qtcraft-netherite_shovel) · [Netheritschwert](#item-qtcraft-netherite_sword) · [Netheritspitzhacke](#item-qtcraft-netherite_pickaxe) · [Netheritstiefel](#item-qtcraft-netherite_boots) · [Steinaxt](#item-qtcraft-stone_axe) · [Steinhacke](#item-qtcraft-stone_hoe) · [Steinschaufel](#item-qtcraft-stone_shovel) · [Steinschwert](#item-qtcraft-stone_sword) · [Steinspitzhacke](#item-qtcraft-stone_pickaxe)
+**QtCraft:** [Diamantaxt](#item-qtcraft-diamond_axe) · [Diamantbeinschutz](#item-qtcraft-diamond_leggings) · [Diamantbrustplatte](#item-qtcraft-diamond_chestplate) · [Diamanthacke](#item-qtcraft-diamond_hoe) · [Diamanthelm](#item-qtcraft-diamond_helmet) · [Diamantschaufel](#item-qtcraft-diamond_shovel) · [Diamantschwert](#item-qtcraft-diamond_sword) · [Diamantspitzhacke](#item-qtcraft-diamond_pickaxe) · [Diamantstiefel](#item-qtcraft-diamond_boots) · [Eisenaxt](#item-qtcraft-iron_axe) · [Eisenbeinschutz](#item-qtcraft-iron_leggings) · [Eisenbrustplatte](#item-qtcraft-iron_chestplate) · [Eisenhacke](#item-qtcraft-iron_hoe) · [Eisenhelm](#item-qtcraft-iron_helmet) · [Eisenschaufel](#item-qtcraft-iron_shovel) · [Eisenschwert](#item-qtcraft-iron_sword) · [Eisenspitzhacke](#item-qtcraft-iron_pickaxe) · [Eisenstiefel](#item-qtcraft-iron_boots) · [Goldaxt](#item-qtcraft-golden_axe) · [Goldbeinschutz](#item-qtcraft-golden_leggings) · [Goldbrustplatte](#item-qtcraft-golden_chestplate) · [Goldhacke](#item-qtcraft-golden_hoe) · [Goldhelm](#item-qtcraft-golden_helmet) · [Goldschaufel](#item-qtcraft-golden_shovel) · [Goldschwert](#item-qtcraft-golden_sword) · [Goldspitzhacke](#item-qtcraft-golden_pickaxe) · [Goldstiefel](#item-qtcraft-golden_boots) · [Holzaxt](#item-qtcraft-wooden_axe) · [Holzhacke](#item-qtcraft-wooden_hoe) · [Holzschaufel](#item-qtcraft-wooden_shovel) · [Holzschwert](#item-qtcraft-wooden_sword) · [Holzspitzhacke](#item-qtcraft-wooden_pickaxe) · [Lederhose](#item-qtcraft-leather_leggings) · [Lederkappe](#item-qtcraft-leather_helmet) · [Lederstiefel](#item-qtcraft-leather_boots) · [Lederwams](#item-qtcraft-leather_chestplate) · [Netheritaxt](#item-qtcraft-netherite_axe) · [Netheritbeinschutz](#item-qtcraft-netherite_leggings) · [Netheritbrustplatte](#item-qtcraft-netherite_chestplate) · [Netherithacke](#item-qtcraft-netherite_hoe) · [Netherithelm](#item-qtcraft-netherite_helmet) · [Netheritschaufel](#item-qtcraft-netherite_shovel) · [Netheritschwert](#item-qtcraft-netherite_sword) · [Netheritspitzhacke](#item-qtcraft-netherite_pickaxe) · [Netheritstiefel](#item-qtcraft-netherite_boots) · [Schattenschwingen](#item-qtcraft-shade_wings) · [Steinaxt](#item-qtcraft-stone_axe) · [Steinhacke](#item-qtcraft-stone_hoe) · [Steinschaufel](#item-qtcraft-stone_shovel) · [Steinschwert](#item-qtcraft-stone_sword) · [Steinspitzhacke](#item-qtcraft-stone_pickaxe)
 
 ## QtCraft
 
@@ -1009,6 +1009,19 @@ Feuerfest und zäher gemachte Diamantrüstung: sie hält harten Treffern und St�
 | Satz | Netheritrüstung |
 | Haltbarkeit | 481 Treffer |
 | Gruppen | [#fire_resistant](tags.md#tag-qtcraft-fire_resistant) |
+
+### <a id="item-qtcraft-shade_wings"></a>Schattenschwingen
+
+Schwingen für den Brustplatz, mit denen du durch die Luft gleitest. Sie nutzen sich beim Gleiten ab und halten beim letzten Punkt an; am Amboss flickst du sie mit Leere-Membranen.
+
+| | |
+|---|---|
+| ID | `qtcraft:shade_wings` |
+| Stapelgröße | 1 |
+| Getragen am | Brust |
+| Rüstungspunkte | +0: [Rüstung](tables.md#table-armour) |
+| Satz | armour_set.qtcraft.shade_wings |
+| Haltbarkeit | 432 Treffer |
 
 ### <a id="item-qtcraft-stone_axe"></a>Steinaxt
 

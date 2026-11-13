@@ -575,6 +575,13 @@ bool QcClientSession::apply(QcHandActions::HandEffect effect)
     case HandEffect::Use:
         m_animation.use();
         break;
+    case HandEffect::Rocket:
+        // The rocket goes with the next input (decision E-1342).
+        if (const QcItemDefinition *held = m_inventory.heldDefinition(*m_worldMirror.content())) {
+            m_link->command({QcSessionCommand::FireRocket{static_cast<quint8>(held->rocketFlight)}});
+        }
+        m_animation.use();
+        break;
     case HandEffect::Refused:
         if (m_refusals.report(m_tickCount)) {
             emit actionRefused();

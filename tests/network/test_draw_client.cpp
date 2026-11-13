@@ -4,7 +4,7 @@
 #include "clientcore/session/QcClientSession.h"
 #include "common/physics/QcPhysics.h"
 #include "fixtures/QcFlatLocalHost.h"
-#include "fixtures/QcLatencyTransport.h"
+#include "fixtures/QcLatencySession.h"
 #include "fixtures/QcTestUtil.h"
 
 #include <QTest>
@@ -42,7 +42,6 @@ private:
     std::shared_ptr<const QcContentRegistry> m_content = QcTestUtil::loadContent();
     std::unique_ptr<QcLocalServerHost> m_host;
     std::unique_ptr<QcClientSession> m_session;
-    int m_ticks = 0;
     // Whether a draw ran when the session heard of the death (aDeathLeavesNoSlowdown).
     std::optional<bool> m_drawingAtDeath;
 
@@ -51,11 +50,8 @@ private:
         m_host = qcFlatSurvivalHost(m_content);
         QVERIFY(m_host->startError().isEmpty());
 
-        auto link = std::make_unique<QcLatencyTransport>(m_host->connectClient(), delayMs, jitterMs, static_cast<quint32>(delayMs * 7 + jitterMs));
-        m_session = std::make_unique<QcClientSession>(std::move(link), u"Player"_s);
-        m_session->start();
-        QTRY_VERIFY_WITH_TIMEOUT(m_session->state() == QcClientSession::State::Playing, timeoutMs);
-        QTRY_VERIFY_WITH_TIMEOUT(m_session->playerMotion().onGround, timeoutMs);
+        m_session = qcLatencySession(*m_host, u"Player"_s, delayMs, jitterMs, static_cast<quint32>(delayMs * 7 + jitterMs));
+        QVERIFY(qcWaitUntilStanding(*m_session, timeoutMs));
 
         m_session->sendChat(u"/gamerule mobSpawning false"_s);
         m_session->sendChat(u"/give qtcraft:bow 1"_s);
@@ -67,12 +63,9 @@ private:
     // Runs `ticks` client ticks walking on the spot's yaw, with `sprint`.
     void walk(int ticks, bool sprint = false)
     {
-        m_ticks = 0;
         m_session->setIntent({.forward = 1.0f, .sprint = sprint, .yaw = 90.0f});
-        QMetaObject::Connection connection = connect(m_session.get(), &QcClientSession::ticked, this, [this] { ++m_ticks; });
-        const bool finished = QTest::qWaitFor([&] { return m_ticks >= ticks; }, timeoutMs);
-        disconnect(connection);
-        QVERIFY2(finished, qPrintable(u"%1 of %2 ticks"_s.arg(m_ticks).arg(ticks)));
+        const int ran = qcRunTicks(*m_session, ticks, timeoutMs);
+        QVERIFY2(ran >= ticks, qPrintable(u"%1 of %2 ticks"_s.arg(ran).arg(ticks)));
     }
 
     // Waits until the server answered the inputs sent so far.

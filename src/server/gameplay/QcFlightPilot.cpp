@@ -100,6 +100,7 @@ void place(QcServerClient &player, const QcFlightSample &sample)
     player.motion.position = feet;
     player.motion.velocity = {};
     player.motion.flying = true;
+    player.motion.gliding = false;
     player.motion.onGround = false;
     player.fallPeak = feet.y;
     player.yaw = static_cast<float>(sample.look.yaw);

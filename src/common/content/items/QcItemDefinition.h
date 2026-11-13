@@ -134,6 +134,17 @@ struct QcItemDefinition
     /*! It always shimmers like an enchanted item, without enchantments (the nether star, decision
         E-1273). Sent to the client with the content (it draws the glint). */
     bool glint = false;
+    /*! Wings (\c {"glider"}, decision E-1340): the texture of the wings it spreads; worn in the
+        chest slot (its \c {armour} slot must be chest), it lets the wearer glide while it has more
+        than one use left, and the figure wears the wings instead of a cape. Empty for items that
+        do not glide. Reaches the client (prediction and figure). */
+    QString glider;
+    /*! Returns whether it lets its wearer glide (\c {glider} is set). */
+    bool glides() const { return !glider.isEmpty(); }
+    /*! A firework rocket (\c {"rocket": {"flight": n}}, decision E-1342): fired with the use
+        button while gliding, it pushes the glide for QcGlideFlight::boostTicks of its flight
+        duration (1 to 3); 0 for items that are no rocket. Reaches the client (prediction). */
+    int rocketFlight = 0;
     /*! What repairs it at the anvil (decision E-866): an item name or "#tag"; empty for none.
         Each item restores a quarter of the durability. Server side only. */
     QString repairWith;

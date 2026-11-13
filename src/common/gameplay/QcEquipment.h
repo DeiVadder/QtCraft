@@ -45,7 +45,8 @@ struct QcEquipment
         what the server sends before anything is drawn from it. */
     QcEquipment knownTo(const QcContentRegistry &content) const;
     /*! Wears every worn piece with durability (as \a content defines it) by a hit of \a damage
-        (QcArmour::wearOf); broken pieces are removed. Returns their slots. \a keeps tells for a
+        (QcArmour::wearOf); broken pieces are removed. Wings (QcItemDefinition::glider) wear only by
+        gliding (decision E-1341). Returns their slots. \a keeps tells for a
         piece whether it does not wear this time (unbreaking, decision E-864). */
     [[nodiscard]] QList<QcEquipmentSlot> wear(const QcContentRegistry &content, double damage,
                                               const std::function<bool(const QcItemStack &)> &keeps = {});

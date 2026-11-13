@@ -943,9 +943,17 @@ Two shellward shells above and below a chest make a shell box with 27 slots. Bre
 
 Eight obsidian around a shade eye make a shade chest. It holds 27 slots that belong to you alone: every shade chest of the world, in the Overworld, the Nether or the End, opens onto the same slots for you, and another player at the same chest sees his own. Breaking the chest gives eight obsidian and leaves your items where they are, waiting in your next shade chest. Hoppers cannot take from it or fill it. Shell boxes and backpacks fit into it like into any chest.
 
+**Shade wings**
+
+Shade wings are worn in the chest slot instead of a chestplate and give no armour. Jump off something high, and while you fall press jump again: the wings spread and you glide. Where you look steers the flight. Looking down you dive and gather speed, looking up you climb and lose it again; level, you sink slowly and glide far. The glide ends when you land or fall into water; a ladder does not stop it. Fly into a wall at speed and the blow hurts you, the harder the faster you were; a steep dive into the ground hurts like a fall, a gentle landing does not. While you glide the wings wear by one point a second; with one point left they no longer spread, but they do not break. Mend them at an anvil with void membranes, each one gives back a quarter. Others see you lying in the air with the wings spread; if you wear a cape, the wings take on its look and the cape itself is hidden.
+
+**Firework rockets**
+
+Paper and one to three gunpowder make three firework rockets; more gunpowder burns longer (flight 1 to 3). Fire one with the use button while you glide and it pushes you along where you look, for about 1.25, 1.75 or 2.25 seconds, up to about 30 blocks a second. On the ground a rocket does nothing yet.
+
 **See also**
 
-[End Stone](blocks.md#block-qtcraft-end_stone), [Obsidian](blocks.md#block-qtcraft-obsidian), [Bedrock](blocks.md#block-qtcraft-bedrock), [Iron bars](blocks.md#block-qtcraft-iron_bars), [Shade Eye](items.md#item-qtcraft-shade_eye), [End portal frame](blocks.md#block-qtcraft-end_portal_frame), [End portal](blocks.md#block-qtcraft-end_portal), [Shell box](blocks.md#block-qtcraft-shell_box), [Shellward Shell](items.md#item-qtcraft-shellward_shell), [Void Membrane](items.md#item-qtcraft-void_membrane), [Shade chest](blocks.md#block-qtcraft-shade_chest)
+[End Stone](blocks.md#block-qtcraft-end_stone), [Obsidian](blocks.md#block-qtcraft-obsidian), [Bedrock](blocks.md#block-qtcraft-bedrock), [Iron bars](blocks.md#block-qtcraft-iron_bars), [Shade Eye](items.md#item-qtcraft-shade_eye), [End portal frame](blocks.md#block-qtcraft-end_portal_frame), [End portal](blocks.md#block-qtcraft-end_portal), [Shell box](blocks.md#block-qtcraft-shell_box), [Shellward Shell](items.md#item-qtcraft-shellward_shell), [Void Membrane](items.md#item-qtcraft-void_membrane), [Shade chest](blocks.md#block-qtcraft-shade_chest), [Shade Wings](tools.md#item-qtcraft-shade_wings), [Firework Rocket (Flight 1)](items.md#item-qtcraft-firework_rocket), [Firework Rocket (Flight 2)](items.md#item-qtcraft-firework_rocket_2), [Firework Rocket (Flight 3)](items.md#item-qtcraft-firework_rocket_3)
 
 ### <a id="chapter-qtcraft-creatures"></a>Creatures
 

@@ -10,6 +10,7 @@
 #include "common/content/registry/QcContentFields.h"
 #include "common/content/registry/QcJsonFieldReader.h"
 #include "common/core/QcLogging.h"
+#include "common/physics/QcGlideFlight.h"
 
 #include <QJsonArray>
 
@@ -41,6 +42,7 @@ private:
     void parseDispense();
     void parseContainerUses();
     void parseFishing();
+    void parseFlight();
     void applyStackRules();
 
     const QJsonObject &m_json;
@@ -254,6 +256,19 @@ void ItemReader::parseFishing()
     }
 }
 
+// Wings worn in the chest slot (decision E-1340) and a firework rocket that pushes the glide
+// (decision E-1342).
+void ItemReader::parseFlight()
+{
+    m_item.glider = m_reader.name(u"glider"_s, m_namespace);
+    if (m_item.glides() && (!m_item.armour || m_item.armour->slot != QcEquipmentSlot::Chest)) {
+        m_reader.fail(u"wings ('glider') are worn in the chest slot: they need 'armour' with the slot 'chest'"_s);
+    }
+    m_reader.nestedObject(u"rocket"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
+        m_item.rocketFlight = nested.integer(u"flight"_s, 1, 1, QcGlideFlight::maxRocketFlight);
+    });
+}
+
 void ItemReader::parseBaseFields()
 {
     m_item.texture = m_reader.name(u"texture"_s, m_namespace, m_item.name);
@@ -347,6 +362,7 @@ QcResult<QcItemDefinition> ItemReader::read()
     parseDispense();
     parseContainerUses();
     parseFishing();
+    parseFlight();
     applyStackRules();
 
     if (!m_reader.ok()) {

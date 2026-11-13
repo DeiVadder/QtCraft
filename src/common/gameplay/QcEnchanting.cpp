@@ -28,7 +28,11 @@ QStringList kindsOf(const QcItemDefinition &item)
     if (item.tool.isEmpty() && item.durability > 0 && item.attackDamage > 1.0 && !item.armour && !item.launcher) {
         kinds.append(u"weapon"_s);
     }
-    if (item.armour) {
+    // Wings are worn in the chest slot but take no armour enchantments, as the role model's
+    // elytra: only those of all durable items and the curses that name them (decision E-1341).
+    if (item.glides()) {
+        kinds.append(u"wings"_s);
+    } else if (item.armour) {
         static constexpr std::array<QLatin1StringView, 4> slotKinds{QLatin1StringView("armour_head"), QLatin1StringView("armour_chest"),
                                                                     QLatin1StringView("armour_legs"), QLatin1StringView("armour_feet")};
         kinds.append(u"armour"_s);

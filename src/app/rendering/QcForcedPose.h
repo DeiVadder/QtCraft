@@ -14,11 +14,13 @@
 // The test hook `--pose` for screenshots: a fixed moment of an animation of the local player,
 // independent of the real movement ("walk", "walk:<metres>", "sprint", "swing", "swing:<progress>",
 // "fly", "flysprint", "swim", "jump", "fall", "sneak", "death", "hurt:<progress>[:<degrees>]", "pulse:<0..1>",
-// "draw:<0..1>").
+// "draw:<0..1>", "glide", "glide:<degrees>").
 // "walk:<metres>" also fixes every creature's walk (decision E-888), "hurt:" the tilt of the view
 // (decision E-971), "pulse:<0..1>" the tentacles of pulsing swimmers (decision E-974), "draw:<0..1>" a
 // launcher drawn with that power, the hand fully at its drawn placement (decision E-984), on every
-// creature too (decision E-987).
+// creature too (decision E-987); "glide" lies in the glide pose of worn wings (decision E-1344) at the
+// glide pitch "glide:<degrees>" (default defaultGlidePitch), the wings spread by it and the eyes as
+// low as in a real glide (decision E-1345), while the body itself may stand on the ground.
 class QcForcedPose
 {
 public:
@@ -29,6 +31,9 @@ public:
         double progress = 0.0;
         std::optional<double> from;
     };
+
+    // The pitch of a forced glide without one: a slight descent.
+    static constexpr double defaultGlidePitch = -10.0;
 
     void set(const QString &pose) { m_pose = pose; }
     // Whether a pose is forced.
@@ -41,6 +46,12 @@ public:
     std::optional<Hurt> hurt() const;
     // The power of the draw that "draw:<0..1>" fixes; nullopt for other poses.
     std::optional<double> draw() const;
+    // The glide pitch in degrees (positive climbs, -90..90) that "glide" or "glide:<degrees>"
+    // fixes; nullopt for other poses.
+    std::optional<double> glide() const;
+    // The height of the local player's eyes above the feet: a forced glide's (decision E-1345),
+    // else `real`.
+    [[nodiscard]] double eyeHeight(double real) const;
     // How far "pulse:<0..1>" holds the tentacles of pulsing swimmers open (decision E-974);
     // nullopt for other poses.
     std::optional<double> pulse() const { return QcSwimmerPose::forcedOpening(m_pose); }

@@ -38,7 +38,7 @@ struct QcEntityPose
     /*! Flying in creative mode (decision E-284); only the local player's view uses it so far. */
     bool flying = false;
     /*! Gliding (decision E-1297): the body lies along the flight (QcGlidePose::posed); none
-        otherwise. A camera flight glides; elytra (stage 93.2) will. */
+        otherwise. A camera flight glides, and so do worn wings (decision E-1340). */
     std::optional<QcGlide> glide = {}; // NOLINT(readability-redundant-member-init): keeps aggregate initialisation warning-free
     /*! Sitting in a minecart (decision E-382): the legs point forward. */
     bool riding = false;

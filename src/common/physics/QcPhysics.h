@@ -94,13 +94,15 @@ inline constexpr double climbSpeed = 2.4;
 inline constexpr double climbDownSpeed = 2.0;
 
 /*! \brief The outcome of moveBox(): the movement that was possible and the axes on which blocks
-    stopped it. \qcfields */
+    stopped it; \c {glided} marks the move of a glide step (QcEntityMotion::stepPlayer, decision
+    E-1343), also one that landed. \qcfields */
 struct MoveResult
 {
     QcVec3 applied;
     bool blockedX = false;
     bool blockedY = false;
     bool blockedZ = false;
+    bool glided = false;
 };
 
 /*! Returns the box of a standing body of \a width and \a height with its feet at the middle of its

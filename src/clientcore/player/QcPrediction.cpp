@@ -3,20 +3,23 @@
 
 #include "clientcore/player/QcPrediction.h"
 
+#include "common/physics/QcGlideFlight.h"
 #include "common/physics/QcPhysics.h"
 #include "common/world/QcBoatBody.h"
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 bool QcPrediction::crouches() const
 {
-    return intent().sneak && !motion().flying && !riding().isRiding();
+    return intent().sneak && !motion().flying && !motion().gliding && !riding().isRiding();
 }
 
 double QcPrediction::eyeHeight() const
 {
-    return QcPhysics::eyeHeight(crouches());
+    // A glider's eyes lie with his body (decision E-1345).
+    return motion().gliding ? QcGlideFlight::eyeHeight : QcPhysics::eyeHeight(crouches());
 }
 
 void QcPrediction::keepCoreIntent(const QcPlayerInput &core)
@@ -24,6 +27,7 @@ void QcPrediction::keepCoreIntent(const QcPlayerInput &core)
     m_intent.effects = core.effects;
     m_intent.movementEpoch = core.movementEpoch;
     m_intent.usingItem = core.usingItem;
+    m_intent.wings = core.wings;
 }
 
 void QcPrediction::setUsingItem(bool usingItem)
@@ -58,6 +62,9 @@ QcPlayerInput QcPrediction::predict(const QcBlockAccess &world, bool flying, QcM
     input.sequence = m_nextSequence++;
     input.flying = flying;
     input.push = push;
+    input.glide = input.jump && !m_jumpBefore;
+    m_jumpBefore = input.jump;
+    input.rocket = std::exchange(m_rocket, quint8{0});
     setPreviousMotion(m_motion);
     if (m_riding.drivesBoat() && boat()) {
         // The same step the server makes with this input (QcServerBoats::steer).

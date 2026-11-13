@@ -35,7 +35,8 @@ QStringList sets(const QcContentRegistry &content)
     QHash<QString, int> points;
     QStringList order;
     for (const QcItemDefinition &item : content.items()) {
-        if (!item.armour) {
+        // Wings are worn in the chest slot but belong to no set (decision E-1341).
+        if (!item.armour || item.glides()) {
             continue;
         }
         if (!points.contains(item.armour->set)) {

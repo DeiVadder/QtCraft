@@ -175,6 +175,29 @@ private slots:
         }
     }
 
+    // Wings and rockets (decisions E-1340, E-1342) keep their fields on the way to the client,
+    // which predicts the glide and the push from them.
+    void wingsAndRocketsSurviveTheContentSync()
+    {
+        const auto content = QcTestUtil::baseContent()->registry;
+        QByteArray data;
+        {
+            QDataStream out(&data, QIODevice::WriteOnly);
+            content->writeTo(out);
+        }
+        QDataStream in(data);
+        const auto copy = QcContentRegistry::readFrom(in);
+        QVERIFY(copy.has_value());
+
+        const QcItemDefinition &wings = copy->item(*copy->itemId(u"qtcraft:shade_wings"_s));
+        QVERIFY(wings.glides());
+        QCOMPARE(wings.glider, u"qtcraft:shade_wing"_s);
+        QCOMPARE(wings.durability, 432);
+        QCOMPARE(copy->item(*copy->itemId(u"qtcraft:firework_rocket"_s)).rocketFlight, 1);
+        QCOMPARE(copy->item(*copy->itemId(u"qtcraft:firework_rocket_3"_s)).rocketFlight, 3);
+        QCOMPARE(copy->item(*copy->itemId(u"qtcraft:paper"_s)).rocketFlight, 0);
+    }
+
     void everyTextureAndTranslationExists()
     {
         const auto content = QcTestUtil::baseContent()->registry;

@@ -134,7 +134,8 @@ private slots:
     {
         QHash<QString, QList<QcEquipmentSlot>> sets;
         for (const QcItemDefinition &definition : m_content->items()) {
-            if (definition.armour) {
+            // Wings take the chest slot without a set or layers (decision E-1341).
+            if (definition.armour && !definition.glides()) {
                 sets[definition.armour->set].append(definition.armour->slot);
                 QVERIFY2(definition.durability > 0, qPrintable(definition.name));
                 QVERIFY2(!definition.armour->layers.isEmpty(), qPrintable(definition.name));

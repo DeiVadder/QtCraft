@@ -36,9 +36,12 @@ public:
         m_entities.setAtlas(std::move(atlas), std::move(renderTable));
     }
     // Test hook: freezes the local player's pose ("walk", "sprint", "swing" or "swing:<progress>", "swim", "jump",
-    // "fall", "sneak", "death", "hurt:<progress>[:<degrees>]" also tilting the view) for screenshots; the
-    // cape then rests on its target for that movement.
+    // "fall", "sneak", "death", "hurt:<progress>[:<degrees>]" also tilting the view, "glide" or
+    // "glide:<degrees>" also lowering the eyes) for screenshots; the cape then rests on its target
+    // for that movement.
     void setForcedPose(const QString &pose) { m_entities.setForcedPose(pose); }
+    // The pose the screenshot hook forces (QcForcedPose; none set: the real one).
+    const QcForcedPose &forcedPose() const { return m_entities.forcedPose(); }
 
     // The camera flight of this frame (decision E-1294): its camera and field of view replace the
     // player's, its figure the local player's, and the first-person hand hides; none without one.

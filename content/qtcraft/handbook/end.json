@@ -12,7 +12,9 @@
         "creatures",
         "shellwards",
         "shell_boxes",
-        "shade_chests"
+        "shade_chests",
+        "wings",
+        "rockets"
     ],
     "related": [
         "end_stone",
@@ -25,6 +27,10 @@
         "shell_box",
         "shellward_shell",
         "void_membrane",
-        "shade_chest"
+        "shade_chest",
+        "shade_wings",
+        "firework_rocket",
+        "firework_rocket_2",
+        "firework_rocket_3"
     ]
 }

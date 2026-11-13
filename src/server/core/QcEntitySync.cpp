@@ -18,7 +18,7 @@ quint16 flagsOf(const QcEntity &entity, bool swung, bool sneaking, bool sprintin
 {
     const QcEntityMotion &motion = entity.motion;
     // Sneaking in flight is descending: the figure does not crouch (decision E-284).
-    const bool crouching = sneaking && !motion.flying;
+    const bool crouching = sneaking && !motion.flying && !motion.gliding;
     return static_cast<quint16>((swung ? QcMsg::Swing : 0) | (motion.onGround ? QcMsg::OnGround : 0) | (motion.inWater ? QcMsg::InWater : 0)
                    | (crouching ? QcMsg::Sneaking : 0) | (sprinting ? QcMsg::Sprinting : 0) | (entity.burnTicks > 0 ? QcMsg::Burning : 0));
 }
@@ -111,6 +111,10 @@ QcMsg::EntityMove playerMove(QcMsg::EntityMove now, const QcServerClient &player
     }
     if (player.drawing) {
         now.flags = static_cast<quint16>(now.flags | QcMsg::Drawing);
+    }
+    // Others see the glide (decision E-1340): the figure lies along its flight, the wings spread.
+    if (player.motion.gliding && !riding) {
+        now.flags = static_cast<quint16>(now.flags | QcMsg::Gliding);
     }
     return now;
 }

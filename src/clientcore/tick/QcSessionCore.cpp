@@ -4,6 +4,7 @@
 #include "clientcore/tick/QcSessionCore.h"
 
 #include "common/gameplay/QcEffectRules.h"
+#include "common/physics/QcGlideFlight.h"
 #include "common/physics/QcPhysics.h"
 #include "common/protocol/QcConnection.h"
 #include "common/protocol/QcProtocol.h"
@@ -80,6 +81,8 @@ void QcSessionCore::apply(const QcSessionCommand &command)
         }
     } else if (const auto *predicted = std::get_if<QcSessionCommand::PredictBlocks>(&command.what)) {
         m_blocks.predict(predicted->sequence, predicted->blocks);
+    } else if (const auto *rocket = std::get_if<QcSessionCommand::FireRocket>(&command.what)) {
+        m_prediction.fireRocket(rocket->flight);
     } else if (std::holds_alternative<QcSessionCommand::Close>(command.what) && m_connection) {
         m_connection->close();
     }
@@ -180,6 +183,10 @@ void QcSessionCore::onMessage(QcMessage &&message)
     // closes the session (QcClientSession), and what changed the session takes from its own mirror.
     std::ignore = m_blocks.handle(message);
     m_pushBodies.apply(message);
+    if (const auto *inventory = std::get_if<QcMsg::InventoryState>(&message); inventory && m_blocks.content()) {
+        // Wings carry the next inputs while they still glide (decision E-1340).
+        m_prediction.setWings(QcGlideFlight::usableWings(*m_blocks.content(), inventory->equipment.at(QcEquipmentSlot::Chest)));
+    }
     if (const auto *welcome = std::get_if<QcMsg::Welcome>(&message);
         welcome && welcome->restoredView && welcome->protocolVersion == QcProtocol::version) {
         // The session sets the same view; the core must not tick with the old one meanwhile.

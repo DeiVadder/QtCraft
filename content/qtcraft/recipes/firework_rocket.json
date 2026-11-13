@@ -1,0 +1,12 @@
+{
+    "name": "firework_rocket",
+    "type": "shapeless",
+    "ingredients": [
+        "paper",
+        "gunpowder"
+    ],
+    "result": {
+        "item": "firework_rocket",
+        "count": 3
+    }
+}

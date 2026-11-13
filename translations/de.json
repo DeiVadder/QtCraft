@@ -182,6 +182,7 @@
     "%1 was shot by %2": "%1 wurde von %2 erschossen",
     "%1 died of a status effect": "%1 ist an einem Statuseffekt gestorben",
     "%1 drowned": "%1 ist ertrunken",
+    "%1 experienced kinetic energy": "%1 hat kinetische Energie erfahren",
     "%1 fell out of the world": "%1 fiel aus der Welt",
     "Too many chests in the world (at most %1)": "Zu viele Truhen in der Welt (höchstens %1)",
     "Too many machines in the world (at most %1)": "Zu viele Maschinen in der Welt (höchstens %1)",

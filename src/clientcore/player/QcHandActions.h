@@ -71,6 +71,9 @@ public:
         /*! Nothing was done because the mode forbids it (adventure allow-lists, decision E-735);
             the HUD says so. */
         Refused,
+        /*! Use motion; the held firework rocket pushes the glide (decision E-1342): the session
+            fires it in its tick core's next input (QcSessionCommand::FireRocket). */
+        Rocket,
     };
 
     /*! \brief What the hand reads of the session: the predicted player, its items and the entity
@@ -194,6 +197,11 @@ private:
     // the placement of a block is forecast. Launchers, food (planting food too), buckets and bottles,
     // entities and the empty hand do not repeat.
     bool repeatsUse(const QcClientWorld &world, const QcContentRegistry &content) const;
+    // Whether `item` is a rocket fired into the running glide (decision E-1342), whatever is aimed at.
+    [[nodiscard]] bool firesRocket(const QcItemDefinition *item) const;
+    // Draws the launcher `item` or throws it (decisions E-425, E-427) and returns how the hand
+    // shows it.
+    HandEffect useLauncher(const QcItemDefinition &item, const QcContentRegistry &content);
     // Uses the held item on the targeted entity; None when the entity does not take it.
     HandEffect useOnEntity(const QcContentRegistry &content, const QcItemDefinition *item);
     // Whether `item` goes into the frame block aimed at within reach of `eye` (a shade eye into an

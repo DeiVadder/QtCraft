@@ -329,6 +329,7 @@ target_sources(qc_common PRIVATE
     physics/QcBodyGrid.h physics/QcBodyGrid.cpp
     physics/QcBodyPush.h physics/QcBodyPush.cpp
     physics/QcEntityMotion.h
+    physics/QcGlideFlight.h physics/QcGlideFlight.cpp
     physics/QcPhysics.h physics/QcPhysics.cpp
     physics/QcPlayerInput.h
     physics/QcPose.h physics/QcPose.cpp

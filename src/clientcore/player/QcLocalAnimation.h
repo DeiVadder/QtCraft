@@ -83,6 +83,8 @@ private:
     void setRunningDraw(double draw) { m_runningDraw = draw; }
     double lastDraw() const { return m_lastDraw; }
     void setLastDraw(double draw) { m_lastDraw = draw; }
+    int glideTicks() const { return m_glideTicks; }
+    void setGlideTicks(int ticks) { m_glideTicks = ticks; }
 
     int m_swingTicks = -1;
     // Length of the running swing and of the next one, in ticks.
@@ -106,5 +108,9 @@ private:
     std::optional<double> m_hurtFrom; // NOLINT(qc-member-access): set with m_hurtTicks in hurt(), read in hurtTilt()
     double m_walkDistance = 0.0;
     double m_lastStep = 0.0;
+    // Ticks glided in a row and how fast the glide's heading turned in the last one, in degrees a
+    // second (decision E-1344).
+    int m_glideTicks = 0;
+    double m_glideTurn = 0.0;
     QcItemId m_lastHeld = qcNoItem;
 };

@@ -45,6 +45,9 @@ inline constexpr quint16 Rowing = Sprinting;
 inline constexpr quint16 Young = 32;
 /*! An animal in love after feeding: hearts above it. */
 inline constexpr quint16 InLove = 64;
+/*! On a player the love bit tells that he glides with wings (decision E-1340): his figure lies
+    along his flight with the wings spread. */
+inline constexpr quint16 Gliding = InLove;
 /*! A player sitting in a minecart (decision E-382). */
 inline constexpr quint16 Riding = 128;
 /*! On fire (decision E-393): flames around the body. */
