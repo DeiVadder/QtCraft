@@ -56,10 +56,10 @@ inline constexpr double soulSpeedWearChance = 0.04;
     \a equipment, with the enchantments of \a content. */
 [[nodiscard]] int levelsWorn(const QcContentRegistry &content, const QcEquipment &equipment, QcEnchantmentEffect effect);
 /*! Returns \a ticks of burning a body that wears \a equipment catches: 15 % shorter per level of
-    fire protection, rounded down, at least none. */
+    fire protection (enchantments of \a content), rounded down, at least none. */
 [[nodiscard]] int burnTicks(const QcContentRegistry &content, const QcEquipment &equipment, int ticks);
 /*! Returns the share of an explosion's push that reaches a body that wears \a equipment: 15 % less
-    per level of blast protection, at least none. */
+    per level of blast protection (enchantments of \a content), at least none. */
 [[nodiscard]] double blastPushShare(const QcContentRegistry &content, const QcEquipment &equipment);
 /*! Returns whether a thorns piece of \a level answers a blow with \a roll in [0, 1): chance 15 %
     per level. */
@@ -71,9 +71,10 @@ inline constexpr double soulSpeedWearChance = 0.04;
 [[nodiscard]] bool keepsAir(int level, double roll);
 /*! Returns the factor of the mining speed of a body that wears \a equipment, with its eyes
     \a submerged or not: underwaterMiningShare under water without aqua affinity on the helmet,
-    else 1. */
+    else 1 (enchantments of \a content). */
 [[nodiscard]] double miningFactor(const QcContentRegistry &content, const QcEquipment &equipment, bool submerged);
-/*! Returns what the enchantments of \a equipment do to the steps of the player who wears it. */
+/*! Returns what the enchantments of \a equipment do to the steps of the player who wears it,
+    with the enchantments of \a content. */
 [[nodiscard]] QcWornEnchantments movement(const QcContentRegistry &content, const QcEquipment &equipment);
 
 } // namespace QcArmourEnchanting

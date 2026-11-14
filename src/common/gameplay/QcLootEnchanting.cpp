@@ -17,7 +17,7 @@ namespace {
 
 // Whether an entry's `enchant` can give `item` anything: one enchantment applies (random), or is
 // one the table chooses for it (with levels, treasures only when the entry allows them).
-bool acceptsAny(const QcContentRegistry &content, const QcItemDefinition &item, QcLootTableDefinition::Enchant enchant)
+bool acceptsAny(const QcContentRegistry &content, const QcItemDefinition &item, const QcLootTableDefinition::Enchant &enchant)
 {
     return std::ranges::any_of(content.enchantments(), [&item, &enchant](const QcEnchantmentDefinition &definition) {
         if (enchant.isRandom()) {
@@ -89,7 +89,7 @@ QList<QcEnchantment> randomEnchantment(const QcContentRegistry &content, const Q
     return {{chosen->name, level}};
 }
 
-QcItemStack enchant(const QcContentRegistry &content, const QcItemStack &stack, QcLootTableDefinition::Enchant enchant, quint32 seed)
+QcItemStack enchant(const QcContentRegistry &content, const QcItemStack &stack, const QcLootTableDefinition::Enchant &enchant, quint32 seed)
 {
     if (stack.isEmpty() || !content.isValidItem(stack.item)) {
         return stack;

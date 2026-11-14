@@ -211,13 +211,16 @@ bool QcServerInteraction::permits(const QcServerClient &client, QcAdventureRules
 
 bool QcServerInteraction::useClickedBlock(QcServerClient &client, QcBlockPos target)
 {
-    // Using a machine opens its screen, a crafting table its 3 x 3 grid, unless the player sneaks
-    // to place against them.
+    // Every use below needs a block, and a sneaking player places against it instead.
     const std::optional<QcBlockId> clickedBlock = m_state.world().blockAt(target);
-    const bool storage =
-        clickedBlock && (m_state.blockEntities().containerSlots(*clickedBlock) > 0 || m_state.blockEntities().isPersonal(*clickedBlock));
+    if (!clickedBlock || client.sneaking) {
+        return false;
+    }
 
-    if (clickedBlock && (m_state.machineRules().machineOf(*clickedBlock) || storage) && !client.sneaking && QcLineOfSight::isWithinReach(client, target)) {
+    // Using a machine opens its screen, a crafting table its 3 x 3 grid.
+    const bool storage = m_state.blockEntities().containerSlots(*clickedBlock) > 0 || m_state.blockEntities().isPersonal(*clickedBlock);
+
+    if ((m_state.machineRules().machineOf(*clickedBlock) || storage) && QcLineOfSight::isWithinReach(client, target)) {
         m_parts.screens.open(client, target);
         if (storage) {
             m_parts.animals.barter().alarm(client, m_state.content().block(*clickedBlock).name, true);
@@ -225,46 +228,45 @@ bool QcServerInteraction::useClickedBlock(QcServerClient &client, QcBlockPos tar
         return true;
     }
 
-    if (clickedBlock && m_state.content().block(*clickedBlock).opensCrafting && !client.sneaking && QcLineOfSight::isWithinReach(client, target)) {
+    if (m_state.content().block(*clickedBlock).opensCrafting && QcLineOfSight::isWithinReach(client, target)) {
         m_parts.crafting.openCraftingTable(client, target);
         return true;
     }
 
     // The stonecutter, the enchanting table, the anvil, the smithing table, the beacon and the
     // grindstone.
-    if (clickedBlock && !client.sneaking && QcLineOfSight::isWithinReach(client, target) && m_parts.workstations.open(client, target)) {
+    if (QcLineOfSight::isWithinReach(client, target) && m_parts.workstations.open(client, target)) {
         return true;
     }
 
-    if (clickedBlock && m_state.content().block(*clickedBlock).toggles && !client.sneaking && QcLineOfSight::isWithinReach(client, target)) {
+    if (m_state.content().block(*clickedBlock).toggles && QcLineOfSight::isWithinReach(client, target)) {
         QcOpeners(m_state, m_parts.sounds, m_parts.blocks).toggle(target, *clickedBlock);
         return true;
     }
 
     // A dye colours a sign's text, else the sign opens its editor (decisions E-830, E-766).
-    if (clickedBlock && !client.sneaking
-        && (QcBlockDyeing(m_state, m_parts.blocks, m_parts.sounds, m_parts.inventory).dyeSign(client, target, m_state.heldItem(client))
-            || QcServerSigns(m_state).openEditor(client, target))) {
+    if (QcBlockDyeing(m_state, m_parts.blocks, m_parts.sounds, m_parts.inventory).dyeSign(client, target, m_state.heldItem(client))
+        || QcServerSigns(m_state).openEditor(client, target)) {
         return true;
     }
 
     // Cake and campfires (decisions E-772, E-773).
-    if (clickedBlock && !client.sneaking && QcLineOfSight::isWithinReach(client, target) && m_parts.kitchen.use(client, target)) {
+    if (QcLineOfSight::isWithinReach(client, target) && m_parts.kitchen.use(client, target)) {
         return true;
     }
 
     // Shears and glass bottles harvest full nests and hives (decision E-1283).
-    if (clickedBlock && !client.sneaking && QcLineOfSight::isWithinReach(client, target) && m_parts.animals.bees().harvest().use(client, target)) {
+    if (QcLineOfSight::isWithinReach(client, target) && m_parts.animals.bees().harvest().use(client, target)) {
         return true;
     }
 
     // The shade egg hops away (decision E-1382).
-    if (clickedBlock && !client.sneaking && hop(client, target)) {
+    if (hop(client, target)) {
         return true;
     }
 
     // Levers, buttons and repeaters (decision E-339); a spammed switch is ignored beyond its budget.
-    if (clickedBlock && m_state.content().block(*clickedBlock).signal.isUsable() && !client.sneaking && QcLineOfSight::isWithinReach(client, target)) {
+    if (m_state.content().block(*clickedBlock).signal.isUsable() && QcLineOfSight::isWithinReach(client, target)) {
         if (client.input.rateLimiter.allow(QcRateLimiter::Kind::Switch, m_state.clock().playerTimeNs())) {
             m_parts.circuits.use(target);
         }

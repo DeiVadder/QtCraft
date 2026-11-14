@@ -25,7 +25,7 @@ namespace QcToolWear {
 [[nodiscard]] bool armourKeeps(QcServerState &state, const QcItemStack &stack);
 /*! Returns the worn armour piece \a piece after \a uses that wear it apart from hits (thorns,
     soul speed; decision E-1472): one more damage each unless armourKeeps, empty when that breaks
-    it; unchanged for items without durability. */
+    it (dice from \a state); unchanged for items without durability. */
 [[nodiscard]] QcItemStack wornArmour(QcServerState &state, const QcItemStack &piece, int uses);
 
 } // namespace QcToolWear

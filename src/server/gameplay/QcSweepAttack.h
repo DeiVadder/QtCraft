@@ -33,7 +33,7 @@ inline constexpr double playerReach = 3.0;
     taken before the blow, which may remove the target. */
 [[nodiscard]] QList<quint32> targets(const QcServerState &state, const QcServerClient &client, quint32 target);
 /*! Hurts the creatures \a swept by a sweep of \a client whose blow dealt \a baseDamage without the
-    enchantments' damage, with the creatures' \a sounds. Returns how many it hurt. */
+    enchantments' damage, with the creatures' \a sounds, in \a state. Returns how many it hurt. */
 int hit(QcServerState &state, QcServerSounds &sounds, const QcServerClient &client, const QList<quint32> &swept, double baseDamage);
 
 } // namespace QcSweepAttack

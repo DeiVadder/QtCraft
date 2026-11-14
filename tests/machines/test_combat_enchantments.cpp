@@ -232,10 +232,12 @@ private slots:
         for (quint32 seed = 0; seed < 600; ++seed) {
             const int cost = seed % 2 == 0 ? 30 : 8;
             for (const char *name : {"qtcraft:diamond_sword", "qtcraft:diamond_boots", "qtcraft:diamond_helmet", "qtcraft:diamond_leggings"}) {
-                for (const QcEnchantment &one : QcEnchantingTable::enchantmentsFor(*m_content, stackOf(name), cost, seed, false)) {
+                const QList<QcEnchantment> offered = QcEnchantingTable::enchantmentsFor(*m_content, stackOf(name), cost, seed, false);
+                for (const QcEnchantment &one : offered) {
                     table.insert(one.name);
                 }
-                for (const QcEnchantment &one : QcEnchantingTable::enchantmentsFor(*m_content, stackOf(name), cost, seed, true)) {
+                const QList<QcEnchantment> treasures = QcEnchantingTable::enchantmentsFor(*m_content, stackOf(name), cost, seed, true);
+                for (const QcEnchantment &one : treasures) {
                     treasureLoot.insert(one.name);
                 }
             }
@@ -254,7 +256,8 @@ private slots:
         // Random loot: books never get the two; a table naming soul speed gives it, at 1 to 3.
         QSet<QString> books;
         for (quint32 seed = 0; seed < 2000; ++seed) {
-            for (const QcEnchantment &one : QcLootEnchanting::randomEnchantment(*m_content, stackOf("qtcraft:book"), {}, seed)) {
+            const QList<QcEnchantment> drawn = QcLootEnchanting::randomEnchantment(*m_content, stackOf("qtcraft:book"), {}, seed);
+            for (const QcEnchantment &one : drawn) {
                 books.insert(one.name);
             }
             const QList<QcEnchantment> named = QcLootEnchanting::randomEnchantment(*m_content, stackOf("qtcraft:golden_boots"), {u"qtcraft:soul_speed"_s}, seed);

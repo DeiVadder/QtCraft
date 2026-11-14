@@ -22,7 +22,7 @@ namespace QcLootEnchanting {
 
 /*! Returns \a stack of \a content enchanted as \a enchant says, drawn with \a seed; the stack
     unchanged when nothing applies or the enchantments do not fit its data. */
-[[nodiscard]] QcItemStack enchant(const QcContentRegistry &content, const QcItemStack &stack, QcLootTableDefinition::Enchant enchant,
+[[nodiscard]] QcItemStack enchant(const QcContentRegistry &content, const QcItemStack &stack, const QcLootTableDefinition::Enchant &enchant,
                                   quint32 seed);
 /*! Returns whether random loot with \a options (QcLootTableDefinition::Enchant::options) may
     give \a enchantment to \a item: it applies, and it is one of the options or, without any, not

@@ -421,6 +421,16 @@ constexpr double lowStepHeight = 0.125;
     return delta;
 }
 
+// The side of a honey block a falling body beside it slides down (decision E-1301): none in a
+// liquid, on the ground or while the body falls slower than QcWallSlide::slidingBelow.
+[[nodiscard]] std::optional<QcBlockPos> slidingWall(const QcEntityMotion &motion, BodySize size, const QcBlockAccess &world)
+{
+    if (!motion.inWater && !motion.onGround && motion.velocity.y < QcWallSlide::slidingBelow) {
+        return QcWallSlide::wallBeside(world, motion.position, size.width, size.height);
+    }
+    return std::nullopt;
+}
+
 } // namespace
 
 } // namespace QcPhysics
@@ -501,10 +511,7 @@ MoveResult QcEntityMotion::step(const Steering &steering, BodySize size, const Q
         velocity.y *= inside;
     }
     // Against the side of a honey block a fall slows to a slide (decision E-1301).
-    slideWall.reset();
-    if (!inWater && !onGround && velocity.y < QcWallSlide::slidingBelow) {
-        slideWall = QcWallSlide::wallBeside(world, position, size.width, size.height);
-    }
+    slideWall = slidingWall(*this, size, world);
     if (slideWall) {
         velocity = QcWallSlide::slid(velocity);
     }
