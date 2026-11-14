@@ -9,8 +9,8 @@
 #include <QList>
 #include <QString>
 
-/*! \brief One part of a block shape: boxes and crossed planes that apply in the states where
-    all its conditions hold. */
+/*! \brief One part of a block shape: boxes, crossed planes and single planes that apply in the
+    states where all its conditions hold. */
 struct QcShapePart
 {
     /*! Conditions on the block's state (\c {"when"}); empty: the part applies in every state. */
@@ -18,7 +18,9 @@ struct QcShapePart
     /*! Boxes in block-local metres (0..1); they are drawn, targeted and, unless \c {collision}
         replaces them, collided with. */
     QList<QcAabb> boxes;
-    /*! Regions drawn as two crossed planes (plants); targeted by their box, never collided with. */
+    /*! Plant planes, never collided with: a region drawn as two crossed diagonal planes
+        (\c {"crosses"}: flowers, saplings), or a flat box drawn as one upright plane
+        (\c {"planes"}, isPlane(): four in a "#" draw a crop, decision E-1430). */
     QList<QcAabb> crosses;
     /*! Collision boxes instead of \c {boxes} (fences reach 1.5 m, an open gate has none). */
     bool customCollision = false;
@@ -45,4 +47,13 @@ struct QcShapePart
     bool stretch = false;
 
     bool operator==(const QcShapePart &) const = default;
+
+    /*! Returns whether \a box is a single upright plane: no width along exactly one of x and z,
+        some height. Such an entry of \c {crosses} is drawn as that plane on both sides. */
+    static constexpr bool isPlane(const QcAabb &box)
+    {
+        const bool flatX = !(box.min.x < box.max.x) && !(box.max.x < box.min.x);
+        const bool flatZ = !(box.min.z < box.max.z) && !(box.max.z < box.min.z);
+        return flatX != flatZ && box.min.y < box.max.y;
+    }
 };

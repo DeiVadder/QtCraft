@@ -58,10 +58,10 @@ struct QcMeshOutput
         meet along the diagonal from corner 0 to 2, or from 1 to 3 when \a flipDiagonal is set. */
     void appendQuad(const std::array<QcBlockVertex, 4> &corners, bool flipDiagonal, QcQuadSurface surface) const;
 
-    /*! Appends two quads along the diagonals of \a cross in the cell whose corner lies at
-        \a local in the section, each with a front and a back side so back-face culling keeps
-        both visible, lit by \a light. Without a normal; plants unless \a material says more
-        (light sources). */
+    /*! Appends two quads along the diagonals of \a cross (one along a single plane,
+        Cross::plane) in the cell whose corner lies at \a local in the section, each with a
+        front and a back side so back-face culling keeps both visible, lit by \a light. Without
+        a normal; plants unless \a material says more (light sources). */
     void appendCross(const QcBlockRenderTable::Cross &cross, QcBlockPos local, QcQuadLight light,
                      QcSurfaceMaterial material) const;
 

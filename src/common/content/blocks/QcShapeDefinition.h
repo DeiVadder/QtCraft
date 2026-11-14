@@ -21,9 +21,11 @@ struct QcShapeDefinition
 {
     /*! Most parts of a shape. */
     static constexpr int maxParts = 32;
-    /*! Most entries of each box list (boxes, crosses, collision, target) of one part. */
+    /*! Most entries of each box list (boxes, crosses with planes, collision, target) of one
+        part. */
     static constexpr int maxBoxesPerPart = 16;
-    /*! Boxes, crossed regions, collision and target boxes of all parts together (boxCount()). */
+    /*! Boxes, crossed regions, planes, collision and target boxes of all parts together
+        (boxCount()). */
     static constexpr int maxBoxes = 64;
     /*! Most conditions in one \c {"when"} object. */
     static constexpr int maxConditions = 8;
@@ -32,8 +34,8 @@ struct QcShapeDefinition
 
     /*! Qualified name of a shape file; empty for a block's inline shape. */
     QString name;
-    /*! Parts of the shape (\c {"parts"}, or one part from \c {"boxes"}, \c {"crosses"} and
-        \c {"collision"} given directly). */
+    /*! Parts of the shape (\c {"parts"}, or one part from \c {"boxes"}, \c {"crosses"},
+        \c {"planes"} and \c {"collision"} given directly). */
     QList<QcShapePart> parts;
     /*! State property that turns the shape about the vertical axis (\c {"rotate"}); empty for
         none. */

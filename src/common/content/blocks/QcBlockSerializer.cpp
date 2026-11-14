@@ -21,7 +21,9 @@ void writeAabbs(QDataStream &stream, const QList<QcAabb> &boxes)
     }
 }
 
-[[nodiscard]] std::optional<QList<QcAabb>> readAabbs(QDataStream &stream, double maxY)
+// Boxes up to `maxY` high; with `planes` an entry may also be a single plane (QcShapePart::isPlane,
+// the planes among a part's crosses).
+[[nodiscard]] std::optional<QList<QcAabb>> readAabbs(QDataStream &stream, double maxY, bool planes = false)
 {
     const std::optional<quint32> countRead = QcStreamLimits::readCount(stream, QcShapeDefinition::maxBoxesPerPart);
     if (!countRead) {
@@ -37,8 +39,8 @@ void writeAabbs(QDataStream &stream, const QList<QcAabb> &boxes)
         // Boxes feed collision, raycasts and the mesher: they must lie within their cell.
         const bool inside = box.min.x >= 0.0 && box.max.x <= 1.0 && box.min.z >= 0.0 && box.max.z <= 1.0
                             && box.min.y >= 0.0 && box.max.y <= maxY;
-        if (stream.status() != QDataStream::Ok || !inside || !(box.min.x < box.max.x) || !(box.min.y < box.max.y)
-            || !(box.min.z < box.max.z)) {
+        const bool solid = box.min.x < box.max.x && box.min.y < box.max.y && box.min.z < box.max.z;
+        if (stream.status() != QDataStream::Ok || !inside || !(solid || (planes && QcShapePart::isPlane(box)))) {
             stream.setStatus(QDataStream::ReadCorruptData);
             return std::nullopt;
         }
@@ -102,7 +104,7 @@ void writeShape(QDataStream &stream, const QcShapeDefinition &shape)
     }
 
     std::optional<QList<QcAabb>> boxes = readAabbs(stream, 1.0);
-    std::optional<QList<QcAabb>> crosses = boxes ? readAabbs(stream, 1.0) : std::nullopt;
+    std::optional<QList<QcAabb>> crosses = boxes ? readAabbs(stream, 1.0, true) : std::nullopt;
     if (!crosses) {
         return std::nullopt;
     }

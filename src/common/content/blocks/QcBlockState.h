@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "common/content/blocks/QcShapePart.h"
 #include "common/core/QcAabb.h"
 #include "common/core/QcBlockFace.h"
 
@@ -10,6 +11,7 @@
 #include <QString>
 
 #include <array>
+#include <optional>
 
 /*! \brief Everything that depends on one concrete block state, derived from the block definition
     and its shape.
@@ -29,7 +31,8 @@ struct QcBlockState
     QList<quint8> boxTextureFaces;
     /*! Whether a box's faces stretch the whole texture over themselves (parallel to \c {boxes}). */
     QList<bool> boxStretch;
-    /*! Regions of crossed planes (plants), turned into place like \c {boxes}. */
+    /*! Regions of crossed planes and single planes (flat boxes, QcShapePart::isPlane) of plants,
+        turned into place like \c {boxes}. */
     QList<QcAabb> crosses;
     /*! Texture slot per cross (parallel to \c {crosses}); empty means the north face texture. */
     QList<QString> crossTextures;
@@ -62,7 +65,25 @@ struct QcBlockState
         (QcShapeDefinition::spin). */
     quint8 fineTurns = 0;
 
-    /*! Returns the boxes that can be pointed at: the drawn boxes and the regions of crossed
-        planes, or the shape's own target boxes. */
-    QList<QcAabb> targetBoxes() const { return targets.isEmpty() ? boxes + crosses : targets; }
+    /*! Returns the boxes that can be pointed at: the drawn boxes, the regions of crossed planes
+        and one box around all single planes (a crop's "#"), or the shape's own target boxes. */
+    QList<QcAabb> targetBoxes() const
+    {
+        if (!targets.isEmpty()) {
+            return targets;
+        }
+        QList<QcAabb> result = boxes;
+        std::optional<QcAabb> planes;
+        for (const QcAabb &cross : crosses) {
+            if (!QcShapePart::isPlane(cross)) {
+                result.append(cross);
+            } else {
+                planes = planes ? planes->united(cross) : cross;
+            }
+        }
+        if (planes) {
+            result.append(*planes);
+        }
+        return result;
+    }
 };

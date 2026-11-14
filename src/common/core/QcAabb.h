@@ -17,6 +17,12 @@ struct QcAabb
 
     constexpr bool operator==(const QcAabb &) const = default;
 
+    /*! Returns the smallest box that holds this box and \a other. */
+    constexpr QcAabb united(const QcAabb &other) const
+    {
+        return {{std::min(min.x, other.min.x), std::min(min.y, other.min.y), std::min(min.z, other.min.z)},
+                {std::max(max.x, other.max.x), std::max(max.y, other.max.y), std::max(max.z, other.max.z)}};
+    }
     /*! Returns the box shifted by \a delta. */
     constexpr QcAabb moved(const QcVec3 &delta) const { return {min + delta, max + delta}; }
     /*! Returns the box grown on each axis in the direction of \a delta by its length: the space

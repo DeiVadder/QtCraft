@@ -198,7 +198,7 @@ struct Shape
         const QString slot = state.crossTextures.value(c);
         const QRectF uv = slot.isEmpty() ? faceUv[static_cast<std::size_t>(QcBlockFace::North)] : atlas.uv(block.slotTexture(slot));
         shape.crosses.append({{static_cast<float>(box.min.x), static_cast<float>(box.min.y), static_cast<float>(box.min.z),
-            static_cast<float>(box.max.x), static_cast<float>(box.max.y), static_cast<float>(box.max.z)}, uv});
+            static_cast<float>(box.max.x), static_cast<float>(box.max.y), static_cast<float>(box.max.z)}, uv, QcShapePart::isPlane(box)});
     }
     return shape;
 }

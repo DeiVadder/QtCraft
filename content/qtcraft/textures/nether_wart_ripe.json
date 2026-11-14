@@ -1,8 +1,32 @@
 {
     "name": "nether_wart_ripe",
-    "pattern": "nether_wart",
-    "primary": "#8a181c",
-    "secondary": "#c02e34",
-    "variation": 0.1,
-    "seed": 8438
+    "pattern": "icon",
+    "primary": "#a82830",
+    "variation": 0.0,
+    "seed": 8438,
+    "palette": {
+        "D": "#4c0a0e",
+        "S": "#7a1a1e",
+        "K": "#6e1418",
+        "B": "#a82830",
+        "H": "#d24a50"
+    },
+    "bitmap": [
+        "  HHB      HHB  ",
+        " HBBBK    HBBBK ",
+        " BBBBK    BBBBK ",
+        " KBBKK HHB KBBK ",
+        "  KK  HBBBK KK  ",
+        "  S   BBBBK  S  ",
+        "HHB S KBBKK  S  ",
+        "BBBK S  KK  S HB",
+        "BBBKS   S   SBBB",
+        "KBK S   S   SKBK",
+        " S  S  S   S  S ",
+        " S   S S   S  S ",
+        "  S  S S  S  S  ",
+        "  S  S  S S  S  ",
+        "  D  D  D D  D  ",
+        "  D  D  D D D   "
+    ]
 }

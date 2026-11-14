@@ -3,6 +3,7 @@
 
 #include "clientcore/meshing/QcMeshOutput.h"
 
+#include <span>
 #include <utility>
 
 namespace {
@@ -58,8 +59,10 @@ void QcMeshOutput::appendCross(const QcBlockRenderTable::Cross &cross, QcBlockPo
     const bool plant = material == QcSurfaceMaterial::Solid || material == QcSurfaceMaterial::Cutout;
     const QcQuadSurface surface{std::nullopt, plant ? QcSurfaceMaterial::Plant : material};
     const auto &[x0, y0, z0, x1, y1, z1] = cross.box;
+    // A single plane runs from the min to the max corner of its flat box: the first diagonal.
     const std::array<std::array<float, 4>, 2> diagonals = {{{x0, z0, x1, z1}, {x0, z1, x1, z0}}};
-    for (const auto &[ax, az, bx, bz] : diagonals) {
+    const std::size_t count = cross.plane ? 1 : 2;
+    for (const auto &[ax, az, bx, bz] : std::span(diagonals).first(count)) {
         for (const bool back : {false, true}) {
             const std::array<std::array<float, 2>, 2> ends = back ? std::array<std::array<float, 2>, 2>{{{bx, bz}, {ax, az}}}
                                                                    : std::array<std::array<float, 2>, 2>{{{ax, az}, {bx, bz}}};
