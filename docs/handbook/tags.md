@@ -84,7 +84,7 @@ Recipes that ask for this group take any of its items.
 
 **Used in**
 
-[Daylight Sensor](blocks.md#block-qtcraft-daylight_sensor)
+[Daylight Sensor](blocks.md#block-qtcraft-daylight_sensor), [Lectern](blocks.md#block-qtcraft-lectern)
 
 ### <a id="tag-qtcraft-arrows"></a>Any arrow
 

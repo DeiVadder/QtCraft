@@ -1,0 +1,32 @@
+{
+    "name": "lectern_top",
+    "pattern": "emblem",
+    "primary": "#a8844e",
+    "variation": 0.04,
+    "seed": 9561,
+    "palette": {
+        "a": "#a8844e",
+        "b": "#94733f",
+        "c": "#bf9a60",
+        "s": "#6b5030",
+        "f": "#5a4228"
+    },
+    "bitmap": [
+        "ffffffffffffffff",
+        "faabaabcaabaabaf",
+        "fabaaacaabaabaaf",
+        "fbcaabaabaabcaaf",
+        "fcaabaabaabcaabf",
+        "fssssssssssssssf",
+        "fabaabaaacaabaaf",
+        "fbaabcaabaabaabf",
+        "faabcaabaabaabcf",
+        "faacaabaabaabcaf",
+        "fssssssssssssssf",
+        "fbaabaabcaabaabf",
+        "faabaabcaabaabaf",
+        "fabaaacaabaabaaf",
+        "fbaaacaabaabaaaf",
+        "ffffffffffffffff"
+    ]
+}

@@ -51,6 +51,7 @@ QcTradeOffer readOffer(const QJsonValue &value, const QString &packNamespace, Qc
     offer.villagerExperience = nested.integer(u"villagerExperience"_s, offer.villagerExperience, 0, QcTradeOffer::maxExperience);
     offer.playerExperience = nested.integer(u"playerExperience"_s, offer.playerExperience, 0, QcTradeOffer::maxExperience);
     offer.demand = nested.integer(u"demand"_s, offer.demand, 0, maxStackCount);
+    offer.enchant = nested.boolean(u"enchant"_s, false);
     if (nested.ok() && (offer.id.isEmpty() || offer.id.size() > 128)) {
         nested.fail(u"needs an 'id' of 1 to 128 characters"_s);
     }

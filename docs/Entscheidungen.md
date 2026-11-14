@@ -8429,6 +8429,73 @@ Aus der Erinnerung an das Vorbild (Java-Ausgabe, `AreaEffectCloud`, `ThrownPotio
 - **Prüfung:** `test_item_icon_patterns` prüft, dass jedes neue Muster eine Form zeichnet (40–180 deckende Pixel, Ecken durchsichtig, Umriss dunkler als die Farbe) und dass keine der 48 früheren Klumpen-Texturen und keine Textur des Basisinhalts mehr `lump` nutzt. `test_texture_base_hash` bekommt einen Wert für `winnt-x86_64`; der Wert für `darwin-arm64` ist damit veraltet und wird auf dem Mac neu aufgenommen.
 - **Bild:** `docs/screenshots/102-5-item-icons.jpg`, je Item alt (Klumpen) und neu bei 32 × 32 (Standard des Spiels), ohne Fenster aus `qtcraft-headless --export-textures` vor und nach der Änderung.
 
+## E-1465 Bibliothekar mit Lesepult und Angeboten nach Vorbild (Paket 95.1d) — `QcTradeOffer::enchant`, `QcVillagerTrades::offerFor`, `QcVillagerTrades::books`
+
+- **Beruf** `professions/librarian.json`: Arbeitsplatz `lectern`, cremefarbene Robe (`villager_librarian_robe`, prozedural `speckle`) über Rumpf und Beinen. Handel `trades/librarian.json` nach `VillagerTrades.LIBRARIAN` des Vorbilds (Java 1.21 ohne den experimentellen Handels-Umbau). Je Stufe zieht ein Bibliothekar wie jeder Beruf 2 Angebote (`offersPerLevel`).
+- **Verzaubertes Buch als Angebot:** Ein Angebot mit `"enchant": true` (`QcTradeOffer::enchant`, nur Server) verkauft ein Item, das Verzauberungen speichert (`storesEnchantments`, das verzauberte Buch); `QcVillagerTrades::offerFor` macht daraus das Angebot dieses Bewohners: das Buch aus `QcTradeBooks::draw` mit dem Samen `qcMixSeed(look, qcNameSalt(id))`, sein Preis als Anzahl der ersten Kosten (Smaragde) und ein Fünftel davon als `demand`. Fenster (`stateOf`), Handel (`trade`) und Auffüllen (`restock`, Obergrenze der Nachfrage) gehen über `offerFor`. Wie die Wahl der Angebote (E-414) wird auch das Buch nicht gespeichert, sondern aus Aussehen und Id neu gezogen: ein Bewohner behält es, das Weltformat bleibt. Ein `enchant`-Angebot, dessen Ergebnis nichts speichert, oder ohne handelbare Verzauberung fällt mit Warnung weg.
+- **Handelsfenster:** Bisher zeigte das Fenster nur Bild, Anzahl und Name der Items; welches Buch ein Bibliothekar verkauft, war nicht zu sehen. Jetzt trägt jeder Stapel eines Angebots auch Tooltip, Verzauberungen, Fluchzeilen und Glanz (`QcTradeController::stackMap`, Tooltip über `QcInventoryModel::fullTooltipOf`, dieselbe Form wie in den Slots): Die Angebotszeile nennt die gespeicherten Verzauberungen neben dem Ergebnis („Reparatur“, „Schutz IV“), das große Ergebnisfeld zeigt beim Überfahren den Tooltip des Buchs (Flüche rot), und verzauberte Ergebnisse glänzen (E-1270). Im Vorbild steht die Verzauberung nur im Tooltip; die Zeile ist eine Erleichterung, weil das Angebot nicht als Slot überfahren werden kann.
+- **Protokoll:** Handelsangebote gehen nicht an den Client; das Ergebnis im `TradeState` ist ein gewöhnlicher Stapel mit Daten. Neu ist nur das Bit „nicht handelbar“ der Verzauberungen (E-1466), darum Protokoll 123.
+
+Werte (Quelle überall: das Vorbild, Java 1.21, `VillagerTrades.LIBRARIAN`, aus Erinnerung; „alt“ ist „–“, es gab keinen Bibliothekar; Spieler-Erfahrung nach der Regel der übrigen Berufe je Stufe 1/5/10/15/30, das Vorbild gibt sie zufällig):
+
+| Stufe | Angebot | Preis | Nutzungen | Bewohner-Erfahrung | Spieler-Erfahrung | Nachfrage |
+|-------|---------|-------|-----------|--------------------|-------------------|-----------|
+| 1 Neuling | 24 Papier → 1 Smaragd | 24 Papier | 16 | 2 | 1 | 2 |
+| 1 | verzaubertes Buch | Smaragde nach E-1466 + 1 Buch | 12 | 1 | 1 | Preis / 5 |
+| 1 | 1 Bücherregal | 9 Smaragde | 12 | 1 | 1 | 0 |
+| 2 Lehrling | 4 Bücher → 1 Smaragd | 4 Bücher | 12 | 10 | 5 | 1 |
+| 2 | verzaubertes Buch | wie oben | 12 | 5 | 5 | Preis / 5 |
+| 2 | 1 Laterne | 1 Smaragd | 12 | 5 | 5 | 0 |
+| 3 Geselle | 5 Tintenbeutel → 1 Smaragd | 5 Tintenbeutel | 12 | 20 | 10 | 1 |
+| 3 | verzaubertes Buch | wie oben | 12 | 10 | 10 | Preis / 5 |
+| 3 | 4 Glas | 1 Smaragd | 12 | 10 | 10 | 0 |
+| 4 Experte | verzaubertes Buch | wie oben | 12 | 15 | 15 | Preis / 5 |
+| 4 | 1 Uhr | 5 Smaragde | 12 | 15 | 15 | 0 |
+| 4 | 1 Kompass | 4 Smaragde | 12 | 15 | 15 | 0 |
+| 5 Meister | 1 Namensschild | 20 Smaragde | 12 | 30 | 30 | 0 |
+
+- **Nachfrage:** Das Vorbild hebt den Preis um `Grundpreis × Nachfrage × Faktor` (0,05 bei Waren, 0,2 bei Büchern); hier steigt die erste Kost um `demand` Stück je Stufe (E-414). Ankäufe bekommen wie bei den anderen Berufen 1–2 Stück (24 Papier: 2), Verkäufe 0, Bücher ein Fünftel ihres Preises (Faktor 0,2, `QcTradeBooks::demandOf`).
+- **Nicht da:** Buch und Feder gibt es nicht; das Vorbild kauft als Experte 2 davon für einen Smaragd (Erfahrung 30). Die Experten-Stufe hat darum drei statt vier Angebote.
+
+## E-1466 Handelbare Verzauberungen und Buchpreis wie im Vorbild (Paket 95.1d) — `QcEnchantmentDefinition::tradeable`, `QcTradeBooks`, `QcTradeBooks::draw`, `QcTradeBooks::priceOf`, `QcTradeBooks::demandOf`
+
+- **Auswahl:** wie `EnchantBookForEmeralds` des Vorbilds: eine Verzauberung des Tags `#tradeable` mit gleicher Chance (nicht nach Gewicht), die Stufe von 1 bis zur höchsten mit gleicher Chance, unabhängig von der Stufe des Bewohners. Im Vorbild 1.21 enthält `#tradeable` alle Verzauberungen außer Seelenläufer, Huschen und Windstoß, also auch Reparatur, Eisläufer und die beiden Flüche. Hier: neues Feld `tradeable` (Vorgabe true) in `enchantments/<name>.json`; alle 13 Verzauberungen des Grundspiels sind handelbar. Seelenläufer und Huschen (Paket 95.3) setzen `"tradeable": false`.
+- **Preis:** 2 + 3 × Stufe + rand(5 + 10 × Stufe) Smaragde, für Schätze (`treasure`, im Vorbild `#double_trade_price` = `#treasure`) verdoppelt, höchstens 64; dazu ein Buch. Stufe 1: 5–19 (Schatz 10–38), Stufe 3: 11–45, Stufe 5: 17–64.
+- **Zufall:** drei Werte aus `qcMixSeed(Samen, 1|2|3)` statt `QRandomGenerator` (über Qt-Versionen nicht zugesichert, E-414); die Kandidaten sind nach Namen sortiert, damit die Ladereihenfolge der Pakete nichts ändert.
+- **Übertragung:** `tradeable` liegt als Wert 8 (`untradeableFlag`, nach Schatz 1, Fluch 2 und „nicht in zufälliger Beute“ 4, E-1470) im vorhandenen Flag-Byte von `QcEnchantmentSerializer` (E-1240). Ein gelöschtes Bit ist die Vorgabe; weil eine Gegenstelle das Bit sonst überliest, steigt das Protokoll trotzdem auf 123 (Platzhalter „next free“ im Kommentar, beim Merge die nächste freie Nummer).
+- **Nicht handelbar:** Seelenläufer und Huschen (aus 95.3) tragen `"tradeable": false` wie im Vorbild (`#tradeable` ohne sie und Windstoß).
+- **Verworfen:** die Wahl im Datensatz des Bewohners speichern (Weltformat, Codec); gewichtete Auswahl (das Vorbild wählt gleich verteilt).
+
+## E-1467 Lesepult in Dörfern ab Oberwelt-Version 4 und in der Vorführwelt (Paket 95.1d)
+
+- **Dorf:** Das große Ebenen-Haus (`village_plains_house_large`, mit zwei Bücherregalen) tauscht ab Generator-Version 4 (offen, E-922) seine Werkbank gegen ein Lesepult (`generatorChanges` mit `swaps`, E-1016); die Taiga- und Schneedörfer, die das Haus teilen, ebenso. Versionen 1–3 bauen wie bisher. Das Pult steht nach Norden (Swaps behalten die Zustände der getauschten Blöcke, die Werkbank hat keinen). Wie im Vorbild, wo die Ebenen-Dörfer eine Bibliothek mit Lesepult haben, entstehen so Bibliothekare in neuen Welten.
+- **Vorführwelt:** Die Dorfreihen bauen jedes Haus in der aktuellen Version (E-1108), also mit Lesepult; dessen Bewohner wird Bibliothekar (`test_showcase_world::villageRowsTrade` verlangt ihn). Der Block selbst steht wie jeder Block in der Blockschau.
+- **Folgen:** Die Prüfsummen der Version 4 (`tests/data/generator-versions.json`, darwin-arm64) sind neu aufgenommen.
+- **Offen:** eigene Bibliotheken der Wüsten-, Sumpf- und weiteren Stile (im Vorbild hat jeder Stil eine).
+
+## E-1468 Lesepult: Block, Form, Rezept und Texturen (Paket 95.1d)
+
+| Wert | alt | neu | Quelle |
+|------|-----|-----|--------|
+| Härte | – | 2,5 | Vorbild |
+| Explosionswiderstand | – | 2,5 | Vorbild |
+| Werkzeug | – | Axt (ohne Stufe, fällt auch von Hand) | Vorbild |
+| Klang | – | Holz | Vorbild |
+| Brennstoff | – | 15 s (300 Ticks) | Vorbild |
+| Entflammbar | – | nein | Vorbild (nicht in `FireBlock`) |
+| Rezept | – | 3 Holzstufen oben, Bücherregal Mitte, Holzstufe unten Mitte (`#wooden_slabs`) | Vorbild (`SSS`, ` B `, ` S `) |
+| Ausrichtung | – | zum Spieler (`toward`) | Vorbild |
+| Form | – | Sockel 16 × 2 × 16, Säule 8 × 11 × 8, Lesebrett in vier Stufen von 11–13 vorne bis 14–16 hinten | Vorbild (Sockel, Säule; das schräge Brett hier gestuft) |
+
+- **Form:** Formen kennen nur achsenparallele Kästen; das um 22,5° geneigte Brett des Vorbilds ist darum eine Treppe aus vier Kästen (Teil ohne eigenes Texturfeld: oben `lectern_top`, Seiten `lectern_base`). Sockel und Säule haben eigene Felder (`base`, `post`, `uv: box`).
+- **Texturen** (prozedural): `lectern_top` und `lectern_post` als `emblem` mit vollständig gesetzten Pixeln (Holzmaserung, Fugen, Rahmen), `lectern_base` als `planks`, `villager_librarian_robe` als `speckle`. `test_texture_base_hash` ist für darwin-arm64 neu aufgenommen.
+
+## E-1469 Offen nach Paket 95.1d: Buch auf dem Pult, Buch und Feder, Neuwahl (Paket 95.1d)
+
+- **Buch auf dem Lesepult** (Vorbild: ein beschriebenes Buch ablegen, Seiten lesen, Komparator-Signal nach Seite): nicht in diesem Paket. Es bräuchte Buch und Feder sowie beschriebene Bücher (gibt es nicht), einen Zustand `has_book`, eine Lese-Oberfläche und ein Signal. Das Pult ist nur Arbeitsplatz.
+- **Buch und Feder:** fehlt als Item; mit ihm kämen das Experten-Angebot (2 → 1 Smaragd) und das Buch auf dem Pult.
+- **Neuwahl durch Abbauen des Pults** (im Vorbild würfelt ein Bibliothekar ohne Handel seine Angebote neu, wenn er den Beruf verliert und wieder annimmt): hier hängen Angebote und Buch am Aussehen, ein Bibliothekar zieht also wieder dasselbe Buch. Eine Neuwahl bräuchte einen gespeicherten Zähler je Bewohner (Weltformat); offen für eine Entscheidung des Menschen, gilt für alle Berufe.
+
 ## E-1470 Nicht in zufälliger Beute, Beute mit Auswahl (Paket 95.3) — `QcEnchantmentDefinition::randomLoot`, `QcLootTableDefinition::Enchant::options`, `QcLootEnchanting::randomCandidate`, `QcEnchantingTable::enchantmentsFor`
 
 - **Feld:** Eine Verzauberung mit `"randomLoot": false` (Standard `true`) kommt weder aus `"enchant": "random"` noch aus verzauberter Beute mit Stufen (auch nicht mit `"treasure": true`) noch vom Tisch. Vorbild (1.21): Seelenläufer und Huschen fehlen in `#on_random_loot`, `#tradeable` und `#in_enchanting_table`; sie kommen nur aus Tabellen, die sie nennen (Bastionen, Tauschhandel der Piglins, antike Städte). Sicher.

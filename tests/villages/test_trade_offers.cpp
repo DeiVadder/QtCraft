@@ -7,6 +7,7 @@
 #include "common/world/QcDayCycle.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/storage/QcVillagerCodec.h"
+#include "server/villages/QcTradeBooks.h"
 #include "server/villages/QcVillagerTrades.h"
 
 #include <QJsonArray>
@@ -19,7 +20,8 @@ using namespace Qt::StringLiterals;
 
 // The offers of the villagers without a server (decision E-414): which offers a villager has by
 // profession, level and look, prices with demand, levels, restocking by day and gap, the data
-// format and its refusals, the saved state and the trade messages.
+// format and its refusals, the saved state and the trade messages; the librarian's enchanted books
+// (decisions E-1465, E-1466).
 class TestTradeOffers : public QObject
 {
     Q_OBJECT
@@ -50,7 +52,7 @@ private slots:
                          qPrintable(u"%1 has no offer of level %2"_s.arg(set.name).arg(level)));
             }
         }
-        QCOMPARE(m_content->villageCatalog().tradeSets().size(), 4);
+        QCOMPARE(m_content->villageCatalog().tradeSets().size(), 5);
     }
 
     void aVillagerHasOffersByProfessionAndLevel()
@@ -114,6 +116,93 @@ private slots:
         QCOMPARE(m_trades.priceOf(offer, {u"x"_s, 0, 9}).constFirst().count, 16);
         offer.definition.demand = 0;
         QCOMPARE(m_trades.priceOf(offer, {u"x"_s, 0, 9}).constFirst().count, 10);
+    }
+
+    void booksCostWhatTheReferenceAsks()
+    {
+        // 2 + 3 x level + rand(5 + 10 x level), twice for a treasure, at most 64.
+        QCOMPARE(QcTradeBooks::priceOf(1, false, 0), 5);
+        QCOMPARE(QcTradeBooks::priceOf(1, false, 14), 19);
+        QCOMPARE(QcTradeBooks::priceOf(1, false, 15), 5);
+        QCOMPARE(QcTradeBooks::priceOf(3, false, 34), 45);
+        QCOMPARE(QcTradeBooks::priceOf(5, false, 54), 64);
+        QCOMPARE(QcTradeBooks::priceOf(1, true, 0), 10);
+        QCOMPARE(QcTradeBooks::priceOf(1, true, 14), 38);
+        QCOMPARE(QcTradeBooks::priceOf(2, true, 20), 56);
+        QCOMPARE(QcTradeBooks::priceOf(4, true, 44), 64);
+        QCOMPARE(QcTradeBooks::demandOf(5), 1);
+        QCOMPARE(QcTradeBooks::demandOf(4), 1);
+        QCOMPARE(QcTradeBooks::demandOf(64), 12);
+    }
+
+    void librariansSellOneTradeableEnchantmentPerBook()
+    {
+        const QcItemId enchantedBook = *m_content->itemId(u"qtcraft:enchanted_book"_s);
+        const QcItemId book = *m_content->itemId(u"qtcraft:book"_s);
+        QSet<QString> sold;
+        int treasures = 0;
+        for (quint32 look = 0; look < 64; ++look) {
+            const QcVillagerRecord librarian = villagerOf(u"qtcraft:librarian"_s, 4, look);
+            for (const QcVillagerTrades::Offer *drawn : m_trades.offersOf(librarian)) {
+                if (!drawn->definition.enchant) {
+                    continue;
+                }
+                const QcVillagerTrades::Offer offer = m_trades.offerFor(*drawn, librarian);
+                QCOMPARE(m_trades.offerFor(*drawn, librarian).result, offer.result);
+                QCOMPARE(offer.result.item, enchantedBook);
+                QCOMPARE(offer.costs.size(), 2);
+                QCOMPARE(offer.costs[1].item, book);
+                const QList<QcEnchantment> stored = offer.result.enchantments();
+                QCOMPARE(stored.size(), 1);
+                const QcEnchantmentDefinition *definition = m_content->enchantment(stored[0].name);
+                QVERIFY(definition && definition->tradeable);
+                QVERIFY(stored[0].level >= 1 && stored[0].level <= definition->maxLevel);
+
+                const int factor = definition->treasure ? 2 : 1;
+                const int price = offer.costs[0].count;
+                const int level = stored[0].level;
+                QVERIFY2(price >= std::min(factor * (2 + 3 * level), 64) && price <= std::min(factor * (6 + 13 * level), 64), qPrintable(stored[0].name));
+                QCOMPARE(offer.definition.demand, QcTradeBooks::demandOf(price));
+                sold.insert(stored[0].name);
+                treasures += definition->treasure ? 1 : 0;
+            }
+        }
+        // Many enchantments turn up, treasures among them; every one but soul speed and swift sneak
+        // is a candidate (the reference's #tradeable).
+        QVERIFY(sold.size() >= 8);
+        QVERIFY(treasures > 0);
+        QCOMPARE(m_trades.books().candidates().size(), m_content->enchantments().size() - 2);
+        for (const QString &untradeable : {u"qtcraft:soul_speed"_s, u"qtcraft:swift_sneak"_s}) {
+            QVERIFY(!m_content->enchantment(untradeable)->tradeable);
+            QVERIFY(!sold.contains(untradeable));
+        }
+    }
+
+    void anUntradeableEnchantmentIsNeverSold()
+    {
+        QcContentRegistry modded = *m_content;
+        QcEnchantmentDefinition mending = *modded.enchantment(u"qtcraft:mending"_s);
+        mending.tradeable = false;
+        modded.registerEnchantment(mending);
+        const QcTradeBooks books(modded);
+        QCOMPARE(books.candidates().size(), m_content->enchantments().size() - 3);
+        QVERIFY(std::ranges::none_of(books.candidates(), [](const QcEnchantmentDefinition &candidate) { return candidate.name == u"qtcraft:mending"_s; }));
+        for (quint64 seed = 0; seed < 256; ++seed) {
+            QVERIFY(books.draw(seed)->enchantment.name != u"qtcraft:mending"_s);
+        }
+
+        // Without any tradeable enchantment the book offers are left out.
+        for (const QcEnchantmentDefinition &definition : m_content->enchantments()) {
+            QcEnchantmentDefinition untradeable = definition;
+            untradeable.tradeable = false;
+            modded.registerEnchantment(untradeable);
+        }
+        QVERIFY(QcTradeBooks(modded).isEmpty());
+        QVERIFY(!QcTradeBooks(modded).draw(1));
+        const QcVillagerTrades moddedTrades(modded, *modded.villageCatalog().villagerSettings(u"qtcraft:villager"_s));
+        const QList<QcVillagerTrades::Offer> offers = moddedTrades.offersOfProfession(u"qtcraft:librarian"_s);
+        QCOMPARE(offers.size(), m_trades.offersOfProfession(u"qtcraft:librarian"_s).size() - 4);
+        QVERIFY(std::ranges::none_of(offers, [](const QcVillagerTrades::Offer &offer) { return offer.definition.enchant; }));
     }
 
     void experienceRaisesTheLevel()
@@ -263,6 +352,13 @@ private slots:
         QCOMPARE(std::tuple(first.level, first.maxUses, first.villagerExperience, first.playerExperience, first.demand), std::tuple(2, 5, 7, 4, 1));
         QCOMPARE(set->offers[1].costs.constFirst().item, u"mod:flour"_s);
         QCOMPARE(set->offers[1].level, 1);
+        QVERIFY(!first.enchant);
+
+        const QcResult<QcTradeSet> books = QcTradeParser::parseTradeSet(parse(R"({"name": "books", "profession": "librarian", "offers": [
+            {"id": "book", "costs": [{"item": "emerald"}, {"item": "book"}], "result": {"item": "enchanted_book"}, "enchant": true}]})"),
+                                                                       u"qtcraft"_s);
+        QVERIFY(books.has_value());
+        QVERIFY(books->offers.constFirst().enchant);
     }
 
     void brokenTradeFilesAreRefused_data()

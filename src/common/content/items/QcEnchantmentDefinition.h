@@ -138,6 +138,10 @@ struct QcEnchantmentDefinition
         out of \c {"enchant": "random"} and of loot with levels, as soul speed and swift sneak,
         which come only from the loot that names them (\c {"enchant": {"options": [...]}}). */
     bool randomLoot = true;
+    /*! Librarians sell it on enchanted books (\c {"tradeable"}, default true, decision E-1466):
+        the reference's \c {#tradeable} holds every enchantment but soul speed, swift sneak and
+        wind burst, curses and treasures included (QcTradeBooks). */
+    bool tradeable = true;
     /*! Enchantments that never come together with it (both ways); at most maxConflicts names of
         at most QcItemData::maxEnchantmentName characters. */
     QStringList conflicts;

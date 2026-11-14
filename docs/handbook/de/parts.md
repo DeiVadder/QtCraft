@@ -480,7 +480,7 @@ Ein halber Block. Die angeklickte Hälfte entscheidet, ob sie unten oder oben li
 
 **Wird verwendet für**
 
-[Birkenstufe (senkrecht)](#block-qtcraft-birch_vertical_slab), [Tageslichtsensor](blocks.md#block-qtcraft-daylight_sensor) (#wooden_slabs)
+[Birkenstufe (senkrecht)](#block-qtcraft-birch_vertical_slab), [Lesepult](blocks.md#block-qtcraft-lectern) (#wooden_slabs), [Tageslichtsensor](blocks.md#block-qtcraft-daylight_sensor) (#wooden_slabs)
 
 **Schneller mit**
 
@@ -968,7 +968,7 @@ Ein halber Block. Die angeklickte Hälfte entscheidet, ob sie unten oder oben li
 
 **Wird verwendet für**
 
-[Dschungelstufe (senkrecht)](#block-qtcraft-jungle_vertical_slab), [Tageslichtsensor](blocks.md#block-qtcraft-daylight_sensor) (#wooden_slabs)
+[Dschungelstufe (senkrecht)](#block-qtcraft-jungle_vertical_slab), [Lesepult](blocks.md#block-qtcraft-lectern) (#wooden_slabs), [Tageslichtsensor](blocks.md#block-qtcraft-daylight_sensor) (#wooden_slabs)
 
 **Schneller mit**
 
@@ -1151,7 +1151,7 @@ Ein halber Block. Die angeklickte Hälfte entscheidet, ob sie unten oder oben li
 
 **Wird verwendet für**
 
-[Eichenstufe (senkrecht)](#block-qtcraft-oak_vertical_slab), [Tageslichtsensor](blocks.md#block-qtcraft-daylight_sensor) (#wooden_slabs)
+[Eichenstufe (senkrecht)](#block-qtcraft-oak_vertical_slab), [Lesepult](blocks.md#block-qtcraft-lectern) (#wooden_slabs), [Tageslichtsensor](blocks.md#block-qtcraft-daylight_sensor) (#wooden_slabs)
 
 **Schneller mit**
 
@@ -1619,7 +1619,7 @@ Ein halber Block. Die angeklickte Hälfte entscheidet, ob sie unten oder oben li
 
 **Wird verwendet für**
 
-[Fichtenstufe (senkrecht)](#block-qtcraft-spruce_vertical_slab), [Tageslichtsensor](blocks.md#block-qtcraft-daylight_sensor) (#wooden_slabs)
+[Fichtenstufe (senkrecht)](#block-qtcraft-spruce_vertical_slab), [Lesepult](blocks.md#block-qtcraft-lectern) (#wooden_slabs), [Tageslichtsensor](blocks.md#block-qtcraft-daylight_sensor) (#wooden_slabs)
 
 **Schneller mit**
 
@@ -2699,7 +2699,7 @@ Ein halber Block. Die angeklickte Hälfte entscheidet, ob sie unten oder oben li
 
 **Wird verwendet für**
 
-[Karmesinstufe (senkrecht)](#block-qtcraft-crimson_vertical_slab), [Tageslichtsensor](blocks.md#block-qtcraft-daylight_sensor) (#wooden_slabs)
+[Karmesinstufe (senkrecht)](#block-qtcraft-crimson_vertical_slab), [Lesepult](blocks.md#block-qtcraft-lectern) (#wooden_slabs), [Tageslichtsensor](blocks.md#block-qtcraft-daylight_sensor) (#wooden_slabs)
 
 **Schneller mit**
 
@@ -5168,7 +5168,7 @@ Ein halber Block. Die angeklickte Hälfte entscheidet, ob sie unten oder oben li
 
 **Wird verwendet für**
 
-[Tageslichtsensor](blocks.md#block-qtcraft-daylight_sensor) (#wooden_slabs), [Wirrstufe (senkrecht)](#block-qtcraft-warped_vertical_slab)
+[Lesepult](blocks.md#block-qtcraft-lectern) (#wooden_slabs), [Tageslichtsensor](blocks.md#block-qtcraft-daylight_sensor) (#wooden_slabs), [Wirrstufe (senkrecht)](#block-qtcraft-warped_vertical_slab)
 
 **Schneller mit**
 

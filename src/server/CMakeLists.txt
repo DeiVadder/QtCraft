@@ -440,6 +440,7 @@ target_sources(qc_server PRIVATE
 target_sources(qc_server PRIVATE
     villages/QcServerTrading.h villages/QcServerTrading.cpp
     villages/QcServerVillagers.h villages/QcServerVillagers.cpp
+    villages/QcTradeBooks.h villages/QcTradeBooks.cpp
     villages/QcVillage.h villages/QcVillage.cpp
     villages/QcVillageGolems.h villages/QcVillageGolems.cpp
     villages/QcVillagePopulation.h villages/QcVillagePopulation.cpp

@@ -89,14 +89,7 @@ QVariant QcInventoryModel::data(const QModelIndex &index, int role) const
     case TooltipRole: {
         // A custom name stands in for the item's name on the first line (decision E-866).
         const QString title = stack.name().isEmpty() ? m_content->translations().translate(item.translationKey, m_language) : stack.name();
-        QStringList lines = tooltipOf(*m_content, stack, title, mapScaleOf(item, stack)).split(u'\n');
-        // Enchantments right below the name, as in the reference (decision E-864).
-        const QStringList enchantments = QcEnchantmentTexts::linesOf(*m_content, stack, m_language);
-        for (qsizetype i = 0; i < enchantments.size(); ++i) {
-            lines.insert(1 + i, enchantments[i]);
-        }
-        lines.append(contentsLines(*m_content, stack, m_language));
-        return lines.join(u'\n');
+        return fullTooltipOf(*m_content, stack, title, m_language, mapScaleOf(item, stack));
     }
     default:
         return {};
@@ -177,6 +170,19 @@ std::optional<int> QcInventoryModel::mapScaleOf(const QcItemDefinition &item, co
         return std::nullopt;
     }
     return m_mapScale(stack.mapId());
+}
+
+QString QcInventoryModel::fullTooltipOf(const QcContentRegistry &content, const QcItemStack &stack, const QString &title, const QString &language,
+                                        std::optional<int> mapScale)
+{
+    QStringList lines = tooltipOf(content, stack, title, mapScale).split(u'\n');
+    // Enchantments right below the name, as in the reference (decision E-864).
+    const QStringList enchantments = QcEnchantmentTexts::linesOf(content, stack, language);
+    for (qsizetype i = 0; i < enchantments.size(); ++i) {
+        lines.insert(1 + i, enchantments[i]);
+    }
+    lines.append(contentsLines(content, stack, language));
+    return lines.join(u'\n');
 }
 
 QVariantList QcInventoryModel::tooltipCurseLines(const QcContentRegistry &content, const QcItemStack &stack)

@@ -53,6 +53,11 @@ struct QcTradeOffer
     /*! Items added to the first cost per restock after the offer sold out (\c {"demand"},
         0..64). */
     int demand = 0;
+    /*! An enchanted book as the librarian sells it (\c {"enchant"}, default false, decision
+        E-1465): the result, an item that stores enchantments, gets one tradeable enchantment at a
+        level drawn per villager, and the first cost (emeralds) becomes the reference's price for
+        it; \c {demand} is then a fifth of that price (QcTradeBooks). */
+    bool enchant = false;
 
     bool operator==(const QcTradeOffer &) const = default;
 };

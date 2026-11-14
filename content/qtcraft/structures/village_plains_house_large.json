@@ -62,6 +62,10 @@
             "loot": [
                 { "at": [7, 1, 2], "table": "village_house_plains" }
             ]
+        },
+        {
+            "version": 4,
+            "swaps": { "crafting_table": "lectern" }
         }
     ]
 }

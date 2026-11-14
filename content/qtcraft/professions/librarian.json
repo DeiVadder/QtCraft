@@ -1,0 +1,17 @@
+{
+    "formatVersion": 1,
+    "name": "librarian",
+    "workstations": [
+        "lectern"
+    ],
+    "layers": {
+        "torso": {
+            "texture": "villager_librarian_robe",
+            "tint": "none"
+        },
+        "legs": {
+            "texture": "villager_librarian_robe",
+            "tint": "none"
+        }
+    }
+}

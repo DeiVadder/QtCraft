@@ -1,0 +1,30 @@
+{
+    "name": "lectern",
+    "sound": "wood",
+    "shape": "lectern",
+    "facing": "toward",
+    "render": "cutout",
+    "solid": true,
+    "opaque": false,
+    "lightOpacity": 0,
+    "hardness": 2.5,
+    "blastResistance": 2.5,
+    "tool": "axe",
+    "states": {
+        "facing": [
+            "north",
+            "east",
+            "south",
+            "west"
+        ]
+    },
+    "fuelSeconds": 15,
+    "textures": {
+        "all": "lectern_base",
+        "top": "lectern_top",
+        "slots": {
+            "base": "lectern_base",
+            "post": "lectern_post"
+        }
+    }
+}

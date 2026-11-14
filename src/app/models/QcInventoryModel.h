@@ -77,6 +77,10 @@ public:
     // filled map its number and, with `mapScale` (when the client has the map), its scale.
     static QString tooltipOf(const QcContentRegistry &content, const QcItemStack &stack, const QString &label,
                              std::optional<int> mapScale = std::nullopt);
+    // The whole tooltip of a stack as the slots show it: tooltipOf() with `title` as its first line,
+    // the enchantments right below it (decision E-864) and what it holds (contentsLines).
+    static QString fullTooltipOf(const QcContentRegistry &content, const QcItemStack &stack, const QString &title, const QString &language,
+                                 std::optional<int> mapScale = std::nullopt);
     // The tooltip lines of what a stack holds (a backpack, decision E-832): the first
     // maxContentLines stacks by name and count, then how many more; empty without contents.
     static constexpr int maxContentLines = 5;

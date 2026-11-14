@@ -551,7 +551,7 @@ When the part of a village with a bed is seen for the first time, a villager mov
 
 **Professions**
 
-A villager without work claims a free workstation and takes its profession: the composter makes a farmer (apron and straw hat), the furnace a smith (leather apron), the barrel a fisher (oilskin vest and hat) and the brewing stand a cleric (dark red robe). Each workstation belongs to one villager. Farmers harvest the ripe crops of every field within 8 blocks of their composter, yours too, and plant them again at once; the harvest stays with the village (no items drop). With the game rule `mobGriefing` off they leave the crops alone. A villager that loses its workstation before it ever traded is out of work again. Villagers with a profession trade with you (see the chapter on trading).
+A villager without work claims a free workstation and takes its profession: the composter makes a farmer (apron and straw hat), the furnace a smith (leather apron), the barrel a fisher (oilskin vest and hat), the brewing stand a cleric (dark red robe) and the lectern a librarian (cream robe). Each workstation belongs to one villager. Farmers harvest the ripe crops of every field within 8 blocks of their composter, yours too, and plant them again at once; the harvest stays with the village (no items drop). With the game rule `mobGriefing` off they leave the crops alone. A villager that loses its workstation before it ever traded is out of work again. Villagers with a profession trade with you (see the chapter on trading).
 
 **A villager's day**
 
@@ -611,17 +611,21 @@ Buys string and coal (novice), sugar cane (apprentice), slimeballs (journeyman) 
 
 Buys rotten flesh (novice), gold ingots (apprentice), glass bottles (expert) and nether wart (master). Sells signal dust and lapis lazuli, as a journeyman glowstone and as an expert shade pearls.
 
+**The librarian**
+
+Buys paper (novice), books (apprentice) and ink sacs (journeyman) for an emerald. Sells bookshelves, lanterns, glass, a clock and a compass, as a master name tags, and at each level from novice to expert maybe an enchanted book: for emeralds and a book, with one enchantment chosen once for that librarian at a random level. Any enchantment can turn up, mending and the curses too. A book costs 2 + 3 × level emeralds plus a random part of up to 4 + 10 × level, twice that for a treasure (mending, the curses), at most 64; its price rises with demand by a fifth of it. Lecterns are the librarians' workstations.
+
 **Emeralds**
 
 Emeralds are the villagers' money. You earn them by selling goods, or mine them: emerald ore lies rarely and in very small veins deep in the stone and needs an iron pickaxe or better. Nine emeralds make a block of emerald and back.
 
 **Offers in mods**
 
-A file in `trades/` lists offers of one profession: for each the level from which it is offered, one or two costs and a result (item and count), how often it can be traded until the next restock (`maxUses`), the experience for the villager and for the player and the price rise for demand. A file of another name adds offers to the profession; one of the same name as an earlier pack's replaces it. The experience per level, the number of offers per level and the restocks per day are set under `trading` in the villagers' species file in `villagers/`; a profession may set its own number of offers.
+A file in `trades/` lists offers of one profession: for each the level from which it is offered, one or two costs and a result (item and count), how often it can be traded until the next restock (`maxUses`), the experience for the villager and for the player and the price rise for demand; with `"enchant": true` the result (an enchanted book) gets a tradeable enchantment and the first cost the librarian's price for it. A file of another name adds offers to the profession; one of the same name as an earlier pack's replaces it. The experience per level, the number of offers per level and the restocks per day are set under `trading` in the villagers' species file in `villagers/`; a profession may set its own number of offers.
 
 **See also**
 
-[Villager](creatures.md#mob-qtcraft-villager), [Emerald](items.md#item-qtcraft-emerald), [Emerald ore](blocks.md#block-qtcraft-emerald_ore), [Block of emerald](blocks.md#block-qtcraft-emerald_block), [Composter](blocks.md#block-qtcraft-composter), [Furnace](blocks.md#block-qtcraft-furnace), [Barrel](blocks.md#block-qtcraft-barrel), [Brewing stand](blocks.md#block-qtcraft-brewing_stand)
+[Villager](creatures.md#mob-qtcraft-villager), [Emerald](items.md#item-qtcraft-emerald), [Emerald ore](blocks.md#block-qtcraft-emerald_ore), [Block of emerald](blocks.md#block-qtcraft-emerald_block), [Composter](blocks.md#block-qtcraft-composter), [Furnace](blocks.md#block-qtcraft-furnace), [Barrel](blocks.md#block-qtcraft-barrel), [Brewing stand](blocks.md#block-qtcraft-brewing_stand), [Lectern](blocks.md#block-qtcraft-lectern), [Enchanted Book](items.md#item-qtcraft-enchanted_book)
 
 ### <a id="chapter-qtcraft-archery"></a>Archery
 

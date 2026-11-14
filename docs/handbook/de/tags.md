@@ -84,7 +84,7 @@ Rezepte, die diese Gruppe verlangen, nehmen jedes ihrer Items.
 
 **Wird verwendet für**
 
-[Tageslichtsensor](blocks.md#block-qtcraft-daylight_sensor)
+[Lesepult](blocks.md#block-qtcraft-lectern), [Tageslichtsensor](blocks.md#block-qtcraft-daylight_sensor)
 
 ### <a id="tag-qtcraft-planks"></a>Beliebige Bretter
 

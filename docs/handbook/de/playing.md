@@ -551,7 +551,7 @@ Wird der Teil eines Dorfs mit einem Bett zum ersten Mal gesehen, zieht in jedes 
 
 **Berufe**
 
-Ein Dorfbewohner ohne Arbeit beansprucht einen freien Arbeitsplatz und nimmt dessen Beruf an: Der Komposter macht einen Bauern (Schürze und Strohhut), der Ofen einen Schmied (Lederschürze), das Fass einen Fischer (Ölzeugweste und Südwester) und der Braustand einen Kleriker (dunkelrote Robe). Jeder Arbeitsplatz gehört einem Bewohner. Bauern ernten die reifen Früchte jedes Felds bis 8 Blöcke um ihren Komposter, auch deiner, und pflanzen sie gleich wieder; die Ernte bleibt im Dorf (es fallen keine Gegenstände). Mit der Spielregel `mobGriefing` aus lassen sie die Felder in Ruhe. Wer seinen Arbeitsplatz verliert, bevor er je gehandelt hat, ist wieder ohne Beruf. Dorfbewohner mit Beruf handeln mit dir (siehe das Kapitel zum Handel).
+Ein Dorfbewohner ohne Arbeit beansprucht einen freien Arbeitsplatz und nimmt dessen Beruf an: Der Komposter macht einen Bauern (Schürze und Strohhut), der Ofen einen Schmied (Lederschürze), das Fass einen Fischer (Ölzeugweste und Südwester), der Braustand einen Kleriker (dunkelrote Robe) und das Lesepult einen Bibliothekar (cremefarbene Robe). Jeder Arbeitsplatz gehört einem Bewohner. Bauern ernten die reifen Früchte jedes Felds bis 8 Blöcke um ihren Komposter, auch deiner, und pflanzen sie gleich wieder; die Ernte bleibt im Dorf (es fallen keine Gegenstände). Mit der Spielregel `mobGriefing` aus lassen sie die Felder in Ruhe. Wer seinen Arbeitsplatz verliert, bevor er je gehandelt hat, ist wieder ohne Beruf. Dorfbewohner mit Beruf handeln mit dir (siehe das Kapitel zum Handel).
 
 **Der Tag eines Dorfbewohners**
 
@@ -611,17 +611,21 @@ Kauft Faden und Kohle (Neuling), Zuckerrohr (Lehrling), Schleimbälle (Geselle) 
 
 Kauft verrottetes Fleisch (Neuling), Goldbarren (Lehrling), Glasflaschen (Experte) und Netherwarzen (Meister). Verkauft Signalstaub und Lapislazuli, als Geselle Leuchtstein und als Experte Schattenperlen.
 
+**Der Bibliothekar**
+
+Kauft Papier (Neuling), Bücher (Lehrling) und Tintenbeutel (Geselle) für einen Smaragd. Verkauft Bücherregale, Laternen, Glas, eine Uhr und einen Kompass, als Meister Namensschilder, und auf jeder Stufe vom Neuling bis zum Experten vielleicht ein verzaubertes Buch: für Smaragde und ein Buch, mit einer Verzauberung, die für diesen Bibliothekar einmal auf zufälliger Stufe gewählt wird. Jede Verzauberung kann vorkommen, auch Reparatur und die Flüche. Ein Buch kostet 2 + 3 × Stufe Smaragde und einen Zufallsteil von bis zu 4 + 10 × Stufe, doppelt so viel für einen Schatz (Reparatur, die Flüche), höchstens 64; bei Nachfrage steigt sein Preis um ein Fünftel. Lesepulte sind die Arbeitsplätze der Bibliothekare.
+
 **Smaragde**
 
 Smaragde sind das Geld der Dorfbewohner. Du verdienst sie, indem du Waren verkaufst, oder baust sie ab: Smaragderz liegt selten und in sehr kleinen Adern tief im Stein und braucht eine Eisenspitzhacke oder besser. Neun Smaragde ergeben einen Smaragdblock und zurück.
 
 **Angebote in Mods**
 
-Eine Datei in `trades/` listet Angebote eines Berufs: für jedes die Stufe, ab der es angeboten wird, ein oder zwei Preise und ein Ergebnis (Item und Anzahl), wie oft es bis zum nächsten Auffüllen gehandelt werden kann (`maxUses`), die Erfahrung für den Dorfbewohner und für den Spieler und den Preisanstieg bei Nachfrage. Eine Datei mit anderem Namen fügt dem Beruf Angebote hinzu, eine mit dem Namen der Datei eines früheren Pakets ersetzt sie. Die Erfahrung je Stufe, die Zahl der Angebote je Stufe und das Auffüllen pro Tag stehen unter `trading` in der Datei der Bewohner-Art in `villagers/`; ein Beruf kann eine eigene Zahl der Angebote haben.
+Eine Datei in `trades/` listet Angebote eines Berufs: für jedes die Stufe, ab der es angeboten wird, ein oder zwei Preise und ein Ergebnis (Item und Anzahl), wie oft es bis zum nächsten Auffüllen gehandelt werden kann (`maxUses`), die Erfahrung für den Dorfbewohner und für den Spieler und den Preisanstieg bei Nachfrage; mit `"enchant": true` bekommt das Ergebnis (ein verzaubertes Buch) eine handelbare Verzauberung und der erste Preis den Preis des Bibliothekars dafür. Eine Datei mit anderem Namen fügt dem Beruf Angebote hinzu, eine mit dem Namen der Datei eines früheren Pakets ersetzt sie. Die Erfahrung je Stufe, die Zahl der Angebote je Stufe und das Auffüllen pro Tag stehen unter `trading` in der Datei der Bewohner-Art in `villagers/`; ein Beruf kann eine eigene Zahl der Angebote haben.
 
 **Siehe auch**
 
-[Dorfbewohner](creatures.md#mob-qtcraft-villager), [Smaragd](items.md#item-qtcraft-emerald), [Smaragderz](blocks.md#block-qtcraft-emerald_ore), [Smaragdblock](blocks.md#block-qtcraft-emerald_block), [Komposter](blocks.md#block-qtcraft-composter), [Ofen](blocks.md#block-qtcraft-furnace), [Fass](blocks.md#block-qtcraft-barrel), [Braustand](blocks.md#block-qtcraft-brewing_stand)
+[Dorfbewohner](creatures.md#mob-qtcraft-villager), [Smaragd](items.md#item-qtcraft-emerald), [Smaragderz](blocks.md#block-qtcraft-emerald_ore), [Smaragdblock](blocks.md#block-qtcraft-emerald_block), [Komposter](blocks.md#block-qtcraft-composter), [Ofen](blocks.md#block-qtcraft-furnace), [Fass](blocks.md#block-qtcraft-barrel), [Braustand](blocks.md#block-qtcraft-brewing_stand), [Lesepult](blocks.md#block-qtcraft-lectern), [Verzaubertes Buch](items.md#item-qtcraft-enchanted_book)
 
 ### <a id="chapter-qtcraft-archery"></a>Bogenschießen
 

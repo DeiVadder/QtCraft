@@ -1,0 +1,8 @@
+{
+    "name": "lectern_base",
+    "pattern": "planks",
+    "primary": "#9c7a47",
+    "secondary": "#735832",
+    "variation": 0.08,
+    "seed": 9563
+}

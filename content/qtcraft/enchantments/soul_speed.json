@@ -8,6 +8,7 @@
     ],
     "treasure": true,
     "randomLoot": false,
+    "tradeable": false,
     "minPower": 10,
     "powerPerLevel": 10,
     "powerSpread": 15

@@ -7,7 +7,7 @@ Alles, was das Spiel enthält, erzeugt aus den Inhaltsdaten des Spiels mit `qtcr
 ## Inhalt
 
 - [Grundlagen](playing.md) – 45 Einträge
-- [Blöcke](blocks.md) – 442 Einträge
+- [Blöcke](blocks.md) – 443 Einträge
 - [Bauteile](parts.md) – 131 Einträge
 - [Flüssigkeiten](liquids.md) – 2 Einträge
 - [Gegenstände](items.md) – 256 Einträge

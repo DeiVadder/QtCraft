@@ -82,8 +82,9 @@ inline constexpr quint32 firstVersionWithClientText = 65;
     (SwingArm, decision E-1449), 121 the delay, range and spawned creatures of SpawnerDisplay
     and the particle kind flame in the content (decisions E-1451, E-1452), 122 (next free) the
     melee and armour enchantment effects and the flag "not in random loot" of the enchantments in
-    the content (decisions E-1470, E-1474). */
-inline constexpr quint32 version = 122;
+    the content (decisions E-1470, E-1474), 123 (next free) the flag "not sold by librarians"
+    of the enchantments in the content (decision E-1466). */
+inline constexpr quint32 version = 123;
 /*! The largest frame decode() accepts. */
 inline constexpr int maxFrameBytes = 32 * 1024 * 1024;
 

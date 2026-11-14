@@ -10,6 +10,7 @@
         "smith",
         "fisher",
         "cleric",
+        "librarian",
         "emeralds",
         "mods"
     ],
@@ -21,6 +22,8 @@
         "composter",
         "furnace",
         "barrel",
-        "brewing_stand"
+        "brewing_stand",
+        "lectern",
+        "enchanted_book"
     ]
 }

@@ -373,6 +373,44 @@ private slots:
         QCOMPARE(villager(farmer)->villager->offers[0].uses, 1);
     }
 
+    void aLibrarianSellsTheEnchantedBookItShows()
+    {
+        // The librarian's book (decision E-1465): the screen shows the stored enchantment and its
+        // price, and the trade takes the emeralds and a book and gives exactly that book.
+        const quint32 librarian = startWithFarmer(meetPhase);
+        chat(u"/profession librarian 1"_s);
+        ticks(1);
+        QCOMPARE(villager(librarian)->villager->profession, u"qtcraft:librarian"_s);
+        for (quint32 look = 0; look < 64; ++look) {
+            villager(librarian)->villager->look = look;
+            const QList<const QcVillagerTrades::Offer *> offers = trades().offersOf(*villager(librarian)->villager);
+            if (std::ranges::any_of(offers, [](const auto *offer) { return offer->definition.enchant; })) {
+                break;
+            }
+        }
+        trades().sync(*villager(librarian)->villager);
+        holdNear(librarian);
+        send(QcMsg::UseEntity{librarian});
+        ticks(1);
+        const int index = offerIndex("qtcraft:emerald", "qtcraft:enchanted_book");
+        QVERIFY(index >= 0);
+        const QcMsg::TradeOffer shown = m_client->trade->offers[index];
+        QCOMPARE(shown.result.enchantments().size(), 1);
+        QCOMPARE(shown.costs[1].item, item("qtcraft:book"));
+
+        chat(u"/give emerald %1"_s.arg(shown.costs[0].count + 3));
+        chat(u"/give book 1"_s);
+        ticks(1);
+        send(QcMsg::Trade{librarian, index, false});
+        ticks(1);
+        QCOMPARE(countOf("qtcraft:emerald"), 3);
+        QCOMPARE(countOf("qtcraft:book"), 0);
+        const auto bought = std::ranges::find(std::as_const(m_client->stacks), item("qtcraft:enchanted_book"), &QcItemStack::item);
+        QVERIFY(bought != m_client->stacks.cend());
+        QCOMPARE(bought->enchantments(), shown.result.enchantments());
+        QCOMPARE(m_client->trade->offers[index].uses, 1);
+    }
+
     void bedtimeEndsTheTradeAndNoneStartsAtNight()
     {
         const quint32 farmer = startWithWheatFarmer(meetPhase);

@@ -1,0 +1,16 @@
+{
+    "name": "lectern",
+    "type": "shaped",
+    "pattern": [
+        "SSS",
+        " B ",
+        " S "
+    ],
+    "key": {
+        "S": "#wooden_slabs",
+        "B": "bookshelf"
+    },
+    "result": {
+        "item": "lectern"
+    }
+}

@@ -180,7 +180,7 @@ Half a block. The clicked half decides whether it lies low or high; a second sla
 
 **Used in**
 
-[Birch vertical slab](#block-qtcraft-birch_vertical_slab), [Daylight Sensor](blocks.md#block-qtcraft-daylight_sensor) (#wooden_slabs)
+[Birch vertical slab](#block-qtcraft-birch_vertical_slab), [Daylight Sensor](blocks.md#block-qtcraft-daylight_sensor) (#wooden_slabs), [Lectern](blocks.md#block-qtcraft-lectern) (#wooden_slabs)
 
 **Faster with**
 
@@ -1052,7 +1052,7 @@ Half a block. The clicked half decides whether it lies low or high; a second sla
 
 **Used in**
 
-[Crimson vertical slab](#block-qtcraft-crimson_vertical_slab), [Daylight Sensor](blocks.md#block-qtcraft-daylight_sensor) (#wooden_slabs)
+[Crimson vertical slab](#block-qtcraft-crimson_vertical_slab), [Daylight Sensor](blocks.md#block-qtcraft-daylight_sensor) (#wooden_slabs), [Lectern](blocks.md#block-qtcraft-lectern) (#wooden_slabs)
 
 **Faster with**
 
@@ -1708,7 +1708,7 @@ Half a block. The clicked half decides whether it lies low or high; a second sla
 
 **Used in**
 
-[Daylight Sensor](blocks.md#block-qtcraft-daylight_sensor) (#wooden_slabs), [Jungle vertical slab](#block-qtcraft-jungle_vertical_slab)
+[Daylight Sensor](blocks.md#block-qtcraft-daylight_sensor) (#wooden_slabs), [Jungle vertical slab](#block-qtcraft-jungle_vertical_slab), [Lectern](blocks.md#block-qtcraft-lectern) (#wooden_slabs)
 
 **Faster with**
 
@@ -2731,7 +2731,7 @@ Half a block. The clicked half decides whether it lies low or high; a second sla
 
 **Used in**
 
-[Daylight Sensor](blocks.md#block-qtcraft-daylight_sensor) (#wooden_slabs), [Oak vertical slab](#block-qtcraft-oak_vertical_slab)
+[Daylight Sensor](blocks.md#block-qtcraft-daylight_sensor) (#wooden_slabs), [Lectern](blocks.md#block-qtcraft-lectern) (#wooden_slabs), [Oak vertical slab](#block-qtcraft-oak_vertical_slab)
 
 **Faster with**
 
@@ -4765,7 +4765,7 @@ Half a block. The clicked half decides whether it lies low or high; a second sla
 
 **Used in**
 
-[Daylight Sensor](blocks.md#block-qtcraft-daylight_sensor) (#wooden_slabs), [Spruce vertical slab](#block-qtcraft-spruce_vertical_slab)
+[Daylight Sensor](blocks.md#block-qtcraft-daylight_sensor) (#wooden_slabs), [Lectern](blocks.md#block-qtcraft-lectern) (#wooden_slabs), [Spruce vertical slab](#block-qtcraft-spruce_vertical_slab)
 
 **Faster with**
 
@@ -5364,7 +5364,7 @@ Half a block. The clicked half decides whether it lies low or high; a second sla
 
 **Used in**
 
-[Daylight Sensor](blocks.md#block-qtcraft-daylight_sensor) (#wooden_slabs), [Warped vertical slab](#block-qtcraft-warped_vertical_slab)
+[Daylight Sensor](blocks.md#block-qtcraft-daylight_sensor) (#wooden_slabs), [Lectern](blocks.md#block-qtcraft-lectern) (#wooden_slabs), [Warped vertical slab](#block-qtcraft-warped_vertical_slab)
 
 **Faster with**
 

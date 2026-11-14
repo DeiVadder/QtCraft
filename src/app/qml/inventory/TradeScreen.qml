@@ -24,7 +24,9 @@ SlotScreen {
             result: {
                 icon: "",
                 count: 0,
-                label: ""
+                label: "",
+                enchantments: "",
+                glint: false
             },
             uses: 0,
             maxUses: 0,
@@ -104,11 +106,17 @@ SlotScreen {
                 slotLabel: row.offer.result.label
                 slotCount: row.offer.result.count
                 slotEmpty: row.offer.result.icon.length === 0
+                slotGlint: row.offer.result.glint
                 enabled: false
             }
 
-            Item {
+            // What an enchanted book stores (decision E-1465); empty for other results.
+            Label {
                 Layout.fillWidth: true
+                text: row.offer.result.enchantments
+                color: Theme.textSecondary
+                font.pixelSize: Ui.type.help
+                elide: Text.ElideRight
             }
 
             Label {
@@ -213,6 +221,7 @@ SlotScreen {
             slotIcon: screen.chosen ? screen.chosen.result.icon : ""
             slotCount: screen.chosen ? screen.chosen.result.count : 0
             slotEmpty: !screen.chosen
+            slotGlint: screen.chosen ? screen.chosen.result.glint : false
             highlighted: resultArea.containsMouse && screen.chosen && screen.chosen.affordable && !screen.chosen.soldOut
             opacity: screen.chosen && screen.chosen.affordable && !screen.chosen.soldOut ? 1.0 : 0.5
 
@@ -222,6 +231,12 @@ SlotScreen {
                 anchors.fill: parent
                 hoverEnabled: true
                 onClicked: mouse => screen.trade.trade(screen.trade.selected, (mouse.modifiers & Qt.ShiftModifier) !== 0)
+            }
+
+            ThemedToolTip {
+                shown: resultArea.containsMouse && screen.chosen !== null
+                text: screen.chosen ? screen.chosen.result.tooltip : ""
+                redLines: screen.chosen ? screen.chosen.result.curseLines : []
             }
         }
     }

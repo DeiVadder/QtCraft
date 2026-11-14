@@ -126,7 +126,7 @@ void QcServerTrading::trade(QcServerClient &client, QcMsg::Trade message)
         return;
     }
 
-    const QcVillagerTrades::Offer offer = *offers[message.offer];
+    const QcVillagerTrades::Offer offer = trades(*villager).offerFor(*offers[message.offer], *villager->villager);
     const int levelBefore = villager->villager->level;
     int traded = 0;
     while (traded < (message.repeat ? maxRepeats : 1) && tradeOnce(client, *villager, offer, message.offer)) {
@@ -249,9 +249,10 @@ QcMsg::TradeState QcServerTrading::stateOf(const QcCreature &villager) const
     const QList<const QcVillagerTrades::Offer *> offers = trades(villager).offersOf(record);
     // Each offer with its state by id (a fresh one until sync adds it).
     for (qsizetype i = 0; i < offers.size() && i < QcMsg::TradeState::maxOffers; ++i) {
-        const auto known = std::ranges::find(record.offers, offers[i]->definition.id, &QcVillagerOffer::id);
-        const QcVillagerOffer offer = known != record.offers.cend() ? *known : QcVillagerOffer{offers[i]->definition.id, 0, 0};
-        state.offers.append({trades(villager).priceOf(*offers[i], offer), offers[i]->result, offer.uses, offers[i]->definition.maxUses});
+        const QcVillagerTrades::Offer made = trades(villager).offerFor(*offers[i], record);
+        const auto known = std::ranges::find(record.offers, made.definition.id, &QcVillagerOffer::id);
+        const QcVillagerOffer offer = known != record.offers.cend() ? *known : QcVillagerOffer{made.definition.id, 0, 0};
+        state.offers.append({trades(villager).priceOf(made, offer), made.result, offer.uses, made.definition.maxUses});
     }
     return state;
 }

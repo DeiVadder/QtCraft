@@ -132,6 +132,7 @@ QcResult<QcEnchantmentDefinition> parseEnchantment(const QJsonObject &json, cons
     enchantment.treasure = reader.boolean(u"treasure"_s, false);
     enchantment.curse = reader.boolean(u"curse"_s, false);
     enchantment.randomLoot = reader.boolean(u"randomLoot"_s, true);
+    enchantment.tradeable = reader.boolean(u"tradeable"_s, true);
     enchantment.conflicts = QcContentFields::parseNames(u"conflicts"_s, packNamespace, reader);
     // parseNames allows as many names as an enchantment may conflict with; only their length is
     // checked here.
