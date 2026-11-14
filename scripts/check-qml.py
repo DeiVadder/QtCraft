@@ -739,7 +739,7 @@ def main(arguments):
     limit = FUNCTION_LINES
     if "--max-function-lines" in arguments:
         limit = int(arguments[arguments.index("--max-function-lines") + 1])
-    files = {os.path.relpath(os.path.abspath(path), ROOT) for path in arguments
+    files = {os.path.relpath(os.path.abspath(path), ROOT).replace(os.sep, "/") for path in arguments
              if not path.startswith("--") and path != str(limit)}
     selected = {path for path in files if path.endswith(".qml")} or (
         changed_files() if "--changed" in arguments else None)

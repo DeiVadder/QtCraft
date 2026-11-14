@@ -405,7 +405,7 @@ def main(arguments):
     options = parse(arguments)
     if options.self_test:
         return self_test()
-    files = {os.path.relpath(os.path.abspath(path), ROOT) for path in options.files}
+    files = {os.path.relpath(os.path.abspath(path), ROOT).replace(os.sep, "/") for path in options.files}
     selected = files or (changed_files() if options.changed else None)
     sources = {}
     for path in source_files(options.tests or any(path.startswith("tests/") for path in files)):

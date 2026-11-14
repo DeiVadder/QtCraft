@@ -384,7 +384,7 @@ def source_files():
     for directory, _, names in os.walk(os.path.join(ROOT, "src")):
         for name in sorted(names):
             if name.endswith((".h", ".cpp", ".mm")):
-                yield os.path.relpath(os.path.join(directory, name), ROOT)
+                yield os.path.relpath(os.path.join(directory, name), ROOT).replace(os.sep, "/")
 
 
 def changed_files():
@@ -408,7 +408,7 @@ def message(finding):
 
 
 def main(arguments):
-    files = [os.path.relpath(os.path.abspath(path), ROOT) for path in arguments if not path.startswith("--")]
+    files = [os.path.relpath(os.path.abspath(path), ROOT).replace(os.sep, "/") for path in arguments if not path.startswith("--")]
     selected = set(files) if files else (changed_files() if "--changed" in arguments else None)
     show = "--list" in arguments or selected is not None
     sources = {}

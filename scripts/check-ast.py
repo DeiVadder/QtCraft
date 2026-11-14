@@ -380,7 +380,7 @@ def options_of(arguments):
         build_dir = os.path.abspath(arguments[arguments.index("--build-dir") + 1])
     values = {arguments[index + 1] for index, argument in enumerate(arguments[:-1])
               if argument in ("--jobs", "--build-dir")}
-    files = {os.path.relpath(os.path.abspath(path), ROOT) for path in arguments
+    files = {os.path.relpath(os.path.abspath(path), ROOT).replace(os.sep, "/") for path in arguments
              if not path.startswith("--") and path not in values}
     return {"jobs": jobs, "build_dir": build_dir, "no_cache": "--no-cache" in arguments, "files": files}
 

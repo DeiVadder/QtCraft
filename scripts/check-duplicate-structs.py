@@ -265,7 +265,7 @@ def main(arguments):
     options = parse(arguments)
     if options.self_test:
         return self_test()
-    files = {os.path.relpath(os.path.abspath(path), ROOT) for path in options.files}
+    files = {os.path.relpath(os.path.abspath(path), ROOT).replace(os.sep, "/") for path in options.files}
     selected = files or (changed_files() if options.changed else None)
     sources = {path: QC_CODE_LINES.read_source(os.path.join(ROOT, path)) for path in source_files()}
     groups, unreasoned = analyse(sources)
