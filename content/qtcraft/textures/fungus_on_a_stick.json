@@ -1,8 +1,34 @@
 {
     "name": "fungus_on_a_stick",
-    "pattern": "lump",
+    "pattern": "icon",
     "primary": "#2f8f83",
-    "secondary": "#6a4a2a",
-    "variation": 0.1,
-    "seed": 7407
+    "variation": 0.0,
+    "seed": 7407,
+    "palette": {
+        "R": "#7a5432",
+        "r": "#4e341c",
+        "W": "#c8c8c0",
+        "s": "#e8d0a8",
+        "C": "#2f8f83",
+        "c": "#1d5e56",
+        "o": "#ff8a3a"
+    },
+    "bitmap": [
+        "",
+        "",
+        "",
+        "            R",
+        "           RW",
+        "          RrW",
+        "         Rr W",
+        "        Rr  W",
+        "       Rr   W",
+        "      Rr    s",
+        "     Rr   cCCCc",
+        "    Rr    cCoCc",
+        "   Rr      ccc",
+        "  Rr",
+        " Rr",
+        ""
+    ]
 }

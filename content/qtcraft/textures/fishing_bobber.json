@@ -1,8 +1,33 @@
 {
     "name": "fishing_bobber",
-    "pattern": "lump",
+    "pattern": "icon",
     "primary": "#d83a2e",
-    "secondary": "#f2f2ee",
-    "variation": 0.05,
-    "seed": 5231
+    "variation": 0.0,
+    "seed": 5231,
+    "palette": {
+        "K": "#3a1a16",
+        "R": "#d83a2e",
+        "H": "#f07a6a",
+        "W": "#f2f2ee",
+        "S": "#c8c8c0",
+        "D": "#5a4632"
+    },
+    "bitmap": [
+        "",
+        "",
+        "",
+        "       DD",
+        "       DD",
+        "      KKKK",
+        "     KRRRRK",
+        "    KRHRRRRK",
+        "    KRRRRRRK",
+        "    KWWWWWWK",
+        "    KWWWWWSK",
+        "     KWWWSK",
+        "      KKKK",
+        "",
+        "",
+        ""
+    ]
 }

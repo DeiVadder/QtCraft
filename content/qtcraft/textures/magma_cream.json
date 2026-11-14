@@ -1,8 +1,8 @@
 {
     "name": "magma_cream",
-    "pattern": "lump",
-    "primary": "#d8691e",
-    "secondary": "#f4c23a",
+    "pattern": "orb",
+    "primary": "#c8501a",
+    "secondary": "#f8c83a",
     "variation": 0.12,
     "seed": 7204
 }

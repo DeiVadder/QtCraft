@@ -1,8 +1,8 @@
 {
     "name": "fireball",
-    "pattern": "lump",
-    "primary": "#e0561a",
-    "secondary": "#ffc23f",
+    "pattern": "orb",
+    "primary": "#4a2418",
+    "secondary": "#f08a2a",
     "variation": 0.15,
     "seed": 7307
 }

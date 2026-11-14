@@ -1,8 +1,8 @@
 {
     "name": "raw_porkchop",
-    "pattern": "lump",
-    "primary": "#e89a9a",
-    "secondary": "#f0c0c0",
+    "pattern": "chop",
+    "primary": "#e8909a",
+    "secondary": "#f6e0d6",
     "variation": 0.1,
     "seed": 209
 }

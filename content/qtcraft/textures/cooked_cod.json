@@ -1,8 +1,8 @@
 {
     "name": "cooked_cod",
-    "pattern": "lump",
-    "primary": "#e0c890",
-    "secondary": "#b08850",
+    "pattern": "fish",
+    "primary": "#c89a5a",
+    "secondary": "#f0dcb0",
     "variation": 0.1,
     "seed": 5211
 }

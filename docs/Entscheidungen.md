@@ -8336,3 +8336,63 @@ Aus der Erinnerung an das Vorbild (Java-Ausgabe, `AreaEffectCloud`, `ThrownPotio
 - **Atmosphäre-Teilchen (`QcAtmosphereParticles`, E-1120):** nicht derselbe Fehler und unverändert. Sie hängen an der Welt (Asche, Sporen, Tropfen an ihren Blöcken), spawnen wie im Vorbild in jedem Tick um das Auge herum, nicht nur oben, und leben 0,5–5 s; Wickeln wäre dort falsch (ein Tropfen gehört unter seinen Block). Zum Vergleich geloggt: weiße Asche in den 16 m vor dem Auge nach 3 s bei 30 m/s 13 % der Ruhe (254 gegenüber 1889), wie im Vorbild bei Flügelflug. Offen, ob das stört; eine Änderung (Proben vor dem Auge in Flugrichtung) käme in ein eigenes Paket, nach 91.3b, das dieselbe Klasse ändert. Spritzer haben kein eigenes Teilchenfeld; `QcDropPool` sammelt nur die beiden Felder.
 - **Bild:** kein Bildpaar. `--flight-at` hält Kamera und Server an einem Moment fest, das Feld füllt sich dann wie in Ruhe; ein Bild aus dem laufenden Flug hängt von der Bildrate ab und ist nicht wiederholbar, und keine Flugstrecke hat Regen.
 
+## E-1455 Eigene Symbole statt des Klumpens: Bestandsliste und Essen (Paket 102.5) — `QcTextureFoodPatterns`, `QcTexturePattern`
+
+- **Befund (Mensch 2026-11-14):** Der Sattel hat kein richtiges Symbol, und nicht nur er. Gezählt: 48 Texturen des Basisinhalts nutzten das Muster `lump` (runder Klumpen mit Flecken), sonst kein allgemeiner Ersatz (Items ohne eigene Textur gibt es nicht; `noise`/`speckle` tragen nur Blockflächen). Die Liste mit dem, was das Vorbild zeigt (eigene Worte), und dem neuen Muster:
+
+| Item | Alt | Vorbild | Neu |
+|------|-----|---------|-----|
+| `raw_beef` | `lump` | rohes Steak, kräftig rot, weiße Fettadern und ein heller Fettrand | `steak` |
+| `cooked_beef` | `lump` | dasselbe Steak gebraten, dunkelbraun mit hellerer Kruste | `steak` |
+| `raw_porkchop` | `lump` | rosa Kotelett mit breitem, hellem Fettrand | `chop` |
+| `cooked_porkchop` | `lump` | goldbraunes Kotelett mit hellem Rand | `chop` |
+| `raw_chicken` | `lump` | rosa Keule, unten ein heller Knochen | `drumstick` |
+| `cooked_chicken` | `lump` | goldbraune Keule mit Knochen | `drumstick` |
+| `raw_mutton` | `lump` | rotes Keulenstück mit Fett und Knochenende | `drumstick` |
+| `cooked_mutton` | `lump` | braunes Keulenstück mit Knochen | `drumstick` |
+| `raw_cod` | `lump` | waagerechter Fisch, graubeiger Rücken, heller Bauch, Schwanzflosse, Auge | `fish` |
+| `cooked_cod` | `lump` | derselbe Fisch hellbraun gebraten | `fish` |
+| `raw_salmon` | `lump` | lachsroter Fisch mit hellem Bauch | `fish` |
+| `cooked_salmon` | `lump` | gebratener Lachs, orangebraun | `fish` |
+| `potato` | `lump` | ockerfarbene Knolle, schräg, mit dunklen Augen | `tuber` |
+| `baked_potato` | `lump` | goldbraune Knolle mit dunklerer Schale | `tuber` |
+| `egg` | `lump` | aufrechtes, beiges Ei mit feinen Sprenkeln | `egg` |
+| `rotten_flesh` | `lump` | zerrissener, länglicher Fleischlappen, braunrot mit grünlichen Flecken | `strip` (E-1456) |
+| `spider_eye` | `lump` | rotes, rundes Auge mit mehreren dunklen Pupillen | `eye` (E-1456) |
+| `fermented_spider_eye` | `lump` | das Auge braunviolett, ein Pilz und Zucker darauf | `eye` (E-1456, ohne Pilz) |
+| `slimeball` | `lump` | hellgrüne, durchscheinende Kugel mit hellem Kern | `orb` (E-1456) |
+| `magma_cream` | `lump` | orange Kugel mit gelbem Wirbel | `orb` (E-1456) |
+| `snowball` | `lump` | weiße Kugel mit blaugrauem Schatten | `orb` (E-1456) |
+| `clay_ball` | `lump` | grauer, rundlicher Tonklumpen | `orb` (E-1456) |
+| `shade_pearl` | `lump` | Perle des Enderwesens: dunkles Türkis, dunkler Kern, heller Glanz | `orb` (E-1456) |
+| `spark_gel` | `lump` | kein Vorbild (Kjut): leuchtend grünes Gel | `orb` (E-1456) |
+| `experience_orb` | `lump` | Erfahrungskugel (Wesen-Textur): gelbgrün leuchtende Kugel | `orb` (E-1456) |
+| `fireball` | `lump` | Feuerkugel: dunkle Kugel mit orangen und gelben Glutflecken | `orb` (E-1456) |
+| `shade_flame` | `lump` | Feuerkugel des Drachen: violett glühende Kugel | `orb` (E-1456) |
+| `flint` | `lump` | dunkelgrauer, kantig geschlagener Splitter mit helleren Flächen | `shard` (E-1456) |
+| `charcoal` | `lump` | wie Kohle ein schwarzer Brocken, etwas bräunlicher | `gem` wie `coal` (E-1456) |
+| 16 Farbstoffe (`white_dye` … `black_dye`) | `lump` | seit 1.14 alle dieselbe Form in ihrer Farbe: ein kleines Klümpchen Farbpulver | `powder` (E-1456) |
+| `saddle` | `lump` | brauner Ledersattel von der Seite: Sitzmulde zwischen Knauf und hinterem Bogen, darunter Gurt und eiserner Steigbügel | `icon` (E-1457) |
+| `fungus_on_a_stick` | `lump` | Angel schräg, an der Schnur hängt ein türkiser Pilz | `icon` (E-1457) |
+| `fishing_bobber` | `lump` | im Vorbild kein Item; der Schwimmer ist oben rot, unten weiß | `icon` (E-1457) |
+
+- **Umfang:** alle 48 in diesem Paket, keines offen. Offen bleibt nur eine Ausschmückung: das fermentierte Spinnenauge trägt im Vorbild Pilz und Zucker, hier nur andere Farben.
+- **Essen (`QcTextureFoodPatterns`):** sechs Muster, je Item nur Farben und Seed (eigener Stil, keine Pixel des Vorbilds). Alle zeichnen eine Form auf durchsichtigem Grund mit dunklerem Umriss (Faktor 0,55 der Farbe darunter, gemeinsam über `QcTexturePaint::onOutline`) und einer Rundung mit Licht von oben links (`QcTexturePaint::roundLight`). `steak`: ein schräg liegendes Stück (Ellipse um 20° gedreht, Rand mit dem Winkel leicht gewellt), oben eine Fettkappe in der Sekundärfarbe, dünne Fettadern. `chop`: dieselbe Form mit Fettrand rundum und einem runden Knochen mit Mark links. `drumstick`: oben rechts das runde Fleisch, nach unten links verjüngt, daraus ein Knochen (Sekundärfarbe) mit zwei Knöpfen. `fish`: Kopf rechts, Rücken in der Primär-, Bauch in der Sekundärfarbe, gegabelte Schwanzflosse, Rücken- und Bauchflosse, Kiemenlinie, dunkles Auge. `tuber`: schräg liegende Knolle mit dunklen Augen (Sekundärfarbe). `egg`: aufrecht, oben schmaler, mit Glanzpunkt und Sprenkeln.
+- **`lump` bleibt** als Muster für Mods und Texturpakete; der Basisinhalt nutzt es nicht mehr (`test_item_icon_patterns`). Beschrieben in `docs/Modding.md`.
+
+## E-1456 Muster für Beute von Wesen, Farbstoffe und Feuerstein (Paket 102.5) — `QcTextureDropPatterns`
+
+- **`orb`:** schattierte Kugel (Radius 5,4) mit hellem Glanzpunkt oben links und einem Kern in der Sekundärfarbe etwas unter der Mitte, dessen Rand Rauschen ausfranst; für Schleimball, Magmacreme, Schneeball, Tonklumpen, Schattenperle, Funkengel, Erfahrungskugel, Feuerkugel und Schattenflamme, nur die Farben unterscheiden sie. Eine eigene Form je Kugel (Wirbel der Magmacreme) wäre ein Einzelstück; der Kern deutet ihn an.
+- **`eye`:** rundes Auge mit vier Pupillen (je 2 × 2 Pixel in der Sekundärfarbe, mit Glanzpixel); Spinnenauge rot, fermentiertes braunviolett.
+- **`powder`:** ein Häufchen Pulver (oben rund, unten flach und am breitesten), von links beleuchtet, einzelne Körner heller oder dunkler; alle 16 Farbstoffe mit ihren bisherigen Farben. Eigene Form statt der Klümpchen des Vorbilds.
+- **`shard`:** kantiger Splitter aus sechs Ecken; ein Grat von der oberen zur unteren Ecke trennt eine hellere Fläche (Sekundärfarbe) links von einer dunkleren rechts, der Grat selbst hell. Feuerstein.
+- **`strip`:** ein schräg liegender, zerrissener Streifen (ausgefranste Enden, welliger Rand) mit Flecken in der Sekundärfarbe; verdorbenes Fleisch.
+- **Holzkohle** nimmt das Muster der Kohle (`gem`) in ihren Farben: im Vorbild unterscheiden sich beide nur in der Farbe.
+
+## E-1457 Sattel, Pilzrute und Schwimmer als Pixelbild; Muster-Aufzählung in eigener Datei (Paket 102.5) — `QcTexturePattern`, `test_item_icon_patterns`, `test_texture_base_hash`
+
+- **Pixelbilder (`icon`, E-766):** Sattel, Pilzrute und Schwimmer sind Einzelstücke; ein eigenes Muster je Stück wäre Code ohne Wiederverwendung. Sie stehen als Bitmap mit Palette in ihrer Textur (eigene Zeichnung): der Sattel von der Seite mit Knauf, hinterem Bogen, Sitzmulde mit Glanz, Satteldecke, Gurt und eisernem Steigbügel; die Pilzrute als Angel schräg von unten links, an der Schnur ein türkiser Pilz kopfüber mit orangem Fleck; der Schwimmer oben rot mit Glanz, unten weiß, mit Stab.
+- **Muster-Aufzählung:** `QcTextureSpec.h` stand bei 216 von 220 Codezeilen; die elf neuen Muster passten nicht hinein. Die Aufzählung steht jetzt als `QcTexturePattern` in `QcTexturePattern.h` (eine benennbare Gruppe: was eine Textur zeigt), `QcTextureSpec::Pattern` bleibt als Alias, kein Aufrufer ändert sich.
+- **Prüfung:** `test_item_icon_patterns` prüft, dass jedes neue Muster eine Form zeichnet (40–180 deckende Pixel, Ecken durchsichtig, Umriss dunkler als die Farbe) und dass keine der 48 früheren Klumpen-Texturen und keine Textur des Basisinhalts mehr `lump` nutzt. `test_texture_base_hash` bekommt einen Wert für `winnt-x86_64`; der Wert für `darwin-arm64` ist damit veraltet und wird auf dem Mac neu aufgenommen.
+- **Bild:** `docs/screenshots/102-5-item-icons.jpg`, je Item alt (Klumpen) und neu bei 32 × 32 (Standard des Spiels), ohne Fenster aus `qtcraft-headless --export-textures` vor und nach der Änderung.
+

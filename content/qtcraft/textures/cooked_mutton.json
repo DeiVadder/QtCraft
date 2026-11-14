@@ -1,8 +1,8 @@
 {
     "name": "cooked_mutton",
-    "pattern": "lump",
-    "primary": "#8a5030",
-    "secondary": "#c08a60",
+    "pattern": "drumstick",
+    "primary": "#7e4828",
+    "secondary": "#ecdcc4",
     "variation": 0.1,
     "seed": 1713
 }

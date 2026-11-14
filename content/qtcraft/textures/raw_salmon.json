@@ -1,8 +1,8 @@
 {
     "name": "raw_salmon",
-    "pattern": "lump",
-    "primary": "#e07858",
-    "secondary": "#f0a888",
+    "pattern": "fish",
+    "primary": "#b8483a",
+    "secondary": "#f0907a",
     "variation": 0.1,
     "seed": 7220
 }

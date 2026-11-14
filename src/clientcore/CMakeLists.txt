@@ -278,16 +278,19 @@ target_sources(qc_clientcore PRIVATE
     textures/QcTextureCoatPatterns.h textures/QcTextureCoatPatterns.cpp
     textures/QcTextureCraftPatterns.h textures/QcTextureCraftPatterns.cpp
     textures/QcTextureDetail.h textures/QcTextureDetail.cpp
+    textures/QcTextureDropPatterns.h textures/QcTextureDropPatterns.cpp
     textures/QcTextureEmblem.h textures/QcTextureEmblem.cpp
     textures/QcTextureEndPatterns.h textures/QcTextureEndPatterns.cpp
     textures/QcTextureFarmPatterns.h textures/QcTextureFarmPatterns.cpp
     textures/QcTextureField.h textures/QcTextureField.cpp
+    textures/QcTextureFoodPatterns.h textures/QcTextureFoodPatterns.cpp
     textures/QcTextureFungalPatterns.h textures/QcTextureFungalPatterns.cpp
     textures/QcTextureKitchenPatterns.h textures/QcTextureKitchenPatterns.cpp
     textures/QcTextureMasonryPatterns.h textures/QcTextureMasonryPatterns.cpp
     textures/QcTextureOutline.h textures/QcTextureOutline.cpp
     textures/QcTexturePaint.h
     textures/QcTexturePaintingPatterns.h textures/QcTexturePaintingPatterns.cpp
+    textures/QcTexturePattern.h
     textures/QcTextureRangedPatterns.h textures/QcTextureRangedPatterns.cpp
     textures/QcTextureRelief.h textures/QcTextureRelief.cpp
     textures/QcTextureRockPatterns.h textures/QcTextureRockPatterns.cpp

@@ -7,8 +7,10 @@
 #include "clientcore/textures/QcTextureBuildingPatterns.h"
 #include "clientcore/textures/QcTextureCoatPatterns.h"
 #include "clientcore/textures/QcTextureCraftPatterns.h"
+#include "clientcore/textures/QcTextureDropPatterns.h"
 #include "clientcore/textures/QcTextureEmblem.h"
 #include "clientcore/textures/QcTextureFarmPatterns.h"
+#include "clientcore/textures/QcTextureFoodPatterns.h"
 #include "clientcore/textures/QcTextureKitchenPatterns.h"
 #include "clientcore/textures/QcTexturePaint.h"
 #include "clientcore/textures/QcTexturePaintingPatterns.h"
@@ -622,6 +624,12 @@ Painter painterFor(Pattern pattern)
     }
     if (const Painter coat = qcCoatPatternPainter(pattern)) {
         return coat;
+    }
+    if (const Painter food = qcFoodPatternPainter(pattern)) {
+        return food;
+    }
+    if (const Painter drop = qcDropPatternPainter(pattern)) {
+        return drop;
     }
     const Painter armour = qcArmourPatternPainter(pattern);
     return armour ? armour : paintNoise;

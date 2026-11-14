@@ -1,6 +1,6 @@
 {
     "name": "gray_dye",
-    "pattern": "lump",
+    "pattern": "powder",
     "primary": "#545c60",
     "secondary": "#545c60",
     "variation": 0.12,

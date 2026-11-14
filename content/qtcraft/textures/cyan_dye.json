@@ -1,6 +1,6 @@
 {
     "name": "cyan_dye",
-    "pattern": "lump",
+    "pattern": "powder",
     "primary": "#1a9aa2",
     "secondary": "#1a9aa2",
     "variation": 0.12,

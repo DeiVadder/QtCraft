@@ -1,6 +1,6 @@
 {
     "name": "green_dye",
-    "pattern": "lump",
+    "pattern": "powder",
     "primary": "#4a8a2a",
     "secondary": "#4a8a2a",
     "variation": 0.12,

@@ -14,6 +14,8 @@ qc_add_test(test_texture_atlas SOURCES textures/test_texture_atlas.cpp LIBRARIES
 qc_add_test(test_texture_outline SOURCES textures/test_texture_outline.cpp LIBRARIES qc_clientcore)
 # The relief patterns (decision E-1043): tiling fields, painting at each resolution, Nether materials.
 qc_add_test(test_texture_relief SOURCES textures/test_texture_relief.cpp LIBRARIES qc_base_content qc_clientcore TIMEOUT 150)
+# Own icons instead of the lump (decisions E-1455 to E-1457): outlined shapes, no lump in the base content.
+qc_add_test(test_item_icon_patterns SOURCES textures/test_item_icon_patterns.cpp LIBRARIES qc_base_content qc_clientcore)
 # The base content's 16 x 16 textures stay byte for byte (decision E-1000): one hash per platform.
 qc_add_test(test_texture_base_hash SOURCES textures/test_texture_base_hash.cpp LIBRARIES qc_base_content qc_clientcore)
 # Animated textures (decision E-878): frames by time, definitions, pack strips, frames in the atlas.

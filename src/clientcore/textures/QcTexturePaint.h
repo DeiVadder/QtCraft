@@ -58,4 +58,30 @@ inline QColor varied(const QcTextureSpec &spec, const QColor &color, int x, int 
     pattern starts from. */
 using Painter = QColor (*)(const QcTextureSpec &spec, int x, int y, QColor color);
 
+/*! Whether the pixel (x, y) belongs to the silhouette of an icon pattern under \c {spec}. */
+using Shape = bool (*)(const QcTextureSpec &spec, int x, int y);
+
+/*! Returns whether pixel (\a x, \a y) lies inside the tile and inside \a shape under \a spec. */
+inline bool inShape(Shape shape, const QcTextureSpec &spec, int x, int y)
+{
+    return x >= 0 && y >= 0 && x < size && y < size && shape(spec, x, y);
+}
+
+/*! Returns whether pixel (\a x, \a y) of \a shape under \a spec is on its outline: inside, with
+    a side neighbour outside. */
+inline bool onOutline(Shape shape, const QcTextureSpec &spec, int x, int y)
+{
+    return inShape(shape, spec, x, y)
+           && (!inShape(shape, spec, x - 1, y) || !inShape(shape, spec, x + 1, y) || !inShape(shape, spec, x, y - 1)
+               || !inShape(shape, spec, x, y + 1));
+}
+
+/*! Returns the brightness factor of a rounded body lit from the upper left at offset (\a dx,
+    \a dy) from its centre, \a radius its size: above 1 towards the upper left, below towards the
+    lower right. */
+inline double roundLight(double dx, double dy, double radius)
+{
+    return 1.0 - 0.2 * (dx + dy) / radius;
+}
+
 } // namespace QcTexturePaint

@@ -1,6 +1,6 @@
 {
     "name": "yellow_dye",
-    "pattern": "lump",
+    "pattern": "powder",
     "primary": "#f0d020",
     "secondary": "#f0d020",
     "variation": 0.12,

@@ -1,8 +1,8 @@
 {
     "name": "fermented_spider_eye",
-    "pattern": "lump",
-    "primary": "#6a3a2a",
-    "secondary": "#a8783a",
+    "pattern": "eye",
+    "primary": "#8a4a3a",
+    "secondary": "#3a1a20",
     "variation": 0.1,
     "seed": 8501
 }
