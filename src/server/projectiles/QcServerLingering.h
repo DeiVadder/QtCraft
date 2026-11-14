@@ -10,18 +10,23 @@
 
 class QcServerState;
 struct QcAabb;
+struct QcStatusEffect;
 
-/*! \brief Lingering clouds (QcProjectileDefinition::linger, decision E-1233; the role model's area
-    effect clouds of the ender dragon): a projectile that stays where it is and gives its effect to
-    the living bodies in it; part of QcServerProjectiles.
+/*! \brief Lingering clouds (QcProjectileDefinition::linger, decisions E-1233, E-1401; the role
+    model's area effect clouds of the ender dragon and of lingering potions): a projectile that
+    stays where it is and gives its effects to the living bodies in it; part of
+    QcServerProjectiles.
 
     A projectile that leaves a cloud where it breaks (QcProjectileDefinition::leaves, the shade
-    dragon's fireball) leaves it after the pass of the projectiles, as a projectile of its shooter.
-    Every QcLingerDefinition::checkSeconds after its QcLingerDefinition::waitSeconds a cloud gives
-    its effect to every awake creature and present player but its shooter whose box reaches into
-    its height above its centre and whose feet are within its radius sideways
+    dragon's fireball, a lingering potion) leaves it after the pass of the projectiles, as a
+    projectile of its shooter. Every QcLingerDefinition::checkSeconds after its
+    QcLingerDefinition::waitSeconds a cloud gives its effects to every awake creature and present
+    player (but its shooter when it QcLingerDefinition::sparesShooter) whose box reaches into its
+    height above its centre and whose feet are within its radius sideways
     (QcLingerDefinition::radiusAt), each body again only after QcLingerDefinition::reapplySeconds;
-    its time up, it goes (QcProjectileManager). */
+    each body it reaches changes its radius by QcLingerDefinition::radiusOnUse. Its time up or its
+    radius below QcLingerDefinition::minRadius, it goes (QcProjectileManager). The effects of a
+    player's cloud are his (QcStatusEffect::giver). */
 class QcServerLingering
 {
 public:
@@ -35,11 +40,15 @@ public:
     void tick();
 
 private:
-    // The effect of the cloud `cloud` of the kind `linger`, at `radius`, to the bodies in it.
-    void apply(const QcProjectile &cloud, const QcLingerDefinition &linger, double radius);
-    // Whether a body with `box` and its feet at `feet` is in the cloud at `centre` with `radius`.
-    [[nodiscard]] static bool inside(const QcVec3 &centre, double radius, double height, const QcAabb &box, const QcVec3 &feet);
-    // Whether the cloud `cloud` may give its effect to `body` now; notes the next time it may.
+    // The effects of the cloud `cloud` of the kind `linger` to the bodies in it.
+    void apply(QcProjectile &cloud, const QcLingerDefinition &linger);
+    // The status effect `effect` of a cloud of the kind `linger` gives, as `giver`'s.
+    [[nodiscard]] QcStatusEffect statusOf(const QcLingerDefinition &linger, const QcPotionEffect &effect, quint32 giver) const;
+    // Whether a body with `box` reaches into the height of the cloud at `centre` of `linger`.
+    [[nodiscard]] static bool level(const QcVec3 &centre, const QcLingerDefinition &linger, const QcAabb &box);
+    // The sideways distance of `feet` from `centre`.
+    [[nodiscard]] static double sideways(const QcVec3 &centre, const QcVec3 &feet);
+    // Whether the cloud may give its effect to `body` now; notes the next time it may.
     [[nodiscard]] bool due(quint32 cloud, quint32 body, double reapplySeconds);
 
     QcServerState &m_state;

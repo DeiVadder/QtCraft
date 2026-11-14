@@ -21,7 +21,9 @@
     has work. A brew begins when the ingredient turns the potion of at least one bottle slot into
     another, and costs one use; after \c {seconds} one ingredient is used up and every bottle it
     fits changes. Taking the ingredient away, changing it or taking the last fitting bottle stops
-    the brew. The steps come from the brewing recipes of the content. */
+    the brew. The steps come from the brewing recipes of the content. An ingredient in a
+    container (QcItemDefinition::emptiesTo, shade breath) leaves the container in its slot when it
+    was the last one, else the stand spills it (decision E-1400). */
 class QcBrewingRules
 {
 public:
@@ -41,11 +43,13 @@ public:
         Brewed, // A brew ended: the bottles changed.
     };
 
-    /*! \brief The stands that changed in a tick. \qcfields */
+    /*! \brief The stands that changed in a tick, and the containers of ingredients they spill
+        (decision E-1400). \qcfields */
     struct Changes
     {
         QList<QcBlockPos> slotsChanged;
         QList<QcBlockPos> brewed;
+        QList<std::pair<QcBlockPos, QcItemStack>> spilled;
     };
 
     explicit QcBrewingRules(std::shared_ptr<const QcContentRegistry> content);

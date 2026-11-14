@@ -39,6 +39,7 @@
 #include "server/machines/QcServerWorkstations.h"
 #include "server/minecarts/QcServerMinecarts.h"
 #include "server/plants/QcServerPlants.h"
+#include "server/projectiles/QcCloudBottling.h"
 #include "server/signal/QcServerCircuits.h"
 
 #include <algorithm>
@@ -159,6 +160,10 @@ void QcServerInteraction::useItem(QcServerClient &client, const QcMsg::UseItem &
 
     const std::optional<QcBlockId> clicked = m_state.world().blockAt(message.target);
     if (held && (held->scoops || held->bottles)) {
+        // A cloud with a bottle item comes before the water aimed at (decision E-1402).
+        if (held->bottles && QcCloudBottling(m_state, m_parts.sounds, m_parts.inventory).fill(client)) {
+            return;
+        }
         if (takeLiquid(client, message.target, *held)) {
             noteUse(client, held, clicked);
         }

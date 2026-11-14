@@ -341,6 +341,7 @@ target_sources(qc_server PRIVATE
     plants/QcVegetationSpread.h plants/QcVegetationSpread.cpp
 )
 target_sources(qc_server PRIVATE
+    projectiles/QcCloudBottling.h projectiles/QcCloudBottling.cpp
     projectiles/QcHitEffects.h projectiles/QcHitEffects.cpp
     projectiles/QcPlayerFishing.h projectiles/QcPlayerFishing.cpp
     projectiles/QcPlayerLaunchers.h projectiles/QcPlayerLaunchers.cpp

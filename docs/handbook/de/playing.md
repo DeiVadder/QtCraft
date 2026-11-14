@@ -215,7 +215,11 @@ Fast jeder Trank beginnt als Wasserflasche mit Netherwarze, das ergibt einen sel
 
 Signalstaub lässt einen Trank länger wirken, Leuchtsteinstaub macht ihn stärker, aber kürzer; ein Trank ist entweder das eine oder das andere. Schwarzpulver macht aus einem Trank einen Wurftrank, der alle rund um die Stelle trifft, an der er zerbricht, mit der Entfernung schwächer. Ein fermentiertes Spinnenauge kehrt einen Trank um: Schnelligkeit wird Langsamkeit, Heilung und Vergiftung werden Schaden, Nachtsicht wird Unsichtbarkeit.
 
-Verweiltränke gibt es als Gegenstände, sie lassen sich aber noch nicht brauen; geworfen wirken sie wie ein Wurftrank ein Viertel der Zeit.
+**Verweiltränke**
+
+Der Atem des Schattendrachen liegt als violette Wolke auf dem Boden. Benutze eine Glasflasche nahe einer solchen Wolke, egal wohin du zielst, um sie mit Schattenatem zu füllen; jede Flasche macht die Wolke ein wenig kleiner. Im Braustand macht Schattenatem aus Wurftränken Verweiltränke, und die leere Flasche bleibt im Zutatenplatz (oder fällt heraus, solange noch Atem übrig ist).
+
+Ein geworfener Verweiltrank hinterlässt, wo er zerbricht, eine Wolke mit Radius 3. Nach einer halben Sekunde gibt sie allen darin ihre Wirkung, auch dem Werfer, höchstens einmal je Sekunde: anhaltende Wirkungen für ein Viertel ihrer Zeit, Heilung und Schaden mit halber Stärke. Jedes Mal, wenn sie jemanden erreicht, schrumpft sie um einen halben Block, und von selbst schrumpft sie, bis sie nach spätestens 30 Sekunden verschwunden ist. Acht Pfeile rund um einen Verweiltrank ergeben getränkte Pfeile.
 
 **Wasser aus dem Kessel**
 
@@ -229,7 +233,7 @@ Ein Dorfbewohner, der einen Braustand beansprucht, wird Kleriker in dunkelroter 
 
 **Siehe auch**
 
-[Braustand](blocks.md#block-qtcraft-brewing_stand), [Glutstaub](items.md#item-qtcraft-ember_dust), [Netherwarze](items.md#item-qtcraft-nether_wart), [Glasflasche](items.md#item-qtcraft-glass_bottle), [Pfeil der Vergiftung](items.md#item-qtcraft-poison_tipped_arrow), [Wasserflasche](items.md#item-qtcraft-water_bottle), [Kessel](blocks.md#block-qtcraft-cauldron), [Fermentiertes Spinnenauge](items.md#item-qtcraft-fermented_spider_eye), [Vergoldete Melonenscheibe](items.md#item-qtcraft-gilded_melon_slice), [Goldene Karotte](food.md#item-qtcraft-golden_carrot), [Magmacreme](items.md#item-qtcraft-magma_cream), [Klageträne](items.md#item-qtcraft-wailer_tear), [Hexe](creatures.md#mob-qtcraft-witch), [Trank der Wasseratmung](items.md#item-qtcraft-water_breathing_potion)
+[Braustand](blocks.md#block-qtcraft-brewing_stand), [Glutstaub](items.md#item-qtcraft-ember_dust), [Netherwarze](items.md#item-qtcraft-nether_wart), [Glasflasche](items.md#item-qtcraft-glass_bottle), [Schattenatem in der Flasche](items.md#item-qtcraft-shade_breath), [Verweiltrank der Vergiftung](items.md#item-qtcraft-poison_lingering_potion), [Pfeil der Vergiftung](items.md#item-qtcraft-poison_tipped_arrow), [Wasserflasche](items.md#item-qtcraft-water_bottle), [Kessel](blocks.md#block-qtcraft-cauldron), [Fermentiertes Spinnenauge](items.md#item-qtcraft-fermented_spider_eye), [Vergoldete Melonenscheibe](items.md#item-qtcraft-gilded_melon_slice), [Goldene Karotte](food.md#item-qtcraft-golden_carrot), [Magmacreme](items.md#item-qtcraft-magma_cream), [Klageträne](items.md#item-qtcraft-wailer_tear), [Hexe](creatures.md#mob-qtcraft-witch), [Trank der Wasseratmung](items.md#item-qtcraft-water_breathing_potion)
 
 ### <a id="chapter-qtcraft-hunger"></a>Nahrung und Hunger
 
@@ -631,7 +635,7 @@ Pfeile fliegen im Bogen und werden langsamer, im Wasser viel schneller. Ein Tref
 
 **Getränkte Pfeile**
 
-Acht Pfeile rund um einen Wurftrank im Handwerksraster ergeben acht getränkte Pfeile dieses Tranks, auch aus seinen langen und starken Arten. Die Flasche ist dabei verbraucht. Bögen und Spender schießen sie wie jeden Pfeil. Was ein getränkter Pfeil trifft, nimmt den Schaden des Pfeils und bekommt die Wirkung des Tranks für ein Achtel seiner Zeit: Ein Giftpfeil vergiftet etwa fünfeinhalb Sekunden, Sofortwirkungen wie Heilung und Schaden wirken sofort. Ein steckender getränkter Pfeil kommt beim Aufheben als er selbst zurück.
+Acht Pfeile rund um einen Verweiltrank im Handwerksraster ergeben acht getränkte Pfeile dieses Tranks, auch aus seinen langen und starken Arten. Die Flasche ist dabei verbraucht. Bögen und Spender schießen sie wie jeden Pfeil. Was ein getränkter Pfeil trifft, nimmt den Schaden des Pfeils und bekommt die Wirkung des Tranks für ein Achtel seiner Zeit: Ein Giftpfeil vergiftet etwa fünfeinhalb Sekunden, Sofortwirkungen wie Heilung und Schaden wirken sofort. Ein steckender getränkter Pfeil kommt beim Aufheben als er selbst zurück.
 
 **Werfen**
 

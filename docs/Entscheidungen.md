@@ -8154,6 +8154,74 @@ Name und Aussehen sind eigen (Schattendrache, Schattenkristall, Schattenflamme, 
 
 - **Befund:** `chunksFollowTheDensity` verglich jeden Block eines Chunks mit der neu gerechneten Dichte (Fels, sonst Luft oder Chorus). Seit den Endstädten (92.3a, E-1370 ff.) baut `QcEndGenerator::generate` auch Städte in die Chunks; mit Seed 317227942 steht im Nordwestband eine Stadt im geprüften Chunk (Spalte −1792, −1559, y 80–84: 5 Blöcke der Stadt). Kein Fehler des Generators, sondern eine Lücke des Tests.
 - **Alt:** die Prüfungen nahmen jeden Chunk. **Neu:** `chunksFollowTheDensity` (auch der Chunk mit der Insel über die Grenze) und `chorusLeavesTheRock` nehmen nur Chunks, die keine Stadt berührt (`QcEndGenerator::structuresTouching` leer); die Städte selbst prüft `test_end_cities`. Seed 317227942 ist fester Seed (E-846). Generator-Ausgabe unverändert.
+## E-1400 Schattenatem in der Flasche und Brauweg zum Verweiltrank (Paket 91.3) — `QcBrewingRecipe::from`, `QcBrewingRules::Changes::spilled`, `shade_breath.json`, `lingering.json`
+
+- **Item:** `shade_breath` war bisher nur das Aussehen der Wolken des Drachen (E-1233, nie zu haben). Es wird der Drachenatem des Vorbilds: Flasche mit violetter Füllung (Muster `bottle`), Stapel 64, `emptiesTo` `glass_bottle`, Name „Schattenatem in der Flasche“ / „Bottled Shade Breath“. Die Wolken behalten es als Aussehen; der Client zeichnet Wolken ohnehin als Teilchen. Ein zweites Item hätte zwei Dinge gleichen Namens gebraucht.
+- **Brauen:** Ein Form-Rezept nennt mit `"from"` die Form, die sich ändert (Standard `drink`, so bleibt `splash.json` gleich). `brewing/lingering.json`: Zutat `shade_breath`, `form` `lingering`, `from` `splash` wie im Vorbild (Wurftrank + Drachenatem → Verweiltrank; Trinktrank und Verweiltrank ändern sich nicht). `from` geht nur mit `form` und nicht auf dieselbe Form.
+- **Flasche zurück:** Hat die verbrauchte Zutat ein `emptiesTo`, bleibt der Behälter wie im Vorbild im Zutatenplatz, wenn es die letzte war; sonst fällt er am Stand heraus (`Changes::spilled`, `QcServerBlocks::dropStacks`). Das gilt für jede Zutat mit Behälter, auch die eines Mods.
+- **Protokoll:** unverändert (113): Item, Rezept und Brauen laufen über vorhandene Wege, `emptiesTo` reist schon im Item.
+
+## E-1401 Verweilwolke eines Verweiltranks (Paket 91.3) — `QcLingerDefinition::effects`, `QcLingerDefinition::radiusOnUse`, `QcLingerDefinition::sparesShooter`, `QcProjectile::shrunk`, `QcPotionGenerator`, `QcServerLingering`
+
+- **Lösung:** wie die Wolken des Drachen ein liegendes Geschoss (E-1233), keine neue Entitätsart. `QcPotionGenerator` erzeugt je Verweiltrank das Geschoss `<item>_cloud`; der geworfene Trank bricht beim Aufprall (Block oder Körper) und hinterlässt sie (`leaves`), statt wie bisher wie ein Wurftrank mit einem Viertel der Zeit zu wirken (E-1061, überholt).
+- **Mehrere Effekte:** `linger.effects` ist eine Liste wie die eines Tranks (`effect`, `seconds`, `level`); die alte Kurzform `effect` + `level` (ein Augenblick, Sofortschaden des Drachen) bleibt. Ein anhaltender Effekt wirkt seine `seconds` (mindestens einen Tick), ein Sofort-Effekt einmal mit `strength`. So geht jede Effekt-Art, auch die von Mods; eine Grundlage ohne Effekt (seltsamer, gewöhnlicher, dickflüssiger Trank) hinterlässt eine leere Wolke wie im Vorbild.
+- **Schrumpfen:** `radiusOnUse` ändert den Radius je erreichtem Körper (Vorbild: je Körper, die späteren in derselben Prüfung mit dem kleineren Radius); was die Wolke verlor, steht in `QcProjectile::shrunk`. Unter 0,5 m Radius geht jede Wolke (`QcLingerDefinition::lasts`), auch die des Drachen (die nie so klein wird). Den Radius samt Schrumpfen bekommt der Client wie bisher als `health`.
+- **Werfer:** Die Wolke erreicht auch ihren Werfer wie im Vorbild; `sparesShooter` (neu, Standard aus) behalten die beiden Wolken des Drachen, wie sie es vorher taten. Die Wirkungen der Wolke eines Spielers sind seine (`QcStatusEffect::giver`), wie beim Wurftrank (E-1236).
+- **Nicht gespeichert:** Wolken bleiben `transient` wie die des Drachen; eine Wolke lebt höchstens 30 s. Abweichung: Im Vorbild überdauert sie Speichern und Entladen. Speichern hieße ein neuer Teil im Entitätsformat (`QcEntityCodec` steht bei 597 von 600 Zeilen).
+- **Aussehen:** Der Client zeigt jede Wolke mit den vorhandenen violetten Teilchen (`QcParticleKind::DragonBreath`). Abweichung: Im Vorbild hat die Wolke die Farbe des Tranks; Teilchen und Klänge gehören einem anderen Paket, dort braucht es die Farbe am Geschoss (z. B. über das `item` der Wolke, den Verweiltrank).
+- **Protokoll:** unverändert (113).
+
+## E-1402 Glasflasche in der Wolke des Drachen (Paket 91.3) — `QcCloudBottling`, `QcLingerDefinition::bottle`, `QcHandActions::use`
+
+- Eine Wolke mit `linger.bottle` (beide Wolken des Drachen: `shade_breath`) füllt Glasflaschen: Benutzt der Spieler eine Glasflasche und trifft sein Kasten, um 2 Blöcke vergrößert, den Raum der Wolke (Radius seitlich, Höhe über der Mitte), wird eine Flasche zu diesem Item (`exchangeHeld`, wie Wasser) und die Wolke verliert 0,5 m Radius. Das kommt vor dem Wasser und wirkt unabhängig vom Ziel, wie im Vorbild (`GlassBottleItem` prüft die Wolken zuerst).
+- **Weg:** Zielt der Spieler auf einen Block, geht es über `UseItem` (`QcServerInteraction`, vor `takeLiquid`); in die Luft schickt der Client `ConsumeItem` für Glasflaschen (wie der Rucksack aus der Hand), der Server füllt dann in `consumeHeld`. Kein neues Nachrichtenfeld, Protokoll unverändert.
+- **Klang:** der vorhandene Klang des Füllens (`item.bucket.fill`, wie Wasser in die Flasche). Abweichung: Das Vorbild hat einen eigenen Klang; Klänge gehören einem anderen Paket.
+- **Spender:** füllen keine Flasche aus der Wolke, wie im Vorbild.
+
+## E-1403 Getränkte Pfeile aus Verweiltränken (Paket 91.3) — `QcPotionGenerator`, `tippingForm`
+
+- Der Weg aus 85.3 (acht Pfeile um einen **Wurftrank**, E-1100) wird **ersetzt**: Mit dem Ende gibt es den Verweiltrank, also gilt das Rezept des Vorbilds, acht Pfeile um einen Verweiltrank. Die Konstante `tippingForm` ist jetzt `Lingering`, wie E-1100 es für diesen Fall vorsah. Ids, Geschosse, Dauern (ein Achtel der Trinkzeit) und Pfeile in Welten bleiben.
+- **Verworfen:** beide Wege zugleich. Dann wären getränkte Pfeile ohne das Ende und ohne Drachenatem zu haben und billiger als im Vorbild; die Zwischenlösung war nur bis zum Ende gedacht.
+- Ein Trank bekommt seinen Pfeil jetzt mit der Form `lingering` (statt `splash`); ein Mod-Trank, der `lingering` weglässt, hat keinen. Der Schießstand der Vorführwelt hat statt des Wurftranks einen Verweiltrank in der Truhe.
+- Offen für den Menschen: Wer die Pfeile weiter ohne Ende haben will, bekommt sie mit einem zweiten Rezept; die Änderung wäre klein (der Generator legte dann zwei Rezepte an).
+
+## E-1404 Fortschritt, Handbuch und Vorführstation (Paket 91.3) — `bottled_breath.json`, `lingering_station.json`, `brewing.json`
+
+- **Fortschritt** „Pfefferminz gesucht“ / „Mint Wanted“ (`bottled_breath`, Aufgabe, Auslöser `item_obtained` mit `shade_breath`, Handbuch Kapitel Brauen). Vorbild: `end/dragon_breath` („You Need a Mint“), Eltern dort „Free the End“ (`end/kill_dragon`). Den gibt es bei uns noch nicht, darum Eltern `enter_end`; kommt „Free the End“, wechselt die Eltern-Angabe. Weitere Fortschritte des Vorbilds gehören nicht zu Verweiltränken (getränkte Pfeile haben keinen eigenen).
+- **Handbuch:** neuer Abschnitt „Verweiltränke“ (`brewing.lingering`) nach „Länger, stärker, geworfen, umgekehrt“, dessen alter Satz zu Verweiltränken entfällt; die Beschreibungen von Verweiltrank, getränktem Pfeil und Schattenatem und der Abschnitt „Getränkte Pfeile“ im Bogenschießen nennen den Verweiltrank.
+- **Vorführstation** „Verweiltränke“ (`lingering_station`, Reihenfolge 125): ein Braustand mit vier Schattenatem, Glutstaub und drei Wurftränken (er braut gleich; die Flaschen fallen heraus, solange Atem übrig ist), eine Truhe mit Schattenatem, Glasflaschen, Verweiltränken, Pfeilen und Bogen neben einer Werkbank, und ein Spender mit Verweiltränken der Regeneration, den ein Knopf eine Wolke werfen lässt.
+
+## E-1405 Werte der Verweiltränke nach dem Vorbild (Paket 91.3)
+
+Aus der Erinnerung an das Vorbild (Java-Ausgabe, `AreaEffectCloud`, `ThrownPotion`, `GlassBottleItem`, `PotionBrewing`), nichts nachgeschlagen. „Alt“ ist der Stand vor 91.3.
+
+| Wert | alt | neu | Quelle |
+|------|-----|-----|--------|
+| Verweiltrank beim Aufprall | wirkt wie ein Wurftrank (Radius 4) mit ¼ der Zeit | hinterlässt eine Wolke | Vorbild, sicher |
+| Radius der Wolke | – | 3 | Vorbild, sicher |
+| Schrumpfen von selbst | – | Radius / Dauer = 0,1 m/s nach dem Warten | Vorbild (`radiusPerTick = -radius / duration`), sicher |
+| Warten | – | 0,5 s (10 Ticks) | Vorbild, sicher |
+| Dauer | – | 30 s (600 Ticks); bei 0,1 m/s unter 0,5 m schon nach 25 s | Vorbild, sicher |
+| Kleinster Radius | – | 0,5, darunter geht die Wolke (alle Wolken) | Vorbild, sicher |
+| Prüfung | alle 5 Ticks | alle 5 Ticks | Vorbild, sicher |
+| Erneut auf denselben Körper | – | nach 1 s (20 Ticks) | Vorbild, sicher |
+| Radius je erreichtem Körper | – | −0,5 | Vorbild, sicher |
+| Höhe | – | 0,5 | Vorbild, sicher |
+| Wirkdauer je Kontakt | ¼ der Trinkzeit (beim Wurf) | ¼ der Trinkzeit | Vorbild, sicher |
+| Sofortwirkung | volle Stärke, mit Abstand schwächer | halbe Stärke (Schaden I: 3) | Vorbild (`applyInstantenousEffect(…, 0.5)`), sicher |
+| Werfer in der eigenen Wolke | – | getroffen | Vorbild, sicher |
+| Brauen | – | Wurftrank + Drachenatem → Verweiltrank | Vorbild, sicher |
+| Flasche des Atems beim Brauen | – | bleibt im Zutatenplatz, fällt bei Rest heraus | Vorbild, sicher |
+| Glasflasche füllen | – | Kasten + 2 trifft eine Wolke des Drachen, Wolke −0,5 | Vorbild, sicher |
+| Stapel des Atems | 64 (nie zu haben) | 64 | Vorbild, sicher |
+| Getränkte Pfeile | 8 um einen Wurftrank | 8 um einen Verweiltrank | Vorbild, sicher; E-1403 |
+| Klang beim Füllen | – | Füllen wie Wasser | **Abweichung**, eigener Klang im Vorbild (E-1402) |
+| Farbe der Wolke | – | violett wie der Atem | **Abweichung**, Trankfarbe im Vorbild (E-1401) |
+| Wolke speichern | – | nein | **Abweichung**, das Vorbild speichert sie (E-1401) |
+| Eltern des Fortschritts | – | `enter_end` | **Abweichung**, „Free the End“ fehlt (E-1404) |
+
+**Nebenfund (nicht geändert):** Wurftränke verschonen ihren Werfer (`QcServerProjectiles::splashPlayers` und `splashCreatures` lassen den Schützen aus); im Vorbild trifft ein Wurftrank auch den Werfer, wenn er im Radius steht.
+
 
 ## E-1445 Regen und Schnee halten mit schnellem Flug mit: Teilchen wickeln um das Auge (Paket 102.6) — `QcPrecipitationField::carried`, `test_precipitation_flight`
 

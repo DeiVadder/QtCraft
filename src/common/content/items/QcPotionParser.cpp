@@ -139,6 +139,13 @@ QcResult<QcBrewingRecipe> parseBrewingRecipe(const QJsonObject &json, const QStr
         reader.fail(u"it needs an 'ingredient', and 'form' is splash or lingering"_s);
     }
     recipe.form = changed.value_or(QcPotionForm::Drink);
+    // The form that changes (decision E-1400): drinks unless the recipe says another.
+    const QString from = reader.string(u"from"_s, {});
+    const std::optional<QcPotionForm> source = from.isEmpty() ? std::optional(QcPotionForm::Drink) : formNamed(from);
+    if (reader.ok() && (!source || (!from.isEmpty() && form.isEmpty()) || source == changed)) {
+        reader.fail(u"'from' is a form other than 'form', and only with 'form'"_s);
+    }
+    recipe.from = source.value_or(QcPotionForm::Drink);
     const int ways = (!recipe.base.isEmpty() && !recipe.result.isEmpty() ? 1 : 0) + (!recipe.variant.isEmpty() ? 1 : 0) + (!form.isEmpty() ? 1 : 0);
     if (reader.ok() && (ways != 1 || recipe.base.isEmpty() != recipe.result.isEmpty())) {
         reader.fail(u"it has either 'base' and 'result', or 'variant', or 'form'"_s);

@@ -9,7 +9,8 @@ class QcContentRegistry;
 
 /*! \brief The registry function behind potions (decision E-1061): for every kind of potion
     (QcPotionCatalog) and each of its forms, it registers the item, for thrown forms the
-    projectile, the texture and the display name, like QcPartGenerator does for building parts.
+    projectile (for a lingering potion also the cloud \c {<item>_cloud} it leaves, decision
+    E-1401), the texture and the display name, like QcPartGenerator does for building parts.
 
     The names follow from the potion: \c {<name>_potion}, \c {<name>_splash_potion} and
     \c {<name>_lingering_potion}, so the items of 0.1.0 (\c {healing_potion},

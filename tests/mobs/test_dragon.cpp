@@ -142,7 +142,7 @@ private slots:
         QVERIFY(cloud && cloud->linger);
         QCOMPARE(cloud->linger->radiusAt(0.0), 3.0);
         QVERIFY(qAbs(cloud->linger->radiusAt(31.0) - 7.0) < 1e-3);
-        QCOMPARE(cloud->linger->level, 2);
+        QCOMPARE(cloud->linger->effects.constFirst().level, 2);
         QCOMPARE(m_content->projectile(u"qtcraft:shade_flame"_s)->leaves, u"qtcraft:shade_breath"_s);
     }
 

@@ -33,7 +33,7 @@ struct QcPotionEffect
 enum class QcPotionForm : quint8 {
     Drink, // Drunk with the use button (\c {"drink"}).
     Splash, // Thrown, it reaches the bodies around where it breaks (\c {"splash"}).
-    Lingering, // Thrown like a splash potion at a quarter of the time (\c {"lingering"}).
+    Lingering, // Thrown, it leaves a cloud where it breaks (\c {"lingering"}, decision E-1401).
 };
 /*! Number of values of QcPotionForm. */
 inline constexpr int qcPotionFormCount = 3;
@@ -75,7 +75,8 @@ struct QcPotionDefinition
     potions of the three bottle slots into others, keeping or changing their form.
 
     Exactly one of three ways: \c {base} becomes \c {result}, each in the form it has; every
-    potion becomes its \c {variant}; or every drink becomes the \c {form} of the same potion. */
+    potion becomes its \c {variant}; or every potion in the form \c {from} (a drink unless it says
+    otherwise) becomes the \c {form} of the same potion. */
 struct QcBrewingRecipe
 {
     /*! Qualified name (\c {"name"}, required). */
@@ -88,6 +89,10 @@ struct QcBrewingRecipe
     QString result;
     /*! The variant every potion becomes (\c {"variant"}); empty for the other two ways. */
     QString variant;
-    /*! The form every drink becomes (\c {"form"}); QcPotionForm::Drink for the other two ways. */
+    /*! The form every potion in the form \c {from} becomes (\c {"form"}); QcPotionForm::Drink for
+        the other two ways. */
     QcPotionForm form = QcPotionForm::Drink;
+    /*! The form that changes to \c {form} (\c {"from"}, decision E-1400): a drink unless the file
+        says otherwise (dragon's breath turns splash potions into lingering ones). */
+    QcPotionForm from = QcPotionForm::Drink;
 };

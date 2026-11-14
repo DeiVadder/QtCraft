@@ -4,6 +4,7 @@
 #pragma once
 
 #include "common/content/items/QcHitEffect.h"
+#include "common/content/items/QcPotionDefinition.h"
 
 #include <QList>
 #include <QString>
@@ -41,13 +42,17 @@ struct QcSeekDefinition
 };
 
 /*! \brief How a projectile lingers as a cloud where it rests (\c {"linger"} of a projectile,
-    decision E-1233; the shade dragon's breath, the role model's area effect cloud).
+    decisions E-1233, E-1401; the shade dragon's breath and the lingering potions, the role
+    model's area effect cloud).
 
     It does not move or hit. For \c {waitSeconds} it only shows; then for \c {seconds} its
-    radius grows from \c {radius} by \c {growth} metres a second, and every living body but its
-    shooter whose feet lie within the radius sideways and whose box reaches into the \c {height}
-    above its centre gets \c {effect} of \c {level} at \c {strength} (an instant effect deals
-    that share), each body at most every \c {reapplySeconds}. \qcfields */
+    radius changes from \c {radius} by \c {growth} metres a second, and every living body (but
+    its shooter when it \c {sparesShooter}) whose feet lie within the radius sideways and whose
+    box reaches into the \c {height} above its centre gets its \c {effects}, each body at most
+    every \c {reapplySeconds}: a lasting effect for its \c {seconds} (at least one tick), an
+    instant one at \c {strength}. A look that reached a body changes the radius by
+    \c {radiusOnUse}. A glass bottle used near a cloud with a \c {bottle} item becomes that item
+    and takes bottleShrink off the radius. Below minRadius the cloud goes. \qcfields */
 struct QcLingerDefinition
 {
     double radius = 3.0;
@@ -56,15 +61,29 @@ struct QcLingerDefinition
     double waitSeconds = 1.0;
     double seconds = 30.0;
     double reapplySeconds = 1.0;
-    QString effect;
-    int level = 1;
+    QList<QcPotionEffect> effects;
     double strength = 1.0;
+    double radiusOnUse = 0.0;
+    bool sparesShooter = false;
+    QString bottle;
 
     /*! Seconds between two looks for bodies (the role model's 5 ticks). */
     static constexpr double checkSeconds = 0.25;
+    /*! The smallest radius a cloud keeps; below it, it goes (the role model's 0.5). */
+    static constexpr double minRadius = 0.5;
+    /*! Metres of radius a glass bottle takes from a cloud (the role model's 0.5). */
+    static constexpr double bottleShrink = 0.5;
+    /*! Metres a player's box grows by to reach a cloud with a glass bottle (the role model's 2). */
+    static constexpr double bottleReach = 2.0;
 
-    /*! Returns its radius when it is \a age seconds old. */
-    [[nodiscard]] double radiusAt(double age) const { return std::max(0.0, radius + growth * std::max(0.0, age - waitSeconds)); }
+    /*! Returns its radius when it is \a age seconds old and lost \a shrunk metres to bodies and
+        bottles (QcProjectile::shrunk). */
+    [[nodiscard]] double radiusAt(double age, double shrunk = 0.0) const
+    {
+        return std::max(0.0, radius + growth * std::max(0.0, age - waitSeconds) - shrunk);
+    }
+    /*! Returns whether a cloud \a age seconds old that lost \a shrunk metres is still there. */
+    [[nodiscard]] bool lasts(double age, double shrunk) const { return age < waitSeconds + seconds && radiusAt(age, shrunk) >= minRadius; }
 
     bool operator==(const QcLingerDefinition &) const = default;
 };

@@ -165,7 +165,7 @@ QcMsg::EntityMove projectileMove(QcMsg::EntityMove now, const QcProjectile &proj
     now.pitch = projectile.pitch;
     now.flags = flagsOf(projectile, content);
     const QcProjectileDefinition *definition = content.projectile(projectile.type);
-    now.health = definition && definition->linger ? definition->linger->radiusAt(projectile.age) : 0.0;
+    now.health = definition && definition->linger ? definition->linger->radiusAt(projectile.age, projectile.shrunk) : 0.0;
     return now;
 }
 

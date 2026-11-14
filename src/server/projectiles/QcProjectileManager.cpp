@@ -129,9 +129,10 @@ bool QcProjectileManager::update(QcProjectile &projectile, const QcProjectileDef
     if (definition.seek) {
         return seek(projectile, definition, pass);
     }
-    // A cloud stays where it is until its time is up (QcServerLingering, decision E-1233).
+    // A cloud stays where it is until its time is up or it shrank too small (QcServerLingering,
+    // decisions E-1233, E-1401).
     if (definition.linger) {
-        return projectile.age < definition.linger->waitSeconds + definition.linger->seconds;
+        return definition.linger->lasts(projectile.age, projectile.shrunk);
     }
     if (projectile.age >= definition.flightSeconds || QcWorld::isInVoid(projectile.motion.position.y)) {
         return false;

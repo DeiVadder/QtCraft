@@ -21,6 +21,7 @@
 #include "server/hanging/QcServerHanging.h"
 #include "server/maps/QcServerMaps.h"
 #include "server/mobs/QcNameTags.h"
+#include "server/projectiles/QcCloudBottling.h"
 
 #include <QTimer>
 
@@ -440,6 +441,10 @@ bool QcServer::handlePlayerMessage(Client &client, const QcMessage &message)
 
 void QcServer::consumeHeld(Client &client)
 {
+    // A glass bottle used in the air fills from a cloud nearby (decision E-1402).
+    if (QcCloudBottling(m_state, m_sounds, m_inventory).fill(client)) {
+        return;
+    }
     // A backpack used in the air opens in the hand (decision E-833).
     if (const std::optional<QList<QcItemStack>> leftOver = m_screens.openHeld(client)) {
         for (const QcItemStack &stack : *leftOver) {

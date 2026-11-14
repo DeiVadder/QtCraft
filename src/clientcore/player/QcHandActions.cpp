@@ -405,6 +405,12 @@ QcHandActions::HandEffect QcHandActions::use(const QcClientWorld &world, const Q
             m_send(QcMsg::ConsumeItem{});
             return HandEffect::UsedBlock;
         }
+        // A glass bottle fills from a nearby cloud with a bottle item, wherever it is aimed
+        // (decision E-1402); the server knows the clouds, so the arm waits for it.
+        if (item && item->bottles) {
+            m_send(QcMsg::ConsumeItem{});
+            return HandEffect::Handled;
+        }
         return HandEffect::None;
     }
     const QcRaycastHit target = *m_target;

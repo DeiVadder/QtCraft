@@ -18,7 +18,9 @@
         "reapplySeconds": 1.0,
         "effect": "instant_damage",
         "level": 2,
-        "strength": 0.5
+        "strength": 0.5,
+        "sparesShooter": true,
+        "bottle": "shade_breath"
     },
     "size": 0.5,
     "flightSeconds": 60.0,

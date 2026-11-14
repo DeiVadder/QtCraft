@@ -1814,7 +1814,7 @@ Wird mit dem Bogen geschossen. Sein Schaden wächst mit seiner Geschwindigkeit; 
 
 ### <a id="item-qtcraft-fire_resistance_tipped_arrow"></a>Pfeil der Feuerresistenz
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -1829,12 +1829,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Feuerresistenz](#item-qtcraft-fire_resistance_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Feuerresistenz](#item-qtcraft-fire_resistance_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Feuerresistenz](#item-qtcraft-fire_resistance_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_fire_resistance_tipped_arrow"></a>Pfeil der Feuerresistenz (lang)
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -1849,12 +1849,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Feuerresistenz (lang)](#item-qtcraft-long_fire_resistance_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Feuerresistenz (lang)](#item-qtcraft-long_fire_resistance_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Feuerresistenz (lang)](#item-qtcraft-long_fire_resistance_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-healing_tipped_arrow"></a>Pfeil der Heilung
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -1869,12 +1869,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Heilung](#item-qtcraft-healing_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Heilung](#item-qtcraft-healing_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Heilung](#item-qtcraft-healing_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-strong_healing_tipped_arrow"></a>Pfeil der Heilung II
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -1889,12 +1889,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Heilung II](#item-qtcraft-strong_healing_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Heilung II](#item-qtcraft-strong_healing_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Heilung II](#item-qtcraft-strong_healing_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-slowness_tipped_arrow"></a>Pfeil der Langsamkeit
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -1909,12 +1909,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Langsamkeit](#item-qtcraft-slowness_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Langsamkeit](#item-qtcraft-slowness_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Langsamkeit](#item-qtcraft-slowness_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_slowness_tipped_arrow"></a>Pfeil der Langsamkeit (lang)
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -1929,12 +1929,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Langsamkeit (lang)](#item-qtcraft-long_slowness_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Langsamkeit (lang)](#item-qtcraft-long_slowness_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Langsamkeit (lang)](#item-qtcraft-long_slowness_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-strong_slowness_tipped_arrow"></a>Pfeil der Langsamkeit II
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -1949,12 +1949,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Langsamkeit II](#item-qtcraft-strong_slowness_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Langsamkeit II](#item-qtcraft-strong_slowness_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Langsamkeit II](#item-qtcraft-strong_slowness_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-night_vision_tipped_arrow"></a>Pfeil der Nachtsicht
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -1969,12 +1969,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Nachtsicht](#item-qtcraft-night_vision_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Nachtsicht](#item-qtcraft-night_vision_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Nachtsicht](#item-qtcraft-night_vision_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_night_vision_tipped_arrow"></a>Pfeil der Nachtsicht (lang)
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -1989,12 +1989,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Nachtsicht (lang)](#item-qtcraft-long_night_vision_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Nachtsicht (lang)](#item-qtcraft-long_night_vision_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Nachtsicht (lang)](#item-qtcraft-long_night_vision_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-regeneration_tipped_arrow"></a>Pfeil der Regeneration
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -2009,12 +2009,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Regeneration](#item-qtcraft-regeneration_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Regeneration](#item-qtcraft-regeneration_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Regeneration](#item-qtcraft-regeneration_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_regeneration_tipped_arrow"></a>Pfeil der Regeneration (lang)
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -2029,12 +2029,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Regeneration (lang)](#item-qtcraft-long_regeneration_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Regeneration (lang)](#item-qtcraft-long_regeneration_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Regeneration (lang)](#item-qtcraft-long_regeneration_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-strong_regeneration_tipped_arrow"></a>Pfeil der Regeneration II
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -2049,12 +2049,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Regeneration II](#item-qtcraft-strong_regeneration_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Regeneration II](#item-qtcraft-strong_regeneration_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Regeneration II](#item-qtcraft-strong_regeneration_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-speed_tipped_arrow"></a>Pfeil der Schnelligkeit
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -2069,12 +2069,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Schnelligkeit](#item-qtcraft-speed_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Schnelligkeit](#item-qtcraft-speed_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Schnelligkeit](#item-qtcraft-speed_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_speed_tipped_arrow"></a>Pfeil der Schnelligkeit (lang)
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -2089,12 +2089,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Schnelligkeit (lang)](#item-qtcraft-long_speed_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Schnelligkeit (lang)](#item-qtcraft-long_speed_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Schnelligkeit (lang)](#item-qtcraft-long_speed_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-strong_speed_tipped_arrow"></a>Pfeil der Schnelligkeit II
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -2109,12 +2109,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Schnelligkeit II](#item-qtcraft-strong_speed_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Schnelligkeit II](#item-qtcraft-strong_speed_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Schnelligkeit II](#item-qtcraft-strong_speed_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-weakness_tipped_arrow"></a>Pfeil der Schwäche
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -2129,12 +2129,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Schwäche](#item-qtcraft-weakness_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Schwäche](#item-qtcraft-weakness_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Schwäche](#item-qtcraft-weakness_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_weakness_tipped_arrow"></a>Pfeil der Schwäche (lang)
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -2149,12 +2149,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Schwäche (lang)](#item-qtcraft-long_weakness_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Schwäche (lang)](#item-qtcraft-long_weakness_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Schwäche (lang)](#item-qtcraft-long_weakness_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-strength_tipped_arrow"></a>Pfeil der Stärke
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -2169,12 +2169,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Stärke](#item-qtcraft-strength_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Stärke](#item-qtcraft-strength_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Stärke](#item-qtcraft-strength_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_strength_tipped_arrow"></a>Pfeil der Stärke (lang)
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -2189,12 +2189,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Stärke (lang)](#item-qtcraft-long_strength_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Stärke (lang)](#item-qtcraft-long_strength_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Stärke (lang)](#item-qtcraft-long_strength_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-strong_strength_tipped_arrow"></a>Pfeil der Stärke II
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -2209,12 +2209,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Stärke II](#item-qtcraft-strong_strength_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Stärke II](#item-qtcraft-strong_strength_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Stärke II](#item-qtcraft-strong_strength_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-invisibility_tipped_arrow"></a>Pfeil der Unsichtbarkeit
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -2229,12 +2229,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Unsichtbarkeit](#item-qtcraft-invisibility_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Unsichtbarkeit](#item-qtcraft-invisibility_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Unsichtbarkeit](#item-qtcraft-invisibility_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_invisibility_tipped_arrow"></a>Pfeil der Unsichtbarkeit (lang)
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -2249,12 +2249,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Unsichtbarkeit (lang)](#item-qtcraft-long_invisibility_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Unsichtbarkeit (lang)](#item-qtcraft-long_invisibility_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Unsichtbarkeit (lang)](#item-qtcraft-long_invisibility_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-poison_tipped_arrow"></a>Pfeil der Vergiftung
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -2269,12 +2269,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Vergiftung](#item-qtcraft-poison_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Vergiftung](#item-qtcraft-poison_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Vergiftung](#item-qtcraft-poison_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_poison_tipped_arrow"></a>Pfeil der Vergiftung (lang)
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -2289,12 +2289,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Vergiftung (lang)](#item-qtcraft-long_poison_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Vergiftung (lang)](#item-qtcraft-long_poison_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Vergiftung (lang)](#item-qtcraft-long_poison_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-strong_poison_tipped_arrow"></a>Pfeil der Vergiftung II
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -2309,12 +2309,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Vergiftung II](#item-qtcraft-strong_poison_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Vergiftung II](#item-qtcraft-strong_poison_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Vergiftung II](#item-qtcraft-strong_poison_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-water_breathing_tipped_arrow"></a>Pfeil der Wasseratmung
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -2329,12 +2329,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Wasseratmung](#item-qtcraft-water_breathing_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Wasseratmung](#item-qtcraft-water_breathing_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Wasseratmung](#item-qtcraft-water_breathing_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_water_breathing_tipped_arrow"></a>Pfeil der Wasseratmung (lang)
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -2349,12 +2349,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil der Wasseratmung (lang)](#item-qtcraft-long_water_breathing_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank der Wasseratmung (lang)](#item-qtcraft-long_water_breathing_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank der Wasseratmung (lang)](#item-qtcraft-long_water_breathing_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-slow_falling_tipped_arrow"></a>Pfeil des sanften Falls
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -2369,12 +2369,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil des sanften Falls](#item-qtcraft-slow_falling_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank des sanften Falls](#item-qtcraft-slow_falling_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank des sanften Falls](#item-qtcraft-slow_falling_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_slow_falling_tipped_arrow"></a>Pfeil des sanften Falls (lang)
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -2389,12 +2389,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil des sanften Falls (lang)](#item-qtcraft-long_slow_falling_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank des sanften Falls (lang)](#item-qtcraft-long_slow_falling_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank des sanften Falls (lang)](#item-qtcraft-long_slow_falling_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-harming_tipped_arrow"></a>Pfeil des Schadens
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -2409,12 +2409,12 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil des Schadens](#item-qtcraft-harming_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank des Schadens](#item-qtcraft-harming_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank des Schadens](#item-qtcraft-harming_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-strong_harming_tipped_arrow"></a>Pfeil des Schadens II
 
-Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Wurftrank ergeben acht davon.
+Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des Tranks, anhaltende Wirkungen für ein Achtel ihrer Zeit. Acht Pfeile rund um einen Verweiltrank ergeben acht davon.
 
 | | |
 |---|---|
@@ -2429,7 +2429,7 @@ Schieß ihn mit einem Bogen oder Spender: Was er trifft, bekommt die Wirkung des
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | 8 × [Pfeil des Schadens II](#item-qtcraft-strong_harming_tipped_arrow) |
-| [Pfeil](#item-qtcraft-arrow) | [Wurftrank des Schadens II](#item-qtcraft-strong_harming_splash_potion) | [Pfeil](#item-qtcraft-arrow) |  |
+| [Pfeil](#item-qtcraft-arrow) | [Verweiltrank des Schadens II](#item-qtcraft-strong_harming_lingering_potion) | [Pfeil](#item-qtcraft-arrow) |  |
 | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) | [Pfeil](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-item_frame"></a>Rahmen
@@ -2676,14 +2676,15 @@ Die Schalenplatte einer Schalenwacht. Zwei davon um eine Truhe ergeben eine Scha
 
 [Schalenwacht](creatures.md#mob-qtcraft-shellward) (50 %)
 
-### <a id="item-qtcraft-shade_breath"></a>Schattenatem
+### <a id="item-qtcraft-shade_breath"></a>Schattenatem in der Flasche
 
-Der Atem des Schattendrachen, eine Wolke auf dem Boden, die jedem schadet, der darin steht.
+Der Atem des Schattendrachen in einer Flasche. Benutze eine Glasflasche nahe einer Wolke, die der Drache ausgeatmet hat, um etwas davon einzufangen; im Braustand macht er aus Wurftränken Verweiltränke und lässt seine Flasche zurück.
 
 | | |
 |---|---|
 | ID | `qtcraft:shade_breath` |
 | Stapelgröße | 64 |
+| Danach | [Glasflasche](#item-qtcraft-glass_bottle) |
 
 ### <a id="item-qtcraft-shade_eye"></a>Schattenauge
 
@@ -3507,7 +3508,7 @@ Eine Melonenscheibe in acht Goldnuggets, die Zutat für Heiltränke.
 
 ### <a id="item-qtcraft-thick_lingering_potion"></a>Verweiltrank der Dicke
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
@@ -3516,115 +3517,163 @@ Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit
 
 ### <a id="item-qtcraft-fire_resistance_lingering_potion"></a>Verweiltrank der Feuerresistenz
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:fire_resistance_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Feuerresistenz](#item-qtcraft-fire_resistance_tipped_arrow)
+
 ### <a id="item-qtcraft-long_fire_resistance_lingering_potion"></a>Verweiltrank der Feuerresistenz (lang)
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_fire_resistance_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Feuerresistenz (lang)](#item-qtcraft-long_fire_resistance_tipped_arrow)
+
 ### <a id="item-qtcraft-healing_lingering_potion"></a>Verweiltrank der Heilung
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:healing_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Heilung](#item-qtcraft-healing_tipped_arrow)
+
 ### <a id="item-qtcraft-strong_healing_lingering_potion"></a>Verweiltrank der Heilung II
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:strong_healing_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Heilung II](#item-qtcraft-strong_healing_tipped_arrow)
+
 ### <a id="item-qtcraft-slowness_lingering_potion"></a>Verweiltrank der Langsamkeit
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:slowness_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Langsamkeit](#item-qtcraft-slowness_tipped_arrow)
+
 ### <a id="item-qtcraft-long_slowness_lingering_potion"></a>Verweiltrank der Langsamkeit (lang)
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_slowness_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Langsamkeit (lang)](#item-qtcraft-long_slowness_tipped_arrow)
+
 ### <a id="item-qtcraft-strong_slowness_lingering_potion"></a>Verweiltrank der Langsamkeit II
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:strong_slowness_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Langsamkeit II](#item-qtcraft-strong_slowness_tipped_arrow)
+
 ### <a id="item-qtcraft-night_vision_lingering_potion"></a>Verweiltrank der Nachtsicht
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:night_vision_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Nachtsicht](#item-qtcraft-night_vision_tipped_arrow)
+
 ### <a id="item-qtcraft-long_night_vision_lingering_potion"></a>Verweiltrank der Nachtsicht (lang)
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_night_vision_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Nachtsicht (lang)](#item-qtcraft-long_night_vision_tipped_arrow)
+
 ### <a id="item-qtcraft-regeneration_lingering_potion"></a>Verweiltrank der Regeneration
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:regeneration_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Regeneration](#item-qtcraft-regeneration_tipped_arrow)
+
 ### <a id="item-qtcraft-long_regeneration_lingering_potion"></a>Verweiltrank der Regeneration (lang)
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_regeneration_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Regeneration (lang)](#item-qtcraft-long_regeneration_tipped_arrow)
+
 ### <a id="item-qtcraft-strong_regeneration_lingering_potion"></a>Verweiltrank der Regeneration II
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:strong_regeneration_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Regeneration II](#item-qtcraft-strong_regeneration_tipped_arrow)
+
 ### <a id="item-qtcraft-mundane_lingering_potion"></a>Verweiltrank der Schlichtheit
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
@@ -3633,52 +3682,72 @@ Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit
 
 ### <a id="item-qtcraft-speed_lingering_potion"></a>Verweiltrank der Schnelligkeit
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:speed_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Schnelligkeit](#item-qtcraft-speed_tipped_arrow)
+
 ### <a id="item-qtcraft-long_speed_lingering_potion"></a>Verweiltrank der Schnelligkeit (lang)
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_speed_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Schnelligkeit (lang)](#item-qtcraft-long_speed_tipped_arrow)
+
 ### <a id="item-qtcraft-strong_speed_lingering_potion"></a>Verweiltrank der Schnelligkeit II
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:strong_speed_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Schnelligkeit II](#item-qtcraft-strong_speed_tipped_arrow)
+
 ### <a id="item-qtcraft-weakness_lingering_potion"></a>Verweiltrank der Schwäche
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:weakness_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Schwäche](#item-qtcraft-weakness_tipped_arrow)
+
 ### <a id="item-qtcraft-long_weakness_lingering_potion"></a>Verweiltrank der Schwäche (lang)
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_weakness_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Schwäche (lang)](#item-qtcraft-long_weakness_tipped_arrow)
+
 ### <a id="item-qtcraft-awkward_lingering_potion"></a>Verweiltrank der Seltsamkeit
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
@@ -3687,129 +3756,185 @@ Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit
 
 ### <a id="item-qtcraft-strength_lingering_potion"></a>Verweiltrank der Stärke
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:strength_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Stärke](#item-qtcraft-strength_tipped_arrow)
+
 ### <a id="item-qtcraft-long_strength_lingering_potion"></a>Verweiltrank der Stärke (lang)
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_strength_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Stärke (lang)](#item-qtcraft-long_strength_tipped_arrow)
+
 ### <a id="item-qtcraft-strong_strength_lingering_potion"></a>Verweiltrank der Stärke II
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:strong_strength_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Stärke II](#item-qtcraft-strong_strength_tipped_arrow)
+
 ### <a id="item-qtcraft-invisibility_lingering_potion"></a>Verweiltrank der Unsichtbarkeit
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:invisibility_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Unsichtbarkeit](#item-qtcraft-invisibility_tipped_arrow)
+
 ### <a id="item-qtcraft-long_invisibility_lingering_potion"></a>Verweiltrank der Unsichtbarkeit (lang)
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_invisibility_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Unsichtbarkeit (lang)](#item-qtcraft-long_invisibility_tipped_arrow)
+
 ### <a id="item-qtcraft-poison_lingering_potion"></a>Verweiltrank der Vergiftung
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:poison_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Vergiftung](#item-qtcraft-poison_tipped_arrow)
+
 ### <a id="item-qtcraft-long_poison_lingering_potion"></a>Verweiltrank der Vergiftung (lang)
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_poison_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Vergiftung (lang)](#item-qtcraft-long_poison_tipped_arrow)
+
 ### <a id="item-qtcraft-strong_poison_lingering_potion"></a>Verweiltrank der Vergiftung II
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:strong_poison_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Vergiftung II](#item-qtcraft-strong_poison_tipped_arrow)
+
 ### <a id="item-qtcraft-water_breathing_lingering_potion"></a>Verweiltrank der Wasseratmung
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:water_breathing_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Wasseratmung](#item-qtcraft-water_breathing_tipped_arrow)
+
 ### <a id="item-qtcraft-long_water_breathing_lingering_potion"></a>Verweiltrank der Wasseratmung (lang)
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_water_breathing_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil der Wasseratmung (lang)](#item-qtcraft-long_water_breathing_tipped_arrow)
+
 ### <a id="item-qtcraft-slow_falling_lingering_potion"></a>Verweiltrank des sanften Falls
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:slow_falling_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil des sanften Falls](#item-qtcraft-slow_falling_tipped_arrow)
+
 ### <a id="item-qtcraft-long_slow_falling_lingering_potion"></a>Verweiltrank des sanften Falls (lang)
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_slow_falling_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil des sanften Falls (lang)](#item-qtcraft-long_slow_falling_tipped_arrow)
+
 ### <a id="item-qtcraft-harming_lingering_potion"></a>Verweiltrank des Schadens
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:harming_lingering_potion` |
 | Stapelgröße | 1 |
 
+**Wird verwendet für**
+
+[Pfeil des Schadens](#item-qtcraft-harming_tipped_arrow)
+
 ### <a id="item-qtcraft-strong_harming_lingering_potion"></a>Verweiltrank des Schadens II
 
-Wirf ihn mit der Benutzen-Taste: Er wirkt wie ein Wurftrank ein Viertel der Zeit.
+Wirf ihn mit der Benutzen-Taste: Wo er zerbricht, bleibt bis zu 30 Sekunden eine Wolke, die allen darin seine Wirkung gibt, anhaltende Wirkungen für ein Viertel ihrer Zeit.
 
 | | |
 |---|---|
 | ID | `qtcraft:strong_harming_lingering_potion` |
 | Stapelgröße | 1 |
+
+**Wird verwendet für**
+
+[Pfeil des Schadens II](#item-qtcraft-strong_harming_tipped_arrow)
 
 ### <a id="item-qtcraft-enchanted_book"></a>Verzaubertes Buch
 
@@ -3967,10 +4092,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 | ID | `qtcraft:fire_resistance_splash_potion` |
 | Stapelgröße | 1 |
 
-**Wird verwendet für**
-
-[Pfeil der Feuerresistenz](#item-qtcraft-fire_resistance_tipped_arrow)
-
 ### <a id="item-qtcraft-long_fire_resistance_splash_potion"></a>Wurftrank der Feuerresistenz (lang)
 
 Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er zerbricht, mit der Entfernung schwächer.
@@ -3979,10 +4100,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 |---|---|
 | ID | `qtcraft:long_fire_resistance_splash_potion` |
 | Stapelgröße | 1 |
-
-**Wird verwendet für**
-
-[Pfeil der Feuerresistenz (lang)](#item-qtcraft-long_fire_resistance_tipped_arrow)
 
 ### <a id="item-qtcraft-healing_splash_potion"></a>Wurftrank der Heilung
 
@@ -3993,10 +4110,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 | ID | `qtcraft:healing_splash_potion` |
 | Stapelgröße | 1 |
 
-**Wird verwendet für**
-
-[Pfeil der Heilung](#item-qtcraft-healing_tipped_arrow)
-
 ### <a id="item-qtcraft-strong_healing_splash_potion"></a>Wurftrank der Heilung II
 
 Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er zerbricht, mit der Entfernung schwächer.
@@ -4005,10 +4118,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 |---|---|
 | ID | `qtcraft:strong_healing_splash_potion` |
 | Stapelgröße | 1 |
-
-**Wird verwendet für**
-
-[Pfeil der Heilung II](#item-qtcraft-strong_healing_tipped_arrow)
 
 ### <a id="item-qtcraft-slowness_splash_potion"></a>Wurftrank der Langsamkeit
 
@@ -4019,10 +4128,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 | ID | `qtcraft:slowness_splash_potion` |
 | Stapelgröße | 1 |
 
-**Wird verwendet für**
-
-[Pfeil der Langsamkeit](#item-qtcraft-slowness_tipped_arrow)
-
 ### <a id="item-qtcraft-long_slowness_splash_potion"></a>Wurftrank der Langsamkeit (lang)
 
 Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er zerbricht, mit der Entfernung schwächer.
@@ -4031,10 +4136,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 |---|---|
 | ID | `qtcraft:long_slowness_splash_potion` |
 | Stapelgröße | 1 |
-
-**Wird verwendet für**
-
-[Pfeil der Langsamkeit (lang)](#item-qtcraft-long_slowness_tipped_arrow)
 
 ### <a id="item-qtcraft-strong_slowness_splash_potion"></a>Wurftrank der Langsamkeit II
 
@@ -4045,10 +4146,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 | ID | `qtcraft:strong_slowness_splash_potion` |
 | Stapelgröße | 1 |
 
-**Wird verwendet für**
-
-[Pfeil der Langsamkeit II](#item-qtcraft-strong_slowness_tipped_arrow)
-
 ### <a id="item-qtcraft-night_vision_splash_potion"></a>Wurftrank der Nachtsicht
 
 Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er zerbricht, mit der Entfernung schwächer.
@@ -4057,10 +4154,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 |---|---|
 | ID | `qtcraft:night_vision_splash_potion` |
 | Stapelgröße | 1 |
-
-**Wird verwendet für**
-
-[Pfeil der Nachtsicht](#item-qtcraft-night_vision_tipped_arrow)
 
 ### <a id="item-qtcraft-long_night_vision_splash_potion"></a>Wurftrank der Nachtsicht (lang)
 
@@ -4071,10 +4164,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 | ID | `qtcraft:long_night_vision_splash_potion` |
 | Stapelgröße | 1 |
 
-**Wird verwendet für**
-
-[Pfeil der Nachtsicht (lang)](#item-qtcraft-long_night_vision_tipped_arrow)
-
 ### <a id="item-qtcraft-regeneration_splash_potion"></a>Wurftrank der Regeneration
 
 Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er zerbricht, mit der Entfernung schwächer.
@@ -4083,10 +4172,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 |---|---|
 | ID | `qtcraft:regeneration_splash_potion` |
 | Stapelgröße | 1 |
-
-**Wird verwendet für**
-
-[Pfeil der Regeneration](#item-qtcraft-regeneration_tipped_arrow)
 
 ### <a id="item-qtcraft-long_regeneration_splash_potion"></a>Wurftrank der Regeneration (lang)
 
@@ -4097,10 +4182,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 | ID | `qtcraft:long_regeneration_splash_potion` |
 | Stapelgröße | 1 |
 
-**Wird verwendet für**
-
-[Pfeil der Regeneration (lang)](#item-qtcraft-long_regeneration_tipped_arrow)
-
 ### <a id="item-qtcraft-strong_regeneration_splash_potion"></a>Wurftrank der Regeneration II
 
 Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er zerbricht, mit der Entfernung schwächer.
@@ -4109,10 +4190,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 |---|---|
 | ID | `qtcraft:strong_regeneration_splash_potion` |
 | Stapelgröße | 1 |
-
-**Wird verwendet für**
-
-[Pfeil der Regeneration II](#item-qtcraft-strong_regeneration_tipped_arrow)
 
 ### <a id="item-qtcraft-mundane_splash_potion"></a>Wurftrank der Schlichtheit
 
@@ -4132,10 +4209,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 | ID | `qtcraft:speed_splash_potion` |
 | Stapelgröße | 1 |
 
-**Wird verwendet für**
-
-[Pfeil der Schnelligkeit](#item-qtcraft-speed_tipped_arrow)
-
 ### <a id="item-qtcraft-long_speed_splash_potion"></a>Wurftrank der Schnelligkeit (lang)
 
 Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er zerbricht, mit der Entfernung schwächer.
@@ -4144,10 +4217,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 |---|---|
 | ID | `qtcraft:long_speed_splash_potion` |
 | Stapelgröße | 1 |
-
-**Wird verwendet für**
-
-[Pfeil der Schnelligkeit (lang)](#item-qtcraft-long_speed_tipped_arrow)
 
 ### <a id="item-qtcraft-strong_speed_splash_potion"></a>Wurftrank der Schnelligkeit II
 
@@ -4158,10 +4227,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 | ID | `qtcraft:strong_speed_splash_potion` |
 | Stapelgröße | 1 |
 
-**Wird verwendet für**
-
-[Pfeil der Schnelligkeit II](#item-qtcraft-strong_speed_tipped_arrow)
-
 ### <a id="item-qtcraft-weakness_splash_potion"></a>Wurftrank der Schwäche
 
 Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er zerbricht, mit der Entfernung schwächer.
@@ -4171,10 +4236,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 | ID | `qtcraft:weakness_splash_potion` |
 | Stapelgröße | 1 |
 
-**Wird verwendet für**
-
-[Pfeil der Schwäche](#item-qtcraft-weakness_tipped_arrow)
-
 ### <a id="item-qtcraft-long_weakness_splash_potion"></a>Wurftrank der Schwäche (lang)
 
 Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er zerbricht, mit der Entfernung schwächer.
@@ -4183,10 +4244,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 |---|---|
 | ID | `qtcraft:long_weakness_splash_potion` |
 | Stapelgröße | 1 |
-
-**Wird verwendet für**
-
-[Pfeil der Schwäche (lang)](#item-qtcraft-long_weakness_tipped_arrow)
 
 ### <a id="item-qtcraft-awkward_splash_potion"></a>Wurftrank der Seltsamkeit
 
@@ -4206,10 +4263,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 | ID | `qtcraft:strength_splash_potion` |
 | Stapelgröße | 1 |
 
-**Wird verwendet für**
-
-[Pfeil der Stärke](#item-qtcraft-strength_tipped_arrow)
-
 ### <a id="item-qtcraft-long_strength_splash_potion"></a>Wurftrank der Stärke (lang)
 
 Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er zerbricht, mit der Entfernung schwächer.
@@ -4218,10 +4271,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 |---|---|
 | ID | `qtcraft:long_strength_splash_potion` |
 | Stapelgröße | 1 |
-
-**Wird verwendet für**
-
-[Pfeil der Stärke (lang)](#item-qtcraft-long_strength_tipped_arrow)
 
 ### <a id="item-qtcraft-strong_strength_splash_potion"></a>Wurftrank der Stärke II
 
@@ -4232,10 +4281,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 | ID | `qtcraft:strong_strength_splash_potion` |
 | Stapelgröße | 1 |
 
-**Wird verwendet für**
-
-[Pfeil der Stärke II](#item-qtcraft-strong_strength_tipped_arrow)
-
 ### <a id="item-qtcraft-invisibility_splash_potion"></a>Wurftrank der Unsichtbarkeit
 
 Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er zerbricht, mit der Entfernung schwächer.
@@ -4244,10 +4289,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 |---|---|
 | ID | `qtcraft:invisibility_splash_potion` |
 | Stapelgröße | 1 |
-
-**Wird verwendet für**
-
-[Pfeil der Unsichtbarkeit](#item-qtcraft-invisibility_tipped_arrow)
 
 ### <a id="item-qtcraft-long_invisibility_splash_potion"></a>Wurftrank der Unsichtbarkeit (lang)
 
@@ -4258,10 +4299,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 | ID | `qtcraft:long_invisibility_splash_potion` |
 | Stapelgröße | 1 |
 
-**Wird verwendet für**
-
-[Pfeil der Unsichtbarkeit (lang)](#item-qtcraft-long_invisibility_tipped_arrow)
-
 ### <a id="item-qtcraft-poison_splash_potion"></a>Wurftrank der Vergiftung
 
 Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er zerbricht, mit der Entfernung schwächer.
@@ -4270,10 +4307,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 |---|---|
 | ID | `qtcraft:poison_splash_potion` |
 | Stapelgröße | 1 |
-
-**Wird verwendet für**
-
-[Pfeil der Vergiftung](#item-qtcraft-poison_tipped_arrow)
 
 ### <a id="item-qtcraft-long_poison_splash_potion"></a>Wurftrank der Vergiftung (lang)
 
@@ -4284,10 +4317,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 | ID | `qtcraft:long_poison_splash_potion` |
 | Stapelgröße | 1 |
 
-**Wird verwendet für**
-
-[Pfeil der Vergiftung (lang)](#item-qtcraft-long_poison_tipped_arrow)
-
 ### <a id="item-qtcraft-strong_poison_splash_potion"></a>Wurftrank der Vergiftung II
 
 Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er zerbricht, mit der Entfernung schwächer.
@@ -4296,10 +4325,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 |---|---|
 | ID | `qtcraft:strong_poison_splash_potion` |
 | Stapelgröße | 1 |
-
-**Wird verwendet für**
-
-[Pfeil der Vergiftung II](#item-qtcraft-strong_poison_tipped_arrow)
 
 ### <a id="item-qtcraft-water_breathing_splash_potion"></a>Wurftrank der Wasseratmung
 
@@ -4310,10 +4335,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 | ID | `qtcraft:water_breathing_splash_potion` |
 | Stapelgröße | 1 |
 
-**Wird verwendet für**
-
-[Pfeil der Wasseratmung](#item-qtcraft-water_breathing_tipped_arrow)
-
 ### <a id="item-qtcraft-long_water_breathing_splash_potion"></a>Wurftrank der Wasseratmung (lang)
 
 Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er zerbricht, mit der Entfernung schwächer.
@@ -4322,10 +4343,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 |---|---|
 | ID | `qtcraft:long_water_breathing_splash_potion` |
 | Stapelgröße | 1 |
-
-**Wird verwendet für**
-
-[Pfeil der Wasseratmung (lang)](#item-qtcraft-long_water_breathing_tipped_arrow)
 
 ### <a id="item-qtcraft-slow_falling_splash_potion"></a>Wurftrank des sanften Falls
 
@@ -4336,10 +4353,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 | ID | `qtcraft:slow_falling_splash_potion` |
 | Stapelgröße | 1 |
 
-**Wird verwendet für**
-
-[Pfeil des sanften Falls](#item-qtcraft-slow_falling_tipped_arrow)
-
 ### <a id="item-qtcraft-long_slow_falling_splash_potion"></a>Wurftrank des sanften Falls (lang)
 
 Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er zerbricht, mit der Entfernung schwächer.
@@ -4348,10 +4361,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 |---|---|
 | ID | `qtcraft:long_slow_falling_splash_potion` |
 | Stapelgröße | 1 |
-
-**Wird verwendet für**
-
-[Pfeil des sanften Falls (lang)](#item-qtcraft-long_slow_falling_tipped_arrow)
 
 ### <a id="item-qtcraft-harming_splash_potion"></a>Wurftrank des Schadens
 
@@ -4362,10 +4371,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 | ID | `qtcraft:harming_splash_potion` |
 | Stapelgröße | 1 |
 
-**Wird verwendet für**
-
-[Pfeil des Schadens](#item-qtcraft-harming_tipped_arrow)
-
 ### <a id="item-qtcraft-strong_harming_splash_potion"></a>Wurftrank des Schadens II
 
 Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er zerbricht, mit der Entfernung schwächer.
@@ -4374,10 +4379,6 @@ Wirf ihn mit der Benutzen-Taste: Er trifft alle rund um die Stelle, an der er ze
 |---|---|
 | ID | `qtcraft:strong_harming_splash_potion` |
 | Stapelgröße | 1 |
-
-**Wird verwendet für**
-
-[Pfeil des Schadens II](#item-qtcraft-strong_harming_tipped_arrow)
 
 ### <a id="item-qtcraft-brick"></a>Ziegelstein
 

@@ -9,6 +9,7 @@
 
 #include <QSet>
 
+#include <algorithm>
 #include <cmath>
 
 namespace {
@@ -51,49 +52,75 @@ void QcServerLingering::tick()
     }
 
     QSet<quint32> clouds;
-    for (const QcProjectile &cloud : projectiles.all()) {
+    for (QcProjectile &cloud : projectiles.editableAll()) {
         const QcProjectileDefinition *definition = m_state.content().projectile(cloud.type);
         if (!definition || !definition->linger || cloud.dormant) {
             continue;
         }
         clouds.insert(cloud.id);
         if (cloud.age >= definition->linger->waitSeconds) {
-            apply(cloud, *definition->linger, definition->linger->radiusAt(cloud.age));
+            apply(cloud, *definition->linger);
         }
     }
     // Only the clouds that are still there keep their bodies.
     m_next.removeIf([&clouds](const auto &entry) { return !clouds.contains(static_cast<quint32>(entry.key() >> 32U)); });
 }
 
-void QcServerLingering::apply(const QcProjectile &cloud, const QcLingerDefinition &linger, double radius)
+void QcServerLingering::apply(QcProjectile &cloud, const QcLingerDefinition &linger)
 {
-    const QcStatusEffect effect{.name = linger.effect, .level = linger.level, .ticksLeft = 1, .strength = linger.strength};
-    const QcVec3 &centre = cloud.motion.position;
-    QList<quint32> creatures;
+    const quint32 spared = linger.sparesShooter ? cloud.shooter : 0;
+    const bool byPlayer = std::ranges::any_of(m_state.clients(), [&cloud](const auto &client) { return client->id == cloud.shooter; });
+    const quint32 giver = byPlayer ? cloud.shooter : 0;
+    const QcVec3 centre = cloud.motion.position;
+    // Each body reached shrinks the cloud (radiusOnUse): the ones after it need the smaller radius.
+    const auto reaches = [&](double distance) { return linger.lasts(cloud.age, cloud.shrunk) && distance <= linger.radiusAt(cloud.age, cloud.shrunk); };
+
+    // Giving an effect may remove a creature from the list it was found in: give after the search.
+    QList<std::pair<quint32, double>> creatures;
     for (const QcCreature &mob : m_state.entities().creatures().mobs()) {
-        const std::optional<QcAabb> box = mob.dormant ? std::nullopt : m_state.entities().boxOf(mob);
-        if (mob.id != cloud.shooter && box && inside(centre, radius, linger.height, *box, mob.motion.position)) {
-            creatures.append(mob.id);
+        const std::optional<QcAabb> box = mob.dormant || mob.id == spared ? std::nullopt : m_state.entities().boxOf(mob);
+        if (box && level(centre, linger, *box)) {
+            creatures.append({mob.id, sideways(centre, mob.motion.position)});
         }
     }
-    for (const quint32 id : creatures) {
-        if (due(cloud.id, id, linger.reapplySeconds)) {
-            QcServerEffects::giveCreature(m_state.content(), m_state.entities().creatures(), id, effect);
+    for (const auto &[id, distance] : std::as_const(creatures)) {
+        if (reaches(distance) && due(cloud.id, id, linger.reapplySeconds)) {
+            for (const QcPotionEffect &effect : linger.effects) {
+                QcServerEffects::giveCreature(m_state.content(), m_state.entities().creatures(), id, statusOf(linger, effect, giver));
+            }
+            cloud.shrunk -= linger.radiusOnUse;
         }
     }
+
     for (const auto &client : m_state.clients()) {
-        const std::optional<QcAabb> box = client->hasBody() ? m_state.entities().boxOf(*client) : std::nullopt;
-        if (client->id != cloud.shooter && box && inside(centre, radius, linger.height, *box, client->motion.position)
-            && due(cloud.id, client->id, linger.reapplySeconds)) {
-            QcServerEffects::givePlayer(m_state, *client, effect);
+        const std::optional<QcAabb> box = client->hasBody() && client->id != spared ? m_state.entities().boxOf(*client) : std::nullopt;
+        if (box && level(centre, linger, *box) && reaches(sideways(centre, client->motion.position)) && due(cloud.id, client->id, linger.reapplySeconds)) {
+            for (const QcPotionEffect &effect : linger.effects) {
+                QcServerEffects::givePlayer(m_state, *client, statusOf(linger, effect, giver));
+            }
+            cloud.shrunk -= linger.radiusOnUse;
         }
     }
 }
 
-bool QcServerLingering::inside(const QcVec3 &centre, double radius, double height, const QcAabb &box, const QcVec3 &feet)
+QcStatusEffect QcServerLingering::statusOf(const QcLingerDefinition &linger, const QcPotionEffect &effect, quint32 giver) const
 {
-    const bool level = box.max.y >= centre.y && box.min.y <= centre.y + height;
-    return level && std::hypot(feet.x - centre.x, feet.z - centre.z) <= radius;
+    // An instant effect acts once at the cloud's strength; a lasting one for its time, at least
+    // a tick.
+    const QcEffectDefinition *kind = m_state.content().effect(effect.effect);
+    const bool instant = kind && kind->instant;
+    const int ticks = instant ? 1 : std::max(1, static_cast<int>(std::lround(effect.seconds / QcPhysics::tickDuration)));
+    return {.name = effect.effect, .level = effect.level, .ticksLeft = ticks, .strength = instant ? linger.strength : 1.0, .giver = giver};
+}
+
+bool QcServerLingering::level(const QcVec3 &centre, const QcLingerDefinition &linger, const QcAabb &box)
+{
+    return box.max.y >= centre.y && box.min.y <= centre.y + linger.height;
+}
+
+double QcServerLingering::sideways(const QcVec3 &centre, const QcVec3 &feet)
+{
+    return std::hypot(feet.x - centre.x, feet.z - centre.z);
 }
 
 bool QcServerLingering::due(quint32 cloud, quint32 body, double reapplySeconds)

@@ -4,6 +4,7 @@
 #include "common/content/items/QcProjectileParser.h"
 
 #include "common/content/items/QcEffectDefinition.h"
+#include "common/content/items/QcPotionParser.h"
 #include "common/content/registry/QcJsonFieldReader.h"
 
 #include <QJsonArray>
@@ -95,12 +96,28 @@ std::optional<QcSeekDefinition> parseSeek(const QString &packNamespace, QcJsonFi
     return found;
 }
 
+// The effects of a cloud: "effects" like a potion's, or one "effect" at "level" for a moment.
+QList<QcPotionEffect> parseLingerEffects(const QJsonObject &json, const QString &packNamespace, QcJsonFieldReader &reader)
+{
+    if (json.contains(u"effects"_s)) {
+        return QcPotionParser::parseEffects(json, reader, packNamespace);
+    }
+    QcPotionEffect effect;
+    effect.effect = reader.name(u"effect"_s, packNamespace);
+    effect.level = static_cast<int>(reader.number(u"level"_s, effect.level, 1.0, 10.0));
+    if (effect.effect.isEmpty()) {
+        reader.fail(u"'effect' or 'effects' is required"_s);
+    }
+    return {effect};
+}
+
 // "linger": {"radius", "growth", "height", "waitSeconds", "seconds", "reapplySeconds", "effect",
-// "level", "strength"} (decision E-1233).
+// "level" or "effects", "strength", "radiusOnUse", "sparesShooter", "bottle"} (decisions E-1233,
+// E-1401, E-1402).
 std::optional<QcLingerDefinition> parseLinger(const QString &packNamespace, QcJsonFieldReader &reader)
 {
     std::optional<QcLingerDefinition> found;
-    reader.nestedObject(u"linger"_s, [&](const QJsonObject &, QcJsonFieldReader &nested) {
+    reader.nestedObject(u"linger"_s, [&](const QJsonObject &json, QcJsonFieldReader &nested) {
         QcLingerDefinition linger;
         linger.radius = nested.number(u"radius"_s, linger.radius, 0.1, 32.0);
         linger.growth = nested.number(u"growth"_s, linger.growth, -8.0, 8.0);
@@ -108,12 +125,11 @@ std::optional<QcLingerDefinition> parseLinger(const QString &packNamespace, QcJs
         linger.waitSeconds = nested.number(u"waitSeconds"_s, linger.waitSeconds, 0.0, 60.0);
         linger.seconds = nested.number(u"seconds"_s, linger.seconds, 0.05, 3600.0);
         linger.reapplySeconds = nested.number(u"reapplySeconds"_s, linger.reapplySeconds, 0.05, 60.0);
-        linger.effect = nested.name(u"effect"_s, packNamespace);
-        linger.level = static_cast<int>(nested.number(u"level"_s, linger.level, 1.0, 10.0));
+        linger.effects = parseLingerEffects(json, packNamespace, nested);
         linger.strength = nested.number(u"strength"_s, linger.strength, 0.0, 1.0);
-        if (linger.effect.isEmpty()) {
-            nested.fail(u"'effect' is required"_s);
-        }
+        linger.radiusOnUse = nested.number(u"radiusOnUse"_s, linger.radiusOnUse, -8.0, 0.0);
+        linger.sparesShooter = nested.boolean(u"sparesShooter"_s, linger.sparesShooter);
+        linger.bottle = nested.name(u"bottle"_s, packNamespace);
         found = linger;
     });
     return found;

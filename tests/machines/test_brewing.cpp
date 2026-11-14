@@ -65,13 +65,18 @@ private slots:
         QVERIFY(m_content->projectile(u"qtcraft:speed_lingering_potion"_s));
     }
 
-    void aLingeringPotionLastsAQuarterOfTheTime()
+    void aLingeringPotionLeavesACloudOfAQuarterOfTheTime()
     {
         const QcProjectileDefinition *lingering = m_content->projectile(u"qtcraft:speed_lingering_potion"_s);
         const QcProjectileDefinition *splash = m_content->projectile(u"qtcraft:speed_splash_potion"_s);
         QVERIFY(lingering && splash);
         QCOMPARE(splash->effect(QcHitEffect::effect)->number, 180.0);
-        QCOMPARE(lingering->effect(QcHitEffect::effect)->number, 45.0);
+        QVERIFY(!lingering->effect(QcHitEffect::effect));
+        QCOMPARE(lingering->leaves, u"qtcraft:speed_lingering_potion_cloud"_s);
+        const QcProjectileDefinition *cloud = m_content->projectile(lingering->leaves);
+        QVERIFY(cloud && cloud->linger);
+        QCOMPARE(cloud->linger->effects.size(), 1);
+        QCOMPARE(cloud->linger->effects.constFirst().seconds, 45.0);
     }
 
     void theRecipesOfTheRoleModel_data()
@@ -104,6 +109,11 @@ private slots:
             {"long_speed_potion", "glowstone_dust", ""},
             {"strong_speed_potion", "signal_dust", ""},
             {"speed_splash_potion", "gunpowder", ""},
+            {"speed_splash_potion", "shade_breath", "speed_lingering_potion"},
+            {"strong_harming_splash_potion", "shade_breath", "strong_harming_lingering_potion"},
+            {"speed_potion", "shade_breath", ""},
+            {"speed_lingering_potion", "shade_breath", ""},
+            {"speed_lingering_potion", "fermented_spider_eye", "slowness_lingering_potion"},
             {"awkward_potion", "nether_wart", ""},
             {"healing_potion", "signal_dust", ""},
         };
@@ -135,6 +145,10 @@ private slots:
         QVERIFY(refused(R"({"name":"a","ingredient":"sugar"})"));
         QVERIFY(refused(R"({"name":"a","ingredient":"sugar","variant":"long","form":"splash"})"));
         QVERIFY(refused(R"({"name":"a","ingredient":"sugar","form":"drink"})"));
+        QVERIFY(refused(R"({"name":"a","ingredient":"sugar","form":"splash","from":"splash"})"));
+        QVERIFY(refused(R"({"name":"a","ingredient":"sugar","variant":"long","from":"splash"})"));
+        QVERIFY(refused(R"({"name":"a","ingredient":"sugar","form":"lingering","from":"cloud"})"));
+        QVERIFY(!refused(R"({"name":"a","ingredient":"sugar","form":"lingering","from":"splash"})"));
         QVERIFY(refused(R"({"name":"a","ingredient":"sugar","base":"water"})"));
         QVERIFY(!refused(R"({"name":"a","ingredient":"sugar","base":"water","result":"thick"})"));
     }

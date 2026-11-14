@@ -215,7 +215,11 @@ Nearly every potion starts as a water bottle with nether wart, which makes an od
 
 Signal dust makes a potion last longer, glowstone dust makes it stronger but shorter; a potion is either one or the other. Gunpowder turns a potion into a splash potion, which reaches everyone around where it breaks, less with the distance. A fermented spider eye turns a potion around: swiftness into slowness, healing and poison into harming, night vision into invisibility.
 
-Lingering potions exist as items but cannot be brewed yet; thrown, they act like a splash potion for a quarter of the time.
+**Lingering potions**
+
+The shade dragon's breath lies on the ground as a violet cloud. Use a glass bottle near the cloud, wherever you aim, to fill it with shade breath; each bottle makes the cloud a little smaller. In a brewing stand, shade breath turns splash potions into lingering potions, and the empty bottle stays in the ingredient slot (or drops out while more breath is left).
+
+A thrown lingering potion leaves a cloud of radius 3 where it breaks. After half a second it gives its effect to everyone in it, the thrower too, once a second at most: lasting effects for a quarter of their time, healing and harming at half strength. Each time it reaches someone it shrinks by half a block, and it shrinks by itself until it is gone after 30 seconds at the latest. Eight arrows around a lingering potion make tipped arrows.
 
 **Water from the cauldron**
 
@@ -229,7 +233,7 @@ A villager who claims a brewing stand becomes a cleric in a dark red robe. Churc
 
 **See also**
 
-[Brewing stand](blocks.md#block-qtcraft-brewing_stand), [Ember Dust](items.md#item-qtcraft-ember_dust), [Nether wart](items.md#item-qtcraft-nether_wart), [Glass bottle](items.md#item-qtcraft-glass_bottle), [Arrow of poison](items.md#item-qtcraft-poison_tipped_arrow), [Water bottle](items.md#item-qtcraft-water_bottle), [Cauldron](blocks.md#block-qtcraft-cauldron), [Fermented spider eye](items.md#item-qtcraft-fermented_spider_eye), [Gilded melon slice](items.md#item-qtcraft-gilded_melon_slice), [Golden carrot](food.md#item-qtcraft-golden_carrot), [Magma Cream](items.md#item-qtcraft-magma_cream), [Wailer Tear](items.md#item-qtcraft-wailer_tear), [Witch](creatures.md#mob-qtcraft-witch), [Potion of water breathing](items.md#item-qtcraft-water_breathing_potion)
+[Brewing stand](blocks.md#block-qtcraft-brewing_stand), [Ember Dust](items.md#item-qtcraft-ember_dust), [Nether wart](items.md#item-qtcraft-nether_wart), [Glass bottle](items.md#item-qtcraft-glass_bottle), [Bottled Shade Breath](items.md#item-qtcraft-shade_breath), [Lingering potion of poison](items.md#item-qtcraft-poison_lingering_potion), [Arrow of poison](items.md#item-qtcraft-poison_tipped_arrow), [Water bottle](items.md#item-qtcraft-water_bottle), [Cauldron](blocks.md#block-qtcraft-cauldron), [Fermented spider eye](items.md#item-qtcraft-fermented_spider_eye), [Gilded melon slice](items.md#item-qtcraft-gilded_melon_slice), [Golden carrot](food.md#item-qtcraft-golden_carrot), [Magma Cream](items.md#item-qtcraft-magma_cream), [Wailer Tear](items.md#item-qtcraft-wailer_tear), [Witch](creatures.md#mob-qtcraft-witch), [Potion of water breathing](items.md#item-qtcraft-water_breathing_potion)
 
 ### <a id="chapter-qtcraft-hunger"></a>Food and hunger
 
@@ -631,7 +635,7 @@ Arrows fall in an arc and slow down, much faster in water. A hit deals more dama
 
 **Tipped arrows**
 
-Eight arrows around a splash potion in the crafting grid make eight tipped arrows of that potion, its long and strong kinds too. The bottle is used up. Bows and dispensers shoot them like any arrow. What a tipped arrow hits takes the arrow's damage and gets the potion's effect for an eighth of its time: a poison arrow poisons for about five and a half seconds, and instant effects like healing and harming act at once. A stuck tipped arrow gives itself back when you pick it up.
+Eight arrows around a lingering potion in the crafting grid make eight tipped arrows of that potion, its long and strong kinds too. The bottle is used up. Bows and dispensers shoot them like any arrow. What a tipped arrow hits takes the arrow's damage and gets the potion's effect for an eighth of its time: a poison arrow poisons for about five and a half seconds, and instant effects like healing and harming act at once. A stuck tipped arrow gives itself back when you pick it up.
 
 **Throwing**
 

@@ -17,17 +17,27 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
-// A lingering potion lasts a quarter of the drink's time, as the reference's cloud gives it.
+// A lingering potion's cloud gives a quarter of the drink's time, an instant effect at half its
+// strength (the reference's area effect cloud of a lingering potion, decision E-1401).
 constexpr double lingeringShare = 0.25;
+constexpr double cloudStrength = 0.5;
+// The reference's cloud: radius 3 that shrinks to nothing over 30 s after a wait of 10 ticks, half
+// a block high, 0.5 smaller for each body it reaches, again on a body after 20 ticks.
+constexpr double cloudRadius = 3.0;
+constexpr double cloudSeconds = 30.0;
+constexpr double cloudWaitSeconds = 0.5;
+constexpr double cloudHeight = 0.5;
+constexpr double cloudRadiusOnUse = -0.5;
+constexpr double cloudReapplySeconds = 1.0;
 // How an instant effect travels in a hit entry, which needs a duration.
 constexpr double instantSeconds = 1.0;
 // A tipped arrow gives the eighth part of the drink's time, at least one tick (decision E-1101).
 constexpr double tippedShare = 0.125;
 // The arrows one potion tips, around it in the crafting grid.
 constexpr int tippedArrows = 8;
-// The form a tipped arrow is made from: the reference's lingering potion needs the End, the splash
-// potion is the last step there is until then (decision E-1100).
-constexpr QcPotionForm tippingForm = QcPotionForm::Splash;
+// The form a tipped arrow is made from: the reference's lingering potion (decisions E-1100,
+// E-1403).
+constexpr QcPotionForm tippingForm = QcPotionForm::Lingering;
 // The form's name in the texts of a tipped arrow.
 constexpr auto tippedForm = "tipped";
 // The plain arrow: its flight and hit go to every tipped arrow, its tag makes them ammunition.
@@ -137,26 +147,87 @@ QJsonObject itemJson(const QcPotionDefinition &potion, QcPotionForm form, const 
     return json;
 }
 
-// The projectile file of a thrown `form` of `potion`, as the splash potions of decision E-624.
+// The name of the cloud the lingering potion `name` leaves.
+QString cloudName(const QString &name)
+{
+    return name + u"_cloud"_s;
+}
+
+// The projectile file of a thrown `form` of `potion`: a splash potion as in decision E-624, a
+// lingering one breaks and leaves its cloud (decision E-1401).
 QJsonObject projectileJson(const QcContentRegistry &registry, const QcPotionDefinition &potion, QcPotionForm form, const QString &name)
 {
-    QJsonArray onHit{QJsonObject{{u"type"_s, u"splash"_s}, {u"radius"_s, 4.0}}};
-    const double share = form == QcPotionForm::Lingering ? lingeringShare : 1.0;
-    for (const QcPotionEffect &effect : potion.effects) {
-        const QcEffectDefinition *kind = registry.effect(effect.effect);
-        const double seconds = kind && kind->instant ? instantSeconds : effect.seconds * share;
-        onHit.append(QJsonObject{{u"type"_s, u"effect"_s}, {u"effect"_s, effect.effect}, {u"seconds"_s, seconds}, {u"level"_s, effect.level}});
+    QJsonArray onHit;
+    if (form == QcPotionForm::Splash) {
+        onHit.append(QJsonObject{{u"type"_s, u"splash"_s}, {u"radius"_s, 4.0}});
+        for (const QcPotionEffect &effect : potion.effects) {
+            const QcEffectDefinition *kind = registry.effect(effect.effect);
+            const double seconds = kind && kind->instant ? instantSeconds : effect.seconds;
+            onHit.append(QJsonObject{{u"type"_s, u"effect"_s}, {u"effect"_s, effect.effect}, {u"seconds"_s, seconds}, {u"level"_s, effect.level}});
+        }
     }
     onHit.append(QJsonObject{{u"type"_s, u"break"_s}, {u"sound"_s, u"block.glass.break"_s}});
-    return {{u"name"_s, name},
+    QJsonObject json{{u"name"_s, name},
+                     {u"item"_s, name},
+                     {u"gravity"_s, 20.0},
+                     {u"drag"_s, 0.2},
+                     {u"waterDrag"_s, 10.0},
+                     {u"onHit"_s, onHit},
+                     {u"size"_s, 0.25},
+                     {u"flightSeconds"_s, 60.0},
+                     {u"sticks"_s, false}};
+    if (form == QcPotionForm::Lingering) {
+        json.insert(u"leaves"_s, cloudName(name));
+    }
+    return json;
+}
+
+// The file of the cloud the lingering potion `name` of `potion` leaves (decision E-1401): it lies
+// where the bottle broke and gives the potion's effects for a quarter of their time.
+QJsonObject cloudJson(const QcPotionDefinition &potion, const QString &name)
+{
+    QJsonArray effects;
+    for (const QcPotionEffect &effect : potion.effects) {
+        effects.append(QJsonObject{{u"effect"_s, effect.effect}, {u"seconds"_s, effect.seconds * lingeringShare}, {u"level"_s, effect.level}});
+    }
+    const QJsonObject linger{{u"radius"_s, cloudRadius},
+                             {u"growth"_s, -cloudRadius / cloudSeconds},
+                             {u"height"_s, cloudHeight},
+                             {u"waitSeconds"_s, cloudWaitSeconds},
+                             {u"seconds"_s, cloudSeconds},
+                             {u"reapplySeconds"_s, cloudReapplySeconds},
+                             {u"effects"_s, effects},
+                             {u"strength"_s, cloudStrength},
+                             {u"radiusOnUse"_s, cloudRadiusOnUse}};
+    return {{u"name"_s, cloudName(name)},
             {u"item"_s, name},
-            {u"gravity"_s, 20.0},
-            {u"drag"_s, 0.2},
-            {u"waterDrag"_s, 10.0},
-            {u"onHit"_s, onHit},
-            {u"size"_s, 0.25},
-            {u"flightSeconds"_s, 60.0},
+            {u"gravity"_s, 0.0},
+            {u"drag"_s, 0.0},
+            {u"waterDrag"_s, 0.0},
+            {u"onHit"_s, QJsonArray{QJsonObject{{u"type"_s, u"break"_s}}}},
+            {u"linger"_s, linger},
+            {u"size"_s, 0.5},
             {u"sticks"_s, false}};
+}
+
+// Registers the projectile of a thrown `form` of `potion` named `name`, with the cloud of a
+// lingering one, unless a pack defined them; the error is the warning.
+QcStatus addProjectile(QcContentRegistry &registry, const QcPotionDefinition &potion, QcPotionForm form, const QString &name)
+{
+    const QString packNamespace = namespaceOf(name);
+    if (form == QcPotionForm::Lingering && !registry.projectile(cloudName(name))) {
+        QcResult<QcProjectileDefinition> cloud = QcContentParser::parseProjectile(cloudJson(potion, name), packNamespace);
+        if (!cloud) {
+            return qcError(cloud.error());
+        }
+        registry.registerProjectile(std::move(*cloud));
+    }
+    QcResult<QcProjectileDefinition> projectile = QcContentParser::parseProjectile(projectileJson(registry, potion, form, name), packNamespace);
+    if (!projectile) {
+        return qcError(projectile.error());
+    }
+    registry.registerProjectile(std::move(*projectile));
+    return {};
 }
 
 // Registers the item of `form` of `potion` unless a pack defined it; the error is the warning.
@@ -170,11 +241,9 @@ QcResult<QcItemId> addItem(QcContentRegistry &registry, const QcPotionDefinition
     const QString packNamespace = namespaceOf(name);
     const QString key = u"item.%1.%2"_s.arg(packNamespace, localPart(name));
     if (form != QcPotionForm::Drink) {
-        QcResult<QcProjectileDefinition> projectile = QcContentParser::parseProjectile(projectileJson(registry, potion, form, name), packNamespace);
-        if (!projectile) {
+        if (const QcStatus projectile = addProjectile(registry, potion, form, name); !projectile) {
             return qcError(projectile.error());
         }
-        registry.registerProjectile(std::move(*projectile));
     }
     QcResult<QcItemDefinition> item = QcContentParser::parseItem(itemJson(potion, form, name, key), packNamespace);
     if (!item) {

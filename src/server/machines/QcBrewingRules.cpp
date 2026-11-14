@@ -3,6 +3,8 @@
 
 #include "server/machines/QcBrewingRules.h"
 
+#include "common/gameplay/QcCrafting.h"
+
 #include <algorithm>
 
 namespace {
@@ -40,7 +42,7 @@ std::optional<QcItemId> QcBrewingRules::resultOf(const QcBrewingRecipe &recipe, 
         });
         return variant == catalog.potions().end() ? std::nullopt : catalog.itemOf(variant->name, form);
     }
-    return form == QcPotionForm::Drink ? catalog.itemOf(potion.name, recipe.form) : std::nullopt;
+    return form == recipe.from ? catalog.itemOf(potion.name, recipe.form) : std::nullopt;
 }
 
 void QcBrewingRules::addRecipe(const QcBrewingRecipe &recipe)
@@ -103,8 +105,11 @@ void QcBrewingRules::finishBrew(Machine &machine) const
         }
     }
 
+    // An ingredient in a container leaves it (dragon's breath its bottle, decision E-1400): in
+    // the slot when that was the last one, else the stand spills it (tick).
     QcItemStack &used = machine.stacks[ingredientSlot];
-    used = used.count > 1 ? used.withCount(used.count - 1) : QcItemStack();
+    const std::optional<QcItemId> remainder = QcCrafting::remainderOf(*m_content, ingredient);
+    used = used.count > 1 ? used.withCount(used.count - 1) : (remainder ? QcItemStack{*remainder, 1, 0} : QcItemStack());
 }
 
 QcBrewingRules::Step QcBrewingRules::step(Machine &machine, const QcBrewerDefinition &brewer, double dt) const
@@ -160,12 +165,18 @@ QcBrewingRules::Changes QcBrewingRules::tick(QcBlockEntities &entities, const Qc
             return;
         }
 
+        const QcItemStack ingredient = machine.stacks[ingredientSlot];
         const Step step = this->step(machine, *definition->brewing, dt);
         if (step != Step::Nothing) {
             changes.slotsChanged.append(machine.pos);
         }
         if (step == Step::Brewed) {
             changes.brewed.append(machine.pos);
+            // More of the ingredient stays in the slot: its container falls out (decision E-1400).
+            const std::optional<QcItemId> remainder = ingredient.count > 1 ? QcCrafting::remainderOf(*m_content, ingredient.item) : std::nullopt;
+            if (remainder) {
+                changes.spilled.append({machine.pos, QcItemStack{*remainder, 1, 0}});
+            }
         }
     });
     return changes;

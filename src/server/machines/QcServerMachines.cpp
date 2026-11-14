@@ -30,6 +30,9 @@ void QcServerMachines::tick()
     for (const QcBlockPos &pos : brewing.brewed) {
         playBrewedSound(pos);
     }
+    for (const auto &[pos, stack] : brewing.spilled) {
+        m_blocks.dropStacks({stack}, pos);
+    }
     showBottles();
     playMachineSounds();
 }

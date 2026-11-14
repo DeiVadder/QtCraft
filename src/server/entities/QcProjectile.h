@@ -61,4 +61,8 @@ struct QcProjectile : QcEntity
     /*! Where a projectile that seeks a structure flies (QcSeekDefinition, decision E-1200); unused
         by a ballistic one. */
     QcVec3 target{};
+    /*! The metres of radius a cloud (QcLingerDefinition) lost to the bodies it reached and to
+        glass bottles (decisions E-1401, E-1402); 0 for any other projectile. Not saved: clouds
+        are transient. */
+    double shrunk = 0.0;
 };

@@ -55,7 +55,7 @@ Shot from a bow. Its damage grows with its speed; armour takes part of it. Arrow
 
 ### <a id="item-qtcraft-fire_resistance_tipped_arrow"></a>Arrow of fire resistance
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -70,12 +70,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of fire resistance](#item-qtcraft-fire_resistance_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of fire resistance](#item-qtcraft-fire_resistance_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of fire resistance](#item-qtcraft-fire_resistance_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_fire_resistance_tipped_arrow"></a>Arrow of fire resistance (long)
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -90,12 +90,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of fire resistance (long)](#item-qtcraft-long_fire_resistance_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of fire resistance (long)](#item-qtcraft-long_fire_resistance_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of fire resistance (long)](#item-qtcraft-long_fire_resistance_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-harming_tipped_arrow"></a>Arrow of harming
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -110,12 +110,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of harming](#item-qtcraft-harming_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of harming](#item-qtcraft-harming_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of harming](#item-qtcraft-harming_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-strong_harming_tipped_arrow"></a>Arrow of harming II
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -130,12 +130,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of harming II](#item-qtcraft-strong_harming_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of harming II](#item-qtcraft-strong_harming_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of harming II](#item-qtcraft-strong_harming_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-healing_tipped_arrow"></a>Arrow of healing
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -150,12 +150,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of healing](#item-qtcraft-healing_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of healing](#item-qtcraft-healing_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of healing](#item-qtcraft-healing_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-strong_healing_tipped_arrow"></a>Arrow of healing II
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -170,12 +170,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of healing II](#item-qtcraft-strong_healing_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of healing II](#item-qtcraft-strong_healing_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of healing II](#item-qtcraft-strong_healing_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-invisibility_tipped_arrow"></a>Arrow of invisibility
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -190,12 +190,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of invisibility](#item-qtcraft-invisibility_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of invisibility](#item-qtcraft-invisibility_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of invisibility](#item-qtcraft-invisibility_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_invisibility_tipped_arrow"></a>Arrow of invisibility (long)
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -210,12 +210,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of invisibility (long)](#item-qtcraft-long_invisibility_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of invisibility (long)](#item-qtcraft-long_invisibility_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of invisibility (long)](#item-qtcraft-long_invisibility_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-night_vision_tipped_arrow"></a>Arrow of night vision
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -230,12 +230,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of night vision](#item-qtcraft-night_vision_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of night vision](#item-qtcraft-night_vision_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of night vision](#item-qtcraft-night_vision_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_night_vision_tipped_arrow"></a>Arrow of night vision (long)
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -250,12 +250,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of night vision (long)](#item-qtcraft-long_night_vision_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of night vision (long)](#item-qtcraft-long_night_vision_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of night vision (long)](#item-qtcraft-long_night_vision_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-poison_tipped_arrow"></a>Arrow of poison
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -270,12 +270,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of poison](#item-qtcraft-poison_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of poison](#item-qtcraft-poison_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of poison](#item-qtcraft-poison_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_poison_tipped_arrow"></a>Arrow of poison (long)
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -290,12 +290,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of poison (long)](#item-qtcraft-long_poison_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of poison (long)](#item-qtcraft-long_poison_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of poison (long)](#item-qtcraft-long_poison_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-strong_poison_tipped_arrow"></a>Arrow of poison II
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -310,12 +310,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of poison II](#item-qtcraft-strong_poison_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of poison II](#item-qtcraft-strong_poison_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of poison II](#item-qtcraft-strong_poison_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-regeneration_tipped_arrow"></a>Arrow of regeneration
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -330,12 +330,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of regeneration](#item-qtcraft-regeneration_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of regeneration](#item-qtcraft-regeneration_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of regeneration](#item-qtcraft-regeneration_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_regeneration_tipped_arrow"></a>Arrow of regeneration (long)
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -350,12 +350,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of regeneration (long)](#item-qtcraft-long_regeneration_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of regeneration (long)](#item-qtcraft-long_regeneration_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of regeneration (long)](#item-qtcraft-long_regeneration_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-strong_regeneration_tipped_arrow"></a>Arrow of regeneration II
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -370,12 +370,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of regeneration II](#item-qtcraft-strong_regeneration_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of regeneration II](#item-qtcraft-strong_regeneration_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of regeneration II](#item-qtcraft-strong_regeneration_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-slow_falling_tipped_arrow"></a>Arrow of slow falling
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -390,12 +390,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of slow falling](#item-qtcraft-slow_falling_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of slow falling](#item-qtcraft-slow_falling_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of slow falling](#item-qtcraft-slow_falling_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_slow_falling_tipped_arrow"></a>Arrow of slow falling (long)
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -410,12 +410,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of slow falling (long)](#item-qtcraft-long_slow_falling_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of slow falling (long)](#item-qtcraft-long_slow_falling_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of slow falling (long)](#item-qtcraft-long_slow_falling_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-slowness_tipped_arrow"></a>Arrow of slowness
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -430,12 +430,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of slowness](#item-qtcraft-slowness_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of slowness](#item-qtcraft-slowness_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of slowness](#item-qtcraft-slowness_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_slowness_tipped_arrow"></a>Arrow of slowness (long)
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -450,12 +450,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of slowness (long)](#item-qtcraft-long_slowness_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of slowness (long)](#item-qtcraft-long_slowness_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of slowness (long)](#item-qtcraft-long_slowness_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-strong_slowness_tipped_arrow"></a>Arrow of slowness II
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -470,12 +470,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of slowness II](#item-qtcraft-strong_slowness_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of slowness II](#item-qtcraft-strong_slowness_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of slowness II](#item-qtcraft-strong_slowness_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-strength_tipped_arrow"></a>Arrow of strength
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -490,12 +490,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of strength](#item-qtcraft-strength_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of strength](#item-qtcraft-strength_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of strength](#item-qtcraft-strength_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_strength_tipped_arrow"></a>Arrow of strength (long)
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -510,12 +510,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of strength (long)](#item-qtcraft-long_strength_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of strength (long)](#item-qtcraft-long_strength_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of strength (long)](#item-qtcraft-long_strength_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-strong_strength_tipped_arrow"></a>Arrow of strength II
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -530,12 +530,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of strength II](#item-qtcraft-strong_strength_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of strength II](#item-qtcraft-strong_strength_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of strength II](#item-qtcraft-strong_strength_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-speed_tipped_arrow"></a>Arrow of swiftness
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -550,12 +550,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of swiftness](#item-qtcraft-speed_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of swiftness](#item-qtcraft-speed_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of swiftness](#item-qtcraft-speed_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_speed_tipped_arrow"></a>Arrow of swiftness (long)
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -570,12 +570,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of swiftness (long)](#item-qtcraft-long_speed_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of swiftness (long)](#item-qtcraft-long_speed_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of swiftness (long)](#item-qtcraft-long_speed_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-strong_speed_tipped_arrow"></a>Arrow of swiftness II
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -590,12 +590,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of swiftness II](#item-qtcraft-strong_speed_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of swiftness II](#item-qtcraft-strong_speed_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of swiftness II](#item-qtcraft-strong_speed_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-water_breathing_tipped_arrow"></a>Arrow of water breathing
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -610,12 +610,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of water breathing](#item-qtcraft-water_breathing_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of water breathing](#item-qtcraft-water_breathing_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of water breathing](#item-qtcraft-water_breathing_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_water_breathing_tipped_arrow"></a>Arrow of water breathing (long)
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -630,12 +630,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of water breathing (long)](#item-qtcraft-long_water_breathing_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of water breathing (long)](#item-qtcraft-long_water_breathing_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of water breathing (long)](#item-qtcraft-long_water_breathing_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-weakness_tipped_arrow"></a>Arrow of weakness
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -650,12 +650,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of weakness](#item-qtcraft-weakness_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of weakness](#item-qtcraft-weakness_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of weakness](#item-qtcraft-weakness_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_weakness_tipped_arrow"></a>Arrow of weakness (long)
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -670,7 +670,7 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of weakness (long)](#item-qtcraft-long_weakness_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of weakness (long)](#item-qtcraft-long_weakness_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of weakness (long)](#item-qtcraft-long_weakness_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-birch_boat"></a>Birch Boat
@@ -821,6 +821,16 @@ Paper bound in leather.
 **Dropped by**
 
 [Bookshelf](blocks.md#block-qtcraft-bookshelf) (3×)
+
+### <a id="item-qtcraft-shade_breath"></a>Bottled Shade Breath
+
+The breath of the shade dragon in a bottle. Use a glass bottle near a cloud the dragon breathed to catch some; in a brewing stand it turns splash potions into lingering potions and leaves its bottle.
+
+| | |
+|---|---|
+| ID | `qtcraft:shade_breath` |
+| Stack size | 64 |
+| Afterwards | [Glass bottle](#item-qtcraft-glass_bottle) |
 
 ### <a id="item-qtcraft-bow"></a>Bow
 
@@ -2204,97 +2214,137 @@ Colours wool, glass, terracotta and concrete lime.
 
 ### <a id="item-qtcraft-fire_resistance_lingering_potion"></a>Lingering potion of fire resistance
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:fire_resistance_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of fire resistance](#item-qtcraft-fire_resistance_tipped_arrow)
+
 ### <a id="item-qtcraft-long_fire_resistance_lingering_potion"></a>Lingering potion of fire resistance (long)
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_fire_resistance_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of fire resistance (long)](#item-qtcraft-long_fire_resistance_tipped_arrow)
+
 ### <a id="item-qtcraft-harming_lingering_potion"></a>Lingering potion of harming
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:harming_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of harming](#item-qtcraft-harming_tipped_arrow)
+
 ### <a id="item-qtcraft-strong_harming_lingering_potion"></a>Lingering potion of harming II
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:strong_harming_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of harming II](#item-qtcraft-strong_harming_tipped_arrow)
+
 ### <a id="item-qtcraft-healing_lingering_potion"></a>Lingering potion of healing
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:healing_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of healing](#item-qtcraft-healing_tipped_arrow)
+
 ### <a id="item-qtcraft-strong_healing_lingering_potion"></a>Lingering potion of healing II
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:strong_healing_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of healing II](#item-qtcraft-strong_healing_tipped_arrow)
+
 ### <a id="item-qtcraft-invisibility_lingering_potion"></a>Lingering potion of invisibility
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:invisibility_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of invisibility](#item-qtcraft-invisibility_tipped_arrow)
+
 ### <a id="item-qtcraft-long_invisibility_lingering_potion"></a>Lingering potion of invisibility (long)
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_invisibility_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of invisibility (long)](#item-qtcraft-long_invisibility_tipped_arrow)
+
 ### <a id="item-qtcraft-night_vision_lingering_potion"></a>Lingering potion of night vision
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:night_vision_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of night vision](#item-qtcraft-night_vision_tipped_arrow)
+
 ### <a id="item-qtcraft-long_night_vision_lingering_potion"></a>Lingering potion of night vision (long)
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_night_vision_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of night vision (long)](#item-qtcraft-long_night_vision_tipped_arrow)
+
 ### <a id="item-qtcraft-awkward_lingering_potion"></a>Lingering potion of oddity
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
@@ -2303,7 +2353,7 @@ Throw it with the use button: it acts like a splash potion for a quarter of the 
 
 ### <a id="item-qtcraft-mundane_lingering_potion"></a>Lingering potion of plainness
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
@@ -2312,160 +2362,228 @@ Throw it with the use button: it acts like a splash potion for a quarter of the 
 
 ### <a id="item-qtcraft-poison_lingering_potion"></a>Lingering potion of poison
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:poison_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of poison](#item-qtcraft-poison_tipped_arrow)
+
 ### <a id="item-qtcraft-long_poison_lingering_potion"></a>Lingering potion of poison (long)
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_poison_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of poison (long)](#item-qtcraft-long_poison_tipped_arrow)
+
 ### <a id="item-qtcraft-strong_poison_lingering_potion"></a>Lingering potion of poison II
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:strong_poison_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of poison II](#item-qtcraft-strong_poison_tipped_arrow)
+
 ### <a id="item-qtcraft-regeneration_lingering_potion"></a>Lingering potion of regeneration
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:regeneration_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of regeneration](#item-qtcraft-regeneration_tipped_arrow)
+
 ### <a id="item-qtcraft-long_regeneration_lingering_potion"></a>Lingering potion of regeneration (long)
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_regeneration_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of regeneration (long)](#item-qtcraft-long_regeneration_tipped_arrow)
+
 ### <a id="item-qtcraft-strong_regeneration_lingering_potion"></a>Lingering potion of regeneration II
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:strong_regeneration_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of regeneration II](#item-qtcraft-strong_regeneration_tipped_arrow)
+
 ### <a id="item-qtcraft-slow_falling_lingering_potion"></a>Lingering potion of slow falling
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:slow_falling_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of slow falling](#item-qtcraft-slow_falling_tipped_arrow)
+
 ### <a id="item-qtcraft-long_slow_falling_lingering_potion"></a>Lingering potion of slow falling (long)
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_slow_falling_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of slow falling (long)](#item-qtcraft-long_slow_falling_tipped_arrow)
+
 ### <a id="item-qtcraft-slowness_lingering_potion"></a>Lingering potion of slowness
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:slowness_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of slowness](#item-qtcraft-slowness_tipped_arrow)
+
 ### <a id="item-qtcraft-long_slowness_lingering_potion"></a>Lingering potion of slowness (long)
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_slowness_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of slowness (long)](#item-qtcraft-long_slowness_tipped_arrow)
+
 ### <a id="item-qtcraft-strong_slowness_lingering_potion"></a>Lingering potion of slowness II
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:strong_slowness_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of slowness II](#item-qtcraft-strong_slowness_tipped_arrow)
+
 ### <a id="item-qtcraft-strength_lingering_potion"></a>Lingering potion of strength
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:strength_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of strength](#item-qtcraft-strength_tipped_arrow)
+
 ### <a id="item-qtcraft-long_strength_lingering_potion"></a>Lingering potion of strength (long)
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_strength_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of strength (long)](#item-qtcraft-long_strength_tipped_arrow)
+
 ### <a id="item-qtcraft-strong_strength_lingering_potion"></a>Lingering potion of strength II
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:strong_strength_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of strength II](#item-qtcraft-strong_strength_tipped_arrow)
+
 ### <a id="item-qtcraft-speed_lingering_potion"></a>Lingering potion of swiftness
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:speed_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of swiftness](#item-qtcraft-speed_tipped_arrow)
+
 ### <a id="item-qtcraft-long_speed_lingering_potion"></a>Lingering potion of swiftness (long)
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_speed_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of swiftness (long)](#item-qtcraft-long_speed_tipped_arrow)
+
 ### <a id="item-qtcraft-strong_speed_lingering_potion"></a>Lingering potion of swiftness II
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:strong_speed_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of swiftness II](#item-qtcraft-strong_speed_tipped_arrow)
+
 ### <a id="item-qtcraft-thick_lingering_potion"></a>Lingering potion of thickness
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
@@ -2474,39 +2592,55 @@ Throw it with the use button: it acts like a splash potion for a quarter of the 
 
 ### <a id="item-qtcraft-water_breathing_lingering_potion"></a>Lingering potion of water breathing
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:water_breathing_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of water breathing](#item-qtcraft-water_breathing_tipped_arrow)
+
 ### <a id="item-qtcraft-long_water_breathing_lingering_potion"></a>Lingering potion of water breathing (long)
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_water_breathing_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of water breathing (long)](#item-qtcraft-long_water_breathing_tipped_arrow)
+
 ### <a id="item-qtcraft-weakness_lingering_potion"></a>Lingering potion of weakness
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:weakness_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of weakness](#item-qtcraft-weakness_tipped_arrow)
+
 ### <a id="item-qtcraft-long_weakness_lingering_potion"></a>Lingering potion of weakness (long)
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_weakness_lingering_potion` |
 | Stack size | 1 |
+
+**Used in**
+
+[Arrow of weakness (long)](#item-qtcraft-long_weakness_tipped_arrow)
 
 ### <a id="item-qtcraft-magenta_dye"></a>Magenta dye
 
@@ -3715,10 +3849,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:fire_resistance_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of fire resistance](#item-qtcraft-fire_resistance_tipped_arrow)
-
 ### <a id="item-qtcraft-long_fire_resistance_splash_potion"></a>Splash potion of fire resistance (long)
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3727,10 +3857,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:long_fire_resistance_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of fire resistance (long)](#item-qtcraft-long_fire_resistance_tipped_arrow)
 
 ### <a id="item-qtcraft-harming_splash_potion"></a>Splash potion of harming
 
@@ -3741,10 +3867,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:harming_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of harming](#item-qtcraft-harming_tipped_arrow)
-
 ### <a id="item-qtcraft-strong_harming_splash_potion"></a>Splash potion of harming II
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3753,10 +3875,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:strong_harming_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of harming II](#item-qtcraft-strong_harming_tipped_arrow)
 
 ### <a id="item-qtcraft-healing_splash_potion"></a>Splash potion of healing
 
@@ -3767,10 +3885,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:healing_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of healing](#item-qtcraft-healing_tipped_arrow)
-
 ### <a id="item-qtcraft-strong_healing_splash_potion"></a>Splash potion of healing II
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3779,10 +3893,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:strong_healing_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of healing II](#item-qtcraft-strong_healing_tipped_arrow)
 
 ### <a id="item-qtcraft-invisibility_splash_potion"></a>Splash potion of invisibility
 
@@ -3793,10 +3903,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:invisibility_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of invisibility](#item-qtcraft-invisibility_tipped_arrow)
-
 ### <a id="item-qtcraft-long_invisibility_splash_potion"></a>Splash potion of invisibility (long)
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3805,10 +3911,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:long_invisibility_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of invisibility (long)](#item-qtcraft-long_invisibility_tipped_arrow)
 
 ### <a id="item-qtcraft-night_vision_splash_potion"></a>Splash potion of night vision
 
@@ -3819,10 +3921,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:night_vision_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of night vision](#item-qtcraft-night_vision_tipped_arrow)
-
 ### <a id="item-qtcraft-long_night_vision_splash_potion"></a>Splash potion of night vision (long)
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3831,10 +3929,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:long_night_vision_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of night vision (long)](#item-qtcraft-long_night_vision_tipped_arrow)
 
 ### <a id="item-qtcraft-awkward_splash_potion"></a>Splash potion of oddity
 
@@ -3863,10 +3957,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:poison_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of poison](#item-qtcraft-poison_tipped_arrow)
-
 ### <a id="item-qtcraft-long_poison_splash_potion"></a>Splash potion of poison (long)
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3875,10 +3965,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:long_poison_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of poison (long)](#item-qtcraft-long_poison_tipped_arrow)
 
 ### <a id="item-qtcraft-strong_poison_splash_potion"></a>Splash potion of poison II
 
@@ -3889,10 +3975,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:strong_poison_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of poison II](#item-qtcraft-strong_poison_tipped_arrow)
-
 ### <a id="item-qtcraft-regeneration_splash_potion"></a>Splash potion of regeneration
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3901,10 +3983,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:regeneration_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of regeneration](#item-qtcraft-regeneration_tipped_arrow)
 
 ### <a id="item-qtcraft-long_regeneration_splash_potion"></a>Splash potion of regeneration (long)
 
@@ -3915,10 +3993,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:long_regeneration_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of regeneration (long)](#item-qtcraft-long_regeneration_tipped_arrow)
-
 ### <a id="item-qtcraft-strong_regeneration_splash_potion"></a>Splash potion of regeneration II
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3927,10 +4001,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:strong_regeneration_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of regeneration II](#item-qtcraft-strong_regeneration_tipped_arrow)
 
 ### <a id="item-qtcraft-slow_falling_splash_potion"></a>Splash potion of slow falling
 
@@ -3941,10 +4011,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:slow_falling_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of slow falling](#item-qtcraft-slow_falling_tipped_arrow)
-
 ### <a id="item-qtcraft-long_slow_falling_splash_potion"></a>Splash potion of slow falling (long)
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3953,10 +4019,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:long_slow_falling_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of slow falling (long)](#item-qtcraft-long_slow_falling_tipped_arrow)
 
 ### <a id="item-qtcraft-slowness_splash_potion"></a>Splash potion of slowness
 
@@ -3967,10 +4029,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:slowness_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of slowness](#item-qtcraft-slowness_tipped_arrow)
-
 ### <a id="item-qtcraft-long_slowness_splash_potion"></a>Splash potion of slowness (long)
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3979,10 +4037,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:long_slowness_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of slowness (long)](#item-qtcraft-long_slowness_tipped_arrow)
 
 ### <a id="item-qtcraft-strong_slowness_splash_potion"></a>Splash potion of slowness II
 
@@ -3993,10 +4047,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:strong_slowness_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of slowness II](#item-qtcraft-strong_slowness_tipped_arrow)
-
 ### <a id="item-qtcraft-strength_splash_potion"></a>Splash potion of strength
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -4005,10 +4055,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:strength_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of strength](#item-qtcraft-strength_tipped_arrow)
 
 ### <a id="item-qtcraft-long_strength_splash_potion"></a>Splash potion of strength (long)
 
@@ -4019,10 +4065,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:long_strength_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of strength (long)](#item-qtcraft-long_strength_tipped_arrow)
-
 ### <a id="item-qtcraft-strong_strength_splash_potion"></a>Splash potion of strength II
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -4031,10 +4073,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:strong_strength_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of strength II](#item-qtcraft-strong_strength_tipped_arrow)
 
 ### <a id="item-qtcraft-speed_splash_potion"></a>Splash potion of swiftness
 
@@ -4045,10 +4083,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:speed_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of swiftness](#item-qtcraft-speed_tipped_arrow)
-
 ### <a id="item-qtcraft-long_speed_splash_potion"></a>Splash potion of swiftness (long)
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -4058,10 +4092,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:long_speed_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of swiftness (long)](#item-qtcraft-long_speed_tipped_arrow)
-
 ### <a id="item-qtcraft-strong_speed_splash_potion"></a>Splash potion of swiftness II
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -4070,10 +4100,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:strong_speed_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of swiftness II](#item-qtcraft-strong_speed_tipped_arrow)
 
 ### <a id="item-qtcraft-thick_splash_potion"></a>Splash potion of thickness
 
@@ -4093,10 +4119,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:water_breathing_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of water breathing](#item-qtcraft-water_breathing_tipped_arrow)
-
 ### <a id="item-qtcraft-long_water_breathing_splash_potion"></a>Splash potion of water breathing (long)
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -4105,10 +4127,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:long_water_breathing_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of water breathing (long)](#item-qtcraft-long_water_breathing_tipped_arrow)
 
 ### <a id="item-qtcraft-weakness_splash_potion"></a>Splash potion of weakness
 
@@ -4119,10 +4137,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:weakness_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of weakness](#item-qtcraft-weakness_tipped_arrow)
-
 ### <a id="item-qtcraft-long_weakness_splash_potion"></a>Splash potion of weakness (long)
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -4131,10 +4145,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:long_weakness_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of weakness (long)](#item-qtcraft-long_weakness_tipped_arrow)
 
 ### <a id="item-qtcraft-spruce_boat"></a>Spruce Boat
 
