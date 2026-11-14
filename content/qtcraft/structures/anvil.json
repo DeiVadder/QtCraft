@@ -592,6 +592,90 @@
                 {
                     "item": "iron_sword",
                     "count": 1
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "power",
+                            "level": 5
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "punch",
+                            "level": 2
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "flame",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "infinity",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "bow",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "power",
+                            "level": 5
+                        },
+                        {
+                            "name": "punch",
+                            "level": 2
+                        },
+                        {
+                            "name": "flame",
+                            "level": 1
+                        },
+                        {
+                            "name": "infinity",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "bow",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "power",
+                            "level": 5
+                        },
+                        {
+                            "name": "unbreaking",
+                            "level": 3
+                        },
+                        {
+                            "name": "mending",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "bow",
+                    "count": 1
+                },
+                {
+                    "item": "arrow",
+                    "count": 64
                 }
             ]
         },

@@ -1,0 +1,12 @@
+{
+    "name": "flame",
+    "effect": "flame",
+    "maxLevel": 1,
+    "weight": 2,
+    "items": [
+        "launcher"
+    ],
+    "minPower": 20,
+    "powerPerLevel": 0,
+    "powerSpread": 30
+}

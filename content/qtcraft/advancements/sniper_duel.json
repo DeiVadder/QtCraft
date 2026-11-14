@@ -1,0 +1,16 @@
+{
+    "name": "sniper_duel",
+    "parent": "take_aim",
+    "icon": "arrow",
+    "frame": "challenge",
+    "handbook": "mob:skeleton",
+    "criteria": {
+        "skeleton": {
+            "trigger": "entity_killed",
+            "conditions": {
+                "entity": "skeleton",
+                "minDistance": 50
+            }
+        }
+    }
+}

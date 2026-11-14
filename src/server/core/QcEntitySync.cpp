@@ -139,22 +139,24 @@ int boatCount(const QcBoat &boat)
     return static_cast<int>(std::lround(boat.yaw * 10.0f)) * 2 + (paddled(boat) ? 1 : 0);
 }
 
-// The count a client knows a projectile by: whether it sticks, and a cloud's `radius` in half
-// metres (decision E-1233), so that a growing cloud is sent anew.
+// The count a client knows a projectile by: whether it sticks and burns (decision E-1475), and a
+// cloud's `radius` in half metres (decision E-1233), so that a growing cloud is sent anew.
 int projectileCount(const QcProjectile &projectile, double radius)
 {
-    return (projectile.stuck ? 1 : 0) + 2 * static_cast<int>(std::lround(radius * 2.0));
+    return (projectile.stuck ? 1 : 0) + (projectile.burnTicks > 0 ? 2 : 0) + 4 * static_cast<int>(std::lround(radius * 2.0));
 }
 
 // What a client needs to know of a projectile: stuck in something, or open to a blow (decision
 // E-1053).
 quint16 flagsOf(const QcProjectile &projectile, const QcContentRegistry &content)
 {
+    // A burning shot shows its flames (decision E-1475).
+    const quint16 burning = projectile.burnTicks > 0 ? QcMsg::Burning : quint16{0};
     if (projectile.stuck) {
-        return QcMsg::Stuck;
+        return static_cast<quint16>(QcMsg::Stuck | burning);
     }
     const QcProjectileDefinition *kind = content.projectile(projectile.type);
-    return kind && kind->deflectable ? QcMsg::Deflectable : quint16{0};
+    return static_cast<quint16>((kind && kind->deflectable ? QcMsg::Deflectable : quint16{0}) | burning);
 }
 
 // What a client sees of `projectile`: turned along its flight, a stuck one where it points
@@ -361,7 +363,8 @@ void QcEntitySync::Pass::consider(const QcEntity &entity)
     const QcMsg::EntityMove now = sync.seen(entity);
 
     visible.insert(entity.id);
-    // Projectiles count whether they stick, so sticking and falling again send them anew.
+    // Projectiles count whether they stick and burn, so sticking, falling again and burning out send
+    // them anew.
     const bool projectile = entity.kind == QcEntityKind::Projectile;
     const int count = orb ? entity.as<QcExperienceOrb>().value
                       : item ? entity.as<QcItemEntity>().stack.count

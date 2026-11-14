@@ -42,8 +42,12 @@ struct QcProjectile : QcEntity
     double age = 0.0;
     /*! Whether a player may pick it up when it is stuck. */
     QcProjectilePickup pickup = QcProjectilePickup::Item;
-    /*! Damage of a hit is multiplied by this (a fully drawn bow: 1; later enchantments). */
+    /*! Damage of a hit is multiplied by this (a fully drawn bow: 1, more with power, decision
+        E-1475). */
     double damageFactor = 1.0;
+    /*! The level of punch of the bow that shot it (decision E-1475): its hit pushes further. Not
+        saved. */
+    int punch = 0;
     /*! The entity that shot it (not saved): it does not hit its shooter while it leaves him. */
     quint32 shooter = 0;
     /*! The entity a homing projectile (QcProjectileDefinition::homing, decision E-1212) steers

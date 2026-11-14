@@ -68,7 +68,7 @@ private slots:
 
     void enchantmentsFromDataReachTheClient()
     {
-        QCOMPARE(m_content->enchantments().size(), 28);
+        QCOMPARE(m_content->enchantments().size(), 32);
         const QcEnchantmentDefinition *efficiency = m_content->enchantment(u"qtcraft:efficiency"_s);
         QVERIFY(efficiency);
         QCOMPARE(efficiency->effect, QcEnchantmentEffect::Efficiency);

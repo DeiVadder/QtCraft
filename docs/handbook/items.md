@@ -33,7 +33,7 @@ Shot from a bow. Its damage grows with its speed; armour takes part of it. Arrow
 |---|---|
 | ID | `qtcraft:arrow` |
 | Stack size | 64 |
-| Groups | [Any arrow](tags.md#tag-qtcraft-arrows) |
+| Groups | [Any arrow](tags.md#tag-qtcraft-arrows), [Arrow that Infinity keeps](tags.md#tag-qtcraft-infinite_arrows) |
 
 **How to make it**
 

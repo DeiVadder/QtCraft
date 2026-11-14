@@ -36,7 +36,8 @@ enum class QcAdvancementTrigger : quint8 {
     /*! An item taken out of a furnace-like machine. */
     ItemSmelted,
     /*! The player killed a creature of kind \c {entity}, with the projectile \c {projectile} when
-        it asks for one (decision E-1162). */
+        it asks for one (decision E-1162), at least \c {minDistance} blocks away (decision
+        E-1477). */
     EntityKilled,
     EntityBred, // Two animals bred by the player got a young of kind \c {entity}.
     EntityTamed, // The player tamed a creature of kind \c {entity}.
@@ -69,6 +70,9 @@ enum class QcAdvancementTrigger : quint8 {
     /*! The player entered a block matching \c {block}: went through an end gateway (the role
         model's enter_block, decision E-1383). */
     EnteredBlock,
+    /*! The player hurt a creature of kind \c {entity}, with the projectile \c {projectile} when
+        it asks for one (the role model's player_hurt_entity, decision E-1477). */
+    PlayerHurtEntity,
 };
 
 /*! \brief What an event must show for a criterion to be met; empty fields accept anything.
@@ -105,6 +109,9 @@ struct QcAdvancementConditions
     /*! The experience level reached at least (LevelReached), the beacon's level at least
         (BeaconConstructed). */
     int level = 0;
+    /*! The distance across (blocks, height left out) from the player to the creature killed at
+        least (EntityKilled, decision E-1477; the role model's sniper duel); 0 for any. */
+    int minDistance = 0;
 };
 
 /*! \brief One criterion of an advancement: its name inside the advancement, the event and its

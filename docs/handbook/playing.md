@@ -2,7 +2,7 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [Getting started](#chapter-qtcraft-basics) · [Adventure guide](#chapter-qtcraft-advancements) · [Controls](#chapter-qtcraft-controls) · [Mining](#chapter-qtcraft-mining) · [Building](#chapter-qtcraft-building) · [Crafting](#chapter-qtcraft-crafting) · [Furnace and fuel](#chapter-qtcraft-smelting) · [Brewing](#chapter-qtcraft-brewing) · [Food and hunger](#chapter-qtcraft-hunger) · [Farming](#chapter-qtcraft-farming) · [Bees and Honey](#chapter-qtcraft-bees) · [Boats](#chapter-qtcraft-boats) · [Signal Dust](#chapter-qtcraft-signal) · [Rails and Minecarts](#chapter-qtcraft-rails) · [Health and damage](#chapter-qtcraft-health) · [Fire](#chapter-qtcraft-fire) · [Weather](#chapter-qtcraft-weather) · [Villages](#chapter-qtcraft-villages) · [Villagers](#chapter-qtcraft-villagers) · [Trading](#chapter-qtcraft-trading) · [Archery](#chapter-qtcraft-archery) · [Explosives](#chapter-qtcraft-explosives) · [Nether blocks](#chapter-qtcraft-nether_blocks) · [Portals](#chapter-qtcraft-portals) · [Death and respawn](#chapter-qtcraft-death) · [The Nether](#chapter-qtcraft-nether) · [Experience](#chapter-qtcraft-experience) · [Starting in the Nether](#chapter-qtcraft-nether_start) · [Netherite](#chapter-qtcraft-netherite) · [The Charred Hydra](#chapter-qtcraft-charred_hydra) · [The Beacon](#chapter-qtcraft-beacon) · [The End](#chapter-qtcraft-end) · [Creatures](#chapter-qtcraft-creatures) · [The world](#chapter-qtcraft-world) · [Maps](#chapter-qtcraft-maps) · [Switching a world to a new generator](#chapter-qtcraft-generator_switch) · [Backpack](#chapter-qtcraft-backpack) · [Creative mode](#chapter-qtcraft-creative) · [Spectator mode](#chapter-qtcraft-spectator) · [Adventure mode](#chapter-qtcraft-adventure) · [Game rules](#chapter-qtcraft-rules) · [Commands](#chapter-qtcraft-commands) · [Multiplayer](#chapter-qtcraft-multiplayer) · [Texture packs](#chapter-qtcraft-texture_packs) · [Music](#chapter-qtcraft-music)
+**QtCraft:** [Getting started](#chapter-qtcraft-basics) · [Adventure guide](#chapter-qtcraft-advancements) · [Controls](#chapter-qtcraft-controls) · [Mining](#chapter-qtcraft-mining) · [Building](#chapter-qtcraft-building) · [Crafting](#chapter-qtcraft-crafting) · [Furnace and fuel](#chapter-qtcraft-smelting) · [Brewing](#chapter-qtcraft-brewing) · [Food and hunger](#chapter-qtcraft-hunger) · [Farming](#chapter-qtcraft-farming) · [Bees and Honey](#chapter-qtcraft-bees) · [Boats](#chapter-qtcraft-boats) · [Signal Dust](#chapter-qtcraft-signal) · [Rails and Minecarts](#chapter-qtcraft-rails) · [Health and damage](#chapter-qtcraft-health) · [Fire](#chapter-qtcraft-fire) · [Weather](#chapter-qtcraft-weather) · [Villages](#chapter-qtcraft-villages) · [Villagers](#chapter-qtcraft-villagers) · [Trading](#chapter-qtcraft-trading) · [Archery](#chapter-qtcraft-archery) · [Explosives](#chapter-qtcraft-explosives) · [Nether blocks](#chapter-qtcraft-nether_blocks) · [Portals](#chapter-qtcraft-portals) · [Death and respawn](#chapter-qtcraft-death) · [The Nether](#chapter-qtcraft-nether) · [Experience](#chapter-qtcraft-experience) · [Starting in the Nether](#chapter-qtcraft-nether_start) · [Enchanting](#chapter-qtcraft-enchanting) · [Netherite](#chapter-qtcraft-netherite) · [The Charred Hydra](#chapter-qtcraft-charred_hydra) · [The Beacon](#chapter-qtcraft-beacon) · [The End](#chapter-qtcraft-end) · [Creatures](#chapter-qtcraft-creatures) · [The world](#chapter-qtcraft-world) · [Maps](#chapter-qtcraft-maps) · [Switching a world to a new generator](#chapter-qtcraft-generator_switch) · [Backpack](#chapter-qtcraft-backpack) · [Creative mode](#chapter-qtcraft-creative) · [Spectator mode](#chapter-qtcraft-spectator) · [Adventure mode](#chapter-qtcraft-adventure) · [Game rules](#chapter-qtcraft-rules) · [Commands](#chapter-qtcraft-commands) · [Multiplayer](#chapter-qtcraft-multiplayer) · [Texture packs](#chapter-qtcraft-texture_packs) · [Music](#chapter-qtcraft-music)
 
 ## QtCraft
 
@@ -797,26 +797,6 @@ Experience fills the green bar above the hotbar; when it is full you reach the n
 
 The anvil adds up its price in levels as in the reference game. Repairing with material costs 1 level per item, each item mends a quarter of the durability. Combining two items of the same kind costs 2 levels for the repair (both durabilities plus 12 %) and, for every enchantment the right item gives, its level times its cost per level: 1 for common enchantments, 2, 4 or 8 for rarer ones; a book gives them at half that price (at least 1). Equal levels rise by one up to the highest, otherwise the higher one stays; an enchantment that does not fit the item stays away for free, one that conflicts with enchantments already on the item stays away and costs 1 for each of them. Renaming costs 1 more. Every time an item goes through an anvil its next use costs 1, 3, 7, 15 … levels more (2^n − 1, for both items). From 40 levels on the anvil says "Too expensive!" outside creative mode; renaming alone never gets that expensive.
 
-**Curses**
-
-Two enchantments are curses: they come only from chests, never from the enchanting table. Armour with the Curse of Binding cannot be taken off until it breaks (except in creative mode). An item with the Curse of Vanishing is gone when you die instead of dropping. An anvil carries curses over like other enchantments, and a grindstone cannot take them off. Tooltips show curses in red.
-
-**The grindstone**
-
-The grindstone takes enchantments off as in the reference game. One enchanted item or book in either slot loses every enchantment but the curses; a book left without any becomes a plain book. Two items of the same kind (one in each slot) become one: both durabilities plus 5 % of the maximum, at most full, with the curses of both and no other enchantment; two items without durability must be exactly alike and both come out. Afterwards an anvil prices the item as new, apart from one use for each curse it keeps. Every enchantment that goes counts the lowest enchanting level at which the table offers it at its level (Sharpness III: 23); of that sum between half and all drops as experience orbs at the grindstone. Grinding costs nothing, and the grindstone never wears.
-
-**Enchantments for tools and loot**
-
-Some enchantments change what you get rather than how fast you get it, as in the reference game. **Silk Touch** (pickaxe, axe, shovel, hoe) makes a block drop itself: ores, glass and panes, ice, packed and blue ice, bookshelves, grass blocks, nylium, leaves, glowstone, melons, cobwebs, clay, snow, campfires and stone instead of cobblestone; mined ores then give no experience, and an infested block gives its plain block without a silverfish. A shade chest mined with Silk Touch drops the shade chest instead of 8 obsidian; its contents stay with every player as before. **Fortune** (the same tools, up to III) multiplies ore drops (on average by 1.33, 1.75 and 2.2), adds glowstone dust (at most 4), melon slices (at most 9), Signal Dust, seeds and crops and nether wart, and makes flint from gravel and saplings, sticks and apples from leaves more likely. Silk Touch and Fortune exclude each other. **Looting** (swords, up to III) adds up to one more of each common creature drop per level and 1 % more chance per level for the rare ones (an iron ingot from a zombie, a skull, a creature's weapon); it counts for blows by hand, not for arrows. **Mending** (anything that wears) is a treasure: no enchanting table offers it, it comes from chests and fishing. An experience orb you pick up first repairs a worn item with Mending in your hand or in your armour, chosen at random, by 2 durability per point; only the points left over count as experience. Mending will exclude Infinity. On a fishing rod, **Luck of the Sea** (up to III) shifts the catch from fish and junk to treasure (5 % at first, about 11 % at III), and **Lure** (up to III) makes a fish bite 5 seconds sooner per level. Fishing treasure is an enchanted bow, book or rod, a name tag or a saddle.
-
-**Enchantments for weapons**
-
-Swords (and at the anvil also axes) take the damage enchantments as in the reference game, only one of them: **Sharpness** adds 0.5 × level + 0.5 against everything, **Smite** 2.5 per level against the undead (zombies, skeletons, the charred and the rottusk) and **Bane of Arthropods** 2.5 per level against spiders, cave spiders, bees, silverfish and shade mites, which it also slows (Slowness IV for 1.5 s, up to 3.5 s at level V). **Knockback** (up to II) pushes as far as one sprint more per level, **Fire Aspect** (up to II) sets the creature you hit alight for 4 seconds per level unless fire does it no harm. A sword sweeps when you strike standing on the ground and not sprinting: every creature within a block of the one you hit and within 3 blocks of you takes 1 damage and a push; **Sweeping Edge** (up to III) adds 50, 67 or 75 % of the blow, and each creature's own Smite or Bane counts. Tame creatures are spared by the sweep.
-
-**Enchantments for armour**
-
-Each armour piece takes one of the four protections, as in the reference game. **Protection** gives its level in protection points against almost every hurt; **Fire Protection**, **Blast Protection** and **Projectile Protection** give 2 points per level against fire and burning, explosions or shots (**Feather Falling** on boots 3 per level against falls). All points of the worn pieces add up to at most 20, and each takes 4 % off what the armour lets through, at most 80 %. Fire protection also makes you burn 15 % shorter per level, blast protection takes 15 % per level off the push of an explosion. **Thorns** (up to III, offered for chestplates) answers a creature's blow with 1 to 4 damage with a chance of 15 % per level and costs the piece 2 durability more each time. On the helmet, **Respiration** (up to III) keeps your breath under water with a chance of 1/2, 2/3 or 3/4 each tick, and **Aqua Affinity** lets you mine with your eyes under water as fast as on land (otherwise five times slower). On boots, **Depth Strider** (up to III) moves you a third of the way from swimming to walking speed in water per level, half of it while you do not touch the ground. Three are treasures that no enchanting table offers: **Frost Walker** (boots, up to II, comes from chests) keeps magma blocks from hurting you; it excludes Depth Strider. **Soul Speed** (boots, up to III) only comes from bastion chests and from bartering: on soul sand and soul soil you walk 40 to 60 % faster instead of slower, and the boots wear with a chance of 4 % each step. **Swift Sneak** (leggings, up to III) lets you sneak at 45, 60 or 75 % of the walking speed instead of 30 %; it only comes from /enchant for now.
-
 **Experience and death**
 
 When you die you drop 7 points per level as orbs, at most 100 points; the rest is lost and you start again at level 0. With the game rule keepInventory you keep your experience, and so do players in creative mode.
@@ -827,7 +807,7 @@ Operators change experience with /xp add <player> <amount> [points|levels] (a ne
 
 **See also**
 
-[Lapis lazuli ore](blocks.md#block-qtcraft-lapis_ore), [Furnace](blocks.md#block-qtcraft-furnace), [Anvil](blocks.md#block-qtcraft-anvil), [Grindstone](blocks.md#block-qtcraft-grindstone)
+[Lapis lazuli ore](blocks.md#block-qtcraft-lapis_ore), [Furnace](blocks.md#block-qtcraft-furnace), [Anvil](blocks.md#block-qtcraft-anvil)
 
 ### <a id="chapter-qtcraft-nether_start"></a>Starting in the Nether
 
@@ -850,6 +830,77 @@ A bed cannot be slept in where the dimension does not allow it: used in the Neth
 **See also**
 
 [Soul anchor](blocks.md#block-qtcraft-soul_anchor), [Crying obsidian](blocks.md#block-qtcraft-crying_obsidian), [Glowstone](blocks.md#block-qtcraft-glowstone), [Crimson stem](blocks.md#block-qtcraft-crimson_stem), [Warped stem](blocks.md#block-qtcraft-warped_stem), [Blackstone](blocks.md#block-qtcraft-blackstone), [Nether gold ore](blocks.md#block-qtcraft-nether_gold_ore), [Bed](blocks.md#block-qtcraft-bed)
+
+### <a id="chapter-qtcraft-enchanting"></a>Enchanting
+
+**The enchanting table**
+
+The enchanting table offers enchantments as in the reference game: use it, put a tool, weapon, piece of armour, bow, fishing rod or single book into the left slot and lapis lazuli beside it, then choose one of three offers. The more bookshelves stand one block away around the table (up to 15), the higher the offers go, up to 30 levels. You need at least the levels an offer shows; it costs 1, 2 or 3 levels and as many lapis. Each offer names one enchantment it gives, more may come with it, the more likely the higher the offer. The table offers an enchantment only for its main items (Sharpness for swords, though an anvil also puts it on an axe) and never a treasure; a book becomes an enchanted book that an anvil puts on an item. Enchanted books and items also come from chests, fishing and trades.
+
+**Enchantments for tools and loot**
+
+Some enchantments change what you get rather than how fast you get it, as in the reference game. **Silk Touch** (pickaxe, axe, shovel, hoe) makes a block drop itself: ores, glass and panes, ice, packed and blue ice, bookshelves, grass blocks, nylium, leaves, glowstone, melons, cobwebs, clay, snow, campfires and stone instead of cobblestone; mined ores then give no experience, and an infested block gives its plain block without a silverfish. A shade chest mined with Silk Touch drops the shade chest instead of 8 obsidian; its contents stay with every player as before. **Fortune** (the same tools, up to III) multiplies ore drops (on average by 1.33, 1.75 and 2.2), adds glowstone dust (at most 4), melon slices (at most 9), Signal Dust, seeds and crops and nether wart, and makes flint from gravel and saplings, sticks and apples from leaves more likely. Silk Touch and Fortune exclude each other. **Looting** (swords, up to III) adds up to one more of each common creature drop per level and 1 % more chance per level for the rare ones (an iron ingot from a zombie, a skull, a creature's weapon); it counts for blows by hand, not for arrows. **Mending** (anything that wears) is a treasure: no enchanting table offers it, it comes from chests and fishing. An experience orb you pick up first repairs a worn item with Mending in your hand or in your armour, chosen at random, by 2 durability per point; only the points left over count as experience. Mending and Infinity exclude each other. On a fishing rod, **Luck of the Sea** (up to III) shifts the catch from fish and junk to treasure (5 % at first, about 11 % at III), and **Lure** (up to III) makes a fish bite 5 seconds sooner per level. Fishing treasure is an enchanted bow, book or rod, a name tag or a saddle.
+
+**Enchantments for weapons**
+
+Swords (and at the anvil also axes) take the damage enchantments as in the reference game, only one of them: **Sharpness** adds 0.5 × level + 0.5 against everything, **Smite** 2.5 per level against the undead (zombies, skeletons, the charred and the rottusk) and **Bane of Arthropods** 2.5 per level against spiders, cave spiders, bees, silverfish and shade mites, which it also slows (Slowness IV for 1.5 s, up to 3.5 s at level V). **Knockback** (up to II) pushes as far as one sprint more per level, **Fire Aspect** (up to II) sets the creature you hit alight for 4 seconds per level unless fire does it no harm. A sword sweeps when you strike standing on the ground and not sprinting: every creature within a block of the one you hit and within 3 blocks of you takes 1 damage and a push; **Sweeping Edge** (up to III) adds 50, 67 or 75 % of the blow, and each creature's own Smite or Bane counts. Tame creatures are spared by the sweep.
+
+**Enchantments for bows**
+
+Bows take four enchantments of their own, as in the reference game. **Power** (up to V) raises the damage of every arrow by 25 % × (level + 1): 50 % at level I, 150 % at V. **Punch** (up to II) pushes what the arrow hits further, by about one and a half blows per level. **Flame** sets the arrow alight: it flies and rests burning for 100 seconds, sets the creature or player it hits on fire for 5 seconds and lights an unlit campfire or an explosive it hits. With **Infinity** a shot uses no plain arrow (one must still be in your inventory; tipped arrows are used up), and the arrow cannot be picked up again; Infinity and Mending exclude each other. Unbreaking and Mending work on bows as on tools.
+
+**Enchantments for armour**
+
+Each armour piece takes one of the four protections, as in the reference game. **Protection** gives its level in protection points against almost every hurt; **Fire Protection**, **Blast Protection** and **Projectile Protection** give 2 points per level against fire and burning, explosions or shots (**Feather Falling** on boots 3 per level against falls). All points of the worn pieces add up to at most 20, and each takes 4 % off what the armour lets through, at most 80 %. Fire protection also makes you burn 15 % shorter per level, blast protection takes 15 % per level off the push of an explosion. **Thorns** (up to III, offered for chestplates) answers a creature's blow with 1 to 4 damage with a chance of 15 % per level and costs the piece 2 durability more each time. On the helmet, **Respiration** (up to III) keeps your breath under water with a chance of 1/2, 2/3 or 3/4 each tick, and **Aqua Affinity** lets you mine with your eyes under water as fast as on land (otherwise five times slower). On boots, **Depth Strider** (up to III) moves you a third of the way from swimming to walking speed in water per level, half of it while you do not touch the ground. Three are treasures that no enchanting table offers: **Frost Walker** (boots, up to II, comes from chests) keeps magma blocks from hurting you; it excludes Depth Strider. **Soul Speed** (boots, up to III) only comes from bastion chests and from bartering: on soul sand and soul soil you walk 40 to 60 % faster instead of slower, and the boots wear with a chance of 4 % each step. **Swift Sneak** (leggings, up to III) lets you sneak at 45, 60 or 75 % of the walking speed instead of 30 %; it only comes from /enchant for now.
+
+**Curses**
+
+Two enchantments are curses: they come only from chests, never from the enchanting table. Armour with the Curse of Binding cannot be taken off until it breaks (except in creative mode). An item with the Curse of Vanishing is gone when you die instead of dropping. An anvil carries curses over like other enchantments, and a grindstone cannot take them off. Tooltips show curses in red.
+
+**The grindstone**
+
+The grindstone takes enchantments off as in the reference game. One enchanted item or book in either slot loses every enchantment but the curses; a book left without any becomes a plain book. Two items of the same kind (one in each slot) become one: both durabilities plus 5 % of the maximum, at most full, with the curses of both and no other enchantment; two items without durability must be exactly alike and both come out. Afterwards an anvil prices the item as new, apart from one use for each curse it keeps. Every enchantment that goes counts the lowest enchanting level at which the table offers it at its level (Sharpness III: 23); of that sum between half and all drops as experience orbs at the grindstone. Grinding costs nothing, and the grindstone never wears.
+
+**All enchantments**
+
+Every enchantment with its highest level, the items it goes on (at the enchanting table only the main ones, if those differ) and what it does.
+
+- **Aqua Affinity** (one level; helmets): Mining with the eyes under water is as fast as on land instead of five times slower.
+- **Bane of Arthropods** (up to V; swords, axes, at the table swords): +2.5 damage per level against spiders, cave spiders, bees, silverfish and shade mites, which it also slows (Slowness IV for 1.5 s, 0.5 s longer per level at most). Excludes Sharpness, Smite.
+- **Blast Protection** (up to IV; all armour): 2 protection points per level against explosions and 15 % less of their push per level. Excludes Fire Protection, Projectile Protection, Protection.
+- **Curse of Binding** (one level; all armour, wings): The armour stays on until it breaks (not in creative mode). Curse: never at the enchanting table, no grindstone takes it off.
+- **Curse of Vanishing** (one level; everything that wears): The item is gone when you die instead of dropping. Curse: never at the enchanting table, no grindstone takes it off.
+- **Depth Strider** (up to III; boots): A third of the way from swimming to walking speed in water per level, half of it off the ground. Excludes Frost Walker.
+- **Efficiency** (up to V; pickaxes, axes, shovels, hoes, shears, at the table pickaxes, axes, shovels, hoes): Mining speed + level² + 1 on the blocks the tool is made for.
+- **Feather Falling** (up to IV; boots): 3 protection points per level against falls.
+- **Fire Aspect** (up to II; swords): Sets the creature hit alight for 4 s per level.
+- **Fire Protection** (up to IV; all armour): 2 protection points per level against fire and burning, and 15 % shorter burning per level. Excludes Blast Protection, Projectile Protection, Protection.
+- **Flame** (one level; bows): Arrows fly burning, set what they hit on fire for 5 s and light campfires and explosives.
+- **Fortune** (up to III; pickaxes, axes, shovels, hoes): More drops from ores, glowstone, melons and plants, rarer finds from gravel and leaves more often. Excludes Silk Touch.
+- **Frost Walker** (up to II; boots): Magma blocks do not hurt. Treasure: never at the enchanting table. Excludes Depth Strider.
+- **Infinity** (one level; bows): A shot uses no plain arrow while one is in the inventory; the arrow cannot be picked up. Excludes Mending.
+- **Knockback** (up to II; swords): A blow pushes as far as one sprint more per level.
+- **Looting** (up to III; swords): Up to one more of each common creature drop per level, 1 % more chance per level for the rare ones.
+- **Luck of the Sea** (up to III; fishing rods): Shifts the catch towards treasure.
+- **Lure** (up to III; fishing rods): A fish bites 5 s sooner per level.
+- **Mending** (one level; everything that wears): Collected experience repairs the item, 2 durability per point. Treasure: never at the enchanting table. Excludes Infinity.
+- **Power** (up to V; bows): +25 % × (level + 1) arrow damage.
+- **Projectile Protection** (up to IV; all armour): 2 protection points per level against shots. Excludes Blast Protection, Fire Protection, Protection.
+- **Protection** (up to IV; all armour): 1 protection point per level against almost every hurt. Excludes Blast Protection, Fire Protection, Projectile Protection.
+- **Punch** (up to II; bows): The arrow pushes what it hits about one and a half blows further per level.
+- **Respiration** (up to III; helmets): Keeps the breath under water each tick with chance level / (level + 1).
+- **Sharpness** (up to V; swords, axes, at the table swords): +0.5 × level + 0.5 damage against everything. Excludes Bane of Arthropods, Smite.
+- **Silk Touch** (one level; pickaxes, axes, shovels, hoes): A mined block drops itself instead of its drops. Excludes Fortune.
+- **Smite** (up to V; swords, axes, at the table swords): +2.5 damage per level against the undead. Excludes Bane of Arthropods, Sharpness.
+- **Soul Speed** (up to III; boots): Faster instead of slower on soul sand and soul soil, at wear of the boots. Treasure: never at the enchanting table. Only from the chests and trades that name it.
+- **Sweeping Edge** (up to III; swords): A sweep deals level / (level + 1) of the blow to the creatures around the target.
+- **Swift Sneak** (up to III; leggings): Sneaking at 30 % + 15 % per level of the walking speed. Treasure: never at the enchanting table. Only from the chests and trades that name it.
+- **Thorns** (up to III; all armour, at the table chestplates): Answers a creature's blow with 1 to 4 damage with chance 15 % per level, at 2 more durability.
+- **Unbreaking** (up to III; everything that wears): A use wears the item only with chance 1 / (level + 1); armour 60 % + 40 % / (level + 1).
+
+**See also**
+
+[Enchanting Table](blocks.md#block-qtcraft-enchanting_table), [Bookshelf](blocks.md#block-qtcraft-bookshelf), [Lapis lazuli](items.md#item-qtcraft-lapis_lazuli), [Enchanted Book](items.md#item-qtcraft-enchanted_book), [Anvil](blocks.md#block-qtcraft-anvil), [Grindstone](blocks.md#block-qtcraft-grindstone)
 
 ### <a id="chapter-qtcraft-netherite"></a>Netherite
 

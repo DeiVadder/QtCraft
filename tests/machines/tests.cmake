@@ -29,6 +29,8 @@ qc_add_test(test_enchantment_rules SOURCES machines/test_enchantment_rules.cpp m
 qc_add_test(test_tool_enchantments SOURCES machines/test_tool_enchantments.cpp machines/QcEnchantingFixture.h fixtures/QcPlayerUseFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server qc_clientcore TIMEOUT 120)
 # The melee and armour enchantments (decisions E-1470 to E-1474).
 qc_add_test(test_combat_enchantments SOURCES machines/test_combat_enchantments.cpp machines/QcEnchantingFixture.h fixtures/QcPlayerUseFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h fixtures/QcTestWorld.h LIBRARIES qc_server qc_clientcore TIMEOUT 120)
+# The bow enchantments and their advancements (decisions E-1475 to E-1477).
+qc_add_test(test_bow_enchantments SOURCES machines/test_bow_enchantments.cpp machines/QcEnchantingFixture.h fixtures/QcPlayerUseFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server qc_clientcore TIMEOUT 120)
 qc_add_test(test_stonecutter SOURCES machines/test_stonecutter.cpp fixtures/QcPlayerUseFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server qc_clientcore TIMEOUT 120)
 # Long hopper lines move one item per 8 ticks and hopper, also with 2310 hoppers (decision E-344).
 qc_add_test(test_hopper_lines SOURCES machines/test_hopper_lines.cpp fixtures/QcMachineFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server TIMEOUT 300)

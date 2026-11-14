@@ -262,6 +262,7 @@ target_sources(qc_common PRIVATE
     gameplay/QcArmour.h gameplay/QcArmour.cpp
     gameplay/QcArmourEnchanting.h gameplay/QcArmourEnchanting.cpp
     gameplay/QcBeacon.h gameplay/QcBeacon.cpp
+    gameplay/QcBowEnchanting.h gameplay/QcBowEnchanting.cpp
     gameplay/QcCombatEnchanting.h gameplay/QcCombatEnchanting.cpp
     gameplay/QcContainerCrafting.h gameplay/QcContainerCrafting.cpp
     gameplay/QcCrafting.h gameplay/QcCrafting.cpp
@@ -309,6 +310,7 @@ target_sources(qc_common PRIVATE
     handbook/builder/QcHandbookChapterPages.h handbook/builder/QcHandbookChapterPages.cpp
     handbook/builder/QcHandbookContext.h
     handbook/builder/QcHandbookCreaturePages.h handbook/builder/QcHandbookCreaturePages.cpp
+    handbook/builder/QcHandbookEnchantmentTable.h handbook/builder/QcHandbookEnchantmentTable.cpp
     handbook/builder/QcHandbookIndex.h handbook/builder/QcHandbookIndex.cpp
     handbook/builder/QcHandbookItemPages.h handbook/builder/QcHandbookItemPages.cpp
     handbook/builder/QcHandbookOverviewPages.h handbook/builder/QcHandbookOverviewPages.cpp

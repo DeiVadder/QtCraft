@@ -6,18 +6,12 @@
         "orbs",
         "levels",
         "anvil",
-        "curses",
-        "grindstone",
-        "tools",
-        "combat",
-        "armour",
         "death",
         "commands"
     ],
     "related": [
         "lapis_ore",
         "furnace",
-        "anvil",
-        "grindstone"
+        "anvil"
     ]
 }

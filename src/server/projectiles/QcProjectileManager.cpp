@@ -53,6 +53,8 @@ bool QcProjectileManager::launch(const Launch &shot, quint32 id)
     projectile.transient = shot.transient;
     projectile.target = shot.target;
     projectile.homingTarget = shot.homingTarget;
+    projectile.punch = shot.punch;
+    projectile.burnTicks = shot.burnTicks;
     QcProjectileFlight::turnAlong(projectile);
     return add(std::move(projectile));
 }
@@ -173,7 +175,7 @@ bool QcProjectileManager::fly(QcProjectile &projectile, const QcProjectileDefini
 
     if (pass.handlers.blockHit) {
         pass.handlers.blockHit({step.block, step.face, step.point, definition.sticks && !definition.breaks(),
-                                definition.effect(QcHitEffect::kindle) != nullptr, projectile.shooter});
+                                definition.effect(QcHitEffect::kindle) != nullptr, projectile.burnTicks > 0, projectile.shooter});
     }
 
     if (definition.breaks()) {

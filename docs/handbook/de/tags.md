@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [#beacon_base](#tag-qtcraft-beacon_base) · [#beacon_payment](#tag-qtcraft-beacon_payment) · [#fire_resistant](#tag-qtcraft-fire_resistant) · [#flowers](#tag-qtcraft-flowers) · [#shell_boxes](#tag-qtcraft-shell_boxes) · [#wooden_slabs](#tag-qtcraft-wooden_slabs) · [Beliebige Bretter](#tag-qtcraft-planks) · [Beliebige glasierte Terrakotta](#tag-qtcraft-glazed_terracotta) · [Beliebige Terrakotta](#tag-qtcraft-terracotta) · [Beliebige Wolle](#tag-qtcraft-wool) · [Beliebiger Chunk-Lader](#tag-qtcraft-chunk_loaders) · [Beliebiger Farbstoff](#tag-qtcraft-dyes) · [Beliebiger Pfeil](#tag-qtcraft-arrows) · [Beliebiger Stamm oder beliebiges Holz](#tag-qtcraft-logs) · [Beliebiges Bett](#tag-qtcraft-beds) · [Bruchstein oder Schwarzstein](#tag-qtcraft-stone_crafting_materials) · [Kohle oder Holzkohle](#tag-qtcraft-coals) · [Seelensand oder Seelenerde](#tag-qtcraft-soul_blocks)
+**QtCraft:** [#beacon_base](#tag-qtcraft-beacon_base) · [#beacon_payment](#tag-qtcraft-beacon_payment) · [#fire_resistant](#tag-qtcraft-fire_resistant) · [#flowers](#tag-qtcraft-flowers) · [#shell_boxes](#tag-qtcraft-shell_boxes) · [#wooden_slabs](#tag-qtcraft-wooden_slabs) · [Beliebige Bretter](#tag-qtcraft-planks) · [Beliebige glasierte Terrakotta](#tag-qtcraft-glazed_terracotta) · [Beliebige Terrakotta](#tag-qtcraft-terracotta) · [Beliebige Wolle](#tag-qtcraft-wool) · [Beliebiger Chunk-Lader](#tag-qtcraft-chunk_loaders) · [Beliebiger Farbstoff](#tag-qtcraft-dyes) · [Beliebiger Pfeil](#tag-qtcraft-arrows) · [Beliebiger Stamm oder beliebiges Holz](#tag-qtcraft-logs) · [Beliebiges Bett](#tag-qtcraft-beds) · [Bruchstein oder Schwarzstein](#tag-qtcraft-stone_crafting_materials) · [Kohle oder Holzkohle](#tag-qtcraft-coals) · [Pfeil, den Unendlichkeit behält](#tag-qtcraft-infinite_arrows) · [Seelensand oder Seelenerde](#tag-qtcraft-soul_blocks)
 
 ## QtCraft
 
@@ -241,6 +241,18 @@ Rezepte, die diese Gruppe verlangen, nehmen jedes ihrer Items.
 **Wird verwendet für**
 
 [Fackel](blocks.md#block-qtcraft-torch), [Feuerkugel](items.md#item-qtcraft-fireball), [Kohlestück](items.md#item-qtcraft-coal_chunk), [Lagerfeuer](blocks.md#block-qtcraft-campfire), [Seelenfackel](blocks.md#block-qtcraft-soul_torch)
+
+### <a id="tag-qtcraft-infinite_arrows"></a>Pfeil, den Unendlichkeit behält
+
+Rezepte, die diese Gruppe verlangen, nehmen jedes ihrer Items.
+
+| | |
+|---|---|
+| ID | `#qtcraft:infinite_arrows` |
+
+**Items dieser Gruppe**
+
+[Pfeil](items.md#item-qtcraft-arrow)
 
 ### <a id="tag-qtcraft-soul_blocks"></a>Seelensand oder Seelenerde
 

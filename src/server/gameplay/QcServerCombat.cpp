@@ -25,6 +25,7 @@
 #include "server/projectiles/QcProjectileFlight.h"
 
 #include <algorithm>
+#include <cmath>
 
 namespace {
 
@@ -75,6 +76,24 @@ int lootingOf(const QcServerState &state, quint32 attacker)
         }
     }
     return 0;
+}
+
+// The adventure guide hears of a player's hit on a creature of kind `entity` at `at` and, when it
+// `killed` it, of the kill with its distance across (decisions E-1162, E-1477).
+void tellGuide(QcServerState &state, const QcServerCombat::Blow &blow, const QString &entity, bool killed, const QcVec3 &at)
+{
+    const auto client = std::ranges::find_if(state.clients(), [&](const auto &one) { return blow.attacker != 0 && one->id == blow.attacker; });
+    if (client == state.clients().end()) {
+        return;
+    }
+    state.advancements().trigger(**client, {.trigger = QcAdvancementTrigger::PlayerHurtEntity, .entity = entity, .projectile = blow.projectile});
+    if (killed) {
+        const QcVec3 &from = (*client)->motion.position;
+        state.advancements().trigger(**client, {.trigger = QcAdvancementTrigger::EntityKilled,
+                                                .entity = entity,
+                                                .projectile = blow.projectile,
+                                                .distance = std::hypot(at.x - from.x, at.z - from.z)});
+    }
 }
 
 } // namespace
@@ -214,12 +233,9 @@ bool QcServerCombat::hurtCreature(QcServerState &state, QcServerSounds &sounds, 
         if (!young && blow.attacker != 0) {
             QcServerExperience::drop(state, QcServerExperience::roll(state, definition.experience), lootPosition);
         }
-        for (const auto &client : state.clients()) {
-            if (blow.attacker != 0 && client->id == blow.attacker) {
-                state.advancements().trigger(*client, {.trigger = QcAdvancementTrigger::EntityKilled, .entity = definition.name, .projectile = blow.projectile});
-                break;
-            }
-        }
+    }
+    if (take != QcHurtWindow::Take::Ignored) {
+        tellGuide(state, blow, definition.name, drops.has_value(), lootPosition);
     }
     return take != QcHurtWindow::Take::Ignored;
 }

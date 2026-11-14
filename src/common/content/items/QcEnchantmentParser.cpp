@@ -49,7 +49,7 @@ namespace QcEnchantmentParser {
 
 std::optional<QcEnchantmentEffect> effectOf(const QString &text)
 {
-    static constexpr std::array<std::pair<QLatin1StringView, QcEnchantmentEffect>, 28> effects{{
+    static constexpr std::array<std::pair<QLatin1StringView, QcEnchantmentEffect>, 32> effects{{
         {QLatin1StringView("efficiency"), QcEnchantmentEffect::Efficiency},
         {QLatin1StringView("unbreaking"), QcEnchantmentEffect::Unbreaking},
         {QLatin1StringView("sharpness"), QcEnchantmentEffect::Sharpness},
@@ -78,6 +78,10 @@ std::optional<QcEnchantmentEffect> effectOf(const QString &text)
         {QLatin1StringView("frost_walker"), QcEnchantmentEffect::FrostWalker},
         {QLatin1StringView("soul_speed"), QcEnchantmentEffect::SoulSpeed},
         {QLatin1StringView("swift_sneak"), QcEnchantmentEffect::SwiftSneak},
+        {QLatin1StringView("power"), QcEnchantmentEffect::Power},
+        {QLatin1StringView("punch"), QcEnchantmentEffect::Punch},
+        {QLatin1StringView("flame"), QcEnchantmentEffect::Flame},
+        {QLatin1StringView("infinity"), QcEnchantmentEffect::Infinity},
     }};
     for (const auto &[name, effect] : effects) {
         if (text == name) {

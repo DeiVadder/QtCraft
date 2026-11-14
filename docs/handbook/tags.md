@@ -2,7 +2,7 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [#beacon_base](#tag-qtcraft-beacon_base) · [#beacon_payment](#tag-qtcraft-beacon_payment) · [#fire_resistant](#tag-qtcraft-fire_resistant) · [#flowers](#tag-qtcraft-flowers) · [#shell_boxes](#tag-qtcraft-shell_boxes) · [#wooden_slabs](#tag-qtcraft-wooden_slabs) · [Any arrow](#tag-qtcraft-arrows) · [Any bed](#tag-qtcraft-beds) · [Any chunk loader](#tag-qtcraft-chunk_loaders) · [Any dye](#tag-qtcraft-dyes) · [Any glazed terracotta](#tag-qtcraft-glazed_terracotta) · [Any log or wood](#tag-qtcraft-logs) · [Any planks](#tag-qtcraft-planks) · [Any terracotta](#tag-qtcraft-terracotta) · [Any wool](#tag-qtcraft-wool) · [Coal or charcoal](#tag-qtcraft-coals) · [Cobblestone or blackstone](#tag-qtcraft-stone_crafting_materials) · [Soul sand or soul soil](#tag-qtcraft-soul_blocks)
+**QtCraft:** [#beacon_base](#tag-qtcraft-beacon_base) · [#beacon_payment](#tag-qtcraft-beacon_payment) · [#fire_resistant](#tag-qtcraft-fire_resistant) · [#flowers](#tag-qtcraft-flowers) · [#shell_boxes](#tag-qtcraft-shell_boxes) · [#wooden_slabs](#tag-qtcraft-wooden_slabs) · [Any arrow](#tag-qtcraft-arrows) · [Any bed](#tag-qtcraft-beds) · [Any chunk loader](#tag-qtcraft-chunk_loaders) · [Any dye](#tag-qtcraft-dyes) · [Any glazed terracotta](#tag-qtcraft-glazed_terracotta) · [Any log or wood](#tag-qtcraft-logs) · [Any planks](#tag-qtcraft-planks) · [Any terracotta](#tag-qtcraft-terracotta) · [Any wool](#tag-qtcraft-wool) · [Arrow that Infinity keeps](#tag-qtcraft-infinite_arrows) · [Coal or charcoal](#tag-qtcraft-coals) · [Cobblestone or blackstone](#tag-qtcraft-stone_crafting_materials) · [Soul sand or soul soil](#tag-qtcraft-soul_blocks)
 
 ## QtCraft
 
@@ -209,6 +209,18 @@ Recipes that ask for this group take any of its items.
 **Used in**
 
 [Black wool](blocks.md#block-qtcraft-black_wool), [Blue wool](blocks.md#block-qtcraft-blue_wool), [Brown wool](blocks.md#block-qtcraft-brown_wool), [Cyan wool](blocks.md#block-qtcraft-cyan_wool), [Gray wool](blocks.md#block-qtcraft-gray_wool), [Green wool](blocks.md#block-qtcraft-green_wool), [Light blue wool](blocks.md#block-qtcraft-light_blue_wool), [Light gray wool](blocks.md#block-qtcraft-light_gray_wool), [Lime wool](blocks.md#block-qtcraft-lime_wool), [Magenta wool](blocks.md#block-qtcraft-magenta_wool), [Orange wool](blocks.md#block-qtcraft-orange_wool), [Painting](items.md#item-qtcraft-painting), [Pink wool](blocks.md#block-qtcraft-pink_wool), [Purple wool](blocks.md#block-qtcraft-purple_wool), [Red wool](blocks.md#block-qtcraft-red_wool), [Yellow wool](blocks.md#block-qtcraft-yellow_wool)
+
+### <a id="tag-qtcraft-infinite_arrows"></a>Arrow that Infinity keeps
+
+Recipes that ask for this group take any of its items.
+
+| | |
+|---|---|
+| ID | `#qtcraft:infinite_arrows` |
+
+**Items in this group**
+
+[Arrow](items.md#item-qtcraft-arrow)
 
 ### <a id="tag-qtcraft-coals"></a>Coal or charcoal
 

@@ -7,6 +7,7 @@
 #include "common/content/registry/QcSoundKeys.h"
 #include "common/gameplay/QcArmour.h"
 #include "common/gameplay/QcArmourEnchanting.h"
+#include "common/gameplay/QcBowEnchanting.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "common/physics/QcPhysics.h"
 #include "server/animals/QcPetOwners.h"
@@ -233,6 +234,8 @@ bool QcServerProjectiles::hit(const QcProjectileManager::Hit &hit)
     if (projectile.burnTicks > 0) {
         impact.burnTicks = std::max(impact.burnTicks, burningShotTicks);
     }
+    // A bow with punch pushes further (decision E-1475).
+    impact.knockback += QcBowEnchanting::punchKnockback(projectile.punch);
     bool took = false;
     if (m_state.entities().creatures().find(hit.body)) {
         took = hitCreature(hit, impact, along);

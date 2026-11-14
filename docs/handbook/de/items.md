@@ -1792,7 +1792,7 @@ Wird mit dem Bogen geschossen. Sein Schaden wächst mit seiner Geschwindigkeit; 
 |---|---|
 | ID | `qtcraft:arrow` |
 | Stapelgröße | 64 |
-| Gruppen | [Beliebiger Pfeil](tags.md#tag-qtcraft-arrows) |
+| Gruppen | [Beliebiger Pfeil](tags.md#tag-qtcraft-arrows), [Pfeil, den Unendlichkeit behält](tags.md#tag-qtcraft-infinite_arrows) |
 
 **Herstellung**
 

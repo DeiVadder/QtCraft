@@ -60,6 +60,10 @@ public:
         QcVec3 target{};
         /*! QcProjectile::homingTarget. */
         quint32 homingTarget = 0;
+        /*! QcProjectile::punch. */
+        int punch = 0;
+        /*! Ticks it flies burning (QcEntity::burnTicks; a bow with flame, decision E-1475). */
+        int burnTicks = 0;
     };
 
     /*! \brief A projectile that hit a body this tick.
@@ -80,7 +84,9 @@ public:
 
         \qcfields The \c {block} and its \c {face} it met, the \c {point} of contact,
         \c {stuck} for one that sticks there (an arrow), else it breaks or goes, \c {kindles}
-        for a shot that lights fire (QcHitEffect::kindle) and its \c {shooter}. */
+        for a shot that lights fire (QcHitEffect::kindle), \c {burning} for one that burns (an
+        arrow of a bow with flame, decision E-1475: it lights a campfire or primes an explosive)
+        and its \c {shooter}. */
     struct BlockHit
     {
         QcBlockPos block;
@@ -88,6 +94,7 @@ public:
         QcVec3 point;
         bool stuck = false;
         bool kindles = false;
+        bool burning = false;
         quint32 shooter = 0;
     };
 

@@ -11,6 +11,7 @@
 #include <QTest>
 
 #include <QHash>
+#include <QRegularExpression>
 #include <QSet>
 
 #include <algorithm>
@@ -290,6 +291,42 @@ private slots:
         QCOMPARE(m_german.entry(u"table:signal"_s)->title, u"Signalbauteile"_s);
         QCOMPARE(blockLink(m_german.entry(u"table:signal"_s)->sections.first(), u"qtcraft:lever"_s)->note,
                  u"gibt 15, solange er eingeschaltet ist"_s);
+    }
+
+    // The chapter on enchanting ends with a table of every enchantment, built from their data
+    // (decision E-1476): one line each, by name, with levels, items, effect, treasure, curse and
+    // exclusions, in both languages.
+    void enchantingChapterTablesEveryEnchantment()
+    {
+        for (const QcHandbook *book : {&m_english, &m_german}) {
+            const QcHandbookEntry *chapter = book->entry(u"chapter:qtcraft:enchanting"_s);
+            QVERIFY(chapter);
+            const QString title = book == &m_english ? u"All enchantments"_s : u"Alle Verzauberungen"_s;
+            const Section *table = section(*chapter, title);
+            QVERIFY(table);
+            const QStringList rows = table->text.split(u'\n').filter(QRegularExpression(u"^- \\*\\*"_s));
+            QCOMPARE(rows.size(), m_base->enchantments().size());
+            QVERIFY(!table->text.contains(u"handbook."_s) && !table->text.contains(u"%"_s + u'1'));
+        }
+
+        const QStringList english = section(*m_english.entry(u"chapter:qtcraft:enchanting"_s), u"All enchantments"_s)->text.split(u'\n');
+        const auto line = [&english](const QString &start) {
+            const auto found = std::ranges::find_if(english, [&start](const QString &row) { return row.startsWith(start); });
+            return found == english.end() ? QString() : *found;
+        };
+        QCOMPARE(line(u"- **Power**"_s), u"- **Power** (up to V; bows): +25 % × (level + 1) arrow damage."_s);
+        QCOMPARE(line(u"- **Infinity**"_s), u"- **Infinity** (one level; bows): A shot uses no plain arrow while one is in the inventory; "
+                                             u"the arrow cannot be picked up. Excludes Mending."_s);
+        QVERIFY(line(u"- **Sharpness**"_s).contains(u"(up to V; swords, axes, at the table swords)"_s));
+        QVERIFY(line(u"- **Sharpness**"_s).endsWith(u"Excludes Bane of Arthropods, Smite."_s));
+        QVERIFY(line(u"- **Curse of Binding**"_s).contains(u"Curse: never at the enchanting table"_s));
+        QVERIFY(line(u"- **Mending**"_s).contains(u"Treasure: never at the enchanting table. Excludes Infinity."_s));
+        QVERIFY(line(u"- **Soul Speed**"_s).contains(u"Only from the chests and trades that name it."_s));
+
+        // The sections that were in the chapter on experience moved here.
+        const QcHandbookEntry *experience = m_english.entry(u"chapter:qtcraft:experience"_s);
+        QVERIFY(!section(*experience, u"Enchantments for weapons"_s));
+        QVERIFY(section(*m_english.entry(u"chapter:qtcraft:enchanting"_s), u"Enchantments for bows"_s));
     }
 };
 

@@ -33,6 +33,8 @@ namespace {
 
 // Server ticks a jaw takes to open (decision E-1237).
 constexpr double gapeTicks = 4.0;
+// The size of the flames around a burning shot (decision E-1475), in metres.
+constexpr double burningShotSize = 0.5;
 
 QcVec3 lerp(const QcVec3 &a, const QcVec3 &b, double t)
 {
@@ -521,6 +523,10 @@ void QcEntityFrameBuilder::appendEntity(QcEntityMesh &mesh, const QcClientEntity
                                                       entity.previousPitch + (entity.pitch - entity.previousPitch) * alpha,
                                                       entityLight(frame.world, centre)};
         QcProjectileMesher::append(mesh, placement, uv(QcFigureLook::item(frame.content, entity.item.item).sprite));
+        // A burning shot (a bow with flame, decision E-1475) flies in flames.
+        if ((entity.flags & QcMsg::Burning) != 0) {
+            appendFlames(mesh, frame, centre - QcVec3{0.0, burningShotSize / 2.0, 0.0}, {burningShotSize, burningShotSize});
+        }
     } else if (entity.isMinecart()) {
         const QcVec3 position = lerp(entity.previousPosition, entity.position, alpha);
         QcEntityMesher::appendParts(mesh, QcEntityMesher::minecartParts(),

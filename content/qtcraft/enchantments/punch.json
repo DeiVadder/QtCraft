@@ -1,0 +1,12 @@
+{
+    "name": "punch",
+    "effect": "punch",
+    "maxLevel": 2,
+    "weight": 2,
+    "items": [
+        "launcher"
+    ],
+    "minPower": 12,
+    "powerPerLevel": 20,
+    "powerSpread": 25
+}

@@ -83,10 +83,22 @@ enum class QcEnchantmentEffect : quint8 {
     SoulSpeed,
     /*! Swift sneak (decision E-1474): sneaking at 0.3 + 0.15 × level of the walking speed. */
     SwiftSneak,
+    /*! Power (decision E-1475): an arrow from the bow deals 25 % × (level + 1) more damage
+        (QcBowEnchanting::damageFactor). */
+    Power,
+    /*! Punch (decision E-1475): an arrow from the bow pushes what it hits further, by
+        QcBowEnchanting::punchKnockback per level. */
+    Punch,
+    /*! Flame (decision E-1475): arrows from the bow fly burning and set what they hit alight,
+        light campfires and prime explosives. */
+    Flame,
+    /*! Infinity (decision E-1475): a shot uses no arrow of QcBowEnchanting::infiniteTag (one must
+        be in the inventory), and the arrow cannot be picked up. */
+    Infinity,
 };
 
 /*! The last effect (QcEnchantmentEffect), for checks of a number read from a stream. */
-inline constexpr QcEnchantmentEffect qcLastEnchantmentEffect = QcEnchantmentEffect::SwiftSneak;
+inline constexpr QcEnchantmentEffect qcLastEnchantmentEffect = QcEnchantmentEffect::Infinity;
 
 /*! \brief An enchantment (enchantments/<name>.json, decision E-864), as in the reference game.
 
@@ -121,9 +133,9 @@ struct QcEnchantmentDefinition
     /*! Item kinds it applies to at the anvil and on loot (QcEnchanting::kindsOf), 1 to
         maxItemKinds of: a tool category ("pickaxe", "axe", "shovel", "hoe", "shears"), "digger"
         (pickaxe, axe, shovel, hoe), "weapon", "armour", "armour_head" … "armour_feet",
-        "launcher", "durable", "fishing_rod" (decision E-1255), "wings" (decision E-1341), or an
-        item tag as \c {"#<tag>"}, qualified with the pack's namespace when it names none
-        (decision E-1240). */
+        "launcher" (a bow), "durable", "fishing_rod" (decision E-1255), "wings" (decision
+        E-1341), or an item tag as \c {"#<tag>"}, qualified with the pack's namespace when it
+        names none (decision E-1240). */
     QStringList items;
     /*! The kinds the enchanting table offers it for (\c {"tableItems"}, the reference's primary
         items; same entries as items, at most maxItemKinds); empty: the same as items. */

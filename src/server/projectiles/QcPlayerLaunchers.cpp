@@ -4,6 +4,7 @@
 #include "server/projectiles/QcPlayerLaunchers.h"
 
 #include "common/content/registry/QcSoundKeys.h"
+#include "common/gameplay/QcBowEnchanting.h"
 #include "common/physics/QcPhysics.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"
@@ -124,11 +125,20 @@ bool QcPlayerLaunchers::shoot(QcServerClient &client, double power)
         return false;
     }
 
+    // The bow's enchantments (decision E-1475); infinity keeps the arrow, which then stays where it
+    // lands like a creative shot.
+    const QcItemDefinition *used = ammunition->slot >= 0 ? &content.item(client.inventory.slot(ammunition->slot).item) : nullptr;
+    const QcBowEnchanting::Shot bow = QcBowEnchanting::shotOf(content, client.inventory.selectedStack(), used);
     const QcVec3 eye = QcLineOfSight::eyeOf(client);
     const QcVec3 direction = QcProjectileFlight::direction(client.yaw, client.pitch);
-    const QcProjectileManager::Launch shot{client.id,       ammunition->projectile,
-                                           eye + direction * muzzle, direction * (held->launcher->speed * std::min(power, 1.0)),
-                                           creative ? QcProjectilePickup::Remove : QcProjectilePickup::Item};
+    const QcProjectileManager::Launch shot{.shooter = client.id,
+                                           .type = ammunition->projectile,
+                                           .position = eye + direction * muzzle,
+                                           .velocity = direction * (held->launcher->speed * std::min(power, 1.0)),
+                                           .pickup = creative || bow.infinite ? QcProjectilePickup::Remove : QcProjectilePickup::Item,
+                                           .damageFactor = bow.damageFactor,
+                                           .punch = bow.punch,
+                                           .burnTicks = bow.burns};
     if (!m_projectiles.launch(shot)) {
         return false;
     }
@@ -138,7 +148,7 @@ bool QcPlayerLaunchers::shoot(QcServerClient &client, double power)
         return true;
     }
 
-    if (ammunition->slot >= 0) {
+    if (ammunition->slot >= 0 && !bow.infinite) {
         QcItemStack stack = client.inventory.slot(ammunition->slot);
         stack.count -= 1;
         client.inventory.setSlot(ammunition->slot, stack.count > 0 ? stack : QcItemStack{});

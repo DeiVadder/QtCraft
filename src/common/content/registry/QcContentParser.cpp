@@ -247,6 +247,20 @@ namespace QcContentParser {
         chapter.related.append(qualified);
     }
 
+    // Tables built from the content (decision E-1476); the handbook reports names it does not know.
+    const QJsonValue tables = json.value(u"tables"_s);
+    if (!tables.isUndefined() && (!tables.isArray() || tables.toArray().size() > QcHandbookChapter::maxTables)) {
+        reader.fail(u"'tables' must be an array of at most %1 table names"_s.arg(QcHandbookChapter::maxTables));
+    }
+    const QJsonArray tableList = tables.toArray();
+    for (const auto &table : tableList) {
+        if (!table.isString() || !sectionPattern.match(table.toString()).hasMatch() || chapter.tables.contains(table.toString())) {
+            reader.fail(u"table names are distinct lower-case words"_s);
+            break;
+        }
+        chapter.tables.append(table.toString());
+    }
+
     if (!reader.ok()) {
         return qcError(reader.error);
     }

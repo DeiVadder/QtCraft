@@ -167,6 +167,10 @@ QcServer::QcServer(QcServerConfig config, std::shared_ptr<const QcContentRegistr
         if (hit.kindles && m_projectiles.mayKindle(hit.shooter)) {
             m_fire.ignite(qcNeighbour(hit.block, hit.face));
         }
+        // A burning arrow lights the campfire or explosive it meets (decision E-1475).
+        if (hit.burning && m_projectiles.mayKindle(hit.shooter) && !m_kitchen.light(hit.block)) {
+            m_explosions.light(hit.block);
+        }
     });
     m_circuits.setEquipPlayer([this](QcServerClient &client, const QcEquipment &equipment) { m_inventory.equipmentWorn(client, equipment, false); });
 

@@ -80,11 +80,12 @@ inline constexpr quint32 firstVersionWithClientText = 65;
     decisions E-1406, E-1407), 119 the flat crosses of shapes in the content stream (the
     "planes" of crops and nether wart, decision E-1430), 120 the swing into the air
     (SwingArm, decision E-1449), 121 the delay, range and spawned creatures of SpawnerDisplay
-    and the particle kind flame in the content (decisions E-1451, E-1452), 122 (next free) the
+    and the particle kind flame in the content (decisions E-1451, E-1452), 122 the
     melee and armour enchantment effects and the flag "not in random loot" of the enchantments in
-    the content (decisions E-1470, E-1474), 123 (next free) the flag "not sold by librarians"
-    of the enchantments in the content (decision E-1466). */
-inline constexpr quint32 version = 123;
+    the content (decisions E-1470, E-1474), 123 the flag "not sold by librarians" of the
+    enchantments in the content (decision E-1466), 124 (next free) the bow enchantment effects in
+    the content and the flag Burning of projectiles (decision E-1475). */
+inline constexpr quint32 version = 124;
 /*! The largest frame decode() accepts. */
 inline constexpr int maxFrameBytes = 32 * 1024 * 1024;
 

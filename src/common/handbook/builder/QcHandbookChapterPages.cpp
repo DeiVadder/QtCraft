@@ -4,6 +4,7 @@
 #include "common/handbook/builder/QcHandbookChapterPages.h"
 
 #include "common/handbook/builder/QcHandbookContext.h"
+#include "common/handbook/builder/QcHandbookEnchantmentTable.h"
 #include "common/handbook/builder/QcHandbookText.h"
 #include "common/handbook/QcHandbookLinks.h"
 
@@ -55,6 +56,13 @@ QcHandbookEntry chapterPage(const QcHandbookContext &context, const QcHandbookCh
             continue;
         }
         entry.sections.append({text.lookup(key + u".title"_s), text.substituteRules(sectionText, u"chapter "_s + chapter.name), {}, {}});
+    }
+    for (const QString &table : chapter.tables) {
+        if (table == QLatin1StringView(QcHandbookEnchantmentTable::name)) {
+            entry.sections.append(QcHandbookEnchantmentTable::section(context));
+        } else {
+            text.addProblem(u"chapter %1: unknown table %2"_s.arg(chapter.name, table));
+        }
     }
 
     Section related{text.label(u"section.related"_s), {}, {}, {}};

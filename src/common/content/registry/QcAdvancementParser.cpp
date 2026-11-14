@@ -25,18 +25,18 @@ struct TriggerEntry
     std::initializer_list<QLatin1StringView> conditions;
 };
 
-const std::array<TriggerEntry, 25> &triggerTable()
+const std::array<TriggerEntry, 26> &triggerTable()
 {
     using T = QcAdvancementTrigger;
     using L = QLatin1StringView;
-    static const std::array<TriggerEntry, 25> table{{
+    static const std::array<TriggerEntry, 26> table{{
         {L("impossible"), T::Impossible, {}},
         {L("item_obtained"), T::ItemObtained, {L("item"), L("count")}},
         {L("block_placed"), T::BlockPlaced, {L("block")}},
         {L("block_broken"), T::BlockBroken, {L("block")}},
         {L("item_crafted"), T::ItemCrafted, {L("item")}},
         {L("item_smelted"), T::ItemSmelted, {L("item")}},
-        {L("entity_killed"), T::EntityKilled, {L("entity"), L("projectile")}},
+        {L("entity_killed"), T::EntityKilled, {L("entity"), L("projectile"), L("minDistance")}},
         {L("entity_bred"), T::EntityBred, {L("entity")}},
         {L("entity_tamed"), T::EntityTamed, {L("entity")}},
         {L("location"), T::Location, {L("dimension"), L("biome"), L("structure"), L("minY"), L("maxY")}},
@@ -55,6 +55,7 @@ const std::array<TriggerEntry, 25> &triggerTable()
         {L("slide_down_block"), T::SlideDownBlock, {L("block")}},
         {L("safely_harvest_honey"), T::SafelyHarvestHoney, {L("item"), L("block")}},
         {L("entered_block"), T::EnteredBlock, {L("block")}},
+        {L("player_hurt_entity"), T::PlayerHurtEntity, {L("entity"), L("projectile")}},
     }};
     return table;
 }
@@ -109,6 +110,7 @@ QcAdvancementConditions parseConditions(const QJsonObject &json, const TriggerEn
     }
     conditions.count = reader.integer(u"count"_s, 1, 1, 64 * 36);
     conditions.level = reader.integer(u"level"_s, 0, 0, 10000);
+    conditions.minDistance = reader.integer(u"minDistance"_s, 0, 0, 10000);
     return conditions;
 }
 
