@@ -7,6 +7,7 @@
 
 #include <QColor>
 #include <QImage>
+#include <QList>
 
 /*! \brief Paints the material maps of one texture from its colour picture (decision E-908).
 
@@ -49,6 +50,11 @@ struct Colours
 /*! Returns the normal and specular maps of the RGBA picture \a colour (any square size) with
     \a params, telling inclusions by \a colours; transparent texels get a flat normal. */
 [[nodiscard]] Maps paint(const QImage &colour, const QcMaterialParams &params, const Colours &colours);
+
+/*! Returns the brightness above which the brightest \a share of the solid texels of all
+    \a pictures together glow, -1 when all glow (\a share 1 or no solid texel): one threshold for
+    every frame of an animation (QcMaterialParams::glowAbove, decision E-1425). */
+[[nodiscard]] float glowThreshold(const QList<QImage> &pictures, float share);
 
 /*! Returns the flat maps (QcMaterialParams::flat) of a \a size x \a size tile: textures without
     maps. */

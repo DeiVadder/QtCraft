@@ -63,6 +63,10 @@ struct QcMaterialParams
     float emission = 0.0f;
     /*! Share (0..1) of the brightest texels that glow when emission > 0. */
     float emissionTexels = 0.35f;
+    /*! The brightness above which texels glow when emission > 0; unset: the one of the brightest
+        emissionTexels of the painted picture. The frames of an animation share the one of all
+        their frames together (QcMaterialSynthesizer::glowThreshold, decision E-1425). */
+    std::optional<float> glowAbove;
     /*! What the texels of the secondary colour get; unset: the same as the rest. */
     std::optional<Inclusion> inclusion;
 

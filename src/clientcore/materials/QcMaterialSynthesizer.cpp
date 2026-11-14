@@ -93,15 +93,9 @@ Relief reliefOf(const QImage &colour, const QcMaterialParams &params, const Colo
     return relief;
 }
 
-// The brightness above which a texel glows: the brightest `share` of the solid texels.
-float emissionThreshold(const Relief &relief, float share)
+// The brightness above which a texel glows: the brightest `share` of the solid texels' `values`.
+float thresholdOf(std::vector<float> values, float share)
 {
-    std::vector<float> values;
-    for (const Texel &texel : relief.texels) {
-        if (!texel.hole) {
-            values.push_back(texel.brightness);
-        }
-    }
     if (values.empty() || share >= 1.0f) {
         return -1.0f;
     }
@@ -110,6 +104,21 @@ float emissionThreshold(const Relief &relief, float share)
                                                            static_cast<float>(values.size() - 1)));
     // Texels at the threshold itself stay dark: a plain picture does not glow half.
     return values[index];
+}
+
+// The threshold of the solid texels of one picture, unless the material names one.
+float emissionThreshold(const Relief &relief, const QcMaterialParams &params)
+{
+    if (params.glowAbove) {
+        return *params.glowAbove;
+    }
+    std::vector<float> values;
+    for (const Texel &texel : relief.texels) {
+        if (!texel.hole) {
+            values.push_back(texel.brightness);
+        }
+    }
+    return thresholdOf(std::move(values), params.emissionTexels);
 }
 
 QRgb normalTexel(const Relief &relief, int x, int y, float strength)
@@ -165,7 +174,7 @@ Maps paint(const QImage &colour, const QcMaterialParams &params, const Colours &
     const Relief relief = reliefOf(picture, params, colours);
     // Neighbours at higher resolutions lie closer: a gentler step per texel, kept from vanishing.
     const float strength = params.bump * slope * std::sqrt(static_cast<float>(size) / 16.0f);
-    const float threshold = params.emission > 0.0f ? emissionThreshold(relief, params.emissionTexels) : 0.0f;
+    const float threshold = params.emission > 0.0f ? emissionThreshold(relief, params) : 0.0f;
     const QcMaterialParams ore = params.inclusion ? inclusionParams(params, *params.inclusion) : params;
     for (int y = 0; y < size; ++y) {
         for (int x = 0; x < size; ++x) {
@@ -182,6 +191,36 @@ Maps paint(const QImage &colour, const QcMaterialParams &params, const Colours &
         }
     }
     return maps;
+}
+
+namespace {
+
+// The luminance of each texel of \a picture that is not a hole.
+std::vector<float> opaqueLuminances(const QImage &picture)
+{
+    std::vector<float> values;
+    const QImage converted = picture.convertToFormat(QImage::Format_RGBA8888);
+    for (int y = 0; y < converted.height(); ++y) {
+        for (int x = 0; x < converted.width(); ++x) {
+            const QColor pixel = converted.pixelColor(x, y);
+            if (pixel.alpha() >= holeAlpha) {
+                values.push_back(luminance(pixel));
+            }
+        }
+    }
+    return values;
+}
+
+} // namespace
+
+float glowThreshold(const QList<QImage> &pictures, float share)
+{
+    std::vector<float> values;
+    for (const QImage &picture : pictures) {
+        const std::vector<float> own = opaqueLuminances(picture);
+        values.insert(values.end(), own.begin(), own.end());
+    }
+    return thresholdOf(std::move(values), share);
 }
 
 QImage packEmission(const QImage &specular)

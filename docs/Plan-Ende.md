@@ -185,14 +185,6 @@ Es gibt schon: Kupfer, Spaghetti-Tunnel und Hallen mit Säulen, Lavaseen und Hö
 | 101.4 | Amethyst-Geoden: Schale aus glattem Basalt und Calcit, knospender Amethyst, vier Knospenstufen bis zum Cluster, Klang; Fernrohr (Zoom), getöntes Glas | 101.1, 100.2 (Calcit) | M |
 | 101.5 | Leuchtflechte, Leucht-Tintenfisch (Leuchttinte: leuchtende Schilder, Leucht-Rahmen), Kerzen in 16 Farben und Kerzenkuchen (Wabe aus 98), Blitzableiter | 101.1, 98.2 | M |
 
-### Etappe 102: Nether-Nacharbeiten
-
-Nacharbeiten aus dem Spielen des Menschen, 2026-11-14.
-
-| Paket | Inhalt | Braucht | Größe |
-|-------|--------|---------|-------|
-| 102.6 | Regen und Schnee halten mit schnellem Flug mit (Kreativflug, Flügel um 30 m/s): Teilchen, die die Kiste um das Auge seitlich verlassen, kommen auf der Gegenseite in gleicher Höhe wieder herein, beim Steigen oder Sinken in derselben Säule am anderen Ende der Höhe; ist die neue Säule bedeckt, startet ein neues Teilchen irgendwo in der Kiste (E-1445, `test_precipitation_flight`) | – | S |
-
 ### Etappe 96: Aufräumen des Codes vor dem Release
 
 Mensch 2026-11-11: „Wir brauchen am Ende eine Etappe, wo ein Agent explizit durch den Code geht, Duplikate von Funktionen, Klassen und Structs findet und behebt und eventuell Dateien in Unterordnern neu ordnet, wenn es Sinn macht.“ Nach allen Inhaltspaketen der 1.2.0, vor dem Release 94.3. Die Prüfungen (`check-duplicates.py`, `check-duplicate-structs.py`, E-942/E-975) finden nur wörtliche Klone ab 10 Zeilen und Structs mit gleichen Feldern; diese Etappe sucht von Hand nach dem, was sie nicht sehen: Funktionen mit gleicher Aufgabe unter anderem Namen, parallele Klassen für dieselbe Sache (je Dimension, je Wesen, je Bildschirm), fast gleiche Helfer in mehreren Bibliotheken, die nach `common` gehören, und Strukturen, die einen vorhandenen Typ nachbauen.
@@ -264,12 +256,14 @@ Verhalten und Werte folgen dem Vorbild (Java 1.21). Namen und Aussehen sind eige
 - **Kerzen** (aus Wabe und Faden, in 16 Farben, auf Kuchen) brauchen die Wabe. Sie wären ein eigenes kleines Paket, nur wenn der Mensch es will.
 - **Wachsen von Kupfer** mit Wabe entfällt, solange Kupfer nicht oxidiert.
 
-### Etappe 102: Nether-Nacharbeiten
+### Etappe 102: Rückmeldungen aus dem Spiel
 
-Nacharbeiten aus dem Spielen des Menschen, 2026-11-14.
+Fehler und Lücken, die der Mensch nach den Nether-Etappen (83–87) und beim Spielen im Ende im Spiel gefunden hat (2026-11-14).
 
 | Paket | Inhalt | Braucht | Größe |
 |-------|--------|---------|-------|
+| 102.2 | **Netherportal flackert** (vor allem realistisch): Leuchtschwelle der Materialkarten je Animation über alle Bilder (E-1425), Materialkarten im Shader mit dem Bild überblendet; gilt auch für Endportal und Seelenfeuer; `test_animation_brightness`; Bilder `docs/screenshots/102-2-*.jpg` | – | S |
+| 102.6 | Regen und Schnee halten mit schnellem Flug mit (Kreativflug, Flügel um 30 m/s): Teilchen, die die Kiste um das Auge seitlich verlassen, kommen auf der Gegenseite in gleicher Höhe wieder herein, beim Steigen oder Sinken in derselben Säule am anderen Ende der Höhe; ist die neue Säule bedeckt, startet ein neues Teilchen irgendwo in der Kiste (E-1445, `test_precipitation_flight`) | – | S |
 | 102.7 | **Schattenauge:** Symbol als runde Perle (Kugel mit Licht von links oben, dunklem Rand, Glanzpunkt, türkisgrünem Körper wie die Schattenperle) mit Auge (Iris-Ring, schmale senkrechte Schlitzpupille) statt flachem Medaillon („mehr Tablette als Perle“); fällt auch im Kreativmodus mit `keepChance` (80 %) als Item wie im Vorbild, Klang `shatter` nur beim Zerspringen (E-1200 angepasst); Tests über 200 Würfe mit festem Seed in beiden Modi; Bilder `docs/screenshots/102-7-*.jpg` | – | S |
 
 ## Reihenfolge und Parallelität

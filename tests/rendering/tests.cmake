@@ -7,6 +7,8 @@
 
 # The material maps of the realistic mode (decision E-908): generator, mip levels, rules, packs.
 qc_add_test(test_material_maps SOURCES rendering/test_material_maps.cpp LIBRARIES qc_base_content qc_clientcore TIMEOUT 300)
+# Animated textures keep their brightness over a cycle, colour and light of their own (E-1425).
+qc_add_test(test_animation_brightness SOURCES rendering/test_animation_brightness.cpp LIBRARIES qc_base_content qc_clientcore TIMEOUT 300)
 # block.vert's frame choice in float32 with reciprocal division, and the animation clock (E-878).
 qc_add_test(test_texture_animation_shader SOURCES rendering/test_texture_animation_shader.cpp LIBRARIES qc_clientcore)
 qc_add_test(test_sky SOURCES rendering/test_sky.cpp LIBRARIES qc_clientcore)
