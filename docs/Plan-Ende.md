@@ -166,7 +166,7 @@ Verhalten und Werte folgen dem Vorbild (Java 1.21); Namen und Aussehen sind eige
 
 | Paket | Inhalt | Braucht | Größe |
 |-------|--------|---------|-------|
-| 100.1 | Flüsse weichen Gebirgen: Verbiegung des Flussfelds entlang des Gradienten der Zerklüftung ohne Faltung am Kamm (Stärke aus dem Prototyp B vom 2026-11-14; Messwerte gehören in die E-Nummer des Pakets), Zweig auf `version()`; Flussstücke, Deltas, Ringe und Gefrier-Rampe prüfen; Test `riversAvoidChainAxes` (Anteil der Flusslänge längs im Gebirge, Schlucht nur bei Querungen, feste Seeds plus Zufalls-Seed, E-846); Prüfsummen Version 4 neu, `test_village_plan_hash`, `test_rivers`; Kosten headless | Prototyp B | M |
+| 100.1 | Gebirge weichen Flüssen, die längs einer Kette laufen (Variante A' an gebauten Flüssen, Wahl des Menschen 2026-11-14; Prototyp B gemessen und verworfen, E-1440): Zerklüftung × (1 − w · Tal) mit Tal 16–80 Blöcke um die Flusslinie, Winkelgewicht w voll bis 30°, keins ab 60° zur Kettenachse, nur wo der Fluss gebaut wird (feucht, Ringe, offenes Stück E-851), Schärfe 5; Querungen behalten die Schlucht (E-840); Flussstücke und Deltas lesen das Land ohne Tal; Zweig auf `version()` (1–3 unverändert); Test `riversAvoidChainAxes` (feste Seeds plus Zufalls-Seed, E-846); Prüfsummen Version 4 neu, `test_village_plan_hash`, `test_rivers`; Kosten headless | – | M |
 | 100.2 | Gebirgsbiome: Bänder nach der Zerklüftung (Rand, Hang, Kamm) und Temperatur, Biome Bergwiese, windige Hügel (auch Kies- und Waldvariante), Hain, Schneehang, Zacken-, Eis- und Steingipfel; Calcit (Block, Textur); Höhen, Oberflächen, Bäume und Pflanzen je Biom; `test_biome_distribution` neu abgestimmt; Kartenfarben, Handbuch, Showcase-Station; Bilder zur Abnahme | 100.1 | L |
 | 100.3 | Kirschhain: Kirschbaum (Form nach Vorbild), Holz-Set (Stamm, Bretter, Treppen, Stufen, Zaun, Tor, Tür, Falltür, Knopf, Druckplatte, Schild, Boot), Blütenblätter (stapelbar, Knochenmehl), Blätter-Partikel, Platz im Gebirgsband; Bilder zur Abnahme | 100.2 | M |
 | 100.4 | Pulverschnee (Einsinken, Frieren mit Schaden, Lederstiefel laufen darüber, Eimer, Kessel füllt sich bei Schnee) in Hain und Schneehängen; Ziege (Springen, Rammen, Ziegenhorn als Beute, Milch, Züchten, schreiende Variante) in Hängen und Gipfeln | 100.2 | M |
@@ -277,7 +277,7 @@ Höchstens drei Agenten zugleich (Regel des Menschen).
 4. 92.1, 92.2, dann 92.3 (mit 93.1).
 5. 93.2, 94.1, 94.2.
    Etappe 95 läuft neben 91 und 92 (eigene Dateien): 95.1 zuerst, dann 95.2, 95.3, 95.4 parallel; alles vor 94.2 (Handbuch, Fortschritte, Showcase gesammelt).
-   Etappe 100 nach dem Prototyp B: 100.1, dann 100.2, dann 100.3 und 100.4 parallel. Etappe 101 nach 100.1: 101.1 zuerst, dann 101.2, 101.3, 101.4 (nach 100.2) und 101.5 (nach 98.2) bis zu drei parallel. Beide Etappen ändern Oberwelt-Version 4 und müssen vor 94.2 und 94.3 fertig sein, weil Version 4 mit 1.2.0 eingefroren wird.
+   Etappe 100: 100.1 (A' an gebauten Flüssen), dann 100.2, dann 100.3 und 100.4 parallel. Etappe 101 nach 100.1: 101.1 zuerst, dann 101.2, 101.3, 101.4 (nach 100.2) und 101.5 (nach 98.2) bis zu drei parallel. Beide Etappen ändern Oberwelt-Version 4 und müssen vor 94.2 und 94.3 fertig sein, weil Version 4 mit 1.2.0 eingefroren wird.
 6. Etappe 96 (Aufräumen) nach allen Inhaltspaketen und 94.2: 96.1–96.5 bis zu drei parallel, dann 96.6.
 7. Meilenstein 94.3: Release 1.2.0. Pakete landen in `dev`, `main` bekommt erst 1.2.0.
 

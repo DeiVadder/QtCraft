@@ -14,6 +14,7 @@
 #include "worldgen/terrain/QcRiverDelta.h"
 #include "worldgen/terrain/QcRiverField.h"
 #include "worldgen/terrain/QcRiverPieces.h"
+#include "worldgen/terrain/QcRiverValleys.h"
 #include "worldgen/terrain/QcSurfaceLakes.h"
 #include "worldgen/terrain/QcTerrainClimate.h"
 #include "worldgen/terrain/QcTerrainColumn.h"
@@ -58,7 +59,9 @@ public:
 
     /*! Sets the world generator version to \a version, also for the rivers (version 2 on fades
         small rings smoothly, QcRiverField::smoothRings(), decision E-969, and closes pieces up
-        to QcRiverPieces::longestVersion2 blocks long, decision E-976). */
+        to QcRiverPieces::longestVersion2 blocks long, decision E-976) and the chains (version 4
+        on widens them and lets them give way to rivers along them, QcRiverValleys, decision
+        E-1440). */
     void setVersion(int version) override;
 
     std::shared_ptr<QcChunk> generate(QcChunkPos pos) const override;
@@ -148,12 +151,20 @@ public:
     /*! Returns the climate point of the column \a x, \a z (decisions E-014, E-821, E-824), for
         tests and tools. */
     [[nodiscard]] QcTerrainClimate::Point climateAt(int x, int z) const;
+    /*! Returns the climate point of the column \a x, \a z before the river valleys lower its
+        ruggedness (decision E-1440): what the river pieces and deltas read, and for tests. The
+        same as climateAt() up to generator version 3. */
+    [[nodiscard]] QcTerrainClimate::Point baseClimateAt(int x, int z) const;
+    /*! Returns the height of the land at the column \a x, \a z before rivers and deltas cut it
+        (unrounded; the river valleys included), for tests and tools. */
+    [[nodiscard]] double landHeightAt(int x, int z) const;
     /*! Returns the continent value of the column \a x, \a z (below about -0.15 the sea; river
         deltas read it, decision E-850). */
     [[nodiscard]] double continentAt(int x, int z) const;
     /*! Returns the climate at the column \a x, \a z if its ground lies above the sea level
         before rivers cut it, or at most a block under it (the river pieces, decisions E-851 and
-        E-907); std::nullopt in the sea and lakes at least two blocks deep. */
+        E-907); std::nullopt in the sea and lakes at least two blocks deep. Climate and ground are
+        those before the river valleys (baseClimateAt(), decision E-1440). */
     [[nodiscard]] std::optional<QcTerrainClimate::Point> dryClimateAt(int x, int z) const;
     /*! Returns the biome the point \a climate belongs to (the heaviest after the rarity gate),
         as the terrain picks it; tests check the layout of the biomes in climate space with it
@@ -239,6 +250,19 @@ private:
         double height = 0.0;
     };
     [[nodiscard]] Ground groundAt(int x, int z) const;
+    // The same before the river valleys lower the ruggedness (decision E-1440).
+    [[nodiscard]] Ground baseGroundAt(int x, int z) const;
+    // The ground of the column with the climate point `climate`, `warped` the column bent by the
+    // large-scale warp.
+    [[nodiscard]] Ground groundOf(int x, int z, QcRiverField::Point warped, const QcTerrainClimate::Point &climate) const;
+    // The climate maps, the river valleys and the river field of the terrain.
+    [[nodiscard]] const QcTerrainClimate &climateMaps() const { return m_climate; }
+    [[nodiscard]] const QcRiverValleys &valleys() const { return m_valleys; }
+    [[nodiscard]] const QcRiverField &riverField() const { return m_rivers; }
+    // The column bent by the large-scale warp (biome borders and coasts meander).
+    [[nodiscard]] QcRiverField::Point warpedAt(int x, int z) const;
+    // `climate` (without valleys) with the ruggedness the river valley at the column leaves.
+    [[nodiscard]] QcTerrainClimate::Point withValley(int x, int z, QcRiverField::Point warped, QcTerrainClimate::Point climate) const;
     // A column of land height `height` and biome `biome` carved by the river near it (decision
     // E-840): the new height, the river biome where the river put water, and whether it is a bank.
     struct RiverCut
@@ -308,6 +332,7 @@ private:
     QcTerrainClimate m_climate;
     QcRiverField m_rivers;
     QcRiverPieces m_riverPieces;
+    QcRiverValleys m_valleys;
     QcRiverDelta m_deltas;
     QcColdEdges m_coldEdges;
     // The ground blocks of the columns; after the definitions and rivers it reads.

@@ -15,7 +15,9 @@
 
     Their water stands at the sea level, so a river is one body of water with the sea and the
     lakes it reaches; the channel and the valley around it are carved into the land, never
-    raised. Through rugged land (mountain ranges) a river runs in a narrow gorge; in dry land
+    raised. Through rugged land (mountain ranges) a river runs in a narrow gorge, where it
+    crosses a chain; from generator version 4 on a chain gives way to a river running along it
+    (QcRiverValleys, decision E-1440), so the river runs in a valley there. In dry land
     (deserts) and where the zero line curves tightly (rings round a hill of the noise) it narrows
     and ends. Deterministic per seed and thread-safe. */
 class QcRiverField
@@ -141,6 +143,27 @@ public:
     /*! Returns where the column \a x, \a z lies across the river near it, from the river noise
         \a here at the column (valueAt()); the defaults where the noise has no slope. */
     [[nodiscard]] Course courseAt(int x, int z, double here) const;
+    /*! \brief The middle line near a column as the river valleys read it (decision E-1440):
+        the distance to it in blocks, the river noise's gradient over a wider step (bent
+        coordinates, per block), the point of the line one step along that gradient (bent
+        coordinates) and whether the step reaches the line (the noise there is near zero, not the
+        top of a hill or hollow that stays just short of it).
+
+        \c {distance} is the noise over the smaller of its slope and the usual slope, so it never
+        falls short where the noise flattens towards such a top. \qcfields */
+    struct Line
+    {
+        double distance = far;
+        double gradX = 0.0;
+        double gradZ = 0.0;
+        double lineX = 0.0;
+        double lineZ = 0.0;
+        bool reaches = false;
+    };
+    /*! Returns the middle line near the column \a x, \a z if it may lie within \a within
+        blocks; a \c {distance} of \c {far} where it lies further (at the usual slope) or the
+        noise has no slope. Costs about seven readings of the noise. */
+    [[nodiscard]] Line lineNear(int x, int z, double within) const;
     /*! Returns how strongly rivers run at the point \a climate (0..1, by its humidity): none in
         the driest deserts. */
     [[nodiscard]] static double strengthAt(const QcTerrainClimate::Point &climate);

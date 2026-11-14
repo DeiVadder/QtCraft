@@ -93,7 +93,8 @@ private slots:
         const double mountainShare = static_cast<double>(total.mountains) / total.land;
         const double borderShare = static_cast<double>(total.borders) / total.pairs;
         qInfo("mountains %.3f of the land, borders %.3f of neighbouring samples", mountainShare, borderShare);
-        // Measured: mountains 0.263 (0.197 before E-101), borders 0.088 (0.061 before).
+        // Measured: mountains 0.263 (0.197 before E-101), borders 0.088 (0.061 before); with generator
+        // version 4 (river valleys, wider chains, E-1440) mountains 0.274, borders 0.125.
         QVERIFY2(mountainShare > 0.22 && mountainShare < 0.32, qPrintable(QString::number(mountainShare)));
         QVERIFY2(borderShare > 0.075, qPrintable(QString::number(borderShare)));
     }

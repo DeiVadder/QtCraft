@@ -306,15 +306,21 @@ private slots:
         QVERIFY(differing > 0);
     }
 
+    // Patches outside the flower valley: its carpet of every kind (density 0.3, decision E-821)
+    // stands on many cells a patch tries. Seed 7 has a flower valley near the origin from generator
+    // version 4 on (wider chains, decision E-1440).
     void flowerPatchesPlantMostlyTheirOwnKind()
     {
         const QcTerrainGenerator generator(m_content, 7);
+        const auto inValley = [&generator](const Patch &patch) {
+            return generator.biomeName(generator.column(patch.centreX, patch.centreZ).biome) == u"qtcraft:flower_valley"_s;
+        };
         QList<QcChunkPos> withPatches;
         for (int index = 0; index < 25 * 25 && withPatches.size() < 12; ++index) {
             const QList<Patch> near = generator.vegetationPatches().patchesNear({index % 25 - 12, index / 25 - 12});
             for (const Patch &patch : near) {
                 const QcChunkPos home = QcBlockPos{patch.centreX, 0, patch.centreZ}.chunk();
-                if (patch.layer == QcTerrainDefinitions::Flowers && !withPatches.contains(home)) {
+                if (patch.layer == QcTerrainDefinitions::Flowers && !inValley(patch) && !withPatches.contains(home)) {
                     withPatches.append(home);
                 }
             }
@@ -326,6 +332,9 @@ private slots:
             const std::shared_ptr<QcChunk> chunk = generator.generate(pos);
             const QList<Patch> patches = generator.vegetationPatches().patchesNear(pos);
             for (const Patch &patch : patches) {
+                if (inValley(patch)) {
+                    continue;
+                }
                 const std::pair<int, int> found = flowersOnTries(generator, *chunk, patch);
                 counts.first += found.first;
                 counts.second += found.second;

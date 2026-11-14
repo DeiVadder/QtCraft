@@ -13,20 +13,23 @@ qc_add_test(test_biome_distribution SOURCES terrain/test_biome_distribution.cpp 
 # limits are twice the parallel TSan times measured before E-900 (812, 826 and 446 s): TSan was not
 # measured again yet. test_bee_nests takes about 20 s in a Clang Debug build; its 600 s limit
 # gets the MSVC factor of test_flower_valley (1680 / 900), not measured in an MSVC debug build.
+# test_rivers grew by riversAvoidChainAxes (about 65 s of 240 s in a loaded Clang Debug run,
+# decision E-1440): its limits grew by 40 % with it.
 if(MSVC)
     set(qc_flower_valley_timeout 1680)
     set(qc_bee_nests_timeout 1120)
-    set(qc_rivers_timeout 2310)
+    set(qc_rivers_timeout 3240)
     set(qc_river_deltas_timeout 3090)
 else()
     set(qc_flower_valley_timeout 900)
     set(qc_bee_nests_timeout 600)
-    set(qc_rivers_timeout 1650)
+    set(qc_rivers_timeout 2310)
     set(qc_river_deltas_timeout 1680)
 endif()
 qc_add_test(test_bee_nests SOURCES terrain/test_bee_nests.cpp LIBRARIES qc_server TIMEOUT ${qc_bee_nests_timeout})
 qc_add_test(test_flower_valley SOURCES terrain/test_flower_valley.cpp LIBRARIES qc_base_content qc_worldgen TIMEOUT ${qc_flower_valley_timeout})
-qc_add_test(test_rivers SOURCES terrain/test_rivers.cpp terrain/QcWaterTestUtil.h LIBRARIES qc_base_content qc_worldgen TIMEOUT ${qc_rivers_timeout})
+qc_add_test(test_rivers SOURCES terrain/test_rivers.cpp terrain/QcRiverChainSurvey.h terrain/QcRiverChainSurvey.cpp terrain/QcWaterTestUtil.h
+    LIBRARIES qc_base_content qc_worldgen TIMEOUT ${qc_rivers_timeout})
 qc_add_test(test_river_deltas SOURCES terrain/test_river_deltas.cpp terrain/QcWaterTestUtil.h LIBRARIES qc_base_content qc_worldgen
     TIMEOUT ${qc_river_deltas_timeout})
 qc_add_test(test_cold_edges SOURCES terrain/test_cold_edges.cpp LIBRARIES qc_base_content qc_worldgen TIMEOUT 780)

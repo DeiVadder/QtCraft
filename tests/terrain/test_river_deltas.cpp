@@ -265,13 +265,12 @@ private:
         return found.mid(0, count);
     }
 
-    // Nearly all deep water of the largest deltas of `seed` is one body with the sea, and at most
-    // one delta has arms short of it: from generator version 4 on more than 0.85 of every delta's
-    // deep water, before 0.8 (decision E-1175).
-    void checkArms(const QcTerrainGenerator &generator, qint64 seed) const
+    // Nearly all deep water of `deltas` (the largest of `seed` as `generator` builds them) is one
+    // body with the sea, and at most one delta has arms short of it: from generator version 4 on
+    // more than 0.85 of every delta's deep water, before 0.8 (decision E-1175).
+    void checkArms(const QcTerrainGenerator &generator, qint64 seed, const QList<Delta> &deltas) const
     {
         const double bound = generator.version() >= 4 ? 0.85 : 0.8;
-        const QList<Delta> deltas = deltasOf(seed, 3);
         int cutShort = 0;
         for (const Delta &delta : deltas) {
             const Waters waters = watersAround(generator, delta, 240);
@@ -323,13 +322,14 @@ private slots:
     void armsRunIntoTheSea()
     {
         for (const qint64 seed : {qint64{7}, qint64{42}, qint64{161831057}, qint64{649604540}, qint64{677773194}, m_randomSeed}) {
-            checkArms(generatorOf(m_content, seed), seed);
+            checkArms(generatorOf(m_content, seed), seed, deltasOf(seed, 3));
         }
         // Version 3 (frozen with release 1.1.0) cuts the arms of a fan on a steep coast short where
-        // the cells far out on it find no site (decision E-1175); its bound stays lower.
+        // the cells far out on it find no site (decision E-1175); its bound stays lower. Its deltas
+        // are its own: version 4 has wider chains and so other sites (decision E-1440).
         QcTerrainGenerator frozen(m_content, 677773194);
         frozen.setVersion(3);
-        checkArms(frozen, 677773194);
+        checkArms(frozen, 677773194, largest(survey(frozen, reachOf(677773194), 8).deltas, 20).mid(0, 3));
     }
 
     // No water stands beside or over air in and around deltas, also across chunk borders.

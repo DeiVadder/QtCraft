@@ -36,8 +36,28 @@ public:
         column bent by the terrain's large-scale warp, shared with the coasts. */
     [[nodiscard]] Point at(int x, int z, double warpedX, double warpedZ) const;
 
+    /*! The sharpness of the ruggedness map up to generator version 3: ruggedness is
+        1 - sharpness * |noise|, so the chains are 2 / sharpness of the noise's range wide. */
+    static constexpr double sharpnessVersion1 = 6.0;
+    /*! The sharpness from generator version 4 on (decision E-1440): wider chains, since the
+        river valleys take some of them. */
+    static constexpr double sharpnessVersion4 = 5.0;
+    /*! Sets the sharpness of the ruggedness map to \a sharpness (at first sharpnessVersion4,
+        that of the current generator version); set before the maps are read, by the generator's
+        version. */
+    void setRuggednessSharpness(double sharpness) { m_ruggednessSharpness = sharpness; }
+
+    /*! Returns the ruggedness noise with its sign at the terrain-warped point \a warpedX,
+        \a warpedZ, without the climate's second bend (decision E-1440): its zero line runs along
+        the crests of the chains, smoother than the frayed chains themselves, and its gradient
+        points across them. */
+    [[nodiscard]] double chainNoiseAt(double warpedX, double warpedZ) const;
+
 private:
+    [[nodiscard]] double ruggednessMapScale() const { return m_ruggednessScale; }
+
     bool m_withRarity = false;
+    double m_ruggednessSharpness = sharpnessVersion4;
     double m_temperatureScale = 0.0;
     double m_humidityScale = 0.0;
     double m_ruggednessScale = 0.0;

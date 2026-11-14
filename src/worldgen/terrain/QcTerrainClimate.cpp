@@ -26,8 +26,6 @@ constexpr double climateWarpAmplitude = 200.0;
 constexpr double climateFray = 0.5;
 // Spreads the climate noise (about +-0.3 around 0) over most of [0, 1].
 constexpr double climateContrast = 1.5;
-// Ruggedness only rises where the ruggedness noise is near zero: long winding chains.
-constexpr double ruggednessSharpness = 6.0;
 // Rarity (decision E-821): spots of about rarityScale blocks where the noise rises from rarityLow
 // to rarityHigh; exactly 0 everywhere else.
 constexpr double rarityScale = 520.0;
@@ -62,8 +60,9 @@ QcTerrainClimate::Point QcTerrainClimate::at(int x, int z, double warpedX, doubl
         0.5 + climateContrast * m_temperatureNoise.fractal2(frayedX / m_temperatureScale, frayedZ / m_temperatureScale, 3), 0.0, 1.0);
     point.humidity =
         std::clamp(0.5 + climateContrast * m_humidityNoise.fractal2(frayedX / m_humidityScale, frayedZ / m_humidityScale, 3), 0.0, 1.0);
+    // Ruggedness only rises where the ruggedness noise is near zero: long winding chains.
     point.ruggedness = std::clamp(
-        1.0 - ruggednessSharpness * std::abs(m_ruggednessNoise.fractal2(climateX / m_ruggednessScale, climateZ / m_ruggednessScale, 3)),
+        1.0 - m_ruggednessSharpness * std::abs(m_ruggednessNoise.fractal2(climateX / ruggednessMapScale(), climateZ / ruggednessMapScale(), 3)),
         0.0, 1.0);
 
     // Rarity: spots where the noise peaks, bent by the climate warp like the other maps, so rare
@@ -72,4 +71,9 @@ QcTerrainClimate::Point QcTerrainClimate::at(int x, int z, double warpedX, doubl
         point.rarity = smoothstep(rarityLow, rarityHigh, m_rarityNoise.fractal2(climateX / m_rarityScale, climateZ / m_rarityScale, 2));
     }
     return point;
+}
+
+double QcTerrainClimate::chainNoiseAt(double warpedX, double warpedZ) const
+{
+    return m_ruggednessNoise.fractal2(warpedX / ruggednessMapScale(), warpedZ / ruggednessMapScale(), 3);
 }

@@ -78,6 +78,13 @@ constexpr double closedTo = 0.15;
 constexpr double topWalk = 40.0;
 constexpr double topStep = 2.0;
 
+// lineNear(): the noise's gradient from differences over lineStep blocks; the step reaches the line
+// where the noise there is below reachedShare of the column's plus reachedSlopes blocks of the usual
+// slope.
+constexpr double lineStep = 32.0;
+constexpr double reachedShare = 0.25;
+constexpr double reachedSlopes = 4.0;
+
 // Dry columns this many blocks beyond a river's water and at most one block above it are its bank.
 constexpr double bankWidth = 3.0;
 
@@ -223,6 +230,35 @@ double QcRiverField::valueAt(int x, int z) const
 {
     const Point bend = bendAt(x, z);
     return value(x + bend.x, z + bend.z);
+}
+
+QcRiverField::Line QcRiverField::lineNear(int x, int z, double within) const
+{
+    const Point bend = bendAt(x, z);
+    const double bentX = x + bend.x;
+    const double bentZ = z + bend.z;
+    const double here = value(bentX, bentZ);
+    // The distance is at least the value over the usual slope.
+    if (std::abs(here) >= within * typicalSlope) {
+        return {};
+    }
+
+    // Central differences over lineStep blocks: steadier than the slope at() reads over a block,
+    // whose direction turns quickly further out from the line.
+    const double gradX = (value(bentX + lineStep, bentZ) - value(bentX - lineStep, bentZ)) / (2.0 * lineStep);
+    const double gradZ = (value(bentX, bentZ + lineStep) - value(bentX, bentZ - lineStep)) / (2.0 * lineStep);
+    const double slope = std::hypot(gradX, gradZ);
+    if (slope <= 0.0) {
+        return {};
+    }
+    Line line;
+    line.distance = std::abs(here) / std::min(typicalSlope, slope);
+    line.gradX = gradX;
+    line.gradZ = gradZ;
+    line.lineX = bentX - here / (slope * slope) * gradX;
+    line.lineZ = bentZ - here / (slope * slope) * gradZ;
+    line.reaches = std::abs(value(line.lineX, line.lineZ)) < reachedShare * std::abs(here) + reachedSlopes * typicalSlope;
+    return line;
 }
 
 double QcRiverField::ringsLeaveOnLine(double bentX, double bentZ) const

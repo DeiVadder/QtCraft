@@ -77,6 +77,7 @@ QcTerrainGenerator::QcTerrainGenerator(std::shared_ptr<const QcContentRegistry> 
     , m_climate(static_cast<quint64>(seed), m_definitions.anyRare, m_content->worldgen().terrainSettings().biomeScale)
     , m_rivers(static_cast<quint64>(seed))
     , m_riverPieces(m_rivers)
+    , m_valleys(m_climate, m_rivers, m_riverPieces)
     , m_deltas(static_cast<quint64>(seed), m_rivers, m_definitions.seaLevel, m_definitions.deltaShare)
     , m_coldEdges(m_definitions.coldEdges, static_cast<quint64>(seed))
     , m_ground(m_definitions, m_rivers, static_cast<quint64>(seed))
@@ -161,6 +162,8 @@ void QcTerrainGenerator::setVersion(int version)
     m_rivers.setSmoothRings(version >= 2);
     m_riverPieces.setVersion(version);
     m_deltas.setVersion(version);
+    m_climate.setRuggednessSharpness(version >= 4 ? QcTerrainClimate::sharpnessVersion4 : QcTerrainClimate::sharpnessVersion1);
+    m_valleys.setEnabled(version >= 4);
 }
 
 std::shared_ptr<const QcVillagePlan> QcTerrainGenerator::villageFor(QcChunkPos pos) const
@@ -187,11 +190,10 @@ double QcTerrainGenerator::biomeHeight(const Biome &biome, double rolling, doubl
     return height;
 }
 
-QcTerrainClimate::Point QcTerrainGenerator::climateAt(int x, int z) const
+QcRiverField::Point QcTerrainGenerator::warpedAt(int x, int z) const
 {
-    const double warpedX = x + warpAmplitude * m_warpNoiseX.fractal2(x / warpScale, z / warpScale, 3);
-    const double warpedZ = z + warpAmplitude * m_warpNoiseZ.fractal2(x / warpScale, z / warpScale, 3);
-    return m_climate.at(x, z, warpedX, warpedZ);
+    return {x + warpAmplitude * m_warpNoiseX.fractal2(x / warpScale, z / warpScale, 3),
+            z + warpAmplitude * m_warpNoiseZ.fractal2(x / warpScale, z / warpScale, 3)};
 }
 
 int QcTerrainGenerator::biomeForClimate(const QcTerrainClimate::Point &climate) const
@@ -206,9 +208,8 @@ double QcTerrainGenerator::continentOf(double warpedX, double warpedZ) const
 
 double QcTerrainGenerator::continentAt(int x, int z) const
 {
-    const double warpedX = x + warpAmplitude * m_warpNoiseX.fractal2(x / warpScale, z / warpScale, 3);
-    const double warpedZ = z + warpAmplitude * m_warpNoiseZ.fractal2(x / warpScale, z / warpScale, 3);
-    return continentOf(warpedX, warpedZ);
+    const QcRiverField::Point warped = warpedAt(x, z);
+    return continentOf(warped.x, warped.z);
 }
 
 QcTerrainGenerator::Blend QcTerrainGenerator::blend(const QcTerrainClimate::Point &climate, double rolling, double ridge, double terraces) const
@@ -268,10 +269,18 @@ QcTerrainGenerator::Ground QcTerrainGenerator::groundAt(int x, int z) const
 {
     // Bent coordinates for the large-scale maps, so biome borders and coasts meander (climateAt bends
     // the same way).
-    const double warpedX = x + warpAmplitude * m_warpNoiseX.fractal2(x / warpScale, z / warpScale, 3);
-    const double warpedZ = z + warpAmplitude * m_warpNoiseZ.fractal2(x / warpScale, z / warpScale, 3);
-    const QcTerrainClimate::Point climate = m_climate.at(x, z, warpedX, warpedZ);
+    const QcRiverField::Point warped = warpedAt(x, z);
+    return groundOf(x, z, warped, withValley(x, z, warped, climateMaps().at(x, z, warped.x, warped.z)));
+}
 
+QcTerrainGenerator::Ground QcTerrainGenerator::baseGroundAt(int x, int z) const
+{
+    const QcRiverField::Point warped = warpedAt(x, z);
+    return groundOf(x, z, warped, climateMaps().at(x, z, warped.x, warped.z));
+}
+
+QcTerrainGenerator::Ground QcTerrainGenerator::groundOf(int x, int z, QcRiverField::Point warped, const QcTerrainClimate::Point &climate) const
+{
     // Rolling hills: broad swells with smaller hills on top, in [-1, 1].
     const double detail = std::clamp(1.6 * m_detailNoise.fractal2(x / detailScale, z / detailScale, 5), -1.0, 1.0);
     const double rolling = std::clamp(0.75 * detail + 0.6 * m_hillNoise.fractal2(x / hillScale, z / hillScale, 3), -1.0, 1.0);
@@ -288,7 +297,7 @@ QcTerrainGenerator::Ground QcTerrainGenerator::groundAt(int x, int z) const
     Ground ground;
     ground.climate = climate;
     ground.blended = blend(climate, rolling, ridge, terraces);
-    ground.continent = continentOf(warpedX, warpedZ);
+    ground.continent = continentOf(warped.x, warped.z);
     ground.landFactor = smoothstep(-0.30, -0.05, ground.continent);
     const double oceanFloor = seaLevel() - oceanDepth + 5.0 * detail;
     ground.height = oceanFloor + (ground.blended.landHeight - oceanFloor) * ground.landFactor;
