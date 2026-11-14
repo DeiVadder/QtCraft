@@ -66,6 +66,9 @@ constexpr double slide(double density, int y)
 constexpr double highestDensity = islandDensityOf(highestValue) + limitAmplitude * noiseBound;
 static_assert(slide(highestDensity, QcEndDensity::highestY) < 0.0);
 static_assert(slide(highestDensity, QcEndDensity::lowestY) < 0.0);
+// The bottom slide leaves room for rock at a corner from lowestRockY up, not at the one below.
+static_assert(slide(highestDensity, QcEndDensity::lowestRockY - QcEndDensity::cellHeight) <= 0.0);
+static_assert(slide(highestDensity, QcEndDensity::lowestRockY) > 0.0);
 
 } // namespace
 

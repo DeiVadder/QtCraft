@@ -273,7 +273,13 @@ private:
         return seed;
     }
 
-    static std::array<qint64, 4> seeds() { return {qint64{1}, qint64{42}, qint64{20261113}, randomSeed()}; }
+    // 1985989006 has a top of 17 in the east band, 1221228542 one of 18 in the north-west
+    // (decision E-1410); 317227942 a city in a north-western chunk of chunksFollowTheDensity()
+    // (decision E-1411).
+    static std::array<qint64, 7> seeds()
+    {
+        return {qint64{1}, qint64{42}, qint64{20261113}, qint64{1985989006}, qint64{1221228542}, qint64{317227942}, randomSeed()};
+    }
 
     static void addSeeds()
     {
@@ -329,6 +335,10 @@ private:
         }
         return height;
     }
+
+    // Whether no end city reaches into the chunk `pos`: the checks of the density take only
+    // chunks without one, as a city stands on the rock (decision E-1411).
+    static bool withoutCity(const QcEndGenerator &end, QcChunkPos pos) { return end.structuresTouching(pos).isEmpty(); }
 
     // Checks that the chunk `pos` holds rock exactly where the density is above zero or a small
     // island lies.
@@ -525,7 +535,10 @@ private slots:
         }
         qInfo("%d columns of %d, tops %d to %d, deepest %d", columns, sampled, lowestTop, highestTop, deepest);
         QVERIFY2(columns > sampled / 50, qPrintable(QString::number(columns)));
-        QVERIFY(lowestTop >= 20 && highestTop <= QcEndDensity::highestY);
+        // The role model's bottom slide sets the lowest top, not a height the islands keep to:
+        // rock needs a density above zero at a corner, which the slide allows from
+        // QcEndDensity::lowestRockY up (role model, with its larger noise: from 8 up; E-1410).
+        QVERIFY(lowestTop > QcEndDensity::lowestRockY && highestTop <= QcEndDensity::highestY);
         QVERIFY(deepest < 16);
     }
 
@@ -569,7 +582,7 @@ private slots:
         for (int cx = chunks.minX; cx <= chunks.maxX && checked < 6; cx += 3) {
             const QcChunkPos pos{cx, (chunks.minZ + chunks.maxZ) / 2 + cx % 7};
             const QcEndIslandField field = end.islands().fieldFor(QcXzRect::ofChunk(pos));
-            if (!end.islands().columnAt(field, pos.x * 16 + 8, pos.z * 16 + 8)) {
+            if (!end.islands().columnAt(field, pos.x * 16 + 8, pos.z * 16 + 8) || !withoutCity(end, pos)) {
                 continue;
             }
             ++checked;
@@ -586,7 +599,7 @@ private slots:
         for (int cx = chunks.minX + 1; cx < chunks.maxX && !crossing; ++cx) {
             for (int cz = chunks.minZ + 1; cz < chunks.maxZ && !crossing; ++cz) {
                 pos = {cx, cz};
-                crossing = crossingIsland(end, field, pos);
+                crossing = withoutCity(end, pos) ? crossingIsland(end, field, pos) : std::nullopt;
             }
         }
         QVERIFY(crossing);
@@ -606,7 +619,8 @@ private slots:
         const QcXzRect chunks = bandChunks(false);
         for (int cx = chunks.minX; cx <= chunks.maxX; ++cx) {
             for (int cz = chunks.minZ; cz <= chunks.maxZ; ++cz) {
-                if (end.islands().biomeAt(cx * 16, cz * 16) != QcEndChorus::biome || !holdsChorus(*end.generate({cx, cz}))) {
+                if (end.islands().biomeAt(cx * 16, cz * 16) != QcEndChorus::biome || !withoutCity(end, {cx, cz})
+                    || !holdsChorus(*end.generate({cx, cz}))) {
                     continue;
                 }
                 qInfo("chorus in chunk %d %d", cx, cz);

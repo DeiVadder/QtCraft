@@ -32,6 +32,10 @@ public:
         (static_assert in the source). \qcshared */
     static constexpr int lowestY = 4;
     static constexpr int highestY = 72;
+    /*! The lowest corner whose density may be above zero: at the corner below it the bottom
+        slide outweighs the highest density there can be (static_assert in the source), so a run
+        of rock reaches at least lowestRockY + 1 (decision E-1410). */
+    static constexpr int lowestRockY = 12;
     /*! How many corners a column has from lowestY to highestY. */
     static constexpr int levelCount = (highestY - lowestY) / cellHeight + 1;
 
