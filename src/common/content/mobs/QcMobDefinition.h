@@ -190,6 +190,12 @@ struct QcMobDefinition
     /*! A crystal that heals a dragon (\c {"crystal"}, Ai::Crystal, decision E-1232). Server side
         only. */
     std::optional<QcCrystalDefinition> crystal;
+    /*! The healing beam as the client draws it (decision E-1392): whether the kind heals dragons
+        (it has a \c {crystal}) and how far a dragon of the kind reaches for its crystals
+        (\c {dragon.crystalReach}; 0 for other kinds). Set with them, sent to the client.
+        \qcshared */
+    bool healsDragons = false;
+    double crystalReach = 0.0;
     /*! The parts its hits land on (\c {"hitboxes"}, decision E-1230); empty: its box of
         \c {width} and \c {height}, which stays its body for everything else. Sent to the
         client for the crosshair. */
@@ -350,6 +356,10 @@ struct QcMobDefinition
     QString ambientSound;
     QString hurtSound;
     QString deathSound;
+    /*! The sound of each beat of its wings (\c {"flap"} in \c {"sounds"}, decision E-1394): the
+        client plays it as the beat of its jointed wings comes down, while it flies; empty for
+        none. Sent to the client. */
+    QString flapSound;
     /*! Flies (no gravity) and drifts a little above the ground. */
     bool flying = false;
     /*! Drawn at least this bright (0..15): glowing creatures. It lights nothing around them. */

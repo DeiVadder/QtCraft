@@ -78,10 +78,37 @@ QList<QcMusicArrangement> netherPlaces()
     };
 }
 
+// The End (decision E-1390): its biomes bring their style with their atmosphere (content); the
+// place's own style is the same, for a mod's End biome without music and for the sound export.
+// The layout is sparse and wide, with a long room, as the void around the islands. The fight against
+// the shade dragon brings its own driving style, which wins over the biome's: a chord a bar, a
+// busy melody and a running broken chord, short pieces that follow each other without a pause.
+// Our own values; the role model has one recorded piece for each.
+QList<QcMusicArrangement> endPlaces()
+{
+    QcMusicStyle fight = styleOf(QcMusicStyle::Scale::Minor, {40, 45}, {100, 112}, QcSoundWave::Saw);
+    fight.leadLowpass = 2400.0;
+    fight.drone = true;
+    QcMusicStyle end = styleOf(QcMusicStyle::Scale::Minor, {38, 43}, {48, 56}, QcSoundWave::Sine);
+    end.leadLowpass = 1600.0;
+    end.drone = true;
+    return {
+        {.place = u"dimension:qtcraft:end"_s, .style = end, .shortestSeconds = 240.0, .longestSeconds = 300.0, .barsPerChord = 2,
+         .leadNotesPerBar = 0.5, .leadShare = 0.3, .leadOctaves = 2, .keysNotesPerBar = 1.0, .padLowpass = 1000.0,
+         .reverbSeconds = 5.0, .reverbMix = 0.38, .peakAt = 0.5, .fadeInSeconds = 20.0, .fadeOutSeconds = 20.0},
+        {.place = u"boss:qtcraft:shade_dragon"_s, .style = fight, .styleWins = true, .shortestSeconds = 150.0, .longestSeconds = 200.0,
+         .barsPerChord = 1, .leadNotesPerBar = 2.0, .leadShare = 0.8, .leadOctaves = 1, .keysNotesPerBar = 4.0, .padLowpass = 2200.0,
+         .reverbSeconds = 2.5, .reverbMix = 0.22, .peakAt = 0.6, .fadeInSeconds = 2.0, .fadeOutSeconds = 6.0},
+    };
+}
+
 } // namespace
 
 QcMusicStyle QcMusicArrangement::styleFor(const std::optional<QcMusicStyle> &biome) const
 {
+    if (styleWins && style) {
+        return *style;
+    }
     if (biome) {
         return *biome;
     }
@@ -90,7 +117,7 @@ QcMusicStyle QcMusicArrangement::styleFor(const std::optional<QcMusicStyle> &bio
 
 const QList<QcMusicArrangement> &QcMusicArrangement::all()
 {
-    static const QList<QcMusicArrangement> arrangements = overworldPlaces() + netherPlaces();
+    static const QList<QcMusicArrangement> arrangements = overworldPlaces() + netherPlaces() + endPlaces();
     return arrangements;
 }
 

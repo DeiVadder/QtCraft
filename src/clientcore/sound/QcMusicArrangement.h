@@ -31,6 +31,9 @@ struct QcMusicArrangement
     /*! Scale, root, tempo and lead of the place when the biome has no music of its own (the
         overworld and the menu); none keeps the default style. */
     std::optional<QcMusicStyle> style = std::nullopt;
+    /*! Whether \c {style} plays even where the biome has music of its own (a boss fight, decision
+        E-1390). */
+    bool styleWins = false;
     /*! Shortest and longest length in seconds, drawn per piece. \qcshared */
     double shortestSeconds = 200.0;
     double longestSeconds = 300.0;
@@ -56,12 +59,13 @@ struct QcMusicArrangement
     double fadeInSeconds = 6.0;
     double fadeOutSeconds = 12.0;
 
-    /*! Returns the style a piece here uses: the biome's music \a biome when it has one (even if
-        it equals the default style), else this place's own style, else the default style. */
+    /*! Returns the style a piece here uses: this place's own style when it wins (styleWins), else
+        the biome's music \a biome when it has one (even if it equals the default style), else
+        this place's own style, else the default style. */
     [[nodiscard]] QcMusicStyle styleFor(const std::optional<QcMusicStyle> &biome) const;
 
     /*! Returns the arrangements of the base game's places: menu, day, night, cave, the nether's
-        biomes and the nether as a whole. */
+        biomes, the nether and the End as a whole and the fight against the shade dragon. */
     [[nodiscard]] static const QList<QcMusicArrangement> &all();
     /*! Returns the arrangement of the first of \a places that has one (the most specific comes
         first, as in QcMusicDirector::Situation); the day's when none has. */

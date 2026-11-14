@@ -138,7 +138,7 @@ private slots:
     {
         QTest::addColumn<QString>("json");
         QTest::addColumn<QString>("expected");
-        QTest::newRow("unknown particle") << QString::fromUtf8(R"({"particles": [{"kind": "smoke", "chance": 0.1}]})") << u"unknown particle"_s;
+        QTest::newRow("unknown particle") << QString::fromUtf8(R"({"particles": [{"kind": "sparkle", "chance": 0.1}]})") << u"unknown particle"_s;
         QTest::newRow("chance above 1") << QString::fromUtf8(R"({"particles": [{"kind": "ash", "chance": 1.5}]})") << u"chance"_s;
         QTest::newRow("five particles") << QString::fromUtf8(R"({"particles": [{"kind": "ash"}, {"kind": "ash"}, {"kind": "ash"},)"
                                                              R"({"kind": "ash"}, {"kind": "ash"}]})")

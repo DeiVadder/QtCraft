@@ -54,7 +54,12 @@ QcPhysics::Steering QcShellBrain::think(QcCreature &mob, const QcMobDefinition &
     }
 
     const double step = shell.openSpeed * seconds;
+    const bool wasClosed = state.closed();
     state.open = state.open < state.wants ? std::min(state.wants, state.open + step) : std::max(state.wants, state.open - step);
+    // The lid sounds as it begins to open and as it shuts (decision E-1393).
+    if (wasClosed != state.closed()) {
+        state.lid = wasClosed ? 1 : -1;
+    }
     mob.path.clear();
     mob.lastSpeed = 0.0;
     return {{}, 0.0};

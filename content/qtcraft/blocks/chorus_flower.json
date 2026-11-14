@@ -12,7 +12,9 @@
     ],
     "chorus": {
         "flower": true,
-        "plant": "chorus_plant"
+        "plant": "chorus_plant",
+        "growSound": "block.chorus_flower.grow",
+        "deathSound": "block.chorus_flower.death"
     },
     "states": {
         "age": ["0", "1", "2", "3", "4", "5"]

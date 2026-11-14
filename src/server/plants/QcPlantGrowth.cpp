@@ -142,6 +142,8 @@ bool QcPlantGrowth::growChorus(const QcServerWorld &world, QcBlockPos pos, QcBlo
         }
     }
 
+    soundFlowers(definition.chorus, sketch.grown());
+
     // Then the stems among the cells and beside them join what lies around them now.
     for (const QcChorusSketch::Grown &grown : sketch.grown()) {
         changed = joinStem(world, grown.pos, setBlock) || changed;
@@ -150,6 +152,17 @@ bool QcPlantGrowth::growChorus(const QcServerWorld &world, QcBlockPos pos, QcBlo
         }
     }
     return changed;
+}
+
+void QcPlantGrowth::soundFlowers(const QcChorusDefinition &chorus, const QList<QcChorusSketch::Grown> &grown)
+{
+    // Each new flower sounds where it is, as the role model's level events 1033 and 1034.
+    for (const QcChorusSketch::Grown &cell : grown) {
+        const QString &key = cell.age >= QcChorusSketch::deadAge ? chorus.deathSound : chorus.growSound;
+        if (cell.cell == QcChorusSketch::Cell::Flower && !key.isEmpty()) {
+            m_sounds.append({key, QcVec3{cell.pos.x + 0.5, cell.pos.y + 0.5, cell.pos.z + 0.5}});
+        }
+    }
 }
 
 bool QcPlantGrowth::joinStem(const QcServerWorld &world, QcBlockPos pos, const SetBlock &setBlock) const

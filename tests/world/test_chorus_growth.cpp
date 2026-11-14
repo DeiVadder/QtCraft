@@ -55,6 +55,9 @@ private slots:
             ticks(1);
         }
         QCOMPARE(nameAt(flower), u"qtcraft:chorus_plant"_s);
+        // Each new flower sounded where it grew (decision E-1393).
+        QcTestUtil::pump();
+        QVERIFY(m_client->sounds.contains(u"qtcraft:block.chorus_flower.grow"_s));
         int flowers = 0;
         for (int dx = -1; dx <= 1; ++dx) {
             for (int dz = -1; dz <= 1; ++dz) {

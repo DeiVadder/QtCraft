@@ -34,6 +34,23 @@ QcMusicDirector::Situation QcMusicDirector::world(const QString &dimension, cons
     return situation;
 }
 
+QcMusicDirector::Situation QcMusicDirector::fight(const QString &boss)
+{
+    // Only the fight's place: a track of the dimension does not stand in for the fight's music.
+    const QString place = QLatin1StringView(QcMusicLibrary::bossPrefix) + boss;
+    return {{place}, place};
+}
+
+bool QcMusicDirector::isFight(const QString &family)
+{
+    return family.startsWith(QLatin1StringView(QcMusicLibrary::bossPrefix));
+}
+
+QcMusicDirector::Pause QcMusicDirector::delayAfterChange() const
+{
+    return isFight(situation().family) ? bossDelay : changeDelay;
+}
+
 double QcMusicDirector::draw(Pause pause)
 {
     return pause.shortest + (pause.longest - pause.shortest) * m_random.generateDouble();
@@ -50,7 +67,7 @@ void QcMusicDirector::change()
     if (state() == State::Playing || state() == State::Asking) {
         setFadeRequested(true);
     } else if (state() == State::Waiting) {
-        setRemaining(std::min(remaining(), draw(changeDelay)));
+        setRemaining(std::min(remaining(), draw(delayAfterChange())));
     }
 }
 
@@ -106,12 +123,15 @@ QcMusicDirector::Action QcMusicDirector::advance(double seconds)
         return choose();
     }
 
-    setState(State::Waiting, draw(state() == State::Playing ? pauseAfterPiece() : changeDelay));
+    setState(State::Waiting, draw(state() == State::Playing ? pauseAfterPiece() : delayAfterChange()));
     return {};
 }
 
 QcMusicDirector::Pause QcMusicDirector::pauseAfterPiece() const
 {
+    if (isFight(situation().family)) {
+        return bossDelay;
+    }
     if (generated()) {
         return generatedPause;
     }
@@ -165,7 +185,7 @@ bool QcMusicDirector::started(double seconds)
     if (fadeRequested()) {
         // Asked for before the change: the piece for the new place follows soon instead.
         setFadeRequested(false);
-        setState(State::Waiting, draw(changeDelay));
+        setState(State::Waiting, draw(delayAfterChange()));
         return false;
     }
     if (seconds <= 0.0) {

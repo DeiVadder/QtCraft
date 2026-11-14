@@ -633,6 +633,7 @@ void QcMobReader::parseMobSounds()
     m_mob.ambientSound = soundReader.name(u"ambient"_s, m_namespace);
     m_mob.hurtSound = soundReader.name(u"hurt"_s, m_namespace, QString::fromLatin1(QcSoundKeys::mobHurt));
     m_mob.deathSound = soundReader.name(u"death"_s, m_namespace, QString::fromLatin1(QcSoundKeys::mobDeath));
+    m_mob.flapSound = soundReader.name(u"flap"_s, m_namespace);
     m_reader.adopt(soundReader);
 }
 

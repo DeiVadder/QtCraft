@@ -3,18 +3,21 @@
 
 #pragma once
 
+#include "common/blockrules/QcChorusSketch.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/physics/QcPhysics.h"
 #include "common/world/QcBlockAccess.h"
 #include "server/core/QcServerLimits.h"
 #include "server/plants/QcCropGrowth.h"
 
+#include <QList>
 #include <QRandomGenerator>
 #include <QSet>
 
 #include <functional>
 #include <memory>
 #include <optional>
+#include <utility>
 
 class QcChunk;
 class QcChunkSection;
@@ -44,6 +47,13 @@ public:
     /*! Sets a block and tells the clients; returns false when it could not be set. */
     using SetBlock = std::function<bool(QcBlockPos pos, QcBlockId block)>;
 
+    /*! \brief A sound of the growth: a chorus flower grew or died (decision E-1393). \qcfields */
+    struct Sound
+    {
+        QString key;
+        QcVec3 position;
+    };
+
     QcPlantGrowth(std::shared_ptr<const QcContentRegistry> content, quint64 seed);
 
     /*! Runs the random ticks of one server tick in the marked sections of \a world, setting
@@ -59,6 +69,8 @@ public:
     [[nodiscard]] std::optional<QcBlockPos> growthTarget(const QcBlockAccess &world, QcBlockPos pos) const;
     /*! Returns the chance that a random tick of \a block grows it. */
     double growthChance(QcBlockId block) const;
+    /*! Returns the sounds of the random ticks since the last call and forgets them. */
+    [[nodiscard]] QList<Sound> takeSounds() { return std::exchange(m_sounds, {}); }
     /*! Returns the rules of crops and soil. */
     const QcCropGrowth &crops() const { return m_crops; }
     /*! Sets the \a check of where rain falls: rain wets soil (QcCropGrowth::setRainCheck). */
@@ -75,6 +87,9 @@ private:
     template<typename Visit>
     void forRandomPlants(const QcChunk &chunk, quint32 sections, Visit visit);
 
+    // The chorus flowers' sounds of this tick (decision E-1393).
+    void soundFlowers(const QcChorusDefinition &chorus, const QList<QcChorusSketch::Grown> &grown);
+
     // Every state id of every block with random ticks.
     [[nodiscard]] const QSet<QcBlockId> &growing() const { return m_growing; }
 
@@ -84,4 +99,5 @@ private:
     int m_randomTicksPerSection = randomTicksPerSection;
     // Every state id of every block with random ticks.
     QSet<QcBlockId> m_growing;
+    QList<Sound> m_sounds;
 };

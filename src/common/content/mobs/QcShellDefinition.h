@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include <QString>
+
 /*! \brief A creature that sits in a shell on a block (the shellward, decisions E-1210, E-1211; the
     role model's shulker), from its data (\c {shell}; the shell AI).
 
@@ -14,6 +16,8 @@
         \c {minPeekSeconds} to \c {maxPeekSeconds}. With a target it opens fully and shoots its
         \c {archer} projectile at it, \c {archer.cooldownSeconds} plus up to
         \c {shotJitterSeconds} (in half seconds) apart.
+    \li Its lid sounds \c {openSound} as it begins to open and \c {closeSound} as it shuts (the
+        role model's shulker open and close sounds, decision E-1393); empty names are silent.
     \li Hurt below \c {fleeShare} of its health it teleports away by the chance \c {fleeChance};
         it teleports, too, when the block it sits on is gone.
     \endlist
@@ -30,6 +34,8 @@ struct QcShellDefinition
     double shotJitterSeconds = 4.5;
     double fleeShare = 0.5;
     double fleeChance = 0.25;
+    QString openSound;
+    QString closeSound;
 
     bool operator==(const QcShellDefinition &) const = default;
 };

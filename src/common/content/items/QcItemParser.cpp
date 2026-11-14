@@ -267,6 +267,15 @@ void ItemReader::parseFlight()
     m_reader.nestedObject(u"rocket"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
         m_item.rocketFlight = nested.integer(u"flight"_s, 1, 1, QcGlideFlight::maxRocketFlight);
     });
+    // The trail of a projectile that looks like it (decision E-1392).
+    m_reader.nestedObject(u"trail"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
+        const std::optional<QcParticleKind> kind = QcAtmosphere::particleKind(nested.string(u"particle"_s));
+        if (!kind) {
+            nested.fail(u"'trail' needs a known 'particle'"_s);
+            return;
+        }
+        m_item.trail = QcParticleChance{*kind, nested.number(u"perTick"_s, 1.0, 0.0, QcItemDefinition::maxTrailPerTick)};
+    });
 }
 
 void ItemReader::parseBaseFields()

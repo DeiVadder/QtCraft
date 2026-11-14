@@ -1,0 +1,42 @@
+{
+    "name": "ambient.end.additions",
+    "bus": "ambient",
+    "volume": 0.3,
+    "variants": 3,
+    "pitchVariation": 0.2,
+    "volumeVariation": 0.3,
+    "range": 48,
+    "layers": [
+        {
+            "wave": "sine",
+            "attack": 1.4,
+            "curve": 1.2,
+            "duration": 4.0,
+            "frequency": 82,
+            "endFrequency": 78,
+            "tremoloRate": 3,
+            "tremoloDepth": 0.25,
+            "gain": 0.45
+        },
+        {
+            "wave": "triangle",
+            "attack": 1.8,
+            "curve": 1.4,
+            "duration": 3.6,
+            "start": 0.3,
+            "frequency": 246,
+            "endFrequency": 233,
+            "lowpass": 700,
+            "gain": 0.12
+        },
+        {
+            "wave": "noise",
+            "attack": 1.2,
+            "curve": 1.5,
+            "duration": 3.5,
+            "bandpass": 160,
+            "resonance": 2.5,
+            "gain": 0.25
+        }
+    ]
+}

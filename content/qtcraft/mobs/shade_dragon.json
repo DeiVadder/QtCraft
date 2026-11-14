@@ -3,7 +3,8 @@
     "sounds": {
         "ambient": "mob.shade_dragon.ambient",
         "hurt": "mob.shade_dragon.hurt",
-        "death": "mob.shade_dragon.death"
+        "death": "mob.shade_dragon.death",
+        "flap": "mob.shade_dragon.flap"
     },
     "health": 200,
     "width": 16.0,
@@ -135,6 +136,7 @@
     "bossBar": {
         "colour": "pink",
         "range": 192,
+        "music": true,
         "around": [
             0,
             128,

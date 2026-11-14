@@ -13,8 +13,8 @@ using namespace Qt::StringLiterals;
 namespace {
 
 // "shell": {"closedArmour", "openSpeed", "peekChance", "peekShare", "minPeekSeconds",
-// "maxPeekSeconds", "shotJitterSeconds", "fleeShare", "fleeChance"}.
-QcShellDefinition parseShell(QcJsonFieldReader &reader)
+// "maxPeekSeconds", "shotJitterSeconds", "fleeShare", "fleeChance", "openSound", "closeSound"}.
+QcShellDefinition parseShell(QcJsonFieldReader &reader, const QString &packNamespace)
 {
     QcShellDefinition shell;
     shell.closedArmour = reader.number(u"closedArmour"_s, shell.closedArmour, 0.0, 30.0);
@@ -26,6 +26,8 @@ QcShellDefinition parseShell(QcJsonFieldReader &reader)
     shell.shotJitterSeconds = reader.number(u"shotJitterSeconds"_s, shell.shotJitterSeconds, 0.0, 60.0);
     shell.fleeShare = reader.number(u"fleeShare"_s, shell.fleeShare, 0.0, 1.0);
     shell.fleeChance = reader.number(u"fleeChance"_s, shell.fleeChance, 0.0, 1.0);
+    shell.openSound = reader.name(u"openSound"_s, packNamespace);
+    shell.closeSound = reader.name(u"closeSound"_s, packNamespace);
     if (reader.ok() && shell.minPeekSeconds > shell.maxPeekSeconds) {
         reader.fail(u"'minPeekSeconds' must not exceed 'maxPeekSeconds'"_s);
     }
@@ -36,7 +38,7 @@ QcShellDefinition parseShell(QcJsonFieldReader &reader)
 
 void QcMobReader::parseEndTraits()
 {
-    m_reader.nestedObject(u"shell"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) { m_mob.shell = parseShell(nested); });
+    m_reader.nestedObject(u"shell"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) { m_mob.shell = parseShell(nested, m_namespace); });
     if (m_reader.ok() && m_mob.shell.has_value() != (m_mob.ai == QcMobDefinition::Ai::Shell)) {
         m_reader.fail(u"the shell AI goes with 'shell' settings, and they with it"_s);
     }

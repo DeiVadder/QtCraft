@@ -9,6 +9,7 @@
 #include "clientcore/camera/QcViewCamera.h"
 #include "clientcore/textures/QcAnimationClock.h"
 #include "clientcore/weather/QcDropPool.h"
+#include "clientcore/weather/QcFlightTrails.h"
 #include "clientcore/weather/QcPrecipitationField.h"
 
 #include <QString>
@@ -75,11 +76,12 @@ public:
     // Rain and snow (decision E-395) and the ambient particles (decision E-1120) around the eye,
     // advanced by `frameSeconds`.
     void updateWeather(const QcVec3 &eye, double frameSeconds);
-    // A new session: the ambient particles of the last one go.
+    // A new session: the ambient particles of the last one go, and its rocket bursts no more.
     void forgetParticles()
     {
-        m_atmosphere.clear();
-        m_particleDimension.clear();
+        atmosphere().clear();
+        setParticleDimension({});
+        m_trails = {};
     }
     void updateSelection();
     // Photo mode (decision E-692): the outline of the targeted block hides with the HUD, the hand
@@ -91,6 +93,10 @@ public:
     }
 
 private:
+    QcAtmosphereParticles &atmosphere() { return m_atmosphere; }
+    const QString &particleDimension() const { return m_particleDimension; }
+    void setParticleDimension(const QString &dimension) { m_particleDimension = dimension; }
+
     const QcSessionParts &m_parts;
     const QcSettingsController &m_settings;
     // Builds the entity and hand meshes this bridge hands to the view.
@@ -98,6 +104,7 @@ private:
     QcFovEffect m_fov;
     QcPrecipitationField m_precipitation{QcPrecipitationField::selectedBudget()};
     QcAtmosphereParticles m_atmosphere;
+    QcFlightTrails m_trails;
     // The dimension the particles belong to; another one forgets them.
     QString m_particleDimension;
     QcDropPool m_drops;

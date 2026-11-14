@@ -54,6 +54,9 @@ public:
         ("dimension:nether"). \qcshared */
     static constexpr auto biomePrefix = "biome:";
     static constexpr auto dimensionPrefix = "dimension:";
+    /*! The prefix of a boss fight's place: \c {"boss:qtcraft:shade_dragon"} while that creature's
+        boss bar asks for music (QcMsg::BossBar::music, decision E-1390). */
+    static constexpr auto bossPrefix = "boss:";
 
     /*! Returns the library of the packs in \a packDirectories, in load order. */
     [[nodiscard]] static QcMusicLibrary load(const QStringList &packDirectories);

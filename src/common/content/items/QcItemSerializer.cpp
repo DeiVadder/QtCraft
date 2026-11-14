@@ -49,6 +49,11 @@ void writeUses(QDataStream &stream, const QcItemDefinition &item)
     stream << item.glint;
     // Wings and rockets (decisions E-1340, E-1342): the client predicts the glide and draws the wings.
     stream << item.glider << static_cast<qint32>(item.rocketFlight);
+    // The trail of a projectile that looks like it (decision E-1392).
+    stream << item.trail.has_value();
+    if (item.trail) {
+        stream << static_cast<quint8>(item.trail->kind) << item.trail->chance;
+    }
 }
 
 // What the item hangs on a block face (decision E-790): the client targets and draws frames and
@@ -184,6 +189,18 @@ void writeHanging(QDataStream &stream, const std::optional<QcHangingDefinition> 
         return std::nullopt;
     }
     item.rocketFlight = rocketFlight;
+    bool trails = false;
+    stream >> trails;
+    if (trails) {
+        quint8 kind = 0;
+        double perTick = 0.0;
+        stream >> kind >> perTick;
+        if (kind >= qcParticleKindCount || !(perTick >= 0.0 && perTick <= QcItemDefinition::maxTrailPerTick)) {
+            stream.setStatus(QDataStream::ReadCorruptData);
+            return std::nullopt;
+        }
+        item.trail = QcParticleChance{static_cast<QcParticleKind>(kind), perTick};
+    }
     return item;
 }
 

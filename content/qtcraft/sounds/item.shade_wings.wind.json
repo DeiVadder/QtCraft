@@ -1,0 +1,28 @@
+{
+    "name": "item.shade_wings.wind",
+    "volume": 0.7,
+    "loop": true,
+    "layers": [
+        {
+            "wave": "noise",
+            "attack": 0.0,
+            "curve": 0,
+            "duration": 8.0,
+            "lowpass": 900,
+            "highpass": 120,
+            "tremoloRate": 0.25,
+            "tremoloDepth": 0.35
+        },
+        {
+            "wave": "noise",
+            "attack": 0.0,
+            "curve": 0,
+            "duration": 8.0,
+            "bandpass": 1800,
+            "resonance": 1.2,
+            "tremoloRate": 0.625,
+            "tremoloDepth": 0.5,
+            "gain": 0.35
+        }
+    ]
+}

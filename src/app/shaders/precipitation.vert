@@ -120,7 +120,7 @@ void main()
     int entry = int(kind.z * 255.0 + 0.5);
     vec3 colour = kind.x > 0.0 ? shape.snowColor.rgb : shape.rainColor.rgb;
     if (entry > 0) {
-        vec4 look = shape.palette[min(entry, 7)];
+        vec4 look = shape.palette[min(entry, 15)];
         colour = look.rgb;
         light = max(light, look.a);
     }

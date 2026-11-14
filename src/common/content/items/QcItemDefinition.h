@@ -9,6 +9,7 @@
 #include "common/content/items/QcHoldDisplay.h"
 #include "common/content/items/QcPotionDefinition.h"
 #include "common/content/items/QcProjectileDefinition.h"
+#include "common/world/QcAtmosphere.h"
 
 #include <QString>
 #include <QStringList>
@@ -160,6 +161,13 @@ struct QcItemDefinition
         button while gliding, it pushes the glide for QcGlideFlight::boostTicks of its flight
         duration (1 to 3); 0 for items that are no rocket. Reaches the client (prediction). */
     int rocketFlight = 0;
+    /*! The trail it leaves while it flies as a projectile's look (\c {"trail": {"particle",
+        "perTick"}}, decision E-1392): \c {perTick} particles a tick on average; none for no trail.
+        Reaches the client (it draws the trail). The shade flame leaves dragon's breath, the
+        shellward's spark end rod sparks, as in the role model. */
+    std::optional<QcParticleChance> trail;
+    /*! The most trail particles a tick (content and wire). */
+    static constexpr double maxTrailPerTick = 8.0;
     /*! What repairs it at the anvil (decision E-866): an item name or "#tag"; empty for none.
         Each item restores a quarter of the durability. Server side only. */
     QString repairWith;

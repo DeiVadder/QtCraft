@@ -93,6 +93,9 @@ void QcMobReader::parseDragon()
     if (m_reader.ok() && m_mob.crystal.has_value() != (m_mob.ai == QcMobDefinition::Ai::Crystal)) {
         m_reader.fail(u"the crystal AI goes with 'crystal' settings, and they with it"_s);
     }
+    // What the client needs for the healing beam (decision E-1392).
+    m_mob.healsDragons = m_mob.crystal.has_value();
+    m_mob.crystalReach = m_mob.dragon ? m_mob.dragon->crystalReach : 0.0;
     // Both move themselves: no paths, no hovering, no gravity.
     if (m_reader.ok() && (m_mob.dragon || m_mob.crystal) && (!m_mob.flying || m_mob.hover)) {
         m_reader.fail(u"the dragon and crystal AIs need 'flying': true and no 'hover'"_s);

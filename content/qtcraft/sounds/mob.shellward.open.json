@@ -1,0 +1,27 @@
+{
+    "name": "mob.shellward.open",
+    "volume": 0.6,
+    "variants": 3,
+    "pitchVariation": 0.1,
+    "range": 16,
+    "layers": [
+        {
+            "wave": "noise",
+            "attack": 0.05,
+            "curve": 1.6,
+            "duration": 0.4,
+            "bandpass": 700,
+            "resonance": 1.5,
+            "gain": 0.45
+        },
+        {
+            "wave": "sine",
+            "attack": 0.04,
+            "curve": 1.8,
+            "duration": 0.45,
+            "frequency": 180,
+            "endFrequency": 260,
+            "gain": 0.3
+        }
+    ]
+}

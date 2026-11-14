@@ -20,6 +20,11 @@ struct QcChorusDefinition
     QString plant;
     /*! Whether the block is the plant's flower (\c {"flower"}) rather than its stem. */
     bool flower = false;
+    /*! The sounds of a flower that grows the plant and of one that dies (\c {"growSound"},
+        \c {"deathSound"}; the role model's chorus flower sounds, decision E-1393); empty names
+        are silent. \qcshared */
+    QString growSound;
+    QString deathSound;
 
     /*! Returns whether the block is a part of a chorus plant. */
     bool isChorus() const { return !plant.isEmpty(); }

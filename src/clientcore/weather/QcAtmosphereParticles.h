@@ -33,6 +33,9 @@ struct QcParticleLook
     int hangTicks = 0;
     /*! How much larger than a snowflake its dot is drawn, in quarters of a flake. */
     int grow = 0;
+    /*! Share of the push it was spawned with (Particle::velocity) that a floating particle keeps
+        per tick (1: it keeps it). */
+    double drag = 1.0;
 };
 
 /*! \brief The ambient particles around the camera (decisions E-1120, E-1121): the ash and spores
@@ -55,7 +58,8 @@ public:
     /*! \brief One particle. */
     struct Particle
     {
-        /*! Where it is, its velocity in metres per second. \qcshared */
+        /*! Where it is, and in metres per second the push it drifts with besides its sink and
+            sway (a drop: its falling speed). \qcshared */
         QcVec3 position;
         QcVec3 velocity;
         /*! Its kind. */
@@ -83,9 +87,18 @@ public:
         \qcshared */
     static constexpr double dropGravity = 24.0;
     static constexpr double dropDrag = 0.98;
-    /*! Breath particles of a lingering cloud per square metre and tick (our own; the role model
-        spawns about four times as many). */
-    static constexpr double breathPerSquareMetre = 0.08;
+    /*! Breath particles of a lingering cloud per square metre and tick (the role model's
+        \c {ceil(pi r²)} a tick, decision E-1392). */
+    static constexpr double breathPerSquareMetre = 1.0;
+    /*! The breath's own share of particles on top of the budget (decision E-1392): a cloud whose
+        breath would outgrow it at full density breathes thinner in proportion; past it no breath
+        spawns. */
+    static constexpr int breathBudget = 3000;
+    /*! Ticks a breath particle lives on average (the role model's \c {20 / (0.2 + 0.8u)}). */
+    static constexpr double breathMeanTicks = 40.24;
+    /*! Up to this sideways push in metres per second a breath particle starts with (the role
+        model's ±0.075 blocks per tick). */
+    static constexpr double breathDrift = 1.5;
     /*! Most ticks of spawning made up in one update (a long frame). */
     static constexpr int maxTicksPerUpdate = 4;
 
@@ -101,8 +114,17 @@ public:
     /*! One tick of spawning around \a eye in \a world by \a atmosphere (update() calls it). */
     void spawnTick(const QcBlockAccess &world, const QcBiomeAtmosphere &atmosphere, const QcVec3 &eye);
     /*! Spawns the breath of a lingering cloud (decision E-1233) on the ground at \a centre within
-        \a radius for \a seconds: breathPerSquareMetre a tick on average. */
+        \a radius for \a seconds: breathPerSquareMetre a tick on average, thinned so that its
+        breath fits into breathBudget. */
     void breathe(const QcVec3 &centre, double radius, double seconds);
+    /*! Spawns the trail of something flying from \a from to \a to over its last tick (a
+        projectile's QcItemDefinition::trail, a rocket; decision E-1392): \a perTick particles of
+        \a kind a tick on average for \a seconds, spread along that way and scattered a little
+        about it. */
+    void trail(QcParticleKind kind, const QcVec3 &from, const QcVec3 &to, double perTick, double seconds);
+    /*! Spawns \a count particles of \a kind at \a centre flying out in all directions at up to
+        \a speed metres per second (a rocket that burns out, decision E-1392). */
+    void burst(QcParticleKind kind, const QcVec3 &centre, int count, double speed);
     /*! Lets the block at \a pos of \a world give off its particles, as if it was sampled (tests,
         spawnTick). */
     void sampleBlock(const QcBlockAccess &world, QcBlockPos pos);
@@ -113,7 +135,11 @@ public:
     /*! Returns the particles. */
     const QList<Particle> &particles() const { return m_particles; }
     /*! Forgets every particle (another dimension or session). */
-    void clear() { setParticles({}); }
+    void clear()
+    {
+        setParticles({});
+        setBreathCount(0);
+    }
     /*! Returns \a particle as an instance for the precipitation renderer, its position relative
         to \a origin: a dot of its kind's colour (palette entry 1 + kind) and size, fading in and
         out; a drop's dot hangs under its position. */
@@ -124,6 +150,7 @@ private:
     void giveOffAll(const QcBlockAccess &world, QcBlockId id, QcBlockPos pos);
     void giveOff(const QcBlockAccess &world, const QcParticleEmitter &emitter, QcBlockPos pos);
     void add(QcParticleKind kind, const QcVec3 &position);
+    void addMoving(QcParticleKind kind, const QcVec3 &position, const QcVec3 &velocity);
     // Returns particle after seconds of drift (or of hanging and falling for drops), or
     // nothing when a falling drop reached a solid cell of world.
     [[nodiscard]] static std::optional<Particle> moved(Particle particle, const QcBlockAccess &world, double seconds);
@@ -132,9 +159,15 @@ private:
     void setParticles(QList<Particle> particles) { m_particles = std::move(particles); }
     double pending() const { return m_pending; }
     void setPending(double seconds) { m_pending = seconds; }
+    int breathCount() const { return m_breathCount; }
+    void setBreathCount(int count) { m_breathCount = count; }
+    // Returns the life in ticks of a new particle of kind.
+    [[nodiscard]] double lifeTicks(QcParticleKind kind);
 
     int m_budget = defaultBudget;
     QList<Particle> m_particles;
     QRandomGenerator m_random;
     double m_pending = 0.0;
+    // Breath particles among the particles.
+    int m_breathCount = 0;
 };

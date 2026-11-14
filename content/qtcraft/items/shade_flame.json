@@ -1,3 +1,7 @@
 {
-    "name": "shade_flame"
+    "name": "shade_flame",
+    "trail": {
+        "particle": "dragon_breath",
+        "perTick": 2
+    }
 }

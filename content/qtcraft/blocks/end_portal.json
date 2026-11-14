@@ -9,6 +9,13 @@
     "light": 15,
     "hardness": -1,
     "blastResistance": 3600000.0,
+    "particles": [
+        {
+            "kind": "smoke",
+            "chance": 1.0,
+            "from": "top"
+        }
+    ],
     "drops": [],
     "item": false,
     "signal": {

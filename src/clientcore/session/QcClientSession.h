@@ -37,6 +37,7 @@
 #include "clientcore/session/QcClientTrading.h"
 #include "clientcore/session/QcSessionState.h"
 #include "clientcore/session/QcWorldMirror.h"
+#include "clientcore/sound/QcMotionSounds.h"
 #include "clientcore/tick/QcSessionEvent.h"
 #include "clientcore/tick/QcSessionTickMode.h"
 #include "common/diagnostics/QcRoundTripStats.h"
@@ -308,6 +309,9 @@ public:
     /*! Returns the recent sounds (server and own) and the ambience levels around the player,
         faded towards the surroundings every tick. */
     const QcClientSounds &sounds() const { return m_sounds; }
+    /*! Returns the sounds of how things move: wing beats, the rocket's blast, the glide wind
+        (decisions E-1394, E-1395). */
+    const QcMotionSounds &motionSounds() const { return m_motionSounds; }
     /*! Forgets the recent sounds (control interface). */
     void clearRecentSounds() { m_sounds.clearRecent(); }
 
@@ -465,6 +469,7 @@ private:
     QcClientDebugSubscription m_debug;
     QcClientAdmin m_admin;
     QcClientSounds m_sounds;
+    QcMotionSounds m_motionSounds;
     // Calls back into the members above; the destructor stops it first.
     std::unique_ptr<QcSessionLink> m_link;
 };

@@ -619,6 +619,8 @@ void BlockReader::readNamedObjects()
     m_reader.nestedObject(u"chorus"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
         m_block.chorus.flower = nested.boolean(u"flower"_s, false);
         m_block.chorus.plant = nested.name(u"plant"_s, m_namespace, m_block.name);
+        m_block.chorus.growSound = nested.name(u"growSound"_s, m_namespace);
+        m_block.chorus.deathSound = nested.name(u"deathSound"_s, m_namespace);
     });
     m_reader.nestedObject(u"anvilSwap"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) { readAnvilSwap(nested); });
     m_reader.nestedObject(u"sign"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {

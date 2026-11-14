@@ -70,8 +70,12 @@ inline constexpr quint32 firstVersionWithClientText = 65;
     content (decision E-1301), 111 gliding with wings: the glide and rocket of PlayerInput, the
     glide and boost of PlayerState, the Gliding flag, wings and rockets of items in the content
     (decisions E-1340, E-1342), 113 the facing rule \c {out} of blocks in the content (the end
-    rod, decision E-1363; 112 stays unused). */
-inline constexpr quint32 version = 113;
+    rod, decision E-1363; 112 stays unused), 116 the End's atmosphere: the boss music of a boss
+    bar (BossBar::music), the wing beats and the healing beam of creatures, the trail of items
+    and the particle kinds end_rod, smoke and firework_spark with the emitter \c {inside} in the
+    content (decisions E-1390, E-1392, E-1394; 114 and 115 belong to the parallel packages 92.3b
+    and 91.2). */
+inline constexpr quint32 version = 116;
 /*! The largest frame decode() accepts. */
 inline constexpr int maxFrameBytes = 32 * 1024 * 1024;
 

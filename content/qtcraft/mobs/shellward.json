@@ -36,7 +36,9 @@
         "maxPeekSeconds": 3.0,
         "shotJitterSeconds": 4.5,
         "fleeShare": 0.5,
-        "fleeChance": 0.25
+        "fleeChance": 0.25,
+        "openSound": "mob.shellward.open",
+        "closeSound": "mob.shellward.close"
     },
     "teleport": {
         "range": 8,

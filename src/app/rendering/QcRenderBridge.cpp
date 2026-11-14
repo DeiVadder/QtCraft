@@ -148,26 +148,36 @@ void QcRenderBridge::updateWeather(const QcVec3 &eye, double frameSeconds)
     }
 
     m_precipitation.update(*session.world(), session.worldMirror().weather(), eye, frameSeconds);
-    if (session.worldMirror().dimension().name != m_particleDimension) {
-        m_particleDimension = session.worldMirror().dimension().name;
-        m_atmosphere.clear();
+    if (session.worldMirror().dimension().name != particleDimension()) {
+        setParticleDimension(session.worldMirror().dimension().name);
+        atmosphere().clear();
     }
     // While the world is paused nothing new drifts in; what floats stays where it is.
     const double atmosphereSeconds = session.serverPaused() ? 0.0 : frameSeconds;
-    m_atmosphere.update(*session.world(), session.worldMirror().atmosphere().current(), eye, atmosphereSeconds);
+    atmosphere().update(*session.world(), session.worldMirror().atmosphere().current(), eye, atmosphereSeconds);
     // Lingering clouds breathe (decision E-1233).
     for (const QcClientEntity &entity : session.entities()) {
         if (entity.isProjectile() && entity.health > 0.0) {
-            m_atmosphere.breathe(entity.position, entity.health, atmosphereSeconds);
+            atmosphere().breathe(entity.position, entity.health, atmosphereSeconds);
         }
     }
-    if (m_precipitation.particles().isEmpty() && m_atmosphere.particles().isEmpty()) {
+    // Trails of what flies and the burst of a rocket that burnt out (decision E-1392).
+    if (atmosphereSeconds > 0.0 && session.content()) {
+        const QList<QcFlightTrails::Trail> trails = QcFlightTrails::trailsOf(session.entities(), *session.content(), session.playerMotion());
+        for (const QcFlightTrails::Trail &trail : trails) {
+            atmosphere().trail(trail.kind, trail.from, trail.at, trail.perTick, atmosphereSeconds);
+        }
+    }
+    if (const std::optional<QcVec3> burst = m_trails.burstOf(session.playerMotion())) {
+        atmosphere().burst(QcParticleKind::FireworkSpark, *burst, QcFlightTrails::burstSparks, QcFlightTrails::burstSpeed);
+    }
+    if (m_precipitation.particles().isEmpty() && atmosphere().particles().isEmpty()) {
         m_parts.view->setPrecipitation(nullptr, QcVec3{});
         return;
     }
 
     const QcVec3 origin = QcRenderOrigin::blockNear(eye);
-    m_parts.view->setPrecipitation(m_drops.fill(m_precipitation, session.worldMirror().weather().rain(), m_atmosphere, origin), origin);
+    m_parts.view->setPrecipitation(m_drops.fill(m_precipitation, session.worldMirror().weather().rain(), atmosphere(), origin), origin);
 }
 
 void QcRenderBridge::updateSelection()

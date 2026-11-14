@@ -16,6 +16,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 namespace {
 
@@ -193,9 +194,25 @@ void QcServerCreatures::playAmbientSounds(double dt)
     }
 }
 
+void QcServerCreatures::playLid(QcCreature &mob)
+{
+    if (!mob.shell || mob.shell->lid == 0) {
+        return;
+    }
+    const int lid = std::exchange(mob.shell->lid, 0);
+    const QcMobDefinition &definition = m_state.content().mobs()[mob.type];
+    if (definition.shell) {
+        const QString &sound = lid > 0 ? definition.shell->openSound : definition.shell->closeSound;
+        if (!sound.isEmpty()) {
+            m_sounds.play(sound, mob.motion.position + QcVec3{0.0, definition.height * 0.5, 0.0});
+        }
+    }
+}
+
 void QcServerCreatures::playWarnings()
 {
     for (QcCreature &mob : m_state.entities().creatures().editableMobs()) {
+        playLid(mob);
         if (!mob.drifter || !mob.drifter->warns) {
             continue;
         }

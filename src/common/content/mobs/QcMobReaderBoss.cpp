@@ -82,6 +82,8 @@ QcBossBarDefinition parseBossBar(QcJsonFieldReader &reader)
         bar.colour = static_cast<QcBossBarColour>(it - colourNames.begin());
     }
     bar.range = reader.number(u"range"_s, bar.range, 1.0, 512.0);
+    // The fight's own music while the bar shows (decision E-1390).
+    bar.music = reader.boolean(u"music"_s, false);
     // Measured from a fixed point instead of the creature (the main island, decision E-1235).
     if (reader.json.contains(u"around"_s)) {
         bar.around = QcContentFields::vectorField(reader.json.value(u"around"_s), 30'000'000.0);

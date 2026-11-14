@@ -41,6 +41,9 @@ public:
     static constexpr Pause firstDelay{15.0, 30.0};
     /*! After a fade for a new family of places or another source. */
     static constexpr Pause changeDelay{5.0, 15.0};
+    /*! Before and between the pieces of a boss fight (the role model's boss music starts at
+        once and plays without a pause, decision E-1390). */
+    static constexpr Pause bossDelay{0.5, 1.5};
     /*! Seconds a piece takes to fade out. */
     static constexpr double fadeSeconds = 4.0;
     /*! Cave level (QcAmbience) from which the overworld's cave tracks play. */
@@ -94,6 +97,12 @@ public:
         a ceiling with the cave ambience at \a cave (0..1). Day, night and cave count in the
         overworld only. */
     [[nodiscard]] static Situation world(const QString &dimension, const QString &biome, double worldTime, float cave);
+    /*! Returns the situation of the fight against the boss of kind \a boss (a creature name,
+        "qtcraft:shade_dragon"; decision E-1390): its own place and family, so the music of the
+        place before fades and the fight's follows at once. */
+    [[nodiscard]] static Situation fight(const QString &boss);
+    /*! Returns whether \a family is a boss fight's (fight()). */
+    [[nodiscard]] static bool isFight(const QString &family);
 
     /*! Plays the tracks of \a library from now on (null: none). */
     void setLibrary(std::shared_ptr<const QcMusicLibrary> library) { m_library = std::move(library); }
@@ -132,6 +141,8 @@ public:
 
 private:
     [[nodiscard]] double draw(Pause pause);
+    // The delay before the next piece after a change: short in a fight.
+    [[nodiscard]] Pause delayAfterChange() const;
     // The pause after the piece that played (or was asked for).
     [[nodiscard]] Pause pauseAfterPiece() const;
     // The next piece for the situation, or a pause in the menu without tracks.

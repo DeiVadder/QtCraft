@@ -13,7 +13,7 @@ namespace {
 // Whether `a` and `b` show the same: a client is told only of a change.
 bool sameBar(const QcMsg::BossBar &a, const QcMsg::BossBar &b)
 {
-    return a.kind == b.kind && a.name == b.name && a.colour == b.colour && a.shown == b.shown && std::abs(a.progress - b.progress) < 1e-4f;
+    return a.kind == b.kind && a.name == b.name && a.colour == b.colour && a.shown == b.shown && a.music == b.music && std::abs(a.progress - b.progress) < 1e-4f;
 }
 
 } // namespace
@@ -32,7 +32,8 @@ QcMsg::BossBar QcServerBossBars::barOf(const QcServerState &state, const QcCreat
             .name = mob.name,
             .progress = static_cast<float>(std::clamp(share, 0.0, 1.0)),
             .colour = static_cast<quint8>(definition.bossBar ? definition.bossBar->colour : QcBossBarColour::Purple),
-            .shown = true};
+            .shown = true,
+            .music = definition.bossBar && definition.bossBar->music};
 }
 
 void QcServerBossBars::update(QcServerClient &client) const

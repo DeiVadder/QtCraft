@@ -53,6 +53,7 @@ target_sources(qc_clientcore PRIVATE
     entitymeshes/QcBeamMesher.h entitymeshes/QcBeamMesher.cpp
     entitymeshes/QcBoatModel.h entitymeshes/QcBoatModel.cpp
     entitymeshes/QcBoatRiders.h entitymeshes/QcBoatRiders.cpp
+    entitymeshes/QcCrystalBeams.h entitymeshes/QcCrystalBeams.cpp
     entitymeshes/QcEnchantingMesher.h entitymeshes/QcEnchantingMesher.cpp
     entitymeshes/QcEntityCulling.h entitymeshes/QcEntityCulling.cpp
     entitymeshes/QcEntityMesh.h
@@ -240,6 +241,7 @@ target_sources(qc_clientcore PRIVATE
     sound/QcAudioMixer.h sound/QcAudioMixer.cpp
     sound/QcAudioStream.h
     sound/QcLocalSounds.h sound/QcLocalSounds.cpp
+    sound/QcMotionSounds.h sound/QcMotionSounds.cpp
     sound/QcMusicArrangement.h sound/QcMusicArrangement.cpp
     sound/QcMusicComposer.h sound/QcMusicComposer.cpp
     sound/QcMusicReverb.h sound/QcMusicReverb.cpp
@@ -312,6 +314,7 @@ target_sources(qc_clientcore PRIVATE
     weather/QcClientAtmosphere.h weather/QcClientAtmosphere.cpp
     weather/QcClientWeather.h weather/QcClientWeather.cpp
     weather/QcDropPool.h weather/QcDropPool.cpp
+    weather/QcFlightTrails.h weather/QcFlightTrails.cpp
     weather/QcPrecipitationField.h weather/QcPrecipitationField.cpp
 )
 qc_configure_target(qc_clientcore)

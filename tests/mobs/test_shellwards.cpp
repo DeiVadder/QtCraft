@@ -144,6 +144,8 @@ private slots:
         QVERIFY(mob(shellward)->shell->open > 0.5);
         QcTestUtil::pump();
         QVERIFY(seenPitch && QcMsg::shellOpenAt(*seenPitch) > 0.5);
+        // The lid sounded as it began to open (decision E-1393).
+        QVERIFY(m_client->sounds.contains(u"qtcraft:mob.shellward.open"_s));
         m_client->onEntityMessage = {};
 
         // The spark reaches the player, hurts and lifts him.

@@ -123,6 +123,11 @@ void QcServerPlants::tick()
     if (m_state.info().randomTicks) {
         m_state.growth().tick(m_state.world(), setBlock);
     }
+    // Chorus flowers that grew or died (decision E-1393).
+    const QList<QcPlantGrowth::Sound> grown = m_state.growth().takeSounds();
+    for (const QcPlantGrowth::Sound &sound : grown) {
+        m_sounds.play(sound.key, sound.position);
+    }
 }
 
 void QcServerPlants::tryPlant(const QcItemEntity &item)

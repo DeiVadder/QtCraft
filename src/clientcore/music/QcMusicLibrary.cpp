@@ -59,7 +59,7 @@ std::optional<QString> QcMusicLibrary::slotName(const QString &text, const QStri
             return text;
         }
     }
-    for (const char *prefix : {biomePrefix, dimensionPrefix}) {
+    for (const char *prefix : {biomePrefix, dimensionPrefix, bossPrefix}) {
         const QLatin1StringView start(prefix);
         const QString name = text.mid(start.size());
         if (text.startsWith(start) && !name.isEmpty() && !name.startsWith(u':') && !name.endsWith(u':')) {

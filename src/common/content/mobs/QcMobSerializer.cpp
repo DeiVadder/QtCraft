@@ -217,6 +217,8 @@ void writeMob(QDataStream &stream, const QcMobDefinition &mob)
     for (const QcMobHitbox &part : mob.hitboxes) {
         stream << part.at.x << part.at.y << part.at.z << part.width << part.height << part.weak;
     }
+    // The wing beats and the healing beam (decisions E-1392, E-1394).
+    stream << mob.flapSound << mob.healsDragons << mob.crystalReach;
 }
 
 std::optional<QcMobDefinition> readMob(QDataStream &stream)
@@ -273,6 +275,10 @@ std::optional<QcMobDefinition> readMob(QDataStream &stream)
         return std::nullopt;
     }
     mob.hitboxes = std::move(*hitboxes);
+    stream >> mob.flapSound >> mob.healsDragons >> mob.crystalReach;
+    if (!(mob.crystalReach >= 0.0 && mob.crystalReach <= 128.0)) {
+        return std::nullopt;
+    }
 
     if (stream.status() != QDataStream::Ok || !plausible(mob)) {
         return std::nullopt;

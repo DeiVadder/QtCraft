@@ -27,7 +27,8 @@ public:
     // Where the player of `session` hears from now: the eyes, looking the way the screen shows.
     [[nodiscard]] static QcSoundSpatial::Listener listenerOf(const QcClientSession &session);
     // Where the player of `session` is for the music (decision E-1137): the dimension, the biome
-    // (known by its ambience loop from `library`, may be null), the time of day and the caves.
+    // (known by its ambience loop from `library`, may be null), the time of day and the caves; in
+    // a boss fight with music the fight (decision E-1390).
     [[nodiscard]] static QcMusicDirector::Situation musicSituationOf(const QcClientSession &session, const QcMusicLibrary *library);
 
 private:
