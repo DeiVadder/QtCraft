@@ -151,6 +151,40 @@ Mensch 2026-11-11: „Führe noch eine Etappe ein, enchantment parity mit vanill
 | 95.4 | Bogen: Stärke, Schlag, Flamme, Unendlichkeit; Handbuch-Kapitel „Verzaubern“ mit Tabelle aller Verzauberungen; Fortschritte nachziehen | 95.1 | S |
 | 95.5 | **Auf Go des Menschen:** Armbrust (Mehrfachschuss, Durchschuss, Schnellladen) und Dreizack (Treue, Sog, Harpune, Entladung) als neue Waffen samt Herkunft; ohne sie fehlen diese sieben Verzauberungen | 95.4 | L |
 
+### Etappe 100: Flüsse und Gebirge (Oberwelt-Version 4)
+
+Wunsch des Menschen (2026-11-14): Flüsse liegen oft der Länge nach mitten in Gebirgsketten. Ursache (Analyse 2026-11-14, `ENTSCHEIDUNGEN/2026-11-14_fluesse-in-gebirgen.md`): Flussfeld und Zerklüftung sind unabhängige Rauschfelder, darum liegt ein Viertel der Flusslänge im Gebirge, ein Drittel davon fast parallel zur Kette. Die Schlucht aus E-840 war für Flüsse gedacht, die eine Kette **senkrecht** queren.
+
+Festlegungen des Menschen (2026-11-14):
+
+- **Flüsse weichen Gebirgen** (Ansatz B): Das Flussfeld wird von den Ketten weggebogen, Längsflüsse liegen am Fuß der Kette, senkrechte Querungen behalten die Schlucht. Keine trockenen Täler; Längstäler in Ketten entfallen.
+- **Gebirgsbiome wie im Vorbild**, nach dem Querprofil der Kette (Rand, Hang, Kamm) und der Temperatur, mit eigenen Namen: Bergwiese, windige Hügel, Hain, Schneehang, Zacken-, Eis- und Steingipfel; dazu der **Kirschhain**. Der Gebirgsanteil darf dafür sinken (echte Gipfel kleiner, der Rest Wiese und Hänge).
+- **Pulverschnee und Ziege** gehören mit in den Plan.
+- Alles in **1.2.0**, also in der offenen Oberwelt-Version 4. Die Welthöhe bleibt 0–255.
+
+Verhalten und Werte folgen dem Vorbild (Java 1.21); Namen und Aussehen sind eigene, zu jedem Wert werden alter Wert, neuer Wert und Quelle aufgelistet.
+
+| Paket | Inhalt | Braucht | Größe |
+|-------|--------|---------|-------|
+| 100.1 | Flüsse weichen Gebirgen: Verbiegung des Flussfelds entlang des Gradienten der Zerklüftung ohne Faltung am Kamm (Stärke aus dem Prototyp B vom 2026-11-14; Messwerte gehören in die E-Nummer des Pakets), Zweig auf `version()`; Flussstücke, Deltas, Ringe und Gefrier-Rampe prüfen; Test `riversAvoidChainAxes` (Anteil der Flusslänge längs im Gebirge, Schlucht nur bei Querungen, feste Seeds plus Zufalls-Seed, E-846); Prüfsummen Version 4 neu, `test_village_plan_hash`, `test_rivers`; Kosten headless | Prototyp B | M |
+| 100.2 | Gebirgsbiome: Bänder nach der Zerklüftung (Rand, Hang, Kamm) und Temperatur, Biome Bergwiese, windige Hügel (auch Kies- und Waldvariante), Hain, Schneehang, Zacken-, Eis- und Steingipfel; Calcit (Block, Textur); Höhen, Oberflächen, Bäume und Pflanzen je Biom; `test_biome_distribution` neu abgestimmt; Kartenfarben, Handbuch, Showcase-Station; Bilder zur Abnahme | 100.1 | L |
+| 100.3 | Kirschhain: Kirschbaum (Form nach Vorbild), Holz-Set (Stamm, Bretter, Treppen, Stufen, Zaun, Tor, Tür, Falltür, Knopf, Druckplatte, Schild, Boot), Blütenblätter (stapelbar, Knochenmehl), Blätter-Partikel, Platz im Gebirgsband; Bilder zur Abnahme | 100.2 | M |
+| 100.4 | Pulverschnee (Einsinken, Frieren mit Schaden, Lederstiefel laufen darüber, Eimer, Kessel füllt sich bei Schnee) in Hain und Schneehängen; Ziege (Springen, Rammen, Ziegenhorn als Beute, Milch, Züchten, schreiende Variante) in Hängen und Gipfeln | 100.2 | M |
+
+### Etappe 101: Höhlen
+
+Wunsch des Menschen (2026-11-14): die Höhlen-Dekorationen aus „Caves & Cliffs“ des Vorbilds (1.17/1.18) als eigene Etappe. Die Welthöhe bleibt 0–255 (keine Erweiterung auf −64 bis 320); Deep Dark, Skulk, Antike Stadt und Wächter kommen später, nicht in 1.2.0. Alles in Oberwelt-Version 4.
+
+Es gibt schon: Kupfer, Spaghetti-Tunnel und Hallen mit Säulen, Lavaseen und Höhlenbecken, Ton, bemooster Bruchstein, Verliese, Minenschächte.
+
+| Paket | Inhalt | Braucht | Größe |
+|-------|--------|---------|-------|
+| 101.1 | Höhlenformen und Gestein: Nudelhöhlen, Käsehöhlen, Grundwasser-Ebenen mit eigenen Wasser- und Lavaspiegeln, Erzadern (Kupfer, Eisen, mit Rohblöcken), Tiefenschiefer-Schicht in den untersten Blöcken (Erzvarianten, Bausatz: behauen, poliert, Ziegel, Fliesen, Treppen, Stufen, Mauern), Tuff; Erzverteilung angepasst; Kosten headless | 100.1 | L |
+| 101.2 | Üppige Höhle als Höhlenbiom: Moosblock, Moosteppich, Azalee und blühende Azalee (Busch und Baum mit Wurzelerde und hängenden Wurzeln darunter), Höhlenranken mit Leuchtbeeren, Sporenblüte, großes und kleines Tropfblatt (kippt), Tonbecken; Axolotl (Eimer, Totstellen, Farben, hilft gegen Ertrunkene) | 101.1 | L |
+| 101.3 | Tropfsteinhöhle als Höhlenbiom: Tropfsteinblock, spitzer Tropfstein (Wachstum, Tropfen von Wasser und Lava in den Kessel, fallende Stalaktiten, Stalagmit erhöht Fallschaden) | 101.1 | M |
+| 101.4 | Amethyst-Geoden: Schale aus glattem Basalt und Calcit, knospender Amethyst, vier Knospenstufen bis zum Cluster, Klang; Fernrohr (Zoom), getöntes Glas | 101.1, 100.2 (Calcit) | M |
+| 101.5 | Leuchtflechte, Leucht-Tintenfisch (Leuchttinte: leuchtende Schilder, Leucht-Rahmen), Kerzen in 16 Farben und Kerzenkuchen (Wabe aus 98), Blitzableiter | 101.1, 98.2 | M |
+
 ### Etappe 96: Aufräumen des Codes vor dem Release
 
 Mensch 2026-11-11: „Wir brauchen am Ende eine Etappe, wo ein Agent explizit durch den Code geht, Duplikate von Funktionen, Klassen und Structs findet und behebt und eventuell Dateien in Unterordnern neu ordnet, wenn es Sinn macht.“ Nach allen Inhaltspaketen der 1.2.0, vor dem Release 94.3. Die Prüfungen (`check-duplicates.py`, `check-duplicate-structs.py`, E-942/E-975) finden nur wörtliche Klone ab 10 Zeilen und Structs mit gleichen Feldern; diese Etappe sucht von Hand nach dem, was sie nicht sehen: Funktionen mit gleicher Aufgabe unter anderem Namen, parallele Klassen für dieselbe Sache (je Dimension, je Wesen, je Bildschirm), fast gleiche Helfer in mehreren Bibliotheken, die nach `common` gehören, und Strukturen, die einen vorhandenen Typ nachbauen.
@@ -232,6 +266,7 @@ Höchstens drei Agenten zugleich (Regel des Menschen).
 4. 92.1, 92.2, dann 92.3 (mit 93.1).
 5. 93.2, 94.1, 94.2.
    Etappe 95 läuft neben 91 und 92 (eigene Dateien): 95.1 zuerst, dann 95.2, 95.3, 95.4 parallel; alles vor 94.2 (Handbuch, Fortschritte, Showcase gesammelt).
+   Etappe 100 nach dem Prototyp B: 100.1, dann 100.2, dann 100.3 und 100.4 parallel. Etappe 101 nach 100.1: 101.1 zuerst, dann 101.2, 101.3, 101.4 (nach 100.2) und 101.5 (nach 98.2) bis zu drei parallel. Beide Etappen ändern Oberwelt-Version 4 und müssen vor 94.2 und 94.3 fertig sein, weil Version 4 mit 1.2.0 eingefroren wird.
 6. Etappe 96 (Aufräumen) nach allen Inhaltspaketen und 94.2: 96.1–96.5 bis zu drei parallel, dann 96.6.
 7. Meilenstein 94.3: Release 1.2.0. Pakete landen in `dev`, `main` bekommt erst 1.2.0.
 
