@@ -9,6 +9,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 QcSpawnerRules::QcSpawnerRules(QcServerState &state)
     : m_state(state)
@@ -63,7 +64,7 @@ int QcSpawnerRules::cycle(QcSpawners::Entry &spawner, const QcSpawnerDefinition 
     const qint64 limit = m_state.config().limits.spawnerCreatures;
     int nearby = nearbyOf(spawner.pos, rules, type);
     if (nearby >= rules.maxNearby || total >= limit) {
-        resetDelay(spawner, rules);
+        resetDelay(spawner, rules, 0);
         return 0;
     }
 
@@ -90,15 +91,17 @@ int QcSpawnerRules::cycle(QcSpawners::Entry &spawner, const QcSpawnerDefinition 
         ++nearby;
     }
     if (spawned > 0) {
-        resetDelay(spawner, rules);
+        resetDelay(spawner, rules, spawned);
     }
     return spawned;
 }
 
-void QcSpawnerRules::resetDelay(QcSpawners::Entry &spawner, const QcSpawnerDefinition &rules)
+void QcSpawnerRules::resetDelay(QcSpawners::Entry &spawner, const QcSpawnerDefinition &rules, int spawned)
 {
     const double seconds = rules.minDelay + m_state.random().generateDouble() * (rules.maxDelay - rules.minDelay);
     spawner.delay = static_cast<quint32>(std::lround(seconds * QcPhysics::tickRate));
+    // The clients spin the creature by the new delay and puff for each creature (decision E-1451).
+    m_cycles[spawner.pos] += spawned;
 }
 
 bool QcSpawnerRules::fits(QcBlockPos feet, const QcSpawnerDefinition &rules, QcCreatureKindId type) const
@@ -154,9 +157,16 @@ int QcSpawnerRules::nearbyOf(QcBlockPos pos, const QcSpawnerDefinition &rules, Q
 
 void QcSpawnerRules::announceChanges()
 {
-    const QList<QcBlockPos> changes = m_state.world().spawners().takeChanges();
-    for (const QcBlockPos &pos : changes) {
-        const QcMsg::SpawnerDisplay display = displayOf(m_state.world(), pos);
+    QList<QcBlockPos> changes = m_state.world().spawners().takeChanges();
+    for (auto it = m_cycles.cbegin(); it != m_cycles.cend(); ++it) {
+        if (!changes.contains(it.key())) {
+            changes.append(it.key());
+        }
+    }
+    const QHash<QcBlockPos, int> cycles = std::exchange(m_cycles, {});
+    for (const QcBlockPos &pos : std::as_const(changes)) {
+        QcMsg::SpawnerDisplay display = displayOf(m_state.world(), pos);
+        display.spawned = static_cast<quint8>(std::min(cycles.value(pos), QcMsg::SpawnerDisplay::maxSpawned));
         for (const auto &client : m_state.clients()) {
             if (client->state == QcServerClient::State::Playing && client->view.sentChunks.contains(pos.chunk())) {
                 client->connection->send(display);
@@ -169,7 +179,9 @@ QcMsg::SpawnerDisplay QcSpawnerRules::displayOf(const QcServerWorld &world, QcBl
 {
     const QcSpawners::Entry *spawner = world.spawners().at(pos);
     const std::optional<QcCreatureKindId> type = spawner && !spawner->mob.isEmpty() ? world.content().mobKind(spawner->mob) : std::nullopt;
-    return {pos, type ? static_cast<qint32>(type->index()) : -1};
+    const std::optional<QcBlockId> block = world.blockAt(pos);
+    const double range = block ? world.content().block(*block).spawner.range : QcSpawnerDefinition{}.range;
+    return {pos, type ? static_cast<qint32>(type->index()) : -1, spawner ? spawner->delay : 0, range, 0};
 }
 
 int QcSpawnerRules::spawnedCount() const

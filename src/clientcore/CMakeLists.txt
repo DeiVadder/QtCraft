@@ -217,6 +217,7 @@ target_sources(qc_clientcore PRIVATE
     session/QcSessionState.h
     session/QcSnapshotBuffer.h session/QcSnapshotBuffer.cpp
     session/QcSnapshotClock.h session/QcSnapshotClock.cpp
+    session/QcSpawnerActivity.h session/QcSpawnerActivity.cpp
     session/QcWorldMirror.h session/QcWorldMirror.cpp
 )
 target_sources(qc_clientcore PRIVATE

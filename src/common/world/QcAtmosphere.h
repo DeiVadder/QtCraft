@@ -27,11 +27,12 @@ enum class QcParticleKind : quint8 {
     Smoke, // A dark puff that rises from an end portal ("smoke", E-1392).
     FireworkSpark, // A glowing yellow spark of a firework rocket that falls and fades ("firework_spark", E-1392).
     EntityEffect, // A speck of a potion's lingering cloud that rises, in the potion's colour ("entity_effect", E-1406).
+    Flame, // A glowing orange flame of a working monster spawner that hangs and goes out ("flame", E-1452).
 };
 
 /*! The number of QcParticleKind values. */
-inline constexpr int qcParticleKindCount = 12;
-static_assert(static_cast<int>(QcParticleKind::EntityEffect) + 1 == qcParticleKindCount);
+inline constexpr int qcParticleKindCount = 13;
+static_assert(static_cast<int>(QcParticleKind::Flame) + 1 == qcParticleKindCount);
 
 /*! \brief A particle kind with its chance per sampled cell (decision E-1120). \qcfields */
 struct QcParticleChance

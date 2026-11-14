@@ -12,6 +12,7 @@
 #include "clientcore/light/QcWaterLook.h"
 #include "clientcore/session/QcClientSession.h"
 #include "clientcore/session/QcExplosionEffects.h"
+#include "clientcore/session/QcSpawnerActivity.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "common/physics/QcPhysics.h"
 
@@ -174,6 +175,7 @@ void QcRenderBridge::updateWeather(const QcVec3 &eye, double frameSeconds)
     if (const std::optional<QcVec3> burst = m_trails.burstOf(session.playerMotion())) {
         atmosphere().burst(QcParticleKind::FireworkSpark, *burst, QcFlightTrails::burstSparks, QcFlightTrails::burstSpeed);
     }
+    placeSpawnerParticles();
     if (m_precipitation.particles().isEmpty() && atmosphere().particles().isEmpty()) {
         m_parts.view->setPrecipitation(nullptr, QcVec3{});
         return;
@@ -181,6 +183,18 @@ void QcRenderBridge::updateWeather(const QcVec3 &eye, double frameSeconds)
 
     const QcVec3 origin = QcRenderOrigin::blockNear(eye);
     m_parts.view->setPrecipitation(m_drops.fill(m_precipitation, session.worldMirror().weather().rain(), atmosphere(), origin), origin);
+}
+
+void QcRenderBridge::placeSpawnerParticles()
+{
+    const QcSpawnerActivity &spawners = m_parts.session->worldMirror().extras().spawnerActivity();
+    const QList<QcSpawnerActivity::Emission> emissions = spawners.since(spawnerSerial());
+    for (const QcSpawnerActivity::Emission &emission : emissions) {
+        atmosphere().place(emission.kind, emission.position);
+    }
+    if (!emissions.isEmpty()) {
+        setSpawnerSerial(emissions.constLast().serial);
+    }
 }
 
 void QcRenderBridge::updateSelection()

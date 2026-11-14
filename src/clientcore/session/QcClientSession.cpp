@@ -412,6 +412,9 @@ void QcClientSession::onTicked(const QcSessionEvent::Ticked &event)
 
     ++m_tickCount;
     m_worldMirror.tick(m_tickCount);
+    // Spectators and the dead wake no spawner, as on the server (decision E-730).
+    const bool awake = !isDead() && gameMode().mode() != QcGameMode::Spectator;
+    m_worldMirror.tickSpawners(awake ? std::optional{playerMotion().position} : std::nullopt);
     m_entities.tickBy(serverSpeed());
 
     // A hotbar selection the server dropped is sent again (decision E-582).

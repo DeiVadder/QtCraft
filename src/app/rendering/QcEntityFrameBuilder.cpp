@@ -283,38 +283,6 @@ void QcEntityFrameBuilder::appendBlockEntity(QcEntityMesh &mesh, const QcClientE
     QcEntityMesher::appendBlock(mesh, look, placement, light, frame.uv);
 }
 
-void QcEntityFrameBuilder::appendSpawners(QcEntityMesh &mesh, const EntityFrame &frame)
-{
-    // Only spawners this near are drawn: the creature is small, and a world may hold many.
-    constexpr double drawDistance = 48.0;
-    // The creature fits into this much of the cage and turns this many degrees a second.
-    constexpr double fit = 0.55;
-    constexpr double turnSpeed = 120.0;
-
-    const QcClientSession &session = *m_parts.session;
-    const QcVec3 viewer = session.playerMotion().position;
-    const QHash<QcBlockPos, int> &spawners = session.worldMirror().extras().spawners();
-    for (auto it = spawners.cbegin(); it != spawners.cend(); ++it) {
-        const QcBlockPos pos = it.key();
-        const QcVec3 feet{pos.x + 0.5, pos.y + 0.18, pos.z + 0.5};
-        const QcCreatureKindId type{it.value()};
-        if (!frame.content.mobs().contains(type) || (feet - viewer).length() > drawDistance) {
-            continue;
-        }
-        const QcMobDefinition &kind = frame.content.mobs()[type];
-        QcClientEntity shown;
-        // An id no entity of the server has (the capes follow entities by id).
-        shown.id = 0xff000000u | (static_cast<quint32>(qHash(pos)) & 0x00ffffffu);
-        shown.kind = QcEntityKind::Creature;
-        shown.creatureType = type;
-        shown.position = feet;
-        shown.previousPosition = feet;
-        shown.yaw = static_cast<float>(std::fmod(frame.seconds * turnSpeed + (pos.x * 37 + pos.z * 11) % 360, 360.0));
-        shown.previousYaw = shown.yaw;
-        appendCreature(mesh, shown, frame, std::min(1.0, fit / std::max({kind.height, kind.width, 0.1})));
-    }
-}
-
 void QcEntityFrameBuilder::appendSigns(QcEntityMesh &mesh, const EntityFrame &frame)
 {
     // Text farther away is too small to read; a world may hold many signs.

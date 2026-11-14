@@ -158,6 +158,7 @@ target_sources(qc_app_core PRIVATE
     rendering/QcEntityFrameBeams.cpp
     rendering/QcEntityFrameBuilder.h rendering/QcEntityFrameBuilder.cpp
     rendering/QcEntityFramePuffs.cpp
+    rendering/QcEntityFrameSpawners.cpp
     rendering/QcForcedPose.h rendering/QcForcedPose.cpp
     rendering/QcFramedMapTexture.h rendering/QcFramedMapTexture.cpp
     rendering/QcFramePlan.h

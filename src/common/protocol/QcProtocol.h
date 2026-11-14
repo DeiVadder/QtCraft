@@ -79,8 +79,9 @@ inline constexpr quint32 firstVersionWithClientText = 65;
     particle kind entity_effect in the content (lingering clouds in the potion's colour,
     decisions E-1406, E-1407), 119 the flat crosses of shapes in the content stream (the
     "planes" of crops and nether wart, decision E-1430), 120 the swing into the air
-    (SwingArm, decision E-1449). */
-inline constexpr quint32 version = 120;
+    (SwingArm, decision E-1449), 121 the delay, range and spawned creatures of SpawnerDisplay
+    and the particle kind flame in the content (decisions E-1451, E-1452). */
+inline constexpr quint32 version = 121;
 /*! The largest frame decode() accepts. */
 inline constexpr int maxFrameBytes = 32 * 1024 * 1024;
 

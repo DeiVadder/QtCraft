@@ -9,6 +9,7 @@
 #include "common/protocol/QcMessages.h"
 #include "server/spawners/QcSpawners.h"
 
+#include <QHash>
 #include <QList>
 
 class QcServerState;
@@ -34,11 +35,12 @@ public:
 
     /*! Counts the delays down and runs the cycles of this game tick. */
     void tick();
-    /*! Tells the clients that have a chunk about the spawners in it that changed
-        (QcMsg::SpawnerDisplay). */
+    /*! Tells the clients that have a chunk about the spawners in it whose kind changed or that
+        ran a cycle and drew a new delay, with the creatures the cycle brought forth
+        (QcMsg::SpawnerDisplay, decision E-1451). */
     void announceChanges();
-    /*! Returns what a client is told about the spawner at \a pos of \a world: its kind's index,
-        -1 for none. */
+    /*! Returns what a client is told about the spawner at \a pos of \a world: its kind's index
+        (-1 for none), its delay and its block's range; no creatures brought forth. */
     static QcMsg::SpawnerDisplay displayOf(const QcServerWorld &world, QcBlockPos pos);
     /*! Returns the creatures of spawners awake in the world. */
     int spawnedCount() const;
@@ -56,9 +58,14 @@ private:
     // Runs the cycle of a spawner whose delay ran out (`total`: spawner creatures in the world so
     // far); the number of creatures it spawned.
     [[nodiscard]] int cycle(QcSpawners::Entry &spawner, const QcSpawnerDefinition &rules, QcCreatureKindId type, int total);
-    void resetDelay(QcSpawners::Entry &spawner, const QcSpawnerDefinition &rules);
+    // Draws the next delay of `spawner` after a cycle that brought forth `spawned` creatures, to be
+    // announced.
+    void resetDelay(QcSpawners::Entry &spawner, const QcSpawnerDefinition &rules, int spawned);
     bool playerNear(const QcVec3 &centre, double range, const QList<QcVec3> &players) const;
     QList<QcVec3> playerPositions() const;
 
     QcServerState &m_state;
+    // The spawners that ran a cycle since the last announceChanges, with the creatures each
+    // brought forth (a cycle that found its area full: 0).
+    QHash<QcBlockPos, int> m_cycles; // NOLINT(qc-member-access): filled by resetDelay, emptied by announceChanges only
 };

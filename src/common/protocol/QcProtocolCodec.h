@@ -151,7 +151,7 @@ void encode(QDataStream &stream, QcMsg::Weather m);
 /*! Writes the payload of \a m (QcMsg::Lightning) to \a stream. */
 void encode(QDataStream &stream, const QcMsg::Lightning &m);
 /*! Writes the payload of \a m (QcMsg::SpawnerDisplay) to \a stream. */
-void encode(QDataStream &stream, QcMsg::SpawnerDisplay m);
+void encode(QDataStream &stream, const QcMsg::SpawnerDisplay &m);
 /*! Writes the payload of \a m (QcMsg::BlockBatch) to \a stream. */
 void encode(QDataStream &stream, const QcMsg::BlockBatch &m);
 /*! Writes the payload of \a m (QcMsg::Explosion) to \a stream. */

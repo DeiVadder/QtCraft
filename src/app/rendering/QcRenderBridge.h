@@ -82,6 +82,7 @@ public:
         atmosphere().clear();
         setParticleDimension({});
         m_trails = {};
+        setSpawnerSerial(0);
     }
     void updateSelection();
     // Photo mode (decision E-692): the outline of the targeted block hides with the HUD, the hand
@@ -96,6 +97,10 @@ private:
     QcAtmosphereParticles &atmosphere() { return m_atmosphere; }
     const QString &particleDimension() const { return m_particleDimension; }
     void setParticleDimension(const QString &dimension) { m_particleDimension = dimension; }
+    quint64 spawnerSerial() const { return m_spawnerSerial; }
+    void setSpawnerSerial(quint64 serial) { m_spawnerSerial = serial; }
+    // The smoke and flames the spawners gave off since the last frame (decision E-1452).
+    void placeSpawnerParticles();
 
     const QcSessionParts &m_parts;
     const QcSettingsController &m_settings;
@@ -107,6 +112,8 @@ private:
     QcFlightTrails m_trails;
     // The dimension the particles belong to; another one forgets them.
     QString m_particleDimension;
+    // The last spawner emission (QcSpawnerActivity::Emission::serial) put into the particles.
+    quint64 m_spawnerSerial = 0;
     QcDropPool m_drops;
     QcAnimationClock m_animationClock;
     bool m_outlineHidden = false;

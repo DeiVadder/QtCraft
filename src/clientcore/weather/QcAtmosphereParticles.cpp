@@ -27,6 +27,9 @@ namespace {
 // and falling. A speck of a potion's cloud (decision E-1406) takes the potion's colour
 // (Particle::colour; white without one), does not glow, starts at rest and rises by the role
 // model's 0.004 blocks per tick squared, slowing by 0.96 a tick, 0.75 times a particle's size.
+// A spawner's flame (decision E-1452) lives 12 to 44 ticks like the role model's
+// (there skewed towards short lives, here even), glows orange, is drawn as large as a drop so
+// that it shows against the cage, and stays where it starts.
 constexpr auto looks = std::to_array<QcParticleLook>({
     {0.22f, 0.21f, 0.21f, 0.0f, 10, 50, 0.45, 0.15, 0},
     {0.73f, 0.69f, 0.76f, 0.55f, 20, 100, 0.25, 0.6, 0},
@@ -40,6 +43,7 @@ constexpr auto looks = std::to_array<QcParticleLook>({
     {0.08f, 0.08f, 0.1f, 0.0f, 8, 40, -0.4, 0.1, 0},
     {1.0f, 0.85f, 0.45f, 1.0f, 8, 16, 0.6, 0.0, 0, 1, 0.91},
     {1.0f, 1.0f, 1.0f, 0.0f, 8, 40, 0.0, 0.0, 0, 3, 0.96, 1.6},
+    {1.0f, 0.55f, 0.15f, 1.0f, 12, 44, 0.0, 0.03, 0, 3, 0.96},
 });
 static_assert(looks.size() == qcParticleKindCount);
 
@@ -304,6 +308,11 @@ void QcAtmosphereParticles::burst(QcParticleKind kind, const QcVec3 &centre, int
         const QcVec3 direction{across * std::cos(angle), up, across * std::sin(angle)};
         addMoving(kind, centre, direction * (speed * (0.5 + 0.5 * unit())));
     }
+}
+
+void QcAtmosphereParticles::place(QcParticleKind kind, const QcVec3 &position)
+{
+    add(kind, position);
 }
 
 void QcAtmosphereParticles::add(QcParticleKind kind, const QcVec3 &position)

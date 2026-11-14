@@ -42,6 +42,9 @@ public:
     /*! One client tick, the tick count \a now: explosions and clouds of ink fade, the world time
         runs on while the time of day runs, the animations' clock runs on while the server runs. */
     void tick(quint64 now);
+    /*! One client tick of the monster spawners with the local player at \a player (decision
+        E-1451). */
+    void tickSpawners(const std::optional<QcVec3> &player) { m_extras.tickSpawners(player); }
 
     /*! Shows the \a blocks the local player's action numbered \a sequence is expected to set and
         returns the cells that changed (QcBlockMirror::predict). */

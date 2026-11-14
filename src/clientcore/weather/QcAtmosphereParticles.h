@@ -136,6 +136,9 @@ public:
     /*! Spawns \a count particles of \a kind at \a centre flying out in all directions at up to
         \a speed metres per second (a rocket that burns out, decision E-1392). */
     void burst(QcParticleKind kind, const QcVec3 &centre, int count, double speed);
+    /*! Spawns one particle of \a kind at rest at \a position (a working spawner's smoke and
+        flames, decision E-1452). */
+    void place(QcParticleKind kind, const QcVec3 &position);
     /*! Lets the block at \a pos of \a world give off its particles, as if it was sampled (tests,
         spawnTick). */
     void sampleBlock(const QcBlockAccess &world, QcBlockPos pos);

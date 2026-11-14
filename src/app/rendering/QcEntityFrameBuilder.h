@@ -116,7 +116,8 @@ private:
     // of a pulsing swimmer (decision E-974); the plain player figure for a look that did not load.
     void appendBoxCreature(QcEntityMesh &mesh, const QcClientEntity &entity, const QcEntityMesher::Placement &placement, const EntityFrame &frame,
                            const QcEntityPose &pose);
-    // The small creature spinning in each monster spawner near the player (decision E-520).
+    // QcEntityFrameSpawners.cpp: the small creature in each monster spawner near the player,
+    // turning while the spawner works (decisions E-520, E-1451).
     void appendSpawners(QcEntityMesh &mesh, const EntityFrame &frame);
     // The text on the signs near the player (decision E-766).
     void appendSigns(QcEntityMesh &mesh, const EntityFrame &frame);
