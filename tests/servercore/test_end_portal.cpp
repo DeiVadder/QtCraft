@@ -120,11 +120,8 @@ private slots:
     // else it shatters; each throw uses an eye. Where no stronghold is it stays in the hand.
     void eyesSeekTheStrongholdAndDropOrBreak()
     {
-        m_content = QcTestUtil::loadContent();
-        join({}, std::make_unique<QcStrongholdTestTerrain>(m_content, QcBlockPos{2000, 30, 0}));
-        chat(u"/gamerule mobSpawning false"_s);
-        constexpr int throws = 60;
-        holdEyes(throws);
+        joinBesideStronghold();
+        holdEyes(eyesPerRound);
         const QcItemId eye = item("qtcraft:shade_eye");
 
         send(QcMsg::ThrowItem{});
@@ -132,43 +129,35 @@ private slots:
         const QcProjectile &flying = m_server->entities().projectiles().all().constFirst();
         const QcVec3 start = flying.motion.position;
         QVERIFY(flying.transient);
+        QCOMPARE(flying.pickup, QcProjectilePickup::Item);
         QVERIFY((flying.target - QcVec3{start.x + 12.0, start.y + 8.0, start.z}).length() < 0.2);
         QVERIFY(m_client->sounds.contains(u"qtcraft:entity.shade_eye.launch"_s));
-        for (int i = 1; i < throws; ++i) {
-            send(QcMsg::ThrowItem{});
-            ticks(1);
-        }
+        ticks(1);
+        throwEyes(eyesPerRound - 1);
         QCOMPARE(countOf(eye), 0);
-        ticks(100);
-        QVERIFY(m_server->entities().projectiles().all().isEmpty());
-        const int kept = droppedCount(eye);
-        // 80 % of 60 is 48; three standard deviations are about 9.3.
-        QVERIFY2(kept >= 38 && kept <= 58, qPrintable(QString::number(kept)));
-        QVERIFY(m_client->sounds.contains(u"qtcraft:entity.shade_eye.death"_s));
-        QVERIFY(m_client->sounds.contains(u"qtcraft:entity.shade_eye.shatter"_s));
+        for (int round = 1; round < eyeThrows / eyesPerRound; ++round) {
+            holdEyes(eyesPerRound);
+            throwEyes(eyesPerRound);
+            QCOMPARE(countOf(eye), 0);
+        }
+        checkEyesLanded(eyeThrows);
     }
 
-    // In creative mode a throw uses no eye, and none comes back: the eye leaves no item and is
-    // never picked up.
-    void creativeEyesLeaveNothing()
+    // In creative mode a throw uses no eye, and as in the role model the eye still drops four
+    // times in five (the human's playtest, 2026-11-14; E-1200); only a broken one shatters.
+    void creativeEyesDropOrBreakToo()
     {
-        m_content = QcTestUtil::loadContent();
-        join({}, std::make_unique<QcStrongholdTestTerrain>(m_content, QcBlockPos{2000, 30, 0}));
-        chat(u"/gamerule mobSpawning false"_s);
+        joinBesideStronghold();
         chat(u"/gamemode creative"_s);
         holdEyes(1);
         const QcItemId eye = item("qtcraft:shade_eye");
-        for (int i = 0; i < 10; ++i) {
-            send(QcMsg::ThrowItem{});
-        }
-        QCOMPARE(m_server->entities().projectiles().all().size(), 10);
+        throwEyes(eyeThrows);
+        QVERIFY(!m_server->entities().projectiles().all().isEmpty());
         for (const QcProjectile &flying : m_server->entities().projectiles().all()) {
             QCOMPARE(flying.pickup, QcProjectilePickup::Remove);
         }
         QCOMPARE(countOf(eye), 1);
-        ticks(100);
-        QVERIFY(m_server->entities().projectiles().all().isEmpty());
-        QCOMPARE(droppedCount(eye), 0);
+        checkEyesLanded(eyeThrows);
         QCOMPARE(countOf(eye), 1);
     }
 
@@ -295,6 +284,45 @@ private slots:
         QCOMPARE(blockAt(108, 48, 0), id("qtcraft:bedrock"));
         QCOMPARE(plain.generate({6, 0})->block(1, 48, 3), qcAirBlockId);
         QVERIFY(!demonstration.labelsIn({6, 0}).isEmpty());
+    }
+
+private:
+    // Throws over many eyes so the share of drops is measured, not guessed: with the fixed world
+    // seed the outcome is the same each run.
+    static constexpr int eyeThrows = 200;
+    // Eyes given at a time in survival, fewer than a stack.
+    static constexpr int eyesPerRound = 50;
+
+    // Joins beside a stronghold 2000 blocks east, under a fixed world seed and without mobs.
+    void joinBesideStronghold()
+    {
+        m_content = QcTestUtil::loadContent();
+        QcServerConfig config;
+        config.seed = 1027;
+        join(config, std::make_unique<QcStrongholdTestTerrain>(m_content, QcBlockPos{2000, 30, 0}));
+        chat(u"/gamerule mobSpawning false"_s);
+    }
+
+    // Throws `count` eyes, one per tick.
+    void throwEyes(int count)
+    {
+        for (int i = 0; i < count; ++i) {
+            send(QcMsg::ThrowItem{});
+            ticks(1);
+        }
+    }
+
+    // Lets the `thrown` eyes land and checks them: each ends with the death sound, about four in
+    // five drop as an item, and exactly the others shatter.
+    void checkEyesLanded(int thrown)
+    {
+        ticks(100);
+        QVERIFY(m_server->entities().projectiles().all().isEmpty());
+        const int kept = droppedCount(item("qtcraft:shade_eye"));
+        // 80 % of 200 is 160; three standard deviations are about 17.
+        QVERIFY2(kept >= 143 && kept <= 177, qPrintable(QString::number(kept)));
+        QCOMPARE(m_client->sounds.count(u"qtcraft:entity.shade_eye.death"_s), thrown);
+        QCOMPARE(m_client->sounds.count(u"qtcraft:entity.shade_eye.shatter"_s), thrown - kept);
     }
 };
 

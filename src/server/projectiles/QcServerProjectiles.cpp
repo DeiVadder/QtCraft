@@ -139,10 +139,10 @@ void QcServerProjectiles::endSeek(const QcProjectile &projectile, const QcProjec
     if (!seek.sound.isEmpty()) {
         m_sounds.play(seek.sound, at);
     }
-    // A creative throw used no item (QcProjectilePickup::Remove): nothing comes back from it.
+    // As in the role model, a creative throw (which used no item) drops its eye too (E-1200).
     const std::optional<QcItemId> item = m_state.content().itemId(definition.item);
     const bool kept = m_state.random().generateDouble() < seek.keepChance;
-    if (kept && item && projectile.pickup == QcProjectilePickup::Item) {
+    if (kept && item) {
         QcItemEntityManager::Drop drop;
         drop.stack = {*item, 1, 0};
         drop.position = at;

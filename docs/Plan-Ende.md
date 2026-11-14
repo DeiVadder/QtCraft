@@ -264,6 +264,14 @@ Verhalten und Werte folgen dem Vorbild (Java 1.21). Namen und Aussehen sind eige
 - **Kerzen** (aus Wabe und Faden, in 16 Farben, auf Kuchen) brauchen die Wabe. Sie wären ein eigenes kleines Paket, nur wenn der Mensch es will.
 - **Wachsen von Kupfer** mit Wabe entfällt, solange Kupfer nicht oxidiert.
 
+### Etappe 102: Nether-Nacharbeiten
+
+Nacharbeiten aus dem Spielen des Menschen, 2026-11-14.
+
+| Paket | Inhalt | Braucht | Größe |
+|-------|--------|---------|-------|
+| 102.7 | **Schattenauge:** Symbol als runde Perle (Kugel mit Licht von links oben, dunklem Rand, Glanzpunkt, türkisgrünem Körper wie die Schattenperle) mit Auge (Iris-Ring, schmale senkrechte Schlitzpupille) statt flachem Medaillon („mehr Tablette als Perle“); fällt auch im Kreativmodus mit `keepChance` (80 %) als Item wie im Vorbild, Klang `shatter` nur beim Zerspringen (E-1200 angepasst); Tests über 200 Würfe mit festem Seed in beiden Modi; Bilder `docs/screenshots/102-7-*.jpg` | – | S |
+
 ## Reihenfolge und Parallelität
 
 Höchstens drei Agenten zugleich (Regel des Menschen).
