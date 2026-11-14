@@ -175,6 +175,11 @@ void QcServerCreatures::strike(QcServerClient &client, const QcMobManager::Playe
         client.stateDirty = true;
     }
 
+    // Thorns answer a blow that counts (decision E-1472).
+    if (take != QcHurtWindow::Take::Ignored) {
+        m_health.answerWithThorns(client, hit.mob);
+    }
+
     // The effects of the blow (a cave spider's poison) only when the blow counts.
     if (take == QcHurtWindow::Take::Ignored || client.dead || !hit.mobType || !m_state.content().mobs().contains(*hit.mobType)) {
         return;

@@ -9,7 +9,6 @@
 #include <QStringList>
 
 class QcContentRegistry;
-struct QcEquipment;
 struct QcItemDefinition;
 
 /*! \brief What enchantments do (decision E-864), pure so that server and client (mining speed it
@@ -19,7 +18,8 @@ struct QcItemDefinition;
     Enchantments whose name the content does not know do nothing. */
 namespace QcEnchanting {
 
-/*! The highest protection points (each takes 4 % off), as in the reference. */
+/*! The highest protection points (each takes 4 % off), as in the reference
+    (QcArmourEnchanting::protectionPoints). */
 inline constexpr int maxProtectionPoints = 20;
 /*! Seconds lure takes off a fishing rod's wait per level (decision E-1255), as in the
     reference. */
@@ -61,10 +61,6 @@ inline constexpr double lureShortestSeconds = 1.0;
 [[nodiscard]] bool keepsDurability(int level, double roll, bool armour);
 /*! Returns the melee damage sharpness of \a level adds: 0.5 × level + 0.5, none at 0. */
 [[nodiscard]] double damageBonus(int level);
-/*! Returns the protection points of the armour worn in \a equipment against a hit, with the
-    enchantments of \a content; \a fall adds feather falling (3 per level). Protection gives its
-    level per piece. At most maxProtectionPoints. */
-[[nodiscard]] int protectionPoints(const QcContentRegistry &content, const QcEquipment &equipment, bool fall);
 /*! Returns \a amount after \a points protection points (4 % each). */
 [[nodiscard]] double reducedDamage(double amount, int points);
 

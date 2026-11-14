@@ -4,7 +4,6 @@
 #include "common/gameplay/QcEnchanting.h"
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcEquipment.h"
 
 #include <algorithm>
 #include <array>
@@ -134,18 +133,6 @@ bool keepsDurability(int level, double roll, bool armour)
 double damageBonus(int level)
 {
     return level > 0 ? 0.5 * level + 0.5 : 0.0;
-}
-
-int protectionPoints(const QcContentRegistry &content, const QcEquipment &equipment, bool fall)
-{
-    int points = 0;
-    for (const QcItemStack &stack : equipment.stacks) {
-        points += levelOf(content, stack, QcEnchantmentEffect::Protection);
-        if (fall) {
-            points += 3 * levelOf(content, stack, QcEnchantmentEffect::FeatherFalling);
-        }
-    }
-    return std::min(points, maxProtectionPoints);
 }
 
 double reducedDamage(double amount, int points)

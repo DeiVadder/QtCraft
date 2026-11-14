@@ -20,11 +20,15 @@ void QcAirSupply::reset()
     restore(maxAir);
 }
 
-bool QcAirSupply::tick(bool submerged)
+bool QcAirSupply::tick(bool submerged, bool holdsBreath)
 {
     if (!submerged) {
         setAir(std::min(maxAir, air() + refillPerTick));
         setDrowningTicks(0);
+        return false;
+    }
+    // Respiration: the tick takes no air, and the drowning waits as well (decision E-1473).
+    if (holdsBreath) {
         return false;
     }
     if (air() > 0) {

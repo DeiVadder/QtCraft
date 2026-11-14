@@ -9,6 +9,8 @@
 #include <QStringList>
 
 class QcContentRegistry;
+struct QcEnchantmentDefinition;
+struct QcItemDefinition;
 
 /*! \brief Enchanted loot (decision E-1241), as the reference's loot functions: an entry's
     \c {"enchant"} (QcLootTableDefinition::Enchant) either draws like the enchanting table at a
@@ -22,9 +24,15 @@ namespace QcLootEnchanting {
     unchanged when nothing applies or the enchantments do not fit its data. */
 [[nodiscard]] QcItemStack enchant(const QcContentRegistry &content, const QcItemStack &stack, QcLootTableDefinition::Enchant enchant,
                                   quint32 seed);
-/*! Returns one enchantment of \a content that applies to \a stack (all of them for a book), drawn
-    with \a seed at a level from 1 to its highest; none when none applies. */
-[[nodiscard]] QList<QcEnchantment> randomEnchantment(const QcContentRegistry &content, const QcItemStack &stack, quint32 seed);
+/*! Returns whether random loot with \a options (QcLootTableDefinition::Enchant::options) may
+    give \a enchantment to \a item: it applies, and it is one of the options or, without any, not
+    left out of random loot (QcEnchantmentDefinition::randomLoot, decision E-1470). */
+[[nodiscard]] bool randomCandidate(const QcEnchantmentDefinition &enchantment, const QcItemDefinition &item, const QStringList &options);
+/*! Returns one enchantment of \a content that random loot with \a options may give \a stack
+    (randomCandidate; all of them for a book), drawn with \a seed at a level from 1 to its highest;
+    none when none applies. */
+[[nodiscard]] QList<QcEnchantment> randomEnchantment(const QcContentRegistry &content, const QcItemStack &stack, const QStringList &options,
+                                                     quint32 seed);
 /*! Returns a load warning for each loot table entry of \a content whose \c {"enchant"} can give
     its item nothing (no enchantment applies, or none the table chooses for it): the entry gives
     the item plain. */

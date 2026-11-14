@@ -101,6 +101,9 @@ public:
     /*! Sets \a wings, whether the player wears wings that still glide (QcGlideFlight::usableWings,
         decision E-1340), as the server's latest inventory shows; the next inputs step with it. */
     void setWings(bool wings) { m_intent.wings = wings; }
+    /*! Sets \a worn, what the enchantments of the armour the server told of do to the steps
+        (QcArmourEnchanting::movement, decision E-1474). */
+    void setWorn(QcWornEnchantments worn) { m_intent.worn = worn; }
     /*! Fires a firework rocket of \a flight (decision E-1342): the next input carries it, so it
         pushes the predicted glide where the server's does. */
     void fireRocket(quint8 flight) { m_rocket = flight; }

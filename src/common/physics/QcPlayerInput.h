@@ -7,6 +7,7 @@
 
 #include <QtGlobal>
 
+#include <algorithm>
 #include <cmath>
 
 /*! \brief What the status effects of a player do to his steps (QcEffectRules::movement, decision
@@ -24,6 +25,39 @@ struct QcMovementEffects
     float rise = 0.0f;
 
     bool operator==(const QcMovementEffects &) const = default;
+};
+
+/*! \brief What the enchantments of a player's worn armour do to his steps (decision E-1474),
+    as in the role model; QcArmourEnchanting::movement reads them from the armour. \qcfields */
+struct QcWornEnchantments
+{
+    /*! The share of the walking speed a player sneaks at without swift sneak, and the share
+        swift sneak adds per level. \qcshared */
+    static constexpr double sneakShare = 0.3;
+    static constexpr double swiftSneakShare = 0.15;
+    /*! The item tag of the blocks soul speed runs on (soul sand, soul soil). */
+    static constexpr const char *soulSpeedTag = "qtcraft:soul_blocks";
+    /*! The levels of depth strider on the boots, soul speed on the boots and swift sneak on the
+        leggings. \qcshared */
+    quint8 depthStrider = 0;
+    quint8 soulSpeed = 0;
+    quint8 swiftSneak = 0;
+
+    /*! Returns the share of the walking speed a sneaking player moves at: 0.3 + 0.15 × swift
+        sneak, at most 1. */
+    [[nodiscard]] double sneakingShare() const { return std::min(1.0, sneakShare + swiftSneakShare * swiftSneak); }
+    /*! Returns the share of the way from moving in water to moving on the ground that depth
+        strider gives: a third per level, at most all, half of it when not \a onGround. */
+    [[nodiscard]] double waterGrip(bool onGround) const
+    {
+        const double grip = std::min(1.0, depthStrider / 3.0);
+        return onGround ? grip : grip * 0.5;
+    }
+    /*! Returns the factor of the walking speed on soul sand and soul soil with soul speed, their
+        own slowdown gone: 1.405 at level I and 0.105 more per level; 0 without soul speed. */
+    [[nodiscard]] double soulSpeedFactor() const { return soulSpeed > 0 ? 1.405 + 0.105 * (soulSpeed - 1) : 0.0; }
+
+    bool operator==(const QcWornEnchantments &) const = default;
 };
 
 /*! \brief Movement intent for one simulation tick, sent from client to server. */
@@ -55,6 +89,9 @@ struct QcPlayerInput
         \c {effects} by the side that steps the input: the server from his chest slot, the client
         from the one the server told it. Never sent. */
     bool wings = false;
+    /*! What the enchantments of his worn armour do to his steps (decision E-1474), set like
+        \c {wings}. Never sent. */
+    QcWornEnchantments worn = {}; // NOLINT(readability-redundant-member-init): keeps aggregate initialisation warning-free
     /*! A spectator's flight speed in tenths of the normal one (minFlySpeed to maxFlySpeed,
         normalFlySpeed by default), set with the mouse wheel (decision E-730); other modes ignore
         it. \qcshared */

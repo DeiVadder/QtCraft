@@ -1,0 +1,12 @@
+{
+    "name": "fire_aspect",
+    "effect": "fire_aspect",
+    "maxLevel": 2,
+    "weight": 2,
+    "items": [
+        "weapon"
+    ],
+    "minPower": 10,
+    "powerPerLevel": 20,
+    "powerSpread": 50
+}

@@ -29,8 +29,10 @@ QList<Candidate> candidatesFor(const QcContentRegistry &content, const QcItemDef
 {
     QList<Candidate> candidates;
     for (const QcEnchantmentDefinition &definition : content.enchantments()) {
-        // The table never offers a treasure (decision E-1240); enchanted loot may name them.
-        if ((definition.treasure && !withTreasure) || !QcEnchanting::isPrimaryItem(definition, item)) {
+        // The table never offers a treasure (decision E-1240); enchanted loot may name them, but
+        // not those left out of random loot (decision E-1470).
+        const bool leftOut = definition.treasure && (!withTreasure || !definition.randomLoot);
+        if (leftOut || !QcEnchanting::isPrimaryItem(definition, item)) {
             continue;
         }
         for (int level = definition.maxLevel; level >= 1; --level) {

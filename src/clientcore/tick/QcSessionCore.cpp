@@ -3,6 +3,7 @@
 
 #include "clientcore/tick/QcSessionCore.h"
 
+#include "common/gameplay/QcArmourEnchanting.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "common/physics/QcGlideFlight.h"
 #include "common/physics/QcPhysics.h"
@@ -186,6 +187,8 @@ void QcSessionCore::onMessage(QcMessage &&message)
     if (const auto *inventory = std::get_if<QcMsg::InventoryState>(&message); inventory && m_blocks.content()) {
         // Wings carry the next inputs while they still glide (decision E-1340).
         m_prediction.setWings(QcGlideFlight::usableWings(*m_blocks.content(), inventory->equipment.at(QcEquipmentSlot::Chest)));
+        // So do the enchantments of the armour (decision E-1474).
+        m_prediction.setWorn(QcArmourEnchanting::movement(*m_blocks.content(), inventory->equipment));
     }
     if (const auto *welcome = std::get_if<QcMsg::Welcome>(&message);
         welcome && welcome->restoredView && welcome->protocolVersion == QcProtocol::version) {

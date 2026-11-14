@@ -1,0 +1,15 @@
+{
+    "name": "depth_strider",
+    "effect": "depth_strider",
+    "maxLevel": 3,
+    "weight": 2,
+    "items": [
+        "armour_feet"
+    ],
+    "conflicts": [
+        "frost_walker"
+    ],
+    "minPower": 10,
+    "powerPerLevel": 10,
+    "powerSpread": 15
+}

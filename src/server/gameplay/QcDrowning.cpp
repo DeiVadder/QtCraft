@@ -4,7 +4,9 @@
 #include "server/gameplay/QcDrowning.h"
 
 #include "common/gameplay/QcAirSupply.h"
+#include "common/gameplay/QcArmourEnchanting.h"
 #include "common/gameplay/QcEffectRules.h"
+#include "common/gameplay/QcEnchanting.h"
 #include "common/physics/QcPhysics.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"
@@ -44,7 +46,10 @@ void QcDrowning::tickPlayer(QcServerClient &client)
 
     // Drowning respects the invulnerability after a hurt like starving (decision E-429); its
     // rhythm of a second is longer than the default window.
-    if (client.air.tick(submerged) && m_state.info().drowningDamage) {
+    // Respiration on the helmet keeps a breath with its chance (decision E-1473).
+    const int respiration = QcEnchanting::levelOf(m_state.content(), client.equipment.at(QcEquipmentSlot::Head), QcEnchantmentEffect::Respiration);
+    const bool holdsBreath = submerged && respiration > 0 && QcArmourEnchanting::keepsAir(respiration, m_state.random().generateDouble());
+    if (client.air.tick(submerged, holdsBreath) && m_state.info().drowningDamage) {
         m_health.damage(client, QcAirSupply::drowningDamage, {}, QcPlayerHealth::DamageKind::Drowning);
     }
     sendAir(client, submerged);

@@ -271,6 +271,9 @@ struct QcMobDefinition
     /*! Instant health hurts it and instant damage heals it (\c {"undead"}, decision E-992;
         QcEffectDefinition::reversedOnUndead). Server side only. */
     bool undead = false;
+    /*! An arthropod (\c {"arthropod"}, decision E-1471): bane of arthropods hurts and slows it.
+        Server side only. */
+    bool arthropod = false;
     /*! Effects its blows give the player struck (a cave spider's poison), with their ticks.
         Server side only. */
     QList<QcStatusEffect> blowEffects;

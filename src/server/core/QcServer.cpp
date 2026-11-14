@@ -4,6 +4,7 @@
 #include "server/core/QcServer.h"
 
 #include "common/auth/QcProfileValidation.h"
+#include "common/gameplay/QcArmourEnchanting.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "common/physics/QcGlideFlight.h"
 #include "common/physics/QcPhysics.h"
@@ -71,7 +72,7 @@ bool handleMiningMessage(QcServerInteraction &interaction, const QcServerState &
         client.mining.pos = start->pos;
         client.mining.startTick = state.clock().tick();
         client.mining.startNs = state.clock().playerTimeNs();
-        client.mining.startFactor = QcEffectRules::miningFactor(state.content(), client.effects.all());
+        client.mining.startFactor = QcServerInteraction::miningFactor(state, client);
     } else if (std::holds_alternative<QcMsg::CancelMining>(message)) {
         client.mining.pos.reset();
     } else if (const auto *finish = std::get_if<QcMsg::FinishMining>(&message)) {
@@ -630,6 +631,8 @@ void QcServer::handleInput(Client &client, const QcMsg::PlayerInput &message)
     // Wings in the chest slot carry a glide, a rocket in the hand pushes it (decisions E-1340, E-1342).
     QcServerGliding gliding(m_state, m_sounds, m_inventory, m_health);
     input.wings = QcGlideFlight::usableWings(m_state.content(), client.equipment.at(QcEquipmentSlot::Chest));
+    // And the enchantments of the armour change the steps (decision E-1474).
+    input.worn = QcArmourEnchanting::movement(m_state.content(), client.equipment);
     input.rocket = gliding.fireRocket(client, input.rocket);
     const QcServerGliding::Before before{client.motion.velocity, client.motion.gliding};
     const bool wasOnGround = client.motion.onGround;

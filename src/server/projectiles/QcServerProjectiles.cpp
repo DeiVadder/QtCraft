@@ -6,6 +6,7 @@
 #include "common/content/mobs/QcMobHitbox.h"
 #include "common/content/registry/QcSoundKeys.h"
 #include "common/gameplay/QcArmour.h"
+#include "common/gameplay/QcArmourEnchanting.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "common/physics/QcPhysics.h"
 #include "server/animals/QcPetOwners.h"
@@ -342,9 +343,11 @@ quint32 QcServerProjectiles::noteShot(quint32 shooter, QcServerClient &player)
 
 void QcServerProjectiles::hitPlayer(QcServerClient &client, const QcHitEffects::Impact &impact, const QcVec3 &along, quint32 creature)
 {
-    // Alight first, so the health sent with the damage says it burns.
-    const bool alight = impact.burnTicks > client.burnTicks && client.burnTicks <= 0;
-    client.burnTicks = std::max(client.burnTicks, impact.burnTicks);
+    // Alight first, so the health sent with the damage says it burns; fire protection shortens it
+    // (decision E-1472).
+    const int burns = QcArmourEnchanting::burnTicks(m_state.content(), client.equipment, impact.burnTicks);
+    const bool alight = burns > client.burnTicks && client.burnTicks <= 0;
+    client.burnTicks = std::max(client.burnTicks, burns);
 
     // The damage without its push, then the push of the knockback effects (also without damage).
     // A stronger hit during the invulnerability does not push (decision E-429).

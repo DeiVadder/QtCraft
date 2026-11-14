@@ -11,6 +11,7 @@
 class QcPlayerHealth;
 class QcServerSounds;
 struct QcEntity;
+struct QcEquipment;
 struct QcServerClient;
 class QcServerState;
 
@@ -52,9 +53,10 @@ public:
     void setRainCheck(RainCheck check) { m_rainsOn = std::move(check); }
 
 private:
-    // The burn time a body has after this tick: what it touches sets it alight, water or rain puts
-    // it out, otherwise one tick less.
-    int burnTicksAfter(const QcEntity &body, double width, double height, int alightTicks = 0) const;
+    // The burn time a body has after this tick: what it touches sets it alight, shorter by the
+    // fire protection of the armour `worn` (decision E-1472), water or rain puts it out, otherwise
+    // one tick less.
+    int burnTicksAfter(const QcEntity &body, double width, double height, int alightTicks = 0, const QcEquipment *worn = nullptr) const;
     // Whether the sun shines on the head of a body of `height` (decision E-426): day, full sky light.
     bool inSunlight(const QcEntity &body, double height) const;
     // Whether water (a liquid that sets nothing alight) fills a cell of the body's feet or middle.

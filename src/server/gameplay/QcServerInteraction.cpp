@@ -5,6 +5,8 @@
 
 #include "common/blockrules/QcBlockRules.h"
 #include "common/content/registry/QcSoundKeys.h"
+#include "common/gameplay/QcAirSupply.h"
+#include "common/gameplay/QcArmourEnchanting.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "common/gameplay/QcEnchanting.h"
 #include "common/gameplay/QcMining.h"
@@ -54,6 +56,13 @@ QcServerInteraction::QcServerInteraction(QcServerState &state, const Parts &part
 {
 }
 
+double QcServerInteraction::miningFactor(const QcServerState &state, const QcServerClient &client)
+{
+    const QcVec3 eyes = client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0};
+    const bool submerged = QcAirSupply::submergedAt(state.world(), eyes);
+    return QcEffectRules::miningFactor(state.content(), client.effects.all()) * QcArmourEnchanting::miningFactor(state.content(), client.equipment, submerged);
+}
+
 void QcServerInteraction::finishMining(QcServerClient &client, QcBlockPos pos)
 {
     const bool sameTarget = client.mining.pos && *client.mining.pos == pos;
@@ -92,7 +101,7 @@ void QcServerInteraction::finishMining(QcServerClient &client, QcBlockPos pos)
     const int efficiency = QcEnchanting::levelOf(m_state.content(), heldStack, QcEnchantmentEffect::Efficiency);
     // Haste counts as it was when the mining began or as it is now, whichever is faster: the client
     // may have mined on with an effect that ended meanwhile (decision E-992).
-    const double haste = std::max(client.mining.startFactor, QcEffectRules::miningFactor(m_state.content(), client.effects.all()));
+    const double haste = std::max(client.mining.startFactor, miningFactor(m_state, client));
     const double seconds = QcMining::breakSeconds(definition, held, QcEnchanting::speedBonus(efficiency)) / haste;
     // In the players' time, so the mining takes as long at every tick rate.
     constexpr qint64 tickNs = static_cast<qint64>(QcPhysics::tickDuration * 1e9);

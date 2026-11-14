@@ -3,6 +3,7 @@
 
 #include "server/gameplay/QcServerGliding.h"
 
+#include "common/gameplay/QcArmourEnchanting.h"
 #include "common/gameplay/QcEnchanting.h"
 #include "common/physics/QcGlideFlight.h"
 #include "common/physics/QcPhysics.h"
@@ -64,7 +65,7 @@ void QcServerGliding::afterStep(QcServerClient &client, const Before &before, co
     if (move.glided && (move.blockedX || move.blockedZ)) {
         const double damage = QcGlideFlight::wallDamage(horizontal(before.velocity), horizontal(client.motion.velocity));
         if (damage > 0.0) {
-            const int protection = QcEnchanting::protectionPoints(m_state.content(), client.equipment, false);
+            const int protection = QcArmourEnchanting::protectionPoints(m_state.content(), client.equipment, QcArmourEnchanting::Cause::General);
             m_health.damage(client, QcEnchanting::reducedDamage(damage, protection), {}, QcPlayerHealth::DamageKind::Kinetic);
         }
     }

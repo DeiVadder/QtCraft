@@ -210,6 +210,7 @@ target_sources(qc_server PRIVATE
     gameplay/QcServerStands.h gameplay/QcServerStands.cpp
     gameplay/QcSpectatorRules.h gameplay/QcSpectatorRules.cpp
     gameplay/QcStandProperties.h gameplay/QcStandProperties.cpp
+    gameplay/QcSweepAttack.h gameplay/QcSweepAttack.cpp
     gameplay/QcToolWear.h gameplay/QcToolWear.cpp
 )
 target_sources(qc_server PRIVATE

@@ -49,7 +49,7 @@ namespace QcEnchantmentParser {
 
 std::optional<QcEnchantmentEffect> effectOf(const QString &text)
 {
-    static constexpr std::array<std::pair<QLatin1StringView, QcEnchantmentEffect>, 13> effects{{
+    static constexpr std::array<std::pair<QLatin1StringView, QcEnchantmentEffect>, 28> effects{{
         {QLatin1StringView("efficiency"), QcEnchantmentEffect::Efficiency},
         {QLatin1StringView("unbreaking"), QcEnchantmentEffect::Unbreaking},
         {QLatin1StringView("sharpness"), QcEnchantmentEffect::Sharpness},
@@ -63,6 +63,21 @@ std::optional<QcEnchantmentEffect> effectOf(const QString &text)
         {QLatin1StringView("mending"), QcEnchantmentEffect::Mending},
         {QLatin1StringView("luck_of_the_sea"), QcEnchantmentEffect::LuckOfTheSea},
         {QLatin1StringView("lure"), QcEnchantmentEffect::Lure},
+        {QLatin1StringView("smite"), QcEnchantmentEffect::Smite},
+        {QLatin1StringView("bane_of_arthropods"), QcEnchantmentEffect::BaneOfArthropods},
+        {QLatin1StringView("knockback"), QcEnchantmentEffect::Knockback},
+        {QLatin1StringView("fire_aspect"), QcEnchantmentEffect::FireAspect},
+        {QLatin1StringView("sweeping_edge"), QcEnchantmentEffect::SweepingEdge},
+        {QLatin1StringView("fire_protection"), QcEnchantmentEffect::FireProtection},
+        {QLatin1StringView("blast_protection"), QcEnchantmentEffect::BlastProtection},
+        {QLatin1StringView("projectile_protection"), QcEnchantmentEffect::ProjectileProtection},
+        {QLatin1StringView("thorns"), QcEnchantmentEffect::Thorns},
+        {QLatin1StringView("respiration"), QcEnchantmentEffect::Respiration},
+        {QLatin1StringView("aqua_affinity"), QcEnchantmentEffect::AquaAffinity},
+        {QLatin1StringView("depth_strider"), QcEnchantmentEffect::DepthStrider},
+        {QLatin1StringView("frost_walker"), QcEnchantmentEffect::FrostWalker},
+        {QLatin1StringView("soul_speed"), QcEnchantmentEffect::SoulSpeed},
+        {QLatin1StringView("swift_sneak"), QcEnchantmentEffect::SwiftSneak},
     }};
     for (const auto &[name, effect] : effects) {
         if (text == name) {
@@ -116,6 +131,7 @@ QcResult<QcEnchantmentDefinition> parseEnchantment(const QJsonObject &json, cons
     enchantment.tableItems = parseItemKinds(reader, u"tableItems"_s, true, packNamespace);
     enchantment.treasure = reader.boolean(u"treasure"_s, false);
     enchantment.curse = reader.boolean(u"curse"_s, false);
+    enchantment.randomLoot = reader.boolean(u"randomLoot"_s, true);
     enchantment.conflicts = QcContentFields::parseNames(u"conflicts"_s, packNamespace, reader);
     // parseNames allows as many names as an enchantment may conflict with; only their length is
     // checked here.

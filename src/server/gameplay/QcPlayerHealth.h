@@ -57,7 +57,12 @@ public:
         Drowning,
         /*! Hitting a wall while gliding (decision E-1343); unblockable, with its own death
             message. */
-        Kinetic
+        Kinetic,
+        /*! Fire, lava, burning and hot blocks (decision E-1472); armoured, and fire protection
+            counts. */
+        Fire,
+        /*! An explosion (decision E-1472); armoured, and blast protection counts. */
+        Blast
     };
 
     QcPlayerHealth(QcServerState &state, QcServerSounds &sounds, QcServerInventory &inventory);
@@ -72,6 +77,10 @@ public:
         E-873). */
     QcHurtWindow::Take damage(QcServerClient &client, double amount, const QcVec3 &knockback, DamageKind kind = DamageKind::Unblockable,
                               quint32 creature = 0);
+    /*! Answers the blow of the creature \a creature on the player \a client with the thorns of his
+        armour (decision E-1472): each piece with thorns hurts it with its chance and wears by
+        QcArmourEnchanting::thornsWear more; the player counts as its attacker. */
+    void answerWithThorns(QcServerClient &client, quint32 creature);
     /*! Pushes the player \a client along \a direction with \a strength times a blow's push (a
         projectile's knockback, decision E-427, also without damage). */
     static void knock(QcServerClient &client, const QcVec3 &direction, double strength = 1.0);
@@ -106,6 +115,9 @@ private:
     void teleportEater(QcServerClient &client, const QcEatTeleport &teleport, QcItemId item);
     // Reports a slide of `client` down a block to the advancements now and then.
     void noteSlide(QcServerClient &client);
+    // Wears the boots of `client` after a step on soul sand or soul soil with soul speed (decision
+    // E-1474): with QcArmourEnchanting::soulSpeedWearChance by one.
+    void wearSoulSpeed(QcServerClient &client);
     void applyVoidDamage(QcServerClient &client);
     void die(QcServerClient &client, DamageKind kind, quint32 creature);
     // The chat line that tells the player of the death: with the creature that dealt the killing
@@ -114,8 +126,8 @@ private:
     // Projectiles in flight that would teleport the player (shade pearls, decision E-460) forget
     // their thrower: they bring a dead player nowhere, also not after the respawn.
     void forgetTeleports(const QcServerClient &client);
-    // The part of a hit the player's armour lets through; the armour wears down.
-    double throughArmour(QcServerClient &client, double amount);
+    // The part of a hit of `kind` the player's armour lets through; the armour wears down.
+    double throughArmour(QcServerClient &client, double amount, DamageKind kind);
     // The part of a hit that resistance and the extra health of absorption let through (decision
     // E-992); absorption wears down.
     double throughEffects(QcServerClient &client, double amount) const;

@@ -1,0 +1,12 @@
+{
+    "name": "respiration",
+    "effect": "respiration",
+    "maxLevel": 3,
+    "weight": 2,
+    "items": [
+        "armour_head"
+    ],
+    "minPower": 10,
+    "powerPerLevel": 10,
+    "powerSpread": 30
+}

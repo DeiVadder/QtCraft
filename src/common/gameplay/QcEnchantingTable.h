@@ -78,7 +78,8 @@ using BlockAt = std::function<std::optional<QcBlockId>(QcBlockPos)>;
 /*! Returns the enchantments of \a content for \a stack at enchanting \a levelCost, drawn with
     \a seed (offer \c {slot} uses seed + slot) among those whose primary items it is
     (QcEnchanting::isPrimaryItem); treasures only \a withTreasure (enchanted loot, decision
-    E-1241). */
+    E-1241) and not those left out of random loot (QcEnchantmentDefinition::randomLoot, decision
+    E-1470). */
 [[nodiscard]] QList<QcEnchantment> enchantmentsFor(const QcContentRegistry &content, const QcItemStack &stack, int levelCost, quint32 seed,
                                                    bool withTreasure = false);
 /*! Returns the item \a item of \a content becomes when it is enchanted: its \c {enchantsInto}

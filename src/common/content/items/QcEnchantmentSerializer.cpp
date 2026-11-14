@@ -19,6 +19,8 @@ using QcEnchantmentParser::maxKindLength;
 // The flags byte after the power ranges (decision E-1240).
 constexpr quint8 treasureFlag = 1;
 constexpr quint8 curseFlag = 2;
+// Left out of random loot (decision E-1470).
+constexpr quint8 noRandomLootFlag = 4;
 
 bool plausible(const QcEnchantmentDefinition &enchantment, quint8 effect)
 {
@@ -41,7 +43,8 @@ void write(QDataStream &stream, const QList<QcEnchantmentDefinition> &enchantmen
         stream << enchantment.name << enchantment.translationKey << static_cast<quint8>(enchantment.effect) << static_cast<qint32>(enchantment.maxLevel)
                << static_cast<qint32>(enchantment.weight) << enchantment.items << enchantment.conflicts << static_cast<qint32>(enchantment.minPower)
                << static_cast<qint32>(enchantment.powerPerLevel) << static_cast<qint32>(enchantment.powerSpread) << enchantment.tableItems;
-        const auto flags = static_cast<quint8>((enchantment.treasure ? treasureFlag : 0) | (enchantment.curse ? curseFlag : 0));
+        const auto flags = static_cast<quint8>((enchantment.treasure ? treasureFlag : 0) | (enchantment.curse ? curseFlag : 0)
+                                               | (enchantment.randomLoot ? 0 : noRandomLootFlag));
         stream << flags;
     }
 }
@@ -77,6 +80,7 @@ QcStatus read(QDataStream &stream, QcContentRegistry &registry)
         enchantment.tableItems = tableItems.value_or(QStringList());
         enchantment.treasure = (flags & treasureFlag) != 0;
         enchantment.curse = (flags & curseFlag) != 0;
+        enchantment.randomLoot = (flags & noRandomLootFlag) == 0;
         enchantment.effect = static_cast<QcEnchantmentEffect>(effect);
         enchantment.maxLevel = maxLevel;
         enchantment.weight = weight;

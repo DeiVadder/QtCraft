@@ -482,14 +482,16 @@ MoveResult QcEntityMotion::step(const Steering &steering, BodySize size, const Q
     climbing = !inWater && (touchesClimbable(world, body) || (steering.climbsWalls && clingsToWall(world, body)));
     const double inside = slowdownInside(world, body);
     slowed = inside < 1.0;
-    const double acceleration = inWater ? waterAcceleration : (onGround ? groundAcceleration : airAcceleration);
+    // Depth strider brings the water's acceleration towards the ground's (decision E-1474).
+    const double swimming = waterAcceleration + (groundAcceleration - waterAcceleration) * steering.waterGrip;
+    const double acceleration = inWater ? swimming : (onGround ? groundAcceleration : airAcceleration);
     const SurfaceFactors ground = onGround ? surfaceUnder(world, position) : SurfaceFactors{};
     // On slippery ground (ice) the body keeps most of its velocity: it gains speed and stops slowly.
     const double keep = inWater ? 0.0 : slideKeep(ground.slipperiness, steering.slideDrag, dt);
     const double blend = std::min(1.0, acceleration * dt) * (1.0 - keep);
     // Thick liquids (lava) slow every movement inside them, cobwebs too, and mud slows walking on it.
     const double liquid = inWater ? liquidFactorAt(world, blockContaining(position + QcVec3{0.0, 0.4, 0.0})) : 1.0;
-    const double factor = liquid * inside * ground.speed;
+    const double factor = liquid * inside * (steering.surfaceSpeed > 0.0 ? steering.surfaceSpeed : ground.speed);
     velocity.x += (steering.wish.x * steering.speed * factor - velocity.x) * blend;
     velocity.z += (steering.wish.z * steering.speed * factor - velocity.z) * blend;
 
@@ -598,6 +600,41 @@ void QcEntityMotion::keepInsideWorld()
     }
 }
 
+namespace {
+
+// The target speed of a player stepping with `input` before his status effects, `inWater` with
+// `grip` of depth strider (decision E-1474); swift sneak raises the sneaking speed.
+double playerSpeed(const QcPlayerInput &input, bool inWater, double grip)
+{
+    if (inWater) {
+        return swimSpeed + (walkSpeed - swimSpeed) * grip;
+    }
+    if (input.sneak) {
+        return std::min(walkSpeed, sneakSpeed + walkSpeed * QcWornEnchantments::swiftSneakShare * input.worn.swiftSneak);
+    }
+    return input.sprints() ? sprintSpeed : walkSpeed;
+}
+
+// The factor of the walking speed of a player with soul speed (decision E-1474) on soul sand or
+// soul soil under `feet`, which no longer slow him; 0 elsewhere and without it.
+double soulSurfaceSpeed(const QcPlayerInput &input, const QcBlockAccess &world, const QcVec3 &feet, bool onGround)
+{
+    if (input.worn.soulSpeed == 0 || !onGround) {
+        return 0.0;
+    }
+    const std::optional<QcBlockId> block = world.blockAt(blockContaining(feet - QcVec3{0.0, 0.01, 0.0}));
+    const QcContentRegistry &content = world.content();
+    if (!block || !content.isValidBlock(*block)) {
+        return 0.0;
+    }
+    // By the tag of its item: the client knows the items' tags, not the blocks'.
+    const std::optional<QcItemId> item = content.itemId(content.block(*block).name);
+    const bool soul = item && content.item(*item).tags.contains(QLatin1StringView(QcWornEnchantments::soulSpeedTag));
+    return soul ? input.worn.soulSpeedFactor() : 0.0;
+}
+
+} // namespace
+
 MoveResult QcEntityMotion::stepPlayer(const QcPlayerInput &input, const QcBlockAccess &world, double dt, QcMovement movement)
 {
     const double yaw = qDegreesToRadians(static_cast<double>(input.yaw));
@@ -632,15 +669,10 @@ MoveResult QcEntityMotion::stepPlayer(const QcPlayerInput &input, const QcBlockA
         return {};
     }
 
-    double speed = walkSpeed;
-    if (inWater) {
-        speed = swimSpeed;
-    } else if (input.sneak) {
-        speed = sneakSpeed;
-    } else if (input.sprints()) {
-        speed = sprintSpeed;
-    }
-    speed *= std::clamp(static_cast<double>(input.effects.speed), 0.0, 4.0);
+    // Depth strider grips in water only, not in lava (decision E-1474).
+    const bool water = inWater && isWaterAt(world, blockContaining(position + QcVec3{0.0, 0.4, 0.0}));
+    const double grip = water ? input.worn.waterGrip(onGround) : 0.0;
+    const double speed = playerSpeed(input, inWater, grip) * std::clamp(static_cast<double>(input.effects.speed), 0.0, 4.0);
     if (wadesAgainstBank(*this, wish, world)) {
         velocity.y = std::max(velocity.y, liquidExitSpeed);
     }
@@ -653,6 +685,8 @@ MoveResult QcEntityMotion::stepPlayer(const QcPlayerInput &input, const QcBlockA
                  .keepsToEdges = input.sneak,
                  .jumpFactor = static_cast<double>(input.effects.jump),
                  .maxFallSpeed = static_cast<double>(input.effects.maxFallSpeed),
-                 .rise = static_cast<double>(input.effects.rise)},
+                 .rise = static_cast<double>(input.effects.rise),
+                 .waterGrip = grip,
+                 .surfaceSpeed = soulSurfaceSpeed(input, world, position, onGround)},
                 {playerWidth, playerHeight}, world, dt);
 }

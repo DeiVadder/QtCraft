@@ -1,0 +1,16 @@
+{
+    "name": "frost_walker",
+    "effect": "frost_walker",
+    "maxLevel": 2,
+    "weight": 2,
+    "items": [
+        "armour_feet"
+    ],
+    "treasure": true,
+    "conflicts": [
+        "depth_strider"
+    ],
+    "minPower": 10,
+    "powerPerLevel": 10,
+    "powerSpread": 15
+}

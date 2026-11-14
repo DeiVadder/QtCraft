@@ -4,6 +4,7 @@
 #include "server/explosions/QcBlastBodies.h"
 
 #include "common/content/mobs/QcMobHitbox.h"
+#include "common/gameplay/QcArmourEnchanting.h"
 #include "server/core/QcServerState.h"
 #include "server/explosions/QcBlastField.h"
 #include "server/explosions/QcExplosionRays.h"
@@ -98,9 +99,11 @@ int QcBlastBodies::hurtPlayers(QcBlastField &field, const QcVec3 &centre, double
         }
 
         ++hit;
-        m_health.damage(*client, damageOf(strength, power), away, QcPlayerHealth::DamageKind::Armoured);
+        // Blast protection takes part of the push off (decision E-1472).
+        const double pushed = QcArmourEnchanting::blastPushShare(m_state.content(), client->equipment);
+        m_health.damage(*client, damageOf(strength, power), pushed > 0.0 ? away : QcVec3{}, QcPlayerHealth::DamageKind::Blast);
         if (client->hasBody()) {
-            QcPlayerHealth::knock(*client, away, strength * blastKnockback);
+            QcPlayerHealth::knock(*client, away, strength * blastKnockback * pushed);
         }
         m_health.sendHealth(*client);
     }

@@ -14,7 +14,7 @@
                 {"pending": "music_disc", "weight": 5},
                 {"item": "golden_carrot", "weight": 12, "count": [6, 17]},
                 {"pending": "golden_apple", "weight": 9},
-                {"pending": "soul_speed_book", "weight": 10}
+                {"item": "book", "weight": 10, "enchant": {"options": ["soul_speed"]}}
             ]
         },
         {
@@ -22,7 +22,7 @@
             "entries": [
                 {"item": "iron_sword", "weight": 2},
                 {"item": "iron_block", "weight": 2},
-                {"pending": "soul_speed_golden_boots", "weight": 1},
+                {"item": "golden_boots", "weight": 1, "enchant": {"options": ["soul_speed"]}},
                 {"item": "golden_axe", "weight": 1},
                 {"item": "gold_block", "weight": 2},
                 {"pending": "crossbow", "weight": 1},

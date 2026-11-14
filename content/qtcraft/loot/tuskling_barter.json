@@ -5,6 +5,24 @@
             "rolls": 1,
             "entries": [
                 {
+                    "item": "book",
+                    "weight": 5,
+                    "enchant": {
+                        "options": [
+                            "soul_speed"
+                        ]
+                    }
+                },
+                {
+                    "item": "iron_boots",
+                    "weight": 8,
+                    "enchant": {
+                        "options": [
+                            "soul_speed"
+                        ]
+                    }
+                },
+                {
                     "item": "water_bottle",
                     "weight": 10
                 },

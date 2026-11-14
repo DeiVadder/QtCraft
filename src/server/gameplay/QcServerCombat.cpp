@@ -5,6 +5,7 @@
 
 #include "common/content/mobs/QcMobHitbox.h"
 #include "common/content/registry/QcContentLoot.h"
+#include "common/gameplay/QcCombatEnchanting.h"
 #include "common/gameplay/QcDropRolls.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "common/gameplay/QcEnchanting.h"
@@ -14,7 +15,9 @@
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"
 #include "server/gameplay/QcLineOfSight.h"
+#include "server/gameplay/QcServerEffects.h"
 #include "server/gameplay/QcServerInventory.h"
+#include "server/gameplay/QcSweepAttack.h"
 #include "server/gameplay/QcToolWear.h"
 #include "server/golems/QcGolemGrudges.h"
 #include "server/items/QcServerExperience.h"
@@ -122,21 +125,51 @@ void QcServerCombat::attack(QcServerClient &client, quint32 entityId)
     client.hunger.exhaust(QcHunger::attack);
 
     const QcItemDefinition *held = m_state.heldItem(client);
-    // Sharpness adds to the weapon's damage (decision E-864).
-    const int sharpness = QcEnchanting::levelOf(m_state.content(), client.inventory.selectedStack(), QcEnchantmentEffect::Sharpness);
-    const double weapon = (held ? held->attackDamage : 1.0) + QcEnchanting::damageBonus(sharpness);
+    const QcItemStack weapon = client.inventory.selectedStack();
     // Strength and weakness change the blow (decision E-992).
-    const double damage = std::max(0.0, weapon + QcEffectRules::attackBonus(m_state.content(), client.effects.all()));
-    // A sprint attack pushes harder, as in the reference (decision E-971).
-    const double knockback = client.sprinting ? sprintKnockback : 1.0;
-    hurtCreature(m_state, m_sounds,
-                 {.creature = entityId, .damage = damage, .from = client.motion.position, .attacker = client.id, .knockback = knockback, .part = aim.part});
+    const double base = std::max(0.0, (held ? held->attackDamage : 1.0) + QcEffectRules::attackBonus(m_state.content(), client.effects.all()));
+    // Sharpness, smite and bane of arthropods add to it (decisions E-864, E-1471).
+    const double damage = base + QcCombatEnchanting::damageBonus(m_state.content(), weapon, definition);
+    // A sprint attack pushes harder, as in the reference (decision E-971), and so does each level
+    // of knockback (decision E-1471).
+    const double knockback = (client.sprinting ? sprintKnockback : 1.0) + QcEnchanting::levelOf(m_state.content(), weapon, QcEnchantmentEffect::Knockback);
+    // A sword sweeps around a blow that lands (decision E-1471); taken before the blow, which may
+    // remove the creature.
+    const QList<quint32> swept = QcSweepAttack::sweeps(m_state, client) ? QcSweepAttack::targets(m_state, client, entityId) : QList<quint32>{};
+    if (hurtCreature(m_state, m_sounds,
+                     {.creature = entityId, .damage = damage, .from = client.motion.position, .attacker = client.id, .knockback = knockback, .part = aim.part})) {
+        afterBlow(client, entityId, weapon);
+        QcSweepAttack::hit(m_state, m_sounds, client, swept, base);
+    }
 
     // Weapons wear like tools, except in creative mode (decision E-282).
     if (held && held->durability > 0 && !client.rules().infiniteItems) {
         const int slot = client.inventory.selectedHotbarSlot();
         client.inventory.setSlot(slot, QcToolWear::worn(m_state, client.inventory.slot(slot)));
         m_inventory.send(client);
+    }
+}
+
+void QcServerCombat::afterBlow(const QcServerClient &client, quint32 entityId, const QcItemStack &weapon)
+{
+    QcCreature *mob = m_state.entities().creatures().find(entityId);
+    if (!mob || client.dead) {
+        return;
+    }
+    const QcContentRegistry &content = m_state.content();
+    const QcMobDefinition &definition = content.mobs()[mob->type];
+    // Fire aspect sets it alight, unless fire does it no harm (decision E-1471).
+    const int fire = QcEnchanting::levelOf(content, weapon, QcEnchantmentEffect::FireAspect);
+    if (fire > 0 && !definition.fireImmune) {
+        mob->burnTicks = std::max(mob->burnTicks, QcCombatEnchanting::fireTicks(fire));
+    }
+    // Bane of arthropods slows the arthropods it hurts.
+    const int bane = definition.arthropod ? QcEnchanting::levelOf(content, weapon, QcEnchantmentEffect::BaneOfArthropods) : 0;
+    if (bane > 0) {
+        const int ticks = QcCombatEnchanting::baneSlownessTicks(bane, m_state.random().generateDouble());
+        const QcStatusEffect slowness{.name = QStringLiteral("qtcraft:slowness"), .level = QcCombatEnchanting::baneSlownessLevel, .ticksLeft = ticks,
+                                      .strength = 1.0, .giver = client.id};
+        QcServerEffects::giveCreature(content, m_state.entities().creatures(), entityId, slowness);
     }
 }
 

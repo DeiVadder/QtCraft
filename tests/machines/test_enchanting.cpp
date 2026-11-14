@@ -6,6 +6,7 @@
 #include "common/content/items/QcEnchantmentSerializer.h"
 #include "common/content/registry/QcContentParser.h"
 #include "common/content/registry/QcContentSerializer.h"
+#include "common/gameplay/QcArmourEnchanting.h"
 #include "common/gameplay/QcEnchanting.h"
 #include "common/gameplay/QcEnchantingTable.h"
 #include "common/gameplay/QcEquipment.h"
@@ -67,7 +68,7 @@ private slots:
 
     void enchantmentsFromDataReachTheClient()
     {
-        QCOMPARE(m_content->enchantments().size(), 13);
+        QCOMPARE(m_content->enchantments().size(), 28);
         const QcEnchantmentDefinition *efficiency = m_content->enchantment(u"qtcraft:efficiency"_s);
         QVERIFY(efficiency);
         QCOMPARE(efficiency->effect, QcEnchantmentEffect::Efficiency);
@@ -311,8 +312,8 @@ private slots:
         QcEquipment equipment;
         equipment.stacks[static_cast<std::size_t>(QcEquipmentSlot::Feet)] = stackOf("qtcraft:iron_boots", {{u"qtcraft:feather_falling"_s, 4}});
         equipment.stacks[static_cast<std::size_t>(QcEquipmentSlot::Chest)] = stackOf("qtcraft:iron_chestplate", {{u"qtcraft:protection"_s, 4}});
-        QCOMPARE(QcEnchanting::protectionPoints(content, equipment, false), 4);
-        QCOMPARE(QcEnchanting::protectionPoints(content, equipment, true), 16);
+        QCOMPARE(QcArmourEnchanting::protectionPoints(content, equipment, QcArmourEnchanting::Cause::General), 4);
+        QCOMPARE(QcArmourEnchanting::protectionPoints(content, equipment, QcArmourEnchanting::Cause::Fall), 16);
         QCOMPARE(QcEnchanting::reducedDamage(10.0, 16), 3.6);
     }
 

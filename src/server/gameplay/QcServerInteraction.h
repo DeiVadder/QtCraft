@@ -69,6 +69,10 @@ public:
 
     /*! Handles the claim of \a client that it broke the block at \a pos. */
     void finishMining(QcServerClient &client, QcBlockPos pos);
+    /*! Returns the factor of the mining speed of \a client in \a state now: haste and mining
+        fatigue (decision E-992) and, with the eyes under water, the slowdown that aqua affinity
+        takes away (decision E-1473). */
+    [[nodiscard]] static double miningFactor(const QcServerState &state, const QcServerClient &client);
     /*! Handles a use of the held item of \a client (\a message). */
     void useItem(QcServerClient &client, const QcMsg::UseItem &message);
     /*! \a client begins to mine \a target: a block that hops (the shade egg, decision E-1382)

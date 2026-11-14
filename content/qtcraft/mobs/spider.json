@@ -1,5 +1,6 @@
 {
     "name": "spider",
+    "arthropod": true,
     "sounds": {
         "ambient": "mob.spider.ambient",
         "hurt": "mob.spider.hurt",

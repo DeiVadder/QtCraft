@@ -4,6 +4,7 @@
 #include "common/content/recipes/QcLootTableParser.h"
 
 #include "common/content/items/QcItemDefinition.h"
+#include "common/content/registry/QcContentFields.h"
 #include "common/content/registry/QcJsonFieldReader.h"
 
 #include <QJsonArray>
@@ -36,8 +37,9 @@ std::pair<int, int> readRange(QcJsonFieldReader &reader, const QString &key, int
     return {fallback, fallback};
 }
 
-// "enchant": "random" or {"levels": n | [min, max], "treasure": bool} (decision E-1241).
-std::optional<QcLootTableDefinition::Enchant> parseEnchant(QcJsonFieldReader &reader)
+// "enchant": "random", {"levels": n | [min, max], "treasure": bool} (decision E-1241) or
+// {"options": [names]} (decision E-1470).
+std::optional<QcLootTableDefinition::Enchant> parseEnchant(QcJsonFieldReader &reader, const QString &packNamespace)
 {
     const QJsonValue value = reader.json.value(u"enchant"_s);
     if (value.isUndefined()) {
@@ -51,6 +53,14 @@ std::optional<QcLootTableDefinition::Enchant> parseEnchant(QcJsonFieldReader &re
         return std::nullopt;
     }
     QcJsonFieldReader inner{value.toObject(), reader.context, {}};
+    if (inner.json.contains(u"options"_s)) {
+        const QStringList options = QcContentFields::parseNames(u"options"_s, packNamespace, inner);
+        if (options.isEmpty() || !inner.ok()) {
+            reader.fail(inner.ok() ? u"'options' of 'enchant' names no enchantment"_s : inner.error);
+            return std::nullopt;
+        }
+        return QcLootTableDefinition::Enchant{.minLevels = 0, .maxLevels = 0, .treasure = false, .options = options};
+    }
     const auto [low, high] = readRange(inner, u"levels"_s, 0, 1, QcLootTableDefinition::maxEnchantLevels);
     const bool treasure = inner.boolean(u"treasure"_s, false);
     if (low <= 0) {
@@ -60,7 +70,7 @@ std::optional<QcLootTableDefinition::Enchant> parseEnchant(QcJsonFieldReader &re
         reader.fail(inner.error);
         return std::nullopt;
     }
-    return QcLootTableDefinition::Enchant{low, high, treasure};
+    return QcLootTableDefinition::Enchant{.minLevels = low, .maxLevels = high, .treasure = treasure, .options = {}};
 }
 
 QcLootTableDefinition::Entry parseEntry(QcJsonFieldReader &reader, const QString &packNamespace)
@@ -72,7 +82,7 @@ QcLootTableDefinition::Entry parseEntry(QcJsonFieldReader &reader, const QString
     const auto [low, high] = readRange(reader, u"count"_s, 1, 0, QcItemDefinition::maxStackLimit);
     entry.minCount = low;
     entry.maxCount = high;
-    entry.enchant = parseEnchant(reader);
+    entry.enchant = parseEnchant(reader, packNamespace);
     return entry;
 }
 

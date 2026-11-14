@@ -1,5 +1,6 @@
 {
     "name": "bee",
+    "arthropod": true,
     "sounds": {
         "ambient": "mob.bee.ambient",
         "hurt": "mob.bee.hurt",

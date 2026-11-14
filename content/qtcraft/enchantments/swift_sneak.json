@@ -1,0 +1,14 @@
+{
+    "name": "swift_sneak",
+    "effect": "swift_sneak",
+    "maxLevel": 3,
+    "weight": 1,
+    "items": [
+        "armour_legs"
+    ],
+    "treasure": true,
+    "randomLoot": false,
+    "minPower": 25,
+    "powerPerLevel": 25,
+    "powerSpread": 50
+}

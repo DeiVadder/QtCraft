@@ -21,7 +21,7 @@ bool acceptsAny(const QcContentRegistry &content, const QcItemDefinition &item, 
 {
     return std::ranges::any_of(content.enchantments(), [&item, &enchant](const QcEnchantmentDefinition &definition) {
         if (enchant.isRandom()) {
-            return QcEnchanting::appliesTo(definition, item);
+            return QcLootEnchanting::randomCandidate(definition, item, enchant.options);
         }
         return (enchant.treasure || !definition.treasure) && QcEnchanting::isPrimaryItem(definition, item);
     });
@@ -61,7 +61,14 @@ QStringList problems(const QcContentRegistry &content)
     return warnings;
 }
 
-QList<QcEnchantment> randomEnchantment(const QcContentRegistry &content, const QcItemStack &stack, quint32 seed)
+bool randomCandidate(const QcEnchantmentDefinition &enchantment, const QcItemDefinition &item, const QStringList &options)
+{
+    // Those left out of random loot come only from loot that names them (decision E-1470).
+    const bool offered = options.isEmpty() ? enchantment.randomLoot : options.contains(enchantment.name);
+    return offered && QcEnchanting::appliesTo(enchantment, item);
+}
+
+QList<QcEnchantment> randomEnchantment(const QcContentRegistry &content, const QcItemStack &stack, const QStringList &options, quint32 seed)
 {
     if (stack.isEmpty() || !content.isValidItem(stack.item)) {
         return {};
@@ -69,7 +76,7 @@ QList<QcEnchantment> randomEnchantment(const QcContentRegistry &content, const Q
     const QcItemDefinition &item = content.item(QcEnchantingTable::enchantedItem(content, stack.item));
     QList<const QcEnchantmentDefinition *> candidates;
     for (const QcEnchantmentDefinition &definition : content.enchantments()) {
-        if (QcEnchanting::appliesTo(definition, item)) {
+        if (randomCandidate(definition, item, options)) {
             candidates.append(&definition);
         }
     }
@@ -89,7 +96,7 @@ QcItemStack enchant(const QcContentRegistry &content, const QcItemStack &stack, 
     }
     QList<QcEnchantment> enchantments;
     if (enchant.isRandom()) {
-        enchantments = randomEnchantment(content, stack, seed);
+        enchantments = randomEnchantment(content, stack, enchant.options, seed);
     } else {
         QRandomGenerator random(seed);
         const int levels = enchant.minLevels + static_cast<int>(random.bounded(static_cast<quint32>(enchant.maxLevels - enchant.minLevels + 1)));

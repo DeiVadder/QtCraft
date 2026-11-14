@@ -1,5 +1,6 @@
 {
     "name": "shade_mite",
+    "arthropod": true,
     "sounds": {
         "ambient": "mob.shade_mite.ambient",
         "hurt": "mob.shade_mite.hurt",

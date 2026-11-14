@@ -44,10 +44,49 @@ enum class QcEnchantmentEffect : quint8 {
     LuckOfTheSea,
     /*! Lure (decision E-1255): a fish bites QcEnchanting::lureSeconds sooner per level. */
     Lure,
+    /*! Smite (decision E-1471): + 2.5 × level melee damage against the undead
+        (QcMobDefinition::undead). */
+    Smite,
+    /*! Bane of arthropods (decision E-1471): + 2.5 × level melee damage against arthropods
+        (QcMobDefinition::arthropod), which it also slows (slowness IV). */
+    BaneOfArthropods,
+    /*! Knockback (decision E-1471): a blow pushes as if by one more sprint per level. */
+    Knockback,
+    /*! Fire aspect (decision E-1471): a blow sets the creature alight for 4 s per level. */
+    FireAspect,
+    /*! Sweeping edge (decision E-1471): a sweep hits the creatures around the target with
+        level / (level + 1) of the blow (QcSweepAttack). */
+    SweepingEdge,
+    /*! Fire protection (decision E-1472): 2 protection points per level against fire and
+        burning, and 15 % shorter burning per level. */
+    FireProtection,
+    /*! Blast protection (decision E-1472): 2 protection points per level against explosions,
+        and 15 % less of their push per level. */
+    BlastProtection,
+    /*! Projectile protection (decision E-1472): 2 protection points per level against shots. */
+    ProjectileProtection,
+    /*! Thorns (decision E-1472): a creature's blow is answered with 1–4 damage with chance
+        15 % per level, at 2 more durability of the piece. */
+    Thorns,
+    /*! Respiration (decision E-1473): a tick under water keeps the air with chance
+        level / (level + 1). */
+    Respiration,
+    /*! Aqua affinity (decision E-1473): mining with the eyes under water is not 5 times slower. */
+    AquaAffinity,
+    /*! Depth strider (decision E-1473): a third of the way per level from swimming to walking
+        speed in water (half of it off the ground). */
+    DepthStrider,
+    /*! Frost walker (decision E-1474): magma blocks do not hurt the feet. */
+    FrostWalker,
+    /*! Soul speed (decision E-1474): faster on soul sand and soul soil, which no longer slow,
+        at wear of the boots. */
+    SoulSpeed,
+    /*! Swift sneak (decision E-1474): sneaking at 0.3 + 0.15 × level of the walking speed. */
+    SwiftSneak,
 };
 
 /*! The last effect (QcEnchantmentEffect), for checks of a number read from a stream. */
-inline constexpr QcEnchantmentEffect qcLastEnchantmentEffect = QcEnchantmentEffect::Lure;
+inline constexpr QcEnchantmentEffect qcLastEnchantmentEffect = QcEnchantmentEffect::SwiftSneak;
 
 /*! \brief An enchantment (enchantments/<name>.json, decision E-864), as in the reference game.
 
@@ -95,6 +134,10 @@ struct QcEnchantmentDefinition
     /*! A curse (\c {"curse"}, default false, decision E-1242); QcEnchanting::isCursed reports an
         item that carries one, stored on a book included. */
     bool curse = false;
+    /*! Drawn for random loot (\c {"randomLoot"}, default true; decision E-1470): false leaves it
+        out of \c {"enchant": "random"} and of loot with levels, as soul speed and swift sneak,
+        which come only from the loot that names them (\c {"enchant": {"options": [...]}}). */
+    bool randomLoot = true;
     /*! Enchantments that never come together with it (both ways); at most maxConflicts names of
         at most QcItemData::maxEnchantmentName characters. */
     QStringList conflicts;

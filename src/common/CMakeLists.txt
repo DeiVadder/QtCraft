@@ -260,7 +260,9 @@ target_sources(qc_common PRIVATE
     gameplay/QcAirSupply.h gameplay/QcAirSupply.cpp
     gameplay/QcAnvil.h gameplay/QcAnvil.cpp
     gameplay/QcArmour.h gameplay/QcArmour.cpp
+    gameplay/QcArmourEnchanting.h gameplay/QcArmourEnchanting.cpp
     gameplay/QcBeacon.h gameplay/QcBeacon.cpp
+    gameplay/QcCombatEnchanting.h gameplay/QcCombatEnchanting.cpp
     gameplay/QcContainerCrafting.h gameplay/QcContainerCrafting.cpp
     gameplay/QcCrafting.h gameplay/QcCrafting.cpp
     gameplay/QcCreativeCatalog.h gameplay/QcCreativeCatalog.cpp

@@ -5,6 +5,7 @@
 
 #include <QList>
 #include <QString>
+#include <QStringList>
 
 #include <optional>
 
@@ -19,13 +20,16 @@ struct QcLootTableDefinition
         loot functions: with \c {"levels"} (a number or [min, max], 1 to 100) like the enchanting
         table at that cost (\c {enchant_with_levels}), with \c {"treasure"} also treasures;
         \c {"enchant": "random"} gives one enchantment that applies, treasures and curses
-        included, at a random level (\c {enchant_randomly}). A book becomes an enchanted book.
-        \qcfields */
+        included, at a random level (\c {enchant_randomly}), but none that is left out of random
+        loot (QcEnchantmentDefinition::randomLoot); \c {"enchant": {"options": [...]}} gives one of
+        the \c {options} that applies, at a random level (\c {enchant_randomly} with options,
+        decision E-1470). A book becomes an enchanted book. \qcfields */
     struct Enchant
     {
         int minLevels = 0;
         int maxLevels = 0;
         bool treasure = false;
+        QStringList options = {}; // NOLINT(readability-redundant-member-init): designated initializers may leave it out
         /*! Returns whether it is \c {"random"}: one enchantment instead of a table's draw. */
         bool isRandom() const { return maxLevels <= 0; }
         bool operator==(const Enchant &) const = default;

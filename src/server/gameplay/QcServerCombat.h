@@ -5,6 +5,7 @@
 
 #include "common/content/blocks/QcBlockDefinition.h"
 #include "common/core/QcVec3.h"
+#include "common/gameplay/QcItemStack.h"
 
 #include <QList>
 #include <QString>
@@ -83,6 +84,9 @@ public:
     static void tellNamedDeath(QcServerState &state, const QString &name);
 
 private:
+    // What the enchantments of `weapon` do to the creature `entityId` after a blow of `client`
+    // that hurt it (decision E-1471): fire aspect and the slowness of bane of arthropods.
+    void afterBlow(const QcServerClient &client, quint32 entityId, const QcItemStack &weapon);
 
     QcServerState &m_state;
     QcServerSounds &m_sounds;

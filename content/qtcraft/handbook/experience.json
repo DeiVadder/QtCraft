@@ -9,6 +9,8 @@
         "curses",
         "grindstone",
         "tools",
+        "combat",
+        "armour",
         "death",
         "commands"
     ],

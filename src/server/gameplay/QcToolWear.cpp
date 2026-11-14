@@ -36,4 +36,22 @@ bool armourKeeps(QcServerState &state, const QcItemStack &stack)
     return unbreaking > 0 && QcEnchanting::keepsDurability(unbreaking, state.random().generateDouble(), true);
 }
 
+QcItemStack wornArmour(QcServerState &state, const QcItemStack &piece, int uses)
+{
+    const QcContentRegistry &content = state.content();
+    if (piece.isEmpty() || !content.isValidItem(piece.item) || content.item(piece.item).durability <= 0) {
+        return piece;
+    }
+    QcItemStack next = piece;
+    for (int use = 0; use < uses; ++use) {
+        if (armourKeeps(state, next)) {
+            continue;
+        }
+        if (++next.damage >= content.item(piece.item).durability) {
+            return {};
+        }
+    }
+    return next;
+}
+
 } // namespace QcToolWear

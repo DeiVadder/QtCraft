@@ -36,9 +36,10 @@ public:
     /*! Fills the breath and forgets the drowning rhythm. */
     void reset();
 
-    /*! Advances one tick with the eyes \a submerged or not. Returns whether a hit of drowning
-        falls due in this tick. */
-    [[nodiscard]] bool tick(bool submerged);
+    /*! Advances one tick with the eyes \a submerged or not; \a holdsBreath (respiration, decision
+        E-1473) keeps the air and the drowning rhythm of a submerged tick as they are. Returns
+        whether a hit of drowning falls due in this tick. */
+    [[nodiscard]] bool tick(bool submerged, bool holdsBreath = false);
 
     /*! Returns the bubbles the HUD shows for \a air of a full breath of \a full: one for every
         started tenth of it, none only when the air is gone. */

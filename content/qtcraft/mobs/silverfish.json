@@ -1,5 +1,6 @@
 {
     "name": "silverfish",
+    "arthropod": true,
     "sounds": {
         "ambient": "mob.silverfish.ambient",
         "hurt": "mob.silverfish.hurt",

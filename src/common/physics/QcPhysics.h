@@ -224,6 +224,12 @@ struct Steering
     /*! The upward speed in m/s it is lifted towards out of liquids (levitation, decision E-1212),
         0 for none: there neither gravity nor a jump or ladder moves it up or down. */
     double rise = 0.0;
+    /*! The share of the way from moving in a liquid to moving on the ground (depth strider,
+        decision E-1474), 0 to 1. */
+    double waterGrip = 0.0;
+    /*! Factor of the walking speed that replaces the ground's (QcBlockDefinition::surfaceSpeed)
+        when above 0 (soul speed on soul sand, decision E-1474). */
+    double surfaceSpeed = 0.0;
 };
 
 /*! The share of the gap to its lift that a levitating body closes per 1/20 s, as in the role

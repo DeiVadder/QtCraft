@@ -28,6 +28,7 @@ void QcPrediction::keepCoreIntent(const QcPlayerInput &core)
     m_intent.movementEpoch = core.movementEpoch;
     m_intent.usingItem = core.usingItem;
     m_intent.wings = core.wings;
+    m_intent.worn = core.worn;
 }
 
 void QcPrediction::setUsingItem(bool usingItem)

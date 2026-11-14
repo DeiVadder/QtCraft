@@ -6,6 +6,7 @@
 #include "common/content/registry/QcSoundKeys.h"
 #include "common/core/QcWorldConstants.h"
 #include "common/gameplay/QcArmour.h"
+#include "common/gameplay/QcArmourEnchanting.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "common/gameplay/QcEnchanting.h"
 #include "common/physics/QcPhysics.h"
@@ -15,6 +16,7 @@
 #include "server/core/QcServerState.h"
 #include "server/dimensions/QcPlayerTravel.h"
 #include "server/gameplay/QcSafeSpot.h"
+#include "server/gameplay/QcServerCombat.h"
 #include "server/gameplay/QcServerEffects.h"
 #include "server/gameplay/QcServerInventory.h"
 #include "server/gameplay/QcToolWear.h"
@@ -64,9 +66,41 @@ const char *deathMessage(QcPlayerHealth::DamageKind kind)
     case QcPlayerHealth::DamageKind::Command:
     case QcPlayerHealth::DamageKind::Blow:
     case QcPlayerHealth::DamageKind::Shot:
+    case QcPlayerHealth::DamageKind::Fire:
+    case QcPlayerHealth::DamageKind::Blast:
         break;
     }
     return QT_TRANSLATE_NOOP("QcServerMessages", "%1 died");
+}
+
+// Whether the armour takes part of a hit of `kind`.
+bool armoured(QcPlayerHealth::DamageKind kind)
+{
+    using Kind = QcPlayerHealth::DamageKind;
+    return kind == Kind::Armoured || kind == Kind::Blow || kind == Kind::Shot || kind == Kind::Fire || kind == Kind::Blast;
+}
+
+// What protection enchantments count against a hit of `kind` (decision E-1472).
+QcArmourEnchanting::Cause causeOf(QcPlayerHealth::DamageKind kind)
+{
+    switch (kind) {
+    case QcPlayerHealth::DamageKind::Fire:
+        return QcArmourEnchanting::Cause::Fire;
+    case QcPlayerHealth::DamageKind::Blast:
+        return QcArmourEnchanting::Cause::Blast;
+    case QcPlayerHealth::DamageKind::Shot:
+        return QcArmourEnchanting::Cause::Projectile;
+    case QcPlayerHealth::DamageKind::Unblockable:
+    case QcPlayerHealth::DamageKind::Armoured:
+    case QcPlayerHealth::DamageKind::Command:
+    case QcPlayerHealth::DamageKind::Void:
+    case QcPlayerHealth::DamageKind::Effect:
+    case QcPlayerHealth::DamageKind::Blow:
+    case QcPlayerHealth::DamageKind::Drowning:
+    case QcPlayerHealth::DamageKind::Kinetic:
+        break;
+    }
+    return QcArmourEnchanting::Cause::General;
 }
 
 } // namespace
@@ -150,8 +184,8 @@ QcHurtWindow::Take QcPlayerHealth::damage(QcServerClient &client, double amount,
     // window (before armour, as in the reference), without push, hurt sound or flash (decision E-429).
     const int ticks = m_state.info().playerInvulnerabilityTicks;
     amount = fromVoid ? client.hurt.force(amount, ticks) : client.hurt.take(amount, ticks);
-    if (kind == DamageKind::Armoured || kind == DamageKind::Blow || kind == DamageKind::Shot) {
-        amount = throughArmour(client, amount);
+    if (armoured(kind)) {
+        amount = throughArmour(client, amount, kind);
     }
     if (!fromVoid && kind != DamageKind::Command) {
         amount = throughEffects(client, amount);
@@ -179,6 +213,51 @@ QcHurtWindow::Take QcPlayerHealth::damage(QcServerClient &client, double amount,
 
     sendHealth(client, fresh, fresh ? yawTowards(QcVec3{} - knockback) : std::nullopt);
     return take;
+}
+
+void QcPlayerHealth::answerWithThorns(QcServerClient &client, quint32 creature)
+{
+    const QcContentRegistry &content = m_state.content();
+    QcEquipment worn = client.equipment;
+    bool changed = false;
+    bool broke = false;
+    for (QcItemStack &piece : worn.stacks) {
+        const int level = QcEnchanting::levelOf(content, piece, QcEnchantmentEffect::Thorns);
+        // Only thorns draw, so that the server's dice stay as they were without it.
+        if (level <= 0 || !QcArmourEnchanting::thornsAnswer(level, m_state.random().generateDouble())) {
+            continue;
+        }
+        const double damage = QcArmourEnchanting::thornsDamage(m_state.random().generateDouble());
+        QcServerCombat::hurtCreature(m_state, m_sounds, {.creature = creature, .damage = damage, .from = client.motion.position, .attacker = client.id});
+        if (!client.rules().infiniteItems) {
+            piece = QcToolWear::wornArmour(m_state, piece, QcArmourEnchanting::thornsWear);
+            broke = broke || piece.isEmpty();
+            changed = true;
+        }
+    }
+    if (changed) {
+        m_inventory.equipmentWorn(client, worn, broke);
+    }
+}
+
+void QcPlayerHealth::wearSoulSpeed(QcServerClient &client)
+{
+    const QcItemStack &boots = client.equipment.at(QcEquipmentSlot::Feet);
+    const QcVec3 step = client.motion.position - client.previousPosition.value_or(client.motion.position);
+    const bool walked = client.motion.onGround && std::hypot(step.x, step.z) > 0.0;
+    if (!walked || client.rules().infiniteItems || QcEnchanting::levelOf(m_state.content(), boots, QcEnchantmentEffect::SoulSpeed) <= 0) {
+        return;
+    }
+    const std::optional<QcBlockId> below = m_state.world().blockAt(QcPhysics::blockContaining(client.motion.position - QcVec3{0.0, 0.01, 0.0}));
+    const bool soul = below && m_state.content().isValidBlock(*below) && m_state.content().block(*below).itemTags.contains(QLatin1StringView(QcWornEnchantments::soulSpeedTag));
+    if (!soul || m_state.random().generateDouble() >= QcArmourEnchanting::soulSpeedWearChance) {
+        return;
+    }
+    QcEquipment worn = client.equipment;
+    worn.at(QcEquipmentSlot::Feet) = QcToolWear::wornArmour(m_state, boots, 1);
+    if (worn != client.equipment) {
+        m_inventory.equipmentWorn(client, worn, worn.at(QcEquipmentSlot::Feet).isEmpty());
+    }
 }
 
 void QcPlayerHealth::knock(QcServerClient &client, const QcVec3 &direction, double strength)
@@ -248,7 +327,7 @@ void QcPlayerHealth::forgetTeleports(const QcServerClient &client)
     }
 }
 
-double QcPlayerHealth::throughArmour(QcServerClient &client, double amount)
+double QcPlayerHealth::throughArmour(QcServerClient &client, double amount, DamageKind kind)
 {
     const QcContentRegistry &content = m_state.content();
     const int points = QcArmour::points(content, client.equipment);
@@ -256,9 +335,10 @@ double QcPlayerHealth::throughArmour(QcServerClient &client, double amount)
         return amount;
     }
 
-    // Protection enchantments take their share off what the armour lets through (decision E-864);
-    // counted before the hit wears the armour, so a piece that breaks on this hit still protects.
-    const int protection = QcEnchanting::protectionPoints(content, client.equipment, false);
+    // Protection enchantments take their share off what the armour lets through (decisions E-864,
+    // E-1472); counted before the hit wears the armour, so a piece that breaks on this hit still
+    // protects.
+    const int protection = QcArmourEnchanting::protectionPoints(content, client.equipment, causeOf(kind));
     const double toughness = QcArmour::toughness(content, client.equipment);
     QcEquipment worn = client.equipment;
     const bool broke = !worn.wear(content, amount, [this](const QcItemStack &piece) { return QcToolWear::armourKeeps(m_state, piece); }).isEmpty();
@@ -303,7 +383,7 @@ void QcPlayerHealth::afterMove(QcServerClient &client, bool wasOnGround, bool wa
         const double harmless = fallDamageThreshold + QcEffectRules::fallTolerance(m_state.content(), client.effects.all());
         if (height > harmless) {
             // Protection and feather falling soften a fall (decision E-864).
-            const int protection = QcEnchanting::protectionPoints(m_state.content(), client.equipment, true);
+            const int protection = QcArmourEnchanting::protectionPoints(m_state.content(), client.equipment, QcArmourEnchanting::Cause::Fall);
             // Honey and hay soften it first, rounded up as in the role model (decision E-1302).
             const double share = fallFactorUnder(m_state.world(), client.motion.position);
             const double fall = QcEnchanting::reducedDamage(std::ceil(std::floor(height - harmless) * share), protection);
@@ -313,6 +393,7 @@ void QcPlayerHealth::afterMove(QcServerClient &client, bool wasOnGround, bool wa
         }
         client.fallPeak = client.motion.position.y;
     }
+    wearSoulSpeed(client);
 }
 
 void QcPlayerHealth::noteSlide(QcServerClient &client)

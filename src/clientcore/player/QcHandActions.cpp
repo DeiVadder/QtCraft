@@ -13,6 +13,8 @@
 #include "common/blockrules/QcPortalShapes.h"
 #include "common/content/mobs/QcMobHitbox.h"
 #include "common/content/registry/QcSoundKeys.h"
+#include "common/gameplay/QcAirSupply.h"
+#include "common/gameplay/QcArmourEnchanting.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "common/gameplay/QcEnchanting.h"
 #include "common/gameplay/QcMining.h"
@@ -255,9 +257,12 @@ QcHandActions::HandEffect QcHandActions::updateMining(const QcClientWorld &world
     const QcBlockDefinition &definition = content.block(*block);
     // Efficiency speeds a matching tool up (decision E-864), as the server counts it.
     const int efficiency = QcEnchanting::levelOf(content, m_view.inventory.inventory().selectedStack(), QcEnchantmentEffect::Efficiency);
-    // Haste shortens it (decision E-992), as the server counts it.
+    // Haste shortens it (decision E-992), water lengthens it without aqua affinity (decision
+    // E-1473), as the server counts it.
+    const QcVec3 eyes = m_view.prediction.motion().position + QcVec3{0.0, m_view.prediction.eyeHeight(), 0.0};
+    const double underWater = QcArmourEnchanting::miningFactor(content, m_view.inventory.equipment(), QcAirSupply::submergedAt(world, eyes));
     const double seconds = QcMining::breakSeconds(definition, m_view.inventory.heldDefinition(content), QcEnchanting::speedBonus(efficiency))
-                           / QcEffectRules::miningFactor(content, m_view.vitals.effects());
+                           / (QcEffectRules::miningFactor(content, m_view.vitals.effects()) * underWater);
     if (seconds <= 0.0) {
         return effect;
     }

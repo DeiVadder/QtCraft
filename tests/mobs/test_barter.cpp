@@ -101,7 +101,8 @@ private slots:
         for (const auto &entry : table->pools.front().entries) {
             total += entry.weight;
         }
-        QCOMPARE(total, 406.0);
+        // With the soul speed book and boots (decision E-1470).
+        QCOMPARE(total, 419.0);
         constexpr int draws = 20000;
         QHash<QString, int> seen;
         for (quint64 seed = 1; seed <= draws; ++seed) {
