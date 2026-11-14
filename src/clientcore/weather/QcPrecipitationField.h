@@ -17,11 +17,13 @@ class QcClientWeather;
 class QcClientWorld;
 class QcContentRegistry;
 
-/*! \brief One particle as the precipitation renderer draws it, an instance of 16 bytes: the
+/*! \brief One particle as the precipitation renderer draws it, an instance of 20 bytes: the
     lowest point of the particle, whether it is a dot like a snowflake (else a raindrop's streak),
     its opacity, its entry in the renderer's palette, 0 for the colour of rain and snow and
-    1 + QcParticleKind for an ambient particle, and how much larger than a flake a dot is, in
-    quarters of a flake (decisions E-395, E-397, E-1120). \qcfields */
+    1 + QcParticleKind for an ambient particle, how much larger than a flake a dot is, in
+    quarters of a flake (decisions E-395, E-397, E-1120), and a colour of its own that takes the
+    place of its palette entry's colour when \c tinted is not 0 (the potion's colour of a
+    lingering cloud, decision E-1407). \qcfields */
 struct QcPrecipitationDrop
 {
     float x = 0.0f;
@@ -31,8 +33,12 @@ struct QcPrecipitationDrop
     quint8 alpha = 0;
     quint8 palette = 0;
     quint8 grow = 0;
+    quint8 red = 0;
+    quint8 green = 0;
+    quint8 blue = 0;
+    quint8 tinted = 0;
 };
-static_assert(sizeof(QcPrecipitationDrop) == 16);
+static_assert(sizeof(QcPrecipitationDrop) == 20);
 
 /*! \brief Rain and snow around the camera (decision E-395): up to a budget of particles in a box
     around the eye, falling, each only where the sky is open above it.

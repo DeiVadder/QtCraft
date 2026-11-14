@@ -75,8 +75,10 @@ inline constexpr quint32 firstVersionWithClientText = 65;
     and the particle kinds end_rod, smoke and firework_spark with the emitter \c {inside} in the
     content (decisions E-1390, E-1392, E-1394; 114 belongs to the End ship, 115 stays unused),
     117 the hops of blocks in the content (the shade egg, decision E-1382) and the beam target
-    of creatures (the revival beams, decision E-1380). */
-inline constexpr quint32 version = 117;
+    of creatures (the revival beams, decision E-1380), 118 the liquid colour of items and the
+    particle kind entity_effect in the content (lingering clouds in the potion's colour,
+    decisions E-1406, E-1407). */
+inline constexpr quint32 version = 118;
 /*! The largest frame decode() accepts. */
 inline constexpr int maxFrameBytes = 32 * 1024 * 1024;
 

@@ -168,6 +168,10 @@ struct QcItemDefinition
     std::optional<QcParticleChance> trail;
     /*! The most trail particles a tick (content and wire). */
     static constexpr double maxTrailPerTick = 8.0;
+    /*! The colour of the liquid it holds as 0xRRGGBB (\c {"liquidColour": "#rrggbb"}, decision
+        E-1407); none for items without one. QcPotionGenerator sets it on every potion and tipped
+        arrow. Reaches the client: the cloud of a lingering potion shows its particles in it. */
+    std::optional<quint32> liquidColour;
     /*! What repairs it at the anvil (decision E-866): an item name or "#tag"; empty for none.
         Each item restores a quarter of the durability. Server side only. */
     QString repairWith;

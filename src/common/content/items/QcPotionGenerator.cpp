@@ -11,6 +11,7 @@
 #include <QJsonArray>
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 
 using namespace Qt::StringLiterals;
@@ -95,12 +96,37 @@ void addTexts(QcContentRegistry &registry, const QcPotionDefinition &potion, con
     }
 }
 
+// The colour of the liquid as 0xRRGGBB (decision E-1407): the potion's own, else the mean of its
+// effects' colours weighted by their level (the reference's amplifier + 1), each channel rounded
+// down as the reference does; water blue without effects.
+quint32 liquidColourOf(const QcContentRegistry &registry, const QcPotionDefinition &potion)
+{
+    if (potion.colour) {
+        return *potion.colour;
+    }
+    std::array<quint32, 3> sums{};
+    quint32 weights = 0;
+    for (const QcPotionEffect &effect : potion.effects) {
+        const QcEffectDefinition *kind = registry.effect(effect.effect);
+        if (!kind) {
+            continue;
+        }
+        const auto weight = static_cast<quint32>(std::max(effect.level, 1));
+        for (std::size_t channel = 0; channel < sums.size(); ++channel) {
+            sums[channel] += weight * ((kind->colour >> (16U - 8U * channel)) & 0xffU);
+        }
+        weights += weight;
+    }
+    if (weights == 0) {
+        return waterColour;
+    }
+    return ((sums[0] / weights) << 16U) | ((sums[1] / weights) << 8U) | (sums[2] / weights);
+}
+
 // The colour of the liquid as "#rrggbb".
 QString liquidColour(const QcContentRegistry &registry, const QcPotionDefinition &potion)
 {
-    const QcEffectDefinition *effect = potion.effects.isEmpty() ? nullptr : registry.effect(potion.effects.constFirst().effect);
-    const quint32 colour = potion.colour.value_or(effect ? effect->colour : waterColour);
-    return u"#%1"_s.arg(colour, 6, 16, QChar{u'0'});
+    return u"#%1"_s.arg(liquidColourOf(registry, potion), 6, 16, QChar{u'0'});
 }
 
 // Gives the item `name` of `potion` the texture `pattern`, with `primary` and the colour of the
@@ -128,13 +154,14 @@ QJsonArray drinkEffects(const QcPotionDefinition &potion)
     return effects;
 }
 
-// The item file of `form` of `potion`.
-QJsonObject itemJson(const QcPotionDefinition &potion, QcPotionForm form, const QString &name, const QString &key)
+// The item file of `form` of `potion`, its liquid `colour` as "#rrggbb".
+QJsonObject itemJson(const QcPotionDefinition &potion, QcPotionForm form, const QString &name, const QString &key, const QString &colour)
 {
     QJsonObject json{{u"name"_s, name},
                      {u"translation"_s, key},
                      {u"description"_s, u"potion.form.%1.description"_s.arg(QcPotionParser::formName(form))},
                      {u"texture"_s, name},
+                     {u"liquidColour"_s, colour},
                      {u"maxStack"_s, 1}};
     if (form == QcPotionForm::Drink) {
         json.insert(u"drink"_s, QJsonObject{{u"effects"_s, drinkEffects(potion)}});
@@ -245,7 +272,7 @@ QcResult<QcItemId> addItem(QcContentRegistry &registry, const QcPotionDefinition
             return qcError(projectile.error());
         }
     }
-    QcResult<QcItemDefinition> item = QcContentParser::parseItem(itemJson(potion, form, name, key), packNamespace);
+    QcResult<QcItemDefinition> item = QcContentParser::parseItem(itemJson(potion, form, name, key, liquidColour(registry, potion)), packNamespace);
     if (!item) {
         return qcError(item.error());
     }
@@ -274,13 +301,15 @@ QcHitEffect tippedEffect(const QcContentRegistry &registry, const QcPotionEffect
     return hit;
 }
 
-// The item file of the tipped arrow `name`: the plain arrow's ammunition with a look of its own.
-QJsonObject arrowItemJson(const QString &name, const QString &key)
+// The item file of the tipped arrow `name`: the plain arrow's ammunition with a look of its own,
+// its potion's liquid `colour` as "#rrggbb".
+QJsonObject arrowItemJson(const QString &name, const QString &key, const QString &colour)
 {
     return {{u"name"_s, name},
             {u"translation"_s, key},
             {u"description"_s, u"potion.form.%1.description"_s.arg(QString::fromLatin1(tippedForm))},
             {u"texture"_s, name},
+            {u"liquidColour"_s, colour},
             {u"tags"_s, QJsonArray{QString::fromLatin1(arrowTag)}},
             {u"projectile"_s, name},
             {u"dispense"_s, u"shoot"_s}};
@@ -315,7 +344,7 @@ QcResult<QcItemId> addArrow(QcContentRegistry &registry, const QcPotionDefinitio
 
     const QString packNamespace = namespaceOf(name);
     const QString key = u"item.%1.%2"_s.arg(packNamespace, localPart(name));
-    QcResult<QcItemDefinition> item = QcContentParser::parseItem(arrowItemJson(name, key), packNamespace);
+    QcResult<QcItemDefinition> item = QcContentParser::parseItem(arrowItemJson(name, key, liquidColour(registry, potion)), packNamespace);
     if (!item) {
         return qcError(item.error());
     }

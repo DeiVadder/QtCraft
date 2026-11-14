@@ -1,15 +1,22 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "common/content/items/QcPotionParser.h"
+#include "common/content/registry/QcContentSerializer.h"
 #include "common/physics/QcPhysics.h"
+#include "common/protocol/QcProtocol.h"
 #include "fixtures/QcMachineFixture.h"
 #include "server/machines/QcBrewingRules.h"
+
+#include <QJsonArray>
+#include <QJsonObject>
 
 using namespace Qt::StringLiterals;
 
 // Lingering potions (decisions E-1400 to E-1404): shade breath caught in a glass bottle near the
 // dragon's clouds, brewed with splash potions into lingering potions that leave its bottle, and the
-// cloud a thrown lingering potion leaves with the role model's numbers.
+// cloud a thrown lingering potion leaves with the role model's numbers; the colour of the liquid
+// that reaches the client for the cloud's particles (decision E-1407).
 class TestLingeringPotions : public QcMachineFixture
 {
     Q_OBJECT
@@ -63,6 +70,25 @@ private:
         return done();
     }
 
+    // The base content with `potion` as the file of a mod's potion.
+    static std::shared_ptr<QcContentRegistry> contentWith(const QJsonObject &potion)
+    {
+        auto content = std::make_shared<QcContentRegistry>();
+        if (!QcBaseContent::loadInto(*content)) {
+            QcTestUtil::failCase(QStringLiteral("cannot load the base content"));
+        }
+        content->potionCatalog().registerPotion(*QcPotionParser::parsePotion(potion, u"mod"_s));
+        static_cast<void>(content->finish());
+        return content;
+    }
+
+    // The liquid colour of the item `name` of `content`; none for an unknown item.
+    static std::optional<quint32> liquidOf(const QcContentRegistry &content, const QString &name)
+    {
+        const std::optional<QcItemId> id = content.itemId(name);
+        return id ? content.item(*id).liquidColour : std::nullopt;
+    }
+
     // The player stands at local (x, 0, z) with `held` in his hand.
     void holdAt(int x, int z, const QcItemStack &held)
     {
@@ -110,6 +136,50 @@ private slots:
                 QCOMPARE(m_content->projectile(thrown->leaves)->linger->effects.size(), potion.effects.size());
             }
         }
+    }
+
+    // A potion of several effects takes the mean of their colours weighted by level (the role
+    // model's amplifier + 1), its bottle's texture and its arrow too; without effects water blue.
+    void aMixedPotionTakesTheWeightedColour()
+    {
+        // The turtle master: slowness IV (#5a6c81) and resistance III (#99453a).
+        const QJsonArray effects{QJsonObject{{u"effect"_s, u"qtcraft:slowness"_s}, {u"seconds"_s, 20}, {u"level"_s, 4}},
+                                 QJsonObject{{u"effect"_s, u"qtcraft:resistance"_s}, {u"seconds"_s, 20}, {u"level"_s, 3}}};
+        const std::shared_ptr<QcContentRegistry> turtle = contentWith({{u"name"_s, u"turtle_master"_s}, {u"effects"_s, effects}});
+        // Each channel (4 · c₁ + 3 · c₂) / 7, rounded down: 0x75, 0x5b, 0x62.
+        constexpr quint32 mixed = 0x755b62;
+        for (const char *name : {"mod:turtle_master_potion", "mod:turtle_master_splash_potion", "mod:turtle_master_lingering_potion", "mod:turtle_master_tipped_arrow"}) {
+            QCOMPARE(liquidOf(*turtle, QString::fromLatin1(name)), std::optional<quint32>(mixed));
+        }
+        const QcTextureDefinition *texture = turtle->assets().texture(u"mod:turtle_master_lingering_potion"_s);
+        QVERIFY(texture);
+        QCOMPARE(texture->procedural.value(u"secondary"_s).toString(), u"#755b62"_s);
+
+        const std::shared_ptr<QcContentRegistry> plain = contentWith({{u"name"_s, u"plain"_s}});
+        QCOMPARE(liquidOf(*plain, u"mod:plain_lingering_potion"_s), std::optional<quint32>(0x385dc6));
+        // One effect: its colour; a potion's own colour wins; no liquid in the dragon's breath.
+        QCOMPARE(liquidOf(*m_content, u"qtcraft:regeneration_lingering_potion"_s), std::optional<quint32>(0xcd5cab));
+        QCOMPARE(liquidOf(*m_content, u"qtcraft:poison_lingering_potion"_s), std::optional<quint32>(0x4e9331));
+        QVERIFY(liquidOf(*m_content, u"qtcraft:awkward_potion"_s).has_value());
+        QVERIFY(!liquidOf(*m_content, u"qtcraft:shade_breath"_s).has_value());
+    }
+
+    // The colour reaches the client with the content (protocol 118).
+    void theLiquidColourGoesWithTheContent()
+    {
+        QVERIFY(QcProtocol::version >= 118u);
+        QByteArray bytes;
+        {
+            QDataStream out(&bytes, QIODevice::WriteOnly);
+            QcContentSerializer::write(*m_content, out);
+        }
+        QDataStream in(bytes);
+        const QcResult<QcContentRegistry> copy = QcContentSerializer::read(in);
+        QVERIFY(copy.has_value());
+        QCOMPARE(liquidOf(*copy, u"qtcraft:regeneration_lingering_potion"_s), std::optional<quint32>(0xcd5cab));
+        QCOMPARE(liquidOf(*copy, u"qtcraft:poison_tipped_arrow"_s), std::optional<quint32>(0x4e9331));
+        QVERIFY(!liquidOf(*copy, u"qtcraft:shade_breath"_s).has_value());
+        QVERIFY(!liquidOf(*copy, u"qtcraft:stone"_s).has_value());
     }
 
     void aThrownLingeringPotionLeavesACloud()
@@ -185,6 +255,7 @@ private slots:
         ticks(5);
         const QcAdvancementDefinition *mint = m_content->advancements().find(u"qtcraft:bottled_breath"_s);
         QVERIFY(mint && player().advancements.progress.isDone(*mint));
+        QCOMPARE(mint->parent, u"qtcraft:kill_dragon"_s);
     }
 
     void onlyTheDragonsCloudsFillABottle()

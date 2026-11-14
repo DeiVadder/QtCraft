@@ -42,6 +42,12 @@ public:
 private:
     // The effects of the cloud `cloud` of the kind `linger` to the bodies in it.
     void apply(QcProjectile &cloud, const QcLingerDefinition &linger);
+    // The effects of the cloud to the creatures in it but `spared`, as `giver`'s.
+    void reachCreatures(QcProjectile &cloud, const QcLingerDefinition &linger, quint32 spared, quint32 giver);
+    // The effects of the cloud to the players in it but `spared`, as `giver`'s.
+    void reachPlayers(QcProjectile &cloud, const QcLingerDefinition &linger, quint32 spared, quint32 giver);
+    // Whether the cloud of the kind `linger`, as it is now, reaches a body `distance` sideways.
+    [[nodiscard]] static bool reaches(const QcProjectile &cloud, const QcLingerDefinition &linger, double distance);
     // The status effect `effect` of a cloud of the kind `linger` gives, as `giver`'s.
     [[nodiscard]] QcStatusEffect statusOf(const QcLingerDefinition &linger, const QcPotionEffect &effect, quint32 giver) const;
     // Whether a body with `box` reaches into the height of the cloud at `centre` of `linger`.
@@ -50,6 +56,9 @@ private:
     [[nodiscard]] static double sideways(const QcVec3 &centre, const QcVec3 &feet);
     // Whether the cloud may give its effect to `body` now; notes the next time it may.
     [[nodiscard]] bool due(quint32 cloud, quint32 body, double reapplySeconds);
+
+    [[nodiscard]] const QHash<quint64, quint64> &next() const { return m_next; }
+    void setNext(QHash<quint64, quint64> times) { m_next = std::move(times); }
 
     QcServerState &m_state;
     QList<QcProjectileManager::Launch> m_left;

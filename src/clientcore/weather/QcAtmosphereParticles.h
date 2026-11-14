@@ -36,6 +36,9 @@ struct QcParticleLook
     /*! Share of the push it was spawned with (Particle::velocity) that a floating particle keeps
         per tick (1: it keeps it). */
     double drag = 1.0;
+    /*! Upward acceleration of a floating particle's push in metres per second squared (a potion
+        cloud's speck rises from rest, decision E-1406); 0 for none. */
+    double lift = 0.0;
 };
 
 /*! \brief The ambient particles around the camera (decisions E-1120, E-1121): the ash and spores
@@ -70,6 +73,9 @@ public:
         double hang = 0.0;
         /*! Where in its sway it starts (radians), so particles do not sway in step. */
         float phase = 0.0f;
+        /*! Its own colour as 0xRRGGBB instead of its kind's (the potion's colour of a lingering
+            cloud, decision E-1407); none for its kind's. */
+        std::optional<quint32> colour;
     };
 
     /*! Most particles at once; spawning waits while there are as many. */
@@ -90,12 +96,15 @@ public:
     /*! Breath particles of a lingering cloud per square metre and tick (the role model's
         \c {ceil(pi r²)} a tick, decision E-1392). */
     static constexpr double breathPerSquareMetre = 1.0;
-    /*! The breath's own share of particles on top of the budget (decision E-1392): a cloud whose
-        breath would outgrow it at full density breathes thinner in proportion; past it no breath
-        spawns. */
+    /*! The clouds' own share of particles on top of the budget, for the breath and the specks of
+        potion clouds together (decisions E-1392, E-1406): a cloud whose particles would outgrow it
+        at full density spawns thinner in proportion; past it no cloud particle spawns. */
     static constexpr int breathBudget = 3000;
     /*! Ticks a breath particle lives on average (the role model's \c {20 / (0.2 + 0.8u)}). */
     static constexpr double breathMeanTicks = 40.24;
+    /*! Ticks a speck of a potion cloud lives on average (the role model's \c {8 / (0.2 + 0.8u)},
+        decision E-1406). */
+    static constexpr double speckMeanTicks = 16.09;
     /*! Up to this sideways push in metres per second a breath particle starts with (the role
         model's ±0.075 blocks per tick). */
     static constexpr double breathDrift = 1.5;
@@ -113,10 +122,12 @@ public:
     void update(const QcBlockAccess &world, const QcBiomeAtmosphere &atmosphere, const QcVec3 &eye, double seconds);
     /*! One tick of spawning around \a eye in \a world by \a atmosphere (update() calls it). */
     void spawnTick(const QcBlockAccess &world, const QcBiomeAtmosphere &atmosphere, const QcVec3 &eye);
-    /*! Spawns the breath of a lingering cloud (decision E-1233) on the ground at \a centre within
-        \a radius for \a seconds: breathPerSquareMetre a tick on average, thinned so that its
-        breath fits into breathBudget. */
-    void breathe(const QcVec3 &centre, double radius, double seconds);
+    /*! Spawns the particles of a lingering cloud (decisions E-1233, E-1406) on the ground at
+        \a centre within \a radius for \a seconds: breathPerSquareMetre a tick on average, thinned
+        so that they fit into breathBudget. With \a colour (0xRRGGBB, a potion's cloud) they are
+        specks (QcParticleKind::EntityEffect) of that colour that rise from rest; without, the
+        dragon's breath that drifts sideways. */
+    void breathe(const QcVec3 &centre, double radius, double seconds, std::optional<quint32> colour = std::nullopt);
     /*! Spawns the trail of something flying from \a from to \a to over its last tick (a
         projectile's QcItemDefinition::trail, a rocket; decision E-1392): \a perTick particles of
         \a kind a tick on average for \a seconds, spread along that way and scattered a little
@@ -142,7 +153,8 @@ public:
     }
     /*! Returns \a particle as an instance for the precipitation renderer, its position relative
         to \a origin: a dot of its kind's colour (palette entry 1 + kind) and size, fading in and
-        out; a drop's dot hangs under its position. */
+        out, in its own colour if it has one (Particle::colour); a drop's dot hangs under its
+        position. */
     [[nodiscard]] static QcPrecipitationDrop dropOf(const Particle &particle, const QcVec3 &origin);
 
 private:
@@ -150,7 +162,7 @@ private:
     void giveOffAll(const QcBlockAccess &world, QcBlockId id, QcBlockPos pos);
     void giveOff(const QcBlockAccess &world, const QcParticleEmitter &emitter, QcBlockPos pos);
     void add(QcParticleKind kind, const QcVec3 &position);
-    void addMoving(QcParticleKind kind, const QcVec3 &position, const QcVec3 &velocity);
+    void addMoving(QcParticleKind kind, const QcVec3 &position, const QcVec3 &velocity, std::optional<quint32> colour = std::nullopt);
     // Returns particle after seconds of drift (or of hanging and falling for drops), or
     // nothing when a falling drop reached a solid cell of world.
     [[nodiscard]] static std::optional<Particle> moved(Particle particle, const QcBlockAccess &world, double seconds);
@@ -168,6 +180,6 @@ private:
     QList<Particle> m_particles;
     QRandomGenerator m_random;
     double m_pending = 0.0;
-    // Breath particles among the particles.
+    // Cloud particles (breath and specks) among the particles.
     int m_breathCount = 0;
 };

@@ -395,6 +395,59 @@ private slots:
         QCOMPARE(countOf(big.particles(), QcParticleKind::EndRod), 5);
     }
 
+    // A potion's cloud spawns specks in the potion's colour as densely as the breath, on its
+    // height and at rest; they live 8 to 40 ticks, rise and share the clouds' budget; the
+    // renderer's instance carries their colour (decisions E-1406, E-1407).
+    void potionCloudsSpeckleInTheirColour()
+    {
+        constexpr quint32 pink = 0xcd5cab;
+        QcAtmosphereParticles cloud(10);
+        for (int tick = 0; tick < 20; ++tick) {
+            cloud.breathe({0.0, 70.0, 0.0}, 3.0, QcPhysics::tickDuration, pink);
+        }
+        // pi r² a tick: about 565 in 20 ticks, none of them breath.
+        QVERIFY(std::abs(countOf(cloud.particles(), QcParticleKind::EntityEffect) - 565) <= 50);
+        QCOMPARE(countOf(cloud.particles(), QcParticleKind::DragonBreath), 0);
+        for (const QcAtmosphereParticles::Particle &particle : cloud.particles()) {
+            QCOMPARE(particle.colour, std::optional<quint32>(pink));
+            QVERIFY(particle.life >= 8 * QcPhysics::tickDuration - 1e-9 && particle.life <= 40 * QcPhysics::tickDuration + 1e-9);
+            QCOMPARE(particle.velocity.length(), 0.0);
+            QCOMPARE(particle.position.y, 70.0);
+            QVERIFY(std::hypot(particle.position.x, particle.position.z) <= 3.0 + 1e-9);
+        }
+        QVERIFY(QcAtmosphereParticles::look(QcParticleKind::EntityEffect).lift > 0.0);
+
+        // They rise from rest.
+        const QcTestWorld world(content());
+        QcAtmosphereParticles rising(10);
+        rising.breathe({0.0, 70.0, 0.0}, 1.0, QcPhysics::tickDuration, pink);
+        QVERIFY(!rising.particles().isEmpty());
+        rising.move(world, {0.0, 70.0, 0.0}, 0.2);
+        for (const QcAtmosphereParticles::Particle &particle : rising.particles()) {
+            QVERIFY(particle.velocity.y > 0.0 && particle.position.y > 70.0);
+        }
+
+        // The instance carries the colour; the breath and the others keep their palette's.
+        const QcPrecipitationDrop speck = QcAtmosphereParticles::dropOf(cloud.particles().constFirst(), {0.0, 64.0, 0.0});
+        QCOMPARE(speck.palette, static_cast<quint8>(1 + static_cast<int>(QcParticleKind::EntityEffect)));
+        QCOMPARE(std::tuple(speck.red, speck.green, speck.blue, speck.tinted), std::tuple(quint8{0xcd}, quint8{0x5c}, quint8{0xab}, quint8{1}));
+        QcAtmosphereParticles breath(10);
+        breath.breathe({0.0, 70.0, 0.0}, 3.0, QcPhysics::tickDuration);
+        QVERIFY(!breath.particles().isEmpty());
+        QCOMPARE(QcAtmosphereParticles::dropOf(breath.particles().constFirst(), {}).tinted, quint8{0});
+        static_assert(sizeof(QcPrecipitationDrop) == 20);
+
+        // Specks and breath share the clouds' budget, which leaves the others theirs.
+        for (int tick = 0; tick < 200; ++tick) {
+            breath.breathe({0.0, 70.0, 0.0}, 8.0, QcPhysics::tickDuration, pink);
+            breath.breathe({20.0, 70.0, 0.0}, 7.0, QcPhysics::tickDuration);
+        }
+        const int clouds = countOf(breath.particles(), QcParticleKind::EntityEffect) + countOf(breath.particles(), QcParticleKind::DragonBreath);
+        QVERIFY(clouds <= QcAtmosphereParticles::breathBudget);
+        breath.trail(QcParticleKind::EndRod, {0.0, 70.0, 0.0}, {0.0, 70.0, 0.0}, 5.0, QcPhysics::tickDuration);
+        QCOMPARE(countOf(breath.particles(), QcParticleKind::EndRod), 5);
+    }
+
     // The wings beat once per beat while the dragon flies, none while it sits.
     void wingsBeatOncePerBeat()
     {

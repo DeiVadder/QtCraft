@@ -119,6 +119,7 @@ private:
     void rejectPlacement(QcServerClient &client, QcBlockPos target);
 
     QcServerState &m_state;
+    // NOLINT(qc-member-access): references to the server's subsystems, which cannot be reassigned.
     Parts m_parts;
     QcServerAnchors m_anchors;
 };

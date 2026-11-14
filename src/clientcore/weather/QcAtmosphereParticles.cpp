@@ -24,7 +24,9 @@ namespace {
 // a rocket's sparks slow by 0.91 a tick like the role model's. The End's (decision E-1392): the
 // end rod's white spark lives 60 to 72 ticks as in the role model and floats; the portal's smoke
 // is the role model's dark grey and rises; a rocket's sparks are our own warm yellow, short-lived
-// and falling.
+// and falling. A speck of a potion's cloud (decision E-1406) takes the potion's colour
+// (Particle::colour; white without one), does not glow, starts at rest and rises by the role
+// model's 0.004 blocks per tick squared, slowing by 0.96 a tick, 0.75 times a particle's size.
 constexpr auto looks = std::to_array<QcParticleLook>({
     {0.22f, 0.21f, 0.21f, 0.0f, 10, 50, 0.45, 0.15, 0},
     {0.73f, 0.69f, 0.76f, 0.55f, 20, 100, 0.25, 0.6, 0},
@@ -37,11 +39,18 @@ constexpr auto looks = std::to_array<QcParticleLook>({
     {0.95f, 0.92f, 1.0f, 1.0f, 60, 72, 0.02, 0.08, 0, 1},
     {0.08f, 0.08f, 0.1f, 0.0f, 8, 40, -0.4, 0.1, 0},
     {1.0f, 0.85f, 0.45f, 1.0f, 8, 16, 0.6, 0.0, 0, 1, 0.91},
+    {1.0f, 1.0f, 1.0f, 0.0f, 8, 40, 0.0, 0.0, 0, 3, 0.96, 1.6},
 });
 static_assert(looks.size() == qcParticleKindCount);
 
 // A drop starts this far below or beside its block.
 constexpr double dropGap = 0.05;
+// Whether particles of `kind` belong to a cloud and count against its own share.
+bool isCloud(QcParticleKind kind)
+{
+    return kind == QcParticleKind::DragonBreath || kind == QcParticleKind::EntityEffect;
+}
+
 // Share of a particle's life over which it fades in and out.
 constexpr double fadeIn = 0.1;
 constexpr double fadeOut = 0.25;
@@ -253,17 +262,22 @@ void QcAtmosphereParticles::giveOff(const QcBlockAccess &world, const QcParticle
     add(emitter.kind, {pos.x + across(face[0], u), pos.y + across(face[1], v), pos.z + across(face[2], face[0] != 0 ? v : u)});
 }
 
-void QcAtmosphereParticles::breathe(const QcVec3 &centre, double radius, double seconds)
+void QcAtmosphereParticles::breathe(const QcVec3 &centre, double radius, double seconds, std::optional<quint32> colour)
 {
     const double perTick = std::numbers::pi * radius * radius * breathPerSquareMetre;
-    // A cloud whose breath would not fit into its share breathes thinner.
-    const double share = std::min(1.0, breathBudget / (perTick * breathMeanTicks));
+    // A cloud whose particles would not fit into its share spawns thinner.
+    const double share = std::min(1.0, breathBudget / (perTick * (colour ? speckMeanTicks : breathMeanTicks)));
     const double expected = perTick * share * seconds / QcPhysics::tickDuration;
     const int count = static_cast<int>(expected) + (unit() < expected - std::floor(expected) ? 1 : 0);
     for (int i = 0; i < count; ++i) {
         // Evenly over the disc.
         const double distance = radius * std::sqrt(unit());
         const double angle = 2.0 * std::numbers::pi * unit();
+        if (colour) {
+            // The role model's speck starts at rest on the cloud's height.
+            addMoving(QcParticleKind::EntityEffect, centre + QcVec3{distance * std::cos(angle), 0.0, distance * std::sin(angle)}, {}, colour);
+            continue;
+        }
         const QcVec3 drift{breathDrift * (2.0 * unit() - 1.0), 0.0, breathDrift * (2.0 * unit() - 1.0)};
         addMoving(QcParticleKind::DragonBreath, centre + QcVec3{distance * std::cos(angle), 0.2 * unit(), distance * std::sin(angle)}, drift);
     }
@@ -299,18 +313,22 @@ void QcAtmosphereParticles::add(QcParticleKind kind, const QcVec3 &position)
 
 double QcAtmosphereParticles::lifeTicks(QcParticleKind kind)
 {
-    // The role model's breath lives 20 / (0.2 + 0.8u) ticks: mostly short, some long.
+    // The role model's breath lives 20 / (0.2 + 0.8u) ticks, a potion's speck 8 / (0.2 + 0.8u):
+    // mostly short, some long.
     if (kind == QcParticleKind::DragonBreath) {
         return std::floor(20.0 / (0.2 + 0.8 * unit()));
+    }
+    if (kind == QcParticleKind::EntityEffect) {
+        return std::floor(8.0 / (0.2 + 0.8 * unit()));
     }
     const QcParticleLook &shape = looks[static_cast<std::size_t>(kind)];
     return random().bounded(shape.shortestLife, shape.longestLife + 1);
 }
 
-void QcAtmosphereParticles::addMoving(QcParticleKind kind, const QcVec3 &position, const QcVec3 &velocity)
+void QcAtmosphereParticles::addMoving(QcParticleKind kind, const QcVec3 &position, const QcVec3 &velocity, std::optional<quint32> colour)
 {
-    // The breath has its own share on top of the budget.
-    const bool breath = kind == QcParticleKind::DragonBreath;
+    // The clouds have their own share on top of the budget.
+    const bool breath = isCloud(kind);
     const bool full = breath ? breathCount() >= breathBudget : particles().size() - breathCount() >= m_budget;
     if (full) {
         return;
@@ -323,6 +341,7 @@ void QcAtmosphereParticles::addMoving(QcParticleKind kind, const QcVec3 &positio
     particle.hang = shape.hangTicks * QcPhysics::tickDuration;
     particle.phase = static_cast<float>(2.0 * std::numbers::pi * unit());
     particle.velocity = velocity;
+    particle.colour = colour;
     // Taken out and put back, so the list is not shared and grows in place.
     QList<Particle> grown = particles();
     setParticles({});
@@ -339,7 +358,9 @@ std::optional<QcAtmosphereParticles::Particle> QcAtmosphereParticles::moved(Part
     if (shape.hangTicks <= 0) {
         const double sway = shape.sway * std::sin(particle.phase + 2.0 * particle.age);
         const double across = shape.sway * std::cos(particle.phase + 1.3 * particle.age);
-        // The push it was spawned with fades by its drag; it sinks (or rises) all along.
+        // The push it was spawned with grows by its lift and fades by its drag; it sinks (or
+        // rises) all along.
+        particle.velocity.y += shape.lift * seconds;
         particle.velocity = particle.velocity * std::pow(shape.drag, seconds / QcPhysics::tickDuration);
         particle.position = particle.position + (QcVec3{sway, -shape.sink, across} + particle.velocity) * seconds;
         return particle;
@@ -377,7 +398,7 @@ void QcAtmosphereParticles::move(const QcBlockAccess &world, const QcVec3 &eye, 
         const QcVec3 d = particle.position - eye;
         return particle.age >= particle.life || d.x * d.x + d.y * d.y + d.z * d.z > keep;
     });
-    setBreathCount(static_cast<int>(std::ranges::count(moving, QcParticleKind::DragonBreath, &Particle::kind)));
+    setBreathCount(static_cast<int>(std::ranges::count_if(moving, isCloud, &Particle::kind)));
     setParticles(std::move(moving));
 }
 
@@ -401,5 +422,11 @@ QcPrecipitationDrop QcAtmosphereParticles::dropOf(const Particle &particle, cons
     shown.alpha = static_cast<quint8>(std::lround(255.0 * (drop ? 1.0 : fade)));
     shown.palette = static_cast<quint8>(1 + static_cast<int>(particle.kind));
     shown.grow = static_cast<quint8>(shape.grow);
+    if (particle.colour) {
+        shown.red = static_cast<quint8>((*particle.colour >> 16U) & 0xffU);
+        shown.green = static_cast<quint8>((*particle.colour >> 8U) & 0xffU);
+        shown.blue = static_cast<quint8>(*particle.colour & 0xffU);
+        shown.tinted = 1;
+    }
     return shown;
 }

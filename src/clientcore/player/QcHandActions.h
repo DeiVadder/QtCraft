@@ -159,9 +159,9 @@ public:
         where a repeat is wanted (repeatsUse). Returns the effect of the use; None otherwise. */
     HandEffect tickUse(const QcClientWorld &world, const QcContentRegistry &content);
     /*! The use button released or cancelled (\a action): the repeats stop and a drawn launcher
-        shoots or lets go (decision E-425); the server hears of it only while \a send (the
+        shoots or lets go (decision E-425); the server hears of it only while \a tell (the
         session plays). */
-    void endUse(QcMsg::DrawLauncher::Action action, bool send);
+    void endUse(QcMsg::DrawLauncher::Action action, bool tell);
     /*! Hits the targeted entity. Returns Swing, or None without one. */
     HandEffect attack();
 
@@ -208,6 +208,9 @@ private:
     // end portal frame, decision E-1201) instead of being thrown.
     [[nodiscard]] bool insertsIntoFrame(const QcClientWorld &world, const QcContentRegistry &content, const QcItemDefinition *item,
                                         const QcVec3 &eye) const;
+
+    // How requests reach the server.
+    [[nodiscard]] const Sender &send() const { return m_send; }
 
     View m_view;
     QcClientGameMode &m_gameMode;

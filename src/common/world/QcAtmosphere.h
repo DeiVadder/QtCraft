@@ -12,8 +12,8 @@
 #include <optional>
 
 /*! \brief A kind of ambient particle the client shows (decision E-1120): the biomes' ash and
-    spores, souls over soul sand, drops that hang under a block and fall, and the sparks and smoke
-    of the End (decision E-1392). */
+    spores, souls over soul sand, drops that hang under a block and fall, the sparks and smoke
+    of the End (decision E-1392) and the specks of a potion's cloud (decision E-1406). */
 enum class QcParticleKind : quint8 {
     Ash, // Dark grey flakes that sink slowly ("ash").
     WhiteAsh, // Pale flakes that tumble and sink ("white_ash").
@@ -26,11 +26,12 @@ enum class QcParticleKind : quint8 {
     EndRod, // A white spark that floats slowly away from an end rod ("end_rod", E-1392).
     Smoke, // A dark puff that rises from an end portal ("smoke", E-1392).
     FireworkSpark, // A glowing yellow spark of a firework rocket that falls and fades ("firework_spark", E-1392).
+    EntityEffect, // A speck of a potion's lingering cloud that rises, in the potion's colour ("entity_effect", E-1406).
 };
 
 /*! The number of QcParticleKind values. */
-inline constexpr int qcParticleKindCount = 11;
-static_assert(static_cast<int>(QcParticleKind::FireworkSpark) + 1 == qcParticleKindCount);
+inline constexpr int qcParticleKindCount = 12;
+static_assert(static_cast<int>(QcParticleKind::EntityEffect) + 1 == qcParticleKindCount);
 
 /*! \brief A particle kind with its chance per sampled cell (decision E-1120). \qcfields */
 struct QcParticleChance

@@ -155,10 +155,13 @@ void QcRenderBridge::updateWeather(const QcVec3 &eye, double frameSeconds)
     // While the world is paused nothing new drifts in; what floats stays where it is.
     const double atmosphereSeconds = session.serverPaused() ? 0.0 : frameSeconds;
     atmosphere().update(*session.world(), session.worldMirror().atmosphere().current(), eye, atmosphereSeconds);
-    // Lingering clouds breathe (decision E-1233).
+    // Lingering clouds breathe (decision E-1233); a potion's in the colour of its liquid, the
+    // dragon's violet (decisions E-1406, E-1407).
     for (const QcClientEntity &entity : session.entities()) {
         if (entity.isProjectile() && entity.health > 0.0) {
-            atmosphere().breathe(entity.position, entity.health, atmosphereSeconds);
+            const bool known = session.content() && session.content()->isValidItem(entity.item.item);
+            const std::optional<quint32> colour = known ? session.content()->item(entity.item.item).liquidColour : std::nullopt;
+            atmosphere().breathe(entity.position, entity.health, atmosphereSeconds, colour);
         }
     }
     // Trails of what flies and the burst of a rocket that burnt out (decision E-1392).

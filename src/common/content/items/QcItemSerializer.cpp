@@ -54,6 +54,8 @@ void writeUses(QDataStream &stream, const QcItemDefinition &item)
     if (item.trail) {
         stream << static_cast<quint8>(item.trail->kind) << item.trail->chance;
     }
+    // The colour of the liquid (decision E-1407): the client colours a lingering cloud with it.
+    stream << item.liquidColour.has_value() << item.liquidColour.value_or(0);
 }
 
 // What the item hangs on a block face (decision E-790): the client targets and draws frames and
@@ -142,6 +144,37 @@ void writeHanging(QDataStream &stream, const std::optional<QcHangingDefinition> 
     return std::optional<QcThrowableDefinition>(read);
 }
 
+// The trail written by writeUses, read from `stream`: empty inside for none, std::nullopt for
+// corrupt data.
+[[nodiscard]] std::optional<std::optional<QcParticleChance>> readTrail(QDataStream &stream)
+{
+    bool trails = false;
+    stream >> trails;
+    if (!trails) {
+        return std::optional<QcParticleChance>();
+    }
+    quint8 kind = 0;
+    double perTick = 0.0;
+    stream >> kind >> perTick;
+    if (kind >= qcParticleKindCount || !(perTick >= 0.0 && perTick <= QcItemDefinition::maxTrailPerTick)) {
+        return std::nullopt;
+    }
+    return std::optional<std::optional<QcParticleChance>>(QcParticleChance{static_cast<QcParticleKind>(kind), perTick});
+}
+
+// The liquid colour written by writeUses (decision E-1407), read from `stream`: empty inside for
+// none, std::nullopt for corrupt data.
+[[nodiscard]] std::optional<std::optional<quint32>> readLiquidColour(QDataStream &stream)
+{
+    bool coloured = false;
+    quint32 colour = 0;
+    stream >> coloured >> colour;
+    if (colour > 0xffffffU || (!coloured && colour != 0)) {
+        return std::nullopt;
+    }
+    return coloured ? std::optional(colour) : std::optional<quint32>();
+}
+
 // `item` with the uses written by writeUses read from `stream`; std::nullopt for corrupt data.
 [[nodiscard]] std::optional<QcItemDefinition> withUses(QDataStream &stream, QcItemDefinition item)
 {
@@ -189,18 +222,18 @@ void writeHanging(QDataStream &stream, const std::optional<QcHangingDefinition> 
         return std::nullopt;
     }
     item.rocketFlight = rocketFlight;
-    bool trails = false;
-    stream >> trails;
-    if (trails) {
-        quint8 kind = 0;
-        double perTick = 0.0;
-        stream >> kind >> perTick;
-        if (kind >= qcParticleKindCount || !(perTick >= 0.0 && perTick <= QcItemDefinition::maxTrailPerTick)) {
-            stream.setStatus(QDataStream::ReadCorruptData);
-            return std::nullopt;
-        }
-        item.trail = QcParticleChance{static_cast<QcParticleKind>(kind), perTick};
+    const std::optional<std::optional<QcParticleChance>> trail = readTrail(stream);
+    if (!trail) {
+        stream.setStatus(QDataStream::ReadCorruptData);
+        return std::nullopt;
     }
+    item.trail = *trail;
+    const std::optional<std::optional<quint32>> liquidColour = readLiquidColour(stream);
+    if (!liquidColour) {
+        stream.setStatus(QDataStream::ReadCorruptData);
+        return std::nullopt;
+    }
+    item.liquidColour = *liquidColour;
     return item;
 }
 

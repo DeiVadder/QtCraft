@@ -140,7 +140,8 @@ void QcPrecipitationRenderer::createResources(QRhi *rhi, QRhiRenderTarget *targe
     inputLayout.setBindings({{2 * sizeof(float)}, {sizeof(QcPrecipitationDrop), QRhiVertexInputBinding::PerInstance}});
     inputLayout.setAttributes({{0, 0, QRhiVertexInputAttribute::Float2, 0},
                                {1, 1, QRhiVertexInputAttribute::Float3, static_cast<quint32>(offsetof(QcPrecipitationDrop, x))},
-                               {1, 2, QRhiVertexInputAttribute::UNormByte4, static_cast<quint32>(offsetof(QcPrecipitationDrop, snow))}});
+                               {1, 2, QRhiVertexInputAttribute::UNormByte4, static_cast<quint32>(offsetof(QcPrecipitationDrop, snow))},
+                               {1, 3, QRhiVertexInputAttribute::UNormByte4, static_cast<quint32>(offsetof(QcPrecipitationDrop, red))}});
     pipeline->setVertexInputLayout(inputLayout);
     pipeline->setTopology(QRhiGraphicsPipeline::Triangles);
     pipeline->setCullMode(QRhiGraphicsPipeline::None);

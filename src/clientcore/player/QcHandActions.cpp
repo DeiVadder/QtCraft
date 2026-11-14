@@ -187,7 +187,7 @@ QcHandActions::HandEffect QcHandActions::breakInstantly(const QcClientWorld &wor
         return HandEffect::None;
     }
 
-    m_send(QcMsg::StartMining{*broken});
+    send()(QcMsg::StartMining{*broken});
     finishMining(world, *broken);
     return HandEffect::Swing;
 }
@@ -196,7 +196,7 @@ void QcHandActions::finishMining(const QcClientWorld &world, QcBlockPos pos)
 {
     // The block goes at once (decision E-853); the server confirms or puts it back.
     const quint32 sequence = m_predict(QcBlockForecast::breaking(world, pos));
-    m_send(QcMsg::FinishMining{pos, sequence});
+    send()(QcMsg::FinishMining{pos, sequence});
 }
 
 void QcHandActions::setMining(bool mining)
@@ -232,13 +232,13 @@ QcHandActions::HandEffect QcHandActions::updateMining(const QcClientWorld &world
     const std::optional<QcBlockPos> wanted = instant ? std::nullopt : aimed.block;
     if (wanted != m_miningPos) {
         if (m_miningPos) {
-            m_send(QcMsg::CancelMining{});
+            send()(QcMsg::CancelMining{});
         }
         m_miningPos = wanted;
         m_miningProgress = 0.0;
         m_miningTicks = 0;
         if (m_miningPos) {
-            m_send(QcMsg::StartMining{*m_miningPos});
+            send()(QcMsg::StartMining{*m_miningPos});
         }
     }
 
@@ -282,14 +282,14 @@ void QcHandActions::tickLauncher(const QcContentRegistry &content, double server
     const bool wasDrawing = m_launcher.drawing();
     m_launcher.tick(m_view.inventory.heldDefinition(content), m_view.inventory.inventory().selectedHotbarSlot(), serverTicks);
     if (wasDrawing && !m_launcher.drawing()) {
-        m_send(QcMsg::DrawLauncher{QcMsg::DrawLauncher::Action::Cancel});
+        send()(QcMsg::DrawLauncher{QcMsg::DrawLauncher::Action::Cancel});
     }
 }
 
 void QcHandActions::dropDraw()
 {
     if (m_launcher.release()) {
-        m_send(QcMsg::DrawLauncher{QcMsg::DrawLauncher::Action::Cancel});
+        send()(QcMsg::DrawLauncher{QcMsg::DrawLauncher::Action::Cancel});
     }
 }
 
@@ -314,7 +314,7 @@ QcHandActions::HandEffect QcHandActions::useOnEntity(const QcContentRegistry &co
     // player in or opens its screen; a villager opens its trading screen (decision E-414).
     const QcClientEntity targeted = m_view.entities.all().value(*m_targetEntity);
     if (takesEveryUse(content, targeted, m_view.prediction.intent().sneak)) {
-        m_send(QcMsg::UseEntity{*m_targetEntity});
+        send()(QcMsg::UseEntity{*m_targetEntity});
         return HandEffect::UsedEntity;
     }
 
@@ -323,7 +323,7 @@ QcHandActions::HandEffect QcHandActions::useOnEntity(const QcContentRegistry &co
     // (decisions E-057, E-293); other items act on the block behind it.
     const auto creature = m_view.entities.all().constFind(*m_targetEntity);
     if (item && creature != m_view.entities.all().constEnd() && usesOnCreature(content, *creature, *item)) {
-        m_send(QcMsg::UseEntity{creature.key()});
+        send()(QcMsg::UseEntity{creature.key()});
         return HandEffect::Use;
     }
     return HandEffect::None;
@@ -351,7 +351,7 @@ QcHandActions::HandEffect QcHandActions::useLauncher(const QcItemDefinition &ite
     const QcInventory &inventory = m_view.inventory.inventory();
     const std::optional<QcMessage> message = m_launcher.use(m_view.inventory.heldItem(), item, inventory, content, m_gameMode.rules().infiniteItems);
     if (message) {
-        m_send(*message);
+        send()(*message);
     }
     // A throw swings the arm from the start (swingAfter gives 0), a draw leaves the swing as it is.
     constexpr int unchanged = -1;
@@ -394,7 +394,7 @@ QcHandActions::HandEffect QcHandActions::use(const QcClientWorld &world, const Q
     // eats the food (decision E-292) or drinks the bottle.
     const bool fed = m_target && takesHeld(targetDefinition, item, m_view.prediction.intent().sneak) && QcRaycast::isWithinReach(eye, m_target->block);
     if (item && QcClientLauncher::consumes(*item, m_target.has_value()) && !opensScreen && !fed) {
-        m_send(QcMsg::ConsumeItem{});
+        send()(QcMsg::ConsumeItem{});
         return HandEffect::Use;
     }
 
@@ -402,13 +402,13 @@ QcHandActions::HandEffect QcHandActions::use(const QcClientWorld &world, const Q
         // A backpack used in the air opens in the hand (decision E-833); the server answers with its
         // screen, so it shows like a block's.
         if (item && item->opensFromHand) {
-            m_send(QcMsg::ConsumeItem{});
+            send()(QcMsg::ConsumeItem{});
             return HandEffect::UsedBlock;
         }
         // A glass bottle fills from a nearby cloud with a bottle item, wherever it is aimed
         // (decision E-1402); the server knows the clouds, so the arm waits for it.
         if (item && item->bottles) {
-            m_send(QcMsg::ConsumeItem{});
+            send()(QcMsg::ConsumeItem{});
             return HandEffect::Handled;
         }
         return HandEffect::None;
@@ -421,7 +421,7 @@ QcHandActions::HandEffect QcHandActions::use(const QcClientWorld &world, const Q
     // anyway: no request and no notice.
     if (!opensScreen && !fed && !permitted(world, content, QcAdventureRules::Action::PlaceOn, target.block)) {
         if (item && item->food > 0) {
-            m_send(QcMsg::ConsumeItem{});
+            send()(QcMsg::ConsumeItem{});
             return HandEffect::Use;
         }
         return item ? HandEffect::Refused : HandEffect::None;
@@ -430,7 +430,7 @@ QcHandActions::HandEffect QcHandActions::use(const QcClientWorld &world, const Q
     const QcVec3 hit = hitInside(target);
     const QcPlayerInput &intent = m_view.prediction.intent();
     const quint32 sequence = predictPlacement(world, content, target, hit);
-    m_send(QcMsg::UseItem{target.block, target.face, hit, sequence, QcMsg::UseItem::View{intent.yaw, intent.pitch}});
+    send()(QcMsg::UseItem{target.block, target.face, hit, sequence, QcMsg::UseItem::View{intent.yaw, intent.pitch}});
     return HandEffect::UsedBlock;
 }
 
@@ -522,11 +522,11 @@ bool QcHandActions::repeatsUse(const QcClientWorld &world, const QcContentRegist
     return !placementForecast(world, content, *m_target, hitInside(*m_target)).isEmpty();
 }
 
-void QcHandActions::endUse(QcMsg::DrawLauncher::Action action, bool send)
+void QcHandActions::endUse(QcMsg::DrawLauncher::Action action, bool tell)
 {
     m_useHeld = false;
-    if (m_launcher.release() && send) {
-        m_send(QcMsg::DrawLauncher{action});
+    if (m_launcher.release() && tell) {
+        send()(QcMsg::DrawLauncher{action});
     }
 }
 
@@ -536,6 +536,6 @@ QcHandActions::HandEffect QcHandActions::attack()
         return HandEffect::None;
     }
 
-    m_send(QcMsg::AttackEntity{*m_targetEntity});
+    send()(QcMsg::AttackEntity{*m_targetEntity});
     return HandEffect::Swing;
 }

@@ -84,6 +84,7 @@ private:
     // Turns the bottles of `machine` and uses up one ingredient.
     void finishBrew(Machine &machine) const;
 
+    // NOLINT(qc-member-access): a pointer set in the constructor and never reassigned.
     std::shared_ptr<const QcContentRegistry> m_content;
     // Per ingredient: what it makes of each potion item; the first recipe in load order counts.
     QHash<QcItemId, QHash<QcItemId, QcItemId>> m_steps;

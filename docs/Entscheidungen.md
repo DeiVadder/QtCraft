@@ -8168,7 +8168,7 @@ Name und Aussehen sind eigen (Schattendrache, Schattenkristall, Schattenflamme, 
 - **Schrumpfen:** `radiusOnUse` ändert den Radius je erreichtem Körper (Vorbild: je Körper, die späteren in derselben Prüfung mit dem kleineren Radius); was die Wolke verlor, steht in `QcProjectile::shrunk`. Unter 0,5 m Radius geht jede Wolke (`QcLingerDefinition::lasts`), auch die des Drachen (die nie so klein wird). Den Radius samt Schrumpfen bekommt der Client wie bisher als `health`.
 - **Werfer:** Die Wolke erreicht auch ihren Werfer wie im Vorbild; `sparesShooter` (neu, Standard aus) behalten die beiden Wolken des Drachen, wie sie es vorher taten. Die Wirkungen der Wolke eines Spielers sind seine (`QcStatusEffect::giver`), wie beim Wurftrank (E-1236).
 - **Nicht gespeichert:** Wolken bleiben `transient` wie die des Drachen; eine Wolke lebt höchstens 30 s. Abweichung: Im Vorbild überdauert sie Speichern und Entladen. Speichern hieße ein neuer Teil im Entitätsformat (`QcEntityCodec` steht bei 597 von 600 Zeilen).
-- **Aussehen:** Der Client zeigt jede Wolke mit den vorhandenen violetten Teilchen (`QcParticleKind::DragonBreath`). Abweichung: Im Vorbild hat die Wolke die Farbe des Tranks; Teilchen und Klänge gehören einem anderen Paket, dort braucht es die Farbe am Geschoss (z. B. über das `item` der Wolke, den Verweiltrank).
+- **Aussehen:** Seit 91.3b zeigt der Client die Wolke eines Verweiltranks in der Farbe des Tranks (Teilchen `entity_effect`, E-1406, Farbe über `liquidColour` des Verweiltranks, E-1407); die Wolken des Drachen bleiben violetter Atem. Klänge der Wolke gibt es weiter nicht.
 - **Protokoll:** unverändert (113).
 
 ## E-1402 Glasflasche in der Wolke des Drachen (Paket 91.3) — `QcCloudBottling`, `QcLingerDefinition::bottle`, `QcHandActions::use`
@@ -8187,7 +8187,7 @@ Name und Aussehen sind eigen (Schattendrache, Schattenkristall, Schattenflamme, 
 
 ## E-1404 Fortschritt, Handbuch und Vorführstation (Paket 91.3) — `bottled_breath.json`, `lingering_station.json`, `brewing.json`
 
-- **Fortschritt** „Pfefferminz gesucht“ / „Mint Wanted“ (`bottled_breath`, Aufgabe, Auslöser `item_obtained` mit `shade_breath`, Handbuch Kapitel Brauen). Vorbild: `end/dragon_breath` („You Need a Mint“), Eltern dort „Free the End“ (`end/kill_dragon`). Den gibt es bei uns noch nicht, darum Eltern `enter_end`; kommt „Free the End“, wechselt die Eltern-Angabe. Weitere Fortschritte des Vorbilds gehören nicht zu Verweiltränken (getränkte Pfeile haben keinen eigenen).
+- **Fortschritt** „Pfefferminz gesucht“ / „Mint Wanted“ (`bottled_breath`, Aufgabe, Auslöser `item_obtained` mit `shade_breath`, Handbuch Kapitel Brauen). Vorbild: `end/dragon_breath` („You Need a Mint“), Eltern dort „Free the End“ (`end/kill_dragon`). Eltern bei uns ebenso `kill_dragon` („Befreie das Ende“, Paket 91.2). Weitere Fortschritte des Vorbilds gehören nicht zu Verweiltränken (getränkte Pfeile haben keinen eigenen).
 - **Handbuch:** neuer Abschnitt „Verweiltränke“ (`brewing.lingering`) nach „Länger, stärker, geworfen, umgekehrt“, dessen alter Satz zu Verweiltränken entfällt; die Beschreibungen von Verweiltrank, getränktem Pfeil und Schattenatem und der Abschnitt „Getränkte Pfeile“ im Bogenschießen nennen den Verweiltrank.
 - **Vorführstation** „Verweiltränke“ (`lingering_station`, Reihenfolge 125): ein Braustand mit vier Schattenatem, Glutstaub und drei Wurftränken (er braut gleich; die Flaschen fallen heraus, solange Atem übrig ist), eine Truhe mit Schattenatem, Glasflaschen, Verweiltränken, Pfeilen und Bogen neben einer Werkbank, und ein Spender mit Verweiltränken der Regeneration, den ein Knopf eine Wolke werfen lässt.
 
@@ -8216,11 +8216,38 @@ Aus der Erinnerung an das Vorbild (Java-Ausgabe, `AreaEffectCloud`, `ThrownPotio
 | Stapel des Atems | 64 (nie zu haben) | 64 | Vorbild, sicher |
 | Getränkte Pfeile | 8 um einen Wurftrank | 8 um einen Verweiltrank | Vorbild, sicher; E-1403 |
 | Klang beim Füllen | – | Füllen wie Wasser | **Abweichung**, eigener Klang im Vorbild (E-1402) |
-| Farbe der Wolke | – | violett wie der Atem | **Abweichung**, Trankfarbe im Vorbild (E-1401) |
+| Farbe der Wolke | – | violett wie der Atem; seit 91.3b Trankfarbe | Vorbild, sicher (E-1406, E-1407) |
 | Wolke speichern | – | nein | **Abweichung**, das Vorbild speichert sie (E-1401) |
-| Eltern des Fortschritts | – | `enter_end` | **Abweichung**, „Free the End“ fehlt (E-1404) |
+| Eltern des Fortschritts | – | `kill_dragon` | wie Vorbild (E-1404) |
 
 **Nebenfund (nicht geändert):** Wurftränke verschonen ihren Werfer (`QcServerProjectiles::splashPlayers` und `splashCreatures` lassen den Schützen aus); im Vorbild trifft ein Wurftrank auch den Werfer, wenn er im Radius steht.
+
+## E-1406 Teilchen der Verweilwolke eines Tranks (Paket 91.3b) — `QcParticleKind::EntityEffect`, `QcAtmosphereParticles::breathe`, `QcParticleLook::lift`
+
+- **Lösung:** Die Wolke eines Verweiltranks bringt Teilchen der neuen Art `entity_effect` (Vorbild `SpellParticle` der `AreaEffectCloud`), so dicht wie der Atem (E-1392): 1 je m² und Tick, gleich über die Scheibe verteilt (Abstand √u · r), auf der Höhe der Wolke, in Ruhe. Sie leben ⌊8 / (0,2 + 0,8u)⌋ Ticks (8–40, Mittel rund 16), steigen mit 1,6 m/s² (Vorbild 0,004 Blöcke je Tick²; neues Feld `QcParticleLook::lift`) und verlieren je Tick 4 % ihrer Geschwindigkeit (0,96), steigen also in ihrem Leben rund 0,3–0,5 m. Größe 1,75 Flocken (0,21 m; Vorbild 0,75 × Standardteilchen, 0,15–0,3 m breit). Sie leuchten nicht selbst (wie im Vorbild); ihre Farbe ist die des Tranks (E-1407).
+- **Budget:** Atem und Trankteilchen teilen den eigenen Anteil der Wolken (3000 über den 4000 der Umgebung, E-1392); dünner wird eine Trankwolke erst ab rund 7,7 m Radius (π r² · 16,09 > 3000). Bei Radius 3: 28 je Tick, rund 450 zugleich.
+- **Wolke ohne Farbe:** Hat das Item der Wolke keine `liquidColour` (die Wolken des Drachen: `shade_breath`), bleibt es der Atem von 94.1 mit seinen Werten.
+- **Nicht nachgebaut:** die wartende Wolke (Vorbild: 2 Teilchen jeden zweiten Tick nahe der Mitte, jedes zweite weiß; der Client kennt das Warten nicht, wie E-1392), Klänge, die Bildfolge des Vorbilds (großer Funke zum Punkt; hier ein runder Punkt, der aus- und einblendet).
+
+| Wert | alt | neu | Quelle |
+|------|-----|-----|--------|
+| Teilchen der Trankwolke | Atem (`dragon_breath`, violett) | `entity_effect` in Trankfarbe | Vorbild, sicher |
+| Dichte | 1 je m² und Tick | 1 je m² und Tick | Vorbild (`ceil(π r²)`), sicher |
+| Höhe | 0–0,2 m über der Mitte | auf der Mitte | Vorbild, sicher |
+| Anfangsgeschwindigkeit | seitlich bis ±1,5 m/s | 0 | Vorbild, sicher |
+| Leben | 20–100 Ticks | 8–40 Ticks (8 / (0,2 + 0,8u)) | Vorbild, sicher |
+| Steigen | 0,2 m/s | aus Ruhe 1,6 m/s², Reibung 0,96 je Tick | Vorbild, ziemlich sicher |
+| Größe | 1,5 Flocken | 1,75 Flocken (0,21 m) | Vorbild 0,15–0,3 m, ziemlich sicher |
+| Selbstlicht | 0,8 | 0 | Vorbild, ziemlich sicher |
+| Budget | 3000 für Atem | 3000 für Atem und Trankteilchen | eigener Wert (Vorbild 16 384 je Art) |
+
+## E-1407 Farbe der Wolke: Trankfarbe über `liquidColour`, Protokoll 118 (Paket 91.3b) — `QcItemDefinition::liquidColour`, `QcPotionGenerator`, `QcItemSerializer`, `QcPrecipitationDrop`
+
+- **Entscheidung des Menschen (2026-11-14):** „Weg 2 mit liquidColour, Protokoll 117“; die Koordination hat die Nummer danach auf 118 gesetzt, weil 117 an Paket 91.2 geht. Verworfen: die Farbe aus `secondary` der prozeduralen Textur des Items lesen (ohne Protokolländerung, hinge aber an einem Texturdetail und fiele bei einer Bild-Textur eines Packs aus).
+- **Item-Feld:** `liquidColour` (`"#rrggbb"`, optional) ist die Farbe der Flüssigkeit eines Items. `QcPotionGenerator` setzt sie auf jedem Trank (Trink-, Wurf-, Verweiltrank) und getränkten Pfeil; ein Mod kann sie auf eigene Items schreiben. Sie reist im Inhalt-Sync (`QcItemSerializer`), daher **Protokoll 118** (114–116 vergeben, 117 gehört Paket 91.2).
+- **Mischung wie im Vorbild** (`PotionContents.getColor`): die eigene Farbe des Tranks, sonst der Mittelwert der Farben seiner Effekte, gewichtet mit der Stufe (Vorbild: Verstärker + 1), je Kanal abgerundet; ohne Effekt Wasserblau `#385dc6`. Bisher nahm der Generator die Farbe des **ersten** Effekts. Dieselbe Farbe ist `secondary` der Textur der Flasche und des Pfeils; im Grundspiel hat kein Trank mehrere Effekte, darum ändert sich keine Textur. Beispiel Meister der Schildkröte (Langsamkeit IV `#5a6c81`, Resistenz III `#99453a`): `#755b62`.
+- **Client:** Die Wolke ist ein Geschoss, dessen `item` (Verweiltrank) der Client schon kennt (`QcClientEntity::item`); `QcRenderBridge` gibt dessen `liquidColour` an `QcAtmosphereParticles::breathe`. Ohne Farbe: violetter Atem.
+- **Farbe je Teilchen:** `QcAtmosphereParticles::Particle::colour` (optional) tritt an die Stelle der Palettenfarbe seiner Art; die Instanz des Niederschlags (`QcPrecipitationDrop`) wächst von 16 auf 20 Byte um `red`, `green`, `blue`, `tinted`, die `precipitation.vert` als vierte Eingabe liest (Selbstlicht bleibt das der Art). Die Farben des Atems streuen weiter nicht je Teilchen (E-1392 nannte das als möglich; 94.1 hält seine Werte, offen für den Menschen).
 
 
 ## E-1445 Regen und Schnee halten mit schnellem Flug mit: Teilchen wickeln um das Auge (Paket 102.6) — `QcPrecipitationField::carried`, `test_precipitation_flight`

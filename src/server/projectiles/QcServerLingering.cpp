@@ -63,7 +63,10 @@ void QcServerLingering::tick()
         }
     }
     // Only the clouds that are still there keep their bodies.
-    m_next.removeIf([&clouds](const auto &entry) { return !clouds.contains(static_cast<quint32>(entry.key() >> 32U)); });
+    QHash<quint64, quint64> times = next();
+    setNext({});
+    times.removeIf([&clouds](const auto &entry) { return !clouds.contains(static_cast<quint32>(entry.key() >> 32U)); });
+    setNext(std::move(times));
 }
 
 void QcServerLingering::apply(QcProjectile &cloud, const QcLingerDefinition &linger)
@@ -71,36 +74,50 @@ void QcServerLingering::apply(QcProjectile &cloud, const QcLingerDefinition &lin
     const quint32 spared = linger.sparesShooter ? cloud.shooter : 0;
     const bool byPlayer = std::ranges::any_of(m_state.clients(), [&cloud](const auto &client) { return client->id == cloud.shooter; });
     const quint32 giver = byPlayer ? cloud.shooter : 0;
-    const QcVec3 centre = cloud.motion.position;
-    // Each body reached shrinks the cloud (radiusOnUse): the ones after it need the smaller radius.
-    const auto reaches = [&](double distance) { return linger.lasts(cloud.age, cloud.shrunk) && distance <= linger.radiusAt(cloud.age, cloud.shrunk); };
+    reachCreatures(cloud, linger, spared, giver);
+    reachPlayers(cloud, linger, spared, giver);
+}
 
+void QcServerLingering::reachCreatures(QcProjectile &cloud, const QcLingerDefinition &linger, quint32 spared, quint32 giver)
+{
     // Giving an effect may remove a creature from the list it was found in: give after the search.
     QList<std::pair<quint32, double>> creatures;
     for (const QcCreature &mob : m_state.entities().creatures().mobs()) {
         const std::optional<QcAabb> box = mob.dormant || mob.id == spared ? std::nullopt : m_state.entities().boxOf(mob);
-        if (box && level(centre, linger, *box)) {
-            creatures.append({mob.id, sideways(centre, mob.motion.position)});
+        if (box && level(cloud.motion.position, linger, *box)) {
+            creatures.append({mob.id, sideways(cloud.motion.position, mob.motion.position)});
         }
     }
     for (const auto &[id, distance] : std::as_const(creatures)) {
-        if (reaches(distance) && due(cloud.id, id, linger.reapplySeconds)) {
+        if (reaches(cloud, linger, distance) && due(cloud.id, id, linger.reapplySeconds)) {
             for (const QcPotionEffect &effect : linger.effects) {
                 QcServerEffects::giveCreature(m_state.content(), m_state.entities().creatures(), id, statusOf(linger, effect, giver));
             }
             cloud.shrunk -= linger.radiusOnUse;
         }
     }
+}
 
+void QcServerLingering::reachPlayers(QcProjectile &cloud, const QcLingerDefinition &linger, quint32 spared, quint32 giver)
+{
     for (const auto &client : m_state.clients()) {
         const std::optional<QcAabb> box = client->hasBody() && client->id != spared ? m_state.entities().boxOf(*client) : std::nullopt;
-        if (box && level(centre, linger, *box) && reaches(sideways(centre, client->motion.position)) && due(cloud.id, client->id, linger.reapplySeconds)) {
+        if (!box || !level(cloud.motion.position, linger, *box)) {
+            continue;
+        }
+        if (reaches(cloud, linger, sideways(cloud.motion.position, client->motion.position)) && due(cloud.id, client->id, linger.reapplySeconds)) {
             for (const QcPotionEffect &effect : linger.effects) {
                 QcServerEffects::givePlayer(m_state, *client, statusOf(linger, effect, giver));
             }
             cloud.shrunk -= linger.radiusOnUse;
         }
     }
+}
+
+bool QcServerLingering::reaches(const QcProjectile &cloud, const QcLingerDefinition &linger, double distance)
+{
+    // Each body reached shrinks the cloud (radiusOnUse): the ones after it need the smaller radius.
+    return linger.lasts(cloud.age, cloud.shrunk) && distance <= linger.radiusAt(cloud.age, cloud.shrunk);
 }
 
 QcStatusEffect QcServerLingering::statusOf(const QcLingerDefinition &linger, const QcPotionEffect &effect, quint32 giver) const
@@ -127,9 +144,13 @@ bool QcServerLingering::due(quint32 cloud, quint32 body, double reapplySeconds)
 {
     const quint64 now = m_state.clock().tick();
     const quint64 key = keyOf(cloud, body);
-    if (m_next.value(key, 0) > now) {
+    if (next().value(key, 0) > now) {
         return false;
     }
-    m_next.insert(key, now + static_cast<quint64>(std::lround(reapplySeconds / QcPhysics::tickDuration)));
+    // Taken out and put back, so the table is not shared and grows in place.
+    QHash<quint64, quint64> times = next();
+    setNext({});
+    times.insert(key, now + static_cast<quint64>(std::lround(reapplySeconds / QcPhysics::tickDuration)));
+    setNext(std::move(times));
     return true;
 }

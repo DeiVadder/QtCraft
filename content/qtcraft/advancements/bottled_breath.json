@@ -1,6 +1,6 @@
 {
     "name": "bottled_breath",
-    "parent": "enter_end",
+    "parent": "kill_dragon",
     "icon": "shade_breath",
     "frame": "task",
     "handbook": "chapter:brewing",

@@ -24,13 +24,14 @@ bool QcCloudBottling::fill(QcServerClient &client)
     }
     const QcVec3 grow{QcLingerDefinition::bottleReach, QcLingerDefinition::bottleReach, QcLingerDefinition::bottleReach};
     QcProjectile *cloud = cloudIn({box->min - grow, box->max + grow});
-    if (!cloud) {
+    const QcProjectileDefinition *definition = cloud ? m_state.content().projectile(cloud->type) : nullptr;
+    if (!definition || !definition->linger) {
         return false;
     }
 
     cloud->shrunk += QcLingerDefinition::bottleShrink;
     m_sounds.play(QString::fromLatin1(QcSoundKeys::bucketFill), cloud->motion.position);
-    m_inventory.exchangeHeld(client, m_state.content().projectile(cloud->type)->linger->bottle);
+    m_inventory.exchangeHeld(client, definition->linger->bottle);
     m_inventory.send(client);
     return true;
 }
