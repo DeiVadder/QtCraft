@@ -148,7 +148,8 @@ struct QcStructureDefinition
     };
 
     /*! \brief An item frame or painting hung when the world is made (decision E-797, the
-        showcase's station): on \c {face} of the block behind cell \c {at} (a painting's lower
+        showcase's station) or when a chunk of an end city's ship first arrives (decision E-1376):
+        on \c {face} of the block behind cell \c {at} (a painting's lower
         left cell), from \c {item}; a frame holds \c {held} turned by \c {rotation} eighths, a
         painting shows the motif \c {motif}. The JSON keys are the field names. \qcfields */
     struct Hanging
@@ -353,7 +354,8 @@ struct QcStructureDefinition
     QList<Loot> loot;
     /*! Texts of signs (\c {"signs"}). */
     QList<Sign> signs;
-    /*! Item frames and paintings (\c {"hangings"}); only showcase structures may have them. */
+    /*! Item frames and paintings (\c {"hangings"}); the showcase and the end cities hang them
+        (decision E-1376), other generators leave them out. */
     QList<Hanging> hangings;
     /*! Variation where villages and the terrain generator (surface) place the structure;
         elsewhere it is placed as it is (\c {"choices"}, \c {"parts"}). \qcshared */

@@ -116,10 +116,17 @@ private:
     void parseAdventure();
     void parseExtras();
 
+    // The reader of the JSON object, which also collects the first error.
+    QcJsonFieldReader &reader() { return m_reader; }
+    // The palette's keys: character to index in the definition's palette.
+    const QHash<QChar, qint16> &keys() const { return m_keys; }
+    void setKeys(QHash<QChar, qint16> palette) { m_keys = std::move(palette); }
+
     const QJsonObject &m_json;
     const QString &m_namespace;
     QcJsonFieldReader m_reader;
     QHash<QChar, qint16> m_keys;
+    // NOLINT(qc-member-access): the definition being built: each parse step fills its own part, read() hands it out
     Structure m_structure;
 };
 
@@ -127,19 +134,21 @@ void StructureReader::parsePalette()
 {
     const QJsonObject palette = m_json.value(u"palette"_s).toObject();
     if (!m_json.value(u"palette"_s).isObject() || palette.isEmpty() || palette.size() > Structure::maxPaletteEntries) {
-        m_reader.fail(u"'palette' must be an object with 1 to %1 entries"_s.arg(Structure::maxPaletteEntries));
+        reader().fail(u"'palette' must be an object with 1 to %1 entries"_s.arg(Structure::maxPaletteEntries));
         return;
     }
 
+    QHash<QChar, qint16> paletteKeys;
     for (auto it = palette.constBegin(); it != palette.constEnd(); ++it) {
         const QString state = it.value().isString() ? QcStructureParser::qualifiedStateName(it.value().toString(), m_namespace) : QString();
         if (it.key().size() != 1 || it.key() == u" "_s || state.isEmpty()) {
-            m_reader.fail(u"palette entry '%1' needs a single character other than space and a block name"_s.arg(it.key()));
+            reader().fail(u"palette entry '%1' needs a single character other than space and a block name"_s.arg(it.key()));
             return;
         }
-        m_keys.insert(it.key().front(), static_cast<qint16>(m_structure.palette.size()));
+        paletteKeys.insert(it.key().front(), static_cast<qint16>(m_structure.palette.size()));
         m_structure.palette.append(state);
     }
+    setKeys(std::move(paletteKeys));
 }
 
 // The size of the layers: every layer has the same rows, every row the same length.
@@ -177,11 +186,11 @@ bool StructureReader::parseRow(const QString &row, QcBlockPos start)
         if (row[x] == u' ') {
             continue;
         }
-        if (!m_keys.contains(row[x])) {
-            m_reader.fail(u"layer %1 uses '%2', which the palette does not define"_s.arg(start.y).arg(row[x]));
+        if (!keys().contains(row[x])) {
+            reader().fail(u"layer %1 uses '%2', which the palette does not define"_s.arg(start.y).arg(row[x]));
             return false;
         }
-        m_structure.cells[m_structure.cellIndex(x, start.y, start.z)] = m_keys.value(row[x]);
+        m_structure.cells[m_structure.cellIndex(x, start.y, start.z)] = keys().value(row[x]);
     }
     return true;
 }
@@ -190,7 +199,7 @@ void StructureReader::parseLayers()
 {
     const QJsonArray layers = m_json.value(u"layers"_s).toArray();
     if (!measureLayers(layers)) {
-        m_reader.fail(u"'layers' must be 1 to %1 layers of equally many rows of equal length (at most %1 each)"_s.arg(Structure::maxSize));
+        reader().fail(u"'layers' must be 1 to %1 layers of equally many rows of equal length (at most %1 each)"_s.arg(Structure::maxSize));
         return;
     }
 
@@ -207,23 +216,23 @@ void StructureReader::parseLayers()
 
 void StructureReader::parseMobs()
 {
-    const QJsonArray mobs = extraArray(m_json, u"mobs"_s, m_reader);
+    const QJsonArray mobs = extraArray(m_json, u"mobs"_s, reader());
     for (const auto &entry : mobs) {
         const QJsonObject object = entry.toObject();
         const QString mob = QcContentNames::qualify(object.value(u"mob"_s).toString(), m_namespace);
         const std::optional<QcVec3> at = readPoint(object.value(u"at"_s), m_structure);
         if (mob.isEmpty() || !at) {
-            m_reader.fail(u"'mobs' entries need 'mob' and 'at' inside the structure"_s);
+            reader().fail(u"'mobs' entries need 'mob' and 'at' inside the structure"_s);
             return;
         }
-        QcJsonFieldReader entryReader{object, m_reader.context + u" mobs"_s, {}};
+        QcJsonFieldReader entryReader{object, reader().context + u" mobs"_s, {}};
         const bool confined = entryReader.boolean(u"confined"_s, false);
         const QString owner = entryReader.string(u"owner"_s);
         const bool sitting = entryReader.boolean(u"sitting"_s, true);
         const bool noAi = entryReader.boolean(u"noAi"_s, false);
         const int children = entryReader.integer(u"children"_s, 0, 0, QcFamilyDefinition::maxChildrenLimit);
-        m_reader.adopt(entryReader);
-        if (!m_reader.ok()) {
+        reader().adopt(entryReader);
+        if (!reader().ok()) {
             return;
         }
         m_structure.mobs.append({mob, *at, confined, owner, sitting, noAi, children});
@@ -233,14 +242,14 @@ void StructureReader::parseMobs()
 void StructureReader::parseStands()
 {
     constexpr qsizetype maxProperties = 32;
-    const QJsonArray stands = extraArray(m_json, u"stands"_s, m_reader);
+    const QJsonArray stands = extraArray(m_json, u"stands"_s, reader());
     for (const auto &entry : stands) {
         const QJsonObject object = entry.toObject();
         const std::optional<QcVec3> at = readPoint(object.value(u"at"_s), m_structure);
         const double yaw = object.value(u"yaw"_s).toDouble(0.0);
         const QJsonArray properties = object.value(u"properties"_s).toArray();
         if (!at || !std::isfinite(yaw) || properties.size() > maxProperties) {
-            m_reader.fail(u"'stands' entries need 'at' inside the structure, a 'yaw' and at most %1 'properties'"_s.arg(maxProperties));
+            reader().fail(u"'stands' entries need 'at' inside the structure, a 'yaw' and at most %1 'properties'"_s.arg(maxProperties));
             return;
         }
 
@@ -282,19 +291,19 @@ void StructureReader::parseStands()
 
 void StructureReader::parseContents()
 {
-    const QJsonArray contents = extraArray(m_json, u"contents"_s, m_reader);
+    const QJsonArray contents = extraArray(m_json, u"contents"_s, reader());
     for (const auto &entry : contents) {
         const QJsonObject object = entry.toObject();
         const std::optional<QcBlockPos> at = readCell(object.value(u"at"_s), m_structure);
         const QJsonArray items = object.value(u"items"_s).toArray();
         if (!at || items.size() > Structure::maxItemsPerContainer) {
-            m_reader.fail(u"'contents' entries need 'at' inside the structure and at most %1 'items'"_s.arg(Structure::maxItemsPerContainer));
+            reader().fail(u"'contents' entries need 'at' inside the structure and at most %1 'items'"_s.arg(Structure::maxItemsPerContainer));
             return;
         }
 
         const QString name = object.value(u"name"_s).toString();
         if (name.size() > QcItemData::maxNameLength) {
-            m_reader.fail(u"a 'contents' name has at most %1 characters"_s.arg(QcItemData::maxNameLength));
+            reader().fail(u"a 'contents' name has at most %1 characters"_s.arg(QcItemData::maxNameLength));
             return;
         }
         QStringList effects;
@@ -303,14 +312,14 @@ void StructureReader::parseContents()
             effects.append(effect.isString() ? QcContentNames::qualify(effect.toString(), m_namespace) : QString());
         }
         if (effects.size() > 2 || effects.contains(QString())) {
-            m_reader.fail(u"a 'contents' entry names at most two 'effects' (a beacon's primary and secondary one), each a name"_s);
+            reader().fail(u"a 'contents' entry names at most two 'effects' (a beacon's primary and secondary one), each a name"_s);
             return;
         }
         Structure::Contents placed{*at, {}, name, effects};
         for (const auto &item : items) {
             const std::optional<Structure::Stack> stack = readStack(item, m_namespace);
             if (!stack) {
-                m_reader.fail(u"'items' entries need 'item', a 'count' of 1 to 64, a short 'name' and valid 'enchantments'"_s);
+                reader().fail(u"'items' entries need 'item', a 'count' of 1 to 64, a short 'name' and valid 'enchantments'"_s);
                 return;
             }
             placed.items.append(*stack);
@@ -321,14 +330,14 @@ void StructureReader::parseContents()
 
 void StructureReader::parseLabels()
 {
-    const QJsonArray labels = extraArray(m_json, u"labels"_s, m_reader);
+    const QJsonArray labels = extraArray(m_json, u"labels"_s, reader());
     for (const auto &entry : labels) {
         const QJsonObject object = entry.toObject();
         const std::optional<QcVec3> at = readPoint(object.value(u"at"_s), m_structure);
         const QString text = object.value(u"text"_s).toString();
         const QString detail = object.value(u"detail"_s).toString();
         if (!at || text.isEmpty() || text.size() > 256 || detail.size() > 256) {
-            m_reader.fail(u"'labels' entries need 'at' inside the structure and a 'text' (at most 256 characters)"_s);
+            reader().fail(u"'labels' entries need 'at' inside the structure and a 'text' (at most 256 characters)"_s);
             return;
         }
         m_structure.labels.append({*at, text, detail, object.value(u"heading"_s).toBool(false)});
@@ -338,14 +347,14 @@ void StructureReader::parseLabels()
 // "minecarts": [x, y, z] for a plain cart or {"at": [x, y, z], "item": "chest_minecart"}.
 void StructureReader::parseCarts()
 {
-    const QJsonArray entries = extraArray(m_json, u"minecarts"_s, m_reader);
+    const QJsonArray entries = extraArray(m_json, u"minecarts"_s, reader());
     for (const auto &entry : entries) {
         const QJsonObject object = entry.toObject();
         const std::optional<QcBlockPos> cell = readCell(entry.isObject() ? object.value(u"at"_s) : entry, m_structure);
         const QString item = QcContentNames::qualify(entry.isObject() ? object.value(u"item"_s).toString(u"qtcraft:minecart"_s) : u"qtcraft:minecart"_s,
                                                      m_namespace);
         if (!cell || item.isEmpty()) {
-            m_reader.fail(u"'minecarts' entries must be [x, y, z] cells inside the structure or objects with 'at' and 'item'"_s);
+            reader().fail(u"'minecarts' entries must be [x, y, z] cells inside the structure or objects with 'at' and 'item'"_s);
             return;
         }
         m_structure.minecarts.append({*cell, item});
@@ -356,14 +365,14 @@ void StructureReader::parseCarts()
 // at a point inside the structure.
 void StructureReader::parseBoats()
 {
-    const QJsonArray entries = extraArray(m_json, u"boats"_s, m_reader);
+    const QJsonArray entries = extraArray(m_json, u"boats"_s, reader());
     for (const auto &entry : entries) {
         const QJsonObject object = entry.toObject();
         const std::optional<QcVec3> at = readPoint(object.value(u"at"_s), m_structure);
         const QString item = QcContentNames::qualify(object.value(u"item"_s).toString(), m_namespace);
         const double yaw = object.value(u"yaw"_s).toDouble(0.0);
         if (!at || item.isEmpty() || !std::isfinite(yaw)) {
-            m_reader.fail(u"'boats' entries need 'at' inside the structure, an 'item' and a 'yaw'"_s);
+            reader().fail(u"'boats' entries need 'at' inside the structure, an 'item' and a 'yaw'"_s);
             return;
         }
         m_structure.boats.append({*at, item, static_cast<float>(yaw)});
@@ -374,23 +383,23 @@ void StructureReader::parseBoats()
 // "dungeon_chest"} (decisions E-520, E-521).
 void StructureReader::parseSpawnersAndLoot()
 {
-    const QJsonArray spawners = extraArray(m_json, u"spawners"_s, m_reader);
+    const QJsonArray spawners = extraArray(m_json, u"spawners"_s, reader());
     for (const auto &entry : spawners) {
         const QJsonObject object = entry.toObject();
         const std::optional<QcBlockPos> cell = readCell(object.value(u"at"_s), m_structure);
         const QString mob = QcContentNames::qualify(object.value(u"mob"_s).toString(), m_namespace);
         // An invalid name qualifies to nothing.
         if (!cell || mob.isEmpty()) {
-            m_reader.fail(u"'spawners' entries need 'at' inside the structure and a valid 'mob' name"_s);
+            reader().fail(u"'spawners' entries need 'at' inside the structure and a valid 'mob' name"_s);
             return;
         }
         m_structure.spawners.append({*cell, mob, object.value(u"confined"_s).toBool(false)});
     }
-    const QJsonArray loot = extraArray(m_json, u"loot"_s, m_reader);
+    const QJsonArray loot = extraArray(m_json, u"loot"_s, reader());
     for (const auto &entry : loot) {
         std::optional<QcStructureDefinition::Loot> chest = QcStructureVariationParser::readLoot(entry.toObject(), m_structure, m_namespace);
         if (!chest) {
-            m_reader.fail(u"'loot' entries need 'at' inside the structure and a valid 'table' name"_s);
+            reader().fail(u"'loot' entries need 'at' inside the structure and a valid 'table' name"_s);
             return;
         }
         m_structure.loot.append(std::move(*chest));
@@ -402,7 +411,7 @@ void StructureReader::parseSpawnersAndLoot()
 // optionally its colour, one of the 16 dye colours (decision E-830).
 void StructureReader::parseSigns()
 {
-    const QJsonArray signs = extraArray(m_json, u"signs"_s, m_reader);
+    const QJsonArray signs = extraArray(m_json, u"signs"_s, reader());
     for (const auto &entry : signs) {
         const QJsonObject object = entry.toObject();
         const std::optional<QcBlockPos> cell = readCell(object.value(u"at"_s), m_structure);
@@ -411,7 +420,7 @@ void StructureReader::parseSigns()
                               return line.isString() && line.toString().size() <= QcSignText::maxLineLength;
                           });
         if (!cell || !fits) {
-            m_reader.fail(u"'signs' entries need 'at' inside the structure and 'lines': at most 4 strings of 32 characters"_s);
+            reader().fail(u"'signs' entries need 'at' inside the structure and 'lines': at most 4 strings of 32 characters"_s);
             return;
         }
         const QJsonValue colorValue = object.value(u"color"_s);
@@ -419,7 +428,7 @@ void StructureReader::parseSigns()
                                              : colorValue.isString()  ? QcSignText::colorOfDye(colorValue.toString())
                                                                       : std::nullopt;
         if (!color) {
-            m_reader.fail(u"'signs' entry 'color' must be one of the 16 dye colours, not %1"_s.arg(
+            reader().fail(u"'signs' entry 'color' must be one of the 16 dye colours, not %1"_s.arg(
                 QString::fromUtf8(QJsonDocument(QJsonArray{colorValue}).toJson(QJsonDocument::Compact))));
             return;
         }
@@ -434,8 +443,9 @@ void StructureReader::parseSigns()
 // "hangings": {"at": [x, y, z], "face": "north", "item": "item_frame", "held": "apple", "rotation":
 // 0 to 7} or {..., "item": "painting", "motif": "valley"}: item frames and paintings hung when the
 // world is made (decision E-797); the face is one of the block faces' names. A frame holding a
-// filled map may add "map": [east, south], which map of a wall map it shows (decision E-811). Only
-// the showcase hangs them (QcWorldSetup), so a structure without "showcase" may not have them.
+// filled map may add "map": [east, south], which map of a wall map it shows (decision E-811); only
+// the showcase makes maps, so only its structures may. The showcase (QcWorldSetup) and the end
+// cities' templates (QcChunkFurnishing, decision E-1376) hang them; other generators leave them out.
 void StructureReader::parseHangings()
 {
     static constexpr std::array<std::pair<QStringView, QcBlockFace>, 6> faces = {{{u"east", QcBlockFace::East},
@@ -444,11 +454,7 @@ void StructureReader::parseHangings()
                                                                                    {u"down", QcBlockFace::Down},
                                                                                    {u"south", QcBlockFace::South},
                                                                                    {u"north", QcBlockFace::North}}};
-    if (m_json.contains(u"hangings"_s) && !m_structure.showcase) {
-        m_reader.fail(u"only showcase structures may have 'hangings'"_s);
-        return;
-    }
-    const QJsonArray entries = extraArray(m_json, u"hangings"_s, m_reader);
+    const QJsonArray entries = extraArray(m_json, u"hangings"_s, reader());
     for (const auto &entry : entries) {
         const QJsonObject object = entry.toObject();
         const std::optional<QcBlockPos> cell = readCell(object.value(u"at"_s), m_structure);
@@ -456,7 +462,7 @@ void StructureReader::parseHangings()
         const auto face = std::ranges::find(faces, QStringView(faceName), &std::pair<QStringView, QcBlockFace>::first);
         const int rotation = object.value(u"rotation"_s).toInt(0);
         if (!cell || face == faces.end() || object.value(u"item"_s).toString().isEmpty() || rotation < 0 || rotation > 7) {
-            m_reader.fail(u"'hangings' entries need 'at' inside the structure, a 'face', an 'item' and a 'rotation' of 0 to 7"_s);
+            reader().fail(u"'hangings' entries need 'at' inside the structure, a 'face', an 'item' and a 'rotation' of 0 to 7"_s);
             return;
         }
         const QString held = object.value(u"held"_s).toString();
@@ -466,11 +472,11 @@ void StructureReader::parseHangings()
             const int east = offset.at(0).toInt(-1);
             const int south = offset.at(1).toInt(-1);
             if (offset.size() != 2 || east < 0 || east > 3 || south < 0 || south > 3) {
-                m_reader.fail(u"'map' of a hanging is [east, south], each 0 to 3"_s);
+                reader().fail(u"'map' of a hanging is [east, south], each 0 to 3"_s);
                 return;
             }
-            if (held.isEmpty() || object.contains(u"motif"_s)) {
-                m_reader.fail(u"'map' belongs to an item frame with a filled map as 'held', not to a painting"_s);
+            if (held.isEmpty() || object.contains(u"motif"_s) || !m_structure.showcase) {
+                reader().fail(u"'map' belongs to an item frame of a showcase structure with a filled map as 'held', not to a painting"_s);
                 return;
             }
             map = QPoint(east, south);
@@ -492,13 +498,13 @@ void StructureReader::parseAdventure()
         return;
     }
     if (!value.isObject() || !m_structure.showcase) {
-        m_reader.fail(u"'adventure' must be an object, and only showcase structures may have it"_s);
+        reader().fail(u"'adventure' must be an object, and only showcase structures may have it"_s);
         return;
     }
 
     const QcAdventureRules::Read written = QcAdventureRules::fromJson(value.toObject());
     if (!written.problems.isEmpty()) {
-        m_reader.fail(u"'adventure': "_s + written.problems.constFirst());
+        reader().fail(u"'adventure': "_s + written.problems.constFirst());
         return;
     }
 
@@ -511,7 +517,7 @@ void StructureReader::parseAdventure()
             QStringList blocks = written.rules.blocks(action, item);
             std::ranges::transform(blocks, blocks.begin(), qualify);
             if (!m_structure.adventure.allow(action, qualify(item), blocks)) {
-                m_reader.fail(u"'adventure' lists are too long"_s);
+                reader().fail(u"'adventure' lists are too long"_s);
                 return;
             }
         }
@@ -526,20 +532,20 @@ void StructureReader::parseExtras()
     parseStands();
     parseContents();
     parseLabels();
-    m_structure.updates += parseCells(m_json, u"updates"_s, m_structure, m_reader);
-    m_structure.growing += parseCells(m_json, u"growing"_s, m_structure, m_reader);
+    m_structure.updates += parseCells(m_json, u"updates"_s, m_structure, reader());
+    m_structure.growing += parseCells(m_json, u"growing"_s, m_structure, reader());
     parseCarts();
     parseBoats();
     parseSpawnersAndLoot();
     parseSigns();
     parseHangings();
-    m_structure.choices = QcStructureVariationParser::parseChoices(m_json, m_reader, m_namespace);
-    m_structure.generatorChanges = QcStructureVariationParser::parseGeneratorChanges(m_json, m_structure, m_reader, m_namespace);
-    if (m_reader.ok()) {
-        m_structure.parts = QcStructureVariationParser::parseParts(m_json, m_keys, m_structure, m_reader);
+    m_structure.choices = QcStructureVariationParser::parseChoices(m_json, reader(), m_namespace);
+    m_structure.generatorChanges = QcStructureVariationParser::parseGeneratorChanges(m_json, m_structure, reader(), m_namespace);
+    if (reader().ok()) {
+        m_structure.parts = QcStructureVariationParser::parseParts(m_json, keys(), m_structure, reader());
     }
 
-    QcStructureSiteParser::Site site = QcStructureSiteParser::parseSite(m_json, m_structure, m_reader, m_namespace);
+    QcStructureSiteParser::Site site = QcStructureSiteParser::parseSite(m_json, m_structure, reader(), m_namespace);
     m_structure.groundLayer = site.groundLayer;
     m_structure.surface = std::move(site.surface);
     m_structure.guardians = std::move(site.guardians);
@@ -548,32 +554,32 @@ void StructureReader::parseExtras()
 
 QcResult<QcStructureDefinition> StructureReader::read()
 {
-    m_structure.name = m_reader.name(u"name"_s, m_namespace);
+    m_structure.name = reader().name(u"name"_s, m_namespace);
     if (m_structure.name.isEmpty()) {
-        return qcError(m_reader.ok() ? u"structure: 'name' is required"_s : m_reader.error);
+        return qcError(reader().ok() ? u"structure: 'name' is required"_s : reader().error);
     }
 
-    m_reader.context = u"structure '%1'"_s.arg(m_structure.name);
-    m_structure.translationKey = m_reader.string(u"translation"_s, QcContentFields::translationKey(u"structure"_s, m_structure.name));
-    m_reader.nestedObject(u"showcase"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
+    reader().context = u"structure '%1'"_s.arg(m_structure.name);
+    m_structure.translationKey = reader().string(u"translation"_s, QcContentFields::translationKey(u"structure"_s, m_structure.name));
+    reader().nestedObject(u"showcase"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
         m_structure.showcase = true;
         m_structure.showcaseOrder = nested.integer(u"order"_s, 0, -10000, 10000);
         m_structure.showcaseFromFront = nested.boolean(u"front"_s, false);
     });
-    m_reader.nestedObject(u"mineshaft"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
+    reader().nestedObject(u"mineshaft"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
         m_structure.mineshaftWeight = nested.integer(u"weight"_s, 1, 1, 1000);
     });
 
     parsePalette();
-    if (m_reader.ok()) {
+    if (reader().ok()) {
         parseLayers();
     }
-    if (m_reader.ok()) {
+    if (reader().ok()) {
         parseExtras();
     }
 
-    if (!m_reader.ok()) {
-        return qcError(m_reader.error);
+    if (!reader().ok()) {
+        return qcError(reader().error);
     }
     return std::move(m_structure);
 }

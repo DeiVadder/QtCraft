@@ -59,10 +59,16 @@ private:
     void addLookout(const QcShowcaseArea &area, int front);
     void addLabel(const QcWorldLabel &label);
     void warn(const QString &warning) { m_warnings.append(warning); }
+    void warn(const QStringList &found) { m_warnings.append(found); }
+    // The blocks of the ground from the bottom up, the top one the surface.
+    const QList<QcBlockId> &groundColumn() const { return m_groundColumn; }
+    // The lookout before each area, or null when the content has none.
+    const std::shared_ptr<const QcStructure> &lookout() const { return m_lookout; }
 
     const QcContentRegistry &m_content;
     QStringList m_warnings;
     QList<QcBlockId> m_groundColumn;
     std::shared_ptr<const QcStructure> m_lookout;
+    // NOLINT(qc-member-access): the layout being built: each add step appends its part, build() hands it out
     QcShowcasePlan m_plan;
 };

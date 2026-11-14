@@ -199,7 +199,7 @@ private slots:
             const QcChunkFurnishing furnishing = end.furnishingIn(pos);
             chestsFurnished += static_cast<int>(furnishing.chests.size());
             sentriesFurnished += static_cast<int>(furnishing.residents.size());
-            QCOMPARE(end.hasResidentsIn(pos), !furnishing.residents.isEmpty());
+            QCOMPARE(end.hasResidentsIn(pos), !furnishing.residents.isEmpty() || !furnishing.hangings.isEmpty());
             for (const QcChunkFurnishing::Chest &chest : furnishing.chests) {
                 QCOMPARE(chest.lootTable, u"qtcraft:end_city_treasure"_s);
             }

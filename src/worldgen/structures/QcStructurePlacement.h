@@ -29,9 +29,9 @@ public:
     /*! Returns the quarter turns clockwise, 0 to 3 (the constructor wraps any count). */
     int turns() const { return m_turns; }
     /*! Returns the extent along world x after turning. */
-    int sizeX() const { return m_turns % 2 == 0 ? m_structure->sizeX() : m_structure->sizeZ(); }
+    int sizeX() const { return turns() % 2 == 0 ? structure().sizeX() : structure().sizeZ(); }
     /*! Returns the extent along world z after turning. */
-    int sizeZ() const { return m_turns % 2 == 0 ? m_structure->sizeZ() : m_structure->sizeX(); }
+    int sizeZ() const { return turns() % 2 == 0 ? structure().sizeZ() : structure().sizeX(); }
     /*! Returns whether the turned footprint covers any column of \a chunk. */
     bool overlaps(QcChunkPos chunk) const;
 
@@ -40,8 +40,13 @@ public:
     /*! Returns the world position of the local point \a local (cell centres map to cell
         centres). */
     QcVec3 toWorld(const QcVec3 &local) const;
+    /*! Returns the item frame or painting \a local of the structure hung in the world (decision
+        E-797): its cell in the world, a wall face turned with the structure, a frame on a floor
+        or ceiling with its item turned instead (two eighths per quarter turn, clockwise seen from
+        above); a framed map keeps north where it is (decision E-811). */
+    [[nodiscard]] QcStructureDefinition::Hanging toWorld(QcStructureDefinition::Hanging local) const;
     /*! Returns the middle of the structure's floor in the world, the place /locate names. */
-    QcBlockPos middle() const { return toWorld(QcBlockPos{m_structure->sizeX() / 2, m_structure->groundLayer + 1, m_structure->sizeZ() / 2}); }
+    QcBlockPos middle() const { return toWorld(QcBlockPos{structure().sizeX() / 2, structure().groundLayer + 1, structure().sizeZ() / 2}); }
     /*! Returns the state the local cell \a local gets in the world, turned; std::nullopt keeps
         what is there. */
     [[nodiscard]] std::optional<QcBlockId> worldBlock(QcBlockPos local) const;

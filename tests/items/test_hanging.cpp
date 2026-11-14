@@ -394,15 +394,21 @@ private slots:
         QVERIFY(countOf(item("qtcraft:item_frame")) >= 1);
     }
 
-    void onlyShowcaseStructuresHangThings()
+    // Every structure may hang frames (the showcase, the end cities' ship, decision E-1376); only
+    // the showcase's may frame maps of a wall map.
+    void structuresHangThingsOnlyTheShowcaseFramesMaps()
     {
         const auto parse = [](const QByteArray &extra) {
             const QByteArray text = QByteArray("{\"name\": \"a\", \"palette\": {\"#\": \"stone\"}, \"layers\": [[\"#\"]], ") + extra + "}";
             return QcStructureParser::parseStructure(QJsonDocument::fromJson(text).object(), u"qtcraft"_s);
         };
         const QByteArray hanging = "\"hangings\": [{\"at\": [0, 0, 0], \"face\": \"north\", \"item\": \"item_frame\", \"rotation\": 0}]";
-        QVERIFY(!parse(hanging));
-        const QcResult<QcStructureDefinition> shown = parse(QByteArray("\"showcase\": {\"order\": 1}, ") + hanging);
+        const QcResult<QcStructureDefinition> plain = parse(hanging);
+        QVERIFY2(plain, qPrintable(plain ? QString() : plain.error()));
+        QCOMPARE(plain->hangings.size(), 1);
+        const QByteArray map = "\"hangings\": [{\"at\": [0, 0, 0], \"face\": \"north\", \"item\": \"item_frame\", \"held\": \"filled_map\", \"rotation\": 0, \"map\": [0, 0]}]";
+        QVERIFY(!parse(map));
+        const QcResult<QcStructureDefinition> shown = parse(QByteArray("\"showcase\": {\"order\": 1}, ") + map);
         QVERIFY2(shown, qPrintable(shown ? QString() : shown.error()));
         QCOMPARE(shown->hangings.size(), 1);
     }

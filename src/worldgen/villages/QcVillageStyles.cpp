@@ -53,7 +53,7 @@ QList<QcVillageStyle::Road> QcVillageStyles::resolveRoads(const QList<QcVillageR
         const std::optional<QcBlockId> block = content.stateId(entry.block);
         const std::optional<QcBlockId> step = entry.step.isEmpty() ? std::optional<QcBlockId>(qcAirBlockId) : content.stateId(entry.step);
         if (!block || !step) {
-            m_warnings.append(u"village style '%1': unknown road block '%2' or step '%3'"_s.arg(style, entry.block, entry.step));
+            warn(u"village style '%1': unknown road block '%2' or step '%3'"_s.arg(style, entry.block, entry.step));
         }
         if (block) {
             roads.append({*block, step.value_or(qcAirBlockId), entry.weight});
@@ -71,7 +71,7 @@ QList<QcVillageStyle::Crop> QcVillageStyles::resolveCrops(const QList<QcWeighted
         const QcBlockDefinition &definition = content.block(block);
         const QcBlockProperty *stages = definition.crop.isCrop() ? definition.property(definition.crop.property) : nullptr;
         if (!stages) {
-            m_warnings.append(u"village style '%1': '%2' is no crop, left out"_s.arg(style, entry.block));
+            warn(u"village style '%1': '%2' is no crop, left out"_s.arg(style, entry.block));
             continue;
         }
 
@@ -108,7 +108,7 @@ std::optional<QcVillageStyle::Stilts> QcVillageStyles::resolveStilts(const QcVil
     const std::optional<QcBlockId> stair = content.stateId(entry.stair);
     const bool turns = stair && content.block(*stair).property(u"facing"_s) != nullptr;
     if (!post || !turns) {
-        m_warnings.append(u"village style '%1': unknown stilt post '%2' or stairs '%3', left out"_s.arg(definition.name, entry.post, entry.stair));
+        warn(u"village style '%1': unknown stilt post '%2' or stairs '%3', left out"_s.arg(definition.name, entry.post, entry.stair));
         return std::nullopt;
     }
     return QcVillageStyle::Stilts{*post, content.withProperty(*stair, u"facing"_s, u"north"_s), entry.height, entry.spacing, entry.maxDepth,
@@ -131,7 +131,7 @@ QcVillageStyle::Wetland QcVillageStyles::fitWetland(QcVillageStyle::Wetland wetl
         --wetland.margin;
     }
     if (wetland.reach() < wanted) {
-        m_warnings.append(u"village style '%1': the wetland reaches %2 blocks, but villages of radius %3 keep only %4 to their region's edge; "
+        warn(u"village style '%1': the wetland reaches %2 blocks, but villages of radius %3 keep only %4 to their region's edge; "
                          u"it reaches %5"_s.arg(style).arg(wanted).arg(settings.radius).arg(room).arg(wetland.reach()));
     }
     return wetland;
@@ -142,7 +142,7 @@ QcBlockId QcVillageStyles::wetlandPlant(const QcContentRegistry &content, const 
 {
     const std::optional<QcBlockId> plant = name.isEmpty() ? std::optional<QcBlockId>(qcAirBlockId) : content.stateId(name);
     if (!plant) {
-        m_warnings.append(u"village style '%1': unknown wetland plant '%2', none"_s.arg(style, name));
+        warn(u"village style '%1': unknown wetland plant '%2', none"_s.arg(style, name));
     }
     return plant.value_or(qcAirBlockId);
 }
@@ -157,7 +157,7 @@ std::optional<QcVillageStyle::Wetland> QcVillageStyles::resolveWetland(const QcV
     }
     const std::optional<QcBlockId> bottom = content.stateId(wetland.bottom);
     if (!bottom) {
-        m_warnings.append(u"village style '%1': unknown wetland bottom '%2', no wetland"_s.arg(definition.name, wetland.bottom));
+        warn(u"village style '%1': unknown wetland bottom '%2', no wetland"_s.arg(definition.name, wetland.bottom));
         return std::nullopt;
     }
 
@@ -204,13 +204,13 @@ const QcVillageStyle *QcVillageStyles::forBiome(const QcBiomeDefinition &biome) 
         return nullptr;
     }
     const qsizetype index = m_byBiome.value(biome.name, m_fallback);
-    return index >= 0 ? &m_styles[index] : nullptr;
+    return index >= 0 ? &styles()[index] : nullptr;
 }
 
 const QcVillageStyle *QcVillageStyles::named(const QString &name) const
 {
     const auto it = m_byName.constFind(name);
-    return it != m_byName.cend() ? &m_styles[*it] : nullptr;
+    return it != m_byName.cend() ? &styles()[*it] : nullptr;
 }
 
 std::optional<QcVillageStyle> QcVillageStyles::resolve(const QcVillageStyleDefinition &definition, const QcContentRegistry &content)
@@ -223,7 +223,7 @@ std::optional<QcVillageStyle> QcVillageStyles::resolve(const QcVillageStyleDefin
     const std::optional<QcBlockId> foundation = content.stateId(definition.foundationBlock);
     std::optional<QcVillageStyle::Piece> centre = piece(single(definition.centre), definition, content);
     if (style.roads.isEmpty() || style.branchRoads.isEmpty() || !foundation || !centre) {
-        m_warnings.append(u"village style '%1': unknown path, foundation or centre, left out"_s.arg(definition.name));
+        warn(u"village style '%1': unknown path, foundation or centre, left out"_s.arg(definition.name));
         return std::nullopt;
     }
     style.foundation = *foundation;
@@ -292,7 +292,7 @@ std::optional<QcVillageStyle::Piece> QcVillageStyles::piece(const QcVillagePiece
         const std::optional<QcBlockId> deck = content.stateId(style.palette.value(entry.jetty.deck, entry.jetty.deck));
         const std::optional<QcBlockId> post = content.stateId(style.palette.value(entry.jetty.post, entry.jetty.post));
         if (!deck || !post) {
-            m_warnings.append(u"village style '%1': unknown jetty block, piece left out"_s.arg(style.name));
+            warn(u"village style '%1': unknown jetty block, piece left out"_s.arg(style.name));
             return std::nullopt;
         }
         piece.deck = *deck;
@@ -308,7 +308,7 @@ std::optional<QcVillageStyle::Blueprint> QcVillageStyles::blueprint(const QStrin
 {
     const QcStructureDefinition *definition = content.worldgen().structure(name);
     if (!definition) {
-        m_warnings.append(u"village style '%1': unknown structure '%2'"_s.arg(style.name, name));
+        warn(u"village style '%1': unknown structure '%2'"_s.arg(style.name, name));
         return std::nullopt;
     }
 
@@ -317,16 +317,16 @@ std::optional<QcVillageStyle::Blueprint> QcVillageStyles::blueprint(const QStrin
     // server when the chunk is first seen, which villages do not have.
     const bool extras = !definition->stands.isEmpty() || !definition->contents.isEmpty() || !definition->labels.isEmpty()
                         || !definition->updates.isEmpty() || !definition->growing.isEmpty() || !definition->minecarts.isEmpty()
-                        || !definition->spawners.isEmpty();
+                        || !definition->spawners.isEmpty() || !definition->hangings.isEmpty();
     if (extras) {
-        m_warnings.append(u"village style '%1': structure '%2' has contents, armour stands, labels, minecarts, updates or growing "
-                         u"saplings, which villages leave out"_s.arg(style.name, name));
+        warn(u"village style '%1': structure '%2' has contents, armour stands, labels, minecarts, updates, growing "
+                         u"saplings or hangings, which villages leave out"_s.arg(style.name, name));
     }
 
     QcPieceVariation::Resolved variation = QcPieceVariation::resolve(swapped(*definition, style), content);
-    m_warnings.append(QcPieceVariation::warningsOf(variation));
+    warn(QcPieceVariation::warningsOf(variation));
     if (!variation) {
-        m_warnings.append(u"village style '%1': %2"_s.arg(style.name, variation.error().error));
+        warn(u"village style '%1': %2"_s.arg(style.name, variation.error().error));
         return std::nullopt;
     }
 
@@ -351,11 +351,11 @@ QcVillageStyles::Spots QcVillageStyles::spotsOf(const QcStructure &structure) co
         if (!block) {
             continue;
         }
-        if (m_blocks.isBell(*block)) {
+        if (blocks().isBell(*block)) {
             found.bell = at;
-        } else if (m_blocks.isBedHead(*block)) {
+        } else if (blocks().isBedHead(*block)) {
             spots.append(QcVillageSpot{at, {}});
-        } else if (const QString kind = m_blocks.workstationKind(*block); !kind.isEmpty()) {
+        } else if (const QString kind = blocks().workstationKind(*block); !kind.isEmpty()) {
             spots.append(QcVillageSpot{at, kind});
         }
     }

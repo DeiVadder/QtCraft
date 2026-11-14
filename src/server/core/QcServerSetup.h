@@ -22,5 +22,13 @@ void apply(QcServerState &state, QcBlockUpdateQueue &updates, const QcWorldSetup
     rules, which are the world's and belong to the overworld's generator. The way a dimension
     other than the overworld is set up the first time it opens (decision E-988). */
 void applyContents(QcServerState &state, QcBlockUpdateQueue &updates, const QcWorldSetup &setup);
+/*! Fills the chest or machine of \a contents in \a state with its stacks from the first slot on
+    (an item \c {air} keeps its slot empty, an unknown item is reported and left out, stacks beyond
+    the slots are left out), names it and gives a beacon its effects; a cell without a chest or
+    machine is reported. Also for a generator's furnishing (decision E-1376). */
+void fill(QcServerState &state, const QcWorldSetup::Contents &contents);
+/*! Hangs the item frame or painting \a hanging in \a state, one without wall, room or a known item
+    reported and left out (no wall maps). Also for a generator's furnishing (decision E-1376). */
+void hang(QcServerState &state, const QcWorldSetup::Hanging &hanging);
 
 } // namespace QcServerSetup

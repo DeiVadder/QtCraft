@@ -18,8 +18,8 @@
     model's template, so the planner's offsets fit them.
 
     A template the content lacks or with another size is a warning, and the cities are left out
-    (complete() is false); only the ship may be missing (it comes with package 92.3b): its piece
-    is then planned but writes nothing. Thread-safe once built. */
+    (complete() is false); only the ship may be missing (a mod without one): its piece is then
+    planned but writes nothing. Thread-safe once built. */
 class QcEndCityTemplates
 {
 public:

@@ -1,6 +1,6 @@
 {
     "name": "high_flight",
-    "parent": "enter_end",
+    "parent": "end_city",
     "icon": "shade_wings",
     "frame": "goal",
     "handbook": "chapter:end",

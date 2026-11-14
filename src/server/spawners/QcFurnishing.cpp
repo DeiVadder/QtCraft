@@ -8,6 +8,7 @@
 #include "server/bees/QcBeehives.h"
 #include "server/bees/QcServerBees.h"
 #include "server/core/QcServerLogging.h"
+#include "server/core/QcServerSetup.h"
 #include "server/core/QcServerState.h"
 #include "server/minecarts/QcMinecartMotion.h"
 
@@ -120,7 +121,7 @@ std::optional<QcChunkFurnishing> furnishingDue(QcServerState &state, QcChunkPos 
     return furnishing;
 }
 
-// Fills the chests and spawners and puts the carts of `furnishing` in the chunk at `pos`.
+// Fills the chests, spawners and machines and puts the carts of `furnishing` in the chunk at `pos`.
 void placeThings(QcServerState &state, const QcChunkFurnishing &furnishing, QcChunkPos pos)
 {
     for (const QcChunkFurnishing::Chest &chest : furnishing.chests) {
@@ -138,6 +139,27 @@ void placeThings(QcServerState &state, const QcChunkFurnishing &furnishing, QcCh
             placeCart(state, cart);
         }
     }
+    for (const QcStructureDefinition::Contents &contents : furnishing.contents) {
+        if (contents.at.chunk() == pos) {
+            QcServerSetup::fill(state, contents);
+        }
+    }
+}
+
+// Stands the residents of `furnishing` in the chunk at `pos` and hangs its item frames: they come
+// once, with the chunk (decisions E-1089, E-1376), so wings taken from a ship's frame stay taken.
+void placeOnce(QcServerState &state, const QcChunkFurnishing &furnishing, QcChunkPos pos)
+{
+    for (const QcChunkFurnishing::Resident &resident : furnishing.residents) {
+        if (resident.at.chunk() == pos) {
+            placeResident(state, resident);
+        }
+    }
+    for (const QcStructureDefinition::Hanging &hanging : furnishing.hangings) {
+        if (hanging.at.chunk() == pos) {
+            QcServerSetup::hang(state, hanging);
+        }
+    }
 }
 
 } // namespace
@@ -152,11 +174,7 @@ void furnish(QcServerState &state, QcChunkPos pos)
     }
     populateNests(state, pos);
     placeThings(state, *furnishing, pos);
-    for (const QcChunkFurnishing::Resident &resident : furnishing->residents) {
-        if (resident.at.chunk() == pos) {
-            placeResident(state, resident);
-        }
-    }
+    placeOnce(state, *furnishing, pos);
     state.world().blockEntityExtras().noteFurnished(pos);
 }
 

@@ -56,7 +56,7 @@ struct QcEndCityPiece
         FatTowerMiddle,
         /*! The crown of a fat tower, with chests. */
         FatTowerTop,
-        /*! The ship hanging off a bridge (its blocks come with package 92.3b). */
+        /*! The ship hanging off a bridge, with the wings in a frame (decision E-1375). */
         Ship,
     };
 

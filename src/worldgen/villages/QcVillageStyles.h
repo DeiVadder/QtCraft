@@ -205,7 +205,7 @@ public:
     const QStringList &warnings() const { return m_warnings; }
 
     /*! Returns whether no style resolved. */
-    bool isEmpty() const { return m_styles.isEmpty(); }
+    bool isEmpty() const { return styles().isEmpty(); }
     /*! Returns the style of \a biome: the one that names it, else the fallback; null for biomes
         without villages or when no style fits. */
     const QcVillageStyle *forBiome(const QcBiomeDefinition &biome) const;
@@ -226,7 +226,12 @@ public:
     [[nodiscard]] Spots spotsOf(const QcStructure &structure) const;
 
 private:
-    // The parts of resolving a style; what they leave out goes to m_warnings.
+    // Notes what resolving the styles left out or changed (warnings()).
+    void warn(const QString &warning) { m_warnings.append(warning); }
+    void warn(const QStringList &found) { m_warnings.append(found); }
+    // The resolved styles, in the order of their definitions.
+    const QList<QcVillageStyle> &styles() const { return m_styles; }
+    // The parts of resolving a style; what they leave out goes to warnings().
     [[nodiscard]] std::optional<QcVillageStyle> resolve(const QcVillageStyleDefinition &definition, const QcContentRegistry &content);
     // A kind with its blueprints, rules and jetty; std::nullopt when no blueprint resolves.
     [[nodiscard]] std::optional<QcVillageStyle::Piece> piece(const QcVillagePiece &entry, const QcVillageStyleDefinition &style,

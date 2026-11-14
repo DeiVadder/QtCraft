@@ -52,7 +52,7 @@ public:
     /*! Returns whether the content has the templates of the cities. */
     [[nodiscard]] bool enabled() const { return templates().complete(); }
     /*! Stands the demonstration city with its first house at \a start on a deck of end stone,
-        clear of \a keepClear. */
+        clear of \a keepClear, with a ship floating east of it (decision E-1378). */
     void setDemonstration(QcBlockPos start, QcXzRect keepClear);
 
     /*! Returns the plan of the city whose first house stands at \a start turned \a turns, its
@@ -67,9 +67,10 @@ public:
     [[nodiscard]] std::optional<QList<std::shared_ptr<const QcEndCityPlan>>> plannedIn(QcXzRect area) const;
     /*! Writes the cells of the cities in \a chunk, a demonstration city's deck of \a deckBlock. */
     void build(QcChunk &chunk, QcBlockId deckBlock) const;
-    /*! Returns the chests and the shellwards on guard in the chunk \a pos. */
+    /*! Returns the chests, the shellwards on guard, the contents of machines and the item frames
+        in the chunk \a pos. */
     [[nodiscard]] QcChunkFurnishing furnishingIn(QcChunkPos pos) const;
-    /*! Returns whether a shellward stands guard in the chunk \a pos. */
+    /*! Returns whether a shellward stands guard or an item frame hangs in the chunk \a pos. */
     [[nodiscard]] bool hasResidentsIn(QcChunkPos pos) const;
     /*! Returns whether a city holds the cell \a at, from the plans made so far; none while a
         region near it is not planned yet. */
@@ -90,6 +91,8 @@ private:
     // Where the region's city starts, if it has one: on the islands high enough, in its biomes.
     [[nodiscard]] std::optional<Site> siteOf(int regionX, int regionZ) const;
     [[nodiscard]] std::shared_ptr<const QcEndCityPlan> planRegion(int regionX, int regionZ) const;
+    // Adds a ship east of the demonstration city `plan`, whose own plan has none.
+    void addDemonstrationShip(QcEndCityPlan &plan) const;
     // The top of the outer islands' rock at `x`, `z` minus one (the role model's first occupied
     // height); -1 over the void.
     [[nodiscard]] int groundAt(const QcEndIslandField &field, int x, int z) const;

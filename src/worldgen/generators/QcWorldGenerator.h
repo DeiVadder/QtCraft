@@ -99,8 +99,8 @@ public:
         Q_UNUSED(pos);
         return {};
     }
-    /*! Returns whether furnishingIn() gives the chunk \a pos creatures, which a chunk does not show
-        by its blocks (decision E-1089). */
+    /*! Returns whether furnishingIn() gives the chunk \a pos creatures or item frames, which a
+        chunk does not show by its blocks (decisions E-1089, E-1376). */
     [[nodiscard]] virtual bool hasResidentsIn(QcChunkPos pos) const
     {
         Q_UNUSED(pos);
