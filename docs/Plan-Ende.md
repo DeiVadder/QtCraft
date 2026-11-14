@@ -185,6 +185,14 @@ Es gibt schon: Kupfer, Spaghetti-Tunnel und Hallen mit Säulen, Lavaseen und Hö
 | 101.4 | Amethyst-Geoden: Schale aus glattem Basalt und Calcit, knospender Amethyst, vier Knospenstufen bis zum Cluster, Klang; Fernrohr (Zoom), getöntes Glas | 101.1, 100.2 (Calcit) | M |
 | 101.5 | Leuchtflechte, Leucht-Tintenfisch (Leuchttinte: leuchtende Schilder, Leucht-Rahmen), Kerzen in 16 Farben und Kerzenkuchen (Wabe aus 98), Blitzableiter | 101.1, 98.2 | M |
 
+### Etappe 102: Nether-Nacharbeiten
+
+Nacharbeiten aus dem Spielen des Menschen, 2026-11-14.
+
+| Paket | Inhalt | Braucht | Größe |
+|-------|--------|---------|-------|
+| 102.6 | Regen und Schnee halten mit schnellem Flug mit (Kreativflug, Flügel um 30 m/s): Teilchen, die die Kiste um das Auge seitlich verlassen, kommen auf der Gegenseite in gleicher Höhe wieder herein, beim Steigen oder Sinken in derselben Säule am anderen Ende der Höhe; ist die neue Säule bedeckt, startet ein neues Teilchen irgendwo in der Kiste (E-1445, `test_precipitation_flight`) | – | S |
+
 ### Etappe 96: Aufräumen des Codes vor dem Release
 
 Mensch 2026-11-11: „Wir brauchen am Ende eine Etappe, wo ein Agent explizit durch den Code geht, Duplikate von Funktionen, Klassen und Structs findet und behebt und eventuell Dateien in Unterordnern neu ordnet, wenn es Sinn macht.“ Nach allen Inhaltspaketen der 1.2.0, vor dem Release 94.3. Die Prüfungen (`check-duplicates.py`, `check-duplicate-structs.py`, E-942/E-975) finden nur wörtliche Klone ab 10 Zeilen und Structs mit gleichen Feldern; diese Etappe sucht von Hand nach dem, was sie nicht sehen: Funktionen mit gleicher Aufgabe unter anderem Namen, parallele Klassen für dieselbe Sache (je Dimension, je Wesen, je Bildschirm), fast gleiche Helfer in mehreren Bibliotheken, die nach `common` gehören, und Strukturen, die einen vorhandenen Typ nachbauen.

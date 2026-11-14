@@ -13,6 +13,8 @@ qc_add_test(test_kjut_threads SOURCES session/test_kjut_threads.cpp LIBRARIES qc
 # while the server stands and do not depend on the frame rate.
 qc_add_test(test_world_effects SOURCES session/test_world_effects.cpp LIBRARIES qc_clientcore)
 qc_add_test(test_weather_client SOURCES session/test_weather_client.cpp fixtures/QcTestWorld.h LIBRARIES qc_clientcore)
+# Rain and snow keep up with fast flight (stage 102.6, decision E-1445).
+qc_add_test(test_precipitation_flight SOURCES session/test_precipitation_flight.cpp fixtures/QcTestWorld.h LIBRARIES qc_clientcore)
 # The prediction of the local player on its own (decision E-530): reconciliation, pending inputs, riding.
 # The client session's tick thread (decision E-560): pacer and core on a fake clock, long frames of
 # the session's thread (real time), order of commands, ending sessions, the fallback without a thread.
