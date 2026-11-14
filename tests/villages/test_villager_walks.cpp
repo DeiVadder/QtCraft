@@ -506,7 +506,8 @@ private slots:
             QDataStream out(&bytes, QIODevice::WriteOnly);
             QcVillagerCodec::write(out, record);
         }
-        bytes.chop(8);
+        // The time it slept (version 3) and the offer generation (version 4).
+        bytes.chop(8 + 4);
         QDataStream previous(bytes);
         const std::optional<QcVillagerRecord> before = QcVillagerCodec::read(previous, 2);
         QVERIFY(before.has_value());
@@ -559,8 +560,8 @@ private slots:
         first.offers.clear();
         QByteArray older = written(first);
         // The offers (a count of none), the restock time and count are the fields of version 2, the
-        // time it slept that of version 3.
-        older.chop(4 + 8 + 4 + 8);
+        // time it slept that of version 3, the offer generation that of version 4.
+        older.chop(4 + 8 + 4 + 8 + 4);
         QDataStream olderIn(older);
         QcVillagerRecord defaults = record;
         defaults.offers.clear();

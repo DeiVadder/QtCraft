@@ -109,7 +109,7 @@ void write(QDataStream &stream, const QcVillagerRecord &villager)
     stream << villager.profession << static_cast<qint32>(villager.level) << static_cast<qint32>(villager.experience) << villager.look << villager.style
            << static_cast<qint32>(villager.produce);
     writeOffers(stream, villager);
-    stream << villager.sleptAt;
+    stream << villager.sleptAt << villager.offerGeneration;
 }
 
 std::optional<QcVillagerRecord> read(QDataStream &stream, quint16 fileVersion)
@@ -150,9 +150,14 @@ std::optional<QcVillagerRecord> read(QDataStream &stream, quint16 fileVersion)
     if (fileVersion >= 3) {
         stream >> villager.sleptAt;
     }
+    // Version 4 counts the professions it lost before trading (decision E-1469); older ones
+    // read 0 and keep the offers drawn from their look.
+    if (fileVersion >= 4) {
+        stream >> villager.offerGeneration;
+    }
     if (stream.status() != QDataStream::Ok || !home.valid || !work.valid || level < 1 || level > QcVillagerRecord::maxLevel || experience < 0
         || experience > QcVillagerRecord::maxExperience || produce < 0 || produce > QcVillagerRecord::maxProduce
-        || !(villager.sleptAt <= QcVillagerRecord::maxRestockTime)) {
+        || !(villager.sleptAt <= QcVillagerRecord::maxRestockTime) || villager.offerGeneration > QcVillagerRecord::maxOfferGeneration) {
         return std::nullopt;
     }
     villager.level = level;

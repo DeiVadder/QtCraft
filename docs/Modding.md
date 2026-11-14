@@ -833,7 +833,7 @@ A villager with offers opens its trading screen when a player uses it (decision 
 ```
 
 - `levels`: the experience a villager needs for each of the five levels (novice, apprentice, journeyman, expert, master), starting at 0 and rising.
-- `offersPerLevel` (1–8; a profession's own value takes its place): for each level it reached, a villager draws this many offers of that level from its profession's offers (by a stable hash of its look, the level and the offer's id, so it keeps them for good); a level with fewer offers gives all of them. Offers a villager already has stay when a mod adds offers to the level; only an offer that no longer exists is replaced by a new draw.
+- `offersPerLevel` (1–8; a profession's own value takes its place): for each level it reached, a villager draws this many offers of that level from its profession's offers (by a stable hash of its look, the level and the offer's id, so it keeps them for good); a level with fewer offers gives all of them. A villager that never traded loses its profession and its offers with its workstation, as in the role model, and draws new ones (books included) when it takes up a profession again: the hash then mixes in how often that happened (decision E-1469); once it traded it keeps both. Offers a villager already has stay when a mod adds offers to the level; only an offer that no longer exists is replaced by a new draw.
 - `restocksPerDay` (0–8) and `restockGap` (share of a day): during work time at its workstation a villager whose offers were used restocks them, at most this often a day and this far apart.
 
 A trades file (`trades/<name>.json`) lists offers of one profession:

@@ -52,6 +52,15 @@ bool canEnchant(const QcContentRegistry &content, const QcTradeBooks &books, con
     return !offer.definition.enchant || (!books.isEmpty() && content.item(offer.result.item).storesEnchantments);
 }
 
+// The seed of a villager's offers (decision E-1469): its look, mixed with its offer generation once
+// it lost a profession before its first trade; generation 0 keeps the look, so villagers saved
+// before the generation existed keep their offers.
+quint64 offerSeed(const QcVillagerRecord &villager)
+{
+    constexpr quint64 generationSalt = 0x6f66666572ull;
+    return villager.offerGeneration == 0 ? villager.look : qcMixSeed(villager.look, generationSalt + villager.offerGeneration);
+}
+
 qint64 dayOf(double worldTime)
 {
     // Bounded, so even a damaged time converts to a day without overflow.
@@ -123,9 +132,9 @@ QList<const QcVillagerTrades::Offer *> QcVillagerTrades::drawn(const QcVillagerR
     const auto saved = [&villager](const Offer *offer) {
         return std::ranges::find(villager.offers, offer->definition.id, &QcVillagerOffer::id) != villager.offers.cend();
     };
-    // Each offer's rank for this villager and level: the hash of its look, the level and the
+    // Each offer's rank for this villager and level: the hash of its offer seed, the level and the
     // offer's id, so an offer added or removed by a mod leaves the others' order alone.
-    const quint64 seed = qcMixSeed(villager.look, static_cast<quint64>(level));
+    const quint64 seed = qcMixSeed(offerSeed(villager), static_cast<quint64>(level));
     const auto rank = [seed](const Offer *offer) { return qcMixSeed(seed, qcNameSalt(offer->definition.id)); };
 
     // Saved offers stay; the free places go to the best ranked of the others.
@@ -160,7 +169,7 @@ QcVillagerTrades::Offer QcVillagerTrades::offerFor(const Offer &offer, const QcV
     if (!offer.definition.enchant) {
         return offer;
     }
-    const std::optional<QcTradeBooks::Book> book = m_books.draw(qcMixSeed(villager.look, qcNameSalt(offer.definition.id)));
+    const std::optional<QcTradeBooks::Book> book = m_books.draw(qcMixSeed(offerSeed(villager), qcNameSalt(offer.definition.id)));
     if (!book) {
         return offer;
     }

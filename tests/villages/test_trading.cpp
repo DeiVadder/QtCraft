@@ -52,7 +52,8 @@ private:
 // Trading with villagers on a server (decision E-414): opening the screen, paying and getting the
 // result, uses and restocking at the workstation, levels unlocking offers, experience for the
 // player, the screen closing on danger and distance, one trader per villager; children do not
-// trade (decision E-415). An awake villager with its head in a wall suffocates.
+// trade (decision E-415); one that never traded draws new offers from a new workstation (decision
+// E-1469). An awake villager with its head in a wall suffocates.
 class TestTrading : public QcServerTestFixture
 {
     Q_OBJECT
@@ -169,11 +170,81 @@ private:
         return farmer;
     }
 
+    // What `record` offers: each drawn offer's id with the enchantments of its result (the books).
+    QStringList offersOf(const QcVillagerRecord &record) const
+    {
+        QStringList offers;
+        for (const QcVillagerTrades::Offer *offer : trades().offersOf(record)) {
+            QString line = offer->definition.id;
+            for (const QcEnchantment &stored : trades().offerFor(*offer, record).result.enchantments()) {
+                line += u" %1 %2"_s.arg(stored.name).arg(stored.level);
+            }
+            offers.append(line);
+        }
+        return offers;
+    }
+
 private slots:
     void cleanup()
     {
         m_client.reset();
         m_server.reset();
+    }
+
+    void anUntradedVillagerDrawsNewOffersFromANewWorkstation()
+    {
+        // As in the role model (decision E-1469): a villager that never traded loses its
+        // profession and offers with its workstation, and the next one draws new offers; one that
+        // traded keeps profession and offers.
+        const quint32 entity = startWithFarmer(workPhase);
+        const auto record = [this, entity]() -> QcVillager & { return *villager(entity)->villager; };
+        const QcBlockPos station = m_feet.offset(2, 0, 2);
+        QCOMPARE(record().profession, u"qtcraft:farmer"_s);
+        QCOMPARE(record().offerGeneration, 0u);
+        trades().sync(record());
+        QVERIFY(!record().offers.isEmpty());
+
+        m_server->world().setBlock(station, qcAirBlockId);
+        ticks(25);
+        QCOMPARE(record().profession, u"qtcraft:unemployed"_s);
+        QCOMPARE(record().offerGeneration, 1u);
+        QVERIFY(record().offers.isEmpty());
+
+        // A look whose librarian offers (books included) differ between generations 1 and 2.
+        QcVillagerRecord probe = record();
+        probe.profession = u"qtcraft:librarian"_s;
+        bool differ = false;
+        for (quint32 look = 0; look < 64 && !differ; ++look) {
+            probe.look = look;
+            probe.offerGeneration = 1;
+            const QStringList earlier = offersOf(probe);
+            probe.offerGeneration = 2;
+            differ = offersOf(probe) != earlier;
+        }
+        QVERIFY(differ);
+        record().look = probe.look;
+
+        m_server->world().setBlock(station, id("qtcraft:lectern"));
+        ticks(30);
+        QCOMPARE(record().profession, u"qtcraft:librarian"_s);
+        const QStringList first = offersOf(record());
+        m_server->world().setBlock(station, qcAirBlockId);
+        ticks(25);
+        QCOMPARE(record().offerGeneration, 2u);
+        m_server->world().setBlock(station, id("qtcraft:lectern"));
+        ticks(30);
+        QCOMPARE(record().profession, u"qtcraft:librarian"_s);
+        const QStringList second = offersOf(record());
+        QVERIFY2(second != first, qPrintable(second.join(u", "_s)));
+
+        // After a trade (experience) the workstation may go: profession and offers stay.
+        record().experience = 1;
+        m_server->world().setBlock(station, qcAirBlockId);
+        ticks(25);
+        QVERIFY(!record().work);
+        QCOMPARE(record().profession, u"qtcraft:librarian"_s);
+        QCOMPARE(record().offerGeneration, 2u);
+        QCOMPARE(offersOf(record()), second);
     }
 
     void aFarmerOpensItsScreenWithItsOffers()

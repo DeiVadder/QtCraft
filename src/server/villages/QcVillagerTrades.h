@@ -27,7 +27,8 @@ struct QcVillagerSettings;
 
     A villager has, for each level it reached, up to QcTradingSettings::offersPerLevel offers of
     that level: those of its record that still exist, the free places drawn from its profession's
-    other offers of the level by a stable hash of its look, the level and the offer's id. So it
+    other offers of the level by a stable hash of its look (with its offer generation,
+    QcVillagerRecord::offerGeneration, decision E-1469), the level and the offer's id. So it
     keeps them for good (also when a mod adds or removes offers), two villagers of a profession
     can differ, and the draw is the same on every Qt version. Its record keeps the uses and
     demand of each by the offer's id (QcVillagerRecord::offers). */
@@ -60,7 +61,8 @@ public:
         first. */
     QList<const Offer *> offersOf(const QcVillagerRecord &villager) const;
     /*! Returns \a offer as \a villager makes it: unchanged, or for an enchanted book
-        (QcTradeOffer::enchant) with the book drawn by the villager's look and the offer's id
+        (QcTradeOffer::enchant) with the book drawn by the villager's look (with its offer
+        generation) and the offer's id
         (QcTradeBooks), its price as the first cost and a fifth of it as demand. So each librarian
         keeps its books, and two librarians can sell different ones. */
     Offer offerFor(const Offer &offer, const QcVillagerRecord &villager) const;

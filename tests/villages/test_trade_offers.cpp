@@ -416,6 +416,32 @@ private slots:
         QDataStream in(bytes);
         QCOMPARE(QcVillagerCodec::read(in, QcVillagerCodec::version), std::optional(villager));
 
+        // The offer generation is saved (version 4, decision E-1469); a villager of version 3
+        // reads 0 and keeps the offers of its look; one beyond the limit is damaged.
+        const QcVillagerRecord saved = villager;
+        villager.offerGeneration = 3;
+        QByteArray current;
+        {
+            QDataStream out(&current, QIODevice::WriteOnly);
+            QcVillagerCodec::write(out, villager);
+        }
+        QDataStream currentIn(current);
+        QCOMPARE(QcVillagerCodec::read(currentIn, QcVillagerCodec::version)->offerGeneration, 3u);
+        QDataStream older(bytes.chopped(static_cast<qsizetype>(sizeof(quint32))));
+        const std::optional<QcVillagerRecord> fromVersion3 = QcVillagerCodec::read(older, 3);
+        QVERIFY(fromVersion3);
+        QCOMPARE(*fromVersion3, saved);
+        QcVillagerRecord beyond = villager;
+        beyond.offerGeneration = QcVillagerRecord::maxOfferGeneration + 1;
+        QByteArray damagedGeneration;
+        {
+            QDataStream out(&damagedGeneration, QIODevice::WriteOnly);
+            QcVillagerCodec::write(out, beyond);
+        }
+        QDataStream beyondIn(damagedGeneration);
+        QVERIFY(!QcVillagerCodec::read(beyondIn, QcVillagerCodec::version));
+        villager.offerGeneration = 0;
+
         // Damaged: a restock time beyond any world time or before it began.
         for (const double time : {1e300, -5.0, qInf()}) {
             QcVillagerRecord broken = villager;
