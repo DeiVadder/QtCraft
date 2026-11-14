@@ -4,6 +4,10 @@
             "darwin-arm64": {
                 "end 42": "a920365801787b1c2ccd74240b547bd2152fd0b09daa8ad56ca76a94b7e3f508",
                 "end 7": "ba4719da14c97d039cc3a562f6500cfe5b58782d16eeb6ecab244792ccc9bf7b"
+            },
+            "winnt-x86_64": {
+                "end 42": "a920365801787b1c2ccd74240b547bd2152fd0b09daa8ad56ca76a94b7e3f508",
+                "end 7": "ba4719da14c97d039cc3a562f6500cfe5b58782d16eeb6ecab244792ccc9bf7b"
             }
         }
     },
@@ -27,6 +31,11 @@
                 "nether 42": "bfdd0bc5a169e6eac4093f3c3386539732c0cd1d16f7a615b22a02d58176bff9",
                 "nether 42 deltas": "489cd0054b9a5f4226bacb4c3acc06d956f3f639483ba213d82c3156e66f4a6d",
                 "nether 7": "309a71c7ad88034de7e299e9f06c6675cbdeee8331b1ea32d9312db6746525ef"
+            },
+            "winnt-x86_64": {
+                "nether 42": "bfdd0bc5a169e6eac4093f3c3386539732c0cd1d16f7a615b22a02d58176bff9",
+                "nether 42 deltas": "489cd0054b9a5f4226bacb4c3acc06d956f3f639483ba213d82c3156e66f4a6d",
+                "nether 7": "309a71c7ad88034de7e299e9f06c6675cbdeee8331b1ea32d9312db6746525ef"
             }
         }
     },
@@ -38,12 +47,10 @@
     ],
     "unrecordedBySeries": {
         "end": [
-            "linux-arm64",
-            "winnt-x86_64"
+            "linux-arm64"
         ],
         "nether": [
-            "linux-arm64",
-            "winnt-x86_64"
+            "linux-arm64"
         ]
     },
     "versions": {
@@ -172,6 +179,20 @@
         },
         "4": {
             "darwin-arm64": {
+                "flat default": "fb1a8b4460722c1f581a813643d8fcbd5a6d34803131ad2ea092a6c8fb081fe2",
+                "flat layers": "441ea296180b3a61f53f8bba2d6cf95f2a031a503ed86aefcf4ebad10fc57b77",
+                "terrain 1234 nest": "716069aadc333af99d92ea94d0cce1e195725f0354a68f5b7665a01731ef7d4c",
+                "terrain 20261017": "68d94d7a2fc888e81a4b6e196771119158c0c83d1f5eb798aad03f033b0db442",
+                "terrain 20261017 rivers": "85682c49e0204f3e76887edca3c07d3cd9fe709e2ec63a293fa5f422f316d313",
+                "terrain 42": "3bb25558eb4a45a4cf572a9802923eaeb0d0997f95760ac8108c2ee8669d79bc",
+                "terrain 42 changed options": "87835071a24051c30e9a2676cdc6021ee4f2ceb03379e0921f849adc9f734439",
+                "terrain 42 rivers": "251ff3908777ae93786a69d098ef5558c4e1e9b354e4f51865525450cc280b9f",
+                "terrain 7": "f53e0302da21fa806360710fb64ed689088811f371f023e01589e6fe55823bf1",
+                "terrain 7 rivers": "2e4a9c571cca1de1eac1703546e4a8ae0d7ddb98585c0ec482db1d91b6e0af20",
+                "terrain 7 wilderness": "7f4cb14aca20b83e21d5f48d7ecc141f898b5d4edfc4a2eec1b9e792c035b3ce",
+                "void default": "d404acce2c3a6ccb86fd1a4c622f22acbd0ffc481c42fbc56e8310f507c3bece"
+            },
+            "winnt-x86_64": {
                 "flat default": "fb1a8b4460722c1f581a813643d8fcbd5a6d34803131ad2ea092a6c8fb081fe2",
                 "flat layers": "441ea296180b3a61f53f8bba2d6cf95f2a031a503ed86aefcf4ebad10fc57b77",
                 "terrain 1234 nest": "716069aadc333af99d92ea94d0cce1e195725f0354a68f5b7665a01731ef7d4c",

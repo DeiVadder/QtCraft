@@ -244,8 +244,8 @@ void QcNetherDefinitions::sealPools(QcChunk &chunk, const QcBlockBox &box) const
     const int firstZ = std::max(box.low.z - originZ, 0);
     const int lastZ = std::min(box.high.z - originZ, QcWorld::chunkSize - 1);
     const int width = lastX - firstX + 1;
-    const int columns = width > 0 && lastZ >= firstZ ? width * (lastZ - firstZ + 1) : 0;
-    for (int column = 0; column < columns; ++column) {
+    const int boxColumns = width > 0 && lastZ >= firstZ ? width * (lastZ - firstZ + 1) : 0;
+    for (int column = 0; column < boxColumns; ++column) {
         const int x = firstX + column % width;
         const int z = firstZ + column / width;
         for (int y = lowest; y <= top; ++y) {
