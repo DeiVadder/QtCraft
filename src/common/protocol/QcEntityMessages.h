@@ -215,6 +215,12 @@ struct AttackEntity
     quint32 id = 0;
 };
 
+/*! \brief Client -> server: the left click hit nothing and the arm swings into the air (decision
+    E-1449): the others see the swing, and the attack cooldown starts again as after a blow. */
+struct SwingArm
+{
+};
+
 /*! \brief Client -> server: use the held item on a creature (catch a firefly with an empty
     bottle) or on an armour stand (put on or take off armour or the held item; the server picks
     the body part from the player's view). */

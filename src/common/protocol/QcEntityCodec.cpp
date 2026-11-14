@@ -91,6 +91,8 @@ void encode(QDataStream &stream, QcMsg::AttackEntity m)
     stream << m.id;
 }
 
+void encode(QDataStream &, QcMsg::SwingArm) {}
+
 void encode(QDataStream &stream, QcMsg::UseEntity m)
 {
     stream << m.id;
@@ -183,6 +185,11 @@ void encode(QDataStream &stream, QcMsg::UseEntity m)
     QcMsg::AttackEntity m;
     stream >> m.id;
     return m;
+}
+
+[[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::SwingArm>, QDataStream &)
+{
+    return QcMsg::SwingArm{};
 }
 
 [[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::UseEntity>, QDataStream &stream)

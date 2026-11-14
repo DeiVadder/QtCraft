@@ -27,7 +27,7 @@ bool acts(const QcMessage &message)
            || std::holds_alternative<QcMsg::SelectStonecutterRecipe>(message) || std::holds_alternative<QcMsg::ChooseEnchantment>(message)
            || std::holds_alternative<QcMsg::RenameAnvil>(message) || std::holds_alternative<QcMsg::ForgeAnvil>(message)
            || std::holds_alternative<QcMsg::ForgeSmithing>(message) || std::holds_alternative<QcMsg::ChooseBeaconEffects>(message)
-           || std::holds_alternative<QcMsg::GrindItem>(message);
+           || std::holds_alternative<QcMsg::GrindItem>(message) || std::holds_alternative<QcMsg::SwingArm>(message);
 }
 
 bool allows(const QcServerClient &client, const QcMessage &message)

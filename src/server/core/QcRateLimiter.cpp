@@ -23,7 +23,7 @@ std::optional<QcRateLimiter::Kind> QcRateLimiter::kindOf(const QcMessage &messag
         return Kind::Use;
     }
 
-    if (std::holds_alternative<QcMsg::AttackEntity>(message)) {
+    if (std::holds_alternative<QcMsg::AttackEntity>(message) || std::holds_alternative<QcMsg::SwingArm>(message)) {
         return Kind::AttackEntity;
     }
     if (std::holds_alternative<QcMsg::ChatInput>(message)) {

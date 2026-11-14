@@ -8,6 +8,7 @@
 #include "fixtures/QcServerTestFixture.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/gameplay/QcHunger.h"
+#include "server/gameplay/QcServerCombat.h"
 
 #include <QTest>
 
@@ -504,6 +505,54 @@ private slots:
         QcTestUtil::pump();
         ticks(2);
         QVERIFY((m_client->flags.value(bobId) & QcMsg::Swing) != 0);
+
+        bob.connection.send(QcMsg::Disconnect{});
+        QcTestUtil::pump();
+        ticks(1);
+    }
+
+    // A swing into the air (decision E-1449): the others see it, and the attack cooldown starts
+    // again as after a blow; the dead do not swing.
+    void aSwingIntoTheAirShowsAndRestartsTheCooldown()
+    {
+        join();
+
+        auto [serverEnd, clientEnd] = QcInProcessTransport::createPair();
+        m_server->addClient(std::move(serverEnd));
+        RawClient bob(std::move(clientEnd));
+        bob.hello(u"Bob"_s, QcAppearance());
+        QcTestUtil::pump();
+        ticks(4);
+
+        const quint32 bobId = std::ranges::find_if(m_client->spawns, [](const QcMsg::EntitySpawn &spawn) {
+                                  return spawn.name == u"Bob"_s;
+                              })->id;
+        QcServerClient *onServer = nullptr;
+        for (const auto &client : m_server->entities().clients()) {
+            if (client->id == bobId) {
+                onServer = &*client;
+            }
+        }
+        QVERIFY(onServer);
+        QCOMPARE(m_client->flags.value(bobId) & QcMsg::Swing, 0);
+        QCOMPARE(onServer->attackCooldown, 0.0);
+
+        bob.connection.send(QcMsg::SwingArm{});
+        QcTestUtil::pump();
+        ticks(2);
+        QVERIFY((m_client->flags.value(bobId) & QcMsg::Swing) != 0);
+        QVERIFY(onServer->attackCooldown > 0.0);
+        QVERIFY(onServer->attackCooldown <= QcServerCombat::playerAttackCooldown);
+
+        // The cooldown runs out again; the swing of a dead player is dropped.
+        ticks(12);
+        QCOMPARE(onServer->attackCooldown, 0.0);
+        onServer->dead = true;
+        bob.connection.send(QcMsg::SwingArm{});
+        QcTestUtil::pump();
+        ticks(2);
+        QCOMPARE(onServer->attackCooldown, 0.0);
+        onServer->dead = false;
 
         bob.connection.send(QcMsg::Disconnect{});
         QcTestUtil::pump();

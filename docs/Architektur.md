@@ -260,6 +260,7 @@ Frames are `[quint16 type][QDataStream payload]`, see `QcProtocol.h` and decisio
 | `PlayerHealth` | S→C | health, maximum, dead, burning (E-393), the player's status effects with name, level and ticks left (E-450, protocol 46: sent when they change, not every tick), whether a fresh hit hurt the player just now and the world yaw towards where it came from (E-971, protocol 85: the client tilts the view) |
 | `WorldTime` | S→C | seconds, day length, whether the time runs (game rule `daylightCycle`, E-221), speed of the time of day in server ticks per client tick (tick rate / 20, the sprint's rate / 20 during a sprint, 0 while frozen; E-249) |
 | `AttackEntity`, `Respawn` | C→S | target id / – |
+| `SwingArm` | C→S | a left click that reached nothing: the arm swings for the others (flag `Swing`) and the attack cooldown starts again (E-1449, protocol 120) |
 | `DropItem` | C→S | whole stack or one item of the selected slot |
 | `SetAppearance` | C→S | new appearance (checked by `QcProfileValidation` like the one in `Hello`, re-sent to other clients) |
 | `OpenMachine` | S→C | position and category of the machine the player opened; an empty category opens a chest; `entity` names a chest or hopper cart instead of a block (E-386) |

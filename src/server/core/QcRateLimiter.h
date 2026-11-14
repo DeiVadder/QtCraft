@@ -28,7 +28,7 @@ public:
         /*! UseItem, UseEntity, ConsumeItem, ThrowItem, the press of DrawLauncher (one per
             click). */
         Use,
-        /*! AttackEntity (one per click). */
+        /*! AttackEntity and SwingArm (one per click). */
         AttackEntity,
         /*! Chat lines and commands. */
         Chat,

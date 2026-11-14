@@ -534,9 +534,15 @@ void QcClientSession::setMining(bool mining)
 {
     const bool pressed = mining && !m_hand.miningRequested();
     m_hand.setMining(mining);
-    if (pressed && m_blockPrediction.isOn() && m_state == State::Playing && !m_vitals.isDead()) {
+    if (!pressed || m_state != State::Playing || m_vitals.isDead()) {
+        return;
+    }
+
+    if (m_blockPrediction.isOn()) {
         apply(m_hand.strike(*m_worldMirror.world(), *m_worldMirror.content()));
     }
+    // A press that reaches nothing swings into the air (decision E-1449).
+    apply(m_hand.swingIntoAir());
 }
 
 quint32 QcClientSession::predictBlocks(const QList<QcMsg::BlockUpdate> &blocks)

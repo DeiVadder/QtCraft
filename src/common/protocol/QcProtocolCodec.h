@@ -328,6 +328,8 @@ void encode(QDataStream &stream, const QcMsg::EntityMoves &m);
 void encode(QDataStream &stream, QcMsg::EntityRemove m);
 /*! Writes the payload of \a m (QcMsg::AttackEntity) to \a stream. */
 void encode(QDataStream &stream, QcMsg::AttackEntity m);
+/*! Writes the (empty) payload of QcMsg::SwingArm. */
+void encode(QDataStream &stream, QcMsg::SwingArm m);
 /*! Writes the payload of \a m (QcMsg::UseEntity) to \a stream. */
 void encode(QDataStream &stream, QcMsg::UseEntity m);
 /*! Returns the QcMsg::EntitySpawn read from \a stream, or why it is invalid. */
@@ -338,6 +340,8 @@ void encode(QDataStream &stream, QcMsg::UseEntity m);
 [[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::EntityRemove>, QDataStream &stream);
 /*! Returns the QcMsg::AttackEntity read from \a stream, or why it is invalid. */
 [[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::AttackEntity>, QDataStream &stream);
+/*! Returns the QcMsg::SwingArm read from \a stream. */
+[[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::SwingArm>, QDataStream &stream);
 /*! Returns the QcMsg::UseEntity read from \a stream, or why it is invalid. */
 [[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::UseEntity>, QDataStream &stream);
 

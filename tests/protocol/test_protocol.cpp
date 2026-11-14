@@ -756,6 +756,17 @@ private slots:
         QVERIFY(!QcProtocol::decode(QcProtocol::encode(QcMsg::Credits{.show = true}), QcProtocol::Peer::Client).has_value());
     }
 
+    // The swing into the air, from the client only (decision E-1449).
+    void swingArmRoundTrip()
+    {
+        const QByteArray swing = QcProtocol::encode(QcMsg::SwingArm{});
+        const QcResult<QcMessage> decoded = QcProtocol::decode(swing, QcProtocol::Peer::Client);
+        QVERIFY(decoded.has_value());
+        QVERIFY(std::holds_alternative<QcMsg::SwingArm>(*decoded));
+        QVERIFY(!QcProtocol::decode(swing, QcProtocol::Peer::Server).has_value());
+        QVERIFY(!QcProtocol::decode(swing + QByteArray(1, 'x'), QcProtocol::Peer::Client).has_value());
+    }
+
     void contentSyncCarriesLiquidsBucketsAndCreatures()
     {
         auto content = std::make_shared<QcContentRegistry>();

@@ -164,6 +164,11 @@ public:
     void endUse(QcMsg::DrawLauncher::Action action, bool tell);
     /*! Hits the targeted entity. Returns Swing, or None without one. */
     HandEffect attack();
+    /*! The mining button was just pressed with neither a block nor an entity in reach: the arm
+        swings into the air and the server hears of it (QcMsg::SwingArm, decision E-1449). Only
+        the press swings; holding the button adds no swings (decision E-1450). Returns Swing, or
+        None when something is targeted or the mode does not interact (a spectator). */
+    HandEffect swingIntoAir();
 
 private:
     // The block mining is aimed at, none when the mode forbids mining it (`refused` then).

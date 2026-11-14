@@ -58,6 +58,30 @@ double walkedDistance(const QcVec3 &from, const QcVec3 &to, const QcVec3 &push)
     return std::min(std::hypot(dx, dz), std::hypot(dx - pushed.x, dz - pushed.z));
 }
 
+// Starting, cancelling and finishing to mine a block; false for other types.
+bool handleMiningMessage(QcServerInteraction &interaction, const QcServerState &state, QcServerClient &client,
+                         const QcMessage &message)
+{
+    if (const auto *start = std::get_if<QcMsg::StartMining>(&message)) {
+        // A block that hopped away is not mined (decision E-1382).
+        if (interaction.hitBlock(client, start->pos)) {
+            client.mining.pos.reset();
+            return true;
+        }
+        client.mining.pos = start->pos;
+        client.mining.startTick = state.clock().tick();
+        client.mining.startNs = state.clock().playerTimeNs();
+        client.mining.startFactor = QcEffectRules::miningFactor(state.content(), client.effects.all());
+    } else if (std::holds_alternative<QcMsg::CancelMining>(message)) {
+        client.mining.pos.reset();
+    } else if (const auto *finish = std::get_if<QcMsg::FinishMining>(&message)) {
+        interaction.finishMining(client, finish->pos);
+    } else {
+        return false;
+    }
+    return true;
+}
+
 } // namespace
 
 QcServer::QcServer(QcServerConfig config, std::shared_ptr<const QcContentRegistry> content,
@@ -305,7 +329,8 @@ void QcServer::handleMessage(Client &client, const QcMessage &message)
     // camera flight (decision E-1296): his figure only flies the track.
     const bool worldAction = std::holds_alternative<QcMsg::StartMining>(message)
                              || std::holds_alternative<QcMsg::FinishMining>(message)
-                             || std::holds_alternative<QcMsg::UseItem>(message) || std::holds_alternative<QcMsg::UseEntity>(message);
+                             || std::holds_alternative<QcMsg::UseItem>(message) || std::holds_alternative<QcMsg::UseEntity>(message)
+                             || std::holds_alternative<QcMsg::SwingArm>(message);
     if ((client.dead || client.flight) && worldAction) {
         client.mining.pos.reset();
         return;
@@ -388,20 +413,11 @@ void QcServer::resendDroppedMiningTarget(Client &client, const QcMessage &messag
 
 bool QcServer::handlePlayerMessage(Client &client, const QcMessage &message)
 {
+    if (handleMiningMessage(m_interaction, m_state, client, message)) {
+        return true;
+    }
     if (const auto *input = std::get_if<QcMsg::PlayerInput>(&message)) {
         handleInput(client, *input);
-    } else if (const auto *start = std::get_if<QcMsg::StartMining>(&message); start && m_interaction.hitBlock(client, start->pos)) {
-        // A block that hopped away is not mined (decision E-1382).
-        client.mining.pos.reset();
-    } else if (start) {
-        client.mining.pos = start->pos;
-        client.mining.startTick = m_state.clock().tick();
-        client.mining.startNs = m_state.clock().playerTimeNs();
-        client.mining.startFactor = QcEffectRules::miningFactor(m_state.content(), client.effects.all());
-    } else if (std::holds_alternative<QcMsg::CancelMining>(message)) {
-        client.mining.pos.reset();
-    } else if (const auto *finish = std::get_if<QcMsg::FinishMining>(&message)) {
-        m_interaction.finishMining(client, finish->pos);
     } else if (const auto *use = std::get_if<QcMsg::UseItem>(&message)) {
         m_interaction.useItem(client, *use);
     } else if (const auto *attack = std::get_if<QcMsg::AttackEntity>(&message)) {
@@ -409,6 +425,8 @@ bool QcServer::handlePlayerMessage(Client &client, const QcMessage &message)
             && !QcServerHanging(m_state, m_sounds, m_inventory).hit(client, attack->id)) {
             m_combat.attack(client, attack->id);
         }
+    } else if (std::holds_alternative<QcMsg::SwingArm>(message)) {
+        m_combat.swingIntoAir(client);
     } else if (const auto *useEntity = std::get_if<QcMsg::UseEntity>(&message)) {
         if (!QcNameTags::use(m_state, client, useEntity->id) && !m_stands.use(client, useEntity->id) && !m_vehicles.use(client, useEntity->id)
             && !QcServerHanging(m_state, m_sounds, m_inventory).use(client, useEntity->id) && !m_trading.open(client, useEntity->id)) {

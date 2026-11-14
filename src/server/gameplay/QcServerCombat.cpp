@@ -83,6 +83,17 @@ QcServerCombat::QcServerCombat(QcServerState &state, QcServerSounds &sounds, QcS
 {
 }
 
+void QcServerCombat::swingIntoAir(QcServerClient &client)
+{
+    if (client.dead) {
+        return;
+    }
+
+    // A swing that hits nothing starts the cooldown again, as in the role model (decision E-1449).
+    client.attackCooldown = playerAttackCooldown;
+    client.swung = true;
+}
+
 void QcServerCombat::attack(QcServerClient &client, quint32 entityId)
 {
     if (client.dead || client.attackCooldown > 0.0) {

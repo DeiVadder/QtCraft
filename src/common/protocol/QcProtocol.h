@@ -78,8 +78,9 @@ inline constexpr quint32 firstVersionWithClientText = 65;
     of creatures (the revival beams, decision E-1380), 118 the liquid colour of items and the
     particle kind entity_effect in the content (lingering clouds in the potion's colour,
     decisions E-1406, E-1407), 119 the flat crosses of shapes in the content stream (the
-    "planes" of crops and nether wart, decision E-1430). */
-inline constexpr quint32 version = 119;
+    "planes" of crops and nether wart, decision E-1430), 120 the swing into the air
+    (SwingArm, decision E-1449). */
+inline constexpr quint32 version = 120;
 /*! The largest frame decode() accepts. */
 inline constexpr int maxFrameBytes = 32 * 1024 * 1024;
 

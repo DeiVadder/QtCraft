@@ -35,6 +35,8 @@ qc_add_test(test_dimension_client SOURCES session/test_dimension_client.cpp fixt
 qc_add_test(test_block_mirror SOURCES session/test_block_mirror.cpp LIBRARIES qc_base_content qc_clientcore)
 qc_add_test(test_block_prediction SOURCES session/test_block_prediction.cpp fixtures/QcPredictionFixture.h fixtures/QcSessionMeshes.h
     LIBRARIES qc_server qc_worlds qc_clientcore TIMEOUT 150)
+# A left click into the air swings for everyone; holding adds no swings (decisions E-1449, E-1450).
+qc_add_test(test_air_swing SOURCES session/test_air_swing.cpp fixtures/QcPredictionFixture.h LIBRARIES qc_server qc_worlds qc_clientcore TIMEOUT 120)
 qc_add_test(test_block_prediction_measure SOURCES session/test_block_prediction_measure.cpp fixtures/QcPredictionFixture.h fixtures/QcSessionMeshes.h
     LIBRARIES qc_server qc_worlds qc_clientcore)
 qc_add_test(test_moving_lights SOURCES session/test_moving_lights.cpp LIBRARIES qc_base_content qc_clientcore)

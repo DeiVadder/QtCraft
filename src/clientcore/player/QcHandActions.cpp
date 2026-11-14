@@ -539,3 +539,13 @@ QcHandActions::HandEffect QcHandActions::attack()
     send()(QcMsg::AttackEntity{*m_targetEntity});
     return HandEffect::Swing;
 }
+
+QcHandActions::HandEffect QcHandActions::swingIntoAir()
+{
+    if (m_target || m_targetEntity || !m_gameMode.rules().interacts) {
+        return HandEffect::None;
+    }
+
+    m_send(QcMsg::SwingArm{});
+    return HandEffect::Swing;
+}
