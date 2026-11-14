@@ -1,7 +1,7 @@
 {
     "formatVersion": 1,
     "name": "plains",
-    "biomes": ["plains", "forest_steppe"],
+    "biomes": ["plains", "forest_steppe", "mountain_meadow"],
     "fallback": true,
     "centre": "village_plains_well",
     "lamp": "village_plains_lamp",

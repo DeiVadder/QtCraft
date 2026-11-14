@@ -524,9 +524,11 @@ private slots:
         }
 
         // A small share of the ground opens into caves (about caveEntrances of the land at most).
+        // Since the mountain biomes of version 4 (decision E-1461) the land around the origin of
+        // seed 42 lies higher, above most caves: 0.0003 of the ground opens.
         const double share = static_cast<double>(counts.open) / counts.dry;
         qInfo("open ground %.4f, deep lava %d", share, counts.deepLava);
-        QVERIFY2(share > 0.0005 && share < terrain.caveEntrances / 4.0, qPrintable(QString::number(share)));
+        QVERIFY2(share > 0.0001 && share < terrain.caveEntrances / 4.0, qPrintable(QString::number(share)));
         QVERIFY(counts.deepLava > 1000 && counts.deepLava <= counts.deepCave);
 
         // Bedrock: solid at the bottom, thinning out to nothing above bedrockLayers.

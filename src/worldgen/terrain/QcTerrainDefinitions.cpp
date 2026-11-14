@@ -3,6 +3,8 @@
 
 #include "worldgen/terrain/QcTerrainDefinitions.h"
 
+#include "common/world/QcGeneratorVersion.h"
+
 #include <algorithm>
 #include <optional>
 
@@ -54,8 +56,10 @@ public:
         if (definition.delta && (!definition.riverBiome.isEmpty() || definition.rarity > 0.0)) {
             warn(u"Delta biome %1 names a river biome or has a rarity, which is ignored"_s.arg(definition.name));
         }
-        if (!definition.delta && !definition.surfacePatches.isEmpty() && definition.dimension.isEmpty()) {
-            warn(u"Biome %1 has surface patches, which only delta biomes use"_s.arg(definition.name));
+        // Land biomes lay their surface patches too (decision E-1462); the water of a river has
+        // no land.
+        if (definition.river && !definition.surfacePatches.isEmpty()) {
+            warn(u"River biome %1 has surface patches, which are ignored"_s.arg(definition.name));
         }
     }
     // The river (`kind` Biome::river, decision E-840) or delta biome (Biome::delta, decision E-850)
@@ -187,8 +191,10 @@ Biome Loader::biome(const QcBiomeDefinition &definition, QcBlockId stone, QcBloc
     biome.subsurfaceDepth = definition.subsurfaceDepth;
     biome.underwater = resolve(definition.underwaterBlock, biome.subsurface);
     biome.underwaterPatches = patches(definition, definition.underwaterPatches, biome.underwater, u"underwater"_s);
-    biome.surfacePatches = definition.delta ? patches(definition, definition.surfacePatches, biome.surface, u"surface"_s)
-                                          : decltype(biome.surfacePatches)();
+    biome.surfacePatches = patches(definition, definition.surfacePatches, biome.surface, u"surface"_s);
+    biome.patchScale = definition.patchScale > 0.0 ? definition.patchScale : biome.patchScale;
+    biome.firstVersion = definition.firstVersion;
+    biome.lastVersion = definition.lastVersion;
     biome.beach = resolve(definition.beachBlock, biome.surface);
     biome.frozenWater = definition.frozenWaterBlock.isEmpty() ? water : resolve(definition.frozenWaterBlock, water);
     biome.frozenDepth = definition.frozenDepth;
@@ -388,6 +394,9 @@ QSet<QcBlockId> naturalGroundOf(const QList<QcTerrainDefinitions::Biome> &biomes
 {
     QSet<QcBlockId> ground{stone};
     for (const QcTerrainDefinitions::Biome &biome : biomes) {
+        if (!biome.inVersion) {
+            continue;
+        }
         for (const QcBlockId block : {biome.surface, biome.subsurface, biome.underwater, biome.beach, biome.steep, biome.snow}) {
             ground.insert(block);
         }
@@ -529,10 +538,18 @@ QcTerrainDefinitions::QcTerrainDefinitions(const QcContentRegistry &content, qui
         loader.warn(u"Every biome has a rarity; outside the rare spots the nearest biome is used"_s);
     }
 
-    naturalGround = naturalGroundOf(biomes, stone, water);
+    setVersion(QcGeneratorVersion::current);
     waterKinds = waterKindsOf(biomes, water, coldEdges.ice);
     loader.warnUnknownBiome(biomes, terrain.vegetationBiome);
 
     ores = oresOf(loader, content, stone, seed);
     warnings = loader.takeWarnings();
+}
+
+void QcTerrainDefinitions::setVersion(int version)
+{
+    for (Biome &biome : biomes) {
+        biome.inVersion = biome.knownIn(version);
+    }
+    naturalGround = naturalGroundOf(biomes, stone, water);
 }

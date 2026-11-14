@@ -61,7 +61,7 @@ public:
         small rings smoothly, QcRiverField::smoothRings(), decision E-969, and closes pieces up
         to QcRiverPieces::longestVersion2 blocks long, decision E-976) and the chains (version 4
         on widens them and lets them give way to rivers along them, QcRiverValleys, decision
-        E-1440). */
+        E-1440) and the biomes (only those the version knows, decision E-1460). */
     void setVersion(int version) override;
 
     std::shared_ptr<QcChunk> generate(QcChunkPos pos) const override;

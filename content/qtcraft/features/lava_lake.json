@@ -13,6 +13,15 @@
     "biomes": [
         "desert",
         "mountains",
+        "windy_hills",
+        "windy_gravel_hills",
+        "windy_wooded_hills",
+        "mountain_meadow",
+        "spruce_grove",
+        "snow_slope",
+        "jagged_summit",
+        "ice_summit",
+        "stone_summit",
         "plains",
         "taiga",
         "forest_steppe"

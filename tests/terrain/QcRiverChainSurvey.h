@@ -5,6 +5,7 @@
 
 #include "worldgen/terrain/QcRiverField.h"
 
+#include <QSet>
 #include <QtGlobal>
 
 #include <vector>
@@ -93,7 +94,7 @@ private:
     [[nodiscard]] Tensor tensorOf(float Cell::*value) const;
     [[nodiscard]] static Across acrossOf(const Tensor &tensor, int cx, int cz, int radius);
     [[nodiscard]] Sums sumsOf(bool (*test)(const Cell &)) const;
-    [[nodiscard]] Cell sample(int x, int z, const QcRiverField &field, int mountains) const;
+    [[nodiscard]] Cell sample(int x, int z, const QcRiverField &field, const QSet<int> &mountains) const;
     // The land height before the river at the cell (cx, cz), clamped to the grid.
     [[nodiscard]] double landHeight(int cx, int cz) const;
     // The land 96 blocks either side across the river at (cx, cz) over the land at the line.

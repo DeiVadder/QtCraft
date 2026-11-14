@@ -10,6 +10,8 @@
 #include <limits>
 #include <numbers>
 
+using namespace Qt::StringLiterals;
+
 namespace {
 
 // Radii in blocks: the structure tensors of the river noise and the chain, the land round the
@@ -19,7 +21,7 @@ constexpr int chainRadius = 100;
 constexpr int nearChainRadius = 128;
 constexpr int wetRadius = 48;
 // Rivers run fully from a humidity of 0.22 (QcRiverField); a chain is ruggedness over 0.55, where
-// the mountain biome takes over; valley land loses over a fifth of its ruggedness.
+// the mountain biomes take over; valley land loses over a fifth of its ruggedness.
 constexpr double humidFrom = 0.22;
 constexpr double chainFrom = 0.55;
 constexpr double valleyFrom = 0.2;
@@ -62,9 +64,17 @@ QcRiverChainSurvey::QcRiverChainSurvey(const QcTerrainGenerator &generator, cons
     , m_seaLevel(generator.seaLevel())
     , m_grid(static_cast<std::size_t>(m_cells) * m_cells)
 {
-    int mountains = -1;
+    // The mountain biome of versions 1 to 3 and the biomes of the chains from version 4 on
+    // (decision E-1461).
+    static const QSet<QString> mountainNames{u"qtcraft:mountains"_s,     u"qtcraft:windy_hills"_s,   u"qtcraft:windy_gravel_hills"_s,
+                                             u"qtcraft:windy_wooded_hills"_s, u"qtcraft:mountain_meadow"_s, u"qtcraft:spruce_grove"_s,
+                                             u"qtcraft:snow_slope"_s,     u"qtcraft:jagged_summit"_s, u"qtcraft:ice_summit"_s,
+                                             u"qtcraft:stone_summit"_s};
+    QSet<int> mountains;
     for (int biome = 0; !generator.biomeName(biome).isEmpty(); ++biome) {
-        mountains = generator.biomeName(biome) == QLatin1String("qtcraft:mountains") ? biome : mountains;
+        if (mountainNames.contains(generator.biomeName(biome))) {
+            mountains.insert(biome);
+        }
     }
     for (int cz = 0; cz < m_cells; ++cz) {
         for (int cx = 0; cx < m_cells; ++cx) {
@@ -85,7 +95,7 @@ QcRiverChainSurvey::QcRiverChainSurvey(const QcTerrainGenerator &generator, cons
     }
 }
 
-QcRiverChainSurvey::Cell QcRiverChainSurvey::sample(int x, int z, const QcRiverField &field, int mountains) const
+QcRiverChainSurvey::Cell QcRiverChainSurvey::sample(int x, int z, const QcRiverField &field, const QSet<int> &mountains) const
 {
     const QcTerrainColumn column = m_generator.column(x, z);
     const QcTerrainClimate::Point climate = m_generator.baseClimateAt(x, z);
@@ -96,7 +106,7 @@ QcRiverChainSurvey::Cell QcRiverChainSurvey::sample(int x, int z, const QcRiverF
     cell.inland = column.landFactor > 0.95;
     cell.humid = climate.humidity > humidFrom;
     cell.dry = column.exactHeight >= m_seaLevel + 1;
-    cell.mountain = column.landBiome == mountains;
+    cell.mountain = mountains.contains(column.landBiome);
     cell.built = column.riverHalfWidth > 0.0;
     cell.water = column.riverDistance < column.riverHalfWidth;
     // The valley only where rivers run at all and the land is rugged.

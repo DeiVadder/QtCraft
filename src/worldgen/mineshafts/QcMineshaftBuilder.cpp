@@ -77,6 +77,12 @@ void QcMineshaftBuilder::buildEntrance(QcChunk &chunk, const QcMineshaftPlan::En
             setAt(chunk, cell, qcAirBlockId);
         }
         seal(chunk, cell);
+        // A plant that grew on the ground the tunnel opens goes with it (decision E-1464).
+        const QcBlockPos above = cell.offset(0, 1, 0);
+        if (inChunk(chunk, above) && blockAt(chunk, above) != qcAirBlockId && m_blocks.isOpen(blockAt(chunk, above))
+            && !m_blocks.isLiquid(blockAt(chunk, above))) {
+            setAt(chunk, above, qcAirBlockId);
+        }
     }
     for (const QcBlockPos &cell : entrance.lining) {
         plankIfOpen(chunk, cell);

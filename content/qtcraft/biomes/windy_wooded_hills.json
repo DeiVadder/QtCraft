@@ -1,0 +1,54 @@
+{
+    "name": "windy_wooded_hills",
+    "icon": "oak_sapling",
+    "mapColour": "#4c6b4c",
+    "firstVersion": 4,
+    "temperature": 0.3,
+    "humidity": 0.72,
+    "ruggedness": 0.62,
+    "baseHeight": 92,
+    "heightVariation": 26,
+    "ridges": 0.5,
+    "terraceHeight": 5,
+    "surface": "grass_block",
+    "subsurface": "dirt",
+    "underwater": "gravel",
+    "beach": "gravel",
+    "steep": "stone",
+    "steepSlope": 2,
+    "snowLine": 119,
+    "snow": "snow_block",
+    "surfacePatches": [
+        {
+            "block": "stone",
+            "share": 0.08
+        }
+    ],
+    "patchScale": 10,
+    "features": [
+        {
+            "feature": "spruce_tree",
+            "density": 0.008
+        },
+        {
+            "feature": "oak_tree",
+            "density": 0.004
+        }
+    ],
+    "vegetation": {
+        "grass": {
+            "density": 0.15,
+            "patchSize": 28,
+            "plants": [
+                {
+                    "block": "tall_grass",
+                    "weight": 4
+                },
+                {
+                    "block": "fern",
+                    "weight": 1
+                }
+            ]
+        }
+    }
+}

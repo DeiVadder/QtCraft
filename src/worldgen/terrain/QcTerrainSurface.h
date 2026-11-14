@@ -3,9 +3,12 @@
 
 #pragma once
 
+#include "worldgen/terrain/QcNoise.h"
 #include "worldgen/terrain/QcRiverField.h"
 #include "worldgen/terrain/QcTerrainColumn.h"
 #include "worldgen/terrain/QcTerrainDefinitions.h"
+
+#include <optional>
 
 /*! \brief The ground blocks of a terrain column from its ground biome (decision E-858): the surface
     block (under water the bed with its patches, river banks, the land of deltas, beaches, snow
@@ -35,7 +38,13 @@ private:
     // under water (decision E-840) and on the land of deltas (decision E-850).
     [[nodiscard]] QcBlockId patched(QcBlockId own, const QList<std::pair<QcBlockId, double>> &patches, int x, int z) const;
 
+    // The patch of a land biome's surfacePatches at a column (decision E-1462); none where the
+    // noise lies above all their shares.
+    [[nodiscard]] std::optional<QcBlockId> landPatch(const Biome &biome, int x, int z) const;
+
     const QcTerrainDefinitions &m_definitions;
     const QcRiverField &m_rivers;
     quint64 m_seed = 0;
+    // The noise of the patches on the land (decision E-1462).
+    QcNoise m_landPatchNoise;
 };

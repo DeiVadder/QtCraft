@@ -1,0 +1,54 @@
+{
+    "name": "windy_gravel_hills",
+    "icon": "gravel",
+    "mapColour": "#8e8a83",
+    "firstVersion": 4,
+    "temperature": 0.12,
+    "humidity": 0.25,
+    "ruggedness": 0.62,
+    "baseHeight": 92,
+    "heightVariation": 26,
+    "ridges": 0.5,
+    "terraceHeight": 5,
+    "surface": "grass_block",
+    "subsurface": "dirt",
+    "underwater": "gravel",
+    "beach": "gravel",
+    "steep": "stone",
+    "steepSlope": 2,
+    "snowLine": 119,
+    "snow": "snow_block",
+    "surfacePatches": [
+        {
+            "block": "gravel",
+            "share": 0.45
+        },
+        {
+            "block": "stone",
+            "share": 0.15
+        }
+    ],
+    "patchScale": 8,
+    "features": [
+        {
+            "feature": "spruce_tree",
+            "density": 0.0003
+        },
+        {
+            "feature": "oak_tree",
+            "density": 0.00015
+        }
+    ],
+    "vegetation": {
+        "grass": {
+            "density": 0.08,
+            "patchSize": 28,
+            "plants": [
+                {
+                    "block": "tall_grass",
+                    "weight": 1
+                }
+            ]
+        }
+    }
+}

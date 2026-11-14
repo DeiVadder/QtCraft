@@ -164,6 +164,7 @@ void QcTerrainGenerator::setVersion(int version)
     m_deltas.setVersion(version);
     m_climate.setRuggednessSharpness(version >= 4 ? QcTerrainClimate::sharpnessVersion4 : QcTerrainClimate::sharpnessVersion1);
     m_valleys.setEnabled(version >= 4);
+    m_definitions.setVersion(version);
 }
 
 std::shared_ptr<const QcVillagePlan> QcTerrainGenerator::villageFor(QcChunkPos pos) const

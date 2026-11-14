@@ -1,0 +1,32 @@
+{
+    "name": "snow_slope",
+    "icon": "snowball",
+    "mapColour": "#dde4ec",
+    "firstVersion": 4,
+    "temperature": 0.18,
+    "humidity": 0.3,
+    "ruggedness": 0.82,
+    "baseHeight": 116,
+    "heightVariation": 22,
+    "ridges": 0.3,
+    "surface": "snow_block",
+    "subsurface": "stone",
+    "subsurfaceDepth": 1,
+    "underwater": "gravel",
+    "beach": "gravel",
+    "steep": "stone",
+    "steepSlope": 2,
+    "frozenWater": "ice",
+    "riverBiome": "frozen_river",
+    "vegetation": {
+        "grass": {
+            "density": 0.0,
+            "plants": [
+                {
+                    "block": "tall_grass",
+                    "weight": 1
+                }
+            ]
+        }
+    }
+}

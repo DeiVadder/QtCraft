@@ -5,6 +5,15 @@
         "biomes": [
             "forest",
             "mountains",
+            "windy_hills",
+            "windy_gravel_hills",
+            "windy_wooded_hills",
+            "mountain_meadow",
+            "spruce_grove",
+            "snow_slope",
+            "jagged_summit",
+            "ice_summit",
+            "stone_summit",
             "snowy_taiga",
             "taiga",
             "tundra"

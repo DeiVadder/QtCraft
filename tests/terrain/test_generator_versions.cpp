@@ -418,7 +418,7 @@ private:
     std::shared_ptr<const QcContentRegistry> m_content = QcTestUtil::loadContent();
 
     // The worlds of the reference of `version`, with the options a new world of version 1 stores.
-    // From version 4 on a world with a bee nest on a birch (seed 1234, the nest at 46 74 185)
+    // From version 4 on a world with a bee nest on a birch (seed 1234, the nest at 12 67 52)
     // hashes its chunk: the hashed chunks of the other worlds happen to hold none.
     static QList<Case> cases(int version)
     {
@@ -444,7 +444,7 @@ private:
             {u"void default"_s, empty, u"platform=qtcraft:stone,radius=2,y=63"_s, {}, 3},
         };
         if (version >= QcTreeNests::firstVersion) {
-            worlds.append({u"terrain 1234 nest"_s, terrain, {}, version1Options, 1234, false, {QcBlockPos{46, 74, 185}.chunk()}});
+            worlds.append({u"terrain 1234 nest"_s, terrain, {}, version1Options, 1234, false, {QcBlockPos{12, 67, 52}.chunk()}});
         }
         return worlds;
     }

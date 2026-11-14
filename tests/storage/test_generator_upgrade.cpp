@@ -142,8 +142,10 @@ private:
         return *chunk;
     }
 
-    // A chest of the first and of the last village with loot in the regions around the origin.
-    static QList<QcBlockPos> villageChests(const QcTerrainGenerator &generator)
+    // A chest of the first and of the last village with loot in the regions around the origin; with
+    // `alsoIn`, only of houses that generator places in the same place and turn (the frozen version
+    // plans its houses without loot, but with their chests).
+    static QList<QcBlockPos> villageChests(const QcTerrainGenerator &generator, const QcTerrainGenerator *alsoIn = nullptr)
     {
         QList<QcBlockPos> chests;
         constexpr int rings = 6;
@@ -153,8 +155,15 @@ private:
                 if (!plan || generator.villageFor(QcBlockPos{plan->centre.x, 0, plan->centre.z}.chunk()) != plan) {
                     continue;
                 }
-                const auto house = std::ranges::find_if(plan->pieces, [](const QcStructurePlacement &piece) {
-                    return !piece.structure().loot.isEmpty() && piece.structure().loot.front().table.startsWith(u"qtcraft:village_"_s);
+                const std::shared_ptr<const QcVillagePlan> other = alsoIn ? alsoIn->villages().regionPlan(rx, rz) : plan;
+                if (!other || other->centre != plan->centre) {
+                    continue;
+                }
+                const auto house = std::ranges::find_if(plan->pieces, [&other](const QcStructurePlacement &piece) {
+                    const bool same = std::ranges::any_of(other->pieces, [&piece](const QcStructurePlacement &twin) {
+                        return twin.origin() == piece.origin() && twin.turns() == piece.turns();
+                    });
+                    return same && !piece.structure().loot.isEmpty() && piece.structure().loot.front().table.startsWith(u"qtcraft:village_"_s);
                 });
                 if (house != plan->pieces.end()) {
                     chests.resize(std::min(chests.size(), qsizetype{1}));
@@ -287,10 +296,15 @@ private slots:
     void aWorldOfTheFrozenVersionSwitches()
     {
         constexpr int frozen = withoutVillageLoot;
+        // The explored chunk holds a chest of a village both versions plan in the same place: since
+        // version 4 (decision E-1461) the first village around the origin differs between them.
+        const std::unique_ptr<QcWorldGenerator> old = terrain(frozen);
         const std::unique_ptr<QcWorldGenerator> current = terrain(QcGeneratorVersion::current);
-        const QList<QcBlockPos> chests = villageChests(dynamic_cast<const QcTerrainGenerator &>(*current));
-        QVERIFY(chests.size() >= 2);
-        const QcChunkPos explored = chests.front().chunk();
+        const auto &currentTerrain = dynamic_cast<const QcTerrainGenerator &>(*current);
+        const QList<QcBlockPos> oldChests = villageChests(currentTerrain, &dynamic_cast<const QcTerrainGenerator &>(*old));
+        const QList<QcBlockPos> chests = villageChests(currentTerrain);
+        QVERIFY2(!oldChests.isEmpty() && chests.size() >= 2, qPrintable(u"%1 shared chests, %2 new"_s.arg(oldChests.size()).arg(chests.size())));
+        const QcChunkPos explored = oldChests.front().chunk();
         const QcChunkPos beyond = chests.back().chunk();
         QVERIFY(std::abs(explored.x - beyond.x) + std::abs(explored.z - beyond.z) > 16);
 
@@ -325,7 +339,7 @@ private slots:
             auto world = open(dir.path(), QcGeneratorVersion::current);
             QVERIFY(QcTestUtil::sameBlocks(*world->world().loadChunk(explored), before));
             const QcWorldGenerator &generator = world->world().generator();
-            QVERIFY(isChest(before, chests.front()));
+            QVERIFY(isChest(before, oldChests.front()));
             QVERIFY(generator.villageFor(explored));
             const auto isVillageTable = [](const QcChunkFurnishing::Chest &chest) { return chest.lootTable.startsWith(u"qtcraft:village_"_s); };
             QVERIFY(std::ranges::none_of(generator.furnishingIn(explored).chests, isVillageTable));

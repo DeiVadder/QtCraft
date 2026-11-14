@@ -39,7 +39,7 @@
 
 **In biomes**
 
-[Birch Forest](biomes.md#biome-qtcraft-birch_forest) (2.8 % of columns), [Flower Valley](biomes.md#biome-qtcraft-flower_valley) (0.12 % of columns), [Forest](biomes.md#biome-qtcraft-forest) (0.8 % of columns), [River Delta](biomes.md#biome-qtcraft-delta) (0.15 % of columns)
+[Birch Forest](biomes.md#biome-qtcraft-birch_forest) (2.8 % of columns), [Flower Valley](biomes.md#biome-qtcraft-flower_valley) (0.12 % of columns), [Forest](biomes.md#biome-qtcraft-forest) (0.8 % of columns), [Mountain meadow](biomes.md#biome-qtcraft-mountain_meadow) (0.01 % of columns), [River Delta](biomes.md#biome-qtcraft-delta) (0.15 % of columns)
 
 ### <a id="feature-qtcraft-brown_mushroom"></a>Brown mushrooms
 
@@ -318,7 +318,7 @@
 
 Planned per square of chunks where the middle column lies in one of these biomes.
 
-[Desert](biomes.md#biome-qtcraft-desert), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe), [Mountains](biomes.md#biome-qtcraft-mountains), [Plains](biomes.md#biome-qtcraft-plains), [Taiga](biomes.md#biome-qtcraft-taiga)
+[Desert](biomes.md#biome-qtcraft-desert), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe), [Ice summit](biomes.md#biome-qtcraft-ice_summit), [Jagged summit](biomes.md#biome-qtcraft-jagged_summit), [Mountain meadow](biomes.md#biome-qtcraft-mountain_meadow), [Mountains](biomes.md#biome-qtcraft-mountains), [Plains](biomes.md#biome-qtcraft-plains), [Snow slope](biomes.md#biome-qtcraft-snow_slope), [Spruce grove](biomes.md#biome-qtcraft-spruce_grove), [Stone summit](biomes.md#biome-qtcraft-stone_summit), [Taiga](biomes.md#biome-qtcraft-taiga), [Windy gravel hills](biomes.md#biome-qtcraft-windy_gravel_hills), [Windy hills](biomes.md#biome-qtcraft-windy_hills), [Windy wooded hills](biomes.md#biome-qtcraft-windy_wooded_hills)
 
 ### <a id="feature-qtcraft-lava_pool"></a>Lava pool
 
@@ -421,7 +421,7 @@ Tried in every chunk, whatever the biome.
 
 **In biomes**
 
-[Flower Valley](biomes.md#biome-qtcraft-flower_valley) (0.08 % of columns), [Forest](biomes.md#biome-qtcraft-forest) (3.2 % of columns), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe) (0.4 % of columns), [Jungle Edge](biomes.md#biome-qtcraft-jungle_edge) (0.3 % of columns), [Plains](biomes.md#biome-qtcraft-plains) (0.2 % of columns), [River Delta](biomes.md#biome-qtcraft-delta) (0.4 % of columns), [Swamp](biomes.md#biome-qtcraft-swamp) (1.2 % of columns)
+[Flower Valley](biomes.md#biome-qtcraft-flower_valley) (0.08 % of columns), [Forest](biomes.md#biome-qtcraft-forest) (3.2 % of columns), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe) (0.4 % of columns), [Jungle Edge](biomes.md#biome-qtcraft-jungle_edge) (0.3 % of columns), [Mountain meadow](biomes.md#biome-qtcraft-mountain_meadow) (0.01 % of columns), [Plains](biomes.md#biome-qtcraft-plains) (0.2 % of columns), [River Delta](biomes.md#biome-qtcraft-delta) (0.4 % of columns), [Swamp](biomes.md#biome-qtcraft-swamp) (1.2 % of columns), [Windy gravel hills](biomes.md#biome-qtcraft-windy_gravel_hills) (0.02 % of columns), [Windy hills](biomes.md#biome-qtcraft-windy_hills) (0.02 % of columns), [Windy wooded hills](biomes.md#biome-qtcraft-windy_wooded_hills) (0.4 % of columns)
 
 ### <a id="feature-qtcraft-pumpkin_patch"></a>Pumpkins
 
@@ -488,7 +488,7 @@ Tried in every chunk, whatever the biome.
 
 **In biomes**
 
-[Taiga](biomes.md#biome-qtcraft-taiga) (25 % of columns)
+[Spruce grove](biomes.md#biome-qtcraft-spruce_grove) (100 % of columns), [Taiga](biomes.md#biome-qtcraft-taiga) (25 % of columns)
 
 ### <a id="feature-qtcraft-spruce_tree"></a>Spruce tree
 
@@ -503,7 +503,7 @@ Tried in every chunk, whatever the biome.
 
 **In biomes**
 
-[Mountains](biomes.md#biome-qtcraft-mountains) (0.6 % of columns), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga) (1.4 % of columns), [Taiga](biomes.md#biome-qtcraft-taiga) (2.2 % of columns), [Tundra](biomes.md#biome-qtcraft-tundra) (0.15 % of columns)
+[Mountains](biomes.md#biome-qtcraft-mountains) (0.6 % of columns), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga) (1.4 % of columns), [Spruce grove](biomes.md#biome-qtcraft-spruce_grove) (3.9 % of columns), [Taiga](biomes.md#biome-qtcraft-taiga) (2.2 % of columns), [Tundra](biomes.md#biome-qtcraft-tundra) (0.15 % of columns), [Windy gravel hills](biomes.md#biome-qtcraft-windy_gravel_hills) (0.03 % of columns), [Windy hills](biomes.md#biome-qtcraft-windy_hills) (0.03 % of columns), [Windy wooded hills](biomes.md#biome-qtcraft-windy_wooded_hills) (0.8 % of columns)
 
 ### <a id="feature-qtcraft-sugar_cane"></a>Sugar cane
 
@@ -538,7 +538,7 @@ Every world is generated from its seed: hills and plains by biome, caves below, 
 
 **Biomes**
 
-[Basalt deltas](biomes.md#biome-qtcraft-basalt_deltas), [Birch Forest](biomes.md#biome-qtcraft-birch_forest), [Crimson forest](biomes.md#biome-qtcraft-crimson_forest), [Desert](biomes.md#biome-qtcraft-desert), [End Barrens](biomes.md#biome-qtcraft-end_barrens), [End Highlands](biomes.md#biome-qtcraft-end_highlands), [End Midlands](biomes.md#biome-qtcraft-end_midlands), [Flower Valley](biomes.md#biome-qtcraft-flower_valley), [Forest](biomes.md#biome-qtcraft-forest), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe), [Frozen River](biomes.md#biome-qtcraft-frozen_river), [Frozen River Delta](biomes.md#biome-qtcraft-frozen_delta), [Jungle](biomes.md#biome-qtcraft-jungle), [Jungle Edge](biomes.md#biome-qtcraft-jungle_edge), [Lush River Delta](biomes.md#biome-qtcraft-lush_delta), [Mountains](biomes.md#biome-qtcraft-mountains), [Nether Wastes](biomes.md#biome-qtcraft-nether_wastes), [Plains](biomes.md#biome-qtcraft-plains), [River](biomes.md#biome-qtcraft-river), [River Delta](biomes.md#biome-qtcraft-delta), [Small End Islands](biomes.md#biome-qtcraft-end_small_islands), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Soul Sand Valley](biomes.md#biome-qtcraft-soul_sand_valley), [Swamp](biomes.md#biome-qtcraft-swamp), [Taiga](biomes.md#biome-qtcraft-taiga), [The End](biomes.md#biome-qtcraft-the_end), [Tundra](biomes.md#biome-qtcraft-tundra), [Warped forest](biomes.md#biome-qtcraft-warped_forest)
+[Basalt deltas](biomes.md#biome-qtcraft-basalt_deltas), [Birch Forest](biomes.md#biome-qtcraft-birch_forest), [Crimson forest](biomes.md#biome-qtcraft-crimson_forest), [Desert](biomes.md#biome-qtcraft-desert), [End Barrens](biomes.md#biome-qtcraft-end_barrens), [End Highlands](biomes.md#biome-qtcraft-end_highlands), [End Midlands](biomes.md#biome-qtcraft-end_midlands), [Flower Valley](biomes.md#biome-qtcraft-flower_valley), [Forest](biomes.md#biome-qtcraft-forest), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe), [Frozen River](biomes.md#biome-qtcraft-frozen_river), [Frozen River Delta](biomes.md#biome-qtcraft-frozen_delta), [Ice summit](biomes.md#biome-qtcraft-ice_summit), [Jagged summit](biomes.md#biome-qtcraft-jagged_summit), [Jungle](biomes.md#biome-qtcraft-jungle), [Jungle Edge](biomes.md#biome-qtcraft-jungle_edge), [Lush River Delta](biomes.md#biome-qtcraft-lush_delta), [Mountain meadow](biomes.md#biome-qtcraft-mountain_meadow), [Mountains](biomes.md#biome-qtcraft-mountains), [Nether Wastes](biomes.md#biome-qtcraft-nether_wastes), [Plains](biomes.md#biome-qtcraft-plains), [River](biomes.md#biome-qtcraft-river), [River Delta](biomes.md#biome-qtcraft-delta), [Small End Islands](biomes.md#biome-qtcraft-end_small_islands), [Snow slope](biomes.md#biome-qtcraft-snow_slope), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Soul Sand Valley](biomes.md#biome-qtcraft-soul_sand_valley), [Spruce grove](biomes.md#biome-qtcraft-spruce_grove), [Stone summit](biomes.md#biome-qtcraft-stone_summit), [Swamp](biomes.md#biome-qtcraft-swamp), [Taiga](biomes.md#biome-qtcraft-taiga), [The End](biomes.md#biome-qtcraft-the_end), [Tundra](biomes.md#biome-qtcraft-tundra), [Warped forest](biomes.md#biome-qtcraft-warped_forest), [Windy gravel hills](biomes.md#biome-qtcraft-windy_gravel_hills), [Windy hills](biomes.md#biome-qtcraft-windy_hills), [Windy wooded hills](biomes.md#biome-qtcraft-windy_wooded_hills)
 
 ### <a id="feature-qtcraft-twisting_vines"></a>Twisting vines
 

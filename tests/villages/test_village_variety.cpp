@@ -24,8 +24,9 @@ class TestVillageVariety : public QObject
 
 private:
     static constexpr qint64 seed = 42;
-    // Regions around the origin the statistics run over (25 x 25).
-    static constexpr int rings = 13;
+    // Regions around the origin the statistics run over (29 x 29): since the mountain biomes of
+    // generator version 4 (decision E-1461) 25 x 25 regions hold 95 villages, one short of the sample.
+    static constexpr int rings = 14;
 
     static QList<const QcStructurePlacement *> piecesNamed(const QcVillagePlan &plan, const QString &part)
     {

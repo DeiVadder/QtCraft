@@ -3,6 +3,8 @@
 
 #include "worldgen/terrain/QcTerrainSurface.h"
 
+#include <algorithm>
+
 namespace {
 
 // The snow line is ragged by this many blocks.
@@ -16,6 +18,7 @@ QcTerrainSurface::QcTerrainSurface(const QcTerrainDefinitions &definitions, cons
     : m_definitions(definitions)
     , m_rivers(rivers)
     , m_seed(seed)
+    , m_landPatchNoise(qcMixSeed(seed, qcNameSalt(QStringLiteral("#land patches"))))
 {
 }
 
@@ -44,10 +47,34 @@ QcBlockId QcTerrainSurface::surface(const QcTerrainColumn &column, int x, int z)
         && top >= biome.snowLine - snowLineJitter + static_cast<int>(qcPositionRandom(m_seed, x, 7, z) * (2 * snowLineJitter + 1))) {
         return biome.snow;
     }
+    // Patches on the land (decision E-1462): gravel, calcite and packed ice of the mountains, also
+    // on their steep rock.
+    if (!biome.surfacePatches.isEmpty()) {
+        if (const std::optional<QcBlockId> patch = landPatch(biome, x, z)) {
+            return *patch;
+        }
+    }
     if (biome.steep != qcAirBlockId && column.slope >= biome.steepSlope) {
         return biome.steep;
     }
     return biome.surface;
+}
+
+std::optional<QcBlockId> QcTerrainSurface::landPatch(const Biome &biome, int x, int z) const
+{
+    // The noise lies mostly within +-0.5: stretched and clamped it covers [0, 1) about evenly. A
+    // patch with the biome's own block before another one leaves a gap, so the later one draws
+    // winding bands along a contour of the noise.
+    const double scale = biome.patchScale;
+    const double patch = std::clamp(0.5 + 1.1 * m_landPatchNoise.fractal2(x / scale, z / scale, 2), 0.0, 0.999);
+    double below = 0.0;
+    for (const auto &[block, share] : biome.surfacePatches) {
+        below += share;
+        if (patch < below) {
+            return block;
+        }
+    }
+    return std::nullopt;
 }
 
 QcBlockId QcTerrainSurface::patched(QcBlockId own, const QList<std::pair<QcBlockId, double>> &patches, int x, int z) const

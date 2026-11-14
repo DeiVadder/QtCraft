@@ -85,6 +85,13 @@ struct QcBiomeDefinition
         temperature, humidity and ruggedness fit best (so a temperate rare biome never replaces a
         desert). */
     double rarity = 0.0;
+    /*! The first and last overworld generator version that knows the biome (\c {"firstVersion"},
+        \c {"lastVersion"}, decision E-1460; QcGeneratorVersion): another version leaves it out
+        of the climate's choice and of the heights, so a frozen version stays bit-identical when
+        the content gains or retires a biome. \c {lastVersion} 0: up to the current version.
+        \qcshared */
+    int firstVersion = 1;
+    int lastVersion = 0;
     /*! How far the biome reaches beyond the midpoint to its neighbours in climate space
         (decision E-824): subtracted from its squared climate distance, so its share grows while
         its borders stay straight and it keeps the same neighbours; 0 for an ordinary biome. */
@@ -122,8 +129,11 @@ struct QcBiomeDefinition
     /*! Patches of other blocks among \c {underwaterBlock} (gravel and clay in river beds,
         decision E-840); their shares add up to at most 1. */
     QList<QcBlockShare> underwaterPatches;
-    /*! Patches of other blocks among \c {surfaceBlock} on the land of a delta biome (mud and
-        grass on the islands, decision E-850); shares as above. Other biomes ignore them. */
+    /*! Patches of other blocks among \c {surfaceBlock}: on the land of a delta biome (mud and
+        grass on the islands, decision E-850), shares as above; on the land of other overworld
+        biomes in patches of \c {patchScale} blocks (gravel, calcite and packed ice of the
+        mountains, decision E-1462), each block where the patch noise lies in its share after the
+        shares before it, so a share after a gap draws winding bands. */
     QList<QcBlockShare> surfacePatches;
     /*! Surface block where land meets the sea, on river banks and on the sand banks of a delta
         (\c {"beach"}, default \c {surfaceBlock}). */
@@ -162,8 +172,9 @@ struct QcBiomeDefinition
         the filler. \qcshared */
     QString rockBlock;
     QString rockBandBlock;
-    /*! Biomes of the nether: the size in blocks of the patches of \c {surfacePatches}
-        (\c {"patchScale"}, decision E-1047); 0 chooses column by column. */
+    /*! The size in blocks of the patches of \c {surfacePatches} (\c {"patchScale"}): in the
+        nether (decision E-1047) 0 chooses column by column; on the land of the overworld
+        (decision E-1462) 0 takes 8 blocks. */
     double patchScale = 0.0;
     /*! The chance in [0, 1] that a tree of the biome with a nest block gets its bee nest
         (\c {"beeNests"}, decision E-1282). */

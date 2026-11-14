@@ -180,9 +180,9 @@ private slots:
         QTest::addColumn<qint64>("seed");
         QTest::addColumn<QByteArray>("expected");
         QTest::addColumn<int>("expectedVillages");
-        QTest::newRow("seed 42") << qint64{42} << QByteArray("ba5bfc18b627c86ac05a27366bef545bca5eab652739a21af462a2ceb13f767f") << 156;
-        QTest::newRow("seed 7") << qint64{7} << QByteArray("c6ab288fa25268d0cc9c5847b59ccc70032f571afb45ad7717ba064b75ba08e1") << 159;
-        QTest::newRow("seed 20261017") << qint64{20261017} << QByteArray("0c7483658919f24cb2090efff36d0bee901379b0c8d2236c4188ff4fb48078f7") << 166;
+        QTest::newRow("seed 42") << qint64{42} << QByteArray("21f68178309d7aa529570c528a14932c0724ada8fb1afb7f738478af165cf8f5") << 150;
+        QTest::newRow("seed 7") << qint64{7} << QByteArray("624e9938f56862c5509ef040788f62ae09e23aaef5d625790372ea4b7b591205") << 151;
+        QTest::newRow("seed 20261017") << qint64{20261017} << QByteArray("3c587608f94c1f94d6669024c0955ab4ac8b5a23e028e43c8263e862905224ba") << 161;
     }
 
     void plansStayTheSame()

@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Basaltdeltas](#biome-qtcraft-basalt_deltas) · [Birkenwald](#biome-qtcraft-birch_forest) · [Blumental](#biome-qtcraft-flower_valley) · [Das Ende](#biome-qtcraft-the_end) · [Dschungel](#biome-qtcraft-jungle) · [Dschungelrand](#biome-qtcraft-jungle_edge) · [Ebene](#biome-qtcraft-plains) · [Fluss](#biome-qtcraft-river) · [Flussdelta](#biome-qtcraft-delta) · [Gebirge](#biome-qtcraft-mountains) · [Gefrorenes Flussdelta](#biome-qtcraft-frozen_delta) · [Hochland des Endes](#biome-qtcraft-end_highlands) · [Karmesinwald](#biome-qtcraft-crimson_forest) · [Kleine Inseln des Endes](#biome-qtcraft-end_small_islands) · [Mittelland des Endes](#biome-qtcraft-end_midlands) · [Netherwüste](#biome-qtcraft-nether_wastes) · [Ödland des Endes](#biome-qtcraft-end_barrens) · [Seelensandtal](#biome-qtcraft-soul_sand_valley) · [Sumpf](#biome-qtcraft-swamp) · [Taiga](#biome-qtcraft-taiga) · [Tundra](#biome-qtcraft-tundra) · [Üppiges Flussdelta](#biome-qtcraft-lush_delta) · [Verschneite Taiga](#biome-qtcraft-snowy_taiga) · [Wald](#biome-qtcraft-forest) · [Waldsteppe](#biome-qtcraft-forest_steppe) · [Wirrwald](#biome-qtcraft-warped_forest) · [Wüste](#biome-qtcraft-desert) · [Zugefrorener Fluss](#biome-qtcraft-frozen_river)
+**QtCraft:** [Basaltdeltas](#biome-qtcraft-basalt_deltas) · [Bergwiese](#biome-qtcraft-mountain_meadow) · [Birkenwald](#biome-qtcraft-birch_forest) · [Blumental](#biome-qtcraft-flower_valley) · [Das Ende](#biome-qtcraft-the_end) · [Dschungel](#biome-qtcraft-jungle) · [Dschungelrand](#biome-qtcraft-jungle_edge) · [Ebene](#biome-qtcraft-plains) · [Eisgipfel](#biome-qtcraft-ice_summit) · [Fichtenhain](#biome-qtcraft-spruce_grove) · [Fluss](#biome-qtcraft-river) · [Flussdelta](#biome-qtcraft-delta) · [Gebirge](#biome-qtcraft-mountains) · [Gefrorenes Flussdelta](#biome-qtcraft-frozen_delta) · [Hochland des Endes](#biome-qtcraft-end_highlands) · [Karmesinwald](#biome-qtcraft-crimson_forest) · [Kleine Inseln des Endes](#biome-qtcraft-end_small_islands) · [Mittelland des Endes](#biome-qtcraft-end_midlands) · [Netherwüste](#biome-qtcraft-nether_wastes) · [Ödland des Endes](#biome-qtcraft-end_barrens) · [Schneehang](#biome-qtcraft-snow_slope) · [Seelensandtal](#biome-qtcraft-soul_sand_valley) · [Steingipfel](#biome-qtcraft-stone_summit) · [Sumpf](#biome-qtcraft-swamp) · [Taiga](#biome-qtcraft-taiga) · [Tundra](#biome-qtcraft-tundra) · [Üppiges Flussdelta](#biome-qtcraft-lush_delta) · [Verschneite Taiga](#biome-qtcraft-snowy_taiga) · [Wald](#biome-qtcraft-forest) · [Waldsteppe](#biome-qtcraft-forest_steppe) · [Windige Hügel](#biome-qtcraft-windy_hills) · [Windige Kieshügel](#biome-qtcraft-windy_gravel_hills) · [Windige Waldhügel](#biome-qtcraft-windy_wooded_hills) · [Wirrwald](#biome-qtcraft-warped_forest) · [Wüste](#biome-qtcraft-desert) · [Zackengipfel](#biome-qtcraft-jagged_summit) · [Zugefrorener Fluss](#biome-qtcraft-frozen_river)
 
 ## QtCraft
 
@@ -27,6 +27,41 @@ Dunkles Gestein in Bändern aus Basalt und Schwarzstein, Gruppen von Basaltsäul
 **Wesen**
 
 [Lavastelze](creatures.md#mob-qtcraft-lava_wader)
+
+### <a id="biome-qtcraft-mountain_meadow"></a>Bergwiese
+
+Eine hohe, sanfte Wiese an den Hängen gemäßigter und warmer Gebirge, dicht mit Gras und Blumen: Löwenzahn, Mohn, Zierlauch, Kornblumen und Margeriten. Eine seltene einzelne Eiche oder Birke trägt immer ein Bienennest. Dörfer werden hier wie in der Ebene gebaut.
+
+| | |
+|---|---|
+| ID | `qtcraft:mountain_meadow` |
+| Klima | Temperatur 0,55, Feuchte 0,5, Zerklüftung 0,82 |
+| Geländehöhe | um y 104, ± 8 |
+| Oberfläche | [Grasblock](blocks.md#block-qtcraft-grass_block) |
+| Unter der Oberfläche | [Erde](blocks.md#block-qtcraft-dirt) (3 Blöcke) |
+| Unter Wasser | [Kies](blocks.md#block-qtcraft-gravel) |
+| Strände | [Kies](blocks.md#block-qtcraft-gravel) |
+| Steile Hänge | [Stein](blocks.md#block-qtcraft-stone) (ab 4 Blöcken Gefälle) |
+
+**Pflanzen und Bäume**
+
+[Birke](worldgen.md#feature-qtcraft-birch_tree) (0,01 % der Säulen), [Eiche](worldgen.md#feature-qtcraft-oak_tree) (0,01 % der Säulen)
+
+**Gräser**
+
+[Hohes Gras](blocks.md#block-qtcraft-tall_grass) (100 %)
+
+**Blumen**
+
+[Löwenzahn](blocks.md#block-qtcraft-dandelion) (20 %), [Mohn](blocks.md#block-qtcraft-poppy) (20 %), [Zierlauch](blocks.md#block-qtcraft-allium) (20 %), [Kornblume](blocks.md#block-qtcraft-cornflower) (20 %), [Margerite](blocks.md#block-qtcraft-oxeye_daisy) (20 %)
+
+**Monster (Anteil an der Monsterliste)**
+
+[Ertrunkener](creatures.md#mob-qtcraft-drowned) (0,96 %), [Hexe](creatures.md#mob-qtcraft-witch) (0,96 %), [Kjut](creatures.md#mob-qtcraft-kjut) (19,23 %), [Schattenwandler](creatures.md#mob-qtcraft-shadewalker) (1,92 %), [Schleim](creatures.md#mob-qtcraft-slime) (19,23 %), [Skelett](creatures.md#mob-qtcraft-skeleton) (19,23 %), [Spinne](creatures.md#mob-qtcraft-spider) (19,23 %), [Zombie](creatures.md#mob-qtcraft-zombie) (19,23 %)
+
+**Wesen**
+
+[Huhn](creatures.md#mob-qtcraft-chicken), [Kabeljau](creatures.md#mob-qtcraft-cod), [Kuh](creatures.md#mob-qtcraft-cow), [Lachs](creatures.md#mob-qtcraft-salmon), [Schaf](creatures.md#mob-qtcraft-sheep), [Schwein](creatures.md#mob-qtcraft-pig), [Tintenfisch](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-birch_forest"></a>Birkenwald
 
@@ -217,6 +252,58 @@ Offenes Grasland mit Blumen und wenigen Bäumen; hier grasen Schweine und Schafe
 
 [Huhn](creatures.md#mob-qtcraft-chicken), [Kabeljau](creatures.md#mob-qtcraft-cod), [Kuh](creatures.md#mob-qtcraft-cow), [Schaf](creatures.md#mob-qtcraft-sheep), [Schwein](creatures.md#mob-qtcraft-pig), [Tintenfisch](creatures.md#mob-qtcraft-squid)
 
+### <a id="biome-qtcraft-ice_summit"></a>Eisgipfel
+
+Gipfel der kalten, feuchten Gebirge, verschneit, mit Feldern aus Packeis; ihre steilen Flanken sind Packeis.
+
+| | |
+|---|---|
+| ID | `qtcraft:ice_summit` |
+| Klima | Temperatur 0,1, Feuchte 0,65, Zerklüftung 1 |
+| Geländehöhe | um y 136, ± 42 |
+| Oberfläche | [Schneeblock](blocks.md#block-qtcraft-snow_block) |
+| Unter der Oberfläche | [Stein](blocks.md#block-qtcraft-stone) (1 Blöcke) |
+| Unter Wasser | [Kies](blocks.md#block-qtcraft-gravel) |
+| Strände | [Kies](blocks.md#block-qtcraft-gravel) |
+| Steile Hänge | [Packeis](blocks.md#block-qtcraft-packed_ice) (ab 2 Blöcken Gefälle) |
+| Gefrorenes Wasser | [Eis](blocks.md#block-qtcraft-ice) |
+
+**Monster (Anteil an der Monsterliste)**
+
+[Ertrunkener](creatures.md#mob-qtcraft-drowned) (0,96 %), [Hexe](creatures.md#mob-qtcraft-witch) (0,96 %), [Kjut](creatures.md#mob-qtcraft-kjut) (19,23 %), [Schattenwandler](creatures.md#mob-qtcraft-shadewalker) (1,92 %), [Schleim](creatures.md#mob-qtcraft-slime) (19,23 %), [Skelett](creatures.md#mob-qtcraft-skeleton) (19,23 %), [Spinne](creatures.md#mob-qtcraft-spider) (19,23 %), [Zombie](creatures.md#mob-qtcraft-zombie) (19,23 %)
+
+**Wesen**
+
+[Huhn](creatures.md#mob-qtcraft-chicken), [Kabeljau](creatures.md#mob-qtcraft-cod), [Kuh](creatures.md#mob-qtcraft-cow), [Lachs](creatures.md#mob-qtcraft-salmon), [Schaf](creatures.md#mob-qtcraft-sheep), [Schwein](creatures.md#mob-qtcraft-pig), [Tintenfisch](creatures.md#mob-qtcraft-squid)
+
+### <a id="biome-qtcraft-spruce_grove"></a>Fichtenhain
+
+Ein Fichtenwald an den Hängen kalter, feuchter Gebirge. Zwischen den Bäumen liegt Schnee, und statt Regen fällt Schnee.
+
+| | |
+|---|---|
+| ID | `qtcraft:spruce_grove` |
+| Klima | Temperatur 0,18, Feuchte 0,68, Zerklüftung 0,82 |
+| Geländehöhe | um y 110, ± 16 |
+| Oberfläche | [Grasblock](blocks.md#block-qtcraft-grass_block) |
+| Unter der Oberfläche | [Erde](blocks.md#block-qtcraft-dirt) (3 Blöcke) |
+| Unter Wasser | [Kies](blocks.md#block-qtcraft-gravel) |
+| Strände | [Kies](blocks.md#block-qtcraft-gravel) |
+| Steile Hänge | [Stein](blocks.md#block-qtcraft-stone) (ab 3 Blöcken Gefälle) |
+| Gefrorenes Wasser | [Eis](blocks.md#block-qtcraft-ice) |
+
+**Pflanzen und Bäume**
+
+[Fichte](worldgen.md#feature-qtcraft-spruce_tree) (3,9 % der Säulen), [Schneedecke](worldgen.md#feature-qtcraft-snow_layer) (100 % der Säulen)
+
+**Monster (Anteil an der Monsterliste)**
+
+[Ertrunkener](creatures.md#mob-qtcraft-drowned) (0,96 %), [Hexe](creatures.md#mob-qtcraft-witch) (0,96 %), [Kjut](creatures.md#mob-qtcraft-kjut) (19,23 %), [Schattenwandler](creatures.md#mob-qtcraft-shadewalker) (1,92 %), [Schleim](creatures.md#mob-qtcraft-slime) (19,23 %), [Skelett](creatures.md#mob-qtcraft-skeleton) (19,23 %), [Spinne](creatures.md#mob-qtcraft-spider) (19,23 %), [Zombie](creatures.md#mob-qtcraft-zombie) (19,23 %)
+
+**Wesen**
+
+[Huhn](creatures.md#mob-qtcraft-chicken), [Kabeljau](creatures.md#mob-qtcraft-cod), [Kuh](creatures.md#mob-qtcraft-cow), [Lachs](creatures.md#mob-qtcraft-salmon), [Schaf](creatures.md#mob-qtcraft-sheep), [Schwein](creatures.md#mob-qtcraft-pig), [Tintenfisch](creatures.md#mob-qtcraft-squid)
+
 ### <a id="biome-qtcraft-river"></a>Fluss
 
 Das Wasser der gewundenen Flüsse, die durch das Land bis ins Meer oder in Seen laufen. Ihr Wasser steht auf Meereshöhe, ihr Grund ist Sand mit Flecken aus Kies und Ton, Sand säumt ihre Ufer. Hier schwimmen Lachse und Kabeljau. Durch Gebirge laufen sie in Schluchten; in den trockensten Wüsten werden sie schmal und enden.
@@ -224,7 +311,7 @@ Das Wasser der gewundenen Flüsse, die durch das Land bis ins Meer oder in Seen 
 | | |
 |---|---|
 | ID | `qtcraft:river` |
-| Flüsse in | [Basaltdeltas](#biome-qtcraft-basalt_deltas), [Birkenwald](#biome-qtcraft-birch_forest), [Blumental](#biome-qtcraft-flower_valley), [Das Ende](#biome-qtcraft-the_end), [Dschungel](#biome-qtcraft-jungle), [Dschungelrand](#biome-qtcraft-jungle_edge), [Ebene](#biome-qtcraft-plains), [Gebirge](#biome-qtcraft-mountains), [Hochland des Endes](#biome-qtcraft-end_highlands), [Karmesinwald](#biome-qtcraft-crimson_forest), [Kleine Inseln des Endes](#biome-qtcraft-end_small_islands), [Mittelland des Endes](#biome-qtcraft-end_midlands), [Netherwüste](#biome-qtcraft-nether_wastes), [Ödland des Endes](#biome-qtcraft-end_barrens), [Seelensandtal](#biome-qtcraft-soul_sand_valley), [Sumpf](#biome-qtcraft-swamp), [Wald](#biome-qtcraft-forest), [Waldsteppe](#biome-qtcraft-forest_steppe), [Wirrwald](#biome-qtcraft-warped_forest), [Wüste](#biome-qtcraft-desert) |
+| Flüsse in | [Basaltdeltas](#biome-qtcraft-basalt_deltas), [Bergwiese](#biome-qtcraft-mountain_meadow), [Birkenwald](#biome-qtcraft-birch_forest), [Blumental](#biome-qtcraft-flower_valley), [Das Ende](#biome-qtcraft-the_end), [Dschungel](#biome-qtcraft-jungle), [Dschungelrand](#biome-qtcraft-jungle_edge), [Ebene](#biome-qtcraft-plains), [Gebirge](#biome-qtcraft-mountains), [Hochland des Endes](#biome-qtcraft-end_highlands), [Karmesinwald](#biome-qtcraft-crimson_forest), [Kleine Inseln des Endes](#biome-qtcraft-end_small_islands), [Mittelland des Endes](#biome-qtcraft-end_midlands), [Netherwüste](#biome-qtcraft-nether_wastes), [Ödland des Endes](#biome-qtcraft-end_barrens), [Seelensandtal](#biome-qtcraft-soul_sand_valley), [Steingipfel](#biome-qtcraft-stone_summit), [Sumpf](#biome-qtcraft-swamp), [Wald](#biome-qtcraft-forest), [Waldsteppe](#biome-qtcraft-forest_steppe), [Windige Hügel](#biome-qtcraft-windy_hills), [Windige Kieshügel](#biome-qtcraft-windy_gravel_hills), [Windige Waldhügel](#biome-qtcraft-windy_wooded_hills), [Wirrwald](#biome-qtcraft-warped_forest), [Wüste](#biome-qtcraft-desert) |
 | Oberfläche | [Sand](blocks.md#block-qtcraft-sand) |
 | Unter der Oberfläche | [Sand](blocks.md#block-qtcraft-sand) (3 Blöcke) |
 | Unter Wasser | [Sand](blocks.md#block-qtcraft-sand), [Kies](blocks.md#block-qtcraft-gravel) (35 %), [Ton](blocks.md#block-qtcraft-clay) (10 %) |
@@ -245,7 +332,7 @@ Wo ein breiter Fluss durch flaches Land ins Meer läuft, fächert er sich in fla
 | | |
 |---|---|
 | ID | `qtcraft:delta` |
-| Deltas in | [Basaltdeltas](#biome-qtcraft-basalt_deltas), [Birkenwald](#biome-qtcraft-birch_forest), [Blumental](#biome-qtcraft-flower_valley), [Das Ende](#biome-qtcraft-the_end), [Ebene](#biome-qtcraft-plains), [Gebirge](#biome-qtcraft-mountains), [Hochland des Endes](#biome-qtcraft-end_highlands), [Karmesinwald](#biome-qtcraft-crimson_forest), [Kleine Inseln des Endes](#biome-qtcraft-end_small_islands), [Mittelland des Endes](#biome-qtcraft-end_midlands), [Netherwüste](#biome-qtcraft-nether_wastes), [Ödland des Endes](#biome-qtcraft-end_barrens), [Seelensandtal](#biome-qtcraft-soul_sand_valley), [Wald](#biome-qtcraft-forest), [Waldsteppe](#biome-qtcraft-forest_steppe), [Wirrwald](#biome-qtcraft-warped_forest), [Wüste](#biome-qtcraft-desert) |
+| Deltas in | [Basaltdeltas](#biome-qtcraft-basalt_deltas), [Bergwiese](#biome-qtcraft-mountain_meadow), [Birkenwald](#biome-qtcraft-birch_forest), [Blumental](#biome-qtcraft-flower_valley), [Das Ende](#biome-qtcraft-the_end), [Ebene](#biome-qtcraft-plains), [Eisgipfel](#biome-qtcraft-ice_summit), [Fichtenhain](#biome-qtcraft-spruce_grove), [Gebirge](#biome-qtcraft-mountains), [Hochland des Endes](#biome-qtcraft-end_highlands), [Karmesinwald](#biome-qtcraft-crimson_forest), [Kleine Inseln des Endes](#biome-qtcraft-end_small_islands), [Mittelland des Endes](#biome-qtcraft-end_midlands), [Netherwüste](#biome-qtcraft-nether_wastes), [Ödland des Endes](#biome-qtcraft-end_barrens), [Schneehang](#biome-qtcraft-snow_slope), [Seelensandtal](#biome-qtcraft-soul_sand_valley), [Steingipfel](#biome-qtcraft-stone_summit), [Wald](#biome-qtcraft-forest), [Waldsteppe](#biome-qtcraft-forest_steppe), [Windige Hügel](#biome-qtcraft-windy_hills), [Windige Kieshügel](#biome-qtcraft-windy_gravel_hills), [Windige Waldhügel](#biome-qtcraft-windy_wooded_hills), [Wirrwald](#biome-qtcraft-warped_forest), [Wüste](#biome-qtcraft-desert), [Zackengipfel](#biome-qtcraft-jagged_summit) |
 | Oberfläche | [Grasblock](blocks.md#block-qtcraft-grass_block) |
 | Unter der Oberfläche | [Erde](blocks.md#block-qtcraft-dirt) (2 Blöcke) |
 | Unter Wasser | [Sand](blocks.md#block-qtcraft-sand), [Schlamm](blocks.md#block-qtcraft-mud) (30 %), [Ton](blocks.md#block-qtcraft-clay) (10 %), [Kies](blocks.md#block-qtcraft-gravel) (10 %) |
@@ -269,7 +356,7 @@ Wo ein breiter Fluss durch flaches Land ins Meer läuft, fächert er sich in fla
 
 ### <a id="biome-qtcraft-mountains"></a>Gebirge
 
-Hohe Felsgipfel mit Schnee darauf.
+Hohe Felsgipfel mit Schnee darauf. Nur in Welten der Generator-Versionen 1 bis 3; neuere Welten teilen die Gebirgsketten in windige Hügel, Wiesen, Haine, Hänge und Gipfel.
 
 | | |
 |---|---|
@@ -453,6 +540,30 @@ Die kahlen Ränder der äußeren Inseln des Endes, wo sie in die Leere abbrechen
 
 [Schattenwandler](creatures.md#mob-qtcraft-shadewalker) (100 %)
 
+### <a id="biome-qtcraft-snow_slope"></a>Schneehang
+
+Kahle Schneehänge unter den Gipfeln kalter, trockener Gebirge; wo der Hang steil wird, bricht Stein durch. Hier wächst nichts, und statt Regen fällt Schnee.
+
+| | |
+|---|---|
+| ID | `qtcraft:snow_slope` |
+| Klima | Temperatur 0,18, Feuchte 0,3, Zerklüftung 0,82 |
+| Geländehöhe | um y 116, ± 22 |
+| Oberfläche | [Schneeblock](blocks.md#block-qtcraft-snow_block) |
+| Unter der Oberfläche | [Stein](blocks.md#block-qtcraft-stone) (1 Blöcke) |
+| Unter Wasser | [Kies](blocks.md#block-qtcraft-gravel) |
+| Strände | [Kies](blocks.md#block-qtcraft-gravel) |
+| Steile Hänge | [Stein](blocks.md#block-qtcraft-stone) (ab 2 Blöcken Gefälle) |
+| Gefrorenes Wasser | [Eis](blocks.md#block-qtcraft-ice) |
+
+**Monster (Anteil an der Monsterliste)**
+
+[Ertrunkener](creatures.md#mob-qtcraft-drowned) (0,96 %), [Hexe](creatures.md#mob-qtcraft-witch) (0,96 %), [Kjut](creatures.md#mob-qtcraft-kjut) (19,23 %), [Schattenwandler](creatures.md#mob-qtcraft-shadewalker) (1,92 %), [Schleim](creatures.md#mob-qtcraft-slime) (19,23 %), [Skelett](creatures.md#mob-qtcraft-skeleton) (19,23 %), [Spinne](creatures.md#mob-qtcraft-spider) (19,23 %), [Zombie](creatures.md#mob-qtcraft-zombie) (19,23 %)
+
+**Wesen**
+
+[Huhn](creatures.md#mob-qtcraft-chicken), [Kabeljau](creatures.md#mob-qtcraft-cod), [Kuh](creatures.md#mob-qtcraft-cow), [Lachs](creatures.md#mob-qtcraft-salmon), [Schaf](creatures.md#mob-qtcraft-sheep), [Schwein](creatures.md#mob-qtcraft-pig), [Tintenfisch](creatures.md#mob-qtcraft-squid)
+
 ### <a id="biome-qtcraft-soul_sand_valley"></a>Seelensandtal
 
 Böden aus Seelensand und Seelenerde, auf denen Feuer blau brennt.
@@ -474,6 +585,29 @@ Böden aus Seelensand und Seelenerde, auf denen Feuer blau brennt.
 **Wesen**
 
 [Lavastelze](creatures.md#mob-qtcraft-lava_wader)
+
+### <a id="biome-qtcraft-stone_summit"></a>Steingipfel
+
+Die Gipfel warmer Gebirge: blanker Stein ohne Schnee, durchzogen von gewundenen Bändern aus weißem Calcit.
+
+| | |
+|---|---|
+| ID | `qtcraft:stone_summit` |
+| Klima | Temperatur 0,7, Feuchte 0,4, Zerklüftung 1 |
+| Geländehöhe | um y 132, ± 40 |
+| Oberfläche | [Stein](blocks.md#block-qtcraft-stone) |
+| Unter der Oberfläche | [Stein](blocks.md#block-qtcraft-stone) (1 Blöcke) |
+| Unter Wasser | [Kies](blocks.md#block-qtcraft-gravel) |
+| Strände | [Kies](blocks.md#block-qtcraft-gravel) |
+| Steile Hänge | [Stein](blocks.md#block-qtcraft-stone) (ab 2 Blöcken Gefälle) |
+
+**Monster (Anteil an der Monsterliste)**
+
+[Ertrunkener](creatures.md#mob-qtcraft-drowned) (0,96 %), [Hexe](creatures.md#mob-qtcraft-witch) (0,96 %), [Kjut](creatures.md#mob-qtcraft-kjut) (19,23 %), [Schattenwandler](creatures.md#mob-qtcraft-shadewalker) (1,92 %), [Schleim](creatures.md#mob-qtcraft-slime) (19,23 %), [Skelett](creatures.md#mob-qtcraft-skeleton) (19,23 %), [Spinne](creatures.md#mob-qtcraft-spider) (19,23 %), [Zombie](creatures.md#mob-qtcraft-zombie) (19,23 %)
+
+**Wesen**
+
+[Huhn](creatures.md#mob-qtcraft-chicken), [Kabeljau](creatures.md#mob-qtcraft-cod), [Kuh](creatures.md#mob-qtcraft-cow), [Lachs](creatures.md#mob-qtcraft-salmon), [Schaf](creatures.md#mob-qtcraft-sheep), [Schwein](creatures.md#mob-qtcraft-pig), [Tintenfisch](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-swamp"></a>Sumpf
 
@@ -697,6 +831,102 @@ Warmes, trockenes Grasland zwischen Ebene und Wüste: hohes Gras mit vereinzelte
 
 [Huhn](creatures.md#mob-qtcraft-chicken), [Kabeljau](creatures.md#mob-qtcraft-cod), [Kuh](creatures.md#mob-qtcraft-cow), [Schaf](creatures.md#mob-qtcraft-sheep), [Schwein](creatures.md#mob-qtcraft-pig), [Tintenfisch](creatures.md#mob-qtcraft-squid)
 
+### <a id="biome-qtcraft-windy_hills"></a>Windige Hügel
+
+Steile grüne Hügel am Fuß der Gebirgsketten, wo das Land aus dem Flachland aufsteigt. Blanker Stein zeigt sich in Flecken und an jedem steilen Hang, nur wenige Fichten und Eichen stehen im Wind, und über etwa 119 Blöcken liegt Schnee auf den Kuppen.
+
+| | |
+|---|---|
+| ID | `qtcraft:windy_hills` |
+| Klima | Temperatur 0,3, Feuchte 0,45, Zerklüftung 0,62 |
+| Geländehöhe | um y 92, ± 26 |
+| Oberfläche | [Grasblock](blocks.md#block-qtcraft-grass_block) |
+| Unter der Oberfläche | [Erde](blocks.md#block-qtcraft-dirt) (3 Blöcke) |
+| Unter Wasser | [Kies](blocks.md#block-qtcraft-gravel) |
+| Strände | [Kies](blocks.md#block-qtcraft-gravel) |
+| Steile Hänge | [Stein](blocks.md#block-qtcraft-stone) (ab 2 Blöcken Gefälle) |
+| Schnee | [Schneeblock](blocks.md#block-qtcraft-snow_block) (über y 119) |
+
+**Pflanzen und Bäume**
+
+[Eiche](worldgen.md#feature-qtcraft-oak_tree) (0,02 % der Säulen), [Fichte](worldgen.md#feature-qtcraft-spruce_tree) (0,03 % der Säulen)
+
+**Gräser**
+
+[Hohes Gras](blocks.md#block-qtcraft-tall_grass) (100 %)
+
+**Monster (Anteil an der Monsterliste)**
+
+[Ertrunkener](creatures.md#mob-qtcraft-drowned) (0,96 %), [Hexe](creatures.md#mob-qtcraft-witch) (0,96 %), [Kjut](creatures.md#mob-qtcraft-kjut) (19,23 %), [Schattenwandler](creatures.md#mob-qtcraft-shadewalker) (1,92 %), [Schleim](creatures.md#mob-qtcraft-slime) (19,23 %), [Skelett](creatures.md#mob-qtcraft-skeleton) (19,23 %), [Spinne](creatures.md#mob-qtcraft-spider) (19,23 %), [Zombie](creatures.md#mob-qtcraft-zombie) (19,23 %)
+
+**Wesen**
+
+[Huhn](creatures.md#mob-qtcraft-chicken), [Kabeljau](creatures.md#mob-qtcraft-cod), [Kuh](creatures.md#mob-qtcraft-cow), [Lachs](creatures.md#mob-qtcraft-salmon), [Schaf](creatures.md#mob-qtcraft-sheep), [Schwein](creatures.md#mob-qtcraft-pig), [Tintenfisch](creatures.md#mob-qtcraft-squid)
+
+### <a id="biome-qtcraft-windy_gravel_hills"></a>Windige Kieshügel
+
+Windige Hügel des kalten, trockenen Klimas: loser Kies bedeckt viel vom Boden zwischen Gras und Stein. Bäume sind selten, über etwa 119 Blöcken liegt Schnee.
+
+| | |
+|---|---|
+| ID | `qtcraft:windy_gravel_hills` |
+| Klima | Temperatur 0,12, Feuchte 0,25, Zerklüftung 0,62 |
+| Geländehöhe | um y 92, ± 26 |
+| Oberfläche | [Grasblock](blocks.md#block-qtcraft-grass_block) |
+| Unter der Oberfläche | [Erde](blocks.md#block-qtcraft-dirt) (3 Blöcke) |
+| Unter Wasser | [Kies](blocks.md#block-qtcraft-gravel) |
+| Strände | [Kies](blocks.md#block-qtcraft-gravel) |
+| Steile Hänge | [Stein](blocks.md#block-qtcraft-stone) (ab 2 Blöcken Gefälle) |
+| Schnee | [Schneeblock](blocks.md#block-qtcraft-snow_block) (über y 119) |
+
+**Pflanzen und Bäume**
+
+[Eiche](worldgen.md#feature-qtcraft-oak_tree) (0,02 % der Säulen), [Fichte](worldgen.md#feature-qtcraft-spruce_tree) (0,03 % der Säulen)
+
+**Gräser**
+
+[Hohes Gras](blocks.md#block-qtcraft-tall_grass) (100 %)
+
+**Monster (Anteil an der Monsterliste)**
+
+[Ertrunkener](creatures.md#mob-qtcraft-drowned) (0,96 %), [Hexe](creatures.md#mob-qtcraft-witch) (0,96 %), [Kjut](creatures.md#mob-qtcraft-kjut) (19,23 %), [Schattenwandler](creatures.md#mob-qtcraft-shadewalker) (1,92 %), [Schleim](creatures.md#mob-qtcraft-slime) (19,23 %), [Skelett](creatures.md#mob-qtcraft-skeleton) (19,23 %), [Spinne](creatures.md#mob-qtcraft-spider) (19,23 %), [Zombie](creatures.md#mob-qtcraft-zombie) (19,23 %)
+
+**Wesen**
+
+[Huhn](creatures.md#mob-qtcraft-chicken), [Kabeljau](creatures.md#mob-qtcraft-cod), [Kuh](creatures.md#mob-qtcraft-cow), [Lachs](creatures.md#mob-qtcraft-salmon), [Schaf](creatures.md#mob-qtcraft-sheep), [Schwein](creatures.md#mob-qtcraft-pig), [Tintenfisch](creatures.md#mob-qtcraft-squid)
+
+### <a id="biome-qtcraft-windy_wooded_hills"></a>Windige Waldhügel
+
+Windige Hügel des feuchten Klimas, mit Fichten und Eichen bewaldet zwischen Felsen. Über etwa 119 Blöcken beginnt der Schnee.
+
+| | |
+|---|---|
+| ID | `qtcraft:windy_wooded_hills` |
+| Klima | Temperatur 0,3, Feuchte 0,72, Zerklüftung 0,62 |
+| Geländehöhe | um y 92, ± 26 |
+| Oberfläche | [Grasblock](blocks.md#block-qtcraft-grass_block) |
+| Unter der Oberfläche | [Erde](blocks.md#block-qtcraft-dirt) (3 Blöcke) |
+| Unter Wasser | [Kies](blocks.md#block-qtcraft-gravel) |
+| Strände | [Kies](blocks.md#block-qtcraft-gravel) |
+| Steile Hänge | [Stein](blocks.md#block-qtcraft-stone) (ab 2 Blöcken Gefälle) |
+| Schnee | [Schneeblock](blocks.md#block-qtcraft-snow_block) (über y 119) |
+
+**Pflanzen und Bäume**
+
+[Eiche](worldgen.md#feature-qtcraft-oak_tree) (0,4 % der Säulen), [Fichte](worldgen.md#feature-qtcraft-spruce_tree) (0,8 % der Säulen)
+
+**Gräser**
+
+[Hohes Gras](blocks.md#block-qtcraft-tall_grass) (80 %), [Farn](blocks.md#block-qtcraft-fern) (20 %)
+
+**Monster (Anteil an der Monsterliste)**
+
+[Ertrunkener](creatures.md#mob-qtcraft-drowned) (0,96 %), [Hexe](creatures.md#mob-qtcraft-witch) (0,96 %), [Kjut](creatures.md#mob-qtcraft-kjut) (19,23 %), [Schattenwandler](creatures.md#mob-qtcraft-shadewalker) (1,92 %), [Schleim](creatures.md#mob-qtcraft-slime) (19,23 %), [Skelett](creatures.md#mob-qtcraft-skeleton) (19,23 %), [Spinne](creatures.md#mob-qtcraft-spider) (19,23 %), [Zombie](creatures.md#mob-qtcraft-zombie) (19,23 %)
+
+**Wesen**
+
+[Huhn](creatures.md#mob-qtcraft-chicken), [Kabeljau](creatures.md#mob-qtcraft-cod), [Kuh](creatures.md#mob-qtcraft-cow), [Lachs](creatures.md#mob-qtcraft-salmon), [Schaf](creatures.md#mob-qtcraft-sheep), [Schwein](creatures.md#mob-qtcraft-pig), [Tintenfisch](creatures.md#mob-qtcraft-squid)
+
 ### <a id="biome-qtcraft-warped_forest"></a>Wirrwald
 
 Blaugrüne Polster auf den Böden, große Pilze mit flachen Schirmen und dazwischen aufsteigende Zwirbelranken.
@@ -754,6 +984,30 @@ Sand und Sandstein mit Kakteen und wenig sonst.
 
 [Huhn](creatures.md#mob-qtcraft-chicken), [Kabeljau](creatures.md#mob-qtcraft-cod), [Kuh](creatures.md#mob-qtcraft-cow), [Schaf](creatures.md#mob-qtcraft-sheep), [Schwein](creatures.md#mob-qtcraft-pig), [Tintenfisch](creatures.md#mob-qtcraft-squid)
 
+### <a id="biome-qtcraft-jagged_summit"></a>Zackengipfel
+
+Die höchsten Gipfel der kalten Gebirge: scharfe Grate und Felsnadeln aus Stein bis etwa 190 Blöcke hoch unter einer Schneedecke, mit Überhängen an den Flanken.
+
+| | |
+|---|---|
+| ID | `qtcraft:jagged_summit` |
+| Klima | Temperatur 0,22, Feuchte 0,3, Zerklüftung 1 |
+| Geländehöhe | um y 140, ± 50 |
+| Oberfläche | [Schneeblock](blocks.md#block-qtcraft-snow_block) |
+| Unter der Oberfläche | [Stein](blocks.md#block-qtcraft-stone) (1 Blöcke) |
+| Unter Wasser | [Kies](blocks.md#block-qtcraft-gravel) |
+| Strände | [Kies](blocks.md#block-qtcraft-gravel) |
+| Steile Hänge | [Stein](blocks.md#block-qtcraft-stone) (ab 2 Blöcken Gefälle) |
+| Gefrorenes Wasser | [Eis](blocks.md#block-qtcraft-ice) |
+
+**Monster (Anteil an der Monsterliste)**
+
+[Ertrunkener](creatures.md#mob-qtcraft-drowned) (0,96 %), [Hexe](creatures.md#mob-qtcraft-witch) (0,96 %), [Kjut](creatures.md#mob-qtcraft-kjut) (19,23 %), [Schattenwandler](creatures.md#mob-qtcraft-shadewalker) (1,92 %), [Schleim](creatures.md#mob-qtcraft-slime) (19,23 %), [Skelett](creatures.md#mob-qtcraft-skeleton) (19,23 %), [Spinne](creatures.md#mob-qtcraft-spider) (19,23 %), [Zombie](creatures.md#mob-qtcraft-zombie) (19,23 %)
+
+**Wesen**
+
+[Huhn](creatures.md#mob-qtcraft-chicken), [Kabeljau](creatures.md#mob-qtcraft-cod), [Kuh](creatures.md#mob-qtcraft-cow), [Lachs](creatures.md#mob-qtcraft-salmon), [Schaf](creatures.md#mob-qtcraft-sheep), [Schwein](creatures.md#mob-qtcraft-pig), [Tintenfisch](creatures.md#mob-qtcraft-squid)
+
 ### <a id="biome-qtcraft-frozen_river"></a>Zugefrorener Fluss
 
 Ein Fluss durch kaltes Land (Tundra, verschneite Taiga, Taiga): Eis bedeckt ihn, Grund und Ufer sind Kies. Unter dem Eis schwimmen Lachse.
@@ -761,7 +1015,7 @@ Ein Fluss durch kaltes Land (Tundra, verschneite Taiga, Taiga): Eis bedeckt ihn,
 | | |
 |---|---|
 | ID | `qtcraft:frozen_river` |
-| Flüsse in | [Taiga](#biome-qtcraft-taiga), [Tundra](#biome-qtcraft-tundra), [Verschneite Taiga](#biome-qtcraft-snowy_taiga) |
+| Flüsse in | [Eisgipfel](#biome-qtcraft-ice_summit), [Fichtenhain](#biome-qtcraft-spruce_grove), [Schneehang](#biome-qtcraft-snow_slope), [Taiga](#biome-qtcraft-taiga), [Tundra](#biome-qtcraft-tundra), [Verschneite Taiga](#biome-qtcraft-snowy_taiga), [Zackengipfel](#biome-qtcraft-jagged_summit) |
 | Oberfläche | [Kies](blocks.md#block-qtcraft-gravel) |
 | Unter der Oberfläche | [Kies](blocks.md#block-qtcraft-gravel) (3 Blöcke) |
 | Unter Wasser | [Kies](blocks.md#block-qtcraft-gravel), [Sand](blocks.md#block-qtcraft-sand) (25 %), [Ton](blocks.md#block-qtcraft-clay) (8 %) |

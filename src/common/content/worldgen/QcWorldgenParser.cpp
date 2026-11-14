@@ -253,6 +253,17 @@ QcResult<QcFeatureDefinition> FeatureReader::read()
     return biome;
 }
 
+// The generator versions that know the biome (decision E-1460).
+[[nodiscard]] QcBiomeDefinition withVersions(QcBiomeDefinition biome, QcJsonFieldReader &reader)
+{
+    biome.firstVersion = reader.integer(u"firstVersion"_s, 1, 1, 1000);
+    biome.lastVersion = reader.integer(u"lastVersion"_s, 0, 0, 1000);
+    if (biome.lastVersion > 0 && biome.lastVersion < biome.firstVersion) {
+        reader.fail(u"'lastVersion' lies before 'firstVersion'"_s);
+    }
+    return biome;
+}
+
 // The biome's nested objects: what grows on its floors and its atmosphere (decision E-1120).
 QcBiomeDefinition withNestedParts(QcBiomeDefinition biome, QcJsonFieldReader &reader, const QString &packNamespace)
 {
@@ -291,6 +302,7 @@ namespace QcWorldgenParser {
     biome.ruggedness = reader.number(u"ruggedness"_s, biome.ruggedness, 0.0, 1.0);
     biome.rarity = reader.number(u"rarity"_s, biome.rarity, 0.0, 1.0);
     biome.spread = reader.number(u"spread"_s, biome.spread, 0.0, 0.1);
+    biome = withVersions(std::move(biome), reader);
     biome = withLandShape(std::move(biome), reader);
 
     biome.steepBlock = reader.name(u"steep"_s, packNamespace);

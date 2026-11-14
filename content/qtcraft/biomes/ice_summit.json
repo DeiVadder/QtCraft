@@ -1,0 +1,40 @@
+{
+    "name": "ice_summit",
+    "icon": "blue_ice",
+    "mapColour": "#a6cfee",
+    "firstVersion": 4,
+    "temperature": 0.1,
+    "humidity": 0.65,
+    "ruggedness": 1.0,
+    "baseHeight": 136,
+    "heightVariation": 42,
+    "ridges": 0.7,
+    "overhang": 4,
+    "surface": "snow_block",
+    "surfacePatches": [
+        {
+            "block": "packed_ice",
+            "share": 0.3
+        }
+    ],
+    "patchScale": 12,
+    "steep": "packed_ice",
+    "frozenWater": "ice",
+    "riverBiome": "frozen_river",
+    "subsurface": "stone",
+    "subsurfaceDepth": 1,
+    "underwater": "gravel",
+    "beach": "gravel",
+    "steepSlope": 2,
+    "vegetation": {
+        "grass": {
+            "density": 0.0,
+            "plants": [
+                {
+                    "block": "tall_grass",
+                    "weight": 1
+                }
+            ]
+        }
+    }
+}

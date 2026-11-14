@@ -1,0 +1,11 @@
+{
+    "name": "calcite",
+    "sound": "stone",
+    "hardness": 0.75,
+    "blastResistance": 0.75,
+    "tool": "pickaxe",
+    "toolLevel": 1,
+    "textures": {
+        "all": "calcite"
+    }
+}

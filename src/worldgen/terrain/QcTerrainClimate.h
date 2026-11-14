@@ -39,9 +39,11 @@ public:
     /*! The sharpness of the ruggedness map up to generator version 3: ruggedness is
         1 - sharpness * |noise|, so the chains are 2 / sharpness of the noise's range wide. */
     static constexpr double sharpnessVersion1 = 6.0;
-    /*! The sharpness from generator version 4 on (decision E-1440): wider chains, since the
-        river valleys take some of them. */
-    static constexpr double sharpnessVersion4 = 5.0;
+    /*! The sharpness from generator version 4 on (decisions E-1440, E-1461): the chains are
+        made of three bands of biomes (edge, slope, ridge), whose outer edge lies lower in
+        ruggedness than that of the one mountain biome of version 3; narrower chains keep the
+        mountains' share of the land. */
+    static constexpr double sharpnessVersion4 = 7.0;
     /*! Sets the sharpness of the ruggedness map to \a sharpness (at first sharpnessVersion4,
         that of the current generator version); set before the maps are read, by the generator's
         version. */

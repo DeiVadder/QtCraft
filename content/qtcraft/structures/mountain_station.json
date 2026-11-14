@@ -1,0 +1,221 @@
+{
+    "name": "mountain_station",
+    "showcase": {
+        "order": 126
+    },
+    "palette": {
+        ".": "air",
+        "s": "stone",
+        "d": "dirt",
+        "g": "grass_block",
+        "V": "gravel",
+        "n": "snow_block",
+        "P": "packed_ice",
+        "C": "calcite",
+        "l": "snow_layer",
+        "t": "tall_grass",
+        "f": "dandelion",
+        "p": "poppy",
+        "a": "allium",
+        "c": "cornflower",
+        "o": "oxeye_daisy",
+        "O": "oak_log",
+        "e": "oak_leaves",
+        "U": "spruce_log",
+        "u": "spruce_leaves"
+    },
+    "layers": [
+        [
+            "dsssssssssssss",
+            "dsssssssssssss",
+            "dsssssssssssss",
+            "dddsssssssssss",
+            "dddsssssssssss",
+            "dddsssssssssss",
+            "ddssssssssssss",
+            "dsdsssssssssss",
+            "sddsssssssssss"
+        ],
+        [
+            "gVVdssssssssss",
+            "gVVdssssssssss",
+            "gVVdssssssssss",
+            "gggdssssssssss",
+            "gggdssssssssss",
+            "gggdssssssssss",
+            "ggsdssssssssss",
+            "gsgdssssssssss",
+            "sggdssssssssss"
+        ],
+        [
+            "   gssssssssss",
+            "   gssssssssss",
+            "   gssssssssss",
+            "  Ugddssssssss",
+            " O gddssssssss",
+            "   gddssssssss",
+            "t  gddssssssss",
+            "  tgddssssssss",
+            " t gddssssssss"
+        ],
+        [
+            "    nnssssssss",
+            "    nnssssssss",
+            "    nnssssssss",
+            "eeU ggddssssss",
+            "eOe ggddssssss",
+            "eee ggddssssss",
+            "   tggddssssss",
+            "    ggddssssss",
+            "    ggddssssss"
+        ],
+        [
+            "      nnssssss",
+            "      nnssssss",
+            " uuu  nnssssss",
+            "eeUullggssssss",
+            "eOeulUggssssss",
+            "eee llggssssss",
+            "    apggssssss",
+            "    caggssssss",
+            "    ocggssssss"
+        ],
+        [
+            "        ssssss",
+            "        ssssss",
+            " uuu    ssssss",
+            " uUu  llssssss",
+            " euu Ullssssss",
+            "      llssssss",
+            "      ftssssss",
+            "      pfssssss",
+            "      apssssss"
+        ],
+        [
+            "        nssssn",
+            "        nssssn",
+            "        nssssn",
+            "  u uuu Pssssn",
+            "    uUu nssssP",
+            "    uuu Pssssn",
+            "        Csssss",
+            "        ssssss",
+            "        Csssss"
+        ],
+        [
+            "         nsss ",
+            "         nsss ",
+            "         nsss ",
+            "    uuu  nsss ",
+            "    uUu  Psss ",
+            "    uuu  nsss ",
+            "         ssss ",
+            "         ssss ",
+            "         ssss "
+        ],
+        [
+            "          nsn ",
+            "          nsn ",
+            "          nsn ",
+            "          PsP ",
+            "     u    nsn ",
+            "          PsP ",
+            "          ssC ",
+            "          Css ",
+            "          ssC "
+        ],
+        [
+            "           n  ",
+            "           n  ",
+            "           n  ",
+            "           n  ",
+            "           P  ",
+            "           n  ",
+            "           s  ",
+            "           s  ",
+            "           s  "
+        ]
+    ],
+    "labels": [
+        {
+            "at": [
+                2.0,
+                4.5,
+                1.5
+            ],
+            "text": "biome.qtcraft.windy_gravel_hills"
+        },
+        {
+            "at": [
+                2.0,
+                4.5,
+                4.5
+            ],
+            "text": "biome.qtcraft.windy_wooded_hills"
+        },
+        {
+            "at": [
+                2.0,
+                4.5,
+                7.5
+            ],
+            "text": "biome.qtcraft.windy_hills"
+        },
+        {
+            "at": [
+                6.0,
+                6.5,
+                1.5
+            ],
+            "text": "biome.qtcraft.snow_slope"
+        },
+        {
+            "at": [
+                6.0,
+                6.5,
+                4.5
+            ],
+            "text": "biome.qtcraft.spruce_grove"
+        },
+        {
+            "at": [
+                6.0,
+                6.5,
+                7.5
+            ],
+            "text": "biome.qtcraft.mountain_meadow"
+        },
+        {
+            "at": [
+                11.0,
+                13.0,
+                1.5
+            ],
+            "text": "biome.qtcraft.jagged_summit"
+        },
+        {
+            "at": [
+                11.0,
+                13.0,
+                4.5
+            ],
+            "text": "biome.qtcraft.ice_summit"
+        },
+        {
+            "at": [
+                11.0,
+                13.0,
+                7.5
+            ],
+            "text": "biome.qtcraft.stone_summit"
+        },
+        {
+            "at": [
+                12.5,
+                11.5,
+                8.5
+            ],
+            "text": "block.qtcraft.calcite"
+        }
+    ]
+}

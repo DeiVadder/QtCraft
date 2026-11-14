@@ -97,9 +97,12 @@ struct QcTerrainDefinitions
         QcBlockId underwater = qcAirBlockId;
         /*! Patches of other blocks among \c {underwater} (decision E-840): block and share. */
         QList<std::pair<QcBlockId, double>> underwaterPatches;
-        /*! Delta biomes: patches of other blocks among \c {surface} on their land (decision
-            E-850). */
+        /*! Patches of other blocks among \c {surface} on their land: of delta biomes by the
+            river patch noise (decision E-850), of other land biomes by a noise of
+            \c {patchScale} blocks (decision E-1462). */
         QList<std::pair<QcBlockId, double>> surfacePatches;
+        /*! The size of the land patches of \c {surfacePatches} in blocks (decision E-1462). */
+        double patchScale = 8.0;
         /*! The ground where land meets the sea at most a block above the sea level, a delta's
             banks flush with the water, and in patches the banks of the rivers of this river
             biome. */
@@ -136,10 +139,18 @@ struct QcTerrainDefinitions
 
         /*! Whether the biome belongs to another dimension's generator (decision E-1030). */
         bool elsewhere = false;
+        /*! The first and last generator version that knows the biome; 0 as the last: up to the
+            current one (decision E-1460). \qcshared */
+        int firstVersion = 1;
+        int lastVersion = 0;
+        /*! Whether the generator version set last knows the biome (setVersion()). */
+        bool inVersion = true;
 
         /*! Returns whether the climate chooses this biome (not a river or delta biome, nor one
-            of another dimension). */
-        [[nodiscard]] bool byClimate() const { return !river && !delta && !elsewhere; }
+            of another dimension or generator version). */
+        [[nodiscard]] bool byClimate() const { return !river && !delta && !elsewhere && inVersion; }
+        /*! Returns whether the generator version \a version knows the biome. */
+        [[nodiscard]] bool knownIn(int version) const { return version >= firstVersion && (lastVersion <= 0 || version <= lastVersion); }
     };
 
     /*! \brief A pool of liquid with its blocks resolved: sunk into a cave floor (QcPoolPlacer),
@@ -220,6 +231,11 @@ struct QcTerrainDefinitions
 
     QcTerrainDefinitions(const QcContentRegistry &content, quint64 seed);
 
+    /*! Takes the biomes the generator version \a version knows into the climate's choice and
+        \c {naturalGround}, and leaves the others out (decision E-1460); the constructor sets the
+        current version. */
+    void setVersion(int version);
+
     /*! The sea level: the sea is filled with water up to the block below it (the water
         surface), the first air above the sea. */
     int seaLevel = 62;
@@ -249,8 +265,8 @@ struct QcTerrainDefinitions
     /*! Highest chance of any biome that a giant cell holds a giant tree (cells above it are
         skipped at once). */
     double maxGiantChance = 0.0;
-    /*! Solid blocks the terrain itself is made of (stone and every biome's ground layers, no
-        features, liquids or ice): where a player may spawn. */
+    /*! Solid blocks the terrain itself is made of (stone and the ground layers of every biome
+        of the version, no features, liquids or ice): where a player may spawn. */
     QSet<QcBlockId> naturalGround;
     /*! Water and what it freezes to. */
     QSet<QcBlockId> waterKinds;

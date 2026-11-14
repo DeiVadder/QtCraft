@@ -87,7 +87,7 @@ A cat of the villages, a few in every village. Feed it raw cod: each fish tames 
 
 And in villages of biomes without a village style of their own.
 
-[Desert](biomes.md#biome-qtcraft-desert), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe), [Plains](biomes.md#biome-qtcraft-plains), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Swamp](biomes.md#biome-qtcraft-swamp), [Taiga](biomes.md#biome-qtcraft-taiga), [Tundra](biomes.md#biome-qtcraft-tundra)
+[Desert](biomes.md#biome-qtcraft-desert), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe), [Mountain meadow](biomes.md#biome-qtcraft-mountain_meadow), [Plains](biomes.md#biome-qtcraft-plains), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Swamp](biomes.md#biome-qtcraft-swamp), [Taiga](biomes.md#biome-qtcraft-taiga), [Tundra](biomes.md#biome-qtcraft-tundra)
 
 ### <a id="mob-qtcraft-cave_spider"></a>Cave spider
 
@@ -580,7 +580,7 @@ All biomes.
 
 And in villages of biomes without a village style of their own.
 
-[Desert](biomes.md#biome-qtcraft-desert), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe), [Plains](biomes.md#biome-qtcraft-plains), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Taiga](biomes.md#biome-qtcraft-taiga), [Tundra](biomes.md#biome-qtcraft-tundra)
+[Desert](biomes.md#biome-qtcraft-desert), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe), [Mountain meadow](biomes.md#biome-qtcraft-mountain_meadow), [Plains](biomes.md#biome-qtcraft-plains), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Taiga](biomes.md#biome-qtcraft-taiga), [Tundra](biomes.md#biome-qtcraft-tundra)
 
 ### <a id="mob-qtcraft-rottusk"></a>Rottusk
 
@@ -641,7 +641,7 @@ A fish of the cold waters of taiga, tundra and mountains. It swims in schools, f
 
 **Appears in biomes**
 
-[Frozen River](biomes.md#biome-qtcraft-frozen_river), [Frozen River Delta](biomes.md#biome-qtcraft-frozen_delta), [Lush River Delta](biomes.md#biome-qtcraft-lush_delta), [Mountains](biomes.md#biome-qtcraft-mountains), [River](biomes.md#biome-qtcraft-river), [River Delta](biomes.md#biome-qtcraft-delta), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Taiga](biomes.md#biome-qtcraft-taiga), [Tundra](biomes.md#biome-qtcraft-tundra)
+[Frozen River](biomes.md#biome-qtcraft-frozen_river), [Frozen River Delta](biomes.md#biome-qtcraft-frozen_delta), [Ice summit](biomes.md#biome-qtcraft-ice_summit), [Jagged summit](biomes.md#biome-qtcraft-jagged_summit), [Lush River Delta](biomes.md#biome-qtcraft-lush_delta), [Mountain meadow](biomes.md#biome-qtcraft-mountain_meadow), [Mountains](biomes.md#biome-qtcraft-mountains), [River](biomes.md#biome-qtcraft-river), [River Delta](biomes.md#biome-qtcraft-delta), [Snow slope](biomes.md#biome-qtcraft-snow_slope), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Spruce grove](biomes.md#biome-qtcraft-spruce_grove), [Stone summit](biomes.md#biome-qtcraft-stone_summit), [Taiga](biomes.md#biome-qtcraft-taiga), [Tundra](biomes.md#biome-qtcraft-tundra), [Windy gravel hills](biomes.md#biome-qtcraft-windy_gravel_hills), [Windy hills](biomes.md#biome-qtcraft-windy_hills), [Windy wooded hills](biomes.md#biome-qtcraft-windy_wooded_hills)
 
 ### <a id="mob-qtcraft-sand_golem"></a>Sand golem
 

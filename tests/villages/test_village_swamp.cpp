@@ -230,7 +230,9 @@ private slots:
     void swampVillagesStandInSwamps()
     {
         const QList<std::shared_ptr<const QcVillagePlan>> plans = swampPlans();
-        QVERIFY2(plans.size() >= 3, qPrintable(u"only %1 swamp villages"_s.arg(plans.size())));
+        // Seed 7 has 4 swamp villages within 14 rings in version 3 and 2 in version 4: the mountain
+        // biomes of version 4 (decision E-1461) move the villages (121 of them in version 3, 110 in 4).
+        QVERIFY2(plans.size() >= 2, qPrintable(u"only %1 swamp villages"_s.arg(plans.size())));
         for (const std::shared_ptr<const QcVillagePlan> &plan : std::as_const(m_plans)) {
             // The centre column: the middle of the centre piece.
             const QcStructurePlacement &centre = plan->pieces.front();
@@ -478,7 +480,7 @@ private slots:
             ++villages;
         }
         qInfo("%d columns under pieces and boardwalks below the water surface", deepUnderneath);
-        QVERIFY(villages >= 3);
+        QVERIFY(villages >= 2);
         const double mean = shares / villages;
         QVERIFY2(mean >= 0.3 && mean <= 0.5, qPrintable(QString::number(mean)));
     }

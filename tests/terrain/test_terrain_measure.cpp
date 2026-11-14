@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "common/world/QcChunk.h"
+#include "common/world/QcGeneratorVersion.h"
 #include "fixtures/QcTestUtil.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
@@ -10,6 +11,7 @@
 
 #include <algorithm>
 #include <limits>
+#include <memory>
 
 // A measurement, not a check: set QTCRAFT_TERRAIN_MEASURE=1 and use a Release build. It times the
 // terrain generator (stage 69: rivers) over fixed fields of chunks and columns of a few seeds, the
@@ -21,6 +23,20 @@ class TestTerrainMeasure : public QObject
 
 private:
     static bool full() { return qEnvironmentVariableIsSet("QTCRAFT_TERRAIN_MEASURE"); }
+    // The generator version measured: QTCRAFT_TERRAIN_VERSION, else the current one (versions
+    // compared in turn, decision E-1464).
+    static int version()
+    {
+        bool ok = false;
+        const int asked = qEnvironmentVariableIntValue("QTCRAFT_TERRAIN_VERSION", &ok);
+        return ok ? asked : QcGeneratorVersion::current;
+    }
+    [[nodiscard]] std::unique_ptr<QcTerrainGenerator> terrain(qint64 seed) const
+    {
+        auto generator = std::make_unique<QcTerrainGenerator>(m_content, seed);
+        generator->setVersion(version());
+        return generator;
+    }
 
     std::shared_ptr<const QcContentRegistry> m_content = QcTestUtil::loadContent();
 
@@ -43,7 +59,8 @@ private:
     {
         double best = std::numeric_limits<double>::max();
         for (int run = 0; run < runs; ++run) {
-            const QcTerrainGenerator generator(m_content, seed);
+            const std::unique_ptr<QcTerrainGenerator> terrainOfSeed = terrain(seed);
+            const QcTerrainGenerator &generator = *terrainOfSeed;
             QElapsedTimer timer;
             timer.start();
             for (int dz = 0; dz < edge; ++dz) {
@@ -66,7 +83,8 @@ private:
         double best = std::numeric_limits<double>::max();
         qint64 sum = 0;
         for (int run = 0; run < runs; ++run) {
-            const QcTerrainGenerator generator(m_content, seed);
+            const std::unique_ptr<QcTerrainGenerator> terrainOfSeed = terrain(seed);
+            const QcTerrainGenerator &generator = *terrainOfSeed;
             QElapsedTimer timer;
             timer.start();
             for (int z = 0; z < edge; ++z) {
@@ -91,7 +109,8 @@ private slots:
         const int edge = full() ? 12 : 2;
         quint64 sum = 0;
         for (const qint64 seed : {qint64{1}, qint64{7}, qint64{42}, qint64{1234}}) {
-            const QcTerrainGenerator generator(m_content, seed);
+            const std::unique_ptr<QcTerrainGenerator> terrainOfSeed = terrain(seed);
+            const QcTerrainGenerator &generator = *terrainOfSeed;
             for (int dz = 0; dz < edge; ++dz) {
                 for (int dx = 0; dx < edge; ++dx) {
                     const std::shared_ptr<QcChunk> chunk = generator.generate({dx - edge / 2, dz - edge / 2});

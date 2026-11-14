@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "common/world/QcGeneratorVersion.h"
 #include "fixtures/QcTestUtil.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
@@ -308,11 +309,16 @@ private slots:
             if (biome.river || biome.delta) {
                 continue;
             }
+            // A biome of older generator versions only (the mountains, decision E-1460).
+            if (biome.lastVersion > 0 && biome.lastVersion < QcGeneratorVersion::current) {
+                continue;
+            }
             const QString name = biome.name.mid(qsizetype{8});
             const double share = static_cast<double>(m_survey.shares.value(name)) / m_survey.land;
-            qInfo("share %-16s %.3f", qPrintable(name), share);
-            // Rare biomes are pinned by their own tests (flower valley: 2-4.5 %).
-            const double low = biome.rarity > 0.0 ? 0.01 : 0.025;
+            qInfo("share %-18s %.3f", qPrintable(name), share);
+            // Rare biomes are pinned by their own tests (flower valley: 2-4.5 %), the biomes of the
+            // mountain chains by test_biome_distribution (decision E-1461).
+            const double low = biome.rarity > 0.0 ? 0.01 : (biome.ruggedness >= 0.5 ? 0.002 : 0.025);
             QVERIFY2(share > low && share < 0.35, qPrintable(name + u' ' + QString::number(share)));
         }
     }

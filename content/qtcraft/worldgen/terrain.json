@@ -103,6 +103,15 @@
         "entranceChance": 0.3,
         "entranceBiomes": {
             "mountains": 0.8,
+            "windy_hills": 0.8,
+            "windy_gravel_hills": 0.8,
+            "windy_wooded_hills": 0.8,
+            "mountain_meadow": 0.8,
+            "spruce_grove": 0.8,
+            "snow_slope": 0.8,
+            "jagged_summit": 0.8,
+            "ice_summit": 0.8,
+            "stone_summit": 0.8,
             "taiga": 0.5,
             "desert": 0.5
         },

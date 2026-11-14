@@ -587,12 +587,15 @@ private slots:
         content->worldgen().registerBiome(delta);
         QcBiomeDefinition plains = *content->worldgen().biome(u"qtcraft:plains"_s);
         plains.deltaBiome = u"qtcraft:river"_s;
-        plains.surfacePatches.append({u"qtcraft:sand"_s, 0.1});
         content->worldgen().registerBiome(plains);
+        // Land biomes lay surface patches (decision E-1462), the water of a river does not.
+        QcBiomeDefinition river = *content->worldgen().biome(u"qtcraft:river"_s);
+        river.surfacePatches.append({u"qtcraft:sand"_s, 0.1});
+        content->worldgen().registerBiome(river);
         const QcTerrainGenerator generator(content, 1);
         const QString warnings = generator.warnings().join(u'\n');
         for (const QString &expected : {u"surface patch qtcraft:water"_s, u"qtcraft:delta is no land biome and names a delta biome"_s,
-                                        u"names qtcraft:river as its delta biome"_s, u"qtcraft:plains has surface patches"_s}) {
+                                        u"names qtcraft:river as its delta biome"_s, u"River biome qtcraft:river has surface patches"_s}) {
             QVERIFY2(warnings.contains(expected), qPrintable(expected + u": "_s + warnings));
         }
     }

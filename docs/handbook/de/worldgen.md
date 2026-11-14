@@ -49,7 +49,7 @@
 
 **In Biomen**
 
-[Birkenwald](biomes.md#biome-qtcraft-birch_forest) (2,8 % der Säulen), [Blumental](biomes.md#biome-qtcraft-flower_valley) (0,12 % der Säulen), [Flussdelta](biomes.md#biome-qtcraft-delta) (0,15 % der Säulen), [Wald](biomes.md#biome-qtcraft-forest) (0,8 % der Säulen)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow) (0,01 % der Säulen), [Birkenwald](biomes.md#biome-qtcraft-birch_forest) (2,8 % der Säulen), [Blumental](biomes.md#biome-qtcraft-flower_valley) (0,12 % der Säulen), [Flussdelta](biomes.md#biome-qtcraft-delta) (0,15 % der Säulen), [Wald](biomes.md#biome-qtcraft-forest) (0,8 % der Säulen)
 
 ### <a id="feature-qtcraft-brown_mushroom"></a>Braune Pilze
 
@@ -117,7 +117,7 @@
 
 **In Biomen**
 
-[Blumental](biomes.md#biome-qtcraft-flower_valley) (0,08 % der Säulen), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge) (0,3 % der Säulen), [Ebene](biomes.md#biome-qtcraft-plains) (0,2 % der Säulen), [Flussdelta](biomes.md#biome-qtcraft-delta) (0,4 % der Säulen), [Sumpf](biomes.md#biome-qtcraft-swamp) (1,2 % der Säulen), [Wald](biomes.md#biome-qtcraft-forest) (3,2 % der Säulen), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe) (0,4 % der Säulen)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow) (0,01 % der Säulen), [Blumental](biomes.md#biome-qtcraft-flower_valley) (0,08 % der Säulen), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge) (0,3 % der Säulen), [Ebene](biomes.md#biome-qtcraft-plains) (0,2 % der Säulen), [Flussdelta](biomes.md#biome-qtcraft-delta) (0,4 % der Säulen), [Sumpf](biomes.md#biome-qtcraft-swamp) (1,2 % der Säulen), [Wald](biomes.md#biome-qtcraft-forest) (3,2 % der Säulen), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe) (0,4 % der Säulen), [Windige Hügel](biomes.md#biome-qtcraft-windy_hills) (0,02 % der Säulen), [Windige Kieshügel](biomes.md#biome-qtcraft-windy_gravel_hills) (0,02 % der Säulen), [Windige Waldhügel](biomes.md#biome-qtcraft-windy_wooded_hills) (0,4 % der Säulen)
 
 ### <a id="feature-qtcraft-oak_bush"></a>Eichenbusch
 
@@ -166,7 +166,7 @@
 
 **In Biomen**
 
-[Gebirge](biomes.md#biome-qtcraft-mountains) (0,6 % der Säulen), [Taiga](biomes.md#biome-qtcraft-taiga) (2,2 % der Säulen), [Tundra](biomes.md#biome-qtcraft-tundra) (0,15 % der Säulen), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga) (1,4 % der Säulen)
+[Fichtenhain](biomes.md#biome-qtcraft-spruce_grove) (3,9 % der Säulen), [Gebirge](biomes.md#biome-qtcraft-mountains) (0,6 % der Säulen), [Taiga](biomes.md#biome-qtcraft-taiga) (2,2 % der Säulen), [Tundra](biomes.md#biome-qtcraft-tundra) (0,15 % der Säulen), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga) (1,4 % der Säulen), [Windige Hügel](biomes.md#biome-qtcraft-windy_hills) (0,03 % der Säulen), [Windige Kieshügel](biomes.md#biome-qtcraft-windy_gravel_hills) (0,03 % der Säulen), [Windige Waldhügel](biomes.md#biome-qtcraft-windy_wooded_hills) (0,8 % der Säulen)
 
 ### <a id="world-terrain"></a>Gelände
 
@@ -186,7 +186,7 @@ Jede Welt entsteht aus ihrem Seed: Hügel und Ebenen je nach Biom, darunter Höh
 
 **Biome**
 
-[Basaltdeltas](biomes.md#biome-qtcraft-basalt_deltas), [Birkenwald](biomes.md#biome-qtcraft-birch_forest), [Blumental](biomes.md#biome-qtcraft-flower_valley), [Das Ende](biomes.md#biome-qtcraft-the_end), [Dschungel](biomes.md#biome-qtcraft-jungle), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge), [Ebene](biomes.md#biome-qtcraft-plains), [Fluss](biomes.md#biome-qtcraft-river), [Flussdelta](biomes.md#biome-qtcraft-delta), [Gebirge](biomes.md#biome-qtcraft-mountains), [Gefrorenes Flussdelta](biomes.md#biome-qtcraft-frozen_delta), [Hochland des Endes](biomes.md#biome-qtcraft-end_highlands), [Karmesinwald](biomes.md#biome-qtcraft-crimson_forest), [Kleine Inseln des Endes](biomes.md#biome-qtcraft-end_small_islands), [Mittelland des Endes](biomes.md#biome-qtcraft-end_midlands), [Netherwüste](biomes.md#biome-qtcraft-nether_wastes), [Ödland des Endes](biomes.md#biome-qtcraft-end_barrens), [Seelensandtal](biomes.md#biome-qtcraft-soul_sand_valley), [Sumpf](biomes.md#biome-qtcraft-swamp), [Taiga](biomes.md#biome-qtcraft-taiga), [Tundra](biomes.md#biome-qtcraft-tundra), [Üppiges Flussdelta](biomes.md#biome-qtcraft-lush_delta), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Wald](biomes.md#biome-qtcraft-forest), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe), [Wirrwald](biomes.md#biome-qtcraft-warped_forest), [Wüste](biomes.md#biome-qtcraft-desert), [Zugefrorener Fluss](biomes.md#biome-qtcraft-frozen_river)
+[Basaltdeltas](biomes.md#biome-qtcraft-basalt_deltas), [Bergwiese](biomes.md#biome-qtcraft-mountain_meadow), [Birkenwald](biomes.md#biome-qtcraft-birch_forest), [Blumental](biomes.md#biome-qtcraft-flower_valley), [Das Ende](biomes.md#biome-qtcraft-the_end), [Dschungel](biomes.md#biome-qtcraft-jungle), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge), [Ebene](biomes.md#biome-qtcraft-plains), [Eisgipfel](biomes.md#biome-qtcraft-ice_summit), [Fichtenhain](biomes.md#biome-qtcraft-spruce_grove), [Fluss](biomes.md#biome-qtcraft-river), [Flussdelta](biomes.md#biome-qtcraft-delta), [Gebirge](biomes.md#biome-qtcraft-mountains), [Gefrorenes Flussdelta](biomes.md#biome-qtcraft-frozen_delta), [Hochland des Endes](biomes.md#biome-qtcraft-end_highlands), [Karmesinwald](biomes.md#biome-qtcraft-crimson_forest), [Kleine Inseln des Endes](biomes.md#biome-qtcraft-end_small_islands), [Mittelland des Endes](biomes.md#biome-qtcraft-end_midlands), [Netherwüste](biomes.md#biome-qtcraft-nether_wastes), [Ödland des Endes](biomes.md#biome-qtcraft-end_barrens), [Schneehang](biomes.md#biome-qtcraft-snow_slope), [Seelensandtal](biomes.md#biome-qtcraft-soul_sand_valley), [Steingipfel](biomes.md#biome-qtcraft-stone_summit), [Sumpf](biomes.md#biome-qtcraft-swamp), [Taiga](biomes.md#biome-qtcraft-taiga), [Tundra](biomes.md#biome-qtcraft-tundra), [Üppiges Flussdelta](biomes.md#biome-qtcraft-lush_delta), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Wald](biomes.md#biome-qtcraft-forest), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe), [Windige Hügel](biomes.md#biome-qtcraft-windy_hills), [Windige Kieshügel](biomes.md#biome-qtcraft-windy_gravel_hills), [Windige Waldhügel](biomes.md#biome-qtcraft-windy_wooded_hills), [Wirrwald](biomes.md#biome-qtcraft-warped_forest), [Wüste](biomes.md#biome-qtcraft-desert), [Zackengipfel](biomes.md#biome-qtcraft-jagged_summit), [Zugefrorener Fluss](biomes.md#biome-qtcraft-frozen_river)
 
 ### <a id="ore-qtcraft-gold"></a>Golderz-Vorkommen
 
@@ -315,7 +315,7 @@ Wird in jedem Chunk versucht, unabhängig vom Biom.
 
 Je Quadrat aus Chunks geplant, wo die Mittelspalte in einem dieser Biome liegt.
 
-[Ebene](biomes.md#biome-qtcraft-plains), [Gebirge](biomes.md#biome-qtcraft-mountains), [Taiga](biomes.md#biome-qtcraft-taiga), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe), [Wüste](biomes.md#biome-qtcraft-desert)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow), [Ebene](biomes.md#biome-qtcraft-plains), [Eisgipfel](biomes.md#biome-qtcraft-ice_summit), [Fichtenhain](biomes.md#biome-qtcraft-spruce_grove), [Gebirge](biomes.md#biome-qtcraft-mountains), [Schneehang](biomes.md#biome-qtcraft-snow_slope), [Steingipfel](biomes.md#biome-qtcraft-stone_summit), [Taiga](biomes.md#biome-qtcraft-taiga), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe), [Windige Hügel](biomes.md#biome-qtcraft-windy_hills), [Windige Kieshügel](biomes.md#biome-qtcraft-windy_gravel_hills), [Windige Waldhügel](biomes.md#biome-qtcraft-windy_wooded_hills), [Wüste](biomes.md#biome-qtcraft-desert), [Zackengipfel](biomes.md#biome-qtcraft-jagged_summit)
 
 ### <a id="ore-qtcraft-magma"></a>Magmablock-Vorkommen
 
@@ -430,7 +430,7 @@ Je Quadrat aus Chunks geplant, wo die Mittelspalte in einem dieser Biome liegt.
 
 **In Biomen**
 
-[Taiga](biomes.md#biome-qtcraft-taiga) (25 % der Säulen)
+[Fichtenhain](biomes.md#biome-qtcraft-spruce_grove) (100 % der Säulen), [Taiga](biomes.md#biome-qtcraft-taiga) (25 % der Säulen)
 
 ### <a id="feature-qtcraft-lily_pad"></a>Seerosen
 
