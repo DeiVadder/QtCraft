@@ -64,8 +64,9 @@ struct Series
 /*! The versions of the overworld's generators (terrain, flat, void, showcase). */
 inline constexpr Series overworld{oldest, current, lastFrozen};
 /*! The versions of the nether generator (decision E-1033): version 1 is frozen since release
-    1.1.0. */
-inline constexpr Series nether{1, 1, 1, "nether"};
+    1.1.0; version 2 (decision E-1420, clusters of basalt columns in the deltas) is open until a
+    release freezes it. */
+inline constexpr Series nether{1, 2, 1, "nether"};
 /*! The versions of the end's generator (decision E-1180): version 1 is open until release 1.2.0
     freezes it. */
 inline constexpr Series end{1, 1, 0, "end"};

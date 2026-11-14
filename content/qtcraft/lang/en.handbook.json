@@ -1622,7 +1622,7 @@
     "block.qtcraft.nether_sprouts.description": "Tiny growth on the floors of the nether; it leaves nothing behind.",
     "biome.qtcraft.crimson_forest.description": "Red mats on the floors, huge fungi with hollow domes, wart hanging from the roofs and weeping vines everywhere.",
     "biome.qtcraft.warped_forest.description": "Blue-green cushions on the floors, huge fungi with flat canopies and twisting vines rising between them.",
-    "biome.qtcraft.basalt_deltas.description": "Dark rock in bands of basalt and blackstone, stone posts on floors and under roofs, and still pools of lava rimmed with magma. No lava falls here.",
+    "biome.qtcraft.basalt_deltas.description": "Dark rock in bands of basalt and blackstone, clusters of basalt columns of many heights on the floors (in worlds created with 1.2.0 or later; older worlds have stone posts on floors and under roofs), and still pools of lava rimmed with magma. No lava falls here.",
     "feature.qtcraft.weeping_vines": "Weeping vines",
     "feature.qtcraft.twisting_vines": "Twisting vines",
     "chapter.qtcraft.brewing": "Brewing",

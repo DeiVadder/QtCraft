@@ -1622,7 +1622,7 @@
     "block.qtcraft.nether_sprouts.description": "Winziger Bewuchs auf den Böden des Nethers; er hinterlässt nichts.",
     "biome.qtcraft.crimson_forest.description": "Rote Geflechte auf den Böden, große Pilze mit hohlen Kuppeln, Warzen an den Decken und überall Trauerranken.",
     "biome.qtcraft.warped_forest.description": "Blaugrüne Polster auf den Böden, große Pilze mit flachen Schirmen und dazwischen aufsteigende Zwirbelranken.",
-    "biome.qtcraft.basalt_deltas.description": "Dunkles Gestein in Bändern aus Basalt und Schwarzstein, Steinpfosten auf den Böden und unter den Decken, und stille Lavabecken mit Magmarändern. Hier fällt keine Lava.",
+    "biome.qtcraft.basalt_deltas.description": "Dunkles Gestein in Bändern aus Basalt und Schwarzstein, Gruppen von Basaltsäulen in vielen Höhen auf den Böden (in Welten, die ab 1.2.0 angelegt wurden; ältere Welten haben Steinpfosten auf den Böden und unter den Decken), und stille Lavabecken mit Magmarändern. Hier fällt keine Lava.",
     "feature.qtcraft.weeping_vines": "Trauerranken",
     "feature.qtcraft.twisting_vines": "Zwirbelranken",
     "chapter.qtcraft.brewing": "Brauen",

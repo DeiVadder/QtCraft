@@ -77,6 +77,25 @@ struct QcNetherSettings
         double scale = 18.0;
         double threshold = 0.1;
         int height = 12;
+        /*! The newest version of the nether generator that builds them (\c {"lastVersion"},
+            decision E-1420); 0 for every version. */
+        int lastVersion = 0;
+    };
+
+    /*! \brief Clusters of stone columns on the floors (\c {"columns"}, decision E-1420), from
+        version 2 of the nether generator on, like the role model's basalt columns: on every floor
+        of a chunk \c {count} clusters, each \c {minHeight} to \c {maxHeight} tall in its middle
+        and lower towards its edge, of columns \c {minReach} to \c {maxReach} blocks around their
+        middle, in \c {biomes}. \qcfields */
+    struct Columns
+    {
+        QString block;
+        QStringList biomes;
+        int count = 4;
+        int minReach = 1;
+        int maxReach = 1;
+        int minHeight = 1;
+        int maxHeight = 4;
     };
 
     /*! \brief Still pools sunk one block into the floors (\c {"pools"}, decision E-1047): where
@@ -247,6 +266,8 @@ struct QcNetherSettings
     QList<Spring> springs;
     /*! The posts of the biomes that have them. */
     QList<Pillar> pillars;
+    /*! The clusters of columns of the biomes that have them. */
+    QList<Columns> columns;
     /*! The pools of the biomes that have them. */
     QList<Pool> pools;
     /*! The natural fires. */

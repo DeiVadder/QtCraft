@@ -8,7 +8,7 @@
 
 ### <a id="biome-qtcraft-basalt_deltas"></a>Basalt deltas
 
-Dark rock in bands of basalt and blackstone, stone posts on floors and under roofs, and still pools of lava rimmed with magma. No lava falls here.
+Dark rock in bands of basalt and blackstone, clusters of basalt columns of many heights on the floors (in worlds created with 1.2.0 or later; older worlds have stone posts on floors and under roofs), and still pools of lava rimmed with magma. No lava falls here.
 
 | | |
 |---|---|

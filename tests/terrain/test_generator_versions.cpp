@@ -6,6 +6,7 @@
 #include "worldgen/end/QcEndGenerator.h"
 #include "worldgen/generators/QcWorldGenerators.h"
 #include "worldgen/generators/QcWorldOptions.h"
+#include "worldgen/nether/QcNetherColumns.h"
 #include "worldgen/nether/QcNetherGenerator.h"
 #include "worldgen/terrain/QcRiverField.h"
 #include "worldgen/terrain/QcSurfaceLakes.h"
@@ -448,11 +449,21 @@ private:
         return worlds;
     }
 
-    // The nether's worlds of the reference.
-    static QList<Case> netherCases()
+    // The nether's worlds of the reference of `version`. From version 2 on a world with the basalt
+    // deltas (seed 42, chunk -60 -103 and the eight around it) hashes their columns (decision
+    // E-1420): the hashed chunks of the other worlds hold few of them.
+    static QList<Case> netherCases(int version)
     {
         const QString nether = QString::fromLatin1(QcWorldGenerators::nether);
-        return {{u"nether 42"_s, nether, {}, {}, 42}, {u"nether 7"_s, nether, {}, {}, 7}};
+        QList<Case> worlds{{u"nether 42"_s, nether, {}, {}, 42}, {u"nether 7"_s, nether, {}, {}, 7}};
+        if (version >= QcNetherColumns::firstVersion) {
+            QList<QcChunkPos> deltas;
+            for (int i = 0; i < 9; ++i) {
+                deltas.append({-61 + i % 3, -104 + i / 3});
+            }
+            worlds.append({u"nether 42 deltas"_s, nether, {}, {}, 42, false, deltas});
+        }
+        return worlds;
     }
 
     // The end's worlds of the reference.
@@ -606,7 +617,7 @@ private slots:
     void netherVersionsKeepTheirWorlds()
     {
         QFETCH(int, version);
-        const Run run = checksumsOf(netherCases(), version);
+        const Run run = checksumsOf(netherCases(version), version);
         qInfo().noquote() << u"nether version %1 on %2:\n%3"_s.arg(version).arg(platform(), QString::fromUtf8(QJsonDocument(run.checksums).toJson()));
         for (const QStringView part : {u"netherrack", u"lava", u"glowstone", u"nether_quartz_ore", u"nether_gold_ore", u"soul_sand", u"soul_soil", u"gravel", u"obsidian",
                                         u"nether_bricks", u"polished_blackstone_bricks"}) {

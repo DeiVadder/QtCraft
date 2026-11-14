@@ -71,8 +71,9 @@ std::shared_ptr<QcChunk> QcNetherGenerator::generate(QcChunkPos pos) const
     auto chunk = std::make_shared<QcChunk>(pos);
     terrain().fill(*chunk);
     decorator().decorate(*chunk);
-    m_deltas.shape(*chunk);
+    m_deltas.shape(*chunk, version());
     m_growth.grow(*chunk);
+    m_deltas.buildColumns(*chunk, version());
     structures().build(*chunk);
     // Springs before the great structures, whose seals then close those beside their parts as well.
     decorator().placeSprings(*chunk);

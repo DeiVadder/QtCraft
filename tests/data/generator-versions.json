@@ -21,9 +21,16 @@
                 "nether 42": "a53be06435c9c9226aa1adad4298111e292ed2ccc1d993275e3d25f27fc5b2e6",
                 "nether 7": "309a71c7ad88034de7e299e9f06c6675cbdeee8331b1ea32d9312db6746525ef"
             }
+        },
+        "2": {
+            "darwin-arm64": {
+                "nether 42": "bfdd0bc5a169e6eac4093f3c3386539732c0cd1d16f7a615b22a02d58176bff9",
+                "nether 42 deltas": "489cd0054b9a5f4226bacb4c3acc06d956f3f639483ba213d82c3156e66f4a6d",
+                "nether 7": "309a71c7ad88034de7e299e9f06c6675cbdeee8331b1ea32d9312db6746525ef"
+            }
         }
     },
-    "note": "Checksums of test_generator_versions per generator version and platform (decision E-922). Version 1 is frozen since release 0.1.0, version 2 since release 1.0.0 and version 3 and nether version 1 since release 1.1.0 (QcGeneratorVersion::lastFrozen): their recorded values never change. A platform listed in 'unrecorded' skips (also in CI) and prints its values until they are recorded; 'unrecordedBySeries' lists such platforms for one series only (the end: version 1 was recorded anew on darwin-arm64 with the 3D density of the outer islands, decision E-1353; winnt-x86_64 and linux-arm64 record their values next, decision E-1180); a new platform may record values of a frozen version once (QC_RECORD_GENERATOR_REFERENCE=<version>, or copied from the CI log) and is then removed from 'unrecorded' (Linux: from the CI log; Windows: from the CI log, or in the VM with MSVC 2022, winnt-arm64 native, winnt-x86_64 cross-built and run under emulation). The Windows values were dropped when the river checksums were added (decision E-935); until then they equalled darwin-arm64, and winnt-x86_64 (MSVC) and linux-arm64 (GCC 16) equal it again since they were recorded for 1.0.0.",
+    "note": "Checksums of test_generator_versions per generator version and platform (decision E-922). Version 1 is frozen since release 0.1.0, version 2 since release 1.0.0 and version 3 and nether version 1 since release 1.1.0 (QcGeneratorVersion::lastFrozen): their recorded values never change. A platform listed in 'unrecorded' skips (also in CI) and prints its values until they are recorded; 'unrecordedBySeries' lists such platforms for one series only (the end: version 1 was recorded anew on darwin-arm64 with the 3D density of the outer islands, decision E-1353; winnt-x86_64 and linux-arm64 record their values next, decision E-1180; likewise nether version 2, decision E-1420); a new platform may record values of a frozen version once (QC_RECORD_GENERATOR_REFERENCE=<version>, or copied from the CI log) and is then removed from 'unrecorded' (Linux: from the CI log; Windows: from the CI log, or in the VM with MSVC 2022, winnt-arm64 native, winnt-x86_64 cross-built and run under emulation). The Windows values were dropped when the river checksums were added (decision E-935); until then they equalled darwin-arm64, and winnt-x86_64 (MSVC) and linux-arm64 (GCC 16) equal it again since they were recorded for 1.0.0.",
     "unrecorded": [
         "darwin-x86_64",
         "linux-x86_64",
@@ -31,6 +38,10 @@
     ],
     "unrecordedBySeries": {
         "end": [
+            "linux-arm64",
+            "winnt-x86_64"
+        ],
+        "nether": [
             "linux-arm64",
             "winnt-x86_64"
         ]

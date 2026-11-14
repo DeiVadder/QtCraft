@@ -8,7 +8,7 @@
 
 ### <a id="biome-qtcraft-basalt_deltas"></a>Basaltdeltas
 
-Dunkles Gestein in Bändern aus Basalt und Schwarzstein, Steinpfosten auf den Böden und unter den Decken, und stille Lavabecken mit Magmarändern. Hier fällt keine Lava.
+Dunkles Gestein in Bändern aus Basalt und Schwarzstein, Gruppen von Basaltsäulen in vielen Höhen auf den Böden (in Welten, die ab 1.2.0 angelegt wurden; ältere Welten haben Steinpfosten auf den Böden und unter den Decken), und stille Lavabecken mit Magmarändern. Hier fällt keine Lava.
 
 | | |
 |---|---|

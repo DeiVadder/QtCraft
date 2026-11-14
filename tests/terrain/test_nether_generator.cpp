@@ -605,6 +605,13 @@ private slots:
 
         // Chunks inside each of the biomes with the most to build (seed 42).
         qInfo("ms per chunk: crimson forest %.2f, warped forest %.2f, basalt deltas %.2f", timed(*nether, -70, -77), timed(*nether, -49, -69), timed(*nether, -60, -103));
+        // The deltas of version 1 (posts) against the newest (columns, decision E-1420), each with
+        // a generator of its own, so both plan from nothing.
+        const std::unique_ptr<QcNetherGenerator> posts = generator(42);
+        posts->setVersion(1);
+        const std::unique_ptr<QcNetherGenerator> columns = generator(42);
+        columns->setVersion(QcGeneratorVersion::nether.current);
+        qInfo("ms per chunk in the basalt deltas: version 1 %.2f, version %d %.2f", timed(*posts, -60, -103), columns->version(), timed(*columns, -60, -103));
 
         // A fortress: planning a region, and the chunks around the middle of one, first with its
         // plan still to make, then with the plan in the cache.

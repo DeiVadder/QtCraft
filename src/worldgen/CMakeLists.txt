@@ -107,6 +107,7 @@ target_sources(qc_worldgen PRIVATE
     mineshafts/QcMineshaftSite.h mineshafts/QcMineshaftSite.cpp
 )
 target_sources(qc_worldgen PRIVATE
+    nether/QcNetherColumns.h nether/QcNetherColumns.cpp
     nether/QcNetherComplexes.h nether/QcNetherComplexes.cpp
     nether/QcNetherDecorator.h nether/QcNetherDecorator.cpp
     nether/QcNetherDefinitions.h nether/QcNetherDefinitions.cpp
@@ -214,7 +215,7 @@ qc_configure_target(qc_worldgen)
 # Identical terrain on every compiler and CPU: no fused multiply-add contraction in noise maths.
 set(qc_worldgen_fp_sources
     end/QcEndDensity.cpp end/QcEndIslandField.cpp end/QcEndIslands.cpp end/QcEndOuterIslands.cpp end/QcEndRockGrid.cpp end/QcEndSmallIslands.cpp
-    nether/QcNetherDecorator.cpp nether/QcNetherDeltas.cpp nether/QcNetherGrowth.cpp nether/QcNetherStructures.cpp nether/QcNetherTerrain.cpp
+    nether/QcNetherColumns.cpp nether/QcNetherDecorator.cpp nether/QcNetherDeltas.cpp nether/QcNetherGrowth.cpp nether/QcNetherStructures.cpp nether/QcNetherTerrain.cpp
     terrain/QcCaveCarver.cpp terrain/QcClimateBiomes.cpp terrain/QcColdEdges.cpp terrain/QcDeltaArms.cpp terrain/QcDeltaSites.cpp terrain/QcFungusCrown.cpp terrain/QcGiantTreePlacer.cpp terrain/QcNoise.cpp terrain/QcOreVeins.cpp terrain/QcPoolPlacer.cpp
     terrain/QcRiverDelta.cpp terrain/QcRiverField.cpp terrain/QcRiverPieces.cpp terrain/QcRiverValleys.cpp terrain/QcSimplexNoise.cpp terrain/QcSurfaceLakes.cpp terrain/QcTerrainClimate.cpp terrain/QcTerrainColumnGrid.cpp terrain/QcTerrainDefinitions.cpp
     terrain/QcTerrainGenerator.cpp terrain/QcTerrainGround.cpp terrain/QcTerrainRivers.cpp terrain/QcTerrainSurface.cpp terrain/QcTreeLayout.cpp terrain/QcTreeNests.cpp terrain/QcTreeShape.cpp

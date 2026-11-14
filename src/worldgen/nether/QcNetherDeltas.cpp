@@ -32,6 +32,7 @@ int squareOf(int value, int width)
 QcNetherDeltas::QcNetherDeltas(const QcNetherDefinitions &definitions, const QcNetherTerrain &terrain)
     : m_definitions(definitions)
     , m_terrain(terrain)
+    , m_columns(definitions, terrain)
 {
 }
 
@@ -115,7 +116,7 @@ void QcNetherDeltas::pillarColumn(QcChunk &chunk, const QcNetherDefinitions::Pil
     }
 }
 
-void QcNetherDeltas::shapeColumn(QcChunk &chunk, int localX, int localZ) const
+void QcNetherDeltas::shapeColumn(QcChunk &chunk, int localX, int localZ, int version) const
 {
     const int worldX = chunk.pos().x * QcWorld::chunkSize + localX;
     const int worldZ = chunk.pos().z * QcWorld::chunkSize + localZ;
@@ -129,17 +130,25 @@ void QcNetherDeltas::shapeColumn(QcChunk &chunk, int localX, int localZ) const
         }
     }
     for (const QcNetherDefinitions::Pillar &pillar : m_definitions.pillars) {
-        if (pillar.biomes.contains(biome.name)) {
+        const bool built = pillar.lastVersion == 0 || version <= pillar.lastVersion;
+        if (built && pillar.biomes.contains(biome.name)) {
             pillarColumn(chunk, pillar, localX, localZ);
         }
     }
 }
 
-void QcNetherDeltas::shape(QcChunk &chunk) const
+void QcNetherDeltas::shape(QcChunk &chunk, int version) const
 {
     for (int z = 0; z < QcWorld::chunkSize; ++z) {
         for (int x = 0; x < QcWorld::chunkSize; ++x) {
-            shapeColumn(chunk, x, z);
+            shapeColumn(chunk, x, z, version);
         }
+    }
+}
+
+void QcNetherDeltas::buildColumns(QcChunk &chunk, int version) const
+{
+    if (version >= QcNetherColumns::firstVersion) {
+        m_columns.build(chunk);
     }
 }

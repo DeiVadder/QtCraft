@@ -199,7 +199,12 @@ QcNetherDefinitions::QcNetherDefinitions(const QcContentRegistry &content, quint
     for (const QcNetherSettings::Pillar &pillar : std::as_const(settings.pillars)) {
         warnings.append(unknownBiomes(pillar.biomes, biomes, u"The pillar of %1"_s.arg(pillar.block)));
         const quint64 own = qcMixSeed(seed, qcNameSalt(pillar.block) + 6);
-        pillars.append({QcNoise(own), blocks.of(pillar.block, filler), pillar.biomes, pillar.scale, pillar.threshold, pillar.height, own + 1});
+        pillars.append({QcNoise(own), blocks.of(pillar.block, filler), pillar.biomes, pillar.scale, pillar.threshold, pillar.height, pillar.lastVersion, own + 1});
+    }
+    for (const QcNetherSettings::Columns &kind : std::as_const(settings.columns)) {
+        warnings.append(unknownBiomes(kind.biomes, biomes, u"The columns of %1"_s.arg(kind.block)));
+        const quint64 own = qcMixSeed(seed, qcNameSalt(kind.block) + 8 + static_cast<quint64>(columns.size()));
+        columns.append({blocks.of(kind.block, filler), kind.biomes, kind.count, kind.minReach, kind.maxReach, kind.minHeight, kind.maxHeight, own});
     }
     for (const QcNetherSettings::Pool &pool : std::as_const(settings.pools)) {
         warnings.append(unknownBiomes(pool.biomes, biomes, u"The pool of %1"_s.arg(pool.block)));

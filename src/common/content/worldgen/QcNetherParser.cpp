@@ -88,7 +88,21 @@ template <typename Entry, typename Read>
     pillar.scale = reader.number(u"scale"_s, pillar.scale, 1.0, 512.0);
     pillar.threshold = reader.number(u"threshold"_s, pillar.threshold, -1.0, 1.0);
     pillar.height = reader.integer(u"height"_s, pillar.height, 1, 64);
+    pillar.lastVersion = reader.integer(u"lastVersion"_s, pillar.lastVersion, 0, 1000);
     return pillar;
+}
+
+[[nodiscard]] QcNetherSettings::Columns columnsOf(QcJsonFieldReader &reader, const QString &pack)
+{
+    QcNetherSettings::Columns columns;
+    columns.block = requiredName(reader, u"block"_s, pack);
+    columns.biomes = QcContentFields::parseNames(u"biomes"_s, pack, reader);
+    columns.count = reader.integer(u"count"_s, columns.count, 0, 16);
+    columns.minReach = reader.integer(u"minReach"_s, columns.minReach, 0, 3);
+    columns.maxReach = reader.integer(u"maxReach"_s, columns.maxReach, columns.minReach, 3);
+    columns.minHeight = reader.integer(u"minHeight"_s, columns.minHeight, 0, 16);
+    columns.maxHeight = reader.integer(u"maxHeight"_s, columns.maxHeight, columns.minHeight, 16);
+    return columns;
 }
 
 [[nodiscard]] QcNetherSettings::Pool poolOf(QcJsonFieldReader &reader, const QString &pack)
@@ -293,6 +307,7 @@ QcResult<QcNetherSettings> parse(const QJsonObject &json, const QString &packNam
     nether.clusters = listOf<QcNetherSettings::Cluster>(json, u"clusters"_s, reader, [&](QcJsonFieldReader &entry) { return clusterOf(entry, packNamespace); });
     nether.springs = listOf<QcNetherSettings::Spring>(json, u"springs"_s, reader, [&](QcJsonFieldReader &entry) { return springOf(entry, packNamespace); });
     nether.pillars = listOf<QcNetherSettings::Pillar>(json, u"pillars"_s, reader, [&](QcJsonFieldReader &entry) { return pillarOf(entry, packNamespace); });
+    nether.columns = listOf<QcNetherSettings::Columns>(json, u"columns"_s, reader, [&](QcJsonFieldReader &entry) { return columnsOf(entry, packNamespace); });
     nether.pools = listOf<QcNetherSettings::Pool>(json, u"pools"_s, reader, [&](QcJsonFieldReader &entry) { return poolOf(entry, packNamespace); });
     nether.fires = listOf<QcNetherSettings::Fire>(json, u"fires"_s, reader, [&](QcJsonFieldReader &entry) { return fireOf(entry.json, entry, packNamespace); });
     nether.structures = listOf<QcNetherSettings::Structure>(json, u"structures"_s, reader, [&](QcJsonFieldReader &entry) { return structureOf(entry, packNamespace); });
