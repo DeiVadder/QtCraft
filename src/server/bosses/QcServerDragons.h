@@ -4,6 +4,7 @@
 #pragma once
 
 #include "server/bosses/QcServerDragonFight.h"
+#include "server/bosses/QcServerDragonRevival.h"
 
 #include <QtGlobal>
 
@@ -39,7 +40,7 @@ public:
     void breakWalls() { m_fight.breakWalls(); }
 
     /*! Plays the roars the dragons raised this tick, then the fight's tick
-        (QcServerDragonFight::tick). */
+        (QcServerDragonFight::tick) and the revival's (QcServerDragonRevival::tick). */
     void tick();
 
 private:
@@ -50,4 +51,5 @@ private:
     QcServerSounds &m_sounds;
     QcServerExplosions &m_explosions;
     QcServerDragonFight m_fight;
+    QcServerDragonRevival m_revival;
 };

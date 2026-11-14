@@ -5,6 +5,7 @@
 
 #include "common/content/blocks/QcBlockDefinition.h"
 #include "common/content/items/QcItemDefinition.h"
+#include "common/core/QcBlockPos.h"
 #include "common/core/QcCreatureKindId.h"
 #include "common/core/QcVec3.h"
 #include "common/gameplay/QcAirSupply.h"
@@ -122,6 +123,13 @@ struct QcCreature : QcEntity
         leaves it (decision E-411). Its box (QcEntities::boxOf), its eyes and its animation
         follow from it; not saved, a loaded creature stands. */
     QcPose pose = QcPose::Standing;
+    /*! Takes no hurt at all: a crystal of a pillar rebuilt by the dragon's revival (decision
+        E-1380), set again by the revival every tick; not saved. */
+    bool invulnerable = false;
+    /*! Where a crystal's beam points (the role model's EndCrystal.setBeamTarget): set by the
+        dragon's revival every tick (decision E-1380), sent to the clients with the spawn
+        (QcMsg::EntitySpawn::beamTarget); none for no beam; not saved. */
+    std::optional<QcBlockPos> beamTarget;
     /*! Came by /summon (counted against QcServerLimits::summonLimit); not saved. */
     bool summoned = false;
     /*! The monster spawner it came from (decision E-520): counted against that spawner's
@@ -264,10 +272,10 @@ struct QcCreature : QcEntity
     /*! Returns how a hit of \a amount would take now (QcHurtWindow::wouldTake); a charging hydra
         takes none (decision E-1126), nor does a dragon a hit that deals nothing (decision
         E-1234: an arrow on a perched one, a blow of a creature) or any hit while it dies
-        (decision E-1262). */
+        (decision E-1262), nor an invulnerable creature. */
     [[nodiscard]] QcHurtWindow::Take wouldTake(double amount) const
     {
-        const bool shielded = (hydra && hydra->charging()) || (dragon && (amount <= 0.0 || dragon->dying()));
+        const bool shielded = invulnerable || (hydra && hydra->charging()) || (dragon && (amount <= 0.0 || dragon->dying()));
         return shielded ? QcHurtWindow::Take::Ignored : hurt.wouldTake(amount);
     }
     /*! Returns whether it stays in the world at no health to die slowly: a shade dragon begins

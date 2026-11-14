@@ -211,6 +211,11 @@ struct QcItemDefinition
     /*! Used on the top of a block, places an armour stand that drops this item again (decision
         E-238). */
     bool placesStand = false;
+    /*! Used on the top of one of the blocks \c {placesOn}, places a creature of this kind there
+        (\c {"placesCreature"}; the shade crystal, decision E-1380): the cell above and the one
+        over it must be free of blocks and bodies. Server side only. \qcshared */
+    QString placesCreature;
+    QStringList placesOn;
     /*! Used on a block face, hangs an item frame or a painting there that drops this item again
         (decision E-790). */
     std::optional<QcHangingDefinition> hangs;

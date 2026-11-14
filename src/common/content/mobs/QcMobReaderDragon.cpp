@@ -17,7 +17,7 @@ namespace {
 // "dragon": {"fireball", "fireballSpeed", "fireballRange", "breath", "flames", "crystalReach",
 // "crystalHeal", "crystalHurt", "partShare", "perchedShare", "headDamage", "wingDamage",
 // "wingPush", "roarSound", "crystals", "experience", "laterExperience", "deathSeconds", "deathRise",
-// "exitPortal", "egg", "spares"}.
+// "exitPortal", "egg", "gateway", "spares"}.
 QcDragonDefinition parseDragonFight(QcJsonFieldReader &reader, const QString &packNamespace)
 {
     QcDragonDefinition dragon;
@@ -42,6 +42,7 @@ QcDragonDefinition parseDragonFight(QcJsonFieldReader &reader, const QString &pa
     dragon.deathRise = reader.number(u"deathRise"_s, dragon.deathRise, 0.0, 20.0);
     dragon.exitPortal = reader.name(u"exitPortal"_s, packNamespace);
     dragon.egg = reader.name(u"egg"_s, packNamespace);
+    dragon.gateway = reader.name(u"gateway"_s, packNamespace);
     dragon.spares = QcContentFields::parseNames(u"spares"_s, packNamespace, reader);
     if (reader.ok() && (dragon.fireball.isEmpty() || dragon.breath.isEmpty())) {
         reader.fail(u"'dragon' needs a 'fireball' and a 'breath'"_s);

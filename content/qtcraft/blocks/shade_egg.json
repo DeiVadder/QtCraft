@@ -10,6 +10,10 @@
     "hardness": 3.0,
     "blastResistance": 9.0,
     "falls": true,
+    "hops": true,
+    "signal": {
+        "movable": "breaks"
+    },
     "textures": {
         "all": "shade_egg"
     }

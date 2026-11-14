@@ -12,6 +12,7 @@
 #include "server/core/QcServerState.h"
 #include "server/explosions/QcServerExplosions.h"
 #include "server/items/QcServerExperience.h"
+#include "worldgen/end/QcEndGateways.h"
 
 #include <QSet>
 
@@ -310,6 +311,7 @@ void QcServerDragonFight::win(const QcMobDefinition &definition)
     if (!arena) {
         return;
     }
+    openGateway(*arena, dragon);
     for (const QcPlacedBlock &block : arena->openPortal) {
         m_state.world().loadChunk(block.pos.chunk());
         m_blocks.setAndBroadcast(block.pos, block.block);
@@ -320,6 +322,24 @@ void QcServerDragonFight::win(const QcMobDefinition &definition)
         m_blocks.setAndBroadcast(eggAt, *egg);
     }
     qCInfo(lcServer) << "The dragon of" << m_state.current().name() << "is beaten; the exit portal is open below" << eggAt.x << eggAt.y << eggAt.z;
+}
+
+void QcServerDragonFight::openGateway(const QcBossArena &arena, const QcDragonDefinition &dragon)
+{
+    QcDragonFight &fight = m_state.current().fight();
+    const QcContentRegistry &content = m_state.content();
+    const std::optional<QcBlockId> gateway = content.blockId(dragon.gateway);
+    const std::optional<QcBlockId> frame = gateway ? content.blockId(content.block(*gateway).gateway.value_or(QcGatewayDefinition{}).frame) : std::nullopt;
+    if (!frame || fight.state().gateways >= arena.gateways.size()) {
+        return;
+    }
+    const QcBlockPos at = arena.gateways[fight.state().gateways];
+    fight.openGateway();
+    for (const QcPlacedBlock &block : QcEndGateways::frame(at, *gateway, *frame)) {
+        m_state.world().loadChunk(block.pos.chunk());
+        m_blocks.setAndBroadcast(block.pos, block.block);
+    }
+    qCInfo(lcServer) << "An end gateway opened at" << at.x << at.y << at.z;
 }
 
 void QcServerDragonFight::grief(const QcCreature &mob, const QcMobDefinition &definition)

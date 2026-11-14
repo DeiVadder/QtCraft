@@ -76,6 +76,12 @@ private slots:
         QcMsg::EntitySpawn last = creature;
         last.creatureType = QcCreatureKindId{static_cast<int>(QcStreamLimits::maxDefinitions) - 1};
         QCOMPARE(roundTrip(last).creatureType, last.creatureType);
+
+        // A creature's beam target travels with it (decision E-1380), none stays none.
+        QVERIFY(!roundTrip(creature).beamTarget);
+        QcMsg::EntitySpawn beaming = creature;
+        beaming.beamTarget = QcBlockPos{0, 128, -3};
+        QCOMPARE(roundTrip(beaming).beamTarget, beaming.beamTarget);
     }
 
     void equipmentOfOthersRoundTrips()

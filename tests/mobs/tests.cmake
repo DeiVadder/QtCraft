@@ -33,6 +33,8 @@ qc_add_test(test_fortress_folk SOURCES mobs/test_fortress_folk.cpp fixtures/QcSe
 qc_add_test(test_dragon SOURCES mobs/test_dragon.cpp mobs/QcMobStageFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server TIMEOUT 300)
 qc_add_test(test_end_fight SOURCES mobs/test_end_fight.cpp mobs/QcEndFightFixture.h fixtures/QcServerTestFixture.h fixtures/QcRawClient.h LIBRARIES qc_base_content qc_server qc_worldgen TIMEOUT 300)
 qc_add_test(test_end_fight_death SOURCES mobs/test_end_fight_death.cpp mobs/QcEndFightFixture.h fixtures/QcServerTestFixture.h fixtures/QcRawClient.h LIBRARIES qc_base_content qc_server qc_worldgen TIMEOUT 300)
+qc_add_test(test_dragon_revival SOURCES mobs/test_dragon_revival.cpp mobs/QcEndFightFixture.h fixtures/QcServerTestFixture.h fixtures/QcRawClient.h LIBRARIES qc_base_content qc_server qc_worldgen TIMEOUT 300)
+qc_add_test(test_end_gateways SOURCES mobs/test_end_gateways.cpp mobs/QcEndFightFixture.h fixtures/QcServerTestFixture.h fixtures/QcRawClient.h LIBRARIES qc_base_content qc_server qc_worldgen TIMEOUT 300)
 qc_add_test(test_end_way_home SOURCES mobs/test_end_way_home.cpp mobs/QcEndFightFixture.h fixtures/QcServerTestFixture.h fixtures/QcRawClient.h fixtures/QcTestWorldFiles.h LIBRARIES qc_base_content qc_server qc_worldgen TIMEOUT 300)
 qc_add_test(test_hydra SOURCES mobs/test_hydra.cpp mobs/QcMobStageFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server TIMEOUT 300)
 qc_add_test(test_kjut SOURCES mobs/test_kjut.cpp fixtures/QcServerTestFixture.h LIBRARIES qc_server TIMEOUT 300)

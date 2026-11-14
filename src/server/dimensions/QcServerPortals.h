@@ -7,6 +7,7 @@
 #include "common/world/QcEntityKind.h"
 #include "server/dimensions/QcPortalIndex.h"
 #include "server/dimensions/QcPortalLinks.h"
+#include "server/dimensions/QcServerGateways.h"
 #include "server/dimensions/QcTravellers.h"
 
 #include <QList>
@@ -45,8 +46,9 @@ public:
         by that item: puts the insert in and lights a complete ring. Returns false when the use is
         something else. */
     bool use(QcServerClient &client, const QcMsg::UseItem &message);
-    /*! Looks who stands in a portal of the current dimension and notes who travels; the hum of the
-        portals near players; forgets portals that went out. */
+    /*! Looks who stands in a portal of the current dimension and notes who travels; carries
+        those in end gateways at once (QcServerGateways); the hum of the portals near players;
+        forgets portals that went out. */
     void tick();
     /*! Carries out the journeys tick() noted, in every dimension. */
     void travel();
@@ -58,6 +60,8 @@ public:
     const QcTravellers &travellers() const { return m_travellers; }
     /*! Returns where portals lead, for tests and commands. */
     QcPortalLinks &links() { return m_links; }
+    /*! Returns the end gateways (decision E-1381), for tests and commands. */
+    QcServerGateways &gateways() { return m_gateways; }
 
 private:
     // A journey tick() noted.
@@ -96,5 +100,6 @@ private:
     QcServerInventory &m_inventory;
     QcPortalLinks m_links;
     QcTravellers m_travellers;
+    QcServerGateways m_gateways;
     QList<Departure> m_due;
 };

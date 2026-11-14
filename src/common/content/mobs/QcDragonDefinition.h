@@ -29,7 +29,10 @@
         At no health it dies for \c {deathSeconds}, rising at \c {deathRise} m/s, and gives
         \c {experience} points (\c {laterExperience} after the first death of the dimension's
         dragon); then the exit portal fills with \c {exitPortal} and, after the first death,
-        the block \c {egg} lies on top of its column. Under the game rule mobGriefing its parts
+        the block \c {egg} lies on top of its column, and each victory opens the next of the
+        arena's end gateways with the block \c {gateway} (decision E-1381). Four of its crystals
+        on the edges of the open exit portal revive it (decision E-1380). Under the game rule
+        mobGriefing its parts
         that break blocks (QcMobHitbox::breaks) break every block they reach except those in
         \c {spares}.
     \endlist
@@ -58,6 +61,7 @@ struct QcDragonDefinition
     double deathRise = 2.0;
     QString exitPortal;
     QString egg;
+    QString gateway;
     QStringList spares;
 
     bool operator==(const QcDragonDefinition &) const = default;

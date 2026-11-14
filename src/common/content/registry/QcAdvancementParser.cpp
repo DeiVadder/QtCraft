@@ -25,11 +25,11 @@ struct TriggerEntry
     std::initializer_list<QLatin1StringView> conditions;
 };
 
-const std::array<TriggerEntry, 24> &triggerTable()
+const std::array<TriggerEntry, 25> &triggerTable()
 {
     using T = QcAdvancementTrigger;
     using L = QLatin1StringView;
-    static const std::array<TriggerEntry, 24> table{{
+    static const std::array<TriggerEntry, 25> table{{
         {L("impossible"), T::Impossible, {}},
         {L("item_obtained"), T::ItemObtained, {L("item"), L("count")}},
         {L("block_placed"), T::BlockPlaced, {L("block")}},
@@ -54,6 +54,7 @@ const std::array<TriggerEntry, 24> &triggerTable()
         {L("bartered"), T::Bartered, {L("entity"), L("item")}},
         {L("slide_down_block"), T::SlideDownBlock, {L("block")}},
         {L("safely_harvest_honey"), T::SafelyHarvestHoney, {L("item"), L("block")}},
+        {L("entered_block"), T::EnteredBlock, {L("block")}},
     }};
     return table;
 }

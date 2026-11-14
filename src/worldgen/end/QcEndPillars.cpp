@@ -7,9 +7,13 @@
 #include "worldgen/end/QcEndBlocks.h"
 #include "worldgen/terrain/QcNoise.h"
 
+#include <QHash>
+
 #include <algorithm>
 #include <array>
 #include <cstdlib>
+#include <functional>
+#include <tuple>
 #include <utility>
 
 using namespace Qt::StringLiterals;
@@ -58,6 +62,9 @@ bool inCage(int dx, int dy, int dz)
     return inBox && (std::abs(dx) == cageReach || std::abs(dz) == cageReach || dy == cageLayers - 1);
 }
 
+// Where a pillar's blocks go: into a chunk or into a list.
+using Put = std::function<void(QcBlockPos, QcBlockId)>;
+
 // Sets the block of the world cell `at` when it lies in `chunk`.
 void setIn(QcChunk &chunk, QcBlockPos at, QcBlockId block)
 {
@@ -70,31 +77,31 @@ void setIn(QcChunk &chunk, QcBlockPos at, QcBlockId block)
 
 // One column of a pillar's box at `foot`: obsidian below `solidHeight`, air above the cleared
 // height up to `top`.
-void buildColumn(QcChunk &chunk, QcBlockPos foot, int solidHeight, int top, QcBlockId obsidian)
+void buildColumn(const Put &put, QcBlockPos foot, int solidHeight, int top, QcBlockId obsidian)
 {
     for (int y = 0; y <= top; ++y) {
         if (y < solidHeight) {
-            setIn(chunk, {foot.x, y, foot.z}, obsidian);
+            put({foot.x, y, foot.z}, obsidian);
         } else if (y > clearedAbove) {
-            setIn(chunk, {foot.x, y, foot.z}, qcAirBlockId);
+            put({foot.x, y, foot.z}, qcAirBlockId);
         }
     }
 }
 
 // The obsidian of `pillar` and the cleared room around and above it.
-void buildBody(QcChunk &chunk, const QcEndPillar &pillar, QcBlockId obsidian)
+void buildBody(const Put &put, const QcEndPillar &pillar, QcBlockId obsidian)
 {
     const int top = std::min(pillar.height + clearedHeadroom, QcWorld::worldHeight - 1);
     for (int dx = -pillar.radius; dx <= pillar.radius; ++dx) {
         for (int dz = -pillar.radius; dz <= pillar.radius; ++dz) {
             const bool inside = dx * dx + dz * dz <= pillar.radius * pillar.radius + 1;
-            buildColumn(chunk, {pillar.x + dx, 0, pillar.z + dz}, inside ? pillar.height : 0, top, obsidian);
+            buildColumn(put, {pillar.x + dx, 0, pillar.z + dz}, inside ? pillar.height : 0, top, obsidian);
         }
     }
 }
 
 // The iron bars around the top of `pillar`, each joined to the bars beside it.
-void buildCage(QcChunk &chunk, const QcEndPillar &pillar, const QcEndBlocks &blocks)
+void buildCage(const Put &put, const QcEndPillar &pillar, const QcEndBlocks &blocks)
 {
     // One index runs through the box layer by layer, row by row.
     constexpr int side = 2 * cageReach + 1;
@@ -104,9 +111,19 @@ void buildCage(QcChunk &chunk, const QcEndPillar &pillar, const QcEndBlocks &blo
         const int dz = i % side - cageReach;
         if (inCage(dx, dy, dz)) {
             const QcBlockId bars = blocks.bars(inCage(dx, dy, dz - 1), inCage(dx + 1, dy, dz), inCage(dx, dy, dz + 1), inCage(dx - 1, dy, dz));
-            setIn(chunk, {pillar.x + dx, pillar.height + dy, pillar.z + dz}, bars);
+            put({pillar.x + dx, pillar.height + dy, pillar.z + dz}, bars);
         }
     }
+}
+
+// The whole of `pillar` with `blocks`: its body, its cage and the seat of its crystal.
+void buildPillar(const Put &put, const QcEndPillar &pillar, const QcEndBlocks &blocks)
+{
+    buildBody(put, pillar, blocks.pillar());
+    if (pillar.caged) {
+        buildCage(put, pillar, blocks);
+    }
+    put({pillar.x, pillar.height, pillar.z}, blocks.bedrock());
 }
 
 } // namespace
@@ -138,10 +155,37 @@ void QcEndPillars::build(QcChunk &chunk, const QcEndBlocks &blocks) const
         if (!pillar.columns().grown(cageReach).intersects(area)) {
             continue;
         }
-        buildBody(chunk, pillar, blocks.pillar());
-        if (pillar.caged) {
-            buildCage(chunk, pillar, blocks);
-        }
-        setIn(chunk, {pillar.x, pillar.height, pillar.z}, blocks.bedrock());
+        buildPillar([&chunk](QcBlockPos at, QcBlockId block) { setIn(chunk, at, block); }, pillar, blocks);
     }
+}
+
+QList<QcPlacedBlock> QcEndPillars::rebuilt(int index, const QcEndBlocks &blocks) const
+{
+    if (index < 0 || index >= pillars().size()) {
+        return {};
+    }
+    const QcEndPillar &pillar = pillars()[index];
+    // The role model first removes every block within ten of the pillar's top, then builds it.
+    QHash<QcBlockPos, QcBlockId> cells;
+    const int low = std::max(0, pillar.height - rebuildReach);
+    const int high = std::min(QcWorld::worldHeight - 1, pillar.height + rebuildReach);
+    for (int y = low; y <= high; ++y) {
+        for (int dx = -rebuildReach; dx <= rebuildReach; ++dx) {
+            for (int dz = -rebuildReach; dz <= rebuildReach; ++dz) {
+                cells.insert({pillar.x + dx, y, pillar.z + dz}, qcAirBlockId);
+            }
+        }
+    }
+    buildPillar([&cells](QcBlockPos at, QcBlockId block) { cells.insert(at, block); }, pillar, blocks);
+
+    QList<QcPlacedBlock> placed;
+    placed.reserve(cells.size());
+    for (auto cell = cells.cbegin(); cell != cells.cend(); ++cell) {
+        placed.append({cell.key(), cell.value()});
+    }
+    // In a fixed order, from the bottom up.
+    std::ranges::sort(placed, [](const QcPlacedBlock &a, const QcPlacedBlock &b) {
+        return std::tie(a.pos.y, a.pos.x, a.pos.z) < std::tie(b.pos.y, b.pos.x, b.pos.z);
+    });
+    return placed;
 }

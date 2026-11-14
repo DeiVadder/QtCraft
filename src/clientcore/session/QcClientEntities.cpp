@@ -93,6 +93,7 @@ QcClientEntity entityFromSpawn(const QcMsg::EntitySpawn &spawn, const QcContentR
     entity.flags = spawn.flags;
     entity.held = spawn.held;
     entity.heldGlints = spawn.heldGlints;
+    entity.beamTarget = spawn.beamTarget;
     entity.id = spawn.id;
     entity.kind = spawn.kind;
     entity.creatureType = creatureTypeOf(spawn);
@@ -123,6 +124,7 @@ bool QcClientEntities::spawn(const QcMsg::EntitySpawn &spawn, const QcContentReg
         known->hanging = hangingOf(spawn);
         known->held = spawn.held;
         known->heldGlints = spawn.heldGlints;
+        known->beamTarget = spawn.beamTarget;
         known->name = spawn.name;
         // An orb sent again grew by merging.
         known->health = spawn.health;

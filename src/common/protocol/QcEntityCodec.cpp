@@ -65,6 +65,12 @@ void encode(QDataStream &stream, const QcMsg::EntitySpawn &m)
     if (m.kind == QcEntityKind::Hanging) {
         writeHanging(stream, m.hanging);
     }
+    if (m.kind == QcEntityKind::Creature) {
+        stream << m.beamTarget.has_value();
+        if (m.beamTarget) {
+            writePos(stream, *m.beamTarget);
+        }
+    }
 }
 
 void encode(QDataStream &stream, const QcMsg::EntityMoves &m)
@@ -128,6 +134,13 @@ void encode(QDataStream &stream, QcMsg::UseEntity m)
             return qcError(u"Invalid frame or painting"_s);
         }
         m.hanging = *hanging;
+    }
+    if (m.kind == QcEntityKind::Creature) {
+        bool beams = false;
+        stream >> beams;
+        if (beams) {
+            m.beamTarget = readPos(stream);
+        }
     }
     if (!std::isfinite(m.pitch)) {
         return qcError(u"Non-finite entity data"_s);

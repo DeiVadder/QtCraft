@@ -7,6 +7,7 @@
 #include "server/blocks/QcLiquidFlow.h"
 #include "server/bosses/QcDragonFight.h"
 #include "server/core/QcServerWorld.h"
+#include "server/dimensions/QcGatewayLinks.h"
 #include "server/dimensions/QcPortalIndex.h"
 #include "server/entities/QcEntities.h"
 #include "server/plants/QcPlantGrowth.h"
@@ -83,6 +84,10 @@ public:
     QcPortalIndex &portals() { return m_portals; }
     /*! Returns the lit portals the dimension knows, read-only. */
     const QcPortalIndex &portals() const { return m_portals; }
+    /*! Returns where the end gateways of the dimension lead (decision E-1381). */
+    QcGatewayLinks &gateways() { return m_gateways; }
+    /*! Returns where the end gateways of the dimension lead, read-only. */
+    const QcGatewayLinks &gateways() const { return m_gateways; }
     /*! Returns the dragon fight of the dimension (decision E-1261); one that never begins where
         the definition names no \c {boss}. */
     QcDragonFight &fight() { return m_fight; }
@@ -100,5 +105,6 @@ private:
     QcCircuitState m_circuits;
     QcHopperQueue m_hoppers;
     QcPortalIndex m_portals;
+    QcGatewayLinks m_gateways;
     QcDragonFight m_fight;
 };

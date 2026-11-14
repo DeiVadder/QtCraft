@@ -15,10 +15,12 @@
 #include "server/animals/QcServerAnimals.h"
 #include "server/blockentities/QcServerSigns.h"
 #include "server/blocks/QcBlockDyeing.h"
+#include "server/blocks/QcBlockHopping.h"
 #include "server/blocks/QcFireIgnition.h"
 #include "server/blocks/QcOpeners.h"
 #include "server/blocks/QcServerBlocks.h"
 #include "server/boats/QcServerBoats.h"
+#include "server/bosses/QcCrystalPlacing.h"
 #include "server/bosses/QcHydraSummoning.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"
@@ -173,8 +175,8 @@ void QcServerInteraction::useItem(QcServerClient &client, const QcMsg::UseItem &
         noteUse(client, held, clicked);
         return;
     }
-    if (m_parts.stands.place(client, message) || m_parts.minecarts.place(client, message)
-        || m_parts.boats.place(client, message) || QcServerHanging(m_state, m_parts.sounds, m_parts.inventory).place(client, message)) {
+    if (m_parts.stands.place(client, message) || m_parts.minecarts.place(client, message) || m_parts.boats.place(client, message)
+        || QcServerHanging(m_state, m_parts.sounds, m_parts.inventory).place(client, message) || QcCrystalPlacing(m_state, m_parts.inventory).place(client, message)) {
         return;
     }
     placeHeld(client, message, held);
@@ -242,6 +244,11 @@ bool QcServerInteraction::useClickedBlock(QcServerClient &client, QcBlockPos tar
         return true;
     }
 
+    // The shade egg hops away (decision E-1382).
+    if (clickedBlock && !client.sneaking && hop(client, target)) {
+        return true;
+    }
+
     // Levers, buttons and repeaters (decision E-339); a spammed switch is ignored beyond its budget.
     if (clickedBlock && m_state.content().block(*clickedBlock).signal.isUsable() && !client.sneaking && QcLineOfSight::isWithinReach(client, target)) {
         if (client.input.rateLimiter.allow(QcRateLimiter::Kind::Switch, m_state.clock().playerTimeNs())) {
@@ -251,6 +258,23 @@ bool QcServerInteraction::useClickedBlock(QcServerClient &client, QcBlockPos tar
     }
 
     return false;
+}
+
+bool QcServerInteraction::hop(const QcServerClient &client, QcBlockPos target)
+{
+    QcBlockHopping hopping(m_state, m_parts.blocks);
+    if (!client.hasBody() || !hopping.hops(target) || !QcLineOfSight::isWithinReach(client, target) || !QcLineOfSight::canSee(m_state.world(), client, target)) {
+        return false;
+    }
+    hopping.hop(target);
+    return true;
+}
+
+bool QcServerInteraction::hitBlock(QcServerClient &client, QcBlockPos target)
+{
+    // In creative mode the hit breaks it, as in the role model; where a player may not break the
+    // block (adventure mode), the hit does nothing to it either.
+    return client.gameMode != QcGameMode::Creative && !client.dead && permits(client, QcAdventureRules::Action::Break, target) && hop(client, target);
 }
 
 void QcServerInteraction::placeHeld(QcServerClient &client, const QcMsg::UseItem &message, const QcItemDefinition *held)

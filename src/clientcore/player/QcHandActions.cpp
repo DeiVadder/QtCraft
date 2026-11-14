@@ -89,12 +89,13 @@ bool takesEveryUse(const QcContentRegistry &content, const QcClientEntity &entit
 }
 
 // Whether using `block` (none: no block aimed at) reacts instead of acting on it: machines, chests,
-// doors, levers, buttons, repeaters, crafting tables and signs, unless the player sneaks.
+// doors, levers, buttons, repeaters, crafting tables, signs and blocks that hop away (the shade egg),
+// unless the player sneaks.
 bool reactsToUse(const QcBlockDefinition *block, bool sneaking)
 {
     return block && !sneaking
            && (block->opensCrafting || block->opensStonecutter || block->opensEnchanting || block->opensAnvil || block->opensSmithing || block->opensGrindstone || block->opensBeacon || block->machine.isMachine() || block->containerSlots > 0 || block->toggles
-               || block->signal.isUsable() || block->sign.isSign());
+               || block->hops || block->signal.isUsable() || block->sign.isSign());
 }
 
 // Whether the cauldron `cauldron` acts on `item`: bottles and buckets, full or empty (decision E-1065).

@@ -190,6 +190,13 @@ public:
         Q_UNUSED(portal);
         return std::nullopt;
     }
+    /*! Returns the blocks that rebuild the pillar \a index of the boss arena when the boss is
+        revived (decision E-1380), in world coordinates; none for generators without pillars. */
+    [[nodiscard]] virtual QList<QcPlacedBlock> bossPillar(int index) const
+    {
+        Q_UNUSED(index);
+        return {};
+    }
     /*! Returns what could not be resolved when the generator was made (unknown blocks or
         structures, replaced by fallbacks or left out); its creator reports it. */
     const QStringList &warnings() const { return m_warnings; }

@@ -1,16 +1,34 @@
 {
     "name": "end_arrival",
+    "groundLayer": 1,
     "palette": {
         "S": "end_stone",
         "B": "bedrock",
         "P": "end_portal",
         "F": "end_portal_frame[facing=south,eye=true]",
-        "f": "end_portal_frame[facing=south,eye=false]"
+        "f": "end_portal_frame[facing=south,eye=false]",
+        "O": "obsidian",
+        "G": "end_gateway"
     },
     "layers": [
         [
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "              B  ",
+            "                 "
+        ],
+        [
             "SSSSSSSSSSSSSSSSS",
-            "SSSSSSSSSSSSSSSSS",
+            "SSOSBSSSSSSSSSSSS",
             "SSSSSSSSSSSSSSSSS",
             "SSSSSSSSSSSSSSSSS",
             "SSSSSS     SBBBBB",
@@ -19,9 +37,9 @@
             "SSSSSS     SBPPPB",
             "SSSSSS     SBBBBB",
             "SSSSSSSSSSSSSSSSS",
-            "SSSSSSSSSSSSSSSSS",
-            "SSSSSSSSSSSSSSSSS",
-            "SSSSSSSSSSSSSSSSS"
+            "SSSSSSSSSSSSSSBSS",
+            "SSSSSSSSSSSSSBBBS",
+            "SSSSSSSSSSSSSSBSS"
         ],
         [
             "                 ",
@@ -35,16 +53,104 @@
             "                 ",
             "                 ",
             "                 ",
+            "              G  ",
+            "                 "
+        ],
+        [
             "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "              B  ",
+            "             BBB ",
+            "              B  "
+        ],
+        [
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "                 ",
+            "              B  ",
             "                 "
         ]
     ],
     "labels": [
-        { "at": [8.5, 4.0, 6.5], "text": "structure.qtcraft.end_arrival" },
-        { "at": [14.5, 2.6, 6.5], "text": "structure.qtcraft.end_arrival.exit" },
-        { "at": [3.0, 2.6, 6.5], "text": "structure.qtcraft.end_arrival.eyes" },
-        { "at": [2.5, 1.6, 10.5], "text": "block.qtcraft.end_stone" },
-        { "at": [8.5, 2.6, 11.5], "text": "structure.qtcraft.end_arrival.outer" },
-        { "at": [12.5, 2.6, 11.5], "text": "structure.qtcraft.end_arrival.city" }
+        {
+            "at": [
+                8.5,
+                5.0,
+                6.5
+            ],
+            "text": "structure.qtcraft.end_arrival"
+        },
+        {
+            "at": [
+                14.5,
+                3.6,
+                6.5
+            ],
+            "text": "structure.qtcraft.end_arrival.exit"
+        },
+        {
+            "at": [
+                3.0,
+                3.6,
+                6.5
+            ],
+            "text": "structure.qtcraft.end_arrival.eyes"
+        },
+        {
+            "at": [
+                2.5,
+                2.6,
+                10.5
+            ],
+            "text": "block.qtcraft.end_stone"
+        },
+        {
+            "at": [
+                8.5,
+                3.6,
+                11.5
+            ],
+            "text": "structure.qtcraft.end_arrival.outer"
+        },
+        {
+            "at": [
+                11.0,
+                3.6,
+                11.5
+            ],
+            "text": "structure.qtcraft.end_arrival.city"
+        },
+        {
+            "at": [
+                3.5,
+                2.6,
+                1.5
+            ],
+            "text": "structure.qtcraft.end_arrival.crystals"
+        },
+        {
+            "at": [
+                14.5,
+                5.6,
+                11.5
+            ],
+            "text": "structure.qtcraft.end_arrival.gateway"
+        }
     ]
 }

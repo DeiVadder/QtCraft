@@ -6,6 +6,7 @@
 #include "common/content/registry/QcContentRegistry.h"
 #include "worldgen/end/QcEndBlocks.h"
 #include "worldgen/end/QcEndChorus.h"
+#include "worldgen/end/QcEndGateways.h"
 #include "worldgen/end/QcEndIslands.h"
 #include "worldgen/end/QcEndPillars.h"
 #include "worldgen/end/QcEndPodium.h"
@@ -64,6 +65,9 @@ public:
         cell on its column; none in a demonstration world, whose dragon stands in a pen of the
         showcase. */
     [[nodiscard]] std::optional<QcBossArena> bossArena(QcBlockId portal) const override;
+    /*! Returns the blocks that rebuild the pillar \a index (QcEndPillars::rebuilt); none in a
+        demonstration world. */
+    [[nodiscard]] QList<QcPlacedBlock> bossPillar(int index) const override;
 
     /*! Returns the islands. */
     const QcEndIslands &islands() const { return m_islands; }
@@ -88,4 +92,6 @@ private:
     QcEndPillars m_pillars;
     QcEndPodium m_podium;
     std::optional<QcEndStation> m_station;
+    // The spots of the end gateways in the order victories open them (QcEndGateways::order).
+    QList<QcBlockPos> m_gateways;
 };

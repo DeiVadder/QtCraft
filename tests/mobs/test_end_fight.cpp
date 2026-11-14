@@ -132,7 +132,7 @@ private slots:
             QCOMPARE(end().world().blockAt(block.pos), block.block);
         }
         QCOMPARE(end().world().blockAt(opened.egg), id("qtcraft:shade_egg"));
-        QCOMPARE(end().fight().state(), (QcDragonFight::State{.begun = true, .everBeaten = true, .beaten = true}));
+        QCOMPARE(end().fight().state(), (QcDragonFight::State{.begun = true, .everBeaten = true, .beaten = true, .gateways = 1}));
 
         // A second dragon: 500 and no egg.
         QVERIFY(end().world().setBlock(opened.egg, qcAirBlockId));
@@ -149,7 +149,7 @@ private slots:
         m_server.reset();
         join(config);
         ticks(3);
-        QCOMPARE(end().fight().state(), (QcDragonFight::State{.begun = true, .everBeaten = true, .beaten = true}));
+        QCOMPARE(end().fight().state(), (QcDragonFight::State{.begun = true, .everBeaten = true, .beaten = true, .gateways = 1}));
         QCOMPARE(inEnd(dragonName).size(), 0);
     }
 

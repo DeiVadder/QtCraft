@@ -1,0 +1,7 @@
+{
+    "name": "shade_crystal",
+    "texture": "shade_crystal_item",
+    "maxStack": 64,
+    "placesCreature": "shade_crystal",
+    "placesOn": ["obsidian", "bedrock"]
+}

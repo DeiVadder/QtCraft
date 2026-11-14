@@ -48,6 +48,7 @@ target_sources(qc_server PRIVATE
 )
 target_sources(qc_server PRIVATE
     blocks/QcBlockDyeing.h blocks/QcBlockDyeing.cpp
+    blocks/QcBlockHopping.h blocks/QcBlockHopping.cpp
     blocks/QcBlockSimulation.h blocks/QcBlockSimulation.cpp
     blocks/QcBlockUpdateQueue.h blocks/QcBlockUpdateQueue.cpp
     blocks/QcFallingBlockManager.h blocks/QcFallingBlockManager.cpp
@@ -66,6 +67,7 @@ target_sources(qc_server PRIVATE
     boats/QcServerBoats.h boats/QcServerBoats.cpp
 )
 target_sources(qc_server PRIVATE
+    bosses/QcCrystalPlacing.h bosses/QcCrystalPlacing.cpp
     bosses/QcDragonBrain.h bosses/QcDragonBrain.cpp
     bosses/QcDragonFight.h bosses/QcDragonFight.cpp
     bosses/QcDragonFlight.h bosses/QcDragonFlight.cpp
@@ -78,6 +80,7 @@ target_sources(qc_server PRIVATE
     bosses/QcHydraSummoning.h bosses/QcHydraSummoning.cpp
     bosses/QcServerBossBars.h bosses/QcServerBossBars.cpp
     bosses/QcServerDragonFight.h bosses/QcServerDragonFight.cpp
+    bosses/QcServerDragonRevival.h bosses/QcServerDragonRevival.cpp
     bosses/QcServerDragons.h bosses/QcServerDragons.cpp
     bosses/QcServerHydras.h bosses/QcServerHydras.cpp
 )
@@ -145,12 +148,14 @@ target_sources(qc_server PRIVATE
 target_sources(qc_server PRIVATE
     dimensions/QcDimensions.h dimensions/QcDimensions.cpp
     dimensions/QcEntityTravel.h dimensions/QcEntityTravel.cpp
+    dimensions/QcGatewayLinks.h dimensions/QcGatewayLinks.cpp
     dimensions/QcPerDimension.h
     dimensions/QcPlayerTravel.h dimensions/QcPlayerTravel.cpp
     dimensions/QcPortalIndex.h dimensions/QcPortalIndex.cpp
     dimensions/QcPortalLinks.h dimensions/QcPortalLinks.cpp
     dimensions/QcServerAnchors.h dimensions/QcServerAnchors.cpp
     dimensions/QcServerDimension.h dimensions/QcServerDimension.cpp
+    dimensions/QcServerGateways.h dimensions/QcServerGateways.cpp
     dimensions/QcServerPortals.h dimensions/QcServerPortals.cpp
     dimensions/QcTravellers.h dimensions/QcTravellers.cpp
 )
@@ -409,6 +414,7 @@ target_sources(qc_server PRIVATE
     storage/QcServerPersistence.h storage/QcServerPersistence.cpp
     storage/QcServerPersistenceRestore.cpp
     storage/QcStackReader.h storage/QcStackReader.cpp
+    storage/QcVersionedJson.h storage/QcVersionedJson.cpp
     storage/QcVillagerCodec.h storage/QcVillagerCodec.cpp
     storage/QcWorldStorage.h storage/QcWorldStorage.cpp
 )

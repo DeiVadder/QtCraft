@@ -1,6 +1,6 @@
 {
     "name": "end_city",
-    "parent": "enter_end",
+    "parent": "enter_end_gateway",
     "icon": "purpur_block",
     "frame": "task",
     "handbook": "chapter:end",

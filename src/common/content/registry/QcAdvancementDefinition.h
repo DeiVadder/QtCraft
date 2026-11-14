@@ -66,6 +66,9 @@ enum class QcAdvancementTrigger : quint8 {
     /*! The player harvested a full hive matching \c {block} with an item matching \c {item} over
         smoke, so the bees stay calm (decision E-1304). */
     SafelyHarvestHoney,
+    /*! The player entered a block matching \c {block}: went through an end gateway (the role
+        model's enter_block, decision E-1383). */
+    EnteredBlock,
 };
 
 /*! \brief What an event must show for a criterion to be met; empty fields accept anything.

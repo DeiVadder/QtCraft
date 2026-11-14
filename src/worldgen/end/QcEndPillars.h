@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "common/content/blocks/QcPlacedBlock.h"
 #include "common/core/QcBlockPos.h"
 #include "common/core/QcXzRect.h"
 #include "common/world/QcChunk.h"
@@ -58,6 +59,14 @@ public:
     /*! Builds the parts of the pillars that lie in \a chunk with \a blocks: the obsidian from the
         bottom of the world, the room above cleared, the cages and the seats of the crystals. */
     void build(QcChunk &chunk, const QcEndBlocks &blocks) const;
+    /*! How far round the top of a pillar the role model clears every block before it rebuilds
+        the pillar when the dragon is revived. */
+    static constexpr int rebuildReach = 10;
+    /*! Returns the blocks that rebuild the pillar \a index with \a blocks (decision E-1380; the
+        role model's respawn of the spikes): air within rebuildReach of its top, then the pillar as
+        build() makes it, in world coordinates from the bottom up; none for an index out of
+        range. */
+    [[nodiscard]] QList<QcPlacedBlock> rebuilt(int index, const QcEndBlocks &blocks) const;
 
 private:
     QList<QcEndPillar> m_pillars;

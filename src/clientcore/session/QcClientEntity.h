@@ -6,6 +6,7 @@
 #include "common/content/blocks/QcBlockDefinition.h"
 #include "common/content/mobs/QcAppearance.h"
 #include "common/content/registry/QcContentRegistry.h"
+#include "common/core/QcBlockPos.h"
 #include "common/core/QcCreatureKindId.h"
 #include "common/core/QcVec3.h"
 #include "common/gameplay/QcEquipment.h"
@@ -89,6 +90,9 @@ struct QcClientEntity
         does not draw. \qcshared */
     double drawTicks = -1.0;
     double drawStep = 1.0;
+    /*! Creatures: where a crystal's beam points (QcMsg::EntitySpawn::beamTarget, decision
+        E-1380); none for no beam. */
+    std::optional<QcBlockPos> beamTarget;
     /*! Players: server ticks glided in a row (QcMsg::Gliding, decision E-1344); the figure comes
         into the glide over the first of them. */
     double glideTicks = 0.0;

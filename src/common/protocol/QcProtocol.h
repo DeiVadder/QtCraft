@@ -73,9 +73,10 @@ inline constexpr quint32 firstVersionWithClientText = 65;
     rod, decision E-1363; 112 stays unused), 116 the End's atmosphere: the boss music of a boss
     bar (BossBar::music), the wing beats and the healing beam of creatures, the trail of items
     and the particle kinds end_rod, smoke and firework_spark with the emitter \c {inside} in the
-    content (decisions E-1390, E-1392, E-1394; 114 and 115 belong to the parallel packages 92.3b
-    and 91.2). */
-inline constexpr quint32 version = 116;
+    content (decisions E-1390, E-1392, E-1394; 114 belongs to the End ship, 115 stays unused),
+    117 the hops of blocks in the content (the shade egg, decision E-1382) and the beam target
+    of creatures (the revival beams, decision E-1380). */
+inline constexpr quint32 version = 117;
 /*! The largest frame decode() accepts. */
 inline constexpr int maxFrameBytes = 32 * 1024 * 1024;
 

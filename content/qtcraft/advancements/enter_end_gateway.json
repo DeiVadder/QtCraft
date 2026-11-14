@@ -1,0 +1,15 @@
+{
+    "name": "enter_end_gateway",
+    "parent": "kill_dragon",
+    "icon": "shade_pearl",
+    "frame": "task",
+    "handbook": "chapter:end",
+    "criteria": {
+        "entered": {
+            "trigger": "entered_block",
+            "conditions": {
+                "block": "end_gateway"
+            }
+        }
+    }
+}

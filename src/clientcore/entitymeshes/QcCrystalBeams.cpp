@@ -19,6 +19,12 @@ QcVec3 shownAt(const QcClientEntity &entity, double alpha)
     return entity.previousPosition + (entity.position - entity.previousPosition) * alpha;
 }
 
+// The middle of the crystal `crystal` at `alpha`, where its beams start.
+QcVec3 middleOf(const QcClientEntity &crystal, const QcContentRegistry &content, double alpha)
+{
+    return shownAt(crystal, alpha) + QcVec3{0.0, crystal.creature(content)->height * 0.5, 0.0};
+}
+
 // The nearest crystal among `entities` inside `around`, from `dragon`; none for none.
 const QcClientEntity *nearestCrystal(const QHash<quint32, QcClientEntity> &entities, const QcContentRegistry &content, const QcAabb &around,
                                      const QcVec3 &dragon)
@@ -101,20 +107,20 @@ QList<Piece> piecesOf(double length, double phase)
 // from the crystal.
 QcVec3 rimAt(const QcCrystalBeams::Beam &beam, const TubeLook &look, int edge, double share)
 {
-    const QcVec3 along = beam.dragon - beam.crystal;
+    const QcVec3 along = beam.target - beam.crystal;
     const auto [first, second] = acrossOf(along.normalized());
     const double angle = look.angle + 2.0 * std::numbers::pi * edge / QcCrystalBeams::sides;
-    const double radius = QcCrystalBeams::crystalRadius + (QcCrystalBeams::dragonRadius - QcCrystalBeams::crystalRadius) * share;
+    const double radius = QcCrystalBeams::crystalRadius + (QcCrystalBeams::targetRadius - QcCrystalBeams::crystalRadius) * share;
     return beam.crystal + along * share + (first * std::cos(angle) + second * std::sin(angle)) * (radius * look.widen);
 }
 
-// The colour `share` of the way from the crystal to the dragon, at `strength`.
+// The colour `share` of the way from the crystal to the far end, at `strength`.
 std::array<quint8, 4> tintAt(double share, double strength)
 {
     const auto channel = [share](int shift) {
         const double crystal = (QcCrystalBeams::crystalColour >> shift) & 0xFF;
-        const double dragon = (QcCrystalBeams::dragonColour >> shift) & 0xFF;
-        return static_cast<quint32>(std::lround(crystal + (dragon - crystal) * share));
+        const double target = (QcCrystalBeams::targetColour >> shift) & 0xFF;
+        return static_cast<quint32>(std::lround(crystal + (target - crystal) * share));
     };
     return tintOf(channel(16) << 16 | channel(8) << 8 | channel(0), strength);
 }
@@ -141,7 +147,7 @@ void addFace(QcEntityMesh &mesh, const QcCrystalBeams::Beam &beam, const TubeLoo
 
 void appendTube(QcEntityMesh &mesh, const QcCrystalBeams::Beam &beam, const TubeLook &look)
 {
-    const double length = (beam.dragon - beam.crystal).length();
+    const double length = (beam.target - beam.crystal).length();
     if (length < 0.01) {
         return;
     }
@@ -178,16 +184,21 @@ QList<Beam> find(const QHash<quint32, QcClientEntity> &entities, const QcContent
         if (!crystal) {
             continue;
         }
-        const QcMobDefinition &crystalKind = *crystal->creature(content);
-        beams.append({shownAt(*crystal, alpha) + QcVec3{0.0, crystalKind.height * 0.5, 0.0}, shownAt(dragon, alpha) + QcVec3{0.0, dragonHeight, 0.0},
-                      crystal->id, dragon.id});
+        beams.append({middleOf(*crystal, content, alpha), shownAt(dragon, alpha) + QcVec3{0.0, dragonHeight, 0.0}, crystal->id, dragon.id});
+    }
+    for (const QcClientEntity &crystal : entities) {
+        const QcMobDefinition *kind = crystal.creature(content);
+        if (kind && crystal.beamTarget && crystal.deathTicks < 0) {
+            const QcBlockPos &to = *crystal.beamTarget;
+            beams.append({middleOf(crystal, content, alpha), {to.x + 0.5, to.y + 0.5, to.z + 0.5}, crystal.id, 0});
+        }
     }
     return beams;
 }
 
 void appendCore(QcEntityMesh &mesh, const Beam &beam, double seconds, const QRectF &tile)
 {
-    appendTube(mesh, beam, {seconds * turnPerSecond * std::numbers::pi / 180.0, phaseAt(seconds), 1.0, 1.0, tile});
+    appendTube(mesh, beam, {seconds * turnPerSecond * std::numbers::pi / 180.0, phaseAt(seconds), 1.0, coreStrength, tile});
 }
 
 void appendGlow(QcEntityMesh &mesh, const Beam &beam, double seconds, const QRectF &tile)

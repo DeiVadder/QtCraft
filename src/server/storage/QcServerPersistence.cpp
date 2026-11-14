@@ -494,6 +494,11 @@ QcResult<QList<QcChunkStore::WholeFile>> QcServerPersistence::dimensionFiles(std
     if (!portals.entries().isEmpty() || portals.changes() > 0) {
         files.append({QString::fromLatin1(QcPortalIndex::fileName), portals.bytes()});
     }
+    // Where the end gateways lead (decision E-1381), once the dimension knew one.
+    const QcGatewayLinks &gateways = m_state.current().gateways();
+    if (!gateways.links().isEmpty() || gateways.changes() > 0) {
+        files.append({QString::fromLatin1(QcGatewayLinks::fileName), gateways.bytes()});
+    }
     // The dragon fight (decision E-1261), once it began.
     const QcDragonFight &fight = m_state.current().fight();
     if (fight.state().begun || fight.changes() > 0) {

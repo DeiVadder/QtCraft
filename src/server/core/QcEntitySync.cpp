@@ -310,6 +310,7 @@ QcMsg::EntitySpawn QcEntitySync::spawnOf(const QcEntity &entity, const QcMsg::En
         spawn.creatureType = entity.as<QcCreature>().type;
         spawn.name = entity.as<QcCreature>().name;
         spawn.appearance = creatureLook(entity.as<QcCreature>(), m_state.content());
+        spawn.beamTarget = entity.as<QcCreature>().beamTarget;
         break;
     case QcEntityKind::ExperienceOrb:
         break;

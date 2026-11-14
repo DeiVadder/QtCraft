@@ -74,6 +74,7 @@ public:
     [[nodiscard]] QcLocateResult locate(QStringView kind, QcBlockPos from, int reach) const override;
     QList<QcWorldLabel> labelsIn(QcChunkPos pos) const override { return generatorAt(pos).labelsIn(pos); }
     [[nodiscard]] std::optional<QcBossArena> bossArena(QcBlockId portal) const override { return generatorAt(QcChunkPos{0, 0}).bossArena(portal); }
+    [[nodiscard]] QList<QcPlacedBlock> bossPillar(int index) const override { return generatorAt(QcChunkPos{0, 0}).bossPillar(index); }
     [[nodiscard]] std::optional<QString> structureAt(QcBlockPos at) const override { return generatorAt(at.chunk()).structureAt(at); }
     /*! Returns the structures the generator of the chunk \a pos builds into it. */
     [[nodiscard]] QList<QcXzRect> structuresTouching(QcChunkPos pos) const override { return generatorAt(pos).structuresTouching(pos); }

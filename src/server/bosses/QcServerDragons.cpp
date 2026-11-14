@@ -27,6 +27,7 @@ QcServerDragons::QcServerDragons(QcServerState &state, QcServerSounds &sounds, Q
     , m_sounds(sounds)
     , m_explosions(explosions)
     , m_fight(state, sounds, blocks)
+    , m_revival(state, blocks, explosions, m_fight)
 {
 }
 
@@ -39,6 +40,7 @@ void QcServerDragons::tick()
         }
     }
     m_fight.tick();
+    m_revival.tick();
 }
 
 void QcServerDragons::burst()

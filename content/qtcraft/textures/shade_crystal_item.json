@@ -1,0 +1,32 @@
+{
+    "name": "shade_crystal_item",
+    "pattern": "emblem",
+    "primary": "#c9b8d6",
+    "variation": 0.04,
+    "seed": 9118,
+    "palette": {
+        "o": "#5c4a6e",
+        "g": "#c9b8d6",
+        "e": "#e8a6ff",
+        "p": "#b45cf0",
+        "w": "#fbeaff"
+    },
+    "bitmap": [
+        "................",
+        "................",
+        "....oooooooo....",
+        "...oggggggggo...",
+        "..ogg..ee..ggo..",
+        "..og..eppe..go..",
+        "..og.eppwpe.go..",
+        "..ogeppwwppego..",
+        "..ogeppppppego..",
+        "..og.eppppe.go..",
+        "..og..eppe..go..",
+        "..ogg..ee..ggo..",
+        "...oggggggggo...",
+        "....oooooooo....",
+        "................",
+        "................"
+    ]
+}

@@ -11,6 +11,7 @@
 #include "common/content/blocks/QcBlockStateTable.h"
 #include "common/content/blocks/QcBlockTextureParser.h"
 #include "common/content/blocks/QcDropBonusParser.h"
+#include "common/content/blocks/QcGatewayDefinition.h"
 #include "common/content/blocks/QcShapeParser.h"
 #include "common/content/items/QcHoldParser.h"
 #include "common/content/recipes/QcCookingParser.h"
@@ -98,7 +99,6 @@ private:
     void readAnvilSwap(QcJsonFieldReader &swapReader);
     void readMachine(const QJsonObject &machineJson, QcJsonFieldReader &machineReader);
     void readDrops();
-    void readSapling(const QJsonObject &saplingJson, QcJsonFieldReader &saplingReader);
     void readFlow();
     void readBehaviourFields();
     void readFireFields();
@@ -194,6 +194,8 @@ void BlockReader::readPlacementFields()
     m_block.lightLevel = m_reader.integer(u"light"_s, 0, 0, QcBlockDefinition::maxLightLevel);
     m_block.climbable = m_reader.boolean(u"climbable"_s, false);
     m_block.toggles = m_reader.boolean(u"toggles"_s, false);
+    m_block.hops = m_reader.boolean(u"hops"_s, false);
+    m_block.gateway = QcGatewayDefinition::parse(m_reader, m_namespace);
     m_block.door = m_reader.boolean(u"door"_s, false);
     m_block.bed = m_reader.boolean(u"bed"_s, false);
     // A bed is placed as two halves along its facing: without both it could never be placed.
@@ -366,40 +368,6 @@ void BlockReader::readDrops()
         }
         m_block.drops.append(drop);
     }
-}
-
-void BlockReader::readSapling(const QJsonObject &saplingJson, QcJsonFieldReader &saplingReader)
-{
-    QcSaplingDefinition sapling;
-    sapling.feature = saplingReader.name(u"feature"_s, m_namespace);
-    sapling.giantFeature = saplingReader.name(u"giantFeature"_s, m_namespace);
-    sapling.boneMealOnly = saplingReader.boolean(u"boneMealOnly"_s, false);
-    sapling.minSeconds = saplingReader.number(u"minSeconds"_s, 120.0, 1.0, 86400.0);
-    sapling.maxSeconds = saplingReader.number(u"maxSeconds"_s, std::max(300.0, sapling.minSeconds), sapling.minSeconds, 86400.0);
-    sapling.plantChance = saplingReader.number(u"plantChance"_s, 0.0, 0.0, 1.0);
-
-    const QJsonValue plantOn = saplingJson.value(u"plantOn"_s);
-    if (!plantOn.isUndefined() && (!plantOn.isArray() || plantOn.toArray().size() > 64)) {
-        saplingReader.fail(u"'plantOn' must be an array of at most 64 block names"_s);
-    }
-
-    const QJsonArray plantOnList = plantOn.toArray();
-    for (const auto &entry : plantOnList) {
-        const QString name = entry.isString() ? QcContentNames::qualify(entry.toString(), m_namespace) : QString();
-        if (name.isEmpty()) {
-            saplingReader.fail(u"invalid 'plantOn' entry"_s);
-            break;
-        }
-        sapling.plantOn.append(name);
-    }
-
-    if (saplingReader.ok() && sapling.feature.isEmpty()) {
-        saplingReader.fail(u"'feature' is required"_s);
-    }
-    if (saplingReader.ok() && m_block.solid) {
-        saplingReader.fail(u"saplings must not be solid"_s);
-    }
-    m_block.sapling = std::move(sapling);
 }
 
 void BlockReader::readFlow()
@@ -615,7 +583,7 @@ void BlockReader::readNamedObjects()
     m_reader.nestedObject(u"spawner"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
         m_block.spawner = QcSpawnerParser::parseSpawner(nested, m_namespace);
     });
-    m_reader.nestedObject(u"sapling"_s, [this](const QJsonObject &object, QcJsonFieldReader &nested) { readSapling(object, nested); });
+    m_reader.nestedObject(u"sapling"_s, [this](const QJsonObject &object, QcJsonFieldReader &nested) { m_block.sapling = QcFarmingParser::parseSapling(m_block, object, nested, m_namespace); });
     m_reader.nestedObject(u"chorus"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
         m_block.chorus.flower = nested.boolean(u"flower"_s, false);
         m_block.chorus.plant = nested.name(u"plant"_s, m_namespace, m_block.name);

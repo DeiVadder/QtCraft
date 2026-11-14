@@ -1,0 +1,290 @@
+// SPDX-FileCopyrightText: 2026 the QtCraft authors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+#include "server/dimensions/QcServerGateways.h"
+
+#include "common/core/QcWorldConstants.h"
+#include "common/physics/QcPhysics.h"
+#include "server/blocks/QcServerBlocks.h"
+#include "server/core/QcServerLogging.h"
+#include "server/core/QcServerState.h"
+#include "server/dimensions/QcPlayerTravel.h"
+#include "worldgen/end/QcEndGateways.h"
+
+#include <cmath>
+
+namespace {
+
+QcBlockPos cellAt(const QcVec3 &point)
+{
+    return {static_cast<int>(std::floor(point.x)), static_cast<int>(std::floor(point.y)), static_cast<int>(std::floor(point.z))};
+}
+
+} // namespace
+
+QcServerGateways::QcServerGateways(QcServerState &state, QcServerBlocks &blocks)
+    : m_state(state)
+    , m_blocks(blocks)
+{
+}
+
+void QcServerGateways::tick()
+{
+    carryPlayers();
+    carryEntities();
+}
+
+const QcGatewayDefinition *QcServerGateways::definitionAt(QcBlockPos cell) const
+{
+    const std::optional<QcBlockId> block = m_state.world().blockAt(cell);
+    if (!block || !m_state.content().isValidBlock(*block)) {
+        return nullptr;
+    }
+    const std::optional<QcGatewayDefinition> &gateway = m_state.content().block(*block).gateway;
+    return gateway ? &*gateway : nullptr;
+}
+
+std::optional<QcBlockPos> QcServerGateways::gatewayAt(const QcVec3 &position, double width, double height) const
+{
+    // The cells the body touches, grown by touchMargin.
+    const double half = width / 2.0 + touchMargin;
+    const QcBlockPos low = cellAt({position.x - half, position.y - touchMargin, position.z - half});
+    const QcBlockPos high = cellAt({position.x + half, position.y + height + touchMargin, position.z + half});
+    for (int y = low.y; y <= high.y; ++y) {
+        for (int x = low.x; x <= high.x; ++x) {
+            for (int z = low.z; z <= high.z; ++z) {
+                if (definitionAt({x, y, z}) != nullptr) {
+                    return QcBlockPos{x, y, z};
+                }
+            }
+        }
+    }
+    return std::nullopt;
+}
+
+bool QcServerGateways::mayPass(quint32 id, QcBlockPos gateway) const
+{
+    const quint64 now = m_state.clock().tick();
+    return m_resting.value(id) <= now && m_cooling.value(gateway) <= now;
+}
+
+void QcServerGateways::passed(quint32 id, QcBlockPos gateway)
+{
+    const quint64 now = m_state.clock().tick();
+    m_resting.insert(id, now + entityRestTicks);
+    m_cooling.insert(gateway, now + gatewayRestTicks);
+    // Cooldowns that ended are forgotten now and then.
+    if (m_resting.size() > 256) {
+        m_resting.removeIf([now](const auto &entry) { return entry.value() <= now; });
+        m_cooling.removeIf([now](const auto &entry) { return entry.value() <= now; });
+    }
+}
+
+std::optional<QcVec3> QcServerGateways::passage(quint32 id, QcBlockPos gateway)
+{
+    if (!mayPass(id, gateway)) {
+        return std::nullopt;
+    }
+    const std::optional<QcBlockPos> exit = exitOf(gateway);
+    if (!exit) {
+        return std::nullopt;
+    }
+    passed(id, gateway);
+    return arrivalAt(*exit);
+}
+
+void QcServerGateways::carryPlayers()
+{
+    const QList<QcServerClient *> players(m_state.current().clients().begin(), m_state.current().clients().end());
+    for (QcServerClient *player : players) {
+        const std::optional<QcBlockPos> gateway = player->hasBody() ? gatewayAt(player->motion.position, QcPhysics::playerWidth, QcPhysics::playerHeight) : std::nullopt;
+        if (!gateway) {
+            continue;
+        }
+        const QString entered = m_state.content().block(*m_state.world().blockAt(*gateway)).name;
+        const std::optional<QcVec3> arrival = passage(player->id, *gateway);
+        if (!arrival) {
+            continue;
+        }
+        QcPlayerTravel::move(m_state, *player, m_state.current(), *arrival);
+        m_state.advancements().trigger(*player, {.trigger = QcAdvancementTrigger::EnteredBlock, .block = entered});
+    }
+}
+
+void QcServerGateways::carryEntities()
+{
+    const auto &kinds = m_state.content().mobs();
+    for (QcCreature &mob : m_state.entities().creatures().editableMobs()) {
+        // Bosses and the dragon's crystals stay (the role model's canUsePortal of the dragon and
+        // the wither).
+        const bool stays = mob.vehicle != 0 || mob.dragon || mob.hydra || kinds[mob.type].crystal;
+        const std::optional<QcBlockPos> gateway = !stays ? gatewayAt(mob.motion.position, kinds[mob.type].width, kinds[mob.type].height) : std::nullopt;
+        if (const std::optional<QcVec3> arrival = gateway ? passage(mob.id, *gateway) : std::nullopt) {
+            mob.motion.position = *arrival;
+            mob.motion.velocity = {};
+        }
+    }
+    for (QcItemEntity &item : m_state.entities().items().editableItems()) {
+        const std::optional<QcBlockPos> gateway = gatewayAt(item.motion.position, smallSize, smallSize);
+        if (const std::optional<QcVec3> arrival = gateway ? passage(item.id, *gateway) : std::nullopt) {
+            item.motion.position = *arrival;
+            item.motion.velocity = {};
+        }
+    }
+    // A thrown pearl flies on from the far end, as in the role model.
+    for (QcProjectile &projectile : m_state.entities().projectiles().editableAll()) {
+        const std::optional<QcBlockPos> gateway = projectile.stuck ? std::nullopt : gatewayAt(projectile.motion.position, smallSize, smallSize);
+        if (const std::optional<QcVec3> arrival = gateway ? passage(projectile.id, *gateway) : std::nullopt) {
+            projectile.motion.position = *arrival;
+        }
+    }
+}
+
+std::optional<QcBlockPos> QcServerGateways::exitOf(QcBlockPos gateway)
+{
+    QcGatewayLinks &links = m_state.current().gateways();
+    if (const std::optional<QcBlockPos> known = links.exitOf(gateway)) {
+        return known;
+    }
+    const QcGatewayDefinition *definition = definitionAt(gateway);
+    const QcContentRegistry &content = m_state.content();
+    const std::optional<QcBlockId> frame = definition ? content.blockId(definition->frame) : std::nullopt;
+    const std::optional<QcBlockId> island = definition ? content.blockId(definition->island) : std::nullopt;
+    if (!frame || !island) {
+        return std::nullopt;
+    }
+    if (!links.hasRoom()) {
+        qCWarning(lcServer) << "The end gateway at" << gateway.x << gateway.y << gateway.z << "finds no far end: already" << QcGatewayLinks::maxLinks << "links";
+        return std::nullopt;
+    }
+
+    const QcVec3 point = tentativeExit(gateway);
+    std::optional<QcBlockPos> ground = groundIn(*m_state.world().loadChunk(cellAt(point).chunk()));
+    if (!ground) {
+        // The role model's end island where the far end finds no land.
+        const QcBlockPos top = cellAt({point.x + 0.5, static_cast<double>(QcEndGateways::height), point.z + 0.5});
+        build(QcEndGateways::island(top, static_cast<quint64>(m_state.info().seed), *island));
+        ground = top;
+    }
+    loadAround(*ground, tallestReach);
+    QcBlockPos exit = tallest(*ground, tallestReach, std::nullopt).offset(0, exitAbove, 0);
+    // The frame reaches a block above and below the gateway; all of it inside the world.
+    exit.y = std::min(exit.y, QcWorld::worldHeight - 2);
+    build(QcEndGateways::frame(exit, *m_state.world().blockAt(gateway), *frame));
+    links.link(gateway, exit);
+    links.link(exit, gateway);
+    qCInfo(lcServer) << "The end gateway at" << gateway.x << gateway.y << gateway.z << "leads to" << exit.x << exit.y << exit.z;
+    return exit;
+}
+
+QcVec3 QcServerGateways::arrivalAt(QcBlockPos exit)
+{
+    // A link known from before: the far end's chunks may not be loaded yet.
+    loadAround(exit, arrivalReach);
+    // Not onto the frame of the gateway there (the role model leaves out bedrock).
+    const QcGatewayDefinition *there = definitionAt(exit);
+    const std::optional<QcBlockId> frame = there ? m_state.content().blockId(there->frame) : std::nullopt;
+    const QcBlockPos ground = tallest(exit.offset(0, 2, 0), arrivalReach, frame);
+    return {ground.x + 0.5, ground.y + 1.0, ground.z + 0.5};
+}
+
+QcVec3 QcServerGateways::tentativeExit(QcBlockPos gateway)
+{
+    const QcVec3 flat{static_cast<double>(gateway.x), 0.0, static_cast<double>(gateway.z)};
+    const QcVec3 direction = flat.length() > 0.0 ? flat.normalized() : QcVec3{1.0, 0.0, 0.0};
+    QcVec3 point = direction * searchDistance;
+    // Back towards the origin while the chunk holds land, then out while it holds none.
+    for (int step = 0; step < searchSteps && !emptyAt(point); ++step) {
+        point = point - direction * searchStep;
+    }
+    for (int step = 0; step < searchSteps && emptyAt(point); ++step) {
+        point = point + direction * searchStep;
+    }
+    return point;
+}
+
+bool QcServerGateways::emptyAt(const QcVec3 &point)
+{
+    const std::shared_ptr<const QcChunk> chunk = m_state.world().loadChunk(cellAt(point).chunk());
+    for (int section = 0; chunk && section < QcWorld::sectionCount; ++section) {
+        if (!chunk->section(section).isEmpty()) {
+            return false;
+        }
+    }
+    return true;
+}
+
+std::optional<QcBlockPos> QcServerGateways::groundIn(const QcChunk &chunk) const
+{
+    const QcWorldGenerator &generator = m_state.world().generator();
+    const QcBlockPos corner{chunk.pos().x * QcWorld::chunkSize, 0, chunk.pos().z * QcWorld::chunkSize};
+    std::optional<QcBlockPos> best;
+    double bestDistance = 0.0;
+    for (int x = 0; x < QcWorld::chunkSize; ++x) {
+        for (int z = 0; z < QcWorld::chunkSize; ++z) {
+            const int top = std::min(chunk.highestNonAir(x, z), QcWorld::worldHeight - 3);
+            for (int y = lowestGround; y <= top; ++y) {
+                const QcBlockPos cell = corner.offset(x, y, z);
+                if (!generator.isNaturalGround(chunk.block(x, y, z)) || full(cell.offset(0, 1, 0)) || full(cell.offset(0, 2, 0))) {
+                    continue;
+                }
+                // Nearest to the origin, from the middle of the cell, as in the role model.
+                const double distance = QcVec3{cell.x + 0.5, cell.y + 0.5, cell.z + 0.5}.dot(QcVec3{cell.x + 0.5, cell.y + 0.5, cell.z + 0.5});
+                if (!best || distance < bestDistance) {
+                    best = cell;
+                    bestDistance = distance;
+                }
+            }
+        }
+    }
+    return best;
+}
+
+QcBlockPos QcServerGateways::tallest(QcBlockPos from, int reach, std::optional<QcBlockId> skipped) const
+{
+    std::optional<QcBlockPos> found;
+    for (int dx = -reach; dx <= reach; ++dx) {
+        for (int dz = -reach; dz <= reach; ++dz) {
+            if (dx == 0 && dz == 0) {
+                continue;
+            }
+            for (int y = from.y; y > (found ? found->y : 0); --y) {
+                const QcBlockPos cell{from.x + dx, y, from.z + dz};
+                if (full(cell) && (!skipped || m_state.world().blockAt(cell) != skipped)) {
+                    found = cell;
+                    break;
+                }
+            }
+        }
+    }
+    return found.value_or(from);
+}
+
+bool QcServerGateways::full(QcBlockPos cell) const
+{
+    const std::optional<QcBlockId> block = m_state.world().blockAt(cell);
+    if (!block || !m_state.content().isValidBlock(*block)) {
+        return false;
+    }
+    const QcBlockState &state = m_state.content().state(*block);
+    return state.fullCube && !state.collision.isEmpty();
+}
+
+void QcServerGateways::loadAround(QcBlockPos centre, int reach)
+{
+    const QcChunkPos low = centre.offset(-reach, 0, -reach).chunk();
+    const QcChunkPos high = centre.offset(reach, 0, reach).chunk();
+    for (int x = low.x; x <= high.x; ++x) {
+        for (int z = low.z; z <= high.z; ++z) {
+            m_state.world().loadChunk({x, z});
+        }
+    }
+}
+
+void QcServerGateways::build(const QList<QcPlacedBlock> &blocks)
+{
+    for (const QcPlacedBlock &block : blocks) {
+        m_state.world().loadChunk(block.pos.chunk());
+        m_blocks.setAndBroadcast(block.pos, block.block);
+    }
+}

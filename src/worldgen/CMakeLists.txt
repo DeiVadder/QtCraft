@@ -41,6 +41,7 @@ target_sources(qc_worldgen PRIVATE
     end/QcEndChorus.h end/QcEndChorus.cpp
     end/QcEndDensity.h end/QcEndDensity.cpp
     end/QcEndFieldCache.h end/QcEndFieldCache.cpp
+    end/QcEndGateways.h end/QcEndGateways.cpp
     end/QcEndGenerator.h end/QcEndGenerator.cpp
     end/QcEndIslandField.h end/QcEndIslandField.cpp
     end/QcEndIslands.h end/QcEndIslands.cpp

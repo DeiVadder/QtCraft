@@ -214,7 +214,7 @@ private slots:
         const QcResult<QcDragonFight::State> read = QcDragonFight::fromBytes(fight.bytes());
         QVERIFY(read);
         QCOMPARE(read->dragon, 1234567890123ULL);
-        QVERIFY(!QcDragonFight::fromBytes(R"({"version": 2, "begun": true})"));
+        QVERIFY(!QcDragonFight::fromBytes(R"({"version": 3, "begun": true})"));
         QVERIFY(!QcDragonFight::fromBytes(R"({"begun": true})"));
         QVERIFY(!QcDragonFight::fromBytes(R"({"version": 1, "begun": 1})"));
         QVERIFY(!QcDragonFight::fromBytes(R"({"version": 1, "beaten": "yes"})"));

@@ -42,6 +42,7 @@ QcServerPortals::QcServerPortals(QcServerState &state, QcServerBlocks &blocks, Q
     , m_sounds(sounds)
     , m_inventory(inventory)
     , m_links(state, blocks)
+    , m_gateways(state, blocks)
 {
 }
 
@@ -100,6 +101,7 @@ void QcServerPortals::tick()
 {
     notePlayers();
     noteEntities();
+    m_gateways.tick();
     hum();
     forgetGone();
 }

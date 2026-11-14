@@ -34,6 +34,10 @@ public:
     /*! Returns the cell on the top of its column, where the egg of the first victory over the
         dragon lies (decision E-1262). */
     [[nodiscard]] QcBlockPos eggCell() const;
+    /*! Returns the four cells, two blocks out from the column on each side one above the rim,
+        that a crystal must touch to revive the dragon (decision E-1380; the role model's boxes
+        beside the portal): crystals on the middle of each edge of the rim. */
+    [[nodiscard]] QList<QcBlockPos> revivalCells() const;
     /*! Returns the cells portal blocks fill when the portal opens. */
     [[nodiscard]] QList<QcBlockPos> portalCells() const;
     /*! Builds the inactive podium's blocks that lie in \a chunk with \a states. */

@@ -5,10 +5,12 @@
 
 #include "common/content/blocks/QcBlockDefinition.h"
 
+#include <QJsonObject>
+
 struct QcJsonFieldReader;
 
 /*! \brief Parses the farming fields of blocks (decisions E-289 and E-290): "crop" (stages, pace,
-    light, fruit of stems) and "soil" (moisture, water reach, what it reverts to). */
+    light, fruit of stems), "soil" (moisture, water reach, what it reverts to) and "sapling". */
 namespace QcFarmingParser {
 
 /*! Returns the "crop" object read by \a cropReader, block names qualified with
@@ -19,5 +21,11 @@ namespace QcFarmingParser {
     \a packNamespace. \a block (read so far) must have the moisture property with at least two
     values, and \c {revertsTo} must name another block. Failures go to \a soilReader. */
 [[nodiscard]] QcSoilDefinition parseSoil(const QcBlockDefinition &block, QcJsonFieldReader &soilReader, const QString &packNamespace);
+
+/*! Returns the "sapling" object \a saplingJson read by \a saplingReader (the feature it grows,
+    its time, where it may be planted), names qualified with \a packNamespace. \a block (read so
+    far) must not be solid, and \c {feature} is required. Failures go to \a saplingReader. */
+[[nodiscard]] QcSaplingDefinition parseSapling(const QcBlockDefinition &block, const QJsonObject &saplingJson, QcJsonFieldReader &saplingReader,
+                                               const QString &packNamespace);
 
 } // namespace QcFarmingParser

@@ -37,6 +37,7 @@ QcEndGenerator::QcEndGenerator(const std::shared_ptr<const QcContentRegistry> &c
     , m_cities(*this, m_islands, content, endSeed(seed))
     , m_pillars(endSeed(seed))
     , m_podium(podiumFloor(m_islands))
+    , m_gateways(QcEndGateways::order(endSeed(seed)))
 {
     m_warnings = m_blocks.warnings();
     m_warnings.append(m_cities.warnings());
@@ -77,7 +78,17 @@ std::optional<QcBossArena> QcEndGenerator::bossArena(QcBlockId portal) const
     if (station() != nullptr) {
         return std::nullopt;
     }
-    return QcBossArena{.crystals = pillars().crystals(), .openPortal = podium().blocks(blocks(), portal), .egg = podium().eggCell()};
+    return QcBossArena{.crystals = pillars().crystals(),
+                       .openPortal = podium().blocks(blocks(), portal),
+                       .closedPortal = podium().blocks(blocks()),
+                       .egg = podium().eggCell(),
+                       .gateways = m_gateways,
+                       .revivalCells = podium().revivalCells()};
+}
+
+QList<QcPlacedBlock> QcEndGenerator::bossPillar(int index) const
+{
+    return station() != nullptr ? QList<QcPlacedBlock>{} : pillars().rebuilt(index, blocks());
 }
 
 QList<QcWorldLabel> QcEndGenerator::labelsIn(QcChunkPos pos) const

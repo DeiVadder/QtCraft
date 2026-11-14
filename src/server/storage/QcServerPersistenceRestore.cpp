@@ -47,8 +47,28 @@ std::optional<quint64> QcServerPersistence::restoreVillages(const QcWorldStorage
     return std::nullopt;
 }
 
+void QcServerPersistence::restoreGateways(const QString &directory)
+{
+    const QcResult<QHash<QcBlockPos, QcBlockPos>> gateways = QcGatewayLinks::read(directory);
+    if (gateways) {
+        m_state.current().gateways().restore(*gateways);
+        return;
+    }
+    // The end gateways find or make their far ends again as they are used (decision E-1381); the
+    // file is kept aside, so that the next save does not replace links unnoticed.
+    const QString copy = QcSaveFile::keepAside(QDir(directory).filePath(QString::fromLatin1(QcGatewayLinks::fileName)));
+    if (copy.isEmpty()) {
+        noteWarnings({u"%1; the end gateways of the dimension find their far ends again as they are used, and the file could not be kept aside: the next save replaces it"_s.arg(
+            gateways.error())});
+        return;
+    }
+    noteWarnings({u"%1; the end gateways of the dimension find their far ends again as they are used, the damaged file was kept as %2"_s.arg(
+        gateways.error(), QFileInfo(copy).fileName())});
+}
+
 void QcServerPersistence::restorePortals(const QString &directory)
 {
+    restoreGateways(directory);
     const QcResult<QList<QcPortalIndex::Entry>> stored = QcPortalIndex::read(directory);
     if (stored) {
         m_state.current().portals().restore(*stored);

@@ -18,6 +18,7 @@ class QcServerBlocks;
 class QcServerSounds;
 class QcServerState;
 struct QcCreature;
+struct QcDragonDefinition;
 struct QcMobDefinition;
 
 /*! \brief The fight with the shade dragon in the server tick (decisions E-1260 to E-1263; the
@@ -43,7 +44,8 @@ struct QcMobDefinition;
         experienceEvery ticks and lastShare at the end: \c {experience} for the first victory of
         the fight, \c {laterExperience} after it and where no fight is. Then it is gone; only the
         fight's own dragon wins it: the exit portal opens and the first victory leaves the egg
-        on top of the portal's column.
+        on top of the portal's column; each victory opens the next of the arena's end gateways
+        (decision E-1381), at most QcEndGateways::count.
     \li Griefing (breakWalls(), before the creatures move): under the game rule mobGriefing a
         dragon's parts that break blocks (QcMobHitbox::breaks: head, neck, body) remove the
         blocks they reach without drops, except those in \c {spares}, with a burst shown where
@@ -94,22 +96,24 @@ public:
         players are there: the square of arenaChunkRadius round the origin chunk. None without a
         player, a boss or an arena. */
     [[nodiscard]] static QList<QcChunkPos> arenaChunks(const QcServerState &state);
+    /*! Returns the arena of the current dimension, worked out once per dimension; none without
+        one. */
+    const std::optional<QcBossArena> &arena();
+    /*! Returns whether players are there and every chunk of the arena is loaded, its creatures
+        with it. */
+    [[nodiscard]] bool arenaLoaded();
+    /*! Brings a new dragon of \a kind over the origin; returns its persistent id. */
+    quint64 bringDragon(QcCreatureKindId kind);
 
 private:
     // The square of arenaChunkRadius round the origin chunk.
     [[nodiscard]] static QList<QcChunkPos> squareOfArena();
     // Whether `chunk` lies in that square.
     [[nodiscard]] static bool inArena(QcChunkPos chunk);
-    // The arena of the current dimension, worked out once per dimension; none without one.
-    const std::optional<QcBossArena> &arena();
-    // Whether players are there and every chunk of the arena is loaded, its creatures with it.
-    [[nodiscard]] bool arenaLoaded();
     // The crystals and the dragon of the current dimension's boss, once.
     void beginIfDue();
     // Looks for the fight's dragon; adopts another or brings a new one when it went unseen.
     void track();
-    // A new dragon of `kind` over the origin; returns its persistent id.
-    quint64 bringDragon(QcCreatureKindId kind);
     // One tick of the death of the dragon `id`; at its end the victory.
     void die(quint32 id);
     // The experience the dragon of `definition` gives here; the first victory's only for the
@@ -117,8 +121,10 @@ private:
     [[nodiscard]] int experienceOf(const QcMobDefinition &definition, bool own) const;
     // Whether the current dimension's fight is that of `definition`.
     [[nodiscard]] bool fightsHere(const QcMobDefinition &definition) const;
-    // The open exit portal and, the first time, the egg.
+    // The open exit portal, the next end gateway and, the first time, the egg.
     void win(const QcMobDefinition &definition);
+    // Opens the next of the arena's end gateways with the block of `dragon`, if one is left.
+    void openGateway(const QcBossArena &arena, const QcDragonDefinition &dragon);
     // The blocks the body of `mob` breaks this tick.
     void grief(const QcCreature &mob, const QcMobDefinition &definition);
     // A burst shown (not set off) near `mob` for the players who see it.

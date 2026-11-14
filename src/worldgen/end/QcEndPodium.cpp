@@ -93,6 +93,12 @@ QcBlockPos QcEndPodium::eggCell() const
     return {0, floor() + columnHeight, 0};
 }
 
+QList<QcBlockPos> QcEndPodium::revivalCells() const
+{
+    constexpr int out = 2;
+    return {{out, floor() + 1, 0}, {0, floor() + 1, out}, {-out, floor() + 1, 0}, {0, floor() + 1, -out}};
+}
+
 QList<QcBlockPos> QcEndPodium::portalCells() const
 {
     QList<QcBlockPos> cells;

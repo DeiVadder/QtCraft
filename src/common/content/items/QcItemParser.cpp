@@ -315,6 +315,11 @@ void ItemReader::parseBaseFields()
     m_item.emptiesTo = m_reader.name(u"emptiesTo"_s, m_namespace);
     m_item.placesStand = m_reader.boolean(u"placesStand"_s, false);
     m_item.placesCart = m_reader.boolean(u"placesCart"_s, false);
+    m_item.placesCreature = m_reader.name(u"placesCreature"_s, m_namespace);
+    m_item.placesOn = QcContentFields::parseNames(u"placesOn"_s, m_namespace, m_reader);
+    if (m_item.placesCreature.isEmpty() != m_item.placesOn.isEmpty()) {
+        m_reader.fail(u"'placesCreature' and 'placesOn' come together"_s);
+    }
     if (m_item.placesStand && m_item.placesCart) {
         m_reader.fail(u"an item places either an armour stand or a minecart"_s);
     }

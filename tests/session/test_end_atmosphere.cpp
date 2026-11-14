@@ -247,8 +247,8 @@ private slots:
         QList<QcCrystalBeams::Beam> beams = QcCrystalBeams::find(entities, content(), 1.0);
         QCOMPARE(beams.size(), 1);
         QCOMPARE(beams.first().crystalId, 3u);
-        QCOMPARE(beams.first().dragonId, 1u);
-        QCOMPARE(beams.first().dragon.y, 80.0 + QcCrystalBeams::dragonHeight);
+        QCOMPARE(beams.first().targetId, 1u);
+        QCOMPARE(beams.first().target.y, 80.0 + QcCrystalBeams::dragonHeight);
 
         // Each piece of texture gives eight faces, in the core and in the glow.
         QcEntityMesh core;
@@ -265,6 +265,25 @@ private slots:
         QVERIFY(QcCrystalBeams::find(entities, content(), 1.0).isEmpty());
         entities.insert(3, creature(3, u"qtcraft:shade_crystal"_s, {0.0, 80.0, 20.0}));
         entities[1].deathTicks = 5;
+        QVERIFY(QcCrystalBeams::find(entities, content(), 1.0).isEmpty());
+    }
+
+    // A crystal with a beam target (the dragon's revival, decision E-1380) beams to the middle of
+    // that block, without a dragon; a dying one does not.
+    void aCrystalBeamsToItsTarget()
+    {
+        QHash<quint32, QcClientEntity> entities;
+        QcClientEntity crystal = creature(5, u"qtcraft:shade_crystal"_s, {2.5, 64.0, 0.5});
+        entities.insert(5, crystal);
+        QVERIFY(QcCrystalBeams::find(entities, content(), 1.0).isEmpty());
+        entities[5].beamTarget = QcBlockPos{0, 128, 0};
+        const QList<QcCrystalBeams::Beam> beams = QcCrystalBeams::find(entities, content(), 1.0);
+        QCOMPARE(beams.size(), 1);
+        QCOMPARE(beams.first().crystalId, 5u);
+        QCOMPARE(beams.first().targetId, 0u);
+        QCOMPARE(beams.first().target, (QcVec3{0.5, 128.5, 0.5}));
+        QCOMPARE(beams.first().crystal.y, 64.0 + content().mobs()[*content().mobKind(u"qtcraft:shade_crystal"_s)].height * 0.5);
+        entities[5].deathTicks = 2;
         QVERIFY(QcCrystalBeams::find(entities, content(), 1.0).isEmpty());
     }
 

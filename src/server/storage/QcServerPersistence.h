@@ -101,8 +101,12 @@ private:
     // writes the file).
     std::optional<quint64> restoreVillages(const QcWorldStorage &storage);
     // Restores the known portals of the current dimension from portals.json in `directory`
-    // (decision E-1023); a damaged file is reported and the dimension starts without known portals.
+    // (decision E-1023) and where its end gateways lead from gateways.json (decision E-1381); a
+    // damaged file is reported and the dimension starts without known portals or gateway links.
     void restorePortals(const QString &directory);
+    // Restores where the end gateways of the current dimension lead from gateways.json in
+    // `directory`; a damaged file is reported and kept aside.
+    void restoreGateways(const QString &directory);
     // Restores the dragon fight of the current dimension from fight.json in `directory` (decision
     // E-1261); a damaged file is reported and kept aside, and the fight counts as begun and won
     // before, so that neither a second dragon nor a second egg comes.

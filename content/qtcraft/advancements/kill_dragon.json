@@ -1,0 +1,15 @@
+{
+    "name": "kill_dragon",
+    "parent": "enter_end",
+    "icon": "shade_egg",
+    "frame": "task",
+    "handbook": "chapter:end",
+    "criteria": {
+        "killed": {
+            "trigger": "entity_killed",
+            "conditions": {
+                "entity": "shade_dragon"
+            }
+        }
+    }
+}

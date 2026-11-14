@@ -260,6 +260,11 @@ void QcCheatCommands::summon(const QcCommandContext &context)
             QcMobCommands::setNoAi(m_state, creature, true);
         }
     }
+    // Summoned crystals may call the dragon back like placed ones (decision E-1380; the role
+    // model looks only when a crystal is placed by hand).
+    if (definition.crystal && !m_state.current().definition().boss.isEmpty()) {
+        m_state.current().fight().askRevival();
+    }
 
     context.reply(QT_TRANSLATE_NOOP("QcServerMessages", "Summoned %1 x %2"), {QString::number(*count), name});
 }

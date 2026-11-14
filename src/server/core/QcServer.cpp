@@ -389,7 +389,10 @@ bool QcServer::handlePlayerMessage(Client &client, const QcMessage &message)
 {
     if (const auto *input = std::get_if<QcMsg::PlayerInput>(&message)) {
         handleInput(client, *input);
-    } else if (const auto *start = std::get_if<QcMsg::StartMining>(&message)) {
+    } else if (const auto *start = std::get_if<QcMsg::StartMining>(&message); start && m_interaction.hitBlock(client, start->pos)) {
+        // A block that hopped away is not mined (decision E-1382).
+        client.mining.pos.reset();
+    } else if (start) {
         client.mining.pos = start->pos;
         client.mining.startTick = m_state.clock().tick();
         client.mining.startNs = m_state.clock().playerTimeNs();

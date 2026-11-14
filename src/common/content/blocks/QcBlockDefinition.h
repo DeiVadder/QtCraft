@@ -11,6 +11,7 @@
 #include "common/content/blockbehaviour/QcSpawnerDefinition.h"
 #include "common/content/blocks/QcAnchorDefinition.h"
 #include "common/content/blocks/QcBlockProperty.h"
+#include "common/content/blocks/QcGatewayDefinition.h"
 #include "common/content/blocks/QcItemDrop.h"
 #include "common/content/blocks/QcShapeCondition.h"
 #include "common/content/blocks/QcShapeDefinition.h"
@@ -242,6 +243,11 @@ struct QcBlockDefinition
     bool climbable = false;
     /*! Using the block flips its \c {open} property (doors, trapdoors, gates). */
     bool toggles = false;
+    /*! Using or hitting it moves it to a free cell near (decision E-1382; the role model's
+        dragon egg) instead of acting on it (\c {"hops"}). */
+    bool hops = false;
+    /*! An end gateway (decision E-1381); none for other blocks. Server side only. */
+    std::optional<QcGatewayDefinition> gateway;
     /*! Two blocks tall: placed, opened and broken together; \c {half} tells bottom from top. */
     bool door = false;
     /*! Two blocks long: placed and broken together, the head in the \c {facing} direction of the

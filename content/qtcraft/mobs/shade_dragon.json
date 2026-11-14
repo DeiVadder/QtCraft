@@ -48,6 +48,7 @@
         "deathRise": 2.0,
         "exitPortal": "end_portal",
         "egg": "shade_egg",
+        "gateway": "end_gateway",
         "spares": ["bedrock", "end_stone", "obsidian", "crying_obsidian", "iron_bars", "end_portal", "end_portal_frame",
                    "soul_anchor", "fire", "soul_fire"]
     },

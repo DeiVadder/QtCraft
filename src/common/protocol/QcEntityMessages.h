@@ -9,6 +9,7 @@
 
 #include "common/content/blocks/QcBlockDefinition.h"
 #include "common/content/mobs/QcAppearance.h"
+#include "common/core/QcBlockPos.h"
 #include "common/core/QcCreatureKindId.h"
 #include "common/core/QcVec3.h"
 #include "common/gameplay/QcEquipment.h"
@@ -22,6 +23,7 @@
 #include <QString>
 
 #include <algorithm>
+#include <optional>
 
 namespace QcMsg {
 
@@ -156,6 +158,9 @@ struct EntitySpawn
         \c {held} names their own item (the client finds a painting's motifs there), \c {item} is
         the stack a frame holds. */
     QcHanging hanging{};
+    /*! Creatures only: where a crystal's beam points (decision E-1380, the dragon's revival);
+        none for no beam. */
+    std::optional<QcBlockPos> beamTarget{}; // NOLINT(readability-redundant-member-init): spawns built field by field leave it out (-Wmissing-field-initializers)
 };
 
 /*! \brief The state of one entity in EntityMoves; the fields as in EntitySpawn. */

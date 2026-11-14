@@ -49,6 +49,7 @@ target_sources(qc_common PRIVATE
     content/blocks/QcBlockStateTable.h content/blocks/QcBlockStateTable.cpp
     content/blocks/QcBlockTextureParser.h content/blocks/QcBlockTextureParser.cpp
     content/blocks/QcDropBonusParser.h content/blocks/QcDropBonusParser.cpp
+    content/blocks/QcGatewayDefinition.h content/blocks/QcGatewayDefinition.cpp
     content/blocks/QcItemDrop.h
     content/blocks/QcMaterialDefinition.h
     content/blocks/QcMaterialParser.h content/blocks/QcMaterialParser.cpp
