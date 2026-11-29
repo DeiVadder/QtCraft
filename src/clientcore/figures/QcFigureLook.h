@@ -107,6 +107,11 @@ QcEntityMesher::ItemLook item(const QcContentRegistry &content, QcItemId item);
     has no fire block. */
 [[nodiscard]] std::optional<QcEntityMesher::ItemLook> flames(const QcContentRegistry &content, double width, double height);
 
+/*! Returns the texture of a side of the default fire of \a content (QcContentRegistry::defaultFire),
+    the flames along a burning projectile (decision E-1475); nothing when the content has no fire
+    block. */
+[[nodiscard]] std::optional<QString> fireTexture(const QcContentRegistry &content);
+
 /*! Returns the state of \a block of \a content a block item is drawn in (icons, hand, dropped
     items): fences, walls and panes show a piece of a run rather than a lone post. */
 QcBlockId itemState(const QcContentRegistry &content, QcBlockId block);

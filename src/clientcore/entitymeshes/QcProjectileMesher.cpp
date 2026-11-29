@@ -31,23 +31,56 @@ void emitSquare(QcEntityMesh &mesh, const std::array<QcVec3, 4> &corners, const 
     mesh.addQuad(quad, true);
 }
 
+// The directions of a projectile turned by `placement`: along its flight, to its right and up
+// from its shaft.
+struct Axes
+{
+    QcVec3 forward;
+    QcVec3 right;
+    QcVec3 up;
+};
+
+Axes axesOf(const QcProjectileMesher::Placement &placement)
+{
+    const double y = qDegreesToRadians(placement.yaw);
+    const double p = qDegreesToRadians(placement.pitch);
+    return {{std::sin(y) * std::cos(p), std::sin(p), -std::cos(y) * std::cos(p)},
+            {std::cos(y), 0.0, std::sin(y)},
+            {-std::sin(y) * std::sin(p), std::cos(p), std::cos(y) * std::sin(p)}};
+}
+
 } // namespace
 
 namespace QcProjectileMesher {
 
 void append(QcEntityMesh &mesh, const Placement &placement, const QRectF &icon)
 {
-    const double y = qDegreesToRadians(placement.yaw);
-    const double p = qDegreesToRadians(placement.pitch);
-    const QcVec3 forward{std::sin(y) * std::cos(p), std::sin(p), -std::cos(y) * std::cos(p)};
-    const QcVec3 right{std::cos(y), 0.0, std::sin(y)};
-    const QcVec3 up{-std::sin(y) * std::sin(p), std::cos(p), std::cos(y) * std::sin(p)};
-
+    const Axes axes = axesOf(placement);
     const double half = length * 0.5;
-    const QcVec3 tail = placement.centre - forward * half;
-    const QcVec3 head = placement.centre + forward * half;
-    for (const QcVec3 &across : {up, right}) {
+    const QcVec3 tail = placement.centre - axes.forward * half;
+    const QcVec3 head = placement.centre + axes.forward * half;
+    for (const QcVec3 &across : {axes.up, axes.right}) {
         emitSquare(mesh, {tail, placement.centre + across * half, head, placement.centre - across * half}, icon, placement.light);
+    }
+}
+
+void appendFlames(QcEntityMesh &mesh, const Placement &placement, const QRectF &fire)
+{
+    const Axes axes = axesOf(placement);
+    const QcVec3 tail = placement.centre - axes.forward * (flameLength * 0.5);
+    const QcVec3 head = placement.centre + axes.forward * (flameLength * 0.5);
+    // Sheets tilted to both sides of up, so that they cross along the shaft and stand clear of
+    // the arrow's own squares (which lie in the planes of up and right).
+    const double tilt = qDegreesToRadians(flameTilt);
+    const QcEntityLight glow{placement.light.sky, 1.0f};
+    const QRectF tips(fire.left(), fire.top(), fire.width(), fire.height() * flameTexture);
+    for (const double side : {-1.0, 1.0}) {
+        const QcVec3 rise = axes.up * std::cos(tilt) + axes.right * (side * std::sin(tilt));
+        const QcVec3 low = rise * flameGap;
+        const QcVec3 high = rise * flameAbove;
+        // Corners in the order emitSquare maps the texture: bottom left, top left, top right,
+        // bottom right.
+        emitSquare(mesh, {tail + low, tail + high, head + high, head + low}, tips, glow);
     }
 }
 

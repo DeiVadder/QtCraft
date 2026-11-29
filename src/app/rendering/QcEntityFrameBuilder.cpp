@@ -33,8 +33,6 @@ namespace {
 
 // Server ticks a jaw takes to open (decision E-1237).
 constexpr double gapeTicks = 4.0;
-// The size of the flames around a burning shot (decision E-1475), in metres.
-constexpr double burningShotSize = 0.5;
 
 QcVec3 lerp(const QcVec3 &a, const QcVec3 &b, double t)
 {
@@ -518,14 +516,19 @@ void QcEntityFrameBuilder::appendEntity(QcEntityMesh &mesh, const QcClientEntity
         if (entity.health > 0.0) {
             return;
         }
+        // A burning shot (a bow with flame, an arrow off a perched dragon; decision E-1475) flies
+        // in thin flames along its shaft and is lit by them, as burning bodies in the role model.
+        const bool burning = (entity.flags & QcMsg::Burning) != 0;
         const QcVec3 centre = lerp(entity.previousPosition, entity.position, alpha);
+        const QcEntityLight light = entityLight(frame.world, centre);
         const QcProjectileMesher::Placement placement{centre, lerpYaw(entity.previousYaw, entity.yaw, alpha),
                                                       entity.previousPitch + (entity.pitch - entity.previousPitch) * alpha,
-                                                      entityLight(frame.world, centre)};
+                                                      burning ? QcEntityLight{light.sky, 1.0f} : light};
         QcProjectileMesher::append(mesh, placement, uv(QcFigureLook::item(frame.content, entity.item.item).sprite));
-        // A burning shot (a bow with flame, decision E-1475) flies in flames.
-        if ((entity.flags & QcMsg::Burning) != 0) {
-            appendFlames(mesh, frame, centre - QcVec3{0.0, burningShotSize / 2.0, 0.0}, {burningShotSize, burningShotSize});
+        if (burning) {
+            if (const std::optional<QString> fire = QcFigureLook::fireTexture(frame.content)) {
+                QcProjectileMesher::appendFlames(mesh, placement, uv(*fire));
+            }
         }
     } else if (entity.isMinecart()) {
         const QcVec3 position = lerp(entity.previousPosition, entity.position, alpha);

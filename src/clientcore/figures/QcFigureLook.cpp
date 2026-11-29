@@ -334,4 +334,13 @@ std::optional<QcEntityMesher::ItemLook> flames(const QcContentRegistry &content,
     return look;
 }
 
+std::optional<QString> fireTexture(const QcContentRegistry &content)
+{
+    const std::optional<QcBlockId> fire = content.defaultFire();
+    if (!fire) {
+        return std::nullopt;
+    }
+    return content.block(*fire).texture(QcBlockFace::North);
+}
+
 } // namespace QcFigureLook

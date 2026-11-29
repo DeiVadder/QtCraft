@@ -22,6 +22,8 @@ qc_add_test(test_armour_mesh SOURCES meshing/test_armour_mesh.cpp LIBRARIES qc_b
 qc_add_test(test_entity_culling SOURCES meshing/test_entity_culling.cpp LIBRARIES qc_clientcore)
 qc_add_test(test_bow_pose SOURCES meshing/test_bow_pose.cpp LIBRARIES qc_base_content qc_clientcore)
 qc_add_test(test_bow_stages SOURCES meshing/test_bow_stages.cpp LIBRARIES qc_base_content qc_clientcore)
+# The thin flames along a burning projectile (decision E-1475).
+qc_add_test(test_projectile_flames SOURCES meshing/test_projectile_flames.cpp LIBRARIES qc_base_content qc_clientcore)
 qc_add_test(test_forced_pose SOURCES meshing/test_forced_pose.cpp LIBRARIES qc_app_core)
 qc_add_test(test_hand_swing SOURCES meshing/test_hand_swing.cpp LIBRARIES qc_clientcore)
 qc_add_test(test_held_item SOURCES meshing/test_held_item.cpp LIBRARIES qc_base_content qc_clientcore)
