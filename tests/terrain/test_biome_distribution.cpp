@@ -14,10 +14,14 @@ namespace {
 
 // The bands of a mountain chain (decision E-1461) by the ruggedness of a biome's climate point:
 // the lowland, the edge (windy hills), the slope (meadow, grove, snow slope) and the ridge (the
-// summits).
-enum Band { Lowland, Edge, Slope, Ridge, Bands };
+// summits), as indices into the sample arrays.
+constexpr int Lowland = 0;
+constexpr int Edge = 1;
+constexpr int Slope = 2;
+constexpr int Ridge = 3;
+constexpr int Bands = 4;
 
-Band bandOf(double ruggedness)
+int bandOf(double ruggedness)
 {
     if (ruggedness >= 0.9) {
         return Ridge;
@@ -140,7 +144,7 @@ private:
                 }
                 ++result.land;
                 const QString name = generator.biomeName(biome);
-                const Band band = bandOf(ruggednessOf(name));
+                const int band = bandOf(ruggednessOf(name));
                 ++result.bands[band];
                 result.heights[band] += grid.heights[cell];
                 ++result.biomes[name];
