@@ -143,7 +143,8 @@ private slots:
         int treasures = 0;
         for (quint32 look = 0; look < 64; ++look) {
             const QcVillagerRecord librarian = villagerOf(u"qtcraft:librarian"_s, 4, look);
-            for (const QcVillagerTrades::Offer *drawn : m_trades.offersOf(librarian)) {
+            const auto drawnOffers = m_trades.offersOf(librarian);
+            for (const QcVillagerTrades::Offer *drawn : drawnOffers) {
                 if (!drawn->definition.enchant) {
                     continue;
                 }

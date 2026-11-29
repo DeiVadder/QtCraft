@@ -174,7 +174,8 @@ private:
     QStringList offersOf(const QcVillagerRecord &record) const
     {
         QStringList offers;
-        for (const QcVillagerTrades::Offer *offer : trades().offersOf(record)) {
+        const auto drawnOffers = trades().offersOf(record);
+        for (const QcVillagerTrades::Offer *offer : drawnOffers) {
             QString line = offer->definition.id;
             for (const QcEnchantment &stored : trades().offerFor(*offer, record).result.enchantments()) {
                 line += u" %1 %2"_s.arg(stored.name).arg(stored.level);
@@ -211,7 +212,7 @@ private slots:
         QVERIFY(record().offers.isEmpty());
 
         // A look whose librarian offers (books included) differ between generations 1 and 2.
-        QcVillagerRecord probe = record();
+        QcVillagerRecord probe = static_cast<const QcVillagerRecord &>(record());
         probe.profession = u"qtcraft:librarian"_s;
         bool differ = false;
         for (quint32 look = 0; look < 64 && !differ; ++look) {
