@@ -1,0 +1,69 @@
+{
+    "name": "block.tuff.break",
+    "volume": 0.765,
+    "variants": 3,
+    "pitchVariation": 0.1,
+    "volumeVariation": 0.15,
+    "layers": [
+        {
+            "wave": "noise",
+            "duration": 0.012,
+            "attack": 0.0005,
+            "curve": 4,
+            "highpass": 1700,
+            "gain": 0.04
+        },
+        {
+            "wave": "noise",
+            "duration": 0.1,
+            "attack": 0.001,
+            "curve": 5,
+            "bandpass": 1445,
+            "resonance": 2,
+            "lowpass": 4335,
+            "gain": 1.0
+        },
+        {
+            "wave": "noise",
+            "duration": 0.12,
+            "attack": 0.001,
+            "curve": 5,
+            "bandpass": 340,
+            "resonance": 1.8,
+            "lowpass": 1020,
+            "gain": 0.8
+        },
+        {
+            "wave": "noise",
+            "duration": 0.12,
+            "attack": 0.002,
+            "curve": 4,
+            "bandpass": 94,
+            "resonance": 1.2,
+            "lowpass": 280,
+            "gain": 0.8
+        },
+        {
+            "wave": "crackle",
+            "start": 0.01,
+            "duration": 0.25,
+            "attack": 0.002,
+            "curve": 2,
+            "lowpass": 4250,
+            "highpass": 850,
+            "density": 700,
+            "gain": 0.45
+        },
+        {
+            "wave": "noise",
+            "start": 0.06,
+            "duration": 0.06,
+            "attack": 0.001,
+            "curve": 5,
+            "bandpass": 2210,
+            "resonance": 3,
+            "lowpass": 6630,
+            "gain": 0.5
+        }
+    ]
+}

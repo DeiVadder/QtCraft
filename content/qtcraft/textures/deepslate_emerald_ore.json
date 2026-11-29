@@ -1,0 +1,8 @@
+{
+    "name": "deepslate_emerald_ore",
+    "pattern": "ore",
+    "primary": "#505056",
+    "secondary": "#22c25a",
+    "variation": 0.08,
+    "seed": 10117
+}

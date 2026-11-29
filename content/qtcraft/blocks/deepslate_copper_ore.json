@@ -1,0 +1,20 @@
+{
+    "name": "deepslate_copper_ore",
+    "sound": "deepslate",
+    "hardness": 4.5,
+    "blastResistance": 3.0,
+    "tool": "pickaxe",
+    "toolLevel": 2,
+    "drops": [
+        {
+            "item": "raw_copper",
+            "count": 2,
+            "maxCount": 5,
+            "fortune": "ore"
+        }
+    ],
+    "textures": {
+        "all": "deepslate_copper_ore"
+    },
+    "silkTouch": true
+}

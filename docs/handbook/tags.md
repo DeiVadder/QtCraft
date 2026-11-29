@@ -2,7 +2,7 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [#beacon_base](#tag-qtcraft-beacon_base) · [#beacon_payment](#tag-qtcraft-beacon_payment) · [#fire_resistant](#tag-qtcraft-fire_resistant) · [#flowers](#tag-qtcraft-flowers) · [#shell_boxes](#tag-qtcraft-shell_boxes) · [#wooden_slabs](#tag-qtcraft-wooden_slabs) · [Any arrow](#tag-qtcraft-arrows) · [Any bed](#tag-qtcraft-beds) · [Any chunk loader](#tag-qtcraft-chunk_loaders) · [Any dye](#tag-qtcraft-dyes) · [Any glazed terracotta](#tag-qtcraft-glazed_terracotta) · [Any log or wood](#tag-qtcraft-logs) · [Any planks](#tag-qtcraft-planks) · [Any terracotta](#tag-qtcraft-terracotta) · [Any wool](#tag-qtcraft-wool) · [Arrow that Infinity keeps](#tag-qtcraft-infinite_arrows) · [Coal or charcoal](#tag-qtcraft-coals) · [Cobblestone or blackstone](#tag-qtcraft-stone_crafting_materials) · [Soul sand or soul soil](#tag-qtcraft-soul_blocks)
+**QtCraft:** [#beacon_base](#tag-qtcraft-beacon_base) · [#beacon_payment](#tag-qtcraft-beacon_payment) · [#fire_resistant](#tag-qtcraft-fire_resistant) · [#flowers](#tag-qtcraft-flowers) · [#shell_boxes](#tag-qtcraft-shell_boxes) · [#wooden_slabs](#tag-qtcraft-wooden_slabs) · [Any arrow](#tag-qtcraft-arrows) · [Any bed](#tag-qtcraft-beds) · [Any chunk loader](#tag-qtcraft-chunk_loaders) · [Any dye](#tag-qtcraft-dyes) · [Any glazed terracotta](#tag-qtcraft-glazed_terracotta) · [Any log or wood](#tag-qtcraft-logs) · [Any planks](#tag-qtcraft-planks) · [Any terracotta](#tag-qtcraft-terracotta) · [Any wool](#tag-qtcraft-wool) · [Arrow that Infinity keeps](#tag-qtcraft-infinite_arrows) · [Coal or charcoal](#tag-qtcraft-coals) · [Cobblestone, blackstone or cobbled deepslate](#tag-qtcraft-stone_crafting_materials) · [Soul sand or soul soil](#tag-qtcraft-soul_blocks)
 
 ## QtCraft
 
@@ -238,7 +238,7 @@ Recipes that ask for this group take any of its items.
 
 [Campfire](blocks.md#block-qtcraft-campfire), [Coal chunk](items.md#item-qtcraft-coal_chunk), [Fireball](items.md#item-qtcraft-fireball), [Soul torch](blocks.md#block-qtcraft-soul_torch), [Torch](blocks.md#block-qtcraft-torch)
 
-### <a id="tag-qtcraft-stone_crafting_materials"></a>Cobblestone or blackstone
+### <a id="tag-qtcraft-stone_crafting_materials"></a>Cobblestone, blackstone or cobbled deepslate
 
 Recipes that ask for this group take any of its items.
 
@@ -248,7 +248,7 @@ Recipes that ask for this group take any of its items.
 
 **Items in this group**
 
-[Blackstone](blocks.md#block-qtcraft-blackstone), [Cobblestone](blocks.md#block-qtcraft-cobblestone)
+[Blackstone](blocks.md#block-qtcraft-blackstone), [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate), [Cobblestone](blocks.md#block-qtcraft-cobblestone)
 
 **Used in**
 

@@ -1,0 +1,11 @@
+{
+    "name": "chiseled_deepslate",
+    "sound": "deepslate",
+    "hardness": 3.5,
+    "blastResistance": 6.0,
+    "tool": "pickaxe",
+    "toolLevel": 1,
+    "textures": {
+        "all": "chiseled_deepslate"
+    }
+}

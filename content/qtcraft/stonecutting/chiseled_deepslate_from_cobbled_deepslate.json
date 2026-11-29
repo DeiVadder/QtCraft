@@ -1,0 +1,8 @@
+{
+    "name": "chiseled_deepslate_from_cobbled_deepslate",
+    "input": "cobbled_deepslate",
+    "result": {
+        "item": "chiseled_deepslate",
+        "count": 1
+    }
+}

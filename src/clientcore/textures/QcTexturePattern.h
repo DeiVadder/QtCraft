@@ -325,6 +325,10 @@ enum class QcTexturePattern {
     FiredBricks,
     CrackedFiredBricks, // with cracks
     CarvedFiredBricks, // with a carved panel
+    /*! Small square tiles (primary, each of its own tone) in a grid of deep joints (secondary);
+        cracked. */
+    SquareTiles,
+    CrackedSquareTiles, // with cracks
     /*! Fused rock (primary) with crystals standing out of it (secondary). */
     QuartzOre,
     /*! Fused rock (primary) with crooked strands and flakes of gold (secondary). */

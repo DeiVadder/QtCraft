@@ -223,10 +223,24 @@ struct QcTerrainDefinitions
         int veinSize = 6;
         /*! Whether cells next to air stay as they are (QcOreDefinition::hidden). */
         bool hidden = false;
+        /*! The share of the cells next to air left out (QcOreDefinition::discardOnAir). */
+        double discardOnAir = 0.0;
+        /*! Veins in about one chunk of this many (QcOreDefinition::rarity). */
+        int rarity = 1;
         /*! Seed of the ore's veins, derived from its name. */
         quint64 seed = 0;
         /*! Biome indices a vein may start in; empty for all. */
         QSet<int> biomes;
+        /*! The ore's block in the deep rock and that rock (QcOreDefinition::deepslateBlock,
+            decision E-1481); air for none. \qcshared */
+        QcBlockId inDeepslate = qcAirBlockId;
+        QcBlockId deepRock = qcAirBlockId;
+        /*! The height where veins start most often; -1: evenly (QcOreDefinition::peakY). */
+        int peakY = -1;
+        /*! The overworld generator versions that place the ore (QcOreDefinition::placedIn).
+            \qcshared */
+        int firstVersion = 0;
+        int lastVersion = 0;
     };
 
     /*! Giant trees stand at most one per cell of this many blocks along x and z (decision

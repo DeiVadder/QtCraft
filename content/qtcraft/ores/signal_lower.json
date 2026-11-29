@@ -1,0 +1,12 @@
+{
+    "name": "signal_lower",
+    "replaces": "stone",
+    "block": "signal_ore",
+    "deepslateBlock": "deepslate_signal_ore",
+    "minY": 1,
+    "maxY": 16,
+    "peakY": 1,
+    "veinsPerChunk": 2,
+    "veinSize": 8,
+    "firstVersion": 4
+}

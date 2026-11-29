@@ -51,7 +51,9 @@ constexpr std::array<Surface, 21> surfaces{{
 
 // The relief patterns (decision E-1043) say their finish themselves; words of the texture's name
 // do not change it.
-constexpr std::array<Surface, 34> reliefSurfaces{{
+constexpr std::array<Surface, 36> reliefSurfaces{{
+    {"square_tiles", 0.3f, 10, 1.3f, 0.2f},
+    {"cracked_square_tiles", 0.24f, 10, 1.5f, 0.25f},
     {"fused_rock", 0.14f, 10, 1.4f, 0.45f},
     {"quartz_ore", 0.14f, 10, 1.4f, 0.45f},
     {"gold_vein_ore", 0.14f, 10, 1.4f, 0.45f},

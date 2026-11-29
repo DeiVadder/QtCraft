@@ -1231,7 +1231,7 @@ Fuel for the furnace and part of torches.
 
 **Dropped by**
 
-[Charred Skeleton](creatures.md#mob-qtcraft-charred_skeleton) (33.33 %), [Coal ore](blocks.md#block-qtcraft-coal_ore)
+[Charred Skeleton](creatures.md#mob-qtcraft-charred_skeleton) (33.33 %), [Coal ore](blocks.md#block-qtcraft-coal_ore), [Deepslate coal ore](blocks.md#block-qtcraft-deepslate_coal_ore)
 
 ### <a id="item-qtcraft-coal_chunk"></a>Coal chunk
 
@@ -1390,7 +1390,7 @@ The hardest material, for the best tools.
 
 **Dropped by**
 
-[Diamond ore](blocks.md#block-qtcraft-diamond_ore)
+[Deepslate diamond ore](blocks.md#block-qtcraft-deepslate_diamond_ore), [Diamond ore](blocks.md#block-qtcraft-diamond_ore)
 
 ### <a id="item-qtcraft-egg"></a>Egg
 
@@ -1468,7 +1468,7 @@ A green gem and the money of the villagers: they pay in emeralds for what they b
 
 **Dropped by**
 
-[Emerald ore](blocks.md#block-qtcraft-emerald_ore)
+[Deepslate emerald ore](blocks.md#block-qtcraft-deepslate_emerald_ore), [Emerald ore](blocks.md#block-qtcraft-emerald_ore)
 
 ### <a id="item-qtcraft-map"></a>Empty Map
 
@@ -2125,7 +2125,7 @@ A blue stone from deep ores. It makes blue dye; traders and enchanting will want
 
 **Dropped by**
 
-[Lapis lazuli ore](blocks.md#block-qtcraft-lapis_ore) (4–9×)
+[Deepslate lapis lazuli ore](blocks.md#block-qtcraft-deepslate_lapis_ore) (4–9×), [Lapis lazuli ore](blocks.md#block-qtcraft-lapis_ore) (4–9×)
 
 ### <a id="item-qtcraft-lava_bucket"></a>Lava bucket
 
@@ -3562,7 +3562,7 @@ What copper ore drops; a furnace smelts it into a copper ingot.
 
 **Dropped by**
 
-[Copper ore](blocks.md#block-qtcraft-copper_ore) (2–5×)
+[Copper ore](blocks.md#block-qtcraft-copper_ore) (2–5×), [Deepslate copper ore](blocks.md#block-qtcraft-deepslate_copper_ore) (2–5×)
 
 ### <a id="item-qtcraft-raw_gold"></a>Raw gold
 
@@ -3599,7 +3599,7 @@ What gold ore drops; a furnace smelts it into a gold ingot.
 
 **Dropped by**
 
-[Gold ore](blocks.md#block-qtcraft-gold_ore)
+[Deepslate gold ore](blocks.md#block-qtcraft-deepslate_gold_ore), [Gold ore](blocks.md#block-qtcraft-gold_ore)
 
 ### <a id="item-qtcraft-raw_iron"></a>Raw iron
 
@@ -3636,7 +3636,7 @@ What iron ore drops; a furnace smelts it into an iron ingot.
 
 **Dropped by**
 
-[Iron ore](blocks.md#block-qtcraft-iron_ore)
+[Deepslate iron ore](blocks.md#block-qtcraft-deepslate_iron_ore), [Iron ore](blocks.md#block-qtcraft-iron_ore)
 
 ### <a id="item-qtcraft-red_dye"></a>Red dye
 

@@ -1,0 +1,22 @@
+{
+    "name": "deepslate_emerald_ore",
+    "sound": "deepslate",
+    "hardness": 4.5,
+    "blastResistance": 3.0,
+    "tool": "pickaxe",
+    "toolLevel": 3,
+    "drops": [
+        {
+            "item": "emerald",
+            "fortune": "ore"
+        }
+    ],
+    "experience": [
+        3,
+        7
+    ],
+    "textures": {
+        "all": "deepslate_emerald_ore"
+    },
+    "silkTouch": true
+}

@@ -1,0 +1,11 @@
+{
+    "name": "iron_small",
+    "replaces": "stone",
+    "block": "iron_ore",
+    "deepslateBlock": "deepslate_iron_ore",
+    "minY": 1,
+    "maxY": 71,
+    "veinsPerChunk": 5,
+    "veinSize": 4,
+    "firstVersion": 4
+}

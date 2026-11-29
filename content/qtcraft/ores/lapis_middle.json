@@ -1,0 +1,12 @@
+{
+    "name": "lapis_middle",
+    "replaces": "stone",
+    "block": "lapis_ore",
+    "deepslateBlock": "deepslate_lapis_ore",
+    "minY": 16,
+    "maxY": 47,
+    "peakY": 31,
+    "veinsPerChunk": 1,
+    "veinSize": 7,
+    "firstVersion": 4
+}

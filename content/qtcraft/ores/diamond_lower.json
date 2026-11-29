@@ -1,0 +1,12 @@
+{
+    "name": "diamond_lower",
+    "replaces": "stone",
+    "block": "diamond_ore",
+    "deepslateBlock": "deepslate_diamond_ore",
+    "minY": 1,
+    "maxY": 39,
+    "peakY": 1,
+    "veinsPerChunk": 2,
+    "veinSize": 4,
+    "firstVersion": 4
+}

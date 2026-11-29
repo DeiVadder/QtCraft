@@ -579,6 +579,29 @@ private slots:
         }
     }
 
+    void furnishingStaysOutOfCaves()
+    {
+        // From version 4 no cobweb, spawner or light goes into cells a cave opened, and no
+        // support's beam has a cave above it (decision E-1487): nothing hangs in a cavern a
+        // corridor crosses. Rails and the posts under a held beam may stand there.
+        const QcMineshaftBlocks &blocks = m_terrain->mineshafts().planner().blocks();
+        int crossing = 0;
+        for (const auto &plan : std::as_const(m_plans)) {
+            for (const QcPlacedBlock &placed : plan->blocks) {
+                const QcBlockPos at = placed.pos.offset(0, placed.block == blocks.planks ? 1 : 0, 0);
+                const bool standing = block(placed.block).rail || placed.block == blocks.post;
+                QVERIFY2(standing || !m_terrain->isCave(at.x, at.y, at.z), qPrintable(u"%1 %2 %3"_s.arg(at.x).arg(at.y).arg(at.z)));
+            }
+            const auto crosses = [this](const QcMineshaftPlan::Corridor &corridor) {
+                const QcBlockPos middle = corridor.cell(corridor.length / 2).offset(0, 1, 0);
+                return m_terrain->isCave(middle.x, middle.y, middle.z);
+            };
+            crossing += std::ranges::any_of(plan->corridors, crosses) ? 1 : 0;
+        }
+        qInfo("%d of %lld mine shafts have a corridor crossing a cave", crossing, static_cast<long long>(m_plans.size()));
+        QVERIFY(crossing > 0);
+    }
+
     void roomsFaceTheirCorridors()
     {
         // The door (the middle of the structure's north side, one above its floor) opens onto the

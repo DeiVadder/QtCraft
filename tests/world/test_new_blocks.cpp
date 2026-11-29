@@ -205,7 +205,14 @@ private slots:
 
     void generatedCobwebClumpsStayPut()
     {
-        join({}, std::make_unique<QcTerrainGenerator>(m_content, 7));
+        // Loose cobwebs in caves come only up to overworld version 3 (decision E-1488).
+        const QTemporaryDir directory;
+        QcServerConfig config;
+        config.worldDirectory = directory.path();
+        config.generatorVersion = 3;
+        auto terrain = std::make_unique<QcTerrainGenerator>(m_content, 7);
+        terrain->setVersion(3);
+        join(std::move(config), std::move(terrain));
         const std::optional<QcBlockPos> floating = floatingCobweb();
         QVERIFY(floating);
         const QList<QcBlockPos> clump = clumpOf(*floating);

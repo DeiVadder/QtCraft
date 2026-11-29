@@ -38,6 +38,8 @@ qc_add_test(test_climate_order SOURCES terrain/test_climate_order.cpp LIBRARIES 
 qc_add_test(test_spawn_ground SOURCES terrain/test_spawn_ground.cpp fixtures/QcRawClient.h LIBRARIES qc_server TIMEOUT 300)
 qc_add_test(test_terrain_generator SOURCES terrain/test_terrain_generator.cpp terrain/QcTerrainTestUtil.h LIBRARIES qc_server TIMEOUT 900)
 qc_add_test(test_lava_lakes SOURCES terrain/test_lava_lakes.cpp LIBRARIES qc_base_content qc_worldgen TIMEOUT 600)
+qc_add_test(test_deep_rock SOURCES terrain/test_deep_rock.cpp fixtures/QcTestCrafting.h LIBRARIES qc_base_content qc_worldgen TIMEOUT 600)
+qc_add_test(test_noise_caves SOURCES terrain/test_noise_caves.cpp LIBRARIES qc_base_content qc_worldgen TIMEOUT 600)
 qc_add_test(test_terrain_liquids SOURCES terrain/test_terrain_liquids.cpp terrain/QcTerrainTestUtil.h LIBRARIES qc_server TIMEOUT 900)
 # Headless measurement of terrain generation (stage 69); QTCRAFT_TERRAIN_MEASURE=1 in a Release build for the recorded times.
 qc_add_test(test_terrain_measure SOURCES terrain/test_terrain_measure.cpp LIBRARIES qc_base_content qc_worldgen TIMEOUT 300)

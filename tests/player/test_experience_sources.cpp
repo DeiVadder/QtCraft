@@ -283,7 +283,10 @@ private slots:
 
     void lapisOreLiesDeepInTheGeneratedWorld()
     {
-        const QcTerrainGenerator generator(m_content, 36);
+        // Version 3: the ore of content/qtcraft/ores/lapis.json (version 4 spreads it otherwise and
+        // puts it into deepslate, decision E-1486).
+        QcTerrainGenerator generator(m_content, 36);
+        generator.setVersion(3);
         QMap<int, int> byHeight;
         qsizetype total = 0;
         for (int cx = 0; cx < 8; ++cx) {
@@ -306,7 +309,8 @@ private slots:
         QVERIFY(byHeight.lastKey() <= 40);
 
         // The same seed places the same ore.
-        const QcTerrainGenerator again(m_content, 36);
+        QcTerrainGenerator again(m_content, 36);
+        again.setVersion(3);
         QCOMPARE(lapisIn(again, {2, 2}), lapisIn(generator, {2, 2}));
     }
 

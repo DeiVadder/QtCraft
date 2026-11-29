@@ -72,7 +72,8 @@ QcTerrainGenerator::QcTerrainGenerator(std::shared_ptr<const QcContentRegistry> 
     : m_content(std::move(content))
     , m_seed(static_cast<quint64>(seed))
     , m_definitions(*m_content, static_cast<quint64>(seed))
-    , m_caves(static_cast<quint64>(seed), m_content->worldgen().terrainSettings(), m_definitions)
+    , m_caves(static_cast<quint64>(seed), m_content->worldgen().terrainSettings(), m_definitions, [this](int x, int z) { return column(x, z).height; })
+    , m_deepRock(*m_content, m_definitions.stone, static_cast<quint64>(seed))
     , m_pools(m_content, m_definitions)
     , m_climate(static_cast<quint64>(seed), m_definitions.anyRare, m_content->worldgen().terrainSettings().biomeScale)
     , m_rivers(static_cast<quint64>(seed))
@@ -166,6 +167,8 @@ void QcTerrainGenerator::setVersion(int version)
     m_climate.setRuggednessSharpness(version >= 4 ? QcTerrainClimate::sharpnessVersion4 : QcTerrainClimate::sharpnessVersion1);
     m_valleys.setEnabled(version >= 4);
     m_definitions.setVersion(version);
+    m_caves.setVersion(version);
+    m_deepRock.setVersion(version);
 }
 
 std::shared_ptr<const QcVillagePlan> QcTerrainGenerator::villageFor(QcChunkPos pos) const
@@ -472,21 +475,6 @@ QList<bool> QcTerrainGenerator::carvedColumns(const QcChunk &chunk, const QcTerr
     return carved;
 }
 
-void QcTerrainGenerator::placeOres(QcChunk &chunk, const QcTerrainColumnGrid &columns) const
-{
-    const QcChunkPos pos = chunk.pos();
-    for (const Ore &ore : m_definitions.ores) {
-        for (int vein = 0; vein < ore.veins; ++vein) {
-            const QcOreVeins::Vein cells = QcOreVeins::grown(ore, vein, pos);
-            // A vein bound to biomes lies where the column of its first block has one of them.
-            const int startBiome = columns.at(pos.x * QcWorld::chunkSize + cells.first().x, pos.z * QcWorld::chunkSize + cells.first().z).biome;
-            if (ore.biomes.isEmpty() || ore.biomes.contains(startBiome)) {
-                QcOreVeins::place(chunk, ore, cells);
-            }
-        }
-    }
-}
-
 void QcTerrainGenerator::placeFeature(QcChunk &chunk, const Feature &feature, QcBlockPos base, double random, double nests) const
 {
     QcTreeShape::buildInChunk(chunk, feature.shape, base, random, m_seed);
@@ -685,9 +673,12 @@ std::shared_ptr<QcChunk> QcTerrainGenerator::generate(QcChunkPos pos) const
         }
     }
 
+    // The deep rock (decision E-1481) after the caves: it turns the stone they leave, also the
+    // walls of the aquifers, into deepslate, and its veins stay out of the caves.
     m_caves.carve(*chunk, columns);
+    m_deepRock.build(*chunk);
     const QList<bool> carved = carvedColumns(*chunk, columns);
-    placeOres(*chunk, columns);
+    QcOreVeins::placeAll(*chunk, m_definitions.ores, columns, version());
     m_pools.placeInCaves(*chunk);
     // Dungeons and mine shafts after the cave pools, so their corridors open into finished caves.
     m_dungeons->build(*chunk);

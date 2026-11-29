@@ -1,0 +1,8 @@
+{
+    "name": "deepslate_diamond_ore",
+    "pattern": "ore",
+    "primary": "#505056",
+    "secondary": "#5ae0e0",
+    "variation": 0.08,
+    "seed": 10116
+}

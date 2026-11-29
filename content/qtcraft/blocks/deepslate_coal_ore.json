@@ -1,0 +1,22 @@
+{
+    "name": "deepslate_coal_ore",
+    "sound": "deepslate",
+    "hardness": 4.5,
+    "blastResistance": 3.0,
+    "tool": "pickaxe",
+    "toolLevel": 1,
+    "drops": [
+        {
+            "item": "coal",
+            "fortune": "ore"
+        }
+    ],
+    "experience": [
+        0,
+        2
+    ],
+    "textures": {
+        "all": "deepslate_coal_ore"
+    },
+    "silkTouch": true
+}

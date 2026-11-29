@@ -290,12 +290,33 @@ struct QcOreDefinition
     /*! Whether a vein leaves out the cells next to air (\c {"hidden"}, decision E-1117): the ore
         is never seen from a cave, as ancient debris in the reference. */
     bool hidden = false;
+    /*! The share of a vein's cells next to air that it leaves out (\c {"discardOnAir"}, 0 to 1,
+        decision E-1488), as the reference's \c {discard_chance_on_air_exposure}; \c {hidden}
+        leaves out all of them. */
+    double discardOnAir = 0.0;
+    /*! A chunk gets the ore's veins only once in about this many chunks (\c {"rarity"}, 1 to
+        1000, decision E-1488), as the reference's \c {rarity_filter}; 1: every chunk. */
+    int rarity = 1;
     /*! The dimension whose generator places the ore (\c {"dimension"}, decision E-1030); empty for
         the overworld's terrain, which leaves out all others. */
     QString dimension;
     /*! Biomes a vein may lie in (the biome of the column where it starts); empty for all
         (decision E-453: infested stone only in the mountains). */
     QList<QString> biomes;
+    /*! The block a vein places where it meets the terrain's deepslate instead of \c {replaces}
+        (\c {"deepslateBlock"}, decision E-1481); empty: it leaves the deepslate alone. */
+    QString deepslateBlock;
+    /*! The height where veins start most often (\c {"peakY"}, decision E-1482): their starts
+        thin out linearly from it to \c {minY} and \c {maxY}, as the triangle distributions of the
+        reference; -1: evenly between them. */
+    int peakY = -1;
+    /*! The oldest and newest overworld generator versions that place the ore (\c {"firstVersion"},
+        \c {"lastVersion"}, decision E-1482); 0: no bound. \qcshared */
+    int firstVersion = 0;
+    int lastVersion = 0;
+
+    /*! Returns whether the overworld generator of \a version places the ore. */
+    bool placedIn(int version) const { return version >= firstVersion && (lastVersion == 0 || version <= lastVersion); }
 };
 
 /*! \brief Soft edges of cold biomes (decision E-858): the top water layer freezes by the
@@ -321,6 +342,30 @@ struct QcColdEdgeSettings
 
     /*! Largest accepted \c {groundBlend}. */
     static constexpr int maxGroundBlend = 8;
+};
+
+/*! \brief The deep rock layer of the terrain (\c {"deepslate"} in terrain.json, decision E-1480):
+    below \c {top} the terrain's stone turns into \c {block} more and more often, from \c {full}
+    down all of it. An empty \c {block} keeps the stone. \qcfields */
+struct QcDeepslateSettings
+{
+    QString block;
+    int top = 0;
+    int full = 0;
+};
+
+/*! \brief A kind of large ore vein (\c {"oreVeins"} in terrain.json, \c {"positive"} or
+    \c {"negative"}, decision E-1485): long ribbons where the vein toggle noise has that sign,
+    between \c {minY} and \c {maxY}, of \c {ore} (\c {deepslateOre} in the deep rock) with a few
+    \c {raw} blocks in \c {filler} rock. An empty \c {ore} makes none. \qcfields */
+struct QcOreVeinSettings
+{
+    QString ore;
+    QString deepslateOre;
+    QString raw;
+    QString filler;
+    int minY = 0;
+    int maxY = 0;
 };
 
 /*! \brief Settings of the terrain generator (worldgen/terrain.json): sea level, base blocks,
@@ -391,4 +436,10 @@ struct QcTerrainSettings
     QcStrongholdSettings strongholds;
     /*! Freezing by temperature and mixed ground at biome borders (decision E-858). */
     QcColdEdgeSettings coldEdges;
+    /*! The deep rock layer, from generator version 4 on (decision E-1480). */
+    QcDeepslateSettings deepslate;
+    /*! The large ore veins where the toggle noise is positive and negative, from generator
+        version 4 on (decision E-1485). \qcshared */
+    QcOreVeinSettings positiveVeins;
+    QcOreVeinSettings negativeVeins;
 };

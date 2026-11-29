@@ -1,0 +1,8 @@
+{
+    "name": "deepslate_tiles_from_cobbled_deepslate",
+    "input": "cobbled_deepslate",
+    "result": {
+        "item": "deepslate_tiles",
+        "count": 1
+    }
+}

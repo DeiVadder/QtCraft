@@ -1,0 +1,8 @@
+{
+    "name": "polished_deepslate_from_cobbled_deepslate",
+    "input": "cobbled_deepslate",
+    "result": {
+        "item": "polished_deepslate",
+        "count": 1
+    }
+}

@@ -11,6 +11,7 @@
 #include "common/content/worldgen/QcStrongholdParser.h"
 #include "common/content/worldgen/QcVegetationParser.h"
 #include "common/core/QcWorldConstants.h"
+#include "common/world/QcGeneratorVersion.h"
 
 #include <QJsonArray>
 
@@ -371,11 +372,20 @@ namespace QcWorldgenParser {
     ore.veinsPerChunk = reader.integer(u"veinsPerChunk"_s, 8, 0, 256);
     ore.veinSize = reader.integer(u"veinSize"_s, 6, 1, 64);
     ore.hidden = reader.boolean(u"hidden"_s, false);
+    ore.discardOnAir = reader.number(u"discardOnAir"_s, 0.0, 0.0, 1.0);
+    ore.rarity = reader.integer(u"rarity"_s, 1, 1, 1000);
     ore.dimension = reader.name(u"dimension"_s, packNamespace);
     ore.biomes = QcContentFields::parseNames(u"biomes"_s, packNamespace, reader);
+    ore.deepslateBlock = reader.name(u"deepslateBlock"_s, packNamespace);
+    ore.peakY = reader.integer(u"peakY"_s, -1, -1, QcWorld::worldHeight - 1);
+    ore.firstVersion = reader.integer(u"firstVersion"_s, 0, 0, QcGeneratorVersion::maxStored);
+    ore.lastVersion = reader.integer(u"lastVersion"_s, 0, 0, QcGeneratorVersion::maxStored);
 
     if (ore.block.isEmpty()) {
         reader.fail(u"'block' is required"_s);
+    }
+    if (ore.peakY >= 0 && (ore.peakY < ore.minY || ore.peakY > ore.maxY)) {
+        reader.fail(u"'peakY' lies outside 'minY' to 'maxY'"_s);
     }
 
     if (!reader.ok()) {
@@ -546,6 +556,50 @@ QcMineshaftSettings MineshaftReader::read()
     return m_shafts;
 }
 
+// The deep rock layer (decision E-1480): its block and the two heights, the full layer below the
+// fading one.
+QcDeepslateSettings parseDeepslate(QcJsonFieldReader &reader, const QString &packNamespace)
+{
+    QcDeepslateSettings deepslate;
+    deepslate.block = reader.name(u"block"_s, packNamespace);
+    deepslate.top = reader.integer(u"top"_s, 0, 0, QcWorld::worldHeight - 1);
+    deepslate.full = reader.integer(u"full"_s, 0, 0, deepslate.top);
+    if (reader.ok() && deepslate.block.isEmpty()) {
+        reader.fail(u"'block' is required"_s);
+    }
+    return deepslate;
+}
+
+// One kind of large ore vein (decision E-1485).
+QcOreVeinSettings parseOreVein(QcJsonFieldReader &reader, const QString &packNamespace)
+{
+    QcOreVeinSettings vein;
+    vein.ore = reader.name(u"ore"_s, packNamespace);
+    vein.deepslateOre = reader.name(u"deepslateOre"_s, packNamespace);
+    vein.raw = reader.name(u"raw"_s, packNamespace);
+    vein.filler = reader.name(u"filler"_s, packNamespace);
+    vein.minY = reader.integer(u"minY"_s, 0, 0, QcWorld::worldHeight - 1);
+    vein.maxY = reader.integer(u"maxY"_s, vein.minY, vein.minY, QcWorld::worldHeight - 1);
+    if (reader.ok() && (vein.ore.isEmpty() || vein.filler.isEmpty())) {
+        reader.fail(u"'ore' and 'filler' are required"_s);
+    }
+    return vein;
+}
+
+// The object "freezing": frozen edges of cold water.
+QcColdEdgeSettings parseFreezing(QcJsonFieldReader &reader, const QString &packNamespace)
+{
+    QcColdEdgeSettings edges;
+    edges.iceBlock = reader.name(u"block"_s, packNamespace);
+    edges.temperature = reader.number(u"temperature"_s, edges.temperature, 0.0, 1.0);
+    edges.riverTemperature = reader.number(u"riverTemperature"_s, edges.riverTemperature, 0.0, 1.0);
+    edges.ragged = reader.number(u"ragged"_s, edges.ragged, 0.0, 0.5);
+    if (reader.ok() && edges.iceBlock.isEmpty()) {
+        reader.fail(u"'block' is required"_s);
+    }
+    return edges;
+}
+
 } // namespace
 
 [[nodiscard]] QcResult<QcTerrainSettings> parseTerrainSettings(const QJsonObject &json, const QString &packNamespace)
@@ -579,14 +633,7 @@ QcMineshaftSettings MineshaftReader::read()
         settings.mineshafts = MineshaftReader(object, nested, packNamespace).read();
     });
     reader.nestedObject(u"freezing"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
-        QcColdEdgeSettings &edges = settings.coldEdges;
-        edges.iceBlock = nested.name(u"block"_s, packNamespace);
-        edges.temperature = nested.number(u"temperature"_s, edges.temperature, 0.0, 1.0);
-        edges.riverTemperature = nested.number(u"riverTemperature"_s, edges.riverTemperature, 0.0, 1.0);
-        edges.ragged = nested.number(u"ragged"_s, edges.ragged, 0.0, 0.5);
-        if (nested.ok() && edges.iceBlock.isEmpty()) {
-            nested.fail(u"'block' is required"_s);
-        }
+        settings.coldEdges = parseFreezing(nested, packNamespace);
     });
     settings.coldEdges.groundBlend = reader.integer(u"groundBlend"_s, 0, 0, QcColdEdgeSettings::maxGroundBlend);
     reader.nestedObject(u"coastalTowers"_s, [&settings, &packNamespace](const QJsonObject &object, QcJsonFieldReader &nested) {
@@ -594,6 +641,17 @@ QcMineshaftSettings MineshaftReader::read()
     });
     reader.nestedObject(u"strongholds"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
         settings.strongholds = QcStrongholdParser::parseStrongholds(nested, packNamespace);
+    });
+    reader.nestedObject(u"deepslate"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
+        settings.deepslate = parseDeepslate(nested, packNamespace);
+    });
+    reader.nestedObject(u"oreVeins"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &veins) {
+        veins.nestedObject(u"positive"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
+            settings.positiveVeins = parseOreVein(nested, packNamespace);
+        });
+        veins.nestedObject(u"negative"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
+            settings.negativeVeins = parseOreVein(nested, packNamespace);
+        });
     });
 
     if (settings.stoneBlock.isEmpty() || settings.waterBlock.isEmpty()) {

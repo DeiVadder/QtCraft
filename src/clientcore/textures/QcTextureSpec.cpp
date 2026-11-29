@@ -104,6 +104,7 @@ constexpr std::pair<QStringView, Pattern> patternNames[] = {
     {u"ashlar", Pattern::Ashlar}, {u"cracked_ashlar", Pattern::CrackedAshlar},
     {u"carved_ashlar", Pattern::CarvedAshlar}, {u"fired_bricks", Pattern::FiredBricks},
     {u"cracked_fired_bricks", Pattern::CrackedFiredBricks}, {u"carved_fired_bricks", Pattern::CarvedFiredBricks},
+    {u"square_tiles", Pattern::SquareTiles}, {u"cracked_square_tiles", Pattern::CrackedSquareTiles},
     {u"quartz_ore", Pattern::QuartzOre}, {u"gold_vein_ore", Pattern::GoldVeinOre},
     {u"magma_crust", Pattern::MagmaCrust}, {u"glow_cluster", Pattern::GlowCluster},
     {u"fungal_felt", Pattern::FungalFelt}, {u"moss_cushions", Pattern::MossCushions}, {u"mat_edge", Pattern::MatEdge},

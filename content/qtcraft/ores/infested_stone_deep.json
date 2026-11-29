@@ -1,0 +1,22 @@
+{
+    "name": "infested_stone_deep",
+    "replaces": "stone",
+    "block": "infested_stone",
+    "minY": 1,
+    "maxY": 62,
+    "veinsPerChunk": 7,
+    "veinSize": 9,
+    "biomes": [
+        "mountains",
+        "windy_hills",
+        "windy_gravel_hills",
+        "windy_wooded_hills",
+        "mountain_meadow",
+        "spruce_grove",
+        "snow_slope",
+        "jagged_summit",
+        "ice_summit",
+        "stone_summit"
+    ],
+    "firstVersion": 4
+}

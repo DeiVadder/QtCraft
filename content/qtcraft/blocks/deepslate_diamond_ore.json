@@ -1,0 +1,22 @@
+{
+    "name": "deepslate_diamond_ore",
+    "sound": "deepslate",
+    "hardness": 4.5,
+    "blastResistance": 3.0,
+    "tool": "pickaxe",
+    "toolLevel": 3,
+    "drops": [
+        {
+            "item": "diamond",
+            "fortune": "ore"
+        }
+    ],
+    "experience": [
+        3,
+        7
+    ],
+    "textures": {
+        "all": "deepslate_diamond_ore"
+    },
+    "silkTouch": true
+}

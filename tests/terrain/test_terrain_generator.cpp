@@ -235,6 +235,8 @@ private:
         const QcBlockId bedrock = *m_base->blockId(u"qtcraft:bedrock"_s);
         // Cobwebs grow into carved air like ores into stone.
         const QcBlockId cobweb = *m_base->blockId(u"qtcraft:cobweb"_s);
+        // From overworld version 4 on aquifers fill carved cells with water (decision E-1484).
+        const QcBlockId water = *m_base->blockId(u"qtcraft:water"_s);
         const int wx = chunk.pos().x * 16 + x;
         const int wz = chunk.pos().z * 16 + z;
         const QcTerrainGenerator::Column column = generator.column(wx, wz);
@@ -259,7 +261,7 @@ private:
             if (block == bedrock) {
                 continue;
             }
-            const bool carved = y <= liquidLevel ? block == lava : block == qcAirBlockId || block == cobweb;
+            const bool carved = y <= liquidLevel ? block == lava : block == qcAirBlockId || block == cobweb || block == water;
             if (carved != generator.isCave(wx, y, wz)) {
                 return u"carved %1, isCave %2 at %3 %4 %5"_s.arg(static_cast<int>(carved)).arg(static_cast<int>(!carved)).arg(wx).arg(y).arg(wz);
             }

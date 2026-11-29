@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [#beacon_base](#tag-qtcraft-beacon_base) · [#beacon_payment](#tag-qtcraft-beacon_payment) · [#fire_resistant](#tag-qtcraft-fire_resistant) · [#flowers](#tag-qtcraft-flowers) · [#shell_boxes](#tag-qtcraft-shell_boxes) · [#wooden_slabs](#tag-qtcraft-wooden_slabs) · [Beliebige Bretter](#tag-qtcraft-planks) · [Beliebige glasierte Terrakotta](#tag-qtcraft-glazed_terracotta) · [Beliebige Terrakotta](#tag-qtcraft-terracotta) · [Beliebige Wolle](#tag-qtcraft-wool) · [Beliebiger Chunk-Lader](#tag-qtcraft-chunk_loaders) · [Beliebiger Farbstoff](#tag-qtcraft-dyes) · [Beliebiger Pfeil](#tag-qtcraft-arrows) · [Beliebiger Stamm oder beliebiges Holz](#tag-qtcraft-logs) · [Beliebiges Bett](#tag-qtcraft-beds) · [Bruchstein oder Schwarzstein](#tag-qtcraft-stone_crafting_materials) · [Kohle oder Holzkohle](#tag-qtcraft-coals) · [Pfeil, den Unendlichkeit behält](#tag-qtcraft-infinite_arrows) · [Seelensand oder Seelenerde](#tag-qtcraft-soul_blocks)
+**QtCraft:** [#beacon_base](#tag-qtcraft-beacon_base) · [#beacon_payment](#tag-qtcraft-beacon_payment) · [#fire_resistant](#tag-qtcraft-fire_resistant) · [#flowers](#tag-qtcraft-flowers) · [#shell_boxes](#tag-qtcraft-shell_boxes) · [#wooden_slabs](#tag-qtcraft-wooden_slabs) · [Beliebige Bretter](#tag-qtcraft-planks) · [Beliebige glasierte Terrakotta](#tag-qtcraft-glazed_terracotta) · [Beliebige Terrakotta](#tag-qtcraft-terracotta) · [Beliebige Wolle](#tag-qtcraft-wool) · [Beliebiger Chunk-Lader](#tag-qtcraft-chunk_loaders) · [Beliebiger Farbstoff](#tag-qtcraft-dyes) · [Beliebiger Pfeil](#tag-qtcraft-arrows) · [Beliebiger Stamm oder beliebiges Holz](#tag-qtcraft-logs) · [Beliebiges Bett](#tag-qtcraft-beds) · [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](#tag-qtcraft-stone_crafting_materials) · [Kohle oder Holzkohle](#tag-qtcraft-coals) · [Pfeil, den Unendlichkeit behält](#tag-qtcraft-infinite_arrows) · [Seelensand oder Seelenerde](#tag-qtcraft-soul_blocks)
 
 ## QtCraft
 
@@ -210,7 +210,7 @@ Rezepte, die diese Gruppe verlangen, nehmen jedes ihrer Items.
 
 [Bett](blocks.md#block-qtcraft-bed), [Blaues Bett](blocks.md#block-qtcraft-blue_bed), [Braunes Bett](blocks.md#block-qtcraft-brown_bed), [Gelbes Bett](blocks.md#block-qtcraft-yellow_bed), [Graues Bett](blocks.md#block-qtcraft-gray_bed), [Grünes Bett](blocks.md#block-qtcraft-green_bed), [Hellblaues Bett](blocks.md#block-qtcraft-light_blue_bed), [Hellgraues Bett](blocks.md#block-qtcraft-light_gray_bed), [Hellgrünes Bett](blocks.md#block-qtcraft-lime_bed), [Magentafarbenes Bett](blocks.md#block-qtcraft-magenta_bed), [Orangefarbenes Bett](blocks.md#block-qtcraft-orange_bed), [Rosafarbenes Bett](blocks.md#block-qtcraft-pink_bed), [Schwarzes Bett](blocks.md#block-qtcraft-black_bed), [Türkises Bett](blocks.md#block-qtcraft-cyan_bed), [Violettes Bett](blocks.md#block-qtcraft-purple_bed), [Weißes Bett](blocks.md#block-qtcraft-white_bed)
 
-### <a id="tag-qtcraft-stone_crafting_materials"></a>Bruchstein oder Schwarzstein
+### <a id="tag-qtcraft-stone_crafting_materials"></a>Bruchstein, Schwarzstein oder Bruchtiefenschiefer
 
 Rezepte, die diese Gruppe verlangen, nehmen jedes ihrer Items.
 
@@ -220,7 +220,7 @@ Rezepte, die diese Gruppe verlangen, nehmen jedes ihrer Items.
 
 **Items dieser Gruppe**
 
-[Bruchstein](blocks.md#block-qtcraft-cobblestone), [Schwarzstein](blocks.md#block-qtcraft-blackstone)
+[Bruchstein](blocks.md#block-qtcraft-cobblestone), [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate), [Schwarzstein](blocks.md#block-qtcraft-blackstone)
 
 **Wird verwendet für**
 

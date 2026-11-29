@@ -6,6 +6,7 @@
 #include "common/handbook/builder/QcHandbookBuilder.h"
 #include "common/handbook/QcHandbookJson.h"
 #include "common/handbook/QcHandbookMarkdown.h"
+#include "common/world/QcGeneratorVersion.h"
 #include "fixtures/QcTestUtil.h"
 #include "worlds/QcHandbookRules.h"
 #include "worlds/QcModLoader.h"
@@ -166,8 +167,9 @@ private slots:
         for (const QcBiomeDefinition &biome : content.worldgen().biomes()) {
             QVERIFY2(book.entry(u"biome:"_s + biome.name), qPrintable(biome.name));
         }
+        // Ores the current generator version no longer places have no entry (decision E-1486).
         for (const QcOreDefinition &ore : content.worldgen().ores()) {
-            QVERIFY2(book.entry(u"ore:"_s + ore.name), qPrintable(ore.name));
+            QVERIFY2(book.entry(u"ore:"_s + ore.name) || !ore.placedIn(QcGeneratorVersion::current), qPrintable(ore.name));
         }
         for (const QcFeatureDefinition &feature : content.worldgen().features()) {
             QVERIFY2(book.entry(u"feature:"_s + feature.name), qPrintable(feature.name));
@@ -377,7 +379,9 @@ private slots:
         QCOMPARE(recipe.note, u"Furnace, Blast furnace: 10 s per item, needs fuel"_s);
 
         QVERIFY(section(*ore, u"Found in"_s));
-        QCOMPARE(targets(section(*ore, u"Found in"_s)->links), QStringList{u"ore:qtcraft:iron"_s});
+        // The three iron ores of overworld version 4 (decision E-1486); the iron veins are no ore.
+        QCOMPARE(targets(section(*ore, u"Found in"_s)->links),
+                 (QStringList{u"ore:qtcraft:iron_middle"_s, u"ore:qtcraft:iron_small"_s, u"ore:qtcraft:iron_upper"_s}));
 
         const QcHandbookEntry *german = m_german.entry(u"block:qtcraft:iron_ore"_s);
         QCOMPARE(german->title, u"Eisenerz"_s);

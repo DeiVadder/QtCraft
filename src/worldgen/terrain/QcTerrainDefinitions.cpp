@@ -353,7 +353,14 @@ std::optional<Ore> Loader::ore(const QcOreDefinition &definition, QcBlockId ston
     ore.veins = definition.veinsPerChunk;
     ore.veinSize = definition.veinSize;
     ore.hidden = definition.hidden;
+    ore.discardOnAir = definition.discardOnAir;
+    ore.rarity = definition.rarity;
     ore.seed = seed;
+    ore.inDeepslate = resolve(definition.deepslateBlock, qcAirBlockId);
+    ore.deepRock = resolve(m_content.worldgen().terrainSettings().deepslate.block, qcAirBlockId);
+    ore.peakY = definition.peakY;
+    ore.firstVersion = definition.firstVersion;
+    ore.lastVersion = definition.lastVersion;
     for (const QString &biome : definition.biomes) {
         const auto found = std::ranges::find(m_content.worldgen().biomes(), biome, &QcBiomeDefinition::name);
         if (found != m_content.worldgen().biomes().end()) {

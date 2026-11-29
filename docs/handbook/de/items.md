@@ -169,7 +169,7 @@ Das härteste Material, für die besten Werkzeuge.
 
 **Droppt aus**
 
-[Diamanterz](blocks.md#block-qtcraft-diamond_ore)
+[Diamanterz](blocks.md#block-qtcraft-diamond_ore), [Tiefenschiefer-Diamanterz](blocks.md#block-qtcraft-deepslate_diamond_ore)
 
 ### <a id="item-qtcraft-thick_potion"></a>Dicker Trank
 
@@ -1206,7 +1206,7 @@ Brennstoff für den Ofen und Teil von Fackeln.
 
 **Droppt aus**
 
-[Steinkohle](blocks.md#block-qtcraft-coal_ore), [Verkohltes Skelett](creatures.md#mob-qtcraft-charred_skeleton) (33,33 %)
+[Steinkohle](blocks.md#block-qtcraft-coal_ore), [Tiefenschiefer-Steinkohle](blocks.md#block-qtcraft-deepslate_coal_ore), [Verkohltes Skelett](creatures.md#mob-qtcraft-charred_skeleton) (33,33 %)
 
 ### <a id="item-qtcraft-coal_chunk"></a>Kohlestück
 
@@ -1379,7 +1379,7 @@ Ein blauer Stein aus tiefen Erzen. Er ergibt blauen Farbstoff; Händler und Verz
 
 **Droppt aus**
 
-[Lapislazulierz](blocks.md#block-qtcraft-lapis_ore) (4–9×)
+[Lapislazulierz](blocks.md#block-qtcraft-lapis_ore) (4–9×), [Tiefenschiefer-Lapislazulierz](blocks.md#block-qtcraft-deepslate_lapis_ore) (4–9×)
 
 ### <a id="item-qtcraft-lava_bucket"></a>Lavaeimer
 
@@ -2537,7 +2537,7 @@ Was Eisenerz fallen lässt; ein Ofen schmilzt es zu einem Eisenbarren.
 
 **Droppt aus**
 
-[Eisenerz](blocks.md#block-qtcraft-iron_ore)
+[Eisenerz](blocks.md#block-qtcraft-iron_ore), [Tiefenschiefer-Eisenerz](blocks.md#block-qtcraft-deepslate_iron_ore)
 
 ### <a id="item-qtcraft-raw_gold"></a>Rohgold
 
@@ -2574,7 +2574,7 @@ Was Golderz fallen lässt; ein Ofen schmilzt es zu einem Goldbarren.
 
 **Droppt aus**
 
-[Golderz](blocks.md#block-qtcraft-gold_ore)
+[Golderz](blocks.md#block-qtcraft-gold_ore), [Tiefenschiefer-Golderz](blocks.md#block-qtcraft-deepslate_gold_ore)
 
 ### <a id="item-qtcraft-raw_copper"></a>Rohkupfer
 
@@ -2611,7 +2611,7 @@ Was Kupfererz fallen lässt; ein Ofen schmilzt es zu einem Kupferbarren.
 
 **Droppt aus**
 
-[Kupfererz](blocks.md#block-qtcraft-copper_ore) (2–5×)
+[Kupfererz](blocks.md#block-qtcraft-copper_ore) (2–5×), [Tiefenschiefer-Kupfererz](blocks.md#block-qtcraft-deepslate_copper_ore) (2–5×)
 
 ### <a id="item-qtcraft-pink_dye"></a>Rosafarbener Farbstoff
 
@@ -3027,7 +3027,7 @@ Ein grüner Edelstein und das Geld der Dorfbewohner: Sie zahlen in Smaragden fü
 
 **Droppt aus**
 
-[Smaragderz](blocks.md#block-qtcraft-emerald_ore)
+[Smaragderz](blocks.md#block-qtcraft-emerald_ore), [Tiefenschiefer-Smaragderz](blocks.md#block-qtcraft-deepslate_emerald_ore)
 
 ### <a id="item-qtcraft-spider_eye"></a>Spinnenauge
 

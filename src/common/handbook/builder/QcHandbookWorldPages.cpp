@@ -8,6 +8,7 @@
 #include "common/handbook/builder/QcHandbookText.h"
 #include "common/handbook/QcHandbookLinks.h"
 #include "common/handbook/QcLinkList.h"
+#include "common/world/QcGeneratorVersion.h"
 
 #include <algorithm>
 #include <array>
@@ -236,7 +237,10 @@ QcHandbookEntry terrainPage(const QcHandbookContext &context)
 
     Section ores{text.label(u"section.ores"_s), {}, {}, {}};
     for (const QcOreDefinition &ore : context.content.worldgen().ores()) {
-        ores.links.append(links.oreLink(ore, text.heightRange(ore.minY, ore.maxY)));
+        // The handbook shows the world of the current generator version (decision E-1482).
+        if (ore.placedIn(QcGeneratorVersion::current)) {
+            ores.links.append(links.oreLink(ore, text.heightRange(ore.minY, ore.maxY)));
+        }
     }
     ores.links = QcHandbookLinks::sortedLinks(std::move(ores.links));
     entry.sections.append(std::move(ores));
@@ -272,7 +276,13 @@ QcHandbookEntry orePage(const QcHandbookContext &context, const QcOreDefinition 
     } else if (!replaces.isEmpty()) {
         entry.facts.append({text.label(u"fact.replaces"_s), {}, {links.blockLink(replaces)}});
     }
+    if (!ore.deepslateBlock.isEmpty()) {
+        entry.facts.append({text.label(u"fact.inDeepslate"_s), {}, {links.blockLink(ore.deepslateBlock)}});
+    }
     entry.facts.append({text.label(u"fact.heights"_s), text.heightRange(ore.minY, ore.maxY), {}});
+    if (ore.peakY >= 0) {
+        entry.facts.append({text.label(u"fact.mostAt"_s), QString::number(ore.peakY), {}});
+    }
     entry.facts.append({text.label(u"fact.veins"_s), text.label(u"value.veins"_s).arg(ore.veinsPerChunk).arg(ore.veinSize), {}});
     entry.englishTitle = links.oreTitle(ore, QcHandbookText::english());
     return entry;
@@ -401,7 +411,9 @@ QList<QcHandbookEntry> build(const QcHandbookContext &context)
         entries.append(terrainPage(context));
     }
     for (const QcOreDefinition &ore : context.content.worldgen().ores()) {
-        entries.append(orePage(context, ore));
+        if (ore.placedIn(QcGeneratorVersion::current)) {
+            entries.append(orePage(context, ore));
+        }
     }
     for (const QcFeatureDefinition &feature : context.content.worldgen().features()) {
         entries.append(featurePage(context, feature));

@@ -1,0 +1,11 @@
+{
+    "name": "cracked_deepslate_bricks",
+    "sound": "deepslate",
+    "hardness": 3.5,
+    "blastResistance": 6.0,
+    "tool": "pickaxe",
+    "toolLevel": 1,
+    "textures": {
+        "all": "cracked_deepslate_bricks"
+    }
+}

@@ -83,9 +83,10 @@ private:
     }
 
     // Heights of `ore` in the generated chunks around the origin (`radius` chunks to each side).
-    QMap<int, int> heightsOf(const char *ore, int radius) const
+    QMap<int, int> heightsOf(const char *ore, int radius, int version) const
     {
-        const QcTerrainGenerator generator(m_content, 60);
+        QcTerrainGenerator generator(m_content, 60);
+        generator.setVersion(version);
         const QcBlockId wanted = id(ore);
         QMap<int, int> heights;
         for (int cx = -radius; cx <= radius; ++cx) {
@@ -245,8 +246,9 @@ private slots:
 
     void copperOreLiesBetweenItsHeights()
     {
-        // 25 chunks: copper only between heights 16 and 96, spread over them, about as much as iron.
-        const QMap<int, int> copper = heightsOf("qtcraft:copper_ore", 2);
+        // 25 chunks of version 3: copper only between heights 16 and 96, spread over them, about as
+        // much as iron.
+        const QMap<int, int> copper = heightsOf("qtcraft:copper_ore", 2, 3);
         QVERIFY(!copper.isEmpty());
         QVERIFY2(copper.firstKey() >= 16 && copper.lastKey() <= 96, qPrintable(u"%1..%2"_s.arg(copper.firstKey()).arg(copper.lastKey())));
         const int total = sum(copper, 0, 400);
@@ -256,9 +258,17 @@ private slots:
         QVERIFY(sum(copper, 16, 40) > total / 5);
         QVERIFY(sum(copper, 41, 64) > total / 5);
 
-        const QMap<int, int> iron = heightsOf("qtcraft:iron_ore", 2);
+        const QMap<int, int> iron = heightsOf("qtcraft:iron_ore", 2, 3);
         QVERIFY(iron.firstKey() >= 5 && iron.lastKey() <= 72);
         QVERIFY2(total > sum(iron, 0, 400) / 2, qPrintable(u"copper %1, iron %2"_s.arg(total).arg(sum(iron, 0, 400))));
+    }
+
+    void copperOreOfVersionFourLiesInItsBand()
+    {
+        // Version 4 (decision E-1486): the copper band 23..111 and the copper veins 31..56.
+        const QMap<int, int> copper = heightsOf("qtcraft:copper_ore", 2, 4);
+        QVERIFY(!copper.isEmpty());
+        QVERIFY2(copper.firstKey() >= 23 && copper.lastKey() <= 111, qPrintable(u"%1..%2"_s.arg(copper.firstKey()).arg(copper.lastKey())));
     }
 
     void lootAndTradesNameTheNewItems()

@@ -1,0 +1,8 @@
+{
+    "name": "deepslate_coal_ore",
+    "pattern": "ore",
+    "primary": "#505056",
+    "secondary": "#202020",
+    "variation": 0.08,
+    "seed": 10111
+}

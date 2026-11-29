@@ -8624,6 +8624,87 @@ Werte (Quelle überall: das Vorbild, Java 1.21, `VillagerTrades.LIBRARIAN`, aus 
 - **Bedingung `minDistance`** an `entity_killed`: Blöcke waagrecht vom Spieler zum Wesen beim Tod, mindestens (Vorbild `distance.horizontal.min` 50; sicher). Der Server misst sie beim Tod (`tellGuide` in `QcServerCombat`), gleich ob Schlag oder Schuss.
 - **Texte:** „Take Aim“/„Zielübung“ und „Sniper Duel“/„Scharfschützenduell“ (Vorbild-Namen auf Deutsch eigene Übersetzung). **Tests:** `test_bow_enchantments::bowAdvancements` (Treffer gibt Zielübung, Tod aus 3 Blöcken kein Duell, aus 52 Blöcken schon).
 
+## E-1480 Höhen des Vorbilds auf 0–255 umrechnen (Paket 101.1) — `content/qtcraft/worldgen/terrain.json`, `content/qtcraft/worldgen/ores/*.json`
+
+- **Regel:** Die Welt bleibt 0–255 mit Meeresspiegel 62 (Vorbild 1.18+: −64–319, Meer 63). Höhen des Vorbilds bis zum Meeresspiegel werden gestaucht: eigene Höhe = round((v + 64) × 62 / 127); darüber eigene Höhe = v − 1 (höchstens 255). So liegt das Untergrund-Band des Vorbilds (127 Blöcke) in unseren 62, die Berge behalten ihre Höhen. Mengen, die sich auf Blöcke verteilen (Erz-Anzahlen), werden mit dem Anteil 0,488 (62/127) unter dem Meer und 1 darüber gewichtet, nur über den Teil, der in der Welt liegt.
+- **Folge:** Tiefenschiefer (Vorbild Übergang y 8 → 0) beginnt bei 35 und ist ab 31 voll; Erz-Bänder siehe E-1486. Abstände, die im Vorbild Blöcke messen (Rand der Erzadern 20 Blöcke), werden halbiert (10).
+- **Sicherheit:** Die Umrechnung ist eigene Wahl (alt: es gab keine, die Erze waren frei gesetzt). Die Werte des Vorbilds selbst sind sicher (Code-Namen `OrePlacements`, `OreVeinifier`, `Aquifer`).
+
+## E-1481 Tiefenschiefer und Tuff in Oberwelt-Version 4 (Paket 101.1) — `QcDeepRock::layer`, `QcTerrainSettings::deepslate`, `QcDeepslateSettings`, `QcOreDefinition::deepslateBlock`, `QcOreVeins::oreFor`
+
+- **Schicht:** `terrain.json` → `"deepslate": {"block", "top": 35, "full": 31}`. Stein bis `full` wird ganz zu Tiefenschiefer, zwischen `full` und `top` mit dem Anteil (top − y) / (top − full) je Block (Zufall nach Position; Vorbild: Verlauf y 8 → 0 mit linearer Wahrscheinlichkeit; sicher). Nur in Version 4 (`QcDeepRock::setVersion`), Versionen 1–3 bitgleich. Die Schicht entsteht nach den Höhlen (auch die stehengebliebenen Wände der Grundwasser werden zu Tiefenschiefer), vor den Erzen.
+- **Blöcke (Vorbild, sicher):** Tiefenschiefer Härte 3, Explosion 6, Spitzhacke, lässt behauenen Tiefenschiefer fallen (Behutsamkeit: sich selbst); eigene Seiten- und Deckel-Textur. Tuff Härte 1,5, Explosion 6. Granit (Härte 1,5) neu als Füllung der Kupferadern (alt: kein Granit; Calcit bleibt bei 100.2).
+- **Erzvarianten:** acht `deepslate_*_ore` (Kohle, Eisen, Kupfer, Gold, Lapis, Diamant, Smaragd, Signalerz): Härte 4,5, Explosion 3, Werkzeug, Stufe, Beute und Erfahrung wie das Stein-Erz (Vorbild; sicher). Eine Erz-Definition nennt sie mit `deepslateBlock`; liegt der ersetzte Block im Tiefenschiefer, setzt der Generator die Variante.
+- **Tuff:** als Erz-Definition `tuff` (ersetzt Tiefenschiefer, 1–31, 1 Ader je Chunk, Größe 64; Vorbild `ore_tuff`: y −64–0, 2 je Chunk, Größe 64; Anzahl nach E-1480 halbiert; sicher).
+- **Klang:** eigene Klänge `deepslate` (Stein tiefer, ×0,72 Frequenz) und `tuff` (×0,85), aus dem Steinklang abgeleitet (eigene Wahl).
+
+## E-1482 Bausatz aus Tiefenschiefer (Paket 101.1) — `content/qtcraft/materials/*deepslate*.json`, `QcTexturePattern::SquareTiles`, `QcTexturePattern::CrackedSquareTiles`
+
+- **Blöcke (Vorbild, sicher):** behauener, polierter Tiefenschiefer, Tiefenschieferziegel und -fliesen (je mit rissiger Form), gemeißelter Tiefenschiefer; Härte 3,5, Explosion 6. Treppen, Stufen, senkrechte Stufen und Mauern für behauen, poliert, Ziegel und Fliesen kommen aus den Material-Dateien (wie bei Stein).
+- **Rezepte (Vorbild, sicher):** 2×2 behauen → 4 poliert, 2×2 poliert → 4 Ziegel, 2×2 Ziegel → 4 Fliesen, 2 Stufen behauen übereinander → gemeißelt; Ofen: behauen → Tiefenschiefer, Ziegel → rissige Ziegel, Fliesen → rissige Fliesen; Steinsäge: behauen → poliert, Ziegel, Fliesen, gemeißelt; poliert → Ziegel, Fliesen; Ziegel → Fliesen (dazu die Teile aus den Materialien). Behauener Tiefenschiefer gehört zu `qtcraft:stone_crafting_materials` (Ofen, Steinwerkzeuge).
+- **Texturen:** zwei neue Muster `square_tiles` und `cracked_square_tiles` (4 Pixel große Fliesen mit Fugen, Ton je Fliese, Relief); übrige Texturen aus vorhandenen Mustern (`flow_bands`, `bricks`, `ashlar`, `cracked_ashlar`, `carved_ashlar`, `polished_glass`, `speckle`, `ore`).
+
+## E-1483 Käse- und Nudelhöhlen (Paket 101.1) — `QcCaveCarver::Kind`, `QcCaveCarver::kindAt`, `QcCaveCarver::setVersion`
+
+- **Alt (Versionen 1–3, bitgleich):** Tunnel aus zwei Rauschfeldern und kleine Hallen unter 50. **Neu (Version 4):** die Tunnel bleiben, dazu
+  - **Käsehöhlen** statt der alten Hallen: fraktales Rauschen (3 Oktaven) mit Maßstab 120 waagerecht / 44 senkrecht, offen über 0,28, Ein- und Ausblenden zwischen 3–10 und 44–58; **Säulen** (Maßstab 14 / 60, über 0,55) lassen Stein stehen (Vorbild `cave_cheese` mit `pillars`; Form sicher, Maßstäbe und Schwelle eigene Anpassung an 62 Blöcke Untergrund).
+  - **Nudelhöhlen:** zwei Felder (48 / 32) nahe null, Dicke 0,03–0,06 aus dem Feld der Tunnelbreite, nur wo ein Schalter (Maßstab 90) positiv ist, ab 4 (Vorbild `noodle`: Dicke 0,05–0,1, Ridge-Paar, Schalter; Werte eigene Anpassung, Form sicher).
+- **Anteil:** gemessen in `test_noise_caves` (offen zwischen 5 und 55 mehr als das 1,3-Fache von Version 3, Nudeln dünner als Tunnel). Kosten: Gitter wie bisher (4 Blöcke, interpoliert), acht statt vier Felder in Version 4.
+
+## E-1484 Grundwasser mit eigenen Spiegeln (Paket 101.1) — `QcAquifers`, `QcAquifers::Near`, `QcCaveCarver::carve`
+
+- **Alt:** Höhlen unter dem Meeresspiegel blieben trocken, unter `caveLiquidLevel` (10) Lava. **Neu (Version 4, Vorbild `Aquifer`):** Zellen 16×8×16 mit je einem Mittelpunkt (die waagerechte Lage hängt nur von der Säule ab: eine Oberflächen-Abfrage je Säule, Zwischenspeicher je Chunk). Mittelpunkt bis 6 unter der Oberfläche: Spiegel = Meeresspiegel − 1. Sonst Rauschen „Flutung“ (96 / 48, unter dem Meer stärker): über 0,8 Meeresspiegel, bis 0,4 trocken, dazwischen ein eigener Spiegel aus 20 Blöcke hohen Bändern ±5 in Schritten von 2, höchstens 6 unter der Oberfläche (Vorbild: Schwellen 0,8 / 0,4, Bänder 40 Blöcke ±10 in Schritten von 3; halbiert nach E-1480; mittel sicher). Liegt der Spiegel bis 26 (Vorbild −10), wird er mit Rauschen über 0,3 zu Lava. Bis 10 immer Lava wie bisher.
+- **Wände:** Wo die beiden nächsten Mittelpunkte verschiedene Spiegel haben, ihr Abstandsquadrat sich um weniger als 20 unterscheidet und die Zelle nicht über dem höheren Spiegel liegt, bleibt Stein stehen (Vorbild: Barriere mit eigenem Rauschen; hier vereinfacht ohne Rauschen, eigene Wahl). Wo eine flüssige Zelle trotzdem neben oder über einer offenen Höhle läge (auch im Nachbar-Chunk, aus dem Rauschen berechnet), bleibt sie Gestein (`QcCaveCarver::sealLiquids`; `isCave` rechnet gleich, `QcCaveCarver::spilled`): erzeugte Flüssigkeiten bleiben still (`test_terrain_liquids`), `test_noise_caves` zählt Wasser mit Luft daneben. Das Vorbild lässt Wasser stattdessen fließen (geplante Flüssigkeits-Ticks); hier eigene Wahl, weil die Welt ruhende Flüssigkeiten voraussetzt.
+
+## E-1485 Erzadern aus Kupfer und Eisen (Paket 101.1) — `QcDeepRock::lay`, `QcDeepRock::veinBlockAt`, `QcOreVeinSettings`, `QcTerrainSettings::positiveVeins`
+
+- **Vorbild `OreVeinifier` (sicher):** Schalter-Rauschen; positiv Kupfer in Granit (y 0–50), negativ Eisen in Tuff (y −60 – −8); Ader, wo |Schalter| + Rand ≥ 0,4, Dichte 0,7, schmal (|Ridge A| und |Ridge B| < 0,08); Erz mit Anteil clampedMap(|Schalter|, 0,4–0,6 → 0,1–0,3), wo das Lücken-Rauschen über −0,3 liegt, davon 2 % Rohblock, sonst Füllgestein; Rand −0,2 über 20 Blöcke an den Bandenden.
+- **Hier:** Bänder nach E-1480: Kupfer 31–56, Eisen 2–27, Rand 10 Blöcke; Maßstäbe Schalter 170, Ridges 32, Lücke 16 (eigene Wahl); Schalter und Lücke mit doppelter Amplitude (unser Gradientenrauschen streut etwa halb so weit wie das Normal-Rauschen des Vorbilds), Ridges einfach, die Bänder also etwa doppelt so dick wie im Vorbild, passend zur halbierten Höhe; Gitter 4 Blöcke wie die Höhlen. Im Tiefenschiefer die Tiefenschiefer-Erze. Rohblöcke `raw_copper_block` und `raw_iron_block` (vorhanden). Konfiguration in `terrain.json` → `"oreVeins"`. Nur Version 4.
+
+## E-1486 Erzverteilung der Version 4 (Paket 101.1) — `QcOreDefinition::peakY`, `QcOreDefinition::firstVersion`, `QcOreDefinition::lastVersion`, `QcOreVeins::startHeight`, `QcOreVeins::placeAll`
+
+- **Format:** `peakY` macht die Höhe dreieckig (Spitze dort, Vorbild `trapezoid`); `firstVersion`/`lastVersion` begrenzen eine Definition auf Generator-Versionen. Die alten Erz-Dateien gelten bis Version 3 (`"lastVersion": 3`, Ausgabe bitgleich), neue Dateien ab Version 4. Das Handbuch zeigt nur die Erze der aktuellen Version.
+- **Werte (alt → neu; Quelle Vorbild 1.18 `OrePlacements`, umgerechnet nach E-1480; Werte des Vorbilds sicher):**
+
+| Erz | alt (bis 3) | neu (ab 4) |
+|-----|-------------|------------|
+| Kohle | wie bisher | oben 135–255 ×20 Gr. 17; unten 31–191 Spitze 95 ×18 Gr. 17 |
+| Eisen | 5–72 | oben 79–255 Spitze 231 ×58 Gr. 9; Mitte 20–59 Spitze 39 ×5 Gr. 9; klein 1–71 ×5 Gr. 4 |
+| Kupfer | 16–96 | 23–111 Spitze 55 ×10 Gr. 10 |
+| Gold | wie bisher | 1–47 Spitze 23 ×2 Gr. 9 |
+| Signalerz (Redstone) | wie bisher | 1–39 ×2 Gr. 8; 1–16 Spitze 1 ×2 Gr. 8 |
+| Diamant | wie bisher | 1–39 Spitze 1 ×2 Gr. 4; versteckt (ohne Luft daneben) ×1 Gr. 8 |
+| Lapis | wie bisher | 16–47 Spitze 31 ×1 Gr. 7; versteckt 1–63 ×2 Gr. 7 |
+| Smaragd | wie bisher | 23–255 Spitze 231 ×57 Gr. 3, nur Berge (Versuche je Chunk wie im Vorbild, die meisten liegen außerhalb des Gesteins) |
+
+- **Nachgetragen (E-1488):** Gold unten, großer Diamant, Erde, Kies und befallener Stein. **Offen:** Gold der Tafelberge (`ore_gold_extra`), weil es noch kein Tafelberg-Biom gibt.
+
+## E-1487 Minenschächte in Höhlen: nur in selbst gegrabenem Raum (Paket 101.1) — `QcMineshaftDetails::Carved`, `QcMineshaftDetails::furnish`, `QcMineshaftPlanner::plan`
+
+- **Problem:** Mit den Käse- und Nudelhöhlen der Version 4 kreuzen Gänge oft große Höhlen. Spinnweben, Stützen, Fackeln und Spawner kamen auch in die Luft, die die Höhle geöffnet hatte: Netze und Balken schwebten in der Halle.
+- **Regel (Vorbild 1.18 `MineShaftPieces`, sicher):** Ein Teil kommt nur dorthin, wo der Gang selbst den Raum gegraben hat. Ab Version 4 gibt der Planer der Einrichtung die Abfrage „hat eine Höhle diese Zelle schon geöffnet“ (`QcMineshaftSite::cave`, aus dem Rauschen, wie die Brücken). Dann gilt: keine Spinnwebe (auch nicht um Spawner) in einer Höhlenzelle (Vorbild: `maybePlaceCobWeb` nur an Zellen mit festen Nachbarn); kein Spawner in einem Gang, dessen Mitte (fünf Zellen mit Spawner und Netzen) eine Höhle berührt (der Gang kommt nicht in die Auswahl; eigene Wahl, damit jeder Spawner seine Netze behält); keine Stütze, über deren Balken eine Höhle liegt (Vorbild `isSupportingBox`: die Decke über dem Balken muss fest sein), damit auch keine Fackel daran. Die Pfeiler unter einer Brücke bleiben auch dort und tragen den Boden. Schienen und die Pfosten unter einem gehaltenen Balken dürfen in der Höhle stehen.
+- **Boden:** Wie bisher bekommt jeder Gang unter offenen Zellen Bretter (Brücke über die Höhle, Vorbild: Bretter unter Gängen über Luft), Knoten auf Brücken einen Pfeiler bis zum Grund.
+- **Versionen 1–3:** Die Abfrage bleibt leer, die Pläne sind bitgleich. **Test:** `test_mineshafts::furnishingStaysOutOfCaves` (keine Spinnwebe, kein Spawner, keine Fackel in einer Höhlenzelle, kein Balken unter einer Höhle; mindestens ein Schacht mit einem Gang durch eine Höhle).
+
+## E-1488 Gold unten, großer Diamant, Erde, Kies und befallener Stein in Version 4 (Paket 101.1) — `QcOreDefinition::discardOnAir`, `QcOreDefinition::rarity`, `QcOreVeins::placeAll`
+
+- **Format:** `"discardOnAir"` (0–1): dieser Anteil der Aderzellen neben Luft bleibt aus (Vorbild `discard_chance_on_air_exposure`; `"hidden": true` wie bisher alle); `"rarity"` (1–1000): ein Chunk bekommt die Adern nur in etwa einem von so vielen Chunks (Vorbild `RarityFilter`). Beide mit eigenem Zufall nach Position; ohne sie bleibt die Ausgabe gleich (Versionen 1–3 und der Nether bitgleich).
+- **Werte (Vorbild 1.18 `OrePlacements`, umgerechnet nach E-1480):**
+  - Gold unten (`gold_lower`): Vorbild gleichmäßig −64 – −48, 0–1 je Chunk, Größe 9, Verwerfen 0,5 (sicher) → 1–8, 1 Ader in jedem 4. Chunk (0,5 × 0,488), Größe 9, `discardOnAir` 0,5.
+  - Großer Diamant (`diamond_large`): Vorbild Dreieck −144–16, einmal in 9 Chunks, Größe 12, Verwerfen 0,7 (sicher) → 1–39 Spitze 1 wie die kleinen Diamanten, Seltenheit 37 (1/9 × halbe Verteilung in der Welt × 0,488), Größe 12, `discardOnAir` 0,7.
+  - Erde (`dirt_blob`): Vorbild gleichmäßig 0–160, 7 je Chunk, Größe 33 (sicher) → 31–159, 6 je Chunk (7 × gewichteter Anteil 0,80), Größe 33.
+  - Kies (`gravel_blob`): Vorbild gleichmäßig über die ganze Welt, 14 je Chunk, Größe 33 (sicher) → 1–255, 9 je Chunk (14 × 255/384), Größe 33.
+  - Befallener Stein (`infested_stone_deep`): Vorbild gleichmäßig −64–63, 14 je Chunk, Größe 9 (mittel sicher) → 1–62, 7 je Chunk, Größe 9, Biome wie bisher (E-453).
+  - Erde und Kies ersetzen auch Tiefenschiefer (Vorbild: Zielgestein `base_stone_overworld`; mittel sicher), befallener Stein nur Stein (es gibt keinen befallenen Tiefenschiefer). Die alten Dateien `dirt_pocket`, `gravel_pocket`, `infested_stone` gelten bis Version 3.
+  - Lose Spinnweben (`cobweb`, Erz-Datei, die Luft zwischen 10 und 50 füllt) gelten nur bis Version 3: in den großen Höhlen der Version 4 hingen sie frei in der Luft, und das Vorbild hat keine (Spinnweben nur in Minenschächten; sicher).
+- **Offen:** Gold der Tafelberge (`ore_gold_extra`: gleichmäßig 32–256, 50 je Chunk, Größe 9, nur Tafelberge), sobald es ein Tafelberg-Biom gibt.
+
+## E-1489 Schwelle der Käsehöhlen geprüft, nicht geändert (Paket 101.1) — `QcCaveCarver::kindAt`, `test_noise_caves::tallCheeseCavesStayRare`
+
+- **Frage:** Ist die Schwelle 0,28 (E-1483, `cheeseThreshold`) zu offen, liegen große Hallen in den meisten Chunks? Eine Säule Luft von 14 bis 48 (34 Blöcke, wie das offene Band des Vorbilds) darf vorkommen, wenn sie selten ist.
+- **Messung** (je Seed 16 × 16 Chunks, je Chunk 16 Säulen im Abstand 4, längste Folge von Käsehöhlen-Zellen zwischen 3 und 60): Anteil der Chunks mit einer Halle von mindestens 12 / 20 / 34 Blöcken Höhe: Seed 7: 23,8 / 15,2 / 0,8 %; Seed 42: 11,7 / 3,1 / 0 %; Seed 20261017: 9,0 / 2,3 / 0 %; ein Zufalls-Seed: 2,0 / 1,2 / 0 %. Im Bild (Seed 42, Bild `101-1-cheese-cave.jpg`) sind die Hallen 10–20 Blöcke hoch mit Säulen.
+- **Entscheidung:** Schwelle bleibt; große Hallen sind ein Fund, nicht die Regel. Der Test hält das fest (in weniger als der Hälfte der Chunks eine Halle ab 20, in weniger als 10 % eine ab 34).
+
 ## E-1490 Kirschbaum nach Vorbild, breite Bäume je Zelle (Paket 100.3) — `QcCherryCrown`, `QcTreeShape::Crown::Cherry`, `QcGiantTreePlacer::Kind::Wide`, `QcTerrainDefinitions::Biome::wideTrees` — `QcTreeShape::build`, `QcTerrainGenerator`, `QcShowcaseTreeArea`
 
 - **Form** (`"shape": "cherry"`, `QcCherryCrown::build`): wie `CherryTrunkPlacer` und `CherryFoliagePlacer` des Vorbilds (Java 1.21, `TreeFeatures.CHERRY`). Der Stamm teilt sich in ein bis drei Äste (gleich wahrscheinlich); jeder Ast geht ein Stück liegend hinaus und steigt dann gebogen zum Ende auf, dort sitzt eine Krone aus fünf Reihen (Radius 1, 2, 3, 3, 2 von zwei über bis zwei unter der Mitte) mit Löchern am Rand und Blättern, die von den unteren beiden Reihen hängen. Bei drei Ästen geht der Stamm bis oben durch und trägt die dritte Krone.

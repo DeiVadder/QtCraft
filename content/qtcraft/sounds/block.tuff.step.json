@@ -1,0 +1,39 @@
+{
+    "name": "block.tuff.step",
+    "volume": 0.405,
+    "variants": 4,
+    "pitchVariation": 0.12,
+    "volumeVariation": 0.15,
+    "layers": [
+        {
+            "wave": "noise",
+            "duration": 0.04,
+            "attack": 0.001,
+            "curve": 6,
+            "bandpass": 1275,
+            "resonance": 1.5,
+            "lowpass": 3825,
+            "gain": 0.6
+        },
+        {
+            "wave": "noise",
+            "duration": 0.05,
+            "attack": 0.001,
+            "curve": 5,
+            "bandpass": 298,
+            "resonance": 1.5,
+            "lowpass": 892,
+            "gain": 1.0
+        },
+        {
+            "wave": "crackle",
+            "duration": 0.05,
+            "attack": 0.002,
+            "curve": 2,
+            "lowpass": 3400,
+            "highpass": 1275,
+            "density": 400,
+            "gain": 0.2
+        }
+    ]
+}

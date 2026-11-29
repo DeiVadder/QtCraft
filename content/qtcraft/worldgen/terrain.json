@@ -182,5 +182,28 @@
         "corridorLoot": "stronghold_corridor",
         "storeLoot": "stronghold_store",
         "libraryLoot": "stronghold_library"
+    },
+    "deepslate": {
+        "block": "deepslate",
+        "top": 35,
+        "full": 31
+    },
+    "oreVeins": {
+        "positive": {
+            "ore": "copper_ore",
+            "deepslateOre": "deepslate_copper_ore",
+            "raw": "raw_copper_block",
+            "filler": "granite",
+            "minY": 31,
+            "maxY": 56
+        },
+        "negative": {
+            "ore": "iron_ore",
+            "deepslateOre": "deepslate_iron_ore",
+            "raw": "raw_iron_block",
+            "filler": "tuff",
+            "minY": 2,
+            "maxY": 27
+        }
     }
 }

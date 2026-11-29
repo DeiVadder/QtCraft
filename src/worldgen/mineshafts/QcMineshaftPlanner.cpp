@@ -92,7 +92,12 @@ std::shared_ptr<const QcMineshaftPlan> QcMineshaftPlanner::plan(int regionX, int
     plan->corridors = corridorsOf(network, frame);
 
     plan->rooms = m_access->roomsOf(*plan, network, site, randomFrom(AccessBase));
-    QcMineshaftDetails::Furnishing furnishing = m_details->furnish(*plan, randomFrom(DetailsBase));
+    // From version 4 the corridors furnish only the room they cut themselves (decision E-1487).
+    QcMineshaftDetails::Carved carved;
+    if (m_terrain.version() >= 4) {
+        carved = [&site](QcBlockPos cell) { return site.cave(cell); };
+    }
+    QcMineshaftDetails::Furnishing furnishing = m_details->furnish(*plan, randomFrom(DetailsBase), carved);
     plan->blocks = std::move(furnishing.blocks);
     plan->spawners = std::move(furnishing.spawners);
     plan->carts = std::move(furnishing.carts);

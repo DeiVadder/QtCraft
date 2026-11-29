@@ -1,0 +1,12 @@
+{
+    "name": "gold_middle",
+    "replaces": "stone",
+    "block": "gold_ore",
+    "deepslateBlock": "deepslate_gold_ore",
+    "minY": 1,
+    "maxY": 47,
+    "peakY": 23,
+    "veinsPerChunk": 2,
+    "veinSize": 9,
+    "firstVersion": 4
+}

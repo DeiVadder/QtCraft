@@ -1,0 +1,12 @@
+{
+    "name": "lapis_buried",
+    "replaces": "stone",
+    "block": "lapis_ore",
+    "deepslateBlock": "deepslate_lapis_ore",
+    "minY": 1,
+    "maxY": 63,
+    "veinsPerChunk": 2,
+    "veinSize": 7,
+    "hidden": true,
+    "firstVersion": 4
+}

@@ -1,0 +1,11 @@
+{
+    "name": "dirt_blob",
+    "replaces": "stone",
+    "block": "dirt",
+    "deepslateBlock": "dirt",
+    "minY": 31,
+    "maxY": 159,
+    "veinsPerChunk": 6,
+    "veinSize": 33,
+    "firstVersion": 4
+}

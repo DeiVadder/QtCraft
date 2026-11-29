@@ -1,0 +1,173 @@
+{
+    "name": "deep_rock_station",
+    "showcase": {
+        "order": 126
+    },
+    "palette": {
+        "D": "deepslate",
+        ".": "air",
+        "S": "stone",
+        "T": "tuff",
+        "G": "granite",
+        "W": "water",
+        "k": "raw_copper_block",
+        "i": "raw_iron_block",
+        "c": "copper_ore",
+        "C": "deepslate_copper_ore",
+        "r": "iron_ore",
+        "R": "deepslate_iron_ore",
+        "a": "coal_ore",
+        "A": "deepslate_coal_ore",
+        "b": "iron_ore",
+        "B": "deepslate_iron_ore",
+        "e": "copper_ore",
+        "E": "deepslate_copper_ore",
+        "f": "gold_ore",
+        "F": "deepslate_gold_ore",
+        "g": "lapis_ore",
+        "H": "deepslate_lapis_ore",
+        "h": "diamond_ore",
+        "J": "deepslate_diamond_ore",
+        "j": "emerald_ore",
+        "L": "deepslate_emerald_ore",
+        "l": "signal_ore",
+        "M": "deepslate_signal_ore",
+        "O": "cobbled_deepslate",
+        "P": "polished_deepslate",
+        "K": "deepslate_bricks",
+        "Q": "cracked_deepslate_bricks",
+        "U": "deepslate_tiles",
+        "V": "cracked_deepslate_tiles",
+        "X": "chiseled_deepslate",
+        "1": "cobbled_deepslate_stairs[facing=north]",
+        "s": "cobbled_deepslate_slab[type=bottom]",
+        "w": "cobbled_deepslate_wall",
+        "2": "polished_deepslate_stairs[facing=north]",
+        "t": "polished_deepslate_slab[type=bottom]",
+        "x": "polished_deepslate_wall",
+        "3": "deepslate_brick_stairs[facing=north]",
+        "u": "deepslate_brick_slab[type=bottom]",
+        "y": "deepslate_brick_wall",
+        "4": "deepslate_tile_stairs[facing=north]",
+        "v": "deepslate_tile_slab[type=bottom]",
+        "z": "deepslate_tile_wall"
+    },
+    "layers": [
+        [
+            "DDDDDDDDDDDDDDD",
+            "DDDDDDDDDDDDDDD",
+            "DDDDDDDDDDDDDDD",
+            "DDDDDDDDDDDDDDD",
+            "DDDDDDDDDDDDDDD",
+            "DDDDDDDDDDDDDDD",
+            "DDDDDDDDDDDDDDD",
+            "DDDDDDDDDDDDDDD",
+            "DDDDDDDDDDDDDDD"
+        ],
+        [
+            "ABEFHJLM..GcGkG",
+            "...............",
+            "..........TRTiT",
+            "...............",
+            "OPKQUVX........",
+            ".........SSSSS.",
+            "1.2.3.4..SWWWS.",
+            "s.t.u.v..SWWWS.",
+            "w.x.y.z..SSSSS."
+        ],
+        [
+            "DSDSDSDS..cGGcG",
+            "...............",
+            "..........RTTRT",
+            "...............",
+            "...............",
+            ".........SSSSS.",
+            ".........SWWWS.",
+            ".........SWWWS.",
+            "w.x.y.z..SSSSS."
+        ],
+        [
+            "abefghjl..GGcGG",
+            "...............",
+            "..........TTRTT",
+            "...............",
+            "...............",
+            ".........TTTTT.",
+            ".........T...T.",
+            ".........T...T.",
+            ".........TTTTT."
+        ],
+        [
+            "SSSSSSSS.......",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "..............."
+        ],
+        [
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "..............."
+        ]
+    ],
+    "labels": [
+        {
+            "at": [
+                4.0,
+                5.2,
+                0.6
+            ],
+            "text": "structure.qtcraft.deep_rock_station"
+        },
+        {
+            "at": [
+                4.0,
+                4.2,
+                1.2
+            ],
+            "text": "structure.qtcraft.deep_rock_station.ores"
+        },
+        {
+            "at": [
+                12.5,
+                4.6,
+                0.6
+            ],
+            "text": "structure.qtcraft.deep_rock_station.copper"
+        },
+        {
+            "at": [
+                12.5,
+                4.6,
+                2.6
+            ],
+            "text": "structure.qtcraft.deep_rock_station.iron"
+        },
+        {
+            "at": [
+                3.5,
+                2.6,
+                4.5
+            ],
+            "text": "structure.qtcraft.deep_rock_station.set"
+        },
+        {
+            "at": [
+                11.5,
+                4.2,
+                6.5
+            ],
+            "text": "structure.qtcraft.deep_rock_station.pool"
+        }
+    ]
+}

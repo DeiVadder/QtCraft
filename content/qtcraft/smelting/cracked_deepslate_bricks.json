@@ -1,0 +1,9 @@
+{
+    "name": "cracked_deepslate_bricks",
+    "input": "deepslate_bricks",
+    "result": {
+        "item": "cracked_deepslate_bricks"
+    },
+    "seconds": 10,
+    "experience": 0.1
+}

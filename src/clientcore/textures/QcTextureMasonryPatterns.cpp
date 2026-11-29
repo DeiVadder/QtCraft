@@ -141,13 +141,42 @@ Surface paintCarvedFiredBricks(const QcTextureSpec &spec, QPointF point)
     return {height, mixed(face, scaled(spec.secondary, 0.7), std::max(edge, frame))};
 }
 
-constexpr std::array<Entry, 6> surfaces = {{
+// Square tiles of four pixels: joints on the first pixel row and column of each, every tile with
+// its own tone and a slight tilt of its face.
+Surface squareTiles(const QcTextureSpec &spec, QPointF point)
+{
+    // The joints lie off the texture's border, so tiles wrap around it like inside it.
+    constexpr double tile = 4.0;
+    constexpr int tiles = size / 4;
+    const double x = point.x() + 2.0;
+    const double y = point.y() + 2.0;
+    const int column = static_cast<int>(std::floor(x / tile));
+    const int row = static_cast<int>(std::floor(y / tile));
+    const double inX = x - column * tile;
+    const double inY = y - row * tile;
+    const double edge = std::min({inX - 0.5, inY - 0.5, tile + 0.5 - inX, tile + 0.5 - inY});
+    const quint32 id = hashPixel(spec.seed + 1, column % tiles, row % tiles);
+    const double joint = 1.0 - smooth(0.35, 0.6, edge);
+    const double tilt = 0.25 * (unit(id >> 8) - 0.5) * (inX - inY);
+    const double cloud = fractal(spec.seed + 2, point, 4.0, 2);
+    const QColor face = scaled(spec.primary, 0.88 + 0.3 * unit(id) + 0.16 * cloud);
+    return {2.0 * smooth(0.3, 1.1, edge) + tilt, mixed(face, spec.secondary, joint)};
+}
+
+Surface paintCrackedSquareTiles(const QcTextureSpec &spec, QPointF point)
+{
+    return withCracks(spec, squareTiles(spec, point), point);
+}
+
+constexpr std::array<Entry, 8> surfaces = {{
     {Pattern::Ashlar, ashlar},
     {Pattern::CrackedAshlar, paintCrackedAshlar},
     {Pattern::CarvedAshlar, paintCarvedAshlar},
     {Pattern::FiredBricks, firedBricks},
     {Pattern::CrackedFiredBricks, paintCrackedFiredBricks},
     {Pattern::CarvedFiredBricks, paintCarvedFiredBricks},
+    {Pattern::SquareTiles, squareTiles},
+    {Pattern::CrackedSquareTiles, paintCrackedSquareTiles},
 }};
 
 } // namespace

@@ -8,6 +8,7 @@
 #include "worldgen/surface/QcSurfacePlanner.h"
 #include "worldgen/terrain/QcCaveCarver.h"
 #include "worldgen/terrain/QcColdEdges.h"
+#include "worldgen/terrain/QcDeepRock.h"
 #include "worldgen/terrain/QcGiantTreePlacer.h"
 #include "worldgen/terrain/QcNoise.h"
 #include "worldgen/terrain/QcPoolPlacer.h"
@@ -219,6 +220,10 @@ public:
     /*! Returns the sea level: the sea is filled with water up to the block below it (the water
         surface, \c {seaLevel() - 1}), the first air above the sea. */
     int seaLevel() const { return m_definitions.seaLevel; }
+    /*! Returns the caves (decisions E-1483, E-1484), for measurements. */
+    const QcCaveCarver &caves() const { return m_caves; }
+    /*! Returns the deep rock (decisions E-1481, E-1485), for measurements. */
+    const QcDeepRock &deepRock() const { return m_deepRock; }
 
 private:
     // The top block of a column with the terrain data `base` (its height possibly moved).
@@ -306,7 +311,6 @@ private:
     void fillColumn(QcChunk &chunk, int localX, int localZ, const Column &column) const;
     // Per column of the chunk (z * chunkSize + x), whether caves removed its top block.
     QList<bool> carvedColumns(const QcChunk &chunk, const QcTerrainColumnGrid &columns) const;
-    void placeOres(QcChunk &chunk, const QcTerrainColumnGrid &columns) const;
     // `carved`: per column of the chunk (z * chunkSize + x), whether caves removed its top block.
     // Columns under and around `village` (may be null) and the footprints of surface structures
     // (`structures`) get none.
@@ -330,6 +334,7 @@ private:
     quint64 m_seed = 0;
     QcTerrainDefinitions m_definitions;
     QcCaveCarver m_caves;
+    QcDeepRock m_deepRock;
     QcPoolPlacer m_pools;
     QcTerrainClimate m_climate;
     QcRiverField m_rivers;
