@@ -29,7 +29,10 @@ namespace {
 // model's 0.004 blocks per tick squared, slowing by 0.96 a tick, 0.75 times a particle's size.
 // A spawner's flame (decision E-1452) lives 12 to 44 ticks like the role model's
 // (there skewed towards short lives, here even), glows orange, is drawn as large as a drop so
-// that it shows against the cage, and stays where it starts.
+// that it shows against the cage, and stays where it starts. A petal of cherry leaves (decision
+// E-1492) lives 300 ticks and ends on the ground like the role model's, which falls with 7.5e-4
+// blocks per tick squared from rest: through the 3 to 5 blocks below a crown about 0.8 metres per
+// second on average, here sinking evenly at that speed; its pink is our own, a petal's size.
 constexpr auto looks = std::to_array<QcParticleLook>({
     {0.22f, 0.21f, 0.21f, 0.0f, 10, 50, 0.45, 0.15, 0},
     {0.73f, 0.69f, 0.76f, 0.55f, 20, 100, 0.25, 0.6, 0},
@@ -44,6 +47,7 @@ constexpr auto looks = std::to_array<QcParticleLook>({
     {1.0f, 0.85f, 0.45f, 1.0f, 8, 16, 0.6, 0.0, 0, 1, 0.91},
     {1.0f, 1.0f, 1.0f, 0.0f, 8, 40, 0.0, 0.0, 0, 3, 0.96, 1.6},
     {1.0f, 0.55f, 0.15f, 1.0f, 12, 44, 0.0, 0.03, 0, 3, 0.96},
+    {0.89f, 0.45f, 0.64f, 0.0f, 300, 300, 0.8, 0.35, 0, 1, 1.0, 0.0, true},
 });
 static_assert(looks.size() == qcParticleKindCount);
 
@@ -372,6 +376,9 @@ std::optional<QcAtmosphereParticles::Particle> QcAtmosphereParticles::moved(Part
         particle.velocity.y += shape.lift * seconds;
         particle.velocity = particle.velocity * std::pow(shape.drag, seconds / QcPhysics::tickDuration);
         particle.position = particle.position + (QcVec3{sway, -shape.sink, across} + particle.velocity) * seconds;
+        if (shape.endsOnSolid && isSolid(world, particle.position)) {
+            return std::nullopt;
+        }
         return particle;
     }
 

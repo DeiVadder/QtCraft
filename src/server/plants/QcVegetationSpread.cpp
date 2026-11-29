@@ -85,7 +85,9 @@ QList<QcPlacedBlock> QcVegetationSpread::spread(const QcServerWorld &world, QcBl
         if (table.isEmpty()) {
             continue;
         }
-        const QcBlockId plant = table.pick(random.generateDouble()).block;
+        const QcVegetationTable::Plant &chosen = table.pick(random.generateDouble());
+        // A plant of random state draws it (pink petals, decision E-1492); the others draw nothing more.
+        const QcBlockId plant = chosen.states.isEmpty() ? chosen.block : chosen.stateFor(random.generateDouble());
         if (QcBlockRules::isSupported(world, *end, plant)) {
             plantings.append({*end, plant});
             planned.insert(*end);

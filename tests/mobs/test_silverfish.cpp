@@ -61,13 +61,13 @@ private:
     }
 
     // The mountain biomes of the current generator version, where the veins lie (the biomes of the
-    // ore; decision E-1461).
+    // ore; decisions E-1461 and E-1493).
     static const QStringList &mountainBiomes()
     {
-        static const QStringList biomes{u"qtcraft:mountains"_s,          u"qtcraft:windy_hills"_s,   u"qtcraft:windy_gravel_hills"_s,
-                                        u"qtcraft:windy_wooded_hills"_s, u"qtcraft:mountain_meadow"_s, u"qtcraft:spruce_grove"_s,
-                                        u"qtcraft:snow_slope"_s,         u"qtcraft:jagged_summit"_s, u"qtcraft:ice_summit"_s,
-                                        u"qtcraft:stone_summit"_s};
+        static const QStringList biomes{u"qtcraft:mountains"_s,       u"qtcraft:windy_hills"_s,     u"qtcraft:windy_gravel_hills"_s,
+                                        u"qtcraft:windy_wooded_hills"_s, u"qtcraft:mountain_meadow"_s, u"qtcraft:cherry_grove"_s,
+                                        u"qtcraft:spruce_grove"_s,      u"qtcraft:snow_slope"_s,      u"qtcraft:jagged_summit"_s,
+                                        u"qtcraft:ice_summit"_s,        u"qtcraft:stone_summit"_s};
         return biomes;
     }
 

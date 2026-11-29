@@ -12,7 +12,7 @@ namespace {
 
 constexpr auto kindNames = std::to_array<QStringView>({u"ash", u"white_ash", u"crimson_spore", u"warped_spore", u"soul", u"dripping_lava",
                                                       u"dripping_tear", u"dragon_breath", u"end_rod", u"smoke", u"firework_spark",
-                                                      u"entity_effect", u"flame"});
+                                                      u"entity_effect", u"flame", u"cherry_leaves"});
 static_assert(kindNames.size() == qcParticleKindCount);
 constexpr auto fromNames = std::to_array<QStringView>({u"top", u"bottom", u"faces", u"through", u"inside"});
 static_assert(fromNames.size() == static_cast<std::size_t>(QcParticleEmitter::From::Inside) + 1);

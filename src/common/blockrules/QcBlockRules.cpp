@@ -270,6 +270,29 @@ SlabOutcome slabOutcome(const QcBlockAccess &world, QcBlockId state, const Aim &
     return {std::nullopt, existing && content.isSameBlock(*existing, state)};
 }
 
+// A block with the state `amount` (pink petals, decision E-1492) placed onto one of its kind that is
+// not full adds one to it, as in the role model: aimed at it or at the cell it lies in. A full one
+// is in the way like any block.
+std::optional<QcPlacedBlock> addedAmount(const QcBlockAccess &world, QcBlockId state, QcBlockPos clicked, QcBlockFace face)
+{
+    const QcContentRegistry &content = world.content();
+    const QcBlockProperty *amount = content.block(state).property(u"amount"_s);
+    if (!amount) {
+        return std::nullopt;
+    }
+    for (const QcBlockPos pos : {clicked, qcNeighbour(clicked, face)}) {
+        const std::optional<QcBlockId> existing = world.blockAt(pos);
+        if (!existing || !content.isValidBlock(*existing) || !content.isSameBlock(*existing, state)) {
+            continue;
+        }
+        const qsizetype index = amount->values.indexOf(content.property(*existing, u"amount"_s));
+        if (index >= 0 && index + 1 < amount->values.size()) {
+            return QcPlacedBlock{pos, content.withProperty(*existing, u"amount"_s, amount->values[index + 1])};
+        }
+    }
+    return std::nullopt;
+}
+
 // `state` with facing, slab type, half and attach set from the view and the clicked face;
 // std::nullopt when one of the values is not allowed.
 [[nodiscard]] std::optional<QcBlockId> orientedState(const QcContentRegistry &content, QcBlockId state, const QString &facing,
@@ -410,6 +433,9 @@ bool pairSupported(const QcBlockAccess &world, QcBlockPos pos, QcBlockId id)
     // Upper or lower half from the clicked face, or from the height of the hit on a side face.
     const bool upper = face == QcBlockFace::Down || (face != QcBlockFace::Up && aim.hit.y > 0.5);
 
+    if (const std::optional<QcPlacedBlock> added = addedAmount(world, state, clicked, face)) {
+        return added;
+    }
     const SlabOutcome slab = slabOutcome(world, state, {clicked, face, aim.hit, aim.yaw, aim.pitch});
     if (slab.doubled || slab.blocked) {
         return slab.doubled;

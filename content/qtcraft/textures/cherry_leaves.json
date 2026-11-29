@@ -1,0 +1,8 @@
+{
+    "name": "cherry_leaves",
+    "pattern": "leaves",
+    "primary": "#eda9cb",
+    "secondary": "#d97fad",
+    "variation": 0.12,
+    "seed": 15006
+}

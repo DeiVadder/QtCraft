@@ -43,11 +43,12 @@ void QcTreeLayout::log(QcBlockPos pos, QcBlockId block, bool holdsVines)
     remember(pos, holdsVines && placed ? trunkVineChance : 0.0);
 }
 
-void QcTreeLayout::leaf(QcBlockPos pos, QcBlockId block, bool holdsVines)
+bool QcTreeLayout::leaf(QcBlockPos pos, QcBlockId block, bool holdsVines)
 {
     // A leaf refused by what stands there holds no vines.
     const bool placed = m_put(pos, block, true);
     remember(pos, placed ? (holdsVines ? leafVineChance : m_leafVineChance) : 0.0);
+    return placed;
 }
 
 void QcTreeLayout::remember(QcBlockPos pos, double vineChance)

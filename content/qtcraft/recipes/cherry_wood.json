@@ -1,0 +1,15 @@
+{
+    "name": "cherry_wood",
+    "type": "shaped",
+    "pattern": [
+        "##",
+        "##"
+    ],
+    "key": {
+        "#": "cherry_log"
+    },
+    "result": {
+        "item": "cherry_wood",
+        "count": 3
+    }
+}

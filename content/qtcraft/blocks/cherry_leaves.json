@@ -1,0 +1,49 @@
+{
+    "name": "cherry_leaves",
+    "sound": "grass",
+    "render": "cutout",
+    "lightOpacity": 1,
+    "hardness": 0.2,
+    "particles": [
+        {
+            "kind": "cherry_leaves",
+            "chance": 0.1,
+            "from": "bottom"
+        }
+    ],
+    "drops": [
+        {
+            "item": "cherry_sapling",
+            "fortune": {
+                "chances": [
+                    0.05,
+                    0.0625,
+                    0.083333336,
+                    0.1
+                ]
+            }
+        },
+        {
+            "item": "stick",
+            "count": 1,
+            "maxCount": 2,
+            "fortune": {
+                "chances": [
+                    0.02,
+                    0.022222223,
+                    0.025,
+                    0.033333335,
+                    0.1
+                ]
+            }
+        }
+    ],
+    "flammable": {
+        "ignite": 30,
+        "burn": 60
+    },
+    "textures": {
+        "all": "cherry_leaves"
+    },
+    "silkTouch": true
+}

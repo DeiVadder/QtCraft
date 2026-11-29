@@ -8623,3 +8623,79 @@ Werte (Quelle überall: das Vorbild, Java 1.21, `VillagerTrades.LIBRARIAN`, aus 
 - **Auslöser `player_hurt_entity`** (Bedingungen `entity`, `projectile`): Ein Schlag oder Schuss des Spielers, der ein Wesen trifft (nicht in dessen kurzer Unverwundbarkeit), wie im Vorbild. Zielübung verlangt `"projectile": "arrow"` (nur der einfache Pfeil; im Vorbild jeder aus `#arrows`, dafür kennt die Bedingung keine Tags — offen).
 - **Bedingung `minDistance`** an `entity_killed`: Blöcke waagrecht vom Spieler zum Wesen beim Tod, mindestens (Vorbild `distance.horizontal.min` 50; sicher). Der Server misst sie beim Tod (`tellGuide` in `QcServerCombat`), gleich ob Schlag oder Schuss.
 - **Texte:** „Take Aim“/„Zielübung“ und „Sniper Duel“/„Scharfschützenduell“ (Vorbild-Namen auf Deutsch eigene Übersetzung). **Tests:** `test_bow_enchantments::bowAdvancements` (Treffer gibt Zielübung, Tod aus 3 Blöcken kein Duell, aus 52 Blöcken schon).
+
+## E-1490 Kirschbaum nach Vorbild, breite Bäume je Zelle (Paket 100.3) — `QcCherryCrown`, `QcTreeShape::Crown::Cherry`, `QcGiantTreePlacer::Kind::Wide`, `QcTerrainDefinitions::Biome::wideTrees` — `QcTreeShape::build`, `QcTerrainGenerator`, `QcShowcaseTreeArea`
+
+- **Form** (`"shape": "cherry"`, `QcCherryCrown::build`): wie `CherryTrunkPlacer` und `CherryFoliagePlacer` des Vorbilds (Java 1.21, `TreeFeatures.CHERRY`). Der Stamm teilt sich in ein bis drei Äste (gleich wahrscheinlich); jeder Ast geht ein Stück liegend hinaus und steigt dann gebogen zum Ende auf, dort sitzt eine Krone aus fünf Reihen (Radius 1, 2, 3, 3, 2 von zwei über bis zwei unter der Mitte) mit Löchern am Rand und Blättern, die von den unteren beiden Reihen hängen. Bei drei Ästen geht der Stamm bis oben durch und trägt die dritte Krone.
+- **Zufall:** Die Ziehungen eines Baums laufen nacheinander aus `qcPositionRandom` (Samen des Baums, Basis, laufender Zähler), Löcher und hängende Blätter je Zelle aus einem eigenen Salz: dieselbe Lage gibt denselben Baum in jedem Chunk.
+- **Äste als Stamm:** Astblöcke gehen wie der Stamm ein (`QcTreeLayout::log`, auch durch Blätter eines Nachbarn), damit jede Krone ihren Stamm innerhalb von `QcPlantManager::leafReach` behält (`test_cherry_grove`: kein Blatt ohne Stamm in Reichweite, auch über Chunk-Grenzen). Das Vorbild setzt Astblöcke nur in Luft oder ersetzbare Blöcke; bei uns schieben sie sich an steilen Hängen auch in den Boden (selten, hingenommen).
+- **Breite Bäume:** Ein Kirschbaum reicht bis 8 Blöcke zur Seite (Ast bis 5, Krone 3), weiter als der Rand der Spalten-Features (`QcTerrainColumnGrid::featureMargin` 3). Er wird wie die Riesenbäume (E-822) je Zelle gesetzt: `QcGiantTreePlacer` mit `Kind::Wide`, Zelle 5 × 5 Spalten, Reichweite 8, Salz `#wide trees`, Chance je Zelle = Dichte des Features × 25. Ein `nest` des Features hängt mit der Chance `beeNests` des Bioms ein Bienennest an den Stamm (`QcTreeNests`). Nur Biome der Version setzen breite Bäume (`maxWideChance` über die Biome mit `inVersion`): Version 1–3 fragen keine Zelle, bleiben bitgleich und kosten nichts mehr.
+- **Setzling:** wächst über `QcPlantManager` wie jeder Baum (Stamm und Äste brauchen Platz, Blätter füllen nur Freies); Vorführwelt: Baumfläche mit Platz `2 · reach + 1` (`QcShowcaseTreeArea::plotOf`).
+
+| Wert | alt | neu | Quelle |
+|---|---|---|---|
+| Stammhöhe | – | 7–8 | `CherryTrunkPlacer(7, 1, 0)` |
+| Äste | – | 1, 2 oder 3 (je 1/3) | `branchCount` gleichverteilt 1–3 |
+| Astlänge | – | 2–4 (+1, wenn er unter seinem Start endet oder der Stamm weitergeht) | `branchHorizontalLength` 2–4 |
+| Astansatz | – | erster 4 oder 3 unter der Spitze, zweiter 4 darunter (+1, wenn nicht über dem ersten) | `branchStartOffsetFromTop` −4 bis −3 |
+| Astende | – | 1 oder 0 unter der Spitze | `branchEndOffsetFromTop` −1 bis 0 |
+| Kronenradius | – | 3 (Reihen 1, 2, 3, 3, 2) | `CherryFoliagePlacer` Radius 4, Höhe 5 |
+| Löcher | – | 0,25 am Rand der breiten unteren Reihe, 0,25 nahe den Ecken | `wideBottomLayerHoleChance` 0,25, `cornerHoleChance` 0,25 |
+| Hängende Blätter | – | 1/6, Verlängerung 1/3, Manhattan-Abstand < 7 | `hangingLeavesChance` 0,1667, `hangingLeavesExtensionChance` 0,333 |
+| Setzling | – | 90–240 s, auf Gras und Erde | wie Eiche (eigener Wert) |
+
+## E-1491 Kirschholz-Satz (Paket 100.3) — `cherry_log.json`, `materials/cherry.json`, `cherry_boat.json`
+
+- **Blöcke** wie die anderen Hölzer (Vorlage Dschungel, E-822): Stamm, Holz, entrindeter Stamm und entrindetes Holz, Bretter, Blätter, Setzling, Tür, Falltür, Schild; aus dem Material `cherry` (Art `wood`) Treppe, Stufe, senkrechte Stufe, Zaun, Zauntor, Knopf, Druckplatte. Hängeschilder gibt es bei keinem Holz, also auch hier nicht. **Boot** `cherry_boat` (Rezept wie die anderen Boote, Vorführung in `structures/boats.json`).
+- **Rezepte:** vier Bretter aus jedem der vier Stämme (`#cherry_logs` des Vorbilds: Stamm, Holz, entrindet), Holz aus vier Stämmen, Holzkohle aus allen vier; rosa Farbstoff aus Blütenblättern (1 → 1, Vorbild).
+- **Texturen** prozedural (Samen ab 15001): Rinde dunkel weinrot (#3d2129/#2a161d), Holz und Bretter blass rosa (#e4b6a8/#c9938a), Blätter rosa (#eda9cb/#d97fad); eigene Farben nach dem Eindruck des Vorbilds.
+
+| Wert | alt | neu | Quelle |
+|---|---|---|---|
+| Härte Stamm, Holz, Bretter | – | 2 | Vorbild 2 (wie alle Hölzer) |
+| Härte Tür, Falltür | – | 3 (wie Dschungel) | Vorbild 3 |
+| Härte Blätter | – | 0,2 | Vorbild 0,2 |
+| Brennbarkeit Stamm / Bretter | – | 5/5, 5/20 | Vorbild wie alle Hölzer |
+| Setzling aus Blättern | – | 0,05 / 0,0625 / 0,0833 / 0,1 (Glück 0–3) | Vorbild `NORMAL_LEAVES_SAPLING_CHANCES` |
+| Stöcke aus Blättern | – | wie Eiche (0,02 …) | Vorbild |
+| Brenndauer Stamm / Setzling | – | 15 s / 5 s | Vorbild 300 / 100 Ticks |
+
+## E-1492 Kirschblätter-Teilchen und Blütenblätter (Paket 100.3) — `QcParticleKind::CherryLeaves`, `QcParticleLook::endsOnSolid`, `QcBlockRules::placement`, `QcServerPlants::growAmount`, `QcWeightedBlockName::randomState`, `QcVegetationTable::Plant::states` — `QcAtmosphereParticles::moved`, `QcVegetationPatchPlacer`, `QcVegetationSpread`, `QcProtocol::version`
+
+- **Teilchen:** Kirschblätter geben Blütenblätter ab (`"particles": [{"kind": "cherry_leaves", "chance": 0.1, "from": "bottom"}]`, E-1121): sie treiben langsam nach unten, leben bis 300 Ticks und verschwinden, sobald sie einen festen Block erreichen (`endsOnSolid`, neu im Aussehen der Teilchen). Neue Art `cherry_leaves` in `QcParticleKind` (14 Arten): die Art geht als Zahl über die Leitung, also **Protokoll 125** (124 gehört Paket 95.4).
+- **Blütenblätter `pink_petals`:** flach am Boden, Zustände `facing` (vier Seiten) und `amount` 1–4 (Form: je Büschel ein Viertel des Blocks, gedreht mit `facing`). Ein Blütenblatt, das auf Blütenblätter gesetzt wird (auf sie gezielt oder auf den Boden darunter), erhöht `amount` bis 4 (`QcBlockRules::placement`, allgemein für Blöcke mit dem Zustand `amount`). Knochenmehl erhöht um eins, bei 4 fällt ein Blütenblatt als Item heraus (`QcServerPlants::growAmount`), wie im Vorbild. Abgebaut fällt je Büschel ein Item (Drops mit `when` auf `amount`). Rosa Farbstoff 1:1.
+- **Zufälliger Zustand beim Generieren:** Ein Pflanzeneintrag mit `"randomState": true` setzt einen zufälligen Zustand seines Blocks (alle Eigenschaften), gezogen aus der Spalte (`qcPositionRandom`); Knochenmehl ebenso. So liegen Blütenblätter in 1–4 Büscheln in allen Richtungen wie im Vorbild (`flower_cherry`: zufällige Anzahl und Richtung).
+
+| Wert | alt | neu | Quelle |
+|---|---|---|---|
+| Teilchen je Blatt | – | 0,1 je Abtastung, unter dem Blatt | `CherryLeavesBlock`: 1 von 10 je `animateTick`, unter einem nicht vollen Block |
+| Lebensdauer, Schwerkraft | – | 300 Ticks, langsam fallend, endet am Boden | `FallingLeavesParticle`: 300 Ticks, Schwerkraft 7,5·10⁻⁴, entfernt am Boden |
+| Büschel je Block | – | 1–4 | Vorbild `flower_amount` 1–4 |
+| Härte, Brennbarkeit | – | 0, 60/100 | Vorbild 0, Blumen 60/100 |
+| Knochenmehl | – | +1, bei 4 ein Item | Vorbild `PinkPetalsBlock.performBonemeal` |
+
+## E-1493 Kirschhain im Hangband (Paket 100.3, Oberwelt-Version 4) — `cherry_grove.json`, `test_cherry_grove` — `QcClimateBiomes`
+
+- **Lage:** im Hangband der Ketten (Zerklüftung 0,82) neben Bergwiese, Hain und Schneehang (E-1461), warm und trocken: Temperatur 0,62, Feuchte 0,28 (Vorbild: Kirschhain wie Wiese bei Temperatur 0,5, auf unserer Skala zwischen Bergwiese 0,55 und Steingipfel 0,7; trockener als die Wiese, damit beide Platz haben). Nur Version 4 (`firstVersion` 4).
+- **Höhe** Basis 102, Schwankung 10, `steepSlope` 4 (wie die Bergwiese, etwas tiefer; Vorbild: Kirschhain in der Höhe der Wiese). Oberfläche Gras auf Erde, steil Stein, unter Wasser und am Ufer Kies.
+- **Pflanzen:** Kirschbäume Dichte 0,025 je Spalte, Bienennester 0,05 je Baum; Gras 0,3; Blütenblätter 0,15 verstreut und in Flecken (Chance 0,9 je Zelle, 96 Versuche, Radius 7).
+- **Inhalt, der Gebirgsbiome nennt:** silberfischverseuchter Stein (Vorbild: `meadowOrCherryGrove` fügt ihn hinzu), Lavaseen, große Portalruinen, Lachs, Eingänge der Minenschächte (0,8): zusätzlich der Kirschhain.
+
+| Wert | alt | neu | Quelle |
+|---|---|---|---|
+| Bäume je Spalte | – | 0,025 (6,4 je Chunk) | Vorbild 10 Versuche je Chunk = 0,039 je Spalte; viele scheitern, weil die Höhenkarte auf den Kronen früherer Bäume landet (Setzling überlebt dort nicht). Mit 0,0395 schloss sich das Dach überall (Bild), 0,025 lässt Lücken mit Boden und Blütenblättern |
+| Bienennester | – | 0,05 | Vorbild `cherry_bees_005` |
+| Gras | – | 0,3 | Vorbild `patch_grass_plain` (eigener Wert) |
+| Blütenblätter | – | 0,15 + Flecken 0,9 | Vorbild `flower_cherry` (96 Versuche, Radius 6–7; eigene Dichte) |
+| Kartenfarbe | – | #eaa9c8 | eigene |
+
+- **Anteil:** `test_cherry_grove` sucht für feste Seeds 42, 7 und einen Zufalls-Seed (E-846) den ersten Hain auf Land und prüft Bäume, Blätter mit Stamm in Reichweite und Blütenblätter in mindestens 8 Zuständen. Version 3 hat keine breiten Bäume.
+
+## E-1494 Vorführstation, Handbuch, Tests und Aufnahmen (Paket 100.3) — `cherry_station.json`, `test_pink_petals`, `test_cherry_grove` — `QcProtocol::version`
+
+- **Station `cherry_station`** (Showcase, Reihenfolge 127, 13 × 9): eine Hütte aus dem Holz-Satz (Stamm, Bretter, Tür, Falltür, Knopf, Druckplatte, senkrechte Stufe, entrindete Balken, Dach aus Treppen und Stufen), Zaun mit Tor, Schild, Blütenblätter in 1–4 Büscheln, ein Setzling und ein kleiner Baum, Schilder mit den Namen. Die Baumfläche der Vorführwelt zeigt den Kirschbaum (E-1490).
+- **Handbuch und Texte:** Namen und Beschreibungen in `en.json`/`de.json` und `en.handbook.json`/`de.handbook.json` (Biom, Baum, alle Blöcke, Boot); `docs/handbook` neu erzeugt.
+- **Protokoll:** 125 (neue Teilchenart, E-1492).
+- **Neu aufgenommen:** `test_generator_versions` Version 4 (darwin-arm64; alle neun Reihen, Versionen 1–3 unverändert); `test_texture_base_hash` (darwin-arm64, neue Texturen); `test_village_plan_hash` Seeds 42/7/20261017 mit 152/152/161 statt 150/151/161 Dörfern (der Kirschhain liegt tiefer als Schneehang und Hain, dort finden einige Dörfer Platz; Hashes neu).
+- **Geänderte Tests:** `test_building` (Kirsche in den Holzlisten), `test_handbook` (Kirschbretter in der Gruppe der Bretter), `test_silverfish` (Kirschhain in der Liste der Gebirgsbiome). Neu: `test_cherry_grove`, `test_pink_petals`.
+- **Bilder zur Abnahme:** `docs/screenshots/100-3-grove.jpg` (Hain von oben, Seed 42 bei 0 −448), `100-3-tree.jpg` (Baum der Vorführwelt), `100-3-petals.jpg` (Blütenblätter 1–4), `100-3-wood-set.jpg` (Station).

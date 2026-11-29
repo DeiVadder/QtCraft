@@ -174,15 +174,16 @@ private:
 private slots:
     // Generator version 4 with river valleys and wider chains (decision E-1440): 165/166/169 villages
     // before, fewer now, since more land is mountains; the large plains house with a lectern
-    // (decision E-1467).
+    // (decision E-1467); the cherry grove on the slopes, lower than the snow slope, makes room for
+    // a few more (decision E-1493).
     void plansStayTheSame_data()
     {
         QTest::addColumn<qint64>("seed");
         QTest::addColumn<QByteArray>("expected");
         QTest::addColumn<int>("expectedVillages");
-        QTest::newRow("seed 42") << qint64{42} << QByteArray("21f68178309d7aa529570c528a14932c0724ada8fb1afb7f738478af165cf8f5") << 150;
-        QTest::newRow("seed 7") << qint64{7} << QByteArray("624e9938f56862c5509ef040788f62ae09e23aaef5d625790372ea4b7b591205") << 151;
-        QTest::newRow("seed 20261017") << qint64{20261017} << QByteArray("3c587608f94c1f94d6669024c0955ab4ac8b5a23e028e43c8263e862905224ba") << 161;
+        QTest::newRow("seed 42") << qint64{42} << QByteArray("72e271ee2231d1ae6e82adda5dfa7405caef4aa06f9cca8d81bc0ca6406e7e64") << 152;
+        QTest::newRow("seed 7") << qint64{7} << QByteArray("7029f5141fa3c32c341c437b5cac32b8579ebfb1fcd8e7397c9808263ec347ad") << 152;
+        QTest::newRow("seed 20261017") << qint64{20261017} << QByteArray("0d82ade3c583f03cc2971ac624ceec0d56793c60a663a8de819d2dd340f129f6") << 161;
     }
 
     void plansStayTheSame()

@@ -7,6 +7,7 @@
 
 qc_add_test(test_noise SOURCES terrain/test_noise.cpp LIBRARIES qc_worldgen)
 qc_add_test(test_giant_trees SOURCES terrain/test_giant_trees.cpp LIBRARIES qc_server TIMEOUT 300)
+qc_add_test(test_cherry_grove SOURCES terrain/test_cherry_grove.cpp LIBRARIES qc_server TIMEOUT 300)
 qc_add_test(test_biome_distribution SOURCES terrain/test_biome_distribution.cpp LIBRARIES qc_base_content qc_worldgen TIMEOUT 300)
 # The terrain tests spend most of their time in the noise, which Clang/GCC debug and sanitizer
 # builds optimise (decision E-900); MSVC debug builds do not and keep the limits from before. The

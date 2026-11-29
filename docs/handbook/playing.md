@@ -341,7 +341,7 @@ A boat has a seat in front for one creature. A creature that touches a boat with
 
 **See also**
 
-[Oak Boat](items.md#item-qtcraft-oak_boat), [Birch Boat](items.md#item-qtcraft-birch_boat), [Spruce Boat](items.md#item-qtcraft-spruce_boat), [Jungle Boat](items.md#item-qtcraft-jungle_boat), [Packed ice](blocks.md#block-qtcraft-packed_ice)
+[Oak Boat](items.md#item-qtcraft-oak_boat), [Birch Boat](items.md#item-qtcraft-birch_boat), [Spruce Boat](items.md#item-qtcraft-spruce_boat), [Jungle Boat](items.md#item-qtcraft-jungle_boat), [Cherry Boat](items.md#item-qtcraft-cherry_boat), [Packed ice](blocks.md#block-qtcraft-packed_ice)
 
 ### <a id="chapter-qtcraft-signal"></a>Signal Dust
 

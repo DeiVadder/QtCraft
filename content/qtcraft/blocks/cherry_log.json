@@ -1,0 +1,28 @@
+{
+    "name": "cherry_log",
+    "tags": [
+        "logs"
+    ],
+    "sound": "wood",
+    "hardness": 2.0,
+    "tool": "axe",
+    "shape": "pillar",
+    "states": {
+        "axis": [
+            "y",
+            "x",
+            "z"
+        ]
+    },
+    "flammable": {
+        "ignite": 5,
+        "burn": 5
+    },
+    "textures": {
+        "top": "cherry_log_top",
+        "bottom": "cherry_log_top",
+        "side": "cherry_log"
+    },
+    "fuelSeconds": 15,
+    "strippedInto": "stripped_cherry_log"
+}

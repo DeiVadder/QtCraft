@@ -18,7 +18,7 @@ Schlägt Holz schneller.
 | Abbaugeschwindigkeit | × 8 |
 | Haltbarkeit | 1561 Benutzungen |
 | Angriffsschaden | 5 Lebenspunkte |
-| Entrindet | [Birkenstamm](blocks.md#block-qtcraft-birch_log), [Birkenholz](blocks.md#block-qtcraft-birch_wood), [Karmesinhyphen](blocks.md#block-qtcraft-crimson_hyphae), [Karmesinstamm](blocks.md#block-qtcraft-crimson_stem), [Dschungelstamm](blocks.md#block-qtcraft-jungle_log), [Dschungelholz](blocks.md#block-qtcraft-jungle_wood), [Eichenstamm](blocks.md#block-qtcraft-oak_log), [Eichenholz](blocks.md#block-qtcraft-oak_wood), [Fichtenstamm](blocks.md#block-qtcraft-spruce_log), [Fichtenholz](blocks.md#block-qtcraft-spruce_wood), [Wirrhyphen](blocks.md#block-qtcraft-warped_hyphae), [Wirrstamm](blocks.md#block-qtcraft-warped_stem) |
+| Entrindet | [Birkenstamm](blocks.md#block-qtcraft-birch_log), [Birkenholz](blocks.md#block-qtcraft-birch_wood), [Kirschstamm](blocks.md#block-qtcraft-cherry_log), [Kirschholz](blocks.md#block-qtcraft-cherry_wood), [Karmesinhyphen](blocks.md#block-qtcraft-crimson_hyphae), [Karmesinstamm](blocks.md#block-qtcraft-crimson_stem), [Dschungelstamm](blocks.md#block-qtcraft-jungle_log), [Dschungelholz](blocks.md#block-qtcraft-jungle_wood), [Eichenstamm](blocks.md#block-qtcraft-oak_log), [Eichenholz](blocks.md#block-qtcraft-oak_wood), [Fichtenstamm](blocks.md#block-qtcraft-spruce_log), [Fichtenholz](blocks.md#block-qtcraft-spruce_wood), [Wirrhyphen](blocks.md#block-qtcraft-warped_hyphae), [Wirrstamm](blocks.md#block-qtcraft-warped_stem) |
 
 **Herstellung**
 
@@ -232,7 +232,7 @@ Schlägt Holz schneller.
 | Abbaugeschwindigkeit | × 6 |
 | Haltbarkeit | 250 Benutzungen |
 | Angriffsschaden | 4,5 Lebenspunkte |
-| Entrindet | [Birkenstamm](blocks.md#block-qtcraft-birch_log), [Birkenholz](blocks.md#block-qtcraft-birch_wood), [Karmesinhyphen](blocks.md#block-qtcraft-crimson_hyphae), [Karmesinstamm](blocks.md#block-qtcraft-crimson_stem), [Dschungelstamm](blocks.md#block-qtcraft-jungle_log), [Dschungelholz](blocks.md#block-qtcraft-jungle_wood), [Eichenstamm](blocks.md#block-qtcraft-oak_log), [Eichenholz](blocks.md#block-qtcraft-oak_wood), [Fichtenstamm](blocks.md#block-qtcraft-spruce_log), [Fichtenholz](blocks.md#block-qtcraft-spruce_wood), [Wirrhyphen](blocks.md#block-qtcraft-warped_hyphae), [Wirrstamm](blocks.md#block-qtcraft-warped_stem) |
+| Entrindet | [Birkenstamm](blocks.md#block-qtcraft-birch_log), [Birkenholz](blocks.md#block-qtcraft-birch_wood), [Kirschstamm](blocks.md#block-qtcraft-cherry_log), [Kirschholz](blocks.md#block-qtcraft-cherry_wood), [Karmesinhyphen](blocks.md#block-qtcraft-crimson_hyphae), [Karmesinstamm](blocks.md#block-qtcraft-crimson_stem), [Dschungelstamm](blocks.md#block-qtcraft-jungle_log), [Dschungelholz](blocks.md#block-qtcraft-jungle_wood), [Eichenstamm](blocks.md#block-qtcraft-oak_log), [Eichenholz](blocks.md#block-qtcraft-oak_wood), [Fichtenstamm](blocks.md#block-qtcraft-spruce_log), [Fichtenholz](blocks.md#block-qtcraft-spruce_wood), [Wirrhyphen](blocks.md#block-qtcraft-warped_hyphae), [Wirrstamm](blocks.md#block-qtcraft-warped_stem) |
 
 **Herstellung**
 
@@ -446,7 +446,7 @@ Sehr schnell, aber weich: nach wenigen Einsätzen verbraucht und nur so stark wi
 | Abbaugeschwindigkeit | × 12 |
 | Haltbarkeit | 32 Benutzungen |
 | Angriffsschaden | 3,5 Lebenspunkte |
-| Entrindet | [Birkenstamm](blocks.md#block-qtcraft-birch_log), [Birkenholz](blocks.md#block-qtcraft-birch_wood), [Karmesinhyphen](blocks.md#block-qtcraft-crimson_hyphae), [Karmesinstamm](blocks.md#block-qtcraft-crimson_stem), [Dschungelstamm](blocks.md#block-qtcraft-jungle_log), [Dschungelholz](blocks.md#block-qtcraft-jungle_wood), [Eichenstamm](blocks.md#block-qtcraft-oak_log), [Eichenholz](blocks.md#block-qtcraft-oak_wood), [Fichtenstamm](blocks.md#block-qtcraft-spruce_log), [Fichtenholz](blocks.md#block-qtcraft-spruce_wood), [Wirrhyphen](blocks.md#block-qtcraft-warped_hyphae), [Wirrstamm](blocks.md#block-qtcraft-warped_stem) |
+| Entrindet | [Birkenstamm](blocks.md#block-qtcraft-birch_log), [Birkenholz](blocks.md#block-qtcraft-birch_wood), [Kirschstamm](blocks.md#block-qtcraft-cherry_log), [Kirschholz](blocks.md#block-qtcraft-cherry_wood), [Karmesinhyphen](blocks.md#block-qtcraft-crimson_hyphae), [Karmesinstamm](blocks.md#block-qtcraft-crimson_stem), [Dschungelstamm](blocks.md#block-qtcraft-jungle_log), [Dschungelholz](blocks.md#block-qtcraft-jungle_wood), [Eichenstamm](blocks.md#block-qtcraft-oak_log), [Eichenholz](blocks.md#block-qtcraft-oak_wood), [Fichtenstamm](blocks.md#block-qtcraft-spruce_log), [Fichtenholz](blocks.md#block-qtcraft-spruce_wood), [Wirrhyphen](blocks.md#block-qtcraft-warped_hyphae), [Wirrstamm](blocks.md#block-qtcraft-warped_stem) |
 
 **Herstellung**
 
@@ -669,7 +669,7 @@ Schlägt Holz schneller.
 | Haltbarkeit | 59 Benutzungen |
 | Angriffsschaden | 3,5 Lebenspunkte |
 | Brennt als Brennstoff | 10 s: [Brennstoffe](tables.md#table-fuels) |
-| Entrindet | [Birkenstamm](blocks.md#block-qtcraft-birch_log), [Birkenholz](blocks.md#block-qtcraft-birch_wood), [Karmesinhyphen](blocks.md#block-qtcraft-crimson_hyphae), [Karmesinstamm](blocks.md#block-qtcraft-crimson_stem), [Dschungelstamm](blocks.md#block-qtcraft-jungle_log), [Dschungelholz](blocks.md#block-qtcraft-jungle_wood), [Eichenstamm](blocks.md#block-qtcraft-oak_log), [Eichenholz](blocks.md#block-qtcraft-oak_wood), [Fichtenstamm](blocks.md#block-qtcraft-spruce_log), [Fichtenholz](blocks.md#block-qtcraft-spruce_wood), [Wirrhyphen](blocks.md#block-qtcraft-warped_hyphae), [Wirrstamm](blocks.md#block-qtcraft-warped_stem) |
+| Entrindet | [Birkenstamm](blocks.md#block-qtcraft-birch_log), [Birkenholz](blocks.md#block-qtcraft-birch_wood), [Kirschstamm](blocks.md#block-qtcraft-cherry_log), [Kirschholz](blocks.md#block-qtcraft-cherry_wood), [Karmesinhyphen](blocks.md#block-qtcraft-crimson_hyphae), [Karmesinstamm](blocks.md#block-qtcraft-crimson_stem), [Dschungelstamm](blocks.md#block-qtcraft-jungle_log), [Dschungelholz](blocks.md#block-qtcraft-jungle_wood), [Eichenstamm](blocks.md#block-qtcraft-oak_log), [Eichenholz](blocks.md#block-qtcraft-oak_wood), [Fichtenstamm](blocks.md#block-qtcraft-spruce_log), [Fichtenholz](blocks.md#block-qtcraft-spruce_wood), [Wirrhyphen](blocks.md#block-qtcraft-warped_hyphae), [Wirrstamm](blocks.md#block-qtcraft-warped_stem) |
 
 **Herstellung**
 
@@ -887,7 +887,7 @@ Am Schmiedetisch aus Diamant aufgewertet: hält länger, arbeitet schneller und 
 | Abbaugeschwindigkeit | × 9 |
 | Haltbarkeit | 2031 Benutzungen |
 | Angriffsschaden | 6 Lebenspunkte |
-| Entrindet | [Birkenstamm](blocks.md#block-qtcraft-birch_log), [Birkenholz](blocks.md#block-qtcraft-birch_wood), [Karmesinhyphen](blocks.md#block-qtcraft-crimson_hyphae), [Karmesinstamm](blocks.md#block-qtcraft-crimson_stem), [Dschungelstamm](blocks.md#block-qtcraft-jungle_log), [Dschungelholz](blocks.md#block-qtcraft-jungle_wood), [Eichenstamm](blocks.md#block-qtcraft-oak_log), [Eichenholz](blocks.md#block-qtcraft-oak_wood), [Fichtenstamm](blocks.md#block-qtcraft-spruce_log), [Fichtenholz](blocks.md#block-qtcraft-spruce_wood), [Wirrhyphen](blocks.md#block-qtcraft-warped_hyphae), [Wirrstamm](blocks.md#block-qtcraft-warped_stem) |
+| Entrindet | [Birkenstamm](blocks.md#block-qtcraft-birch_log), [Birkenholz](blocks.md#block-qtcraft-birch_wood), [Kirschstamm](blocks.md#block-qtcraft-cherry_log), [Kirschholz](blocks.md#block-qtcraft-cherry_wood), [Karmesinhyphen](blocks.md#block-qtcraft-crimson_hyphae), [Karmesinstamm](blocks.md#block-qtcraft-crimson_stem), [Dschungelstamm](blocks.md#block-qtcraft-jungle_log), [Dschungelholz](blocks.md#block-qtcraft-jungle_wood), [Eichenstamm](blocks.md#block-qtcraft-oak_log), [Eichenholz](blocks.md#block-qtcraft-oak_wood), [Fichtenstamm](blocks.md#block-qtcraft-spruce_log), [Fichtenholz](blocks.md#block-qtcraft-spruce_wood), [Wirrhyphen](blocks.md#block-qtcraft-warped_hyphae), [Wirrstamm](blocks.md#block-qtcraft-warped_stem) |
 | Gruppen | [#fire_resistant](tags.md#tag-qtcraft-fire_resistant) |
 
 ### <a id="item-qtcraft-netherite_leggings"></a>Netheritbeinschutz
@@ -1035,7 +1035,7 @@ Schlägt Holz schneller.
 | Abbaugeschwindigkeit | × 4 |
 | Haltbarkeit | 131 Benutzungen |
 | Angriffsschaden | 4 Lebenspunkte |
-| Entrindet | [Birkenstamm](blocks.md#block-qtcraft-birch_log), [Birkenholz](blocks.md#block-qtcraft-birch_wood), [Karmesinhyphen](blocks.md#block-qtcraft-crimson_hyphae), [Karmesinstamm](blocks.md#block-qtcraft-crimson_stem), [Dschungelstamm](blocks.md#block-qtcraft-jungle_log), [Dschungelholz](blocks.md#block-qtcraft-jungle_wood), [Eichenstamm](blocks.md#block-qtcraft-oak_log), [Eichenholz](blocks.md#block-qtcraft-oak_wood), [Fichtenstamm](blocks.md#block-qtcraft-spruce_log), [Fichtenholz](blocks.md#block-qtcraft-spruce_wood), [Wirrhyphen](blocks.md#block-qtcraft-warped_hyphae), [Wirrstamm](blocks.md#block-qtcraft-warped_stem) |
+| Entrindet | [Birkenstamm](blocks.md#block-qtcraft-birch_log), [Birkenholz](blocks.md#block-qtcraft-birch_wood), [Kirschstamm](blocks.md#block-qtcraft-cherry_log), [Kirschholz](blocks.md#block-qtcraft-cherry_wood), [Karmesinhyphen](blocks.md#block-qtcraft-crimson_hyphae), [Karmesinstamm](blocks.md#block-qtcraft-crimson_stem), [Dschungelstamm](blocks.md#block-qtcraft-jungle_log), [Dschungelholz](blocks.md#block-qtcraft-jungle_wood), [Eichenstamm](blocks.md#block-qtcraft-oak_log), [Eichenholz](blocks.md#block-qtcraft-oak_wood), [Fichtenstamm](blocks.md#block-qtcraft-spruce_log), [Fichtenholz](blocks.md#block-qtcraft-spruce_wood), [Wirrhyphen](blocks.md#block-qtcraft-warped_hyphae), [Wirrstamm](blocks.md#block-qtcraft-warped_stem) |
 
 **Herstellung**
 

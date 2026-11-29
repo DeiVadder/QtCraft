@@ -98,6 +98,7 @@ QcTerrainGenerator::QcTerrainGenerator(std::shared_ptr<const QcContentRegistry> 
     m_coastalTowers = std::make_unique<QcCoastalTowerGenerator>(*this, *m_content, m_seed);
     m_vegetationPatches = std::make_unique<QcVegetationPatchPlacer>(*this, m_definitions, m_seed);
     m_giantTrees = std::make_unique<QcGiantTreePlacer>(*this, m_definitions, m_seed);
+    m_wideTrees = std::make_unique<QcGiantTreePlacer>(*this, m_definitions, m_seed, QcGiantTreePlacer::Kind::Wide);
     m_lakes = std::make_unique<QcSurfaceLakes>(*this, m_definitions, m_content);
     m_warnings = m_definitions.warnings + m_villages->styles().warnings() + m_dungeons->planner().warnings()
                  + m_mineshafts->planner().warnings() + strongholds().warnings() + m_surface->planner().warnings() + m_coastalTowers->planner().warnings();
@@ -571,7 +572,7 @@ void QcTerrainGenerator::placeFeatureInColumn(QcChunk &chunk, const QcTerrainCol
 
     if (plant) {
         if (top + 1 < QcWorld::worldHeight && chunk.block(x - baseX, top + 1, z - baseZ) == qcAirBlockId) {
-            chunk.setBlock(x - baseX, top + 1, z - baseZ, plant->block);
+            chunk.setBlock(x - baseX, top + 1, z - baseZ, plant->stateFor(qcPositionRandom(feature.seed, x, 3, z)));
         }
         return;
     }
@@ -708,8 +709,9 @@ std::shared_ptr<QcChunk> QcTerrainGenerator::generate(QcChunkPos pos) const
     // from a footprint: twice the margin, so each chunk a tree reaches decides it alike.
     const QList<QcXzRect> structures = structureFootprintsNear(pos, 2 * featureMargin, true);
     placeFeatures(*chunk, columns, carved, village.get(), structures);
-    // Giant trees after the small ones (decision E-822).
+    // Giant and wide trees after the small ones (decisions E-822, E-1490).
     m_giantTrees->build(*chunk, village.get());
+    m_wideTrees->build(*chunk, village.get());
     if (const std::optional<QcSurfaceLakes::Site> lake = lakeIn(pos)) {
         m_lakes->carve(*chunk, *lake, columns);
     }

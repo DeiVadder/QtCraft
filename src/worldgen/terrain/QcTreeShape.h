@@ -18,8 +18,9 @@ class QcContentRegistry;
 namespace QcTreeShape {
 
 /*! \brief Crown of a tree (decision E-822): the small round and cone crowns, a bush of leaves
-    around a single log, and the giant trees standing on a 2×2 trunk (a tall spruce with a
-    layered cone, a jungle giant with branches and a wide flat crown). */
+    around a single log, the giant trees standing on a 2×2 trunk (a tall spruce with a layered
+    cone, a jungle giant with branches and a wide flat crown), the caps of huge fungi and the wide
+    cherry tree. */
 enum class Crown : quint8 {
     Round, // Two wide layers under two narrow ones, ragged corners.
     Cone, // Rings shrinking towards the top, from two blocks above the ground.
@@ -27,7 +28,8 @@ enum class Crown : quint8 {
     GiantCone, // A tall spruce on a 2×2 trunk with a layered cone.
     GiantRound, // A jungle giant on a 2×2 trunk with branches and a wide flat crown.
     FungusDome, // A huge fungus with a hollow, lumpy dome (decision E-1045).
-    FungusCanopy // A huge fungus with a flat, wavy canopy and a drooping rim.
+    FungusCanopy, // A huge fungus with a flat, wavy canopy and a drooping rim.
+    Cherry // A cherry tree: bent branches under wide crowns with hanging leaves (decision E-1490).
 };
 
 /*! \brief The shape of one feature with its blocks resolved, as paramsOf() reads it from a
@@ -65,6 +67,9 @@ struct Params
     bool giant() const { return crown == Crown::GiantCone || crown == Crown::GiantRound; }
     /*! Returns whether this is a huge fungus, whose cap stays when the stem goes. */
     bool fungus() const { return crown == Crown::FungusDome || crown == Crown::FungusCanopy; }
+    /*! Returns whether the tree reaches further than QcTerrainColumnGrid::featureMargin and is
+        placed per cell like the giants (decision E-1490). */
+    bool wide() const { return crown == Crown::Cherry; }
 };
 
 /*! Receives every block of the feature; \c {onlyIntoAir} marks blocks (leaves, vines) that may
@@ -79,7 +84,7 @@ using Put = std::function<bool(QcBlockPos pos, QcBlockId block, bool onlyIntoAir
 [[nodiscard]] bool mayReplace(const Params &params, QcBlockId existing, QcBlockId block, bool onlyIntoAir);
 
 /*! Returns the crown named by a feature's \a shape ("round", "cone", "bush", "giant_cone",
-    "giant_round", "fungus_dome", "fungus_canopy"). */
+    "giant_round", "fungus_dome", "fungus_canopy", "cherry"). */
 std::optional<Crown> crownOf(const QString &shape);
 /*! Returns the shape of \a feature with the blocks of \a content (air for unknown blocks). */
 Params paramsOf(const QcContentRegistry &content, const QcFeatureDefinition &feature);

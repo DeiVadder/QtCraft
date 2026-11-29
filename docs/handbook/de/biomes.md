@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Basaltdeltas](#biome-qtcraft-basalt_deltas) · [Bergwiese](#biome-qtcraft-mountain_meadow) · [Birkenwald](#biome-qtcraft-birch_forest) · [Blumental](#biome-qtcraft-flower_valley) · [Das Ende](#biome-qtcraft-the_end) · [Dschungel](#biome-qtcraft-jungle) · [Dschungelrand](#biome-qtcraft-jungle_edge) · [Ebene](#biome-qtcraft-plains) · [Eisgipfel](#biome-qtcraft-ice_summit) · [Fichtenhain](#biome-qtcraft-spruce_grove) · [Fluss](#biome-qtcraft-river) · [Flussdelta](#biome-qtcraft-delta) · [Gebirge](#biome-qtcraft-mountains) · [Gefrorenes Flussdelta](#biome-qtcraft-frozen_delta) · [Hochland des Endes](#biome-qtcraft-end_highlands) · [Karmesinwald](#biome-qtcraft-crimson_forest) · [Kleine Inseln des Endes](#biome-qtcraft-end_small_islands) · [Mittelland des Endes](#biome-qtcraft-end_midlands) · [Netherwüste](#biome-qtcraft-nether_wastes) · [Ödland des Endes](#biome-qtcraft-end_barrens) · [Schneehang](#biome-qtcraft-snow_slope) · [Seelensandtal](#biome-qtcraft-soul_sand_valley) · [Steingipfel](#biome-qtcraft-stone_summit) · [Sumpf](#biome-qtcraft-swamp) · [Taiga](#biome-qtcraft-taiga) · [Tundra](#biome-qtcraft-tundra) · [Üppiges Flussdelta](#biome-qtcraft-lush_delta) · [Verschneite Taiga](#biome-qtcraft-snowy_taiga) · [Wald](#biome-qtcraft-forest) · [Waldsteppe](#biome-qtcraft-forest_steppe) · [Windige Hügel](#biome-qtcraft-windy_hills) · [Windige Kieshügel](#biome-qtcraft-windy_gravel_hills) · [Windige Waldhügel](#biome-qtcraft-windy_wooded_hills) · [Wirrwald](#biome-qtcraft-warped_forest) · [Wüste](#biome-qtcraft-desert) · [Zackengipfel](#biome-qtcraft-jagged_summit) · [Zugefrorener Fluss](#biome-qtcraft-frozen_river)
+**QtCraft:** [Basaltdeltas](#biome-qtcraft-basalt_deltas) · [Bergwiese](#biome-qtcraft-mountain_meadow) · [Birkenwald](#biome-qtcraft-birch_forest) · [Blumental](#biome-qtcraft-flower_valley) · [Das Ende](#biome-qtcraft-the_end) · [Dschungel](#biome-qtcraft-jungle) · [Dschungelrand](#biome-qtcraft-jungle_edge) · [Ebene](#biome-qtcraft-plains) · [Eisgipfel](#biome-qtcraft-ice_summit) · [Fichtenhain](#biome-qtcraft-spruce_grove) · [Fluss](#biome-qtcraft-river) · [Flussdelta](#biome-qtcraft-delta) · [Gebirge](#biome-qtcraft-mountains) · [Gefrorenes Flussdelta](#biome-qtcraft-frozen_delta) · [Hochland des Endes](#biome-qtcraft-end_highlands) · [Karmesinwald](#biome-qtcraft-crimson_forest) · [Kirschhain](#biome-qtcraft-cherry_grove) · [Kleine Inseln des Endes](#biome-qtcraft-end_small_islands) · [Mittelland des Endes](#biome-qtcraft-end_midlands) · [Netherwüste](#biome-qtcraft-nether_wastes) · [Ödland des Endes](#biome-qtcraft-end_barrens) · [Schneehang](#biome-qtcraft-snow_slope) · [Seelensandtal](#biome-qtcraft-soul_sand_valley) · [Steingipfel](#biome-qtcraft-stone_summit) · [Sumpf](#biome-qtcraft-swamp) · [Taiga](#biome-qtcraft-taiga) · [Tundra](#biome-qtcraft-tundra) · [Üppiges Flussdelta](#biome-qtcraft-lush_delta) · [Verschneite Taiga](#biome-qtcraft-snowy_taiga) · [Wald](#biome-qtcraft-forest) · [Waldsteppe](#biome-qtcraft-forest_steppe) · [Windige Hügel](#biome-qtcraft-windy_hills) · [Windige Kieshügel](#biome-qtcraft-windy_gravel_hills) · [Windige Waldhügel](#biome-qtcraft-windy_wooded_hills) · [Wirrwald](#biome-qtcraft-warped_forest) · [Wüste](#biome-qtcraft-desert) · [Zackengipfel](#biome-qtcraft-jagged_summit) · [Zugefrorener Fluss](#biome-qtcraft-frozen_river)
 
 ## QtCraft
 
@@ -311,7 +311,7 @@ Das Wasser der gewundenen Flüsse, die durch das Land bis ins Meer oder in Seen 
 | | |
 |---|---|
 | ID | `qtcraft:river` |
-| Flüsse in | [Basaltdeltas](#biome-qtcraft-basalt_deltas), [Bergwiese](#biome-qtcraft-mountain_meadow), [Birkenwald](#biome-qtcraft-birch_forest), [Blumental](#biome-qtcraft-flower_valley), [Das Ende](#biome-qtcraft-the_end), [Dschungel](#biome-qtcraft-jungle), [Dschungelrand](#biome-qtcraft-jungle_edge), [Ebene](#biome-qtcraft-plains), [Gebirge](#biome-qtcraft-mountains), [Hochland des Endes](#biome-qtcraft-end_highlands), [Karmesinwald](#biome-qtcraft-crimson_forest), [Kleine Inseln des Endes](#biome-qtcraft-end_small_islands), [Mittelland des Endes](#biome-qtcraft-end_midlands), [Netherwüste](#biome-qtcraft-nether_wastes), [Ödland des Endes](#biome-qtcraft-end_barrens), [Seelensandtal](#biome-qtcraft-soul_sand_valley), [Steingipfel](#biome-qtcraft-stone_summit), [Sumpf](#biome-qtcraft-swamp), [Wald](#biome-qtcraft-forest), [Waldsteppe](#biome-qtcraft-forest_steppe), [Windige Hügel](#biome-qtcraft-windy_hills), [Windige Kieshügel](#biome-qtcraft-windy_gravel_hills), [Windige Waldhügel](#biome-qtcraft-windy_wooded_hills), [Wirrwald](#biome-qtcraft-warped_forest), [Wüste](#biome-qtcraft-desert) |
+| Flüsse in | [Basaltdeltas](#biome-qtcraft-basalt_deltas), [Bergwiese](#biome-qtcraft-mountain_meadow), [Birkenwald](#biome-qtcraft-birch_forest), [Blumental](#biome-qtcraft-flower_valley), [Das Ende](#biome-qtcraft-the_end), [Dschungel](#biome-qtcraft-jungle), [Dschungelrand](#biome-qtcraft-jungle_edge), [Ebene](#biome-qtcraft-plains), [Gebirge](#biome-qtcraft-mountains), [Hochland des Endes](#biome-qtcraft-end_highlands), [Karmesinwald](#biome-qtcraft-crimson_forest), [Kirschhain](#biome-qtcraft-cherry_grove), [Kleine Inseln des Endes](#biome-qtcraft-end_small_islands), [Mittelland des Endes](#biome-qtcraft-end_midlands), [Netherwüste](#biome-qtcraft-nether_wastes), [Ödland des Endes](#biome-qtcraft-end_barrens), [Seelensandtal](#biome-qtcraft-soul_sand_valley), [Steingipfel](#biome-qtcraft-stone_summit), [Sumpf](#biome-qtcraft-swamp), [Wald](#biome-qtcraft-forest), [Waldsteppe](#biome-qtcraft-forest_steppe), [Windige Hügel](#biome-qtcraft-windy_hills), [Windige Kieshügel](#biome-qtcraft-windy_gravel_hills), [Windige Waldhügel](#biome-qtcraft-windy_wooded_hills), [Wirrwald](#biome-qtcraft-warped_forest), [Wüste](#biome-qtcraft-desert) |
 | Oberfläche | [Sand](blocks.md#block-qtcraft-sand) |
 | Unter der Oberfläche | [Sand](blocks.md#block-qtcraft-sand) (3 Blöcke) |
 | Unter Wasser | [Sand](blocks.md#block-qtcraft-sand), [Kies](blocks.md#block-qtcraft-gravel) (35 %), [Ton](blocks.md#block-qtcraft-clay) (10 %) |
@@ -332,7 +332,7 @@ Wo ein breiter Fluss durch flaches Land ins Meer läuft, fächert er sich in fla
 | | |
 |---|---|
 | ID | `qtcraft:delta` |
-| Deltas in | [Basaltdeltas](#biome-qtcraft-basalt_deltas), [Bergwiese](#biome-qtcraft-mountain_meadow), [Birkenwald](#biome-qtcraft-birch_forest), [Blumental](#biome-qtcraft-flower_valley), [Das Ende](#biome-qtcraft-the_end), [Ebene](#biome-qtcraft-plains), [Eisgipfel](#biome-qtcraft-ice_summit), [Fichtenhain](#biome-qtcraft-spruce_grove), [Gebirge](#biome-qtcraft-mountains), [Hochland des Endes](#biome-qtcraft-end_highlands), [Karmesinwald](#biome-qtcraft-crimson_forest), [Kleine Inseln des Endes](#biome-qtcraft-end_small_islands), [Mittelland des Endes](#biome-qtcraft-end_midlands), [Netherwüste](#biome-qtcraft-nether_wastes), [Ödland des Endes](#biome-qtcraft-end_barrens), [Schneehang](#biome-qtcraft-snow_slope), [Seelensandtal](#biome-qtcraft-soul_sand_valley), [Steingipfel](#biome-qtcraft-stone_summit), [Wald](#biome-qtcraft-forest), [Waldsteppe](#biome-qtcraft-forest_steppe), [Windige Hügel](#biome-qtcraft-windy_hills), [Windige Kieshügel](#biome-qtcraft-windy_gravel_hills), [Windige Waldhügel](#biome-qtcraft-windy_wooded_hills), [Wirrwald](#biome-qtcraft-warped_forest), [Wüste](#biome-qtcraft-desert), [Zackengipfel](#biome-qtcraft-jagged_summit) |
+| Deltas in | [Basaltdeltas](#biome-qtcraft-basalt_deltas), [Bergwiese](#biome-qtcraft-mountain_meadow), [Birkenwald](#biome-qtcraft-birch_forest), [Blumental](#biome-qtcraft-flower_valley), [Das Ende](#biome-qtcraft-the_end), [Ebene](#biome-qtcraft-plains), [Eisgipfel](#biome-qtcraft-ice_summit), [Fichtenhain](#biome-qtcraft-spruce_grove), [Gebirge](#biome-qtcraft-mountains), [Hochland des Endes](#biome-qtcraft-end_highlands), [Karmesinwald](#biome-qtcraft-crimson_forest), [Kirschhain](#biome-qtcraft-cherry_grove), [Kleine Inseln des Endes](#biome-qtcraft-end_small_islands), [Mittelland des Endes](#biome-qtcraft-end_midlands), [Netherwüste](#biome-qtcraft-nether_wastes), [Ödland des Endes](#biome-qtcraft-end_barrens), [Schneehang](#biome-qtcraft-snow_slope), [Seelensandtal](#biome-qtcraft-soul_sand_valley), [Steingipfel](#biome-qtcraft-stone_summit), [Wald](#biome-qtcraft-forest), [Waldsteppe](#biome-qtcraft-forest_steppe), [Windige Hügel](#biome-qtcraft-windy_hills), [Windige Kieshügel](#biome-qtcraft-windy_gravel_hills), [Windige Waldhügel](#biome-qtcraft-windy_wooded_hills), [Wirrwald](#biome-qtcraft-warped_forest), [Wüste](#biome-qtcraft-desert), [Zackengipfel](#biome-qtcraft-jagged_summit) |
 | Oberfläche | [Grasblock](blocks.md#block-qtcraft-grass_block) |
 | Unter der Oberfläche | [Erde](blocks.md#block-qtcraft-dirt) (2 Blöcke) |
 | Unter Wasser | [Sand](blocks.md#block-qtcraft-sand), [Schlamm](blocks.md#block-qtcraft-mud) (30 %), [Ton](blocks.md#block-qtcraft-clay) (10 %), [Kies](blocks.md#block-qtcraft-gravel) (10 %) |
@@ -463,6 +463,41 @@ Rote Geflechte auf den Böden, große Pilze mit hohlen Kuppeln, Warzen an den De
 **Wesen**
 
 [Lavastelze](creatures.md#mob-qtcraft-lava_wader)
+
+### <a id="biome-qtcraft-cherry_grove"></a>Kirschhain
+
+Ein rosa Hain an den Hängen gemäßigter Gebirge, unterhalb der Bergwiesen: breite Kirschbäume auf gebogenen Stämmen, ihre Kronen hängen tief, das Gras ist mit rosa Blütenblättern bedeckt, die aus dem Laub herabschweben. In einigen Bäumen nisten Bienen.
+
+| | |
+|---|---|
+| ID | `qtcraft:cherry_grove` |
+| Klima | Temperatur 0,62, Feuchte 0,28, Zerklüftung 0,82 |
+| Geländehöhe | um y 102, ± 10 |
+| Oberfläche | [Grasblock](blocks.md#block-qtcraft-grass_block) |
+| Unter der Oberfläche | [Erde](blocks.md#block-qtcraft-dirt) (3 Blöcke) |
+| Unter Wasser | [Kies](blocks.md#block-qtcraft-gravel) |
+| Strände | [Kies](blocks.md#block-qtcraft-gravel) |
+| Steile Hänge | [Stein](blocks.md#block-qtcraft-stone) (ab 4 Blöcken Gefälle) |
+
+**Pflanzen und Bäume**
+
+[Kirschbaum](worldgen.md#feature-qtcraft-cherry_tree) (2,5 % der Säulen)
+
+**Gräser**
+
+[Hohes Gras](blocks.md#block-qtcraft-tall_grass) (100 %)
+
+**Blumen**
+
+[Rosa Blütenblätter](blocks.md#block-qtcraft-pink_petals) (100 %)
+
+**Monster (Anteil an der Monsterliste)**
+
+[Ertrunkener](creatures.md#mob-qtcraft-drowned) (0,96 %), [Hexe](creatures.md#mob-qtcraft-witch) (0,96 %), [Kjut](creatures.md#mob-qtcraft-kjut) (19,23 %), [Schattenwandler](creatures.md#mob-qtcraft-shadewalker) (1,92 %), [Schleim](creatures.md#mob-qtcraft-slime) (19,23 %), [Skelett](creatures.md#mob-qtcraft-skeleton) (19,23 %), [Spinne](creatures.md#mob-qtcraft-spider) (19,23 %), [Zombie](creatures.md#mob-qtcraft-zombie) (19,23 %)
+
+**Wesen**
+
+[Huhn](creatures.md#mob-qtcraft-chicken), [Kabeljau](creatures.md#mob-qtcraft-cod), [Kuh](creatures.md#mob-qtcraft-cow), [Lachs](creatures.md#mob-qtcraft-salmon), [Schaf](creatures.md#mob-qtcraft-sheep), [Schwein](creatures.md#mob-qtcraft-pig), [Tintenfisch](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-end_small_islands"></a>Kleine Inseln des Endes
 

@@ -18,7 +18,7 @@ Chops wood faster.
 | Mining speed | × 8 |
 | Durability | 1561 uses |
 | Attack damage | 5 health points |
-| Strips | [Birch log](blocks.md#block-qtcraft-birch_log), [Birch wood](blocks.md#block-qtcraft-birch_wood), [Crimson hyphae](blocks.md#block-qtcraft-crimson_hyphae), [Crimson stem](blocks.md#block-qtcraft-crimson_stem), [Jungle log](blocks.md#block-qtcraft-jungle_log), [Jungle wood](blocks.md#block-qtcraft-jungle_wood), [Oak log](blocks.md#block-qtcraft-oak_log), [Oak wood](blocks.md#block-qtcraft-oak_wood), [Spruce log](blocks.md#block-qtcraft-spruce_log), [Spruce wood](blocks.md#block-qtcraft-spruce_wood), [Warped hyphae](blocks.md#block-qtcraft-warped_hyphae), [Warped stem](blocks.md#block-qtcraft-warped_stem) |
+| Strips | [Birch log](blocks.md#block-qtcraft-birch_log), [Birch wood](blocks.md#block-qtcraft-birch_wood), [Cherry log](blocks.md#block-qtcraft-cherry_log), [Cherry wood](blocks.md#block-qtcraft-cherry_wood), [Crimson hyphae](blocks.md#block-qtcraft-crimson_hyphae), [Crimson stem](blocks.md#block-qtcraft-crimson_stem), [Jungle log](blocks.md#block-qtcraft-jungle_log), [Jungle wood](blocks.md#block-qtcraft-jungle_wood), [Oak log](blocks.md#block-qtcraft-oak_log), [Oak wood](blocks.md#block-qtcraft-oak_wood), [Spruce log](blocks.md#block-qtcraft-spruce_log), [Spruce wood](blocks.md#block-qtcraft-spruce_wood), [Warped hyphae](blocks.md#block-qtcraft-warped_hyphae), [Warped stem](blocks.md#block-qtcraft-warped_stem) |
 
 **How to make it**
 
@@ -232,7 +232,7 @@ Very fast but soft: it wears out after a few uses and only mines what wood can.
 | Mining speed | × 12 |
 | Durability | 32 uses |
 | Attack damage | 3.5 health points |
-| Strips | [Birch log](blocks.md#block-qtcraft-birch_log), [Birch wood](blocks.md#block-qtcraft-birch_wood), [Crimson hyphae](blocks.md#block-qtcraft-crimson_hyphae), [Crimson stem](blocks.md#block-qtcraft-crimson_stem), [Jungle log](blocks.md#block-qtcraft-jungle_log), [Jungle wood](blocks.md#block-qtcraft-jungle_wood), [Oak log](blocks.md#block-qtcraft-oak_log), [Oak wood](blocks.md#block-qtcraft-oak_wood), [Spruce log](blocks.md#block-qtcraft-spruce_log), [Spruce wood](blocks.md#block-qtcraft-spruce_wood), [Warped hyphae](blocks.md#block-qtcraft-warped_hyphae), [Warped stem](blocks.md#block-qtcraft-warped_stem) |
+| Strips | [Birch log](blocks.md#block-qtcraft-birch_log), [Birch wood](blocks.md#block-qtcraft-birch_wood), [Cherry log](blocks.md#block-qtcraft-cherry_log), [Cherry wood](blocks.md#block-qtcraft-cherry_wood), [Crimson hyphae](blocks.md#block-qtcraft-crimson_hyphae), [Crimson stem](blocks.md#block-qtcraft-crimson_stem), [Jungle log](blocks.md#block-qtcraft-jungle_log), [Jungle wood](blocks.md#block-qtcraft-jungle_wood), [Oak log](blocks.md#block-qtcraft-oak_log), [Oak wood](blocks.md#block-qtcraft-oak_wood), [Spruce log](blocks.md#block-qtcraft-spruce_log), [Spruce wood](blocks.md#block-qtcraft-spruce_wood), [Warped hyphae](blocks.md#block-qtcraft-warped_hyphae), [Warped stem](blocks.md#block-qtcraft-warped_stem) |
 
 **How to make it**
 
@@ -454,7 +454,7 @@ Chops wood faster.
 | Mining speed | × 6 |
 | Durability | 250 uses |
 | Attack damage | 4.5 health points |
-| Strips | [Birch log](blocks.md#block-qtcraft-birch_log), [Birch wood](blocks.md#block-qtcraft-birch_wood), [Crimson hyphae](blocks.md#block-qtcraft-crimson_hyphae), [Crimson stem](blocks.md#block-qtcraft-crimson_stem), [Jungle log](blocks.md#block-qtcraft-jungle_log), [Jungle wood](blocks.md#block-qtcraft-jungle_wood), [Oak log](blocks.md#block-qtcraft-oak_log), [Oak wood](blocks.md#block-qtcraft-oak_wood), [Spruce log](blocks.md#block-qtcraft-spruce_log), [Spruce wood](blocks.md#block-qtcraft-spruce_wood), [Warped hyphae](blocks.md#block-qtcraft-warped_hyphae), [Warped stem](blocks.md#block-qtcraft-warped_stem) |
+| Strips | [Birch log](blocks.md#block-qtcraft-birch_log), [Birch wood](blocks.md#block-qtcraft-birch_wood), [Cherry log](blocks.md#block-qtcraft-cherry_log), [Cherry wood](blocks.md#block-qtcraft-cherry_wood), [Crimson hyphae](blocks.md#block-qtcraft-crimson_hyphae), [Crimson stem](blocks.md#block-qtcraft-crimson_stem), [Jungle log](blocks.md#block-qtcraft-jungle_log), [Jungle wood](blocks.md#block-qtcraft-jungle_wood), [Oak log](blocks.md#block-qtcraft-oak_log), [Oak wood](blocks.md#block-qtcraft-oak_wood), [Spruce log](blocks.md#block-qtcraft-spruce_log), [Spruce wood](blocks.md#block-qtcraft-spruce_wood), [Warped hyphae](blocks.md#block-qtcraft-warped_hyphae), [Warped stem](blocks.md#block-qtcraft-warped_stem) |
 
 **How to make it**
 
@@ -758,7 +758,7 @@ Upgraded from diamond at the smithing table: lasts longer, works faster and does
 | Mining speed | × 9 |
 | Durability | 2031 uses |
 | Attack damage | 6 health points |
-| Strips | [Birch log](blocks.md#block-qtcraft-birch_log), [Birch wood](blocks.md#block-qtcraft-birch_wood), [Crimson hyphae](blocks.md#block-qtcraft-crimson_hyphae), [Crimson stem](blocks.md#block-qtcraft-crimson_stem), [Jungle log](blocks.md#block-qtcraft-jungle_log), [Jungle wood](blocks.md#block-qtcraft-jungle_wood), [Oak log](blocks.md#block-qtcraft-oak_log), [Oak wood](blocks.md#block-qtcraft-oak_wood), [Spruce log](blocks.md#block-qtcraft-spruce_log), [Spruce wood](blocks.md#block-qtcraft-spruce_wood), [Warped hyphae](blocks.md#block-qtcraft-warped_hyphae), [Warped stem](blocks.md#block-qtcraft-warped_stem) |
+| Strips | [Birch log](blocks.md#block-qtcraft-birch_log), [Birch wood](blocks.md#block-qtcraft-birch_wood), [Cherry log](blocks.md#block-qtcraft-cherry_log), [Cherry wood](blocks.md#block-qtcraft-cherry_wood), [Crimson hyphae](blocks.md#block-qtcraft-crimson_hyphae), [Crimson stem](blocks.md#block-qtcraft-crimson_stem), [Jungle log](blocks.md#block-qtcraft-jungle_log), [Jungle wood](blocks.md#block-qtcraft-jungle_wood), [Oak log](blocks.md#block-qtcraft-oak_log), [Oak wood](blocks.md#block-qtcraft-oak_wood), [Spruce log](blocks.md#block-qtcraft-spruce_log), [Spruce wood](blocks.md#block-qtcraft-spruce_wood), [Warped hyphae](blocks.md#block-qtcraft-warped_hyphae), [Warped stem](blocks.md#block-qtcraft-warped_stem) |
 | Groups | [#fire_resistant](tags.md#tag-qtcraft-fire_resistant) |
 
 ### <a id="item-qtcraft-netherite_boots"></a>Netherite boots
@@ -906,7 +906,7 @@ Chops wood faster.
 | Mining speed | × 4 |
 | Durability | 131 uses |
 | Attack damage | 4 health points |
-| Strips | [Birch log](blocks.md#block-qtcraft-birch_log), [Birch wood](blocks.md#block-qtcraft-birch_wood), [Crimson hyphae](blocks.md#block-qtcraft-crimson_hyphae), [Crimson stem](blocks.md#block-qtcraft-crimson_stem), [Jungle log](blocks.md#block-qtcraft-jungle_log), [Jungle wood](blocks.md#block-qtcraft-jungle_wood), [Oak log](blocks.md#block-qtcraft-oak_log), [Oak wood](blocks.md#block-qtcraft-oak_wood), [Spruce log](blocks.md#block-qtcraft-spruce_log), [Spruce wood](blocks.md#block-qtcraft-spruce_wood), [Warped hyphae](blocks.md#block-qtcraft-warped_hyphae), [Warped stem](blocks.md#block-qtcraft-warped_stem) |
+| Strips | [Birch log](blocks.md#block-qtcraft-birch_log), [Birch wood](blocks.md#block-qtcraft-birch_wood), [Cherry log](blocks.md#block-qtcraft-cherry_log), [Cherry wood](blocks.md#block-qtcraft-cherry_wood), [Crimson hyphae](blocks.md#block-qtcraft-crimson_hyphae), [Crimson stem](blocks.md#block-qtcraft-crimson_stem), [Jungle log](blocks.md#block-qtcraft-jungle_log), [Jungle wood](blocks.md#block-qtcraft-jungle_wood), [Oak log](blocks.md#block-qtcraft-oak_log), [Oak wood](blocks.md#block-qtcraft-oak_wood), [Spruce log](blocks.md#block-qtcraft-spruce_log), [Spruce wood](blocks.md#block-qtcraft-spruce_wood), [Warped hyphae](blocks.md#block-qtcraft-warped_hyphae), [Warped stem](blocks.md#block-qtcraft-warped_stem) |
 
 **How to make it**
 
@@ -1035,7 +1035,7 @@ Chops wood faster.
 | Durability | 59 uses |
 | Attack damage | 3.5 health points |
 | Burns as fuel | 10 s: [Fuels](tables.md#table-fuels) |
-| Strips | [Birch log](blocks.md#block-qtcraft-birch_log), [Birch wood](blocks.md#block-qtcraft-birch_wood), [Crimson hyphae](blocks.md#block-qtcraft-crimson_hyphae), [Crimson stem](blocks.md#block-qtcraft-crimson_stem), [Jungle log](blocks.md#block-qtcraft-jungle_log), [Jungle wood](blocks.md#block-qtcraft-jungle_wood), [Oak log](blocks.md#block-qtcraft-oak_log), [Oak wood](blocks.md#block-qtcraft-oak_wood), [Spruce log](blocks.md#block-qtcraft-spruce_log), [Spruce wood](blocks.md#block-qtcraft-spruce_wood), [Warped hyphae](blocks.md#block-qtcraft-warped_hyphae), [Warped stem](blocks.md#block-qtcraft-warped_stem) |
+| Strips | [Birch log](blocks.md#block-qtcraft-birch_log), [Birch wood](blocks.md#block-qtcraft-birch_wood), [Cherry log](blocks.md#block-qtcraft-cherry_log), [Cherry wood](blocks.md#block-qtcraft-cherry_wood), [Crimson hyphae](blocks.md#block-qtcraft-crimson_hyphae), [Crimson stem](blocks.md#block-qtcraft-crimson_stem), [Jungle log](blocks.md#block-qtcraft-jungle_log), [Jungle wood](blocks.md#block-qtcraft-jungle_wood), [Oak log](blocks.md#block-qtcraft-oak_log), [Oak wood](blocks.md#block-qtcraft-oak_wood), [Spruce log](blocks.md#block-qtcraft-spruce_log), [Spruce wood](blocks.md#block-qtcraft-spruce_wood), [Warped hyphae](blocks.md#block-qtcraft-warped_hyphae), [Warped stem](blocks.md#block-qtcraft-warped_stem) |
 
 **How to make it**
 

@@ -2,7 +2,7 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [Activator Rail](#block-qtcraft-activator_rail) · [Allium](#block-qtcraft-allium) · [Ancient debris](#block-qtcraft-ancient_debris) · [Anvil](#block-qtcraft-anvil) · [Backpack](#block-qtcraft-backpack) · [Barrel](#block-qtcraft-barrel) · [Basalt](#block-qtcraft-basalt) · [Beacon](#block-qtcraft-beacon) · [Bed](#block-qtcraft-bed) · [Bedrock](#block-qtcraft-bedrock) · [Bee nest](#block-qtcraft-bee_nest) · [Beehive](#block-qtcraft-beehive) · [Bell](#block-qtcraft-bell) · [Birch door](#block-qtcraft-birch_door) · [Birch leaves](#block-qtcraft-birch_leaves) · [Birch log](#block-qtcraft-birch_log) · [Birch planks](#block-qtcraft-birch_planks) · [Birch sapling](#block-qtcraft-birch_sapling) · [Birch Sign](#block-qtcraft-birch_sign) · [Birch trapdoor](#block-qtcraft-birch_trapdoor) · [Birch wood](#block-qtcraft-birch_wood) · [Black bed](#block-qtcraft-black_bed) · [Black concrete](#block-qtcraft-black_concrete) · [Black concrete powder](#block-qtcraft-black_concrete_powder) · [Black glazed terracotta](#block-qtcraft-black_glazed_terracotta) · [Black shell box](#block-qtcraft-black_shell_box) · [Black stained glass](#block-qtcraft-black_stained_glass) · [Black stained glass pane](#block-qtcraft-black_stained_glass_pane) · [Black terracotta](#block-qtcraft-black_terracotta) · [Black wool](#block-qtcraft-black_wool) · [Blackstone](#block-qtcraft-blackstone) · [Blast furnace](#block-qtcraft-blast_furnace) · [Block of coal](#block-qtcraft-coal_block) · [Block of copper](#block-qtcraft-copper_block) · [Block of diamond](#block-qtcraft-diamond_block) · [Block of emerald](#block-qtcraft-emerald_block) · [Block of gold](#block-qtcraft-gold_block) · [Block of iron](#block-qtcraft-iron_block) · [Block of lapis lazuli](#block-qtcraft-lapis_block) · [Block of netherite](#block-qtcraft-netherite_block) · [Block of quartz](#block-qtcraft-quartz_block) · [Block of raw copper](#block-qtcraft-raw_copper_block) · [Block of raw gold](#block-qtcraft-raw_gold_block) · [Block of raw iron](#block-qtcraft-raw_iron_block) · [Block of Signal Dust](#block-qtcraft-signal_dust_block) · [Blue bed](#block-qtcraft-blue_bed) · [Blue concrete](#block-qtcraft-blue_concrete) · [Blue concrete powder](#block-qtcraft-blue_concrete_powder) · [Blue glazed terracotta](#block-qtcraft-blue_glazed_terracotta) · [Blue ice](#block-qtcraft-blue_ice) · [Blue orchid](#block-qtcraft-blue_orchid) · [Blue shell box](#block-qtcraft-blue_shell_box) · [Blue stained glass](#block-qtcraft-blue_stained_glass) · [Blue stained glass pane](#block-qtcraft-blue_stained_glass_pane) · [Blue terracotta](#block-qtcraft-blue_terracotta) · [Blue wool](#block-qtcraft-blue_wool) · [Bone block](#block-qtcraft-bone_block) · [Bookshelf](#block-qtcraft-bookshelf) · [Brewing stand](#block-qtcraft-brewing_stand) · [Bricks](#block-qtcraft-bricks) · [Brown bed](#block-qtcraft-brown_bed) · [Brown concrete](#block-qtcraft-brown_concrete) · [Brown concrete powder](#block-qtcraft-brown_concrete_powder) · [Brown glazed terracotta](#block-qtcraft-brown_glazed_terracotta) · [Brown mushroom](#block-qtcraft-brown_mushroom) · [Brown shell box](#block-qtcraft-brown_shell_box) · [Brown stained glass](#block-qtcraft-brown_stained_glass) · [Brown stained glass pane](#block-qtcraft-brown_stained_glass_pane) · [Brown terracotta](#block-qtcraft-brown_terracotta) · [Brown wool](#block-qtcraft-brown_wool) · [Cactus](#block-qtcraft-cactus) · [Cake](#block-qtcraft-cake) · [Calcite](#block-qtcraft-calcite) · [Campfire](#block-qtcraft-campfire) · [Carrot crop](#block-qtcraft-carrot_crop) · [Carved pumpkin](#block-qtcraft-carved_pumpkin) · [Carved sandstone](#block-qtcraft-carved_sandstone) · [Cauldron](#block-qtcraft-cauldron) · [Chain](#block-qtcraft-chain) · [Charred Skull](#block-qtcraft-charred_skull) · [Chest](#block-qtcraft-chest) · [Chipped Anvil](#block-qtcraft-chipped_anvil) · [Chiseled nether bricks](#block-qtcraft-chiseled_nether_bricks) · [Chiseled polished blackstone](#block-qtcraft-chiseled_polished_blackstone) · [Chiseled quartz block](#block-qtcraft-chiseled_quartz_block) · [Chiseled stone bricks](#block-qtcraft-chiseled_stone_bricks) · [Chorus flower](#block-qtcraft-chorus_flower) · [Chorus plant](#block-qtcraft-chorus_plant) · [Chunk Loader](#block-qtcraft-chunk_loader) · [Clay](#block-qtcraft-clay) · [Coal ore](#block-qtcraft-coal_ore) · [Coarse dirt](#block-qtcraft-coarse_dirt) · [Cobblestone](#block-qtcraft-cobblestone) · [Cobweb](#block-qtcraft-cobweb) · [Composter](#block-qtcraft-composter) · [Copper bars](#block-qtcraft-copper_bars) · [Copper chain](#block-qtcraft-copper_chain) · [Copper door](#block-qtcraft-copper_door) · [Copper lantern](#block-qtcraft-copper_lantern) · [Copper ore](#block-qtcraft-copper_ore) · [Copper trapdoor](#block-qtcraft-copper_trapdoor) · [Cornflower](#block-qtcraft-cornflower) · [Cracked nether bricks](#block-qtcraft-cracked_nether_bricks) · [Cracked polished blackstone bricks](#block-qtcraft-cracked_polished_blackstone_bricks) · [Cracked stone bricks](#block-qtcraft-cracked_stone_bricks) · [Crafting table](#block-qtcraft-crafting_table) · [Crimson door](#block-qtcraft-crimson_door) · [Crimson fungus](#block-qtcraft-crimson_fungus) · [Crimson hyphae](#block-qtcraft-crimson_hyphae) · [Crimson nylium](#block-qtcraft-crimson_nylium) · [Crimson planks](#block-qtcraft-crimson_planks) · [Crimson roots](#block-qtcraft-crimson_roots) · [Crimson sign](#block-qtcraft-crimson_sign) · [Crimson stem](#block-qtcraft-crimson_stem) · [Crimson trapdoor](#block-qtcraft-crimson_trapdoor) · [Crying obsidian](#block-qtcraft-crying_obsidian) · [Cut sandstone](#block-qtcraft-cut_sandstone) · [Cyan bed](#block-qtcraft-cyan_bed) · [Cyan concrete](#block-qtcraft-cyan_concrete) · [Cyan concrete powder](#block-qtcraft-cyan_concrete_powder) · [Cyan glazed terracotta](#block-qtcraft-cyan_glazed_terracotta) · [Cyan shell box](#block-qtcraft-cyan_shell_box) · [Cyan stained glass](#block-qtcraft-cyan_stained_glass) · [Cyan stained glass pane](#block-qtcraft-cyan_stained_glass_pane) · [Cyan terracotta](#block-qtcraft-cyan_terracotta) · [Cyan wool](#block-qtcraft-cyan_wool) · [Damaged Anvil](#block-qtcraft-damaged_anvil) · [Dandelion](#block-qtcraft-dandelion) · [Daylight Sensor](#block-qtcraft-daylight_sensor) · [Dead bush](#block-qtcraft-dead_bush) · [Decoupled Signal Dispenser](#block-qtcraft-decoupled_signal_dispenser) · [Decoupled Signal Dropper](#block-qtcraft-decoupled_signal_dropper) · [Decoupled Signal Piston](#block-qtcraft-decoupled_signal_piston) · [Decoupled Sticky Signal Piston](#block-qtcraft-decoupled_sticky_signal_piston) · [Detector Rail](#block-qtcraft-detector_rail) · [Diamond ore](#block-qtcraft-diamond_ore) · [Dirt](#block-qtcraft-dirt) · [Dirt path](#block-qtcraft-dirt_path) · [Dragon Head](#block-qtcraft-dragon_head) · [Emerald ore](#block-qtcraft-emerald_ore) · [Enchanting Table](#block-qtcraft-enchanting_table) · [End gateway](#block-qtcraft-end_gateway) · [End portal](#block-qtcraft-end_portal) · [End portal frame](#block-qtcraft-end_portal_frame) · [End rod](#block-qtcraft-end_rod) · [End Stone](#block-qtcraft-end_stone) · [End stone bricks](#block-qtcraft-end_stone_bricks) · [Explosive](#block-qtcraft-explosive) · [Farmland](#block-qtcraft-farmland) · [Fern](#block-qtcraft-fern) · [Fire](#block-qtcraft-fire) · [Firefly glass](#block-qtcraft-firefly_glass) · [Flower pot](#block-qtcraft-flower_pot) · [Furnace](#block-qtcraft-furnace) · [Gilded blackstone](#block-qtcraft-gilded_blackstone) · [Glass](#block-qtcraft-glass) · [Glass pane](#block-qtcraft-glass_pane) · [Glowstone](#block-qtcraft-glowstone) · [Gold ore](#block-qtcraft-gold_ore) · [Grass block](#block-qtcraft-grass_block) · [Gravel](#block-qtcraft-gravel) · [Gray bed](#block-qtcraft-gray_bed) · [Gray concrete](#block-qtcraft-gray_concrete) · [Gray concrete powder](#block-qtcraft-gray_concrete_powder) · [Gray glazed terracotta](#block-qtcraft-gray_glazed_terracotta) · [Gray shell box](#block-qtcraft-gray_shell_box) · [Gray stained glass](#block-qtcraft-gray_stained_glass) · [Gray stained glass pane](#block-qtcraft-gray_stained_glass_pane) · [Gray terracotta](#block-qtcraft-gray_terracotta) · [Gray wool](#block-qtcraft-gray_wool) · [Green bed](#block-qtcraft-green_bed) · [Green concrete](#block-qtcraft-green_concrete) · [Green concrete powder](#block-qtcraft-green_concrete_powder) · [Green glazed terracotta](#block-qtcraft-green_glazed_terracotta) · [Green shell box](#block-qtcraft-green_shell_box) · [Green stained glass](#block-qtcraft-green_stained_glass) · [Green stained glass pane](#block-qtcraft-green_stained_glass_pane) · [Green terracotta](#block-qtcraft-green_terracotta) · [Green wool](#block-qtcraft-green_wool) · [Grindstone](#block-qtcraft-grindstone) · [Hay bale](#block-qtcraft-hay_block) · [Honey block](#block-qtcraft-honey_block) · [Honeycomb block](#block-qtcraft-honeycomb_block) · [Ice](#block-qtcraft-ice) · [Infested cobblestone](#block-qtcraft-infested_cobblestone) · [Infested stone](#block-qtcraft-infested_stone) · [Infested stone bricks](#block-qtcraft-infested_stone_bricks) · [Iron bars](#block-qtcraft-iron_bars) · [Iron door](#block-qtcraft-iron_door) · [Iron ore](#block-qtcraft-iron_ore) · [Iron trapdoor](#block-qtcraft-iron_trapdoor) · [Jack o'lantern](#block-qtcraft-jack_o_lantern) · [Jungle door](#block-qtcraft-jungle_door) · [Jungle leaves](#block-qtcraft-jungle_leaves) · [Jungle log](#block-qtcraft-jungle_log) · [Jungle planks](#block-qtcraft-jungle_planks) · [Jungle sapling](#block-qtcraft-jungle_sapling) · [Jungle sign](#block-qtcraft-jungle_sign) · [Jungle trapdoor](#block-qtcraft-jungle_trapdoor) · [Jungle wood](#block-qtcraft-jungle_wood) · [Ladder](#block-qtcraft-ladder) · [Lantern](#block-qtcraft-lantern) · [Lapis lazuli ore](#block-qtcraft-lapis_ore) · [Lectern](#block-qtcraft-lectern) · [Lever](#block-qtcraft-lever) · [Light blue bed](#block-qtcraft-light_blue_bed) · [Light blue concrete](#block-qtcraft-light_blue_concrete) · [Light blue concrete powder](#block-qtcraft-light_blue_concrete_powder) · [Light blue glazed terracotta](#block-qtcraft-light_blue_glazed_terracotta) · [Light blue shell box](#block-qtcraft-light_blue_shell_box) · [Light blue stained glass](#block-qtcraft-light_blue_stained_glass) · [Light blue stained glass pane](#block-qtcraft-light_blue_stained_glass_pane) · [Light blue terracotta](#block-qtcraft-light_blue_terracotta) · [Light blue wool](#block-qtcraft-light_blue_wool) · [Light gray bed](#block-qtcraft-light_gray_bed) · [Light gray concrete](#block-qtcraft-light_gray_concrete) · [Light gray concrete powder](#block-qtcraft-light_gray_concrete_powder) · [Light gray glazed terracotta](#block-qtcraft-light_gray_glazed_terracotta) · [Light gray shell box](#block-qtcraft-light_gray_shell_box) · [Light gray stained glass](#block-qtcraft-light_gray_stained_glass) · [Light gray stained glass pane](#block-qtcraft-light_gray_stained_glass_pane) · [Light gray terracotta](#block-qtcraft-light_gray_terracotta) · [Light gray wool](#block-qtcraft-light_gray_wool) · [Lily of the valley](#block-qtcraft-lily_of_the_valley) · [Lily pad](#block-qtcraft-lily_pad) · [Lime bed](#block-qtcraft-lime_bed) · [Lime concrete](#block-qtcraft-lime_concrete) · [Lime concrete powder](#block-qtcraft-lime_concrete_powder) · [Lime glazed terracotta](#block-qtcraft-lime_glazed_terracotta) · [Lime shell box](#block-qtcraft-lime_shell_box) · [Lime stained glass](#block-qtcraft-lime_stained_glass) · [Lime stained glass pane](#block-qtcraft-lime_stained_glass_pane) · [Lime terracotta](#block-qtcraft-lime_terracotta) · [Lime wool](#block-qtcraft-lime_wool) · [Magenta bed](#block-qtcraft-magenta_bed) · [Magenta concrete](#block-qtcraft-magenta_concrete) · [Magenta concrete powder](#block-qtcraft-magenta_concrete_powder) · [Magenta glazed terracotta](#block-qtcraft-magenta_glazed_terracotta) · [Magenta shell box](#block-qtcraft-magenta_shell_box) · [Magenta stained glass](#block-qtcraft-magenta_stained_glass) · [Magenta stained glass pane](#block-qtcraft-magenta_stained_glass_pane) · [Magenta terracotta](#block-qtcraft-magenta_terracotta) · [Magenta wool](#block-qtcraft-magenta_wool) · [Magma block](#block-qtcraft-magma_block) · [Melon](#block-qtcraft-melon) · [Melon stem](#block-qtcraft-melon_stem) · [Mine lamp](#block-qtcraft-mine_lamp) · [Monster spawner](#block-qtcraft-spawner) · [Mossy cobblestone](#block-qtcraft-mossy_cobblestone) · [Mossy stone bricks](#block-qtcraft-mossy_stone_bricks) · [Mud](#block-qtcraft-mud) · [Mud bricks](#block-qtcraft-mud_bricks) · [Nether brick fence](#block-qtcraft-nether_brick_fence) · [Nether bricks](#block-qtcraft-nether_bricks) · [Nether gold ore](#block-qtcraft-nether_gold_ore) · [Nether portal](#block-qtcraft-nether_portal) · [Nether quartz ore](#block-qtcraft-nether_quartz_ore) · [Nether sprouts](#block-qtcraft-nether_sprouts) · [Nether wart (plant)](#block-qtcraft-nether_wart_crop) · [Nether wart block](#block-qtcraft-nether_wart_block) · [Netherrack](#block-qtcraft-netherrack) · [Note Block](#block-qtcraft-note_block) · [Oak button](#block-qtcraft-oak_button) · [Oak door](#block-qtcraft-oak_door) · [Oak leaves](#block-qtcraft-oak_leaves) · [Oak log](#block-qtcraft-oak_log) · [Oak planks](#block-qtcraft-oak_planks) · [Oak pressure plate](#block-qtcraft-oak_pressure_plate) · [Oak sapling](#block-qtcraft-oak_sapling) · [Oak Sign](#block-qtcraft-oak_sign) · [Oak trapdoor](#block-qtcraft-oak_trapdoor) · [Oak wood](#block-qtcraft-oak_wood) · [Obsidian](#block-qtcraft-obsidian) · [Orange bed](#block-qtcraft-orange_bed) · [Orange concrete](#block-qtcraft-orange_concrete) · [Orange concrete powder](#block-qtcraft-orange_concrete_powder) · [Orange glazed terracotta](#block-qtcraft-orange_glazed_terracotta) · [Orange shell box](#block-qtcraft-orange_shell_box) · [Orange stained glass](#block-qtcraft-orange_stained_glass) · [Orange stained glass pane](#block-qtcraft-orange_stained_glass_pane) · [Orange terracotta](#block-qtcraft-orange_terracotta) · [Orange tulip](#block-qtcraft-orange_tulip) · [Orange wool](#block-qtcraft-orange_wool) · [Oxeye daisy](#block-qtcraft-oxeye_daisy) · [Packed ice](#block-qtcraft-packed_ice) · [Packed mud](#block-qtcraft-packed_mud) · [Pink bed](#block-qtcraft-pink_bed) · [Pink concrete](#block-qtcraft-pink_concrete) · [Pink concrete powder](#block-qtcraft-pink_concrete_powder) · [Pink glazed terracotta](#block-qtcraft-pink_glazed_terracotta) · [Pink shell box](#block-qtcraft-pink_shell_box) · [Pink stained glass](#block-qtcraft-pink_stained_glass) · [Pink stained glass pane](#block-qtcraft-pink_stained_glass_pane) · [Pink terracotta](#block-qtcraft-pink_terracotta) · [Pink tulip](#block-qtcraft-pink_tulip) · [Pink wool](#block-qtcraft-pink_wool) · [Piston head](#block-qtcraft-signal_piston_head) · [Polished basalt](#block-qtcraft-polished_basalt) · [Polished blackstone](#block-qtcraft-polished_blackstone) · [Polished blackstone bricks](#block-qtcraft-polished_blackstone_bricks) · [Polished stone](#block-qtcraft-polished_stone) · [Poppy](#block-qtcraft-poppy) · [Potato crop](#block-qtcraft-potato_crop) · [Powered Rail](#block-qtcraft-powered_rail) · [Pumpkin](#block-qtcraft-pumpkin) · [Pumpkin stem](#block-qtcraft-pumpkin_stem) · [Purple bed](#block-qtcraft-purple_bed) · [Purple concrete](#block-qtcraft-purple_concrete) · [Purple concrete powder](#block-qtcraft-purple_concrete_powder) · [Purple glazed terracotta](#block-qtcraft-purple_glazed_terracotta) · [Purple shell box](#block-qtcraft-purple_shell_box) · [Purple stained glass](#block-qtcraft-purple_stained_glass) · [Purple stained glass pane](#block-qtcraft-purple_stained_glass_pane) · [Purple terracotta](#block-qtcraft-purple_terracotta) · [Purple wool](#block-qtcraft-purple_wool) · [Purpur block](#block-qtcraft-purpur_block) · [Purpur pillar](#block-qtcraft-purpur_pillar) · [Quartz bricks](#block-qtcraft-quartz_bricks) · [Quartz pillar](#block-qtcraft-quartz_pillar) · [Rail](#block-qtcraft-rail) · [Red concrete](#block-qtcraft-red_concrete) · [Red concrete powder](#block-qtcraft-red_concrete_powder) · [Red glazed terracotta](#block-qtcraft-red_glazed_terracotta) · [Red mushroom](#block-qtcraft-red_mushroom) · [Red nether bricks](#block-qtcraft-red_nether_bricks) · [Red shell box](#block-qtcraft-red_shell_box) · [Red stained glass](#block-qtcraft-red_stained_glass) · [Red stained glass pane](#block-qtcraft-red_stained_glass_pane) · [Red terracotta](#block-qtcraft-red_terracotta) · [Red wool](#block-qtcraft-red_wool) · [Reeds](#block-qtcraft-reeds) · [Sand](#block-qtcraft-sand) · [Sandstone](#block-qtcraft-sandstone) · [Shade chest](#block-qtcraft-shade_chest) · [Shade Egg](#block-qtcraft-shade_egg) · [Shell box](#block-qtcraft-shell_box) · [Shroomlight](#block-qtcraft-shroomlight) · [Signal Comparator](#block-qtcraft-signal_comparator) · [Signal Dispenser](#block-qtcraft-signal_dispenser) · [Signal Dropper](#block-qtcraft-signal_dropper) · [Signal Dust](#block-qtcraft-signal_dust) · [Signal Hopper](#block-qtcraft-signal_hopper) · [Signal Indicator Light](#block-qtcraft-signal_indicator_light) · [Signal Indicator Light (lit)](#block-qtcraft-signal_indicator_light_lit) · [Signal Lamp](#block-qtcraft-signal_lamp) · [Signal Lamp (lit)](#block-qtcraft-signal_lamp_lit) · [Signal Observer](#block-qtcraft-signal_observer) · [Signal ore](#block-qtcraft-signal_ore) · [Signal Piston](#block-qtcraft-signal_piston) · [Signal Repeater](#block-qtcraft-signal_repeater) · [Signal Torch](#block-qtcraft-signal_torch) · [Signal Torch (off)](#block-qtcraft-signal_torch_off) · [Slime block](#block-qtcraft-slime_block) · [Small jack o'lantern](#block-qtcraft-small_jack_o_lantern) · [Small Signal Torch](#block-qtcraft-small_signal_torch) · [Small Signal Torch (off)](#block-qtcraft-small_signal_torch_off) · [Small torch](#block-qtcraft-small_torch) · [Smithing table](#block-qtcraft-smithing_table) · [Smoker](#block-qtcraft-smoker) · [Smooth basalt](#block-qtcraft-smooth_basalt) · [Smooth quartz block](#block-qtcraft-smooth_quartz) · [Smooth sandstone](#block-qtcraft-smooth_sandstone) · [Smooth stone](#block-qtcraft-smooth_stone) · [Snow block](#block-qtcraft-snow_block) · [Snow layer](#block-qtcraft-snow_layer) · [Soul anchor](#block-qtcraft-soul_anchor) · [Soul anchor (1 of 4)](#block-qtcraft-soul_anchor_1) · [Soul anchor (2 of 4)](#block-qtcraft-soul_anchor_2) · [Soul anchor (3 of 4)](#block-qtcraft-soul_anchor_3) · [Soul anchor (4 of 4)](#block-qtcraft-soul_anchor_4) · [Soul fire](#block-qtcraft-soul_fire) · [Soul lantern](#block-qtcraft-soul_lantern) · [Soul sand](#block-qtcraft-soul_sand) · [Soul soil](#block-qtcraft-soul_soil) · [Soul torch](#block-qtcraft-soul_torch) · [Spruce door](#block-qtcraft-spruce_door) · [Spruce leaves](#block-qtcraft-spruce_leaves) · [Spruce log](#block-qtcraft-spruce_log) · [Spruce planks](#block-qtcraft-spruce_planks) · [Spruce sapling](#block-qtcraft-spruce_sapling) · [Spruce Sign](#block-qtcraft-spruce_sign) · [Spruce trapdoor](#block-qtcraft-spruce_trapdoor) · [Spruce wood](#block-qtcraft-spruce_wood) · [Sticky Signal Piston](#block-qtcraft-sticky_signal_piston) · [Stone](#block-qtcraft-stone) · [Stone bricks](#block-qtcraft-stone_bricks) · [Stone button](#block-qtcraft-stone_button) · [Stone pressure plate](#block-qtcraft-stone_pressure_plate) · [Stonecutter](#block-qtcraft-stonecutter) · [Stripped birch log](#block-qtcraft-stripped_birch_log) · [Stripped birch wood](#block-qtcraft-stripped_birch_wood) · [Stripped crimson hyphae](#block-qtcraft-stripped_crimson_hyphae) · [Stripped crimson stem](#block-qtcraft-stripped_crimson_stem) · [Stripped jungle log](#block-qtcraft-stripped_jungle_log) · [Stripped jungle wood](#block-qtcraft-stripped_jungle_wood) · [Stripped oak log](#block-qtcraft-stripped_oak_log) · [Stripped oak wood](#block-qtcraft-stripped_oak_wood) · [Stripped spruce log](#block-qtcraft-stripped_spruce_log) · [Stripped spruce wood](#block-qtcraft-stripped_spruce_wood) · [Stripped warped hyphae](#block-qtcraft-stripped_warped_hyphae) · [Stripped warped stem](#block-qtcraft-stripped_warped_stem) · [Sugar cane](#block-qtcraft-sugar_cane) · [Tall grass](#block-qtcraft-tall_grass) · [Target](#block-qtcraft-target) · [Terracotta](#block-qtcraft-terracotta) · [Torch](#block-qtcraft-torch) · [Trapped chest](#block-qtcraft-trapped_chest) · [Tripwire](#block-qtcraft-tripwire) · [Tripwire hook](#block-qtcraft-tripwire_hook) · [Twisting vines](#block-qtcraft-twisting_vines) · [Unlit campfire](#block-qtcraft-unlit_campfire) · [Vines](#block-qtcraft-vines) · [Warped door](#block-qtcraft-warped_door) · [Warped fungus](#block-qtcraft-warped_fungus) · [Warped hyphae](#block-qtcraft-warped_hyphae) · [Warped nylium](#block-qtcraft-warped_nylium) · [Warped planks](#block-qtcraft-warped_planks) · [Warped roots](#block-qtcraft-warped_roots) · [Warped sign](#block-qtcraft-warped_sign) · [Warped stem](#block-qtcraft-warped_stem) · [Warped trapdoor](#block-qtcraft-warped_trapdoor) · [Warped wart block](#block-qtcraft-warped_wart_block) · [Weeping vines](#block-qtcraft-weeping_vines) · [Wheat crop](#block-qtcraft-wheat_crop) · [White bed](#block-qtcraft-white_bed) · [White concrete](#block-qtcraft-white_concrete) · [White concrete powder](#block-qtcraft-white_concrete_powder) · [White glazed terracotta](#block-qtcraft-white_glazed_terracotta) · [White shell box](#block-qtcraft-white_shell_box) · [White stained glass](#block-qtcraft-white_stained_glass) · [White stained glass pane](#block-qtcraft-white_stained_glass_pane) · [White terracotta](#block-qtcraft-white_terracotta) · [White wool](#block-qtcraft-white_wool) · [Wild carrots](#block-qtcraft-wild_carrots) · [Wild potatoes](#block-qtcraft-wild_potatoes) · [Yellow bed](#block-qtcraft-yellow_bed) · [Yellow concrete](#block-qtcraft-yellow_concrete) · [Yellow concrete powder](#block-qtcraft-yellow_concrete_powder) · [Yellow glazed terracotta](#block-qtcraft-yellow_glazed_terracotta) · [Yellow shell box](#block-qtcraft-yellow_shell_box) · [Yellow stained glass](#block-qtcraft-yellow_stained_glass) · [Yellow stained glass pane](#block-qtcraft-yellow_stained_glass_pane) · [Yellow terracotta](#block-qtcraft-yellow_terracotta) · [Yellow wool](#block-qtcraft-yellow_wool)
+**QtCraft:** [Activator Rail](#block-qtcraft-activator_rail) · [Allium](#block-qtcraft-allium) · [Ancient debris](#block-qtcraft-ancient_debris) · [Anvil](#block-qtcraft-anvil) · [Backpack](#block-qtcraft-backpack) · [Barrel](#block-qtcraft-barrel) · [Basalt](#block-qtcraft-basalt) · [Beacon](#block-qtcraft-beacon) · [Bed](#block-qtcraft-bed) · [Bedrock](#block-qtcraft-bedrock) · [Bee nest](#block-qtcraft-bee_nest) · [Beehive](#block-qtcraft-beehive) · [Bell](#block-qtcraft-bell) · [Birch door](#block-qtcraft-birch_door) · [Birch leaves](#block-qtcraft-birch_leaves) · [Birch log](#block-qtcraft-birch_log) · [Birch planks](#block-qtcraft-birch_planks) · [Birch sapling](#block-qtcraft-birch_sapling) · [Birch Sign](#block-qtcraft-birch_sign) · [Birch trapdoor](#block-qtcraft-birch_trapdoor) · [Birch wood](#block-qtcraft-birch_wood) · [Black bed](#block-qtcraft-black_bed) · [Black concrete](#block-qtcraft-black_concrete) · [Black concrete powder](#block-qtcraft-black_concrete_powder) · [Black glazed terracotta](#block-qtcraft-black_glazed_terracotta) · [Black shell box](#block-qtcraft-black_shell_box) · [Black stained glass](#block-qtcraft-black_stained_glass) · [Black stained glass pane](#block-qtcraft-black_stained_glass_pane) · [Black terracotta](#block-qtcraft-black_terracotta) · [Black wool](#block-qtcraft-black_wool) · [Blackstone](#block-qtcraft-blackstone) · [Blast furnace](#block-qtcraft-blast_furnace) · [Block of coal](#block-qtcraft-coal_block) · [Block of copper](#block-qtcraft-copper_block) · [Block of diamond](#block-qtcraft-diamond_block) · [Block of emerald](#block-qtcraft-emerald_block) · [Block of gold](#block-qtcraft-gold_block) · [Block of iron](#block-qtcraft-iron_block) · [Block of lapis lazuli](#block-qtcraft-lapis_block) · [Block of netherite](#block-qtcraft-netherite_block) · [Block of quartz](#block-qtcraft-quartz_block) · [Block of raw copper](#block-qtcraft-raw_copper_block) · [Block of raw gold](#block-qtcraft-raw_gold_block) · [Block of raw iron](#block-qtcraft-raw_iron_block) · [Block of Signal Dust](#block-qtcraft-signal_dust_block) · [Blue bed](#block-qtcraft-blue_bed) · [Blue concrete](#block-qtcraft-blue_concrete) · [Blue concrete powder](#block-qtcraft-blue_concrete_powder) · [Blue glazed terracotta](#block-qtcraft-blue_glazed_terracotta) · [Blue ice](#block-qtcraft-blue_ice) · [Blue orchid](#block-qtcraft-blue_orchid) · [Blue shell box](#block-qtcraft-blue_shell_box) · [Blue stained glass](#block-qtcraft-blue_stained_glass) · [Blue stained glass pane](#block-qtcraft-blue_stained_glass_pane) · [Blue terracotta](#block-qtcraft-blue_terracotta) · [Blue wool](#block-qtcraft-blue_wool) · [Bone block](#block-qtcraft-bone_block) · [Bookshelf](#block-qtcraft-bookshelf) · [Brewing stand](#block-qtcraft-brewing_stand) · [Bricks](#block-qtcraft-bricks) · [Brown bed](#block-qtcraft-brown_bed) · [Brown concrete](#block-qtcraft-brown_concrete) · [Brown concrete powder](#block-qtcraft-brown_concrete_powder) · [Brown glazed terracotta](#block-qtcraft-brown_glazed_terracotta) · [Brown mushroom](#block-qtcraft-brown_mushroom) · [Brown shell box](#block-qtcraft-brown_shell_box) · [Brown stained glass](#block-qtcraft-brown_stained_glass) · [Brown stained glass pane](#block-qtcraft-brown_stained_glass_pane) · [Brown terracotta](#block-qtcraft-brown_terracotta) · [Brown wool](#block-qtcraft-brown_wool) · [Cactus](#block-qtcraft-cactus) · [Cake](#block-qtcraft-cake) · [Calcite](#block-qtcraft-calcite) · [Campfire](#block-qtcraft-campfire) · [Carrot crop](#block-qtcraft-carrot_crop) · [Carved pumpkin](#block-qtcraft-carved_pumpkin) · [Carved sandstone](#block-qtcraft-carved_sandstone) · [Cauldron](#block-qtcraft-cauldron) · [Chain](#block-qtcraft-chain) · [Charred Skull](#block-qtcraft-charred_skull) · [Cherry door](#block-qtcraft-cherry_door) · [Cherry leaves](#block-qtcraft-cherry_leaves) · [Cherry log](#block-qtcraft-cherry_log) · [Cherry planks](#block-qtcraft-cherry_planks) · [Cherry sapling](#block-qtcraft-cherry_sapling) · [Cherry sign](#block-qtcraft-cherry_sign) · [Cherry trapdoor](#block-qtcraft-cherry_trapdoor) · [Cherry wood](#block-qtcraft-cherry_wood) · [Chest](#block-qtcraft-chest) · [Chipped Anvil](#block-qtcraft-chipped_anvil) · [Chiseled nether bricks](#block-qtcraft-chiseled_nether_bricks) · [Chiseled polished blackstone](#block-qtcraft-chiseled_polished_blackstone) · [Chiseled quartz block](#block-qtcraft-chiseled_quartz_block) · [Chiseled stone bricks](#block-qtcraft-chiseled_stone_bricks) · [Chorus flower](#block-qtcraft-chorus_flower) · [Chorus plant](#block-qtcraft-chorus_plant) · [Chunk Loader](#block-qtcraft-chunk_loader) · [Clay](#block-qtcraft-clay) · [Coal ore](#block-qtcraft-coal_ore) · [Coarse dirt](#block-qtcraft-coarse_dirt) · [Cobblestone](#block-qtcraft-cobblestone) · [Cobweb](#block-qtcraft-cobweb) · [Composter](#block-qtcraft-composter) · [Copper bars](#block-qtcraft-copper_bars) · [Copper chain](#block-qtcraft-copper_chain) · [Copper door](#block-qtcraft-copper_door) · [Copper lantern](#block-qtcraft-copper_lantern) · [Copper ore](#block-qtcraft-copper_ore) · [Copper trapdoor](#block-qtcraft-copper_trapdoor) · [Cornflower](#block-qtcraft-cornflower) · [Cracked nether bricks](#block-qtcraft-cracked_nether_bricks) · [Cracked polished blackstone bricks](#block-qtcraft-cracked_polished_blackstone_bricks) · [Cracked stone bricks](#block-qtcraft-cracked_stone_bricks) · [Crafting table](#block-qtcraft-crafting_table) · [Crimson door](#block-qtcraft-crimson_door) · [Crimson fungus](#block-qtcraft-crimson_fungus) · [Crimson hyphae](#block-qtcraft-crimson_hyphae) · [Crimson nylium](#block-qtcraft-crimson_nylium) · [Crimson planks](#block-qtcraft-crimson_planks) · [Crimson roots](#block-qtcraft-crimson_roots) · [Crimson sign](#block-qtcraft-crimson_sign) · [Crimson stem](#block-qtcraft-crimson_stem) · [Crimson trapdoor](#block-qtcraft-crimson_trapdoor) · [Crying obsidian](#block-qtcraft-crying_obsidian) · [Cut sandstone](#block-qtcraft-cut_sandstone) · [Cyan bed](#block-qtcraft-cyan_bed) · [Cyan concrete](#block-qtcraft-cyan_concrete) · [Cyan concrete powder](#block-qtcraft-cyan_concrete_powder) · [Cyan glazed terracotta](#block-qtcraft-cyan_glazed_terracotta) · [Cyan shell box](#block-qtcraft-cyan_shell_box) · [Cyan stained glass](#block-qtcraft-cyan_stained_glass) · [Cyan stained glass pane](#block-qtcraft-cyan_stained_glass_pane) · [Cyan terracotta](#block-qtcraft-cyan_terracotta) · [Cyan wool](#block-qtcraft-cyan_wool) · [Damaged Anvil](#block-qtcraft-damaged_anvil) · [Dandelion](#block-qtcraft-dandelion) · [Daylight Sensor](#block-qtcraft-daylight_sensor) · [Dead bush](#block-qtcraft-dead_bush) · [Decoupled Signal Dispenser](#block-qtcraft-decoupled_signal_dispenser) · [Decoupled Signal Dropper](#block-qtcraft-decoupled_signal_dropper) · [Decoupled Signal Piston](#block-qtcraft-decoupled_signal_piston) · [Decoupled Sticky Signal Piston](#block-qtcraft-decoupled_sticky_signal_piston) · [Detector Rail](#block-qtcraft-detector_rail) · [Diamond ore](#block-qtcraft-diamond_ore) · [Dirt](#block-qtcraft-dirt) · [Dirt path](#block-qtcraft-dirt_path) · [Dragon Head](#block-qtcraft-dragon_head) · [Emerald ore](#block-qtcraft-emerald_ore) · [Enchanting Table](#block-qtcraft-enchanting_table) · [End gateway](#block-qtcraft-end_gateway) · [End portal](#block-qtcraft-end_portal) · [End portal frame](#block-qtcraft-end_portal_frame) · [End rod](#block-qtcraft-end_rod) · [End Stone](#block-qtcraft-end_stone) · [End stone bricks](#block-qtcraft-end_stone_bricks) · [Explosive](#block-qtcraft-explosive) · [Farmland](#block-qtcraft-farmland) · [Fern](#block-qtcraft-fern) · [Fire](#block-qtcraft-fire) · [Firefly glass](#block-qtcraft-firefly_glass) · [Flower pot](#block-qtcraft-flower_pot) · [Furnace](#block-qtcraft-furnace) · [Gilded blackstone](#block-qtcraft-gilded_blackstone) · [Glass](#block-qtcraft-glass) · [Glass pane](#block-qtcraft-glass_pane) · [Glowstone](#block-qtcraft-glowstone) · [Gold ore](#block-qtcraft-gold_ore) · [Grass block](#block-qtcraft-grass_block) · [Gravel](#block-qtcraft-gravel) · [Gray bed](#block-qtcraft-gray_bed) · [Gray concrete](#block-qtcraft-gray_concrete) · [Gray concrete powder](#block-qtcraft-gray_concrete_powder) · [Gray glazed terracotta](#block-qtcraft-gray_glazed_terracotta) · [Gray shell box](#block-qtcraft-gray_shell_box) · [Gray stained glass](#block-qtcraft-gray_stained_glass) · [Gray stained glass pane](#block-qtcraft-gray_stained_glass_pane) · [Gray terracotta](#block-qtcraft-gray_terracotta) · [Gray wool](#block-qtcraft-gray_wool) · [Green bed](#block-qtcraft-green_bed) · [Green concrete](#block-qtcraft-green_concrete) · [Green concrete powder](#block-qtcraft-green_concrete_powder) · [Green glazed terracotta](#block-qtcraft-green_glazed_terracotta) · [Green shell box](#block-qtcraft-green_shell_box) · [Green stained glass](#block-qtcraft-green_stained_glass) · [Green stained glass pane](#block-qtcraft-green_stained_glass_pane) · [Green terracotta](#block-qtcraft-green_terracotta) · [Green wool](#block-qtcraft-green_wool) · [Grindstone](#block-qtcraft-grindstone) · [Hay bale](#block-qtcraft-hay_block) · [Honey block](#block-qtcraft-honey_block) · [Honeycomb block](#block-qtcraft-honeycomb_block) · [Ice](#block-qtcraft-ice) · [Infested cobblestone](#block-qtcraft-infested_cobblestone) · [Infested stone](#block-qtcraft-infested_stone) · [Infested stone bricks](#block-qtcraft-infested_stone_bricks) · [Iron bars](#block-qtcraft-iron_bars) · [Iron door](#block-qtcraft-iron_door) · [Iron ore](#block-qtcraft-iron_ore) · [Iron trapdoor](#block-qtcraft-iron_trapdoor) · [Jack o'lantern](#block-qtcraft-jack_o_lantern) · [Jungle door](#block-qtcraft-jungle_door) · [Jungle leaves](#block-qtcraft-jungle_leaves) · [Jungle log](#block-qtcraft-jungle_log) · [Jungle planks](#block-qtcraft-jungle_planks) · [Jungle sapling](#block-qtcraft-jungle_sapling) · [Jungle sign](#block-qtcraft-jungle_sign) · [Jungle trapdoor](#block-qtcraft-jungle_trapdoor) · [Jungle wood](#block-qtcraft-jungle_wood) · [Ladder](#block-qtcraft-ladder) · [Lantern](#block-qtcraft-lantern) · [Lapis lazuli ore](#block-qtcraft-lapis_ore) · [Lectern](#block-qtcraft-lectern) · [Lever](#block-qtcraft-lever) · [Light blue bed](#block-qtcraft-light_blue_bed) · [Light blue concrete](#block-qtcraft-light_blue_concrete) · [Light blue concrete powder](#block-qtcraft-light_blue_concrete_powder) · [Light blue glazed terracotta](#block-qtcraft-light_blue_glazed_terracotta) · [Light blue shell box](#block-qtcraft-light_blue_shell_box) · [Light blue stained glass](#block-qtcraft-light_blue_stained_glass) · [Light blue stained glass pane](#block-qtcraft-light_blue_stained_glass_pane) · [Light blue terracotta](#block-qtcraft-light_blue_terracotta) · [Light blue wool](#block-qtcraft-light_blue_wool) · [Light gray bed](#block-qtcraft-light_gray_bed) · [Light gray concrete](#block-qtcraft-light_gray_concrete) · [Light gray concrete powder](#block-qtcraft-light_gray_concrete_powder) · [Light gray glazed terracotta](#block-qtcraft-light_gray_glazed_terracotta) · [Light gray shell box](#block-qtcraft-light_gray_shell_box) · [Light gray stained glass](#block-qtcraft-light_gray_stained_glass) · [Light gray stained glass pane](#block-qtcraft-light_gray_stained_glass_pane) · [Light gray terracotta](#block-qtcraft-light_gray_terracotta) · [Light gray wool](#block-qtcraft-light_gray_wool) · [Lily of the valley](#block-qtcraft-lily_of_the_valley) · [Lily pad](#block-qtcraft-lily_pad) · [Lime bed](#block-qtcraft-lime_bed) · [Lime concrete](#block-qtcraft-lime_concrete) · [Lime concrete powder](#block-qtcraft-lime_concrete_powder) · [Lime glazed terracotta](#block-qtcraft-lime_glazed_terracotta) · [Lime shell box](#block-qtcraft-lime_shell_box) · [Lime stained glass](#block-qtcraft-lime_stained_glass) · [Lime stained glass pane](#block-qtcraft-lime_stained_glass_pane) · [Lime terracotta](#block-qtcraft-lime_terracotta) · [Lime wool](#block-qtcraft-lime_wool) · [Magenta bed](#block-qtcraft-magenta_bed) · [Magenta concrete](#block-qtcraft-magenta_concrete) · [Magenta concrete powder](#block-qtcraft-magenta_concrete_powder) · [Magenta glazed terracotta](#block-qtcraft-magenta_glazed_terracotta) · [Magenta shell box](#block-qtcraft-magenta_shell_box) · [Magenta stained glass](#block-qtcraft-magenta_stained_glass) · [Magenta stained glass pane](#block-qtcraft-magenta_stained_glass_pane) · [Magenta terracotta](#block-qtcraft-magenta_terracotta) · [Magenta wool](#block-qtcraft-magenta_wool) · [Magma block](#block-qtcraft-magma_block) · [Melon](#block-qtcraft-melon) · [Melon stem](#block-qtcraft-melon_stem) · [Mine lamp](#block-qtcraft-mine_lamp) · [Monster spawner](#block-qtcraft-spawner) · [Mossy cobblestone](#block-qtcraft-mossy_cobblestone) · [Mossy stone bricks](#block-qtcraft-mossy_stone_bricks) · [Mud](#block-qtcraft-mud) · [Mud bricks](#block-qtcraft-mud_bricks) · [Nether brick fence](#block-qtcraft-nether_brick_fence) · [Nether bricks](#block-qtcraft-nether_bricks) · [Nether gold ore](#block-qtcraft-nether_gold_ore) · [Nether portal](#block-qtcraft-nether_portal) · [Nether quartz ore](#block-qtcraft-nether_quartz_ore) · [Nether sprouts](#block-qtcraft-nether_sprouts) · [Nether wart (plant)](#block-qtcraft-nether_wart_crop) · [Nether wart block](#block-qtcraft-nether_wart_block) · [Netherrack](#block-qtcraft-netherrack) · [Note Block](#block-qtcraft-note_block) · [Oak button](#block-qtcraft-oak_button) · [Oak door](#block-qtcraft-oak_door) · [Oak leaves](#block-qtcraft-oak_leaves) · [Oak log](#block-qtcraft-oak_log) · [Oak planks](#block-qtcraft-oak_planks) · [Oak pressure plate](#block-qtcraft-oak_pressure_plate) · [Oak sapling](#block-qtcraft-oak_sapling) · [Oak Sign](#block-qtcraft-oak_sign) · [Oak trapdoor](#block-qtcraft-oak_trapdoor) · [Oak wood](#block-qtcraft-oak_wood) · [Obsidian](#block-qtcraft-obsidian) · [Orange bed](#block-qtcraft-orange_bed) · [Orange concrete](#block-qtcraft-orange_concrete) · [Orange concrete powder](#block-qtcraft-orange_concrete_powder) · [Orange glazed terracotta](#block-qtcraft-orange_glazed_terracotta) · [Orange shell box](#block-qtcraft-orange_shell_box) · [Orange stained glass](#block-qtcraft-orange_stained_glass) · [Orange stained glass pane](#block-qtcraft-orange_stained_glass_pane) · [Orange terracotta](#block-qtcraft-orange_terracotta) · [Orange tulip](#block-qtcraft-orange_tulip) · [Orange wool](#block-qtcraft-orange_wool) · [Oxeye daisy](#block-qtcraft-oxeye_daisy) · [Packed ice](#block-qtcraft-packed_ice) · [Packed mud](#block-qtcraft-packed_mud) · [Pink bed](#block-qtcraft-pink_bed) · [Pink concrete](#block-qtcraft-pink_concrete) · [Pink concrete powder](#block-qtcraft-pink_concrete_powder) · [Pink glazed terracotta](#block-qtcraft-pink_glazed_terracotta) · [Pink petals](#block-qtcraft-pink_petals) · [Pink shell box](#block-qtcraft-pink_shell_box) · [Pink stained glass](#block-qtcraft-pink_stained_glass) · [Pink stained glass pane](#block-qtcraft-pink_stained_glass_pane) · [Pink terracotta](#block-qtcraft-pink_terracotta) · [Pink tulip](#block-qtcraft-pink_tulip) · [Pink wool](#block-qtcraft-pink_wool) · [Piston head](#block-qtcraft-signal_piston_head) · [Polished basalt](#block-qtcraft-polished_basalt) · [Polished blackstone](#block-qtcraft-polished_blackstone) · [Polished blackstone bricks](#block-qtcraft-polished_blackstone_bricks) · [Polished stone](#block-qtcraft-polished_stone) · [Poppy](#block-qtcraft-poppy) · [Potato crop](#block-qtcraft-potato_crop) · [Powered Rail](#block-qtcraft-powered_rail) · [Pumpkin](#block-qtcraft-pumpkin) · [Pumpkin stem](#block-qtcraft-pumpkin_stem) · [Purple bed](#block-qtcraft-purple_bed) · [Purple concrete](#block-qtcraft-purple_concrete) · [Purple concrete powder](#block-qtcraft-purple_concrete_powder) · [Purple glazed terracotta](#block-qtcraft-purple_glazed_terracotta) · [Purple shell box](#block-qtcraft-purple_shell_box) · [Purple stained glass](#block-qtcraft-purple_stained_glass) · [Purple stained glass pane](#block-qtcraft-purple_stained_glass_pane) · [Purple terracotta](#block-qtcraft-purple_terracotta) · [Purple wool](#block-qtcraft-purple_wool) · [Purpur block](#block-qtcraft-purpur_block) · [Purpur pillar](#block-qtcraft-purpur_pillar) · [Quartz bricks](#block-qtcraft-quartz_bricks) · [Quartz pillar](#block-qtcraft-quartz_pillar) · [Rail](#block-qtcraft-rail) · [Red concrete](#block-qtcraft-red_concrete) · [Red concrete powder](#block-qtcraft-red_concrete_powder) · [Red glazed terracotta](#block-qtcraft-red_glazed_terracotta) · [Red mushroom](#block-qtcraft-red_mushroom) · [Red nether bricks](#block-qtcraft-red_nether_bricks) · [Red shell box](#block-qtcraft-red_shell_box) · [Red stained glass](#block-qtcraft-red_stained_glass) · [Red stained glass pane](#block-qtcraft-red_stained_glass_pane) · [Red terracotta](#block-qtcraft-red_terracotta) · [Red wool](#block-qtcraft-red_wool) · [Reeds](#block-qtcraft-reeds) · [Sand](#block-qtcraft-sand) · [Sandstone](#block-qtcraft-sandstone) · [Shade chest](#block-qtcraft-shade_chest) · [Shade Egg](#block-qtcraft-shade_egg) · [Shell box](#block-qtcraft-shell_box) · [Shroomlight](#block-qtcraft-shroomlight) · [Signal Comparator](#block-qtcraft-signal_comparator) · [Signal Dispenser](#block-qtcraft-signal_dispenser) · [Signal Dropper](#block-qtcraft-signal_dropper) · [Signal Dust](#block-qtcraft-signal_dust) · [Signal Hopper](#block-qtcraft-signal_hopper) · [Signal Indicator Light](#block-qtcraft-signal_indicator_light) · [Signal Indicator Light (lit)](#block-qtcraft-signal_indicator_light_lit) · [Signal Lamp](#block-qtcraft-signal_lamp) · [Signal Lamp (lit)](#block-qtcraft-signal_lamp_lit) · [Signal Observer](#block-qtcraft-signal_observer) · [Signal ore](#block-qtcraft-signal_ore) · [Signal Piston](#block-qtcraft-signal_piston) · [Signal Repeater](#block-qtcraft-signal_repeater) · [Signal Torch](#block-qtcraft-signal_torch) · [Signal Torch (off)](#block-qtcraft-signal_torch_off) · [Slime block](#block-qtcraft-slime_block) · [Small jack o'lantern](#block-qtcraft-small_jack_o_lantern) · [Small Signal Torch](#block-qtcraft-small_signal_torch) · [Small Signal Torch (off)](#block-qtcraft-small_signal_torch_off) · [Small torch](#block-qtcraft-small_torch) · [Smithing table](#block-qtcraft-smithing_table) · [Smoker](#block-qtcraft-smoker) · [Smooth basalt](#block-qtcraft-smooth_basalt) · [Smooth quartz block](#block-qtcraft-smooth_quartz) · [Smooth sandstone](#block-qtcraft-smooth_sandstone) · [Smooth stone](#block-qtcraft-smooth_stone) · [Snow block](#block-qtcraft-snow_block) · [Snow layer](#block-qtcraft-snow_layer) · [Soul anchor](#block-qtcraft-soul_anchor) · [Soul anchor (1 of 4)](#block-qtcraft-soul_anchor_1) · [Soul anchor (2 of 4)](#block-qtcraft-soul_anchor_2) · [Soul anchor (3 of 4)](#block-qtcraft-soul_anchor_3) · [Soul anchor (4 of 4)](#block-qtcraft-soul_anchor_4) · [Soul fire](#block-qtcraft-soul_fire) · [Soul lantern](#block-qtcraft-soul_lantern) · [Soul sand](#block-qtcraft-soul_sand) · [Soul soil](#block-qtcraft-soul_soil) · [Soul torch](#block-qtcraft-soul_torch) · [Spruce door](#block-qtcraft-spruce_door) · [Spruce leaves](#block-qtcraft-spruce_leaves) · [Spruce log](#block-qtcraft-spruce_log) · [Spruce planks](#block-qtcraft-spruce_planks) · [Spruce sapling](#block-qtcraft-spruce_sapling) · [Spruce Sign](#block-qtcraft-spruce_sign) · [Spruce trapdoor](#block-qtcraft-spruce_trapdoor) · [Spruce wood](#block-qtcraft-spruce_wood) · [Sticky Signal Piston](#block-qtcraft-sticky_signal_piston) · [Stone](#block-qtcraft-stone) · [Stone bricks](#block-qtcraft-stone_bricks) · [Stone button](#block-qtcraft-stone_button) · [Stone pressure plate](#block-qtcraft-stone_pressure_plate) · [Stonecutter](#block-qtcraft-stonecutter) · [Stripped birch log](#block-qtcraft-stripped_birch_log) · [Stripped birch wood](#block-qtcraft-stripped_birch_wood) · [Stripped cherry log](#block-qtcraft-stripped_cherry_log) · [Stripped cherry wood](#block-qtcraft-stripped_cherry_wood) · [Stripped crimson hyphae](#block-qtcraft-stripped_crimson_hyphae) · [Stripped crimson stem](#block-qtcraft-stripped_crimson_stem) · [Stripped jungle log](#block-qtcraft-stripped_jungle_log) · [Stripped jungle wood](#block-qtcraft-stripped_jungle_wood) · [Stripped oak log](#block-qtcraft-stripped_oak_log) · [Stripped oak wood](#block-qtcraft-stripped_oak_wood) · [Stripped spruce log](#block-qtcraft-stripped_spruce_log) · [Stripped spruce wood](#block-qtcraft-stripped_spruce_wood) · [Stripped warped hyphae](#block-qtcraft-stripped_warped_hyphae) · [Stripped warped stem](#block-qtcraft-stripped_warped_stem) · [Sugar cane](#block-qtcraft-sugar_cane) · [Tall grass](#block-qtcraft-tall_grass) · [Target](#block-qtcraft-target) · [Terracotta](#block-qtcraft-terracotta) · [Torch](#block-qtcraft-torch) · [Trapped chest](#block-qtcraft-trapped_chest) · [Tripwire](#block-qtcraft-tripwire) · [Tripwire hook](#block-qtcraft-tripwire_hook) · [Twisting vines](#block-qtcraft-twisting_vines) · [Unlit campfire](#block-qtcraft-unlit_campfire) · [Vines](#block-qtcraft-vines) · [Warped door](#block-qtcraft-warped_door) · [Warped fungus](#block-qtcraft-warped_fungus) · [Warped hyphae](#block-qtcraft-warped_hyphae) · [Warped nylium](#block-qtcraft-warped_nylium) · [Warped planks](#block-qtcraft-warped_planks) · [Warped roots](#block-qtcraft-warped_roots) · [Warped sign](#block-qtcraft-warped_sign) · [Warped stem](#block-qtcraft-warped_stem) · [Warped trapdoor](#block-qtcraft-warped_trapdoor) · [Warped wart block](#block-qtcraft-warped_wart_block) · [Weeping vines](#block-qtcraft-weeping_vines) · [Wheat crop](#block-qtcraft-wheat_crop) · [White bed](#block-qtcraft-white_bed) · [White concrete](#block-qtcraft-white_concrete) · [White concrete powder](#block-qtcraft-white_concrete_powder) · [White glazed terracotta](#block-qtcraft-white_glazed_terracotta) · [White shell box](#block-qtcraft-white_shell_box) · [White stained glass](#block-qtcraft-white_stained_glass) · [White stained glass pane](#block-qtcraft-white_stained_glass_pane) · [White terracotta](#block-qtcraft-white_terracotta) · [White wool](#block-qtcraft-white_wool) · [Wild carrots](#block-qtcraft-wild_carrots) · [Wild potatoes](#block-qtcraft-wild_potatoes) · [Yellow bed](#block-qtcraft-yellow_bed) · [Yellow concrete](#block-qtcraft-yellow_concrete) · [Yellow concrete powder](#block-qtcraft-yellow_concrete_powder) · [Yellow glazed terracotta](#block-qtcraft-yellow_glazed_terracotta) · [Yellow shell box](#block-qtcraft-yellow_shell_box) · [Yellow stained glass](#block-qtcraft-yellow_stained_glass) · [Yellow stained glass pane](#block-qtcraft-yellow_stained_glass_pane) · [Yellow terracotta](#block-qtcraft-yellow_terracotta) · [Yellow wool](#block-qtcraft-yellow_wool)
 
 ## QtCraft
 
@@ -2783,6 +2783,292 @@ The blackened skull of a charred skeleton, a rare find: it comes only from one b
 
 [Charred Skeleton](creatures.md#mob-qtcraft-charred_skeleton) (2.5 %, player kills only)
 
+### <a id="block-qtcraft-cherry_door"></a>Cherry door
+
+Two blocks high; open and close it with the use key.
+
+| | |
+|---|---|
+| ID | `qtcraft:cherry_door` |
+| Hardness | 3 |
+| Breaking by hand | 4.5 s |
+| Tool | Axe (faster, not needed) |
+| Breaking with the best tool | 0.38 s: [Golden axe](tools.md#item-qtcraft-golden_axe) |
+| Drops | [Cherry door](#block-qtcraft-cherry_door) |
+| Light blocked | 0 of 15 |
+| Opens and closes when used | yes |
+| Two blocks tall | yes |
+| Burns as fuel | 10 s: [Fuels](tables.md#table-fuels) |
+| Sound | wood |
+| States | facing (north, east, south, west); half (bottom, top); hinge (left, right); open (false, true) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Cherry planks](#block-qtcraft-cherry_planks) | [Cherry planks](#block-qtcraft-cherry_planks) | 3 × [Cherry door](#block-qtcraft-cherry_door) |
+| [Cherry planks](#block-qtcraft-cherry_planks) | [Cherry planks](#block-qtcraft-cherry_planks) |  |
+| [Cherry planks](#block-qtcraft-cherry_planks) | [Cherry planks](#block-qtcraft-cherry_planks) |  |
+
+**Faster with**
+
+[Golden axe](tools.md#item-qtcraft-golden_axe) (level 1), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (level 1), [Stone axe](tools.md#item-qtcraft-stone_axe) (level 2), [Iron axe](tools.md#item-qtcraft-iron_axe) (level 3), [Diamond axe](tools.md#item-qtcraft-diamond_axe) (level 4), [Netherite axe](tools.md#item-qtcraft-netherite_axe) (level 5)
+
+### <a id="block-qtcraft-cherry_leaves"></a>Cherry leaves
+
+Pink leaves that let petals drift down where nothing is below them. They decay a few at a time once no log is near and sometimes drop a sapling.
+
+| | |
+|---|---|
+| ID | `qtcraft:cherry_leaves` |
+| Hardness | 0.2 |
+| Breaking by hand | 0.3 s |
+| Drops | [Cherry sapling](#block-qtcraft-cherry_sapling) (5 %), [Stick](items.md#item-qtcraft-stick) (1–2×, 2 %) |
+| Light blocked | 1 of 15 |
+| Flammable | catches fire 30, burns away 60 (0 to 100) |
+| Sound | grass and plants |
+
+**Found in**
+
+[Cherry grove](biomes.md#biome-qtcraft-cherry_grove) (Cherry tree)
+
+### <a id="block-qtcraft-cherry_log"></a>Cherry log
+
+Wood of the cherry tree, dark bark around pale pink wood. Gives four planks each.
+
+| | |
+|---|---|
+| ID | `qtcraft:cherry_log` |
+| Hardness | 2 |
+| Breaking by hand | 3 s |
+| Tool | Axe (faster, not needed) |
+| Breaking with the best tool | 0.25 s: [Golden axe](tools.md#item-qtcraft-golden_axe) |
+| Drops | [Cherry log](#block-qtcraft-cherry_log) |
+| Flammable | catches fire 5, burns away 5 (0 to 100) |
+| Burns as fuel | 15 s: [Fuels](tables.md#table-fuels) |
+| Axe makes | [Stripped cherry log](#block-qtcraft-stripped_cherry_log) |
+| Sound | wood |
+| States | axis (y, x, z) |
+| Groups | [Any log or wood](tags.md#tag-qtcraft-logs) |
+
+**Smelts into**
+
+*Furnace: 10 s per item, needs fuel*
+
+| 1 | → |
+|---|---|
+| [Cherry log](#block-qtcraft-cherry_log) | [Charcoal](items.md#item-qtcraft-charcoal) |
+
+[Furnace](#block-qtcraft-furnace)
+
+[Fuels](tables.md#table-fuels)
+
+**Used in**
+
+[Campfire](#block-qtcraft-campfire) (Any log or wood), [Cherry planks](#block-qtcraft-cherry_planks), [Cherry wood](#block-qtcraft-cherry_wood), [Smoker](#block-qtcraft-smoker) (Any log or wood)
+
+**Faster with**
+
+[Golden axe](tools.md#item-qtcraft-golden_axe) (level 1), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (level 1), [Stone axe](tools.md#item-qtcraft-stone_axe) (level 2), [Iron axe](tools.md#item-qtcraft-iron_axe) (level 3), [Diamond axe](tools.md#item-qtcraft-diamond_axe) (level 4), [Netherite axe](tools.md#item-qtcraft-netherite_axe) (level 5)
+
+**Found in**
+
+[Cherry grove](biomes.md#biome-qtcraft-cherry_grove) (Cherry tree)
+
+### <a id="block-qtcraft-cherry_planks"></a>Cherry planks
+
+Pale pink building wood; any planks fit recipes that ask for planks.
+
+| | |
+|---|---|
+| ID | `qtcraft:cherry_planks` |
+| Hardness | 2 |
+| Breaking by hand | 3 s |
+| Tool | Axe (faster, not needed) |
+| Breaking with the best tool | 0.25 s: [Golden axe](tools.md#item-qtcraft-golden_axe) |
+| Drops | [Cherry planks](#block-qtcraft-cherry_planks) |
+| Flammable | catches fire 5, burns away 20 (0 to 100) |
+| Burns as fuel | 15 s: [Fuels](tables.md#table-fuels) |
+| Sound | wood |
+| Groups | [Any planks](tags.md#tag-qtcraft-planks) |
+
+**Building parts**
+
+[Cherry button](parts.md#block-qtcraft-cherry_button), [Cherry fence](parts.md#block-qtcraft-cherry_fence), [Cherry fence gate](parts.md#block-qtcraft-cherry_fence_gate), [Cherry pressure plate](parts.md#block-qtcraft-cherry_pressure_plate), [Cherry slab](parts.md#block-qtcraft-cherry_slab), [Cherry stairs](parts.md#block-qtcraft-cherry_stairs), [Cherry vertical slab](parts.md#block-qtcraft-cherry_vertical_slab)
+
+**How to make it**
+
+*Crafting grid, any arrangement*
+
+| 1 | → |
+|---|---|
+| [Cherry log](#block-qtcraft-cherry_log) | 4 × [Cherry planks](#block-qtcraft-cherry_planks) |
+
+*Crafting grid, any arrangement*
+
+| 1 | → |
+|---|---|
+| [Cherry wood](#block-qtcraft-cherry_wood) | 4 × [Cherry planks](#block-qtcraft-cherry_planks) |
+
+*Crafting grid, any arrangement*
+
+| 1 | → |
+|---|---|
+| [Stripped cherry log](#block-qtcraft-stripped_cherry_log) | 4 × [Cherry planks](#block-qtcraft-cherry_planks) |
+
+*Crafting grid, any arrangement*
+
+| 1 | → |
+|---|---|
+| [Stripped cherry wood](#block-qtcraft-stripped_cherry_wood) | 4 × [Cherry planks](#block-qtcraft-cherry_planks) |
+
+**Used in**
+
+[Barrel](#block-qtcraft-barrel) (Any planks), [Bed](#block-qtcraft-bed) (Any planks), [Beehive](#block-qtcraft-beehive) (Any planks), [Black bed](#block-qtcraft-black_bed) (Any planks), [Blue bed](#block-qtcraft-blue_bed) (Any planks), [Bookshelf](#block-qtcraft-bookshelf) (Any planks), [Bowl](items.md#item-qtcraft-bowl) (Any planks), [Brown bed](#block-qtcraft-brown_bed) (Any planks), [Cherry Boat](items.md#item-qtcraft-cherry_boat), [Cherry button](parts.md#block-qtcraft-cherry_button), [Cherry door](#block-qtcraft-cherry_door), [Cherry fence](parts.md#block-qtcraft-cherry_fence), [Cherry fence gate](parts.md#block-qtcraft-cherry_fence_gate), [Cherry pressure plate](parts.md#block-qtcraft-cherry_pressure_plate), [Cherry sign](#block-qtcraft-cherry_sign), [Cherry slab](parts.md#block-qtcraft-cherry_slab), [Cherry stairs](parts.md#block-qtcraft-cherry_stairs), [Cherry trapdoor](#block-qtcraft-cherry_trapdoor), [Chest](#block-qtcraft-chest) (Any planks), [Composter](#block-qtcraft-composter) (Any planks), [Crafting table](#block-qtcraft-crafting_table) (Any planks), [Cyan bed](#block-qtcraft-cyan_bed) (Any planks), [Gray bed](#block-qtcraft-gray_bed) (Any planks), [Green bed](#block-qtcraft-green_bed) (Any planks), [Grindstone](#block-qtcraft-grindstone) (Any planks), [Light blue bed](#block-qtcraft-light_blue_bed) (Any planks), [Light gray bed](#block-qtcraft-light_gray_bed) (Any planks), [Lime bed](#block-qtcraft-lime_bed) (Any planks), [Magenta bed](#block-qtcraft-magenta_bed) (Any planks), [Note Block](#block-qtcraft-note_block) (Any planks), [Orange bed](#block-qtcraft-orange_bed) (Any planks), [Pink bed](#block-qtcraft-pink_bed) (Any planks), [Purple bed](#block-qtcraft-purple_bed) (Any planks), [Signal Piston](#block-qtcraft-signal_piston) (Any planks), [Smithing table](#block-qtcraft-smithing_table) (Any planks), [Stick](items.md#item-qtcraft-stick) (Any planks), [Tripwire hook](#block-qtcraft-tripwire_hook) (Any planks), [White bed](#block-qtcraft-white_bed) (Any planks), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (Any planks), [Wooden hoe](tools.md#item-qtcraft-wooden_hoe) (Any planks), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (Any planks), [Wooden shovel](tools.md#item-qtcraft-wooden_shovel) (Any planks), [Wooden sword](tools.md#item-qtcraft-wooden_sword) (Any planks), [Yellow bed](#block-qtcraft-yellow_bed) (Any planks)
+
+**Faster with**
+
+[Golden axe](tools.md#item-qtcraft-golden_axe) (level 1), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (level 1), [Stone axe](tools.md#item-qtcraft-stone_axe) (level 2), [Iron axe](tools.md#item-qtcraft-iron_axe) (level 3), [Diamond axe](tools.md#item-qtcraft-diamond_axe) (level 4), [Netherite axe](tools.md#item-qtcraft-netherite_axe) (level 5)
+
+### <a id="block-qtcraft-cherry_sapling"></a>Cherry sapling
+
+Plant it on grass or earth and it grows into a cherry tree after a while: a trunk that splits into one to three bent branches, each under a wide crown with hanging leaves. It needs room around it.
+
+| | |
+|---|---|
+| ID | `qtcraft:cherry_sapling` |
+| Hardness | 0 |
+| Breaking by hand | 0.05 s |
+| Drops | [Cherry sapling](#block-qtcraft-cherry_sapling) |
+| Light blocked | 0 of 15 |
+| Solid | no |
+| Needs support | a solid block below |
+| Washed away by liquids | yes |
+| Burns as fuel | 5 s: [Fuels](tables.md#table-fuels) |
+| Grows into | 90–240 s: [Cherry tree](worldgen.md#feature-qtcraft-cherry_tree) |
+| Can be planted on | [Grass block](#block-qtcraft-grass_block), [Dirt](#block-qtcraft-dirt) |
+| Plants itself when its item despawns | 75 % |
+| Sound | grass and plants |
+
+**Dropped by**
+
+[Cherry leaves](#block-qtcraft-cherry_leaves) (5 %)
+
+### <a id="block-qtcraft-cherry_sign"></a>Cherry sign
+
+A sign of cherry wood.
+
+| | |
+|---|---|
+| ID | `qtcraft:cherry_sign` |
+| Hardness | 1 |
+| Breaking by hand | 1.5 s |
+| Tool | Axe (faster, not needed) |
+| Breaking with the best tool | 0.13 s: [Golden axe](tools.md#item-qtcraft-golden_axe) |
+| Drops | [Cherry sign](#block-qtcraft-cherry_sign) |
+| Light blocked | 0 of 15 |
+| Solid | no |
+| Needs support | a solid face it hangs on |
+| Flammable | catches fire 5, burns away 20 (0 to 100) |
+| Burns as fuel | 10 s: [Fuels](tables.md#table-fuels) |
+| Sound | wood |
+| States | attach (floor, north, east, south, west); rotation (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Cherry planks](#block-qtcraft-cherry_planks) | [Cherry planks](#block-qtcraft-cherry_planks) | [Cherry planks](#block-qtcraft-cherry_planks) | 3 × [Cherry sign](#block-qtcraft-cherry_sign) |
+| [Cherry planks](#block-qtcraft-cherry_planks) | [Cherry planks](#block-qtcraft-cherry_planks) | [Cherry planks](#block-qtcraft-cherry_planks) |  |
+| · | [Stick](items.md#item-qtcraft-stick) | · |  |
+
+**Faster with**
+
+[Golden axe](tools.md#item-qtcraft-golden_axe) (level 1), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (level 1), [Stone axe](tools.md#item-qtcraft-stone_axe) (level 2), [Iron axe](tools.md#item-qtcraft-iron_axe) (level 3), [Diamond axe](tools.md#item-qtcraft-diamond_axe) (level 4), [Netherite axe](tools.md#item-qtcraft-netherite_axe) (level 5)
+
+### <a id="block-qtcraft-cherry_trapdoor"></a>Cherry trapdoor
+
+A hatch that opens upwards; sits high or low in its block.
+
+| | |
+|---|---|
+| ID | `qtcraft:cherry_trapdoor` |
+| Hardness | 3 |
+| Breaking by hand | 4.5 s |
+| Tool | Axe (faster, not needed) |
+| Breaking with the best tool | 0.38 s: [Golden axe](tools.md#item-qtcraft-golden_axe) |
+| Drops | [Cherry trapdoor](#block-qtcraft-cherry_trapdoor) |
+| Light blocked | 0 of 15 |
+| Opens and closes when used | yes |
+| Burns as fuel | 10 s: [Fuels](tables.md#table-fuels) |
+| Sound | wood |
+| States | facing (north, east, south, west); half (bottom, top); open (false, true) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Cherry planks](#block-qtcraft-cherry_planks) | [Cherry planks](#block-qtcraft-cherry_planks) | [Cherry planks](#block-qtcraft-cherry_planks) | 2 × [Cherry trapdoor](#block-qtcraft-cherry_trapdoor) |
+| [Cherry planks](#block-qtcraft-cherry_planks) | [Cherry planks](#block-qtcraft-cherry_planks) | [Cherry planks](#block-qtcraft-cherry_planks) |  |
+
+**Faster with**
+
+[Golden axe](tools.md#item-qtcraft-golden_axe) (level 1), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (level 1), [Stone axe](tools.md#item-qtcraft-stone_axe) (level 2), [Iron axe](tools.md#item-qtcraft-iron_axe) (level 3), [Diamond axe](tools.md#item-qtcraft-diamond_axe) (level 4), [Netherite axe](tools.md#item-qtcraft-netherite_axe) (level 5)
+
+### <a id="block-qtcraft-cherry_wood"></a>Cherry wood
+
+A log with bark on all six sides, for walls and beams.
+
+| | |
+|---|---|
+| ID | `qtcraft:cherry_wood` |
+| Hardness | 2 |
+| Breaking by hand | 3 s |
+| Tool | Axe (faster, not needed) |
+| Breaking with the best tool | 0.25 s: [Golden axe](tools.md#item-qtcraft-golden_axe) |
+| Drops | [Cherry wood](#block-qtcraft-cherry_wood) |
+| Flammable | catches fire 5, burns away 5 (0 to 100) |
+| Burns as fuel | 15 s: [Fuels](tables.md#table-fuels) |
+| Axe makes | [Stripped cherry wood](#block-qtcraft-stripped_cherry_wood) |
+| Sound | wood |
+| States | axis (y, x, z) |
+| Groups | [Any log or wood](tags.md#tag-qtcraft-logs) |
+
+**How to make it**
+
+*Crafting grid*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Cherry log](#block-qtcraft-cherry_log) | [Cherry log](#block-qtcraft-cherry_log) | 3 × [Cherry wood](#block-qtcraft-cherry_wood) |
+| [Cherry log](#block-qtcraft-cherry_log) | [Cherry log](#block-qtcraft-cherry_log) |  |
+
+**Smelts into**
+
+*Furnace: 10 s per item, needs fuel*
+
+| 1 | → |
+|---|---|
+| [Cherry wood](#block-qtcraft-cherry_wood) | [Charcoal](items.md#item-qtcraft-charcoal) |
+
+[Furnace](#block-qtcraft-furnace)
+
+[Fuels](tables.md#table-fuels)
+
+**Used in**
+
+[Campfire](#block-qtcraft-campfire) (Any log or wood), [Cherry planks](#block-qtcraft-cherry_planks), [Smoker](#block-qtcraft-smoker) (Any log or wood)
+
+**Faster with**
+
+[Golden axe](tools.md#item-qtcraft-golden_axe) (level 1), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (level 1), [Stone axe](tools.md#item-qtcraft-stone_axe) (level 2), [Iron axe](tools.md#item-qtcraft-iron_axe) (level 3), [Diamond axe](tools.md#item-qtcraft-diamond_axe) (level 4), [Netherite axe](tools.md#item-qtcraft-netherite_axe) (level 5)
+
 ### <a id="block-qtcraft-chest"></a>Chest
 
 Stores 27 stacks. Its contents drop when it is broken.
@@ -4534,7 +4820,7 @@ Plain earth below the grass.
 
 **Found in**
 
-[Birch Forest](biomes.md#biome-qtcraft-birch_forest) (Below the surface, Under water), [Dirt veins](worldgen.md#ore-qtcraft-dirt_pocket) (y 20–100), [Flower Valley](biomes.md#biome-qtcraft-flower_valley) (Below the surface), [Forest](biomes.md#biome-qtcraft-forest) (Below the surface, Under water), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe) (Below the surface), [Jungle](biomes.md#biome-qtcraft-jungle) (Below the surface, Under water), [Jungle Edge](biomes.md#biome-qtcraft-jungle_edge) (Below the surface, Under water), [Mountain meadow](biomes.md#biome-qtcraft-mountain_meadow) (Below the surface), [Mountains](biomes.md#biome-qtcraft-mountains) (Below the surface), [Plains](biomes.md#biome-qtcraft-plains) (Below the surface), [River Delta](biomes.md#biome-qtcraft-delta) (Below the surface), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga) (Below the surface), [Spruce grove](biomes.md#biome-qtcraft-spruce_grove) (Below the surface), [Swamp](biomes.md#biome-qtcraft-swamp) (Below the surface), [Taiga](biomes.md#biome-qtcraft-taiga) (Below the surface), [Tundra](biomes.md#biome-qtcraft-tundra) (Below the surface), [Windy gravel hills](biomes.md#biome-qtcraft-windy_gravel_hills) (Below the surface), [Windy hills](biomes.md#biome-qtcraft-windy_hills) (Below the surface), [Windy wooded hills](biomes.md#biome-qtcraft-windy_wooded_hills) (Below the surface)
+[Birch Forest](biomes.md#biome-qtcraft-birch_forest) (Below the surface, Under water), [Cherry grove](biomes.md#biome-qtcraft-cherry_grove) (Below the surface), [Dirt veins](worldgen.md#ore-qtcraft-dirt_pocket) (y 20–100), [Flower Valley](biomes.md#biome-qtcraft-flower_valley) (Below the surface), [Forest](biomes.md#biome-qtcraft-forest) (Below the surface, Under water), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe) (Below the surface), [Jungle](biomes.md#biome-qtcraft-jungle) (Below the surface, Under water), [Jungle Edge](biomes.md#biome-qtcraft-jungle_edge) (Below the surface, Under water), [Mountain meadow](biomes.md#biome-qtcraft-mountain_meadow) (Below the surface), [Mountains](biomes.md#biome-qtcraft-mountains) (Below the surface), [Plains](biomes.md#biome-qtcraft-plains) (Below the surface), [River Delta](biomes.md#biome-qtcraft-delta) (Below the surface), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga) (Below the surface), [Spruce grove](biomes.md#biome-qtcraft-spruce_grove) (Below the surface), [Swamp](biomes.md#biome-qtcraft-swamp) (Below the surface), [Taiga](biomes.md#biome-qtcraft-taiga) (Below the surface), [Tundra](biomes.md#biome-qtcraft-tundra) (Below the surface), [Windy gravel hills](biomes.md#biome-qtcraft-windy_gravel_hills) (Below the surface), [Windy hills](biomes.md#biome-qtcraft-windy_hills) (Below the surface), [Windy wooded hills](biomes.md#biome-qtcraft-windy_wooded_hills) (Below the surface)
 
 ### <a id="block-qtcraft-dirt_path"></a>Dirt path
 
@@ -5063,6 +5349,22 @@ Smelts raw metal, sand, clay and food while fuel burns: input on top, fuel below
 
 | 1 | → |
 |---|---|
+| [Cherry log](#block-qtcraft-cherry_log) | [Charcoal](items.md#item-qtcraft-charcoal) |
+
+[Furnace](#block-qtcraft-furnace)
+
+*Furnace: 10 s per item, needs fuel*
+
+| 1 | → |
+|---|---|
+| [Cherry wood](#block-qtcraft-cherry_wood) | [Charcoal](items.md#item-qtcraft-charcoal) |
+
+[Furnace](#block-qtcraft-furnace)
+
+*Furnace: 10 s per item, needs fuel*
+
+| 1 | → |
+|---|---|
 | [Jungle log](#block-qtcraft-jungle_log) | [Charcoal](items.md#item-qtcraft-charcoal) |
 
 [Furnace](#block-qtcraft-furnace)
@@ -5096,6 +5398,22 @@ Smelts raw metal, sand, clay and food while fuel burns: input on top, fuel below
 | 1 | → |
 |---|---|
 | [Stripped birch wood](#block-qtcraft-stripped_birch_wood) | [Charcoal](items.md#item-qtcraft-charcoal) |
+
+[Furnace](#block-qtcraft-furnace)
+
+*Furnace: 10 s per item, needs fuel*
+
+| 1 | → |
+|---|---|
+| [Stripped cherry log](#block-qtcraft-stripped_cherry_log) | [Charcoal](items.md#item-qtcraft-charcoal) |
+
+[Furnace](#block-qtcraft-furnace)
+
+*Furnace: 10 s per item, needs fuel*
+
+| 1 | → |
+|---|---|
+| [Stripped cherry wood](#block-qtcraft-stripped_cherry_wood) | [Charcoal](items.md#item-qtcraft-charcoal) |
 
 [Furnace](#block-qtcraft-furnace)
 
@@ -5630,7 +5948,7 @@ Earth covered with grass, the surface of most land.
 
 **Found in**
 
-[Birch Forest](biomes.md#biome-qtcraft-birch_forest) (Surface), [Flower Valley](biomes.md#biome-qtcraft-flower_valley) (Surface), [Forest](biomes.md#biome-qtcraft-forest) (Surface), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe) (Surface), [Jungle](biomes.md#biome-qtcraft-jungle) (Surface), [Jungle Edge](biomes.md#biome-qtcraft-jungle_edge) (Surface), [Lush River Delta](biomes.md#biome-qtcraft-lush_delta) (Surface), [Mountain meadow](biomes.md#biome-qtcraft-mountain_meadow) (Surface), [Mountains](biomes.md#biome-qtcraft-mountains) (Surface), [Plains](biomes.md#biome-qtcraft-plains) (Surface), [River Delta](biomes.md#biome-qtcraft-delta) (Surface), [Spruce grove](biomes.md#biome-qtcraft-spruce_grove) (Surface), [Swamp](biomes.md#biome-qtcraft-swamp) (Surface), [Taiga](biomes.md#biome-qtcraft-taiga) (Surface), [Windy gravel hills](biomes.md#biome-qtcraft-windy_gravel_hills) (Surface), [Windy hills](biomes.md#biome-qtcraft-windy_hills) (Surface), [Windy wooded hills](biomes.md#biome-qtcraft-windy_wooded_hills) (Surface)
+[Birch Forest](biomes.md#biome-qtcraft-birch_forest) (Surface), [Cherry grove](biomes.md#biome-qtcraft-cherry_grove) (Surface), [Flower Valley](biomes.md#biome-qtcraft-flower_valley) (Surface), [Forest](biomes.md#biome-qtcraft-forest) (Surface), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe) (Surface), [Jungle](biomes.md#biome-qtcraft-jungle) (Surface), [Jungle Edge](biomes.md#biome-qtcraft-jungle_edge) (Surface), [Lush River Delta](biomes.md#biome-qtcraft-lush_delta) (Surface), [Mountain meadow](biomes.md#biome-qtcraft-mountain_meadow) (Surface), [Mountains](biomes.md#biome-qtcraft-mountains) (Surface), [Plains](biomes.md#biome-qtcraft-plains) (Surface), [River Delta](biomes.md#biome-qtcraft-delta) (Surface), [Spruce grove](biomes.md#biome-qtcraft-spruce_grove) (Surface), [Swamp](biomes.md#biome-qtcraft-swamp) (Surface), [Taiga](biomes.md#biome-qtcraft-taiga) (Surface), [Windy gravel hills](biomes.md#biome-qtcraft-windy_gravel_hills) (Surface), [Windy hills](biomes.md#biome-qtcraft-windy_hills) (Surface), [Windy wooded hills](biomes.md#biome-qtcraft-windy_wooded_hills) (Surface)
 
 **Creatures appearing on it**
 
@@ -5661,7 +5979,7 @@ Loose stones that fall when nothing holds them. Mined, it drops itself, or now a
 
 **Found in**
 
-[Frozen River](biomes.md#biome-qtcraft-frozen_river) (Surface, Below the surface, Under water, Beaches), [Frozen River Delta](biomes.md#biome-qtcraft-frozen_delta) (Surface, Below the surface, Under water, Beaches), [Gravel veins](worldgen.md#ore-qtcraft-gravel_pocket) (y 5–100), [Ice summit](biomes.md#biome-qtcraft-ice_summit) (Under water, Beaches), [Jagged summit](biomes.md#biome-qtcraft-jagged_summit) (Under water, Beaches), [Mountain meadow](biomes.md#biome-qtcraft-mountain_meadow) (Under water, Beaches), [Mountains](biomes.md#biome-qtcraft-mountains) (Under water, Beaches), [Snow slope](biomes.md#biome-qtcraft-snow_slope) (Under water, Beaches), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga) (Under water, Beaches), [Spruce grove](biomes.md#biome-qtcraft-spruce_grove) (Under water, Beaches), [Stone summit](biomes.md#biome-qtcraft-stone_summit) (Under water, Beaches), [Taiga](biomes.md#biome-qtcraft-taiga) (Under water, Beaches), [Tundra](biomes.md#biome-qtcraft-tundra) (Under water), [Windy gravel hills](biomes.md#biome-qtcraft-windy_gravel_hills) (Under water, Beaches), [Windy hills](biomes.md#biome-qtcraft-windy_hills) (Under water, Beaches), [Windy wooded hills](biomes.md#biome-qtcraft-windy_wooded_hills) (Under water, Beaches)
+[Cherry grove](biomes.md#biome-qtcraft-cherry_grove) (Under water, Beaches), [Frozen River](biomes.md#biome-qtcraft-frozen_river) (Surface, Below the surface, Under water, Beaches), [Frozen River Delta](biomes.md#biome-qtcraft-frozen_delta) (Surface, Below the surface, Under water, Beaches), [Gravel veins](worldgen.md#ore-qtcraft-gravel_pocket) (y 5–100), [Ice summit](biomes.md#biome-qtcraft-ice_summit) (Under water, Beaches), [Jagged summit](biomes.md#biome-qtcraft-jagged_summit) (Under water, Beaches), [Mountain meadow](biomes.md#biome-qtcraft-mountain_meadow) (Under water, Beaches), [Mountains](biomes.md#biome-qtcraft-mountains) (Under water, Beaches), [Snow slope](biomes.md#biome-qtcraft-snow_slope) (Under water, Beaches), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga) (Under water, Beaches), [Spruce grove](biomes.md#biome-qtcraft-spruce_grove) (Under water, Beaches), [Stone summit](biomes.md#biome-qtcraft-stone_summit) (Under water, Beaches), [Taiga](biomes.md#biome-qtcraft-taiga) (Under water, Beaches), [Tundra](biomes.md#biome-qtcraft-tundra) (Under water), [Windy gravel hills](biomes.md#biome-qtcraft-windy_gravel_hills) (Under water, Beaches), [Windy hills](biomes.md#biome-qtcraft-windy_hills) (Under water, Beaches), [Windy wooded hills](biomes.md#biome-qtcraft-windy_wooded_hills) (Under water, Beaches)
 
 ### <a id="block-qtcraft-gray_bed"></a>Gray bed
 
@@ -9722,6 +10040,33 @@ Coloured terracotta smelted into a glazed ornament. It turns towards you when pl
 
 [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
 
+### <a id="block-qtcraft-pink_petals"></a>Pink petals
+
+Petals that lie flat on grass or earth, one to four bunches in a block. Place more petals on them to add a bunch; bone meal adds one too, and on four bunches it drops a petal. They give pink dye, and bees count them as flowers.
+
+| | |
+|---|---|
+| ID | `qtcraft:pink_petals` |
+| Hardness | 0 |
+| Breaking by hand | 0.05 s |
+| Drops | [Pink petals](#block-qtcraft-pink_petals) (amount: 1), [Pink petals](#block-qtcraft-pink_petals) (2×, amount: 2), [Pink petals](#block-qtcraft-pink_petals) (3×, amount: 3), [Pink petals](#block-qtcraft-pink_petals) (4×, amount: 4) |
+| Light blocked | 0 of 15 |
+| Solid | no |
+| Needs support | stands only on: [Grass block](#block-qtcraft-grass_block), [Dirt](#block-qtcraft-dirt), [Coarse dirt](#block-qtcraft-coarse_dirt), [Mud](#block-qtcraft-mud) |
+| Washed away by liquids | yes |
+| Flammable | catches fire 60, burns away 100 (0 to 100) |
+| Sound | grass and plants |
+| States | amount (1, 2, 3, 4); facing (north, east, south, west) |
+| Groups | [#flowers](tags.md#tag-qtcraft-flowers) |
+
+**Used in**
+
+[Pink dye](items.md#item-qtcraft-pink_dye)
+
+**Found in**
+
+[Cherry grove](biomes.md#biome-qtcraft-cherry_grove) (Flowers)
+
 ### <a id="block-qtcraft-pink_shell_box"></a>Pink shell box
 
 A shell box in another colour: crafted from any shell box and a dye, filled or empty. It works like every shell box.
@@ -13145,7 +13490,7 @@ The rock of the world. Drops cobblestone; needs a pickaxe.
 
 **Found in**
 
-[Ice summit](biomes.md#biome-qtcraft-ice_summit) (Below the surface), [Jagged summit](biomes.md#biome-qtcraft-jagged_summit) (Below the surface, Steep slopes), [Mountain meadow](biomes.md#biome-qtcraft-mountain_meadow) (Steep slopes), [Mountains](biomes.md#biome-qtcraft-mountains) (Steep slopes), [Snow slope](biomes.md#biome-qtcraft-snow_slope) (Below the surface, Steep slopes), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga) (Steep slopes), [Spruce grove](biomes.md#biome-qtcraft-spruce_grove) (Steep slopes), [Stone summit](biomes.md#biome-qtcraft-stone_summit) (Surface, Below the surface, Steep slopes), [Taiga](biomes.md#biome-qtcraft-taiga) (Steep slopes), [Windy gravel hills](biomes.md#biome-qtcraft-windy_gravel_hills) (Steep slopes), [Windy hills](biomes.md#biome-qtcraft-windy_hills) (Steep slopes), [Windy wooded hills](biomes.md#biome-qtcraft-windy_wooded_hills) (Steep slopes)
+[Cherry grove](biomes.md#biome-qtcraft-cherry_grove) (Steep slopes), [Ice summit](biomes.md#biome-qtcraft-ice_summit) (Below the surface), [Jagged summit](biomes.md#biome-qtcraft-jagged_summit) (Below the surface, Steep slopes), [Mountain meadow](biomes.md#biome-qtcraft-mountain_meadow) (Steep slopes), [Mountains](biomes.md#biome-qtcraft-mountains) (Steep slopes), [Snow slope](biomes.md#biome-qtcraft-snow_slope) (Below the surface, Steep slopes), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga) (Steep slopes), [Spruce grove](biomes.md#biome-qtcraft-spruce_grove) (Steep slopes), [Stone summit](biomes.md#biome-qtcraft-stone_summit) (Surface, Below the surface, Steep slopes), [Taiga](biomes.md#biome-qtcraft-taiga) (Steep slopes), [Windy gravel hills](biomes.md#biome-qtcraft-windy_gravel_hills) (Steep slopes), [Windy hills](biomes.md#biome-qtcraft-windy_hills) (Steep slopes), [Windy wooded hills](biomes.md#biome-qtcraft-windy_wooded_hills) (Steep slopes)
 
 ### <a id="block-qtcraft-stone_bricks"></a>Stone bricks
 
@@ -13423,6 +13768,91 @@ Wood without its bark: use an axe on wood, or put four stripped logs together.
 **Used in**
 
 [Birch planks](#block-qtcraft-birch_planks), [Campfire](#block-qtcraft-campfire) (Any log or wood), [Smoker](#block-qtcraft-smoker) (Any log or wood)
+
+**Faster with**
+
+[Golden axe](tools.md#item-qtcraft-golden_axe) (level 1), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (level 1), [Stone axe](tools.md#item-qtcraft-stone_axe) (level 2), [Iron axe](tools.md#item-qtcraft-iron_axe) (level 3), [Diamond axe](tools.md#item-qtcraft-diamond_axe) (level 4), [Netherite axe](tools.md#item-qtcraft-netherite_axe) (level 5)
+
+### <a id="block-qtcraft-stripped_cherry_log"></a>Stripped cherry log
+
+A log without its bark: use an axe on a log. It lies along the clicked face and gives planks like the log.
+
+| | |
+|---|---|
+| ID | `qtcraft:stripped_cherry_log` |
+| Hardness | 2 |
+| Breaking by hand | 3 s |
+| Tool | Axe (faster, not needed) |
+| Breaking with the best tool | 0.25 s: [Golden axe](tools.md#item-qtcraft-golden_axe) |
+| Drops | [Stripped cherry log](#block-qtcraft-stripped_cherry_log) |
+| Flammable | catches fire 5, burns away 5 (0 to 100) |
+| Burns as fuel | 15 s: [Fuels](tables.md#table-fuels) |
+| Sound | wood |
+| States | axis (y, x, z) |
+| Groups | [Any log or wood](tags.md#tag-qtcraft-logs) |
+
+**Smelts into**
+
+*Furnace: 10 s per item, needs fuel*
+
+| 1 | → |
+|---|---|
+| [Stripped cherry log](#block-qtcraft-stripped_cherry_log) | [Charcoal](items.md#item-qtcraft-charcoal) |
+
+[Furnace](#block-qtcraft-furnace)
+
+[Fuels](tables.md#table-fuels)
+
+**Used in**
+
+[Campfire](#block-qtcraft-campfire) (Any log or wood), [Cherry planks](#block-qtcraft-cherry_planks), [Smoker](#block-qtcraft-smoker) (Any log or wood), [Stripped cherry wood](#block-qtcraft-stripped_cherry_wood)
+
+**Faster with**
+
+[Golden axe](tools.md#item-qtcraft-golden_axe) (level 1), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (level 1), [Stone axe](tools.md#item-qtcraft-stone_axe) (level 2), [Iron axe](tools.md#item-qtcraft-iron_axe) (level 3), [Diamond axe](tools.md#item-qtcraft-diamond_axe) (level 4), [Netherite axe](tools.md#item-qtcraft-netherite_axe) (level 5)
+
+### <a id="block-qtcraft-stripped_cherry_wood"></a>Stripped cherry wood
+
+Wood without its bark: use an axe on wood, or put four stripped logs together.
+
+| | |
+|---|---|
+| ID | `qtcraft:stripped_cherry_wood` |
+| Hardness | 2 |
+| Breaking by hand | 3 s |
+| Tool | Axe (faster, not needed) |
+| Breaking with the best tool | 0.25 s: [Golden axe](tools.md#item-qtcraft-golden_axe) |
+| Drops | [Stripped cherry wood](#block-qtcraft-stripped_cherry_wood) |
+| Flammable | catches fire 5, burns away 5 (0 to 100) |
+| Burns as fuel | 15 s: [Fuels](tables.md#table-fuels) |
+| Sound | wood |
+| States | axis (y, x, z) |
+| Groups | [Any log or wood](tags.md#tag-qtcraft-logs) |
+
+**How to make it**
+
+*Crafting grid*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Stripped cherry log](#block-qtcraft-stripped_cherry_log) | [Stripped cherry log](#block-qtcraft-stripped_cherry_log) | 3 × [Stripped cherry wood](#block-qtcraft-stripped_cherry_wood) |
+| [Stripped cherry log](#block-qtcraft-stripped_cherry_log) | [Stripped cherry log](#block-qtcraft-stripped_cherry_log) |  |
+
+**Smelts into**
+
+*Furnace: 10 s per item, needs fuel*
+
+| 1 | → |
+|---|---|
+| [Stripped cherry wood](#block-qtcraft-stripped_cherry_wood) | [Charcoal](items.md#item-qtcraft-charcoal) |
+
+[Furnace](#block-qtcraft-furnace)
+
+[Fuels](tables.md#table-fuels)
+
+**Used in**
+
+[Campfire](#block-qtcraft-campfire) (Any log or wood), [Cherry planks](#block-qtcraft-cherry_planks), [Smoker](#block-qtcraft-smoker) (Any log or wood)
 
 **Faster with**
 
@@ -13843,7 +14273,7 @@ Covers meadows; you can build right into it.
 
 **Found in**
 
-[Birch Forest](biomes.md#biome-qtcraft-birch_forest) (Grasses), [Flower Valley](biomes.md#biome-qtcraft-flower_valley) (Grasses), [Forest](biomes.md#biome-qtcraft-forest) (Grasses), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe) (Grasses), [Jungle](biomes.md#biome-qtcraft-jungle) (Grasses), [Jungle Edge](biomes.md#biome-qtcraft-jungle_edge) (Grasses), [Lush River Delta](biomes.md#biome-qtcraft-lush_delta) (Grasses), [Mountain meadow](biomes.md#biome-qtcraft-mountain_meadow) (Grasses), [Mountains](biomes.md#biome-qtcraft-mountains) (Grasses), [Plains](biomes.md#biome-qtcraft-plains) (Grasses), [River Delta](biomes.md#biome-qtcraft-delta) (Grasses), [Swamp](biomes.md#biome-qtcraft-swamp) (Grasses), [Taiga](biomes.md#biome-qtcraft-taiga) (Grasses), [Windy gravel hills](biomes.md#biome-qtcraft-windy_gravel_hills) (Grasses), [Windy hills](biomes.md#biome-qtcraft-windy_hills) (Grasses), [Windy wooded hills](biomes.md#biome-qtcraft-windy_wooded_hills) (Grasses)
+[Birch Forest](biomes.md#biome-qtcraft-birch_forest) (Grasses), [Cherry grove](biomes.md#biome-qtcraft-cherry_grove) (Grasses), [Flower Valley](biomes.md#biome-qtcraft-flower_valley) (Grasses), [Forest](biomes.md#biome-qtcraft-forest) (Grasses), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe) (Grasses), [Jungle](biomes.md#biome-qtcraft-jungle) (Grasses), [Jungle Edge](biomes.md#biome-qtcraft-jungle_edge) (Grasses), [Lush River Delta](biomes.md#biome-qtcraft-lush_delta) (Grasses), [Mountain meadow](biomes.md#biome-qtcraft-mountain_meadow) (Grasses), [Mountains](biomes.md#biome-qtcraft-mountains) (Grasses), [Plains](biomes.md#biome-qtcraft-plains) (Grasses), [River Delta](biomes.md#biome-qtcraft-delta) (Grasses), [Swamp](biomes.md#biome-qtcraft-swamp) (Grasses), [Taiga](biomes.md#biome-qtcraft-taiga) (Grasses), [Windy gravel hills](biomes.md#biome-qtcraft-windy_gravel_hills) (Grasses), [Windy hills](biomes.md#biome-qtcraft-windy_hills) (Grasses), [Windy wooded hills](biomes.md#biome-qtcraft-windy_wooded_hills) (Grasses)
 
 ### <a id="block-qtcraft-target"></a>Target
 

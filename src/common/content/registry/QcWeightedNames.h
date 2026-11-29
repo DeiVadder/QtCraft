@@ -7,11 +7,14 @@
 
 /*! \brief A block picked by weight among others (decision E-975): the qualified \c {block} name
     (key \c {"block"}) and its relative \c {weight} (key \c {"weight"}, at least 1). Village crops
-    and vegetation plants use it. \qcfields */
+    and vegetation plants use it; a vegetation plant with \c {randomState} (key
+    \c {"randomState"}, decision E-1492) grows in any of its block's states, drawn alike, instead of
+    the default one (pink petals: one to four bunches, turned any way). \qcfields */
 struct QcWeightedBlockName
 {
     QString block;
     int weight = 1;
+    bool randomState = false;
 };
 
 /*! \brief A structure picked by weight among others (decision E-975): the qualified

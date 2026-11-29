@@ -91,8 +91,10 @@ public:
 private:
     // The features a biome places (pools and unknown ones left out with a warning).
     [[nodiscard]] decltype(Biome::features) featuresOf(const QcBiomeDefinition &definition);
-    // Whether the feature at this index is a giant tree (decision E-822).
+    // Whether the feature at this index is a giant tree (decision E-822) or a wide one (decision
+    // E-1490).
     [[nodiscard]] bool isGiant(int feature) const;
+    [[nodiscard]] bool isWide(int feature) const;
 
     const QcContentRegistry &m_content;
     QStringList m_warnings;
@@ -211,6 +213,9 @@ Biome Loader::biome(const QcBiomeDefinition &definition, QcBlockId stone, QcBloc
         if (isGiant(feature)) {
             constexpr double cellArea = static_cast<double>(QcTerrainDefinitions::giantCell) * QcTerrainDefinitions::giantCell;
             biome.giants.append({feature, std::min(1.0, density * cellArea)});
+        } else if (isWide(feature)) {
+            constexpr double cellArea = static_cast<double>(QcTerrainDefinitions::wideCell) * QcTerrainDefinitions::wideCell;
+            biome.wideTrees.append({feature, std::min(1.0, density * cellArea)});
         } else {
             biome.features.append({feature, density});
         }
@@ -240,6 +245,12 @@ bool Loader::isGiant(int feature) const
 {
     const QcFeatureDefinition &definition = m_content.worldgen().features()[feature];
     return definition.type == QcFeatureDefinition::Type::Tree && QcTreeShape::paramsOf(m_content, definition).giant();
+}
+
+bool Loader::isWide(int feature) const
+{
+    const QcFeatureDefinition &definition = m_content.worldgen().features()[feature];
+    return definition.type == QcFeatureDefinition::Type::Tree && QcTreeShape::paramsOf(m_content, definition).wide();
 }
 
 void Loader::warnSharedClimate(const QList<Biome> &biomes, const Biome &biome)
@@ -422,11 +433,11 @@ QSet<QcBlockId> waterKindsOf(const QList<QcTerrainDefinitions::Biome> &biomes, Q
     return kinds;
 }
 
-// The chance of any giant tree per cell of the biome.
-double giantChanceOf(const QcTerrainDefinitions::Biome &biome)
+// The chance of any of the trees `placed` per cell (giant or wide trees of a biome).
+double cellChanceOf(const QList<std::pair<int, double>> &placed)
 {
     double sum = 0.0;
-    for (const auto &[feature, chance] : biome.giants) {
+    for (const auto &[feature, chance] : placed) {
         sum += chance;
     }
     return sum;
@@ -514,7 +525,7 @@ QcTerrainDefinitions::QcTerrainDefinitions(const QcContentRegistry &content, qui
             maxPatchChance[layer] = std::max(maxPatchChance[layer], vegetation.patches[layer].patches.chance);
         }
         biome.patches = std::move(vegetation.patches);
-        maxGiantChance = std::max(maxGiantChance, giantChanceOf(biome));
+        maxGiantChance = std::max(maxGiantChance, cellChanceOf(biome.giants));
         anyOverhangs = anyOverhangs || biome.overhang > 0;
         anyRidges = anyRidges || biome.ridges > 0.0;
         anyTerraces = anyTerraces || biome.terraceHeight > 0;
@@ -548,8 +559,14 @@ QcTerrainDefinitions::QcTerrainDefinitions(const QcContentRegistry &content, qui
 
 void QcTerrainDefinitions::setVersion(int version)
 {
+    // Wide trees come with the biomes of version 4 (decision E-1490): an older version asks no
+    // column for them.
+    maxWideChance = 0.0;
     for (Biome &biome : biomes) {
         biome.inVersion = biome.knownIn(version);
+        if (biome.inVersion) {
+            maxWideChance = std::max(maxWideChance, cellChanceOf(biome.wideTrees));
+        }
     }
     naturalGround = naturalGroundOf(biomes, stone, water);
 }

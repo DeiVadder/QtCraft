@@ -52,7 +52,7 @@ Recipes that ask for this group take any of its items.
 
 **Items in this group**
 
-[Allium](blocks.md#block-qtcraft-allium), [Blue orchid](blocks.md#block-qtcraft-blue_orchid), [Cornflower](blocks.md#block-qtcraft-cornflower), [Dandelion](blocks.md#block-qtcraft-dandelion), [Lily of the valley](blocks.md#block-qtcraft-lily_of_the_valley), [Orange tulip](blocks.md#block-qtcraft-orange_tulip), [Oxeye daisy](blocks.md#block-qtcraft-oxeye_daisy), [Pink tulip](blocks.md#block-qtcraft-pink_tulip), [Poppy](blocks.md#block-qtcraft-poppy)
+[Allium](blocks.md#block-qtcraft-allium), [Blue orchid](blocks.md#block-qtcraft-blue_orchid), [Cornflower](blocks.md#block-qtcraft-cornflower), [Dandelion](blocks.md#block-qtcraft-dandelion), [Lily of the valley](blocks.md#block-qtcraft-lily_of_the_valley), [Orange tulip](blocks.md#block-qtcraft-orange_tulip), [Oxeye daisy](blocks.md#block-qtcraft-oxeye_daisy), [Pink petals](blocks.md#block-qtcraft-pink_petals), [Pink tulip](blocks.md#block-qtcraft-pink_tulip), [Poppy](blocks.md#block-qtcraft-poppy)
 
 ### <a id="tag-qtcraft-shell_boxes"></a>#shell_boxes
 
@@ -80,7 +80,7 @@ Recipes that ask for this group take any of its items.
 
 **Items in this group**
 
-[Birch slab](parts.md#block-qtcraft-birch_slab), [Crimson slab](parts.md#block-qtcraft-crimson_slab), [Jungle slab](parts.md#block-qtcraft-jungle_slab), [Oak slab](parts.md#block-qtcraft-oak_slab), [Spruce slab](parts.md#block-qtcraft-spruce_slab), [Warped slab](parts.md#block-qtcraft-warped_slab)
+[Birch slab](parts.md#block-qtcraft-birch_slab), [Cherry slab](parts.md#block-qtcraft-cherry_slab), [Crimson slab](parts.md#block-qtcraft-crimson_slab), [Jungle slab](parts.md#block-qtcraft-jungle_slab), [Oak slab](parts.md#block-qtcraft-oak_slab), [Spruce slab](parts.md#block-qtcraft-spruce_slab), [Warped slab](parts.md#block-qtcraft-warped_slab)
 
 **Used in**
 
@@ -160,7 +160,7 @@ Recipes that ask for this group take any of its items.
 
 **Items in this group**
 
-[Birch log](blocks.md#block-qtcraft-birch_log), [Birch wood](blocks.md#block-qtcraft-birch_wood), [Crimson hyphae](blocks.md#block-qtcraft-crimson_hyphae), [Crimson stem](blocks.md#block-qtcraft-crimson_stem), [Jungle log](blocks.md#block-qtcraft-jungle_log), [Jungle wood](blocks.md#block-qtcraft-jungle_wood), [Oak log](blocks.md#block-qtcraft-oak_log), [Oak wood](blocks.md#block-qtcraft-oak_wood), [Spruce log](blocks.md#block-qtcraft-spruce_log), [Spruce wood](blocks.md#block-qtcraft-spruce_wood), [Stripped birch log](blocks.md#block-qtcraft-stripped_birch_log), [Stripped birch wood](blocks.md#block-qtcraft-stripped_birch_wood), [Stripped crimson hyphae](blocks.md#block-qtcraft-stripped_crimson_hyphae), [Stripped crimson stem](blocks.md#block-qtcraft-stripped_crimson_stem), [Stripped jungle log](blocks.md#block-qtcraft-stripped_jungle_log), [Stripped jungle wood](blocks.md#block-qtcraft-stripped_jungle_wood), [Stripped oak log](blocks.md#block-qtcraft-stripped_oak_log), [Stripped oak wood](blocks.md#block-qtcraft-stripped_oak_wood), [Stripped spruce log](blocks.md#block-qtcraft-stripped_spruce_log), [Stripped spruce wood](blocks.md#block-qtcraft-stripped_spruce_wood), [Stripped warped hyphae](blocks.md#block-qtcraft-stripped_warped_hyphae), [Stripped warped stem](blocks.md#block-qtcraft-stripped_warped_stem), [Warped hyphae](blocks.md#block-qtcraft-warped_hyphae), [Warped stem](blocks.md#block-qtcraft-warped_stem)
+[Birch log](blocks.md#block-qtcraft-birch_log), [Birch wood](blocks.md#block-qtcraft-birch_wood), [Cherry log](blocks.md#block-qtcraft-cherry_log), [Cherry wood](blocks.md#block-qtcraft-cherry_wood), [Crimson hyphae](blocks.md#block-qtcraft-crimson_hyphae), [Crimson stem](blocks.md#block-qtcraft-crimson_stem), [Jungle log](blocks.md#block-qtcraft-jungle_log), [Jungle wood](blocks.md#block-qtcraft-jungle_wood), [Oak log](blocks.md#block-qtcraft-oak_log), [Oak wood](blocks.md#block-qtcraft-oak_wood), [Spruce log](blocks.md#block-qtcraft-spruce_log), [Spruce wood](blocks.md#block-qtcraft-spruce_wood), [Stripped birch log](blocks.md#block-qtcraft-stripped_birch_log), [Stripped birch wood](blocks.md#block-qtcraft-stripped_birch_wood), [Stripped cherry log](blocks.md#block-qtcraft-stripped_cherry_log), [Stripped cherry wood](blocks.md#block-qtcraft-stripped_cherry_wood), [Stripped crimson hyphae](blocks.md#block-qtcraft-stripped_crimson_hyphae), [Stripped crimson stem](blocks.md#block-qtcraft-stripped_crimson_stem), [Stripped jungle log](blocks.md#block-qtcraft-stripped_jungle_log), [Stripped jungle wood](blocks.md#block-qtcraft-stripped_jungle_wood), [Stripped oak log](blocks.md#block-qtcraft-stripped_oak_log), [Stripped oak wood](blocks.md#block-qtcraft-stripped_oak_wood), [Stripped spruce log](blocks.md#block-qtcraft-stripped_spruce_log), [Stripped spruce wood](blocks.md#block-qtcraft-stripped_spruce_wood), [Stripped warped hyphae](blocks.md#block-qtcraft-stripped_warped_hyphae), [Stripped warped stem](blocks.md#block-qtcraft-stripped_warped_stem), [Warped hyphae](blocks.md#block-qtcraft-warped_hyphae), [Warped stem](blocks.md#block-qtcraft-warped_stem)
 
 **Used in**
 
@@ -176,7 +176,7 @@ Recipes that ask for this group take any of its items.
 
 **Items in this group**
 
-[Birch planks](blocks.md#block-qtcraft-birch_planks), [Crimson planks](blocks.md#block-qtcraft-crimson_planks), [Jungle planks](blocks.md#block-qtcraft-jungle_planks), [Oak planks](blocks.md#block-qtcraft-oak_planks), [Spruce planks](blocks.md#block-qtcraft-spruce_planks), [Warped planks](blocks.md#block-qtcraft-warped_planks)
+[Birch planks](blocks.md#block-qtcraft-birch_planks), [Cherry planks](blocks.md#block-qtcraft-cherry_planks), [Crimson planks](blocks.md#block-qtcraft-crimson_planks), [Jungle planks](blocks.md#block-qtcraft-jungle_planks), [Oak planks](blocks.md#block-qtcraft-oak_planks), [Spruce planks](blocks.md#block-qtcraft-spruce_planks), [Warped planks](blocks.md#block-qtcraft-warped_planks)
 
 **Used in**
 

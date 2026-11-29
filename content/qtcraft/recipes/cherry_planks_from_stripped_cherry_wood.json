@@ -1,0 +1,11 @@
+{
+    "name": "cherry_planks_from_stripped_cherry_wood",
+    "type": "shapeless",
+    "ingredients": [
+        "stripped_cherry_wood"
+    ],
+    "result": {
+        "item": "cherry_planks",
+        "count": 4
+    }
+}

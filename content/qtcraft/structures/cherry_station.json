@@ -1,0 +1,150 @@
+{
+    "name": "cherry_station",
+    "showcase": {
+        "order": 127
+    },
+    "palette": {
+        ".": "air",
+        "d": "dirt",
+        "g": "grass_block",
+        "P": "cherry_planks",
+        "L": "cherry_log",
+        "w": "cherry_wood",
+        "R": "stripped_cherry_log[axis=x]",
+        "r": "stripped_cherry_wood",
+        "e": "cherry_leaves",
+        "S": "cherry_sapling",
+        "1": "pink_petals[facing=north,amount=1]",
+        "2": "pink_petals[facing=north,amount=2]",
+        "3": "pink_petals[facing=north,amount=3]",
+        "4": "pink_petals[facing=north,amount=4]",
+        "5": "pink_petals[facing=east,amount=4]",
+        "6": "pink_petals[facing=south,amount=3]",
+        "D": "cherry_door[facing=north,half=bottom]",
+        "U": "cherry_door[facing=north,half=top]",
+        "Q": "cherry_pressure_plate",
+        "B": "cherry_button[attach=north]",
+        "T": "cherry_trapdoor[facing=south,half=bottom,open=false]",
+        "F": "cherry_fence",
+        "G": "cherry_fence_gate[facing=north]",
+        "N": "cherry_stairs[facing=north,half=bottom]",
+        "M": "cherry_stairs[facing=south,half=bottom]",
+        "_": "cherry_slab[type=bottom]",
+        "V": "cherry_vertical_slab[facing=north]",
+        "I": "cherry_sign[attach=floor,rotation=0]",
+        "t": "tall_grass"
+    },
+    "layers": [
+        [
+            "ddddddddddddd",
+            "ddddddddddddd",
+            "ddddddddddddd",
+            "ddddddddddddd",
+            "ddddddddddddd",
+            "ddddddddddddd",
+            "ddddddddddddd",
+            "ddddddddddddd",
+            "ddddddddddddd"
+        ],
+        [
+            "ggggggggggggg",
+            "gggggggPPPPPg",
+            "gggggggPPPPPg",
+            "gggggggPPPPPg",
+            "gggggggPPPPPg",
+            "gggggggPPPPPg",
+            "ggggggggggggg",
+            "ggggggggggggg",
+            "ggggggggggggg"
+        ],
+        [
+            "             ",
+            " 3     LPPPL ",
+            "    6  P...Pt",
+            "  L    P...P ",
+            "5      P...P ",
+            "   2 S LPDPL ",
+            "         Q T ",
+            "t1234 I      ",
+            "      FFFGFFF"
+        ],
+        [
+            "             ",
+            "       LP.PL ",
+            "       P...P ",
+            "  w    V...P ",
+            "       P...P ",
+            "       LPUPL ",
+            "          B  ",
+            "             ",
+            "             "
+        ],
+        [
+            "             ",
+            "       RRRRR ",
+            "    e  r...r ",
+            "e L    r...r ",
+            "       r...r ",
+            "  e    RRRRR ",
+            "             ",
+            "             ",
+            "             "
+        ],
+        [
+            "      NNNNNNN",
+            " eee  NNNNNNN",
+            "eeeee _______",
+            "eeLee _______",
+            "eeeee _______",
+            " eee  MMMMMMM",
+            "      MMMMMMM",
+            "             ",
+            "             "
+        ],
+        [
+            "             ",
+            "             ",
+            " eee         ",
+            " eee         ",
+            " eee         ",
+            "             ",
+            "             ",
+            "             ",
+            "             "
+        ]
+    ],
+    "labels": [
+        {
+            "at": [
+                2.5,
+                7.8,
+                3.5
+            ],
+            "text": "block.qtcraft.cherry_leaves"
+        },
+        {
+            "at": [
+                2.5,
+                3.6,
+                7.5
+            ],
+            "text": "block.qtcraft.pink_petals"
+        },
+        {
+            "at": [
+                5.5,
+                3.2,
+                5.5
+            ],
+            "text": "block.qtcraft.cherry_sapling"
+        },
+        {
+            "at": [
+                9.5,
+                7.2,
+                3.5
+            ],
+            "text": "structure.qtcraft.cherry_station.wood"
+        }
+    ]
+}

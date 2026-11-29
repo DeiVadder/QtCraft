@@ -39,6 +39,9 @@ struct QcParticleLook
     /*! Upward acceleration of a floating particle's push in metres per second squared (a potion
         cloud's speck rises from rest, decision E-1406); 0 for none. */
     double lift = 0.0;
+    /*! Whether a floating particle ends when it reaches a solid cell, as a petal of cherry leaves
+        on the ground (decision E-1492); otherwise it passes through. */
+    bool endsOnSolid = false;
 };
 
 /*! \brief The ambient particles around the camera (decisions E-1120, E-1121): the ash and spores

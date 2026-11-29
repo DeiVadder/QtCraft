@@ -11,8 +11,8 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
-// Each tree has a plot at least this wide, wider for giant trees (decision E-822); its saplings
-// stand this far south of the trunk, beyond the widest crown.
+// Each tree has a plot at least this wide, wider for giant and wide trees (decisions E-822,
+// E-1490); its saplings stand this far south of the trunk, beyond the widest crown.
 constexpr int plotWidth = 8;
 constexpr int treeZ = 6;
 constexpr int saplingDistance = 8;
@@ -94,10 +94,14 @@ struct Plot
 Plot plotOf(const QcShowcaseContext &context, const QcFeatureDefinition &feature)
 {
     const QcTreeShape::Params params = QcTreeShape::paramsOf(context.content, feature);
+    const int reach = QcTreeShape::reach(params);
+    // A wide tree (decision E-1490) gets its reach on both sides of its single trunk.
+    if (params.wide()) {
+        return {2 * reach + 1, reach};
+    }
     if (!params.giant()) {
         return {};
     }
-    const int reach = QcTreeShape::reach(params);
     return {2 * reach + 3, reach};
 }
 

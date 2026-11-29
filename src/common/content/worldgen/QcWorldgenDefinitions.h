@@ -222,7 +222,7 @@ struct QcFeatureDefinition
     int maxHeight = 6;
     /*! Crown of trees (QcTreeShape::Crown): "round", "cone", "bush", the giant trees on a 2×2
         trunk "giant_cone" and "giant_round" (decision E-822), or the huge fungi "fungus_dome" and
-        "fungus_canopy" (decision E-1045). */
+        "fungus_canopy" (decision E-1045), or the wide cherry tree "cherry" (decision E-1490). */
     QString shape = QStringLiteral("round");
     /*! Vines hung on the trunk and lowest leaves of trees (a block with the state \c {attach});
         empty for none. */

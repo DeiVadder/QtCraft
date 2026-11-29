@@ -1,0 +1,7 @@
+{
+    "name": "cherry_boat",
+    "texture": "cherry_boat",
+    "maxStack": 1,
+    "boatBlock": "cherry_planks",
+    "fuelSeconds": 60
+}

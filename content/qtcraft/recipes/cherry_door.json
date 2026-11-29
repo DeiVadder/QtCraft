@@ -1,0 +1,16 @@
+{
+    "name": "cherry_door",
+    "type": "shaped",
+    "pattern": [
+        "##",
+        "##",
+        "##"
+    ],
+    "key": {
+        "#": "cherry_planks"
+    },
+    "result": {
+        "item": "cherry_door",
+        "count": 3
+    }
+}

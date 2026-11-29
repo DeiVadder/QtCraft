@@ -1,0 +1,44 @@
+{
+    "name": "cherry_door",
+    "hold": { "firstPerson": { "scale": 0.3 }, "thirdPerson": { "scale": 0.4 } },
+    "sound": "wood",
+    "shape": "door",
+    "render": "cutout",
+    "lightOpacity": 0,
+    "hardness": 3.0,
+    "tool": "axe",
+    "door": true,
+    "toggles": true,
+    "states": {
+        "facing": [
+            "north",
+            "east",
+            "south",
+            "west"
+        ],
+        "half": [
+            "bottom",
+            "top"
+        ],
+        "open": [
+            false,
+            true
+        ],
+        "hinge": [
+            "left",
+            "right"
+        ]
+    },
+    "itemTexture": "cherry_door_item",
+    "textures": {
+        "all": "cherry_door_lower",
+        "slots": {
+            "lower": "cherry_door_lower",
+            "upper": "cherry_door_upper"
+        }
+    },
+    "fuelSeconds": 10,
+    "signal": {
+        "type": "opener"
+    }
+}

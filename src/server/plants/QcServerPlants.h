@@ -91,6 +91,9 @@ private:
     bool overgrow(QcBlockPos target, const QcBlockDefinition &block);
     // Bone meal on a plant that grows in a column: false when its tip cannot grow.
     bool growColumn(QcBlockPos target);
+    // Bone meal on a block with the state `amount` (pink petals, decision E-1492): one more, a
+    // full one drops one of its items.
+    bool growAmount(QcBlockPos target, QcBlockId block);
     // Soil at `ground` with air above where `crop` may stand.
     bool isFreeSoil(QcBlockPos ground, QcBlockId crop) const;
 

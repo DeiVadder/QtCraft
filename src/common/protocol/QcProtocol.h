@@ -83,9 +83,10 @@ inline constexpr quint32 firstVersionWithClientText = 65;
     and the particle kind flame in the content (decisions E-1451, E-1452), 122 the
     melee and armour enchantment effects and the flag "not in random loot" of the enchantments in
     the content (decisions E-1470, E-1474), 123 the flag "not sold by librarians" of the
-    enchantments in the content (decision E-1466), 124 (next free) the bow enchantment effects in
-    the content and the flag Burning of projectiles (decision E-1475). */
-inline constexpr quint32 version = 124;
+    enchantments in the content (decision E-1466), 124 the bow enchantment effects in the content
+    and the flag Burning of projectiles (decision E-1475), 125 (next free) the particle kind
+    cherry_leaves in the content (decision E-1492). */
+inline constexpr quint32 version = 125;
 /*! The largest frame decode() accepts. */
 inline constexpr int maxFrameBytes = 32 * 1024 * 1024;
 

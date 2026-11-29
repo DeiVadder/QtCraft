@@ -5,6 +5,7 @@
 
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/world/QcChunk.h"
+#include "worldgen/terrain/QcCherryCrown.h"
 #include "worldgen/terrain/QcFungusCrown.h"
 #include "worldgen/terrain/QcNoise.h"
 #include "worldgen/terrain/QcTreeLayout.h"
@@ -18,13 +19,14 @@ namespace QcTreeShape {
 
 std::optional<Crown> crownOf(const QString &shape)
 {
-    static constexpr std::array<std::pair<std::u16string_view, Crown>, 7> names{{{u"round", Crown::Round},
+    static constexpr std::array<std::pair<std::u16string_view, Crown>, 8> names{{{u"round", Crown::Round},
                                                                                  {u"cone", Crown::Cone},
                                                                                  {u"bush", Crown::Bush},
                                                                                  {u"giant_cone", Crown::GiantCone},
                                                                                  {u"giant_round", Crown::GiantRound},
                                                                                  {u"fungus_dome", Crown::FungusDome},
-                                                                                 {u"fungus_canopy", Crown::FungusCanopy}}};
+                                                                                 {u"fungus_canopy", Crown::FungusCanopy},
+                                                                                 {u"cherry", Crown::Cherry}}};
     for (const auto &[name, crown] : names) {
         if (shape == name) {
             return crown;
@@ -85,6 +87,8 @@ int reach(const Params &params)
     case Crown::FungusDome:
     case Crown::FungusCanopy:
         return QcFungusCrown::reach;
+    case Crown::Cherry:
+        return QcCherryCrown::reach;
     }
     return 0;
 }
@@ -182,6 +186,11 @@ void build(const Params &params, QcBlockPos base, double random, quint64 seed, c
 
     QcTreeLayout layout(params, put);
     const int trunkHeight = height(params, random);
+    // A cherry tree's trunk ends where its branches leave it.
+    if (params.type == QcFeatureDefinition::Type::Tree && params.crown == Crown::Cherry) {
+        QcCherryCrown::build(params, base, trunkHeight, seed, layout);
+        return;
+    }
     buildTrunk(params, base, trunkHeight, layout);
     if (params.type != QcFeatureDefinition::Type::Tree) {
         return;
@@ -208,6 +217,8 @@ void build(const Params &params, QcBlockPos base, double random, quint64 seed, c
         break;
     case Crown::FungusCanopy:
         QcFungusCrown::buildCanopy(params, base, trunkHeight, seed, layout);
+        break;
+    case Crown::Cherry:
         break;
     }
     layout.hangVines(params, seed);

@@ -103,10 +103,12 @@ void QcVegetationPatchPlacer::place(QcChunk &chunk, const QcTerrainColumnGrid &c
     const int baseZ = chunk.pos().z * QcWorld::chunkSize;
     const QList<Patch> patches = patchesNear(chunk.pos());
     for (const Patch &patch : patches) {
-        const QSet<QcBlockId> *ground = nullptr;
+        const QcVegetationTable::Plant *chosen = nullptr;
         for (const QcVegetationTable::Plant &plant : m_definitions.biomes[patch.biome].patches[static_cast<std::size_t>(patch.layer)].plants.plants()) {
-            ground = plant.block == patch.block ? &plant.ground : ground;
+            chosen = plant.block == patch.block ? &plant : chosen;
         }
+        const QSet<QcBlockId> *ground = chosen ? &chosen->ground : nullptr;
+        const quint64 seed = m_seeds[static_cast<std::size_t>(patch.layer)];
 
         for (const auto &[x, z] : patch.tries) {
             const int lx = x - baseX;
@@ -125,7 +127,8 @@ void QcVegetationPatchPlacer::place(QcChunk &chunk, const QcTerrainColumnGrid &c
                 || (ground && !ground->isEmpty() && !ground->contains(chunk.block(lx, top, lz)))) {
                 continue;
             }
-            chunk.setBlock(lx, top + 1, lz, patch.block);
+            // A plant of random state (pink petals, decision E-1492) draws it per column.
+            chunk.setBlock(lx, top + 1, lz, chosen ? chosen->stateFor(qcPositionRandom(seed, x, 4, z)) : patch.block);
         }
     }
 }

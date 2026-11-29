@@ -1,0 +1,9 @@
+{
+    "name": "charcoal_from_cherry_wood",
+    "input": "cherry_wood",
+    "result": {
+        "item": "charcoal"
+    },
+    "seconds": 10,
+    "experience": 0.15
+}

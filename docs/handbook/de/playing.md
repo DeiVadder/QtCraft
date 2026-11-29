@@ -341,7 +341,7 @@ Ein Boot hat vorn einen Platz für ein Wesen. Ein Wesen, das ein Boot mit freiem
 
 **Siehe auch**
 
-[Eichenboot](items.md#item-qtcraft-oak_boat), [Birkenboot](items.md#item-qtcraft-birch_boat), [Fichtenboot](items.md#item-qtcraft-spruce_boat), [Tropenholzboot](items.md#item-qtcraft-jungle_boat), [Packeis](blocks.md#block-qtcraft-packed_ice)
+[Eichenboot](items.md#item-qtcraft-oak_boat), [Birkenboot](items.md#item-qtcraft-birch_boat), [Fichtenboot](items.md#item-qtcraft-spruce_boat), [Tropenholzboot](items.md#item-qtcraft-jungle_boat), [Kirschholzboot](items.md#item-qtcraft-cherry_boat), [Packeis](blocks.md#block-qtcraft-packed_ice)
 
 ### <a id="chapter-qtcraft-signal"></a>Signalstaub
 

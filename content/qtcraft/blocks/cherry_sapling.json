@@ -1,0 +1,21 @@
+{
+    "name": "cherry_sapling",
+    "sound": "grass",
+    "shape": "cross",
+    "render": "cutout",
+    "hardness": 0.0,
+    "sapling": {
+        "feature": "cherry_tree",
+        "minSeconds": 90,
+        "maxSeconds": 240,
+        "plantOn": [
+            "grass_block",
+            "dirt"
+        ],
+        "plantChance": 0.75
+    },
+    "textures": {
+        "all": "cherry_sapling"
+    },
+    "fuelSeconds": 5
+}

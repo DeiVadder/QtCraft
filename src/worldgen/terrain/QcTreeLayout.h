@@ -29,8 +29,9 @@ public:
     void log(QcBlockPos pos, QcBlockId block, bool holdsVines);
     /*! Places the leaves \a block at \a pos, only where QcTreeShape::mayReplace() allows;
         \a holdsVines lets vines hang on its free sides, and vines hang only on leaves that were
-        placed. */
-    void leaf(QcBlockPos pos, QcBlockId block, bool holdsVines);
+        placed. Returns whether it was placed (or, outside the area the receiver writes, would
+        be). */
+    bool leaf(QcBlockPos pos, QcBlockId block, bool holdsVines);
     /*! \brief How the corners of a square layer of leaves are thinned: each left out with
         \c {dropChance}. */
     struct Corners

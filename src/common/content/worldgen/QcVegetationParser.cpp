@@ -25,7 +25,8 @@ namespace {
 
     const QJsonObject object = entry.toObject();
     QcJsonFieldReader nested{object, reader.context + u" plant"_s, {}};
-    QcWeightedBlockName plant{nested.name(u"block"_s, packNamespace), nested.integer(u"weight"_s, 1, 1, QcVegetationLayer::maxWeight)};
+    QcWeightedBlockName plant{nested.name(u"block"_s, packNamespace), nested.integer(u"weight"_s, 1, 1, QcVegetationLayer::maxWeight),
+                              nested.boolean(u"randomState"_s, false)};
     reader.adopt(nested);
     return plant;
 }

@@ -97,6 +97,8 @@ public:
     const QcVegetationPatchPlacer &vegetationPatches() const { return *m_vegetationPatches; }
     /*! Returns the giant trees on a 2×2 trunk (decision E-822). */
     const QcGiantTreePlacer &giantTrees() const { return *m_giantTrees; }
+    /*! Returns the wide trees placed per cell, the cherry trees (decision E-1490). */
+    const QcGiantTreePlacer &wideTrees() const { return *m_wideTrees; }
     /*! Returns the footprints of surface structures, coastal towers and surface lakes within
         \a margin columns of the chunk at \a pos: no trees grow there. With \a plantsOnBlend the
         blended ground of kinds with \c {blendVegetation} is left out but for the ring beside
@@ -353,6 +355,8 @@ private:
     std::unique_ptr<QcVegetationPatchPlacer> m_vegetationPatches;
     // Giant trees on a 2×2 trunk (decision E-822); reads the terrain columns.
     std::unique_ptr<QcGiantTreePlacer> m_giantTrees;
+    // Wide trees placed per cell (decision E-1490); reads the terrain columns.
+    std::unique_ptr<QcGiantTreePlacer> m_wideTrees;
     // Lakes on the surface (decision E-856); reads the terrain columns.
     std::unique_ptr<QcSurfaceLakes> m_lakes;
 

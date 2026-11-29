@@ -286,6 +286,10 @@ bool QcServerPlants::fertilize(QcServerClient &client, QcBlockPos target, const 
         if (!growColumn(target)) {
             return false;
         }
+    } else if (block.property(u"amount"_s)) {
+        if (!growAmount(target, *clicked)) {
+            return false;
+        }
     } else if (!growCrop(target, random.bounded(fertilizeStagesMin, fertilizeStagesMax + 1))) {
         return false;
     }
@@ -329,6 +333,26 @@ bool QcServerPlants::overgrow(QcBlockPos target, const QcBlockDefinition &block)
         return false;
     }
     m_blocks.setAndBroadcast(target, neighbours[m_state.random().bounded(neighbours.size())]);
+    return true;
+}
+
+bool QcServerPlants::growAmount(QcBlockPos target, QcBlockId block)
+{
+    const QcContentRegistry &content = m_state.content();
+    const QStringList &amounts = content.block(block).property(u"amount"_s)->values;
+    const qsizetype index = amounts.indexOf(content.property(block, u"amount"_s));
+    if (index >= 0 && index + 1 < amounts.size()) {
+        m_blocks.setAndBroadcast(target, content.withProperty(block, u"amount"_s, amounts[index + 1]));
+        return true;
+    }
+
+    // Full: one of its items pops out, as in the role model.
+    const std::optional<QcItemId> item = content.itemId(content.block(block).name);
+    if (!item) {
+        return false;
+    }
+    const QcVec3 centre{target.x + 0.5, target.y + 0.25, target.z + 0.5};
+    m_state.entities().items().spawnScattered({*item, 1, 0}, centre, m_state.entities().newId());
     return true;
 }
 

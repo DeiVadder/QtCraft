@@ -1,0 +1,31 @@
+{
+    "name": "pink_petals_item",
+    "pattern": "icon",
+    "primary": "#f2b3d1",
+    "variation": 0.0,
+    "seed": 15021,
+    "palette": {
+        "P": "#f2b3d1",
+        "Q": "#de86b5",
+        "C": "#fbe4ee",
+        "G": "#5d9a3a"
+    },
+    "bitmap": [
+        "",
+        " PP   P  P   PP",
+        "PCQP PCQQCP PQCP",
+        " QP   Q  Q   PQ",
+        "  G G G  G G G",
+        "  GPP      PPG",
+        " GPCQP    PQCPG",
+        "   QP      PQ",
+        "   QP      PQ",
+        " GPCQP    PQCPG",
+        "  GPP      PPG",
+        "  G G G  G G G",
+        " QP   Q  Q   PQ",
+        "PCQP PCQQCP PQCP",
+        " PP   P  P   PP",
+        ""
+    ]
+}

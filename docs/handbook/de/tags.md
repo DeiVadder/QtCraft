@@ -52,7 +52,7 @@ Rezepte, die diese Gruppe verlangen, nehmen jedes ihrer Items.
 
 **Items dieser Gruppe**
 
-[Blaue Orchidee](blocks.md#block-qtcraft-blue_orchid), [Kornblume](blocks.md#block-qtcraft-cornflower), [Löwenzahn](blocks.md#block-qtcraft-dandelion), [Maiglöckchen](blocks.md#block-qtcraft-lily_of_the_valley), [Margerite](blocks.md#block-qtcraft-oxeye_daisy), [Mohn](blocks.md#block-qtcraft-poppy), [Orange Tulpe](blocks.md#block-qtcraft-orange_tulip), [Rosa Tulpe](blocks.md#block-qtcraft-pink_tulip), [Zierlauch](blocks.md#block-qtcraft-allium)
+[Blaue Orchidee](blocks.md#block-qtcraft-blue_orchid), [Kornblume](blocks.md#block-qtcraft-cornflower), [Löwenzahn](blocks.md#block-qtcraft-dandelion), [Maiglöckchen](blocks.md#block-qtcraft-lily_of_the_valley), [Margerite](blocks.md#block-qtcraft-oxeye_daisy), [Mohn](blocks.md#block-qtcraft-poppy), [Orange Tulpe](blocks.md#block-qtcraft-orange_tulip), [Rosa Blütenblätter](blocks.md#block-qtcraft-pink_petals), [Rosa Tulpe](blocks.md#block-qtcraft-pink_tulip), [Zierlauch](blocks.md#block-qtcraft-allium)
 
 ### <a id="tag-qtcraft-shell_boxes"></a>#shell_boxes
 
@@ -80,7 +80,7 @@ Rezepte, die diese Gruppe verlangen, nehmen jedes ihrer Items.
 
 **Items dieser Gruppe**
 
-[Birkenstufe](parts.md#block-qtcraft-birch_slab), [Dschungelstufe](parts.md#block-qtcraft-jungle_slab), [Eichenstufe](parts.md#block-qtcraft-oak_slab), [Fichtenstufe](parts.md#block-qtcraft-spruce_slab), [Karmesinstufe](parts.md#block-qtcraft-crimson_slab), [Wirrstufe](parts.md#block-qtcraft-warped_slab)
+[Birkenstufe](parts.md#block-qtcraft-birch_slab), [Dschungelstufe](parts.md#block-qtcraft-jungle_slab), [Eichenstufe](parts.md#block-qtcraft-oak_slab), [Fichtenstufe](parts.md#block-qtcraft-spruce_slab), [Karmesinstufe](parts.md#block-qtcraft-crimson_slab), [Kirschstufe](parts.md#block-qtcraft-cherry_slab), [Wirrstufe](parts.md#block-qtcraft-warped_slab)
 
 **Wird verwendet für**
 
@@ -96,7 +96,7 @@ Rezepte, die diese Gruppe verlangen, nehmen jedes ihrer Items.
 
 **Items dieser Gruppe**
 
-[Birkenbretter](blocks.md#block-qtcraft-birch_planks), [Dschungelholzbretter](blocks.md#block-qtcraft-jungle_planks), [Eichenbretter](blocks.md#block-qtcraft-oak_planks), [Fichtenbretter](blocks.md#block-qtcraft-spruce_planks), [Karmesinbretter](blocks.md#block-qtcraft-crimson_planks), [Wirrbretter](blocks.md#block-qtcraft-warped_planks)
+[Birkenbretter](blocks.md#block-qtcraft-birch_planks), [Dschungelholzbretter](blocks.md#block-qtcraft-jungle_planks), [Eichenbretter](blocks.md#block-qtcraft-oak_planks), [Fichtenbretter](blocks.md#block-qtcraft-spruce_planks), [Karmesinbretter](blocks.md#block-qtcraft-crimson_planks), [Kirschholzbretter](blocks.md#block-qtcraft-cherry_planks), [Wirrbretter](blocks.md#block-qtcraft-warped_planks)
 
 **Wird verwendet für**
 
@@ -188,7 +188,7 @@ Rezepte, die diese Gruppe verlangen, nehmen jedes ihrer Items.
 
 **Items dieser Gruppe**
 
-[Birkenholz](blocks.md#block-qtcraft-birch_wood), [Birkenstamm](blocks.md#block-qtcraft-birch_log), [Dschungelholz](blocks.md#block-qtcraft-jungle_wood), [Dschungelstamm](blocks.md#block-qtcraft-jungle_log), [Eichenholz](blocks.md#block-qtcraft-oak_wood), [Eichenstamm](blocks.md#block-qtcraft-oak_log), [Entrindete karmesinhyphen](blocks.md#block-qtcraft-stripped_crimson_hyphae), [Entrindete wirrhyphen](blocks.md#block-qtcraft-stripped_warped_hyphae), [Entrindeter Birkenstamm](blocks.md#block-qtcraft-stripped_birch_log), [Entrindeter Dschungelstamm](blocks.md#block-qtcraft-stripped_jungle_log), [Entrindeter Eichenstamm](blocks.md#block-qtcraft-stripped_oak_log), [Entrindeter Fichtenstamm](blocks.md#block-qtcraft-stripped_spruce_log), [Entrindeter Karmesinstamm](blocks.md#block-qtcraft-stripped_crimson_stem), [Entrindeter wirrstamm](blocks.md#block-qtcraft-stripped_warped_stem), [Entrindetes Birkenholz](blocks.md#block-qtcraft-stripped_birch_wood), [Entrindetes Dschungelholz](blocks.md#block-qtcraft-stripped_jungle_wood), [Entrindetes Eichenholz](blocks.md#block-qtcraft-stripped_oak_wood), [Entrindetes Fichtenholz](blocks.md#block-qtcraft-stripped_spruce_wood), [Fichtenholz](blocks.md#block-qtcraft-spruce_wood), [Fichtenstamm](blocks.md#block-qtcraft-spruce_log), [Karmesinhyphen](blocks.md#block-qtcraft-crimson_hyphae), [Karmesinstamm](blocks.md#block-qtcraft-crimson_stem), [Wirrhyphen](blocks.md#block-qtcraft-warped_hyphae), [Wirrstamm](blocks.md#block-qtcraft-warped_stem)
+[Birkenholz](blocks.md#block-qtcraft-birch_wood), [Birkenstamm](blocks.md#block-qtcraft-birch_log), [Dschungelholz](blocks.md#block-qtcraft-jungle_wood), [Dschungelstamm](blocks.md#block-qtcraft-jungle_log), [Eichenholz](blocks.md#block-qtcraft-oak_wood), [Eichenstamm](blocks.md#block-qtcraft-oak_log), [Entrindete karmesinhyphen](blocks.md#block-qtcraft-stripped_crimson_hyphae), [Entrindete wirrhyphen](blocks.md#block-qtcraft-stripped_warped_hyphae), [Entrindeter Birkenstamm](blocks.md#block-qtcraft-stripped_birch_log), [Entrindeter Dschungelstamm](blocks.md#block-qtcraft-stripped_jungle_log), [Entrindeter Eichenstamm](blocks.md#block-qtcraft-stripped_oak_log), [Entrindeter Fichtenstamm](blocks.md#block-qtcraft-stripped_spruce_log), [Entrindeter Karmesinstamm](blocks.md#block-qtcraft-stripped_crimson_stem), [Entrindeter Kirschstamm](blocks.md#block-qtcraft-stripped_cherry_log), [Entrindeter wirrstamm](blocks.md#block-qtcraft-stripped_warped_stem), [Entrindetes Birkenholz](blocks.md#block-qtcraft-stripped_birch_wood), [Entrindetes Dschungelholz](blocks.md#block-qtcraft-stripped_jungle_wood), [Entrindetes Eichenholz](blocks.md#block-qtcraft-stripped_oak_wood), [Entrindetes Fichtenholz](blocks.md#block-qtcraft-stripped_spruce_wood), [Entrindetes Kirschholz](blocks.md#block-qtcraft-stripped_cherry_wood), [Fichtenholz](blocks.md#block-qtcraft-spruce_wood), [Fichtenstamm](blocks.md#block-qtcraft-spruce_log), [Karmesinhyphen](blocks.md#block-qtcraft-crimson_hyphae), [Karmesinstamm](blocks.md#block-qtcraft-crimson_stem), [Kirschholz](blocks.md#block-qtcraft-cherry_wood), [Kirschstamm](blocks.md#block-qtcraft-cherry_log), [Wirrhyphen](blocks.md#block-qtcraft-warped_hyphae), [Wirrstamm](blocks.md#block-qtcraft-warped_stem)
 
 **Wird verwendet für**
 

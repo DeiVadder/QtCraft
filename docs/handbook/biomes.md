@@ -2,7 +2,7 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [Basalt deltas](#biome-qtcraft-basalt_deltas) · [Birch Forest](#biome-qtcraft-birch_forest) · [Crimson forest](#biome-qtcraft-crimson_forest) · [Desert](#biome-qtcraft-desert) · [End Barrens](#biome-qtcraft-end_barrens) · [End Highlands](#biome-qtcraft-end_highlands) · [End Midlands](#biome-qtcraft-end_midlands) · [Flower Valley](#biome-qtcraft-flower_valley) · [Forest](#biome-qtcraft-forest) · [Forest Steppe](#biome-qtcraft-forest_steppe) · [Frozen River](#biome-qtcraft-frozen_river) · [Frozen River Delta](#biome-qtcraft-frozen_delta) · [Ice summit](#biome-qtcraft-ice_summit) · [Jagged summit](#biome-qtcraft-jagged_summit) · [Jungle](#biome-qtcraft-jungle) · [Jungle Edge](#biome-qtcraft-jungle_edge) · [Lush River Delta](#biome-qtcraft-lush_delta) · [Mountain meadow](#biome-qtcraft-mountain_meadow) · [Mountains](#biome-qtcraft-mountains) · [Nether Wastes](#biome-qtcraft-nether_wastes) · [Plains](#biome-qtcraft-plains) · [River](#biome-qtcraft-river) · [River Delta](#biome-qtcraft-delta) · [Small End Islands](#biome-qtcraft-end_small_islands) · [Snow slope](#biome-qtcraft-snow_slope) · [Snowy Taiga](#biome-qtcraft-snowy_taiga) · [Soul Sand Valley](#biome-qtcraft-soul_sand_valley) · [Spruce grove](#biome-qtcraft-spruce_grove) · [Stone summit](#biome-qtcraft-stone_summit) · [Swamp](#biome-qtcraft-swamp) · [Taiga](#biome-qtcraft-taiga) · [The End](#biome-qtcraft-the_end) · [Tundra](#biome-qtcraft-tundra) · [Warped forest](#biome-qtcraft-warped_forest) · [Windy gravel hills](#biome-qtcraft-windy_gravel_hills) · [Windy hills](#biome-qtcraft-windy_hills) · [Windy wooded hills](#biome-qtcraft-windy_wooded_hills)
+**QtCraft:** [Basalt deltas](#biome-qtcraft-basalt_deltas) · [Birch Forest](#biome-qtcraft-birch_forest) · [Cherry grove](#biome-qtcraft-cherry_grove) · [Crimson forest](#biome-qtcraft-crimson_forest) · [Desert](#biome-qtcraft-desert) · [End Barrens](#biome-qtcraft-end_barrens) · [End Highlands](#biome-qtcraft-end_highlands) · [End Midlands](#biome-qtcraft-end_midlands) · [Flower Valley](#biome-qtcraft-flower_valley) · [Forest](#biome-qtcraft-forest) · [Forest Steppe](#biome-qtcraft-forest_steppe) · [Frozen River](#biome-qtcraft-frozen_river) · [Frozen River Delta](#biome-qtcraft-frozen_delta) · [Ice summit](#biome-qtcraft-ice_summit) · [Jagged summit](#biome-qtcraft-jagged_summit) · [Jungle](#biome-qtcraft-jungle) · [Jungle Edge](#biome-qtcraft-jungle_edge) · [Lush River Delta](#biome-qtcraft-lush_delta) · [Mountain meadow](#biome-qtcraft-mountain_meadow) · [Mountains](#biome-qtcraft-mountains) · [Nether Wastes](#biome-qtcraft-nether_wastes) · [Plains](#biome-qtcraft-plains) · [River](#biome-qtcraft-river) · [River Delta](#biome-qtcraft-delta) · [Small End Islands](#biome-qtcraft-end_small_islands) · [Snow slope](#biome-qtcraft-snow_slope) · [Snowy Taiga](#biome-qtcraft-snowy_taiga) · [Soul Sand Valley](#biome-qtcraft-soul_sand_valley) · [Spruce grove](#biome-qtcraft-spruce_grove) · [Stone summit](#biome-qtcraft-stone_summit) · [Swamp](#biome-qtcraft-swamp) · [Taiga](#biome-qtcraft-taiga) · [The End](#biome-qtcraft-the_end) · [Tundra](#biome-qtcraft-tundra) · [Warped forest](#biome-qtcraft-warped_forest) · [Windy gravel hills](#biome-qtcraft-windy_gravel_hills) · [Windy hills](#biome-qtcraft-windy_hills) · [Windy wooded hills](#biome-qtcraft-windy_wooded_hills)
 
 ## QtCraft
 
@@ -61,6 +61,41 @@ Light forest of birches.
 **Creatures**
 
 [Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid), [Wolf](creatures.md#mob-qtcraft-wolf)
+
+### <a id="biome-qtcraft-cherry_grove"></a>Cherry grove
+
+A pink grove on the slopes of temperate mountains, below the meadows: wide cherry trees on bent trunks, their crowns hanging low, the grass carpeted with pink petals that drift down from the leaves. Bees nest in a few of the trees.
+
+| | |
+|---|---|
+| ID | `qtcraft:cherry_grove` |
+| Climate | temperature 0.62, humidity 0.28, ruggedness 0.82 |
+| Terrain height | around y 102, ± 10 |
+| Surface | [Grass block](blocks.md#block-qtcraft-grass_block) |
+| Below the surface | [Dirt](blocks.md#block-qtcraft-dirt) (3 blocks) |
+| Under water | [Gravel](blocks.md#block-qtcraft-gravel) |
+| Beaches | [Gravel](blocks.md#block-qtcraft-gravel) |
+| Steep slopes | [Stone](blocks.md#block-qtcraft-stone) (drops of 4+ blocks) |
+
+**Plants and trees**
+
+[Cherry tree](worldgen.md#feature-qtcraft-cherry_tree) (2.5 % of columns)
+
+**Grasses**
+
+[Tall grass](blocks.md#block-qtcraft-tall_grass) (100 %)
+
+**Flowers**
+
+[Pink petals](blocks.md#block-qtcraft-pink_petals) (100 %)
+
+**Monsters (share of the monster list)**
+
+[Drowned](creatures.md#mob-qtcraft-drowned) (0.96 %), [Kjut](creatures.md#mob-qtcraft-kjut) (19.23 %), [Shadewalker](creatures.md#mob-qtcraft-shadewalker) (1.92 %), [Skeleton](creatures.md#mob-qtcraft-skeleton) (19.23 %), [Slime](creatures.md#mob-qtcraft-slime) (19.23 %), [Spider](creatures.md#mob-qtcraft-spider) (19.23 %), [Witch](creatures.md#mob-qtcraft-witch) (0.96 %), [Zombie](creatures.md#mob-qtcraft-zombie) (19.23 %)
+
+**Creatures**
+
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-crimson_forest"></a>Crimson forest
 
@@ -607,7 +642,7 @@ The water of the winding rivers that run through the land down to the sea or int
 | | |
 |---|---|
 | ID | `qtcraft:river` |
-| Rivers of | [Basalt deltas](#biome-qtcraft-basalt_deltas), [Birch Forest](#biome-qtcraft-birch_forest), [Crimson forest](#biome-qtcraft-crimson_forest), [Desert](#biome-qtcraft-desert), [End Barrens](#biome-qtcraft-end_barrens), [End Highlands](#biome-qtcraft-end_highlands), [End Midlands](#biome-qtcraft-end_midlands), [Flower Valley](#biome-qtcraft-flower_valley), [Forest](#biome-qtcraft-forest), [Forest Steppe](#biome-qtcraft-forest_steppe), [Jungle](#biome-qtcraft-jungle), [Jungle Edge](#biome-qtcraft-jungle_edge), [Mountain meadow](#biome-qtcraft-mountain_meadow), [Mountains](#biome-qtcraft-mountains), [Nether Wastes](#biome-qtcraft-nether_wastes), [Plains](#biome-qtcraft-plains), [Small End Islands](#biome-qtcraft-end_small_islands), [Soul Sand Valley](#biome-qtcraft-soul_sand_valley), [Stone summit](#biome-qtcraft-stone_summit), [Swamp](#biome-qtcraft-swamp), [The End](#biome-qtcraft-the_end), [Warped forest](#biome-qtcraft-warped_forest), [Windy gravel hills](#biome-qtcraft-windy_gravel_hills), [Windy hills](#biome-qtcraft-windy_hills), [Windy wooded hills](#biome-qtcraft-windy_wooded_hills) |
+| Rivers of | [Basalt deltas](#biome-qtcraft-basalt_deltas), [Birch Forest](#biome-qtcraft-birch_forest), [Cherry grove](#biome-qtcraft-cherry_grove), [Crimson forest](#biome-qtcraft-crimson_forest), [Desert](#biome-qtcraft-desert), [End Barrens](#biome-qtcraft-end_barrens), [End Highlands](#biome-qtcraft-end_highlands), [End Midlands](#biome-qtcraft-end_midlands), [Flower Valley](#biome-qtcraft-flower_valley), [Forest](#biome-qtcraft-forest), [Forest Steppe](#biome-qtcraft-forest_steppe), [Jungle](#biome-qtcraft-jungle), [Jungle Edge](#biome-qtcraft-jungle_edge), [Mountain meadow](#biome-qtcraft-mountain_meadow), [Mountains](#biome-qtcraft-mountains), [Nether Wastes](#biome-qtcraft-nether_wastes), [Plains](#biome-qtcraft-plains), [Small End Islands](#biome-qtcraft-end_small_islands), [Soul Sand Valley](#biome-qtcraft-soul_sand_valley), [Stone summit](#biome-qtcraft-stone_summit), [Swamp](#biome-qtcraft-swamp), [The End](#biome-qtcraft-the_end), [Warped forest](#biome-qtcraft-warped_forest), [Windy gravel hills](#biome-qtcraft-windy_gravel_hills), [Windy hills](#biome-qtcraft-windy_hills), [Windy wooded hills](#biome-qtcraft-windy_wooded_hills) |
 | Surface | [Sand](blocks.md#block-qtcraft-sand) |
 | Below the surface | [Sand](blocks.md#block-qtcraft-sand) (3 blocks) |
 | Under water | [Sand](blocks.md#block-qtcraft-sand), [Gravel](blocks.md#block-qtcraft-gravel) (35 %), [Clay](blocks.md#block-qtcraft-clay) (10 %) |
@@ -628,7 +663,7 @@ Where a wide river runs through flat land into the sea, it spreads into a fan of
 | | |
 |---|---|
 | ID | `qtcraft:delta` |
-| Deltas of | [Basalt deltas](#biome-qtcraft-basalt_deltas), [Birch Forest](#biome-qtcraft-birch_forest), [Crimson forest](#biome-qtcraft-crimson_forest), [Desert](#biome-qtcraft-desert), [End Barrens](#biome-qtcraft-end_barrens), [End Highlands](#biome-qtcraft-end_highlands), [End Midlands](#biome-qtcraft-end_midlands), [Flower Valley](#biome-qtcraft-flower_valley), [Forest](#biome-qtcraft-forest), [Forest Steppe](#biome-qtcraft-forest_steppe), [Ice summit](#biome-qtcraft-ice_summit), [Jagged summit](#biome-qtcraft-jagged_summit), [Mountain meadow](#biome-qtcraft-mountain_meadow), [Mountains](#biome-qtcraft-mountains), [Nether Wastes](#biome-qtcraft-nether_wastes), [Plains](#biome-qtcraft-plains), [Small End Islands](#biome-qtcraft-end_small_islands), [Snow slope](#biome-qtcraft-snow_slope), [Soul Sand Valley](#biome-qtcraft-soul_sand_valley), [Spruce grove](#biome-qtcraft-spruce_grove), [Stone summit](#biome-qtcraft-stone_summit), [The End](#biome-qtcraft-the_end), [Warped forest](#biome-qtcraft-warped_forest), [Windy gravel hills](#biome-qtcraft-windy_gravel_hills), [Windy hills](#biome-qtcraft-windy_hills), [Windy wooded hills](#biome-qtcraft-windy_wooded_hills) |
+| Deltas of | [Basalt deltas](#biome-qtcraft-basalt_deltas), [Birch Forest](#biome-qtcraft-birch_forest), [Cherry grove](#biome-qtcraft-cherry_grove), [Crimson forest](#biome-qtcraft-crimson_forest), [Desert](#biome-qtcraft-desert), [End Barrens](#biome-qtcraft-end_barrens), [End Highlands](#biome-qtcraft-end_highlands), [End Midlands](#biome-qtcraft-end_midlands), [Flower Valley](#biome-qtcraft-flower_valley), [Forest](#biome-qtcraft-forest), [Forest Steppe](#biome-qtcraft-forest_steppe), [Ice summit](#biome-qtcraft-ice_summit), [Jagged summit](#biome-qtcraft-jagged_summit), [Mountain meadow](#biome-qtcraft-mountain_meadow), [Mountains](#biome-qtcraft-mountains), [Nether Wastes](#biome-qtcraft-nether_wastes), [Plains](#biome-qtcraft-plains), [Small End Islands](#biome-qtcraft-end_small_islands), [Snow slope](#biome-qtcraft-snow_slope), [Soul Sand Valley](#biome-qtcraft-soul_sand_valley), [Spruce grove](#biome-qtcraft-spruce_grove), [Stone summit](#biome-qtcraft-stone_summit), [The End](#biome-qtcraft-the_end), [Warped forest](#biome-qtcraft-warped_forest), [Windy gravel hills](#biome-qtcraft-windy_gravel_hills), [Windy hills](#biome-qtcraft-windy_hills), [Windy wooded hills](#biome-qtcraft-windy_wooded_hills) |
 | Surface | [Grass block](blocks.md#block-qtcraft-grass_block) |
 | Below the surface | [Dirt](blocks.md#block-qtcraft-dirt) (2 blocks) |
 | Under water | [Sand](blocks.md#block-qtcraft-sand), [Mud](blocks.md#block-qtcraft-mud) (30 %), [Clay](blocks.md#block-qtcraft-clay) (10 %), [Gravel](blocks.md#block-qtcraft-gravel) (10 %) |

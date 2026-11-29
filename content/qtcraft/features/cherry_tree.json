@@ -1,0 +1,15 @@
+{
+    "name": "cherry_tree",
+    "icon": "cherry_sapling",
+    "type": "tree",
+    "trunk": "cherry_log",
+    "leaves": "cherry_leaves",
+    "minHeight": 7,
+    "maxHeight": 8,
+    "shape": "cherry",
+    "nest": "bee_nest",
+    "ground": [
+        "grass_block",
+        "dirt"
+    ]
+}

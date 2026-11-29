@@ -132,6 +132,10 @@ struct QcTerrainDefinitions
             QcTerrainDefinitions::giantCell blocks, from their density per column; not in
             \c {features}. */
         QList<std::pair<int, double>> giants;
+        /*! Wide trees (the cherry tree, decision E-1490): index into features and chance per cell
+            of QcTerrainDefinitions::wideCell blocks, from their density per column; not in
+            \c {features}. */
+        QList<std::pair<int, double>> wideTrees;
         /*! The patches of each vegetation layer (decision E-814). */
         std::array<VegetationPatches, VegetationLayers> patches;
         /*! The chance that a tree with a nest block gets its bee nest (decision E-1282). */
@@ -228,6 +232,9 @@ struct QcTerrainDefinitions
     /*! Giant trees stand at most one per cell of this many blocks along x and z (decision
         E-822). */
     static constexpr int giantCell = 16;
+    /*! Wide trees stand at most one per cell of this many blocks along x and z (decision
+        E-1490): a cell of 25 columns holds about one at the role model's density. */
+    static constexpr int wideCell = 5;
 
     QcTerrainDefinitions(const QcContentRegistry &content, quint64 seed);
 
@@ -265,6 +272,9 @@ struct QcTerrainDefinitions
     /*! Highest chance of any biome that a giant cell holds a giant tree (cells above it are
         skipped at once). */
     double maxGiantChance = 0.0;
+    /*! Highest chance of any biome of the version set last that a wide cell holds a wide tree
+        (setVersion(); 0: none is placed, no column is asked). */
+    double maxWideChance = 0.0;
     /*! Solid blocks the terrain itself is made of (stone and the ground layers of every biome
         of the version, no features, liquids or ice): where a player may spawn. */
     QSet<QcBlockId> naturalGround;
