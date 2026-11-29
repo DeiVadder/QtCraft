@@ -453,8 +453,8 @@ private slots:
         villager.style = u"qtcraft:plains"_s;
         QByteArray first = payloadOf([&villager](QDataStream &out) { QcVillagerCodec::write(out, villager); });
         // Version 1 ends before the offers (their count, the restock time and count) and the time it
-        // last slept (version 3).
-        first.chop(4 + 8 + 4 + 8);
+        // last slept (version 3) and the offer generation (version 4).
+        first.chop(4 + 8 + 4 + 8 + 4);
         const quint16 villagerId = static_cast<quint16>(QcEntityCodec::Component::Villager);
         const QByteArray blob = creatureBlob(u"qtcraft:villager"_s, 12, {{villagerId, 1, first, {}}}, 1);
 
