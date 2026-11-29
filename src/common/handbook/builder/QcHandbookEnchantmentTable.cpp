@@ -85,7 +85,8 @@ QString row(const QcHandbookContext &context, const QcEnchantmentDefinition &enc
         text.addProblem(u"enchantment %1: no description %2"_s.arg(enchantment.name, key));
     }
     QString line = text.label(u"enchantment.row"_s).arg(titleOf(context, enchantment), levels, items, effect);
-    for (const QString &remark : remarks(context, enchantment)) {
+    const QStringList notes = remarks(context, enchantment);
+    for (const QString &remark : notes) {
         line += u' ' + remark;
     }
     return line;

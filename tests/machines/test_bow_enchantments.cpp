@@ -153,7 +153,8 @@ private slots:
             for (const QcEnchantment &one : offered) {
                 high.insert(one.name);
             }
-            for (const QcEnchantment &one : QcEnchantingTable::enchantmentsFor(*m_content, stackOf("qtcraft:bow"), 3, seed, false)) {
+            const QList<QcEnchantment> lowOffered = QcEnchantingTable::enchantmentsFor(*m_content, stackOf("qtcraft:bow"), 3, seed, false);
+            for (const QcEnchantment &one : lowOffered) {
                 low.insert(one.name);
             }
         }
