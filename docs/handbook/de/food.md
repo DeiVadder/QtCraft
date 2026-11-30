@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Apfel](#item-qtcraft-apple) · [Brot](#item-qtcraft-bread) · [Chorusfrucht](#item-qtcraft-chorus_fruit) · [Gebratener Kabeljau](#item-qtcraft-cooked_cod) · [Gebratener Lachs](#item-qtcraft-cooked_salmon) · [Gebratenes Hammelfleisch](#item-qtcraft-cooked_mutton) · [Gebratenes Hühnchen](#item-qtcraft-cooked_chicken) · [Gebratenes Schweinefleisch](#item-qtcraft-cooked_porkchop) · [Goldene Karotte](#item-qtcraft-golden_carrot) · [Honigflasche](#item-qtcraft-honey_bottle) · [Karotte](#item-qtcraft-carrot) · [Kartoffel](#item-qtcraft-potato) · [Kürbiskuchen](#item-qtcraft-pumpkin_pie) · [Melonenscheibe](#item-qtcraft-melon_slice) · [Ofenkartoffel](#item-qtcraft-baked_potato) · [Pilzsuppe](#item-qtcraft-mushroom_stew) · [Roher Kabeljau](#item-qtcraft-raw_cod) · [Roher Lachs](#item-qtcraft-raw_salmon) · [Rohes Hammelfleisch](#item-qtcraft-raw_mutton) · [Rohes Hühnchen](#item-qtcraft-raw_chicken) · [Rohes Rindfleisch](#item-qtcraft-raw_beef) · [Rohes Schweinefleisch](#item-qtcraft-raw_porkchop) · [Steak](#item-qtcraft-cooked_beef) · [Verrottetes Fleisch](#item-qtcraft-rotten_flesh)
+**QtCraft:** [Apfel](#item-qtcraft-apple) · [Brot](#item-qtcraft-bread) · [Chorusfrucht](#item-qtcraft-chorus_fruit) · [Gebratener Kabeljau](#item-qtcraft-cooked_cod) · [Gebratener Lachs](#item-qtcraft-cooked_salmon) · [Gebratenes Hammelfleisch](#item-qtcraft-cooked_mutton) · [Gebratenes Hühnchen](#item-qtcraft-cooked_chicken) · [Gebratenes Schweinefleisch](#item-qtcraft-cooked_porkchop) · [Goldene Karotte](#item-qtcraft-golden_carrot) · [Honigflasche](#item-qtcraft-honey_bottle) · [Karotte](#item-qtcraft-carrot) · [Kartoffel](#item-qtcraft-potato) · [Kürbiskuchen](#item-qtcraft-pumpkin_pie) · [Leuchtbeeren](#item-qtcraft-glow_berries) · [Melonenscheibe](#item-qtcraft-melon_slice) · [Ofenkartoffel](#item-qtcraft-baked_potato) · [Pilzsuppe](#item-qtcraft-mushroom_stew) · [Roher Kabeljau](#item-qtcraft-raw_cod) · [Roher Lachs](#item-qtcraft-raw_salmon) · [Rohes Hammelfleisch](#item-qtcraft-raw_mutton) · [Rohes Hühnchen](#item-qtcraft-raw_chicken) · [Rohes Rindfleisch](#item-qtcraft-raw_beef) · [Rohes Schweinefleisch](#item-qtcraft-raw_porkchop) · [Steak](#item-qtcraft-cooked_beef) · [Verrottetes Fleisch](#item-qtcraft-rotten_flesh)
 
 ## QtCraft
 
@@ -282,6 +282,21 @@ Kürbis, Zucker und Weizen zum sättigendsten Essen vom Hof gebacken.
 |---|---|---|
 | [Kürbis](blocks.md#block-qtcraft-pumpkin) | [Zucker](items.md#item-qtcraft-sugar) | [Kürbiskuchen](#item-qtcraft-pumpkin_pie) |
 | [Weizen](items.md#item-qtcraft-wheat) | · |  |
+
+### <a id="item-qtcraft-glow_berries"></a>Leuchtbeeren
+
+Ein süßer Happen; pflanzt auch eine Höhlenranke an eine Decke.
+
+| | |
+|---|---|
+| ID | `qtcraft:glow_berries` |
+| Stapelgröße | 64 |
+| Nahrung | 2 Nahrungspunkte |
+| Setzt | [Höhlenranken](blocks.md#block-qtcraft-cave_vines) |
+
+**Droppt aus**
+
+[Höhlenranken mit Leuchtbeeren](blocks.md#block-qtcraft-cave_vines_lit)
 
 ### <a id="item-qtcraft-melon_slice"></a>Melonenscheibe
 

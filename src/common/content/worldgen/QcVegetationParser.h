@@ -5,6 +5,7 @@
 
 #include "common/content/worldgen/QcVegetationDefinition.h"
 
+#include <QJsonObject>
 #include <QString>
 
 struct QcJsonFieldReader;
@@ -21,5 +22,8 @@ namespace QcVegetationParser {
     \c {vegetation} object; a missing layer stays empty. Plant names are qualified with
     \a packNamespace. */
 [[nodiscard]] QcVegetationDefinition parse(QcJsonFieldReader &reader, const QString &packNamespace);
+/*! Returns one layer read from \a json through its \a reader (the plants of a cave biome's covers,
+    decision E-1495, read the same way); plant names are qualified with \a packNamespace. */
+[[nodiscard]] QcVegetationLayer parseLayer(const QJsonObject &json, QcJsonFieldReader &reader, const QString &packNamespace);
 
 } // namespace QcVegetationParser

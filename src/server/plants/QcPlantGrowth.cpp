@@ -91,7 +91,7 @@ bool QcPlantGrowth::randomTick(const QcServerWorld &world, QcBlockPos pos, const
     }
 
     const std::optional<QcBlockPos> target = growthTarget(world, pos);
-    const std::optional<QcBlockId> grown = m_content->blockId(m_content->block(*block).name);
+    const std::optional<QcBlockId> grown = tipOf(*block);
     return target && grown && setBlock(*target, *grown);
 }
 
@@ -109,9 +109,12 @@ std::optional<QcBlockPos> QcPlantGrowth::growthTarget(const QcBlockAccess &world
     if (world.blockAt(tip) != qcAirBlockId || !tip.isInsideWorldHeight()) {
         return std::nullopt;
     }
+    // The kin it hangs from count too (cave vines with and without berries, decision E-1498).
+    const QcBlockDefinition &plant = m_content->block(*block);
     const auto samePlant = [&](QcBlockPos at) {
         const std::optional<QcBlockId> other = world.blockAt(at);
-        return other && m_content->isValidBlock(*other) && m_content->isSameBlock(*other, *block);
+        return other && m_content->isValidBlock(*other)
+               && (m_content->isSameBlock(*other, *block) || (plant.support == QcBlockSupport::Above && plant.groundBlocks.contains(m_content->block(*other).name)));
     };
     QcBlockPos base = pos;
     int height = 1;
@@ -173,6 +176,16 @@ bool QcPlantGrowth::joinStem(const QcServerWorld &world, QcBlockPos pos, const S
     }
     const QcBlockId joined = QcChorusRules::connectedState(world, pos, *block);
     return joined != *block && setBlock(pos, joined);
+}
+
+std::optional<QcBlockId> QcPlantGrowth::tipOf(QcBlockId block)
+{
+    // A new tip is the plant's tip block, now and then its variant (decision E-1498).
+    const QcGrowthDefinition &growth = m_content->block(block).growth;
+    if (!growth.tipVariant.isEmpty() && m_random.generateDouble() < growth.tipVariantChance) {
+        return m_content->blockId(growth.tipVariant);
+    }
+    return m_content->blockId(growth.tip.isEmpty() ? m_content->block(block).name : growth.tip);
 }
 
 double QcPlantGrowth::growthChance(QcBlockId block) const

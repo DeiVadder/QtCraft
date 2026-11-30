@@ -109,7 +109,7 @@ Tills grass and dirt into farmland and lasts very long.
 | Mining speed | × 8 |
 | Durability | 1561 uses |
 | Attack damage | 1 health point |
-| Tills | [Coarse dirt](blocks.md#block-qtcraft-coarse_dirt), [Dirt](blocks.md#block-qtcraft-dirt), [Dirt path](blocks.md#block-qtcraft-dirt_path), [Grass block](blocks.md#block-qtcraft-grass_block) |
+| Tills | [Coarse dirt](blocks.md#block-qtcraft-coarse_dirt), [Dirt](blocks.md#block-qtcraft-dirt), [Dirt path](blocks.md#block-qtcraft-dirt_path), [Grass block](blocks.md#block-qtcraft-grass_block), [Rooted dirt](blocks.md#block-qtcraft-rooted_dirt) |
 
 **How to make it**
 
@@ -327,7 +327,7 @@ Tills grass and dirt into farmland, but wears out quickly.
 | Mining speed | × 12 |
 | Durability | 32 uses |
 | Attack damage | 1 health point |
-| Tills | [Coarse dirt](blocks.md#block-qtcraft-coarse_dirt), [Dirt](blocks.md#block-qtcraft-dirt), [Dirt path](blocks.md#block-qtcraft-dirt_path), [Grass block](blocks.md#block-qtcraft-grass_block) |
+| Tills | [Coarse dirt](blocks.md#block-qtcraft-coarse_dirt), [Dirt](blocks.md#block-qtcraft-dirt), [Dirt path](blocks.md#block-qtcraft-dirt_path), [Grass block](blocks.md#block-qtcraft-grass_block), [Rooted dirt](blocks.md#block-qtcraft-rooted_dirt) |
 
 **How to make it**
 
@@ -545,7 +545,7 @@ Tills grass and dirt into farmland; lasts long.
 | Mining speed | × 6 |
 | Durability | 250 uses |
 | Attack damage | 1 health point |
-| Tills | [Coarse dirt](blocks.md#block-qtcraft-coarse_dirt), [Dirt](blocks.md#block-qtcraft-dirt), [Dirt path](blocks.md#block-qtcraft-dirt_path), [Grass block](blocks.md#block-qtcraft-grass_block) |
+| Tills | [Coarse dirt](blocks.md#block-qtcraft-coarse_dirt), [Dirt](blocks.md#block-qtcraft-dirt), [Dirt path](blocks.md#block-qtcraft-dirt_path), [Grass block](blocks.md#block-qtcraft-grass_block), [Rooted dirt](blocks.md#block-qtcraft-rooted_dirt) |
 
 **How to make it**
 
@@ -819,7 +819,7 @@ Upgraded from diamond at the smithing table: lasts longer, works faster and does
 | Mining speed | × 9 |
 | Durability | 2031 uses |
 | Attack damage | 1 health point |
-| Tills | [Coarse dirt](blocks.md#block-qtcraft-coarse_dirt), [Dirt](blocks.md#block-qtcraft-dirt), [Dirt path](blocks.md#block-qtcraft-dirt_path), [Grass block](blocks.md#block-qtcraft-grass_block) |
+| Tills | [Coarse dirt](blocks.md#block-qtcraft-coarse_dirt), [Dirt](blocks.md#block-qtcraft-dirt), [Dirt path](blocks.md#block-qtcraft-dirt_path), [Grass block](blocks.md#block-qtcraft-grass_block), [Rooted dirt](blocks.md#block-qtcraft-rooted_dirt) |
 | Groups | [#fire_resistant](tags.md#tag-qtcraft-fire_resistant) |
 
 ### <a id="item-qtcraft-netherite_leggings"></a>Netherite leggings
@@ -934,7 +934,7 @@ Tills grass and dirt into farmland; lasts longer than wood.
 | Mining speed | × 4 |
 | Durability | 131 uses |
 | Attack damage | 1 health point |
-| Tills | [Coarse dirt](blocks.md#block-qtcraft-coarse_dirt), [Dirt](blocks.md#block-qtcraft-dirt), [Dirt path](blocks.md#block-qtcraft-dirt_path), [Grass block](blocks.md#block-qtcraft-grass_block) |
+| Tills | [Coarse dirt](blocks.md#block-qtcraft-coarse_dirt), [Dirt](blocks.md#block-qtcraft-dirt), [Dirt path](blocks.md#block-qtcraft-dirt_path), [Grass block](blocks.md#block-qtcraft-grass_block), [Rooted dirt](blocks.md#block-qtcraft-rooted_dirt) |
 
 **How to make it**
 
@@ -1064,7 +1064,7 @@ Tills grass and dirt into farmland. Each tilled block wears it a little.
 | Durability | 59 uses |
 | Attack damage | 1 health point |
 | Burns as fuel | 10 s: [Fuels](tables.md#table-fuels) |
-| Tills | [Coarse dirt](blocks.md#block-qtcraft-coarse_dirt), [Dirt](blocks.md#block-qtcraft-dirt), [Dirt path](blocks.md#block-qtcraft-dirt_path), [Grass block](blocks.md#block-qtcraft-grass_block) |
+| Tills | [Coarse dirt](blocks.md#block-qtcraft-coarse_dirt), [Dirt](blocks.md#block-qtcraft-dirt), [Dirt path](blocks.md#block-qtcraft-dirt_path), [Grass block](blocks.md#block-qtcraft-grass_block), [Rooted dirt](blocks.md#block-qtcraft-rooted_dirt) |
 
 **How to make it**
 

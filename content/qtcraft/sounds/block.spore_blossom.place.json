@@ -1,0 +1,39 @@
+{
+    "name": "block.spore_blossom.place",
+    "volume": 0.6,
+    "variants": 3,
+    "pitchVariation": 0.08,
+    "volumeVariation": 0.15,
+    "layers": [
+        {
+            "wave": "noise",
+            "duration": 0.12,
+            "attack": 0.004,
+            "curve": 3,
+            "bandpass": 4480,
+            "resonance": 0.9,
+            "lowpass": 13440,
+            "gain": 0.35
+        },
+        {
+            "wave": "crackle",
+            "duration": 0.12,
+            "attack": 0.002,
+            "curve": 2,
+            "lowpass": 9800,
+            "highpass": 2800,
+            "density": 600,
+            "gain": 0.315
+        },
+        {
+            "wave": "noise",
+            "duration": 0.06,
+            "attack": 0.002,
+            "curve": 4,
+            "bandpass": 238,
+            "resonance": 1.2,
+            "lowpass": 714,
+            "gain": 0.56
+        }
+    ]
+}

@@ -4,6 +4,7 @@
 #include "common/content/blocks/QcBlockParser.h"
 
 #include "common/content/blockbehaviour/QcBlastParser.h"
+#include "common/content/blockbehaviour/QcCavePlantParser.h"
 #include "common/content/blockbehaviour/QcLiquidParser.h"
 #include "common/content/blockbehaviour/QcRailParser.h"
 #include "common/content/blockbehaviour/QcSignalParser.h"
@@ -504,8 +505,11 @@ void BlockReader::readGround()
     }
 
     m_block.groundLiquid = m_reader.name(u"groundLiquid"_s, m_namespace);
-    if ((!m_block.groundBlocks.isEmpty() || !m_block.groundLiquid.isEmpty()) && m_block.support != QcBlockSupport::Below && !m_block.chorus.isChorus()) {
-        m_reader.fail(u"'ground' and 'groundLiquid' need 'support': \"below\" or 'chorus'"_s);
+    // A hanging plant (decision E-1498) names the blocks it also hangs from in "ground".
+    const bool hangs = m_block.support == QcBlockSupport::Above && m_block.groundLiquid.isEmpty();
+    if ((!m_block.groundBlocks.isEmpty() || !m_block.groundLiquid.isEmpty()) && m_block.support != QcBlockSupport::Below && !hangs
+        && !m_block.chorus.isChorus()) {
+        m_reader.fail(u"'ground' and 'groundLiquid' need 'support': \"below\" or 'chorus', 'ground' also \"above\""_s);
     }
 }
 
@@ -514,6 +518,9 @@ void BlockReader::readGrowth(QcJsonFieldReader &growthReader)
     m_block.growth.maxHeight = growthReader.integer(u"maxHeight"_s, 3, 2, 64);
     m_block.growth.averageSeconds = growthReader.number(u"averageSeconds"_s, 600.0, 1.0, 86400.0);
     m_block.growth.boneMeal = growthReader.boolean(u"boneMeal"_s, false);
+    m_block.growth.tip = growthReader.name(u"tip"_s, m_namespace);
+    m_block.growth.tipVariant = growthReader.name(u"tipVariant"_s, m_namespace);
+    m_block.growth.tipVariantChance = growthReader.number(u"tipVariantChance"_s, 0.0, 0.0, 1.0);
     if (growthReader.ok() && m_block.support != QcBlockSupport::Below && m_block.support != QcBlockSupport::Above) {
         growthReader.fail(u"growing blocks need 'support': \"below\" or \"above\""_s);
     }
@@ -647,6 +654,7 @@ QcResult<QcBlockDefinition> BlockReader::read()
     m_block.blast = QcBlastParser::parseBlast(m_block, m_reader);
     readGround();
     m_reader.nestedObject(u"growth"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) { readGrowth(nested); });
+    m_block.cavePlant = QcCavePlantParser::parse(m_reader, m_namespace);
     readFarming();
     m_reader.nestedObject(u"signal"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
         m_block.signal = QcSignalParser::parseSignal(m_block, nested, m_namespace);

@@ -1,0 +1,230 @@
+// SPDX-FileCopyrightText: 2026 the QtCraft authors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+#include "common/world/QcChunk.h"
+#include "fixtures/QcTestUtil.h"
+#include "worldgen/caves/QcAzaleaRoots.h"
+#include "worldgen/caves/QcCaveBiomes.h"
+#include "worldgen/terrain/QcTerrainColumnGrid.h"
+#include "worldgen/terrain/QcTerrainGenerator.h"
+
+#include <QHash>
+#include <QTest>
+
+#include <array>
+#include <optional>
+
+using namespace Qt::StringLiterals;
+
+// The lush caves of overworld version 4 (package 101.2, decisions E-1495, E-1496): a cave biome
+// under the dampest land (the reference's vegetation noise of 0.7 and more, here a humidity of
+// 0.84, about the same share of the columns), from 25 to 115 reference blocks below the surface;
+// moss on floors and ceilings, cave vines with about a fifth of glow berries, spore blossoms,
+// clay pools with dripleaves and azalea trees on rooted dirt above them. Version 3 has none of
+// it. Fixed seeds plus one random seed per run (decision E-846).
+namespace {
+
+// The blocks of a window of chunks, counted by name.
+struct Census
+{
+    QHash<QString, int> counts;
+    int at(const QString &name) const { return counts.value(name); }
+};
+
+} // namespace
+
+class TestLushCaves : public QObject
+{
+    Q_OBJECT
+
+private:
+    std::shared_ptr<const QcContentRegistry> m_content = QcTestUtil::loadContent();
+    const qint64 m_randomSeed = QcTestUtil::randomSeed();
+    static constexpr std::array<qint64, 3> fixedSeeds{7, 42, 20261017};
+    static constexpr int window = 4;
+
+    std::array<qint64, 4> seeds() const { return {fixedSeeds[0], fixedSeeds[1], fixedSeeds[2], m_randomSeed}; }
+
+    static QString local(const QString &name) { return name.section(u':', 1); }
+
+    // The chunk nearest to the origin (on a ring search) whose middle column is damp enough for
+    // the lush caves.
+    static std::optional<QcChunkPos> dampChunk(const QcTerrainGenerator &generator)
+    {
+        for (int ring = 0; ring < 64; ++ring) {
+            for (int cz = -ring; cz <= ring; ++cz) {
+                for (int cx = -ring; cx <= ring; ++cx) {
+                    if (std::max(std::abs(cx), std::abs(cz)) != ring) {
+                        continue;
+                    }
+                    const QcTerrainColumn column = generator.column(cx * 16 + 8, cz * 16 + 8);
+                    if (column.humidity >= 0.86 && generator.caveBiomes().band(column).top > 0) {
+                        return QcChunkPos{cx, cz};
+                    }
+                }
+            }
+        }
+        return std::nullopt;
+    }
+
+    static Census census(const QcTerrainGenerator &generator, const QcContentRegistry &content, QcChunkPos centre)
+    {
+        Census census;
+        for (int dz = -window / 2; dz < window / 2; ++dz) {
+            for (int dx = -window / 2; dx < window / 2; ++dx) {
+                const std::shared_ptr<QcChunk> chunk = generator.generate({centre.x + dx, centre.z + dz});
+                for (int y = 0; y < QcWorld::worldHeight; ++y) {
+                    for (int z = 0; z < QcWorld::chunkSize; ++z) {
+                        for (int x = 0; x < QcWorld::chunkSize; ++x) {
+                            ++census.counts[local(content.block(chunk->block(x, y, z)).name)];
+                        }
+                    }
+                }
+            }
+        }
+        return census;
+    }
+
+private slots:
+
+    void heightsFollowTheReference()
+    {
+        // Decision E-1480: the sea level stays, the reference's bottom -64 is 0 here.
+        QCOMPARE(QcCaveBiomes::ownHeight(63.0), 62);
+        QCOMPARE(QcCaveBiomes::ownHeight(-64.0), 0);
+        QCOMPARE(QcCaveBiomes::ownHeight(100.0), 99);
+        QCOMPARE(QcCaveBiomes::ownHeight(QcCaveBiomes::vanillaHeight(30)), 30);
+        QCOMPARE(QcCaveBiomes::ownHeight(QcCaveBiomes::vanillaHeight(120)), 120);
+    }
+
+    void dampColumnsAreAboutTheShareOfTheReference_data()
+    {
+        QTest::addColumn<qint64>("seed");
+        for (const qint64 seed : seeds()) {
+            QTest::addRow("%lld", static_cast<long long>(seed)) << seed;
+        }
+    }
+
+    // The reference's lush caves need a vegetation noise of 0.7 or more: some 4 to 10 % of the
+    // columns; the large climate cells make it vary by seed. Sampled every 32 blocks over 4 × 4 km.
+    void dampColumnsAreAboutTheShareOfTheReference()
+    {
+        QFETCH(qint64, seed);
+        QcTerrainGenerator generator(m_content, seed);
+        generator.setVersion(4);
+        int damp = 0;
+        int all = 0;
+        for (int z = -2048; z < 2048; z += 32) {
+            for (int x = -2048; x < 2048; x += 32) {
+                damp += generator.caveBiomes().band(generator.column(x, z)).top > 0 ? 1 : 0;
+                ++all;
+            }
+        }
+        const double share = static_cast<double>(damp) / all;
+        qInfo("seed %lld: %.3f of the columns lie over lush caves", static_cast<long long>(seed), share);
+        QVERIFY2(share > 0.02 && share < 0.2, qPrintable(QString::number(share)));
+    }
+
+    void lushCavesHoldTheirPlants_data() { dampColumnsAreAboutTheShareOfTheReference_data(); }
+
+    void lushCavesHoldTheirPlants()
+    {
+        QFETCH(qint64, seed);
+        QcTerrainGenerator generator(m_content, seed);
+        generator.setVersion(4);
+        const std::optional<QcChunkPos> centre = dampChunk(generator);
+        QVERIFY(centre);
+        const Census census = TestLushCaves::census(generator, *m_content, *centre);
+        qInfo("seed %lld at %d, %d: moss %d, carpets %d, vines %d (%d lit), blossoms %d, clay %d, dripleaves %d/%d, azaleas %d",
+              static_cast<long long>(seed), centre->x, centre->z, census.at(u"moss_block"_s), census.at(u"moss_carpet"_s),
+              census.at(u"cave_vines"_s), census.at(u"cave_vines_lit"_s), census.at(u"spore_blossom"_s), census.at(u"clay"_s),
+              census.at(u"small_dripleaf"_s), census.at(u"big_dripleaf"_s), census.at(u"azalea"_s) + census.at(u"flowering_azalea"_s));
+
+        QVERIFY(census.at(u"moss_block"_s) > 200);
+        QVERIFY(census.at(u"moss_carpet"_s) > 0);
+        const int vines = census.at(u"cave_vines"_s) + census.at(u"cave_vines_lit"_s);
+        QVERIFY(vines > 5);
+        // A fifth of the pieces bears berries, as the reference's 1 in 5 (where there are enough).
+        const double lit = static_cast<double>(census.at(u"cave_vines_lit"_s)) / vines;
+        QVERIFY2(vines < 60 || (lit > 0.1 && lit < 0.35), qPrintable(QString::number(lit)));
+        QVERIFY(census.at(u"clay"_s) > 0);
+        QVERIFY(census.at(u"moss_block"_s) < 1000 || census.at(u"small_dripleaf"_s) + census.at(u"big_dripleaf"_s) > 0);
+        QVERIFY(census.at(u"azalea"_s) + census.at(u"flowering_azalea"_s) > 0);
+    }
+
+    void versionThreeHasNoLushCaves()
+    {
+        QcTerrainGenerator generator(m_content, fixedSeeds[0]);
+        generator.setVersion(4);
+        const std::optional<QcChunkPos> centre = dampChunk(generator);
+        QVERIFY(centre);
+        generator.setVersion(3);
+        QVERIFY(!generator.caveBiomes().any());
+        const Census census = TestLushCaves::census(generator, *m_content, *centre);
+        for (const QString &name : {u"moss_block"_s, u"cave_vines"_s, u"cave_vines_lit"_s, u"rooted_dirt"_s, u"azalea_leaves"_s, u"spore_blossom"_s}) {
+            QCOMPARE(census.at(name), 0);
+        }
+    }
+
+    void theBiomeOfACaveCellIsTheLushCaves()
+    {
+        QcTerrainGenerator generator(m_content, fixedSeeds[1]);
+        generator.setVersion(4);
+        const std::optional<QcChunkPos> centre = dampChunk(generator);
+        QVERIFY(centre);
+        const int x = centre->x * 16 + 8;
+        const int z = centre->z * 16 + 8;
+        const QcTerrainColumn column = generator.column(x, z);
+        const QcCaveBiomes::Band band = generator.caveBiomes().band(column);
+        QCOMPARE(generator.biomeAtBlock({x, (band.bottom + band.top) / 2, z}), u"qtcraft:lush_caves"_s);
+        QCOMPARE(generator.biomeAtBlock({x, column.height + 1, z}), generator.biomeAt(x, z));
+        QVERIFY(generator.biomeAt(x, z) != u"qtcraft:lush_caves"_s);
+    }
+
+    void azaleaTreesStandOnRootsDownToTheCave_data() { dampColumnsAreAboutTheShareOfTheReference_data(); }
+
+    void azaleaTreesStandOnRootsDownToTheCave()
+    {
+        QFETCH(qint64, seed);
+        QcTerrainGenerator generator(m_content, seed);
+        generator.setVersion(4);
+        // The first site near damp chunks whose tree is built (none near a structure).
+        const std::optional<QcChunkPos> centre = dampChunk(generator);
+        QVERIFY(centre);
+        int checked = 0;
+        for (int dz = -10; dz <= 10 && checked < 3; ++dz) {
+            for (int dx = -10; dx <= 10 && checked < 3; ++dx) {
+                const QcChunkPos pos{centre->x + dx, centre->z + dz};
+                const QcTerrainColumnGrid columns(generator, pos);
+                for (const QcAzaleaRoots::Site &site : generator.azaleaRoots().sitesNear(pos, columns)) {
+                    if (site.base.chunk() != pos) {
+                        continue;
+                    }
+                    const std::shared_ptr<QcChunk> chunk = generator.generate(pos);
+                    const auto name = [&](QcBlockPos at) {
+                        return local(m_content->block(chunk->block(at.x - pos.x * 16, at.y, at.z - pos.z * 16)).name);
+                    };
+                    if (name(site.base) != u"oak_log"_s) {
+                        continue;
+                    }
+                    // A mineshaft placed later may cut the column; such a site is skipped.
+                    int rooted = 0;
+                    for (int y = site.ceiling.y + 1; y < site.base.y; ++y) {
+                        rooted += name({site.base.x, y, site.base.z}) == u"rooted_dirt"_s ? 1 : 0;
+                    }
+                    if (rooted == site.base.y - site.ceiling.y - 1) {
+                        ++checked;
+                    } else {
+                        qInfo("site %d %d %d crossed by a structure", site.base.x, site.base.y, site.base.z);
+                        QVERIFY(name({site.base.x, site.base.y - 1, site.base.z}) == u"rooted_dirt"_s);
+                    }
+                }
+            }
+        }
+        qInfo("seed %lld: %d azalea trees checked", static_cast<long long>(seed), checked);
+        QVERIFY(checked > 0);
+    }
+};
+
+QTEST_GUILESS_MAIN(TestLushCaves)
+#include "test_lush_caves.moc"

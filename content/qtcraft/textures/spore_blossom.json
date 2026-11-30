@@ -1,0 +1,30 @@
+{
+    "name": "spore_blossom",
+    "pattern": "icon",
+    "primary": "#d870b4",
+    "variation": 0.0,
+    "seed": 10134,
+    "palette": {
+        "P": "#d870b4",
+        "K": "#b04c92",
+        "G": "#5a8a2a"
+    },
+    "bitmap": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "      GG",
+        "     GPPG",
+        "    PPKKPP",
+        "   PK PP KP",
+        "  P  K  K  P",
+        "  P   PP   P",
+        "     P  P",
+        "    P    P",
+        "",
+        "",
+        ""
+    ]
+}

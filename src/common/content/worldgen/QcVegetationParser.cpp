@@ -40,7 +40,23 @@ namespace {
     return patches;
 }
 
-[[nodiscard]] QcVegetationLayer parseLayer(const QJsonObject &json, QcJsonFieldReader &reader, const QString &packNamespace)
+} // namespace
+
+namespace QcVegetationParser {
+
+QcVegetationDefinition parse(QcJsonFieldReader &reader, const QString &packNamespace)
+{
+    QcVegetationDefinition vegetation;
+    reader.nestedObject(u"grass"_s, [&](const QJsonObject &object, QcJsonFieldReader &nested) {
+        vegetation.grass = parseLayer(object, nested, packNamespace);
+    });
+    reader.nestedObject(u"flowers"_s, [&](const QJsonObject &object, QcJsonFieldReader &nested) {
+        vegetation.flowers = parseLayer(object, nested, packNamespace);
+    });
+    return vegetation;
+}
+
+QcVegetationLayer parseLayer(const QJsonObject &json, QcJsonFieldReader &reader, const QString &packNamespace)
 {
     QcVegetationLayer layer;
     layer.density = reader.number(u"density"_s, 0.0, 0.0, 1.0);
@@ -66,22 +82,6 @@ namespace {
         layer.plants.append(plant);
     }
     return layer;
-}
-
-} // namespace
-
-namespace QcVegetationParser {
-
-QcVegetationDefinition parse(QcJsonFieldReader &reader, const QString &packNamespace)
-{
-    QcVegetationDefinition vegetation;
-    reader.nestedObject(u"grass"_s, [&](const QJsonObject &object, QcJsonFieldReader &nested) {
-        vegetation.grass = parseLayer(object, nested, packNamespace);
-    });
-    reader.nestedObject(u"flowers"_s, [&](const QJsonObject &object, QcJsonFieldReader &nested) {
-        vegetation.flowers = parseLayer(object, nested, packNamespace);
-    });
-    return vegetation;
 }
 
 } // namespace QcVegetationParser

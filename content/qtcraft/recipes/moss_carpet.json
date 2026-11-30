@@ -1,0 +1,14 @@
+{
+    "name": "moss_carpet",
+    "type": "shaped",
+    "pattern": [
+        "mm"
+    ],
+    "key": {
+        "m": "moss_block"
+    },
+    "result": {
+        "item": "moss_carpet",
+        "count": 3
+    }
+}

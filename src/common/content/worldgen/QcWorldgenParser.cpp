@@ -7,6 +7,7 @@
 #include "common/content/registry/QcContentNames.h"
 #include "common/content/registry/QcJsonFieldReader.h"
 #include "common/content/worldgen/QcAtmosphereParser.h"
+#include "common/content/worldgen/QcCaveBiomeParser.h"
 #include "common/content/worldgen/QcCoastalTowerParser.h"
 #include "common/content/worldgen/QcStrongholdParser.h"
 #include "common/content/worldgen/QcVegetationParser.h"
@@ -116,6 +117,8 @@ QcResult<QcFeatureDefinition> FeatureReader::read()
     m_feature.glowBlock = m_reader.name(u"glow"_s, m_namespace);
     m_feature.hangingBlock = m_reader.name(u"hanging"_s, m_namespace);
     m_feature.nestBlock = m_reader.name(u"nest"_s, m_namespace);
+    m_feature.floweringLeavesBlock = m_reader.name(u"flowering"_s, m_namespace);
+    m_feature.soilBlock = m_reader.name(u"soil"_s, m_namespace);
     m_feature.fromRoof = m_reader.boolean(u"fromRoof"_s, false);
     m_feature.nearWater = m_reader.boolean(u"nearWater"_s, false);
     m_feature.onWater = m_reader.boolean(u"onWater"_s, false);
@@ -128,9 +131,9 @@ QcResult<QcFeatureDefinition> FeatureReader::read()
     m_feature.maxHeight = m_reader.integer(u"maxHeight"_s, m_feature.minHeight, m_feature.minHeight, 32);
 
     m_feature.shape = m_reader.string(u"shape"_s, u"round"_s);
-    static const QStringList shapes{u"round"_s, u"cone"_s, u"bush"_s, u"giant_cone"_s, u"giant_round"_s, u"fungus_dome"_s, u"fungus_canopy"_s, u"cherry"_s};
+    static const QStringList shapes{u"round"_s, u"cone"_s, u"bush"_s, u"giant_cone"_s, u"giant_round"_s, u"fungus_dome"_s, u"fungus_canopy"_s, u"cherry"_s, u"azalea"_s};
     if (!shapes.contains(m_feature.shape)) {
-        m_reader.fail(u"'shape' must be round, cone, bush, giant_cone, giant_round, fungus_dome, fungus_canopy or cherry"_s);
+        m_reader.fail(u"'shape' must be round, cone, bush, giant_cone, giant_round, fungus_dome, fungus_canopy, cherry or azalea"_s);
     }
     m_feature.vinesBlock = m_reader.name(u"vines"_s, m_namespace);
     if (m_feature.trunkBlock.isEmpty()) {
@@ -275,6 +278,9 @@ QcBiomeDefinition withNestedParts(QcBiomeDefinition biome, QcJsonFieldReader &re
         biome.atmosphere = QcAtmosphereParser::parseAtmosphere(object, nested, packNamespace);
     });
     biome.beeNests = reader.number(u"beeNests"_s, 0.0, 0.0, 1.0);
+    reader.nestedObject(u"cave"_s, [&biome, &packNamespace](const QJsonObject &object, QcJsonFieldReader &nested) {
+        biome.cave = QcCaveBiomeParser::parse(object, nested, packNamespace);
+    });
     return biome;
 }
 

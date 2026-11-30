@@ -154,7 +154,7 @@ QList<QcCreatureKindId> QcChunkSpawns::animalCandidates(const QcServerWorld &wor
         }
         if (!definition.spawnBiomes.isEmpty()) {
             if (biome.isEmpty()) {
-                biome = world.generator().biomeAt(pos.x * QcWorld::chunkSize + floor.x, pos.z * QcWorld::chunkSize + floor.z);
+                biome = world.generator().biomeAtBlock({pos.x * QcWorld::chunkSize + floor.x, floor.y + 1, pos.z * QcWorld::chunkSize + floor.z});
             }
             if (!definition.spawnBiomes.contains(biome)) {
                 continue;

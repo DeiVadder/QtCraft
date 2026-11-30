@@ -42,6 +42,9 @@ public:
         Q_UNUSED(z);
         return {};
     }
+    /*! Returns the name of the biome at the block \a pos: a cave biome below the surface
+        (decision E-1495), else the biome of its column (biomeAt()). */
+    virtual QString biomeAtBlock(QcBlockPos pos) const { return biomeAt(pos.x, pos.z); }
     /*! Returns whether a player may spawn standing on \a block: ground of the terrain itself,
         not a tree, plant or liquid. Generators without that knowledge accept every block. */
     virtual bool isNaturalGround(QcBlockId block) const

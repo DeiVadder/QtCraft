@@ -29,6 +29,9 @@
 #include <memory>
 #include <optional>
 
+class QcAzaleaRoots;
+class QcCaveBiomes;
+class QcCaveDecorator;
 class QcCoastalTowerGenerator;
 class QcDungeonGenerator;
 class QcMineshaftGenerator;
@@ -68,6 +71,7 @@ public:
     std::shared_ptr<QcChunk> generate(QcChunkPos pos) const override;
     QcBlockPos spawnPoint() const override;
     QString biomeAt(int x, int z) const override { return biomeName(column(x, z).biome); }
+    QString biomeAtBlock(QcBlockPos pos) const override;
     bool isNaturalGround(QcBlockId block) const override { return m_definitions.naturalGround.contains(block); }
     /*! Returns the block the sea and lakes are filled with. */
     [[nodiscard]] QcBlockId waterBlock() const override { return m_definitions.water; }
@@ -100,6 +104,10 @@ public:
     const QcGiantTreePlacer &giantTrees() const { return *m_giantTrees; }
     /*! Returns the wide trees placed per cell, the cherry trees (decision E-1490). */
     const QcGiantTreePlacer &wideTrees() const { return *m_wideTrees; }
+    /*! Returns where the cave biomes lie (decision E-1495). */
+    const QcCaveBiomes &caveBiomes() const { return *m_caveBiomes; }
+    /*! Returns the trees that grow from the ceilings of the cave biomes (decision E-1496). */
+    const QcAzaleaRoots &azaleaRoots() const { return *m_azaleaRoots; }
     /*! Returns the footprints of surface structures, coastal towers and surface lakes within
         \a margin columns of the chunk at \a pos: no trees grow there. With \a plantsOnBlend the
         blended ground of kinds with \c {blendVegetation} is left out but for the ring beside
@@ -364,6 +372,10 @@ private:
     std::unique_ptr<QcGiantTreePlacer> m_wideTrees;
     // Lakes on the surface (decision E-856); reads the terrain columns.
     std::unique_ptr<QcSurfaceLakes> m_lakes;
+    // The cave biomes, their decoration and the trees above them (decisions E-1495, E-1496).
+    std::unique_ptr<QcCaveBiomes> m_caveBiomes;
+    std::unique_ptr<QcCaveDecorator> m_caveDecorator;
+    std::unique_ptr<QcAzaleaRoots> m_azaleaRoots;
 
     QcNoise m_continentNoise;
     QcNoise m_detailNoise;

@@ -1,0 +1,208 @@
+{
+    "name": "axolotl",
+    "sounds": {
+        "ambient": "mob.axolotl.ambient",
+        "hurt": "mob.axolotl.hurt",
+        "death": "mob.axolotl.death"
+    },
+    "health": 14,
+    "width": 0.75,
+    "height": 0.42,
+    "walkSpeed": 1.0,
+    "chaseSpeed": 2.0,
+    "hostile": false,
+    "spawn": {
+        "time": "any",
+        "caves": true,
+        "blocks": [
+            "water"
+        ],
+        "biomes": [
+            "lush_caves"
+        ],
+        "maxGroup": 4,
+        "weight": 10
+    },
+    "aquatic": {
+        "swimSpeed": 1.4,
+        "airSeconds": 300,
+        "suffocationDamage": 1,
+        "flopSpeed": 0.6,
+        "schoolRadius": 0,
+        "neighbours": 0
+    },
+    "catch": {
+        "with": "water_bucket",
+        "item": "axolotl_bucket",
+        "sound": "item.bucket.fill_axolotl"
+    },
+    "breeding": {
+        "food": [
+            "cod_bucket",
+            "salmon_bucket"
+        ]
+    },
+    "model": [
+        {
+            "from": [
+                -0.2,
+                0.06,
+                -0.3
+            ],
+            "to": [
+                0.2,
+                0.3,
+                0.3
+            ],
+            "texture": "axolotl_skin"
+        },
+        {
+            "from": [
+                -0.25,
+                0.04,
+                -0.6
+            ],
+            "to": [
+                0.25,
+                0.32,
+                -0.3
+            ],
+            "texture": "axolotl_skin"
+        },
+        {
+            "from": [
+                -0.05,
+                0.08,
+                0.3
+            ],
+            "to": [
+                0.05,
+                0.3,
+                0.7
+            ],
+            "texture": "axolotl_fin"
+        },
+        {
+            "from": [
+                -0.4,
+                0.22,
+                -0.5
+            ],
+            "to": [
+                -0.25,
+                0.42,
+                -0.45
+            ],
+            "texture": "axolotl_gills"
+        },
+        {
+            "from": [
+                0.25,
+                0.22,
+                -0.5
+            ],
+            "to": [
+                0.4,
+                0.42,
+                -0.45
+            ],
+            "texture": "axolotl_gills"
+        },
+        {
+            "from": [
+                -0.15,
+                0.32,
+                -0.5
+            ],
+            "to": [
+                0.15,
+                0.42,
+                -0.45
+            ],
+            "texture": "axolotl_gills"
+        },
+        {
+            "from": [
+                -0.3,
+                0.0,
+                -0.25
+            ],
+            "to": [
+                -0.2,
+                0.1,
+                -0.15
+            ],
+            "texture": "axolotl_skin"
+        },
+        {
+            "from": [
+                0.2,
+                0.0,
+                -0.25
+            ],
+            "to": [
+                0.3,
+                0.1,
+                -0.15
+            ],
+            "texture": "axolotl_skin"
+        },
+        {
+            "from": [
+                -0.3,
+                0.0,
+                0.15
+            ],
+            "to": [
+                -0.2,
+                0.1,
+                0.25
+            ],
+            "texture": "axolotl_skin"
+        },
+        {
+            "from": [
+                0.2,
+                0.0,
+                0.15
+            ],
+            "to": [
+                0.3,
+                0.1,
+                0.25
+            ],
+            "texture": "axolotl_skin"
+        },
+        {
+            "from": [
+                -0.255,
+                0.2,
+                -0.56
+            ],
+            "to": [
+                -0.245,
+                0.25,
+                -0.5
+            ],
+            "texture": "mob_eye_pupil"
+        },
+        {
+            "from": [
+                0.245,
+                0.2,
+                -0.56
+            ],
+            "to": [
+                0.255,
+                0.25,
+                -0.5
+            ],
+            "texture": "mob_eye_pupil"
+        }
+    ],
+    "drops": [],
+    "experience": [
+        1,
+        3
+    ]
+}

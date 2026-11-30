@@ -309,6 +309,10 @@ private slots:
             if (biome.river || biome.delta) {
                 continue;
             }
+            // Cave biomes lie under the surface (test_lush_caves, decision E-1495).
+            if (biome.cave.cave) {
+                continue;
+            }
             // A biome of older generator versions only (the mountains, decision E-1460).
             if (biome.lastVersion > 0 && biome.lastVersion < QcGeneratorVersion::current) {
                 continue;

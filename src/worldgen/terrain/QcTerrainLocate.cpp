@@ -13,6 +13,8 @@
 #include "worldgen/towers/QcCoastalTowerGenerator.h"
 #include "worldgen/villages/QcVillageGenerator.h"
 
+#include <cmath>
+
 using namespace Qt::StringLiterals;
 
 namespace {
@@ -128,4 +130,18 @@ QList<QcXzRect> QcTerrainGenerator::structuresTouching(QcChunkPos pos) const
         reaches.append(village->bounds());
     }
     return reaches;
+}
+
+std::optional<QcStructurePlacement> QcTerrainGenerator::nearestStructure(const QString &name, QcBlockPos from, int reach) const
+{
+    // Alone or at the centre of a village (decision E-592).
+    std::optional<QcStructurePlacement> alone = m_surface->nearest(name, from, reach);
+    std::optional<QcStructurePlacement> inVillage = m_villages->nearestPiece(name, from, reach);
+    const auto distance = [from](const QcStructurePlacement &found) {
+        return std::hypot(found.origin().x + found.sizeX() / 2.0 - from.x, found.origin().z + found.sizeZ() / 2.0 - from.z);
+    };
+    if (!alone || (inVillage && distance(*inVillage) < distance(*alone))) {
+        return inVillage;
+    }
+    return alone;
 }

@@ -199,7 +199,7 @@ private slots:
         QVERIFY(total.share(Edge) > 0.05);
         QCOMPARE(total.biomes.value(u"qtcraft:mountains"_s), 0);
         for (const QcBiomeDefinition &biome : m_content->worldgen().biomes()) {
-            if (biome.dimension.isEmpty() && bandOf(biome.ruggedness) != Lowland && biome.firstVersion == 4) {
+            if (biome.dimension.isEmpty() && !biome.cave.cave && bandOf(biome.ruggedness) != Lowland && biome.firstVersion == 4) {
                 QVERIFY2(total.biomes.value(biome.name) > 0, qPrintable(biome.name));
             }
         }

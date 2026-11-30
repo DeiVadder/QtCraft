@@ -29,7 +29,8 @@ enum class Crown : quint8 {
     GiantRound, // A jungle giant on a 2×2 trunk with branches and a wide flat crown.
     FungusDome, // A huge fungus with a hollow, lumpy dome (decision E-1045).
     FungusCanopy, // A huge fungus with a flat, wavy canopy and a drooping rim.
-    Cherry // A cherry tree: bent branches under wide crowns with hanging leaves (decision E-1490).
+    Cherry, // A cherry tree: bent branches under wide crowns with hanging leaves (decision E-1490).
+    Azalea // A trunk that bends to one side at the top under a loose blob (decision E-1496).
 };
 
 /*! \brief The shape of one feature with its blocks resolved, as paramsOf() reads it from a
@@ -61,6 +62,10 @@ struct Params
     QcBlockId hanging = qcAirBlockId;
     /*! Trees: the bee nest facing south that QcTreeNests hangs on the trunk; air for none. */
     QcBlockId nest = qcAirBlockId;
+    /*! Trees: the leaves mixed into the crown (flowering azalea leaves) and the block a grown
+        sapling leaves under its trunk (rooted dirt); air for none (decision E-1496). \qcshared */
+    QcBlockId flowering = qcAirBlockId;
+    QcBlockId soil = qcAirBlockId;
 
     /*! Returns whether the crown is a giant one. Giant trees stand on four trunk blocks:
         \c {base} and the blocks east, south and south-east of it. */

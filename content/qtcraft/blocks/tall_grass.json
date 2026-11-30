@@ -7,7 +7,9 @@
     "ground": [
         "grass_block",
         "dirt",
-        "mud"
+        "mud",
+        "moss_block",
+        "rooted_dirt"
     ],
     "replaceable": true,
     "drops": [

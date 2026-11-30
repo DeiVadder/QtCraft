@@ -6,15 +6,15 @@ Alles, was das Spiel enthält, erzeugt aus den Inhaltsdaten des Spiels mit `qtcr
 
 ## Inhalt
 
-- [Grundlagen](playing.md) – 46 Einträge
-- [Blöcke](blocks.md) – 475 Einträge
+- [Grundlagen](playing.md) – 47 Einträge
+- [Blöcke](blocks.md) – 489 Einträge
 - [Bauteile](parts.md) – 154 Einträge
 - [Flüssigkeiten](liquids.md) – 2 Einträge
-- [Gegenstände](items.md) – 259 Einträge
+- [Gegenstände](items.md) – 260 Einträge
 - [Werkzeuge und Rüstung](tools.md) – 51 Einträge
-- [Nahrung](food.md) – 24 Einträge
-- [Wesen](creatures.md) – 48 Einträge
-- [Biome](biomes.md) – 38 Einträge
-- [Weltgenerierung](worldgen.md) – 55 Einträge
+- [Nahrung](food.md) – 25 Einträge
+- [Wesen](creatures.md) – 49 Einträge
+- [Biome](biomes.md) – 39 Einträge
+- [Weltgenerierung](worldgen.md) – 56 Einträge
 - [Item-Gruppen](tags.md) – 22 Einträge
 - [Übersichten](tables.md) – 8 Einträge

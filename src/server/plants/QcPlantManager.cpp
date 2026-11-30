@@ -31,6 +31,9 @@ QcPlantManager::QcPlantManager(std::shared_ptr<const QcContentRegistry> content,
                 addTrunk(*stripped);
             }
             m_leaves.insert(params.leaves);
+            if (params.flowering != qcAirBlockId) {
+                m_leaves.insert(params.flowering);
+            }
         }
     }
 
@@ -252,6 +255,10 @@ bool QcPlantManager::growTree(const QcTreeShape::Params &tree, QcBlockPos base, 
 
     for (const Placement &placement : std::as_const(placements)) {
         setBlock(placement.pos, placement.block);
+    }
+    // An azalea leaves rooted dirt under its trunk (decision E-1496).
+    if (tree.soil != qcAirBlockId) {
+        setBlock(base.offset(0, -1, 0), tree.soil);
     }
     hangNest(tree, base, random, world, setBlock);
     return true;

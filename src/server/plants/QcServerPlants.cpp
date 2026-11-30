@@ -23,6 +23,7 @@ QcServerPlants::QcServerPlants(QcServerState &state, QcServerSounds &sounds, QcS
     , m_blocks(blocks)
     , m_inventory(inventory)
     , m_vegetation(state.content())
+    , m_cave(state, blocks, sounds)
 {
     // Items that plant themselves: they place a crop with a plantChance (decision E-294).
     const QcContentRegistry &content = m_state.content();
@@ -123,6 +124,7 @@ void QcServerPlants::tick()
     if (m_state.info().randomTicks) {
         m_state.growth().tick(m_state.world(), setBlock);
     }
+    m_cave.tick();
     // Chorus flowers that grew or died (decision E-1393).
     const QList<QcPlantGrowth::Sound> grown = m_state.growth().takeSounds();
     for (const QcPlantGrowth::Sound &sound : grown) {
@@ -168,6 +170,13 @@ bool QcServerPlants::till(QcServerClient &client, QcBlockPos target, QcBlockFace
     // Wet at once next to water, so a fresh field does not wait for its first random tick.
     m_blocks.setAndBroadcast(target, m_state.growth().crops().freshSoil(m_state.world(), target, *soil));
     m_sounds.playBlock(content.block(*soil), QcBlockSoundAction::Place, target);
+    // Rooted dirt drops its hanging roots (decision E-1498).
+    const std::optional<QcItemId> drop = content.itemId(content.block(*clicked).cavePlant.tillDrop);
+    if (drop) {
+        const QcFaceOffset offset = qcFaceOffset(face);
+        const QcVec3 out{target.x + 0.5 + offset.dx * 0.7, target.y + 0.5 + offset.dy * 0.7, target.z + 0.5 + offset.dz * 0.7};
+        m_state.entities().items().spawnScattered({*drop, 1, 0}, out, m_state.entities().newId());
+    }
     m_inventory.wearHeld(client);
     return true;
 }
@@ -261,7 +270,12 @@ bool QcServerPlants::fertilize(QcServerClient &client, QcBlockPos target, const 
 
     const QcBlockDefinition &block = content.block(*clicked);
     QRandomGenerator &random = m_state.random();
-    if (block.sapling.isSapling()) {
+    if (block.cavePlant.boneMeal.rule != QcBoneMealDefinition::Rule::None) {
+        // The plants of the lush caves (decision E-1498).
+        if (!m_cave.fertilize(target, block)) {
+            return false;
+        }
+    } else if (block.sapling.isSapling()) {
         // A fungus off its own nylium never grows, so the bone meal stays in the hand.
         if (block.sapling.boneMealOnly && !m_state.plants().canPlant(*clicked, m_state.world().blockAt(target.offset(0, -1, 0)))) {
             return false;

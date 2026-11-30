@@ -4,6 +4,7 @@
 #pragma once
 
 #include "common/content/blockbehaviour/QcBlastDefinition.h"
+#include "common/content/blockbehaviour/QcCavePlantDefinition.h"
 #include "common/content/blockbehaviour/QcChorusDefinition.h"
 #include "common/content/blockbehaviour/QcFireDefinition.h"
 #include "common/content/blockbehaviour/QcLiquidDefinition.h"
@@ -380,6 +381,9 @@ struct QcBlockDefinition
     /*! Growing upwards in a column (\c {"growth"}, sugar cane); needs support below. Server side
         only. */
     QcGrowthDefinition growth;
+    /*! Bone meal, picking, tilting dripleaves and tilling of the lush caves' plants (decisions
+        E-1498, E-1499). Server side only. */
+    QcCavePlantDefinition cavePlant;
     /*! Ripening in stages (crops, stems) and being soil for them (farmland); server side only.
         \qcshared */
     QcCropDefinition crop;

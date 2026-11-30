@@ -1,0 +1,50 @@
+{
+    "name": "block.spore_blossom.break",
+    "volume": 0.75,
+    "variants": 3,
+    "pitchVariation": 0.1,
+    "volumeVariation": 0.15,
+    "layers": [
+        {
+            "wave": "noise",
+            "duration": 0.25,
+            "attack": 0.006,
+            "curve": 2.5,
+            "bandpass": 4200,
+            "resonance": 0.8,
+            "lowpass": 12600,
+            "gain": 0.35
+        },
+        {
+            "wave": "crackle",
+            "duration": 0.22,
+            "attack": 0.002,
+            "curve": 2,
+            "lowpass": 9800,
+            "highpass": 2520,
+            "density": 900,
+            "gain": 0.35
+        },
+        {
+            "wave": "noise",
+            "duration": 0.08,
+            "attack": 0.002,
+            "curve": 4,
+            "bandpass": 210,
+            "resonance": 1.2,
+            "lowpass": 630,
+            "gain": 0.49
+        },
+        {
+            "wave": "crackle",
+            "start": 0.06,
+            "duration": 0.12,
+            "attack": 0.002,
+            "curve": 2,
+            "lowpass": 5600,
+            "highpass": 1120,
+            "density": 300,
+            "gain": 0.28
+        }
+    ]
+}

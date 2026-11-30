@@ -1,0 +1,30 @@
+{
+    "name": "small_dripleaf",
+    "pattern": "icon",
+    "primary": "#6aa832",
+    "variation": 0.0,
+    "seed": 10136,
+    "palette": {
+        "L": "#6aa832",
+        "D": "#4e8424",
+        "S": "#5a8a2a"
+    },
+    "bitmap": [
+        "",
+        "  LLL      LLL",
+        " LLDLL    LLDLL",
+        "LLLDLLL  LLLDLLL",
+        " LLDLL S  LLDLL",
+        "  LLL S S  LLL",
+        "     S   S",
+        "      S S",
+        "       S",
+        "       S",
+        "       S",
+        "       S",
+        "       S",
+        "       S",
+        "       S",
+        "       S"
+    ]
+}

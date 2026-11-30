@@ -1,0 +1,11 @@
+{
+    "name": "mossy_stone_bricks_from_moss",
+    "type": "shapeless",
+    "ingredients": [
+        "stone_bricks",
+        "moss_block"
+    ],
+    "result": {
+        "item": "mossy_stone_bricks"
+    }
+}

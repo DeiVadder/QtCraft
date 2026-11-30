@@ -7,6 +7,7 @@
 // Plain data structs grouped in one header because they are only meaningful together; block and
 // feature references are content names resolved by the generator.
 
+#include "common/content/worldgen/QcCaveBiomeDefinition.h"
 #include "common/content/worldgen/QcCoastalTowerDefinition.h"
 #include "common/content/worldgen/QcDungeonDefinition.h"
 #include "common/content/worldgen/QcMineshaftDefinition.h"
@@ -190,6 +191,9 @@ struct QcBiomeDefinition
     /*! Fog, particles, ambience and music where a player stands in the biome (\c {"atmosphere"},
         decision E-1120). The server sends it to the player (QcMsg::Atmosphere). */
     QcBiomeAtmosphere atmosphere;
+    /*! A cave biome (\c {"cave"}, decision E-1495): under which columns and how deep it lies and
+        what it lays on its floors and ceilings; the climate never chooses it for a surface. */
+    QcCaveBiomeDefinition cave;
 };
 
 /*! \brief A terrain feature (a feature file of a pack): a tree, a column, a single plant or a
@@ -226,7 +230,8 @@ struct QcFeatureDefinition
     int maxHeight = 6;
     /*! Crown of trees (QcTreeShape::Crown): "round", "cone", "bush", the giant trees on a 2×2
         trunk "giant_cone" and "giant_round" (decision E-822), or the huge fungi "fungus_dome" and
-        "fungus_canopy" (decision E-1045), or the wide cherry tree "cherry" (decision E-1490). */
+        "fungus_canopy" (decision E-1045), the wide cherry tree "cherry" (decision E-1490) or the
+        bending "azalea" (decision E-1496). */
     QString shape = QStringLiteral("round");
     /*! Vines hung on the trunk and lowest leaves of trees (a block with the state \c {attach});
         empty for none. */
@@ -238,6 +243,12 @@ struct QcFeatureDefinition
     /*! Trees: the bee nest hung on the trunk of those the biome's \c {beeNests} chooses
         (\c {"nest"}, a block with the state \c {facing}; decision E-1282); empty for none. */
     QString nestBlock;
+    /*! Trees: leaves mixed into the crown, one in four (\c {"flowering"}, the flowering azalea
+        leaves, decision E-1496); empty for none. */
+    QString floweringLeavesBlock;
+    /*! Trees: the block a sapling grown into the tree leaves under its trunk (\c {"soil"}, the
+        rooted dirt of an azalea, decision E-1496); empty keeps the ground. */
+    QString soilBlock;
     /*! Columns in the nether: hangs from a roof instead of standing on a floor (\c {"fromRoof"},
         decision E-1046). */
     bool fromRoof = false;

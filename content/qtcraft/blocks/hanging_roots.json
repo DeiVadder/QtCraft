@@ -1,0 +1,16 @@
+{
+    "name": "hanging_roots",
+    "sound": "roots",
+    "shape": "cross",
+    "render": "cutout",
+    "lightOpacity": 0,
+    "hardness": 0.0,
+    "support": "above",
+    "replaceable": true,
+    "washable": true,
+    "drops": [],
+    "silkTouch": true,
+    "textures": {
+        "all": "hanging_roots"
+    }
+}

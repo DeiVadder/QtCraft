@@ -30,11 +30,12 @@ enum class QcParticleKind : quint8 {
     EntityEffect, // A speck of a potion's lingering cloud that rises, in the potion's colour ("entity_effect", E-1406).
     Flame, // A glowing orange flame of a working monster spawner that hangs and goes out ("flame", E-1452).
     CherryLeaves, // A pink petal that sways down from cherry leaves and settles on the ground ("cherry_leaves", E-1492).
+    SporeBlossom, // A green speck that drifts down from a spore blossom ("spore_blossom", E-1499).
 };
 
 /*! The number of QcParticleKind values. */
-inline constexpr int qcParticleKindCount = 14;
-static_assert(static_cast<int>(QcParticleKind::CherryLeaves) + 1 == qcParticleKindCount);
+inline constexpr int qcParticleKindCount = 15;
+static_assert(static_cast<int>(QcParticleKind::SporeBlossom) + 1 == qcParticleKindCount);
 
 /*! \brief A particle kind with its chance per sampled cell (decision E-1120). \qcfields */
 struct QcParticleChance

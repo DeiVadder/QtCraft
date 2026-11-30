@@ -2,9 +2,39 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Biene](#mob-qtcraft-bee) · [Borstenkeiler](#mob-qtcraft-bristleboar) · [Dorfbewohner](#mob-qtcraft-villager) · [Eisengolem](#mob-qtcraft-iron_golem) · [Eiswanderer](#mob-qtcraft-stray) · [Ertrunkener](#mob-qtcraft-drowned) · [Gliederpuppe](#mob-qtcraft-mannequin) · [Gliederpuppe mit Umhang](#mob-qtcraft-caped_mannequin) · [Glühwürmchen](#mob-qtcraft-firefly) · [Glutgeist](#mob-qtcraft-ember_wraith) · [Hauerling](#mob-qtcraft-tuskling) · [Hauerling-Recke](#mob-qtcraft-tuskling_bruiser) · [Hexe](#mob-qtcraft-witch) · [Höhlenspinne](#mob-qtcraft-cave_spider) · [Huhn](#mob-qtcraft-chicken) · [Hund](#mob-qtcraft-dog) · [Kabeljau](#mob-qtcraft-cod) · [Katze](#mob-qtcraft-cat) · [Kjut](#mob-qtcraft-kjut) · [Klagegeist](#mob-qtcraft-wailer) · [Kleiner Kjut](#mob-qtcraft-kjut_child) · [Kleiner Magmaschleim](#mob-qtcraft-magma_slime_small) · [Kuh](#mob-qtcraft-cow) · [Lachs](#mob-qtcraft-salmon) · [Lavastelze](#mob-qtcraft-lava_wader) · [Magmaschleim](#mob-qtcraft-magma_slime) · [Moderhauer](#mob-qtcraft-rottusk) · [Ozelot](#mob-qtcraft-ocelot) · [Sandgolem](#mob-qtcraft-sand_golem) · [Schaf](#mob-qtcraft-sheep) · [Schalenwacht](#mob-qtcraft-shellward) · [Schattendrache](#mob-qtcraft-shade_dragon) · [Schattenkristall](#mob-qtcraft-shade_crystal) · [Schattenmilbe](#mob-qtcraft-shade_mite) · [Schattenwandler](#mob-qtcraft-shadewalker) · [Schleim](#mob-qtcraft-slime) · [Schreiende Ziege](#mob-qtcraft-screaming_goat) · [Schwein](#mob-qtcraft-pig) · [Silberfischchen](#mob-qtcraft-silverfish) · [Skelett](#mob-qtcraft-skeleton) · [Spinne](#mob-qtcraft-spider) · [Tintenfisch](#mob-qtcraft-squid) · [Verkohlte Hydra](#mob-qtcraft-charred_hydra) · [Verkohltes Skelett](#mob-qtcraft-charred_skeleton) · [Wolf](#mob-qtcraft-wolf) · [Wüstenzombie](#mob-qtcraft-husk) · [Ziege](#mob-qtcraft-goat) · [Zombie](#mob-qtcraft-zombie)
+**QtCraft:** [Axolotl](#mob-qtcraft-axolotl) · [Biene](#mob-qtcraft-bee) · [Borstenkeiler](#mob-qtcraft-bristleboar) · [Dorfbewohner](#mob-qtcraft-villager) · [Eisengolem](#mob-qtcraft-iron_golem) · [Eiswanderer](#mob-qtcraft-stray) · [Ertrunkener](#mob-qtcraft-drowned) · [Gliederpuppe](#mob-qtcraft-mannequin) · [Gliederpuppe mit Umhang](#mob-qtcraft-caped_mannequin) · [Glühwürmchen](#mob-qtcraft-firefly) · [Glutgeist](#mob-qtcraft-ember_wraith) · [Hauerling](#mob-qtcraft-tuskling) · [Hauerling-Recke](#mob-qtcraft-tuskling_bruiser) · [Hexe](#mob-qtcraft-witch) · [Höhlenspinne](#mob-qtcraft-cave_spider) · [Huhn](#mob-qtcraft-chicken) · [Hund](#mob-qtcraft-dog) · [Kabeljau](#mob-qtcraft-cod) · [Katze](#mob-qtcraft-cat) · [Kjut](#mob-qtcraft-kjut) · [Klagegeist](#mob-qtcraft-wailer) · [Kleiner Kjut](#mob-qtcraft-kjut_child) · [Kleiner Magmaschleim](#mob-qtcraft-magma_slime_small) · [Kuh](#mob-qtcraft-cow) · [Lachs](#mob-qtcraft-salmon) · [Lavastelze](#mob-qtcraft-lava_wader) · [Magmaschleim](#mob-qtcraft-magma_slime) · [Moderhauer](#mob-qtcraft-rottusk) · [Ozelot](#mob-qtcraft-ocelot) · [Sandgolem](#mob-qtcraft-sand_golem) · [Schaf](#mob-qtcraft-sheep) · [Schalenwacht](#mob-qtcraft-shellward) · [Schattendrache](#mob-qtcraft-shade_dragon) · [Schattenkristall](#mob-qtcraft-shade_crystal) · [Schattenmilbe](#mob-qtcraft-shade_mite) · [Schattenwandler](#mob-qtcraft-shadewalker) · [Schleim](#mob-qtcraft-slime) · [Schreiende Ziege](#mob-qtcraft-screaming_goat) · [Schwein](#mob-qtcraft-pig) · [Silberfischchen](#mob-qtcraft-silverfish) · [Skelett](#mob-qtcraft-skeleton) · [Spinne](#mob-qtcraft-spider) · [Tintenfisch](#mob-qtcraft-squid) · [Verkohlte Hydra](#mob-qtcraft-charred_hydra) · [Verkohltes Skelett](#mob-qtcraft-charred_skeleton) · [Wolf](#mob-qtcraft-wolf) · [Wüstenzombie](#mob-qtcraft-husk) · [Ziege](#mob-qtcraft-goat) · [Zombie](#mob-qtcraft-zombie)
 
 ## QtCraft
+
+### <a id="mob-qtcraft-axolotl"></a>Axolotl
+
+Ein rosa Lurch im Wasser üppiger Höhlen. An Land trocknet er nach fünf Minuten aus. Fang ihn mit einem Wassereimer; ein Kabeljau- oder Lachseimer lässt zwei sich verlieben.
+
+| | |
+|---|---|
+| ID | `qtcraft:axolotl` |
+| Verhalten | friedlich: wandert, flieht bei Treffern |
+| Gesundheit | 14 Lebenspunkte |
+| Größe | 0,75 m breit, 0,42 m hoch |
+| Geschwindigkeit | 1 m/s beim Gehen, 2 m/s auf der Flucht |
+| Erscheint | Tag und Nacht |
+| Höhlen | auch in Höhlen zu jeder Zeit |
+| Bleibt | verschwindet nie und wird mit der Welt gespeichert |
+| Gruppengröße | bis 4 |
+| Erscheinungsgewicht | 10 |
+| Obergrenze | alle friedlichen Wesen zusammen: 6 pro Spieler |
+| Fangbar | [Wassereimer](items.md#item-qtcraft-water_bucket), [Axolotleimer](items.md#item-qtcraft-axolotl_bucket) |
+| Vermehrt sich mit | [Kabeljaueimer](items.md#item-qtcraft-cod_bucket), [Lachseimer](items.md#item-qtcraft-salmon_bucket) |
+| Nachwuchs | wieder nach 5 min, Junge wachsen in 20 min heran |
+| Beute | nichts |
+
+**Erscheint auf**
+
+[Wasser](liquids.md#block-qtcraft-water)
+
+**Erscheint in Biomen**
+
+[Üppige Höhle](biomes.md#biome-qtcraft-lush_caves)
 
 ### <a id="mob-qtcraft-bee"></a>Biene
 

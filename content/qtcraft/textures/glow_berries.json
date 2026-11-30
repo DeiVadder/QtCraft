@@ -1,0 +1,30 @@
+{
+    "name": "glow_berries",
+    "pattern": "icon",
+    "primary": "#f0a838",
+    "variation": 0.0,
+    "seed": 10138,
+    "palette": {
+        "O": "#f0a838",
+        "Y": "#f8d070",
+        "G": "#4e7a28"
+    },
+    "bitmap": [
+        "",
+        "",
+        "",
+        "       G",
+        "      G G",
+        "     G   G",
+        "    OO   OO",
+        "   OYOO OYOO",
+        "   OOOO OOOO",
+        "    OO   OO",
+        "       OO",
+        "      OYOO",
+        "      OOOO",
+        "       OO",
+        "",
+        ""
+    ]
+}

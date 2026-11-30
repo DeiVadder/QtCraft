@@ -171,7 +171,9 @@ private slots:
             for (const QcDungeonPlan::Corridor &corridor : plan->corridors) {
                 for (const QcBlockPos &feet : corridor.path) {
                     QVERIFY(!m_content->block(at(chunks, feet)).solid);
-                    QVERIFY(!m_content->block(at(chunks, feet.offset(0, 1, 0))).solid);
+                    // A cave biome may grow a big dripleaf into a corridor (decision E-1497).
+                    const QcBlockDefinition &head = m_content->block(at(chunks, feet.offset(0, 1, 0)));
+                    QVERIFY2(!head.solid || head.name == u"qtcraft:big_dripleaf"_s, qPrintable(head.name));
                 }
             }
             for (const QcPlacedBlock &placed : plan->lights) {

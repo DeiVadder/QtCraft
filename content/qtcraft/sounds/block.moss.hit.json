@@ -1,0 +1,29 @@
+{
+    "name": "block.moss.hit",
+    "volume": 0.45,
+    "variants": 3,
+    "pitchVariation": 0.1,
+    "volumeVariation": 0.15,
+    "layers": [
+        {
+            "wave": "noise",
+            "duration": 0.07,
+            "attack": 0.003,
+            "curve": 3,
+            "bandpass": 1925,
+            "resonance": 0.9,
+            "lowpass": 5775,
+            "gain": 0.425
+        },
+        {
+            "wave": "crackle",
+            "duration": 0.06,
+            "attack": 0.002,
+            "curve": 2,
+            "lowpass": 3850,
+            "highpass": 1100,
+            "density": 600,
+            "gain": 0.34
+        }
+    ]
+}

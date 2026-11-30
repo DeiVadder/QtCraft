@@ -1,0 +1,6 @@
+{
+    "name": "glow_berries",
+    "food": 2,
+    "saturation": 0.1,
+    "places": "cave_vines"
+}

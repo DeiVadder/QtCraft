@@ -88,7 +88,7 @@ Macht Gras und Erde zu Ackerboden und hält sehr lange.
 | Abbaugeschwindigkeit | × 8 |
 | Haltbarkeit | 1561 Benutzungen |
 | Angriffsschaden | 1 Lebenspunkt |
-| Bestellt | [Grobe Erde](blocks.md#block-qtcraft-coarse_dirt), [Erde](blocks.md#block-qtcraft-dirt), [Trampelpfad](blocks.md#block-qtcraft-dirt_path), [Grasblock](blocks.md#block-qtcraft-grass_block) |
+| Bestellt | [Grobe Erde](blocks.md#block-qtcraft-coarse_dirt), [Erde](blocks.md#block-qtcraft-dirt), [Trampelpfad](blocks.md#block-qtcraft-dirt_path), [Grasblock](blocks.md#block-qtcraft-grass_block), [Wurzelerde](blocks.md#block-qtcraft-rooted_dirt) |
 
 **Herstellung**
 
@@ -302,7 +302,7 @@ Macht Gras und Erde zu Ackerboden; hält lange.
 | Abbaugeschwindigkeit | × 6 |
 | Haltbarkeit | 250 Benutzungen |
 | Angriffsschaden | 1 Lebenspunkt |
-| Bestellt | [Grobe Erde](blocks.md#block-qtcraft-coarse_dirt), [Erde](blocks.md#block-qtcraft-dirt), [Trampelpfad](blocks.md#block-qtcraft-dirt_path), [Grasblock](blocks.md#block-qtcraft-grass_block) |
+| Bestellt | [Grobe Erde](blocks.md#block-qtcraft-coarse_dirt), [Erde](blocks.md#block-qtcraft-dirt), [Trampelpfad](blocks.md#block-qtcraft-dirt_path), [Grasblock](blocks.md#block-qtcraft-grass_block), [Wurzelerde](blocks.md#block-qtcraft-rooted_dirt) |
 
 **Herstellung**
 
@@ -520,7 +520,7 @@ Macht Gras und Erde zu Ackerboden, nutzt sich aber schnell ab.
 | Abbaugeschwindigkeit | × 12 |
 | Haltbarkeit | 32 Benutzungen |
 | Angriffsschaden | 1 Lebenspunkt |
-| Bestellt | [Grobe Erde](blocks.md#block-qtcraft-coarse_dirt), [Erde](blocks.md#block-qtcraft-dirt), [Trampelpfad](blocks.md#block-qtcraft-dirt_path), [Grasblock](blocks.md#block-qtcraft-grass_block) |
+| Bestellt | [Grobe Erde](blocks.md#block-qtcraft-coarse_dirt), [Erde](blocks.md#block-qtcraft-dirt), [Trampelpfad](blocks.md#block-qtcraft-dirt_path), [Grasblock](blocks.md#block-qtcraft-grass_block), [Wurzelerde](blocks.md#block-qtcraft-rooted_dirt) |
 
 **Herstellung**
 
@@ -694,7 +694,7 @@ Macht Gras und Erde zu Ackerboden. Jeder bestellte Block nutzt sie etwas ab.
 | Haltbarkeit | 59 Benutzungen |
 | Angriffsschaden | 1 Lebenspunkt |
 | Brennt als Brennstoff | 10 s: [Brennstoffe](tables.md#table-fuels) |
-| Bestellt | [Grobe Erde](blocks.md#block-qtcraft-coarse_dirt), [Erde](blocks.md#block-qtcraft-dirt), [Trampelpfad](blocks.md#block-qtcraft-dirt_path), [Grasblock](blocks.md#block-qtcraft-grass_block) |
+| Bestellt | [Grobe Erde](blocks.md#block-qtcraft-coarse_dirt), [Erde](blocks.md#block-qtcraft-dirt), [Trampelpfad](blocks.md#block-qtcraft-dirt_path), [Grasblock](blocks.md#block-qtcraft-grass_block), [Wurzelerde](blocks.md#block-qtcraft-rooted_dirt) |
 
 **Herstellung**
 
@@ -934,7 +934,7 @@ Am Schmiedetisch aus Diamant aufgewertet: hält länger, arbeitet schneller und 
 | Abbaugeschwindigkeit | × 9 |
 | Haltbarkeit | 2031 Benutzungen |
 | Angriffsschaden | 1 Lebenspunkt |
-| Bestellt | [Grobe Erde](blocks.md#block-qtcraft-coarse_dirt), [Erde](blocks.md#block-qtcraft-dirt), [Trampelpfad](blocks.md#block-qtcraft-dirt_path), [Grasblock](blocks.md#block-qtcraft-grass_block) |
+| Bestellt | [Grobe Erde](blocks.md#block-qtcraft-coarse_dirt), [Erde](blocks.md#block-qtcraft-dirt), [Trampelpfad](blocks.md#block-qtcraft-dirt_path), [Grasblock](blocks.md#block-qtcraft-grass_block), [Wurzelerde](blocks.md#block-qtcraft-rooted_dirt) |
 | Gruppen | [#fire_resistant](tags.md#tag-qtcraft-fire_resistant) |
 
 ### <a id="item-qtcraft-netherite_helmet"></a>Netherithelm
@@ -1063,7 +1063,7 @@ Macht Gras und Erde zu Ackerboden; hält länger als Holz.
 | Abbaugeschwindigkeit | × 4 |
 | Haltbarkeit | 131 Benutzungen |
 | Angriffsschaden | 1 Lebenspunkt |
-| Bestellt | [Grobe Erde](blocks.md#block-qtcraft-coarse_dirt), [Erde](blocks.md#block-qtcraft-dirt), [Trampelpfad](blocks.md#block-qtcraft-dirt_path), [Grasblock](blocks.md#block-qtcraft-grass_block) |
+| Bestellt | [Grobe Erde](blocks.md#block-qtcraft-coarse_dirt), [Erde](blocks.md#block-qtcraft-dirt), [Trampelpfad](blocks.md#block-qtcraft-dirt_path), [Grasblock](blocks.md#block-qtcraft-grass_block), [Wurzelerde](blocks.md#block-qtcraft-rooted_dirt) |
 
 **Herstellung**
 

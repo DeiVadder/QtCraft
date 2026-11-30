@@ -1,0 +1,8 @@
+{
+    "name": "axolotl_bucket",
+    "pattern": "bucket",
+    "primary": "#b8bcc4",
+    "secondary": "#e88cb0",
+    "variation": 0.12,
+    "seed": 10130
+}

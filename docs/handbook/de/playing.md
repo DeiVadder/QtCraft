@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Erste Schritte](#chapter-qtcraft-basics) · [Abenteuer-Leitfaden](#chapter-qtcraft-advancements) · [Steuerung](#chapter-qtcraft-controls) · [Abbauen](#chapter-qtcraft-mining) · [Bauen](#chapter-qtcraft-building) · [Herstellen](#chapter-qtcraft-crafting) · [Ofen und Brennstoff](#chapter-qtcraft-smelting) · [Brauen](#chapter-qtcraft-brewing) · [Nahrung und Hunger](#chapter-qtcraft-hunger) · [Landwirtschaft](#chapter-qtcraft-farming) · [Bienen und Honig](#chapter-qtcraft-bees) · [Boote](#chapter-qtcraft-boats) · [Signalstaub](#chapter-qtcraft-signal) · [Schienen und Loren](#chapter-qtcraft-rails) · [Gesundheit und Schaden](#chapter-qtcraft-health) · [Feuer](#chapter-qtcraft-fire) · [Wetter](#chapter-qtcraft-weather) · [Dörfer](#chapter-qtcraft-villages) · [Dorfbewohner](#chapter-qtcraft-villagers) · [Handel](#chapter-qtcraft-trading) · [Bogenschießen](#chapter-qtcraft-archery) · [Sprengstoff](#chapter-qtcraft-explosives) · [Nether-Blöcke](#chapter-qtcraft-nether_blocks) · [Portale](#chapter-qtcraft-portals) · [Der Nether](#chapter-qtcraft-nether) · [Tod und Wiederbeleben](#chapter-qtcraft-death) · [Erfahrung](#chapter-qtcraft-experience) · [Im Nether beginnen](#chapter-qtcraft-nether_start) · [Netherit](#chapter-qtcraft-netherite) · [Verzaubern](#chapter-qtcraft-enchanting) · [Die Verkohlte Hydra](#chapter-qtcraft-charred_hydra) · [Das Leuchtfeuer](#chapter-qtcraft-beacon) · [Das Ende](#chapter-qtcraft-end) · [Wesen](#chapter-qtcraft-creatures) · [Die Welt](#chapter-qtcraft-world) · [Karten](#chapter-qtcraft-maps) · [Welt auf neuen Generator umstellen](#chapter-qtcraft-generator_switch) · [Rucksack](#chapter-qtcraft-backpack) · [Kreativmodus](#chapter-qtcraft-creative) · [Zuschauermodus](#chapter-qtcraft-spectator) · [Abenteuermodus](#chapter-qtcraft-adventure) · [Spielregeln](#chapter-qtcraft-rules) · [Befehle](#chapter-qtcraft-commands) · [Mehrspieler](#chapter-qtcraft-multiplayer) · [Texturpakete](#chapter-qtcraft-texture_packs) · [Musik](#chapter-qtcraft-music)
+**QtCraft:** [Erste Schritte](#chapter-qtcraft-basics) · [Abenteuer-Leitfaden](#chapter-qtcraft-advancements) · [Steuerung](#chapter-qtcraft-controls) · [Abbauen](#chapter-qtcraft-mining) · [Üppige Höhlen](#chapter-qtcraft-lush_caves) · [Bauen](#chapter-qtcraft-building) · [Herstellen](#chapter-qtcraft-crafting) · [Ofen und Brennstoff](#chapter-qtcraft-smelting) · [Brauen](#chapter-qtcraft-brewing) · [Nahrung und Hunger](#chapter-qtcraft-hunger) · [Landwirtschaft](#chapter-qtcraft-farming) · [Bienen und Honig](#chapter-qtcraft-bees) · [Boote](#chapter-qtcraft-boats) · [Signalstaub](#chapter-qtcraft-signal) · [Schienen und Loren](#chapter-qtcraft-rails) · [Gesundheit und Schaden](#chapter-qtcraft-health) · [Feuer](#chapter-qtcraft-fire) · [Wetter](#chapter-qtcraft-weather) · [Dörfer](#chapter-qtcraft-villages) · [Dorfbewohner](#chapter-qtcraft-villagers) · [Handel](#chapter-qtcraft-trading) · [Bogenschießen](#chapter-qtcraft-archery) · [Sprengstoff](#chapter-qtcraft-explosives) · [Nether-Blöcke](#chapter-qtcraft-nether_blocks) · [Portale](#chapter-qtcraft-portals) · [Der Nether](#chapter-qtcraft-nether) · [Tod und Wiederbeleben](#chapter-qtcraft-death) · [Erfahrung](#chapter-qtcraft-experience) · [Im Nether beginnen](#chapter-qtcraft-nether_start) · [Netherit](#chapter-qtcraft-netherite) · [Verzaubern](#chapter-qtcraft-enchanting) · [Die Verkohlte Hydra](#chapter-qtcraft-charred_hydra) · [Das Leuchtfeuer](#chapter-qtcraft-beacon) · [Das Ende](#chapter-qtcraft-end) · [Wesen](#chapter-qtcraft-creatures) · [Die Welt](#chapter-qtcraft-world) · [Karten](#chapter-qtcraft-maps) · [Welt auf neuen Generator umstellen](#chapter-qtcraft-generator_switch) · [Rucksack](#chapter-qtcraft-backpack) · [Kreativmodus](#chapter-qtcraft-creative) · [Zuschauermodus](#chapter-qtcraft-spectator) · [Abenteuermodus](#chapter-qtcraft-adventure) · [Spielregeln](#chapter-qtcraft-rules) · [Befehle](#chapter-qtcraft-commands) · [Mehrspieler](#chapter-qtcraft-multiplayer) · [Texturpakete](#chapter-qtcraft-texture_packs) · [Musik](#chapter-qtcraft-music)
 
 ## QtCraft
 
@@ -124,6 +124,36 @@ Eisen-, Gold- und Kupfererz lassen nicht sich selbst fallen, sondern **Rohmetall
 **Siehe auch**
 
 [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe), [Eisenerz](blocks.md#block-qtcraft-iron_ore), [Diamanterz](blocks.md#block-qtcraft-diamond_ore), [Kupfererz](blocks.md#block-qtcraft-copper_ore), [Roheisen](items.md#item-qtcraft-raw_iron), [Rohkupfer](items.md#item-qtcraft-raw_copper)
+
+### <a id="chapter-qtcraft-lush_caves"></a>Üppige Höhlen
+
+**Üppige Höhlen finden**
+
+Üppige Höhlen liegen tief unter feuchtem Land, etwa 25 bis 115 Blöcke unter der Oberfläche. Darüber steht oft ein Azaleenbaum auf dem Gras; seine Wurzelerde und hängenden Wurzeln reichen durch den Fels bis in die Höhle.
+
+**Moos**
+
+Moos bedeckt Böden und Decken. Knochenmehl auf einem Moosblock breitet Moos über Stein und Erde ringsum aus und lässt darauf Gras, Moosteppiche und Azaleen wachsen. Zwei Moosblöcke nebeneinander ergeben drei Moosteppiche; Moos mit Bruchstein oder Steinziegeln ergibt ihre bemooste Art.
+
+**Azaleen**
+
+Azaleen wachsen nur mit Knochenmehl zum Baum, dann zu einem Azaleenbaum mit gebogenem Eichenstamm, Azaleenlaub und blühendem Laub, der auf Wurzelerde steht. Eine Hacke macht aus Wurzelerde Erde und lässt hängende Wurzeln fallen; Knochenmehl auf Wurzelerde lässt darunter hängende Wurzeln wachsen.
+
+**Höhlenranken und Leuchtbeeren**
+
+Höhlenranken hängen von bemoosten Decken und wachsen nach unten; ab und zu trägt ein neues Stück Leuchtbeeren, die mit Licht 14 leuchten. Benutze eine Ranke mit Beeren, um sie zu pflücken; Knochenmehl lässt eine Ranke Beeren tragen. Leuchtbeeren sind ein Happen und pflanzen eine neue Ranke an eine Decke.
+
+**Tropfblätter und Sporenblüten**
+
+In Tonbecken wachsen kleine und große Tropfblätter. Ein großes Tropfblatt trägt dich, doch nach einer halben Sekunde darauf kippt es, nach einer weiteren lässt es dich fallen, und fünf Sekunden später richtet es sich wieder auf. Knochenmehl lässt es einen Block höher wachsen; auf einem kleinen Tropfblatt wächst daraus ein großes. Sporenblüten hängen von den Decken und lassen grüne Sporen fallen.
+
+**Axolotl**
+
+Axolotl leben im Wasser üppiger Höhlen. An Land trocknen sie nach fünf Minuten aus. Fang einen mit einem Wassereimer und gieß ihn woanders aus; ein Kabeljau- oder Lachseimer lässt zwei von ihnen sich verlieben.
+
+**Siehe auch**
+
+[Üppige Höhle](biomes.md#biome-qtcraft-lush_caves), [Moosblock](blocks.md#block-qtcraft-moss_block), [Moosteppich](blocks.md#block-qtcraft-moss_carpet), [Azalee](blocks.md#block-qtcraft-azalea), [Blühende Azalee](blocks.md#block-qtcraft-flowering_azalea), [Azaleenlaub](blocks.md#block-qtcraft-azalea_leaves), [Blühendes Azaleenlaub](blocks.md#block-qtcraft-flowering_azalea_leaves), [Wurzelerde](blocks.md#block-qtcraft-rooted_dirt), [Hängende Wurzeln](blocks.md#block-qtcraft-hanging_roots), [Höhlenranken](blocks.md#block-qtcraft-cave_vines), [Höhlenranken mit Leuchtbeeren](blocks.md#block-qtcraft-cave_vines_lit), [Leuchtbeeren](food.md#item-qtcraft-glow_berries), [Sporenblüte](blocks.md#block-qtcraft-spore_blossom), [Großes Tropfblatt](blocks.md#block-qtcraft-big_dripleaf), [Stiel des großen Tropfblatts](blocks.md#block-qtcraft-big_dripleaf_stem), [Kleines Tropfblatt](blocks.md#block-qtcraft-small_dripleaf), [Axolotl](creatures.md#mob-qtcraft-axolotl), [Axolotleimer](items.md#item-qtcraft-axolotl_bucket)
 
 ### <a id="chapter-qtcraft-building"></a>Bauen
 

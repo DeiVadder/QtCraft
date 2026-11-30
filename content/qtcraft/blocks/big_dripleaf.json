@@ -1,0 +1,49 @@
+{
+    "name": "big_dripleaf",
+    "sound": "big_dripleaf",
+    "shape": "big_dripleaf",
+    "render": "cutout",
+    "lightOpacity": 0,
+    "hardness": 0.1,
+    "tool": "axe",
+    "support": "below",
+    "ground": [
+        "clay",
+        "moss_block",
+        "grass_block",
+        "dirt",
+        "rooted_dirt",
+        "mud",
+        "farmland",
+        "big_dripleaf_stem"
+    ],
+    "states": {
+        "facing": [
+            "north",
+            "east",
+            "south",
+            "west"
+        ],
+        "tilt": [
+            "none",
+            "unstable",
+            "partial",
+            "full"
+        ]
+    },
+    "dripleaf": {
+        "stem": "big_dripleaf_stem",
+        "tiltDown": "block.big_dripleaf.tilt_down",
+        "tiltUp": "block.big_dripleaf.tilt_up"
+    },
+    "boneMeal": {
+        "rule": "grow"
+    },
+    "textures": {
+        "all": "big_dripleaf_top",
+        "slots": {
+            "leaf": "big_dripleaf_top",
+            "stem": "big_dripleaf_stem"
+        }
+    }
+}

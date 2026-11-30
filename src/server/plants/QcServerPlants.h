@@ -6,6 +6,7 @@
 #include "common/content/items/QcItemDefinition.h"
 #include "common/core/QcBlockFace.h"
 #include "server/items/QcItemEntityManager.h"
+#include "server/plants/QcCavePlants.h"
 #include "server/plants/QcVegetationSpread.h"
 
 #include <QHash>
@@ -73,6 +74,9 @@ public:
         each takes one item (not in creative mode). Returns \c false for other blocks (then other
         uses of the item may follow). */
     bool fertilize(QcServerClient &client, QcBlockPos target, const QcItemDefinition *held);
+    /*! \a client picks the block \a target that \c {picks} (glow berries, decision E-1498).
+        Returns whether it did. */
+    bool pick(QcServerClient &client, QcBlockPos target) { return m_cave.pick(client, target); }
     /*! Grows the crop at \a pos by up to \a stages stages (not beyond ripe). Returns \c false
         when it is no crop or ripe already. */
     bool growCrop(QcBlockPos pos, int stages);
@@ -104,4 +108,5 @@ private:
     // Crop each self-planting seed item places.
     QHash<QcItemId, QcBlockId> m_seedCrops;
     QcVegetationSpread m_vegetation;
+    QcCavePlants m_cave;
 };

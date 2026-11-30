@@ -161,6 +161,8 @@ Feature Loader::feature(const QcFeatureDefinition &definition, quint64 patchSeed
     if (!definition.nestBlock.isEmpty()) {
         feature.shape.nest = m_content.withProperty(resolve(definition.nestBlock, qcAirBlockId), u"facing"_s, u"south"_s);
     }
+    feature.shape.flowering = definition.floweringLeavesBlock.isEmpty() ? qcAirBlockId : resolve(definition.floweringLeavesBlock, qcAirBlockId);
+    feature.shape.soil = definition.soilBlock.isEmpty() ? qcAirBlockId : resolve(definition.soilBlock, qcAirBlockId);
     feature.nearWater = definition.nearWater;
     feature.onWater = definition.onWater;
     feature.patchSize = definition.patchSize;
@@ -205,6 +207,7 @@ Biome Loader::biome(const QcBiomeDefinition &definition, QcBlockId stone, QcBloc
     biome.snow = definition.snowBlock.isEmpty() ? biome.surface : resolve(definition.snowBlock, biome.surface);
     biome.river = definition.river;
     biome.delta = definition.delta;
+    biome.cave = definition.cave.cave;
     biome.beeNests = definition.beeNests;
 
     // Giant trees are placed per cell (decision E-822): their density per column becomes the chance
@@ -414,7 +417,8 @@ QSet<QcBlockId> naturalGroundOf(const QList<QcTerrainDefinitions::Biome> &biomes
 {
     QSet<QcBlockId> ground{stone};
     for (const QcTerrainDefinitions::Biome &biome : biomes) {
-        if (!biome.inVersion) {
+        // A cave biome (decision E-1495) has no ground of its own.
+        if (!biome.inVersion || biome.cave) {
             continue;
         }
         for (const QcBlockId block : {biome.surface, biome.subsurface, biome.underwater, biome.beach, biome.steep, biome.snow}) {

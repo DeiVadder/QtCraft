@@ -8,7 +8,7 @@
 const QString &QcNaturalSpawner::SpawnPlace::biomeIn(const QcServerWorld &world)
 {
     if (!biome) {
-        biome = world.generator().biomeAt(x, z);
+        biome = world.generator().biomeAtBlock({x, floorY + 1, z});
     }
     return *biome;
 }

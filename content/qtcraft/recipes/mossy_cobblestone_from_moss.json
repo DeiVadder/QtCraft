@@ -1,0 +1,11 @@
+{
+    "name": "mossy_cobblestone_from_moss",
+    "type": "shapeless",
+    "ingredients": [
+        "cobblestone",
+        "moss_block"
+    ],
+    "result": {
+        "item": "mossy_cobblestone"
+    }
+}

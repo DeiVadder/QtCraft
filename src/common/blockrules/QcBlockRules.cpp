@@ -540,7 +540,11 @@ bool isSupported(const QcBlockAccess &world, QcBlockPos pos, QcBlockId id)
     case QcBlockSupport::Above: {
         const QcBlockPos above = pos.offset(0, 1, 0);
         const std::optional<QcBlockId> holder = world.blockAt(above);
-        return !holder || (content.isValidBlock(*holder) && content.isSameBlock(*holder, id)) || holdsOnFace(world, above, QcBlockFace::Down, id);
+        // A hanging plant also hangs from its kin (cave vines with and without berries, decision
+        // E-1498).
+        const bool kin = holder && content.isValidBlock(*holder)
+                         && (content.isSameBlock(*holder, id) || definition.groundBlocks.contains(content.block(*holder).name));
+        return !holder || kin || holdsOnFace(world, above, QcBlockFace::Down, id);
     }
     case QcBlockSupport::Attached: {
         const std::optional<QcBlockFace> towards = faceFromName(content.property(id, u"attach"_s));

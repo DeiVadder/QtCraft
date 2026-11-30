@@ -3,6 +3,7 @@
 
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
+#include "worldgen/caves/QcCaveBiomes.h"
 #include "worldgen/terrain/QcTerrainMath.h"
 
 #include <algorithm>
@@ -117,4 +118,12 @@ QcBlockId QcTerrainGenerator::surfaceOf(int x, int z, const Column &base) const
                                std::abs(column(x, z - 1).height - info.height), std::abs(column(x, z + 1).height - info.height)});
     }
     return m_ground.surface(info, x, z);
+}
+
+QString QcTerrainGenerator::biomeAtBlock(QcBlockPos pos) const
+{
+    // The cave biomes lie in a band below the surface of their column (decision E-1495).
+    const Column at = column(pos.x, pos.z);
+    const int cave = m_caveBiomes->at(at, pos.y);
+    return biomeName(cave >= 0 ? cave : at.biome);
 }

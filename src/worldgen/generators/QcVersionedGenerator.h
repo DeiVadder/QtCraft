@@ -56,6 +56,7 @@ public:
         explored, so the spawn stays where it was after a switch (decision E-1012). */
     QcBlockPos spawnPoint() const override { return generatorAt(QcChunkPos{0, 0}).spawnPoint(); }
     QString biomeAt(int x, int z) const override;
+    QString biomeAtBlock(QcBlockPos pos) const override { return generatorAt(pos.chunk()).biomeAtBlock(pos); }
     bool isNaturalGround(QcBlockId block) const override { return base().isNaturalGround(block); }
     [[nodiscard]] QcBlockId waterBlock() const override { return base().waterBlock(); }
     [[nodiscard]] bool isWaterBlock(QcBlockId block) const override { return base().isWaterBlock(block); }

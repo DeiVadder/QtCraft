@@ -32,6 +32,11 @@ target_sources(qc_worldgen PRIVATE
     blending/QcRingBlender.h blending/QcRingBlender.cpp
 )
 target_sources(qc_worldgen PRIVATE
+    caves/QcAzaleaRoots.h caves/QcAzaleaRoots.cpp
+    caves/QcCaveBiomes.h caves/QcCaveBiomes.cpp
+    caves/QcCaveDecorator.h caves/QcCaveDecorator.cpp
+)
+target_sources(qc_worldgen PRIVATE
     dungeons/QcDungeonGenerator.h dungeons/QcDungeonGenerator.cpp
     dungeons/QcDungeonPlan.h
     dungeons/QcDungeonPlanner.h dungeons/QcDungeonPlanner.cpp
@@ -155,6 +160,7 @@ target_sources(qc_worldgen PRIVATE
 )
 target_sources(qc_worldgen PRIVATE
     terrain/QcAquifers.h terrain/QcAquifers.cpp
+    terrain/QcAzaleaCrown.h terrain/QcAzaleaCrown.cpp
     terrain/QcCaveCarver.h terrain/QcCaveCarver.cpp
     terrain/QcCherryCrown.h terrain/QcCherryCrown.cpp
     terrain/QcClimateBiomes.h terrain/QcClimateBiomes.cpp
@@ -217,9 +223,10 @@ target_sources(qc_worldgen PRIVATE
 qc_configure_target(qc_worldgen)
 # Identical terrain on every compiler and CPU: no fused multiply-add contraction in noise maths.
 set(qc_worldgen_fp_sources
+    caves/QcAzaleaRoots.cpp caves/QcCaveBiomes.cpp caves/QcCaveDecorator.cpp
     end/QcEndDensity.cpp end/QcEndIslandField.cpp end/QcEndIslands.cpp end/QcEndOuterIslands.cpp end/QcEndRockGrid.cpp end/QcEndSmallIslands.cpp
     nether/QcNetherColumns.cpp nether/QcNetherDecorator.cpp nether/QcNetherDeltas.cpp nether/QcNetherGrowth.cpp nether/QcNetherStructures.cpp nether/QcNetherTerrain.cpp
-    terrain/QcAquifers.cpp terrain/QcCaveCarver.cpp terrain/QcCherryCrown.cpp terrain/QcClimateBiomes.cpp terrain/QcColdEdges.cpp terrain/QcDeepRock.cpp terrain/QcDeltaArms.cpp terrain/QcDeltaSites.cpp terrain/QcFungusCrown.cpp terrain/QcGiantTreePlacer.cpp terrain/QcNoise.cpp terrain/QcOreVeins.cpp terrain/QcPoolPlacer.cpp
+    terrain/QcAquifers.cpp terrain/QcAzaleaCrown.cpp terrain/QcCaveCarver.cpp terrain/QcCherryCrown.cpp terrain/QcClimateBiomes.cpp terrain/QcColdEdges.cpp terrain/QcDeepRock.cpp terrain/QcDeltaArms.cpp terrain/QcDeltaSites.cpp terrain/QcFungusCrown.cpp terrain/QcGiantTreePlacer.cpp terrain/QcNoise.cpp terrain/QcOreVeins.cpp terrain/QcPoolPlacer.cpp
     terrain/QcRiverDelta.cpp terrain/QcRiverField.cpp terrain/QcRiverPieces.cpp terrain/QcRiverValleys.cpp terrain/QcSimplexNoise.cpp terrain/QcSurfaceLakes.cpp terrain/QcTerrainClimate.cpp terrain/QcTerrainColumnGrid.cpp terrain/QcTerrainDefinitions.cpp
     terrain/QcTerrainGenerator.cpp terrain/QcTerrainGround.cpp terrain/QcTerrainRivers.cpp terrain/QcTerrainSurface.cpp terrain/QcTreeLayout.cpp terrain/QcTreeNests.cpp terrain/QcTreeShape.cpp
     terrain/QcVegetationPatchPlacer.cpp villages/QcBoardwalkPlanner.cpp villages/QcJettyPlanner.cpp villages/QcPiecePlacer.cpp villages/QcRoadLayer.cpp

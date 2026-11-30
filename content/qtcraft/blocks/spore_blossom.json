@@ -1,0 +1,21 @@
+{
+    "name": "spore_blossom",
+    "sound": "spore_blossom",
+    "shape": "spore_blossom",
+    "solid": false,
+    "render": "cutout",
+    "lightOpacity": 0,
+    "hardness": 0.0,
+    "support": "above",
+    "washable": true,
+    "particles": [
+        {
+            "kind": "spore_blossom",
+            "chance": 0.4,
+            "from": "bottom"
+        }
+    ],
+    "textures": {
+        "all": "spore_blossom"
+    }
+}

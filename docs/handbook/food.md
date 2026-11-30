@@ -2,7 +2,7 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [Apple](#item-qtcraft-apple) · [Baked potato](#item-qtcraft-baked_potato) · [Bread](#item-qtcraft-bread) · [Carrot](#item-qtcraft-carrot) · [Chorus fruit](#item-qtcraft-chorus_fruit) · [Cooked chicken](#item-qtcraft-cooked_chicken) · [Cooked cod](#item-qtcraft-cooked_cod) · [Cooked mutton](#item-qtcraft-cooked_mutton) · [Cooked porkchop](#item-qtcraft-cooked_porkchop) · [Cooked salmon](#item-qtcraft-cooked_salmon) · [Golden carrot](#item-qtcraft-golden_carrot) · [Honey bottle](#item-qtcraft-honey_bottle) · [Melon slice](#item-qtcraft-melon_slice) · [Mushroom stew](#item-qtcraft-mushroom_stew) · [Potato](#item-qtcraft-potato) · [Pumpkin pie](#item-qtcraft-pumpkin_pie) · [Raw beef](#item-qtcraft-raw_beef) · [Raw chicken](#item-qtcraft-raw_chicken) · [Raw cod](#item-qtcraft-raw_cod) · [Raw mutton](#item-qtcraft-raw_mutton) · [Raw porkchop](#item-qtcraft-raw_porkchop) · [Raw salmon](#item-qtcraft-raw_salmon) · [Rotten flesh](#item-qtcraft-rotten_flesh) · [Steak](#item-qtcraft-cooked_beef)
+**QtCraft:** [Apple](#item-qtcraft-apple) · [Baked potato](#item-qtcraft-baked_potato) · [Bread](#item-qtcraft-bread) · [Carrot](#item-qtcraft-carrot) · [Chorus fruit](#item-qtcraft-chorus_fruit) · [Cooked chicken](#item-qtcraft-cooked_chicken) · [Cooked cod](#item-qtcraft-cooked_cod) · [Cooked mutton](#item-qtcraft-cooked_mutton) · [Cooked porkchop](#item-qtcraft-cooked_porkchop) · [Cooked salmon](#item-qtcraft-cooked_salmon) · [Glow berries](#item-qtcraft-glow_berries) · [Golden carrot](#item-qtcraft-golden_carrot) · [Honey bottle](#item-qtcraft-honey_bottle) · [Melon slice](#item-qtcraft-melon_slice) · [Mushroom stew](#item-qtcraft-mushroom_stew) · [Potato](#item-qtcraft-potato) · [Pumpkin pie](#item-qtcraft-pumpkin_pie) · [Raw beef](#item-qtcraft-raw_beef) · [Raw chicken](#item-qtcraft-raw_chicken) · [Raw cod](#item-qtcraft-raw_cod) · [Raw mutton](#item-qtcraft-raw_mutton) · [Raw porkchop](#item-qtcraft-raw_porkchop) · [Raw salmon](#item-qtcraft-raw_salmon) · [Rotten flesh](#item-qtcraft-rotten_flesh) · [Steak](#item-qtcraft-cooked_beef)
 
 ## QtCraft
 
@@ -214,6 +214,21 @@ Cooked salmon, a good meal.
 [Furnace](blocks.md#block-qtcraft-furnace), [Campfire](blocks.md#block-qtcraft-campfire) (30 s), [Smoker](blocks.md#block-qtcraft-smoker) (speed × 2)
 
 [Fuels](tables.md#table-fuels)
+
+### <a id="item-qtcraft-glow_berries"></a>Glow berries
+
+A sweet snack; it also plants a cave vine on a ceiling.
+
+| | |
+|---|---|
+| ID | `qtcraft:glow_berries` |
+| Stack size | 64 |
+| Food | 2 food points |
+| Places | [Cave vines](blocks.md#block-qtcraft-cave_vines) |
+
+**Dropped by**
+
+[Cave vines with glow berries](blocks.md#block-qtcraft-cave_vines_lit)
 
 ### <a id="item-qtcraft-golden_carrot"></a>Golden carrot
 

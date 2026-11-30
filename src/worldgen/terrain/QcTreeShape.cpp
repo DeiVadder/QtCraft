@@ -5,6 +5,7 @@
 
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/world/QcChunk.h"
+#include "worldgen/terrain/QcAzaleaCrown.h"
 #include "worldgen/terrain/QcCherryCrown.h"
 #include "worldgen/terrain/QcFungusCrown.h"
 #include "worldgen/terrain/QcNoise.h"
@@ -19,14 +20,15 @@ namespace QcTreeShape {
 
 std::optional<Crown> crownOf(const QString &shape)
 {
-    static constexpr std::array<std::pair<std::u16string_view, Crown>, 8> names{{{u"round", Crown::Round},
+    static constexpr std::array<std::pair<std::u16string_view, Crown>, 9> names{{{u"round", Crown::Round},
                                                                                  {u"cone", Crown::Cone},
                                                                                  {u"bush", Crown::Bush},
                                                                                  {u"giant_cone", Crown::GiantCone},
                                                                                  {u"giant_round", Crown::GiantRound},
                                                                                  {u"fungus_dome", Crown::FungusDome},
                                                                                  {u"fungus_canopy", Crown::FungusCanopy},
-                                                                                 {u"cherry", Crown::Cherry}}};
+                                                                                 {u"cherry", Crown::Cherry},
+                                                                                 {u"azalea", Crown::Azalea}}};
     for (const auto &[name, crown] : names) {
         if (shape == name) {
             return crown;
@@ -64,6 +66,8 @@ Params paramsOf(const QcContentRegistry &content, const QcFeatureDefinition &fea
     params.hanging = content.blockId(feature.hangingBlock).value_or(qcAirBlockId);
     const std::optional<QcBlockId> nest = content.blockId(feature.nestBlock);
     params.nest = nest ? content.withProperty(*nest, u"facing"_s, u"south"_s) : qcAirBlockId;
+    params.flowering = content.blockId(feature.floweringLeavesBlock).value_or(qcAirBlockId);
+    params.soil = content.blockId(feature.soilBlock).value_or(qcAirBlockId);
     return params;
 }
 
@@ -89,6 +93,8 @@ int reach(const Params &params)
         return QcFungusCrown::reach;
     case Crown::Cherry:
         return QcCherryCrown::reach;
+    case Crown::Azalea:
+        return QcAzaleaCrown::reach;
     }
     return 0;
 }
@@ -191,6 +197,11 @@ void build(const Params &params, QcBlockPos base, double random, quint64 seed, c
         QcCherryCrown::build(params, base, trunkHeight, seed, layout);
         return;
     }
+    // The azalea bends its own trunk (decision E-1496).
+    if (params.type == QcFeatureDefinition::Type::Tree && params.crown == Crown::Azalea) {
+        QcAzaleaCrown::build(params, base, trunkHeight, seed, layout);
+        return;
+    }
     buildTrunk(params, base, trunkHeight, layout);
     if (params.type != QcFeatureDefinition::Type::Tree) {
         return;
@@ -219,6 +230,7 @@ void build(const Params &params, QcBlockPos base, double random, quint64 seed, c
         QcFungusCrown::buildCanopy(params, base, trunkHeight, seed, layout);
         break;
     case Crown::Cherry:
+    case Crown::Azalea:
         break;
     }
     layout.hangVines(params, seed);

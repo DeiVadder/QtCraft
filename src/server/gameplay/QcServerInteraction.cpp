@@ -239,6 +239,11 @@ bool QcServerInteraction::useClickedBlock(QcServerClient &client, QcBlockPos tar
         return true;
     }
 
+    // Glow berries off a cave vine (decision E-1498).
+    if (m_parts.plants.pick(client, target)) {
+        return true;
+    }
+
     if (m_state.content().block(*clickedBlock).toggles && QcLineOfSight::isWithinReach(client, target)) {
         QcOpeners(m_state, m_parts.sounds, m_parts.blocks).toggle(target, *clickedBlock);
         return true;

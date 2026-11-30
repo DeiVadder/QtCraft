@@ -1,0 +1,29 @@
+{
+    "name": "small_dripleaf_stem",
+    "pattern": "icon",
+    "primary": "#5a8a2a",
+    "variation": 0.0,
+    "seed": 10137,
+    "palette": {
+        "S": "#5a8a2a",
+        "T": "#4a7424"
+    },
+    "bitmap": [
+        "      S  S",
+        "      S  S",
+        "       SS",
+        "       ST",
+        "       ST",
+        "       ST",
+        "       ST",
+        "       ST",
+        "       ST",
+        "       ST",
+        "       ST",
+        "       ST",
+        "      SST",
+        "     S ST",
+        "       ST",
+        "       ST"
+    ]
+}

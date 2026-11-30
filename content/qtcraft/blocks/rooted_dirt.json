@@ -1,0 +1,15 @@
+{
+    "name": "rooted_dirt",
+    "sound": "dirt",
+    "hardness": 0.5,
+    "tool": "shovel",
+    "textures": {
+        "all": "rooted_dirt"
+    },
+    "tillsInto": "dirt",
+    "tillDrop": "hanging_roots",
+    "boneMeal": {
+        "rule": "below",
+        "block": "hanging_roots"
+    }
+}

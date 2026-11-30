@@ -339,6 +339,7 @@ target_sources(qc_server PRIVATE
     pathing/QcSwimSpace.h pathing/QcSwimSpace.cpp
 )
 target_sources(qc_server PRIVATE
+    plants/QcCavePlants.h plants/QcCavePlants.cpp
     plants/QcCropGrowth.h plants/QcCropGrowth.cpp
     plants/QcPlantGrowth.h plants/QcPlantGrowth.cpp
     plants/QcPlantManager.h plants/QcPlantManager.cpp

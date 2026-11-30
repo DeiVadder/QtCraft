@@ -3,6 +3,9 @@
 
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
+#include "worldgen/caves/QcAzaleaRoots.h"
+#include "worldgen/caves/QcCaveBiomes.h"
+#include "worldgen/caves/QcCaveDecorator.h"
 #include "worldgen/dungeons/QcDungeonGenerator.h"
 #include "worldgen/mineshafts/QcMineshaftGenerator.h"
 #include "worldgen/strongholds/QcStrongholdGenerator.h"
@@ -101,6 +104,9 @@ QcTerrainGenerator::QcTerrainGenerator(std::shared_ptr<const QcContentRegistry> 
     m_giantTrees = std::make_unique<QcGiantTreePlacer>(*this, m_definitions, m_seed);
     m_wideTrees = std::make_unique<QcGiantTreePlacer>(*this, m_definitions, m_seed, QcGiantTreePlacer::Kind::Wide);
     m_lakes = std::make_unique<QcSurfaceLakes>(*this, m_definitions, m_content);
+    m_caveBiomes = std::make_unique<QcCaveBiomes>(m_definitions, m_content->worldgen().biomes());
+    m_caveDecorator = std::make_unique<QcCaveDecorator>(*m_content, *m_caveBiomes, m_seed);
+    m_azaleaRoots = std::make_unique<QcAzaleaRoots>(*this, *m_content, m_definitions, *m_caveBiomes, m_seed);
     m_warnings = m_definitions.warnings + m_villages->styles().warnings() + m_dungeons->planner().warnings()
                  + m_mineshafts->planner().warnings() + strongholds().warnings() + m_surface->planner().warnings() + m_coastalTowers->planner().warnings();
 }
@@ -140,20 +146,6 @@ std::optional<QcStructureSites> QcTerrainGenerator::plannedStructureSitesNear(Qc
     }
     surface->add(*villages);
     return surface;
-}
-
-std::optional<QcStructurePlacement> QcTerrainGenerator::nearestStructure(const QString &name, QcBlockPos from, int reach) const
-{
-    // Alone or at the centre of a village (decision E-592).
-    std::optional<QcStructurePlacement> alone = m_surface->nearest(name, from, reach);
-    std::optional<QcStructurePlacement> inVillage = m_villages->nearestPiece(name, from, reach);
-    const auto distance = [from](const QcStructurePlacement &found) {
-        return std::hypot(found.origin().x + found.sizeX() / 2.0 - from.x, found.origin().z + found.sizeZ() / 2.0 - from.z);
-    };
-    if (!alone || (inVillage && distance(*inVillage) < distance(*alone))) {
-        return inVillage;
-    }
-    return alone;
 }
 
 QcTerrainGenerator::~QcTerrainGenerator() = default;
@@ -338,6 +330,7 @@ QcTerrainGenerator::Column QcTerrainGenerator::column(int x, int z) const
         }
     }
     result.temperature = climate.temperature;
+    result.humidity = climate.humidity;
     result.landBiome = blended.biome;
     // Only near a border can the jittered column lie in another biome: there the next biome's
     // weight comes close to the heaviest's (weights fall with the fourth power of the distance).
@@ -687,6 +680,8 @@ std::shared_ptr<QcChunk> QcTerrainGenerator::generate(QcChunkPos pos) const
     if (hasStrongholds()) {
         strongholds().build(*chunk);
     }
+    // The cave biomes on the finished caves, their corridors and rooms included (decision E-1495).
+    m_caveDecorator->decorate(*chunk, columns);
     // The ground blended around surface structures (decision E-889) before the features, which
     // stand on the ground as built.
     m_surface->blend(*chunk);
@@ -704,6 +699,8 @@ std::shared_ptr<QcChunk> QcTerrainGenerator::generate(QcChunkPos pos) const
     // Giant and wide trees after the small ones (decisions E-822, E-1490).
     m_giantTrees->build(*chunk, village.get());
     m_wideTrees->build(*chunk, village.get());
+    // The trees above the cave biomes with their roots down to the caves (decision E-1496).
+    m_azaleaRoots->build(*chunk, columns, village.get());
     if (const std::optional<QcSurfaceLakes::Site> lake = lakeIn(pos)) {
         m_lakes->carve(*chunk, *lake, columns);
     }

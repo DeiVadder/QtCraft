@@ -128,6 +128,8 @@ struct QcTerrainDefinitions
         bool delta = false;
         /*! Land biomes: the index of the delta biome of their river deltas, -1 without one. */
         int deltaBiome = -1;
+        /*! A cave biome (decision E-1495), which the climate never chooses for a surface. */
+        bool cave = false;
         /*! Index into features and density per column; the vegetation layers come last. */
         QList<std::pair<int, double>> features;
         /*! Giant trees (decision E-822): index into features and chance per cell of
@@ -152,9 +154,9 @@ struct QcTerrainDefinitions
         /*! Whether the generator version set last knows the biome (setVersion()). */
         bool inVersion = true;
 
-        /*! Returns whether the climate chooses this biome (not a river or delta biome, nor one
-            of another dimension or generator version). */
-        [[nodiscard]] bool byClimate() const { return !river && !delta && !elsewhere && inVersion; }
+        /*! Returns whether the climate chooses this biome (not a river, delta or cave biome, nor
+            one of another dimension or generator version). */
+        [[nodiscard]] bool byClimate() const { return !river && !delta && !cave && !elsewhere && inVersion; }
         /*! Returns whether the generator version \a version knows the biome. */
         [[nodiscard]] bool knownIn(int version) const { return version >= firstVersion && (lastVersion <= 0 || version <= lastVersion); }
     };

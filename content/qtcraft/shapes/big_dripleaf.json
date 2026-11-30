@@ -1,0 +1,115 @@
+{
+    "name": "big_dripleaf",
+    "rotate": "facing",
+    "parts": [
+        {
+            "when": {
+                "tilt": "none"
+            },
+            "boxes": [
+                [
+                    0,
+                    0.875,
+                    0,
+                    1,
+                    0.9375,
+                    1
+                ]
+            ],
+            "texture": "leaf",
+            "collision": [
+                [
+                    0,
+                    0.6875,
+                    0,
+                    1,
+                    0.9375,
+                    1
+                ]
+            ]
+        },
+        {
+            "when": {
+                "tilt": "unstable"
+            },
+            "boxes": [
+                [
+                    0,
+                    0.875,
+                    0,
+                    1,
+                    0.9375,
+                    1
+                ]
+            ],
+            "texture": "leaf",
+            "collision": [
+                [
+                    0,
+                    0.6875,
+                    0,
+                    1,
+                    0.9375,
+                    1
+                ]
+            ]
+        },
+        {
+            "when": {
+                "tilt": "partial"
+            },
+            "boxes": [
+                [
+                    0,
+                    0.75,
+                    0,
+                    1,
+                    0.8125,
+                    1
+                ]
+            ],
+            "texture": "leaf",
+            "collision": [
+                [
+                    0,
+                    0.6875,
+                    0,
+                    1,
+                    0.8125,
+                    1
+                ]
+            ]
+        },
+        {
+            "when": {
+                "tilt": "full"
+            },
+            "boxes": [
+                [
+                    0,
+                    0.625,
+                    0,
+                    1,
+                    0.6875,
+                    1
+                ]
+            ],
+            "texture": "leaf",
+            "collision": []
+        },
+        {
+            "crosses": [
+                [
+                    0.3,
+                    0,
+                    0.3,
+                    0.7,
+                    0.75,
+                    0.7
+                ]
+            ],
+            "texture": "stem",
+            "collision": []
+        }
+    ]
+}

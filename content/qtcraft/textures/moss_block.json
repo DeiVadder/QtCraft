@@ -1,0 +1,8 @@
+{
+    "name": "moss_block",
+    "pattern": "speckle",
+    "primary": "#5a7a2c",
+    "secondary": "#4a6a24",
+    "variation": 0.12,
+    "seed": 10121
+}

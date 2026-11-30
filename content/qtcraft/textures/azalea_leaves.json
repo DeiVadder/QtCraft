@@ -1,0 +1,8 @@
+{
+    "name": "azalea_leaves",
+    "pattern": "leaves",
+    "primary": "#5a8a2a",
+    "secondary": "#4a7424",
+    "variation": 0.12,
+    "seed": 10123
+}

@@ -1,0 +1,29 @@
+{
+    "name": "block.big_dripleaf.tilt_up",
+    "volume": 0.6,
+    "variants": 3,
+    "pitchVariation": 0.1,
+    "volumeVariation": 0.1,
+    "layers": [
+        {
+            "wave": "noise",
+            "duration": 0.16,
+            "attack": 0.02,
+            "curve": 2,
+            "bandpass": 2200,
+            "resonance": 0.9,
+            "lowpass": 6000,
+            "gain": 0.5
+        },
+        {
+            "wave": "crackle",
+            "duration": 0.128,
+            "attack": 0.005,
+            "curve": 2,
+            "lowpass": 5000,
+            "highpass": 1200,
+            "density": 400,
+            "gain": 0.3
+        }
+    ]
+}

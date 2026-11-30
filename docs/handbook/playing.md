@@ -2,7 +2,7 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [Getting started](#chapter-qtcraft-basics) · [Adventure guide](#chapter-qtcraft-advancements) · [Controls](#chapter-qtcraft-controls) · [Mining](#chapter-qtcraft-mining) · [Building](#chapter-qtcraft-building) · [Crafting](#chapter-qtcraft-crafting) · [Furnace and fuel](#chapter-qtcraft-smelting) · [Brewing](#chapter-qtcraft-brewing) · [Food and hunger](#chapter-qtcraft-hunger) · [Farming](#chapter-qtcraft-farming) · [Bees and Honey](#chapter-qtcraft-bees) · [Boats](#chapter-qtcraft-boats) · [Signal Dust](#chapter-qtcraft-signal) · [Rails and Minecarts](#chapter-qtcraft-rails) · [Health and damage](#chapter-qtcraft-health) · [Fire](#chapter-qtcraft-fire) · [Weather](#chapter-qtcraft-weather) · [Villages](#chapter-qtcraft-villages) · [Villagers](#chapter-qtcraft-villagers) · [Trading](#chapter-qtcraft-trading) · [Archery](#chapter-qtcraft-archery) · [Explosives](#chapter-qtcraft-explosives) · [Nether blocks](#chapter-qtcraft-nether_blocks) · [Portals](#chapter-qtcraft-portals) · [Death and respawn](#chapter-qtcraft-death) · [The Nether](#chapter-qtcraft-nether) · [Experience](#chapter-qtcraft-experience) · [Starting in the Nether](#chapter-qtcraft-nether_start) · [Enchanting](#chapter-qtcraft-enchanting) · [Netherite](#chapter-qtcraft-netherite) · [The Charred Hydra](#chapter-qtcraft-charred_hydra) · [The Beacon](#chapter-qtcraft-beacon) · [The End](#chapter-qtcraft-end) · [Creatures](#chapter-qtcraft-creatures) · [The world](#chapter-qtcraft-world) · [Maps](#chapter-qtcraft-maps) · [Switching a world to a new generator](#chapter-qtcraft-generator_switch) · [Backpack](#chapter-qtcraft-backpack) · [Creative mode](#chapter-qtcraft-creative) · [Spectator mode](#chapter-qtcraft-spectator) · [Adventure mode](#chapter-qtcraft-adventure) · [Game rules](#chapter-qtcraft-rules) · [Commands](#chapter-qtcraft-commands) · [Multiplayer](#chapter-qtcraft-multiplayer) · [Texture packs](#chapter-qtcraft-texture_packs) · [Music](#chapter-qtcraft-music)
+**QtCraft:** [Getting started](#chapter-qtcraft-basics) · [Adventure guide](#chapter-qtcraft-advancements) · [Controls](#chapter-qtcraft-controls) · [Mining](#chapter-qtcraft-mining) · [Lush caves](#chapter-qtcraft-lush_caves) · [Building](#chapter-qtcraft-building) · [Crafting](#chapter-qtcraft-crafting) · [Furnace and fuel](#chapter-qtcraft-smelting) · [Brewing](#chapter-qtcraft-brewing) · [Food and hunger](#chapter-qtcraft-hunger) · [Farming](#chapter-qtcraft-farming) · [Bees and Honey](#chapter-qtcraft-bees) · [Boats](#chapter-qtcraft-boats) · [Signal Dust](#chapter-qtcraft-signal) · [Rails and Minecarts](#chapter-qtcraft-rails) · [Health and damage](#chapter-qtcraft-health) · [Fire](#chapter-qtcraft-fire) · [Weather](#chapter-qtcraft-weather) · [Villages](#chapter-qtcraft-villages) · [Villagers](#chapter-qtcraft-villagers) · [Trading](#chapter-qtcraft-trading) · [Archery](#chapter-qtcraft-archery) · [Explosives](#chapter-qtcraft-explosives) · [Nether blocks](#chapter-qtcraft-nether_blocks) · [Portals](#chapter-qtcraft-portals) · [Death and respawn](#chapter-qtcraft-death) · [The Nether](#chapter-qtcraft-nether) · [Experience](#chapter-qtcraft-experience) · [Starting in the Nether](#chapter-qtcraft-nether_start) · [Enchanting](#chapter-qtcraft-enchanting) · [Netherite](#chapter-qtcraft-netherite) · [The Charred Hydra](#chapter-qtcraft-charred_hydra) · [The Beacon](#chapter-qtcraft-beacon) · [The End](#chapter-qtcraft-end) · [Creatures](#chapter-qtcraft-creatures) · [The world](#chapter-qtcraft-world) · [Maps](#chapter-qtcraft-maps) · [Switching a world to a new generator](#chapter-qtcraft-generator_switch) · [Backpack](#chapter-qtcraft-backpack) · [Creative mode](#chapter-qtcraft-creative) · [Spectator mode](#chapter-qtcraft-spectator) · [Adventure mode](#chapter-qtcraft-adventure) · [Game rules](#chapter-qtcraft-rules) · [Commands](#chapter-qtcraft-commands) · [Multiplayer](#chapter-qtcraft-multiplayer) · [Texture packs](#chapter-qtcraft-texture_packs) · [Music](#chapter-qtcraft-music)
 
 ## QtCraft
 
@@ -124,6 +124,36 @@ Iron, gold and copper ore do not drop themselves but **raw metal**: raw iron, ra
 **See also**
 
 [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe), [Iron ore](blocks.md#block-qtcraft-iron_ore), [Diamond ore](blocks.md#block-qtcraft-diamond_ore), [Copper ore](blocks.md#block-qtcraft-copper_ore), [Raw iron](items.md#item-qtcraft-raw_iron), [Raw copper](items.md#item-qtcraft-raw_copper)
+
+### <a id="chapter-qtcraft-lush_caves"></a>Lush caves
+
+**Finding lush caves**
+
+Lush caves lie deep below damp land, from about 25 to 115 blocks under the surface. Above them an azalea tree often stands on the grass; its rooted dirt and hanging roots reach down through the rock into the cave.
+
+**Moss**
+
+Moss covers floors and ceilings. Bone meal on a moss block spreads moss over the stone and dirt around it and grows grass, moss carpets and azaleas on it. Two moss blocks side by side make three moss carpets; moss with cobblestone or stone bricks makes their mossy kind.
+
+**Azaleas**
+
+Azaleas only grow into a tree with bone meal, then into an azalea tree with a bent oak trunk, azalea leaves and flowering leaves, standing on rooted dirt. A hoe turns rooted dirt into dirt and drops hanging roots; bone meal on rooted dirt grows hanging roots below it.
+
+**Cave vines and glow berries**
+
+Cave vines hang from mossy ceilings and grow downwards; now and then a new piece carries glow berries, which shine with light 14. Use a vine with berries to pick them; bone meal makes a vine bear berries. Glow berries are a snack and plant a new vine on a ceiling.
+
+**Dripleaves and spore blossoms**
+
+Clay pools hold small and big dripleaves. A big dripleaf carries you, but stand on it and after half a second it tilts, after one more it drops you, and five seconds later it rises again. Bone meal makes it grow a block taller; on a small dripleaf it grows a big one. Spore blossoms hang from the ceilings and drop green spores.
+
+**Axolotls**
+
+Axolotls live in the water of lush caves. On land they dry out after five minutes. Catch one with a water bucket and pour it out elsewhere; a bucket of cod or salmon makes two of them fall in love.
+
+**See also**
+
+[Lush caves](biomes.md#biome-qtcraft-lush_caves), [Moss block](blocks.md#block-qtcraft-moss_block), [Moss carpet](blocks.md#block-qtcraft-moss_carpet), [Azalea](blocks.md#block-qtcraft-azalea), [Flowering azalea](blocks.md#block-qtcraft-flowering_azalea), [Azalea leaves](blocks.md#block-qtcraft-azalea_leaves), [Flowering azalea leaves](blocks.md#block-qtcraft-flowering_azalea_leaves), [Rooted dirt](blocks.md#block-qtcraft-rooted_dirt), [Hanging roots](blocks.md#block-qtcraft-hanging_roots), [Cave vines](blocks.md#block-qtcraft-cave_vines), [Cave vines with glow berries](blocks.md#block-qtcraft-cave_vines_lit), [Glow berries](food.md#item-qtcraft-glow_berries), [Spore blossom](blocks.md#block-qtcraft-spore_blossom), [Big dripleaf](blocks.md#block-qtcraft-big_dripleaf), [Big dripleaf stem](blocks.md#block-qtcraft-big_dripleaf_stem), [Small dripleaf](blocks.md#block-qtcraft-small_dripleaf), [Axolotl](creatures.md#mob-qtcraft-axolotl), [Bucket of axolotl](items.md#item-qtcraft-axolotl_bucket)
 
 ### <a id="chapter-qtcraft-building"></a>Building
 

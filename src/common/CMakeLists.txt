@@ -24,6 +24,8 @@ target_sources(qc_common PRIVATE
 target_sources(qc_common PRIVATE
     content/blockbehaviour/QcBlastDefinition.h
     content/blockbehaviour/QcBlastParser.h content/blockbehaviour/QcBlastParser.cpp
+    content/blockbehaviour/QcCavePlantDefinition.h
+    content/blockbehaviour/QcCavePlantParser.h content/blockbehaviour/QcCavePlantParser.cpp
     content/blockbehaviour/QcChorusDefinition.h
     content/blockbehaviour/QcFireDefinition.h
     content/blockbehaviour/QcHangingDefinition.h
@@ -173,6 +175,8 @@ target_sources(qc_common PRIVATE
 )
 target_sources(qc_common PRIVATE
     content/worldgen/QcAtmosphereParser.h content/worldgen/QcAtmosphereParser.cpp
+    content/worldgen/QcCaveBiomeDefinition.h
+    content/worldgen/QcCaveBiomeParser.h content/worldgen/QcCaveBiomeParser.cpp
     content/worldgen/QcCoastalTowerDefinition.h
     content/worldgen/QcCoastalTowerParser.h content/worldgen/QcCoastalTowerParser.cpp
     content/worldgen/QcDimensionDefinition.h

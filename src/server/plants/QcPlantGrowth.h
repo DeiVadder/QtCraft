@@ -69,6 +69,9 @@ public:
     [[nodiscard]] std::optional<QcBlockPos> growthTarget(const QcBlockAccess &world, QcBlockPos pos) const;
     /*! Returns the chance that a random tick of \a block grows it. */
     double growthChance(QcBlockId block) const;
+    /*! Returns the block a new tip of the plant \a block is: its growth's \c {tip} (itself
+        without one), with the growth's chance its \c {tipVariant} (decision E-1498). */
+    [[nodiscard]] std::optional<QcBlockId> tipOf(QcBlockId block);
     /*! Returns the sounds of the random ticks since the last call and forgets them. */
     [[nodiscard]] QList<Sound> takeSounds() { return std::exchange(m_sounds, {}); }
     /*! Returns the rules of crops and soil. */
