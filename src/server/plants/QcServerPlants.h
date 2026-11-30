@@ -89,6 +89,11 @@ private:
     // Where a resting seed item plants this check: its own cell or a free one around it (each
     // rolling the chance), none of the cells already `planned`.
     std::optional<QcBlockPos> seedTarget(const QcItemEntity &item, QcBlockId crop, const QSet<QcBlockPos> &planned);
+    // Bone meal on the block `clicked` (with the definition `block`) at `target`: false when
+    // nothing grows.
+    bool applyBoneMeal(QcBlockPos target, QcBlockId clicked, const QcBlockDefinition &block);
+    // Bone meal on the sapling `clicked` at `target`: false for a fungus off its own nylium.
+    bool fertilizeSapling(QcBlockPos target, QcBlockId clicked, const QcSaplingDefinition &sapling);
     // Bone meal on a block that grows vegetation: false without air above it.
     bool growVegetation(QcBlockPos target);
     // Bone meal on a block that is `overgrownBy` others: false with none of them around it.

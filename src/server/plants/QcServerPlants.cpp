@@ -269,42 +269,7 @@ bool QcServerPlants::fertilize(QcServerClient &client, QcBlockPos target, const 
     }
 
     const QcBlockDefinition &block = content.block(*clicked);
-    QRandomGenerator &random = m_state.random();
-    if (block.cavePlant.boneMeal.rule != QcBoneMealDefinition::Rule::None) {
-        // The plants of the lush caves (decision E-1498).
-        if (!m_cave.fertilize(target, block)) {
-            return false;
-        }
-    } else if (block.sapling.isSapling()) {
-        // A fungus off its own nylium never grows, so the bone meal stays in the hand.
-        if (block.sapling.boneMealOnly && !m_state.plants().canPlant(*clicked, m_state.world().blockAt(target.offset(0, -1, 0)))) {
-            return false;
-        }
-
-        // A sapling without its timer (set by a command) gets one first.
-        if (!m_state.blockEntities().sapling(target)) {
-            m_state.plants().saplingPlaced(m_state.blockEntities(), target, *clicked);
-        }
-        if (m_state.blockEntities().sapling(target) && random.generateDouble() < QcItemDefinition::fertilizeSaplingChance) {
-            m_state.blockEntities().setSaplingRemaining(target, 0.0);
-        }
-    } else if (block.growsVegetation) {
-        if (!growVegetation(target)) {
-            return false;
-        }
-    } else if (!block.overgrownBy.isEmpty()) {
-        if (!overgrow(target, block)) {
-            return false;
-        }
-    } else if (block.growth.boneMeal) {
-        if (!growColumn(target)) {
-            return false;
-        }
-    } else if (block.property(u"amount"_s)) {
-        if (!growAmount(target, *clicked)) {
-            return false;
-        }
-    } else if (!growCrop(target, random.bounded(fertilizeStagesMin, fertilizeStagesMax + 1))) {
+    if (!applyBoneMeal(target, *clicked, block)) {
         return false;
     }
 
@@ -313,6 +278,47 @@ bool QcServerPlants::fertilize(QcServerClient &client, QcBlockPos target, const 
         client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
     }
     m_inventory.send(client);
+    return true;
+}
+
+bool QcServerPlants::applyBoneMeal(QcBlockPos target, QcBlockId clicked, const QcBlockDefinition &block)
+{
+    if (block.cavePlant.boneMeal.rule != QcBoneMealDefinition::Rule::None) {
+        // The plants of the lush caves (decision E-1498).
+        return m_cave.fertilize(target, block);
+    }
+    if (block.sapling.isSapling()) {
+        return fertilizeSapling(target, clicked, block.sapling);
+    }
+    if (block.growsVegetation) {
+        return growVegetation(target);
+    }
+    if (!block.overgrownBy.isEmpty()) {
+        return overgrow(target, block);
+    }
+    if (block.growth.boneMeal) {
+        return growColumn(target);
+    }
+    if (block.property(u"amount"_s)) {
+        return growAmount(target, clicked);
+    }
+    return growCrop(target, m_state.random().bounded(fertilizeStagesMin, fertilizeStagesMax + 1));
+}
+
+bool QcServerPlants::fertilizeSapling(QcBlockPos target, QcBlockId clicked, const QcSaplingDefinition &sapling)
+{
+    // A fungus off its own nylium never grows, so the bone meal stays in the hand.
+    if (sapling.boneMealOnly && !m_state.plants().canPlant(clicked, m_state.world().blockAt(target.offset(0, -1, 0)))) {
+        return false;
+    }
+
+    // A sapling without its timer (set by a command) gets one first.
+    if (!m_state.blockEntities().sapling(target)) {
+        m_state.plants().saplingPlaced(m_state.blockEntities(), target, clicked);
+    }
+    if (m_state.blockEntities().sapling(target) && m_state.random().generateDouble() < QcItemDefinition::fertilizeSaplingChance) {
+        m_state.blockEntities().setSaplingRemaining(target, 0.0);
+    }
     return true;
 }
 

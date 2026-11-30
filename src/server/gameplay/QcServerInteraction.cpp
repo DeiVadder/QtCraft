@@ -217,25 +217,7 @@ bool QcServerInteraction::useClickedBlock(QcServerClient &client, QcBlockPos tar
         return false;
     }
 
-    // Using a machine opens its screen, a crafting table its 3 x 3 grid.
-    const bool storage = m_state.blockEntities().containerSlots(*clickedBlock) > 0 || m_state.blockEntities().isPersonal(*clickedBlock);
-
-    if ((m_state.machineRules().machineOf(*clickedBlock) || storage) && QcLineOfSight::isWithinReach(client, target)) {
-        m_parts.screens.open(client, target);
-        if (storage) {
-            m_parts.animals.barter().alarm(client, m_state.content().block(*clickedBlock).name, true);
-        }
-        return true;
-    }
-
-    if (m_state.content().block(*clickedBlock).opensCrafting && QcLineOfSight::isWithinReach(client, target)) {
-        m_parts.crafting.openCraftingTable(client, target);
-        return true;
-    }
-
-    // The stonecutter, the enchanting table, the anvil, the smithing table, the beacon and the
-    // grindstone.
-    if (QcLineOfSight::isWithinReach(client, target) && m_parts.workstations.open(client, target)) {
+    if (openScreen(client, target, *clickedBlock)) {
         return true;
     }
 
@@ -279,6 +261,29 @@ bool QcServerInteraction::useClickedBlock(QcServerClient &client, QcBlockPos tar
     }
 
     return false;
+}
+
+bool QcServerInteraction::openScreen(QcServerClient &client, QcBlockPos target, QcBlockId clickedBlock)
+{
+    // Using a machine opens its screen, a crafting table its 3 x 3 grid.
+    const bool storage = m_state.blockEntities().containerSlots(clickedBlock) > 0 || m_state.blockEntities().isPersonal(clickedBlock);
+
+    if ((m_state.machineRules().machineOf(clickedBlock) || storage) && QcLineOfSight::isWithinReach(client, target)) {
+        m_parts.screens.open(client, target);
+        if (storage) {
+            m_parts.animals.barter().alarm(client, m_state.content().block(clickedBlock).name, true);
+        }
+        return true;
+    }
+
+    if (m_state.content().block(clickedBlock).opensCrafting && QcLineOfSight::isWithinReach(client, target)) {
+        m_parts.crafting.openCraftingTable(client, target);
+        return true;
+    }
+
+    // The stonecutter, the enchanting table, the anvil, the smithing table, the beacon and the
+    // grindstone.
+    return QcLineOfSight::isWithinReach(client, target) && m_parts.workstations.open(client, target);
 }
 
 bool QcServerInteraction::hop(const QcServerClient &client, QcBlockPos target)

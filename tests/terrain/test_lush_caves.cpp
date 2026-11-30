@@ -85,6 +85,46 @@ private:
         return census;
     }
 
+    // How the root column of a tree site looks in its generated chunk.
+    enum class Roots { NoTree, Whole, Crossed, Broken };
+
+    // The roots of `site` in the generated chunk `pos`: no tree was built there, rooted dirt all
+    // the way down, crossed by a structure placed later (a mine shaft) but rooted under the tree,
+    // or broken right under the tree.
+    Roots rootsOf(const QcTerrainGenerator &generator, QcChunkPos pos, const QcAzaleaRoots::Site &site) const
+    {
+        const std::shared_ptr<QcChunk> chunk = generator.generate(pos);
+        const auto name = [&](QcBlockPos at) {
+            return local(m_content->block(chunk->block(at.x - pos.x * 16, at.y, at.z - pos.z * 16)).name);
+        };
+        if (name(site.base) != u"oak_log"_s) {
+            return Roots::NoTree;
+        }
+        int rooted = 0;
+        for (int y = site.ceiling.y + 1; y < site.base.y; ++y) {
+            rooted += name({site.base.x, y, site.base.z}) == u"rooted_dirt"_s ? 1 : 0;
+        }
+        if (rooted == site.base.y - site.ceiling.y - 1) {
+            return Roots::Whole;
+        }
+        qInfo("site %d %d %d crossed by a structure", site.base.x, site.base.y, site.base.z);
+        return name({site.base.x, site.base.y - 1, site.base.z}) == u"rooted_dirt"_s ? Roots::Crossed : Roots::Broken;
+    }
+
+    // The roots of every site whose tree stands in the chunk `pos`.
+    QList<Roots> rootsIn(const QcTerrainGenerator &generator, QcChunkPos pos) const
+    {
+        const QcTerrainColumnGrid columns(generator, pos);
+        const QList<QcAzaleaRoots::Site> sites = generator.azaleaRoots().sitesNear(pos, columns);
+        QList<Roots> roots;
+        for (const QcAzaleaRoots::Site &site : sites) {
+            if (site.base.chunk() == pos) {
+                roots.append(rootsOf(generator, pos, site));
+            }
+        }
+        return roots;
+    }
+
 private slots:
 
     void heightsFollowTheReference()
@@ -195,30 +235,10 @@ private slots:
         int checked = 0;
         for (int dz = -10; dz <= 10 && checked < 3; ++dz) {
             for (int dx = -10; dx <= 10 && checked < 3; ++dx) {
-                const QcChunkPos pos{centre->x + dx, centre->z + dz};
-                const QcTerrainColumnGrid columns(generator, pos);
-                for (const QcAzaleaRoots::Site &site : generator.azaleaRoots().sitesNear(pos, columns)) {
-                    if (site.base.chunk() != pos) {
-                        continue;
-                    }
-                    const std::shared_ptr<QcChunk> chunk = generator.generate(pos);
-                    const auto name = [&](QcBlockPos at) {
-                        return local(m_content->block(chunk->block(at.x - pos.x * 16, at.y, at.z - pos.z * 16)).name);
-                    };
-                    if (name(site.base) != u"oak_log"_s) {
-                        continue;
-                    }
-                    // A mineshaft placed later may cut the column; such a site is skipped.
-                    int rooted = 0;
-                    for (int y = site.ceiling.y + 1; y < site.base.y; ++y) {
-                        rooted += name({site.base.x, y, site.base.z}) == u"rooted_dirt"_s ? 1 : 0;
-                    }
-                    if (rooted == site.base.y - site.ceiling.y - 1) {
-                        ++checked;
-                    } else {
-                        qInfo("site %d %d %d crossed by a structure", site.base.x, site.base.y, site.base.z);
-                        QVERIFY(name({site.base.x, site.base.y - 1, site.base.z}) == u"rooted_dirt"_s);
-                    }
+                const QList<Roots> roots = rootsIn(generator, {centre->x + dx, centre->z + dz});
+                for (const Roots root : roots) {
+                    QVERIFY(root != Roots::Broken);
+                    checked += root == Roots::Whole ? 1 : 0;
                 }
             }
         }

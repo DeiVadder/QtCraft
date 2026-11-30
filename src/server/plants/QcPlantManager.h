@@ -93,6 +93,11 @@ public:
 private:
     // Counts every state of `block` as a trunk that keeps leaves.
     void addTrunk(QcBlockId block);
+    // Counts the trunk (also stripped) and the leaves of the tree `params` as a tree's blocks.
+    void addTreeBlocks(const QcTreeShape::Params &params);
+    // Registers the sapling `definition`, whose first state is `block`, with the tree of its
+    // feature among `features`.
+    void addSapling(const QcBlockDefinition &definition, QcBlockId block, const QHash<QString, QcTreeShape::Params> &features);
     struct PendingCheck
     {
         QcBlockPos pos;

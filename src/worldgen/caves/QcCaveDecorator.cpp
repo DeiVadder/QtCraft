@@ -15,7 +15,12 @@ using namespace Qt::StringLiterals;
 namespace {
 
 // The salts of the random values of a cell, one per decision.
-enum Salt : int { FloorPlant = 1, FloorRoll, CeilingDeep, CeilingPlant, CeilingRoll, VineChance, VineLength, VineLit, ClayDeep, ClayPlant, ClayRoll, Facing };
+enum class Salt : int { FloorPlant = 1, FloorRoll, CeilingDeep, CeilingPlant, CeilingRoll, VineChance, VineLength, VineLit, ClayDeep, ClayPlant, ClayRoll, Facing };
+// Returns \a seed with \a salt mixed in.
+[[nodiscard]] constexpr quint64 salted(quint64 seed, Salt salt)
+{
+    return seed + static_cast<quint64>(salt);
+}
 
 // The patches of the covers are about this many blocks across and this many high.
 constexpr double patchWidth = 7.0;
@@ -103,24 +108,30 @@ void QcCaveDecorator::decorate(QcChunk &chunk, const QcTerrainColumnGrid &column
     const int baseZ = chunk.pos().z * QcWorld::chunkSize;
     for (int lz = 0; lz < QcWorld::chunkSize; ++lz) {
         for (int lx = 0; lx < QcWorld::chunkSize; ++lx) {
-            const QcTerrainColumn &column = columns.at(baseX + lx, baseZ + lz);
-            const QcCaveBiomes::Band band = m_biomes.band(column);
-            // The cells of the caves, below the ground of the surface.
-            const int top = std::min(band.top, std::min(column.height - 2, QcWorld::worldHeight - 3));
-            for (int y = std::max(band.bottom, 2); y <= top; ++y) {
-                const int index = chunk.block(lx, y, lz) == qcAirBlockId ? m_biomes.at(column, y) : -1;
-                const auto biome = m_resolved.constFind(index);
-                if (biome == m_resolved.constEnd()) {
-                    continue;
-                }
-                const Cell cell{lx, y, lz, baseX + lx, baseZ + lz};
-                if (biome->replaces.contains(chunk.block(lx, y - 1, lz))) {
-                    decorateFloor(chunk, *biome, cell);
-                }
-                if (biome->replaces.contains(chunk.block(lx, y + 1, lz))) {
-                    decorateCeiling(chunk, *biome, cell);
-                }
-            }
+            decorateColumn(chunk, columns.at(baseX + lx, baseZ + lz), lx, lz);
+        }
+    }
+}
+
+void QcCaveDecorator::decorateColumn(QcChunk &chunk, const QcTerrainColumn &column, int lx, int lz) const
+{
+    const int x = chunk.pos().x * QcWorld::chunkSize + lx;
+    const int z = chunk.pos().z * QcWorld::chunkSize + lz;
+    const QcCaveBiomes::Band band = m_biomes.band(column);
+    // The cells of the caves, below the ground of the surface.
+    const int top = std::min({band.top, column.height - 2, QcWorld::worldHeight - 3});
+    for (int y = std::max(band.bottom, 2); y <= top; ++y) {
+        const int index = chunk.block(lx, y, lz) == qcAirBlockId ? m_biomes.at(column, y) : -1;
+        const auto biome = m_resolved.constFind(index);
+        if (biome == m_resolved.constEnd()) {
+            continue;
+        }
+        const Cell cell{lx, y, lz, x, z};
+        if (biome->replaces.contains(chunk.block(lx, y - 1, lz))) {
+            decorateFloor(chunk, *biome, cell);
+        }
+        if (biome->replaces.contains(chunk.block(lx, y + 1, lz))) {
+            decorateCeiling(chunk, *biome, cell);
         }
     }
 }
@@ -136,8 +147,8 @@ void QcCaveDecorator::decorateFloor(QcChunk &chunk, const Biome &biome, const Ce
     }
 
     chunk.setBlock(cell.lx, cell.y - 1, cell.lz, biome.floor);
-    if (qcPositionRandom(m_seed + FloorPlant, cell.x, cell.y, cell.z) < biome.floorPlants.density) {
-        placePlant(chunk, biome.floorPlants, cell, qcPositionRandom(m_seed + FloorRoll, cell.x, cell.y, cell.z));
+    if (qcPositionRandom(salted(m_seed, Salt::FloorPlant), cell.x, cell.y, cell.z) < biome.floorPlants.density) {
+        placePlant(chunk, biome.floorPlants, cell, qcPositionRandom(salted(m_seed, Salt::FloorRoll), cell.x, cell.y, cell.z));
     }
 }
 
@@ -148,7 +159,7 @@ bool QcCaveDecorator::walledIn(const QcChunk &chunk, const Cell &cell) const
         return false;
     }
     static constexpr std::array<std::pair<int, int>, 4> sides{{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}};
-    return std::ranges::all_of(sides, [&](const std::pair<int, int> &side) {
+    return std::ranges::all_of(sides, [&](std::pair<int, int> side) {
         const QcBlockDefinition &wall = m_content.block(chunk.block(cell.lx + side.first, cell.y - 1, cell.lz + side.second));
         return wall.opaque || wall.isWater();
     });
@@ -160,7 +171,7 @@ void QcCaveDecorator::layClay(QcChunk &chunk, const Biome &biome, const Cell &ce
     for (int depth = 1; depth <= biome.clayDepth && cell.y - depth > 0; ++depth) {
         const bool last = depth == biome.clayDepth;
         if (!biome.replaces.contains(chunk.block(cell.lx, cell.y - depth, cell.lz))
-            || (last && qcPositionRandom(m_seed + ClayDeep, cell.x, cell.y, cell.z) >= 0.8)) {
+            || (last && qcPositionRandom(salted(m_seed, Salt::ClayDeep), cell.x, cell.y, cell.z) >= 0.8)) {
             break;
         }
         chunk.setBlock(cell.lx, cell.y - depth, cell.lz, biome.clay);
@@ -173,9 +184,9 @@ void QcCaveDecorator::layClay(QcChunk &chunk, const Biome &biome, const Cell &ce
         chunk.setBlock(cell.lx, cell.y - 1, cell.lz, biome.liquid);
     }
     const double chance = biome.clayPlants.density * (pool ? 1.0 : dryClayPlants);
-    if (qcPositionRandom(m_seed + ClayPlant, cell.x, cell.y, cell.z) < chance) {
+    if (qcPositionRandom(salted(m_seed, Salt::ClayPlant), cell.x, cell.y, cell.z) < chance) {
         const Cell plant = pool ? Cell{cell.lx, cell.y - 1, cell.lz, cell.x, cell.z} : cell;
-        placePlant(chunk, biome.clayPlants, plant, qcPositionRandom(m_seed + ClayRoll, cell.x, cell.y, cell.z));
+        placePlant(chunk, biome.clayPlants, plant, qcPositionRandom(salted(m_seed, Salt::ClayRoll), cell.x, cell.y, cell.z));
     }
 }
 
@@ -183,19 +194,19 @@ void QcCaveDecorator::decorateCeiling(QcChunk &chunk, const Biome &biome, const 
 {
     if (biome.ceiling != qcAirBlockId && covered(m_ceilingNoise, biome.ceilingCover, cell)) {
         chunk.setBlock(cell.lx, cell.y + 1, cell.lz, biome.ceiling);
-        const bool deep = qcPositionRandom(m_seed + CeilingDeep, cell.x, cell.y, cell.z) < ceilingDeepChance;
+        const bool deep = qcPositionRandom(salted(m_seed, Salt::CeilingDeep), cell.x, cell.y, cell.z) < ceilingDeepChance;
         if (deep && biome.replaces.contains(chunk.block(cell.lx, cell.y + 2, cell.lz))) {
             chunk.setBlock(cell.lx, cell.y + 2, cell.lz, biome.ceiling);
         }
     }
 
     const bool vineCeiling = biome.vineCeiling == qcAirBlockId || chunk.block(cell.lx, cell.y + 1, cell.lz) == biome.vineCeiling;
-    if (biome.vine != qcAirBlockId && vineCeiling && qcPositionRandom(m_seed + VineChance, cell.x, cell.y, cell.z) < biome.vineChance) {
+    if (biome.vine != qcAirBlockId && vineCeiling && qcPositionRandom(salted(m_seed, Salt::VineChance), cell.x, cell.y, cell.z) < biome.vineChance) {
         hangVine(chunk, biome, cell);
         return;
     }
-    if (qcPositionRandom(m_seed + CeilingPlant, cell.x, cell.y, cell.z) < biome.ceilingPlants.density) {
-        placePlant(chunk, biome.ceilingPlants, cell, qcPositionRandom(m_seed + CeilingRoll, cell.x, cell.y, cell.z));
+    if (qcPositionRandom(salted(m_seed, Salt::CeilingPlant), cell.x, cell.y, cell.z) < biome.ceilingPlants.density) {
+        placePlant(chunk, biome.ceilingPlants, cell, qcPositionRandom(salted(m_seed, Salt::CeilingRoll), cell.x, cell.y, cell.z));
     }
 }
 
@@ -206,7 +217,7 @@ void QcCaveDecorator::hangVine(QcChunk &chunk, const Biome &biome, const Cell &c
     for (const QcCaveHanging::Length &length : biome.lengths) {
         total += length.weight;
     }
-    const double roll = qcPositionRandom(m_seed + VineLength, cell.x, cell.y, cell.z);
+    const double roll = qcPositionRandom(salted(m_seed, Salt::VineLength), cell.x, cell.y, cell.z);
     double left = roll * total;
     int length = 1;
     for (const QcCaveHanging::Length &range : biome.lengths) {
@@ -219,7 +230,7 @@ void QcCaveDecorator::hangVine(QcChunk &chunk, const Biome &biome, const Cell &c
     }
 
     for (int i = 0; i < length && cell.y - i > 1 && chunk.block(cell.lx, cell.y - i, cell.lz) == qcAirBlockId; ++i) {
-        const bool lit = qcPositionRandom(m_seed + VineLit, cell.x, cell.y - i, cell.z) < biome.litChance;
+        const bool lit = qcPositionRandom(salted(m_seed, Salt::VineLit), cell.x, cell.y - i, cell.z) < biome.litChance;
         chunk.setBlock(cell.lx, cell.y - i, cell.lz, lit ? biome.litVine : biome.vine);
     }
 }
@@ -240,7 +251,7 @@ void QcCaveDecorator::placePlant(QcChunk &chunk, const Plants &plants, const Cel
     }
 
     static constexpr std::array<QStringView, 4> sides{u"north", u"east", u"south", u"west"};
-    const auto side = static_cast<std::size_t>(qcPositionRandom(m_seed + Facing, cell.x, cell.y, cell.z) * 4.0) % 4;
+    const auto side = static_cast<std::size_t>(qcPositionRandom(salted(m_seed, Salt::Facing), cell.x, cell.y, cell.z) * 4.0) % 4;
     const QString facing = sides[side].toString();
     const QcBlockDefinition &definition = m_content.block(plant);
     if (definition.cavePlant.dripleaf.isHead()) {
@@ -263,7 +274,7 @@ void QcCaveDecorator::placeColumnPlant(QcChunk &chunk, QcBlockId head, const Cel
     // A big dripleaf: one to five blocks tall (the role model's 0 to 4 stems under the head) as far
     // as there is room above its cell.
     const std::optional<QcBlockId> stem = m_content.blockId(m_content.block(head).cavePlant.dripleaf.stem);
-    const int wanted = 1 + static_cast<int>(qcPositionRandom(m_seed + Facing + 1, cell.x, cell.y, cell.z) * 5.0);
+    const int wanted = 1 + static_cast<int>(qcPositionRandom(salted(m_seed, Salt::Facing) + 1, cell.x, cell.y, cell.z) * 5.0);
     int height = 1;
     while (height < wanted && cell.y + height < QcWorld::worldHeight - 1 && chunk.block(cell.lx, cell.y + height, cell.lz) == qcAirBlockId) {
         ++height;

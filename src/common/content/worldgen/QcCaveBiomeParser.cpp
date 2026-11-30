@@ -28,7 +28,7 @@ constexpr qsizetype maxNames = 32;
         return result;
     }
     const QJsonArray list = value.toArray();
-    for (const QJsonValue &entry : list) {
+    for (const QJsonValueConstRef entry : list) {
         result.append(QcContentNames::qualify(entry.toString(), packNamespace));
     }
     return result;
@@ -60,7 +60,7 @@ constexpr qsizetype maxNames = 32;
         reader.fail(u"'lengths' must be an array of 1 to %1 [min, max, weight] entries"_s.arg(maxNames));
         return lengths;
     }
-    for (const QJsonValue &entry : list) {
+    for (const QJsonValueConstRef entry : list) {
         const QJsonArray triple = entry.toArray();
         const QcCaveHanging::Length length{triple.at(0).toInt(), triple.at(1).toInt(), triple.at(2).toInt()};
         if (triple.size() != 3 || length.min < 1 || length.max < length.min || length.max > 64 || length.weight < 1) {

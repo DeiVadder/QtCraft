@@ -6,6 +6,7 @@
 #include "common/content/blocks/QcBlockDefinition.h"
 #include "common/core/QcBlockPos.h"
 #include "common/core/QcChunkPos.h"
+#include "common/core/QcXzRect.h"
 #include "worldgen/caves/QcCaveBiomes.h"
 
 #include <QHash>
@@ -56,7 +57,8 @@ public:
     QcAzaleaRoots(const QcTerrainGenerator &generator, const QcContentRegistry &content, const QcTerrainDefinitions &definitions,
                   const QcCaveBiomes &biomes, quint64 seed);
 
-    /*! Returns the trees whose crowns or roots may reach into the chunk at \a pos. */
+    /*! Returns the trees whose crowns or roots may reach into the chunk at \a pos, with the
+        terrain \a columns around it (columns outside it come from the generator). */
     [[nodiscard]] QList<Site> sitesNear(QcChunkPos pos, const QcTerrainColumnGrid &columns) const;
     /*! Builds the trees reaching into \a chunk with its \a columns, none near \a village (may be
         null) or a surface structure. */
@@ -72,6 +74,8 @@ private:
         QcBlockId hanging = qcAirBlockId;
     };
 
+    [[nodiscard]] QList<Site> sitesInChunk(QcChunkPos chunk, QcXzRect area, const QcTerrainColumnGrid &columns) const;
+    [[nodiscard]] std::optional<Site> siteOfTry(int x, int z, int attempt, const QcTerrainColumnGrid &columns) const;
     [[nodiscard]] std::optional<Site> siteAt(QcBlockPos start, const QcTerrainColumn &column) const;
     [[nodiscard]] QcTerrainColumn columnAt(int x, int z, const QcTerrainColumnGrid &columns) const;
     void buildRoots(QcChunk &chunk, const Site &site, const Trees &trees) const;

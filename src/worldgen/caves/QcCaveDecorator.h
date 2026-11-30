@@ -78,6 +78,8 @@ private:
     [[nodiscard]] Biome biomeOf(const QcCaveBiomeDefinition &cave) const;
     // Whether the share `cover` of the cells is covered at `cell` by the patches of `noise`.
     [[nodiscard]] bool covered(const QcNoise &noise, double cover, const Cell &cell) const;
+    // Decorates the cells of the column `lx`, `lz` of `chunk`, whose terrain is `column`.
+    void decorateColumn(QcChunk &chunk, const QcTerrainColumn &column, int lx, int lz) const;
     void decorateFloor(QcChunk &chunk, const Biome &biome, const Cell &cell) const;
     void decorateCeiling(QcChunk &chunk, const Biome &biome, const Cell &cell) const;
     void layClay(QcChunk &chunk, const Biome &biome, const Cell &cell) const;
