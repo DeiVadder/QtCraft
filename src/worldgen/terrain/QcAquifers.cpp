@@ -40,7 +40,7 @@ int cellY(int value)
 
 } // namespace
 
-QcAquifers::QcAquifers(quint64 seed, const Settings &settings, SurfaceAt surfaceAt)
+QcAquifers::QcAquifers(quint64 seed, Settings settings, SurfaceAt surfaceAt)
     : m_settings(settings)
     , m_surfaceAt(std::move(surfaceAt))
     , m_seed(qcMixSeed(seed, 1011))
@@ -98,6 +98,32 @@ QcBlockId QcAquifers::liquidOf(int cellX, int cellY, int cellZ, int level) const
     return std::abs(lava) > 0.3 ? m_settings.lava : m_settings.water;
 }
 
+QcAquifers::Nearest QcAquifers::nearestCentres(int x, int y, int z) const
+{
+    Nearest found{.firstDistance = std::numeric_limits<int>::max(), .secondDistance = std::numeric_limits<int>::max()};
+    const int baseX = cellXz(x);
+    const int baseY = cellY(y);
+    const int baseZ = cellXz(z);
+    for (int i = 0; i < 12; ++i) {
+        // dx 0..1, dy -1..1, dz 0..1 in the order x, y, z (z fastest).
+        const int dx = i / 6;
+        const int dy = i / 2 % 3 - 1;
+        const int dz = i % 2;
+        const Centre centre = centreOf(baseX + dx, baseY + dy, baseZ + dz);
+        const int distance = (centre.x - x) * (centre.x - x) + (centre.y - y) * (centre.y - y) + (centre.z - z) * (centre.z - z);
+        if (distance < found.firstDistance) {
+            found.second = found.first;
+            found.secondDistance = found.firstDistance;
+            found.first = {baseX + dx, baseY + dy, baseZ + dz};
+            found.firstDistance = distance;
+        } else if (distance < found.secondDistance) {
+            found.second = {baseX + dx, baseY + dy, baseZ + dz};
+            found.secondDistance = distance;
+        }
+    }
+    return found;
+}
+
 template<typename AquiferOf>
 QcAquifers::Fill QcAquifers::fill(int x, int y, int z, const AquiferOf &aquiferOf) const
 {
@@ -105,35 +131,10 @@ QcAquifers::Fill QcAquifers::fill(int x, int y, int z, const AquiferOf &aquiferO
         return {.block = m_settings.lava};
     }
 
-    // The two nearest of the twelve centres around the cell, as in the reference.
-    int firstDistance = std::numeric_limits<int>::max();
-    int secondDistance = std::numeric_limits<int>::max();
-    std::array<int, 3> first{};
-    std::array<int, 3> second{};
-    const int baseX = cellXz(x);
-    const int baseY = cellY(y);
-    const int baseZ = cellXz(z);
-    for (int dx = 0; dx <= 1; ++dx) {
-        for (int dy = -1; dy <= 1; ++dy) {
-            for (int dz = 0; dz <= 1; ++dz) {
-                const Centre centre = centreOf(baseX + dx, baseY + dy, baseZ + dz);
-                const int distance = (centre.x - x) * (centre.x - x) + (centre.y - y) * (centre.y - y) + (centre.z - z) * (centre.z - z);
-                if (distance < firstDistance) {
-                    second = first;
-                    secondDistance = firstDistance;
-                    first = {baseX + dx, baseY + dy, baseZ + dz};
-                    firstDistance = distance;
-                } else if (distance < secondDistance) {
-                    second = {baseX + dx, baseY + dy, baseZ + dz};
-                    secondDistance = distance;
-                }
-            }
-        }
-    }
-
-    const Aquifer nearest = aquiferOf(first[0], first[1], first[2]);
-    const Aquifer next = aquiferOf(second[0], second[1], second[2]);
-    if (nearest.level != next.level && secondDistance - firstDistance < wallWidth && y <= std::max(nearest.level, next.level)) {
+    const Nearest found = nearestCentres(x, y, z);
+    const Aquifer nearest = aquiferOf(found.first[0], found.first[1], found.first[2]);
+    const Aquifer next = aquiferOf(found.second[0], found.second[1], found.second[2]);
+    if (nearest.level != next.level && found.secondDistance - found.firstDistance < wallWidth && y <= std::max(nearest.level, next.level)) {
         return {.wall = true};
     }
     return {.block = y <= nearest.level ? nearest.liquid : qcAirBlockId};
@@ -151,11 +152,11 @@ QcAquifers::Near::Near(const QcAquifers &aquifers, QcChunkPos pos, int top)
     : m_aquifers(aquifers)
     , m_cellX(cellXz(pos.x * QcWorld::chunkSize))
     , m_cellZ(cellXz(pos.z * QcWorld::chunkSize))
-    , m_rows(std::max(0, cellY(top)) + 3)
-{
     // Cells from one below the bottom row to one above the top one; x and z from the first cell
     // of the chunk to two beyond its last.
-    m_columns = cellXz(pos.x * QcWorld::chunkSize + QcWorld::chunkSize - 1) - m_cellX + 2;
+    , m_columns(cellXz(pos.x * QcWorld::chunkSize + QcWorld::chunkSize - 1) - m_cellX + 2)
+    , m_rows(std::max(0, cellY(top)) + 3)
+{
     m_levels.resize(static_cast<qsizetype>(m_columns) * m_columns * m_rows);
     m_liquids.resize(m_levels.size());
     for (qsizetype i = 0; i < m_levels.size(); i += m_rows) {

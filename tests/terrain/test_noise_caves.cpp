@@ -39,6 +39,15 @@ struct Fills
     int air = 0;
     // Water cells with air beside them at the same height (it would run out).
     int leaking = 0;
+
+    Fills &operator+=(Fills other)
+    {
+        water += other.water;
+        lava += other.lava;
+        air += other.air;
+        leaking += other.leaking;
+        return *this;
+    }
 };
 
 // How many chunks of a window hold a cheese cave at least 12, 20 and 34 blocks tall (cells of one
@@ -114,6 +123,34 @@ private:
         return found;
     }
 
+    // What the carved cells of one chunk hold, away from its border.
+    static Fills chunkFills(const QcTerrainGenerator &generator, const QcChunk &chunk, QcBlockId water, QcBlockId lava)
+    {
+        Fills fills;
+        for (int z = 1; z < QcWorld::chunkSize - 1; ++z) {
+            for (int x = 1; x < QcWorld::chunkSize - 1; ++x) {
+                const int worldX = chunk.pos().x * QcWorld::chunkSize + x;
+                const int worldZ = chunk.pos().z * QcWorld::chunkSize + z;
+                // Only cave cells well below the ground, away from seas and lakes.
+                const int ground = generator.column(worldX, worldZ).height;
+                for (int y = 11; y < std::min(ground - 8, generator.seaLevel() - 2); ++y) {
+                    const QcBlockId block = chunk.block(x, y, z);
+                    if (block == water) {
+                        ++fills.water;
+                        const bool airBeside = chunk.block(x + 1, y, z) == qcAirBlockId || chunk.block(x - 1, y, z) == qcAirBlockId
+                                               || chunk.block(x, y, z + 1) == qcAirBlockId || chunk.block(x, y, z - 1) == qcAirBlockId;
+                        fills.leaking += airBeside ? 1 : 0;
+                    } else if (block == lava) {
+                        ++fills.lava;
+                    } else if (block == qcAirBlockId) {
+                        ++fills.air;
+                    }
+                }
+            }
+        }
+        return fills;
+    }
+
     Fills fills(qint64 seed) const
     {
         QcTerrainGenerator generator(m_content, seed);
@@ -123,29 +160,8 @@ private:
         const int offset = static_cast<int>(seed % 89) - 44;
         for (int cz = 0; cz < 5; ++cz) {
             for (int cx = 0; cx < 5; ++cx) {
-                const QcChunkPos pos{offset + cx, offset + cz};
-                const std::shared_ptr<QcChunk> chunk = generator.generate(pos);
-                for (int z = 1; z < QcWorld::chunkSize - 1; ++z) {
-                    for (int x = 1; x < QcWorld::chunkSize - 1; ++x) {
-                        const int worldX = pos.x * QcWorld::chunkSize + x;
-                        const int worldZ = pos.z * QcWorld::chunkSize + z;
-                        // Only cave cells well below the ground, away from seas and lakes.
-                        const int ground = generator.column(worldX, worldZ).height;
-                        for (int y = 11; y < std::min(ground - 8, generator.seaLevel() - 2); ++y) {
-                            const QcBlockId block = chunk->block(x, y, z);
-                            if (block == water) {
-                                ++fills.water;
-                                const bool airBeside = chunk->block(x + 1, y, z) == qcAirBlockId || chunk->block(x - 1, y, z) == qcAirBlockId
-                                                       || chunk->block(x, y, z + 1) == qcAirBlockId || chunk->block(x, y, z - 1) == qcAirBlockId;
-                                fills.leaking += airBeside ? 1 : 0;
-                            } else if (block == lava) {
-                                ++fills.lava;
-                            } else if (block == qcAirBlockId) {
-                                ++fills.air;
-                            }
-                        }
-                    }
-                }
+                const std::shared_ptr<QcChunk> chunk = generator.generate({offset + cx, offset + cz});
+                fills += chunkFills(generator, *chunk, water, lava);
             }
         }
         return fills;

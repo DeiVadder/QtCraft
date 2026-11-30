@@ -301,7 +301,7 @@ bool QcCaveCarver::spilled(QcBlockPos at) const
 {
     // The same test as sealLiquids(), from the noise alone.
     static constexpr std::array<std::array<int, 3>, 5> sides{{{1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1}, {0, -1, 0}}};
-    return std::ranges::any_of(sides, [this, at](const std::array<int, 3> &side) {
+    return std::ranges::any_of(sides, [this, at](std::array<int, 3> side) {
         const QcBlockPos next{at.x + side[0], at.y + side[1], at.z + side[2]};
         if (next.y <= 0 || next.y > topAt(m_aquifers.surfaceAt(next.x, next.z), next.x, next.z) || !carvesNoise(fieldsAt(next.x, next.y, next.z), next.y)) {
             return false;
@@ -329,27 +329,26 @@ QcCaveCarver::Lattice QcCaveCarver::lattice(QcChunkPos pos, int rows) const
     return lattice;
 }
 
-void QcCaveCarver::carveColumn(QcChunk &chunk, const Lattice &lattice, int localX, int localZ, int columnTop) const
+void QcCaveCarver::carveColumn(QcChunk &chunk, const Lattice &lattice, QcBlockPos columnTop) const
 {
-    for (int y = 1; y <= columnTop; ++y) {
-        if (carves(lattice.at(localX, y, localZ), y) && chunk.block(localX, y, localZ) != m_bedrock) {
+    for (int y = 1; y <= columnTop.y; ++y) {
+        if (carves(lattice.at(columnTop.x, y, columnTop.z), y) && chunk.block(columnTop.x, y, columnTop.z) != m_bedrock) {
             // Deep down the caves hold lava lakes.
-            chunk.setBlock(localX, y, localZ, y <= m_liquidLevel ? m_liquid : qcAirBlockId);
+            chunk.setBlock(columnTop.x, y, columnTop.z, y <= m_liquidLevel ? m_liquid : qcAirBlockId);
         }
     }
 }
 
-void QcCaveCarver::carveNoiseColumn(QcChunk &chunk, const Lattice &lattice, const QcAquifers::Near &aquifers, int localX, int localZ,
-                                    int columnTop) const
+void QcCaveCarver::carveNoiseColumn(QcChunk &chunk, const Lattice &lattice, const QcAquifers::Near &aquifers, QcBlockPos columnTop) const
 {
-    const int x = chunk.pos().x * QcWorld::chunkSize + localX;
-    const int z = chunk.pos().z * QcWorld::chunkSize + localZ;
-    for (int y = 1; y <= columnTop; ++y) {
-        if (!carvesNoise(lattice.at(localX, y, localZ), y) || chunk.block(localX, y, localZ) == m_bedrock) {
+    const int x = chunk.pos().x * QcWorld::chunkSize + columnTop.x;
+    const int z = chunk.pos().z * QcWorld::chunkSize + columnTop.z;
+    for (int y = 1; y <= columnTop.y; ++y) {
+        if (!carvesNoise(lattice.at(columnTop.x, y, columnTop.z), y) || chunk.block(columnTop.x, y, columnTop.z) == m_bedrock) {
             continue;
         }
         if (const QcAquifers::Fill fill = aquifers.at(x, y, z); !fill.wall) {
-            chunk.setBlock(localX, y, localZ, fill.block);
+            chunk.setBlock(columnTop.x, y, columnTop.z, fill.block);
         }
     }
 }
@@ -367,11 +366,11 @@ void QcCaveCarver::carve(QcChunk &chunk, const QcTerrainColumnGrid &columns) con
     const std::optional<QcAquifers::Near> aquifers = m_noiseCaves ? std::optional(m_aquifers.near(chunk.pos(), highest)) : std::nullopt;
     for (int lz = 0; lz < QcWorld::chunkSize; ++lz) {
         for (int lx = 0; lx < QcWorld::chunkSize; ++lx) {
-            const int columnTop = top(columns.at(baseX + lx, baseZ + lz), baseX + lx, baseZ + lz);
+            const QcBlockPos columnTop{lx, top(columns.at(baseX + lx, baseZ + lz), baseX + lx, baseZ + lz), lz};
             if (aquifers) {
-                carveNoiseColumn(chunk, values, *aquifers, lx, lz, columnTop);
+                carveNoiseColumn(chunk, values, *aquifers, columnTop);
             } else {
-                carveColumn(chunk, values, lx, lz, columnTop);
+                carveColumn(chunk, values, columnTop);
             }
         }
     }
@@ -401,30 +400,36 @@ bool QcCaveCarver::openAt(const QcChunk &chunk, const QcTerrainColumnGrid &colum
 
 void QcCaveCarver::sealLiquids(QcChunk &chunk, const QcTerrainColumnGrid &columns, const QcAquifers::Near &aquifers) const
 {
-    const QcAquifers::Settings &liquids = m_aquifers.settings();
-    const int baseX = chunk.pos().x * QcWorld::chunkSize;
-    const int baseZ = chunk.pos().z * QcWorld::chunkSize;
-    static constexpr std::array<std::array<int, 3>, 5> sides{{{1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1}, {0, -1, 0}}};
     for (int lz = 0; lz < QcWorld::chunkSize; ++lz) {
         for (int lx = 0; lx < QcWorld::chunkSize; ++lx) {
-            const int columnTop = top(columns.at(baseX + lx, baseZ + lz), baseX + lx, baseZ + lz);
-            for (int y = m_liquidLevel + 1; y <= columnTop; ++y) {
-                const QcBlockId block = chunk.block(lx, y, lz);
-                if (block != liquids.water && block != liquids.lava) {
-                    continue;
-                }
+            sealColumn(chunk, columns, aquifers, lx, lz);
+        }
+    }
+}
 
-                // The rock comes back as the rock below, else as stone (the deep rock follows
-                // the caves and turns it into deepslate where it lies in the layer).
-                const bool spills = std::ranges::any_of(sides, [&](const std::array<int, 3> &side) {
-                    return openAt(chunk, columns, aquifers, {baseX + lx + side[0], y + side[1], baseZ + lz + side[2]});
-                });
-                if (spills) {
-                    const QcBlockId below = chunk.block(lx, y - 1, lz);
-                    const bool solid = below != qcAirBlockId && below != liquids.water && below != liquids.lava;
-                    chunk.setBlock(lx, y, lz, solid ? below : m_stone);
-                }
-            }
+void QcCaveCarver::sealColumn(QcChunk &chunk, const QcTerrainColumnGrid &columns, const QcAquifers::Near &aquifers, int localX,
+                              int localZ) const
+{
+    const QcAquifers::Settings &liquids = m_aquifers.settings();
+    const int x = chunk.pos().x * QcWorld::chunkSize + localX;
+    const int z = chunk.pos().z * QcWorld::chunkSize + localZ;
+    static constexpr std::array<std::array<int, 3>, 5> sides{{{1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1}, {0, -1, 0}}};
+    const int columnTop = top(columns.at(x, z), x, z);
+    for (int y = m_liquidLevel + 1; y <= columnTop; ++y) {
+        const QcBlockId block = chunk.block(localX, y, localZ);
+        if (block != liquids.water && block != liquids.lava) {
+            continue;
+        }
+
+        // The rock comes back as the rock below, else as stone (the deep rock follows the caves
+        // and turns it into deepslate where it lies in the layer).
+        const bool spills = std::ranges::any_of(sides, [&](std::array<int, 3> side) {
+            return openAt(chunk, columns, aquifers, {x + side[0], y + side[1], z + side[2]});
+        });
+        if (spills) {
+            const QcBlockId below = chunk.block(localX, y - 1, localZ);
+            const bool solid = below != qcAirBlockId && below != liquids.water && below != liquids.lava;
+            chunk.setBlock(localX, y, localZ, solid ? below : m_stone);
         }
     }
 }

@@ -10,6 +10,7 @@
 
 #include <QList>
 
+#include <array>
 #include <functional>
 
 /*! \brief Underground water and lava levels by region (decision E-1484), as the aquifers of the
@@ -65,7 +66,7 @@ public:
 
     /*! Aquifers of the world with \a seed and \a settings; \a surfaceAt gives the terrain height
         of an aquifer centre's column. */
-    QcAquifers(quint64 seed, const Settings &settings, SurfaceAt surfaceAt);
+    QcAquifers(quint64 seed, Settings settings, SurfaceAt surfaceAt);
 
     /*! Returns what the carved cell \a x, \a y, \a z holds. */
     Fill at(int x, int y, int z) const;
@@ -98,7 +99,18 @@ private:
         QcBlockId liquid = qcAirBlockId;
     };
 
+    // The grid cells of the two aquifer centres nearest to a cell and their squared distances.
+    struct Nearest
+    {
+        std::array<int, 3> first{};
+        std::array<int, 3> second{};
+        int firstDistance = 0;
+        int secondDistance = 0;
+    };
+
     Centre centreOf(int cellX, int cellY, int cellZ) const;
+    // The two nearest of the twelve centres around the cell, as in the reference.
+    Nearest nearestCentres(int x, int y, int z) const;
     // The level of the aquifer with its centre at `centre` under the surface height `surface`.
     int levelAt(Centre centre, int surface) const;
     // What the cell holds, with the aquifer of a grid cell from `aquiferOf` (defined in the

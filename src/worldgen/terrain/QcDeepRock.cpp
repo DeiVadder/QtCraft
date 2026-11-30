@@ -118,16 +118,22 @@ void QcDeepRock::layer(QcChunk &chunk) const
         return;
     }
 
+    for (int y = 0; y < m_top; ++y) {
+        layerSlice(chunk, y);
+    }
+}
+
+void QcDeepRock::layerSlice(QcChunk &chunk, int y) const
+{
     const int baseX = chunk.pos().x * QcWorld::chunkSize;
     const int baseZ = chunk.pos().z * QcWorld::chunkSize;
-    for (int y = 0; y < m_top; ++y) {
-        // From the full height down all of it, above that thinning out linearly to the top.
-        const double share = y <= m_full ? 1.0 : static_cast<double>(m_top - y) / (m_top - m_full);
-        for (int lz = 0; lz < QcWorld::chunkSize; ++lz) {
-            for (int lx = 0; lx < QcWorld::chunkSize; ++lx) {
-                if (chunk.block(lx, y, lz) == m_stone && (share >= 1.0 || qcPositionRandom(m_seed, baseX + lx, y, baseZ + lz) < share)) {
-                    chunk.setBlock(lx, y, lz, m_deepslate);
-                }
+
+    // From the full height down all of it, above that thinning out linearly to the top.
+    const double share = y <= m_full ? 1.0 : static_cast<double>(m_top - y) / (m_top - m_full);
+    for (int lz = 0; lz < QcWorld::chunkSize; ++lz) {
+        for (int lx = 0; lx < QcWorld::chunkSize; ++lx) {
+            if (chunk.block(lx, y, lz) == m_stone && (share >= 1.0 || qcPositionRandom(m_seed, baseX + lx, y, baseZ + lz) < share)) {
+                chunk.setBlock(lx, y, lz, m_deepslate);
             }
         }
     }
@@ -166,15 +172,10 @@ QcBlockId QcDeepRock::veinBlock(double toggle, double ridge, double gap, QcBlock
     return vein.filler;
 }
 
-void QcDeepRock::lay(QcChunk &chunk) const
+QcDeepRock::Lattice QcDeepRock::lattice(QcChunkPos pos, int top) const
 {
-    const int top = std::max(m_positive.maxY, m_negative.maxY);
-    if (top < 0) {
-        return;
-    }
-
-    const int baseX = chunk.pos().x * QcWorld::chunkSize;
-    const int baseZ = chunk.pos().z * QcWorld::chunkSize;
+    const int baseX = pos.x * QcWorld::chunkSize;
+    const int baseZ = pos.z * QcWorld::chunkSize;
     Lattice lattice;
     lattice.rows = top / veinLattice + 2;
     lattice.values.resize(static_cast<qsizetype>(fieldCount) * latticeColumns * latticeColumns * lattice.rows);
@@ -185,22 +186,39 @@ void QcDeepRock::lay(QcChunk &chunk) const
         const int field = static_cast<int>(i / lattice.rows / latticeColumns / latticeColumns);
         lattice.values[i] = noiseAt(field, x, y, z);
     }
+    return lattice;
+}
 
+void QcDeepRock::lay(QcChunk &chunk) const
+{
+    const int top = std::max(m_positive.maxY, m_negative.maxY);
+    if (top < 0) {
+        return;
+    }
+
+    const Lattice fields = lattice(chunk.pos(), top);
     const int bottom = std::max(1, std::min(m_positive.minY, m_negative.minY));
     for (int y = bottom; y <= top; ++y) {
-        for (int lz = 0; lz < QcWorld::chunkSize; ++lz) {
-            for (int lx = 0; lx < QcWorld::chunkSize; ++lx) {
-                // Most cells lie where the toggle is too weak for any vein: decided before the
-                // other fields are interpolated.
-                const double toggle = lattice.at(Toggle, lx, y, lz);
-                if (std::abs(toggle) < toggleThreshold) {
-                    continue;
-                }
-                const double ridge = std::max(std::abs(lattice.at(RidgeA, lx, y, lz)), std::abs(lattice.at(RidgeB, lx, y, lz)));
-                const QcBlockId block = veinBlock(toggle, ridge, lattice.at(Gap, lx, y, lz), {baseX + lx, y, baseZ + lz}, chunk.block(lx, y, lz));
-                if (block != qcAirBlockId) {
-                    chunk.setBlock(lx, y, lz, block);
-                }
+        laySlice(chunk, fields, y);
+    }
+}
+
+void QcDeepRock::laySlice(QcChunk &chunk, const Lattice &lattice, int y) const
+{
+    const int baseX = chunk.pos().x * QcWorld::chunkSize;
+    const int baseZ = chunk.pos().z * QcWorld::chunkSize;
+    for (int lz = 0; lz < QcWorld::chunkSize; ++lz) {
+        for (int lx = 0; lx < QcWorld::chunkSize; ++lx) {
+            // Most cells lie where the toggle is too weak for any vein: decided before the other
+            // fields are interpolated.
+            const double toggle = lattice.at(Toggle, lx, y, lz);
+            if (std::abs(toggle) < toggleThreshold) {
+                continue;
+            }
+            const double ridge = std::max(std::abs(lattice.at(RidgeA, lx, y, lz)), std::abs(lattice.at(RidgeB, lx, y, lz)));
+            const QcBlockId block = veinBlock(toggle, ridge, lattice.at(Gap, lx, y, lz), {baseX + lx, y, baseZ + lz}, chunk.block(lx, y, lz));
+            if (block != qcAirBlockId) {
+                chunk.setBlock(lx, y, lz, block);
             }
         }
     }

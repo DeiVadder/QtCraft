@@ -55,8 +55,14 @@ private:
     struct Lattice;
 
     static Vein veinOf(const QcContentRegistry &content, const QcOreVeinSettings &settings);
+    // layer() turns the stone into deepslate, one height `y` at a time in layerSlice().
     void layer(QcChunk &chunk) const;
+    void layerSlice(QcChunk &chunk, int y) const;
+    // The vein fields at the lattice points of the chunk at `pos` up to the height `top`.
+    Lattice lattice(QcChunkPos pos, int top) const;
+    // lay() lays the large veins, one height `y` at a time in laySlice().
     void lay(QcChunk &chunk) const;
+    void laySlice(QcChunk &chunk, const Lattice &lattice, int y) const;
     double noiseAt(int field, int x, int y, int z) const;
     QcBlockId veinBlock(double toggle, double ridge, double gap, QcBlockPos at, QcBlockId rock) const;
 

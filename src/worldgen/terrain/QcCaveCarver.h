@@ -81,9 +81,10 @@ private:
 
     int fieldCount() const;
     Lattice lattice(QcChunkPos pos, int rows) const;
-    void carveColumn(QcChunk &chunk, const Lattice &lattice, int localX, int localZ, int columnTop) const;
-    void carveNoiseColumn(QcChunk &chunk, const Lattice &lattice, const QcAquifers::Near &aquifers, int localX, int localZ,
-                          int columnTop) const;
+    // Carves the column of the chunk up to its top cell `columnTop` (chunk coordinates): up to version
+    // 3, and from version 4 on with the aquifers.
+    void carveColumn(QcChunk &chunk, const Lattice &lattice, QcBlockPos columnTop) const;
+    void carveNoiseColumn(QcChunk &chunk, const Lattice &lattice, const QcAquifers::Near &aquifers, QcBlockPos columnTop) const;
     Fields fieldsAt(int x, int y, int z) const;
     double density(int field, int x, int y, int z) const;
     // Whether the cave fields (interpolated at a block) remove that block: up to version 3, and
@@ -95,6 +96,8 @@ private:
     // Turns liquid cells of the aquifers that would run into an open cave beside or below them
     // back into rock, so generated liquids stay still.
     void sealLiquids(QcChunk &chunk, const QcTerrainColumnGrid &columns, const QcAquifers::Near &aquifers) const;
+    void sealColumn(QcChunk &chunk, const QcTerrainColumnGrid &columns, const QcAquifers::Near &aquifers, int localX,
+                    int localZ) const;
     // Whether the cell `at` is an open cave (carved, dry and no wall), also outside the chunk;
     // spilled() whether a liquid cell at `at` has one beside or below it, and stays rock.
     bool spilled(QcBlockPos at) const;
