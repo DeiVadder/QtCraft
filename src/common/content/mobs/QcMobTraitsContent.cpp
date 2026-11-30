@@ -236,7 +236,7 @@ Resolved resolve(const QcContentRegistry &content, const QcMobDefinition &mob)
     Part<QcCarryDefinition> carries = resolveCarries(content, mob);
     Part<QcFamilyDefinition> family = resolveFamily(content, mob);
     const Part<QList<QcCreatureKindId>> hunts = resolveHunts(content, mob);
-    Part<QcMobVariant> variant = resolveVariant(content, mob);
+    const Part<QcMobVariant> variant = resolveVariant(content, mob);
     return {std::move(tame.value),
             std::move(crumbles.value),
             std::move(drinks.value),

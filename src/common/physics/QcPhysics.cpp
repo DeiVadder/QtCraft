@@ -337,6 +337,33 @@ bool pushesIntoWall(const QcEntityMotion &motion, const QcVec3 &wish, BodySize s
     return probe.blockedX || probe.blockedZ;
 }
 
+// The vertical velocity of a body inside powder snow `sinking`: it sinks, and one that treads on
+// it climbs out when it jumps or walks against a wall (decision E-1505).
+double sinkingVelocityY(const QcEntityMotion &motion, const Steering &steering, BodySize size, const QcBlockAccess &world,
+                        const QcSinkingDefinition &sinking)
+{
+    const bool pushing = steering.wish.length() > 0.0 && pushesIntoWall(motion, steering.wish, size, world);
+    return QcSinking::verticalSpeed(sinking, motion.velocity.y, steering.treads && (steering.jump || pushing));
+}
+
+// Whether a body stands on powder snow: one that treads on it (decision E-1505), unless it sneaks.
+bool standsOnSnow(const Steering &steering)
+{
+    return steering.treads && !steering.keepsToEdges;
+}
+
+// Whether `body` climbs: on a ladder or vine, or on any wall for a wall climber.
+bool climbsAt(const Steering &steering, const QcBlockAccess &world, const QcAabb &body)
+{
+    return touchesClimbable(world, body) || (steering.climbsWalls && clingsToWall(world, body));
+}
+
+// The speed factor of the surface: a fixed one of the steering (soul speed) or the ground's.
+double surfaceFactor(const Steering &steering, const SurfaceFactors &ground)
+{
+    return steering.surfaceSpeed > 0.0 ? steering.surfaceSpeed : ground.speed;
+}
+
 // The fastest a body may sink and still climb out at a bank: a swimmer never sinks faster than
 // waterSinkSpeed, a body falling into the liquid does and lands in it instead (decision E-918).
 constexpr double exitSinkLimit = 4.0;
@@ -498,10 +525,10 @@ MoveResult QcEntityMotion::step(const Steering &steering, BodySize size, const Q
 {
     // A body that treads on powder snow stands on it unless it sneaks (decision E-1505).
     const QcTreadingWorld treading(world, position.y);
-    const QcBlockAccess &blocks = steering.treads && !steering.keepsToEdges ? static_cast<const QcBlockAccess &>(treading) : world;
+    const QcBlockAccess &blocks = standsOnSnow(steering) ? static_cast<const QcBlockAccess &>(treading) : world;
     const QcAabb body = boxAt(position, size.width, size.height);
     const std::optional<QcSinkingDefinition> sinking = QcSinking::inside(world, body);
-    climbing = !inWater && (touchesClimbable(blocks, body) || (steering.climbsWalls && clingsToWall(blocks, body)));
+    climbing = !inWater && climbsAt(steering, blocks, body);
     const double inside = slowdownInside(blocks, body) * (sinking ? sinking->speed : 1.0);
     slowed = inside < 1.0 || sinking.has_value();
     // Depth strider brings the water's acceleration towards the ground's (decision E-1474).
@@ -513,15 +540,13 @@ MoveResult QcEntityMotion::step(const Steering &steering, BodySize size, const Q
     const double blend = std::min(1.0, acceleration * dt) * (1.0 - keep);
     // Thick liquids (lava) slow every movement inside them, cobwebs too, and mud slows walking on it.
     const double liquid = inWater ? liquidFactorAt(blocks, blockContaining(position + QcVec3{0.0, 0.4, 0.0})) : 1.0;
-    const double factor = liquid * inside * (steering.surfaceSpeed > 0.0 ? steering.surfaceSpeed : ground.speed);
+    const double factor = liquid * inside * surfaceFactor(steering, ground);
     velocity.x += (steering.wish.x * steering.speed * factor - velocity.x) * blend;
     velocity.z += (steering.wish.z * steering.speed * factor - velocity.z) * blend;
 
     velocity.y = inWater ? waterVelocityY(velocity.y, steering.jump, factor, dt) : airVelocityY(steering, size, blocks, dt);
     if (sinking) {
-        // Sinks through powder snow; a body that treads on it climbs out (decision E-1505).
-        const bool pushing = steering.wish.length() > 0.0 && pushesIntoWall(*this, steering.wish, size, blocks);
-        velocity.y = QcSinking::verticalSpeed(*sinking, velocity.y, steering.treads && (steering.jump || pushing));
+        velocity.y = sinkingVelocityY(*this, steering, size, blocks, *sinking);
     } else if (slowed) {
         // Sinks slowly through a cobweb and hardly jumps in it.
         velocity.y *= inside;
@@ -533,7 +558,7 @@ MoveResult QcEntityMotion::step(const Steering &steering, BodySize size, const Q
     }
 
     QcVec3 delta = (velocity + QcVec3{steering.push.x, 0.0, steering.push.z}) * dt;
-    // A sneaking player on the blocks stops at an edge, also in shallow water as in the role model;
+    // A sneaking player on the ground stops at an edge, also in shallow water as in the role model;
     // not when jumping, swimming up, floating or climbing.
     if (steering.keepsToEdges && onGround && !climbing && velocity.y <= 0.0) {
         const QcVec3 kept = keptOnEdge(body, delta, blocks);
