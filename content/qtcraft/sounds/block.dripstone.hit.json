@@ -1,0 +1,37 @@
+{
+    "name": "block.dripstone.hit",
+    "volume": 0.45,
+    "variants": 3,
+    "pitchVariation": 0.1,
+    "volumeVariation": 0.15,
+    "layers": [
+        {
+            "wave": "noise",
+            "duration": 0.008,
+            "attack": 0.0005,
+            "curve": 4,
+            "highpass": 2856,
+            "gain": 0.032
+        },
+        {
+            "wave": "noise",
+            "duration": 0.04,
+            "attack": 0.001,
+            "curve": 6,
+            "bandpass": 2190,
+            "resonance": 3,
+            "lowpass": 6569,
+            "gain": 1.0
+        },
+        {
+            "wave": "noise",
+            "duration": 0.04,
+            "attack": 0.001,
+            "curve": 5,
+            "bandpass": 571,
+            "resonance": 2,
+            "lowpass": 1714,
+            "gain": 0.5
+        }
+    ]
+}

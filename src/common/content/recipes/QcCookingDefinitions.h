@@ -38,8 +38,10 @@ struct QcBitesDefinition
     An empty cauldron (level 0) of one with \c {snow} becomes that block full when a
     \c {snowBucket} is poured in, and a level of it when it snows on it (QcSnowfall); a cauldron
     with \c {empty} (the powder snow cauldron, without \c {bottle}) becomes that block when an
-    empty bucket takes its full content, and grows by a level when it snows on it. Only \c {bottle},
-    \c {bucket} and \c {snowBucket} reach the client. */
+    empty bucket takes its full content, and grows by a level when it snows on it. The same holds
+    for \c {lava} and \c {lavaBucket} (decision E-1517); a cauldron takes lava also from a
+    stalactite above it. Only
+    \c {bottle}, \c {bucket}, \c {snowBucket} and \c {lavaBucket} reach the client. */
 struct QcCauldronDefinition
 {
     /*! Qualified item a glass bottle becomes (\c {"bottle"} in \c {"cauldron"}); empty for a
@@ -52,6 +54,10 @@ struct QcCauldronDefinition
         (\c {"snowBucket"}); empty for none. \qcshared */
     QString snow;
     QString snowBucket;
+    /*! The block of the cauldron full of lava (\c {"lava"}) and its bucket (\c {"lavaBucket"},
+        decision E-1517); empty for none. \qcshared */
+    QString lava;
+    QString lavaBucket;
     /*! The block it becomes when it is emptied (\c {"empty"}); empty for one that keeps its block
         at level 0. */
     QString empty;

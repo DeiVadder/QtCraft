@@ -118,6 +118,8 @@ private:
     // Sends the eater of food that teleports (decision E-1361) to a random place near him and
     // starts the cooldown of `item`.
     void teleportEater(QcServerClient &client, const QcEatTeleport &teleport, QcItemId item);
+    // Applies the fall damage of `client` landing after a fall of `height` blocks.
+    void land(QcServerClient &client, double height);
     // Reports a slide of `client` down a block to the advancements now and then.
     void noteSlide(QcServerClient &client);
     // Wears the boots of `client` after a step on soul sand or soul soil with soul speed (decision

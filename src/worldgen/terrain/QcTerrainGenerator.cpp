@@ -6,6 +6,7 @@
 #include "worldgen/caves/QcAzaleaRoots.h"
 #include "worldgen/caves/QcCaveBiomes.h"
 #include "worldgen/caves/QcCaveDecorator.h"
+#include "worldgen/caves/QcDripstoneCaves.h"
 #include "worldgen/dungeons/QcDungeonGenerator.h"
 #include "worldgen/mineshafts/QcMineshaftGenerator.h"
 #include "worldgen/strongholds/QcStrongholdGenerator.h"
@@ -106,6 +107,7 @@ QcTerrainGenerator::QcTerrainGenerator(std::shared_ptr<const QcContentRegistry> 
     m_lakes = std::make_unique<QcSurfaceLakes>(*this, m_definitions, m_content);
     m_caveBiomes = std::make_unique<QcCaveBiomes>(m_definitions, m_content->worldgen().biomes());
     m_caveDecorator = std::make_unique<QcCaveDecorator>(*m_content, *m_caveBiomes, m_seed);
+    m_dripstoneCaves = std::make_unique<QcDripstoneCaves>(*m_content, *m_caveBiomes, m_seed);
     m_azaleaRoots = std::make_unique<QcAzaleaRoots>(*this, *m_content, m_definitions, *m_caveBiomes, m_seed);
     m_warnings = m_definitions.warnings + m_villages->styles().warnings() + m_dungeons->planner().warnings()
                  + m_mineshafts->planner().warnings() + strongholds().warnings() + m_surface->planner().warnings() + m_coastalTowers->planner().warnings();
@@ -331,6 +333,7 @@ QcTerrainGenerator::Column QcTerrainGenerator::column(int x, int z) const
     }
     result.temperature = climate.temperature;
     result.humidity = climate.humidity;
+    result.continent = continent;
     result.landBiome = blended.biome;
     // Only near a border can the jittered column lie in another biome: there the next biome's
     // weight comes close to the heaviest's (weights fall with the fourth power of the distance).
@@ -674,6 +677,9 @@ std::shared_ptr<QcChunk> QcTerrainGenerator::generate(QcChunkPos pos) const
     const QList<bool> carved = carvedColumns(*chunk, columns);
     QcOreVeins::placeAll(*chunk, m_definitions.ores, columns, version());
     m_pools.placeInCaves(*chunk);
+    // The dripstone of the cave biomes (decision E-1518) in the finished caves, before the
+    // structures in them.
+    m_dripstoneCaves->build(*chunk, columns);
     // Dungeons and mine shafts after the cave pools, so their corridors open into finished caves.
     m_dungeons->build(*chunk);
     m_mineshafts->build(*chunk);

@@ -15,6 +15,7 @@ target_sources(qc_common PRIVATE
     blockrules/QcBlockRules.h blockrules/QcBlockRules.cpp
     blockrules/QcChorusRules.h blockrules/QcChorusRules.cpp
     blockrules/QcChorusSketch.h blockrules/QcChorusSketch.cpp
+    blockrules/QcDripstoneRules.h blockrules/QcDripstoneRules.cpp
     blockrules/QcPortalShapes.h blockrules/QcPortalShapes.cpp
     blockrules/QcRails.h blockrules/QcRails.cpp
     blockrules/QcSafeStand.h blockrules/QcSafeStand.cpp
@@ -27,6 +28,7 @@ target_sources(qc_common PRIVATE
     content/blockbehaviour/QcCavePlantDefinition.h
     content/blockbehaviour/QcCavePlantParser.h content/blockbehaviour/QcCavePlantParser.cpp
     content/blockbehaviour/QcChorusDefinition.h
+    content/blockbehaviour/QcDripstoneDefinition.h
     content/blockbehaviour/QcFireDefinition.h
     content/blockbehaviour/QcHangingDefinition.h
     content/blockbehaviour/QcHangingParser.h content/blockbehaviour/QcHangingParser.cpp

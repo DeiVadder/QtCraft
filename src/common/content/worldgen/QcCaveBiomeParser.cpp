@@ -114,7 +114,8 @@ QcCaveBiomeDefinition parse(const QJsonObject &json, QcJsonFieldReader &reader, 
 {
     QcCaveBiomeDefinition cave;
     cave.cave = true;
-    cave.humidity = reader.number(u"humidity"_s, 1.0, 0.0, 1.0);
+    cave.humidity = reader.number(u"humidity"_s, 0.0, 0.0, 1.0);
+    cave.continentalness = reader.number(u"continentalness"_s, QcCaveBiomeDefinition::lowestContinent, QcCaveBiomeDefinition::lowestContinent, 2.0);
     cave.minDepth = reader.integer(u"minDepth"_s, cave.minDepth, 0, 384);
     cave.maxDepth = reader.integer(u"maxDepth"_s, cave.maxDepth, cave.minDepth, 384);
     cave.replaces = names(json.value(u"replaces"_s), reader, packNamespace);
@@ -131,6 +132,9 @@ QcCaveBiomeDefinition parse(const QJsonObject &json, QcJsonFieldReader &reader, 
         cave.pools = parsePools(object, nested, packNamespace);
     });
     reader.nestedObject(u"trees"_s, [&](const QJsonObject &, QcJsonFieldReader &nested) { cave.trees = parseTrees(nested, packNamespace); });
+    reader.nestedObject(u"dripstone"_s, [&](const QJsonObject &, QcJsonFieldReader &nested) {
+        cave.dripstone = {nested.name(u"block"_s, packNamespace), nested.name(u"pointed"_s, packNamespace)};
+    });
     return cave;
 }
 

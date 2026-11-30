@@ -8897,3 +8897,88 @@ Werte (Quelle überall: das Vorbild, Java 1.21, `VillagerTrades.LIBRARIAN`, aus 
 - **Vorbild (sicher):** 14 Leben, 0,75 × 0,42; spawnt im Wasser der Üppigen Höhle (Gewicht 10, Gruppe 4–6, eigene Obergrenze 5), an Land trocknet er nach 5 min aus (`airSeconds` 300), Fang mit dem Wassereimer, Zucht mit dem Eimer Tropenfisch.
 - **Hier:** Wassertier mit `airSeconds` 300 und Spawn im Wasser der Höhle (`caves`, Biom `lush_caves`, Gruppe bis 4, weil der Inhalt höchstens 4 zulässt, Gewicht 10; Wassertiere spawnen ohnehin nur im Wasser); Eimer `axolotl_bucket`; Zucht mit Kabeljau- oder Lachseimer (Tropenfische gibt es nicht; der nächste Fischeimer). Rosa (Vorbild „lucy“).
 - **Offen:** die Farben wild, gold, cyan und das seltene Blau (1/1200 bei der Zucht) samt Farbe im Eimer, Totstellen mit Regeneration, Jagd auf Wassertiere und die Hilfe gegen Ertrunkene, das Laufen an Land am Grund; sie brauchen eine Farbvariante je Wesen (gespeichert, gesendet, im Eimer) und eigenes Verhalten.
+
+## E-1515 Tropfsteinblock und spitzer Tropfstein: Blöcke und Aussehen (Paket 101.3) — `dripstone_block.json`, `pointed_dripstone.json`, `QcTextureCavePatterns` — `QcTexturePattern::DripstoneSpike`, `QcTexturePattern::DripstoneMerge`
+
+- **Tropfsteinblock** `dripstone_block`: voller Block, Spitzhacke nötig, Rezept 2 × 2 spitzer Tropfstein → 1 Block. Textur `flow_bands` in Braun (eigene Farben, Vorbild ähnlich).
+- **Spitzer Tropfstein** `pointed_dripstone`: Zustände `tip_direction` (`up`, `down`) und `thickness` (`tip`, `tip_merge`, `frustum`, `middle`, `base`) wie im Vorbild; Form `pointed_dripstone` mit zwei dünnen gekreuzten Platten je Zustand (keine `cross`-Form, die im Wind schwankt), Kollision und Ziel aus den Kästen des Vorbilds. Texturen als Kacheln (`"tiles"`): `pointed_dripstone` 4 × 2 (Spalte Dicke, Zeile Richtung), `pointed_dripstone_merge` 1 × 2; Muster `dripstone_spike`/`dripstone_merge` (`QcTextureCavePatterns`): ein Zapfen, der sich zur Spitze verjüngt, Rillen in der Zweitfarbe, an den Seiten dunkler.
+- **Töne** `block.dripstone.*`: die Tuff-Töne mit um 12 % höheren Filterfrequenzen (eigene; das Vorbild hat eigene Tropfstein-Töne).
+
+| Wert | alt | neu | Quelle |
+|---|---|---|---|
+| Härte Tropfsteinblock | – | 1,5 | Vorbild 1,5 |
+| Explosionsfestigkeit Tropfsteinblock | – | 1,0 | Vorbild 1,0 |
+| Werkzeug Tropfsteinblock | – | Spitzhacke nötig | Vorbild `requiresCorrectToolForDrops` |
+| Härte spitzer Tropfstein | – | 1,5 | Vorbild 1,5 |
+| Explosionsfestigkeit spitzer Tropfstein | – | 3,0 | Vorbild 3,0 |
+| Werkzeug spitzer Tropfstein | – | keins nötig | Vorbild |
+| Kollision Spitze / Spitze verwachsen | – | 6 × 11 / 6 × 16 Pixel breit × hoch | Vorbild `TIP_SHAPE_UP/DOWN` (5,0,5,11,11,11), `TIP_MERGE_SHAPE` (5,0,5,11,16,11) |
+| Kollision Kegelstumpf / Mitte / Wurzel | – | 8 / 10 / 12 Pixel breit | Vorbild `FRUSTUM_SHAPE` (4…12), `MIDDLE_SHAPE` (3…13), `BASE_SHAPE` (2…14) |
+| Rezept | – | 4 → 1 | Vorbild `dripstone_block` aus 4 `pointed_dripstone` |
+
+- **Abweichungen:** kein Versatz des Zapfens in der Zelle (Vorbild: zufälliger XZ-Versatz), kein wassergefluteter Zustand (`waterlogged`), keine Tropfen-Teilchen und keine Tropf-Töne.
+
+## E-1516 Spitzer Tropfstein: Richtung, Dicke, Halt, Platzierung (Paket 101.3) — `QcDripstoneDefinition`, `QcDripstoneRules` — `QcBlockRules::placement`, `QcBlockRules::connectedState`, `QcBlockRules::isSupported`, `QcBlockSerializer`, `QcProtocol::version`
+
+- Neues Blockfeld `"dripstone": {"block", "water", "lava", "mud", "clay"}` (`QcDripstoneDefinition`); ein Block mit `block` ist spitzer Tropfstein. Nur `block` geht an den Client (Platzierung und Verbindung rechnet er mit denselben Regeln vorher).
+- `QcDripstoneRules` (gemeinsam): Richtung aus `tip_direction`, Dicke aus den Nachbarn wie `calculateDripstoneThickness` des Vorbilds (vorne ein Zapfen der Gegenrichtung: Spitze bzw. verwachsene Spitze; vorne nichts der eigenen Richtung: Spitze; vorne eine Spitze: Kegelstumpf; hinten ein Zapfen der eigenen Richtung: Mitte, sonst Wurzel). Eine verwachsene Spitze bleibt verwachsen, solange ihr Gegenstück da ist. Halt: volle feste Fläche hinter dem Zapfen oder ein Zapfen derselben Richtung; ein nicht geladener Nachbar hält immer.
+- **Platzierung:** Blick nach oben (Neigung > 0) → hängt (Stalaktit), sonst steht er (Stalagmit); hat diese Richtung keinen Halt, die andere; die Spitze verwächst mit einer Spitze davor (`getStateForPlacement`).
+- **Protokoll 128 (next free):** `cauldron.lavaBucket` und `dripstone.block` in der Block-Serialisierung. **Hinweis:** 126 ist in `dev`, 127 ist für 101.2 (PC) reserviert; beim Mergen prüfen.
+
+## E-1517 Tropfen, Wachsen, Fallen, Lavakessel (Paket 101.3) — `QcDripstoneGrowth`, `lava_cauldron.json`, `QcCauldronDefinition::lava`, `QcBlockDefinition::landingDamageMax` — `QcPlantGrowth::randomTick`, `QcBlockSimulation::processUpdate`, `QcServerFallingBlocks`, `QcPlayerHealth::land`, `QcServerKitchen::useSnow`, `QcHandActions`, `QcCookingParser::parseCauldron`
+
+- **Zufallsticks** (`QcDripstoneGrowth`, über `QcPlantGrowth`): nur der erste Block eines Stalaktiten (über ihm kein Tropfstein) handelt, mit zwei Ziehungen wie im Vorbild (Tropfen, dann Wachsen).
+- **Tropfen:** eine Quelle von `water` oder `lava` zwei Blöcke über dem ersten Block (über dem Block, an dem er hängt) tropft durch die Spitze (der Stalaktit höchstens 11 lang) in den ersten Kessel bis 11 Blöcke darunter, durch Luft und Blöcke ohne Kollision, die keine Flüssigkeit sind. Wasser hebt einen Wasserkessel (auch einen leeren) um eine Stufe; Lava macht aus einem leeren Kessel den Lavakessel, voll. `mud` dort trocknet zu `clay`. Welche Flüssigkeit ein Kessel nimmt, folgt aus dem Eimer der Flüssigkeit (`flow.bucket`) gegen `bucket` bzw. `lavaBucket` des Kessels.
+- **Wachsen:** unter `block` mit einer Wasserquelle darüber, wenn die Spitze höchstens 7 Blöcke weit ist und vor ihr Luft oder eine Stalagmitenspitze liegt: halb so oft der Stalaktit um einen Block, sonst der Stalagmit darunter (bis 10 Blöcke tiefer: seine Spitze wächst, oder auf einem Boden mit Halt entsteht ein neuer, nicht über Wasser); Spitzen, die sich treffen, verwachsen.
+- **Fallen:** ein Stalaktit ohne Halt fällt als fallender Block (ohne `falls`, das hieße wie Sand), die Blöcke unter ihm folgen über ihre Nachbar-Updates; ein Stalagmit ohne Halt bricht wie andere Blöcke ohne Halt. Ein gelandeter Block wird nur gesetzt, wo er Halt hat, sonst fällt er als Item; abgenutzt (bei leerem `wearsInto` zerbrochen) wird beim Landen nur noch ein Amboss (`opensAnvil`), bisher jeder Block mit Landeschaden. Neues Feld `landingDamageMax` (Obergrenze des Landeschadens, Standard 40).
+- **Stalagmit:** wer auf die Spitze eines Stalagmiten fällt, fällt 2,5 Blöcke weiter und nimmt doppelten Schaden, ohne die Höhe abzurunden (`QcPlayerHealth::land`, Vorbild `fallOn`: `causeFallDamage(fallDistance + 2.5F, 2.0F, …)`).
+- **Lavakessel** `lava_cauldron`: leuchtet 15, Kontaktschaden 3 wie Lava (ohne Anzünden: `setsAlight` verlangt einen Block, in dem man steht; Abweichung), ein Zustand `level` 3 (für den Vergleicher), `"cauldron": {"bucket": "lava_bucket", "empty": "cauldron"}`. Der Wasserkessel nennt `"lava": "lava_cauldron", "lavaBucket": "lava_bucket"`: ein Lavaeimer füllt einen leeren Kessel ganz, ein leerer Eimer nimmt den Lavakessel (`QcServerKitchen::useSnow` für Schnee und Lava, `QcCookingParser::parseCauldron` prüft beide Paare).
+
+| Wert | alt | neu | Quelle |
+|---|---|---|---|
+| Wachstumschance je Zufallstick | – | 0,011 | Vorbild `GROWTH_PROBABILITY_PER_RANDOM_TICK` 0,011 |
+| Tropfchance Wasser / Lava | – | 0,17578125 / 0,05859375 | Vorbild `WATER_TRANSFER_PROBABILITY_PER_RANDOM_TICK` / `LAVA_…` |
+| Länge beim Wachsen | – | 7 | Vorbild `MAX_GROWTH_LENGTH` 7 |
+| Stalagmit-Suche beim Wachsen | – | 10 | Vorbild `MAX_STALAGMITE_SEARCH_RANGE_WHEN_GROWING` 10 |
+| Länge und Kesselabstand beim Tropfen | – | 11 / 11 | Vorbild `MAX_SEARCH_LENGTH_WHEN_CHECKING_DRIP_TYPE` 11, `MAX_SEARCH_LENGTH_BETWEEN_STALACTITE_TIP_AND_CAULDRON` 11 |
+| Schaden fallender Stalaktit | – | 6 je Block, höchstens 6 | Vorbild `setHurtsEntities(max(1 + Länge, 6), …)`: je Block und höchstens die Länge, mindestens 6 |
+| Stalagmit-Fall | – | +2,5 Blöcke, × 2 | Vorbild `fallOn` |
+| Lavakessel Licht | – | 15 | Vorbild 15 |
+
+- **Abweichungen:** der Kessel füllt sich sofort, nicht nach der Verzögerung des Vorbilds (50 Ticks plus Fallstrecke); längere fallende Stalaktiten schaden nicht mehr als 6 (Vorbild bis zur Länge); jeder Block des fallenden Stalaktiten schadet einzeln, die Unverwundbarkeit nach einem Treffer begrenzt das; Wesen nehmen keinen Fallschaden (bei uns allgemein), also auch keinen vom Stalagmiten; keine Tropfen-Teilchen.
+
+## E-1518 Tropfsteinhöhle als Höhlenbiom (Paket 101.3, Oberwelt-Version 4) — `QcDripstoneCaves`, `QcLargeDripstone`, `QcDripstoneCluster`, `QcDripstonePatch`, `QcDripstoneCanvas`, `QcFeatureRandom`, `QcCaveDripstone`, `dripstone_caves.json` — `QcCaveBiomes`, `QcCaveBiomeDefinition::continentalness`, `QcCaveBiomeParser`, `QcTerrainColumn::continent`, `QcTerrainGenerator::generate`
+
+- **Biom:** `dripstone_caves` ist ein Höhlenbiom nach E-1495 (`biomes/dripstone_caves.json`, `firstVersion` 4). Das Objekt `"cave"` kennt dafür allgemein `"continentalness"`: eine Spalte passt, wenn ihr Kontinentwert (`QcTerrainColumn::continent` = `QcTerrainGenerator::continentAt`, die Kontinentalität des Vorbilds) ihn erreicht; wie `"humidity"` ist er wahlfrei (fehlt er, passt jede Spalte; `humidity` hat dafür jetzt den Standard 0 statt 1, die Üppige Höhle nennt ihren Wert selbst). Tiefe wie die Üppige Höhle 25–115 Blöcke des Vorbilds unter der Oberfläche (beide Vorbild-Biome: Tiefe 0,2–0,9). Das neue Teilobjekt `"dripstone"` (`block`, `pointed`, `QcCaveDripstone`) lässt in den Zellen des Bioms Tropfstein wachsen, im Gestein von `replaces`; `QcCaveBiomes::at` und `biomeAtBlock` antworten mit dem Biom (Anzeige, Wesen, Fortschritte). Passen Üppige Höhle und Tropfsteinhöhle beide, gewinnt das erste Biom des Inhalts (wie E-1495).
+- **Ablauf je Chunk** nach den Höhlen, dem Tiefengestein, den Erzen und den Höhlenbecken, vor Verliesen und Minenschächten, nur ab Version 4 (1–3 bitgleich, das Biom kennt nur Version 4): liegt keine Spalte des Chunks unter einem Höhlenbiom (`QcCaveBiomes::band`), nichts; sonst je Biom mit `"dripstone"` mit einer Ziehungsfolge je Chunk (`QcFeatureRandom`, `qcMixSeed`) die Versuche des Vorbilds an Zufallszellen über die ganze Höhe, jeder in einer offenen Zelle (Luft oder Wasser) im Biom: großer Tropfstein, dann Tropfsteingruppen, dann spitzer Tropfstein.
+- **Großer Tropfstein** (`LargeDripstoneFeature`): Boden und Decke bis 30 Blöcke, Höhle mindestens 4 hoch; Radius zufällig von 3 bis 0,33 × Höhe (höchstens 19, hier 7); je eine Säule an der Decke und am Boden, in den Stein zurückgeschoben, bis ein Kreis ihres Radius im Stein liegt (sonst halber Radius), Höhe nach `getDripstoneHeight`; breite, stumpfe Säulen neigt ein Wind.
+- **Tropfsteingruppe** (`DripstoneClusterFeature`): Radien 2–8 je Achse (hier höchstens 7), je Spalte Boden und Decke bis 12, Schichten von 2–4 Tropfsteinblöcken, Zapfen bis Höhe 3–6 (in der Mitte länger), Stalagmit ±1 zum Stalaktiten, Becken mit Wasser nach der Nässe, sich treffende Zapfen verwachsen zur Hälfte.
+- **Spitzer Tropfstein** (`PointedDripstoneFeature`): je Versuch 1–5 Zapfen um den Versuch verstreut, je einer an einer Decke (nach unten) oder einem Boden (nach oben), 1 oder 2 Blöcke lang, mit einem kleinen Fleck Tropfsteinblock im Gestein dahinter.
+- **Alles im eigenen Chunk:** die Mitte eines großen Tropfsteins und einer Gruppe rückt so weit von den Chunkrändern, dass sie hineinpasst; Zellen außerhalb liest der Chunk als Gestein, das nichts annimmt. So entscheidet jeder Chunk aus seinen eigenen fertigen Höhlen, Nachbarn warten nicht aufeinander und es gibt keine Nähte (Abweichung: das Vorbild schreibt in die 3 × 3 Chunks um den Ursprung).
+
+| Wert | alt | neu | Quelle |
+|---|---|---|---|
+| Kontinent (`continentalness`) | – | ≥ 0,4 | Vorbild `dripstone_caves` Kontinentalität 0,8–1,0, das oberste Stück des Landesinneren; unser Kontinentwert hat eine andere Spanne (gemessen Seed 7: Median des Landes 0,11, 90-%-Punkt 0,40, 99-%-Punkt 0,63; ≥ 0,8 träfe 0,1 % des Landes), 0,4 gibt die obersten rund 10 % des Landes (eigene Wahl) |
+| Tiefe | – | 25–115 Blöcke des Vorbilds unter der Oberfläche, umgerechnet nach E-1480 | Vorbild Tiefe 0,2–0,9 wie `lush_caves`; dieselben Werte wie E-1495 |
+| Versuche großer Tropfstein | – | 8–38 je Chunk | Vorbild 10–48 über −64…256; × 255/320 für unsere Höhe 0…255 (gleich viele je Block Höhle) |
+| Versuche Tropfsteingruppe | – | 38–77 je Chunk | Vorbild 48–96, × 255/320 |
+| Versuche spitzer Tropfstein | – | 153–204 × 1–5 Zapfen | Vorbild 192–256 × 1–5, × 255/320 |
+| Streuung spitzer Tropfstein | – | normal σ 3 (±10) quer, σ 0,6 (±2) hoch | Vorbild `random_offset` `ClampedNormalInt(0, 3, −10, 10)`, `(0, 0,6, −2, 2)` |
+| Länger / Fleck / Ring 2 / Ring 3 | – | 0,2 / 0,7 / 0,5 / 0,5 | Vorbild `PointedDripstoneConfiguration` |
+| Großer Tropfstein: Suche, Radius, Verhältnis | – | 30, 3–19 (hier ≤ 7), 0,33 | Vorbild `large_dripstone` |
+| Höhenmaßstab, Stumpfheit oben/unten | – | 0,4–2,0, 0,3–0,9 / 0,4–1,0 | Vorbild |
+| Wind | – | 0–0,3, ab Radius 4 und Stumpfheit 0,6 | Vorbild |
+| Gruppe: Suche, Höhe, Radius | – | 12, 3–6, 2–8 (hier ≤ 7) | Vorbild `dripstone_cluster` |
+| Gruppe: Höhenunterschied, Abweichung, Schicht | – | 1, 3, 2–4 | Vorbild |
+| Gruppe: Dichte, Nässe | – | 0,3–0,7, normal 0,3 σ 0,1 (0,1–0,9) | Vorbild |
+| Gruppe: Chance am Rand, Randabstand, Mittenabstand | – | 0,1, 3, 8 | Vorbild |
+| Gestein (`replaces`) | – | Stein, Tiefenschiefer, Granit, Tuff | Vorbild `base_stone_overworld` (Stein, Granit, Diorit, Andesit, Tuff, Tiefenschiefer; ohne Diorit und Andesit, die es nicht gibt) |
+
+- **Abweichungen:** Radien höchstens 7 statt 19 bzw. 8 (der Chunk); kein großes Kupfererz und keine Ertrunkenen der Tropfsteinhöhle; keine Tropfstein-Musik und keine eigenen Nebelfarben; der Zufall des Vorbilds (Java `RandomSource`) ist durch eine eigene stabile Folge ersetzt.
+
+## E-1519 Vorführstation, Handbuch, Tests und Aufnahmen (Paket 101.3) — `dripstone_station.json`, `test_dripstone`, `test_dripstone_caves` — `QcProtocol::version`
+
+- **Station `dripstone_station`** (Showcase, Reihenfolge 129, 11 × 7): unter einem Steindach zwei Stalaktiten an Tropfsteinblöcken, über dem einen ein Becken mit Wasser, über dem anderen eines mit Lava, darunter je ein leerer Kessel (der erste füllt sich mit der Zeit mit Wasser, der zweite mit Lava); daneben ein Stalaktit und ein Stalagmit, zur Säule verwachsen (Wurzel, Kegelstumpf, verwachsene Spitze); Truhe mit spitzem Tropfstein, Tropfsteinblöcken, Eimern, Wasser- und Lavaeimer und Kesseln; Schilder. Die Vorführwelt hat die Spielregel `randomTicks` aus (E-295); Tropfen hängt am Zufallstick wie beim Vorbild, also füllen sich die Kessel erst mit `/gamerule randomTicks true` (das Schild der Wasserseite sagt es).
+- **Handbuch:** Abschnitt „Tropfsteinhöhlen“ im Kapitel Bergbau, Namen in `en.json`/`de.json`, Beschreibungen in `en.handbook.json`/`de.handbook.json`; `docs/handbook` neu erzeugt.
+- **Tests:** `test_dripstone` (Daten, Platzierung und Dicke, Tropfen von Wasser, Lava, Schlamm, Wachsen und Verwachsen, Fallen, Stalagmit-Fall, Lavaeimer und Kessel), `test_dripstone_caves` (Höhlenbiom mit `dripstone` und `continentalness`, `QcCaveBiomes::at` tief unter dem Landesinneren, nicht nahe der Oberfläche und nicht in Version 3, Tropfstein in Höhlen im Landesinneren, jeder Zapfen gehalten und mit Spitze, Version 3 ohne, gleiche Erzeugung, Anteil des Bioms am Land).
+- **Bilder zur Abnahme:** `docs/screenshots/101-3-dripstone-cave.jpg` (Tropfsteinhöhle, Seed 42 bei 175 36 −225, Nachtsicht, Blickrichtung 0°), `101-3-large-dripstone.jpg` (dieselbe Stelle, Blickrichtung 90°: großer Tropfstein links, Säulen und Gruppen), `101-3-cauldron-drip.jpg` (Station nach `/gamerule randomTicks true` und 48 000 Ticks: Kessel mit Wasser und Lava unter den Stalaktiten), `101-3-station.jpg` (Station von oben).

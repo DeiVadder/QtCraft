@@ -9,6 +9,7 @@
 #include "common/world/QcBlockAccess.h"
 #include "server/core/QcServerLimits.h"
 #include "server/plants/QcCropGrowth.h"
+#include "server/plants/QcDripstoneGrowth.h"
 
 #include <QList>
 #include <QRandomGenerator>
@@ -31,7 +32,8 @@ class QcServerWorld;
     ticked top block of a plant column grows one block of its kind with the chance that gives its
     \c {averageSeconds} per step, while the column is below \c {maxHeight}, the block above is
     air and the column's base still has its ground (cane: water next to it). A chorus flower
-    grows its plant at every random tick as in the role model (QcChorusSketch::growFlower).
+    grows its plant at every random tick as in the role model (QcChorusSketch::growFlower);
+    pointed dripstone drips and grows (QcDripstoneGrowth).
     Random ticks run only in loaded chunks; time a chunk spent unloaded is not made up (decision
     E-289). */
 class QcPlantGrowth
@@ -99,6 +101,7 @@ private:
     std::shared_ptr<const QcContentRegistry> m_content; // NOLINT(qc-member-access): pointer set only in the constructor
     QRandomGenerator m_random; // NOLINT(qc-member-access): the random source; every use draws from it
     QcCropGrowth m_crops;
+    QcDripstoneGrowth m_dripstone;
     int m_randomTicksPerSection = randomTicksPerSection;
     // Every state id of every block with random ticks.
     QSet<QcBlockId> m_growing;

@@ -69,16 +69,28 @@ struct QcCaveTrees
     double perChunk = 0.0;
 };
 
+/*! \brief Dripstone a cave biome grows in its caves (the dripstone caves, decision E-1518): large
+    columns of \c {block}, clusters of it on floors and ceilings with spikes of \c {pointed} and
+    small water pools, and patches of spikes, in the rock the biome \c {replaces}. An empty
+    \c {block} grows none. \qcfields */
+struct QcCaveDripstone
+{
+    QString block;
+    QString pointed;
+};
+
 /*! \brief What makes a biome a cave biome (the biome's \c {"cave"} object, decision E-1495): it
-    lies under columns whose climate humidity reaches \c {humidity}, from \c {minDepth} to
+    lies under columns whose climate humidity reaches \c {humidity} and whose continent value
+    reaches \c {continentalness} (the role model's multi-noise parameters), from \c {minDepth} to
     \c {maxDepth} blocks of the role model below the surface (converted to the height of this
     world, decision E-1480); the climate never chooses it for a surface. Its floors and ceilings
-    get covers, hanging plants, clay pools and trees; \c {replaces} names the rock they lay over.
-    \qcfields */
+    get covers, hanging plants, clay pools, trees and dripstone; \c {replaces} names the rock they
+    lay over. \qcfields */
 struct QcCaveBiomeDefinition
 {
     bool cave = false;
-    double humidity = 1.0;
+    double humidity = 0.0;
+    double continentalness = lowestContinent;
     int minDepth = 25;
     int maxDepth = 115;
     QStringList replaces;
@@ -87,4 +99,9 @@ struct QcCaveBiomeDefinition
     QcCaveHanging hanging;
     QcCavePools pools;
     QcCaveTrees trees;
+    QcCaveDripstone dripstone;
+
+    /*! The lowest continent value a cave biome may ask for: below the deepest ocean, so a biome
+        without \c {continentalness} takes any column. */
+    static constexpr double lowestContinent = -2.0;
 };

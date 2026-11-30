@@ -1,0 +1,48 @@
+{
+    "name": "pointed_dripstone",
+    "sound": "dripstone",
+    "shape": "pointed_dripstone",
+    "render": "cutout",
+    "opaque": false,
+    "lightOpacity": 0,
+    "hardness": 1.5,
+    "blastResistance": 3.0,
+    "landingDamage": 6.0,
+    "landingDamageMax": 6.0,
+    "states": {
+        "tip_direction": [
+            "up",
+            "down"
+        ],
+        "thickness": [
+            "tip",
+            "tip_merge",
+            "frustum",
+            "middle",
+            "base"
+        ]
+    },
+    "dripstone": {
+        "block": "dripstone_block",
+        "water": "water",
+        "lava": "lava",
+        "mud": "mud",
+        "clay": "clay"
+    },
+    "itemTexture": "pointed_dripstone_1_1",
+    "textures": {
+        "all": "pointed_dripstone_1_1",
+        "slots": {
+            "down_tip": "pointed_dripstone_0_0",
+            "down_frustum": "pointed_dripstone_1_0",
+            "down_middle": "pointed_dripstone_2_0",
+            "down_base": "pointed_dripstone_3_0",
+            "down_tip_merge": "pointed_dripstone_merge_0_0",
+            "up_tip": "pointed_dripstone_0_1",
+            "up_frustum": "pointed_dripstone_1_1",
+            "up_middle": "pointed_dripstone_2_1",
+            "up_base": "pointed_dripstone_3_1",
+            "up_tip_merge": "pointed_dripstone_merge_0_1"
+        }
+    }
+}

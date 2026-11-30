@@ -286,6 +286,22 @@ void writeShape(QDataStream &stream, const QcShapeDefinition &shape)
         && factor(sinking.climbSpeed, 0.0, QcSinkingDefinition::maxClimbSpeed);
 }
 
+// The groups a block connects to (at most 16); std::nullopt on bad data.
+[[nodiscard]] std::optional<QStringList> connectGroups(QDataStream &stream)
+{
+    const std::optional<quint32> count = QcStreamLimits::readCount(stream, 16);
+    if (!count) {
+        return std::nullopt;
+    }
+    QStringList groups;
+    for (quint32 i = 0; i < *count; ++i) {
+        QString group;
+        stream >> group;
+        groups.append(group);
+    }
+    return groups;
+}
+
 // The block with its trailing fields (placement, connections, storage, flow) read and the whole block
 // checked; std::nullopt on bad data.
 [[nodiscard]] std::optional<QcBlockDefinition> withBehaviour(QDataStream &stream, QcBlockDefinition block)
@@ -295,17 +311,11 @@ void writeShape(QDataStream &stream, const QcShapeDefinition &shape)
     quint8 support = 0;
     stream >> block.itemTexture >> lightLevel >> block.climbable >> block.toggles >> block.hops >> block.door >> block.bed >> facingRule >> support
         >> block.connectGroup;
-    const std::optional<quint32> groupCountRead = QcStreamLimits::readCount(stream, 16);
-    if (!groupCountRead) {
+    const std::optional<QStringList> groups = connectGroups(stream);
+    if (!groups) {
         return std::nullopt;
     }
-    const quint32 groupCount = *groupCountRead;
-
-    for (quint32 i = 0; i < groupCount; ++i) {
-        QString group;
-        stream >> group;
-        block.connectsTo.append(group);
-    }
+    block.connectsTo = *groups;
 
     qint32 containerSlots = 0;
     qint32 containerColumns = 0;
@@ -320,7 +330,9 @@ void writeShape(QDataStream &stream, const QcShapeDefinition &shape)
     qint32 biteFood = 0;
     qint32 campfireSlots = 0;
     stream >> signLines >> signLength;
-    stream >> block.floats >> biteFood >> campfireSlots >> block.cauldron.bottle >> block.cauldron.bucket >> block.cauldron.snowBucket;
+    stream >> block.floats >> biteFood >> campfireSlots >> block.cauldron.bottle >> block.cauldron.bucket >> block.cauldron.snowBucket
+        >> block.cauldron.lavaBucket;
+    stream >> block.dripstone.block;
     block.sign = {signLines, signLength};
     block.bites.food = biteFood;
     block.campfire.slotCount = campfireSlots;
@@ -425,7 +437,9 @@ void writeBlock(QDataStream &stream, const QcBlockDefinition &block, const QcSha
     // What makes the use button act on the block: a lily pad aims at liquids, cake and a lit campfire
     // take the use instead of food being eaten, a cauldron takes its bottle instead of it being drunk.
     stream << block.floats << static_cast<qint32>(block.bites.food) << static_cast<qint32>(block.campfire.slotCount);
-    stream << block.cauldron.bottle << block.cauldron.bucket << block.cauldron.snowBucket;
+    stream << block.cauldron.bottle << block.cauldron.bucket << block.cauldron.snowBucket << block.cauldron.lavaBucket;
+    // Pointed dripstone: the client places it by the same rules (decision E-1516).
+    stream << block.dripstone.block;
     // How a hand holds its item (decision E-831).
     QcHoldSerializer::write(stream, block.hold);
     // The material and family of a building part, "<material>/<family>" (the creative tab Building

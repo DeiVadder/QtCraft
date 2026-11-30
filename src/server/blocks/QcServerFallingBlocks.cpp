@@ -3,6 +3,7 @@
 
 #include "server/blocks/QcServerFallingBlocks.h"
 
+#include "common/blockrules/QcBlockRules.h"
 #include "common/gameplay/QcAnvil.h"
 #include "common/physics/QcPhysics.h"
 #include "server/blocks/QcBlockUpdateQueue.h"
@@ -70,7 +71,7 @@ double QcServerFallingBlocks::landingDamage(const QcBlockDefinition &definition,
 {
     // As in the reference: the blocks fallen beyond the first, rounded up.
     const double steps = std::ceil(fallen - 1.0);
-    return steps <= 0.0 ? 0.0 : std::min(std::floor(definition.landingDamage * steps), QcBlockDefinition::landingDamageLimit);
+    return steps <= 0.0 ? 0.0 : std::min(std::floor(definition.landingDamage * steps), definition.landingDamageMax);
 }
 
 void QcServerFallingBlocks::hurtBodies(const QcFallingBlockManager::Landing &landing)
@@ -105,9 +106,10 @@ void QcServerFallingBlocks::hurtBodies(const QcFallingBlockManager::Landing &lan
 
 QcBlockId QcServerFallingBlocks::wornOnLanding(QcBlockId block, double fallen)
 {
-    // As in the reference: only a fall that would hurt wears it, with 5 % per block fallen (rounded up).
+    // As in the reference: only an anvil wears, only in a fall that would hurt, with 5 % per block
+    // fallen (rounded up).
     const QcBlockDefinition &definition = m_state.content().block(block);
-    if (landingDamage(definition, fallen) <= 0.0 || m_state.random().generateDouble() >= QcAnvil::landingWearPerBlock * std::ceil(fallen)) {
+    if (!definition.opensAnvil || landingDamage(definition, fallen) <= 0.0 || m_state.random().generateDouble() >= QcAnvil::landingWearPerBlock * std::ceil(fallen)) {
         return block;
     }
     const std::optional<QcBlockId> next = definition.wearsInto.isEmpty() ? std::nullopt : m_state.content().blockId(definition.wearsInto);
@@ -136,7 +138,9 @@ void QcServerFallingBlocks::land(const QcFallingBlockManager::Landing &landing)
         boxes.append(box.moved(corner));
     }
 
-    if (placed && QcFallingBlockManager::isPassable(m_state.world(), cell) && !m_state.entities().overlapsLiving(boxes)) {
+    // A block that has no hold where it lands (a stalactite, decision E-1517) drops as items too.
+    if (placed && QcFallingBlockManager::isPassable(m_state.world(), cell) && !m_state.entities().overlapsLiving(boxes)
+        && QcBlockRules::isSupported(m_state.world(), cell, block)) {
         // Concrete powder landing in water hardens there (decision E-208).
         const std::optional<QcBlockId> replaced = m_state.world().blockAt(cell);
         const bool hardens = replaced && !definition.hardensWith.isEmpty() && m_state.content().isValidBlock(*replaced)

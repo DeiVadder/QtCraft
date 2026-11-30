@@ -32,3 +32,4 @@ qc_add_test(test_invulnerability SOURCES player/test_invulnerability.cpp fixture
 qc_add_test(test_hit_feedback SOURCES player/test_hit_feedback.cpp fixtures/QcServerTestFixture.h LIBRARIES qc_server qc_worlds TIMEOUT 120)
 qc_add_test(test_advancements SOURCES player/test_advancements.cpp fixtures/QcServerTestFixture.h LIBRARIES qc_server qc_base_content TIMEOUT 300)
 qc_add_test(test_powder_snow SOURCES player/test_powder_snow.cpp fixtures/QcPlayerUseFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server qc_clientcore TIMEOUT 180)
+qc_add_test(test_dripstone SOURCES player/test_dripstone.cpp fixtures/QcPlayerUseFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server TIMEOUT 180)

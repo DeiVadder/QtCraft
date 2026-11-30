@@ -1,0 +1,25 @@
+{
+    "name": "dripstone_caves",
+    "icon": "pointed_dripstone",
+    "mapColour": "#8a6a4f",
+    "firstVersion": 4,
+    "temperature": 0.5,
+    "humidity": 0.5,
+    "ruggedness": 0.5,
+    "surface": "stone",
+    "cave": {
+        "continentalness": 0.4,
+        "minDepth": 25,
+        "maxDepth": 115,
+        "replaces": [
+            "stone",
+            "deepslate",
+            "granite",
+            "tuff"
+        ],
+        "dripstone": {
+            "block": "dripstone_block",
+            "pointed": "pointed_dripstone"
+        }
+    }
+}

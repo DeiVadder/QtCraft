@@ -5,6 +5,7 @@
 
 #include "clientcore/textures/QcTextureArmourPatterns.h"
 #include "clientcore/textures/QcTextureBuildingPatterns.h"
+#include "clientcore/textures/QcTextureCavePatterns.h"
 #include "clientcore/textures/QcTextureCoatPatterns.h"
 #include "clientcore/textures/QcTextureCraftPatterns.h"
 #include "clientcore/textures/QcTextureDropPatterns.h"
@@ -630,6 +631,9 @@ Painter painterFor(Pattern pattern)
     }
     if (const Painter drop = qcDropPatternPainter(pattern)) {
         return drop;
+    }
+    if (const Painter cave = qcCavePatternPainter(pattern)) {
+        return cave;
     }
     const Painter armour = qcArmourPatternPainter(pattern);
     return armour ? armour : paintNoise;

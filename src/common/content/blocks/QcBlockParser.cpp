@@ -399,6 +399,8 @@ void BlockReader::readBehaviourFields()
     m_block.washable = m_reader.boolean(u"washable"_s, isCross(m_block));
     m_block.falls = m_reader.boolean(u"falls"_s, false);
     m_block.landingDamage = m_reader.number(u"landingDamage"_s, 0.0, 0.0, QcBlockDefinition::landingDamageLimit);
+    m_block.landingDamageMax = m_reader.number(u"landingDamageMax"_s, QcBlockDefinition::landingDamageLimit, 0.0,
+                                               QcBlockDefinition::landingDamageLimit);
     if (m_block.falls && (m_block.liquid || !m_block.solid)) {
         m_reader.fail(u"only solid blocks can fall"_s);
     }
@@ -584,17 +586,14 @@ void BlockReader::readNamedObjects()
     m_block.experience = QcContentFields::parseExperience(u"experience"_s, m_reader);
     m_reader.nestedObject(u"infested"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) { readInfested(nested); });
     m_reader.nestedObject(u"cauldron"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
-        m_block.cauldron.bottle = nested.name(u"bottle"_s, m_namespace);
-        m_block.cauldron.bucket = nested.name(u"bucket"_s, m_namespace);
-        m_block.cauldron.snow = nested.name(u"snow"_s, m_namespace);
-        m_block.cauldron.snowBucket = nested.name(u"snowBucket"_s, m_namespace);
-        m_block.cauldron.empty = nested.name(u"empty"_s, m_namespace);
-        const QcCauldronDefinition &cauldron = m_block.cauldron;
-        if (nested.ok() && (cauldron.bucket.isEmpty() || (cauldron.bottle.isEmpty() == cauldron.empty.isEmpty()))) {
-            nested.fail(u"a cauldron needs 'bucket' and either 'bottle' or 'empty'"_s);
-        } else if (nested.ok() && cauldron.snow.isEmpty() != cauldron.snowBucket.isEmpty()) {
-            nested.fail(u"a cauldron needs 'snow' and 'snowBucket' together"_s);
-        }
+        m_block.cauldron = QcCookingParser::parseCauldron(nested, m_namespace);
+    });
+    m_reader.nestedObject(u"dripstone"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
+        m_block.dripstone = {.block = nested.name(u"block"_s, m_namespace),
+                             .water = nested.name(u"water"_s, m_namespace),
+                             .lava = nested.name(u"lava"_s, m_namespace),
+                             .mud = nested.name(u"mud"_s, m_namespace),
+                             .clay = nested.name(u"clay"_s, m_namespace)};
     });
     m_reader.nestedObject(u"anchor"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
         m_block.anchor.charge = nested.integer(u"charge"_s, 0, 0, QcAnchorDefinition::maxCharge);

@@ -24,7 +24,7 @@ QcCaveBiomes::QcCaveBiomes(const QcTerrainDefinitions &definitions, const QList<
     for (qsizetype i = 0; i < biomes.size() && i < definitions.biomes.size(); ++i) {
         const QcCaveBiomeDefinition &cave = biomes[i].cave;
         if (cave.cave) {
-            m_biomes.append({static_cast<int>(i), cave.humidity, cave.minDepth, cave.maxDepth});
+            m_biomes.append({static_cast<int>(i), cave.humidity, cave.continentalness, cave.minDepth, cave.maxDepth});
         }
     }
 }
@@ -32,6 +32,11 @@ QcCaveBiomes::QcCaveBiomes(const QcTerrainDefinitions &definitions, const QList<
 bool QcCaveBiomes::known(const Biome &biome) const
 {
     return m_definitions.biomes[biome.index].inVersion;
+}
+
+bool QcCaveBiomes::fits(const Biome &biome, const QcTerrainColumn &column) const
+{
+    return known(biome) && column.humidity >= biome.humidity && column.continent >= biome.continentalness;
 }
 
 bool QcCaveBiomes::any() const
@@ -66,7 +71,7 @@ QcCaveBiomes::Band QcCaveBiomes::band(const QcTerrainColumn &column) const
 {
     Band whole;
     for (const Biome &biome : m_biomes) {
-        if (known(biome) && column.humidity >= biome.humidity) {
+        if (fits(biome, column)) {
             const Band own = bandOf(biome, column);
             whole = whole.top < whole.bottom ? own : Band{std::min(whole.bottom, own.bottom), std::max(whole.top, own.top)};
         }
@@ -77,7 +82,7 @@ QcCaveBiomes::Band QcCaveBiomes::band(const QcTerrainColumn &column) const
 int QcCaveBiomes::at(const QcTerrainColumn &column, int y) const
 {
     for (const Biome &biome : m_biomes) {
-        if (!known(biome) || column.humidity < biome.humidity) {
+        if (!fits(biome, column)) {
             continue;
         }
         const Band own = bandOf(biome, column);

@@ -1,0 +1,47 @@
+{
+    "name": "block.dripstone.place",
+    "volume": 0.63,
+    "variants": 3,
+    "pitchVariation": 0.08,
+    "volumeVariation": 0.15,
+    "layers": [
+        {
+            "wave": "noise",
+            "duration": 0.01,
+            "attack": 0.0005,
+            "curve": 4,
+            "highpass": 2380,
+            "gain": 0.036
+        },
+        {
+            "wave": "noise",
+            "duration": 0.07,
+            "attack": 0.001,
+            "curve": 5,
+            "bandpass": 1809,
+            "resonance": 2.5,
+            "lowpass": 5426,
+            "gain": 1.0
+        },
+        {
+            "wave": "noise",
+            "duration": 0.1,
+            "attack": 0.001,
+            "curve": 4,
+            "bandpass": 428,
+            "resonance": 2,
+            "lowpass": 1286,
+            "gain": 1.0
+        },
+        {
+            "wave": "noise",
+            "duration": 0.1,
+            "attack": 0.002,
+            "curve": 4,
+            "bandpass": 123,
+            "resonance": 1.2,
+            "lowpass": 372,
+            "gain": 0.9
+        }
+    ]
+}

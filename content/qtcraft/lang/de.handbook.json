@@ -337,6 +337,8 @@
     "chapter.qtcraft.mining": "Abbauen",
     "chapter.qtcraft.mining.breaking.text": "Halte die linke Maustaste auf einem Block in bis zu {player.reach} m Entfernung. Jeder Härtepunkt dauert mit der Hand {mining.secondsPerHardness} s; das passende Werkzeug teilt die Zeit durch sein Tempo. Abgebaute Blöcke lassen ihre Items fallen, die du aufhebst, indem du darüber läufst.",
     "chapter.qtcraft.mining.breaking.title": "Blöcke abbauen",
+    "chapter.qtcraft.mining.dripstone.text": "Weit im Landesinneren und tief unter der Oberfläche sind manche Höhlen **Tropfsteinhöhlen**: dicke Säulen aus Tropfsteinblock hängen von ihren Decken und stehen auf ihren Böden, Gruppen von Stalaktiten und Stalagmiten bedecken das Gestein um kleine Wasserbecken, und einzelne spitze Tropfsteine wachsen an jeder Wand. Ein Stalaktit unter einem Tropfsteinblock mit Wasser darüber wird langsam länger, oder der Stalagmit unter ihm wächst ihm entgegen, bis die beiden Spitzen verwachsen. Wasser oder Lava über dem Block, an dem ein Stalaktit hängt, tropft von seiner Spitze: ein Kessel bis zu elf Blöcke darunter füllt sich mit Wasser Stufe um Stufe, ein leerer mit Lava auf einmal. Schlamm über einem Stalaktiten trocknet zu Ton. Ein Stalaktit fällt, wenn sein Halt bricht, und verletzt, was er trifft, um sechs Punkte; wer auf die Spitze eines Stalagmiten fällt, stürzt zweieinhalb Blöcke tiefer und nimmt doppelten Schaden.",
+    "chapter.qtcraft.mining.dripstone.title": "Tropfsteinhöhlen",
     "chapter.qtcraft.mining.ores.text": "Eisen-, Gold- und Kupfererz lassen nicht sich selbst fallen, sondern **Rohmetall**: Roheisen, Rohgold und zwei bis fünf Stück Rohkupfer. Ein Ofen schmilzt jedes Stück zu einem Barren. Neun Stück Rohmetall ergeben einen Rohmetallblock zum Lagern, der sich wieder in neun zerlegen lässt. Kupfererz ist häufig, von tief unten bis hinauf in die Berge, Eisen liegt unterhalb der mittleren Höhen, Gold nur tief unten. Kohle, Diamanten, Lapislazuli, Smaragde und Signalstaub lassen ihre Steine und ihren Staub direkt fallen.",
     "chapter.qtcraft.mining.ores.title": "Erze und Rohmetall",
     "chapter.qtcraft.mining.tools.text": "Stein und Erze brauchen eine Spitzhacke einer bestimmten Stufe: Holz ist Stufe {qtcraft:wooden_pickaxe.toolLevel}, Stein {qtcraft:stone_pickaxe.toolLevel}, Eisen {qtcraft:iron_pickaxe.toolLevel}, Diamant {qtcraft:diamond_pickaxe.toolLevel}. Mit einem schwächeren oder keinem Werkzeug dauert der Abbau {mining.secondsPerHardnessWithoutTool} s pro Härtepunkt, und nichts fällt heraus. Werkzeuge nutzen sich mit jedem Block ab.",
@@ -837,7 +839,7 @@
     "item.qtcraft.iron_pickaxe.description": "Baut Stein und Erze ab.",
     "item.qtcraft.iron_shovel.description": "Gräbt Erde, Sand und Kies schneller. Auf die Oberseite von Gras oder Erde benutzt, macht sie einen Trampelpfad.",
     "item.qtcraft.iron_sword.description": "Eine Waffe: richtet mehr Schaden an Wesen an.",
-    "item.qtcraft.lava_bucket.description": "Gießt eine Lavaquelle aus. Brennt als Brennstoff sehr lange; der Eimer bleibt.",
+    "item.qtcraft.lava_bucket.description": "Gießt eine Lavaquelle aus oder füllt einen leeren Kessel. Brennt als Brennstoff sehr lange; der Eimer bleibt.",
     "item.qtcraft.leather.description": "Zähe Haut für Bücher; vorerst nur aus Fetzen zusammengesetzt.",
     "item.qtcraft.leather_scrap.description": "Im Ofen getrocknetes verrottetes Fleisch. Erst neun Fetzen ergeben ein Stück Leder.",
     "item.qtcraft.light_blue_dye.description": "Färbt Wolle, Glas, Terrakotta und Beton hellblau.",
@@ -1948,5 +1950,9 @@
     "item.qtcraft.axolotl_bucket.description": "Ein Axolotl in einem Wassereimer. Ausgießen setzt das Wasser und lässt den Axolotl frei.",
     "mob.qtcraft.axolotl.description": "Ein rosa Lurch im Wasser üppiger Höhlen. An Land trocknet er nach fünf Minuten aus. Fang ihn mit einem Wassereimer; ein Kabeljau- oder Lachseimer lässt zwei sich verlieben.",
     "biome.qtcraft.lush_caves.description": "Höhlen tief unter feuchtem Land: Moos, Azaleen, Höhlenranken mit Leuchtbeeren, Sporenblüten und Tonbecken mit Tropfblättern.",
-    "feature.qtcraft.azalea_tree": "Azaleenbaum"
+    "biome.qtcraft.dripstone_caves.description": "Höhlen tief unter dem Land fern vom Meer: Säulen und Gruppen aus Tropfstein, spitzer Tropfstein an Boden und Decke und kleine Wasserbecken.",
+    "feature.qtcraft.azalea_tree": "Azaleenbaum",
+    "block.qtcraft.dripstone_block.description": "Braunes Gestein der Tropfsteinhöhlen. Vier spitze Tropfsteine ergeben einen Block. Spitzer Tropfstein, der unter einem Tropfsteinblock mit Wasser darüber hängt, wächst ab und zu.",
+    "block.qtcraft.pointed_dripstone.description": "Ein Zapfen aus Tropfstein. Mit dem Blick nach oben gesetzt hängt er von der Decke, mit dem Blick nach unten steht er auf dem Boden; aufeinander gesetzte Zapfen werden länger und zur Wurzel hin dicker. Wasser über dem Block, an dem ein Stalaktit hängt, tropft in einen Kessel darunter und füllt ihn Stufe um Stufe; Lava füllt einen leeren Kessel mit Lava. Ein Stalaktit, der seinen Halt verliert, fällt und verletzt, was er trifft; wer auf die Spitze eines Stalagmiten fällt, verletzt sich mehr als bei einem Sturz.",
+    "block.qtcraft.lava_cauldron.description": "Ein Kessel voll Lava, gefüllt mit einem Lavaeimer oder von spitzem Tropfstein, der Lava tropft. Er leuchtet und verbrennt, was die Lava berührt; ein leerer Eimer nimmt sie."
 }

@@ -1,0 +1,15 @@
+{
+    "name": "dripstone_block",
+    "type": "shaped",
+    "pattern": [
+        "##",
+        "##"
+    ],
+    "key": {
+        "#": "pointed_dripstone"
+    },
+    "result": {
+        "item": "dripstone_block",
+        "count": 1
+    }
+}

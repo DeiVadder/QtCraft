@@ -18,6 +18,7 @@ QcPlantGrowth::QcPlantGrowth(std::shared_ptr<const QcContentRegistry> content, q
     : m_content(std::move(content))
     , m_random(static_cast<quint32>(seed ^ 0x6A0Fu))
     , m_crops(m_content, randomTickSeconds)
+    , m_dripstone(m_content)
 {
     for (QcBlockId id = 0; static_cast<qsizetype>(id) < m_content->stateCount(); ++id) {
         if (m_content->block(id).hasRandomTicks()) {
@@ -82,6 +83,9 @@ bool QcPlantGrowth::randomTick(const QcServerWorld &world, QcBlockPos pos, const
     }
     if (m_content->block(*block).chorus.isFlower()) {
         return growChorus(world, pos, *block, setBlock);
+    }
+    if (m_content->block(*block).dripstone.isSpike()) {
+        return m_dripstone.randomTick(world, pos, *block, m_random, setBlock);
     }
     if (!m_content->block(*block).growth.grows()) {
         return m_crops.randomTick(world, pos, *block, m_random, setBlock);

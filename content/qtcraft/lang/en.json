@@ -1430,8 +1430,16 @@
     "item.qtcraft.axolotl_bucket": "Bucket of axolotl",
     "mob.qtcraft.axolotl": "Axolotl",
     "biome.qtcraft.lush_caves": "Lush caves",
+    "biome.qtcraft.dripstone_caves": "Dripstone caves",
     "structure.qtcraft.lush_cave_station": "Lush caves: moss, azaleas, cave vines and dripleaves",
     "structure.qtcraft.lush_cave_station.moss": "Moss with moss carpets, grass, an azalea and a flowering azalea",
     "structure.qtcraft.lush_cave_station.ceiling": "Rooted dirt with hanging roots, moss with cave vines, glow berries and a spore blossom",
-    "structure.qtcraft.lush_cave_station.pool": "A clay pool with big and small dripleaves; stand on a big one and it tilts"
+    "structure.qtcraft.lush_cave_station.pool": "A clay pool with big and small dripleaves; stand on a big one and it tilts",
+    "block.qtcraft.dripstone_block": "Dripstone block",
+    "block.qtcraft.pointed_dripstone": "Pointed dripstone",
+    "block.qtcraft.lava_cauldron": "Lava cauldron",
+    "structure.qtcraft.dripstone_station": "Dripstone",
+    "structure.qtcraft.dripstone_station.water": "Water above the dripstone drips into the cauldron below (here only with /gamerule randomTicks true)",
+    "structure.qtcraft.dripstone_station.lava": "Lava drips less often and fills the empty cauldron at once",
+    "structure.qtcraft.dripstone_station.column": "A stalactite and a stalagmite merged into a column"
 }

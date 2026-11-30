@@ -121,9 +121,13 @@ Stein und Erze brauchen eine Spitzhacke einer bestimmten Stufe: Holz ist Stufe 1
 
 Eisen-, Gold- und Kupfererz lassen nicht sich selbst fallen, sondern **Rohmetall**: Roheisen, Rohgold und zwei bis fünf Stück Rohkupfer. Ein Ofen schmilzt jedes Stück zu einem Barren. Neun Stück Rohmetall ergeben einen Rohmetallblock zum Lagern, der sich wieder in neun zerlegen lässt. Kupfererz ist häufig, von tief unten bis hinauf in die Berge, Eisen liegt unterhalb der mittleren Höhen, Gold nur tief unten. Kohle, Diamanten, Lapislazuli, Smaragde und Signalstaub lassen ihre Steine und ihren Staub direkt fallen.
 
+**Tropfsteinhöhlen**
+
+Weit im Landesinneren und tief unter der Oberfläche sind manche Höhlen **Tropfsteinhöhlen**: dicke Säulen aus Tropfsteinblock hängen von ihren Decken und stehen auf ihren Böden, Gruppen von Stalaktiten und Stalagmiten bedecken das Gestein um kleine Wasserbecken, und einzelne spitze Tropfsteine wachsen an jeder Wand. Ein Stalaktit unter einem Tropfsteinblock mit Wasser darüber wird langsam länger, oder der Stalagmit unter ihm wächst ihm entgegen, bis die beiden Spitzen verwachsen. Wasser oder Lava über dem Block, an dem ein Stalaktit hängt, tropft von seiner Spitze: ein Kessel bis zu elf Blöcke darunter füllt sich mit Wasser Stufe um Stufe, ein leerer mit Lava auf einmal. Schlamm über einem Stalaktiten trocknet zu Ton. Ein Stalaktit fällt, wenn sein Halt bricht, und verletzt, was er trifft, um sechs Punkte; wer auf die Spitze eines Stalagmiten fällt, stürzt zweieinhalb Blöcke tiefer und nimmt doppelten Schaden.
+
 **Siehe auch**
 
-[Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe), [Eisenerz](blocks.md#block-qtcraft-iron_ore), [Diamanterz](blocks.md#block-qtcraft-diamond_ore), [Kupfererz](blocks.md#block-qtcraft-copper_ore), [Roheisen](items.md#item-qtcraft-raw_iron), [Rohkupfer](items.md#item-qtcraft-raw_copper)
+[Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe), [Eisenerz](blocks.md#block-qtcraft-iron_ore), [Diamanterz](blocks.md#block-qtcraft-diamond_ore), [Kupfererz](blocks.md#block-qtcraft-copper_ore), [Roheisen](items.md#item-qtcraft-raw_iron), [Rohkupfer](items.md#item-qtcraft-raw_copper), [Tropfsteinblock](blocks.md#block-qtcraft-dripstone_block), [Spitzer Tropfstein](blocks.md#block-qtcraft-pointed_dripstone), [Lavakessel](blocks.md#block-qtcraft-lava_cauldron)
 
 ### <a id="chapter-qtcraft-lush_caves"></a>Üppige Höhlen
 

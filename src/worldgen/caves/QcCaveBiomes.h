@@ -12,7 +12,8 @@ struct QcTerrainDefinitions;
 
 /*! \brief Where the cave biomes lie (decision E-1495), as the role model's biomes of the depth:
     a cave biome takes the cells of a column whose climate humidity reaches the biome's
-    \c {humidity} (the role model's vegetation noise, which has no height either), from
+    \c {humidity} (the role model's vegetation noise, which has no height either) and whose
+    continent value reaches its \c {continentalness} (decision E-1518), from
     \c {minDepth} to \c {maxDepth} blocks of the role model below the column's surface, converted
     to the heights of this world (decision E-1480). The first cave biome of the content that fits
     wins; a column fits none of them above or below their bands.
@@ -54,12 +55,15 @@ private:
     struct Biome
     {
         int index = 0;
-        double humidity = 1.0;
+        double humidity = 0.0;
+        double continentalness = 0.0;
         int minDepth = 0;
         int maxDepth = 0;
     };
 
     [[nodiscard]] bool known(const Biome &biome) const;
+    // Whether the version knows `biome` and the climate of `column` fits it.
+    [[nodiscard]] bool fits(const Biome &biome, const QcTerrainColumn &column) const;
     [[nodiscard]] static Band bandOf(const Biome &biome, const QcTerrainColumn &column);
 
     const QcTerrainDefinitions &m_definitions;

@@ -1,0 +1,11 @@
+{
+    "name": "dripstone_block",
+    "sound": "dripstone",
+    "hardness": 1.5,
+    "blastResistance": 1.0,
+    "tool": "pickaxe",
+    "toolLevel": 1,
+    "textures": {
+        "all": "dripstone_block"
+    }
+}

@@ -2153,7 +2153,7 @@ A blue stone from deep ores. It makes blue dye; traders and enchanting will want
 
 ### <a id="item-qtcraft-lava_bucket"></a>Lava bucket
 
-Pours a lava source. Burns very long as fuel; the bucket stays.
+Pours a lava source or fills an empty cauldron. Burns very long as fuel; the bucket stays.
 
 | | |
 |---|---|

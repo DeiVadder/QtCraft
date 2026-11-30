@@ -4,6 +4,7 @@
 #include "server/blocks/QcBlockSimulation.h"
 
 #include "common/blockrules/QcBlockRules.h"
+#include "common/blockrules/QcDripstoneRules.h"
 #include "common/content/registry/QcSoundKeys.h"
 #include "server/blocks/QcBlockUpdateQueue.h"
 #include "server/blocks/QcFireIgnition.h"
@@ -76,6 +77,9 @@ void QcBlockSimulation::processUpdate(QcBlockPos pos, QcBlockId block)
     } else if (m_fireTable.of(block).fire && !QcFireRules::canStay(m_state.world(), m_fireTable, pos)) {
         // Fire whose ground or fuel went away goes out at once (decision E-392).
         m_blocks.setAndBroadcast(pos, qcAirBlockId);
+    } else if (QcDripstoneRules::direction(content, block) == QcBlockFace::Down && !QcBlockRules::isSupported(m_state.world(), pos, block)) {
+        // A stalactite that lost its hold falls (decision E-1517); the blocks below it follow.
+        m_falling.start(pos, block);
     } else if (!QcBlockRules::isSupported(m_state.world(), pos, block)) {
         // A door or bed half without its partner was cut off by a command or a removed mod: the
         // item went with the other half.

@@ -101,11 +101,15 @@ bool reactsToUse(const QcBlockDefinition *block, bool sneaking)
 }
 
 // Whether the cauldron `cauldron` acts on `item`: bottles and buckets, full or empty (decisions E-1065,
-// E-1505).
+// E-1505, E-1517).
 bool fillsCauldron(const QcCauldronDefinition &cauldron, const QcItemDefinition *item)
 {
-    const bool snow = !cauldron.snowBucket.isEmpty() && item && item->name == cauldron.snowBucket;
-    return cauldron.isCauldron() && item && (item->name == cauldron.bottle || item->name == cauldron.bucket || snow || (item->bottles && !cauldron.bottle.isEmpty()) || item->scoops);
+    if (!cauldron.isCauldron() || !item) {
+        return false;
+    }
+    const bool snow = !cauldron.snowBucket.isEmpty() && item->name == cauldron.snowBucket;
+    const bool lava = !cauldron.lavaBucket.isEmpty() && item->name == cauldron.lavaBucket;
+    return item->name == cauldron.bottle || item->name == cauldron.bucket || snow || lava || (item->bottles && !cauldron.bottle.isEmpty()) || item->scoops;
 }
 
 // Whether `block` (none: no block aimed at) takes `item` used on it instead of the item being eaten,

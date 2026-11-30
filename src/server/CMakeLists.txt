@@ -341,6 +341,7 @@ target_sources(qc_server PRIVATE
 target_sources(qc_server PRIVATE
     plants/QcCavePlants.h plants/QcCavePlants.cpp
     plants/QcCropGrowth.h plants/QcCropGrowth.cpp
+    plants/QcDripstoneGrowth.h plants/QcDripstoneGrowth.cpp
     plants/QcPlantGrowth.h plants/QcPlantGrowth.cpp
     plants/QcPlantManager.h plants/QcPlantManager.cpp
     plants/QcServerPlants.h plants/QcServerPlants.cpp

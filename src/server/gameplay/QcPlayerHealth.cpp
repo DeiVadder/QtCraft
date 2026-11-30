@@ -3,6 +3,7 @@
 
 #include "server/gameplay/QcPlayerHealth.h"
 
+#include "common/blockrules/QcDripstoneRules.h"
 #include "common/content/registry/QcSoundKeys.h"
 #include "common/core/QcWorldConstants.h"
 #include "common/gameplay/QcArmour.h"
@@ -31,12 +32,32 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
-// The share of fall damage a landing on the block under `feet` deals (honey, hay: decision E-1302).
-double fallFactorUnder(const QcBlockAccess &world, const QcVec3 &feet)
+// What a landing on the block under the feet does to a fall: honey and hay deal a share of its
+// damage (decision E-1302); the tip of a stalagmite adds blocks to it and doubles it, counted
+// without rounding the height down (decision E-1517, the role model's
+// `causeFallDamage(fallDistance + 2.5F, 2.0F, …)`).
+struct Landing
+{
+    double extra = 0.0;
+    double share = 1.0;
+    bool exact = false;
+};
+
+// The blocks a stalagmite's tip adds to a fall, and the factor of its damage. \qcshared
+constexpr double stalagmiteExtra = 2.5;
+constexpr double stalagmiteFactor = 2.0;
+
+Landing landingUnder(const QcBlockAccess &world, const QcVec3 &feet)
 {
     const std::optional<QcBlockId> block = world.blockAt(QcPhysics::blockContaining(feet - QcVec3{0.0, 0.01, 0.0}));
     const QcContentRegistry &content = world.content();
-    return block && content.isValidBlock(*block) ? content.block(*block).fallDamage : 1.0;
+    if (!block || !content.isValidBlock(*block)) {
+        return {};
+    }
+    if (QcDripstoneRules::isTip(content, *block, QcBlockFace::Up, false)) {
+        return {.extra = stalagmiteExtra, .share = stalagmiteFactor, .exact = true};
+    }
+    return {.share = content.block(*block).fallDamage};
 }
 
 // The world yaw in degrees looking along `direction` (yaw 0 along -Z, positive turning right);
@@ -381,22 +402,29 @@ void QcPlayerHealth::afterMove(QcServerClient &client, bool wasOnGround, bool wa
         client.fallPeak = wasOnGround ? std::max(previousY, client.motion.position.y)
                                       : std::max(client.fallPeak, client.motion.position.y);
     } else if (!wasOnGround) {
-        const double height = client.fallPeak - client.motion.position.y;
-        // Jump boost lets a player fall further unhurt (decision E-992).
-        const double harmless = fallDamageThreshold + QcEffectRules::fallTolerance(m_state.content(), client.effects.all());
-        if (height > harmless) {
-            // Protection and feather falling soften a fall (decision E-864).
-            const int protection = QcArmourEnchanting::protectionPoints(m_state.content(), client.equipment, QcArmourEnchanting::Cause::Fall);
-            // Honey and hay soften it first, rounded up as in the role model (decision E-1302).
-            const double share = fallFactorUnder(m_state.world(), client.motion.position);
-            const double fall = QcEnchanting::reducedDamage(std::ceil(std::floor(height - harmless) * share), protection);
-            if (fall > 0.0) {
-                damage(client, fall, {});
-            }
-        }
+        land(client, client.fallPeak - client.motion.position.y);
         client.fallPeak = client.motion.position.y;
     }
     wearSoulSpeed(client);
+}
+
+void QcPlayerHealth::land(QcServerClient &client, double height)
+{
+    // Jump boost lets a player fall further unhurt (decision E-992).
+    const double harmless = fallDamageThreshold + QcEffectRules::fallTolerance(m_state.content(), client.effects.all());
+    const Landing landing = landingUnder(m_state.world(), client.motion.position);
+    const double beyond = height + landing.extra - harmless;
+    if (beyond <= 0.0) {
+        return;
+    }
+    // Protection and feather falling soften a fall (decision E-864); honey and hay soften it
+    // first, rounded up as in the role model (decision E-1302).
+    const int protection = QcArmourEnchanting::protectionPoints(m_state.content(), client.equipment, QcArmourEnchanting::Cause::Fall);
+    const double steps = landing.exact ? beyond : std::floor(beyond);
+    const double fall = QcEnchanting::reducedDamage(std::ceil(steps * landing.share), protection);
+    if (fall > 0.0) {
+        damage(client, fall, {});
+    }
 }
 
 void QcPlayerHealth::noteSlide(QcServerClient &client)

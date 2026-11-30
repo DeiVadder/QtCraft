@@ -6,6 +6,7 @@
 #include "common/content/blockbehaviour/QcBlastDefinition.h"
 #include "common/content/blockbehaviour/QcCavePlantDefinition.h"
 #include "common/content/blockbehaviour/QcChorusDefinition.h"
+#include "common/content/blockbehaviour/QcDripstoneDefinition.h"
 #include "common/content/blockbehaviour/QcFireDefinition.h"
 #include "common/content/blockbehaviour/QcLiquidDefinition.h"
 #include "common/content/blockbehaviour/QcSignalDefinition.h"
@@ -210,6 +211,9 @@ struct QcBlockDefinition
     double landingDamage = 0.0;
     /*! Largest landing damage of a falling block in total and largest \c {landingDamage}. */
     static constexpr double landingDamageLimit = 40.0;
+    /*! Largest landing damage of this block in total (\c {"landingDamageMax"}, up to
+        landingDamageLimit; a falling stalactite: 6, decision E-1517). Server side only. */
+    double landingDamageMax = landingDamageLimit;
     /*! Using the block opens its machine screen (furnace). */
     QcMachineDefinition machine;
     /*! Seconds the block's item burns as fuel in a machine; 0 for blocks that are no fuel. */
@@ -350,6 +354,8 @@ struct QcBlockDefinition
     QcAnchorDefinition anchor;
     /*! A stem or flower of a chorus plant (decision E-1360). Server side only. */
     QcChorusDefinition chorus;
+    /*! Pointed dripstone (decision E-1516); the client learns it for its placement. */
+    QcDripstoneDefinition dripstone;
     /*! A bee nest or hive (\c {"hive": {"bees": 3}}, decision E-1283): it houses this many
         bees at most (1 to QcHiveData::maxBees; 0: no hive) and keeps its honey in the property
         \c {honey_level}. Server side only. */
@@ -454,7 +460,7 @@ struct QcBlockDefinition
     bool isLava() const { return liquid && fire.setsAlightSeconds > 0; }
     /*! Returns whether the server gives the block random ticks (growing plants, crops, soil,
         chorus flowers). */
-    bool hasRandomTicks() const { return growth.grows() || crop.isCrop() || soil.isSoil() || chorus.isFlower(); }
+    bool hasRandomTicks() const { return growth.grows() || crop.isCrop() || soil.isSoil() || chorus.isFlower() || dripstone.isSpike(); }
     /*! Returns the texture name of the block's \a face. */
     const QString &texture(QcBlockFace face) const { return faceTextures[static_cast<std::size_t>(face)]; }
     /*! Returns the texture of the named \a slot, or an empty string. */

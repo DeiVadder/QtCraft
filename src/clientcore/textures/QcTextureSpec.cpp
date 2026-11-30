@@ -119,6 +119,7 @@ constexpr std::pair<QStringView, Pattern> patternNames[] = {
     {u"orb", Pattern::Orb},           {u"eye", Pattern::Eye},
     {u"powder", Pattern::Powder},     {u"shard", Pattern::Shard},
     {u"strip", Pattern::Strip},
+    {u"dripstone_spike", Pattern::DripstoneSpike}, {u"dripstone_merge", Pattern::DripstoneMerge},
 };
 
 } // namespace

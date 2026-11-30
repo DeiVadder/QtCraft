@@ -337,6 +337,8 @@
     "chapter.qtcraft.mining": "Mining",
     "chapter.qtcraft.mining.breaking.text": "Hold the left mouse button on a block within {player.reach} m. Each hardness point takes {mining.secondsPerHardness} s by hand; the right tool divides that time by its speed. Broken blocks drop their items, which you pick up by walking over them.",
     "chapter.qtcraft.mining.breaking.title": "Breaking blocks",
+    "chapter.qtcraft.mining.dripstone.text": "Far inland and deep under the surface some caves are **dripstone caves**: thick columns of dripstone block hang from their ceilings and stand on their floors, clusters of stalactites and stalagmites cover the rock around small pools of water, and single spikes of pointed dripstone grow on every wall. A stalactite under a dripstone block with water above it slowly grows longer, or the stalagmite below it grows towards it until the two tips merge. Water or lava above the block a stalactite hangs from drips from its tip: a cauldron up to eleven blocks below fills with water level by level, an empty one with lava at once. Mud above a stalactite dries into clay. A stalactite falls when its hold breaks and hurts whatever it hits for six points; landing on the tip of a stalagmite adds two and a half blocks to the fall and doubles its damage.",
+    "chapter.qtcraft.mining.dripstone.title": "Dripstone caves",
     "chapter.qtcraft.mining.ores.text": "Iron, gold and copper ore do not drop themselves but **raw metal**: raw iron, raw gold and two to five pieces of raw copper. A furnace smelts each piece into an ingot. Nine pieces of raw metal pack into a block of raw metal for storage, which crafts back into nine. Copper ore is common from deep below up into the mountains, iron lies below the middle heights, gold only deep down. Coal, diamonds, lapis lazuli, emeralds and Signal Dust drop their gems and dust directly.",
     "chapter.qtcraft.mining.ores.title": "Ores and raw metal",
     "chapter.qtcraft.mining.tools.text": "Stone and ores need a pickaxe of a certain level: wood is level {qtcraft:wooden_pickaxe.toolLevel}, stone {qtcraft:stone_pickaxe.toolLevel}, iron {qtcraft:iron_pickaxe.toolLevel}, diamond {qtcraft:diamond_pickaxe.toolLevel}. With a weaker tool or none, mining takes {mining.secondsPerHardnessWithoutTool} s per hardness point and drops nothing. Tools wear out with every block.",
@@ -837,7 +839,7 @@
     "item.qtcraft.iron_pickaxe.description": "Mines stone and ores.",
     "item.qtcraft.iron_shovel.description": "Digs earth, sand and gravel faster. Used on the top of grass or dirt it makes a dirt path.",
     "item.qtcraft.iron_sword.description": "A weapon: deals more damage to creatures.",
-    "item.qtcraft.lava_bucket.description": "Pours a lava source. Burns very long as fuel; the bucket stays.",
+    "item.qtcraft.lava_bucket.description": "Pours a lava source or fills an empty cauldron. Burns very long as fuel; the bucket stays.",
     "item.qtcraft.leather.description": "Tough hide for books; for now it can only be pieced together from scraps.",
     "item.qtcraft.leather_scrap.description": "Rotten flesh dried in the furnace. It takes nine scraps to make a single piece of leather.",
     "item.qtcraft.light_blue_dye.description": "Colours wool, glass, terracotta and concrete light blue.",
@@ -1948,5 +1950,9 @@
     "item.qtcraft.axolotl_bucket.description": "An axolotl caught in a water bucket. Pouring it out places the water and lets the axolotl out.",
     "mob.qtcraft.axolotl.description": "A pink amphibian of the water of lush caves. It dries out after five minutes on land. Catch it with a water bucket; a bucket of cod or salmon makes two of them fall in love.",
     "biome.qtcraft.lush_caves.description": "Caves deep under damp land: moss, azaleas, cave vines with glow berries, spore blossoms and clay pools with dripleaves.",
-    "feature.qtcraft.azalea_tree": "Azalea tree"
+    "biome.qtcraft.dripstone_caves.description": "Caves deep under the land farthest from the sea: columns and clusters of dripstone, spikes of pointed dripstone on floors and ceilings and small pools of water.",
+    "feature.qtcraft.azalea_tree": "Azalea tree",
+    "block.qtcraft.dripstone_block.description": "Brown rock of the dripstone caves. Four pieces of pointed dripstone make a block. Pointed dripstone hanging under a dripstone block with water above it grows longer now and then.",
+    "block.qtcraft.pointed_dripstone.description": "A spike of dripstone. Placed while looking up it hangs from the ceiling, looking down it stands on the floor; spikes placed on each other grow longer and get thicker towards their base. Water above the block a stalactite hangs from drips into a cauldron below and fills it level by level; lava fills an empty cauldron with lava. A stalactite that loses its hold falls and hurts whatever it hits; landing on the tip of a stalagmite hurts more than a fall.",
+    "block.qtcraft.lava_cauldron.description": "A cauldron full of lava, filled with a lava bucket or by pointed dripstone dripping lava. It glows and burns whatever touches the lava; an empty bucket takes it."
 }

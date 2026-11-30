@@ -1398,7 +1398,7 @@ Ein blauer Stein aus tiefen Erzen. Er ergibt blauen Farbstoff; Händler und Verz
 
 ### <a id="item-qtcraft-lava_bucket"></a>Lavaeimer
 
-Gießt eine Lavaquelle aus. Brennt als Brennstoff sehr lange; der Eimer bleibt.
+Gießt eine Lavaquelle aus oder füllt einen leeren Kessel. Brennt als Brennstoff sehr lange; der Eimer bleibt.
 
 | | |
 |---|---|

@@ -29,6 +29,9 @@ struct QcTerrainColumn
     /*! The climate's humidity at the column in [0, 1]: the cave biomes lie under the wettest
         columns (decision E-1495). */
     double humidity = 0.5;
+    /*! The continent value at the column (QcTerrainGenerator::continentAt): the dripstone caves
+        lie under the columns farthest inland (decision E-1518). */
+    double continent = 0.0;
     /*! 0 = ocean, 1 = land; values in between are coasts. */
     double landFactor = 1.0;
     /*! Largest height difference to the four neighbouring columns; set where it is needed

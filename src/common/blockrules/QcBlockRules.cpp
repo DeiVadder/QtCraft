@@ -4,6 +4,7 @@
 #include "common/blockrules/QcBlockRules.h"
 
 #include "common/blockrules/QcChorusRules.h"
+#include "common/blockrules/QcDripstoneRules.h"
 #include "common/blockrules/QcPortalShapes.h"
 #include "common/blockrules/QcRails.h"
 #include "common/blockrules/QcSlabRules.h"
@@ -445,6 +446,9 @@ bool pairSupported(const QcBlockAccess &world, QcBlockPos pos, QcBlockId id)
     if (!replaceableAt(world, target)) {
         return std::nullopt;
     }
+    if (definition.dripstone.isSpike()) {
+        return QcDripstoneRules::placement(world, state, target, aim.pitch);
+    }
 
     QString facing = facingFor(definition, aim.yaw, aim.pitch, face);
     // An end rod clicked on the end of one facing the same way points back at it (decision E-1363).
@@ -497,6 +501,9 @@ QcBlockId connectedState(const QcBlockAccess &world, QcBlockPos pos, QcBlockId i
     if (definition.chorus.isStem()) {
         return QcChorusRules::connectedState(world, pos, id);
     }
+    if (definition.dripstone.isSpike()) {
+        return QcDripstoneRules::connectedState(world, pos, id);
+    }
     if (definition.connectsTo.isEmpty()) {
         return id;
     }
@@ -530,6 +537,9 @@ bool isSupported(const QcBlockAccess &world, QcBlockPos pos, QcBlockId id)
     }
     if (definition.chorus.isChorus()) {
         return QcChorusRules::isHeld(world, pos, id);
+    }
+    if (definition.dripstone.isSpike()) {
+        return QcDripstoneRules::isHeld(world, pos, id);
     }
 
     switch (definition.support) {

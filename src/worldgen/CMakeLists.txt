@@ -35,6 +35,12 @@ target_sources(qc_worldgen PRIVATE
     caves/QcAzaleaRoots.h caves/QcAzaleaRoots.cpp
     caves/QcCaveBiomes.h caves/QcCaveBiomes.cpp
     caves/QcCaveDecorator.h caves/QcCaveDecorator.cpp
+    caves/QcDripstoneCanvas.h caves/QcDripstoneCanvas.cpp
+    caves/QcDripstoneCaves.h caves/QcDripstoneCaves.cpp
+    caves/QcDripstoneCluster.h caves/QcDripstoneCluster.cpp
+    caves/QcDripstonePatch.h caves/QcDripstonePatch.cpp
+    caves/QcFeatureRandom.h
+    caves/QcLargeDripstone.h caves/QcLargeDripstone.cpp
 )
 target_sources(qc_worldgen PRIVATE
     dungeons/QcDungeonGenerator.h dungeons/QcDungeonGenerator.cpp

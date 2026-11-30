@@ -102,13 +102,14 @@ std::optional<bool> QcServerKitchen::useSnow(QcServerClient &client, QcBlockPos 
         return false;
     }
 
-    // A bucket of powder snow fills an empty cauldron.
-    const std::optional<QcBlockId> snow = cauldron.snow.isEmpty() ? std::nullopt : content.blockId(cauldron.snow);
-    if (!snow || held->name != cauldron.snowBucket || level != 0) {
+    // A bucket of powder snow or of lava fills an empty cauldron (decisions E-1505, E-1517).
+    const QString filler = held->name == cauldron.snowBucket ? cauldron.snow : held->name == cauldron.lavaBucket ? cauldron.lava : QString();
+    const std::optional<QcBlockId> filled = filler.isEmpty() ? std::nullopt : content.blockId(filler);
+    if (!filled || level != 0) {
         return std::nullopt;
     }
-    const QcBlockProperty *snowLevels = content.block(*snow).property(u"level"_s);
-    const QcBlockId full = snowLevels ? content.withProperty(*snow, u"level"_s, snowLevels->values.last()) : *snow;
+    const QcBlockProperty *filledLevels = content.block(*filled).property(u"level"_s);
+    const QcBlockId full = filledLevels ? content.withProperty(*filled, u"level"_s, filledLevels->values.last()) : *filled;
     setCauldron(client, pos, full, held->emptiesTo);
     return true;
 }

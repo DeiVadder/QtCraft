@@ -86,9 +86,10 @@ inline constexpr quint32 firstVersionWithClientText = 65;
     enchantments in the content (decision E-1466), 124 the bow enchantment effects in the content
     and the flag Burning of projectiles (decision E-1475), 125 the particle kind
     cherry_leaves in the content (decision E-1492), 126 PlayerFrost and how bodies sink
-    into blocks in the content (powder snow, decision E-1505), 127 (next free) the particle kind
-    spore_blossom in the content (decision E-1499). */
-inline constexpr quint32 version = 127;
+    into blocks in the content (powder snow, decision E-1505), 127 the particle kind
+    spore_blossom in the content (decision E-1499), 128 (next free) pointed dripstone
+    and the lava bucket of cauldrons in the content (decisions E-1516, E-1517). */
+inline constexpr quint32 version = 128;
 /*! The largest frame decode() accepts. */
 inline constexpr int maxFrameBytes = 32 * 1024 * 1024;
 

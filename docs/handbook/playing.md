@@ -121,9 +121,13 @@ Stone and ores need a pickaxe of a certain level: wood is level 1, stone 2, iron
 
 Iron, gold and copper ore do not drop themselves but **raw metal**: raw iron, raw gold and two to five pieces of raw copper. A furnace smelts each piece into an ingot. Nine pieces of raw metal pack into a block of raw metal for storage, which crafts back into nine. Copper ore is common from deep below up into the mountains, iron lies below the middle heights, gold only deep down. Coal, diamonds, lapis lazuli, emeralds and Signal Dust drop their gems and dust directly.
 
+**Dripstone caves**
+
+Far inland and deep under the surface some caves are **dripstone caves**: thick columns of dripstone block hang from their ceilings and stand on their floors, clusters of stalactites and stalagmites cover the rock around small pools of water, and single spikes of pointed dripstone grow on every wall. A stalactite under a dripstone block with water above it slowly grows longer, or the stalagmite below it grows towards it until the two tips merge. Water or lava above the block a stalactite hangs from drips from its tip: a cauldron up to eleven blocks below fills with water level by level, an empty one with lava at once. Mud above a stalactite dries into clay. A stalactite falls when its hold breaks and hurts whatever it hits for six points; landing on the tip of a stalagmite adds two and a half blocks to the fall and doubles its damage.
+
 **See also**
 
-[Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe), [Iron ore](blocks.md#block-qtcraft-iron_ore), [Diamond ore](blocks.md#block-qtcraft-diamond_ore), [Copper ore](blocks.md#block-qtcraft-copper_ore), [Raw iron](items.md#item-qtcraft-raw_iron), [Raw copper](items.md#item-qtcraft-raw_copper)
+[Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe), [Iron ore](blocks.md#block-qtcraft-iron_ore), [Diamond ore](blocks.md#block-qtcraft-diamond_ore), [Copper ore](blocks.md#block-qtcraft-copper_ore), [Raw iron](items.md#item-qtcraft-raw_iron), [Raw copper](items.md#item-qtcraft-raw_copper), [Dripstone block](blocks.md#block-qtcraft-dripstone_block), [Pointed dripstone](blocks.md#block-qtcraft-pointed_dripstone), [Lava cauldron](blocks.md#block-qtcraft-lava_cauldron)
 
 ### <a id="chapter-qtcraft-lush_caves"></a>Lush caves
 

@@ -32,6 +32,7 @@
 class QcAzaleaRoots;
 class QcCaveBiomes;
 class QcCaveDecorator;
+class QcDripstoneCaves;
 class QcCoastalTowerGenerator;
 class QcDungeonGenerator;
 class QcMineshaftGenerator;
@@ -232,6 +233,8 @@ public:
     const QcCaveCarver &caves() const { return m_caves; }
     /*! Returns the deep rock (decisions E-1481, E-1485), for measurements. */
     const QcDeepRock &deepRock() const { return m_deepRock; }
+    /*! Returns the dripstone caves (decision E-1518). */
+    const QcDripstoneCaves &dripstoneCaves() const { return *m_dripstoneCaves; }
 
 private:
     // The top block of a column with the terrain data `base` (its height possibly moved).
@@ -375,6 +378,7 @@ private:
     // The cave biomes, their decoration and the trees above them (decisions E-1495, E-1496).
     std::unique_ptr<QcCaveBiomes> m_caveBiomes;
     std::unique_ptr<QcCaveDecorator> m_caveDecorator;
+    std::unique_ptr<QcDripstoneCaves> m_dripstoneCaves;
     std::unique_ptr<QcAzaleaRoots> m_azaleaRoots;
 
     QcNoise m_continentNoise;

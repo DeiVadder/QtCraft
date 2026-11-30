@@ -276,6 +276,7 @@ target_sources(qc_clientcore PRIVATE
     textures/QcTextureArmourPatterns.h textures/QcTextureArmourPatterns.cpp
     textures/QcTextureAtlas.h textures/QcTextureAtlas.cpp
     textures/QcTextureBuildingPatterns.h textures/QcTextureBuildingPatterns.cpp
+    textures/QcTextureCavePatterns.h textures/QcTextureCavePatterns.cpp
     textures/QcTextureCoatPatterns.h textures/QcTextureCoatPatterns.cpp
     textures/QcTextureCraftPatterns.h textures/QcTextureCraftPatterns.cpp
     textures/QcTextureDetail.h textures/QcTextureDetail.cpp

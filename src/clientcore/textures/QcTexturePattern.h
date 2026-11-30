@@ -390,4 +390,9 @@ enum class QcTexturePattern {
     Powder, // ... a heap of powder (primary) with single lighter and darker grains ...
     Shard, // ... an angular chip (primary) with a lighter facet (secondary) ...
     Strip, // ... a torn strip (primary) with ragged ends and patches (secondary).
+    /*! The blocks of pointed dripstone (QcTextureCavePatterns, decision E-1516) on a transparent
+        background, tapering to the point, with grooves (secondary) along them: the tile's column
+        is the thickness (tip, frustum, middle, base), its row the direction (down, up) ... */
+    DripstoneSpike,
+    DripstoneMerge, // ... and the merged tip, reaching the edge of its block.
 };
