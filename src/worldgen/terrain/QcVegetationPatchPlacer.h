@@ -56,6 +56,8 @@ public:
     void place(QcChunk &chunk, const QcTerrainColumnGrid &columns, const QList<bool> &carved, const ColumnFilter &allowed) const;
 
 private:
+    // The plant of the biome's layer that `patch` places, if the biome still lists it.
+    [[nodiscard]] const QcVegetationTable::Plant *plantOf(const Patch &patch) const;
     // The patch of `layer` in the cell (cellX, cellZ), if it has one.
     [[nodiscard]] std::optional<Patch> patchIn(int cellX, int cellZ, int layer) const;
 

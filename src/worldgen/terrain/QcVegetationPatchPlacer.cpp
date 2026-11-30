@@ -96,6 +96,15 @@ QList<QcVegetationPatchPlacer::Patch> QcVegetationPatchPlacer::patchesNear(QcChu
     return patches;
 }
 
+const QcVegetationTable::Plant *QcVegetationPatchPlacer::plantOf(const Patch &patch) const
+{
+    const QcVegetationTable::Plant *chosen = nullptr;
+    for (const QcVegetationTable::Plant &plant : m_definitions.biomes[patch.biome].patches[static_cast<std::size_t>(patch.layer)].plants.plants()) {
+        chosen = plant.block == patch.block ? &plant : chosen;
+    }
+    return chosen;
+}
+
 void QcVegetationPatchPlacer::place(QcChunk &chunk, const QcTerrainColumnGrid &columns, const QList<bool> &carved,
                                     const ColumnFilter &allowed) const
 {
@@ -103,10 +112,7 @@ void QcVegetationPatchPlacer::place(QcChunk &chunk, const QcTerrainColumnGrid &c
     const int baseZ = chunk.pos().z * QcWorld::chunkSize;
     const QList<Patch> patches = patchesNear(chunk.pos());
     for (const Patch &patch : patches) {
-        const QcVegetationTable::Plant *chosen = nullptr;
-        for (const QcVegetationTable::Plant &plant : m_definitions.biomes[patch.biome].patches[static_cast<std::size_t>(patch.layer)].plants.plants()) {
-            chosen = plant.block == patch.block ? &plant : chosen;
-        }
+        const QcVegetationTable::Plant *chosen = plantOf(patch);
         const QSet<QcBlockId> *ground = chosen ? &chosen->ground : nullptr;
         const quint64 seed = m_seeds[static_cast<std::size_t>(patch.layer)];
 

@@ -77,17 +77,21 @@ private:
 class Builder
 {
 public:
-    Builder(const QcTreeShape::Params &params, quint64 seed, QcTreeLayout &layout)
+    Builder(const QcTreeShape::Params &params, QcBlockPos base, int treeHeight, quint64 seed, QcTreeLayout &layout)
         : m_params(params)
         , m_layout(layout)
+        , m_base(base)
+        , m_treeHeight(treeHeight)
         , m_seed(qcMixSeed(seed, crownSalt))
     {
     }
 
-    // A branch leaving the trunk at `base` from the height `start` in the unit step `step` (x, z),
+    // A branch leaving the trunk from the height `start` in the unit step `step` (x, z),
     // that first goes out one block (two when `extra`, or when it ends below its start); returns
     // the centre of its crown, one above its end.
-    QcBlockPos branch(QcBlockPos base, int treeHeight, std::pair<int, int> step, int start, bool extra, Draws &draws);
+    QcBlockPos branch(std::pair<int, int> step, int start, bool extra, Draws &draws);
+    // The rest of a branch from `from` to `end`: logs up (or down) or out along `step`.
+    void climb(QcBlockPos from, QcBlockPos end, std::pair<int, int> step, Draws &draws);
     // The crown around `centre`: rows of radius 1, 2, 3, 3, 2 from two above to two below it,
     // leaves hanging from the lower two.
     void crown(QcBlockPos centre);
@@ -104,29 +108,42 @@ private:
 
     const QcTreeShape::Params &m_params;
     QcTreeLayout &m_layout;
+    // The foot of the trunk and the height of the tree.
+    QcBlockPos m_base;
+    int m_treeHeight = 0;
     quint64 m_seed = 0;
     // The leaves this tree holds so far: hanging leaves hang only under them.
     QSet<QcBlockPos> m_leaves;
 };
 
-QcBlockPos Builder::branch(QcBlockPos base, int treeHeight, std::pair<int, int> step, int start, bool extra, Draws &draws)
+QcBlockPos Builder::branch(std::pair<int, int> step, int start, bool extra, Draws &draws)
 {
     const auto [dx, dz] = step;
-    const int endHeight = treeHeight - 1 + draws.between(branchEndFromTopMin, branchEndFromTopMax);
+    const int endHeight = m_treeHeight - 1 + draws.between(branchEndFromTopMin, branchEndFromTopMax);
     const bool longer = extra || endHeight < start;
     const int length = draws.between(branchLengthMin, branchLengthMax) + (longer ? 1 : 0);
-    const QcBlockPos end = base.offset(dx * length, endHeight, dz * length);
+    const QcBlockPos end = m_base.offset(dx * length, endHeight, dz * length);
     const QcBlockId lying = dx != 0 ? m_params.trunkX : m_params.trunkZ;
 
     // Branch logs go in like the trunk, also through the leaves of a neighbour, so every crown
     // keeps the log it hangs from (leaf decay, QcPlantManager::leafReach).
-    QcBlockPos at = base.offset(0, start, 0);
+    QcBlockPos at = m_base.offset(0, start, 0);
     for (int out = 0; out < (longer ? 2 : 1); ++out) {
         at = at.offset(dx, 0, dz);
         m_layout.log(at, lying, false);
     }
 
+    climb(at, end, step, draws);
+    return end.offset(0, 1, 0);
+}
+
+void Builder::climb(QcBlockPos from, QcBlockPos end, std::pair<int, int> step, Draws &draws)
+{
+    const auto [dx, dz] = step;
+    const QcBlockId lying = dx != 0 ? m_params.trunkX : m_params.trunkZ;
+
     // Up (or down) or out towards the end, up the likelier the more of the way is height.
+    QcBlockPos at = from;
     const int up = end.y > at.y ? 1 : -1;
     for (int steps = 0; at != end && steps < longestBranch; ++steps) {
         const double rise = static_cast<double>(std::abs(end.y - at.y)) / manhattan(at, end);
@@ -134,7 +151,6 @@ QcBlockPos Builder::branch(QcBlockPos base, int treeHeight, std::pair<int, int> 
         at = vertical ? at.offset(0, up, 0) : at.offset(dx, 0, dz);
         m_layout.log(at, vertical ? m_params.trunk : lying, false);
     }
-    return end.offset(0, 1, 0);
 }
 
 bool Builder::skipped(QcBlockPos cell, int ay, std::pair<int, int> distance, int range) const
@@ -230,15 +246,15 @@ void build(const QcTreeShape::Params &params, QcBlockPos base, int treeHeight, q
         layout.log(base.offset(0, dy, 0), params.trunk, false);
     }
 
-    Builder builder(params, seed, layout);
+    Builder builder(params, base, treeHeight, seed, layout);
     QList<QcBlockPos> crowns;
     if (branches == 3) {
         crowns.append(base.offset(0, trunkHeight, 0));
     }
     const auto [dx, dz] = sides[static_cast<std::size_t>(draws.between(0, 3))];
-    crowns.append(builder.branch(base, treeHeight, {dx, dz}, first, first < trunkHeight - 1, draws));
+    crowns.append(builder.branch({dx, dz}, first, first < trunkHeight - 1, draws));
     if (branches >= 2) {
-        crowns.append(builder.branch(base, treeHeight, {-dx, -dz}, second, second < trunkHeight - 1, draws));
+        crowns.append(builder.branch({-dx, -dz}, second, second < trunkHeight - 1, draws));
     }
     for (const QcBlockPos &centre : std::as_const(crowns)) {
         builder.crown(centre);
