@@ -133,11 +133,11 @@ private slots:
     {
         QFETCH(qint64, seed);
         const Census &census = censusOf(seed);
-        for (const QString ore : {u"coal"_s, u"iron"_s, u"copper"_s, u"gold"_s, u"lapis"_s, u"diamond"_s, u"signal"_s}) {
+        for (const QString &ore : {u"coal"_s, u"iron"_s, u"copper"_s, u"gold"_s, u"lapis"_s, u"diamond"_s, u"signal"_s}) {
             QCOMPARE(census.between(ore + u"_ore"_s, 1, 31), 0);
             QCOMPARE(census.between(u"deepslate_"_s + ore + u"_ore"_s, 35, QcWorld::worldHeight - 1), 0);
         }
-        for (const QString ore : {u"iron"_s, u"copper"_s, u"gold"_s, u"diamond"_s, u"signal"_s}) {
+        for (const QString &ore : {u"iron"_s, u"copper"_s, u"gold"_s, u"diamond"_s, u"signal"_s}) {
             QVERIFY2(census.between(u"deepslate_"_s + ore + u"_ore"_s, 1, 34) > 0, qPrintable(ore));
         }
         // Tuff lumps lie only in the deepslate (and the iron veins' filler below 28).
@@ -210,7 +210,7 @@ private slots:
     void versionThreeHasNoDeepRock()
     {
         const Census old = census(m_content, 42, 3);
-        for (const QString block : {u"deepslate"_s, u"tuff"_s, u"granite"_s, u"deepslate_iron_ore"_s, u"raw_iron_block"_s}) {
+        for (const QString &block : {u"deepslate"_s, u"tuff"_s, u"granite"_s, u"deepslate_iron_ore"_s, u"raw_iron_block"_s}) {
             QCOMPARE(old.between(block, 0, QcWorld::worldHeight - 1), 0);
         }
         QVERIFY(old.between(u"stone"_s, 1, 31) > 0);
@@ -231,8 +231,8 @@ private slots:
         QCOMPARE(crafted({{0, "cobbled_deepslate"}, {1, "cobbled_deepslate"}, {2, "cobbled_deepslate"}, {4, "stick"}, {7, "stick"}}, 3),
                  std::make_pair(u"qtcraft:stone_pickaxe"_s, 1));
 
-        for (const QString part : {u"cobbled_deepslate"_s, u"polished_deepslate"_s, u"deepslate_brick"_s, u"deepslate_tile"_s}) {
-            for (const QString suffix : {u"_stairs"_s, u"_slab"_s, u"_wall"_s}) {
+        for (const QString &part : {u"cobbled_deepslate"_s, u"polished_deepslate"_s, u"deepslate_brick"_s, u"deepslate_tile"_s}) {
+            for (const QString &suffix : {u"_stairs"_s, u"_slab"_s, u"_wall"_s}) {
                 QVERIFY2(m_content->blockId(u"qtcraft:"_s + part + suffix).has_value(), qPrintable(part + suffix));
             }
         }
@@ -264,7 +264,7 @@ private slots:
         QCOMPARE(block(u"deepslate"_s).drops.first().item, u"qtcraft:cobbled_deepslate"_s);
         QCOMPARE(block(u"deepslate"_s).hardness, 3.0);
         QCOMPARE(block(u"tuff"_s).hardness, 1.5);
-        for (const QString ore : {u"coal"_s, u"iron"_s, u"copper"_s, u"gold"_s, u"lapis"_s, u"diamond"_s, u"emerald"_s, u"signal"_s}) {
+        for (const QString &ore : {u"coal"_s, u"iron"_s, u"copper"_s, u"gold"_s, u"lapis"_s, u"diamond"_s, u"emerald"_s, u"signal"_s}) {
             const QcBlockDefinition &stone = block(ore + u"_ore"_s);
             const QcBlockDefinition &deep = block(u"deepslate_"_s + ore + u"_ore"_s);
             QCOMPARE(deep.hardness, 4.5);

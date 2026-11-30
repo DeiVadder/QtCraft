@@ -2,7 +2,7 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [Birch button](#block-qtcraft-birch_button) · [Birch fence](#block-qtcraft-birch_fence) · [Birch fence gate](#block-qtcraft-birch_fence_gate) · [Birch pressure plate](#block-qtcraft-birch_pressure_plate) · [Birch slab](#block-qtcraft-birch_slab) · [Birch stairs](#block-qtcraft-birch_stairs) · [Birch vertical slab](#block-qtcraft-birch_vertical_slab) · [Black carpet](#block-qtcraft-black_wool_carpet) · [Blackstone slab](#block-qtcraft-blackstone_slab) · [Blackstone stairs](#block-qtcraft-blackstone_stairs) · [Blackstone vertical slab](#block-qtcraft-blackstone_vertical_slab) · [Blackstone wall](#block-qtcraft-blackstone_wall) · [Blue carpet](#block-qtcraft-blue_wool_carpet) · [Brick slab](#block-qtcraft-brick_slab) · [Brick stairs](#block-qtcraft-brick_stairs) · [Brick vertical slab](#block-qtcraft-brick_vertical_slab) · [Brick wall](#block-qtcraft-brick_wall) · [Brown carpet](#block-qtcraft-brown_wool_carpet) · [Cherry button](#block-qtcraft-cherry_button) · [Cherry fence](#block-qtcraft-cherry_fence) · [Cherry fence gate](#block-qtcraft-cherry_fence_gate) · [Cherry pressure plate](#block-qtcraft-cherry_pressure_plate) · [Cherry slab](#block-qtcraft-cherry_slab) · [Cherry stairs](#block-qtcraft-cherry_stairs) · [Cherry vertical slab](#block-qtcraft-cherry_vertical_slab) · [Cobblestone slab](#block-qtcraft-cobblestone_slab) · [Cobblestone stairs](#block-qtcraft-cobblestone_stairs) · [Cobblestone vertical slab](#block-qtcraft-cobblestone_vertical_slab) · [Cobblestone wall](#block-qtcraft-cobblestone_wall) · [Crimson button](#block-qtcraft-crimson_button) · [Crimson fence](#block-qtcraft-crimson_fence) · [Crimson fence gate](#block-qtcraft-crimson_fence_gate) · [Crimson pressure plate](#block-qtcraft-crimson_pressure_plate) · [Crimson slab](#block-qtcraft-crimson_slab) · [Crimson stairs](#block-qtcraft-crimson_stairs) · [Crimson vertical slab](#block-qtcraft-crimson_vertical_slab) · [Cut sandstone slab](#block-qtcraft-cut_sandstone_slab) · [Cut sandstone vertical slab](#block-qtcraft-cut_sandstone_vertical_slab) · [Cyan carpet](#block-qtcraft-cyan_wool_carpet) · [End stone brick slab](#block-qtcraft-end_stone_brick_slab) · [End stone brick stairs](#block-qtcraft-end_stone_brick_stairs) · [End stone brick vertical slab](#block-qtcraft-end_stone_brick_vertical_slab) · [End stone brick wall](#block-qtcraft-end_stone_brick_wall) · [Gray carpet](#block-qtcraft-gray_wool_carpet) · [Green carpet](#block-qtcraft-green_wool_carpet) · [Jungle button](#block-qtcraft-jungle_button) · [Jungle fence](#block-qtcraft-jungle_fence) · [Jungle fence gate](#block-qtcraft-jungle_fence_gate) · [Jungle pressure plate](#block-qtcraft-jungle_pressure_plate) · [Jungle slab](#block-qtcraft-jungle_slab) · [Jungle stairs](#block-qtcraft-jungle_stairs) · [Jungle vertical slab](#block-qtcraft-jungle_vertical_slab) · [Light blue carpet](#block-qtcraft-light_blue_wool_carpet) · [Light gray carpet](#block-qtcraft-light_gray_wool_carpet) · [Lime carpet](#block-qtcraft-lime_wool_carpet) · [Magenta carpet](#block-qtcraft-magenta_wool_carpet) · [Mossy cobblestone slab](#block-qtcraft-mossy_cobblestone_slab) · [Mossy cobblestone stairs](#block-qtcraft-mossy_cobblestone_stairs) · [Mossy cobblestone vertical slab](#block-qtcraft-mossy_cobblestone_vertical_slab) · [Mossy cobblestone wall](#block-qtcraft-mossy_cobblestone_wall) · [Mossy stone brick slab](#block-qtcraft-mossy_stone_bricks_slab) · [Mossy stone brick stairs](#block-qtcraft-mossy_stone_bricks_stairs) · [Mossy stone brick vertical slab](#block-qtcraft-mossy_stone_bricks_vertical_slab) · [Mossy stone brick wall](#block-qtcraft-mossy_stone_bricks_wall) · [Mud brick slab](#block-qtcraft-mud_bricks_slab) · [Mud brick stairs](#block-qtcraft-mud_bricks_stairs) · [Mud brick vertical slab](#block-qtcraft-mud_bricks_vertical_slab) · [Mud brick wall](#block-qtcraft-mud_bricks_wall) · [Nether brick slab](#block-qtcraft-nether_brick_slab) · [Nether brick stairs](#block-qtcraft-nether_brick_stairs) · [Nether brick vertical slab](#block-qtcraft-nether_brick_vertical_slab) · [Nether brick wall](#block-qtcraft-nether_brick_wall) · [Oak fence](#block-qtcraft-oak_fence) · [Oak fence gate](#block-qtcraft-oak_fence_gate) · [Oak slab](#block-qtcraft-oak_slab) · [Oak stairs](#block-qtcraft-oak_stairs) · [Oak vertical slab](#block-qtcraft-oak_vertical_slab) · [Orange carpet](#block-qtcraft-orange_wool_carpet) · [Pink carpet](#block-qtcraft-pink_wool_carpet) · [Polished blackstone brick slab](#block-qtcraft-polished_blackstone_brick_slab) · [Polished blackstone brick stairs](#block-qtcraft-polished_blackstone_brick_stairs) · [Polished blackstone brick vertical slab](#block-qtcraft-polished_blackstone_brick_vertical_slab) · [Polished blackstone brick wall](#block-qtcraft-polished_blackstone_brick_wall) · [Polished blackstone slab](#block-qtcraft-polished_blackstone_slab) · [Polished blackstone stairs](#block-qtcraft-polished_blackstone_stairs) · [Polished blackstone vertical slab](#block-qtcraft-polished_blackstone_vertical_slab) · [Polished blackstone wall](#block-qtcraft-polished_blackstone_wall) · [Polished stone slab](#block-qtcraft-polished_stone_slab) · [Polished stone stairs](#block-qtcraft-polished_stone_stairs) · [Polished stone vertical slab](#block-qtcraft-polished_stone_vertical_slab) · [Purple carpet](#block-qtcraft-purple_wool_carpet) · [Purpur slab](#block-qtcraft-purpur_slab) · [Purpur stairs](#block-qtcraft-purpur_stairs) · [Purpur vertical slab](#block-qtcraft-purpur_vertical_slab) · [Quartz slab](#block-qtcraft-quartz_slab) · [Quartz stairs](#block-qtcraft-quartz_stairs) · [Quartz vertical slab](#block-qtcraft-quartz_vertical_slab) · [Red carpet](#block-qtcraft-red_wool_carpet) · [Red nether brick slab](#block-qtcraft-red_nether_brick_slab) · [Red nether brick stairs](#block-qtcraft-red_nether_brick_stairs) · [Red nether brick vertical slab](#block-qtcraft-red_nether_brick_vertical_slab) · [Red nether brick wall](#block-qtcraft-red_nether_brick_wall) · [Sandstone slab](#block-qtcraft-sandstone_slab) · [Sandstone stairs](#block-qtcraft-sandstone_stairs) · [Sandstone vertical slab](#block-qtcraft-sandstone_vertical_slab) · [Sandstone wall](#block-qtcraft-sandstone_wall) · [Smooth quartz slab](#block-qtcraft-smooth_quartz_slab) · [Smooth quartz stairs](#block-qtcraft-smooth_quartz_stairs) · [Smooth quartz vertical slab](#block-qtcraft-smooth_quartz_vertical_slab) · [Smooth sandstone slab](#block-qtcraft-smooth_sandstone_slab) · [Smooth sandstone stairs](#block-qtcraft-smooth_sandstone_stairs) · [Smooth sandstone vertical slab](#block-qtcraft-smooth_sandstone_vertical_slab) · [Smooth sandstone wall](#block-qtcraft-smooth_sandstone_wall) · [Smooth stone slab](#block-qtcraft-smooth_stone_slab) · [Smooth stone vertical slab](#block-qtcraft-smooth_stone_vertical_slab) · [Spruce button](#block-qtcraft-spruce_button) · [Spruce fence](#block-qtcraft-spruce_fence) · [Spruce fence gate](#block-qtcraft-spruce_fence_gate) · [Spruce pressure plate](#block-qtcraft-spruce_pressure_plate) · [Spruce slab](#block-qtcraft-spruce_slab) · [Spruce stairs](#block-qtcraft-spruce_stairs) · [Spruce vertical slab](#block-qtcraft-spruce_vertical_slab) · [Stone brick slab](#block-qtcraft-stone_bricks_slab) · [Stone brick stairs](#block-qtcraft-stone_bricks_stairs) · [Stone brick vertical slab](#block-qtcraft-stone_bricks_vertical_slab) · [Stone brick wall](#block-qtcraft-stone_bricks_wall) · [Stone slab](#block-qtcraft-stone_slab) · [Stone stairs](#block-qtcraft-stone_stairs) · [Stone vertical slab](#block-qtcraft-stone_vertical_slab) · [Warped button](#block-qtcraft-warped_button) · [Warped fence](#block-qtcraft-warped_fence) · [Warped fence gate](#block-qtcraft-warped_fence_gate) · [Warped pressure plate](#block-qtcraft-warped_pressure_plate) · [Warped slab](#block-qtcraft-warped_slab) · [Warped stairs](#block-qtcraft-warped_stairs) · [Warped vertical slab](#block-qtcraft-warped_vertical_slab) · [White carpet](#block-qtcraft-white_wool_carpet) · [Yellow carpet](#block-qtcraft-yellow_wool_carpet)
+**QtCraft:** [Birch button](#block-qtcraft-birch_button) · [Birch fence](#block-qtcraft-birch_fence) · [Birch fence gate](#block-qtcraft-birch_fence_gate) · [Birch pressure plate](#block-qtcraft-birch_pressure_plate) · [Birch slab](#block-qtcraft-birch_slab) · [Birch stairs](#block-qtcraft-birch_stairs) · [Birch vertical slab](#block-qtcraft-birch_vertical_slab) · [Black carpet](#block-qtcraft-black_wool_carpet) · [Blackstone slab](#block-qtcraft-blackstone_slab) · [Blackstone stairs](#block-qtcraft-blackstone_stairs) · [Blackstone vertical slab](#block-qtcraft-blackstone_vertical_slab) · [Blackstone wall](#block-qtcraft-blackstone_wall) · [Blue carpet](#block-qtcraft-blue_wool_carpet) · [Brick slab](#block-qtcraft-brick_slab) · [Brick stairs](#block-qtcraft-brick_stairs) · [Brick vertical slab](#block-qtcraft-brick_vertical_slab) · [Brick wall](#block-qtcraft-brick_wall) · [Brown carpet](#block-qtcraft-brown_wool_carpet) · [Cherry button](#block-qtcraft-cherry_button) · [Cherry fence](#block-qtcraft-cherry_fence) · [Cherry fence gate](#block-qtcraft-cherry_fence_gate) · [Cherry pressure plate](#block-qtcraft-cherry_pressure_plate) · [Cherry slab](#block-qtcraft-cherry_slab) · [Cherry stairs](#block-qtcraft-cherry_stairs) · [Cherry vertical slab](#block-qtcraft-cherry_vertical_slab) · [Cobbled deepslate slab](#block-qtcraft-cobbled_deepslate_slab) · [Cobbled deepslate stairs](#block-qtcraft-cobbled_deepslate_stairs) · [Cobbled deepslate vertical slab](#block-qtcraft-cobbled_deepslate_vertical_slab) · [Cobbled deepslate wall](#block-qtcraft-cobbled_deepslate_wall) · [Cobblestone slab](#block-qtcraft-cobblestone_slab) · [Cobblestone stairs](#block-qtcraft-cobblestone_stairs) · [Cobblestone vertical slab](#block-qtcraft-cobblestone_vertical_slab) · [Cobblestone wall](#block-qtcraft-cobblestone_wall) · [Crimson button](#block-qtcraft-crimson_button) · [Crimson fence](#block-qtcraft-crimson_fence) · [Crimson fence gate](#block-qtcraft-crimson_fence_gate) · [Crimson pressure plate](#block-qtcraft-crimson_pressure_plate) · [Crimson slab](#block-qtcraft-crimson_slab) · [Crimson stairs](#block-qtcraft-crimson_stairs) · [Crimson vertical slab](#block-qtcraft-crimson_vertical_slab) · [Cut sandstone slab](#block-qtcraft-cut_sandstone_slab) · [Cut sandstone vertical slab](#block-qtcraft-cut_sandstone_vertical_slab) · [Cyan carpet](#block-qtcraft-cyan_wool_carpet) · [Deepslate brick slab](#block-qtcraft-deepslate_brick_slab) · [Deepslate brick stairs](#block-qtcraft-deepslate_brick_stairs) · [Deepslate brick vertical slab](#block-qtcraft-deepslate_brick_vertical_slab) · [Deepslate brick wall](#block-qtcraft-deepslate_brick_wall) · [Deepslate tile slab](#block-qtcraft-deepslate_tile_slab) · [Deepslate tile stairs](#block-qtcraft-deepslate_tile_stairs) · [Deepslate tile vertical slab](#block-qtcraft-deepslate_tile_vertical_slab) · [Deepslate tile wall](#block-qtcraft-deepslate_tile_wall) · [End stone brick slab](#block-qtcraft-end_stone_brick_slab) · [End stone brick stairs](#block-qtcraft-end_stone_brick_stairs) · [End stone brick vertical slab](#block-qtcraft-end_stone_brick_vertical_slab) · [End stone brick wall](#block-qtcraft-end_stone_brick_wall) · [Gray carpet](#block-qtcraft-gray_wool_carpet) · [Green carpet](#block-qtcraft-green_wool_carpet) · [Jungle button](#block-qtcraft-jungle_button) · [Jungle fence](#block-qtcraft-jungle_fence) · [Jungle fence gate](#block-qtcraft-jungle_fence_gate) · [Jungle pressure plate](#block-qtcraft-jungle_pressure_plate) · [Jungle slab](#block-qtcraft-jungle_slab) · [Jungle stairs](#block-qtcraft-jungle_stairs) · [Jungle vertical slab](#block-qtcraft-jungle_vertical_slab) · [Light blue carpet](#block-qtcraft-light_blue_wool_carpet) · [Light gray carpet](#block-qtcraft-light_gray_wool_carpet) · [Lime carpet](#block-qtcraft-lime_wool_carpet) · [Magenta carpet](#block-qtcraft-magenta_wool_carpet) · [Mossy cobblestone slab](#block-qtcraft-mossy_cobblestone_slab) · [Mossy cobblestone stairs](#block-qtcraft-mossy_cobblestone_stairs) · [Mossy cobblestone vertical slab](#block-qtcraft-mossy_cobblestone_vertical_slab) · [Mossy cobblestone wall](#block-qtcraft-mossy_cobblestone_wall) · [Mossy stone brick slab](#block-qtcraft-mossy_stone_bricks_slab) · [Mossy stone brick stairs](#block-qtcraft-mossy_stone_bricks_stairs) · [Mossy stone brick vertical slab](#block-qtcraft-mossy_stone_bricks_vertical_slab) · [Mossy stone brick wall](#block-qtcraft-mossy_stone_bricks_wall) · [Mud brick slab](#block-qtcraft-mud_bricks_slab) · [Mud brick stairs](#block-qtcraft-mud_bricks_stairs) · [Mud brick vertical slab](#block-qtcraft-mud_bricks_vertical_slab) · [Mud brick wall](#block-qtcraft-mud_bricks_wall) · [Nether brick slab](#block-qtcraft-nether_brick_slab) · [Nether brick stairs](#block-qtcraft-nether_brick_stairs) · [Nether brick vertical slab](#block-qtcraft-nether_brick_vertical_slab) · [Nether brick wall](#block-qtcraft-nether_brick_wall) · [Oak fence](#block-qtcraft-oak_fence) · [Oak fence gate](#block-qtcraft-oak_fence_gate) · [Oak slab](#block-qtcraft-oak_slab) · [Oak stairs](#block-qtcraft-oak_stairs) · [Oak vertical slab](#block-qtcraft-oak_vertical_slab) · [Orange carpet](#block-qtcraft-orange_wool_carpet) · [Pink carpet](#block-qtcraft-pink_wool_carpet) · [Polished blackstone brick slab](#block-qtcraft-polished_blackstone_brick_slab) · [Polished blackstone brick stairs](#block-qtcraft-polished_blackstone_brick_stairs) · [Polished blackstone brick vertical slab](#block-qtcraft-polished_blackstone_brick_vertical_slab) · [Polished blackstone brick wall](#block-qtcraft-polished_blackstone_brick_wall) · [Polished blackstone slab](#block-qtcraft-polished_blackstone_slab) · [Polished blackstone stairs](#block-qtcraft-polished_blackstone_stairs) · [Polished blackstone vertical slab](#block-qtcraft-polished_blackstone_vertical_slab) · [Polished blackstone wall](#block-qtcraft-polished_blackstone_wall) · [Polished deepslate slab](#block-qtcraft-polished_deepslate_slab) · [Polished deepslate stairs](#block-qtcraft-polished_deepslate_stairs) · [Polished deepslate vertical slab](#block-qtcraft-polished_deepslate_vertical_slab) · [Polished deepslate wall](#block-qtcraft-polished_deepslate_wall) · [Polished stone slab](#block-qtcraft-polished_stone_slab) · [Polished stone stairs](#block-qtcraft-polished_stone_stairs) · [Polished stone vertical slab](#block-qtcraft-polished_stone_vertical_slab) · [Purple carpet](#block-qtcraft-purple_wool_carpet) · [Purpur slab](#block-qtcraft-purpur_slab) · [Purpur stairs](#block-qtcraft-purpur_stairs) · [Purpur vertical slab](#block-qtcraft-purpur_vertical_slab) · [Quartz slab](#block-qtcraft-quartz_slab) · [Quartz stairs](#block-qtcraft-quartz_stairs) · [Quartz vertical slab](#block-qtcraft-quartz_vertical_slab) · [Red carpet](#block-qtcraft-red_wool_carpet) · [Red nether brick slab](#block-qtcraft-red_nether_brick_slab) · [Red nether brick stairs](#block-qtcraft-red_nether_brick_stairs) · [Red nether brick vertical slab](#block-qtcraft-red_nether_brick_vertical_slab) · [Red nether brick wall](#block-qtcraft-red_nether_brick_wall) · [Sandstone slab](#block-qtcraft-sandstone_slab) · [Sandstone stairs](#block-qtcraft-sandstone_stairs) · [Sandstone vertical slab](#block-qtcraft-sandstone_vertical_slab) · [Sandstone wall](#block-qtcraft-sandstone_wall) · [Smooth quartz slab](#block-qtcraft-smooth_quartz_slab) · [Smooth quartz stairs](#block-qtcraft-smooth_quartz_stairs) · [Smooth quartz vertical slab](#block-qtcraft-smooth_quartz_vertical_slab) · [Smooth sandstone slab](#block-qtcraft-smooth_sandstone_slab) · [Smooth sandstone stairs](#block-qtcraft-smooth_sandstone_stairs) · [Smooth sandstone vertical slab](#block-qtcraft-smooth_sandstone_vertical_slab) · [Smooth sandstone wall](#block-qtcraft-smooth_sandstone_wall) · [Smooth stone slab](#block-qtcraft-smooth_stone_slab) · [Smooth stone vertical slab](#block-qtcraft-smooth_stone_vertical_slab) · [Spruce button](#block-qtcraft-spruce_button) · [Spruce fence](#block-qtcraft-spruce_fence) · [Spruce fence gate](#block-qtcraft-spruce_fence_gate) · [Spruce pressure plate](#block-qtcraft-spruce_pressure_plate) · [Spruce slab](#block-qtcraft-spruce_slab) · [Spruce stairs](#block-qtcraft-spruce_stairs) · [Spruce vertical slab](#block-qtcraft-spruce_vertical_slab) · [Stone brick slab](#block-qtcraft-stone_bricks_slab) · [Stone brick stairs](#block-qtcraft-stone_bricks_stairs) · [Stone brick vertical slab](#block-qtcraft-stone_bricks_vertical_slab) · [Stone brick wall](#block-qtcraft-stone_bricks_wall) · [Stone slab](#block-qtcraft-stone_slab) · [Stone stairs](#block-qtcraft-stone_stairs) · [Stone vertical slab](#block-qtcraft-stone_vertical_slab) · [Warped button](#block-qtcraft-warped_button) · [Warped fence](#block-qtcraft-warped_fence) · [Warped fence gate](#block-qtcraft-warped_fence_gate) · [Warped pressure plate](#block-qtcraft-warped_pressure_plate) · [Warped slab](#block-qtcraft-warped_slab) · [Warped stairs](#block-qtcraft-warped_stairs) · [Warped vertical slab](#block-qtcraft-warped_vertical_slab) · [White carpet](#block-qtcraft-white_wool_carpet) · [Yellow carpet](#block-qtcraft-yellow_wool_carpet)
 
 ## QtCraft
 
@@ -956,6 +956,190 @@ Half a block standing upright against one side of its cell: it leans against the
 
 [Golden axe](tools.md#item-qtcraft-golden_axe) (level 1), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (level 1), [Stone axe](tools.md#item-qtcraft-stone_axe) (level 2), [Iron axe](tools.md#item-qtcraft-iron_axe) (level 3), [Diamond axe](tools.md#item-qtcraft-diamond_axe) (level 4), [Netherite axe](tools.md#item-qtcraft-netherite_axe) (level 5)
 
+### <a id="block-qtcraft-cobbled_deepslate_slab"></a>Cobbled deepslate slab
+
+Half a block. The clicked half decides whether it lies low or high; a second slab on the open half makes a full double slab.
+
+| | |
+|---|---|
+| ID | `qtcraft:cobbled_deepslate_slab` |
+| Hardness | 3.5 |
+| Breaking by hand | 17.5 s |
+| Tool | Pickaxe, level 1 or better (needed for drops) |
+| Breaking with the best tool | 0.44 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
+| Drops | [Cobbled deepslate slab](#block-qtcraft-cobbled_deepslate_slab) |
+| Drops without the right tool | nothing |
+| Light blocked | only at the sides its shape covers fully |
+| Made from | [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) |
+| Kind of part | Slab |
+| Sound | deepslate |
+| States | type (bottom, top, double) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | 6 × [Cobbled deepslate slab](#block-qtcraft-cobbled_deepslate_slab) |
+
+*Crafting grid*
+
+| 1 | → |
+|---|---|
+| [Cobbled deepslate vertical slab](#block-qtcraft-cobbled_deepslate_vertical_slab) | [Cobbled deepslate slab](#block-qtcraft-cobbled_deepslate_slab) |
+
+**Cut in the stonecutter from**
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | 2 × [Cobbled deepslate slab](#block-qtcraft-cobbled_deepslate_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+**Used in**
+
+[Chiseled deepslate](blocks.md#block-qtcraft-chiseled_deepslate), [Cobbled deepslate vertical slab](#block-qtcraft-cobbled_deepslate_vertical_slab)
+
+**Mined with**
+
+[Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
+
+### <a id="block-qtcraft-cobbled_deepslate_stairs"></a>Cobbled deepslate stairs
+
+Stairs turn away from you when placed; place them on the upper half of a face to hang them upside down. You walk up them without jumping. Next to other stairs they form corners: one turned across in front of a stair makes an outer corner, one turned across behind it an inner corner, as for roofs.
+
+| | |
+|---|---|
+| ID | `qtcraft:cobbled_deepslate_stairs` |
+| Hardness | 3.5 |
+| Breaking by hand | 17.5 s |
+| Tool | Pickaxe, level 1 or better (needed for drops) |
+| Breaking with the best tool | 0.44 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
+| Drops | [Cobbled deepslate stairs](#block-qtcraft-cobbled_deepslate_stairs) |
+| Drops without the right tool | nothing |
+| Light blocked | only at the sides its shape covers fully |
+| Made from | [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) |
+| Kind of part | Stairs |
+| Sound | deepslate |
+| States | facing (north, east, south, west); half (bottom, top); shape (straight, inner_left, inner_right, outer_left, outer_right) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | · | · | 4 × [Cobbled deepslate stairs](#block-qtcraft-cobbled_deepslate_stairs) |
+| [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | · |  |
+| [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) |  |
+
+**Cut in the stonecutter from**
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | [Cobbled deepslate stairs](#block-qtcraft-cobbled_deepslate_stairs) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+**Mined with**
+
+[Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
+
+### <a id="block-qtcraft-cobbled_deepslate_vertical_slab"></a>Cobbled deepslate vertical slab
+
+Half a block standing upright against one side of its cell: it leans against the face you click, on the floor or ceiling it stands on the far side as you look. A second one facing the other way fills the cell. Three slabs on top of each other make three vertical slabs, one vertical slab gives a slab back.
+
+| | |
+|---|---|
+| ID | `qtcraft:cobbled_deepslate_vertical_slab` |
+| Hardness | 3.5 |
+| Breaking by hand | 17.5 s |
+| Tool | Pickaxe, level 1 or better (needed for drops) |
+| Breaking with the best tool | 0.44 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
+| Drops | [Cobbled deepslate vertical slab](#block-qtcraft-cobbled_deepslate_vertical_slab) |
+| Drops without the right tool | nothing |
+| Light blocked | only at the sides its shape covers fully |
+| Made from | [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) |
+| Kind of part | Vertical slab |
+| Sound | deepslate |
+| States | double (false, true); facing (north, east, south, west) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | → |
+|---|---|
+| [Cobbled deepslate slab](#block-qtcraft-cobbled_deepslate_slab) | 3 × [Cobbled deepslate vertical slab](#block-qtcraft-cobbled_deepslate_vertical_slab) |
+| [Cobbled deepslate slab](#block-qtcraft-cobbled_deepslate_slab) |  |
+| [Cobbled deepslate slab](#block-qtcraft-cobbled_deepslate_slab) |  |
+
+**Cut in the stonecutter from**
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | 2 × [Cobbled deepslate vertical slab](#block-qtcraft-cobbled_deepslate_vertical_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+**Used in**
+
+[Cobbled deepslate slab](#block-qtcraft-cobbled_deepslate_slab)
+
+**Mined with**
+
+[Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
+
+### <a id="block-qtcraft-cobbled_deepslate_wall"></a>Cobbled deepslate wall
+
+Walls connect to each other and to full solid blocks; in straight runs they leave out the post. Nobody jumps over them.
+
+| | |
+|---|---|
+| ID | `qtcraft:cobbled_deepslate_wall` |
+| Hardness | 3.5 |
+| Breaking by hand | 17.5 s |
+| Tool | Pickaxe, level 1 or better (needed for drops) |
+| Breaking with the best tool | 0.44 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
+| Drops | [Cobbled deepslate wall](#block-qtcraft-cobbled_deepslate_wall) |
+| Drops without the right tool | nothing |
+| Light blocked | 0 of 15 |
+| Made from | [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) |
+| Kind of part | Wall |
+| Connects to | walls, full solid blocks |
+| Sound | deepslate |
+| States | east (false, true); north (false, true); south (false, true); up (true, false); west (false, true) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | 6 × [Cobbled deepslate wall](#block-qtcraft-cobbled_deepslate_wall) |
+| [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) |  |
+
+**Cut in the stonecutter from**
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | [Cobbled deepslate wall](#block-qtcraft-cobbled_deepslate_wall) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+**Mined with**
+
+[Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
+
 ### <a id="block-qtcraft-cobblestone_slab"></a>Cobblestone slab
 
 Half a block. The clicked half decides whether it lies low or high; a second slab on the open half makes a full double slab.
@@ -1517,6 +1701,534 @@ A thin layer of wool that needs a block below.
 | 1 | 2 | → |
 |---|---|---|
 | [Cyan wool](blocks.md#block-qtcraft-cyan_wool) | [Cyan wool](blocks.md#block-qtcraft-cyan_wool) | 3 × [Cyan carpet](#block-qtcraft-cyan_wool_carpet) |
+
+### <a id="block-qtcraft-deepslate_brick_slab"></a>Deepslate brick slab
+
+Half a block. The clicked half decides whether it lies low or high; a second slab on the open half makes a full double slab.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_brick_slab` |
+| Hardness | 3.5 |
+| Breaking by hand | 17.5 s |
+| Tool | Pickaxe, level 1 or better (needed for drops) |
+| Breaking with the best tool | 0.44 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
+| Drops | [Deepslate brick slab](#block-qtcraft-deepslate_brick_slab) |
+| Drops without the right tool | nothing |
+| Light blocked | only at the sides its shape covers fully |
+| Made from | [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) |
+| Kind of part | Slab |
+| Sound | deepslate |
+| States | type (bottom, top, double) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) | [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) | [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) | 6 × [Deepslate brick slab](#block-qtcraft-deepslate_brick_slab) |
+
+*Crafting grid*
+
+| 1 | → |
+|---|---|
+| [Deepslate brick vertical slab](#block-qtcraft-deepslate_brick_vertical_slab) | [Deepslate brick slab](#block-qtcraft-deepslate_brick_slab) |
+
+**Cut in the stonecutter from**
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) | 2 × [Deepslate brick slab](#block-qtcraft-deepslate_brick_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | 2 × [Deepslate brick slab](#block-qtcraft-deepslate_brick_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | 2 × [Deepslate brick slab](#block-qtcraft-deepslate_brick_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+**Used in**
+
+[Deepslate brick vertical slab](#block-qtcraft-deepslate_brick_vertical_slab)
+
+**Mined with**
+
+[Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
+
+### <a id="block-qtcraft-deepslate_brick_stairs"></a>Deepslate brick stairs
+
+Stairs turn away from you when placed; place them on the upper half of a face to hang them upside down. You walk up them without jumping. Next to other stairs they form corners: one turned across in front of a stair makes an outer corner, one turned across behind it an inner corner, as for roofs.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_brick_stairs` |
+| Hardness | 3.5 |
+| Breaking by hand | 17.5 s |
+| Tool | Pickaxe, level 1 or better (needed for drops) |
+| Breaking with the best tool | 0.44 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
+| Drops | [Deepslate brick stairs](#block-qtcraft-deepslate_brick_stairs) |
+| Drops without the right tool | nothing |
+| Light blocked | only at the sides its shape covers fully |
+| Made from | [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) |
+| Kind of part | Stairs |
+| Sound | deepslate |
+| States | facing (north, east, south, west); half (bottom, top); shape (straight, inner_left, inner_right, outer_left, outer_right) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) | · | · | 4 × [Deepslate brick stairs](#block-qtcraft-deepslate_brick_stairs) |
+| [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) | [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) | · |  |
+| [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) | [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) | [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) |  |
+
+**Cut in the stonecutter from**
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) | [Deepslate brick stairs](#block-qtcraft-deepslate_brick_stairs) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | [Deepslate brick stairs](#block-qtcraft-deepslate_brick_stairs) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | [Deepslate brick stairs](#block-qtcraft-deepslate_brick_stairs) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+**Mined with**
+
+[Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
+
+### <a id="block-qtcraft-deepslate_brick_vertical_slab"></a>Deepslate brick vertical slab
+
+Half a block standing upright against one side of its cell: it leans against the face you click, on the floor or ceiling it stands on the far side as you look. A second one facing the other way fills the cell. Three slabs on top of each other make three vertical slabs, one vertical slab gives a slab back.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_brick_vertical_slab` |
+| Hardness | 3.5 |
+| Breaking by hand | 17.5 s |
+| Tool | Pickaxe, level 1 or better (needed for drops) |
+| Breaking with the best tool | 0.44 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
+| Drops | [Deepslate brick vertical slab](#block-qtcraft-deepslate_brick_vertical_slab) |
+| Drops without the right tool | nothing |
+| Light blocked | only at the sides its shape covers fully |
+| Made from | [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) |
+| Kind of part | Vertical slab |
+| Sound | deepslate |
+| States | double (false, true); facing (north, east, south, west) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | → |
+|---|---|
+| [Deepslate brick slab](#block-qtcraft-deepslate_brick_slab) | 3 × [Deepslate brick vertical slab](#block-qtcraft-deepslate_brick_vertical_slab) |
+| [Deepslate brick slab](#block-qtcraft-deepslate_brick_slab) |  |
+| [Deepslate brick slab](#block-qtcraft-deepslate_brick_slab) |  |
+
+**Cut in the stonecutter from**
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) | 2 × [Deepslate brick vertical slab](#block-qtcraft-deepslate_brick_vertical_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | 2 × [Deepslate brick vertical slab](#block-qtcraft-deepslate_brick_vertical_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | 2 × [Deepslate brick vertical slab](#block-qtcraft-deepslate_brick_vertical_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+**Used in**
+
+[Deepslate brick slab](#block-qtcraft-deepslate_brick_slab)
+
+**Mined with**
+
+[Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
+
+### <a id="block-qtcraft-deepslate_brick_wall"></a>Deepslate brick wall
+
+Walls connect to each other and to full solid blocks; in straight runs they leave out the post. Nobody jumps over them.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_brick_wall` |
+| Hardness | 3.5 |
+| Breaking by hand | 17.5 s |
+| Tool | Pickaxe, level 1 or better (needed for drops) |
+| Breaking with the best tool | 0.44 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
+| Drops | [Deepslate brick wall](#block-qtcraft-deepslate_brick_wall) |
+| Drops without the right tool | nothing |
+| Light blocked | 0 of 15 |
+| Made from | [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) |
+| Kind of part | Wall |
+| Connects to | walls, full solid blocks |
+| Sound | deepslate |
+| States | east (false, true); north (false, true); south (false, true); up (true, false); west (false, true) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) | [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) | [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) | 6 × [Deepslate brick wall](#block-qtcraft-deepslate_brick_wall) |
+| [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) | [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) | [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) |  |
+
+**Cut in the stonecutter from**
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) | [Deepslate brick wall](#block-qtcraft-deepslate_brick_wall) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | [Deepslate brick wall](#block-qtcraft-deepslate_brick_wall) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | [Deepslate brick wall](#block-qtcraft-deepslate_brick_wall) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+**Mined with**
+
+[Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
+
+### <a id="block-qtcraft-deepslate_tile_slab"></a>Deepslate tile slab
+
+Half a block. The clicked half decides whether it lies low or high; a second slab on the open half makes a full double slab.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_tile_slab` |
+| Hardness | 3.5 |
+| Breaking by hand | 17.5 s |
+| Tool | Pickaxe, level 1 or better (needed for drops) |
+| Breaking with the best tool | 0.44 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
+| Drops | [Deepslate tile slab](#block-qtcraft-deepslate_tile_slab) |
+| Drops without the right tool | nothing |
+| Light blocked | only at the sides its shape covers fully |
+| Made from | [Deepslate tiles](blocks.md#block-qtcraft-deepslate_tiles) |
+| Kind of part | Slab |
+| Sound | deepslate |
+| States | type (bottom, top, double) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Deepslate tiles](blocks.md#block-qtcraft-deepslate_tiles) | [Deepslate tiles](blocks.md#block-qtcraft-deepslate_tiles) | [Deepslate tiles](blocks.md#block-qtcraft-deepslate_tiles) | 6 × [Deepslate tile slab](#block-qtcraft-deepslate_tile_slab) |
+
+*Crafting grid*
+
+| 1 | → |
+|---|---|
+| [Deepslate tile vertical slab](#block-qtcraft-deepslate_tile_vertical_slab) | [Deepslate tile slab](#block-qtcraft-deepslate_tile_slab) |
+
+**Cut in the stonecutter from**
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Deepslate tiles](blocks.md#block-qtcraft-deepslate_tiles) | 2 × [Deepslate tile slab](#block-qtcraft-deepslate_tile_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | 2 × [Deepslate tile slab](#block-qtcraft-deepslate_tile_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) | 2 × [Deepslate tile slab](#block-qtcraft-deepslate_tile_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | 2 × [Deepslate tile slab](#block-qtcraft-deepslate_tile_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+**Used in**
+
+[Deepslate tile vertical slab](#block-qtcraft-deepslate_tile_vertical_slab)
+
+**Mined with**
+
+[Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
+
+### <a id="block-qtcraft-deepslate_tile_stairs"></a>Deepslate tile stairs
+
+Stairs turn away from you when placed; place them on the upper half of a face to hang them upside down. You walk up them without jumping. Next to other stairs they form corners: one turned across in front of a stair makes an outer corner, one turned across behind it an inner corner, as for roofs.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_tile_stairs` |
+| Hardness | 3.5 |
+| Breaking by hand | 17.5 s |
+| Tool | Pickaxe, level 1 or better (needed for drops) |
+| Breaking with the best tool | 0.44 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
+| Drops | [Deepslate tile stairs](#block-qtcraft-deepslate_tile_stairs) |
+| Drops without the right tool | nothing |
+| Light blocked | only at the sides its shape covers fully |
+| Made from | [Deepslate tiles](blocks.md#block-qtcraft-deepslate_tiles) |
+| Kind of part | Stairs |
+| Sound | deepslate |
+| States | facing (north, east, south, west); half (bottom, top); shape (straight, inner_left, inner_right, outer_left, outer_right) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Deepslate tiles](blocks.md#block-qtcraft-deepslate_tiles) | · | · | 4 × [Deepslate tile stairs](#block-qtcraft-deepslate_tile_stairs) |
+| [Deepslate tiles](blocks.md#block-qtcraft-deepslate_tiles) | [Deepslate tiles](blocks.md#block-qtcraft-deepslate_tiles) | · |  |
+| [Deepslate tiles](blocks.md#block-qtcraft-deepslate_tiles) | [Deepslate tiles](blocks.md#block-qtcraft-deepslate_tiles) | [Deepslate tiles](blocks.md#block-qtcraft-deepslate_tiles) |  |
+
+**Cut in the stonecutter from**
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Deepslate tiles](blocks.md#block-qtcraft-deepslate_tiles) | [Deepslate tile stairs](#block-qtcraft-deepslate_tile_stairs) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | [Deepslate tile stairs](#block-qtcraft-deepslate_tile_stairs) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) | [Deepslate tile stairs](#block-qtcraft-deepslate_tile_stairs) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | [Deepslate tile stairs](#block-qtcraft-deepslate_tile_stairs) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+**Mined with**
+
+[Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
+
+### <a id="block-qtcraft-deepslate_tile_vertical_slab"></a>Deepslate tile vertical slab
+
+Half a block standing upright against one side of its cell: it leans against the face you click, on the floor or ceiling it stands on the far side as you look. A second one facing the other way fills the cell. Three slabs on top of each other make three vertical slabs, one vertical slab gives a slab back.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_tile_vertical_slab` |
+| Hardness | 3.5 |
+| Breaking by hand | 17.5 s |
+| Tool | Pickaxe, level 1 or better (needed for drops) |
+| Breaking with the best tool | 0.44 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
+| Drops | [Deepslate tile vertical slab](#block-qtcraft-deepslate_tile_vertical_slab) |
+| Drops without the right tool | nothing |
+| Light blocked | only at the sides its shape covers fully |
+| Made from | [Deepslate tiles](blocks.md#block-qtcraft-deepslate_tiles) |
+| Kind of part | Vertical slab |
+| Sound | deepslate |
+| States | double (false, true); facing (north, east, south, west) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | → |
+|---|---|
+| [Deepslate tile slab](#block-qtcraft-deepslate_tile_slab) | 3 × [Deepslate tile vertical slab](#block-qtcraft-deepslate_tile_vertical_slab) |
+| [Deepslate tile slab](#block-qtcraft-deepslate_tile_slab) |  |
+| [Deepslate tile slab](#block-qtcraft-deepslate_tile_slab) |  |
+
+**Cut in the stonecutter from**
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Deepslate tiles](blocks.md#block-qtcraft-deepslate_tiles) | 2 × [Deepslate tile vertical slab](#block-qtcraft-deepslate_tile_vertical_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | 2 × [Deepslate tile vertical slab](#block-qtcraft-deepslate_tile_vertical_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) | 2 × [Deepslate tile vertical slab](#block-qtcraft-deepslate_tile_vertical_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | 2 × [Deepslate tile vertical slab](#block-qtcraft-deepslate_tile_vertical_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+**Used in**
+
+[Deepslate tile slab](#block-qtcraft-deepslate_tile_slab)
+
+**Mined with**
+
+[Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
+
+### <a id="block-qtcraft-deepslate_tile_wall"></a>Deepslate tile wall
+
+Walls connect to each other and to full solid blocks; in straight runs they leave out the post. Nobody jumps over them.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_tile_wall` |
+| Hardness | 3.5 |
+| Breaking by hand | 17.5 s |
+| Tool | Pickaxe, level 1 or better (needed for drops) |
+| Breaking with the best tool | 0.44 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
+| Drops | [Deepslate tile wall](#block-qtcraft-deepslate_tile_wall) |
+| Drops without the right tool | nothing |
+| Light blocked | 0 of 15 |
+| Made from | [Deepslate tiles](blocks.md#block-qtcraft-deepslate_tiles) |
+| Kind of part | Wall |
+| Connects to | walls, full solid blocks |
+| Sound | deepslate |
+| States | east (false, true); north (false, true); south (false, true); up (true, false); west (false, true) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Deepslate tiles](blocks.md#block-qtcraft-deepslate_tiles) | [Deepslate tiles](blocks.md#block-qtcraft-deepslate_tiles) | [Deepslate tiles](blocks.md#block-qtcraft-deepslate_tiles) | 6 × [Deepslate tile wall](#block-qtcraft-deepslate_tile_wall) |
+| [Deepslate tiles](blocks.md#block-qtcraft-deepslate_tiles) | [Deepslate tiles](blocks.md#block-qtcraft-deepslate_tiles) | [Deepslate tiles](blocks.md#block-qtcraft-deepslate_tiles) |  |
+
+**Cut in the stonecutter from**
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Deepslate tiles](blocks.md#block-qtcraft-deepslate_tiles) | [Deepslate tile wall](#block-qtcraft-deepslate_tile_wall) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | [Deepslate tile wall](#block-qtcraft-deepslate_tile_wall) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Deepslate bricks](blocks.md#block-qtcraft-deepslate_bricks) | [Deepslate tile wall](#block-qtcraft-deepslate_tile_wall) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | [Deepslate tile wall](#block-qtcraft-deepslate_tile_wall) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+**Mined with**
+
+[Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
 
 ### <a id="block-qtcraft-end_stone_brick_slab"></a>End stone brick slab
 
@@ -3570,6 +4282,222 @@ Walls connect to each other and to full solid blocks; in straight runs they leav
 | 1 | → |
 |---|---|
 | [Blackstone](blocks.md#block-qtcraft-blackstone) | [Polished blackstone wall](#block-qtcraft-polished_blackstone_wall) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+**Mined with**
+
+[Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
+
+### <a id="block-qtcraft-polished_deepslate_slab"></a>Polished deepslate slab
+
+Half a block. The clicked half decides whether it lies low or high; a second slab on the open half makes a full double slab.
+
+| | |
+|---|---|
+| ID | `qtcraft:polished_deepslate_slab` |
+| Hardness | 3.5 |
+| Breaking by hand | 17.5 s |
+| Tool | Pickaxe, level 1 or better (needed for drops) |
+| Breaking with the best tool | 0.44 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
+| Drops | [Polished deepslate slab](#block-qtcraft-polished_deepslate_slab) |
+| Drops without the right tool | nothing |
+| Light blocked | only at the sides its shape covers fully |
+| Made from | [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) |
+| Kind of part | Slab |
+| Sound | deepslate |
+| States | type (bottom, top, double) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | 6 × [Polished deepslate slab](#block-qtcraft-polished_deepslate_slab) |
+
+*Crafting grid*
+
+| 1 | → |
+|---|---|
+| [Polished deepslate vertical slab](#block-qtcraft-polished_deepslate_vertical_slab) | [Polished deepslate slab](#block-qtcraft-polished_deepslate_slab) |
+
+**Cut in the stonecutter from**
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | 2 × [Polished deepslate slab](#block-qtcraft-polished_deepslate_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | 2 × [Polished deepslate slab](#block-qtcraft-polished_deepslate_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+**Used in**
+
+[Polished deepslate vertical slab](#block-qtcraft-polished_deepslate_vertical_slab)
+
+**Mined with**
+
+[Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
+
+### <a id="block-qtcraft-polished_deepslate_stairs"></a>Polished deepslate stairs
+
+Stairs turn away from you when placed; place them on the upper half of a face to hang them upside down. You walk up them without jumping. Next to other stairs they form corners: one turned across in front of a stair makes an outer corner, one turned across behind it an inner corner, as for roofs.
+
+| | |
+|---|---|
+| ID | `qtcraft:polished_deepslate_stairs` |
+| Hardness | 3.5 |
+| Breaking by hand | 17.5 s |
+| Tool | Pickaxe, level 1 or better (needed for drops) |
+| Breaking with the best tool | 0.44 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
+| Drops | [Polished deepslate stairs](#block-qtcraft-polished_deepslate_stairs) |
+| Drops without the right tool | nothing |
+| Light blocked | only at the sides its shape covers fully |
+| Made from | [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) |
+| Kind of part | Stairs |
+| Sound | deepslate |
+| States | facing (north, east, south, west); half (bottom, top); shape (straight, inner_left, inner_right, outer_left, outer_right) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | · | · | 4 × [Polished deepslate stairs](#block-qtcraft-polished_deepslate_stairs) |
+| [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | · |  |
+| [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) |  |
+
+**Cut in the stonecutter from**
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | [Polished deepslate stairs](#block-qtcraft-polished_deepslate_stairs) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | [Polished deepslate stairs](#block-qtcraft-polished_deepslate_stairs) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+**Mined with**
+
+[Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
+
+### <a id="block-qtcraft-polished_deepslate_vertical_slab"></a>Polished deepslate vertical slab
+
+Half a block standing upright against one side of its cell: it leans against the face you click, on the floor or ceiling it stands on the far side as you look. A second one facing the other way fills the cell. Three slabs on top of each other make three vertical slabs, one vertical slab gives a slab back.
+
+| | |
+|---|---|
+| ID | `qtcraft:polished_deepslate_vertical_slab` |
+| Hardness | 3.5 |
+| Breaking by hand | 17.5 s |
+| Tool | Pickaxe, level 1 or better (needed for drops) |
+| Breaking with the best tool | 0.44 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
+| Drops | [Polished deepslate vertical slab](#block-qtcraft-polished_deepslate_vertical_slab) |
+| Drops without the right tool | nothing |
+| Light blocked | only at the sides its shape covers fully |
+| Made from | [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) |
+| Kind of part | Vertical slab |
+| Sound | deepslate |
+| States | double (false, true); facing (north, east, south, west) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | → |
+|---|---|
+| [Polished deepslate slab](#block-qtcraft-polished_deepslate_slab) | 3 × [Polished deepslate vertical slab](#block-qtcraft-polished_deepslate_vertical_slab) |
+| [Polished deepslate slab](#block-qtcraft-polished_deepslate_slab) |  |
+| [Polished deepslate slab](#block-qtcraft-polished_deepslate_slab) |  |
+
+**Cut in the stonecutter from**
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | 2 × [Polished deepslate vertical slab](#block-qtcraft-polished_deepslate_vertical_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | 2 × [Polished deepslate vertical slab](#block-qtcraft-polished_deepslate_vertical_slab) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+**Used in**
+
+[Polished deepslate slab](#block-qtcraft-polished_deepslate_slab)
+
+**Mined with**
+
+[Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
+
+### <a id="block-qtcraft-polished_deepslate_wall"></a>Polished deepslate wall
+
+Walls connect to each other and to full solid blocks; in straight runs they leave out the post. Nobody jumps over them.
+
+| | |
+|---|---|
+| ID | `qtcraft:polished_deepslate_wall` |
+| Hardness | 3.5 |
+| Breaking by hand | 17.5 s |
+| Tool | Pickaxe, level 1 or better (needed for drops) |
+| Breaking with the best tool | 0.44 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
+| Drops | [Polished deepslate wall](#block-qtcraft-polished_deepslate_wall) |
+| Drops without the right tool | nothing |
+| Light blocked | 0 of 15 |
+| Made from | [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) |
+| Kind of part | Wall |
+| Connects to | walls, full solid blocks |
+| Sound | deepslate |
+| States | east (false, true); north (false, true); south (false, true); up (true, false); west (false, true) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | 6 × [Polished deepslate wall](#block-qtcraft-polished_deepslate_wall) |
+| [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) |  |
+
+**Cut in the stonecutter from**
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Polished deepslate](blocks.md#block-qtcraft-polished_deepslate) | [Polished deepslate wall](#block-qtcraft-polished_deepslate_wall) |
+
+[Stonecutter](blocks.md#block-qtcraft-stonecutter)
+
+*Stonecutter: one block at a time, no fuel*
+
+| 1 | → |
+|---|---|
+| [Cobbled deepslate](blocks.md#block-qtcraft-cobbled_deepslate) | [Polished deepslate wall](#block-qtcraft-polished_deepslate_wall) |
 
 [Stonecutter](blocks.md#block-qtcraft-stonecutter)
 

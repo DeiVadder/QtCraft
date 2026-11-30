@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Bemooste Bruchsteinmauer](#block-qtcraft-mossy_cobblestone_wall) · [Bemooste Bruchsteinstufe](#block-qtcraft-mossy_cobblestone_slab) · [Bemooste Bruchsteinstufe (senkrecht)](#block-qtcraft-mossy_cobblestone_vertical_slab) · [Bemooste Bruchsteintreppe](#block-qtcraft-mossy_cobblestone_stairs) · [Bemooste Steinziegelmauer](#block-qtcraft-mossy_stone_bricks_wall) · [Bemooste Steinziegelstufe](#block-qtcraft-mossy_stone_bricks_slab) · [Bemooste Steinziegelstufe (senkrecht)](#block-qtcraft-mossy_stone_bricks_vertical_slab) · [Bemooste Steinziegeltreppe](#block-qtcraft-mossy_stone_bricks_stairs) · [Birkenholzdruckplatte](#block-qtcraft-birch_pressure_plate) · [Birkenholzknopf](#block-qtcraft-birch_button) · [Birkenstufe](#block-qtcraft-birch_slab) · [Birkenstufe (senkrecht)](#block-qtcraft-birch_vertical_slab) · [Birkentreppe](#block-qtcraft-birch_stairs) · [Birkenzaun](#block-qtcraft-birch_fence) · [Birkenzauntor](#block-qtcraft-birch_fence_gate) · [Blauer Teppich](#block-qtcraft-blue_wool_carpet) · [Brauner Teppich](#block-qtcraft-brown_wool_carpet) · [Bruchsteinmauer](#block-qtcraft-cobblestone_wall) · [Bruchsteinstufe](#block-qtcraft-cobblestone_slab) · [Bruchsteinstufe (senkrecht)](#block-qtcraft-cobblestone_vertical_slab) · [Bruchsteintreppe](#block-qtcraft-cobblestone_stairs) · [Dschungelholzdruckplatte](#block-qtcraft-jungle_pressure_plate) · [Dschungelholzknopf](#block-qtcraft-jungle_button) · [Dschungelstufe](#block-qtcraft-jungle_slab) · [Dschungelstufe (senkrecht)](#block-qtcraft-jungle_vertical_slab) · [Dschungeltreppe](#block-qtcraft-jungle_stairs) · [Dschungelzaun](#block-qtcraft-jungle_fence) · [Dschungelzauntor](#block-qtcraft-jungle_fence_gate) · [Eichenstufe](#block-qtcraft-oak_slab) · [Eichenstufe (senkrecht)](#block-qtcraft-oak_vertical_slab) · [Eichentreppe](#block-qtcraft-oak_stairs) · [Eichenzaun](#block-qtcraft-oak_fence) · [Eichenzauntor](#block-qtcraft-oak_fence_gate) · [Endsteinziegelmauer](#block-qtcraft-end_stone_brick_wall) · [Endsteinziegelstufe](#block-qtcraft-end_stone_brick_slab) · [Endsteinziegelstufe (senkrecht)](#block-qtcraft-end_stone_brick_vertical_slab) · [Endsteinziegeltreppe](#block-qtcraft-end_stone_brick_stairs) · [Fichtenholzdruckplatte](#block-qtcraft-spruce_pressure_plate) · [Fichtenholzknopf](#block-qtcraft-spruce_button) · [Fichtenstufe](#block-qtcraft-spruce_slab) · [Fichtenstufe (senkrecht)](#block-qtcraft-spruce_vertical_slab) · [Fichtentreppe](#block-qtcraft-spruce_stairs) · [Fichtenzaun](#block-qtcraft-spruce_fence) · [Fichtenzauntor](#block-qtcraft-spruce_fence_gate) · [Gelber Teppich](#block-qtcraft-yellow_wool_carpet) · [Geschnittene Sandsteinstufe](#block-qtcraft-cut_sandstone_slab) · [Geschnittene Sandsteinstufe (senkrecht)](#block-qtcraft-cut_sandstone_vertical_slab) · [Glatte Quarzstufe](#block-qtcraft-smooth_quartz_slab) · [Glatte Quarzstufe (senkrecht)](#block-qtcraft-smooth_quartz_vertical_slab) · [Glatte Quarztreppe](#block-qtcraft-smooth_quartz_stairs) · [Glatte Steinstufe](#block-qtcraft-smooth_stone_slab) · [Glatte Steinstufe (senkrecht)](#block-qtcraft-smooth_stone_vertical_slab) · [Glatter Sandsteinmauer](#block-qtcraft-smooth_sandstone_wall) · [Glatter Sandsteinstufe](#block-qtcraft-smooth_sandstone_slab) · [Glatter Sandsteinstufe (senkrecht)](#block-qtcraft-smooth_sandstone_vertical_slab) · [Glatter Sandsteintreppe](#block-qtcraft-smooth_sandstone_stairs) · [Glattsteinstufe](#block-qtcraft-polished_stone_slab) · [Glattsteinstufe (senkrecht)](#block-qtcraft-polished_stone_vertical_slab) · [Glattsteintreppe](#block-qtcraft-polished_stone_stairs) · [Grauer Teppich](#block-qtcraft-gray_wool_carpet) · [Grüner Teppich](#block-qtcraft-green_wool_carpet) · [Hellblauer Teppich](#block-qtcraft-light_blue_wool_carpet) · [Hellgrauer Teppich](#block-qtcraft-light_gray_wool_carpet) · [Hellgrüner Teppich](#block-qtcraft-lime_wool_carpet) · [Karmesinholzdruckplatte](#block-qtcraft-crimson_pressure_plate) · [Karmesinholzknopf](#block-qtcraft-crimson_button) · [Karmesinstufe](#block-qtcraft-crimson_slab) · [Karmesinstufe (senkrecht)](#block-qtcraft-crimson_vertical_slab) · [Karmesintreppe](#block-qtcraft-crimson_stairs) · [Karmesinzaun](#block-qtcraft-crimson_fence) · [Karmesinzauntor](#block-qtcraft-crimson_fence_gate) · [Kirschholzdruckplatte](#block-qtcraft-cherry_pressure_plate) · [Kirschholzknopf](#block-qtcraft-cherry_button) · [Kirschstufe](#block-qtcraft-cherry_slab) · [Kirschstufe (senkrecht)](#block-qtcraft-cherry_vertical_slab) · [Kirschtreppe](#block-qtcraft-cherry_stairs) · [Kirschzaun](#block-qtcraft-cherry_fence) · [Kirschzauntor](#block-qtcraft-cherry_fence_gate) · [Lehmziegelmauer](#block-qtcraft-mud_bricks_wall) · [Lehmziegelstufe](#block-qtcraft-mud_bricks_slab) · [Lehmziegelstufe (senkrecht)](#block-qtcraft-mud_bricks_vertical_slab) · [Lehmziegeltreppe](#block-qtcraft-mud_bricks_stairs) · [Magentafarbener Teppich](#block-qtcraft-magenta_wool_carpet) · [Netherziegelmauer](#block-qtcraft-nether_brick_wall) · [Netherziegelstufe](#block-qtcraft-nether_brick_slab) · [Netherziegelstufe (senkrecht)](#block-qtcraft-nether_brick_vertical_slab) · [Netherziegeltreppe](#block-qtcraft-nether_brick_stairs) · [Orangefarbener Teppich](#block-qtcraft-orange_wool_carpet) · [Polierte Schwarzsteinmauer](#block-qtcraft-polished_blackstone_wall) · [Polierte Schwarzsteinstufe](#block-qtcraft-polished_blackstone_slab) · [Polierte Schwarzsteinstufe (senkrecht)](#block-qtcraft-polished_blackstone_vertical_slab) · [Polierte Schwarzsteintreppe](#block-qtcraft-polished_blackstone_stairs) · [Polierte Schwarzsteinziegelmauer](#block-qtcraft-polished_blackstone_brick_wall) · [Polierte Schwarzsteinziegelstufe](#block-qtcraft-polished_blackstone_brick_slab) · [Polierte Schwarzsteinziegelstufe (senkrecht)](#block-qtcraft-polished_blackstone_brick_vertical_slab) · [Polierte Schwarzsteinziegeltreppe](#block-qtcraft-polished_blackstone_brick_stairs) · [Purpurstufe](#block-qtcraft-purpur_slab) · [Purpurstufe (senkrecht)](#block-qtcraft-purpur_vertical_slab) · [Purpurtreppe](#block-qtcraft-purpur_stairs) · [Quarzstufe](#block-qtcraft-quartz_slab) · [Quarzstufe (senkrecht)](#block-qtcraft-quartz_vertical_slab) · [Quarztreppe](#block-qtcraft-quartz_stairs) · [Rosafarbener Teppich](#block-qtcraft-pink_wool_carpet) · [Rote Netherziegelmauer](#block-qtcraft-red_nether_brick_wall) · [Rote Netherziegelstufe](#block-qtcraft-red_nether_brick_slab) · [Rote Netherziegelstufe (senkrecht)](#block-qtcraft-red_nether_brick_vertical_slab) · [Rote Netherziegeltreppe](#block-qtcraft-red_nether_brick_stairs) · [Roter Teppich](#block-qtcraft-red_wool_carpet) · [Sandsteinmauer](#block-qtcraft-sandstone_wall) · [Sandsteinstufe](#block-qtcraft-sandstone_slab) · [Sandsteinstufe (senkrecht)](#block-qtcraft-sandstone_vertical_slab) · [Sandsteintreppe](#block-qtcraft-sandstone_stairs) · [Schwarzer Teppich](#block-qtcraft-black_wool_carpet) · [Schwarzsteinmauer](#block-qtcraft-blackstone_wall) · [Schwarzsteinstufe](#block-qtcraft-blackstone_slab) · [Schwarzsteinstufe (senkrecht)](#block-qtcraft-blackstone_vertical_slab) · [Schwarzsteintreppe](#block-qtcraft-blackstone_stairs) · [Steinstufe](#block-qtcraft-stone_slab) · [Steinstufe (senkrecht)](#block-qtcraft-stone_vertical_slab) · [Steintreppe](#block-qtcraft-stone_stairs) · [Steinziegelmauer](#block-qtcraft-stone_bricks_wall) · [Steinziegelstufe](#block-qtcraft-stone_bricks_slab) · [Steinziegelstufe (senkrecht)](#block-qtcraft-stone_bricks_vertical_slab) · [Steinziegeltreppe](#block-qtcraft-stone_bricks_stairs) · [Türkiser Teppich](#block-qtcraft-cyan_wool_carpet) · [Violetter Teppich](#block-qtcraft-purple_wool_carpet) · [Weißer Teppich](#block-qtcraft-white_wool_carpet) · [Wirrholzdruckplatte](#block-qtcraft-warped_pressure_plate) · [Wirrholzknopf](#block-qtcraft-warped_button) · [Wirrstufe](#block-qtcraft-warped_slab) · [Wirrstufe (senkrecht)](#block-qtcraft-warped_vertical_slab) · [Wirrtreppe](#block-qtcraft-warped_stairs) · [Wirrzaun](#block-qtcraft-warped_fence) · [Wirrzauntor](#block-qtcraft-warped_fence_gate) · [Ziegelmauer](#block-qtcraft-brick_wall) · [Ziegelstufe](#block-qtcraft-brick_slab) · [Ziegelstufe (senkrecht)](#block-qtcraft-brick_vertical_slab) · [Ziegeltreppe](#block-qtcraft-brick_stairs)
+**QtCraft:** [Bemooste Bruchsteinmauer](#block-qtcraft-mossy_cobblestone_wall) · [Bemooste Bruchsteinstufe](#block-qtcraft-mossy_cobblestone_slab) · [Bemooste Bruchsteinstufe (senkrecht)](#block-qtcraft-mossy_cobblestone_vertical_slab) · [Bemooste Bruchsteintreppe](#block-qtcraft-mossy_cobblestone_stairs) · [Bemooste Steinziegelmauer](#block-qtcraft-mossy_stone_bricks_wall) · [Bemooste Steinziegelstufe](#block-qtcraft-mossy_stone_bricks_slab) · [Bemooste Steinziegelstufe (senkrecht)](#block-qtcraft-mossy_stone_bricks_vertical_slab) · [Bemooste Steinziegeltreppe](#block-qtcraft-mossy_stone_bricks_stairs) · [Birkenholzdruckplatte](#block-qtcraft-birch_pressure_plate) · [Birkenholzknopf](#block-qtcraft-birch_button) · [Birkenstufe](#block-qtcraft-birch_slab) · [Birkenstufe (senkrecht)](#block-qtcraft-birch_vertical_slab) · [Birkentreppe](#block-qtcraft-birch_stairs) · [Birkenzaun](#block-qtcraft-birch_fence) · [Birkenzauntor](#block-qtcraft-birch_fence_gate) · [Blauer Teppich](#block-qtcraft-blue_wool_carpet) · [Brauner Teppich](#block-qtcraft-brown_wool_carpet) · [Bruchsteinmauer](#block-qtcraft-cobblestone_wall) · [Bruchsteinstufe](#block-qtcraft-cobblestone_slab) · [Bruchsteinstufe (senkrecht)](#block-qtcraft-cobblestone_vertical_slab) · [Bruchsteintreppe](#block-qtcraft-cobblestone_stairs) · [Bruchtiefenschiefermauer](#block-qtcraft-cobbled_deepslate_wall) · [Bruchtiefenschieferstufe](#block-qtcraft-cobbled_deepslate_slab) · [Bruchtiefenschieferstufe (senkrecht)](#block-qtcraft-cobbled_deepslate_vertical_slab) · [Bruchtiefenschiefertreppe](#block-qtcraft-cobbled_deepslate_stairs) · [Dschungelholzdruckplatte](#block-qtcraft-jungle_pressure_plate) · [Dschungelholzknopf](#block-qtcraft-jungle_button) · [Dschungelstufe](#block-qtcraft-jungle_slab) · [Dschungelstufe (senkrecht)](#block-qtcraft-jungle_vertical_slab) · [Dschungeltreppe](#block-qtcraft-jungle_stairs) · [Dschungelzaun](#block-qtcraft-jungle_fence) · [Dschungelzauntor](#block-qtcraft-jungle_fence_gate) · [Eichenstufe](#block-qtcraft-oak_slab) · [Eichenstufe (senkrecht)](#block-qtcraft-oak_vertical_slab) · [Eichentreppe](#block-qtcraft-oak_stairs) · [Eichenzaun](#block-qtcraft-oak_fence) · [Eichenzauntor](#block-qtcraft-oak_fence_gate) · [Endsteinziegelmauer](#block-qtcraft-end_stone_brick_wall) · [Endsteinziegelstufe](#block-qtcraft-end_stone_brick_slab) · [Endsteinziegelstufe (senkrecht)](#block-qtcraft-end_stone_brick_vertical_slab) · [Endsteinziegeltreppe](#block-qtcraft-end_stone_brick_stairs) · [Fichtenholzdruckplatte](#block-qtcraft-spruce_pressure_plate) · [Fichtenholzknopf](#block-qtcraft-spruce_button) · [Fichtenstufe](#block-qtcraft-spruce_slab) · [Fichtenstufe (senkrecht)](#block-qtcraft-spruce_vertical_slab) · [Fichtentreppe](#block-qtcraft-spruce_stairs) · [Fichtenzaun](#block-qtcraft-spruce_fence) · [Fichtenzauntor](#block-qtcraft-spruce_fence_gate) · [Gelber Teppich](#block-qtcraft-yellow_wool_carpet) · [Geschnittene Sandsteinstufe](#block-qtcraft-cut_sandstone_slab) · [Geschnittene Sandsteinstufe (senkrecht)](#block-qtcraft-cut_sandstone_vertical_slab) · [Glatte Quarzstufe](#block-qtcraft-smooth_quartz_slab) · [Glatte Quarzstufe (senkrecht)](#block-qtcraft-smooth_quartz_vertical_slab) · [Glatte Quarztreppe](#block-qtcraft-smooth_quartz_stairs) · [Glatte Steinstufe](#block-qtcraft-smooth_stone_slab) · [Glatte Steinstufe (senkrecht)](#block-qtcraft-smooth_stone_vertical_slab) · [Glatter Sandsteinmauer](#block-qtcraft-smooth_sandstone_wall) · [Glatter Sandsteinstufe](#block-qtcraft-smooth_sandstone_slab) · [Glatter Sandsteinstufe (senkrecht)](#block-qtcraft-smooth_sandstone_vertical_slab) · [Glatter Sandsteintreppe](#block-qtcraft-smooth_sandstone_stairs) · [Glattsteinstufe](#block-qtcraft-polished_stone_slab) · [Glattsteinstufe (senkrecht)](#block-qtcraft-polished_stone_vertical_slab) · [Glattsteintreppe](#block-qtcraft-polished_stone_stairs) · [Grauer Teppich](#block-qtcraft-gray_wool_carpet) · [Grüner Teppich](#block-qtcraft-green_wool_carpet) · [Hellblauer Teppich](#block-qtcraft-light_blue_wool_carpet) · [Hellgrauer Teppich](#block-qtcraft-light_gray_wool_carpet) · [Hellgrüner Teppich](#block-qtcraft-lime_wool_carpet) · [Karmesinholzdruckplatte](#block-qtcraft-crimson_pressure_plate) · [Karmesinholzknopf](#block-qtcraft-crimson_button) · [Karmesinstufe](#block-qtcraft-crimson_slab) · [Karmesinstufe (senkrecht)](#block-qtcraft-crimson_vertical_slab) · [Karmesintreppe](#block-qtcraft-crimson_stairs) · [Karmesinzaun](#block-qtcraft-crimson_fence) · [Karmesinzauntor](#block-qtcraft-crimson_fence_gate) · [Kirschholzdruckplatte](#block-qtcraft-cherry_pressure_plate) · [Kirschholzknopf](#block-qtcraft-cherry_button) · [Kirschstufe](#block-qtcraft-cherry_slab) · [Kirschstufe (senkrecht)](#block-qtcraft-cherry_vertical_slab) · [Kirschtreppe](#block-qtcraft-cherry_stairs) · [Kirschzaun](#block-qtcraft-cherry_fence) · [Kirschzauntor](#block-qtcraft-cherry_fence_gate) · [Lehmziegelmauer](#block-qtcraft-mud_bricks_wall) · [Lehmziegelstufe](#block-qtcraft-mud_bricks_slab) · [Lehmziegelstufe (senkrecht)](#block-qtcraft-mud_bricks_vertical_slab) · [Lehmziegeltreppe](#block-qtcraft-mud_bricks_stairs) · [Magentafarbener Teppich](#block-qtcraft-magenta_wool_carpet) · [Netherziegelmauer](#block-qtcraft-nether_brick_wall) · [Netherziegelstufe](#block-qtcraft-nether_brick_slab) · [Netherziegelstufe (senkrecht)](#block-qtcraft-nether_brick_vertical_slab) · [Netherziegeltreppe](#block-qtcraft-nether_brick_stairs) · [Orangefarbener Teppich](#block-qtcraft-orange_wool_carpet) · [Polierte Schwarzsteinmauer](#block-qtcraft-polished_blackstone_wall) · [Polierte Schwarzsteinstufe](#block-qtcraft-polished_blackstone_slab) · [Polierte Schwarzsteinstufe (senkrecht)](#block-qtcraft-polished_blackstone_vertical_slab) · [Polierte Schwarzsteintreppe](#block-qtcraft-polished_blackstone_stairs) · [Polierte Schwarzsteinziegelmauer](#block-qtcraft-polished_blackstone_brick_wall) · [Polierte Schwarzsteinziegelstufe](#block-qtcraft-polished_blackstone_brick_slab) · [Polierte Schwarzsteinziegelstufe (senkrecht)](#block-qtcraft-polished_blackstone_brick_vertical_slab) · [Polierte Schwarzsteinziegeltreppe](#block-qtcraft-polished_blackstone_brick_stairs) · [Polierte Tiefenschiefermauer](#block-qtcraft-polished_deepslate_wall) · [Polierte Tiefenschieferstufe](#block-qtcraft-polished_deepslate_slab) · [Polierte Tiefenschieferstufe (senkrecht)](#block-qtcraft-polished_deepslate_vertical_slab) · [Polierte Tiefenschiefertreppe](#block-qtcraft-polished_deepslate_stairs) · [Purpurstufe](#block-qtcraft-purpur_slab) · [Purpurstufe (senkrecht)](#block-qtcraft-purpur_vertical_slab) · [Purpurtreppe](#block-qtcraft-purpur_stairs) · [Quarzstufe](#block-qtcraft-quartz_slab) · [Quarzstufe (senkrecht)](#block-qtcraft-quartz_vertical_slab) · [Quarztreppe](#block-qtcraft-quartz_stairs) · [Rosafarbener Teppich](#block-qtcraft-pink_wool_carpet) · [Rote Netherziegelmauer](#block-qtcraft-red_nether_brick_wall) · [Rote Netherziegelstufe](#block-qtcraft-red_nether_brick_slab) · [Rote Netherziegelstufe (senkrecht)](#block-qtcraft-red_nether_brick_vertical_slab) · [Rote Netherziegeltreppe](#block-qtcraft-red_nether_brick_stairs) · [Roter Teppich](#block-qtcraft-red_wool_carpet) · [Sandsteinmauer](#block-qtcraft-sandstone_wall) · [Sandsteinstufe](#block-qtcraft-sandstone_slab) · [Sandsteinstufe (senkrecht)](#block-qtcraft-sandstone_vertical_slab) · [Sandsteintreppe](#block-qtcraft-sandstone_stairs) · [Schwarzer Teppich](#block-qtcraft-black_wool_carpet) · [Schwarzsteinmauer](#block-qtcraft-blackstone_wall) · [Schwarzsteinstufe](#block-qtcraft-blackstone_slab) · [Schwarzsteinstufe (senkrecht)](#block-qtcraft-blackstone_vertical_slab) · [Schwarzsteintreppe](#block-qtcraft-blackstone_stairs) · [Steinstufe](#block-qtcraft-stone_slab) · [Steinstufe (senkrecht)](#block-qtcraft-stone_vertical_slab) · [Steintreppe](#block-qtcraft-stone_stairs) · [Steinziegelmauer](#block-qtcraft-stone_bricks_wall) · [Steinziegelstufe](#block-qtcraft-stone_bricks_slab) · [Steinziegelstufe (senkrecht)](#block-qtcraft-stone_bricks_vertical_slab) · [Steinziegeltreppe](#block-qtcraft-stone_bricks_stairs) · [Tiefenschieferfliesenmauer](#block-qtcraft-deepslate_tile_wall) · [Tiefenschieferfliesenstufe](#block-qtcraft-deepslate_tile_slab) · [Tiefenschieferfliesenstufe (senkrecht)](#block-qtcraft-deepslate_tile_vertical_slab) · [Tiefenschieferfliesentreppe](#block-qtcraft-deepslate_tile_stairs) · [Tiefenschieferziegelmauer](#block-qtcraft-deepslate_brick_wall) · [Tiefenschieferziegelstufe](#block-qtcraft-deepslate_brick_slab) · [Tiefenschieferziegelstufe (senkrecht)](#block-qtcraft-deepslate_brick_vertical_slab) · [Tiefenschieferziegeltreppe](#block-qtcraft-deepslate_brick_stairs) · [Türkiser Teppich](#block-qtcraft-cyan_wool_carpet) · [Violetter Teppich](#block-qtcraft-purple_wool_carpet) · [Weißer Teppich](#block-qtcraft-white_wool_carpet) · [Wirrholzdruckplatte](#block-qtcraft-warped_pressure_plate) · [Wirrholzknopf](#block-qtcraft-warped_button) · [Wirrstufe](#block-qtcraft-warped_slab) · [Wirrstufe (senkrecht)](#block-qtcraft-warped_vertical_slab) · [Wirrtreppe](#block-qtcraft-warped_stairs) · [Wirrzaun](#block-qtcraft-warped_fence) · [Wirrzauntor](#block-qtcraft-warped_fence_gate) · [Ziegelmauer](#block-qtcraft-brick_wall) · [Ziegelstufe](#block-qtcraft-brick_slab) · [Ziegelstufe (senkrecht)](#block-qtcraft-brick_vertical_slab) · [Ziegeltreppe](#block-qtcraft-brick_stairs)
 
 ## QtCraft
 
@@ -855,6 +855,190 @@ Treppen zeigen beim Setzen von dir weg; auf der oberen Hälfte einer Fläche ges
 | 1 | → |
 |---|---|
 | [Bruchstein](blocks.md#block-qtcraft-cobblestone) | [Bruchsteintreppe](#block-qtcraft-cobblestone_stairs) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-cobbled_deepslate_wall"></a>Bruchtiefenschiefermauer
+
+Mauern verbinden sich miteinander und mit vollen festen Blöcken; in geraden Reihen fehlt der Pfosten. Niemand springt darüber.
+
+| | |
+|---|---|
+| ID | `qtcraft:cobbled_deepslate_wall` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Bruchtiefenschiefermauer](#block-qtcraft-cobbled_deepslate_wall) |
+| Beute ohne passendes Werkzeug | nichts |
+| Lichtdämpfung | 0 von 15 |
+| Hergestellt aus | [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) |
+| Art des Bauteils | Mauer |
+| Verbindet sich mit | Mauern, volle feste Blöcke |
+| Klang | Tiefenschiefer |
+| Zustände | east (false, true); north (false, true); south (false, true); up (true, false); west (false, true) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | 6 × [Bruchtiefenschiefermauer](#block-qtcraft-cobbled_deepslate_wall) |
+| [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) |  |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | [Bruchtiefenschiefermauer](#block-qtcraft-cobbled_deepslate_wall) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-cobbled_deepslate_slab"></a>Bruchtiefenschieferstufe
+
+Ein halber Block. Die angeklickte Hälfte entscheidet, ob sie unten oder oben liegt; eine zweite Stufe auf der freien Hälfte ergibt eine volle Doppelstufe.
+
+| | |
+|---|---|
+| ID | `qtcraft:cobbled_deepslate_slab` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Bruchtiefenschieferstufe](#block-qtcraft-cobbled_deepslate_slab) |
+| Beute ohne passendes Werkzeug | nichts |
+| Lichtdämpfung | nur an den Seiten, die seine Form ganz bedeckt |
+| Hergestellt aus | [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) |
+| Art des Bauteils | Stufe |
+| Klang | Tiefenschiefer |
+| Zustände | type (bottom, top, double) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | 6 × [Bruchtiefenschieferstufe](#block-qtcraft-cobbled_deepslate_slab) |
+
+*Handwerksraster*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschieferstufe (senkrecht)](#block-qtcraft-cobbled_deepslate_vertical_slab) | [Bruchtiefenschieferstufe](#block-qtcraft-cobbled_deepslate_slab) |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | 2 × [Bruchtiefenschieferstufe](#block-qtcraft-cobbled_deepslate_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+**Wird verwendet für**
+
+[Bruchtiefenschieferstufe (senkrecht)](#block-qtcraft-cobbled_deepslate_vertical_slab), [Gemeißelter Tiefenschiefer](blocks.md#block-qtcraft-chiseled_deepslate)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-cobbled_deepslate_vertical_slab"></a>Bruchtiefenschieferstufe (senkrecht)
+
+Ein halber Block, aufrecht an einer Seite seiner Zelle: Er lehnt an der angeklickten Fläche, auf Boden oder Decke steht er auf der Seite in Blickrichtung. Ein zweiter, der in die andere Richtung zeigt, füllt die Zelle. Drei übereinander gelegte Stufen ergeben drei senkrechte Stufen, eine senkrechte Stufe ergibt wieder eine Stufe.
+
+| | |
+|---|---|
+| ID | `qtcraft:cobbled_deepslate_vertical_slab` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Bruchtiefenschieferstufe (senkrecht)](#block-qtcraft-cobbled_deepslate_vertical_slab) |
+| Beute ohne passendes Werkzeug | nichts |
+| Lichtdämpfung | nur an den Seiten, die seine Form ganz bedeckt |
+| Hergestellt aus | [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) |
+| Art des Bauteils | Vertical slab |
+| Klang | Tiefenschiefer |
+| Zustände | double (false, true); facing (north, east, south, west) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschieferstufe](#block-qtcraft-cobbled_deepslate_slab) | 3 × [Bruchtiefenschieferstufe (senkrecht)](#block-qtcraft-cobbled_deepslate_vertical_slab) |
+| [Bruchtiefenschieferstufe](#block-qtcraft-cobbled_deepslate_slab) |  |
+| [Bruchtiefenschieferstufe](#block-qtcraft-cobbled_deepslate_slab) |  |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | 2 × [Bruchtiefenschieferstufe (senkrecht)](#block-qtcraft-cobbled_deepslate_vertical_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+**Wird verwendet für**
+
+[Bruchtiefenschieferstufe](#block-qtcraft-cobbled_deepslate_slab)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-cobbled_deepslate_stairs"></a>Bruchtiefenschiefertreppe
+
+Treppen zeigen beim Setzen von dir weg; auf der oberen Hälfte einer Fläche gesetzt hängen sie kopfüber. Man geht sie ohne Springen hinauf. Neben anderen Treppen bilden sie Ecken: eine quer gestellte Treppe vor einer Treppe ergibt eine Außenecke, eine quer gestellte dahinter eine Innenecke, wie bei Dächern.
+
+| | |
+|---|---|
+| ID | `qtcraft:cobbled_deepslate_stairs` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Bruchtiefenschiefertreppe](#block-qtcraft-cobbled_deepslate_stairs) |
+| Beute ohne passendes Werkzeug | nichts |
+| Lichtdämpfung | nur an den Seiten, die seine Form ganz bedeckt |
+| Hergestellt aus | [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) |
+| Art des Bauteils | Treppe |
+| Klang | Tiefenschiefer |
+| Zustände | facing (north, east, south, west); half (bottom, top); shape (straight, inner_left, inner_right, outer_left, outer_right) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | · | · | 4 × [Bruchtiefenschiefertreppe](#block-qtcraft-cobbled_deepslate_stairs) |
+| [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | · |  |
+| [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) |  |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | [Bruchtiefenschiefertreppe](#block-qtcraft-cobbled_deepslate_stairs) |
 
 [Steinschneider](blocks.md#block-qtcraft-stonecutter)
 
@@ -3973,6 +4157,222 @@ Treppen zeigen beim Setzen von dir weg; auf der oberen Hälfte einer Fläche ges
 
 [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
 
+### <a id="block-qtcraft-polished_deepslate_wall"></a>Polierte Tiefenschiefermauer
+
+Mauern verbinden sich miteinander und mit vollen festen Blöcken; in geraden Reihen fehlt der Pfosten. Niemand springt darüber.
+
+| | |
+|---|---|
+| ID | `qtcraft:polished_deepslate_wall` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Polierte Tiefenschiefermauer](#block-qtcraft-polished_deepslate_wall) |
+| Beute ohne passendes Werkzeug | nichts |
+| Lichtdämpfung | 0 von 15 |
+| Hergestellt aus | [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) |
+| Art des Bauteils | Mauer |
+| Verbindet sich mit | Mauern, volle feste Blöcke |
+| Klang | Tiefenschiefer |
+| Zustände | east (false, true); north (false, true); south (false, true); up (true, false); west (false, true) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | 6 × [Polierte Tiefenschiefermauer](#block-qtcraft-polished_deepslate_wall) |
+| [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) |  |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | [Polierte Tiefenschiefermauer](#block-qtcraft-polished_deepslate_wall) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | [Polierte Tiefenschiefermauer](#block-qtcraft-polished_deepslate_wall) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-polished_deepslate_slab"></a>Polierte Tiefenschieferstufe
+
+Ein halber Block. Die angeklickte Hälfte entscheidet, ob sie unten oder oben liegt; eine zweite Stufe auf der freien Hälfte ergibt eine volle Doppelstufe.
+
+| | |
+|---|---|
+| ID | `qtcraft:polished_deepslate_slab` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Polierte Tiefenschieferstufe](#block-qtcraft-polished_deepslate_slab) |
+| Beute ohne passendes Werkzeug | nichts |
+| Lichtdämpfung | nur an den Seiten, die seine Form ganz bedeckt |
+| Hergestellt aus | [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) |
+| Art des Bauteils | Stufe |
+| Klang | Tiefenschiefer |
+| Zustände | type (bottom, top, double) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | 6 × [Polierte Tiefenschieferstufe](#block-qtcraft-polished_deepslate_slab) |
+
+*Handwerksraster*
+
+| 1 | → |
+|---|---|
+| [Polierte Tiefenschieferstufe (senkrecht)](#block-qtcraft-polished_deepslate_vertical_slab) | [Polierte Tiefenschieferstufe](#block-qtcraft-polished_deepslate_slab) |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | 2 × [Polierte Tiefenschieferstufe](#block-qtcraft-polished_deepslate_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | 2 × [Polierte Tiefenschieferstufe](#block-qtcraft-polished_deepslate_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+**Wird verwendet für**
+
+[Polierte Tiefenschieferstufe (senkrecht)](#block-qtcraft-polished_deepslate_vertical_slab)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-polished_deepslate_vertical_slab"></a>Polierte Tiefenschieferstufe (senkrecht)
+
+Ein halber Block, aufrecht an einer Seite seiner Zelle: Er lehnt an der angeklickten Fläche, auf Boden oder Decke steht er auf der Seite in Blickrichtung. Ein zweiter, der in die andere Richtung zeigt, füllt die Zelle. Drei übereinander gelegte Stufen ergeben drei senkrechte Stufen, eine senkrechte Stufe ergibt wieder eine Stufe.
+
+| | |
+|---|---|
+| ID | `qtcraft:polished_deepslate_vertical_slab` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Polierte Tiefenschieferstufe (senkrecht)](#block-qtcraft-polished_deepslate_vertical_slab) |
+| Beute ohne passendes Werkzeug | nichts |
+| Lichtdämpfung | nur an den Seiten, die seine Form ganz bedeckt |
+| Hergestellt aus | [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) |
+| Art des Bauteils | Vertical slab |
+| Klang | Tiefenschiefer |
+| Zustände | double (false, true); facing (north, east, south, west) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | → |
+|---|---|
+| [Polierte Tiefenschieferstufe](#block-qtcraft-polished_deepslate_slab) | 3 × [Polierte Tiefenschieferstufe (senkrecht)](#block-qtcraft-polished_deepslate_vertical_slab) |
+| [Polierte Tiefenschieferstufe](#block-qtcraft-polished_deepslate_slab) |  |
+| [Polierte Tiefenschieferstufe](#block-qtcraft-polished_deepslate_slab) |  |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | 2 × [Polierte Tiefenschieferstufe (senkrecht)](#block-qtcraft-polished_deepslate_vertical_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | 2 × [Polierte Tiefenschieferstufe (senkrecht)](#block-qtcraft-polished_deepslate_vertical_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+**Wird verwendet für**
+
+[Polierte Tiefenschieferstufe](#block-qtcraft-polished_deepslate_slab)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-polished_deepslate_stairs"></a>Polierte Tiefenschiefertreppe
+
+Treppen zeigen beim Setzen von dir weg; auf der oberen Hälfte einer Fläche gesetzt hängen sie kopfüber. Man geht sie ohne Springen hinauf. Neben anderen Treppen bilden sie Ecken: eine quer gestellte Treppe vor einer Treppe ergibt eine Außenecke, eine quer gestellte dahinter eine Innenecke, wie bei Dächern.
+
+| | |
+|---|---|
+| ID | `qtcraft:polished_deepslate_stairs` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Polierte Tiefenschiefertreppe](#block-qtcraft-polished_deepslate_stairs) |
+| Beute ohne passendes Werkzeug | nichts |
+| Lichtdämpfung | nur an den Seiten, die seine Form ganz bedeckt |
+| Hergestellt aus | [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) |
+| Art des Bauteils | Treppe |
+| Klang | Tiefenschiefer |
+| Zustände | facing (north, east, south, west); half (bottom, top); shape (straight, inner_left, inner_right, outer_left, outer_right) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | · | · | 4 × [Polierte Tiefenschiefertreppe](#block-qtcraft-polished_deepslate_stairs) |
+| [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | · |  |
+| [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) |  |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | [Polierte Tiefenschiefertreppe](#block-qtcraft-polished_deepslate_stairs) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | [Polierte Tiefenschiefertreppe](#block-qtcraft-polished_deepslate_stairs) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
 ### <a id="block-qtcraft-purpur_slab"></a>Purpurstufe
 
 Ein halber Block. Die angeklickte Hälfte entscheidet, ob sie unten oder oben liegt; eine zweite Stufe auf der freien Hälfte ergibt eine volle Doppelstufe.
@@ -5235,6 +5635,534 @@ Treppen zeigen beim Setzen von dir weg; auf der oberen Hälfte einer Fläche ges
 | 1 | → |
 |---|---|
 | [Stein](blocks.md#block-qtcraft-stone) | [Steinziegeltreppe](#block-qtcraft-stone_bricks_stairs) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-deepslate_tile_wall"></a>Tiefenschieferfliesenmauer
+
+Mauern verbinden sich miteinander und mit vollen festen Blöcken; in geraden Reihen fehlt der Pfosten. Niemand springt darüber.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_tile_wall` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Tiefenschieferfliesenmauer](#block-qtcraft-deepslate_tile_wall) |
+| Beute ohne passendes Werkzeug | nichts |
+| Lichtdämpfung | 0 von 15 |
+| Hergestellt aus | [Tiefenschieferfliesen](blocks.md#block-qtcraft-deepslate_tiles) |
+| Art des Bauteils | Mauer |
+| Verbindet sich mit | Mauern, volle feste Blöcke |
+| Klang | Tiefenschiefer |
+| Zustände | east (false, true); north (false, true); south (false, true); up (true, false); west (false, true) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Tiefenschieferfliesen](blocks.md#block-qtcraft-deepslate_tiles) | [Tiefenschieferfliesen](blocks.md#block-qtcraft-deepslate_tiles) | [Tiefenschieferfliesen](blocks.md#block-qtcraft-deepslate_tiles) | 6 × [Tiefenschieferfliesenmauer](#block-qtcraft-deepslate_tile_wall) |
+| [Tiefenschieferfliesen](blocks.md#block-qtcraft-deepslate_tiles) | [Tiefenschieferfliesen](blocks.md#block-qtcraft-deepslate_tiles) | [Tiefenschieferfliesen](blocks.md#block-qtcraft-deepslate_tiles) |  |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferfliesen](blocks.md#block-qtcraft-deepslate_tiles) | [Tiefenschieferfliesenmauer](#block-qtcraft-deepslate_tile_wall) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | [Tiefenschieferfliesenmauer](#block-qtcraft-deepslate_tile_wall) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) | [Tiefenschieferfliesenmauer](#block-qtcraft-deepslate_tile_wall) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | [Tiefenschieferfliesenmauer](#block-qtcraft-deepslate_tile_wall) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-deepslate_tile_slab"></a>Tiefenschieferfliesenstufe
+
+Ein halber Block. Die angeklickte Hälfte entscheidet, ob sie unten oder oben liegt; eine zweite Stufe auf der freien Hälfte ergibt eine volle Doppelstufe.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_tile_slab` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Tiefenschieferfliesenstufe](#block-qtcraft-deepslate_tile_slab) |
+| Beute ohne passendes Werkzeug | nichts |
+| Lichtdämpfung | nur an den Seiten, die seine Form ganz bedeckt |
+| Hergestellt aus | [Tiefenschieferfliesen](blocks.md#block-qtcraft-deepslate_tiles) |
+| Art des Bauteils | Stufe |
+| Klang | Tiefenschiefer |
+| Zustände | type (bottom, top, double) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Tiefenschieferfliesen](blocks.md#block-qtcraft-deepslate_tiles) | [Tiefenschieferfliesen](blocks.md#block-qtcraft-deepslate_tiles) | [Tiefenschieferfliesen](blocks.md#block-qtcraft-deepslate_tiles) | 6 × [Tiefenschieferfliesenstufe](#block-qtcraft-deepslate_tile_slab) |
+
+*Handwerksraster*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferfliesenstufe (senkrecht)](#block-qtcraft-deepslate_tile_vertical_slab) | [Tiefenschieferfliesenstufe](#block-qtcraft-deepslate_tile_slab) |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferfliesen](blocks.md#block-qtcraft-deepslate_tiles) | 2 × [Tiefenschieferfliesenstufe](#block-qtcraft-deepslate_tile_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | 2 × [Tiefenschieferfliesenstufe](#block-qtcraft-deepslate_tile_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) | 2 × [Tiefenschieferfliesenstufe](#block-qtcraft-deepslate_tile_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | 2 × [Tiefenschieferfliesenstufe](#block-qtcraft-deepslate_tile_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+**Wird verwendet für**
+
+[Tiefenschieferfliesenstufe (senkrecht)](#block-qtcraft-deepslate_tile_vertical_slab)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-deepslate_tile_vertical_slab"></a>Tiefenschieferfliesenstufe (senkrecht)
+
+Ein halber Block, aufrecht an einer Seite seiner Zelle: Er lehnt an der angeklickten Fläche, auf Boden oder Decke steht er auf der Seite in Blickrichtung. Ein zweiter, der in die andere Richtung zeigt, füllt die Zelle. Drei übereinander gelegte Stufen ergeben drei senkrechte Stufen, eine senkrechte Stufe ergibt wieder eine Stufe.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_tile_vertical_slab` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Tiefenschieferfliesenstufe (senkrecht)](#block-qtcraft-deepslate_tile_vertical_slab) |
+| Beute ohne passendes Werkzeug | nichts |
+| Lichtdämpfung | nur an den Seiten, die seine Form ganz bedeckt |
+| Hergestellt aus | [Tiefenschieferfliesen](blocks.md#block-qtcraft-deepslate_tiles) |
+| Art des Bauteils | Vertical slab |
+| Klang | Tiefenschiefer |
+| Zustände | double (false, true); facing (north, east, south, west) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferfliesenstufe](#block-qtcraft-deepslate_tile_slab) | 3 × [Tiefenschieferfliesenstufe (senkrecht)](#block-qtcraft-deepslate_tile_vertical_slab) |
+| [Tiefenschieferfliesenstufe](#block-qtcraft-deepslate_tile_slab) |  |
+| [Tiefenschieferfliesenstufe](#block-qtcraft-deepslate_tile_slab) |  |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferfliesen](blocks.md#block-qtcraft-deepslate_tiles) | 2 × [Tiefenschieferfliesenstufe (senkrecht)](#block-qtcraft-deepslate_tile_vertical_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | 2 × [Tiefenschieferfliesenstufe (senkrecht)](#block-qtcraft-deepslate_tile_vertical_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) | 2 × [Tiefenschieferfliesenstufe (senkrecht)](#block-qtcraft-deepslate_tile_vertical_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | 2 × [Tiefenschieferfliesenstufe (senkrecht)](#block-qtcraft-deepslate_tile_vertical_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+**Wird verwendet für**
+
+[Tiefenschieferfliesenstufe](#block-qtcraft-deepslate_tile_slab)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-deepslate_tile_stairs"></a>Tiefenschieferfliesentreppe
+
+Treppen zeigen beim Setzen von dir weg; auf der oberen Hälfte einer Fläche gesetzt hängen sie kopfüber. Man geht sie ohne Springen hinauf. Neben anderen Treppen bilden sie Ecken: eine quer gestellte Treppe vor einer Treppe ergibt eine Außenecke, eine quer gestellte dahinter eine Innenecke, wie bei Dächern.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_tile_stairs` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Tiefenschieferfliesentreppe](#block-qtcraft-deepslate_tile_stairs) |
+| Beute ohne passendes Werkzeug | nichts |
+| Lichtdämpfung | nur an den Seiten, die seine Form ganz bedeckt |
+| Hergestellt aus | [Tiefenschieferfliesen](blocks.md#block-qtcraft-deepslate_tiles) |
+| Art des Bauteils | Treppe |
+| Klang | Tiefenschiefer |
+| Zustände | facing (north, east, south, west); half (bottom, top); shape (straight, inner_left, inner_right, outer_left, outer_right) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Tiefenschieferfliesen](blocks.md#block-qtcraft-deepslate_tiles) | · | · | 4 × [Tiefenschieferfliesentreppe](#block-qtcraft-deepslate_tile_stairs) |
+| [Tiefenschieferfliesen](blocks.md#block-qtcraft-deepslate_tiles) | [Tiefenschieferfliesen](blocks.md#block-qtcraft-deepslate_tiles) | · |  |
+| [Tiefenschieferfliesen](blocks.md#block-qtcraft-deepslate_tiles) | [Tiefenschieferfliesen](blocks.md#block-qtcraft-deepslate_tiles) | [Tiefenschieferfliesen](blocks.md#block-qtcraft-deepslate_tiles) |  |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferfliesen](blocks.md#block-qtcraft-deepslate_tiles) | [Tiefenschieferfliesentreppe](#block-qtcraft-deepslate_tile_stairs) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | [Tiefenschieferfliesentreppe](#block-qtcraft-deepslate_tile_stairs) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) | [Tiefenschieferfliesentreppe](#block-qtcraft-deepslate_tile_stairs) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | [Tiefenschieferfliesentreppe](#block-qtcraft-deepslate_tile_stairs) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-deepslate_brick_wall"></a>Tiefenschieferziegelmauer
+
+Mauern verbinden sich miteinander und mit vollen festen Blöcken; in geraden Reihen fehlt der Pfosten. Niemand springt darüber.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_brick_wall` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Tiefenschieferziegelmauer](#block-qtcraft-deepslate_brick_wall) |
+| Beute ohne passendes Werkzeug | nichts |
+| Lichtdämpfung | 0 von 15 |
+| Hergestellt aus | [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) |
+| Art des Bauteils | Mauer |
+| Verbindet sich mit | Mauern, volle feste Blöcke |
+| Klang | Tiefenschiefer |
+| Zustände | east (false, true); north (false, true); south (false, true); up (true, false); west (false, true) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) | [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) | [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) | 6 × [Tiefenschieferziegelmauer](#block-qtcraft-deepslate_brick_wall) |
+| [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) | [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) | [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) |  |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) | [Tiefenschieferziegelmauer](#block-qtcraft-deepslate_brick_wall) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | [Tiefenschieferziegelmauer](#block-qtcraft-deepslate_brick_wall) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | [Tiefenschieferziegelmauer](#block-qtcraft-deepslate_brick_wall) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-deepslate_brick_slab"></a>Tiefenschieferziegelstufe
+
+Ein halber Block. Die angeklickte Hälfte entscheidet, ob sie unten oder oben liegt; eine zweite Stufe auf der freien Hälfte ergibt eine volle Doppelstufe.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_brick_slab` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Tiefenschieferziegelstufe](#block-qtcraft-deepslate_brick_slab) |
+| Beute ohne passendes Werkzeug | nichts |
+| Lichtdämpfung | nur an den Seiten, die seine Form ganz bedeckt |
+| Hergestellt aus | [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) |
+| Art des Bauteils | Stufe |
+| Klang | Tiefenschiefer |
+| Zustände | type (bottom, top, double) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) | [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) | [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) | 6 × [Tiefenschieferziegelstufe](#block-qtcraft-deepslate_brick_slab) |
+
+*Handwerksraster*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegelstufe (senkrecht)](#block-qtcraft-deepslate_brick_vertical_slab) | [Tiefenschieferziegelstufe](#block-qtcraft-deepslate_brick_slab) |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) | 2 × [Tiefenschieferziegelstufe](#block-qtcraft-deepslate_brick_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | 2 × [Tiefenschieferziegelstufe](#block-qtcraft-deepslate_brick_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | 2 × [Tiefenschieferziegelstufe](#block-qtcraft-deepslate_brick_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+**Wird verwendet für**
+
+[Tiefenschieferziegelstufe (senkrecht)](#block-qtcraft-deepslate_brick_vertical_slab)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-deepslate_brick_vertical_slab"></a>Tiefenschieferziegelstufe (senkrecht)
+
+Ein halber Block, aufrecht an einer Seite seiner Zelle: Er lehnt an der angeklickten Fläche, auf Boden oder Decke steht er auf der Seite in Blickrichtung. Ein zweiter, der in die andere Richtung zeigt, füllt die Zelle. Drei übereinander gelegte Stufen ergeben drei senkrechte Stufen, eine senkrechte Stufe ergibt wieder eine Stufe.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_brick_vertical_slab` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Tiefenschieferziegelstufe (senkrecht)](#block-qtcraft-deepslate_brick_vertical_slab) |
+| Beute ohne passendes Werkzeug | nichts |
+| Lichtdämpfung | nur an den Seiten, die seine Form ganz bedeckt |
+| Hergestellt aus | [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) |
+| Art des Bauteils | Vertical slab |
+| Klang | Tiefenschiefer |
+| Zustände | double (false, true); facing (north, east, south, west) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegelstufe](#block-qtcraft-deepslate_brick_slab) | 3 × [Tiefenschieferziegelstufe (senkrecht)](#block-qtcraft-deepslate_brick_vertical_slab) |
+| [Tiefenschieferziegelstufe](#block-qtcraft-deepslate_brick_slab) |  |
+| [Tiefenschieferziegelstufe](#block-qtcraft-deepslate_brick_slab) |  |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) | 2 × [Tiefenschieferziegelstufe (senkrecht)](#block-qtcraft-deepslate_brick_vertical_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | 2 × [Tiefenschieferziegelstufe (senkrecht)](#block-qtcraft-deepslate_brick_vertical_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | 2 × [Tiefenschieferziegelstufe (senkrecht)](#block-qtcraft-deepslate_brick_vertical_slab) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+**Wird verwendet für**
+
+[Tiefenschieferziegelstufe](#block-qtcraft-deepslate_brick_slab)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-deepslate_brick_stairs"></a>Tiefenschieferziegeltreppe
+
+Treppen zeigen beim Setzen von dir weg; auf der oberen Hälfte einer Fläche gesetzt hängen sie kopfüber. Man geht sie ohne Springen hinauf. Neben anderen Treppen bilden sie Ecken: eine quer gestellte Treppe vor einer Treppe ergibt eine Außenecke, eine quer gestellte dahinter eine Innenecke, wie bei Dächern.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_brick_stairs` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Tiefenschieferziegeltreppe](#block-qtcraft-deepslate_brick_stairs) |
+| Beute ohne passendes Werkzeug | nichts |
+| Lichtdämpfung | nur an den Seiten, die seine Form ganz bedeckt |
+| Hergestellt aus | [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) |
+| Art des Bauteils | Treppe |
+| Klang | Tiefenschiefer |
+| Zustände | facing (north, east, south, west); half (bottom, top); shape (straight, inner_left, inner_right, outer_left, outer_right) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) | · | · | 4 × [Tiefenschieferziegeltreppe](#block-qtcraft-deepslate_brick_stairs) |
+| [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) | [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) | · |  |
+| [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) | [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) | [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) |  |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](blocks.md#block-qtcraft-deepslate_bricks) | [Tiefenschieferziegeltreppe](#block-qtcraft-deepslate_brick_stairs) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](blocks.md#block-qtcraft-cobbled_deepslate) | [Tiefenschieferziegeltreppe](#block-qtcraft-deepslate_brick_stairs) |
+
+[Steinschneider](blocks.md#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](blocks.md#block-qtcraft-polished_deepslate) | [Tiefenschieferziegeltreppe](#block-qtcraft-deepslate_brick_stairs) |
 
 [Steinschneider](blocks.md#block-qtcraft-stonecutter)
 

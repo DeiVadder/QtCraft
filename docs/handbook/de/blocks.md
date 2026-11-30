@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Ackerboden](#block-qtcraft-farmland) · [Aktivierungsschiene](#block-qtcraft-activator_rail) · [Amboss](#block-qtcraft-anvil) · [Angeschlagener Amboss](#block-qtcraft-chipped_anvil) · [Antiker Schrott](#block-qtcraft-ancient_debris) · [Antriebsschiene](#block-qtcraft-powered_rail) · [Basalt](#block-qtcraft-basalt) · [Befallene Steinziegel](#block-qtcraft-infested_stone_bricks) · [Befallener Bruchstein](#block-qtcraft-infested_cobblestone) · [Befallener Stein](#block-qtcraft-infested_stone) · [Bemooste Steinziegel](#block-qtcraft-mossy_stone_bricks) · [Bemooster Bruchstein](#block-qtcraft-mossy_cobblestone) · [Beschädigter Amboss](#block-qtcraft-damaged_anvil) · [Bett](#block-qtcraft-bed) · [Bienennest](#block-qtcraft-bee_nest) · [Bienenstock](#block-qtcraft-beehive) · [Birkenbretter](#block-qtcraft-birch_planks) · [Birkenfalltür](#block-qtcraft-birch_trapdoor) · [Birkenholz](#block-qtcraft-birch_wood) · [Birkenlaub](#block-qtcraft-birch_leaves) · [Birkenschild](#block-qtcraft-birch_sign) · [Birkensetzling](#block-qtcraft-birch_sapling) · [Birkenstamm](#block-qtcraft-birch_log) · [Birkentür](#block-qtcraft-birch_door) · [Blaue glasierte Terrakotta](#block-qtcraft-blue_glazed_terracotta) · [Blaue Glasscheibe](#block-qtcraft-blue_stained_glass_pane) · [Blaue Orchidee](#block-qtcraft-blue_orchid) · [Blaue Schalenkiste](#block-qtcraft-blue_shell_box) · [Blaue Terrakotta](#block-qtcraft-blue_terracotta) · [Blaue Wolle](#block-qtcraft-blue_wool) · [Blauer Beton](#block-qtcraft-blue_concrete) · [Blaues Betonpulver](#block-qtcraft-blue_concrete_powder) · [Blaues Bett](#block-qtcraft-blue_bed) · [Blaues Eis](#block-qtcraft-blue_ice) · [Blaues Glas](#block-qtcraft-blue_stained_glass) · [Blumentopf](#block-qtcraft-flower_pot) · [Braune glasierte Terrakotta](#block-qtcraft-brown_glazed_terracotta) · [Braune Glasscheibe](#block-qtcraft-brown_stained_glass_pane) · [Braune Schalenkiste](#block-qtcraft-brown_shell_box) · [Braune Terrakotta](#block-qtcraft-brown_terracotta) · [Braune Wolle](#block-qtcraft-brown_wool) · [Brauner Beton](#block-qtcraft-brown_concrete) · [Brauner Pilz](#block-qtcraft-brown_mushroom) · [Braunes Betonpulver](#block-qtcraft-brown_concrete_powder) · [Braunes Bett](#block-qtcraft-brown_bed) · [Braunes Glas](#block-qtcraft-brown_stained_glass) · [Braustand](#block-qtcraft-brewing_stand) · [Bruchstein](#block-qtcraft-cobblestone) · [Bücherregal](#block-qtcraft-bookshelf) · [Calcit](#block-qtcraft-calcite) · [Chorusblüte](#block-qtcraft-chorus_flower) · [Choruspflanze](#block-qtcraft-chorus_plant) · [Chunk-Lader](#block-qtcraft-chunk_loader) · [Diamantblock](#block-qtcraft-diamond_block) · [Diamanterz](#block-qtcraft-diamond_ore) · [Drachenkopf](#block-qtcraft-dragon_head) · [Dschungelfalltür](#block-qtcraft-jungle_trapdoor) · [Dschungelholz](#block-qtcraft-jungle_wood) · [Dschungelholzbretter](#block-qtcraft-jungle_planks) · [Dschungellaub](#block-qtcraft-jungle_leaves) · [Dschungelschild](#block-qtcraft-jungle_sign) · [Dschungelsetzling](#block-qtcraft-jungle_sapling) · [Dschungelstamm](#block-qtcraft-jungle_log) · [Dschungeltür](#block-qtcraft-jungle_door) · [Eichenbretter](#block-qtcraft-oak_planks) · [Eichenfalltür](#block-qtcraft-oak_trapdoor) · [Eichenholz](#block-qtcraft-oak_wood) · [Eichenholzdruckplatte](#block-qtcraft-oak_pressure_plate) · [Eichenholzknopf](#block-qtcraft-oak_button) · [Eichenlaub](#block-qtcraft-oak_leaves) · [Eichenschild](#block-qtcraft-oak_sign) · [Eichensetzling](#block-qtcraft-oak_sapling) · [Eichenstamm](#block-qtcraft-oak_log) · [Eichentür](#block-qtcraft-oak_door) · [Eis](#block-qtcraft-ice) · [Eisenblock](#block-qtcraft-iron_block) · [Eisenerz](#block-qtcraft-iron_ore) · [Eisenfalltür](#block-qtcraft-iron_trapdoor) · [Eisengitter](#block-qtcraft-iron_bars) · [Eisentür](#block-qtcraft-iron_door) · [Endportal](#block-qtcraft-end_portal) · [Endportalrahmen](#block-qtcraft-end_portal_frame) · [Endstab](#block-qtcraft-end_rod) · [Endstein](#block-qtcraft-end_stone) · [Endsteinziegel](#block-qtcraft-end_stone_bricks) · [Endtransitportal](#block-qtcraft-end_gateway) · [Entkoppelter klebriger Signalkolben](#block-qtcraft-decoupled_sticky_signal_piston) · [Entkoppelter Signalkolben](#block-qtcraft-decoupled_signal_piston) · [Entkoppelter Signalspender](#block-qtcraft-decoupled_signal_dispenser) · [Entkoppelter Signalwerfer](#block-qtcraft-decoupled_signal_dropper) · [Entrindete karmesinhyphen](#block-qtcraft-stripped_crimson_hyphae) · [Entrindete wirrhyphen](#block-qtcraft-stripped_warped_hyphae) · [Entrindeter Birkenstamm](#block-qtcraft-stripped_birch_log) · [Entrindeter Dschungelstamm](#block-qtcraft-stripped_jungle_log) · [Entrindeter Eichenstamm](#block-qtcraft-stripped_oak_log) · [Entrindeter Fichtenstamm](#block-qtcraft-stripped_spruce_log) · [Entrindeter Karmesinstamm](#block-qtcraft-stripped_crimson_stem) · [Entrindeter Kirschstamm](#block-qtcraft-stripped_cherry_log) · [Entrindeter wirrstamm](#block-qtcraft-stripped_warped_stem) · [Entrindetes Birkenholz](#block-qtcraft-stripped_birch_wood) · [Entrindetes Dschungelholz](#block-qtcraft-stripped_jungle_wood) · [Entrindetes Eichenholz](#block-qtcraft-stripped_oak_wood) · [Entrindetes Fichtenholz](#block-qtcraft-stripped_spruce_wood) · [Entrindetes Kirschholz](#block-qtcraft-stripped_cherry_wood) · [Erde](#block-qtcraft-dirt) · [Erloschenes Lagerfeuer](#block-qtcraft-unlit_campfire) · [Fackel](#block-qtcraft-torch) · [Fallentruhe](#block-qtcraft-trapped_chest) · [Farn](#block-qtcraft-fern) · [Fass](#block-qtcraft-barrel) · [Feuer](#block-qtcraft-fire) · [Fichtenbretter](#block-qtcraft-spruce_planks) · [Fichtenfalltür](#block-qtcraft-spruce_trapdoor) · [Fichtenholz](#block-qtcraft-spruce_wood) · [Fichtennadeln](#block-qtcraft-spruce_leaves) · [Fichtenschild](#block-qtcraft-spruce_sign) · [Fichtensetzling](#block-qtcraft-spruce_sapling) · [Fichtenstamm](#block-qtcraft-spruce_log) · [Fichtentür](#block-qtcraft-spruce_door) · [Gelbe glasierte Terrakotta](#block-qtcraft-yellow_glazed_terracotta) · [Gelbe Glasscheibe](#block-qtcraft-yellow_stained_glass_pane) · [Gelbe Schalenkiste](#block-qtcraft-yellow_shell_box) · [Gelbe Terrakotta](#block-qtcraft-yellow_terracotta) · [Gelbe Wolle](#block-qtcraft-yellow_wool) · [Gelber Beton](#block-qtcraft-yellow_concrete) · [Gelbes Betonpulver](#block-qtcraft-yellow_concrete_powder) · [Gelbes Bett](#block-qtcraft-yellow_bed) · [Gelbes Glas](#block-qtcraft-yellow_stained_glass) · [Gemeißelte Netherziegel](#block-qtcraft-chiseled_nether_bricks) · [Gemeißelte Steinziegel](#block-qtcraft-chiseled_stone_bricks) · [Gemeißelter polierter Schwarzstein](#block-qtcraft-chiseled_polished_blackstone) · [Gemeißelter Quarzblock](#block-qtcraft-chiseled_quartz_block) · [Gemeißelter Sandstein](#block-qtcraft-carved_sandstone) · [Geschnittener Sandstein](#block-qtcraft-cut_sandstone) · [Geschnitzter Kürbis](#block-qtcraft-carved_pumpkin) · [Gestampfter Schlamm](#block-qtcraft-packed_mud) · [Glas](#block-qtcraft-glass) · [Glasscheibe](#block-qtcraft-glass_pane) · [Glatter Basalt](#block-qtcraft-smooth_basalt) · [Glatter Quarzblock](#block-qtcraft-smooth_quartz) · [Glatter Sandstein](#block-qtcraft-smooth_sandstone) · [Glatter Stein](#block-qtcraft-smooth_stone) · [Glattstein](#block-qtcraft-polished_stone) · [Glocke](#block-qtcraft-bell) · [Glühwürmchenglas](#block-qtcraft-firefly_glass) · [Goldblock](#block-qtcraft-gold_block) · [Golddurchzogener Schwarzstein](#block-qtcraft-gilded_blackstone) · [Golderz](#block-qtcraft-gold_ore) · [Grasblock](#block-qtcraft-grass_block) · [Graue glasierte Terrakotta](#block-qtcraft-gray_glazed_terracotta) · [Graue Glasscheibe](#block-qtcraft-gray_stained_glass_pane) · [Graue Schalenkiste](#block-qtcraft-gray_shell_box) · [Graue Terrakotta](#block-qtcraft-gray_terracotta) · [Graue Wolle](#block-qtcraft-gray_wool) · [Grauer Beton](#block-qtcraft-gray_concrete) · [Graues Betonpulver](#block-qtcraft-gray_concrete_powder) · [Graues Bett](#block-qtcraft-gray_bed) · [Graues Glas](#block-qtcraft-gray_stained_glass) · [Grobe Erde](#block-qtcraft-coarse_dirt) · [Grundgestein](#block-qtcraft-bedrock) · [Grüne glasierte Terrakotta](#block-qtcraft-green_glazed_terracotta) · [Grüne Glasscheibe](#block-qtcraft-green_stained_glass_pane) · [Grüne Schalenkiste](#block-qtcraft-green_shell_box) · [Grüne Terrakotta](#block-qtcraft-green_terracotta) · [Grüne Wolle](#block-qtcraft-green_wool) · [Grüner Beton](#block-qtcraft-green_concrete) · [Grünes Betonpulver](#block-qtcraft-green_concrete_powder) · [Grünes Bett](#block-qtcraft-green_bed) · [Grünes Glas](#block-qtcraft-green_stained_glass) · [Hebel](#block-qtcraft-lever) · [Hellblaue glasierte Terrakotta](#block-qtcraft-light_blue_glazed_terracotta) · [Hellblaue Glasscheibe](#block-qtcraft-light_blue_stained_glass_pane) · [Hellblaue Schalenkiste](#block-qtcraft-light_blue_shell_box) · [Hellblaue Terrakotta](#block-qtcraft-light_blue_terracotta) · [Hellblaue Wolle](#block-qtcraft-light_blue_wool) · [Hellblauer Beton](#block-qtcraft-light_blue_concrete) · [Hellblaues Betonpulver](#block-qtcraft-light_blue_concrete_powder) · [Hellblaues Bett](#block-qtcraft-light_blue_bed) · [Hellblaues Glas](#block-qtcraft-light_blue_stained_glass) · [Hellgraue glasierte Terrakotta](#block-qtcraft-light_gray_glazed_terracotta) · [Hellgraue Glasscheibe](#block-qtcraft-light_gray_stained_glass_pane) · [Hellgraue Schalenkiste](#block-qtcraft-light_gray_shell_box) · [Hellgraue Terrakotta](#block-qtcraft-light_gray_terracotta) · [Hellgraue Wolle](#block-qtcraft-light_gray_wool) · [Hellgrauer Beton](#block-qtcraft-light_gray_concrete) · [Hellgraues Betonpulver](#block-qtcraft-light_gray_concrete_powder) · [Hellgraues Bett](#block-qtcraft-light_gray_bed) · [Hellgraues Glas](#block-qtcraft-light_gray_stained_glass) · [Hellgrüne glasierte Terrakotta](#block-qtcraft-lime_glazed_terracotta) · [Hellgrüne Glasscheibe](#block-qtcraft-lime_stained_glass_pane) · [Hellgrüne Schalenkiste](#block-qtcraft-lime_shell_box) · [Hellgrüne Terrakotta](#block-qtcraft-lime_terracotta) · [Hellgrüne Wolle](#block-qtcraft-lime_wool) · [Hellgrüner Beton](#block-qtcraft-lime_concrete) · [Hellgrünes Betonpulver](#block-qtcraft-lime_concrete_powder) · [Hellgrünes Bett](#block-qtcraft-lime_bed) · [Hellgrünes Glas](#block-qtcraft-lime_stained_glass) · [Hohes Gras](#block-qtcraft-tall_grass) · [Honigblock](#block-qtcraft-honey_block) · [Honigwabenblock](#block-qtcraft-honeycomb_block) · [Kaktus](#block-qtcraft-cactus) · [Karmesin-Nylium](#block-qtcraft-crimson_nylium) · [Karmesinbretter](#block-qtcraft-crimson_planks) · [Karmesinfalltür](#block-qtcraft-crimson_trapdoor) · [Karmesinhyphen](#block-qtcraft-crimson_hyphae) · [Karmesinpilz](#block-qtcraft-crimson_fungus) · [Karmesinschild](#block-qtcraft-crimson_sign) · [Karmesinstamm](#block-qtcraft-crimson_stem) · [Karmesintür](#block-qtcraft-crimson_door) · [Karmesinwurzeln](#block-qtcraft-crimson_roots) · [Karottenpflanze](#block-qtcraft-carrot_crop) · [Kartoffelpflanze](#block-qtcraft-potato_crop) · [Kessel](#block-qtcraft-cauldron) · [Kette](#block-qtcraft-chain) · [Kies](#block-qtcraft-gravel) · [Kirschholz](#block-qtcraft-cherry_wood) · [Kirschholzbretter](#block-qtcraft-cherry_planks) · [Kirschholzfalltür](#block-qtcraft-cherry_trapdoor) · [Kirschholzschild](#block-qtcraft-cherry_sign) · [Kirschholztür](#block-qtcraft-cherry_door) · [Kirschlaub](#block-qtcraft-cherry_leaves) · [Kirschsetzling](#block-qtcraft-cherry_sapling) · [Kirschstamm](#block-qtcraft-cherry_log) · [Klebriger Signalkolben](#block-qtcraft-sticky_signal_piston) · [Kleine Fackel](#block-qtcraft-small_torch) · [Kleine Kürbislaterne](#block-qtcraft-small_jack_o_lantern) · [Kleine Signalfackel](#block-qtcraft-small_signal_torch) · [Kleine Signalfackel (aus)](#block-qtcraft-small_signal_torch_off) · [Knochenblock](#block-qtcraft-bone_block) · [Kohleblock](#block-qtcraft-coal_block) · [Kolbenkopf](#block-qtcraft-signal_piston_head) · [Komposter](#block-qtcraft-composter) · [Kornblume](#block-qtcraft-cornflower) · [Kuchen](#block-qtcraft-cake) · [Kupferblock](#block-qtcraft-copper_block) · [Kupfererz](#block-qtcraft-copper_ore) · [Kupferfalltür](#block-qtcraft-copper_trapdoor) · [Kupfergitter](#block-qtcraft-copper_bars) · [Kupferkette](#block-qtcraft-copper_chain) · [Kupferlaterne](#block-qtcraft-copper_lantern) · [Kupfertür](#block-qtcraft-copper_door) · [Kürbis](#block-qtcraft-pumpkin) · [Kürbislaterne](#block-qtcraft-jack_o_lantern) · [Kürbisstängel](#block-qtcraft-pumpkin_stem) · [Lagerfeuer](#block-qtcraft-campfire) · [Lapislazuliblock](#block-qtcraft-lapis_block) · [Lapislazulierz](#block-qtcraft-lapis_ore) · [Laterne](#block-qtcraft-lantern) · [Lehmziegel](#block-qtcraft-mud_bricks) · [Leiter](#block-qtcraft-ladder) · [Lesepult](#block-qtcraft-lectern) · [Leuchtfeuer](#block-qtcraft-beacon) · [Leuchtstein](#block-qtcraft-glowstone) · [Löwenzahn](#block-qtcraft-dandelion) · [Magentafarbene glasierte Terrakotta](#block-qtcraft-magenta_glazed_terracotta) · [Magentafarbene Glasscheibe](#block-qtcraft-magenta_stained_glass_pane) · [Magentafarbene Schalenkiste](#block-qtcraft-magenta_shell_box) · [Magentafarbene Terrakotta](#block-qtcraft-magenta_terracotta) · [Magentafarbene Wolle](#block-qtcraft-magenta_wool) · [Magentafarbener Beton](#block-qtcraft-magenta_concrete) · [Magentafarbenes Betonpulver](#block-qtcraft-magenta_concrete_powder) · [Magentafarbenes Bett](#block-qtcraft-magenta_bed) · [Magentafarbenes Glas](#block-qtcraft-magenta_stained_glass) · [Magmablock](#block-qtcraft-magma_block) · [Maiglöckchen](#block-qtcraft-lily_of_the_valley) · [Margerite](#block-qtcraft-oxeye_daisy) · [Melone](#block-qtcraft-melon) · [Melonenstängel](#block-qtcraft-melon_stem) · [Minenlampe](#block-qtcraft-mine_lamp) · [Mohn](#block-qtcraft-poppy) · [Monster-Spawner](#block-qtcraft-spawner) · [Nethergolderz](#block-qtcraft-nether_gold_ore) · [Netheritblock](#block-qtcraft-netherite_block) · [Netherportal](#block-qtcraft-nether_portal) · [Netherquarzerz](#block-qtcraft-nether_quartz_ore) · [Netherrack](#block-qtcraft-netherrack) · [Nethersprossen](#block-qtcraft-nether_sprouts) · [Netherwarze (Pflanze)](#block-qtcraft-nether_wart_crop) · [Netherwarzenblock](#block-qtcraft-nether_wart_block) · [Netherziegel](#block-qtcraft-nether_bricks) · [Netherziegelzaun](#block-qtcraft-nether_brick_fence) · [Notenblock](#block-qtcraft-note_block) · [Obsidian](#block-qtcraft-obsidian) · [Ofen](#block-qtcraft-furnace) · [Orange Tulpe](#block-qtcraft-orange_tulip) · [Orangefarbene glasierte Terrakotta](#block-qtcraft-orange_glazed_terracotta) · [Orangefarbene Glasscheibe](#block-qtcraft-orange_stained_glass_pane) · [Orangefarbene Schalenkiste](#block-qtcraft-orange_shell_box) · [Orangefarbene Terrakotta](#block-qtcraft-orange_terracotta) · [Orangefarbene Wolle](#block-qtcraft-orange_wool) · [Orangefarbener Beton](#block-qtcraft-orange_concrete) · [Orangefarbenes Betonpulver](#block-qtcraft-orange_concrete_powder) · [Orangefarbenes Bett](#block-qtcraft-orange_bed) · [Orangefarbenes Glas](#block-qtcraft-orange_stained_glass) · [Packeis](#block-qtcraft-packed_ice) · [Pilzlicht](#block-qtcraft-shroomlight) · [Polierte Schwarzsteinziegel](#block-qtcraft-polished_blackstone_bricks) · [Polierter Basalt](#block-qtcraft-polished_basalt) · [Polierter Schwarzstein](#block-qtcraft-polished_blackstone) · [Purpurblock](#block-qtcraft-purpur_block) · [Purpursäule](#block-qtcraft-purpur_pillar) · [Quarzblock](#block-qtcraft-quartz_block) · [Quarzsäule](#block-qtcraft-quartz_pillar) · [Quarzziegel](#block-qtcraft-quartz_bricks) · [Ranken](#block-qtcraft-vines) · [Räucherofen](#block-qtcraft-smoker) · [Rissige Netherziegel](#block-qtcraft-cracked_nether_bricks) · [Rissige polierte Schwarzsteinziegel](#block-qtcraft-cracked_polished_blackstone_bricks) · [Rissige Steinziegel](#block-qtcraft-cracked_stone_bricks) · [Roheisenblock](#block-qtcraft-raw_iron_block) · [Rohgoldblock](#block-qtcraft-raw_gold_block) · [Rohkupferblock](#block-qtcraft-raw_copper_block) · [Rosa Blütenblätter](#block-qtcraft-pink_petals) · [Rosa Tulpe](#block-qtcraft-pink_tulip) · [Rosafarbene glasierte Terrakotta](#block-qtcraft-pink_glazed_terracotta) · [Rosafarbene Glasscheibe](#block-qtcraft-pink_stained_glass_pane) · [Rosafarbene Schalenkiste](#block-qtcraft-pink_shell_box) · [Rosafarbene Terrakotta](#block-qtcraft-pink_terracotta) · [Rosafarbene Wolle](#block-qtcraft-pink_wool) · [Rosafarbener Beton](#block-qtcraft-pink_concrete) · [Rosafarbenes Betonpulver](#block-qtcraft-pink_concrete_powder) · [Rosafarbenes Bett](#block-qtcraft-pink_bed) · [Rosafarbenes Glas](#block-qtcraft-pink_stained_glass) · [Rote glasierte Terrakotta](#block-qtcraft-red_glazed_terracotta) · [Rote Glasscheibe](#block-qtcraft-red_stained_glass_pane) · [Rote Netherziegel](#block-qtcraft-red_nether_bricks) · [Rote Schalenkiste](#block-qtcraft-red_shell_box) · [Rote Terrakotta](#block-qtcraft-red_terracotta) · [Rote Wolle](#block-qtcraft-red_wool) · [Roter Beton](#block-qtcraft-red_concrete) · [Roter Pilz](#block-qtcraft-red_mushroom) · [Rotes Betonpulver](#block-qtcraft-red_concrete_powder) · [Rotes Glas](#block-qtcraft-red_stained_glass) · [Rucksack](#block-qtcraft-backpack) · [Sand](#block-qtcraft-sand) · [Sandstein](#block-qtcraft-sandstone) · [Schalenkiste](#block-qtcraft-shell_box) · [Schattenei](#block-qtcraft-shade_egg) · [Schattentruhe](#block-qtcraft-shade_chest) · [Schiene](#block-qtcraft-rail) · [Schilf](#block-qtcraft-reeds) · [Schlamm](#block-qtcraft-mud) · [Schleifstein](#block-qtcraft-grindstone) · [Schleimblock](#block-qtcraft-slime_block) · [Schmelzofen](#block-qtcraft-blast_furnace) · [Schmiedetisch](#block-qtcraft-smithing_table) · [Schneeblock](#block-qtcraft-snow_block) · [Schneeschicht](#block-qtcraft-snow_layer) · [Schwarze glasierte Terrakotta](#block-qtcraft-black_glazed_terracotta) · [Schwarze Glasscheibe](#block-qtcraft-black_stained_glass_pane) · [Schwarze Schalenkiste](#block-qtcraft-black_shell_box) · [Schwarze Terrakotta](#block-qtcraft-black_terracotta) · [Schwarze Wolle](#block-qtcraft-black_wool) · [Schwarzer Beton](#block-qtcraft-black_concrete) · [Schwarzes Betonpulver](#block-qtcraft-black_concrete_powder) · [Schwarzes Bett](#block-qtcraft-black_bed) · [Schwarzes Glas](#block-qtcraft-black_stained_glass) · [Schwarzstein](#block-qtcraft-blackstone) · [Seelenanker](#block-qtcraft-soul_anchor) · [Seelenanker (1 von 4)](#block-qtcraft-soul_anchor_1) · [Seelenanker (2 von 4)](#block-qtcraft-soul_anchor_2) · [Seelenanker (3 von 4)](#block-qtcraft-soul_anchor_3) · [Seelenanker (4 von 4)](#block-qtcraft-soul_anchor_4) · [Seelenerde](#block-qtcraft-soul_soil) · [Seelenfackel](#block-qtcraft-soul_torch) · [Seelenfeuer](#block-qtcraft-soul_fire) · [Seelenlaterne](#block-qtcraft-soul_lantern) · [Seelensand](#block-qtcraft-soul_sand) · [Seerose](#block-qtcraft-lily_pad) · [Sensorschiene](#block-qtcraft-detector_rail) · [Signal-Kontrollleuchte](#block-qtcraft-signal_indicator_light) · [Signal-Kontrollleuchte (an)](#block-qtcraft-signal_indicator_light_lit) · [Signal-Repeater](#block-qtcraft-signal_repeater) · [Signalbeobachter](#block-qtcraft-signal_observer) · [Signalerz](#block-qtcraft-signal_ore) · [Signalfackel](#block-qtcraft-signal_torch) · [Signalfackel (aus)](#block-qtcraft-signal_torch_off) · [Signalkolben](#block-qtcraft-signal_piston) · [Signalkomparator](#block-qtcraft-signal_comparator) · [Signallampe](#block-qtcraft-signal_lamp) · [Signallampe (an)](#block-qtcraft-signal_lamp_lit) · [Signalspender](#block-qtcraft-signal_dispenser) · [Signalstaub](#block-qtcraft-signal_dust) · [Signalstaubblock](#block-qtcraft-signal_dust_block) · [Signaltrichter](#block-qtcraft-signal_hopper) · [Signalwerfer](#block-qtcraft-signal_dropper) · [Smaragdblock](#block-qtcraft-emerald_block) · [Smaragderz](#block-qtcraft-emerald_ore) · [Spinnennetz](#block-qtcraft-cobweb) · [Sprengstoff](#block-qtcraft-explosive) · [Stein](#block-qtcraft-stone) · [Steindruckplatte](#block-qtcraft-stone_pressure_plate) · [Steinknopf](#block-qtcraft-stone_button) · [Steinkohle](#block-qtcraft-coal_ore) · [Steinschneider](#block-qtcraft-stonecutter) · [Steinziegel](#block-qtcraft-stone_bricks) · [Stolperdraht](#block-qtcraft-tripwire) · [Stolperdrahthaken](#block-qtcraft-tripwire_hook) · [Strohballen](#block-qtcraft-hay_block) · [Tageslichtsensor](#block-qtcraft-daylight_sensor) · [Terrakotta](#block-qtcraft-terracotta) · [Ton](#block-qtcraft-clay) · [Toter Busch](#block-qtcraft-dead_bush) · [Trampelpfad](#block-qtcraft-dirt_path) · [Trauerranken](#block-qtcraft-weeping_vines) · [Truhe](#block-qtcraft-chest) · [Türkise glasierte Terrakotta](#block-qtcraft-cyan_glazed_terracotta) · [Türkise Glasscheibe](#block-qtcraft-cyan_stained_glass_pane) · [Türkise Schalenkiste](#block-qtcraft-cyan_shell_box) · [Türkise Terrakotta](#block-qtcraft-cyan_terracotta) · [Türkise Wolle](#block-qtcraft-cyan_wool) · [Türkiser Beton](#block-qtcraft-cyan_concrete) · [Türkises Betonpulver](#block-qtcraft-cyan_concrete_powder) · [Türkises Bett](#block-qtcraft-cyan_bed) · [Türkises Glas](#block-qtcraft-cyan_stained_glass) · [Verkohlter Schädel](#block-qtcraft-charred_skull) · [Violette glasierte Terrakotta](#block-qtcraft-purple_glazed_terracotta) · [Violette Glasscheibe](#block-qtcraft-purple_stained_glass_pane) · [Violette Schalenkiste](#block-qtcraft-purple_shell_box) · [Violette Terrakotta](#block-qtcraft-purple_terracotta) · [Violette Wolle](#block-qtcraft-purple_wool) · [Violetter Beton](#block-qtcraft-purple_concrete) · [Violettes Betonpulver](#block-qtcraft-purple_concrete_powder) · [Violettes Bett](#block-qtcraft-purple_bed) · [Violettes Glas](#block-qtcraft-purple_stained_glass) · [Weinender Obsidian](#block-qtcraft-crying_obsidian) · [Weizenpflanze](#block-qtcraft-wheat_crop) · [Weiße glasierte Terrakotta](#block-qtcraft-white_glazed_terracotta) · [Weiße Glasscheibe](#block-qtcraft-white_stained_glass_pane) · [Weiße Schalenkiste](#block-qtcraft-white_shell_box) · [Weiße Terrakotta](#block-qtcraft-white_terracotta) · [Weiße Wolle](#block-qtcraft-white_wool) · [Weißer Beton](#block-qtcraft-white_concrete) · [Weißes Betonpulver](#block-qtcraft-white_concrete_powder) · [Weißes Bett](#block-qtcraft-white_bed) · [Weißes Glas](#block-qtcraft-white_stained_glass) · [Werkbank](#block-qtcraft-crafting_table) · [Wilde Karotten](#block-qtcraft-wild_carrots) · [Wilde Kartoffeln](#block-qtcraft-wild_potatoes) · [Wirr-Nylium](#block-qtcraft-warped_nylium) · [Wirrbretter](#block-qtcraft-warped_planks) · [Wirrfalltür](#block-qtcraft-warped_trapdoor) · [Wirrhyphen](#block-qtcraft-warped_hyphae) · [Wirrpilz](#block-qtcraft-warped_fungus) · [Wirrschild](#block-qtcraft-warped_sign) · [Wirrstamm](#block-qtcraft-warped_stem) · [Wirrtür](#block-qtcraft-warped_door) · [Wirrwarzenblock](#block-qtcraft-warped_wart_block) · [Wirrwurzeln](#block-qtcraft-warped_roots) · [Zaubertisch](#block-qtcraft-enchanting_table) · [Ziegel](#block-qtcraft-bricks) · [Zielscheibe](#block-qtcraft-target) · [Zierlauch](#block-qtcraft-allium) · [Zuckerrohr](#block-qtcraft-sugar_cane) · [Zwirbelranken](#block-qtcraft-twisting_vines)
+**QtCraft:** [Ackerboden](#block-qtcraft-farmland) · [Aktivierungsschiene](#block-qtcraft-activator_rail) · [Amboss](#block-qtcraft-anvil) · [Angeschlagener Amboss](#block-qtcraft-chipped_anvil) · [Antiker Schrott](#block-qtcraft-ancient_debris) · [Antriebsschiene](#block-qtcraft-powered_rail) · [Basalt](#block-qtcraft-basalt) · [Befallene Steinziegel](#block-qtcraft-infested_stone_bricks) · [Befallener Bruchstein](#block-qtcraft-infested_cobblestone) · [Befallener Stein](#block-qtcraft-infested_stone) · [Bemooste Steinziegel](#block-qtcraft-mossy_stone_bricks) · [Bemooster Bruchstein](#block-qtcraft-mossy_cobblestone) · [Beschädigter Amboss](#block-qtcraft-damaged_anvil) · [Bett](#block-qtcraft-bed) · [Bienennest](#block-qtcraft-bee_nest) · [Bienenstock](#block-qtcraft-beehive) · [Birkenbretter](#block-qtcraft-birch_planks) · [Birkenfalltür](#block-qtcraft-birch_trapdoor) · [Birkenholz](#block-qtcraft-birch_wood) · [Birkenlaub](#block-qtcraft-birch_leaves) · [Birkenschild](#block-qtcraft-birch_sign) · [Birkensetzling](#block-qtcraft-birch_sapling) · [Birkenstamm](#block-qtcraft-birch_log) · [Birkentür](#block-qtcraft-birch_door) · [Blaue glasierte Terrakotta](#block-qtcraft-blue_glazed_terracotta) · [Blaue Glasscheibe](#block-qtcraft-blue_stained_glass_pane) · [Blaue Orchidee](#block-qtcraft-blue_orchid) · [Blaue Schalenkiste](#block-qtcraft-blue_shell_box) · [Blaue Terrakotta](#block-qtcraft-blue_terracotta) · [Blaue Wolle](#block-qtcraft-blue_wool) · [Blauer Beton](#block-qtcraft-blue_concrete) · [Blaues Betonpulver](#block-qtcraft-blue_concrete_powder) · [Blaues Bett](#block-qtcraft-blue_bed) · [Blaues Eis](#block-qtcraft-blue_ice) · [Blaues Glas](#block-qtcraft-blue_stained_glass) · [Blumentopf](#block-qtcraft-flower_pot) · [Braune glasierte Terrakotta](#block-qtcraft-brown_glazed_terracotta) · [Braune Glasscheibe](#block-qtcraft-brown_stained_glass_pane) · [Braune Schalenkiste](#block-qtcraft-brown_shell_box) · [Braune Terrakotta](#block-qtcraft-brown_terracotta) · [Braune Wolle](#block-qtcraft-brown_wool) · [Brauner Beton](#block-qtcraft-brown_concrete) · [Brauner Pilz](#block-qtcraft-brown_mushroom) · [Braunes Betonpulver](#block-qtcraft-brown_concrete_powder) · [Braunes Bett](#block-qtcraft-brown_bed) · [Braunes Glas](#block-qtcraft-brown_stained_glass) · [Braustand](#block-qtcraft-brewing_stand) · [Bruchstein](#block-qtcraft-cobblestone) · [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) · [Bücherregal](#block-qtcraft-bookshelf) · [Calcit](#block-qtcraft-calcite) · [Chorusblüte](#block-qtcraft-chorus_flower) · [Choruspflanze](#block-qtcraft-chorus_plant) · [Chunk-Lader](#block-qtcraft-chunk_loader) · [Diamantblock](#block-qtcraft-diamond_block) · [Diamanterz](#block-qtcraft-diamond_ore) · [Drachenkopf](#block-qtcraft-dragon_head) · [Dschungelfalltür](#block-qtcraft-jungle_trapdoor) · [Dschungelholz](#block-qtcraft-jungle_wood) · [Dschungelholzbretter](#block-qtcraft-jungle_planks) · [Dschungellaub](#block-qtcraft-jungle_leaves) · [Dschungelschild](#block-qtcraft-jungle_sign) · [Dschungelsetzling](#block-qtcraft-jungle_sapling) · [Dschungelstamm](#block-qtcraft-jungle_log) · [Dschungeltür](#block-qtcraft-jungle_door) · [Eichenbretter](#block-qtcraft-oak_planks) · [Eichenfalltür](#block-qtcraft-oak_trapdoor) · [Eichenholz](#block-qtcraft-oak_wood) · [Eichenholzdruckplatte](#block-qtcraft-oak_pressure_plate) · [Eichenholzknopf](#block-qtcraft-oak_button) · [Eichenlaub](#block-qtcraft-oak_leaves) · [Eichenschild](#block-qtcraft-oak_sign) · [Eichensetzling](#block-qtcraft-oak_sapling) · [Eichenstamm](#block-qtcraft-oak_log) · [Eichentür](#block-qtcraft-oak_door) · [Eis](#block-qtcraft-ice) · [Eisenblock](#block-qtcraft-iron_block) · [Eisenerz](#block-qtcraft-iron_ore) · [Eisenfalltür](#block-qtcraft-iron_trapdoor) · [Eisengitter](#block-qtcraft-iron_bars) · [Eisentür](#block-qtcraft-iron_door) · [Endportal](#block-qtcraft-end_portal) · [Endportalrahmen](#block-qtcraft-end_portal_frame) · [Endstab](#block-qtcraft-end_rod) · [Endstein](#block-qtcraft-end_stone) · [Endsteinziegel](#block-qtcraft-end_stone_bricks) · [Endtransitportal](#block-qtcraft-end_gateway) · [Entkoppelter klebriger Signalkolben](#block-qtcraft-decoupled_sticky_signal_piston) · [Entkoppelter Signalkolben](#block-qtcraft-decoupled_signal_piston) · [Entkoppelter Signalspender](#block-qtcraft-decoupled_signal_dispenser) · [Entkoppelter Signalwerfer](#block-qtcraft-decoupled_signal_dropper) · [Entrindete karmesinhyphen](#block-qtcraft-stripped_crimson_hyphae) · [Entrindete wirrhyphen](#block-qtcraft-stripped_warped_hyphae) · [Entrindeter Birkenstamm](#block-qtcraft-stripped_birch_log) · [Entrindeter Dschungelstamm](#block-qtcraft-stripped_jungle_log) · [Entrindeter Eichenstamm](#block-qtcraft-stripped_oak_log) · [Entrindeter Fichtenstamm](#block-qtcraft-stripped_spruce_log) · [Entrindeter Karmesinstamm](#block-qtcraft-stripped_crimson_stem) · [Entrindeter Kirschstamm](#block-qtcraft-stripped_cherry_log) · [Entrindeter wirrstamm](#block-qtcraft-stripped_warped_stem) · [Entrindetes Birkenholz](#block-qtcraft-stripped_birch_wood) · [Entrindetes Dschungelholz](#block-qtcraft-stripped_jungle_wood) · [Entrindetes Eichenholz](#block-qtcraft-stripped_oak_wood) · [Entrindetes Fichtenholz](#block-qtcraft-stripped_spruce_wood) · [Entrindetes Kirschholz](#block-qtcraft-stripped_cherry_wood) · [Erde](#block-qtcraft-dirt) · [Erloschenes Lagerfeuer](#block-qtcraft-unlit_campfire) · [Fackel](#block-qtcraft-torch) · [Fallentruhe](#block-qtcraft-trapped_chest) · [Farn](#block-qtcraft-fern) · [Fass](#block-qtcraft-barrel) · [Feuer](#block-qtcraft-fire) · [Fichtenbretter](#block-qtcraft-spruce_planks) · [Fichtenfalltür](#block-qtcraft-spruce_trapdoor) · [Fichtenholz](#block-qtcraft-spruce_wood) · [Fichtennadeln](#block-qtcraft-spruce_leaves) · [Fichtenschild](#block-qtcraft-spruce_sign) · [Fichtensetzling](#block-qtcraft-spruce_sapling) · [Fichtenstamm](#block-qtcraft-spruce_log) · [Fichtentür](#block-qtcraft-spruce_door) · [Gelbe glasierte Terrakotta](#block-qtcraft-yellow_glazed_terracotta) · [Gelbe Glasscheibe](#block-qtcraft-yellow_stained_glass_pane) · [Gelbe Schalenkiste](#block-qtcraft-yellow_shell_box) · [Gelbe Terrakotta](#block-qtcraft-yellow_terracotta) · [Gelbe Wolle](#block-qtcraft-yellow_wool) · [Gelber Beton](#block-qtcraft-yellow_concrete) · [Gelbes Betonpulver](#block-qtcraft-yellow_concrete_powder) · [Gelbes Bett](#block-qtcraft-yellow_bed) · [Gelbes Glas](#block-qtcraft-yellow_stained_glass) · [Gemeißelte Netherziegel](#block-qtcraft-chiseled_nether_bricks) · [Gemeißelte Steinziegel](#block-qtcraft-chiseled_stone_bricks) · [Gemeißelter polierter Schwarzstein](#block-qtcraft-chiseled_polished_blackstone) · [Gemeißelter Quarzblock](#block-qtcraft-chiseled_quartz_block) · [Gemeißelter Sandstein](#block-qtcraft-carved_sandstone) · [Gemeißelter Tiefenschiefer](#block-qtcraft-chiseled_deepslate) · [Geschnittener Sandstein](#block-qtcraft-cut_sandstone) · [Geschnitzter Kürbis](#block-qtcraft-carved_pumpkin) · [Gestampfter Schlamm](#block-qtcraft-packed_mud) · [Glas](#block-qtcraft-glass) · [Glasscheibe](#block-qtcraft-glass_pane) · [Glatter Basalt](#block-qtcraft-smooth_basalt) · [Glatter Quarzblock](#block-qtcraft-smooth_quartz) · [Glatter Sandstein](#block-qtcraft-smooth_sandstone) · [Glatter Stein](#block-qtcraft-smooth_stone) · [Glattstein](#block-qtcraft-polished_stone) · [Glocke](#block-qtcraft-bell) · [Glühwürmchenglas](#block-qtcraft-firefly_glass) · [Goldblock](#block-qtcraft-gold_block) · [Golddurchzogener Schwarzstein](#block-qtcraft-gilded_blackstone) · [Golderz](#block-qtcraft-gold_ore) · [Granit](#block-qtcraft-granite) · [Grasblock](#block-qtcraft-grass_block) · [Graue glasierte Terrakotta](#block-qtcraft-gray_glazed_terracotta) · [Graue Glasscheibe](#block-qtcraft-gray_stained_glass_pane) · [Graue Schalenkiste](#block-qtcraft-gray_shell_box) · [Graue Terrakotta](#block-qtcraft-gray_terracotta) · [Graue Wolle](#block-qtcraft-gray_wool) · [Grauer Beton](#block-qtcraft-gray_concrete) · [Graues Betonpulver](#block-qtcraft-gray_concrete_powder) · [Graues Bett](#block-qtcraft-gray_bed) · [Graues Glas](#block-qtcraft-gray_stained_glass) · [Grobe Erde](#block-qtcraft-coarse_dirt) · [Grundgestein](#block-qtcraft-bedrock) · [Grüne glasierte Terrakotta](#block-qtcraft-green_glazed_terracotta) · [Grüne Glasscheibe](#block-qtcraft-green_stained_glass_pane) · [Grüne Schalenkiste](#block-qtcraft-green_shell_box) · [Grüne Terrakotta](#block-qtcraft-green_terracotta) · [Grüne Wolle](#block-qtcraft-green_wool) · [Grüner Beton](#block-qtcraft-green_concrete) · [Grünes Betonpulver](#block-qtcraft-green_concrete_powder) · [Grünes Bett](#block-qtcraft-green_bed) · [Grünes Glas](#block-qtcraft-green_stained_glass) · [Hebel](#block-qtcraft-lever) · [Hellblaue glasierte Terrakotta](#block-qtcraft-light_blue_glazed_terracotta) · [Hellblaue Glasscheibe](#block-qtcraft-light_blue_stained_glass_pane) · [Hellblaue Schalenkiste](#block-qtcraft-light_blue_shell_box) · [Hellblaue Terrakotta](#block-qtcraft-light_blue_terracotta) · [Hellblaue Wolle](#block-qtcraft-light_blue_wool) · [Hellblauer Beton](#block-qtcraft-light_blue_concrete) · [Hellblaues Betonpulver](#block-qtcraft-light_blue_concrete_powder) · [Hellblaues Bett](#block-qtcraft-light_blue_bed) · [Hellblaues Glas](#block-qtcraft-light_blue_stained_glass) · [Hellgraue glasierte Terrakotta](#block-qtcraft-light_gray_glazed_terracotta) · [Hellgraue Glasscheibe](#block-qtcraft-light_gray_stained_glass_pane) · [Hellgraue Schalenkiste](#block-qtcraft-light_gray_shell_box) · [Hellgraue Terrakotta](#block-qtcraft-light_gray_terracotta) · [Hellgraue Wolle](#block-qtcraft-light_gray_wool) · [Hellgrauer Beton](#block-qtcraft-light_gray_concrete) · [Hellgraues Betonpulver](#block-qtcraft-light_gray_concrete_powder) · [Hellgraues Bett](#block-qtcraft-light_gray_bed) · [Hellgraues Glas](#block-qtcraft-light_gray_stained_glass) · [Hellgrüne glasierte Terrakotta](#block-qtcraft-lime_glazed_terracotta) · [Hellgrüne Glasscheibe](#block-qtcraft-lime_stained_glass_pane) · [Hellgrüne Schalenkiste](#block-qtcraft-lime_shell_box) · [Hellgrüne Terrakotta](#block-qtcraft-lime_terracotta) · [Hellgrüne Wolle](#block-qtcraft-lime_wool) · [Hellgrüner Beton](#block-qtcraft-lime_concrete) · [Hellgrünes Betonpulver](#block-qtcraft-lime_concrete_powder) · [Hellgrünes Bett](#block-qtcraft-lime_bed) · [Hellgrünes Glas](#block-qtcraft-lime_stained_glass) · [Hohes Gras](#block-qtcraft-tall_grass) · [Honigblock](#block-qtcraft-honey_block) · [Honigwabenblock](#block-qtcraft-honeycomb_block) · [Kaktus](#block-qtcraft-cactus) · [Karmesin-Nylium](#block-qtcraft-crimson_nylium) · [Karmesinbretter](#block-qtcraft-crimson_planks) · [Karmesinfalltür](#block-qtcraft-crimson_trapdoor) · [Karmesinhyphen](#block-qtcraft-crimson_hyphae) · [Karmesinpilz](#block-qtcraft-crimson_fungus) · [Karmesinschild](#block-qtcraft-crimson_sign) · [Karmesinstamm](#block-qtcraft-crimson_stem) · [Karmesintür](#block-qtcraft-crimson_door) · [Karmesinwurzeln](#block-qtcraft-crimson_roots) · [Karottenpflanze](#block-qtcraft-carrot_crop) · [Kartoffelpflanze](#block-qtcraft-potato_crop) · [Kessel](#block-qtcraft-cauldron) · [Kette](#block-qtcraft-chain) · [Kies](#block-qtcraft-gravel) · [Kirschholz](#block-qtcraft-cherry_wood) · [Kirschholzbretter](#block-qtcraft-cherry_planks) · [Kirschholzfalltür](#block-qtcraft-cherry_trapdoor) · [Kirschholzschild](#block-qtcraft-cherry_sign) · [Kirschholztür](#block-qtcraft-cherry_door) · [Kirschlaub](#block-qtcraft-cherry_leaves) · [Kirschsetzling](#block-qtcraft-cherry_sapling) · [Kirschstamm](#block-qtcraft-cherry_log) · [Klebriger Signalkolben](#block-qtcraft-sticky_signal_piston) · [Kleine Fackel](#block-qtcraft-small_torch) · [Kleine Kürbislaterne](#block-qtcraft-small_jack_o_lantern) · [Kleine Signalfackel](#block-qtcraft-small_signal_torch) · [Kleine Signalfackel (aus)](#block-qtcraft-small_signal_torch_off) · [Knochenblock](#block-qtcraft-bone_block) · [Kohleblock](#block-qtcraft-coal_block) · [Kolbenkopf](#block-qtcraft-signal_piston_head) · [Komposter](#block-qtcraft-composter) · [Kornblume](#block-qtcraft-cornflower) · [Kuchen](#block-qtcraft-cake) · [Kupferblock](#block-qtcraft-copper_block) · [Kupfererz](#block-qtcraft-copper_ore) · [Kupferfalltür](#block-qtcraft-copper_trapdoor) · [Kupfergitter](#block-qtcraft-copper_bars) · [Kupferkette](#block-qtcraft-copper_chain) · [Kupferlaterne](#block-qtcraft-copper_lantern) · [Kupfertür](#block-qtcraft-copper_door) · [Kürbis](#block-qtcraft-pumpkin) · [Kürbislaterne](#block-qtcraft-jack_o_lantern) · [Kürbisstängel](#block-qtcraft-pumpkin_stem) · [Lagerfeuer](#block-qtcraft-campfire) · [Lapislazuliblock](#block-qtcraft-lapis_block) · [Lapislazulierz](#block-qtcraft-lapis_ore) · [Laterne](#block-qtcraft-lantern) · [Lehmziegel](#block-qtcraft-mud_bricks) · [Leiter](#block-qtcraft-ladder) · [Lesepult](#block-qtcraft-lectern) · [Leuchtfeuer](#block-qtcraft-beacon) · [Leuchtstein](#block-qtcraft-glowstone) · [Löwenzahn](#block-qtcraft-dandelion) · [Magentafarbene glasierte Terrakotta](#block-qtcraft-magenta_glazed_terracotta) · [Magentafarbene Glasscheibe](#block-qtcraft-magenta_stained_glass_pane) · [Magentafarbene Schalenkiste](#block-qtcraft-magenta_shell_box) · [Magentafarbene Terrakotta](#block-qtcraft-magenta_terracotta) · [Magentafarbene Wolle](#block-qtcraft-magenta_wool) · [Magentafarbener Beton](#block-qtcraft-magenta_concrete) · [Magentafarbenes Betonpulver](#block-qtcraft-magenta_concrete_powder) · [Magentafarbenes Bett](#block-qtcraft-magenta_bed) · [Magentafarbenes Glas](#block-qtcraft-magenta_stained_glass) · [Magmablock](#block-qtcraft-magma_block) · [Maiglöckchen](#block-qtcraft-lily_of_the_valley) · [Margerite](#block-qtcraft-oxeye_daisy) · [Melone](#block-qtcraft-melon) · [Melonenstängel](#block-qtcraft-melon_stem) · [Minenlampe](#block-qtcraft-mine_lamp) · [Mohn](#block-qtcraft-poppy) · [Monster-Spawner](#block-qtcraft-spawner) · [Nethergolderz](#block-qtcraft-nether_gold_ore) · [Netheritblock](#block-qtcraft-netherite_block) · [Netherportal](#block-qtcraft-nether_portal) · [Netherquarzerz](#block-qtcraft-nether_quartz_ore) · [Netherrack](#block-qtcraft-netherrack) · [Nethersprossen](#block-qtcraft-nether_sprouts) · [Netherwarze (Pflanze)](#block-qtcraft-nether_wart_crop) · [Netherwarzenblock](#block-qtcraft-nether_wart_block) · [Netherziegel](#block-qtcraft-nether_bricks) · [Netherziegelzaun](#block-qtcraft-nether_brick_fence) · [Notenblock](#block-qtcraft-note_block) · [Obsidian](#block-qtcraft-obsidian) · [Ofen](#block-qtcraft-furnace) · [Orange Tulpe](#block-qtcraft-orange_tulip) · [Orangefarbene glasierte Terrakotta](#block-qtcraft-orange_glazed_terracotta) · [Orangefarbene Glasscheibe](#block-qtcraft-orange_stained_glass_pane) · [Orangefarbene Schalenkiste](#block-qtcraft-orange_shell_box) · [Orangefarbene Terrakotta](#block-qtcraft-orange_terracotta) · [Orangefarbene Wolle](#block-qtcraft-orange_wool) · [Orangefarbener Beton](#block-qtcraft-orange_concrete) · [Orangefarbenes Betonpulver](#block-qtcraft-orange_concrete_powder) · [Orangefarbenes Bett](#block-qtcraft-orange_bed) · [Orangefarbenes Glas](#block-qtcraft-orange_stained_glass) · [Packeis](#block-qtcraft-packed_ice) · [Pilzlicht](#block-qtcraft-shroomlight) · [Polierte Schwarzsteinziegel](#block-qtcraft-polished_blackstone_bricks) · [Polierter Basalt](#block-qtcraft-polished_basalt) · [Polierter Schwarzstein](#block-qtcraft-polished_blackstone) · [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) · [Purpurblock](#block-qtcraft-purpur_block) · [Purpursäule](#block-qtcraft-purpur_pillar) · [Quarzblock](#block-qtcraft-quartz_block) · [Quarzsäule](#block-qtcraft-quartz_pillar) · [Quarzziegel](#block-qtcraft-quartz_bricks) · [Ranken](#block-qtcraft-vines) · [Räucherofen](#block-qtcraft-smoker) · [Rissige Netherziegel](#block-qtcraft-cracked_nether_bricks) · [Rissige polierte Schwarzsteinziegel](#block-qtcraft-cracked_polished_blackstone_bricks) · [Rissige Steinziegel](#block-qtcraft-cracked_stone_bricks) · [Rissige Tiefenschieferfliesen](#block-qtcraft-cracked_deepslate_tiles) · [Rissige Tiefenschieferziegel](#block-qtcraft-cracked_deepslate_bricks) · [Roheisenblock](#block-qtcraft-raw_iron_block) · [Rohgoldblock](#block-qtcraft-raw_gold_block) · [Rohkupferblock](#block-qtcraft-raw_copper_block) · [Rosa Blütenblätter](#block-qtcraft-pink_petals) · [Rosa Tulpe](#block-qtcraft-pink_tulip) · [Rosafarbene glasierte Terrakotta](#block-qtcraft-pink_glazed_terracotta) · [Rosafarbene Glasscheibe](#block-qtcraft-pink_stained_glass_pane) · [Rosafarbene Schalenkiste](#block-qtcraft-pink_shell_box) · [Rosafarbene Terrakotta](#block-qtcraft-pink_terracotta) · [Rosafarbene Wolle](#block-qtcraft-pink_wool) · [Rosafarbener Beton](#block-qtcraft-pink_concrete) · [Rosafarbenes Betonpulver](#block-qtcraft-pink_concrete_powder) · [Rosafarbenes Bett](#block-qtcraft-pink_bed) · [Rosafarbenes Glas](#block-qtcraft-pink_stained_glass) · [Rote glasierte Terrakotta](#block-qtcraft-red_glazed_terracotta) · [Rote Glasscheibe](#block-qtcraft-red_stained_glass_pane) · [Rote Netherziegel](#block-qtcraft-red_nether_bricks) · [Rote Schalenkiste](#block-qtcraft-red_shell_box) · [Rote Terrakotta](#block-qtcraft-red_terracotta) · [Rote Wolle](#block-qtcraft-red_wool) · [Roter Beton](#block-qtcraft-red_concrete) · [Roter Pilz](#block-qtcraft-red_mushroom) · [Rotes Betonpulver](#block-qtcraft-red_concrete_powder) · [Rotes Glas](#block-qtcraft-red_stained_glass) · [Rucksack](#block-qtcraft-backpack) · [Sand](#block-qtcraft-sand) · [Sandstein](#block-qtcraft-sandstone) · [Schalenkiste](#block-qtcraft-shell_box) · [Schattenei](#block-qtcraft-shade_egg) · [Schattentruhe](#block-qtcraft-shade_chest) · [Schiene](#block-qtcraft-rail) · [Schilf](#block-qtcraft-reeds) · [Schlamm](#block-qtcraft-mud) · [Schleifstein](#block-qtcraft-grindstone) · [Schleimblock](#block-qtcraft-slime_block) · [Schmelzofen](#block-qtcraft-blast_furnace) · [Schmiedetisch](#block-qtcraft-smithing_table) · [Schneeblock](#block-qtcraft-snow_block) · [Schneeschicht](#block-qtcraft-snow_layer) · [Schwarze glasierte Terrakotta](#block-qtcraft-black_glazed_terracotta) · [Schwarze Glasscheibe](#block-qtcraft-black_stained_glass_pane) · [Schwarze Schalenkiste](#block-qtcraft-black_shell_box) · [Schwarze Terrakotta](#block-qtcraft-black_terracotta) · [Schwarze Wolle](#block-qtcraft-black_wool) · [Schwarzer Beton](#block-qtcraft-black_concrete) · [Schwarzes Betonpulver](#block-qtcraft-black_concrete_powder) · [Schwarzes Bett](#block-qtcraft-black_bed) · [Schwarzes Glas](#block-qtcraft-black_stained_glass) · [Schwarzstein](#block-qtcraft-blackstone) · [Seelenanker](#block-qtcraft-soul_anchor) · [Seelenanker (1 von 4)](#block-qtcraft-soul_anchor_1) · [Seelenanker (2 von 4)](#block-qtcraft-soul_anchor_2) · [Seelenanker (3 von 4)](#block-qtcraft-soul_anchor_3) · [Seelenanker (4 von 4)](#block-qtcraft-soul_anchor_4) · [Seelenerde](#block-qtcraft-soul_soil) · [Seelenfackel](#block-qtcraft-soul_torch) · [Seelenfeuer](#block-qtcraft-soul_fire) · [Seelenlaterne](#block-qtcraft-soul_lantern) · [Seelensand](#block-qtcraft-soul_sand) · [Seerose](#block-qtcraft-lily_pad) · [Sensorschiene](#block-qtcraft-detector_rail) · [Signal-Kontrollleuchte](#block-qtcraft-signal_indicator_light) · [Signal-Kontrollleuchte (an)](#block-qtcraft-signal_indicator_light_lit) · [Signal-Repeater](#block-qtcraft-signal_repeater) · [Signalbeobachter](#block-qtcraft-signal_observer) · [Signalerz](#block-qtcraft-signal_ore) · [Signalfackel](#block-qtcraft-signal_torch) · [Signalfackel (aus)](#block-qtcraft-signal_torch_off) · [Signalkolben](#block-qtcraft-signal_piston) · [Signalkomparator](#block-qtcraft-signal_comparator) · [Signallampe](#block-qtcraft-signal_lamp) · [Signallampe (an)](#block-qtcraft-signal_lamp_lit) · [Signalspender](#block-qtcraft-signal_dispenser) · [Signalstaub](#block-qtcraft-signal_dust) · [Signalstaubblock](#block-qtcraft-signal_dust_block) · [Signaltrichter](#block-qtcraft-signal_hopper) · [Signalwerfer](#block-qtcraft-signal_dropper) · [Smaragdblock](#block-qtcraft-emerald_block) · [Smaragderz](#block-qtcraft-emerald_ore) · [Spinnennetz](#block-qtcraft-cobweb) · [Sprengstoff](#block-qtcraft-explosive) · [Stein](#block-qtcraft-stone) · [Steindruckplatte](#block-qtcraft-stone_pressure_plate) · [Steinknopf](#block-qtcraft-stone_button) · [Steinkohle](#block-qtcraft-coal_ore) · [Steinschneider](#block-qtcraft-stonecutter) · [Steinziegel](#block-qtcraft-stone_bricks) · [Stolperdraht](#block-qtcraft-tripwire) · [Stolperdrahthaken](#block-qtcraft-tripwire_hook) · [Strohballen](#block-qtcraft-hay_block) · [Tageslichtsensor](#block-qtcraft-daylight_sensor) · [Terrakotta](#block-qtcraft-terracotta) · [Tiefenschiefer](#block-qtcraft-deepslate) · [Tiefenschiefer-Diamanterz](#block-qtcraft-deepslate_diamond_ore) · [Tiefenschiefer-Eisenerz](#block-qtcraft-deepslate_iron_ore) · [Tiefenschiefer-Golderz](#block-qtcraft-deepslate_gold_ore) · [Tiefenschiefer-Kupfererz](#block-qtcraft-deepslate_copper_ore) · [Tiefenschiefer-Lapislazulierz](#block-qtcraft-deepslate_lapis_ore) · [Tiefenschiefer-Signalerz](#block-qtcraft-deepslate_signal_ore) · [Tiefenschiefer-Smaragderz](#block-qtcraft-deepslate_emerald_ore) · [Tiefenschiefer-Steinkohle](#block-qtcraft-deepslate_coal_ore) · [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) · [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) · [Ton](#block-qtcraft-clay) · [Toter Busch](#block-qtcraft-dead_bush) · [Trampelpfad](#block-qtcraft-dirt_path) · [Trauerranken](#block-qtcraft-weeping_vines) · [Truhe](#block-qtcraft-chest) · [Tuffstein](#block-qtcraft-tuff) · [Türkise glasierte Terrakotta](#block-qtcraft-cyan_glazed_terracotta) · [Türkise Glasscheibe](#block-qtcraft-cyan_stained_glass_pane) · [Türkise Schalenkiste](#block-qtcraft-cyan_shell_box) · [Türkise Terrakotta](#block-qtcraft-cyan_terracotta) · [Türkise Wolle](#block-qtcraft-cyan_wool) · [Türkiser Beton](#block-qtcraft-cyan_concrete) · [Türkises Betonpulver](#block-qtcraft-cyan_concrete_powder) · [Türkises Bett](#block-qtcraft-cyan_bed) · [Türkises Glas](#block-qtcraft-cyan_stained_glass) · [Verkohlter Schädel](#block-qtcraft-charred_skull) · [Violette glasierte Terrakotta](#block-qtcraft-purple_glazed_terracotta) · [Violette Glasscheibe](#block-qtcraft-purple_stained_glass_pane) · [Violette Schalenkiste](#block-qtcraft-purple_shell_box) · [Violette Terrakotta](#block-qtcraft-purple_terracotta) · [Violette Wolle](#block-qtcraft-purple_wool) · [Violetter Beton](#block-qtcraft-purple_concrete) · [Violettes Betonpulver](#block-qtcraft-purple_concrete_powder) · [Violettes Bett](#block-qtcraft-purple_bed) · [Violettes Glas](#block-qtcraft-purple_stained_glass) · [Weinender Obsidian](#block-qtcraft-crying_obsidian) · [Weizenpflanze](#block-qtcraft-wheat_crop) · [Weiße glasierte Terrakotta](#block-qtcraft-white_glazed_terracotta) · [Weiße Glasscheibe](#block-qtcraft-white_stained_glass_pane) · [Weiße Schalenkiste](#block-qtcraft-white_shell_box) · [Weiße Terrakotta](#block-qtcraft-white_terracotta) · [Weiße Wolle](#block-qtcraft-white_wool) · [Weißer Beton](#block-qtcraft-white_concrete) · [Weißes Betonpulver](#block-qtcraft-white_concrete_powder) · [Weißes Bett](#block-qtcraft-white_bed) · [Weißes Glas](#block-qtcraft-white_stained_glass) · [Werkbank](#block-qtcraft-crafting_table) · [Wilde Karotten](#block-qtcraft-wild_carrots) · [Wilde Kartoffeln](#block-qtcraft-wild_potatoes) · [Wirr-Nylium](#block-qtcraft-warped_nylium) · [Wirrbretter](#block-qtcraft-warped_planks) · [Wirrfalltür](#block-qtcraft-warped_trapdoor) · [Wirrhyphen](#block-qtcraft-warped_hyphae) · [Wirrpilz](#block-qtcraft-warped_fungus) · [Wirrschild](#block-qtcraft-warped_sign) · [Wirrstamm](#block-qtcraft-warped_stem) · [Wirrtür](#block-qtcraft-warped_door) · [Wirrwarzenblock](#block-qtcraft-warped_wart_block) · [Wirrwurzeln](#block-qtcraft-warped_roots) · [Zaubertisch](#block-qtcraft-enchanting_table) · [Ziegel](#block-qtcraft-bricks) · [Zielscheibe](#block-qtcraft-target) · [Zierlauch](#block-qtcraft-allium) · [Zuckerrohr](#block-qtcraft-sugar_cane) · [Zwirbelranken](#block-qtcraft-twisting_vines)
 
 ## QtCraft
 
@@ -293,7 +293,7 @@ Sieht aus wie Stein, doch darin lebt ein Silberfischchen. Der Block bricht schne
 
 **Kommt vor in**
 
-[Befallener Stein-Vorkommen](worldgen.md#ore-qtcraft-infested_stone) (y 40–160)
+[Befallener Stein-Vorkommen](worldgen.md#ore-qtcraft-infested_stone_deep) (y 1–62)
 
 ### <a id="block-qtcraft-mossy_stone_bricks"></a>Bemooste Steinziegel
 
@@ -1491,7 +1491,7 @@ Macht mit einer Zutat und Glutstaub als Brennstoff aus Flaschen Tränke.
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | · | [Glutrute](items.md#item-qtcraft-ember_rod) | · | [Braustand](#block-qtcraft-brewing_stand) |
-| [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) | [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) | [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) |  |
+| [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) | [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) | [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) |  |
 
 **Schneller mit**
 
@@ -1511,7 +1511,7 @@ Daraus wird Stein beim Abbauen. Material für Steinwerkzeuge und den Ofen.
 | Beute | [Bruchstein](#block-qtcraft-cobblestone) |
 | Beute ohne passendes Werkzeug | nichts |
 | Klang | Stein |
-| Gruppen | [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) |
+| Gruppen | [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) |
 
 **Bauteile**
 
@@ -1565,11 +1565,217 @@ Daraus wird Stein beim Abbauen. Material für Steinwerkzeuge und den Ofen.
 
 **Wird verwendet für**
 
-[Bemooster Bruchstein](#block-qtcraft-mossy_cobblestone), [Braustand](#block-qtcraft-brewing_stand) (Bruchstein oder Schwarzstein), [Bruchsteinmauer](parts.md#block-qtcraft-cobblestone_wall), [Bruchsteinstufe](parts.md#block-qtcraft-cobblestone_slab), [Bruchsteintreppe](parts.md#block-qtcraft-cobblestone_stairs), [Hebel](#block-qtcraft-lever), [Ofen](#block-qtcraft-furnace) (Bruchstein oder Schwarzstein), [Signalbeobachter](#block-qtcraft-signal_observer), [Signalkolben](#block-qtcraft-signal_piston), [Signalspender](#block-qtcraft-signal_dispenser), [Signalwerfer](#block-qtcraft-signal_dropper), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Bruchstein oder Schwarzstein), [Steinhacke](tools.md#item-qtcraft-stone_hoe) (Bruchstein oder Schwarzstein), [Steinschaufel](tools.md#item-qtcraft-stone_shovel) (Bruchstein oder Schwarzstein), [Steinschwert](tools.md#item-qtcraft-stone_sword) (Bruchstein oder Schwarzstein), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Bruchstein oder Schwarzstein)
+[Bemooster Bruchstein](#block-qtcraft-mossy_cobblestone), [Braustand](#block-qtcraft-brewing_stand) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Bruchsteinmauer](parts.md#block-qtcraft-cobblestone_wall), [Bruchsteinstufe](parts.md#block-qtcraft-cobblestone_slab), [Bruchsteintreppe](parts.md#block-qtcraft-cobblestone_stairs), [Hebel](#block-qtcraft-lever), [Ofen](#block-qtcraft-furnace) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Signalbeobachter](#block-qtcraft-signal_observer), [Signalkolben](#block-qtcraft-signal_piston), [Signalspender](#block-qtcraft-signal_dispenser), [Signalwerfer](#block-qtcraft-signal_dropper), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Steinhacke](tools.md#item-qtcraft-stone_hoe) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Steinschaufel](tools.md#item-qtcraft-stone_shovel) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Steinschwert](tools.md#item-qtcraft-stone_sword) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer)
 
 **Droppt aus**
 
 [Stein](#block-qtcraft-stone)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-cobbled_deepslate"></a>Bruchtiefenschiefer
+
+Zerbrochener Tiefenschiefer. Er dient wie Bruchstein für Steinwerkzeuge und den Ofen, wird im Ofen wieder zu Tiefenschiefer und gibt polierten Tiefenschiefer, Ziegel, Fliesen, Stufen, Treppen und Mauern.
+
+| | |
+|---|---|
+| ID | `qtcraft:cobbled_deepslate` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+| Gruppen | [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) |
+
+**Bauteile**
+
+[Bruchtiefenschiefermauer](parts.md#block-qtcraft-cobbled_deepslate_wall), [Bruchtiefenschieferstufe](parts.md#block-qtcraft-cobbled_deepslate_slab), [Bruchtiefenschieferstufe (senkrecht)](parts.md#block-qtcraft-cobbled_deepslate_vertical_slab), [Bruchtiefenschiefertreppe](parts.md#block-qtcraft-cobbled_deepslate_stairs)
+
+**Wird im Ofen zu**
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Tiefenschiefer](#block-qtcraft-deepslate) |
+
+[Ofen](#block-qtcraft-furnace)
+
+[Brennstoffe](tables.md#table-fuels)
+
+**Der Steinschneider schneidet daraus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Gemeißelter Tiefenschiefer](#block-qtcraft-chiseled_deepslate) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | 2 × [Bruchtiefenschieferstufe](parts.md#block-qtcraft-cobbled_deepslate_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Bruchtiefenschiefertreppe](parts.md#block-qtcraft-cobbled_deepslate_stairs) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Bruchtiefenschiefermauer](parts.md#block-qtcraft-cobbled_deepslate_wall) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | 2 × [Bruchtiefenschieferstufe (senkrecht)](parts.md#block-qtcraft-cobbled_deepslate_vertical_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | 2 × [Tiefenschieferziegelstufe](parts.md#block-qtcraft-deepslate_brick_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Tiefenschieferziegeltreppe](parts.md#block-qtcraft-deepslate_brick_stairs) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Tiefenschieferziegelmauer](parts.md#block-qtcraft-deepslate_brick_wall) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | 2 × [Tiefenschieferziegelstufe (senkrecht)](parts.md#block-qtcraft-deepslate_brick_vertical_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | 2 × [Tiefenschieferfliesenstufe](parts.md#block-qtcraft-deepslate_tile_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Tiefenschieferfliesentreppe](parts.md#block-qtcraft-deepslate_tile_stairs) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Tiefenschieferfliesenmauer](parts.md#block-qtcraft-deepslate_tile_wall) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | 2 × [Tiefenschieferfliesenstufe (senkrecht)](parts.md#block-qtcraft-deepslate_tile_vertical_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | 2 × [Polierte Tiefenschieferstufe](parts.md#block-qtcraft-polished_deepslate_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Polierte Tiefenschiefertreppe](parts.md#block-qtcraft-polished_deepslate_stairs) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Polierte Tiefenschiefermauer](parts.md#block-qtcraft-polished_deepslate_wall) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | 2 × [Polierte Tiefenschieferstufe (senkrecht)](parts.md#block-qtcraft-polished_deepslate_vertical_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+**Wird verwendet für**
+
+[Braustand](#block-qtcraft-brewing_stand) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Bruchtiefenschiefermauer](parts.md#block-qtcraft-cobbled_deepslate_wall), [Bruchtiefenschieferstufe](parts.md#block-qtcraft-cobbled_deepslate_slab), [Bruchtiefenschiefertreppe](parts.md#block-qtcraft-cobbled_deepslate_stairs), [Ofen](#block-qtcraft-furnace) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Steinhacke](tools.md#item-qtcraft-stone_hoe) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Steinschaufel](tools.md#item-qtcraft-stone_shovel) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Steinschwert](tools.md#item-qtcraft-stone_sword) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer)
+
+**Droppt aus**
+
+[Tiefenschiefer](#block-qtcraft-deepslate)
 
 **Abbaubar mit**
 
@@ -1746,7 +1952,7 @@ Selten und tief. Braucht eine Spitzhacke der Stufe 3 oder besser.
 
 **Kommt vor in**
 
-[Diamanterz-Vorkommen](worldgen.md#ore-qtcraft-diamond) (y 2–16)
+[Diamanterz-Vorkommen](worldgen.md#ore-qtcraft-diamond_buried) (y 1–39), [Diamanterz-Vorkommen](worldgen.md#ore-qtcraft-diamond_large) (y 1–39), [Diamanterz-Vorkommen](worldgen.md#ore-qtcraft-diamond_lower) (y 1–39)
 
 ### <a id="block-qtcraft-dragon_head"></a>Drachenkopf
 
@@ -2443,7 +2649,7 @@ Braucht eine Spitzhacke der Stufe 2 oder besser. Lässt Roheisen fallen, aus dem
 
 **Kommt vor in**
 
-[Eisenerz-Vorkommen](worldgen.md#ore-qtcraft-iron) (y 5–72)
+[Eisenerz-Vorkommen](worldgen.md#ore-qtcraft-iron_middle) (y 20–59), [Eisenerz-Vorkommen](worldgen.md#ore-qtcraft-iron_small) (y 1–71), [Eisenerz-Vorkommen](worldgen.md#ore-qtcraft-iron_upper) (y 79–255)
 
 ### <a id="block-qtcraft-iron_trapdoor"></a>Eisenfalltür
 
@@ -3403,7 +3609,7 @@ Einfache Erde unter dem Gras.
 
 **Kommt vor in**
 
-[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow) (Unter der Oberfläche), [Birkenwald](biomes.md#biome-qtcraft-birch_forest) (Unter der Oberfläche, Unter Wasser), [Blumental](biomes.md#biome-qtcraft-flower_valley) (Unter der Oberfläche), [Dschungel](biomes.md#biome-qtcraft-jungle) (Unter der Oberfläche, Unter Wasser), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge) (Unter der Oberfläche, Unter Wasser), [Ebene](biomes.md#biome-qtcraft-plains) (Unter der Oberfläche), [Erde-Vorkommen](worldgen.md#ore-qtcraft-dirt_pocket) (y 20–100), [Fichtenhain](biomes.md#biome-qtcraft-spruce_grove) (Unter der Oberfläche), [Flussdelta](biomes.md#biome-qtcraft-delta) (Unter der Oberfläche), [Gebirge](biomes.md#biome-qtcraft-mountains) (Unter der Oberfläche), [Kirschhain](biomes.md#biome-qtcraft-cherry_grove) (Unter der Oberfläche), [Sumpf](biomes.md#biome-qtcraft-swamp) (Unter der Oberfläche), [Taiga](biomes.md#biome-qtcraft-taiga) (Unter der Oberfläche), [Tundra](biomes.md#biome-qtcraft-tundra) (Unter der Oberfläche), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga) (Unter der Oberfläche), [Wald](biomes.md#biome-qtcraft-forest) (Unter der Oberfläche, Unter Wasser), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe) (Unter der Oberfläche), [Windige Hügel](biomes.md#biome-qtcraft-windy_hills) (Unter der Oberfläche), [Windige Kieshügel](biomes.md#biome-qtcraft-windy_gravel_hills) (Unter der Oberfläche), [Windige Waldhügel](biomes.md#biome-qtcraft-windy_wooded_hills) (Unter der Oberfläche)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow) (Unter der Oberfläche), [Birkenwald](biomes.md#biome-qtcraft-birch_forest) (Unter der Oberfläche, Unter Wasser), [Blumental](biomes.md#biome-qtcraft-flower_valley) (Unter der Oberfläche), [Dschungel](biomes.md#biome-qtcraft-jungle) (Unter der Oberfläche, Unter Wasser), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge) (Unter der Oberfläche, Unter Wasser), [Ebene](biomes.md#biome-qtcraft-plains) (Unter der Oberfläche), [Erde-Vorkommen](worldgen.md#ore-qtcraft-dirt_blob) (y 31–159), [Fichtenhain](biomes.md#biome-qtcraft-spruce_grove) (Unter der Oberfläche), [Flussdelta](biomes.md#biome-qtcraft-delta) (Unter der Oberfläche), [Gebirge](biomes.md#biome-qtcraft-mountains) (Unter der Oberfläche), [Kirschhain](biomes.md#biome-qtcraft-cherry_grove) (Unter der Oberfläche), [Sumpf](biomes.md#biome-qtcraft-swamp) (Unter der Oberfläche), [Taiga](biomes.md#biome-qtcraft-taiga) (Unter der Oberfläche), [Tundra](biomes.md#biome-qtcraft-tundra) (Unter der Oberfläche), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga) (Unter der Oberfläche), [Wald](biomes.md#biome-qtcraft-forest) (Unter der Oberfläche, Unter Wasser), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe) (Unter der Oberfläche), [Windige Hügel](biomes.md#biome-qtcraft-windy_hills) (Unter der Oberfläche), [Windige Kieshügel](biomes.md#biome-qtcraft-windy_gravel_hills) (Unter der Oberfläche), [Windige Waldhügel](biomes.md#biome-qtcraft-windy_wooded_hills) (Unter der Oberfläche)
 
 ### <a id="block-qtcraft-unlit_campfire"></a>Erloschenes Lagerfeuer
 
@@ -4297,6 +4503,44 @@ Sandstein mit Gesicht: der Kopf, den ein Sandgolem zurücklässt, wenn er im Was
 
 [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
 
+### <a id="block-qtcraft-chiseled_deepslate"></a>Gemeißelter Tiefenschiefer
+
+Zwei übereinander gelegte Bruchtiefenschieferstufen ergeben diesen verzierten Block.
+
+| | |
+|---|---|
+| ID | `qtcraft:chiseled_deepslate` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Gemeißelter Tiefenschiefer](#block-qtcraft-chiseled_deepslate) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Herstellung**
+
+*Handwerksraster*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschieferstufe](parts.md#block-qtcraft-cobbled_deepslate_slab) | [Gemeißelter Tiefenschiefer](#block-qtcraft-chiseled_deepslate) |
+| [Bruchtiefenschieferstufe](parts.md#block-qtcraft-cobbled_deepslate_slab) |  |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Gemeißelter Tiefenschiefer](#block-qtcraft-chiseled_deepslate) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
 ### <a id="block-qtcraft-cut_sandstone"></a>Geschnittener Sandstein
 
 In große, ebene Platten geschnittener Sandstein.
@@ -4906,7 +5150,26 @@ Tiefes Erz, das eine Spitzhacke der Stufe 3 oder besser braucht; lässt Rohgold 
 
 **Kommt vor in**
 
-[Golderz-Vorkommen](worldgen.md#ore-qtcraft-gold) (y 5–32)
+[Golderz-Vorkommen](worldgen.md#ore-qtcraft-gold_lower) (y 1–8), [Golderz-Vorkommen](worldgen.md#ore-qtcraft-gold_middle) (y 1–47)
+
+### <a id="block-qtcraft-granite"></a>Granit
+
+Rötlich gesprenkeltes Gestein. In den großen Kupferadern liegt es zwischen dem Erz.
+
+| | |
+|---|---|
+| ID | `qtcraft:granite` |
+| Härte | 1,5 |
+| Abbauen mit der Hand | 7,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,19 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Granit](#block-qtcraft-granite) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Stein |
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
 
 ### <a id="block-qtcraft-grass_block"></a>Grasblock
 
@@ -6873,7 +7136,7 @@ Lose Steine, die fallen, wenn nichts sie hält. Abgebaut lässt er sich selbst f
 
 **Kommt vor in**
 
-[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow) (Unter Wasser, Strände), [Eisgipfel](biomes.md#biome-qtcraft-ice_summit) (Unter Wasser, Strände), [Fichtenhain](biomes.md#biome-qtcraft-spruce_grove) (Unter Wasser, Strände), [Gebirge](biomes.md#biome-qtcraft-mountains) (Unter Wasser, Strände), [Gefrorenes Flussdelta](biomes.md#biome-qtcraft-frozen_delta) (Oberfläche, Unter der Oberfläche, Unter Wasser, Strände), [Kies-Vorkommen](worldgen.md#ore-qtcraft-gravel_pocket) (y 5–100), [Kirschhain](biomes.md#biome-qtcraft-cherry_grove) (Unter Wasser, Strände), [Schneehang](biomes.md#biome-qtcraft-snow_slope) (Unter Wasser, Strände), [Steingipfel](biomes.md#biome-qtcraft-stone_summit) (Unter Wasser, Strände), [Taiga](biomes.md#biome-qtcraft-taiga) (Unter Wasser, Strände), [Tundra](biomes.md#biome-qtcraft-tundra) (Unter Wasser), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga) (Unter Wasser, Strände), [Windige Hügel](biomes.md#biome-qtcraft-windy_hills) (Unter Wasser, Strände), [Windige Kieshügel](biomes.md#biome-qtcraft-windy_gravel_hills) (Unter Wasser, Strände), [Windige Waldhügel](biomes.md#biome-qtcraft-windy_wooded_hills) (Unter Wasser, Strände), [Zackengipfel](biomes.md#biome-qtcraft-jagged_summit) (Unter Wasser, Strände), [Zugefrorener Fluss](biomes.md#biome-qtcraft-frozen_river) (Oberfläche, Unter der Oberfläche, Unter Wasser, Strände)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow) (Unter Wasser, Strände), [Eisgipfel](biomes.md#biome-qtcraft-ice_summit) (Unter Wasser, Strände), [Fichtenhain](biomes.md#biome-qtcraft-spruce_grove) (Unter Wasser, Strände), [Gebirge](biomes.md#biome-qtcraft-mountains) (Unter Wasser, Strände), [Gefrorenes Flussdelta](biomes.md#biome-qtcraft-frozen_delta) (Oberfläche, Unter der Oberfläche, Unter Wasser, Strände), [Kies-Vorkommen](worldgen.md#ore-qtcraft-gravel_blob) (y 1–255), [Kirschhain](biomes.md#biome-qtcraft-cherry_grove) (Unter Wasser, Strände), [Schneehang](biomes.md#biome-qtcraft-snow_slope) (Unter Wasser, Strände), [Steingipfel](biomes.md#biome-qtcraft-stone_summit) (Unter Wasser, Strände), [Taiga](biomes.md#biome-qtcraft-taiga) (Unter Wasser, Strände), [Tundra](biomes.md#biome-qtcraft-tundra) (Unter Wasser), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga) (Unter Wasser, Strände), [Windige Hügel](biomes.md#biome-qtcraft-windy_hills) (Unter Wasser, Strände), [Windige Kieshügel](biomes.md#biome-qtcraft-windy_gravel_hills) (Unter Wasser, Strände), [Windige Waldhügel](biomes.md#biome-qtcraft-windy_wooded_hills) (Unter Wasser, Strände), [Zackengipfel](biomes.md#biome-qtcraft-jagged_summit) (Unter Wasser, Strände), [Zugefrorener Fluss](biomes.md#biome-qtcraft-frozen_river) (Oberfläche, Unter der Oberfläche, Unter Wasser, Strände)
 
 ### <a id="block-qtcraft-cherry_wood"></a>Kirschholz
 
@@ -7524,7 +7787,7 @@ Braucht eine Spitzhacke der Stufe 2 oder besser und lässt zwei bis fünf Stück
 
 **Kommt vor in**
 
-[Kupfererz-Vorkommen](worldgen.md#ore-qtcraft-copper) (y 16–96)
+[Kupfererz-Vorkommen](worldgen.md#ore-qtcraft-copper_middle) (y 23–111)
 
 ### <a id="block-qtcraft-copper_trapdoor"></a>Kupferfalltür
 
@@ -7907,7 +8170,7 @@ Tiefblaue Flecken im Stein, selten über Höhe 30. Braucht eine Spitzhacke der S
 
 **Kommt vor in**
 
-[Lapislazulierz-Vorkommen](worldgen.md#ore-qtcraft-lapis) (y 2–34)
+[Lapislazulierz-Vorkommen](worldgen.md#ore-qtcraft-lapis_buried) (y 1–63), [Lapislazulierz-Vorkommen](worldgen.md#ore-qtcraft-lapis_middle) (y 16–47)
 
 ### <a id="block-qtcraft-lantern"></a>Laterne
 
@@ -9074,9 +9337,9 @@ Schmilzt Rohmetall, Sand, Ton und Essen, solange Brennstoff brennt: oben das Mat
 
 | 1 | 2 | 3 | → |
 |---|---|---|---|
-| [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) | [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) | [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) | [Ofen](#block-qtcraft-furnace) |
-| [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) | · | [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) |  |
-| [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) | [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) | [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) |  |
+| [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) | [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) | [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) | [Ofen](#block-qtcraft-furnace) |
+| [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) | · | [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) |  |
+| [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) | [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) | [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) |  |
 
 **Wird verwendet für**
 
@@ -9316,6 +9579,22 @@ Schmilzt Rohmetall, Sand, Ton und Essen, solange Brennstoff brennt: oben das Mat
 
 | 1 | → |
 |---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | [Rissige Tiefenschieferziegel](#block-qtcraft-cracked_deepslate_bricks) |
+
+[Ofen](#block-qtcraft-furnace)
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) | [Rissige Tiefenschieferfliesen](#block-qtcraft-cracked_deepslate_tiles) |
+
+[Ofen](#block-qtcraft-furnace)
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
 | [Netherziegel](#block-qtcraft-nether_bricks) | [Rissige Netherziegel](#block-qtcraft-cracked_nether_bricks) |
 
 [Ofen](#block-qtcraft-furnace)
@@ -9341,6 +9620,14 @@ Schmilzt Rohmetall, Sand, Ton und Essen, solange Brennstoff brennt: oben das Mat
 | 1 | → |
 |---|---|
 | [Türkise Terrakotta](#block-qtcraft-cyan_terracotta) | [Türkise glasierte Terrakotta](#block-qtcraft-cyan_glazed_terracotta) |
+
+[Ofen](#block-qtcraft-furnace)
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Tiefenschiefer](#block-qtcraft-deepslate) |
 
 [Ofen](#block-qtcraft-furnace)
 
@@ -10215,6 +10502,166 @@ Vier Schwarzstein glatt poliert. Daraus entstehen Ziegel, gemeißelter Stein, St
 
 [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
 
+### <a id="block-qtcraft-polished_deepslate"></a>Polierter Tiefenschiefer
+
+Vier Bruchtiefenschiefer glatt poliert, mit eigenen Stufen, Treppen und Mauern. Vier davon ergeben Tiefenschieferziegel.
+
+| | |
+|---|---|
+| ID | `qtcraft:polished_deepslate` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Bauteile**
+
+[Polierte Tiefenschiefermauer](parts.md#block-qtcraft-polished_deepslate_wall), [Polierte Tiefenschieferstufe](parts.md#block-qtcraft-polished_deepslate_slab), [Polierte Tiefenschieferstufe (senkrecht)](parts.md#block-qtcraft-polished_deepslate_vertical_slab), [Polierte Tiefenschiefertreppe](parts.md#block-qtcraft-polished_deepslate_stairs)
+
+**Herstellung**
+
+*Handwerksraster*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | 4 × [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) |
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) |  |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+**Der Steinschneider schneidet daraus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | 2 × [Polierte Tiefenschieferstufe](parts.md#block-qtcraft-polished_deepslate_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | [Polierte Tiefenschiefertreppe](parts.md#block-qtcraft-polished_deepslate_stairs) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | [Polierte Tiefenschiefermauer](parts.md#block-qtcraft-polished_deepslate_wall) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | 2 × [Polierte Tiefenschieferstufe (senkrecht)](parts.md#block-qtcraft-polished_deepslate_vertical_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | 2 × [Tiefenschieferziegelstufe](parts.md#block-qtcraft-deepslate_brick_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | [Tiefenschieferziegeltreppe](parts.md#block-qtcraft-deepslate_brick_stairs) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | [Tiefenschieferziegelmauer](parts.md#block-qtcraft-deepslate_brick_wall) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | 2 × [Tiefenschieferziegelstufe (senkrecht)](parts.md#block-qtcraft-deepslate_brick_vertical_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | 2 × [Tiefenschieferfliesenstufe](parts.md#block-qtcraft-deepslate_tile_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | [Tiefenschieferfliesentreppe](parts.md#block-qtcraft-deepslate_tile_stairs) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | [Tiefenschieferfliesenmauer](parts.md#block-qtcraft-deepslate_tile_wall) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | 2 × [Tiefenschieferfliesenstufe (senkrecht)](parts.md#block-qtcraft-deepslate_tile_vertical_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+**Wird verwendet für**
+
+[Polierte Tiefenschiefermauer](parts.md#block-qtcraft-polished_deepslate_wall), [Polierte Tiefenschieferstufe](parts.md#block-qtcraft-polished_deepslate_slab), [Polierte Tiefenschiefertreppe](parts.md#block-qtcraft-polished_deepslate_stairs), [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
 ### <a id="block-qtcraft-purpur_block"></a>Purpurblock
 
 Ein Block aus blassviolettem Stein aus vier geplatzten Chorusfrüchten. Er ergibt Stufen, Treppen und senkrechte Stufen; zwei Stufen übereinander ergeben eine Purpursäule.
@@ -10695,6 +11142,68 @@ Steinziegel, im Ofen gebrannt, bis sie reißen.
 | 1 | → |
 |---|---|
 | [Steinziegel](#block-qtcraft-stone_bricks) | [Rissige Steinziegel](#block-qtcraft-cracked_stone_bricks) |
+
+[Ofen](#block-qtcraft-furnace)
+
+[Brennstoffe](tables.md#table-fuels)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-cracked_deepslate_tiles"></a>Rissige Tiefenschieferfliesen
+
+Tiefenschieferfliesen, im Ofen gebrannt, bis sie reißen.
+
+| | |
+|---|---|
+| ID | `qtcraft:cracked_deepslate_tiles` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Rissige Tiefenschieferfliesen](#block-qtcraft-cracked_deepslate_tiles) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Im Ofen hergestellt**
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) | [Rissige Tiefenschieferfliesen](#block-qtcraft-cracked_deepslate_tiles) |
+
+[Ofen](#block-qtcraft-furnace)
+
+[Brennstoffe](tables.md#table-fuels)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-cracked_deepslate_bricks"></a>Rissige Tiefenschieferziegel
+
+Tiefenschieferziegel, im Ofen gebrannt, bis sie reißen.
+
+| | |
+|---|---|
+| ID | `qtcraft:cracked_deepslate_bricks` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Rissige Tiefenschieferziegel](#block-qtcraft-cracked_deepslate_bricks) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Im Ofen hergestellt**
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | [Rissige Tiefenschieferziegel](#block-qtcraft-cracked_deepslate_bricks) |
 
 [Ofen](#block-qtcraft-furnace)
 
@@ -12350,7 +12859,7 @@ Schwarzer Stein, der wie Bruchstein dient: auch Steinwerkzeuge und der Ofen lass
 | Beute | [Schwarzstein](#block-qtcraft-blackstone) |
 | Beute ohne passendes Werkzeug | nichts |
 | Klang | Schwarzstein |
-| Gruppen | [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) |
+| Gruppen | [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) |
 
 **Bauteile**
 
@@ -12480,7 +12989,7 @@ Schwarzer Stein, der wie Bruchstein dient: auch Steinwerkzeuge und der Ofen lass
 
 **Wird verwendet für**
 
-[Braustand](#block-qtcraft-brewing_stand) (Bruchstein oder Schwarzstein), [Ofen](#block-qtcraft-furnace) (Bruchstein oder Schwarzstein), [Polierter Schwarzstein](#block-qtcraft-polished_blackstone), [Schwarzsteinmauer](parts.md#block-qtcraft-blackstone_wall), [Schwarzsteinstufe](parts.md#block-qtcraft-blackstone_slab), [Schwarzsteintreppe](parts.md#block-qtcraft-blackstone_stairs), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Bruchstein oder Schwarzstein), [Steinhacke](tools.md#item-qtcraft-stone_hoe) (Bruchstein oder Schwarzstein), [Steinschaufel](tools.md#item-qtcraft-stone_shovel) (Bruchstein oder Schwarzstein), [Steinschwert](tools.md#item-qtcraft-stone_sword) (Bruchstein oder Schwarzstein), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Bruchstein oder Schwarzstein)
+[Braustand](#block-qtcraft-brewing_stand) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Ofen](#block-qtcraft-furnace) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Polierter Schwarzstein](#block-qtcraft-polished_blackstone), [Schwarzsteinmauer](parts.md#block-qtcraft-blackstone_wall), [Schwarzsteinstufe](parts.md#block-qtcraft-blackstone_slab), [Schwarzsteintreppe](parts.md#block-qtcraft-blackstone_stairs), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Steinhacke](tools.md#item-qtcraft-stone_hoe) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Steinschaufel](tools.md#item-qtcraft-stone_shovel) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Steinschwert](tools.md#item-qtcraft-stone_sword) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer)
 
 **Abbaubar mit**
 
@@ -12919,7 +13428,7 @@ Erz tief unten, das Signalstaub gibt; braucht eine Eisenspitzhacke.
 
 **Kommt vor in**
 
-[Signalerz-Vorkommen](worldgen.md#ore-qtcraft-signal) (y 2–16)
+[Signalerz-Vorkommen](worldgen.md#ore-qtcraft-signal_lower) (y 1–16), [Signalerz-Vorkommen](worldgen.md#ore-qtcraft-signal_upper) (y 1–39)
 
 ### <a id="block-qtcraft-signal_torch"></a>Signalfackel
 
@@ -13142,7 +13651,7 @@ Die Leitung jeder Schaltung. Sie trägt ein Signal der Stärke 15 von einer Quel
 
 **Droppt aus**
 
-[Hexe](creatures.md#mob-qtcraft-witch) (0–2×), [Signalerz](#block-qtcraft-signal_ore) (4–5×)
+[Hexe](creatures.md#mob-qtcraft-witch) (0–2×), [Signalerz](#block-qtcraft-signal_ore) (4–5×), [Tiefenschiefer-Signalerz](#block-qtcraft-deepslate_signal_ore) (4–5×)
 
 ### <a id="block-qtcraft-signal_dust_block"></a>Signalstaubblock
 
@@ -13298,7 +13807,7 @@ Grüne Sprenkel in tiefem Stein, selten und in Adern zu ein oder zwei. Braucht e
 
 **Kommt vor in**
 
-[Smaragderz-Vorkommen](worldgen.md#ore-qtcraft-emerald) (y 4–32)
+[Smaragderz-Vorkommen](worldgen.md#ore-qtcraft-emerald_upper) (y 23–255)
 
 ### <a id="block-qtcraft-cobweb"></a>Spinnennetz
 
@@ -13315,10 +13824,6 @@ Hängt in Höhlen und Minenschächten. Wer darin steckt, bewegt sich mit einem V
 | Wird von Flüssigkeiten weggespült | ja |
 | Bewegung darin | 25 % |
 | Klang | Wolle |
-
-**Kommt vor in**
-
-[Spinnennetz-Vorkommen](worldgen.md#ore-qtcraft-cobweb) (y 10–50)
 
 ### <a id="block-qtcraft-explosive"></a>Sprengstoff
 
@@ -13558,7 +14063,7 @@ Das häufigste Erz; ergibt Kohle, den besten frühen Brennstoff.
 
 **Kommt vor in**
 
-[Steinkohle-Vorkommen](worldgen.md#ore-qtcraft-coal) (y 5–110)
+[Steinkohle-Vorkommen](worldgen.md#ore-qtcraft-coal_lower) (y 31–191), [Steinkohle-Vorkommen](worldgen.md#ore-qtcraft-coal_upper) (y 135–255)
 
 ### <a id="block-qtcraft-stonecutter"></a>Steinschneider
 
@@ -13846,6 +14351,469 @@ Ein im Ofen gebrannter Tonblock: hart, glatt und färbbar.
 
 [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
 
+### <a id="block-qtcraft-deepslate"></a>Tiefenschiefer
+
+Das dunkle Gestein der Tiefe: unter Höhe 35 löst es den Stein ab, ab 31 abwärts gibt es nur noch Tiefenschiefer. Härter als Stein; ergibt Bruchtiefenschiefer, mit Behutsamkeit sich selbst.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate` |
+| Härte | 3 |
+| Abbauen mit der Hand | 15 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,38 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Im Ofen hergestellt**
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Tiefenschiefer](#block-qtcraft-deepslate) |
+
+[Ofen](#block-qtcraft-furnace)
+
+[Brennstoffe](tables.md#table-fuels)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-deepslate_diamond_ore"></a>Tiefenschiefer-Diamanterz
+
+Diamanterz im Tiefenschiefer, tief unten. Gibt dasselbe wie im Stein, braucht aber länger zum Abbauen.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_diamond_ore` |
+| Härte | 4,5 |
+| Abbauen mit der Hand | 22,5 s |
+| Werkzeug | Spitzhacke, Stufe 3 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,75 s: [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) |
+| Beute | [Diamant](items.md#item-qtcraft-diamond) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Abbaubar mit**
+
+[Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+**Kommt vor in**
+
+[Diamanterz-Vorkommen](worldgen.md#ore-qtcraft-diamond_buried) (y 1–39), [Diamanterz-Vorkommen](worldgen.md#ore-qtcraft-diamond_large) (y 1–39), [Diamanterz-Vorkommen](worldgen.md#ore-qtcraft-diamond_lower) (y 1–39)
+
+### <a id="block-qtcraft-deepslate_iron_ore"></a>Tiefenschiefer-Eisenerz
+
+Eisenerz im Tiefenschiefer, tief unten. Gibt dasselbe wie im Stein, braucht aber länger zum Abbauen.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_iron_ore` |
+| Härte | 4,5 |
+| Abbauen mit der Hand | 22,5 s |
+| Werkzeug | Spitzhacke, Stufe 2 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,75 s: [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) |
+| Beute | [Roheisen](items.md#item-qtcraft-raw_iron) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Abbaubar mit**
+
+[Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+**Kommt vor in**
+
+[Eisenerz-Vorkommen](worldgen.md#ore-qtcraft-iron_middle) (y 20–59), [Eisenerz-Vorkommen](worldgen.md#ore-qtcraft-iron_small) (y 1–71), [Eisenerz-Vorkommen](worldgen.md#ore-qtcraft-iron_upper) (y 79–255)
+
+### <a id="block-qtcraft-deepslate_gold_ore"></a>Tiefenschiefer-Golderz
+
+Golderz im Tiefenschiefer, tief unten. Gibt dasselbe wie im Stein, braucht aber länger zum Abbauen.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_gold_ore` |
+| Härte | 4,5 |
+| Abbauen mit der Hand | 22,5 s |
+| Werkzeug | Spitzhacke, Stufe 3 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,75 s: [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) |
+| Beute | [Rohgold](items.md#item-qtcraft-raw_gold) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Abbaubar mit**
+
+[Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+**Kommt vor in**
+
+[Golderz-Vorkommen](worldgen.md#ore-qtcraft-gold_lower) (y 1–8), [Golderz-Vorkommen](worldgen.md#ore-qtcraft-gold_middle) (y 1–47)
+
+### <a id="block-qtcraft-deepslate_copper_ore"></a>Tiefenschiefer-Kupfererz
+
+Kupfererz im Tiefenschiefer, tief unten. Gibt dasselbe wie im Stein, braucht aber länger zum Abbauen.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_copper_ore` |
+| Härte | 4,5 |
+| Abbauen mit der Hand | 22,5 s |
+| Werkzeug | Spitzhacke, Stufe 2 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,75 s: [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) |
+| Beute | [Rohkupfer](items.md#item-qtcraft-raw_copper) (2–5×) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Abbaubar mit**
+
+[Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+**Kommt vor in**
+
+[Kupfererz-Vorkommen](worldgen.md#ore-qtcraft-copper_middle) (y 23–111)
+
+### <a id="block-qtcraft-deepslate_lapis_ore"></a>Tiefenschiefer-Lapislazulierz
+
+Lapislazulierz im Tiefenschiefer, tief unten. Gibt dasselbe wie im Stein, braucht aber länger zum Abbauen.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_lapis_ore` |
+| Härte | 4,5 |
+| Abbauen mit der Hand | 22,5 s |
+| Werkzeug | Spitzhacke, Stufe 2 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,75 s: [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) |
+| Beute | [Lapislazuli](items.md#item-qtcraft-lapis_lazuli) (4–9×) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Abbaubar mit**
+
+[Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+**Kommt vor in**
+
+[Lapislazulierz-Vorkommen](worldgen.md#ore-qtcraft-lapis_buried) (y 1–63), [Lapislazulierz-Vorkommen](worldgen.md#ore-qtcraft-lapis_middle) (y 16–47)
+
+### <a id="block-qtcraft-deepslate_signal_ore"></a>Tiefenschiefer-Signalerz
+
+Signalerz im Tiefenschiefer, tief unten. Gibt dasselbe wie im Stein, braucht aber länger zum Abbauen.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_signal_ore` |
+| Härte | 4,5 |
+| Abbauen mit der Hand | 22,5 s |
+| Werkzeug | Spitzhacke, Stufe 2 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,75 s: [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) |
+| Beute | [Signalstaub](#block-qtcraft-signal_dust) (4–5×) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Abbaubar mit**
+
+[Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+**Kommt vor in**
+
+[Signalerz-Vorkommen](worldgen.md#ore-qtcraft-signal_lower) (y 1–16), [Signalerz-Vorkommen](worldgen.md#ore-qtcraft-signal_upper) (y 1–39)
+
+### <a id="block-qtcraft-deepslate_emerald_ore"></a>Tiefenschiefer-Smaragderz
+
+Smaragderz im Tiefenschiefer, tief unten. Gibt dasselbe wie im Stein, braucht aber länger zum Abbauen.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_emerald_ore` |
+| Härte | 4,5 |
+| Abbauen mit der Hand | 22,5 s |
+| Werkzeug | Spitzhacke, Stufe 3 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,75 s: [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) |
+| Beute | [Smaragd](items.md#item-qtcraft-emerald) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Abbaubar mit**
+
+[Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+**Kommt vor in**
+
+[Smaragderz-Vorkommen](worldgen.md#ore-qtcraft-emerald_upper) (y 23–255)
+
+### <a id="block-qtcraft-deepslate_coal_ore"></a>Tiefenschiefer-Steinkohle
+
+Steinkohle im Tiefenschiefer, tief unten. Gibt dasselbe wie im Stein, braucht aber länger zum Abbauen.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_coal_ore` |
+| Härte | 4,5 |
+| Abbauen mit der Hand | 22,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,56 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Kohle](items.md#item-qtcraft-coal) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+**Kommt vor in**
+
+[Steinkohle-Vorkommen](worldgen.md#ore-qtcraft-coal_lower) (y 31–191), [Steinkohle-Vorkommen](worldgen.md#ore-qtcraft-coal_upper) (y 135–255)
+
+### <a id="block-qtcraft-deepslate_tiles"></a>Tiefenschieferfliesen
+
+Tiefenschiefer in kleine quadratische Fliesen geschnitten, mit eigenen Stufen, Treppen und Mauern.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_tiles` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Bauteile**
+
+[Tiefenschieferfliesenmauer](parts.md#block-qtcraft-deepslate_tile_wall), [Tiefenschieferfliesenstufe](parts.md#block-qtcraft-deepslate_tile_slab), [Tiefenschieferfliesenstufe (senkrecht)](parts.md#block-qtcraft-deepslate_tile_vertical_slab), [Tiefenschieferfliesentreppe](parts.md#block-qtcraft-deepslate_tile_stairs)
+
+**Herstellung**
+
+*Handwerksraster*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | 4 × [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) |
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) |  |
+
+**Wird im Ofen zu**
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) | [Rissige Tiefenschieferfliesen](#block-qtcraft-cracked_deepslate_tiles) |
+
+[Ofen](#block-qtcraft-furnace)
+
+[Brennstoffe](tables.md#table-fuels)
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+**Der Steinschneider schneidet daraus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) | 2 × [Tiefenschieferfliesenstufe](parts.md#block-qtcraft-deepslate_tile_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) | [Tiefenschieferfliesentreppe](parts.md#block-qtcraft-deepslate_tile_stairs) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) | [Tiefenschieferfliesenmauer](parts.md#block-qtcraft-deepslate_tile_wall) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) | 2 × [Tiefenschieferfliesenstufe (senkrecht)](parts.md#block-qtcraft-deepslate_tile_vertical_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+**Wird verwendet für**
+
+[Tiefenschieferfliesenmauer](parts.md#block-qtcraft-deepslate_tile_wall), [Tiefenschieferfliesenstufe](parts.md#block-qtcraft-deepslate_tile_slab), [Tiefenschieferfliesentreppe](parts.md#block-qtcraft-deepslate_tile_stairs)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-deepslate_bricks"></a>Tiefenschieferziegel
+
+Polierter Tiefenschiefer als Ziegel gelegt, mit eigenen Stufen, Treppen und Mauern. Vier davon ergeben Tiefenschieferfliesen.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_bricks` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Bauteile**
+
+[Tiefenschieferziegelmauer](parts.md#block-qtcraft-deepslate_brick_wall), [Tiefenschieferziegelstufe](parts.md#block-qtcraft-deepslate_brick_slab), [Tiefenschieferziegelstufe (senkrecht)](parts.md#block-qtcraft-deepslate_brick_vertical_slab), [Tiefenschieferziegeltreppe](parts.md#block-qtcraft-deepslate_brick_stairs)
+
+**Herstellung**
+
+*Handwerksraster*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | 4 × [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) |
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) |  |
+
+**Wird im Ofen zu**
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | [Rissige Tiefenschieferziegel](#block-qtcraft-cracked_deepslate_bricks) |
+
+[Ofen](#block-qtcraft-furnace)
+
+[Brennstoffe](tables.md#table-fuels)
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+**Der Steinschneider schneidet daraus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | 2 × [Tiefenschieferziegelstufe](parts.md#block-qtcraft-deepslate_brick_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | [Tiefenschieferziegeltreppe](parts.md#block-qtcraft-deepslate_brick_stairs) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | [Tiefenschieferziegelmauer](parts.md#block-qtcraft-deepslate_brick_wall) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | 2 × [Tiefenschieferziegelstufe (senkrecht)](parts.md#block-qtcraft-deepslate_brick_vertical_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | 2 × [Tiefenschieferfliesenstufe](parts.md#block-qtcraft-deepslate_tile_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | [Tiefenschieferfliesentreppe](parts.md#block-qtcraft-deepslate_tile_stairs) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | [Tiefenschieferfliesenmauer](parts.md#block-qtcraft-deepslate_tile_wall) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | 2 × [Tiefenschieferfliesenstufe (senkrecht)](parts.md#block-qtcraft-deepslate_tile_vertical_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+**Wird verwendet für**
+
+[Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles), [Tiefenschieferziegelmauer](parts.md#block-qtcraft-deepslate_brick_wall), [Tiefenschieferziegelstufe](parts.md#block-qtcraft-deepslate_brick_slab), [Tiefenschieferziegeltreppe](parts.md#block-qtcraft-deepslate_brick_stairs)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
 ### <a id="block-qtcraft-clay"></a>Ton
 
 Liegt unter flachem Wasser. Vier Ton ergeben ein ungebranntes Lampengehäuse; Ziegel kommen aus dem Ofen.
@@ -13990,6 +14958,29 @@ Lagert 27 Stapel. Beim Abbauen fällt der Inhalt heraus.
 **Schneller mit**
 
 [Goldaxt](tools.md#item-qtcraft-golden_axe) (Stufe 1), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Stufe 1), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Stufe 2), [Eisenaxt](tools.md#item-qtcraft-iron_axe) (Stufe 3), [Diamantaxt](tools.md#item-qtcraft-diamond_axe) (Stufe 4), [Netheritaxt](tools.md#item-qtcraft-netherite_axe) (Stufe 5)
+
+### <a id="block-qtcraft-tuff"></a>Tuffstein
+
+Graues vulkanisches Gestein, das in großen Klumpen im Tiefenschiefer liegt und in Eisenadern die Lücken zwischen dem Erz füllt.
+
+| | |
+|---|---|
+| ID | `qtcraft:tuff` |
+| Härte | 1,5 |
+| Abbauen mit der Hand | 7,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,19 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Tuffstein](#block-qtcraft-tuff) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tuffstein |
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+**Kommt vor in**
+
+[Tuffstein-Vorkommen](worldgen.md#ore-qtcraft-tuff) (y 1–31)
 
 ### <a id="block-qtcraft-cyan_glazed_terracotta"></a>Türkise glasierte Terrakotta
 
