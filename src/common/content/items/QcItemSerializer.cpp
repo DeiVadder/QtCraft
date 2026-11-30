@@ -58,6 +58,11 @@ void writeUses(QDataStream &stream, const QcItemDefinition &item)
     }
     // The colour of the liquid (decision E-1407): the client colours a lingering cloud with it.
     stream << item.liquidColour.has_value() << item.liquidColour.value_or(0);
+    // The spyglass (decision E-1529): the client zooms, shows the lens and plays its sounds.
+    stream << item.spyglass.has_value();
+    if (item.spyglass) {
+        stream << item.spyglass->zoom << item.spyglass->seconds << item.spyglass->useSound << item.spyglass->stopSound;
+    }
 }
 
 // What the item hangs on a block face (decision E-790): the client targets and draws frames and
@@ -177,6 +182,22 @@ void writeHanging(QDataStream &stream, const std::optional<QcHangingDefinition> 
     return coloured ? std::optional(colour) : std::optional<quint32>();
 }
 
+// The spyglass of an item (none without one); corrupt data marks the stream.
+[[nodiscard]] std::optional<QcSpyglassDefinition> readSpyglass(QDataStream &stream)
+{
+    bool spyglass = false;
+    stream >> spyglass;
+    if (!spyglass) {
+        return std::nullopt;
+    }
+    QcSpyglassDefinition definition;
+    stream >> definition.zoom >> definition.seconds >> definition.useSound >> definition.stopSound;
+    if (!(definition.zoom > 0.0 && definition.zoom <= 1.0) || !(definition.seconds > 0.0)) {
+        stream.setStatus(QDataStream::ReadCorruptData);
+    }
+    return definition;
+}
+
 // `item` with its dial and map kind read from `stream`; std::nullopt for corrupt data.
 [[nodiscard]] std::optional<QcItemDefinition> withDialAndMap(QDataStream &stream, QcItemDefinition item)
 {
@@ -247,6 +268,10 @@ void writeHanging(QDataStream &stream, const std::optional<QcHangingDefinition> 
         return std::nullopt;
     }
     item.liquidColour = *liquidColour;
+    item.spyglass = readSpyglass(stream);
+    if (stream.status() != QDataStream::Ok) {
+        return std::nullopt;
+    }
     return item;
 }
 

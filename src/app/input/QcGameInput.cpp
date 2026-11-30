@@ -316,7 +316,9 @@ double QcGameInput::flySpeed() const
 void QcGameInput::turn(QPointF delta)
 {
     if (!m_radial.isOpen()) {
-        m_parts.session->setIntent(QcMouseLook::apply(m_parts.session->intent(), delta, m_settings.mouseSensitivity(), m_settings.invertMouse()));
+        // Through a spyglass the look turns slower (decision E-1529).
+        const double scoped = m_parts.session->hand().scoping() ? QcClientSpyglass::lookFactor : 1.0;
+        m_parts.session->setIntent(QcMouseLook::apply(m_parts.session->intent(), delta, m_settings.mouseSensitivity() * scoped, m_settings.invertMouse()));
     } else if (m_radial.move(delta)) {
         emit radialChanged();
     }

@@ -40,6 +40,8 @@ class QcPlayerController : public QObject, public QcSlotActions
     Q_PROPERTY(bool burning READ burning NOTIFY healthChanged FINAL)
     // How frozen the player is in powder snow, 0..1 (decision E-1505): the HUD's rim of ice.
     Q_PROPERTY(double frost READ frost NOTIFY frostChanged FINAL)
+    // Looking through a spyglass in the first-person view (decision E-1529): the HUD's lens.
+    Q_PROPERTY(bool scoping READ scoping NOTIFY scopingChanged FINAL)
     // Status effects (decision E-450): {name, label, icon, colour, seconds, level, levelName, text}
     // each, `text` the line of the HUD (the name, the level in Roman numerals from II on and the
     // time left as m:ss); the hearts take the colour of the first effect that tints them ("" for
@@ -108,6 +110,7 @@ public:
     bool dead() const;
     bool burning() const;
     double frost() const;
+    bool scoping() const { return m_scoping; }
     QVariantList effects() const;
     QString heartColour() const;
     double absorption() const;
@@ -182,6 +185,8 @@ public:
     void updateInventory();
     // Names the machine that just opened, from the block at its position.
     void nameOpenMachine();
+    // Whether the player looks through a spyglass now; once per tick.
+    void updateScoping();
     void updateMachine();
 
 signals:
@@ -191,6 +196,7 @@ signals:
     void experienceChanged();
     void airChanged();
     void frostChanged();
+    void scopingChanged();
     void machineChanged();
     void craftingChanged();
     void gameModeChanged();
@@ -222,4 +228,5 @@ private:
     QString m_machineBlock;
     int m_containerColumns = 9;
     QVariantList m_craftableRecipes;
+    bool m_scoping = false;
 };

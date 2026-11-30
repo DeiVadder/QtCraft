@@ -78,6 +78,7 @@ QcTerrainGenerator::QcTerrainGenerator(std::shared_ptr<const QcContentRegistry> 
     , m_definitions(*m_content, static_cast<quint64>(seed))
     , m_caves(static_cast<quint64>(seed), m_content->worldgen().terrainSettings(), m_definitions, [this](int x, int z) { return column(x, z).height; })
     , m_deepRock(*m_content, m_definitions.stone, static_cast<quint64>(seed))
+    , m_geodes(*this, *m_content, static_cast<quint64>(seed))
     , m_pools(m_content, m_definitions)
     , m_climate(static_cast<quint64>(seed), m_definitions.anyRare, m_content->worldgen().terrainSettings().biomeScale)
     , m_rivers(static_cast<quint64>(seed))
@@ -163,6 +164,7 @@ void QcTerrainGenerator::setVersion(int version)
     m_definitions.setVersion(version);
     m_caves.setVersion(version);
     m_deepRock.setVersion(version);
+    m_geodes.setVersion(version);
 }
 
 std::shared_ptr<const QcVillagePlan> QcTerrainGenerator::villageFor(QcChunkPos pos) const
@@ -674,6 +676,7 @@ std::shared_ptr<QcChunk> QcTerrainGenerator::generate(QcChunkPos pos) const
     // walls of the aquifers, into deepslate, and its veins stay out of the caves.
     m_caves.carve(*chunk, columns);
     m_deepRock.build(*chunk);
+    m_geodes.build(*chunk);
     const QList<bool> carved = carvedColumns(*chunk, columns);
     QcOreVeins::placeAll(*chunk, m_definitions.ores, columns, version());
     m_pools.placeInCaves(*chunk);

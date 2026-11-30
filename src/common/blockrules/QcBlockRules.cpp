@@ -557,7 +557,11 @@ bool isSupported(const QcBlockAccess &world, QcBlockPos pos, QcBlockId id)
         return !holder || kin || holdsOnFace(world, above, QcBlockFace::Down, id);
     }
     case QcBlockSupport::Attached: {
-        const std::optional<QcBlockFace> towards = faceFromName(content.property(id, u"attach"_s));
+        // A block without `attach` hangs on the block behind its `facing` (amethyst buds, decision
+        // E-1526).
+        const std::optional<QcBlockFace> facing = faceFromName(content.property(id, u"facing"_s));
+        const bool attaches = hasProperty(content, id, u"attach"_s);
+        const std::optional<QcBlockFace> towards = attaches || !facing ? faceFromName(content.property(id, u"attach"_s)) : opposite(*facing);
         if (!towards) {
             return true;
         }

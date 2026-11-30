@@ -93,6 +93,10 @@ struct QcItemDrop
         an entry with \c {otherwise} after another one with it looks only at that one. Server
         side only. */
     bool otherwise = false;
+    /*! Block drops only: it drops only when the block is mined with a tool of its \c {tool} kind
+        (\c {"withTool"}, the reference's \c {match_tool}: an amethyst cluster gives four shards to
+        a pickaxe, decision E-1528). Server side only. */
+    bool withTool = false;
 
     /*! Returns the most items this drop gives without a bonus. */
     int mostCount() const { return std::max(count, maxCount); }

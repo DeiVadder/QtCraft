@@ -1,0 +1,15 @@
+{
+    "name": "amethyst_block",
+    "type": "shaped",
+    "pattern": [
+        "##",
+        "##"
+    ],
+    "key": {
+        "#": "amethyst_shard"
+    },
+    "result": {
+        "item": "amethyst_block",
+        "count": 1
+    }
+}

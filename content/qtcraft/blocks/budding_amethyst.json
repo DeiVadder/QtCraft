@@ -1,0 +1,25 @@
+{
+    "name": "budding_amethyst",
+    "sound": "amethyst",
+    "projectileSound": "block.amethyst.chime",
+    "hardness": 1.5,
+    "blastResistance": 1.5,
+    "tool": "pickaxe",
+    "toolLevel": 1,
+    "drops": [],
+    "budding": {
+        "stages": [
+            "small_amethyst_bud",
+            "medium_amethyst_bud",
+            "large_amethyst_bud",
+            "amethyst_cluster"
+        ],
+        "chance": 0.2
+    },
+    "signal": {
+        "movable": "breaks"
+    },
+    "textures": {
+        "all": "budding_amethyst"
+    }
+}

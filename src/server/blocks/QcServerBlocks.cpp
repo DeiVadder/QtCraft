@@ -7,6 +7,7 @@
 #include "common/blockrules/QcRails.h"
 #include "common/gameplay/QcDropRolls.h"
 #include "common/gameplay/QcEnchanting.h"
+#include "common/gameplay/QcMining.h"
 #include "server/bees/QcBeehives.h"
 #include "server/bees/QcBeeRules.h"
 #include "server/blocks/QcBlockUpdateQueue.h"
@@ -169,11 +170,13 @@ void QcServerBlocks::dropItemsWithoutExperience(QcBlockId block, QcBlockPos pos,
     }
 
     const int fortune = QcEnchanting::levelOf(content, tool, QcEnchantmentEffect::Fortune);
+    const bool withTool = QcMining::usesTool(content.block(block), content.isValidItem(tool.item) ? &content.item(tool.item) : nullptr);
     bool previousDropped = false;
     for (const QcItemDrop &drop : content.block(block).drops) {
         // Crops give their harvest only when ripe (decision E-289); an "otherwise" entry only
-        // when the one before it did not drop (decision E-1252).
-        const bool applies = std::ranges::all_of(drop.when, [&](const QcShapeCondition &condition) {
+        // when the one before it did not drop (decision E-1252); a "withTool" entry only to the
+        // block's tool (decision E-1528).
+        const bool applies = (withTool || !drop.withTool) && std::ranges::all_of(drop.when, [&](const QcShapeCondition &condition) {
             return condition.values.contains(content.property(block, condition.property));
         });
         if (!applies || (drop.otherwise && previousDropped)) {

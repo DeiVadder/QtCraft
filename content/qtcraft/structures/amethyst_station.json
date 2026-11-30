@@ -1,0 +1,261 @@
+{
+    "name": "amethyst_station",
+    "showcase": {
+        "order": 130
+    },
+    "palette": {
+        ".": "air",
+        "R": "stone",
+        "B": "smooth_basalt",
+        "C": "calcite",
+        "A": "amethyst_block",
+        "U": "budding_amethyst",
+        "K": "amethyst_cluster[facing=up]",
+        "L": "large_amethyst_bud[facing=down]",
+        "M": "medium_amethyst_bud[facing=west]",
+        "m": "medium_amethyst_bud[facing=east]",
+        "S": "small_amethyst_bud[facing=south]",
+        "G": "glass",
+        "T": "tinted_glass",
+        "O": "glowstone",
+        "1": "small_amethyst_bud[facing=up]",
+        "2": "medium_amethyst_bud[facing=up]",
+        "3": "large_amethyst_bud[facing=up]",
+        "4": "amethyst_cluster[facing=up]",
+        "H": "chest[facing=north]"
+    },
+    "layers": [
+        [
+            "RRRRRRRRRRRRRRR",
+            "RRRRRRRRRRRRRRR",
+            "RRRRRRRRRRRRRRR",
+            "RRRRRRRRRRRRRRR",
+            "RRRRRRRRRRRRRRR",
+            "RRRRRRRRRRRRRRR",
+            "RRRRRRRRRRRRRRR",
+            "RRRRRRRRRRRRRRR",
+            "RRRRRRRRRRRRRRR",
+            "RRRRRRRRRRRRRRR",
+            "RRRRRRRRRRRRRRR"
+        ],
+        [
+            "BBBBBBBBB.GGG..",
+            "BBBBBBBBB.GGG..",
+            "BBBBBBBBB.GGG..",
+            "BBBBBBBBB......",
+            "BBBBBBBBB.TTT..",
+            "..........TTT..",
+            "..........TTT..",
+            "...............",
+            "...............",
+            ".........AUAAAA",
+            ".......H......."
+        ],
+        [
+            "BBBBBBBBB.GGG..",
+            "BCCCCCCCB.GOG..",
+            "BCCCCCCCB.GGG..",
+            "BCCCCCCCB......",
+            "BCCCCCCCB.TTT..",
+            "..........TOT..",
+            "..........TTT..",
+            "...............",
+            "...............",
+            "...........1234",
+            "..............."
+        ],
+        [
+            "BBBBBBBBB.GGG..",
+            "BCCCCCCCB.GGG..",
+            "BCAAAAACB.GGG..",
+            "BCAAAAACB......",
+            "BCAAUAACB.TTT..",
+            "..........TTT..",
+            "..........TTT..",
+            "...............",
+            "...............",
+            "...............",
+            "..............."
+        ],
+        [
+            "BBBBBBBBB......",
+            "BCCCCCCCB......",
+            "BCAAAAACB......",
+            "BCUm..ACB......",
+            "BCA.K.ACB......",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "..............."
+        ],
+        [
+            "BBBBBBBBB......",
+            "BCCCCCCCB......",
+            "BCAAUAACB......",
+            "BCA.SMUCB......",
+            "BCA...ACB......",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "..............."
+        ],
+        [
+            "BBBBBBBBB......",
+            "BCCCCCCCB......",
+            "BCAAAAACB......",
+            "BCAL..ACB......",
+            "BCA...ACB......",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "..............."
+        ],
+        [
+            "BBBBBBBBB......",
+            "BCCCCCCCB......",
+            "BCAAAAACB......",
+            "BCAUAAACB......",
+            "BCAAAAACB......",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "..............."
+        ],
+        [
+            "BBBBBBBBB......",
+            "BCCCCCCCB......",
+            "BCCCCCCCB......",
+            "BCCCCCCCB......",
+            "BCCCCCCCB......",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "..............."
+        ],
+        [
+            "BBBBBBBBB......",
+            "BBBBBBBBB......",
+            "BBBBBBBBB......",
+            "BBBBBBBBB......",
+            "BBBBBBBBB......",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "..............."
+        ],
+        [
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "..............."
+        ]
+    ],
+    "contents": [
+        {
+            "at": [
+                7,
+                1,
+                10
+            ],
+            "items": [
+                {
+                    "item": "spyglass",
+                    "count": 1
+                },
+                {
+                    "item": "amethyst_shard",
+                    "count": 16
+                },
+                {
+                    "item": "copper_ingot",
+                    "count": 4
+                },
+                {
+                    "item": "glass",
+                    "count": 4
+                },
+                {
+                    "item": "tinted_glass",
+                    "count": 4
+                },
+                {
+                    "item": "budding_amethyst",
+                    "count": 1
+                },
+                {
+                    "item": "amethyst_block",
+                    "count": 8
+                }
+            ]
+        }
+    ],
+    "labels": [
+        {
+            "at": [
+                7.5,
+                11.4,
+                5.5
+            ],
+            "text": "structure.qtcraft.amethyst_station"
+        },
+        {
+            "at": [
+                4.5,
+                10.6,
+                5.5
+            ],
+            "text": "structure.qtcraft.amethyst_station.geode"
+        },
+        {
+            "at": [
+                11.5,
+                4.6,
+                1.5
+            ],
+            "text": "structure.qtcraft.amethyst_station.glass"
+        },
+        {
+            "at": [
+                11.5,
+                4.6,
+                5.5
+            ],
+            "text": "structure.qtcraft.amethyst_station.tinted"
+        },
+        {
+            "at": [
+                12.5,
+                3.6,
+                9.5
+            ],
+            "text": "structure.qtcraft.amethyst_station.buds"
+        },
+        {
+            "at": [
+                7.5,
+                2.8,
+                10.5
+            ],
+            "text": "structure.qtcraft.amethyst_station.chest"
+        }
+    ]
+}

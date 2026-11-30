@@ -99,6 +99,7 @@ void QcSessionWiring::connectPlayer()
     connect(session, &QcClientSession::experienceChanged, player, &QcPlayerController::experienceChanged);
     connect(session, &QcClientSession::airChanged, player, &QcPlayerController::airChanged);
     connect(session, &QcClientSession::frostChanged, player, &QcPlayerController::frostChanged);
+    connect(session, &QcClientSession::ticked, player, &QcPlayerController::updateScoping);
     connect(session, &QcClientSession::gameModeChanged, player, &QcPlayerController::gameModeChanged);
     connect(session, &QcClientSession::actionRefused, player, &QcPlayerController::reportRefusal);
     connect(session, &QcClientSession::creditsChanged, player, &QcPlayerController::creditsChanged);

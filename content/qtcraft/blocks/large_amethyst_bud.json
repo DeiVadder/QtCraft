@@ -1,0 +1,31 @@
+{
+    "name": "large_amethyst_bud",
+    "sound": "amethyst_bud",
+    "shape": "large_amethyst_bud",
+    "render": "cutout",
+    "opaque": false,
+    "lightOpacity": 0,
+    "light": 4,
+    "hardness": 1.5,
+    "blastResistance": 1.5,
+    "tool": "pickaxe",
+    "toolLevel": 0,
+    "support": "attached",
+    "facing": "out",
+    "states": {
+        "facing": [
+            "up",
+            "down",
+            "north",
+            "south",
+            "east",
+            "west"
+        ]
+    },
+    "itemTexture": "large_amethyst_bud_item",
+    "textures": {
+        "all": "large_amethyst_bud"
+    },
+    "silkTouch": true,
+    "drops": []
+}

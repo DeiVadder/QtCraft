@@ -27,6 +27,7 @@ qc_add_test(test_named_containers SOURCES machines/test_named_containers.cpp fix
 qc_add_test(test_enchanted_books SOURCES machines/test_enchanted_books.cpp machines/QcEnchantingFixture.h fixtures/QcPlayerUseFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server qc_clientcore TIMEOUT 120)
 qc_add_test(test_enchantment_rules SOURCES machines/test_enchantment_rules.cpp machines/QcEnchantingFixture.h fixtures/QcPlayerUseFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server qc_clientcore TIMEOUT 120)
 qc_add_test(test_tool_enchantments SOURCES machines/test_tool_enchantments.cpp machines/QcEnchantingFixture.h fixtures/QcPlayerUseFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server qc_clientcore TIMEOUT 120)
+qc_add_test(test_amethyst SOURCES machines/test_amethyst.cpp machines/QcEnchantingFixture.h fixtures/QcPlayerUseFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server qc_clientcore TIMEOUT 300)
 # The melee and armour enchantments (decisions E-1470 to E-1474).
 qc_add_test(test_combat_enchantments SOURCES machines/test_combat_enchantments.cpp machines/QcEnchantingFixture.h fixtures/QcPlayerUseFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h fixtures/QcTestWorld.h LIBRARIES qc_server qc_clientcore TIMEOUT 120)
 # The bow enchantments and their advancements (decisions E-1475 to E-1477).

@@ -13,6 +13,7 @@ target_sources(qc_common PRIVATE
 )
 target_sources(qc_common PRIVATE
     blockrules/QcBlockRules.h blockrules/QcBlockRules.cpp
+    blockrules/QcBuddingRules.h blockrules/QcBuddingRules.cpp
     blockrules/QcChorusRules.h blockrules/QcChorusRules.cpp
     blockrules/QcChorusSketch.h blockrules/QcChorusSketch.cpp
     blockrules/QcDripstoneRules.h blockrules/QcDripstoneRules.cpp
@@ -25,6 +26,7 @@ target_sources(qc_common PRIVATE
 target_sources(qc_common PRIVATE
     content/blockbehaviour/QcBlastDefinition.h
     content/blockbehaviour/QcBlastParser.h content/blockbehaviour/QcBlastParser.cpp
+    content/blockbehaviour/QcBuddingDefinition.h
     content/blockbehaviour/QcCavePlantDefinition.h
     content/blockbehaviour/QcCavePlantParser.h content/blockbehaviour/QcCavePlantParser.cpp
     content/blockbehaviour/QcChorusDefinition.h
@@ -94,6 +96,7 @@ target_sources(qc_common PRIVATE
     content/items/QcPotionParser.h content/items/QcPotionParser.cpp
     content/items/QcProjectileDefinition.h
     content/items/QcProjectileParser.h content/items/QcProjectileParser.cpp
+    content/items/QcSpyglassDefinition.h
 )
 target_sources(qc_common PRIVATE
     content/loader/QcContentPackLoader.h content/loader/QcContentPackLoader.cpp
@@ -184,6 +187,8 @@ target_sources(qc_common PRIVATE
     content/worldgen/QcDimensionDefinition.h
     content/worldgen/QcDimensionParser.h content/worldgen/QcDimensionParser.cpp
     content/worldgen/QcDungeonDefinition.h
+    content/worldgen/QcGeodeDefinition.h
+    content/worldgen/QcGeodeParser.h content/worldgen/QcGeodeParser.cpp
     content/worldgen/QcMineshaftDefinition.h
     content/worldgen/QcNetherDefinition.h
     content/worldgen/QcNetherParser.h content/worldgen/QcNetherParser.cpp

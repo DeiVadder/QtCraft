@@ -33,7 +33,8 @@ class QcServerWorld;
     \c {averageSeconds} per step, while the column is below \c {maxHeight}, the block above is
     air and the column's base still has its ground (cane: water next to it). A chorus flower
     grows its plant at every random tick as in the role model (QcChorusSketch::growFlower);
-    pointed dripstone drips and grows (QcDripstoneGrowth).
+    pointed dripstone drips and grows (QcDripstoneGrowth), a budding block its buds
+    (QcBuddingRules::grownAt).
     Random ticks run only in loaded chunks; time a chunk spent unloaded is not made up (decision
     E-289). */
 class QcPlantGrowth
@@ -85,6 +86,8 @@ private:
     bool mayHoldPlants(const QcChunkSection &section) const;
     // One random tick of the chorus flower `flower` at `pos` (decision E-1360).
     bool growChorus(const QcServerWorld &world, QcBlockPos pos, QcBlockId flower, const SetBlock &setBlock);
+    // One random tick of the budding block at `pos` with `budding` (decision E-1526).
+    bool growBud(const QcServerWorld &world, QcBlockPos pos, const QcBuddingDefinition &budding, const SetBlock &setBlock);
     // Gives the stem at `pos`, if one stands there, the joins to what lies around it.
     bool joinStem(const QcServerWorld &world, QcBlockPos pos, const SetBlock &setBlock) const;
     // Picks the random cells of the sections of `chunk` marked in `sections` (bit n: section n) and

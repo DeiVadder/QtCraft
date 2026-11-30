@@ -1,0 +1,32 @@
+{
+    "name": "spyglass",
+    "pattern": "icon",
+    "primary": "#000000",
+    "variation": 0.0,
+    "seed": 15264,
+    "palette": {
+        "T": "#4a2e1c",
+        "C": "#c8713e",
+        "L": "#e8a070",
+        "A": "#a874e6",
+        "W": "#e2c8fc"
+    },
+    "bitmap": [
+        "                ",
+        "            TT  ",
+        "           TWAT ",
+        "          TAWAT ",
+        "         TCAAT  ",
+        "        TCLCT   ",
+        "       TCLCT    ",
+        "      TCLCT     ",
+        "     TCLCT      ",
+        "    TCLCT       ",
+        "   TCLCT        ",
+        "  TCLCT         ",
+        "  TCCT          ",
+        "   TT           ",
+        "                ",
+        "                "
+    ]
+}

@@ -1,0 +1,9 @@
+{
+    "name": "spyglass",
+    "maxStack": 1,
+    "spyglass": {
+        "zoom": 0.1,
+        "useSound": "item.spyglass.use",
+        "stopSound": "item.spyglass.stop"
+    }
+}

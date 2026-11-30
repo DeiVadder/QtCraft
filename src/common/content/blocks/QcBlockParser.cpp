@@ -352,6 +352,7 @@ void BlockReader::readDrops()
         // Fortune and the reference's alternatives (decisions E-1251, E-1252).
         QcItemDrop drop = QcDropBonusParser::withBonus(plain, dropReader, u"fortune"_s);
         drop.otherwise = dropReader.boolean(u"otherwise"_s, false);
+        drop.withTool = dropReader.boolean(u"withTool"_s, false);
         if (!dropReader.ok() || drop.item.isEmpty()) {
             // A problem inside the entry comes first; it names the place itself.
             m_reader.adopt(dropReader);
@@ -618,6 +619,11 @@ void BlockReader::readNamedObjects()
         m_block.chorus.growSound = nested.name(u"growSound"_s, m_namespace);
         m_block.chorus.deathSound = nested.name(u"deathSound"_s, m_namespace);
     });
+    // Budding amethyst and its chime (decisions E-1526, E-1527).
+    m_reader.nestedObject(u"budding"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
+        m_block.budding = {.stages = QcContentFields::parseNames(u"stages"_s, m_namespace, nested), .chance = nested.number(u"chance"_s, 0.2, 0.0, 1.0)};
+    });
+    m_block.projectileSound = m_reader.name(u"projectileSound"_s, m_namespace);
     m_reader.nestedObject(u"anvilSwap"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) { readAnvilSwap(nested); });
     m_reader.nestedObject(u"sign"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
         m_block.sign.lines = nested.integer(u"lines"_s, QcSignDefinition::maxLines, 1, QcSignDefinition::maxLines);

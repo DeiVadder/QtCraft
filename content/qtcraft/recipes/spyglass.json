@@ -1,0 +1,17 @@
+{
+    "name": "spyglass",
+    "type": "shaped",
+    "pattern": [
+        "#",
+        "#",
+        "c"
+    ],
+    "key": {
+        "#": "amethyst_shard",
+        "c": "copper_ingot"
+    },
+    "result": {
+        "item": "spyglass",
+        "count": 1
+    }
+}

@@ -103,6 +103,15 @@ double QcPlayerController::frost() const
     return m_parts.session ? m_parts.session->vitals().frost() : 0.0;
 }
 
+void QcPlayerController::updateScoping()
+{
+    const bool scoping = m_parts.session && m_parts.session->hand().scoping() && m_parts.session->cameraMode() == QcCameraMode::FirstPerson;
+    if (scoping != m_scoping) {
+        m_scoping = scoping;
+        emit scopingChanged();
+    }
+}
+
 QVariantList QcPlayerController::effects() const
 {
     QVariantList list;

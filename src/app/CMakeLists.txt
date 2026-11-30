@@ -326,6 +326,7 @@ qt_add_qml_module(qc_app_core
         qml/hud/PlayerListOverlay.qml
         qml/hud/PointsIconRow.qml
         qml/hud/SignEditor.qml
+        qml/hud/SpyglassOverlay.qml
         qml/hud/WorldLabels.qml
         qml/inventory/AnvilScreen.qml
         qml/inventory/BeaconEffectButton.qml

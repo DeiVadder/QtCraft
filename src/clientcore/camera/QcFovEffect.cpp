@@ -20,6 +20,9 @@ void QcFovEffect::setShare(double share)
 
 double QcFovEffect::target(Movement movement) const
 {
+    if (std::isfinite(movement.zoom) && movement.zoom > 0.0 && movement.zoom < 1.0) {
+        return movement.zoom;
+    }
     const double widening = (movement.sprinting ? sprintWidening : 0.0) + (movement.flying ? flyWidening : 0.0);
     const double draw = std::isfinite(movement.draw) ? std::clamp(movement.draw, 0.0, 1.0) : 0.0;
     const double narrowing = drawNarrowing * draw * draw;

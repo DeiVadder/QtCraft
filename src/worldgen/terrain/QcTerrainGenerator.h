@@ -5,6 +5,7 @@
 
 #include "common/content/registry/QcContentRegistry.h"
 #include "worldgen/generators/QcWorldGenerator.h"
+#include "worldgen/geodes/QcGeodes.h"
 #include "worldgen/surface/QcSurfacePlanner.h"
 #include "worldgen/terrain/QcCaveCarver.h"
 #include "worldgen/terrain/QcColdEdges.h"
@@ -235,6 +236,8 @@ public:
     const QcDeepRock &deepRock() const { return m_deepRock; }
     /*! Returns the dripstone caves (decision E-1518). */
     const QcDripstoneCaves &dripstoneCaves() const { return *m_dripstoneCaves; }
+    /*! Returns the amethyst geodes (decision E-1525), for tests. */
+    const QcGeodes &geodes() const { return m_geodes; }
 
 private:
     // The top block of a column with the terrain data `base` (its height possibly moved).
@@ -346,6 +349,7 @@ private:
     QcTerrainDefinitions m_definitions;
     QcCaveCarver m_caves;
     QcDeepRock m_deepRock;
+    QcGeodes m_geodes;
     QcPoolPlacer m_pools;
     QcTerrainClimate m_climate;
     QcRiverField m_rivers;

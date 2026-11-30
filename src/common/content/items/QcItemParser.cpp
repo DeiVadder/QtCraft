@@ -276,6 +276,13 @@ void ItemReader::parseFlight()
         }
         m_item.trail = QcParticleChance{*kind, nested.number(u"perTick"_s, 1.0, 0.0, QcItemDefinition::maxTrailPerTick)};
     });
+    // The spyglass (decision E-1529).
+    m_reader.nestedObject(u"spyglass"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
+        m_item.spyglass = QcSpyglassDefinition{.zoom = nested.number(u"zoom"_s, 0.1, 0.01, 1.0),
+                                               .seconds = nested.number(u"seconds"_s, 60.0, 1.0, 3600.0),
+                                               .useSound = nested.name(u"useSound"_s, m_namespace),
+                                               .stopSound = nested.name(u"stopSound"_s, m_namespace)};
+    });
 }
 
 void ItemReader::parseBaseFields()

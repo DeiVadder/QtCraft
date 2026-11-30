@@ -34,6 +34,11 @@ Item {
         frost: hud.game.player.frost
     }
 
+    SpyglassOverlay {
+        anchors.fill: parent
+        visible: hud.game.player.scoping
+    }
+
     // On fire (decision E-393): flames rise from the bottom of the view and flicker until the
     // burning ends or water puts it out.
     Rectangle {

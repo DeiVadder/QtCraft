@@ -9,6 +9,7 @@
 #include "common/content/worldgen/QcAtmosphereParser.h"
 #include "common/content/worldgen/QcCaveBiomeParser.h"
 #include "common/content/worldgen/QcCoastalTowerParser.h"
+#include "common/content/worldgen/QcGeodeParser.h"
 #include "common/content/worldgen/QcStrongholdParser.h"
 #include "common/content/worldgen/QcVegetationParser.h"
 #include "common/core/QcWorldConstants.h"
@@ -659,6 +660,10 @@ QcColdEdgeSettings parseFreezing(QcJsonFieldReader &reader, const QString &packN
         veins.nestedObject(u"negative"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
             settings.negativeVeins = parseOreVein(nested, packNamespace);
         });
+    });
+
+    reader.nestedObject(u"geodes"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
+        settings.geodes = QcGeodeParser::parseGeodes(nested, packNamespace);
     });
 
     if (settings.stoneBlock.isEmpty() || settings.waterBlock.isEmpty()) {

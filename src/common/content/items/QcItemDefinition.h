@@ -10,6 +10,7 @@
 #include "common/content/items/QcHornDefinition.h"
 #include "common/content/items/QcPotionDefinition.h"
 #include "common/content/items/QcProjectileDefinition.h"
+#include "common/content/items/QcSpyglassDefinition.h"
 #include "common/world/QcAtmosphere.h"
 
 #include <QString>
@@ -202,6 +203,8 @@ struct QcItemDefinition
     /*! Sounds when used (the goat horn, decision E-1506); none for other items. Only that it is a
         horn reaches the client. */
     std::optional<QcHornDefinition> horn;
+    /*! Looked through while used (the spyglass, decision E-1529); none for other items. */
+    std::optional<QcSpyglassDefinition> spyglass;
     /*! Seconds the item burns as fuel in a machine; 0 for items that are no fuel. */
     double fuelSeconds = 0.0;
     /*! Groups the item belongs to ("qtcraft:planks"); recipes accept any member of "#group". */

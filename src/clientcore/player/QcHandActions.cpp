@@ -295,12 +295,26 @@ void QcHandActions::tickLauncher(const QcContentRegistry &content, double server
     if (wasDrawing && !m_launcher.drawing()) {
         send()(QcMsg::DrawLauncher{QcMsg::DrawLauncher::Action::Cancel});
     }
+    if (const std::optional<QcSpyglassDefinition> lowered = spyglass().tick(m_view.inventory.heldDefinition(content), m_view.inventory.inventory().selectedHotbarSlot())) {
+        cueSpyglass(lowered->stopSound);
+    }
 }
 
 void QcHandActions::dropDraw()
 {
     if (m_launcher.release()) {
         send()(QcMsg::DrawLauncher{QcMsg::DrawLauncher::Action::Cancel});
+    }
+    if (const std::optional<QcSpyglassDefinition> lowered = spyglass().lower()) {
+        cueSpyglass(lowered->stopSound);
+    }
+}
+
+void QcHandActions::cueSpyglass(const QString &key) const
+{
+    if (!key.isEmpty()) {
+        const QcVec3 eye = m_view.prediction.motion().position + QcVec3{0.0, m_view.prediction.eyeHeight(), 0.0};
+        m_cue({key, eye, 1.0f, 1.0f, QcSoundCue::Origin::Local, 0});
     }
 }
 
@@ -397,6 +411,13 @@ QcHandActions::HandEffect QcHandActions::use(const QcClientWorld &world, const Q
     const bool inserts = insertsIntoFrame(world, content, item, eye);
     if (item && !opensScreen && !inserts && QcClientLauncher::uses(*item)) {
         return useLauncher(*item, content);
+    }
+    // A spyglass is raised while the button is held (decision E-1529).
+    if (item && item->spyglass && !opensScreen) {
+        if (spyglass().raise(*item, m_view.inventory.inventory().selectedHotbarSlot())) {
+            cueSpyglass(item->spyglass->useSound);
+        }
+        return HandEffect::Handled;
     }
 
     // Food is eaten, drinks drunk (decision E-500) and armour put on (all sent as ConsumeItem) unless
@@ -538,6 +559,9 @@ void QcHandActions::endUse(QcMsg::DrawLauncher::Action action, bool tell)
     m_useHeld = false;
     if (m_launcher.release() && tell) {
         send()(QcMsg::DrawLauncher{action});
+    }
+    if (const std::optional<QcSpyglassDefinition> lowered = spyglass().lower()) {
+        cueSpyglass(lowered->stopSound);
     }
 }
 

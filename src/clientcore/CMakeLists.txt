@@ -161,6 +161,7 @@ target_sources(qc_clientcore PRIVATE
     player/QcClientGameMode.h player/QcClientGameMode.cpp
     player/QcClientInventory.h player/QcClientInventory.cpp
     player/QcClientRiding.h player/QcClientRiding.cpp
+    player/QcClientSpyglass.h player/QcClientSpyglass.cpp
     player/QcClientVitals.h player/QcClientVitals.cpp
     player/QcDials.h player/QcDials.cpp
     player/QcFlightLatch.h player/QcFlightLatch.cpp

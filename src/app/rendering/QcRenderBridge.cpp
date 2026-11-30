@@ -40,10 +40,13 @@ void QcRenderBridge::placeCamera(const QcVec3 &eye, QcCameraMode mode, double fr
     // swimming (where a sprint does nothing).
     const QcEntityPose pose = m_entities.localPose(1.0);
     const bool sprinting = pose.sprinting && !pose.inWater && pose.speed > QcPhysics::walkSpeed + 0.5;
-    m_fov.setShare(m_settings.fovEffects());
-    const double widening = m_fov.advance({.sprinting = sprinting, .flying = pose.flying, .draw = QcFovEffect::drawShare(pose.drawProgress)}, frameSeconds);
-
     const QcClientSession &session = *m_parts.session;
+    m_fov.setShare(m_settings.fovEffects());
+    // A spyglass zooms only the first-person view (decision E-1529).
+    const double zoom = mode == QcCameraMode::FirstPerson ? session.hand().zoom() : 1.0;
+    const double widening = m_fov.advance({.sprinting = sprinting, .flying = pose.flying, .draw = QcFovEffect::drawShare(pose.drawProgress), .zoom = zoom},
+                                          frameSeconds);
+
     const QcViewCamera::Placement placed = flight() ? flight()->camera : QcViewCamera::place(eye, session.intent().yaw, session.intent().pitch, mode, *session.world());
     QcCamera camera = m_parts.view->camera();
     camera.position = placed.position;
@@ -84,7 +87,9 @@ void QcRenderBridge::updateEntities(double alpha, QcCameraMode mode)
 void QcRenderBridge::updateHand(double alpha, const QcVec3 &eye, QcCameraMode mode)
 {
     // A spectator has no hand (decision E-730), nor has a camera flight.
-    const bool shown = mode == QcCameraMode::FirstPerson && !m_handHidden && !flight() && m_parts.session->gameMode().rules().tangible;
+    // Nor while it looks through a spyglass (decision E-1529).
+    const bool shown = mode == QcCameraMode::FirstPerson && !m_handHidden && !flight() && m_parts.session->gameMode().rules().tangible
+                       && !m_parts.session->hand().scoping();
     m_parts.view->setHandMesh(shown ? m_entities.buildHand(alpha, eye, m_parts.view->animationTicks()) : nullptr);
 }
 

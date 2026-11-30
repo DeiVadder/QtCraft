@@ -1,0 +1,31 @@
+{
+    "name": "amethyst_cluster_item",
+    "pattern": "icon",
+    "primary": "#000000",
+    "variation": 0.0,
+    "seed": 15263,
+    "palette": {
+        "T": "#3e2468",
+        "D": "#8e5ed0",
+        "H": "#c49af0",
+        "W": "#efe0ff"
+    },
+    "bitmap": [
+        "       T        ",
+        "      THT       ",
+        "      TWHT      ",
+        "  T  TDWHT   T  ",
+        " TDT TDWHT  THT ",
+        " TDHTTDHHT THDT ",
+        " TDHTTDHDT THDT ",
+        "  TDHTDHDTTHHDT ",
+        "T TDHTDHDTDHHT T",
+        "TDTDHHDHDDHHTTDT",
+        "TDHTDHDHDHHDTDHT",
+        " TDHDDHDHDDDHHT ",
+        "  TDDDDDDDDDDDT ",
+        "   TTTTTTTTTTT  ",
+        "                ",
+        "                "
+    ]
+}

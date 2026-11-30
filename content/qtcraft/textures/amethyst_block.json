@@ -1,0 +1,8 @@
+{
+    "name": "amethyst_block",
+    "pattern": "speckle",
+    "primary": "#8a5cc6",
+    "secondary": "#c79cf2",
+    "variation": 0.06,
+    "seed": 15250
+}

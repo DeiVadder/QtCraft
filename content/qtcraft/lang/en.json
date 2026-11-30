@@ -1441,5 +1441,21 @@
     "structure.qtcraft.dripstone_station": "Dripstone",
     "structure.qtcraft.dripstone_station.water": "Water above the dripstone drips into the cauldron below (here only with /gamerule randomTicks true)",
     "structure.qtcraft.dripstone_station.lava": "Lava drips less often and fills the empty cauldron at once",
-    "structure.qtcraft.dripstone_station.column": "A stalactite and a stalagmite merged into a column"
+    "structure.qtcraft.dripstone_station.column": "A stalactite and a stalagmite merged into a column",
+    "block.qtcraft.amethyst_block": "Block of amethyst",
+    "block.qtcraft.budding_amethyst": "Budding amethyst",
+    "block.qtcraft.small_amethyst_bud": "Small amethyst bud",
+    "block.qtcraft.medium_amethyst_bud": "Medium amethyst bud",
+    "block.qtcraft.large_amethyst_bud": "Large amethyst bud",
+    "block.qtcraft.amethyst_cluster": "Amethyst cluster",
+    "block.qtcraft.tinted_glass": "Tinted glass",
+    "item.qtcraft.amethyst_shard": "Amethyst shard",
+    "item.qtcraft.spyglass": "Spyglass",
+    "item.qtcraft.spyglass.description": "Two amethyst shards in a copper tube. Hold the use button to look through it: the view comes ten times closer and the mouse turns it more slowly.",
+    "structure.qtcraft.amethyst_station": "Amethyst geode",
+    "structure.qtcraft.amethyst_station.geode": "A geode cut open: smooth basalt, calcite, amethyst and buds on the budding blocks",
+    "structure.qtcraft.amethyst_station.glass": "Glowstone in glass: the light shines out",
+    "structure.qtcraft.amethyst_station.tinted": "Glowstone in tinted glass: no light gets through",
+    "structure.qtcraft.amethyst_station.buds": "The four stages: small, medium, large bud and cluster",
+    "structure.qtcraft.amethyst_station.chest": "A spyglass, shards and copper"
 }

@@ -1441,5 +1441,21 @@
     "structure.qtcraft.dripstone_station": "Tropfstein",
     "structure.qtcraft.dripstone_station.water": "Wasser über dem Tropfstein tropft in den Kessel darunter (hier nur mit /gamerule randomTicks true)",
     "structure.qtcraft.dripstone_station.lava": "Lava tropft seltener und füllt den leeren Kessel auf einmal",
-    "structure.qtcraft.dripstone_station.column": "Ein Stalaktit und ein Stalagmit, zu einer Säule verwachsen"
+    "structure.qtcraft.dripstone_station.column": "Ein Stalaktit und ein Stalagmit, zu einer Säule verwachsen",
+    "block.qtcraft.amethyst_block": "Amethystblock",
+    "block.qtcraft.budding_amethyst": "Knospender Amethyst",
+    "block.qtcraft.small_amethyst_bud": "Kleine Amethystknospe",
+    "block.qtcraft.medium_amethyst_bud": "Mittlere Amethystknospe",
+    "block.qtcraft.large_amethyst_bud": "Große Amethystknospe",
+    "block.qtcraft.amethyst_cluster": "Amethysthaufen",
+    "block.qtcraft.tinted_glass": "Getöntes Glas",
+    "item.qtcraft.amethyst_shard": "Amethystscherbe",
+    "item.qtcraft.spyglass": "Fernrohr",
+    "item.qtcraft.spyglass.description": "Zwei Amethystscherben in einem Kupferrohr. Mit gehaltener Benutzen-Taste schaut man hindurch: das Bild rückt zehnmal näher, und die Maus dreht es langsamer.",
+    "structure.qtcraft.amethyst_station": "Amethystgeode",
+    "structure.qtcraft.amethyst_station.geode": "Eine aufgeschnittene Geode: glatter Basalt, Calcit, Amethyst und Knospen auf den knospenden Blöcken",
+    "structure.qtcraft.amethyst_station.glass": "Leuchtstein in Glas: das Licht scheint hinaus",
+    "structure.qtcraft.amethyst_station.tinted": "Leuchtstein in getöntem Glas: kein Licht dringt hindurch",
+    "structure.qtcraft.amethyst_station.buds": "Die vier Stufen: kleine, mittlere, große Knospe und Haufen",
+    "structure.qtcraft.amethyst_station.chest": "Ein Fernrohr, Scherben und Kupfer"
 }

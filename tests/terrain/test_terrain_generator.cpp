@@ -188,8 +188,23 @@ class TestTerrainGenerator : public QObject
 private:
     std::shared_ptr<const QcContentRegistry> m_base = QcTestUtil::loadContent();
 
+    // Whether a geode around the chunk `pos` holds the cell `at` (its hollow may lie deep down,
+    // decision E-1525).
+    static bool inGeode(const QcTerrainGenerator &generator, QcChunkPos pos, QcBlockPos at)
+    {
+        for (int dz = -1; dz <= 1; ++dz) {
+            for (int dx = -1; dx <= 1; ++dx) {
+                const std::optional<QcGeodes::Cells> cells = generator.geodes().geodeOf({pos.x + dx, pos.z + dz});
+                if (cells && cells->at(at) != QcGeodes::Cells::untouched) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     // Adds the counts of the generated chunk `pos`; returns the first air cell below the cave liquid
-    // level.
+    // level outside the geodes.
     QString countCaveFloor(const QcTerrainGenerator &generator, QcChunkPos pos, CaveFloorCounts &counts) const
     {
         const QcTerrainSettings &terrain = m_base->worldgen().terrainSettings();
@@ -214,7 +229,7 @@ private:
                 // Below the liquid level, caves hold lava and never air.
                 for (int y = 1; y <= terrain.caveLiquidLevel; ++y) {
                     const QcBlockId block = chunk->block(x, y, z);
-                    if (block == qcAirBlockId) {
+                    if (block == qcAirBlockId && !inGeode(generator, pos, {wx, y, wz})) {
                         return u"air at %1 %2 %3"_s.arg(wx).arg(y).arg(wz);
                     }
                     counts.deepLava += block == lava;

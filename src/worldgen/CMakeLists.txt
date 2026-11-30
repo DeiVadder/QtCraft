@@ -105,6 +105,9 @@ target_sources(qc_worldgen PRIVATE
     generators/QcWorldSetup.h
 )
 target_sources(qc_worldgen PRIVATE
+    geodes/QcGeodes.h geodes/QcGeodes.cpp
+)
+target_sources(qc_worldgen PRIVATE
     mineshafts/QcMineshaftAccess.h mineshafts/QcMineshaftAccess.cpp
     mineshafts/QcMineshaftBlocks.h mineshafts/QcMineshaftBlocks.cpp
     mineshafts/QcMineshaftBuilder.h mineshafts/QcMineshaftBuilder.cpp

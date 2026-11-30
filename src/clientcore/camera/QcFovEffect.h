@@ -9,7 +9,7 @@
     The widening is a factor on the field of view the player chose; the setting scales it from
     none to full. Flying in creative mode widens it a little as well (decision E-284); drawing a
     bow narrows it by up to drawNarrowing with the square of the draw's share of its time
-    (decision E-984). */
+    (decision E-984); a spyglass zooms in (decision E-1529). */
 class QcFovEffect
 {
 public:
@@ -32,6 +32,9 @@ public:
         /*! The share of a launcher's draw time drawn so far (0..1), 0 when nothing is drawn
             (QcLauncherDefinition::shareOf). */
         double draw = 0.0;
+        /*! The factor of a spyglass looked through (decision E-1529), 1 without one; below 1 it
+            replaces the other effects whatever the setting, as in the role model. */
+        double zoom = 1.0;
     };
 
     /*! Returns Movement::draw for a launcher drawn with the power \a drawProgress (negative when

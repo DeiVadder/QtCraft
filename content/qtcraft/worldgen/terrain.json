@@ -24,6 +24,16 @@
         "ragged": 0.03
     },
     "groundBlend": 4,
+    "geodes": {
+        "outer": "smooth_basalt",
+        "middle": "calcite",
+        "inner": "amethyst_block",
+        "budding": "budding_amethyst",
+        "buds": ["small_amethyst_bud", "medium_amethyst_bud", "large_amethyst_bud", "amethyst_cluster"],
+        "rarity": 24,
+        "minY": 3,
+        "maxY": 46
+    },
     "dungeons": {
         "regionSize": 48,
         "chance": 0.6,

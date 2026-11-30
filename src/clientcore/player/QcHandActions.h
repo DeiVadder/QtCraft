@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "clientcore/player/QcClientSpyglass.h"
 #include "clientcore/session/QcClientLauncher.h"
 #include "clientcore/sound/QcSoundCue.h"
 #include "common/core/QcAabb.h"
@@ -28,7 +29,7 @@ class QcPrediction;
 /*! \brief What the local player's hand does: the block and the entity under the crosshair, mining
     the targeted block (survival progress and hit sounds, instant breaking in creative mode), using
     the held item on a block, an entity or itself, drawing and releasing a launcher
-    (QcClientLauncher) and attacking.
+    (QcClientLauncher), raising and lowering a spyglass (QcClientSpyglass) and attacking.
 
     Sends its requests through the sender; the server decides and answers. The blocks a break or
     a placement is expected to set (QcBlockForecast) go to the predictor first, which shows them
@@ -144,6 +145,10 @@ public:
     /*! Returns the progress of the drawn launcher \a alpha into the tick, negative when none is
         drawn. */
     double drawProgress(double alpha) const { return m_launcher.progress(alpha); }
+    /*! Returns whether the player looks through a spyglass (decision E-1529). */
+    bool scoping() const { return spyglass().raised(); }
+    /*! Returns the factor of the spyglass on the field of view (1 without one). */
+    double zoom() const { return spyglass().zoom(); }
 
     /*! Uses the held item on the targeted entity, the block face or itself, in \a world with
         \a content. Returns None when nothing was used, Refused when the mode forbids the item to
@@ -207,6 +212,8 @@ private:
     // Draws the launcher `item` or throws it (decisions E-425, E-427) and returns how the hand
     // shows it.
     HandEffect useLauncher(const QcItemDefinition &item, const QcContentRegistry &content);
+    // Plays the spyglass sound `key` at the player's eyes (decision E-1529).
+    void cueSpyglass(const QString &key) const;
     // Uses the held item on the targeted entity; None when the entity does not take it.
     HandEffect useOnEntity(const QcContentRegistry &content, const QcItemDefinition *item);
     // Whether `item` goes into the frame block aimed at within reach of `eye` (a shade eye into an
@@ -216,6 +223,9 @@ private:
 
     // How requests reach the server.
     [[nodiscard]] const Sender &send() const { return m_send; }
+    // The spyglass raised in the hand (decision E-1529).
+    QcClientSpyglass &spyglass() { return m_spyglass; }
+    const QcClientSpyglass &spyglass() const { return m_spyglass; }
 
     View m_view;
     QcClientGameMode &m_gameMode;
@@ -229,6 +239,7 @@ private:
     double m_miningProgress = 0.0;
     int m_miningTicks = 0;
     QcClientLauncher m_launcher;
+    QcClientSpyglass m_spyglass;
     bool m_useHeld = false;
     int m_useTicks = 0;
     QString m_dimension;

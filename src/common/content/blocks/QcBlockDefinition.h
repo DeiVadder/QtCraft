@@ -4,6 +4,7 @@
 #pragma once
 
 #include "common/content/blockbehaviour/QcBlastDefinition.h"
+#include "common/content/blockbehaviour/QcBuddingDefinition.h"
 #include "common/content/blockbehaviour/QcCavePlantDefinition.h"
 #include "common/content/blockbehaviour/QcChorusDefinition.h"
 #include "common/content/blockbehaviour/QcDripstoneDefinition.h"
@@ -356,6 +357,11 @@ struct QcBlockDefinition
     QcChorusDefinition chorus;
     /*! Pointed dripstone (decision E-1516); the client learns it for its placement. */
     QcDripstoneDefinition dripstone;
+    /*! Grows crystal buds on its faces (budding amethyst, decision E-1526). Server side only. */
+    QcBuddingDefinition budding;
+    /*! Heard where a projectile hits the block (\c {"projectileSound"}, the chime of amethyst,
+        decision E-1527); empty: silent. Server side only. */
+    QString projectileSound;
     /*! A bee nest or hive (\c {"hive": {"bees": 3}}, decision E-1283): it houses this many
         bees at most (1 to QcHiveData::maxBees; 0: no hive) and keeps its honey in the property
         \c {honey_level}. Server side only. */
@@ -459,8 +465,8 @@ struct QcBlockDefinition
     /*! Returns whether it is a liquid that sets bodies alight: lava (decision E-1051). */
     bool isLava() const { return liquid && fire.setsAlightSeconds > 0; }
     /*! Returns whether the server gives the block random ticks (growing plants, crops, soil,
-        chorus flowers). */
-    bool hasRandomTicks() const { return growth.grows() || crop.isCrop() || soil.isSoil() || chorus.isFlower() || dripstone.isSpike(); }
+        chorus flowers, budding blocks). */
+    bool hasRandomTicks() const { return growth.grows() || crop.isCrop() || soil.isSoil() || chorus.isFlower() || dripstone.isSpike() || budding.buds(); }
     /*! Returns the texture name of the block's \a face. */
     const QString &texture(QcBlockFace face) const { return faceTextures[static_cast<std::size_t>(face)]; }
     /*! Returns the texture of the named \a slot, or an empty string. */

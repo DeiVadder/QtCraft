@@ -171,6 +171,11 @@ QcServer::QcServer(QcServerConfig config, std::shared_ptr<const QcContentRegistr
         if (hit.burning && m_projectiles.mayKindle(hit.shooter) && !m_kitchen.light(hit.block)) {
             m_explosions.light(hit.block);
         }
+        // Amethyst chimes where a projectile meets it (decision E-1527).
+        const std::optional<QcBlockId> met = m_state.world().blockAt(hit.block);
+        if (met && m_state.content().isValidBlock(*met) && !m_state.content().block(*met).projectileSound.isEmpty()) {
+            m_sounds.play(m_state.content().block(*met).projectileSound, hit.point);
+        }
     });
     m_circuits.setEquipPlayer([this](QcServerClient &client, const QcEquipment &equipment) { m_inventory.equipmentWorn(client, equipment, false); });
 

@@ -4,6 +4,7 @@
 #include "server/plants/QcPlantGrowth.h"
 
 #include "common/blockrules/QcBlockRules.h"
+#include "common/blockrules/QcBuddingRules.h"
 #include "common/blockrules/QcChorusRules.h"
 #include "common/core/QcBlockFace.h"
 #include "server/core/QcServerWorld.h"
@@ -87,6 +88,9 @@ bool QcPlantGrowth::randomTick(const QcServerWorld &world, QcBlockPos pos, const
     if (m_content->block(*block).dripstone.isSpike()) {
         return m_dripstone.randomTick(world, pos, *block, m_random, setBlock);
     }
+    if (m_content->block(*block).budding.buds()) {
+        return growBud(world, pos, m_content->block(*block).budding, setBlock);
+    }
     if (!m_content->block(*block).growth.grows()) {
         return m_crops.randomTick(world, pos, *block, m_random, setBlock);
     }
@@ -159,6 +163,19 @@ bool QcPlantGrowth::growChorus(const QcServerWorld &world, QcBlockPos pos, QcBlo
         }
     }
     return changed;
+}
+
+bool QcPlantGrowth::growBud(const QcServerWorld &world, QcBlockPos pos, const QcBuddingDefinition &budding, const SetBlock &setBlock)
+{
+    // One face in `chance` ticks, the face drawn among the six (decision E-1526).
+    if (m_random.generateDouble() >= budding.chance) {
+        return false;
+    }
+    const QcBlockFace face = qcAllBlockFaces[static_cast<std::size_t>(m_random.bounded(static_cast<quint32>(qcAllBlockFaces.size())))];
+    const QcBlockPos target = qcNeighbour(pos, face);
+    const std::optional<QcBlockId> there = target.isInsideWorldHeight() ? world.blockAt(target) : std::nullopt;
+    const std::optional<QcBlockId> grown = there ? QcBuddingRules::grownAt(*m_content, budding, *there, face) : std::nullopt;
+    return grown && setBlock(target, *grown);
 }
 
 void QcPlantGrowth::soundFlowers(const QcChorusDefinition &chorus, const QList<QcChorusSketch::Grown> &grown)

@@ -56,6 +56,7 @@ constexpr std::array<Entry, static_cast<std::size_t>(Role::RoleCount)> palette =
     {R::Flame, "flame", 0xffe05010},
     {R::FlameCore, "flameCore", 0xffffe060},
     {R::Frost, "frost", 0xffe4f6ff},
+    {R::Lens, "lens", 0xff060608},
     {R::DurabilityGood, "durabilityGood", 0xff40d040},
     {R::DurabilityLow, "durabilityLow", 0xffe0c030},
     {R::DurabilityBad, "durabilityBad", 0xffe04030},

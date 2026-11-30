@@ -8983,3 +8983,108 @@ Werte (Quelle überall: das Vorbild, Java 1.21, `VillagerTrades.LIBRARIAN`, aus 
 - **Handbuch:** Abschnitt „Tropfsteinhöhlen“ im Kapitel Bergbau, Namen in `en.json`/`de.json`, Beschreibungen in `en.handbook.json`/`de.handbook.json`; `docs/handbook` neu erzeugt.
 - **Tests:** `test_dripstone` (Daten, Platzierung und Dicke, Tropfen von Wasser, Lava, Schlamm, Wachsen und Verwachsen, Fallen, Stalagmit-Fall, Lavaeimer und Kessel), `test_dripstone_caves` (Höhlenbiom mit `dripstone` und `continentalness`, `QcCaveBiomes::at` tief unter dem Landesinneren, nicht nahe der Oberfläche und nicht in Version 3, Tropfstein in Höhlen im Landesinneren, jeder Zapfen gehalten und mit Spitze, Version 3 ohne, gleiche Erzeugung, Anteil des Bioms am Land).
 - **Bilder zur Abnahme:** `docs/screenshots/101-3-dripstone-cave.jpg` (Tropfsteinhöhle, Seed 42 bei 175 36 −225, Nachtsicht, Blickrichtung 0°), `101-3-large-dripstone.jpg` (dieselbe Stelle, Blickrichtung 90°: großer Tropfstein links, Säulen und Gruppen), `101-3-cauldron-drip.jpg` (Station nach `/gamerule randomTicks true` und 48 000 Ticks: Kessel mit Wasser und Lava unter den Stalaktiten), `101-3-station.jpg` (Station von oben).
+## E-1525 Amethyst-Geoden in Oberwelt-Version 4 (Paket 101.4) — `QcGeodes`, `QcGeodeSettings`, `QcGeodeParser` — `QcTerrainGenerator::generate`, `QcTerrainGenerator::setVersion`, `QcWorldgenParser`
+
+- **Nachbau von `GeodeFeature`** mit der Konfiguration `amethyst_geode` des Vorbilds (1.18) in einer eigenen Klasse im neuen Ordner `src/worldgen/geodes`. Nur ab Oberwelt-Version 4 (`QcGeodes::firstVersion`); Versionen 1–3 bleiben bitgleich.
+- **Lage:** Ein Chunk hält mit `1/rarity` den Ursprung einer Geode (`qcPositionRandom` mit eigenem Salz, Seed `qcMixSeed(seed, 1525)`), irgendwo im Chunk in gleichverteilter Höhe `minY`–`maxY`. Drei oder vier Punkte je 4–6 Blöcke vom Ursprung auf jeder Achse spannen sie auf; jede Zelle in ±16 um den Ursprung bekommt die Summe der inversen Abstände (mit Punkt-Versatz 1–2) plus Rauschen.
+- **Bestimmtheit:** Jede Geode ist eine reine Funktion von Seed und Chunk (eigene SplitMix64-Folge je Geode in der Ziehungsreihenfolge des Vorbilds, ein 33³-Feld). Jeder Chunk schreibt beim Erzeugen seine Zellen der Geoden der 3 × 3 Chunks um ihn; damit ist eine Geode über Chunkgrenzen gleich, egal in welcher Reihenfolge erzeugt wird.
+- **Ausschluss:** Liegen mehr als ein Punkt in Flüssigkeit oder Grundgestein (`geode_invalid_blocks` des Vorbilds: Grundgestein, Wasser, Lava, Eis), entfällt die Geode. Geprüft aus dem Geländerauschen: unter der untersten Grundgesteinsschicht, über dem Boden unter dem Meeresspiegel (Meer), in einer Höhle, deren Grundwasser dort Wasser oder Lava hat (`QcCaveCarver::isCave`, `QcAquifers::at`). Eis zählt nicht (liegt nie in dieser Tiefe).
+- **Reihenfolge:** nach Höhlen und Tiefengestein (`QcDeepRock::build`), vor den Erzen und Becken: Die Schale ersetzt auch Höhlenluft (wie die Merkmale nach den Höhlen im Vorbild); Grundgestein bleibt (`features_cannot_replace`).
+- **Kein Fluten:** Eine Hohlraumzelle, die an eine Zelle außerhalb der Geode grenzt, in der das Gelände Wasser oder Lava hat (Meer, Grundwasser einer Höhle, aus dem Rauschen), wird zur äußeren Schale (`QcGeodes::leaksOf`). **Abweichung:** Im Vorbild läuft das Wasser hinein; bei uns bleiben erzeugte Flüssigkeiten still (`test_terrain_liquids`). Der Hohlraum darf unter dem Lava-Spiegel der Höhlen liegen (`test_terrain_generator` nimmt Geodenzellen aus).
+
+| Wert | alt | neu | Quelle | Sicherheit |
+|---|---|---|---|---|
+| Seltenheit | – | 1 je 24 Chunks | Vorbild `amethyst_geode` placement `rarity_filter` 24 | sicher |
+| Höhe des Ursprungs | – | 3–46 | Vorbild −58 bis 30 (`uniform` above_bottom 6 bis absolute 30), mit E-1480 umgerechnet: round((v + 64) × 62/127) | sicher (Umrechnung eigene) |
+| Punkte | – | 3–4 | Vorbild `distribution_points` 3–4 | sicher |
+| Wandabstand | – | 4–6 | Vorbild `outer_wall_distance` 4–6 | sicher |
+| Punkt-Versatz | – | 1–2 | Vorbild `point_offset` 1–2 | sicher |
+| Reichweite | – | ±16 | Vorbild `min_gen_offset` −16, `max_gen_offset` 16 | sicher |
+| Ungültige Punkte erlaubt | – | 1 | Vorbild `invalid_blocks_threshold` 1 | sicher |
+| Rauschen | – | Faktor 0,05, Maßstab 1/16 | Vorbild `noise_multiplier` 0,05, `NormalNoise` erste Oktave; unser `QcNoise::noise3` (eigener Rauschgenerator) | mittel (anderes Rauschen) |
+
+## E-1526 Schale, Riss und Knospen der Geode (Paket 101.4) — `QcGeodes::fill`, `QcGeodes::layerOf`, `QcGeodes::budsOf`, `content/qtcraft/worldgen/terrain.json`
+
+- **Schichten** von außen: glatter Basalt, Calcit, Amethyst (mit `budding_chance` knospender Amethyst), innen Luft. Schwellen wie im Vorbild 1/√(Schicht + Punktzahl/Wandabstand-Max).
+- **Riss:** in 95 % der Geoden drei Risspunkte übereinander (Höhe +7, +5, +1) auf einer von vier Seiten im Abstand Punktzahl × 2 + 1; wo die Riss-Summe die Schwelle erreicht, wird die Schale hohl (Vorbild `crack_point_offset` 2, `base_crack_size` 2,0 + Zufall/2, bei mehr als drei Punkten + Anteil).
+- **Knospen:** Von den knospenden Zellen bekommt jede mit `placement_chance` eine zufällige Stufe in die erste freie Nachbarzelle (Reihenfolge unten, oben, Norden, Süden, Westen, Osten), nach außen gerichtet; eine Zelle, die eine frühere Knospe nahm, ist nicht frei. Ins Wasser (wasserdurchtränkt) wachsen sie nicht (keine Wasserdurchtränkung bei uns, Abweichung).
+
+| Wert | alt | neu | Quelle | Sicherheit |
+|---|---|---|---|---|
+| Schichtschwellen | – | 1,7 / 2,2 / 3,2 / 4,2 | Vorbild `layers` filling 1,7, inner 2,2, middle 3,2, outer 4,2 | sicher |
+| Anteil knospend | – | 0,083 | Vorbild `use_alternate_layer0_chance` 0,083 | sicher |
+| Knospe auf knospendem Block | – | 0,35 | Vorbild `use_potential_placements_chance` 0,35 | sicher |
+| Rissanteil | – | 0,95 | Vorbild `generate_crack_chance` 0,95 | sicher |
+| Rissgröße | – | 2,0 + Zufall/2 | Vorbild `base_crack_size` 2,0 | sicher |
+| Stufen beim Erzeugen | – | alle vier gleich wahrscheinlich | Vorbild `inner_placements` (kleine, mittlere, große Knospe, Haufen) | sicher |
+
+## E-1527 Prüfsummen der Version 4 und Zufalls-Seeds (Paket 101.4) — `tests/data/generator-versions.json`, `test_geodes`
+
+- Version 4 ist offen: `test_generator_versions` mit `QC_RECORD_GENERATOR_REFERENCE=4` für `winnt-x86_64` neu aufgenommen; `darwin-arm64` bleibt veraltet bis zum nächsten Lauf auf dem Mac (wie 101.1). Versionen 1–3 unverändert.
+- `test_geodes` mit festen Seeds 7, 42, 20261017 und einem Zufalls-Seed je Lauf (E-846, `QC_TEST_SEED`).
+
+## E-1528 Amethystblöcke, Knospen und ihr Wachsen (Paket 101.4) — `QcBuddingDefinition`, `QcBuddingRules`, `QcItemDrop::withTool`, `QcMining::usesTool` — `QcPlantGrowth::growBud`, `QcBlockRules::isSupported`, `QcServerBlocks`, `QcBlockParser`
+
+- **Blöcke:** `amethyst_block`, `budding_amethyst`, `small_amethyst_bud`, `medium_amethyst_bud`, `large_amethyst_bud`, `amethyst_cluster`; Item `amethyst_shard`.
+- **Wachsen:** neues Blockfeld `"budding": {"stages", "chance"}`. Knospender Amethyst bekommt Zufallsticks; je Tick mit `chance` eine zufällige der sechs Seiten: Luft wird zur kleinen Knospe, eine Stufe, die aus dieser Seite zeigt, zur nächsten; der Haufen bleibt.
+- **Halt:** Knospen hängen am Block hinter ihrem `facing` (`"support": "attached"`, `"facing": "out"`); ein angehängter Block ohne `attach` nimmt jetzt das Gegenteil seines `facing` (bisher nur `attach`). Ohne Halt fallen sie ab.
+- **Drops:** neues Drop-Feld `"withTool"`: gilt nur, wenn mit dem Werkzeug der Kategorie des Blocks abgebaut wurde (`QcMining::usesTool`, jetzt öffentlich). Haufen: 4 Scherben mit Spitzhacke (Glück: Erzformel), sonst 2; mit Behutsamkeit sich selbst. Knospen: nichts, mit Behutsamkeit sich selbst. Knospender Amethyst: nie etwas, auch nicht mit Behutsamkeit.
+- **Kolben:** Knospen und Haufen zerbrechen (Halt, Standard). Knospender Amethyst zerbricht ebenfalls (`"movable": "breaks"`). **Abweichung vom Auftrag** (dort: knospender Amethyst wie ein normaler Block): Im Vorbild gibt `BuddingAmethystBlock` `PushReaction.DESTROY` zurück (seit 1.17), daher dem Vorbild gefolgt.
+- **Licht:** Knospen 1/2/4, Haufen 5.
+
+| Wert | alt | neu | Quelle | Sicherheit |
+|---|---|---|---|---|
+| Wachstumschance je Zufallstick | – | 0,2 | Vorbild `GROWTH_CHANCE` 5 (1 zu 5) | sicher |
+| Seiten je Tick | – | 1 zufällige von 6 | Vorbild `randomTick` | sicher |
+| Härte Block/knospend/Knospen | – | 1,5 | Vorbild `strength(1.5)` | sicher |
+| Explosionsfestigkeit | – | 1,5 | Vorbild 1,5 | sicher |
+| Werkzeug | – | Spitzhacke (Block Stufe 1, Knospen Stufe 0) | Vorbild `mineable/pickaxe`, Block und knospend `requiresCorrectToolForDrops`; Stufe 1 = Holz bei uns | sicher |
+| Licht Knospen klein/mittel/groß, Haufen | – | 1 / 2 / 4 / 5 | Vorbild `lightLevel` 1, 2, 4, 5 | sicher |
+| Drop Haufen | – | 4 mit Spitzhacke (Glück Erzformel), sonst 2 | Vorbild Beutetabelle `amethyst_cluster` (`cluster_max_harvestables`, `ore_drops`, sonst 2 mit `explosion_decay`) | sicher |
+| Form Haufen / große / mittlere / kleine | – | Höhe 7/5/4/3, Rand 3/3/3/4 Sechzehntel | Vorbild `AmethystClusterBlock(height, offset)` 7/3, 5/3, 4/3, 3/4 | sicher |
+| Kolben bei knospendem Amethyst | Block (Auftrag) | zerbricht | Vorbild `BuddingAmethystBlock.getPistonPushReaction` → DESTROY | sicher |
+
+- **Abweichungen:** keine Wasserdurchtränkung der Knospen (wachsen nur in Luft); Knospen sind zwei gekreuzte Quader statt gekreuzter Flächen (Flächen kippen bei uns nicht mit `facing`).
+
+## E-1529 Fernrohr nur auf dem Client, Protokoll 129 (Paket 101.4) — `QcSpyglassDefinition`, `QcClientSpyglass`, `SpyglassOverlay.qml`, `QcPlayerController::scoping` — `QcHandActions`, `QcFovEffect::Movement::zoom`, `QcRenderBridge`, `QcGameInput`, `QcItemSerializer`, `QcProtocol::version`
+
+- Neues Item-Feld `"spyglass": {zoom, seconds, useSound, stopSound}`. Gehaltene Benutzen-Taste mit dem Fernrohr in der Hand hebt es (`QcClientSpyglass::raise`), Loslassen senkt es; es senkt sich auch, wenn der Platz wechselt, das Fernrohr die Hand verlässt oder `seconds` um sind.
+- Gehoben: Sichtfeld × `zoom` in der Ich-Sicht (`QcFovEffect::Movement::zoom`, ersetzt die übrigen Effekte unabhängig von der Einstellung), Maus × 1/8, keine Hand, Linsen-Overlay im HUD (`SpyglassOverlay.qml`, Farbe `lens` der Palette). Der Gamepad-Blick wird nicht verlangsamt.
+- **Nur Client:** Der Server erfährt nichts; andere Spieler sehen keine Fernrohr-Haltung, und der Spieler wird nicht langsamer (Abweichungen, offen).
+- **Protokoll 129 (next free):** Das Feld `spyglass` der Items im Inhaltsstrom. 128 bleibt für 101.3 reserviert; beim Mergen prüfen.
+
+| Wert | alt | neu | Quelle | Sicherheit |
+|---|---|---|---|---|
+| Zoom | – | Sichtfeld × 0,1 | Vorbild `ZOOM_FOV_MODIFIER` 0,1 | sicher |
+| Maus | – | × 0,125 | Vorbild `MouseHandler` beim Zielen 1/8 (`isScoping`) | sicher |
+| Dauer | – | 60 s | Vorbild `USE_DURATION` 1200 Ticks | sicher |
+| Stapel | – | 1 | Vorbild `stacksTo(1)` | sicher |
+| Rezept | – | 2 Scherben über einem Kupferbarren | Vorbild `spyglass` | sicher |
+
+## E-1530 Klang des Amethysts (Paket 101.4) — `QcBlockDefinition::projectileSound`, `content/qtcraft/sounds/block.amethyst*.json` — `QcServer` (Treffer eines Geschosses)
+
+- Eigene Tonmaterialien `amethyst`, `amethyst_bud`, `amethyst_cluster` (Abbauen, Treffen, Setzen, Schritte; prozedurale Sinusklänge mit langem Nachklingen, Knospen höher). Neues Blockfeld `"projectileSound"`: trifft ein Geschoss den Block, spielt der Server diesen Ton am Treffpunkt (`block.amethyst.chime`; Amethystblock, knospender Amethyst, Haufen). Ein eigenes Feld statt einer neuen Ton-Aktion, damit nicht jedes Material eine fünfte Aktion braucht.
+
+| Wert | alt | neu | Quelle | Sicherheit |
+|---|---|---|---|---|
+| Glockenton bei Geschosstreffer | – | ja | Vorbild `AmethystBlock.onProjectileHit` → `AMETHYST_BLOCK_HIT` + `AMETHYST_BLOCK_CHIME` | sicher |
+| Klang beim Gehen | – | Schritte mit Nachklang | Vorbild `AMETHYST_BLOCK_CHIME` beim Gehen (`stepOn` mit Abklingzeit) nur als Schrittklang angenähert | mittel |
+
+## E-1531 Getöntes Glas (Paket 101.4) — `content/qtcraft/blocks/tinted_glass.json`, `content/qtcraft/recipes/tinted_glass.json`
+
+- Durchscheinend, nicht fest-undurchsichtig, aber `lightOpacity` 15: man sieht hindurch, Licht kommt nicht durch. Lässt sich selbst fallen (anders als Glas).
+
+| Wert | alt | neu | Quelle | Sicherheit |
+|---|---|---|---|---|
+| Lichtdurchlass | – | 0 (Opazität 15) | Vorbild `TintedGlassBlock.getLightBlock` → `maxLightLevel` | sicher |
+| Drop | – | sich selbst | Vorbild Beutetabelle `tinted_glass` | sicher |
+| Härte | – | 0,3 | Vorbild 0,3 | sicher |
+| Rezept | – | 4 Scherben um 1 Glas → 2 | Vorbild `tinted_glass` | sicher |
+
+## E-1532 Vorführstation, Handbuch, Tests und Aufnahmen (Paket 101.4) — `amethyst_station.json`, `test_geodes`, `test_amethyst`
+
+- **Station `amethyst_station`** (Showcase, Reihenfolge 130, 15 × 11): eine aufgeschnittene Geode aus 9 × 9 × 5 (Basalt, Calcit, Amethyst mit knospenden Blöcken, Hohlraum mit Haufen und Knospen an Boden, Decke und Wänden), Leuchtstein in Glas und in getöntem Glas, die vier Stufen in einer Reihe, Truhe mit Fernrohr, Scherben, Kupferbarren, Glas, getöntem Glas, knospendem Amethyst und Amethystblöcken; Schilder.
+- **Handbuch:** Abschnitt „Amethystgeoden“ im Kapitel Bergbau, Namen in `en.json`/`de.json`; `docs/handbook` neu erzeugt.
+- **Tests:** `test_geodes` (Seltenheit und Höhe der Ursprünge, verschachtelte Schichten, Knospen nur vor knospendem Amethyst, Anteile wie im Vorbild, Chunks stimmen über eine Geode überein, Version 3 ohne Amethyst), `test_amethyst` (Wachsen bis zum Haufen mit Licht 5 und Abfallen, Drops mit Hand, Spitzhacke, Glück und Behutsamkeit, Kolben, Glockenton bei Pfeiltreffer, getöntes Glas hält Licht ab, Rezepte, Fernrohr auf dem Client).
+- **Bilder zur Abnahme:** `docs/screenshots/101-4-geode.jpg` (im Inneren einer Geode der Welt, Seed 7 bei −321 16 −562: Amethyst, knospender Amethyst, Knospen), `101-4-buds.jpg` (die vier Stufen der Station aus der Nähe), `101-4-spyglass.jpg` (durch das Fernrohr auf die Station, mit HUD, denn die Linse gehört zum HUD), `101-4-station.jpg` (Station). Ein Schnitt durch eine Geode der Welt mit `/fill` gelang beim Start nicht (die Chunks waren beim `--chat` noch nicht geladen); den Schnitt zeigt die Station.
+- **Prüfsummen nach dem Rebase auf 101.2:** `test_generator_versions` Version 4 nur für `winnt-x86_64` neu aufgenommen, `test_texture_base_hash` für `winnt-x86_64` neu (`0533ffd6…`; die neuen Texturen ändern den Hash); `darwin-arm64` behält beide alten Werte und wird auf dem Mac neu aufgenommen.

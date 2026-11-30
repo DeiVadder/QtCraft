@@ -10,6 +10,7 @@
 #include "common/content/worldgen/QcCaveBiomeDefinition.h"
 #include "common/content/worldgen/QcCoastalTowerDefinition.h"
 #include "common/content/worldgen/QcDungeonDefinition.h"
+#include "common/content/worldgen/QcGeodeDefinition.h"
 #include "common/content/worldgen/QcMineshaftDefinition.h"
 #include "common/content/worldgen/QcStrongholdDefinition.h"
 #include "common/content/worldgen/QcVegetationDefinition.h"
@@ -457,4 +458,6 @@ struct QcTerrainSettings
         version 4 on (decision E-1485). \qcshared */
     QcOreVeinSettings positiveVeins;
     QcOreVeinSettings negativeVeins;
+    /*! The amethyst geodes, from generator version 4 on (decision E-1525). */
+    QcGeodeSettings geodes;
 };
