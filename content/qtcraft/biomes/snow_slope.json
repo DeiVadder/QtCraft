@@ -16,6 +16,14 @@
     "beach": "gravel",
     "steep": "stone",
     "steepSlope": 2,
+    "surfacePatches": [
+        {
+            "block": "powder_snow",
+            "share": 0.12
+        }
+    ],
+    "patchScale": 6,
+    "patchDepth": 2,
     "frozenWater": "ice",
     "riverBiome": "frozen_river",
     "vegetation": {

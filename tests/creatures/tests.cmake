@@ -23,3 +23,4 @@ qc_add_test(test_pet_rules SOURCES creatures/test_pet_rules.cpp creatures/QcPetF
 qc_add_test(test_taming SOURCES creatures/test_taming.cpp creatures/QcPetFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server TIMEOUT 300)
 qc_add_test(test_iron_golems SOURCES creatures/test_iron_golems.cpp fixtures/QcServerTestFixture.h LIBRARIES qc_server TIMEOUT 300)
 qc_add_test(test_bees SOURCES creatures/test_bees.cpp fixtures/QcServerTestFixture.h LIBRARIES qc_server TIMEOUT 300)
+qc_add_test(test_goats SOURCES creatures/test_goats.cpp mobs/QcMobStageFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server TIMEOUT 180)

@@ -7,6 +7,7 @@
 #include "common/content/items/QcAnvilSwap.h"
 #include "common/content/items/QcArmourDefinition.h"
 #include "common/content/items/QcHoldDisplay.h"
+#include "common/content/items/QcHornDefinition.h"
 #include "common/content/items/QcPotionDefinition.h"
 #include "common/content/items/QcProjectileDefinition.h"
 #include "common/world/QcAtmosphere.h"
@@ -198,6 +199,9 @@ struct QcItemDefinition
     /*! Where eating it sends the eater (decision E-1361); none for other items. Server side
         only. */
     std::optional<QcEatTeleport> teleports;
+    /*! Sounds when used (the goat horn, decision E-1506); none for other items. Only that it is a
+        horn reaches the client. */
+    std::optional<QcHornDefinition> horn;
     /*! Seconds the item burns as fuel in a machine; 0 for items that are no fuel. */
     double fuelSeconds = 0.0;
     /*! Groups the item belongs to ("qtcraft:planks"); recipes accept any member of "#group". */

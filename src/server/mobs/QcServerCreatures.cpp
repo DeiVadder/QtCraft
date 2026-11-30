@@ -151,7 +151,7 @@ void QcServerCreatures::applyCreatureHits()
         }
         const QString sound = m_state.content().mobs()[attacker->type].golem.attackSound;
         const QcVec3 at = target->motion.position + QcVec3{0.0, m_state.content().mobs()[target->type].height * 0.5, 0.0};
-        if (QcServerCombat::hurtCreature(m_state, m_sounds, {.creature = hit.target, .damage = blowOf(hit.attacker, hit.damage), .from = hit.from, .lift = hit.lift}) && !sound.isEmpty()) {
+        if (QcServerCombat::hurtCreature(m_state, m_sounds, {.creature = hit.target, .damage = blowOf(hit.attacker, hit.damage), .from = hit.from, .knockback = hit.knockback, .lift = hit.lift}) && !sound.isEmpty()) {
             m_sounds.play(sound, at);
         }
     }
@@ -172,6 +172,12 @@ void QcServerCreatures::strike(QcServerClient &client, const QcMobManager::Playe
     // A golem's blow throws higher than the usual push lifts.
     if (take == QcHurtWindow::Take::Fresh && hit.lift != 1.0 && hit.knockback.length() > 0.0) {
         client.motion.velocity.y = QcMobManager::knockbackLift * hit.lift;
+        client.stateDirty = true;
+    }
+    // A ram pushes harder or softer than a blow.
+    if (take == QcHurtWindow::Take::Fresh && hit.push != 1.0) {
+        client.motion.velocity.x *= hit.push;
+        client.motion.velocity.z *= hit.push;
         client.stateDirty = true;
     }
 
@@ -214,10 +220,40 @@ void QcServerCreatures::playLid(QcCreature &mob)
     }
 }
 
+void QcServerCreatures::playRam(QcCreature &mob)
+{
+    if (!mob.ram || mob.ram->events == 0) {
+        return;
+    }
+    const quint8 events = std::exchange(mob.ram->events, 0);
+    const QcMobDefinition &definition = m_state.content().mobs()[mob.type];
+    const QcVec3 head = mob.motion.position + QcVec3{0.0, definition.height * 0.7, 0.0};
+    const auto play = [&](quint8 event, const QString &sound) {
+        if ((events & event) != 0 && !sound.isEmpty()) {
+            m_sounds.play(sound, head);
+        }
+    };
+    if (definition.ram) {
+        play(QcRamState::prepared, definition.ram->prepareSound);
+        play(QcRamState::hit, definition.ram->impactSound);
+        play(QcRamState::hornBroke, definition.ram->hornSound);
+    }
+    if (definition.leap) {
+        play(QcRamState::leapt, definition.leap->sound);
+    }
+
+    // A horn that broke off falls as an item at the head.
+    const std::optional<QcItemId> horn = definition.ram ? m_state.content().itemId(definition.ram->horn) : std::nullopt;
+    if ((events & QcRamState::hornBroke) != 0 && horn) {
+        m_state.entities().items().spawnScattered({*horn, 1, 0}, head, m_state.entities().newId());
+    }
+}
+
 void QcServerCreatures::playWarnings()
 {
     for (QcCreature &mob : m_state.entities().creatures().editableMobs()) {
         playLid(mob);
+        playRam(mob);
         if (!mob.drifter || !mob.drifter->warns) {
             continue;
         }

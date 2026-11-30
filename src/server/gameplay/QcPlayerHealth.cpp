@@ -61,6 +61,8 @@ const char *deathMessage(QcPlayerHealth::DamageKind kind)
         return QT_TRANSLATE_NOOP("QcServerMessages", "%1 drowned");
     case QcPlayerHealth::DamageKind::Kinetic:
         return QT_TRANSLATE_NOOP("QcServerMessages", "%1 experienced kinetic energy");
+    case QcPlayerHealth::DamageKind::Freezing:
+        return QT_TRANSLATE_NOOP("QcServerMessages", "%1 froze to death");
     case QcPlayerHealth::DamageKind::Unblockable:
     case QcPlayerHealth::DamageKind::Armoured:
     case QcPlayerHealth::DamageKind::Command:
@@ -98,6 +100,7 @@ QcArmourEnchanting::Cause causeOf(QcPlayerHealth::DamageKind kind)
     case QcPlayerHealth::DamageKind::Blow:
     case QcPlayerHealth::DamageKind::Drowning:
     case QcPlayerHealth::DamageKind::Kinetic:
+    case QcPlayerHealth::DamageKind::Freezing:
         break;
     }
     return QcArmourEnchanting::Cause::General;
@@ -419,6 +422,7 @@ void QcPlayerHealth::respawn(QcServerClient &client, const std::optional<QcPorta
     client.health = QcServerClient::maxHealth;
     client.hurt.clear();
     client.air.reset();
+    client.frost.reset();
     // Frozen hunger keeps the survival values for the return to survival (decision E-282).
     if (!client.hunger.frozen()) {
         client.hunger.reset();
@@ -434,6 +438,17 @@ void QcPlayerHealth::respawn(QcServerClient &client, const std::optional<QcPorta
     sendHealth(client);
 }
 
+void QcPlayerHealth::soundHorn(QcServerClient &client, const QcItemDefinition &held)
+{
+    const QcItemId item = client.inventory.slot(client.inventory.selectedHotbarSlot()).item;
+    const quint64 now = m_state.clock().tick();
+    if (client.dead || now < client.throwReady.value(item, 0) || !held.horn) {
+        return;
+    }
+    client.throwReady.insert(item, now + static_cast<quint64>(std::lround(held.horn->cooldownSeconds * QcPhysics::tickRate)));
+    m_sounds.play(held.horn->sound, client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0});
+}
+
 void QcPlayerHealth::consume(QcServerClient &client)
 {
     const QcItemDefinition *held = m_state.heldItem(client);
@@ -445,6 +460,10 @@ void QcPlayerHealth::consume(QcServerClient &client)
 
     if (held && held->drink) {
         drink(client, *held);
+        return;
+    }
+    if (held && held->horn) {
+        soundHorn(client, *held);
         return;
     }
 

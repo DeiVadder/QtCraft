@@ -1,0 +1,6 @@
+{
+    "name": "powder_snow_bucket",
+    "maxStack": 1,
+    "places": "powder_snow",
+    "emptiesTo": "bucket"
+}

@@ -120,5 +120,6 @@
             "byPlayer": true
         }
     ],
-    "experience": 3
+    "experience": 3,
+    "treadsSnow": true
 }

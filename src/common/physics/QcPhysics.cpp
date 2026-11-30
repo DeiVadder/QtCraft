@@ -6,6 +6,7 @@
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/core/QcWorldConstants.h"
 #include "common/physics/QcGlideFlight.h"
+#include "common/physics/QcSinking.h"
 #include "common/physics/QcWallSlide.h"
 
 #include <QVarLengthArray>
@@ -44,8 +45,15 @@ void appendCollisionBoxes(const QcBlockAccess &world, QcBlockPos pos, Boxes &box
         return;
     }
 
+    // A body that treads on powder snow stands on the tops below its feet (decision E-1505), as
+    // the role model's "above the block" with an epsilon of 1e-5.
+    const QList<QcAabb> &collision = content.state(*block).collision;
+    if (collision.isEmpty() && content.block(*block).sinking.sinks() && pos.y + 1.0 < world.treadHeight() + 1e-5) {
+        boxes.append(cellBox(pos));
+        return;
+    }
     const QcVec3 origin{static_cast<double>(pos.x), static_cast<double>(pos.y), static_cast<double>(pos.z)};
-    for (const QcAabb &box : content.state(*block).collision) {
+    for (const QcAabb &box : collision) {
         boxes.append(box.moved(origin));
     }
 }
@@ -488,47 +496,55 @@ void QcEntityMotion::applyMove(const MoveResult &move)
 
 MoveResult QcEntityMotion::step(const Steering &steering, BodySize size, const QcBlockAccess &world, double dt)
 {
+    // A body that treads on powder snow stands on it unless it sneaks (decision E-1505).
+    const QcTreadingWorld treading(world, position.y);
+    const QcBlockAccess &blocks = steering.treads && !steering.keepsToEdges ? static_cast<const QcBlockAccess &>(treading) : world;
     const QcAabb body = boxAt(position, size.width, size.height);
-    climbing = !inWater && (touchesClimbable(world, body) || (steering.climbsWalls && clingsToWall(world, body)));
-    const double inside = slowdownInside(world, body);
-    slowed = inside < 1.0;
+    const std::optional<QcSinkingDefinition> sinking = QcSinking::inside(world, body);
+    climbing = !inWater && (touchesClimbable(blocks, body) || (steering.climbsWalls && clingsToWall(blocks, body)));
+    const double inside = slowdownInside(blocks, body) * (sinking ? sinking->speed : 1.0);
+    slowed = inside < 1.0 || sinking.has_value();
     // Depth strider brings the water's acceleration towards the ground's (decision E-1474).
     const double swimming = waterAcceleration + (groundAcceleration - waterAcceleration) * steering.waterGrip;
     const double acceleration = inWater ? swimming : (onGround ? groundAcceleration : airAcceleration);
-    const SurfaceFactors ground = onGround ? surfaceUnder(world, position) : SurfaceFactors{};
+    const SurfaceFactors ground = onGround ? surfaceUnder(blocks, position) : SurfaceFactors{};
     // On slippery ground (ice) the body keeps most of its velocity: it gains speed and stops slowly.
     const double keep = inWater ? 0.0 : slideKeep(ground.slipperiness, steering.slideDrag, dt);
     const double blend = std::min(1.0, acceleration * dt) * (1.0 - keep);
     // Thick liquids (lava) slow every movement inside them, cobwebs too, and mud slows walking on it.
-    const double liquid = inWater ? liquidFactorAt(world, blockContaining(position + QcVec3{0.0, 0.4, 0.0})) : 1.0;
+    const double liquid = inWater ? liquidFactorAt(blocks, blockContaining(position + QcVec3{0.0, 0.4, 0.0})) : 1.0;
     const double factor = liquid * inside * (steering.surfaceSpeed > 0.0 ? steering.surfaceSpeed : ground.speed);
     velocity.x += (steering.wish.x * steering.speed * factor - velocity.x) * blend;
     velocity.z += (steering.wish.z * steering.speed * factor - velocity.z) * blend;
 
-    velocity.y = inWater ? waterVelocityY(velocity.y, steering.jump, factor, dt) : airVelocityY(steering, size, world, dt);
-    if (slowed) {
+    velocity.y = inWater ? waterVelocityY(velocity.y, steering.jump, factor, dt) : airVelocityY(steering, size, blocks, dt);
+    if (sinking) {
+        // Sinks through powder snow; a body that treads on it climbs out (decision E-1505).
+        const bool pushing = steering.wish.length() > 0.0 && pushesIntoWall(*this, steering.wish, size, blocks);
+        velocity.y = QcSinking::verticalSpeed(*sinking, velocity.y, steering.treads && (steering.jump || pushing));
+    } else if (slowed) {
         // Sinks slowly through a cobweb and hardly jumps in it.
         velocity.y *= inside;
     }
     // Against the side of a honey block a fall slows to a slide (decision E-1301).
-    slideWall = slidingWall(*this, size, world);
+    slideWall = slidingWall(*this, size, blocks);
     if (slideWall) {
         velocity = QcWallSlide::slid(velocity);
     }
 
     QcVec3 delta = (velocity + QcVec3{steering.push.x, 0.0, steering.push.z}) * dt;
-    // A sneaking player on the ground stops at an edge, also in shallow water as in the role model;
+    // A sneaking player on the blocks stops at an edge, also in shallow water as in the role model;
     // not when jumping, swimming up, floating or climbing.
     if (steering.keepsToEdges && onGround && !climbing && velocity.y <= 0.0) {
-        const QcVec3 kept = keptOnEdge(body, delta, world);
+        const QcVec3 kept = keptOnEdge(body, delta, blocks);
         velocity.x = kept.x == delta.x ? velocity.x : 0.0;
         velocity.z = kept.z == delta.z ? velocity.z : 0.0;
         delta = kept;
     }
-    MoveResult move = moveBox(body, delta, world);
+    MoveResult move = moveBox(body, delta, blocks);
     // A body that just jumped keeps its jump instead of stepping up.
     if (onGround && !inWater && velocity.y <= 0.0 && (move.blockedX || move.blockedZ)) {
-        if (const std::optional<MoveResult> stepped = steppedUp(move, *this, size, world, delta)) {
+        if (const std::optional<MoveResult> stepped = steppedUp(move, *this, size, blocks, delta)) {
             move = *stepped;
             velocity.y = std::min(velocity.y, 0.0);
         }
@@ -694,6 +710,7 @@ MoveResult QcEntityMotion::stepPlayer(const QcPlayerInput &input, const QcBlockA
                  .maxFallSpeed = static_cast<double>(input.effects.maxFallSpeed),
                  .rise = static_cast<double>(input.effects.rise),
                  .waterGrip = grip,
-                 .surfaceSpeed = soulSurfaceSpeed(input, world, position, onGround)},
+                 .surfaceSpeed = soulSurfaceSpeed(input, world, position, onGround),
+                 .treads = input.worn.treadsPowderSnow},
                 {playerWidth, playerHeight}, world, dt);
 }

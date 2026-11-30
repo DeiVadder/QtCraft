@@ -111,3 +111,13 @@ QcBlockId QcTerrainSurface::subsurface(const QcTerrainColumn &column, QcBlockId 
     }
     return biome.subsurface;
 }
+
+int QcTerrainSurface::patchDepth(const QcTerrainColumn &column, QcBlockId surface) const
+{
+    const Biome &biome = m_definitions.biomes[column.ground()];
+    if (biome.patchDepth <= 1 || surface == biome.surface) {
+        return 1;
+    }
+    const bool patch = std::ranges::any_of(biome.surfacePatches, [surface](const std::pair<QcBlockId, double> &one) { return one.first == surface; });
+    return patch ? biome.patchDepth : 1;
+}

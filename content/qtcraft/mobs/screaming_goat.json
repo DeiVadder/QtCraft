@@ -1,0 +1,257 @@
+{
+    "name": "screaming_goat",
+    "ai": "rammer",
+    "sounds": {
+        "ambient": "mob.goat.screaming.ambient",
+        "hurt": "mob.goat.screaming.hurt",
+        "death": "mob.goat.screaming.death"
+    },
+    "health": 10,
+    "width": 0.9,
+    "height": 1.3,
+    "walkSpeed": 1.0,
+    "chaseSpeed": 2.5,
+    "hostile": false,
+    "attackDamage": 2,
+    "spawn": {
+        "weight": 0
+    },
+    "model": [
+        {
+            "from": [
+                -0.35,
+                0.65,
+                -0.55
+            ],
+            "to": [
+                0.35,
+                1.15,
+                0.55
+            ],
+            "texture": "goat_fur"
+        },
+        {
+            "from": [
+                -0.22,
+                0.9,
+                -0.95
+            ],
+            "to": [
+                0.22,
+                1.3,
+                -0.55
+            ],
+            "texture": "screaming_goat_head"
+        },
+        {
+            "from": [
+                -0.1,
+                0.72,
+                -0.9
+            ],
+            "to": [
+                0.1,
+                0.9,
+                -0.75
+            ],
+            "texture": "goat_fur"
+        },
+        {
+            "from": [
+                -0.2,
+                1.16,
+                -0.958
+            ],
+            "to": [
+                -0.1,
+                1.24,
+                -0.948
+            ],
+            "texture": "mob_eye_white"
+        },
+        {
+            "from": [
+                0.1,
+                1.16,
+                -0.958
+            ],
+            "to": [
+                0.2,
+                1.24,
+                -0.948
+            ],
+            "texture": "mob_eye_white"
+        },
+        {
+            "from": [
+                -0.2,
+                1.16,
+                -0.961
+            ],
+            "to": [
+                -0.14,
+                1.24,
+                -0.958
+            ],
+            "texture": "mob_eye_pupil"
+        },
+        {
+            "from": [
+                0.14,
+                1.16,
+                -0.961
+            ],
+            "to": [
+                0.2,
+                1.24,
+                -0.958
+            ],
+            "texture": "mob_eye_pupil"
+        },
+        {
+            "from": [
+                -0.2,
+                1.3,
+                -0.7
+            ],
+            "to": [
+                -0.1,
+                1.6,
+                -0.6
+            ],
+            "texture": "goat_horn_tip"
+        },
+        {
+            "from": [
+                0.1,
+                1.3,
+                -0.7
+            ],
+            "to": [
+                0.2,
+                1.6,
+                -0.6
+            ],
+            "texture": "goat_horn_tip"
+        },
+        {
+            "from": [
+                -0.3,
+                1.2,
+                -0.62
+            ],
+            "to": [
+                -0.22,
+                1.28,
+                -0.56
+            ],
+            "texture": "goat_fur"
+        },
+        {
+            "from": [
+                0.22,
+                1.2,
+                -0.62
+            ],
+            "to": [
+                0.3,
+                1.28,
+                -0.56
+            ],
+            "texture": "goat_fur"
+        },
+        {
+            "from": [
+                -0.32,
+                0.0,
+                -0.5
+            ],
+            "to": [
+                -0.12,
+                0.65,
+                -0.3
+            ],
+            "texture": "goat_leg"
+        },
+        {
+            "from": [
+                -0.32,
+                0.0,
+                0.3
+            ],
+            "to": [
+                -0.12,
+                0.65,
+                0.5
+            ],
+            "texture": "goat_leg"
+        },
+        {
+            "from": [
+                0.12,
+                0.0,
+                -0.5
+            ],
+            "to": [
+                0.32,
+                0.65,
+                -0.3
+            ],
+            "texture": "goat_leg"
+        },
+        {
+            "from": [
+                0.12,
+                0.0,
+                0.3
+            ],
+            "to": [
+                0.32,
+                0.65,
+                0.5
+            ],
+            "texture": "goat_leg"
+        }
+    ],
+    "experience": [
+        1,
+        3
+    ],
+    "breeding": {
+        "food": [
+            "wheat"
+        ]
+    },
+    "milk": {
+        "with": "bucket",
+        "item": "milk_bucket",
+        "sound": "mob.goat.milk"
+    },
+    "ram": {
+        "minSeconds": 5,
+        "maxSeconds": 15,
+        "minDistance": 4,
+        "maxDistance": 7,
+        "prepareSeconds": 1,
+        "speed": 6,
+        "chargeSeconds": 2,
+        "knockback": 2.5,
+        "youngKnockback": 1.0,
+        "horn": "goat_horn",
+        "hornTag": "snaps_goat_horn",
+        "prepareSound": "mob.goat.prepare_ram",
+        "impactSound": "mob.goat.ram_impact",
+        "hornSound": "mob.goat.horn_break"
+    },
+    "leap": {
+        "minSeconds": 30,
+        "maxSeconds": 60,
+        "width": 5,
+        "height": 5,
+        "sound": "mob.goat.long_jump"
+    },
+    "variantOf": {
+        "kind": "goat",
+        "chance": 0.02
+    }
+}

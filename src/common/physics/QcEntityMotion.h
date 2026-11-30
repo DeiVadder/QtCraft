@@ -57,7 +57,8 @@ struct QcEntityMotion
     quint8 boostTicks = 0;
 
     /*! Advances any entity by one tick of \a dt seconds as \a steering wishes, a body of \a size
-        among the blocks of \a world. The caller updates inWater before the call. Returns the
+        among the blocks of \a world (a body that treads on powder snow stands on it, decision
+        E-1505). The caller updates inWater before the call. Returns the
         move, whose blocked axes a walking creature reads (QcMobBehaviour); other bodies ignore
         it. */
     QcPhysics::MoveResult step(const QcPhysics::Steering &steering, QcPhysics::BodySize size, const QcBlockAccess &world, double dt);

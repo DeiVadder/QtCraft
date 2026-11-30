@@ -27,8 +27,9 @@ struct QcMovementEffects
     bool operator==(const QcMovementEffects &) const = default;
 };
 
-/*! \brief What the enchantments of a player's worn armour do to his steps (decision E-1474),
-    as in the role model; QcArmourEnchanting::movement reads them from the armour. \qcfields */
+/*! \brief What the enchantments of a player's worn armour do to his steps (decision E-1474), and
+    whether his boots tread on powder snow (decision E-1505), as in the role model;
+    QcArmourEnchanting::movement reads them from the armour. \qcfields */
 struct QcWornEnchantments
 {
     /*! The share of the walking speed a player sneaks at without swift sneak, and the share
@@ -42,6 +43,11 @@ struct QcWornEnchantments
     quint8 depthStrider = 0;
     quint8 soulSpeed = 0;
     quint8 swiftSneak = 0;
+    /*! The item tag of boots that tread on powder snow (leather boots, decision E-1505). */
+    static constexpr const char *treadTag = "qtcraft:treads_powder_snow";
+    /*! The boots carry the tag \c {treadTag}: he stands on powder snow
+        (QcPhysics::Steering::treads). Not an enchantment, but worn and read with them. */
+    bool treadsPowderSnow = false;
 
     /*! Returns the share of the walking speed a sneaking player moves at: 0.3 + 0.15 × swift
         sneak, at most 1. */

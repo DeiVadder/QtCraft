@@ -29,6 +29,11 @@ Item {
 
     objectName: "hud"
 
+    FrostOverlay {
+        anchors.fill: parent
+        frost: hud.game.player.frost
+    }
+
     // On fire (decision E-393): flames rise from the bottom of the view and flicker until the
     // burning ends or water puts it out.
     Rectangle {

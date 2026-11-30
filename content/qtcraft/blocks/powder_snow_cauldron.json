@@ -1,0 +1,39 @@
+{
+    "name": "powder_snow_cauldron",
+    "sound": "metal",
+    "shape": "cauldron",
+    "render": "cutout",
+    "lightOpacity": 0,
+    "hardness": 2.0,
+    "tool": "pickaxe",
+    "item": false,
+    "drops": [
+        {
+            "item": "cauldron"
+        }
+    ],
+    "textures": {
+        "all": "cauldron_side",
+        "top": "cauldron_top",
+        "slots": {
+            "water": "powder_snow"
+        }
+    },
+    "states": {
+        "level": [
+            "1",
+            "2",
+            "3"
+        ]
+    },
+    "cauldron": {
+        "bucket": "powder_snow_bucket",
+        "empty": "cauldron"
+    },
+    "signal": {
+        "comparator": {
+            "property": "level",
+            "scaled": false
+        }
+    }
+}

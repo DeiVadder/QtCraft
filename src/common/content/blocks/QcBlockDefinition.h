@@ -8,6 +8,7 @@
 #include "common/content/blockbehaviour/QcFireDefinition.h"
 #include "common/content/blockbehaviour/QcLiquidDefinition.h"
 #include "common/content/blockbehaviour/QcSignalDefinition.h"
+#include "common/content/blockbehaviour/QcSinkingDefinition.h"
 #include "common/content/blockbehaviour/QcSpawnerDefinition.h"
 #include "common/content/blocks/QcAnchorDefinition.h"
 #include "common/content/blocks/QcBlockProperty.h"
@@ -314,6 +315,9 @@ struct QcBlockDefinition
     /*! Factor on the movement of bodies inside the block (cobweb; 1 = no effect). Reaches the
         client. */
     double slowsInside = 1.0;
+    /*! Bodies sink into it (powder snow, \c {"sinks"}, decision E-1505); the movement values
+        reach the client. */
+    QcSinkingDefinition sinking;
     /*! Factors on walking speed and jump of bodies standing on the block (mud; \c {"surface"}:
         \c {"speed"}, \c {"jump"}, 0.1 to 2). Reach the client. \qcshared */
     double surfaceSpeed = 1.0;
@@ -435,8 +439,9 @@ struct QcBlockDefinition
     static constexpr double maxSlipperiness = 0.995;
 
     /*! Returns whether creatures keep from spawning on or in the block because it hurts or slows
-        them (lava, cobweb; QcNaturalSpawner) or is solid and cannot be broken (bedrock). */
-    bool keepsSpawnsAway() const { return contactDamage > 0.0 || slowsInside < 1.0 || (solid && hardness < 0.0); }
+        them (lava, cobweb, powder snow; QcNaturalSpawner) or is solid and cannot be broken
+        (bedrock). */
+    bool keepsSpawnsAway() const { return contactDamage > 0.0 || slowsInside < 1.0 || sinking.sinks() || (solid && hardness < 0.0); }
     /*! Returns whether the block is water: a liquid that sets nothing alight (lava does); the one
         test for spawn spots in water, drowned and fish, putting out burning bodies and
         QcPhysics::isWaterAt. */

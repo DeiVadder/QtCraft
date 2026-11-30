@@ -450,15 +450,17 @@ bool QcServerInteraction::scoopLiquid(QcServerClient &client, QcBlockPos pos)
         return false;
     }
 
+    // A liquid's source, or a block a bucket takes whole (powder snow, decision E-1505).
     const QcBlockDefinition &definition = m_state.content().block(*block);
-    if (!definition.liquid || definition.flow.bucket.isEmpty() || !QcLiquidFlow::isSource(m_state.content(), *block)
-        || !m_state.content().itemId(definition.flow.bucket)) {
+    const bool liquid = definition.liquid && QcLiquidFlow::isSource(m_state.content(), *block);
+    const QString &bucket = liquid ? definition.flow.bucket : definition.sinking.bucket;
+    if ((!liquid && definition.liquid) || bucket.isEmpty() || !m_state.content().itemId(bucket)) {
         return false;
     }
 
     m_parts.blocks.setAndBroadcast(pos, qcAirBlockId);
     m_parts.sounds.play(QString::fromLatin1(QcSoundKeys::bucketFill), {pos.x + 0.5, pos.y + 0.5, pos.z + 0.5});
-    m_parts.inventory.exchangeHeld(client, definition.flow.bucket);
+    m_parts.inventory.exchangeHeld(client, bucket);
     m_parts.inventory.send(client);
     return true;
 }

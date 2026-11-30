@@ -230,6 +230,10 @@ struct Steering
     /*! Factor of the walking speed that replaces the ground's (QcBlockDefinition::surfaceSpeed)
         when above 0 (soul speed on soul sand, decision E-1474). */
     double surfaceSpeed = 0.0;
+    /*! Treads on blocks bodies sink into (powder snow, decision E-1505: leather boots, small
+        creatures): stands on their top unless it \c {keepsToEdges} (sneaks), and climbs out of
+        them. */
+    bool treads = false;
 };
 
 /*! The share of the gap to its lift that a levitating body closes per 1/20 s, as in the role

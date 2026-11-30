@@ -3,6 +3,7 @@
 
 #include "server/animals/QcServerAnimals.h"
 
+#include "common/content/mobs/QcMobVariants.h"
 #include "common/content/registry/QcSoundKeys.h"
 #include "common/physics/QcPhysics.h"
 #include "server/animals/QcMobLaying.h"
@@ -162,8 +163,10 @@ void QcServerAnimals::tick()
     m_breeding.setLimits(m_state.config().limits.breedingCrowd, m_state.config().limits.bredPerKind);
     const QList<QcMobBreeding::Birth> births = m_breeding.tick(m_state.world(), m_state.entities().creatures(), QcPhysics::tickDuration);
     for (const QcMobBreeding::Birth &birth : births) {
-        // Bred animals are always kept with the world.
-        const quint32 id = m_state.entities().creatures().spawn(birth.type, birth.position, m_state.entities().newId(), false, true);
+        // Bred animals are always kept with the world; a young one may come as a variant of its
+        // breed (decision E-1507).
+        const QcCreatureKindId kind = QcMobVariants::roll(m_state.content(), birth.type, m_state.random());
+        const quint32 id = m_state.entities().creatures().spawn(kind, birth.position, m_state.entities().newId(), false, true);
         if (QcCreature *young = m_state.entities().creatures().find(id)) {
             young->growUp = m_state.content().mobs()[birth.type].breeding.growUpSeconds;
             young->bred = true;

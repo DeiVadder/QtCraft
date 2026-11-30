@@ -70,6 +70,9 @@ private:
     void playWarnings();
     // The lid of a creature in a shell began to open or shut (decision E-1393): its sound.
     void playLid(QcCreature &mob);
+    // Plays the sounds of what a goat did in its last thought and drops a horn that broke off
+    // (QcRamState::events, decision E-1506).
+    void playRam(QcCreature &mob);
     // The blows creatures dealt each other (a golem's, decision E-471; a pet's, decision E-480), with
     // the attacker's sound; those that die leave their loot (no experience).
     void applyCreatureHits();

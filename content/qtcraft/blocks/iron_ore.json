@@ -13,5 +13,8 @@
     "textures": {
         "all": "iron_ore"
     },
-    "silkTouch": true
+    "silkTouch": true,
+    "tags": [
+        "snaps_goat_horn"
+    ]
 }

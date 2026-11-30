@@ -110,6 +110,9 @@ QcBeeRecord readBee(QDataStream &in)
     if (!mob.name.isEmpty()) {
         components.add(static_cast<quint16>(Component::Name), kindVersion, [&mob](QDataStream &out) { out << mob.name; });
     }
+    if (mob.hornsLost > 0) {
+        components.add(static_cast<quint16>(Component::Horns), kindVersion, [&mob](QDataStream &out) { out << mob.hornsLost; });
+    }
     if (mob.bee) {
         components.add(static_cast<quint16>(Component::Bee), kindVersion, [&mob](QDataStream &out) { writeBee(out, *mob.bee); });
     }
@@ -222,7 +225,8 @@ std::optional<Read> read(QDataStream &stream, QcMobManager::Stored mob, QcStackR
                                          known(Component::Name, kindVersion, name), known(Component::Saddle, kindVersion, mark(mob.saddled)),
                                          known(Component::Barter, kindVersion, bartered), known(Component::Hydra, kindVersion, field(mob.hydraCharge)),
                                          known(Component::Dragon, dragonVersion, dragon),
-                                         known(Component::Bee, kindVersion, readInto(mob.bee, readBee))});
+                                         known(Component::Bee, kindVersion, readInto(mob.bee, readBee)),
+                                         known(Component::Horns, kindVersion, field(mob.hornsLost))});
     if (!components) {
         return std::nullopt;
     }

@@ -1395,5 +1395,21 @@
     "structure.qtcraft.deep_rock_station.copper": "Große Kupferader: Kupfererz und Rohkupferblöcke in Granit, in Höhe 31 bis 56",
     "structure.qtcraft.deep_rock_station.iron": "Große Eisenader: Eisenerz und Roheisenblöcke in Tuffstein, in Höhe 2 bis 27",
     "structure.qtcraft.deep_rock_station.set": "Bruch-, polierter, Ziegel-, Fliesen- und gemeißelter Tiefenschiefer mit Treppen, Stufen und Mauern",
-    "structure.qtcraft.deep_rock_station.pool": "Ein Grundwasserleiter: Höhlen füllen sich bis zu einem eigenen Spiegel mit Wasser, abgetrennt vom nächsten"
+    "structure.qtcraft.deep_rock_station.pool": "Ein Grundwasserleiter: Höhlen füllen sich bis zu einem eigenen Spiegel mit Wasser, abgetrennt vom nächsten",
+    "block.qtcraft.powder_snow": "Pulverschnee",
+    "block.qtcraft.powder_snow.description": "Lockerer Schnee, der nicht trägt: Man sinkt langsam ein, kommt nur kriechend voran und erfriert nach ein paar Sekunden. Mit Lederstiefeln läuft man oben darüber und klettert heraus. Liegt in Flecken auf verschneiten Hängen und in Fichtenhainen; ein leerer Eimer nimmt ihn auf.",
+    "block.qtcraft.powder_snow_cauldron": "Pulverschneekessel",
+    "block.qtcraft.powder_snow_cauldron.description": "Ein Kessel voll Pulverschnee, nach und nach durch Schneefall oder auf einmal mit einem Pulverschneeeimer gefüllt. Ein leerer Eimer nimmt ihn, wenn er voll ist.",
+    "item.qtcraft.powder_snow_bucket": "Pulverschneeeimer",
+    "item.qtcraft.powder_snow_bucket.description": "Ein Eimer Pulverschnee. Damit setzt man den Schnee als Block ab oder füllt einen leeren Kessel.",
+    "item.qtcraft.goat_horn": "Ziegenhorn",
+    "item.qtcraft.goat_horn.description": "Ein Horn, das einer Ziege abgebrochen ist, als sie gegen Stein, Erz, Packeis oder einen Stamm rannte. Mit der Benutzen-Taste bläst man es; man hört es weit und es ruht ein paar Sekunden, bevor es wieder klingt.",
+    "mob.qtcraft.goat": "Ziege",
+    "mob.qtcraft.goat.description": "Eine flinke Kletterin der verschneiten Hänge und Gipfel. Ab und zu springt sie weit den Berg hinauf oder hinab, und sie rammt Spieler und andere Wesen, die ein paar Blöcke entfernt stehen. Mit einem Eimer melkt man sie; Weizen macht sie verliebt.",
+    "mob.qtcraft.screaming_goat": "Schreiende Ziege",
+    "mob.qtcraft.screaming_goat.description": "Jede fünfzigste Ziege schreit statt zu meckern und rammt viel öfter. Sie paart sich mit gewöhnlichen Ziegen wie eine von ihnen.",
+    "structure.qtcraft.powder_snow_station": "Pulverschnee und Ziegen",
+    "structure.qtcraft.powder_snow_station.pit": "Pulverschnee, zwei Blöcke tief: Lederstiefel laufen darüber",
+    "structure.qtcraft.powder_snow_station.cauldrons": "Kessel: einer voll Pulverschnee, einer leer",
+    "structure.qtcraft.powder_snow_station.goats": "Eine Ziege und eine schreiende Ziege"
 }

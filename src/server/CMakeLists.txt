@@ -17,11 +17,14 @@ target_sources(qc_server PRIVATE
 )
 target_sources(qc_server PRIVATE
     animals/QcBarterState.h
+    animals/QcGoatLeap.h animals/QcGoatLeap.cpp
     animals/QcMobBreeding.h animals/QcMobBreeding.cpp
     animals/QcMobFamilies.h animals/QcMobFamilies.cpp
     animals/QcMobLaying.h animals/QcMobLaying.cpp
     animals/QcPetCare.h animals/QcPetCare.cpp
     animals/QcPetOwners.h animals/QcPetOwners.cpp
+    animals/QcRammerBrain.h animals/QcRammerBrain.cpp
+    animals/QcRamState.h
     animals/QcServerAnimals.h animals/QcServerAnimals.cpp
     animals/QcServerBarter.h animals/QcServerBarter.cpp
 )
@@ -193,6 +196,7 @@ target_sources(qc_server PRIVATE
     gameplay/QcDrowning.h gameplay/QcDrowning.cpp
     gameplay/QcEnvironmentDamage.h gameplay/QcEnvironmentDamage.cpp
     gameplay/QcFlightPilot.h gameplay/QcFlightPilot.cpp
+    gameplay/QcFreezing.h gameplay/QcFreezing.cpp
     gameplay/QcHunger.h gameplay/QcHunger.cpp
     gameplay/QcLineOfSight.h gameplay/QcLineOfSight.cpp
     gameplay/QcMovementEpochs.h gameplay/QcMovementEpochs.cpp

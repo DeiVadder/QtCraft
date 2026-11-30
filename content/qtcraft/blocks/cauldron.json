@@ -23,7 +23,9 @@
     },
     "cauldron": {
         "bottle": "water_bottle",
-        "bucket": "water_bucket"
+        "bucket": "water_bucket",
+        "snow": "powder_snow_cauldron",
+        "snowBucket": "powder_snow_bucket"
     },
     "signal": {
         "comparator": {

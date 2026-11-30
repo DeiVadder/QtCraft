@@ -10,5 +10,8 @@
         "all": "packed_ice"
     },
     "drops": [],
-    "silkTouch": true
+    "silkTouch": true,
+    "tags": [
+        "snaps_goat_horn"
+    ]
 }

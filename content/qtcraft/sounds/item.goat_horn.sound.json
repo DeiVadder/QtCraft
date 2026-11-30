@@ -1,0 +1,29 @@
+{
+    "name": "item.goat_horn.sound",
+    "volume": 1.0,
+    "variants": 1,
+    "pitchVariation": 0.02,
+    "layers": [
+        {
+            "wave": "saw",
+            "duration": 2.6,
+            "frequency": 220,
+            "endFrequency": 196,
+            "attack": 0.15,
+            "curve": 0.8,
+            "lowpass": 1400,
+            "tremoloRate": 5,
+            "tremoloDepth": 0.15
+        },
+        {
+            "wave": "square",
+            "duration": 2.6,
+            "frequency": 440,
+            "endFrequency": 392,
+            "attack": 0.2,
+            "curve": 0.8,
+            "lowpass": 900
+        }
+    ],
+    "range": 128
+}

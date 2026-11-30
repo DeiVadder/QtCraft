@@ -195,6 +195,7 @@ Biome Loader::biome(const QcBiomeDefinition &definition, QcBlockId stone, QcBloc
     biome.underwaterPatches = patches(definition, definition.underwaterPatches, biome.underwater, u"underwater"_s);
     biome.surfacePatches = patches(definition, definition.surfacePatches, biome.surface, u"surface"_s);
     biome.patchScale = definition.patchScale > 0.0 ? definition.patchScale : biome.patchScale;
+    biome.patchDepth = definition.patchDepth;
     biome.firstVersion = definition.firstVersion;
     biome.lastVersion = definition.lastVersion;
     biome.beach = resolve(definition.beachBlock, biome.surface);
@@ -271,11 +272,12 @@ QList<std::pair<QcBlockId, double>> Loader::patches(const QcBiomeDefinition &def
 {
     QList<std::pair<QcBlockId, double>> resolved;
     for (const QcBlockShare &patch : shares) {
-        // Patches are ground: air, plants or liquids would leave holes or open water.
+        // Patches are ground: air, plants or liquids would leave holes or open water. A block one
+        // sinks into (powder snow, decision E-1505) is ground too.
         const QcBlockId block = resolve(patch.block, own);
         const QcBlockDefinition &patchBlock = m_content.block(block);
-        if (!patchBlock.solid || patchBlock.liquid) {
-            warn(u"Biome %1 has the %2 patch %3, which is no solid block; left out"_s.arg(definition.name, where, patch.block));
+        if ((!patchBlock.solid && !patchBlock.sinking.sinks()) || patchBlock.liquid) {
+            warn(u"Biome %1 has the %2 patch %3, which is no solid block nor one to sink into; left out"_s.arg(definition.name, where, patch.block));
             continue;
         }
         resolved.append({block, patch.share});

@@ -2,7 +2,7 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [#beacon_base](#tag-qtcraft-beacon_base) · [#beacon_payment](#tag-qtcraft-beacon_payment) · [#fire_resistant](#tag-qtcraft-fire_resistant) · [#flowers](#tag-qtcraft-flowers) · [#shell_boxes](#tag-qtcraft-shell_boxes) · [#wooden_slabs](#tag-qtcraft-wooden_slabs) · [Any arrow](#tag-qtcraft-arrows) · [Any bed](#tag-qtcraft-beds) · [Any chunk loader](#tag-qtcraft-chunk_loaders) · [Any dye](#tag-qtcraft-dyes) · [Any glazed terracotta](#tag-qtcraft-glazed_terracotta) · [Any log or wood](#tag-qtcraft-logs) · [Any planks](#tag-qtcraft-planks) · [Any terracotta](#tag-qtcraft-terracotta) · [Any wool](#tag-qtcraft-wool) · [Arrow that Infinity keeps](#tag-qtcraft-infinite_arrows) · [Coal or charcoal](#tag-qtcraft-coals) · [Cobblestone, blackstone or cobbled deepslate](#tag-qtcraft-stone_crafting_materials) · [Soul sand or soul soil](#tag-qtcraft-soul_blocks)
+**QtCraft:** [#beacon_base](#tag-qtcraft-beacon_base) · [#beacon_payment](#tag-qtcraft-beacon_payment) · [#fire_resistant](#tag-qtcraft-fire_resistant) · [#flowers](#tag-qtcraft-flowers) · [#shell_boxes](#tag-qtcraft-shell_boxes) · [#snaps_goat_horn](#tag-qtcraft-snaps_goat_horn) · [#treads_powder_snow](#tag-qtcraft-treads_powder_snow) · [#wards_off_frost](#tag-qtcraft-wards_off_frost) · [#wooden_slabs](#tag-qtcraft-wooden_slabs) · [Any arrow](#tag-qtcraft-arrows) · [Any bed](#tag-qtcraft-beds) · [Any chunk loader](#tag-qtcraft-chunk_loaders) · [Any dye](#tag-qtcraft-dyes) · [Any glazed terracotta](#tag-qtcraft-glazed_terracotta) · [Any log or wood](#tag-qtcraft-logs) · [Any planks](#tag-qtcraft-planks) · [Any terracotta](#tag-qtcraft-terracotta) · [Any wool](#tag-qtcraft-wool) · [Arrow that Infinity keeps](#tag-qtcraft-infinite_arrows) · [Coal or charcoal](#tag-qtcraft-coals) · [Cobblestone, blackstone or cobbled deepslate](#tag-qtcraft-stone_crafting_materials) · [Soul sand or soul soil](#tag-qtcraft-soul_blocks)
 
 ## QtCraft
 
@@ -69,6 +69,42 @@ Recipes that ask for this group take any of its items.
 **Used in**
 
 [Black shell box](blocks.md#block-qtcraft-black_shell_box), [Blue shell box](blocks.md#block-qtcraft-blue_shell_box), [Brown shell box](blocks.md#block-qtcraft-brown_shell_box), [Cyan shell box](blocks.md#block-qtcraft-cyan_shell_box), [Gray shell box](blocks.md#block-qtcraft-gray_shell_box), [Green shell box](blocks.md#block-qtcraft-green_shell_box), [Light blue shell box](blocks.md#block-qtcraft-light_blue_shell_box), [Light gray shell box](blocks.md#block-qtcraft-light_gray_shell_box), [Lime shell box](blocks.md#block-qtcraft-lime_shell_box), [Magenta shell box](blocks.md#block-qtcraft-magenta_shell_box), [Orange shell box](blocks.md#block-qtcraft-orange_shell_box), [Pink shell box](blocks.md#block-qtcraft-pink_shell_box), [Purple shell box](blocks.md#block-qtcraft-purple_shell_box), [Red shell box](blocks.md#block-qtcraft-red_shell_box), [White shell box](blocks.md#block-qtcraft-white_shell_box), [Yellow shell box](blocks.md#block-qtcraft-yellow_shell_box)
+
+### <a id="tag-qtcraft-snaps_goat_horn"></a>#snaps_goat_horn
+
+Recipes that ask for this group take any of its items.
+
+| | |
+|---|---|
+| ID | `#qtcraft:snaps_goat_horn` |
+
+**Items in this group**
+
+[Birch log](blocks.md#block-qtcraft-birch_log), [Cherry log](blocks.md#block-qtcraft-cherry_log), [Coal ore](blocks.md#block-qtcraft-coal_ore), [Copper ore](blocks.md#block-qtcraft-copper_ore), [Emerald ore](blocks.md#block-qtcraft-emerald_ore), [Iron ore](blocks.md#block-qtcraft-iron_ore), [Jungle log](blocks.md#block-qtcraft-jungle_log), [Oak log](blocks.md#block-qtcraft-oak_log), [Packed ice](blocks.md#block-qtcraft-packed_ice), [Spruce log](blocks.md#block-qtcraft-spruce_log), [Stone](blocks.md#block-qtcraft-stone)
+
+### <a id="tag-qtcraft-treads_powder_snow"></a>#treads_powder_snow
+
+Recipes that ask for this group take any of its items.
+
+| | |
+|---|---|
+| ID | `#qtcraft:treads_powder_snow` |
+
+**Items in this group**
+
+[Leather boots](tools.md#item-qtcraft-leather_boots)
+
+### <a id="tag-qtcraft-wards_off_frost"></a>#wards_off_frost
+
+Recipes that ask for this group take any of its items.
+
+| | |
+|---|---|
+| ID | `#qtcraft:wards_off_frost` |
+
+**Items in this group**
+
+[Leather boots](tools.md#item-qtcraft-leather_boots), [Leather cap](tools.md#item-qtcraft-leather_helmet), [Leather trousers](tools.md#item-qtcraft-leather_leggings), [Leather tunic](tools.md#item-qtcraft-leather_chestplate)
 
 ### <a id="tag-qtcraft-wooden_slabs"></a>#wooden_slabs
 

@@ -5,6 +5,7 @@
 
 #include "common/core/QcCreatureKindId.h"
 #include "common/physics/QcBodyPush.h"
+#include "server/animals/QcRammerBrain.h"
 #include "server/bees/QcBeeBrain.h"
 #include "server/bosses/QcDragonBrain.h"
 #include "server/bosses/QcHydraBrain.h"
@@ -31,8 +32,9 @@
 
 /*! \brief What the awake creatures of QcMobManager do each tick (decision E-400): each thinks with
     the brain of its AI (QcMobDefinition::ai, decision E-423: QcPassiveBrain, QcHostileBrain, the
-    villagers' QcVillagerBehaviour, QcArcherBrain, QcNeutralBrain, QcGolemBrain, QcGuardianBrain);
-    flyers drift above the ground, hoverers (QcMobHover) float after their brain's wish.
+    villagers' QcVillagerBehaviour, QcArcherBrain, QcNeutralBrain, QcGolemBrain, QcRammerBrain,
+    QcGuardianBrain); flyers drift above the ground, hoverers (QcMobHover) float after their brain's
+    wish.
 
     Walkers follow their paths (QcMobNavigator) with the shared physics and are pushed apart by
     their crowd (QcMobCrowd), whose density also decides how much they think (QcMobCrowd::Tier);
@@ -151,6 +153,8 @@ private:
     QcHostileBrain m_hostile;
     QcArcherBrain m_archers;
     QcGolemBrain m_golems;
+    // Goats (decision E-1506).
+    QcRammerBrain m_rammers;
     QcNeutralBrain m_neutral;
     QcGuardianBrain m_guardians;
     // Tameable kinds think with these (decision E-480); wild ones through the brain of their AI.

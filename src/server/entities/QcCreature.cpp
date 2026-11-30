@@ -26,6 +26,8 @@ void QcCreature::addBrainState(const QcMobDefinition &definition)
         shell.emplace();
     } else if (definition.ai == Ai::Bee) {
         bee.emplace();
+    } else if (definition.ai == Ai::Rammer) {
+        ram.emplace();
     }
     // The shade dragon and its crystals stay with the world (decision E-1231), so do bees, which
     // never despawn in the role model (decision E-1281).

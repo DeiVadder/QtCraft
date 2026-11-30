@@ -59,6 +59,9 @@ private:
     void parseDragon();
     // QcMobReaderShell.cpp: "shell", "hunts" and "lifeSeconds" (decisions E-1210, E-1213).
     void parseEndTraits();
+    // QcMobReaderMountain.cpp: "ram", "leap", "variantOf", "frostDamage" and "treadsSnow"
+    // (decisions E-1505 to E-1507).
+    void parseMountainTraits();
     // QcMobReaderJoints.cpp: "joints" (decision E-1237), returning the index of each name, and the
     // joint a model part names (-1 for none; nullopt after a failure).
     QHash<QString, int> parseJoints();

@@ -103,6 +103,8 @@ struct QcTerrainDefinitions
         QList<std::pair<QcBlockId, double>> surfacePatches;
         /*! The size of the land patches of \c {surfacePatches} in blocks (decision E-1462). */
         double patchScale = 8.0;
+        /*! How many blocks deep the land patches go (powder snow, decision E-1505). */
+        int patchDepth = 1;
         /*! The ground where land meets the sea at most a block above the sea level, a delta's
             banks flush with the water, and in patches the banks of the rivers of this river
             biome. */

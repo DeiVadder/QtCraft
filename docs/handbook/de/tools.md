@@ -797,6 +797,7 @@ Leichte Rüstung aus genähtem Leder; nutzt sich schnell ab.
 | Rüstungspunkte | +2: [Rüstung](tables.md#table-armour) |
 | Satz | Lederrüstung |
 | Haltbarkeit | 75 Treffer |
+| Gruppen | [#wards_off_frost](tags.md#tag-qtcraft-wards_off_frost) |
 
 **Herstellung**
 
@@ -820,6 +821,7 @@ Leichte Rüstung aus genähtem Leder; nutzt sich schnell ab.
 | Rüstungspunkte | +1: [Rüstung](tables.md#table-armour) |
 | Satz | Lederrüstung |
 | Haltbarkeit | 55 Treffer |
+| Gruppen | [#wards_off_frost](tags.md#tag-qtcraft-wards_off_frost) |
 
 **Herstellung**
 
@@ -842,6 +844,7 @@ Leichte Rüstung aus genähtem Leder; nutzt sich schnell ab.
 | Rüstungspunkte | +1: [Rüstung](tables.md#table-armour) |
 | Satz | Lederrüstung |
 | Haltbarkeit | 65 Treffer |
+| Gruppen | [#wards_off_frost](tags.md#tag-qtcraft-wards_off_frost), [#treads_powder_snow](tags.md#tag-qtcraft-treads_powder_snow) |
 
 **Herstellung**
 
@@ -864,6 +867,7 @@ Leichte Rüstung aus genähtem Leder; nutzt sich schnell ab.
 | Rüstungspunkte | +3: [Rüstung](tables.md#table-armour) |
 | Satz | Lederrüstung |
 | Haltbarkeit | 80 Treffer |
+| Gruppen | [#wards_off_frost](tags.md#tag-qtcraft-wards_off_frost) |
 
 **Herstellung**
 

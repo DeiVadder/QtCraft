@@ -9,9 +9,11 @@
 #include "common/core/QcCreatureKindId.h"
 #include "common/core/QcVec3.h"
 #include "common/gameplay/QcAirSupply.h"
+#include "common/gameplay/QcFrost.h"
 #include "common/gameplay/QcStatusEffects.h"
 #include "common/physics/QcPose.h"
 #include "server/animals/QcBarterState.h"
+#include "server/animals/QcRamState.h"
 #include "server/bees/QcBeeState.h"
 #include "server/bosses/QcDragonState.h"
 #include "server/bosses/QcHydraState.h"
@@ -57,6 +59,13 @@ struct QcCreature : QcEntity
     /*! Air under water (QcDrowning, decision E-955); not saved, a creature loaded again has a
         full breath. */
     QcAirSupply air;
+    /*! Frost in powder snow (QcFreezing, decision E-1505); not saved. */
+    QcFrost frost;
+    /*! Horns a rammer broke off (QcMobDefinition::ram, decision E-1506: a goat has two); saved
+        with it (QcEntityCodec::Component::Horns). */
+    quint8 hornsLost = 0;
+    /*! The pauses, aim and charge of a rammer (QcMobDefinition::Ai::Rammer, decision E-1506). */
+    QcComponent<QcRamState> ram;
     /*! Seconds it goes on with its wandering (walking or standing) before it chooses anew. */
     double wanderTimer = 0.0;
     /*! The direction it wanders or flees in; zero while it stands. */
@@ -331,7 +340,8 @@ struct QcCreature : QcEntity
         }
     }
     /*! Gives it the state the brain of the kind \a definition keeps (archers, drifters, hydras,
-        dragons, golems, shells, bees); a shade dragon, its crystals and bees become persistent. */
+        dragons, golems, shells, bees, rammers); a shade dragon, its crystals and bees become
+        persistent. */
     void addBrainState(const QcMobDefinition &definition);
     /*! Gives it the state of the brain of its kind \a definition (addBrainState) with what a save
         kept of it: whether a player built a golem (\a playerBuilt), the ticks a summoned hydra

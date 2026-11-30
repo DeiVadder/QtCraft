@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Biene](#mob-qtcraft-bee) · [Borstenkeiler](#mob-qtcraft-bristleboar) · [Dorfbewohner](#mob-qtcraft-villager) · [Eisengolem](#mob-qtcraft-iron_golem) · [Eiswanderer](#mob-qtcraft-stray) · [Ertrunkener](#mob-qtcraft-drowned) · [Gliederpuppe](#mob-qtcraft-mannequin) · [Gliederpuppe mit Umhang](#mob-qtcraft-caped_mannequin) · [Glühwürmchen](#mob-qtcraft-firefly) · [Glutgeist](#mob-qtcraft-ember_wraith) · [Hauerling](#mob-qtcraft-tuskling) · [Hauerling-Recke](#mob-qtcraft-tuskling_bruiser) · [Hexe](#mob-qtcraft-witch) · [Höhlenspinne](#mob-qtcraft-cave_spider) · [Huhn](#mob-qtcraft-chicken) · [Hund](#mob-qtcraft-dog) · [Kabeljau](#mob-qtcraft-cod) · [Katze](#mob-qtcraft-cat) · [Kjut](#mob-qtcraft-kjut) · [Klagegeist](#mob-qtcraft-wailer) · [Kleiner Kjut](#mob-qtcraft-kjut_child) · [Kleiner Magmaschleim](#mob-qtcraft-magma_slime_small) · [Kuh](#mob-qtcraft-cow) · [Lachs](#mob-qtcraft-salmon) · [Lavastelze](#mob-qtcraft-lava_wader) · [Magmaschleim](#mob-qtcraft-magma_slime) · [Moderhauer](#mob-qtcraft-rottusk) · [Ozelot](#mob-qtcraft-ocelot) · [Sandgolem](#mob-qtcraft-sand_golem) · [Schaf](#mob-qtcraft-sheep) · [Schalenwacht](#mob-qtcraft-shellward) · [Schattendrache](#mob-qtcraft-shade_dragon) · [Schattenkristall](#mob-qtcraft-shade_crystal) · [Schattenmilbe](#mob-qtcraft-shade_mite) · [Schattenwandler](#mob-qtcraft-shadewalker) · [Schleim](#mob-qtcraft-slime) · [Schwein](#mob-qtcraft-pig) · [Silberfischchen](#mob-qtcraft-silverfish) · [Skelett](#mob-qtcraft-skeleton) · [Spinne](#mob-qtcraft-spider) · [Tintenfisch](#mob-qtcraft-squid) · [Verkohlte Hydra](#mob-qtcraft-charred_hydra) · [Verkohltes Skelett](#mob-qtcraft-charred_skeleton) · [Wolf](#mob-qtcraft-wolf) · [Wüstenzombie](#mob-qtcraft-husk) · [Zombie](#mob-qtcraft-zombie)
+**QtCraft:** [Biene](#mob-qtcraft-bee) · [Borstenkeiler](#mob-qtcraft-bristleboar) · [Dorfbewohner](#mob-qtcraft-villager) · [Eisengolem](#mob-qtcraft-iron_golem) · [Eiswanderer](#mob-qtcraft-stray) · [Ertrunkener](#mob-qtcraft-drowned) · [Gliederpuppe](#mob-qtcraft-mannequin) · [Gliederpuppe mit Umhang](#mob-qtcraft-caped_mannequin) · [Glühwürmchen](#mob-qtcraft-firefly) · [Glutgeist](#mob-qtcraft-ember_wraith) · [Hauerling](#mob-qtcraft-tuskling) · [Hauerling-Recke](#mob-qtcraft-tuskling_bruiser) · [Hexe](#mob-qtcraft-witch) · [Höhlenspinne](#mob-qtcraft-cave_spider) · [Huhn](#mob-qtcraft-chicken) · [Hund](#mob-qtcraft-dog) · [Kabeljau](#mob-qtcraft-cod) · [Katze](#mob-qtcraft-cat) · [Kjut](#mob-qtcraft-kjut) · [Klagegeist](#mob-qtcraft-wailer) · [Kleiner Kjut](#mob-qtcraft-kjut_child) · [Kleiner Magmaschleim](#mob-qtcraft-magma_slime_small) · [Kuh](#mob-qtcraft-cow) · [Lachs](#mob-qtcraft-salmon) · [Lavastelze](#mob-qtcraft-lava_wader) · [Magmaschleim](#mob-qtcraft-magma_slime) · [Moderhauer](#mob-qtcraft-rottusk) · [Ozelot](#mob-qtcraft-ocelot) · [Sandgolem](#mob-qtcraft-sand_golem) · [Schaf](#mob-qtcraft-sheep) · [Schalenwacht](#mob-qtcraft-shellward) · [Schattendrache](#mob-qtcraft-shade_dragon) · [Schattenkristall](#mob-qtcraft-shade_crystal) · [Schattenmilbe](#mob-qtcraft-shade_mite) · [Schattenwandler](#mob-qtcraft-shadewalker) · [Schleim](#mob-qtcraft-slime) · [Schreiende Ziege](#mob-qtcraft-screaming_goat) · [Schwein](#mob-qtcraft-pig) · [Silberfischchen](#mob-qtcraft-silverfish) · [Skelett](#mob-qtcraft-skeleton) · [Spinne](#mob-qtcraft-spider) · [Tintenfisch](#mob-qtcraft-squid) · [Verkohlte Hydra](#mob-qtcraft-charred_hydra) · [Verkohltes Skelett](#mob-qtcraft-charred_skeleton) · [Wolf](#mob-qtcraft-wolf) · [Wüstenzombie](#mob-qtcraft-husk) · [Ziege](#mob-qtcraft-goat) · [Zombie](#mob-qtcraft-zombie)
 
 ## QtCraft
 
@@ -887,6 +887,22 @@ nachts; nur im Dunkeln: kein Blocklicht und ein dunkler Himmel (nachts, unter D�
 
 [Sumpf](biomes.md#biome-qtcraft-swamp)
 
+### <a id="mob-qtcraft-screaming_goat"></a>Schreiende Ziege
+
+Jede fünfzigste Ziege schreit statt zu meckern und rammt viel öfter. Sie paart sich mit gewöhnlichen Ziegen wie eine von ihnen.
+
+| | |
+|---|---|
+| ID | `qtcraft:screaming_goat` |
+| Verhalten | friedlich: wandert, flieht bei Treffern |
+| Gesundheit | 10 Lebenspunkte |
+| Größe | 0,9 m breit, 1,3 m hoch |
+| Geschwindigkeit | 1 m/s beim Gehen, 2,5 m/s auf der Flucht |
+| Erscheint | nie von selbst (/summon, Showcase-Welt) |
+| Vermehrt sich mit | [Weizen](items.md#item-qtcraft-wheat) |
+| Nachwuchs | wieder nach 5 min, Junge wachsen in 20 min heran |
+| Beute | nichts |
+
 ### <a id="mob-qtcraft-pig"></a>Schwein
 
 Friedliches Tier des Graslands; lässt Schweinefleisch fallen.
@@ -1126,6 +1142,34 @@ Jeder feste, undurchsichtige Block mit voller Oberseite (kein Glas, Laub, Eis un
 **Erscheint in Biomen**
 
 [Wüste](biomes.md#biome-qtcraft-desert)
+
+### <a id="mob-qtcraft-goat"></a>Ziege
+
+Eine flinke Kletterin der verschneiten Hänge und Gipfel. Ab und zu springt sie weit den Berg hinauf oder hinab, und sie rammt Spieler und andere Wesen, die ein paar Blöcke entfernt stehen. Mit einem Eimer melkt man sie; Weizen macht sie verliebt.
+
+| | |
+|---|---|
+| ID | `qtcraft:goat` |
+| Verhalten | friedlich: wandert, flieht bei Treffern |
+| Gesundheit | 10 Lebenspunkte |
+| Größe | 0,9 m breit, 1,3 m hoch |
+| Geschwindigkeit | 1 m/s beim Gehen, 2,5 m/s auf der Flucht |
+| Erscheint | bei Tag |
+| Bleibt | verschwindet nie und wird mit der Welt gespeichert |
+| Gruppengröße | bis 3 |
+| Erscheinungsgewicht | 2 |
+| Obergrenze | alle friedlichen Wesen zusammen: 6 pro Spieler |
+| Vermehrt sich mit | [Weizen](items.md#item-qtcraft-wheat) |
+| Nachwuchs | wieder nach 5 min, Junge wachsen in 20 min heran |
+| Beute | nichts |
+
+**Erscheint auf**
+
+[Kies](blocks.md#block-qtcraft-gravel), [Packeis](blocks.md#block-qtcraft-packed_ice), [Schneeblock](blocks.md#block-qtcraft-snow_block), [Stein](blocks.md#block-qtcraft-stone)
+
+**Erscheint in Biomen**
+
+[Eisgipfel](biomes.md#biome-qtcraft-ice_summit), [Schneehang](biomes.md#biome-qtcraft-snow_slope), [Zackengipfel](biomes.md#biome-qtcraft-jagged_summit)
 
 ### <a id="mob-qtcraft-zombie"></a>Zombie
 

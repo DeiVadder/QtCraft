@@ -3,6 +3,7 @@
 
 #include "server/spawning/QcChunkSpawns.h"
 
+#include "common/content/mobs/QcMobVariants.h"
 #include "common/core/QcWeightedChoice.h"
 #include "common/core/QcWorldConstants.h"
 #include "server/core/QcServerWorld.h"
@@ -109,7 +110,8 @@ void QcChunkSpawns::spawnChunkAnimals(const QcServerWorld &world, QcChunkPos pos
             || (!definition.spawnBlocks.isEmpty() && !definition.spawnBlocks.contains(content.block(chunk.block(x, y, z)).name))) {
             continue;
         }
-        m_mobs.spawn(chosen, {pos.x * QcWorld::chunkSize + x + 0.5, static_cast<double>(y + 1), pos.z * QcWorld::chunkSize + z + 0.5}, nextEntityId(),
+        // A member may come as a variant of its kind (decision E-1507).
+        m_mobs.spawn(QcMobVariants::roll(content, chosen, random(5 + i)), {pos.x * QcWorld::chunkSize + x + 0.5, static_cast<double>(y + 1), pos.z * QcWorld::chunkSize + z + 0.5}, nextEntityId(),
               false, true);
     }
 }

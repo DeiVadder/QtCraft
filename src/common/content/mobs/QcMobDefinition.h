@@ -9,12 +9,15 @@
 #include "common/content/mobs/QcBarterDefinition.h"
 #include "common/content/mobs/QcBossBarDefinition.h"
 #include "common/content/mobs/QcDragonDefinition.h"
+#include "common/content/mobs/QcGolemDefinition.h"
 #include "common/content/mobs/QcHydraDefinition.h"
+#include "common/content/mobs/QcMobAbilities.h"
 #include "common/content/mobs/QcMobDrinkDefinition.h"
 #include "common/content/mobs/QcMobHitbox.h"
 #include "common/content/mobs/QcMobJoint.h"
 #include "common/content/mobs/QcMobPart.h"
 #include "common/content/mobs/QcMobTraits.h"
+#include "common/content/mobs/QcRamDefinition.h"
 #include "common/content/mobs/QcShellDefinition.h"
 #include "common/core/QcCreatureKindId.h"
 #include "common/core/QcIdList.h"
@@ -27,65 +30,6 @@
 
 #include <algorithm>
 #include <optional>
-
-/*! \brief How a creature finds its way (decision E-423), from its data (\c {abilities}); the path
-    rules (QcPathRules::of) follow from it.
-
-    Server side only. */
-struct QcMobAbilities
-{
-    /*! How it climbs (\c {"climbs"}: none, ladders or walls). */
-    enum class Climbing : quint8 {
-        /*! Does not climb. */
-        None,
-        /*! Holds on to ladders and goes up and down along them. */
-        Ladders,
-        /*! Also up walls (spiders, stage 52); on paths like Ladders until then. */
-        Walls,
-    };
-
-    /*! Opens closed wooden doors and gates on its way (only the villager AI does so far). */
-    bool opensDoors = false;
-    /*! How it climbs. */
-    Climbing climbs = Climbing::None;
-    /*! Moves through water on its paths as freely as on land; a walker uses water only without a
-        dry way. */
-    bool swims = false;
-    /*! Drops deeper than the usual limit into deep water (QcPathRules::waterDrop). */
-    bool divesIntoWater = true;
-    /*! Stays under water (drowned, decision E-838): it sinks and walks on the bottom and swims
-        up only towards a target above it or at a wall, instead of keeping its head above the
-        surface. */
-    bool dives = false;
-
-    bool operator==(const QcMobAbilities &) const = default;
-};
-
-/*! \brief How a creature with the golem AI fights, is repaired and built (decision E-471), from its
-    data (\c {golem}).
-
-    Server side only. */
-struct QcGolemDefinition
-{
-    /*! Share of a blow's push it shrugs off (1: it stands firm). */
-    double knockbackResistance = 0.0;
-    /*! Its blows throw what they strike upwards this many times a blow's usual lift. */
-    double lift = 1.0;
-    /*! Played where a blow of it lands; empty for none. */
-    QString attackSound;
-    /*! Used on it (one of the held stack), \c {repairItem} heals \c {repairHealth} with
-        \c {repairSound}; an empty \c {repairItem}: it is not repaired. \qcshared */
-    QString repairItem;
-    double repairHealth = 25.0;
-    QString repairSound;
-    /*! Players build it from four blocks of \c {buildBody} in a T standing upright with
-        \c {buildHead} placed on the T's middle last (\c {"build": {"body", "head"}}); empty:
-        it is not built. \qcshared */
-    QString buildBody;
-    QString buildHead;
-
-    bool operator==(const QcGolemDefinition &) const = default;
-};
 
 /*! \brief Data definition of a creature: stats, behaviour, spawning, model and drops. */
 struct QcMobDefinition
@@ -136,7 +80,8 @@ struct QcMobDefinition
         \c {dragon}, decision E-1231), crystals float where they are and heal it (only with
         \c {flying} and \c {crystal}, decision E-1232), bees fly between flowers and their hive
         and sting who angers them (only with \c {hover} and without \c {hostile}, decision
-        E-1280). Server side only. */
+        E-1280), rammers wander like passive ones, leap now and then and ram who comes near (only
+        with \c {ram} and without \c {hostile}, decision E-1506). Server side only. */
     enum class Ai : quint8 {
         Passive, // wanders and flees
         Hostile, // chases players
@@ -150,7 +95,8 @@ struct QcMobDefinition
         Shell, // sits in a shell, opens and shoots
         Dragon, // the boss of the End: flies through blocks in phases
         Crystal, // floats where it is and heals the dragon
-        Bee // flies between flowers and its hive, stings when angry
+        Bee, // flies between flowers and its hive, stings when angry
+        Rammer // wanders, leaps and rams
     };
     /*! Its AI (\c {"ai"}); without the key: Villager for villagers, Hostile for hostile
         creatures, else Passive. */
@@ -183,6 +129,18 @@ struct QcMobDefinition
     std::optional<QcRideDefinition> ride;
     /*! The three-headed boss (\c {"hydra"}, Ai::Hydra, decision E-1125). */
     std::optional<QcHydraDefinition> hydra;
+    /*! How it rams (\c {"ram"}, Ai::Rammer) and leaps far (\c {"leap"}, decision E-1506).
+        Server side only. \qcshared */
+    std::optional<QcRamDefinition> ram;
+    std::optional<QcLeapDefinition> leap;
+    /*! The kind it is a variant of (\c {"variantOf"}, the screaming goat, decision E-1507). */
+    QcMobVariant variant;
+    /*! Damage it takes from frost (QcFrost, decision E-1505) at a time (\c {"frostDamage"},
+        0 to 20; 5 for creatures of fire, 0: it never freezes). Server side only. */
+    double frostDamage = 1.0;
+    /*! Treads on powder snow (\c {"treadsSnow"}, QcPhysics::Steering::treads, decision E-1505).
+        Server side only. */
+    bool treadsSnow = false;
     /*! Its shell (\c {"shell"}, Ai::Shell, decision E-1210). Server side only. */
     std::optional<QcShellDefinition> shell;
     /*! The shade dragon's fight (\c {"dragon"}, Ai::Dragon, decision E-1231). Server side only. */

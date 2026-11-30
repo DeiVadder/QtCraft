@@ -103,6 +103,7 @@ private:
     void readBehaviourFields();
     void readFireFields();
     void readMovementFields();
+    void readSinking(QcJsonFieldReader &sinkReader);
     void readGround();
     void readGrowth(QcJsonFieldReader &growthReader);
     void readFarming();
@@ -450,6 +451,7 @@ void BlockReader::readMovementFields()
         m_reader.fail(u"only blocks that are neither solid nor liquid can slow bodies inside"_s);
     }
 
+    m_reader.nestedObject(u"sinks"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) { readSinking(nested); });
     m_reader.nestedObject(u"surface"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
         m_block.surfaceSpeed = nested.number(u"speed"_s, 1.0, 0.1, 2.0);
         m_block.surfaceJump = nested.number(u"jump"_s, 1.0, 0.1, 2.0);
@@ -468,6 +470,20 @@ void BlockReader::readMovementFields()
             nested.fail(u"a block cannot harden into or next to itself"_s);
         }
     });
+}
+
+// A block bodies sink into (powder snow, decision E-1505).
+void BlockReader::readSinking(QcJsonFieldReader &sinkReader)
+{
+    QcSinkingDefinition &sinking = m_block.sinking;
+    sinking.speed = sinkReader.number(u"speed"_s, 1.0, 0.05, 1.0);
+    sinking.sinkSpeed = sinkReader.number(u"sink"_s, 2.0, 0.1, QcSinkingDefinition::maxSinkSpeed);
+    sinking.climbSpeed = sinkReader.number(u"climb"_s, 0.0, 0.0, QcSinkingDefinition::maxClimbSpeed);
+    sinking.freezes = sinkReader.boolean(u"freezes"_s, false);
+    sinking.bucket = sinkReader.name(u"bucket"_s, m_namespace);
+    if (sinkReader.ok() && (m_block.solid || m_block.liquid || m_block.slowsInside < 1.0)) {
+        sinkReader.fail(u"only a block that is neither solid nor liquid nor slows bodies like a cobweb lets them sink"_s);
+    }
 }
 
 void BlockReader::readGround()
@@ -563,8 +579,14 @@ void BlockReader::readNamedObjects()
     m_reader.nestedObject(u"cauldron"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
         m_block.cauldron.bottle = nested.name(u"bottle"_s, m_namespace);
         m_block.cauldron.bucket = nested.name(u"bucket"_s, m_namespace);
-        if (nested.ok() && (m_block.cauldron.bottle.isEmpty() || m_block.cauldron.bucket.isEmpty())) {
-            nested.fail(u"a cauldron needs 'bottle' and 'bucket'"_s);
+        m_block.cauldron.snow = nested.name(u"snow"_s, m_namespace);
+        m_block.cauldron.snowBucket = nested.name(u"snowBucket"_s, m_namespace);
+        m_block.cauldron.empty = nested.name(u"empty"_s, m_namespace);
+        const QcCauldronDefinition &cauldron = m_block.cauldron;
+        if (nested.ok() && (cauldron.bucket.isEmpty() || (cauldron.bottle.isEmpty() == cauldron.empty.isEmpty()))) {
+            nested.fail(u"a cauldron needs 'bucket' and either 'bottle' or 'empty'"_s);
+        } else if (nested.ok() && cauldron.snow.isEmpty() != cauldron.snowBucket.isEmpty()) {
+            nested.fail(u"a cauldron needs 'snow' and 'snowBucket' together"_s);
         }
     });
     m_reader.nestedObject(u"anchor"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {

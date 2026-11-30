@@ -1,7 +1,8 @@
 {
     "name": "cherry_log",
     "tags": [
-        "logs"
+        "logs",
+        "snaps_goat_horn"
     ],
     "sound": "wood",
     "hardness": 2.0,

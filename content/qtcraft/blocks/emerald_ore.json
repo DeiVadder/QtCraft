@@ -17,5 +17,8 @@
     "textures": {
         "all": "emerald_ore"
     },
-    "silkTouch": true
+    "silkTouch": true,
+    "tags": [
+        "snaps_goat_horn"
+    ]
 }

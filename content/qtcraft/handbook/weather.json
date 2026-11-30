@@ -7,13 +7,17 @@
         "where",
         "thunder",
         "effects",
-        "changing"
+        "changing",
+        "powder_snow"
     ],
     "related": [
         "snow_block",
         "snow_layer",
         "ice",
         "farmland",
-        "fire"
+        "fire",
+        "powder_snow",
+        "powder_snow_bucket",
+        "powder_snow_cauldron"
     ]
 }

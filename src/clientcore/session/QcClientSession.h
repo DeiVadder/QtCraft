@@ -347,6 +347,8 @@ signals:
     void experienceChanged();
     /*! The player's air under water changed (vitals()). */
     void airChanged();
+    /*! The player's frost in powder snow changed (vitals()). */
+    void frostChanged();
     /*! The progress in the adventure guide changed (advancements()). */
     void advancementsChanged();
     /*! The server announced that the local player reached \a advancement just now (the toast). */

@@ -74,7 +74,8 @@ inline constexpr double soulSpeedWearChance = 0.04;
     else 1 (enchantments of \a content). */
 [[nodiscard]] double miningFactor(const QcContentRegistry &content, const QcEquipment &equipment, bool submerged);
 /*! Returns what the enchantments of \a equipment do to the steps of the player who wears it,
-    with the enchantments of \a content. */
+    with the enchantments of \a content, and whether its boots tread on powder snow (decision
+    E-1505). */
 [[nodiscard]] QcWornEnchantments movement(const QcContentRegistry &content, const QcEquipment &equipment);
 
 } // namespace QcArmourEnchanting

@@ -62,7 +62,10 @@ public:
             counts. */
         Fire,
         /*! An explosion (decision E-1472); armoured, and blast protection counts. */
-        Blast
+        Blast,
+        /*! Frost in powder snow (QcFreezing, decision E-1505); unblockable, with its own death
+            message. */
+        Freezing
     };
 
     QcPlayerHealth(QcServerState &state, QcServerSounds &sounds, QcServerInventory &inventory);
@@ -99,6 +102,8 @@ public:
     /*! Drinks the drink \a held by \a client (milk clears the status effects, decision E-500)
         and leaves its container. */
     void drink(QcServerClient &client, const QcItemDefinition &held);
+    /*! Sounds the horn \a held by \a client unless it still rests (decision E-1506). */
+    void soundHorn(QcServerClient &client, const QcItemDefinition &held);
     /*! Sends \a client its health; with \a hurt as a fresh hit from the world yaw \a hurtFrom
         (none: without a direction), so the client tilts the view (decision E-971). */
     void sendHealth(QcServerClient &client, bool hurt = false, std::optional<float> hurtFrom = {});

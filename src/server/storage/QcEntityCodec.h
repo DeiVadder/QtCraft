@@ -98,6 +98,8 @@ enum class Component : quint16 {
     /*! A bee's record (version 1, decision E-1281): whether it has a hive and the hive's cell,
         pollen, stung, crops grown and ticks it stays out of a hive. */
     Bee = 27,
+    /*! The horns a goat lost (version 1, decision E-1506), a byte; only when it lost one. */
+    Horns = 28,
 };
 
 /*! Returns the blob of \a record, names after \a content. */

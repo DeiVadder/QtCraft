@@ -1,0 +1,15 @@
+{
+    "name": "mob.goat.long_jump",
+    "volume": 0.6,
+    "variants": 2,
+    "pitchVariation": 0.1,
+    "layers": [
+        {
+            "wave": "noise",
+            "duration": 0.3,
+            "attack": 0.02,
+            "curve": 1.5,
+            "lowpass": 600
+        }
+    ]
+}

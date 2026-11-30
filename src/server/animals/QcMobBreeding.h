@@ -84,6 +84,8 @@ private:
     void approachPartners(QList<QcCreature> &mobs) const;
     // In love for at least courtshipSeconds and awake.
     bool courting(const QcCreature &mob) const;
+    // Whether both are of one breed (QcMobVariants::breedOf, decision E-1507).
+    bool sameBreed(const QcCreature &one, const QcCreature &other) const;
     // The partner index for mob `index` in love, -1 for none.
     qsizetype partnerOf(const QcBlockAccess &world, const QList<QcCreature> &mobs, qsizetype index) const;
 

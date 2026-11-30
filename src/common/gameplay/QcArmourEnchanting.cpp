@@ -3,6 +3,7 @@
 
 #include "common/gameplay/QcArmourEnchanting.h"
 
+#include "common/content/registry/QcContentRegistry.h"
 #include "common/gameplay/QcEnchanting.h"
 #include "common/gameplay/QcEquipment.h"
 
@@ -108,7 +109,9 @@ QcWornEnchantments movement(const QcContentRegistry &content, const QcEquipment 
     const QcItemStack &feet = equipment.at(QcEquipmentSlot::Feet);
     return {.depthStrider = levelByte(QcEnchanting::levelOf(content, feet, QcEnchantmentEffect::DepthStrider)),
             .soulSpeed = levelByte(QcEnchanting::levelOf(content, feet, QcEnchantmentEffect::SoulSpeed)),
-            .swiftSneak = levelByte(QcEnchanting::levelOf(content, equipment.at(QcEquipmentSlot::Legs), QcEnchantmentEffect::SwiftSneak))};
+            .swiftSneak = levelByte(QcEnchanting::levelOf(content, equipment.at(QcEquipmentSlot::Legs), QcEnchantmentEffect::SwiftSneak)),
+            .treadsPowderSnow = !feet.isEmpty() && content.isValidItem(feet.item)
+                                && content.item(feet.item).tags.contains(QLatin1StringView(QcWornEnchantments::treadTag))};
 }
 
 } // namespace QcArmourEnchanting

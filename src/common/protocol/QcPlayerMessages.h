@@ -244,6 +244,15 @@ struct PlayerAir
     bool submerged = false;
 };
 
+/*! \brief Server -> client: how frozen the receiving player is (decision E-1505), in game ticks
+    (QcFrost), sent only when it changes; the HUD shows a rim of ice. */
+struct PlayerFrost
+{
+    /*! The frost and the frost of a full freeze, in game ticks. \qcshared */
+    qint32 frost = 0;
+    qint32 fullFrost = 0;
+};
+
 /*! \brief Server -> client: the receiving player's experience (decision E-398): his level and
     the points towards the next one, which needs \c {pointsForNext} (QcExperience::pointsForNext,
     sent so the client needs no curve). */

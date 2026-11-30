@@ -47,6 +47,12 @@ private:
     bool useCauldron(QcServerClient &client, QcBlockPos pos, QcBlockId block);
     // Sets the cauldron at `pos` to `level` with a sound, and turns the held item into `item`.
     void changeCauldron(QcServerClient &client, QcBlockPos pos, const QString &level, const QString &item);
+    // What the held item does to a cauldron of powder snow or an empty one that takes it
+    // (decision E-1505); nothing when it does not act on snow.
+    // `levels` are the values of its level.
+    std::optional<bool> useSnow(QcServerClient &client, QcBlockPos pos, QcBlockId block, const QStringList &levels);
+    // Puts the cauldron `block` at `pos` with a sound and turns the held item into `item`.
+    void setCauldron(QcServerClient &client, QcBlockPos pos, QcBlockId block, const QString &item);
     bool putOnCampfire(QcServerClient &client, QcBlockPos pos, QcBlockId block);
     bool putOut(QcServerClient &client, QcBlockPos pos, QcBlockId block);
     // Whether the held item puts out a campfire: a shovel, or a bucket of a liquid that does not burn.

@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [#beacon_base](#tag-qtcraft-beacon_base) · [#beacon_payment](#tag-qtcraft-beacon_payment) · [#fire_resistant](#tag-qtcraft-fire_resistant) · [#flowers](#tag-qtcraft-flowers) · [#shell_boxes](#tag-qtcraft-shell_boxes) · [#wooden_slabs](#tag-qtcraft-wooden_slabs) · [Beliebige Bretter](#tag-qtcraft-planks) · [Beliebige glasierte Terrakotta](#tag-qtcraft-glazed_terracotta) · [Beliebige Terrakotta](#tag-qtcraft-terracotta) · [Beliebige Wolle](#tag-qtcraft-wool) · [Beliebiger Chunk-Lader](#tag-qtcraft-chunk_loaders) · [Beliebiger Farbstoff](#tag-qtcraft-dyes) · [Beliebiger Pfeil](#tag-qtcraft-arrows) · [Beliebiger Stamm oder beliebiges Holz](#tag-qtcraft-logs) · [Beliebiges Bett](#tag-qtcraft-beds) · [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](#tag-qtcraft-stone_crafting_materials) · [Kohle oder Holzkohle](#tag-qtcraft-coals) · [Pfeil, den Unendlichkeit behält](#tag-qtcraft-infinite_arrows) · [Seelensand oder Seelenerde](#tag-qtcraft-soul_blocks)
+**QtCraft:** [#beacon_base](#tag-qtcraft-beacon_base) · [#beacon_payment](#tag-qtcraft-beacon_payment) · [#fire_resistant](#tag-qtcraft-fire_resistant) · [#flowers](#tag-qtcraft-flowers) · [#shell_boxes](#tag-qtcraft-shell_boxes) · [#snaps_goat_horn](#tag-qtcraft-snaps_goat_horn) · [#treads_powder_snow](#tag-qtcraft-treads_powder_snow) · [#wards_off_frost](#tag-qtcraft-wards_off_frost) · [#wooden_slabs](#tag-qtcraft-wooden_slabs) · [Beliebige Bretter](#tag-qtcraft-planks) · [Beliebige glasierte Terrakotta](#tag-qtcraft-glazed_terracotta) · [Beliebige Terrakotta](#tag-qtcraft-terracotta) · [Beliebige Wolle](#tag-qtcraft-wool) · [Beliebiger Chunk-Lader](#tag-qtcraft-chunk_loaders) · [Beliebiger Farbstoff](#tag-qtcraft-dyes) · [Beliebiger Pfeil](#tag-qtcraft-arrows) · [Beliebiger Stamm oder beliebiges Holz](#tag-qtcraft-logs) · [Beliebiges Bett](#tag-qtcraft-beds) · [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](#tag-qtcraft-stone_crafting_materials) · [Kohle oder Holzkohle](#tag-qtcraft-coals) · [Pfeil, den Unendlichkeit behält](#tag-qtcraft-infinite_arrows) · [Seelensand oder Seelenerde](#tag-qtcraft-soul_blocks)
 
 ## QtCraft
 
@@ -69,6 +69,42 @@ Rezepte, die diese Gruppe verlangen, nehmen jedes ihrer Items.
 **Wird verwendet für**
 
 [Blaue Schalenkiste](blocks.md#block-qtcraft-blue_shell_box), [Braune Schalenkiste](blocks.md#block-qtcraft-brown_shell_box), [Gelbe Schalenkiste](blocks.md#block-qtcraft-yellow_shell_box), [Graue Schalenkiste](blocks.md#block-qtcraft-gray_shell_box), [Grüne Schalenkiste](blocks.md#block-qtcraft-green_shell_box), [Hellblaue Schalenkiste](blocks.md#block-qtcraft-light_blue_shell_box), [Hellgraue Schalenkiste](blocks.md#block-qtcraft-light_gray_shell_box), [Hellgrüne Schalenkiste](blocks.md#block-qtcraft-lime_shell_box), [Magentafarbene Schalenkiste](blocks.md#block-qtcraft-magenta_shell_box), [Orangefarbene Schalenkiste](blocks.md#block-qtcraft-orange_shell_box), [Rosafarbene Schalenkiste](blocks.md#block-qtcraft-pink_shell_box), [Rote Schalenkiste](blocks.md#block-qtcraft-red_shell_box), [Schwarze Schalenkiste](blocks.md#block-qtcraft-black_shell_box), [Türkise Schalenkiste](blocks.md#block-qtcraft-cyan_shell_box), [Violette Schalenkiste](blocks.md#block-qtcraft-purple_shell_box), [Weiße Schalenkiste](blocks.md#block-qtcraft-white_shell_box)
+
+### <a id="tag-qtcraft-snaps_goat_horn"></a>#snaps_goat_horn
+
+Rezepte, die diese Gruppe verlangen, nehmen jedes ihrer Items.
+
+| | |
+|---|---|
+| ID | `#qtcraft:snaps_goat_horn` |
+
+**Items dieser Gruppe**
+
+[Birkenstamm](blocks.md#block-qtcraft-birch_log), [Dschungelstamm](blocks.md#block-qtcraft-jungle_log), [Eichenstamm](blocks.md#block-qtcraft-oak_log), [Eisenerz](blocks.md#block-qtcraft-iron_ore), [Fichtenstamm](blocks.md#block-qtcraft-spruce_log), [Kirschstamm](blocks.md#block-qtcraft-cherry_log), [Kupfererz](blocks.md#block-qtcraft-copper_ore), [Packeis](blocks.md#block-qtcraft-packed_ice), [Smaragderz](blocks.md#block-qtcraft-emerald_ore), [Stein](blocks.md#block-qtcraft-stone), [Steinkohle](blocks.md#block-qtcraft-coal_ore)
+
+### <a id="tag-qtcraft-treads_powder_snow"></a>#treads_powder_snow
+
+Rezepte, die diese Gruppe verlangen, nehmen jedes ihrer Items.
+
+| | |
+|---|---|
+| ID | `#qtcraft:treads_powder_snow` |
+
+**Items dieser Gruppe**
+
+[Lederstiefel](tools.md#item-qtcraft-leather_boots)
+
+### <a id="tag-qtcraft-wards_off_frost"></a>#wards_off_frost
+
+Rezepte, die diese Gruppe verlangen, nehmen jedes ihrer Items.
+
+| | |
+|---|---|
+| ID | `#qtcraft:wards_off_frost` |
+
+**Items dieser Gruppe**
+
+[Lederhose](tools.md#item-qtcraft-leather_leggings), [Lederkappe](tools.md#item-qtcraft-leather_helmet), [Lederstiefel](tools.md#item-qtcraft-leather_boots), [Lederwams](tools.md#item-qtcraft-leather_chestplate)
 
 ### <a id="tag-qtcraft-wooden_slabs"></a>#wooden_slabs
 

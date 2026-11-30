@@ -289,6 +289,9 @@ void QcClientSession::onVitalsChanged(QcClientVitals::Change change)
         }
         emit airChanged();
         break;
+    case QcClientVitals::Change::Frost:
+        emit frostChanged();
+        break;
     case QcClientVitals::Change::None:
         break;
     }

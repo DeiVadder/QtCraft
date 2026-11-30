@@ -6,6 +6,7 @@
 #include "common/content/blocks/QcBlockDefinition.h"
 #include "common/core/QcBlockPos.h"
 
+#include <limits>
 #include <optional>
 
 class QcContentRegistry;
@@ -37,4 +38,9 @@ public:
         Q_UNUSED(chunk);
         return ~quint32{0};
     }
+    /*! Returns the height at or below which the tops of blocks that bodies sink into (powder
+        snow, QcSinkingDefinition) bear the body moving among them, as full blocks (decision
+        E-1505): a view of a world for a body that treads on them (QcTreadingWorld) answers its
+        feet; a world itself answers -infinity, bodies sink into every such block. */
+    [[nodiscard]] virtual double treadHeight() const { return -std::numeric_limits<double>::infinity(); }
 };

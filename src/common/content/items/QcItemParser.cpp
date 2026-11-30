@@ -306,6 +306,13 @@ void ItemReader::parseBaseFields()
                                          .cooldownSeconds = nested.number(u"cooldownSeconds"_s, 1.0, 0.0, 60.0),
                                          .sound = nested.name(u"sound"_s, m_namespace)};
     });
+    m_reader.nestedObject(u"horn"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
+        m_item.horn = QcHornDefinition{.sound = nested.name(u"sound"_s, m_namespace),
+                                       .cooldownSeconds = nested.number(u"cooldownSeconds"_s, 7.0, 0.0, 60.0)};
+    });
+    if (m_item.horn && (m_item.horn->sound.isEmpty() || m_item.food > 0)) {
+        m_reader.fail(u"'horn' needs a 'sound' and no 'food'"_s);
+    }
     if (m_item.teleports && m_item.food <= 0) {
         m_reader.fail(u"'teleports' needs 'food'"_s);
     }

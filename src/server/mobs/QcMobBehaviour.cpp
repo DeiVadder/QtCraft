@@ -52,6 +52,7 @@ QcMobBehaviour::QcMobBehaviour(std::shared_ptr<const QcContentRegistry> content,
     , m_hostile(m_random, m_paths)
     , m_archers(*m_content, m_random, m_paths)
     , m_golems(m_random, m_paths)
+    , m_rammers(m_random, m_paths)
     , m_neutral(m_random, m_paths)
     , m_guardians(m_random, m_paths)
     , m_tamePassive(m_random, m_paths, m_passive)
@@ -102,6 +103,9 @@ QcMobBehaviour::QcMobBehaviour(std::shared_ptr<const QcContentRegistry> content,
             break;
         case QcMobDefinition::Ai::Bee:
             m_brains.push_back(&m_bees);
+            break;
+        case QcMobDefinition::Ai::Rammer:
+            m_brains.push_back(&m_rammers);
             break;
         }
         // A tameable kind (passive or neutral, QcMobReader) thinks tame or wild (decision E-480).
@@ -257,6 +261,8 @@ QcPhysics::Steering QcMobBehaviour::adjusted(const QcCreature &mob, const QcMobD
     }
     // Slimes move by hops (decision E-1055).
     steering.jump = steering.jump || (definition.hops && steering.wish.length() > 0.0);
+    // Small creatures tread on powder snow (decision E-1505).
+    steering.treads = steering.treads || definition.treadsSnow;
 
     // A diver swims up only towards the player it chases when he is above it (decision E-838).
     if (definition.abilities.dives && mob.motion.inWater && mob.chasing != 0 && context.players) {

@@ -114,5 +114,6 @@
         }
     ],
     "drops": [],
-    "experience": 5
+    "experience": 5,
+    "treadsSnow": true
 }

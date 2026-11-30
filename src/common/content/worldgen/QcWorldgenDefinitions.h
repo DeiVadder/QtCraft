@@ -176,6 +176,10 @@ struct QcBiomeDefinition
         nether (decision E-1047) 0 chooses column by column; on the land of the overworld
         (decision E-1462) 0 takes 8 blocks. */
     double patchScale = 0.0;
+    /*! How many blocks deep the land patches of \c {surfacePatches} go, the surface block
+        included (\c {"patchDepth"}, 1 to 8; powder snow, decision E-1505); below them the soil
+        goes on as usual. */
+    int patchDepth = 1;
     /*! The chance in [0, 1] that a tree of the biome with a nest block gets its bee nest
         (\c {"beeNests"}, decision E-1282). */
     double beeNests = 0.0;

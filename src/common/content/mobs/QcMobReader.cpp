@@ -414,6 +414,7 @@ QcResult<QcMobDefinition> QcMobReader::read()
     parseFamily();
     parseBoss();
     parseEndTraits();
+    parseMountainTraits();
     if (m_reader.ok() && (m_mob.ai == QcMobDefinition::Ai::Drifter) != (m_mob.hover && m_json.contains(u"drift"_s))) {
         m_reader.fail(u"the drifter AI goes with 'hover' and 'drift', and 'drift' with it"_s);
     }
@@ -454,11 +455,12 @@ void QcMobReader::parseAi()
     static const QHash<QString, Ai> names = {
         {u"passive"_s, Ai::Passive}, {u"hostile"_s, Ai::Hostile}, {u"villager"_s, Ai::Villager}, {u"archer"_s, Ai::Archer},
         {u"neutral"_s, Ai::Neutral}, {u"golem"_s, Ai::Golem}, {u"guardian"_s, Ai::Guardian}, {u"drifter"_s, Ai::Drifter},
-        {u"hydra"_s, Ai::Hydra}, {u"shell"_s, Ai::Shell}, {u"dragon"_s, Ai::Dragon}, {u"crystal"_s, Ai::Crystal}, {u"bee"_s, Ai::Bee}};
+        {u"hydra"_s, Ai::Hydra}, {u"shell"_s, Ai::Shell}, {u"dragon"_s, Ai::Dragon}, {u"crystal"_s, Ai::Crystal}, {u"bee"_s, Ai::Bee},
+        {u"rammer"_s, Ai::Rammer}};
     const Ai fallback = m_mob.villager ? Ai::Villager : m_mob.hostile ? Ai::Hostile : Ai::Passive;
     const QString name = m_reader.string(u"ai"_s, names.key(fallback));
     if (!names.contains(name)) {
-        m_reader.fail(u"'ai' must be passive, hostile, villager, archer, neutral, golem, guardian, drifter, hydra, shell, dragon, crystal or bee"_s);
+        m_reader.fail(u"'ai' must be passive, hostile, villager, archer, neutral, golem, guardian, drifter, hydra, shell, dragon, crystal, bee or rammer"_s);
         return;
     }
 

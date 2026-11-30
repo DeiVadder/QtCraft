@@ -30,6 +30,9 @@ public:
         \a surface itself under water, on beaches, river banks and steep rock, else the biome's
         subsurface. */
     [[nodiscard]] QcBlockId subsurface(const QcTerrainColumn &column, QcBlockId surface) const;
+    /*! Returns how many blocks deep the \a surface block of \a column goes: its biome's patch
+        depth for a land patch (powder snow, decision E-1505), else 1. */
+    [[nodiscard]] int patchDepth(const QcTerrainColumn &column, QcBlockId surface) const;
 
 private:
     using Biome = QcTerrainDefinitions::Biome;

@@ -668,6 +668,7 @@ Light armour stitched from leather; wears out quickly.
 | Armour points | +1: [Armour](tables.md#table-armour) |
 | Set | Leather armour |
 | Durability | 65 hits |
+| Groups | [#wards_off_frost](tags.md#tag-qtcraft-wards_off_frost), [#treads_powder_snow](tags.md#tag-qtcraft-treads_powder_snow) |
 
 **How to make it**
 
@@ -690,6 +691,7 @@ Light armour stitched from leather; wears out quickly.
 | Armour points | +1: [Armour](tables.md#table-armour) |
 | Set | Leather armour |
 | Durability | 55 hits |
+| Groups | [#wards_off_frost](tags.md#tag-qtcraft-wards_off_frost) |
 
 **How to make it**
 
@@ -712,6 +714,7 @@ Light armour stitched from leather; wears out quickly.
 | Armour points | +2: [Armour](tables.md#table-armour) |
 | Set | Leather armour |
 | Durability | 75 hits |
+| Groups | [#wards_off_frost](tags.md#tag-qtcraft-wards_off_frost) |
 
 **How to make it**
 
@@ -735,6 +738,7 @@ Light armour stitched from leather; wears out quickly.
 | Armour points | +3: [Armour](tables.md#table-armour) |
 | Set | Leather armour |
 | Durability | 80 hits |
+| Groups | [#wards_off_frost](tags.md#tag-qtcraft-wards_off_frost) |
 
 **How to make it**
 

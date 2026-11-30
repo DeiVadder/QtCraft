@@ -327,6 +327,7 @@ namespace QcWorldgenParser {
     biome.rockBlock = reader.name(u"rock"_s, packNamespace);
     biome.rockBandBlock = reader.name(u"rockBand"_s, packNamespace);
     biome.patchScale = reader.number(u"patchScale"_s, 0.0, 0.0, 256.0);
+    biome.patchDepth = reader.integer(u"patchDepth"_s, 1, 1, 8);
     biome.delta = reader.boolean(u"delta"_s, false);
     biome.deltaBiome = reader.name(u"deltaBiome"_s, packNamespace);
     if (biome.river && biome.delta) {

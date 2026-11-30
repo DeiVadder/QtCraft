@@ -108,6 +108,11 @@ void encode(QDataStream &stream, QcMsg::PlayerAir m)
     stream << m.air << m.maxAir << m.submerged;
 }
 
+void encode(QDataStream &stream, QcMsg::PlayerFrost m)
+{
+    stream << m.frost << m.fullFrost;
+}
+
 void encode(QDataStream &stream, QcMsg::PlayerExperience m)
 {
     stream << m.level << m.points << m.pointsForNext;
@@ -321,6 +326,16 @@ void encode(QDataStream &stream, QcMsg::DrawLauncher m)
     stream >> m.air >> m.maxAir >> m.submerged;
     if (m.maxAir <= 0 || m.maxAir > 100000 || m.air < 0 || m.air > m.maxAir) {
         return qcError(u"Invalid air value"_s);
+    }
+    return m;
+}
+
+[[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::PlayerFrost>, QDataStream &stream)
+{
+    QcMsg::PlayerFrost m;
+    stream >> m.frost >> m.fullFrost;
+    if (m.fullFrost <= 0 || m.fullFrost > 100000 || m.frost < 0 || m.frost > m.fullFrost) {
+        return qcError(u"Invalid frost value"_s);
     }
     return m;
 }

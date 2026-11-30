@@ -1,0 +1,15 @@
+{
+    "name": "mob.goat.milk",
+    "volume": 0.5,
+    "variants": 2,
+    "pitchVariation": 0.1,
+    "layers": [
+        {
+            "wave": "noise",
+            "duration": 0.35,
+            "attack": 0.02,
+            "curve": 1.5,
+            "lowpass": 900
+        }
+    ]
+}

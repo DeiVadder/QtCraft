@@ -15,7 +15,8 @@
         "cows_and_fish",
         "squids",
         "pets",
-        "limits"
+        "limits",
+        "goats"
     ],
     "related": [
         "zombie",
@@ -66,6 +67,9 @@
         "ember_dust",
         "charred_skull",
         "saddle",
-        "fungus_on_a_stick"
+        "fungus_on_a_stick",
+        "goat",
+        "screaming_goat",
+        "goat_horn"
     ]
 }

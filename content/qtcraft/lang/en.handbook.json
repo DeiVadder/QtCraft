@@ -1912,5 +1912,9 @@
     "handbook.sound.tuff": "tuff",
     "block.qtcraft.granite.description": "Reddish speckled rock. In the large copper veins it lies between the ore.",
     "handbook.fact.inDeepslate": "In deepslate",
-    "handbook.fact.mostAt": "Most often at"
+    "handbook.fact.mostAt": "Most often at",
+    "chapter.qtcraft.creatures.goats.title": "Goats",
+    "chapter.qtcraft.creatures.goats.text": "Goats live on snowy slopes and the jagged and icy peaks, in groups of up to three. Now and then a goat leaps far, up to five blocks across and up or down, to a place where it can stand. Every half minute to five minutes it lowers its head at the nearest player or creature of another kind four to seven blocks away, waits a second and charges: a hit deals two points of damage (one from a kid) and throws the target far back. A goat that charges into stone, ore, packed ice or a log breaks off one of its two horns. A goat horn sounds far over the mountains with the use button and rests seven seconds before it sounds again. Goats are milked with a bucket like cows, fall in love with wheat, and one in fifty is a screaming goat, which rams much more often and breeds with the others.",
+    "chapter.qtcraft.weather.powder_snow.title": "Powder snow",
+    "chapter.qtcraft.weather.powder_snow.text": "Patches of powder snow lie two blocks deep on snowy slopes and in spruce groves. It looks like snow but bears nothing: a body sinks in at a little over two metres a second, moves at less than half its speed and takes no fall damage there. Inside it the cold creeps in: after seven seconds a rim of ice covers the view and the frost deals a point of damage every two seconds; out of the snow it thaws twice as fast. Any piece of leather armour keeps the frost away. Leather boots also let you walk on top of it (sneak to sink in) and climb out by jumping or walking against a wall. Fiery creatures suffer five times the frost, strays none, and silverfish and shade mites walk on top. An empty bucket takes a block of powder snow; snow falling on a cauldron fills it with powder snow now and then."
 }

@@ -244,6 +244,8 @@ void encode(QDataStream &stream, QcMsg::DropItem m);
 void encode(QDataStream &stream, QcMsg::PlayerFood m);
 /*! Writes the payload of \a m (QcMsg::PlayerAir) to \a stream. */
 void encode(QDataStream &stream, QcMsg::PlayerAir m);
+/*! Writes the payload of \a m (QcMsg::PlayerFrost) to \a stream. */
+void encode(QDataStream &stream, QcMsg::PlayerFrost m);
 /*! Writes the payload of \a m (QcMsg::PlayerExperience) to \a stream. */
 void encode(QDataStream &stream, QcMsg::PlayerExperience m);
 /*! Writes the payload of \a m (QcMsg::GameMode) to \a stream. */
@@ -290,6 +292,8 @@ void encode(QDataStream &stream, QcMsg::ThrowItem m);
 [[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::PlayerFood>, QDataStream &stream);
 /*! Returns the QcMsg::PlayerAir read from \a stream, or why it is invalid. */
 [[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::PlayerAir>, QDataStream &stream);
+/*! Returns the QcMsg::PlayerFrost read from \a stream, or why it is invalid. */
+[[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::PlayerFrost>, QDataStream &stream);
 /*! Returns the QcMsg::PlayerExperience read from \a stream, or why it is invalid. */
 [[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::PlayerExperience>, QDataStream &stream);
 /*! Returns the QcMsg::GameMode read from \a stream, or why it is invalid. */

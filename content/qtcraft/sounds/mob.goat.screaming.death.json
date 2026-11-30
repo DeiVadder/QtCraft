@@ -1,0 +1,19 @@
+{
+    "name": "mob.goat.screaming.death",
+    "volume": 0.8,
+    "variants": 1,
+    "pitchVariation": 0.15,
+    "layers": [
+        {
+            "wave": "saw",
+            "duration": 1.1,
+            "frequency": 760,
+            "endFrequency": 360,
+            "attack": 0.02,
+            "curve": 1.3,
+            "lowpass": 3000,
+            "tremoloRate": 22,
+            "tremoloDepth": 0.45
+        }
+    ]
+}

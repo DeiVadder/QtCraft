@@ -35,6 +35,7 @@ target_sources(qc_common PRIVATE
     content/blockbehaviour/QcSignalDefinition.h
     content/blockbehaviour/QcSignalLinks.h content/blockbehaviour/QcSignalLinks.cpp
     content/blockbehaviour/QcSignalParser.h content/blockbehaviour/QcSignalParser.cpp
+    content/blockbehaviour/QcSinkingDefinition.h
     content/blockbehaviour/QcSpawnerContent.h content/blockbehaviour/QcSpawnerContent.cpp
     content/blockbehaviour/QcSpawnerDefinition.h
     content/blockbehaviour/QcSpawnerParser.h content/blockbehaviour/QcSpawnerParser.cpp
@@ -79,6 +80,7 @@ target_sources(qc_common PRIVATE
     content/items/QcHoldDisplay.h content/items/QcHoldDisplay.cpp
     content/items/QcHoldParser.h content/items/QcHoldParser.cpp
     content/items/QcHoldSerializer.h content/items/QcHoldSerializer.cpp
+    content/items/QcHornDefinition.h
     content/items/QcItemDefinition.h content/items/QcItemDefinition.cpp
     content/items/QcItemParser.h content/items/QcItemParser.cpp
     content/items/QcItemSerializer.h content/items/QcItemSerializer.cpp
@@ -98,18 +100,22 @@ target_sources(qc_common PRIVATE
     content/mobs/QcBarterDefinition.h
     content/mobs/QcBossBarDefinition.h
     content/mobs/QcDragonDefinition.h
+    content/mobs/QcGolemDefinition.h
     content/mobs/QcHydraDefinition.h
+    content/mobs/QcMobAbilities.h
     content/mobs/QcMobDefinition.h
     content/mobs/QcMobDrinkDefinition.h
     content/mobs/QcMobHitbox.h content/mobs/QcMobHitbox.cpp
     content/mobs/QcMobJoint.h
     content/mobs/QcMobParser.h content/mobs/QcMobParser.cpp
     content/mobs/QcMobPart.h
-    content/mobs/QcMobReader.h content/mobs/QcMobReader.cpp content/mobs/QcMobReaderBoss.cpp content/mobs/QcMobReaderDragon.cpp content/mobs/QcMobReaderJoints.cpp content/mobs/QcMobReaderShell.cpp content/mobs/QcMobReaderTraits.cpp
+    content/mobs/QcMobReader.h content/mobs/QcMobReader.cpp content/mobs/QcMobReaderBoss.cpp content/mobs/QcMobReaderDragon.cpp content/mobs/QcMobReaderJoints.cpp content/mobs/QcMobReaderMountain.cpp content/mobs/QcMobReaderShell.cpp content/mobs/QcMobReaderTraits.cpp
     content/mobs/QcMobSerializer.h content/mobs/QcMobSerializer.cpp
     content/mobs/QcMobTraits.h
     content/mobs/QcMobTraitsContent.h content/mobs/QcMobTraitsContent.cpp
+    content/mobs/QcMobVariants.h content/mobs/QcMobVariants.cpp
     content/mobs/QcModelDefinition.h
+    content/mobs/QcRamDefinition.h
     content/mobs/QcShellDefinition.h
     content/mobs/QcSpawnWeights.h content/mobs/QcSpawnWeights.cpp
 )
@@ -273,6 +279,7 @@ target_sources(qc_common PRIVATE
     gameplay/QcEnchantingTable.h gameplay/QcEnchantingTable.cpp
     gameplay/QcEquipment.h gameplay/QcEquipment.cpp
     gameplay/QcExperience.h gameplay/QcExperience.cpp
+    gameplay/QcFrost.h gameplay/QcFrost.cpp
     gameplay/QcGameMode.h gameplay/QcGameMode.cpp
     gameplay/QcGlintRule.h gameplay/QcGlintRule.cpp
     gameplay/QcGrindstone.h gameplay/QcGrindstone.cpp
@@ -342,6 +349,7 @@ target_sources(qc_common PRIVATE
     physics/QcPlayerInput.h
     physics/QcPose.h physics/QcPose.cpp
     physics/QcRaycast.h physics/QcRaycast.cpp
+    physics/QcSinking.h physics/QcSinking.cpp
     physics/QcSpawnGround.h physics/QcSpawnGround.cpp
     physics/QcWallSlide.h physics/QcWallSlide.cpp
 )

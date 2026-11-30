@@ -58,9 +58,12 @@ bool QcServerKitchen::useCauldron(QcServerClient &client, QcBlockPos pos, QcBloc
     }
 
     const QStringList &levels = property->values;
+    if (const std::optional<bool> snow = useSnow(client, pos, block, levels)) {
+        return *snow;
+    }
     const qsizetype level = levels.indexOf(content.property(block, u"level"_s));
     const qsizetype top = levels.size() - 1;
-    if (held->bottles && level > 0) {
+    if (held->bottles && level > 0 && !cauldron.bottle.isEmpty()) {
         changeCauldron(client, pos, levels[level - 1], cauldron.bottle);
     } else if (held->name == cauldron.bottle && level >= 0 && level < top) {
         changeCauldron(client, pos, levels[level + 1], held->emptiesTo);
@@ -79,10 +82,46 @@ bool QcServerKitchen::useCauldron(QcServerClient &client, QcBlockPos pos, QcBloc
     return true;
 }
 
+std::optional<bool> QcServerKitchen::useSnow(QcServerClient &client, QcBlockPos pos, QcBlockId block, const QStringList &levels)
+{
+    const QcContentRegistry &content = m_state.content();
+    const QcItemDefinition *held = m_state.heldItem(client);
+    if (!held) {
+        return std::nullopt;
+    }
+    const QcCauldronDefinition &cauldron = content.block(block).cauldron;
+    const qsizetype level = levels.indexOf(content.property(block, u"level"_s));
+
+    // An empty bucket takes a full cauldron of powder snow, which becomes an empty cauldron.
+    if (!cauldron.empty.isEmpty()) {
+        const std::optional<QcBlockId> empty = content.blockId(cauldron.empty);
+        if (held->scoops && level == levels.size() - 1 && empty) {
+            setCauldron(client, pos, *empty, cauldron.bucket);
+            return true;
+        }
+        return false;
+    }
+
+    // A bucket of powder snow fills an empty cauldron.
+    const std::optional<QcBlockId> snow = cauldron.snow.isEmpty() ? std::nullopt : content.blockId(cauldron.snow);
+    if (!snow || held->name != cauldron.snowBucket || level != 0) {
+        return std::nullopt;
+    }
+    const QcBlockProperty *snowLevels = content.block(*snow).property(u"level"_s);
+    const QcBlockId full = snowLevels ? content.withProperty(*snow, u"level"_s, snowLevels->values.last()) : *snow;
+    setCauldron(client, pos, full, held->emptiesTo);
+    return true;
+}
+
 void QcServerKitchen::changeCauldron(QcServerClient &client, QcBlockPos pos, const QString &level, const QString &item)
 {
     const std::optional<QcBlockId> block = m_state.world().blockAt(pos);
-    m_blocks.setAndBroadcast(pos, m_state.content().withProperty(block.value_or(qcAirBlockId), u"level"_s, level));
+    setCauldron(client, pos, m_state.content().withProperty(block.value_or(qcAirBlockId), u"level"_s, level), item);
+}
+
+void QcServerKitchen::setCauldron(QcServerClient &client, QcBlockPos pos, QcBlockId block, const QString &item)
+{
+    m_blocks.setAndBroadcast(pos, block);
     m_sounds.play(QString::fromLatin1(QcSoundKeys::bucketFill), {pos.x + 0.5, pos.y + 0.5, pos.z + 0.5});
     // Creative players keep what they hold, like the items they place.
     if (!client.rules().infiniteItems) {

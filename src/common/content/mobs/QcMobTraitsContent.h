@@ -41,6 +41,8 @@ struct Resolved
     std::optional<QcFamilyDefinition> family;
     /*! The kinds it hunts (QcMobDefinition::huntKinds); unknown names are left out. */
     QList<QcCreatureKindId> huntKinds;
+    /*! The variant (decision E-1507) with the kind it comes from; empty if that kind is unknown. */
+    QcMobVariant variant;
     /*! The warnings of all traits, in the order of the traits above. */
     QStringList warnings;
 };

@@ -442,5 +442,6 @@
             }
         }
     ],
-    "experience": 10
+    "experience": 10,
+    "frostDamage": 5.0
 }

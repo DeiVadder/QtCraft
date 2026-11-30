@@ -8780,3 +8780,84 @@ Werte (Quelle überall: das Vorbild, Java 1.21, `VillagerTrades.LIBRARIAN`, aus 
 - **Neu aufgenommen:** `test_generator_versions` Version 4 (darwin-arm64; alle neun Reihen, Versionen 1–3 unverändert); `test_texture_base_hash` (darwin-arm64, neue Texturen); `test_village_plan_hash` Seeds 42/7/20261017 mit 152/152/161 statt 150/151/161 Dörfern (der Kirschhain liegt tiefer als Schneehang und Hain, dort finden einige Dörfer Platz; Hashes neu).
 - **Geänderte Tests:** `test_building` (Kirsche in den Holzlisten), `test_handbook` (Kirschbretter in der Gruppe der Bretter), `test_silverfish` (Kirschhain in der Liste der Gebirgsbiome). Neu: `test_cherry_grove`, `test_pink_petals`.
 - **Bilder zur Abnahme:** `docs/screenshots/100-3-grove.jpg` (Hain von oben, Seed 42 bei 0 −448), `100-3-tree.jpg` (Baum der Vorführwelt), `100-3-petals.jpg` (Blütenblätter 1–4), `100-3-wood-set.jpg` (Station).
+
+## E-1505 Pulverschnee: Einsinken, Frost, Lederstiefel (Paket 100.4) — `QcSinkingDefinition`, `QcSinking`, `QcTreadingWorld`, `QcFrost`, `QcFreezing`, `QcMsg::PlayerFrost`, `FrostOverlay.qml` — `QcEntityMotion::step`, `QcBlockAccess::treadHeight`, `QcArmourEnchanting::movement`, `QcPlayerHealth::DamageKind::Freezing`, `QcProtocol::version`
+
+- **Block:** `powder_snow` ist nicht fest, aber undurchsichtig (voller Würfel), ohne Item und ohne Drops (Vorbild: nur mit dem Eimer zu holen). Neues Feld `"sinks"` an Blöcken, die weder fest noch flüssig sind (`QcSinkingDefinition`): `speed`, `sink`, `climb` gehen an den Client (die Vorhersage rechnet dieselbe Physik), `freezes` und `bucket` bleiben auf dem Server. Ein Block mit `sinks` hält Spawns fern wie `slowsInside`.
+- **Physik** (gemeinsam, `QcEntityMotion::step`): im Block Geschwindigkeit × `speed`, Fallen höchstens `sink` m/s, kein Fallschaden (wie `slowsInside`). Wer darauf tritt (`Steering::treads`: Stiefel mit dem Item-Tag `qtcraft:treads_powder_snow`, Wesen mit `"treadsSnow"`), sieht die Welt durch `QcTreadingWorld`: Pulverschneezellen bis zur Fußhöhe zu Beginn des Schritts haben eine volle Kollisionsbox (`QcBlockAccess::treadHeight`, Vorbild `PowderSnowBlock.getCollisionShape` mit `isAbove`); schleichend sinkt man ein (`keepsToEdges`). Im Block klettert ein Treter mit `climb` m/s, wenn er springt oder gegen eine Wand läuft.
+- **Frost** (`QcFrost`, Server, nicht gespeichert): +1 je Tick in einem Block mit `freezes`, sonst −2; voll nach 140 Ticks, dann alle 40 Ticks ein Treffer. Spieler: 1 Punkt, `DamageKind::Freezing` (rüstungsdurchdringend, eigene Todesnachricht „%1 froze to death“). Jedes Teil mit dem Tag `qtcraft:wards_off_frost` (alle Lederteile) verhindert das Frieren. Kreativ, Zuschauer und Tote frieren nicht; Wiederbeleben taut. Wesen: Schaden `frostDamage` der Art (Standard 1; feurige Arten 5, Eiswanderer 0 = friert nicht).
+- **Protokoll 126 (next free):** `PlayerFrost {frost, fullFrost}` Server → Client, nur wenn sich der Rand um 4 Ticks ändert oder 0/voll erreicht (`QcFreezing::differs`), dazu die Sinkwerte in der Block-Serialisierung. **Hinweis:** 101.2 (PC) nimmt womöglich auch 126; beim Mergen neu nummerieren.
+- **HUD:** `FrostOverlay.qml`, ein Eisrand von den vier Kanten (Farbe `frost` der Palette), Deckkraft = Anteil des Frosts, voll gefroren breiter. `QcPlayerController::frost`.
+
+| Wert | alt | neu | Quelle |
+|---|---|---|---|
+| Geschwindigkeit im Block | – | 0,4 | Vorbild `makeStuckInBlock(0.9, 1.5, 0.9)` je Tick bei Bewegung, die jeden Tick neu beschleunigt; auf unsere Physik (Ziel-Geschwindigkeit statt Impuls) umgerechnet etwa 0,4 (eigene Umrechnung) |
+| Sinkgeschwindigkeit | – | 2,35 m/s | Vorbild 1,5 × Fall pro Tick bei Endgeschwindigkeit im Block ≈ 0,1176 Blöcke/Tick |
+| Klettern mit Lederstiefeln | – | 6 m/s | Vorbild `0.3` Blöcke/Tick beim Springen/an der Wand (`LivingEntity.handleOnClimbable` mit Pulverschnee) |
+| Frost bis voll | – | 140 Ticks | Vorbild `getTicksRequiredToFreeze` 140 |
+| Auftauen | – | 2 je Tick | Vorbild `ticksFrozen − 2` außerhalb |
+| Frostschaden Spieler | – | 1 alle 40 Ticks | Vorbild `FREEZE` 1 alle 40 Ticks (`tickCount % 40`); hier alle 40 Ticks seit „voll“ |
+| Frostschaden feurige Wesen | – | 5 | Vorbild `freeze_hurts_extra_types` (Lohe, Magmawürfel, Schreiter): 5 |
+| Eiswanderer (Stray) | – | 0 | Vorbild `freeze_immune_entity_types` |
+| Treter unter den Wesen | – | Silberfisch, Schattenmilbe | Vorbild `powder_snow_walkable_mobs` (Kaninchen, Endermite, Silberfisch, Fuchs; unsere Entsprechungen) |
+| Schutz | – | jedes Lederteil | Vorbild `freeze_immune_wearables` |
+| Senden | – | ab 4 Ticks Änderung | eigene (der Rand ist eine Fläche, 4 Ticks ≈ 3 %) |
+| Fleckenanteil Schneehang / Hain | – | 0,12 / 0,08 | eigene (Vorbild: Oberflächenregel mit Rausch, ähnlich häufig) |
+| Fleckentiefe | – | 2 Blöcke | eigene (Vorbild bis mehrere Blöcke; 2 reicht, dass ein Spieler ganz versinkt, und man kommt springend noch heraus) |
+
+- **Abweichungen:** keine Verlangsamung des Spielers durch Frost und keine Umwandlung Skelett → Eiswanderer; kein weißer Schleier, wenn die Augen im Pulverschnee sind (nur der Eisrand); Feuer taut nicht schneller auf.
+- **Weltgenerierung:** `surfacePatches` mit Pulverschnee in `snow_slope` und `spruce_grove` (beide `firstVersion` 4, Versionen 1–3 unberührt) und neues Biomfeld `patchDepth` (Flecken so tief, darunter der Boden wie sonst; `QcTerrainSurface::patchDepth`). Ein Fleckblock darf fest oder einer zum Einsinken sein (`sinks`); bisher nahm `QcTerrainDefinitions` nur feste Blöcke. Textur `powder_snow` heller und bläulicher gesprenkelt als `snow`, damit die Flecken auf dem Schnee zu sehen sind.
+
+## E-1506 Ziege: Rammen, Sprünge, Hörner, Ziegenhorn (Paket 100.4) — `QcRamDefinition`, `QcLeapDefinition`, `QcRammerBrain`, `QcRamState`, `QcGoatLeap`, `QcHornDefinition`, `QcEntityCodec::Component::Horns` — `QcMobBehaviour`, `QcServerCreatures::playRam`, `QcPlayerHealth::soundHorn`, `QcMobExchange::PlayerHit::push`, `QcMobExchange::CreatureHit::knockback`
+
+- **KI `rammer`** (`QcRammerBrain`, Ableitung von `QcPassiveBrain`): denkt zwischen Rammen und Sprüngen wie ein friedliches Tier (wandern, fliehen, Futter folgen, Paarung). Rammen: Pause gleichverteilt zwischen `minSeconds` und `maxSeconds`, dann nächster Spieler (nicht kreativ, nicht sitzend) oder nächstes Wesen einer anderen Rasse in 4–7 m, 1 s stehen und ausrichten, dann gerader Anlauf mit 6 m/s für höchstens 2 s. Treffer: `attackDamage` (Kitz halb) und Stoß × `knockback` (Kitz `youngKnockback`); Spieler über `PlayerHit::push`, Wesen über `CreatureHit::knockback` → `QcServerCombat::Blow::knockback`. Bleibt der Anlauf an einem Block stehen, dessen Item den Tag `hornTag` trägt, bricht ein Horn ab (`hornsLost`, höchstens 2) und fällt als `goat_horn` am Kopf.
+- **Sprung** (`QcGoatLeap`): nach 30–60 s aus dem Stand zu einem Platz in ±5 Blöcken quer und ±5 hoch/runter (mindestens 2 Blöcke weit), auf dem der Körper steht; ballistischer Bogen mit dem Scheitel 1 m über dem höheren Ende, an 8 Stellen frei geprüft; 20 Versuche, sonst 1 s später wieder. In der Luft hält die Ziege die Bahn.
+- **Ereignisse** (`QcRamState::events`): Anlauf beginnt, Treffer, Horn bricht, Sprung → Töne und Drop in `QcServerCreatures::playRam`.
+- **Speichern:** neue Komponente `Horns` (28, Version 1, ein Byte, nur wenn ein Horn fehlt). Die Hörner bleiben am Modell sichtbar (Abweichung: es gibt keine freien Modell-Flags mehr).
+- **Ziegenhorn:** neues Item-Feld `"horn": {sound, cooldownSeconds}` (`QcHornDefinition`); der Client weiß nur, dass es ein Horn ist, und schickt die Benutzung als `ConsumeItem`. Der Server spielt den Ton an den Augen und sperrt das Horn 7 s (`throwReady`). Ein Horn statt der acht Hornarten des Vorbilds.
+
+| Wert | alt | neu | Quelle |
+|---|---|---|---|
+| Leben | – | 10 | Vorbild Ziege 10 |
+| Breite / Höhe | – | 0,9 / 1,3 | Vorbild 0,9 × 1,3 |
+| Schaden | – | 2 (Kitz 1) | Vorbild `ATTACK_DAMAGE` 2, Kitz halb |
+| Rammpause | – | 30–300 s (schreiend 5–15 s) | Vorbild `RAM_COOLDOWN` 600–6000 Ticks, schreiend 100–300 |
+| Zielabstand | – | 4–7 m | Vorbild `RAM_TARGET_DISTANCE` 4–7 |
+| Ausrichten | – | 1 s | Vorbild `PrepareRamNearestTarget` 20 Ticks |
+| Anlauf | – | 6 m/s, höchstens 2 s | eigene (Vorbild Tempo-Faktor 3,0 bzw. 2,5 der Grundgeschwindigkeit, Abbruch nach Zeit) |
+| Stoß | – | 2,5 × (Kitz 1 ×) | Vorbild `knockbackForce` 2,5, Kitz 1,0 |
+| Sprungpause | – | 30–60 s | Vorbild `LongJumpToRandomPos` 600–1200 Ticks |
+| Sprungweite | – | ±5 quer, ±5 hoch | Vorbild `maxLongJumpWidth` 5, `maxLongJumpHeight` 5 |
+| Hornpause | – | 7 s | Vorbild `ponder_goat_horn` 140 Ticks |
+| Hornreichweite | – | 128 m | Vorbild 256 Blöcke; unsere Töne höchstens `QcSoundDefinition::maxRange` 128 |
+| Hornblöcke | – | Stein, Packeis, Eisen-/Kupfer-/Kohle-/Smaragderz, Stämme | Vorbild `snaps_goat_horn` (Stämme, Stein, Packeis, Eisen-, Kupfer-, Kohle-, Smaragderz) |
+| Spawn | – | Schneehang, Zerklüfteter Gipfel, Eisgipfel; Gruppen bis 3; Gewicht 2 | Vorbild Schneehang 5, Gipfel 1, Gruppen 1–3; eigenes Gewicht auf unserer Skala (Kuh 2) |
+| Spawn-Blöcke | – | Stein, Schneeblock, Packeis, Kies | Vorbild `goats_spawnable_on` (Stein, Schnee, Pulverschnee, Packeis, Kies) ohne Pulverschnee (trägt nicht) |
+| Paarung, Milch, Erfahrung | – | Weizen, Eimer → Milch, 1–3 | Vorbild |
+
+## E-1507 Schreiende Ziege als Variante (Paket 100.4) — `QcMobVariant`, `QcMobVariants` — `QcMobBreeding::sameBreed`, `QcServerAnimals::tick`, `QcNaturalSpawner`, `QcChunkSpawns`, `QcContentRegistry`
+
+- Neues Wesenfeld `"variantOf": {"kind", "chance"}`: die Art ist eine Variante einer anderen (eigene Art mit eigenen Tönen, Werten und Kopf-Textur, statt eines Flags an der Ziege). `QcMobVariants::breedOf` liefert die Rasse; Varianten paaren sich mit ihrer Art, rammen sie nicht, und ihre Jungen sind von der Art. Geborene und von selbst kommende Wesen der Art werden mit `chance` zur Variante (`QcMobVariants::roll`); gezogen wird nur, wenn die Art Varianten hat, damit die Zufallsfolge aller anderen Arten gleich bleibt (Weltgenerierungs-Spawns mit `qcPositionRandom`, Salz 5 + Glied).
+
+| Wert | alt | neu | Quelle |
+|---|---|---|---|
+| Anteil schreiender Ziegen | – | 0,02 | Vorbild `isScreamingGoat` 2 % |
+| Rammpause der schreienden | – | 5–15 s | Vorbild 100–300 Ticks |
+
+## E-1508 Pulverschneeeimer und Pulverschneekessel (Paket 100.4) — `powder_snow_bucket.json`, `powder_snow_cauldron.json`, `QcCauldronDefinition::snow`, `QcCauldronDefinition::empty` — `QcServerInteraction::scoopLiquid`, `QcServerKitchen::useSnow`, `QcSnowfall::fillCauldron`, `QcHandActions`
+
+- Ein leerer Eimer nimmt einen Block mit `sinks.bucket` ganz (wie eine Flüssigkeitsquelle); der Pulverschneeeimer setzt den Block (`places`) und wird zum Eimer.
+- Kessel: neue Felder `snow`/`snowBucket` (am Wasserkessel) und `empty` (am Pulverschneekessel, statt `bottle`). Der Pulverschneeeimer füllt einen leeren Kessel ganz; ein leerer Eimer nimmt einen vollen Pulverschneekessel, der wieder ein leerer Kessel wird. Fällt Schnee auf einen leeren Kessel, wird er mit 0,1 zum Pulverschneekessel der ersten Stufe; ein Pulverschneekessel wächst so um eine Stufe. Glasflaschen wirken nicht auf Pulverschnee. Der Client erfährt `snowBucket`, damit er den Eimer am Kessel nicht als Block vorhersagt.
+
+| Wert | alt | neu | Quelle |
+|---|---|---|---|
+| Füllchance je Schneefall | – | 0,1 | Vorbild `POWDER_SNOW_FILL_CHANCE` 0,1 je Niederschlagsziehung; unsere Ziehungen (4 Spalten je Tick in ±48) treffen eine Spalte etwa so oft wie das Vorbild (1/16 je Chunk und Tick); Abweichung im Takt möglich |
+| Stufen | – | 1–3 | Vorbild `LayeredCauldronBlock` 1–3 |
+
+## E-1509 Vorführstation, Handbuch, Tests und Aufnahmen (Paket 100.4) — `powder_snow_station.json`, `test_powder_snow`, `test_goats` — `QcProtocol::version`
+
+- **Station `powder_snow_station`** (Showcase, Reihenfolge 128, 15 × 11): Grube aus Pulverschnee, zwei Blöcke tief, mit Schneerand; ein voller Pulverschneekessel und ein leerer Kessel; Gehege mit Ziege und schreiender Ziege (eingesperrt) und einem Steinblock; Truhe mit Lederstiefeln, Lederhelm, Eimern, Pulverschneeeimer, Ziegenhorn und Weizen; Schilder.
+- **Handbuch:** Abschnitte „Ziegen“ (Wesen) und „Pulverschnee“ (Wetter), Namen und Beschreibungen in `en.json`/`de.json`; `docs/handbook` neu erzeugt.
+- **Tests:** `test_powder_snow` (Daten, Frost-Takt, Nachrichten, Einsinken und Frieren, Lederstiefel, Leder schützt, Zombie friert, Eiswanderer nicht, Eimer, Kessel), `test_goats` (Daten, Variante und Ziehung, Sprungbogen, Sprung, Rammtreffer mit Stoß, Horn bricht an Stein, Speichern der Hörner, Ziegenhorn mit Pause).
+- **Neu aufgenommen:** `test_texture_base_hash` (darwin-arm64, neue Texturen); `tests/data/block-entity-compare.txt` (Wesen-Nummern verschoben durch die neuen Arten). `test_generator_versions` mit `QC_RECORD_GENERATOR_REFERENCE=4` aufgenommen: die Prüfsummen der Version 4 bleiben gleich (die Prüfstellen liegen in keinem Schneehang oder Fichtenhain); Pulverschnee in Seed 42 bei −828 −794 geprüft (Steuerschnittstelle `blocks`). winnt bleibt offen.
+- **Bilder zur Abnahme:** `docs/screenshots/100-4-powder-snow-field.jpg` (Schneehang mit Pulverschneeflecken, Seed 42 bei −828 −806), `100-4-goats.jpg` (zwei Ziegen, von selbst erschienen, am selben Hang), `100-4-sunk-frost.jpg` (eingesunkener Spieler in der Grube der Station mit Frostrand; mit HUD, denn der Frostrand gehört zum HUD), `100-4-station.jpg` (Station).

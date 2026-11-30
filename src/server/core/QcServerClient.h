@@ -11,6 +11,7 @@
 #include "common/gameplay/QcEnchantingTable.h"
 #include "common/gameplay/QcEquipment.h"
 #include "common/gameplay/QcExperience.h"
+#include "common/gameplay/QcFrost.h"
 #include "common/gameplay/QcGameMode.h"
 #include "common/gameplay/QcInventory.h"
 #include "common/gameplay/QcStatusEffects.h"
@@ -277,6 +278,10 @@ struct QcServerClient : QcEntity
         none before the first message. \qcshared */
     QcAirSupply air;
     std::optional<QcMsg::PlayerAir> sentAir;
+    /*! Frost in powder snow (QcFreezing, decision E-1505; not saved) and what the client last
+        heard of it; none before the first message. \qcshared */
+    QcFrost frost;
+    std::optional<QcMsg::PlayerFrost> sentFrost;
     /*! Ticks spent below the void limit in a row (QcPlayerHealth::applyVoidDamage). */
     int voidTicks = 0;
     /*! Ticks glided in a row (QcServerGliding, decision E-1341): the wings wear every

@@ -420,6 +420,7 @@ void QcTerrainGenerator::fillColumn(QcChunk &chunk, int localX, int localZ, cons
     const int worldZ = chunk.pos().z * QcWorld::chunkSize + localZ;
     const QcBlockId surface = m_ground.surface(column, worldX, worldZ);
     const QcBlockId subsurface = m_ground.subsurface(column, surface);
+    const int patchDepth = m_ground.patchDepth(column, surface);
     const bool overhangs = column.overhang >= 1.0;
     const OverhangBand band = overhangs ? overhangBand(worldX, worldZ, column) : OverhangBand{.bottom = column.height};
     const int highest = overhangs ? band.bottom + band.size - 1 : column.height - 1;
@@ -435,7 +436,7 @@ void QcTerrainGenerator::fillColumn(QcChunk &chunk, int localX, int localZ, cons
 
         depth += 1;
         QcBlockId block = stone;
-        if (depth == 0) {
+        if (depth < patchDepth) {
             block = surface;
         } else if (depth <= biome.subsurfaceDepth) {
             block = subsurface;

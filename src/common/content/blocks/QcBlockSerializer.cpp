@@ -273,6 +273,19 @@ void writeShape(QDataStream &stream, const QcShapeDefinition &shape)
     return textureSlots;
 }
 
+// Returns whether `value` is finite and lies in [`low`, `high`].
+[[nodiscard]] bool factor(double value, double low, double high)
+{
+    return std::isfinite(value) && value >= low && value <= high;
+}
+
+// Returns whether the speeds of `sinking` lie in the ranges the block reader allows.
+[[nodiscard]] bool validSinking(const QcSinkingDefinition &sinking)
+{
+    return factor(sinking.speed, 0.05, 1.0) && factor(sinking.sinkSpeed, 0.0, QcSinkingDefinition::maxSinkSpeed)
+        && factor(sinking.climbSpeed, 0.0, QcSinkingDefinition::maxClimbSpeed);
+}
+
 // The block with its trailing fields (placement, connections, storage, flow) read and the whole block
 // checked; std::nullopt on bad data.
 [[nodiscard]] std::optional<QcBlockDefinition> withBehaviour(QDataStream &stream, QcBlockDefinition block)
@@ -301,12 +314,13 @@ void writeShape(QDataStream &stream, const QcShapeDefinition &shape)
     quint8 signalKind = 0;
     stream >> block.slowsInside >> block.surfaceSpeed >> block.surfaceJump >> block.slipperiness >> block.slidesDown >> signalKind
         >> block.fire.isFire;
+    stream >> block.sinking.speed >> block.sinking.sinkSpeed >> block.sinking.climbSpeed;
     quint8 signLines = 0;
     quint8 signLength = 0;
     qint32 biteFood = 0;
     qint32 campfireSlots = 0;
     stream >> signLines >> signLength;
-    stream >> block.floats >> biteFood >> campfireSlots >> block.cauldron.bottle >> block.cauldron.bucket;
+    stream >> block.floats >> biteFood >> campfireSlots >> block.cauldron.bottle >> block.cauldron.bucket >> block.cauldron.snowBucket;
     block.sign = {signLines, signLength};
     block.bites.food = biteFood;
     block.campfire.slotCount = campfireSlots;
@@ -316,10 +330,10 @@ void writeShape(QDataStream &stream, const QcShapeDefinition &shape)
         return std::nullopt;
     }
     block.signal.kind = static_cast<QcSignalKind>(signalKind);
-    const auto factor = [](double value, double low, double high) { return std::isfinite(value) && value >= low && value <= high; };
     if (flowDistance < 0 || flowDistance > QcLiquidDefinition::maxDistance || !factor(block.flow.movementFactor, 0.05, 2.0)
         || !factor(block.slowsInside, 0.01, 1.0) || !factor(block.surfaceSpeed, 0.1, 2.0) || !factor(block.surfaceJump, 0.1, 2.0)
-        || !factor(block.slipperiness, QcBlockDefinition::grippingSlipperiness, QcBlockDefinition::maxSlipperiness)) {
+        || !factor(block.slipperiness, QcBlockDefinition::grippingSlipperiness, QcBlockDefinition::maxSlipperiness)
+        || !validSinking(block.sinking)) {
         stream.setStatus(QDataStream::ReadCorruptData);
         return std::nullopt;
     }
@@ -404,12 +418,14 @@ void writeBlock(QDataStream &stream, const QcBlockDefinition &block, const QcSha
            << static_cast<quint8>(block.signal.kind);
     // Whether it is fire: the client shows the default fire around burning bodies.
     stream << block.fire.isFire;
+    // How bodies sink into it (powder snow, decision E-1505): the client's prediction steps it.
+    stream << block.sinking.speed << block.sinking.sinkSpeed << block.sinking.climbSpeed;
     // Signs: the client draws their text and offers the editor (decision E-766).
     stream << static_cast<quint8>(block.sign.lines) << static_cast<quint8>(block.sign.lineLength);
     // What makes the use button act on the block: a lily pad aims at liquids, cake and a lit campfire
     // take the use instead of food being eaten, a cauldron takes its bottle instead of it being drunk.
     stream << block.floats << static_cast<qint32>(block.bites.food) << static_cast<qint32>(block.campfire.slotCount);
-    stream << block.cauldron.bottle << block.cauldron.bucket;
+    stream << block.cauldron.bottle << block.cauldron.bucket << block.cauldron.snowBucket;
     // How a hand holds its item (decision E-831).
     QcHoldSerializer::write(stream, block.hold);
     // The material and family of a building part, "<material>/<family>" (the creative tab Building

@@ -19,10 +19,12 @@ public:
         Health,     // health, burning, dead or the effects
         Food,       // food
         Experience, // experience
-        Air         // air under water
+        Air,        // air under water
+        Frost       // frost in powder snow
     };
 
-    /*! Takes over \a message when it is PlayerHealth, PlayerFood, PlayerExperience or PlayerAir.
+    /*! Takes over \a message when it is PlayerHealth, PlayerFood, PlayerExperience, PlayerAir or
+        PlayerFrost.
         Returns what changed; Change::None for other messages. */
     Change apply(const QcMessage &message);
 
@@ -72,6 +74,9 @@ public:
     bool airShown() const { return m_air.submerged || m_air.air < m_air.maxAir; }
     /*! Returns whether the last PlayerAir took a bubble under water (the client plays a pop). */
     bool bubblePopped() const { return m_bubblePopped; }
+    /*! Returns the share of full frost, 0..1, as the server last told (QcFrost, decision
+        E-1505). */
+    double frost() const { return m_frost.fullFrost > 0 ? static_cast<double>(m_frost.frost) / static_cast<double>(m_frost.fullFrost) : 0.0; }
 
 private:
     QcMsg::PlayerHealth m_health{20.0, 20.0, false};
@@ -81,4 +86,5 @@ private:
     QcMsg::PlayerAir m_air{QcAirSupply::maxAir, QcAirSupply::maxAir, false};
     bool m_airKnown = false;
     bool m_bubblePopped = false;
+    QcMsg::PlayerFrost m_frost;
 };

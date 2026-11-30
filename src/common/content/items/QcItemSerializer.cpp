@@ -47,6 +47,8 @@ void writeUses(QDataStream &stream, const QcItemDefinition &item)
     stream << item.storesEnchantments;
     // An item that always glints (decision E-1273): the client draws the shimmer.
     stream << item.glint;
+    // A horn (decision E-1506): the client sends its use as ConsumeItem.
+    stream << item.horn.has_value();
     // Wings and rockets (decisions E-1340, E-1342): the client predicts the glide and draws the wings.
     stream << item.glider << static_cast<qint32>(item.rocketFlight);
     // The trail of a projectile that looks like it (decision E-1392).
@@ -175,6 +177,21 @@ void writeHanging(QDataStream &stream, const std::optional<QcHangingDefinition> 
     return coloured ? std::optional(colour) : std::optional<quint32>();
 }
 
+// `item` with its dial and map kind read from `stream`; std::nullopt for corrupt data.
+[[nodiscard]] std::optional<QcItemDefinition> withDialAndMap(QDataStream &stream, QcItemDefinition item)
+{
+    quint8 dial = 0;
+    quint8 map = 0;
+    stream >> dial >> map;
+    if (dial >= static_cast<quint8>(qcItemDialCount) || map >= static_cast<quint8>(qcMapItemCount)) {
+        stream.setStatus(QDataStream::ReadCorruptData);
+        return std::nullopt;
+    }
+    item.dial = static_cast<QcItemDial>(dial);
+    item.map = static_cast<QcMapItem>(map);
+    return item;
+}
+
 // `item` with the uses written by writeUses read from `stream`; std::nullopt for corrupt data.
 [[nodiscard]] std::optional<QcItemDefinition> withUses(QDataStream &stream, QcItemDefinition item)
 {
@@ -200,21 +217,17 @@ void writeHanging(QDataStream &stream, const std::optional<QcHangingDefinition> 
     if (fishing) {
         item.fishing.emplace();
     }
-    quint8 dial = 0;
-    stream >> dial;
-    if (dial >= static_cast<quint8>(qcItemDialCount)) {
-        stream.setStatus(QDataStream::ReadCorruptData);
+    const std::optional<QcItemDefinition> withDials = withDialAndMap(stream, std::move(item));
+    if (!withDials) {
         return std::nullopt;
     }
-    item.dial = static_cast<QcItemDial>(dial);
-    quint8 map = 0;
-    stream >> map;
-    if (map >= static_cast<quint8>(qcMapItemCount)) {
-        stream.setStatus(QDataStream::ReadCorruptData);
-        return std::nullopt;
-    }
-    item.map = static_cast<QcMapItem>(map);
+    item = *withDials;
     stream >> item.portableContainer >> item.opensFromHand >> item.storesEnchantments >> item.glint;
+    bool horn = false;
+    stream >> horn;
+    if (horn) {
+        item.horn = QcHornDefinition{};
+    }
     qint32 rocketFlight = 0;
     stream >> item.glider >> rocketFlight;
     if (rocketFlight < 0 || rocketFlight > QcGlideFlight::maxRocketFlight) {

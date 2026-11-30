@@ -494,6 +494,7 @@ QStringList QcContentRegistry::finish()
         mob.carries = std::move(traits.carries);
         mob.family = std::move(traits.family);
         mob.huntKinds = std::move(traits.huntKinds);
+        mob.variant = std::move(traits.variant);
         warnings.append(traits.warnings);
         if (mob.ride && !linkRide(*this, *mob.ride)) {
             warnings.append(u"creature '%1': unknown item in 'ride'"_s.arg(mob.name));

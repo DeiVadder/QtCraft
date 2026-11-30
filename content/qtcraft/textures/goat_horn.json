@@ -1,0 +1,30 @@
+{
+    "name": "goat_horn",
+    "pattern": "icon",
+    "primary": "#b8b0a2",
+    "variation": 0.0,
+    "seed": 1512,
+    "palette": {
+        "H": "#c8c0b0",
+        "D": "#8e8678",
+        "T": "#5e5850"
+    },
+    "bitmap": [
+        "                ",
+        "            TT  ",
+        "           TDT  ",
+        "          TDHT  ",
+        "         TDHHT  ",
+        "        TDHHT   ",
+        "       TDHHT    ",
+        "      TDHHT     ",
+        "     TDHHT      ",
+        "    TDHHHT      ",
+        "   TDHHHT       ",
+        "  TDHHHHT       ",
+        "  TDHHHT        ",
+        "  TDDDT         ",
+        "   TTT          ",
+        "                "
+    ]
+}

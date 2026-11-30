@@ -2,7 +2,7 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [Bee](#mob-qtcraft-bee) · [Bristleboar](#mob-qtcraft-bristleboar) · [Caped mannequin](#mob-qtcraft-caped_mannequin) · [Cat](#mob-qtcraft-cat) · [Cave spider](#mob-qtcraft-cave_spider) · [Charred Hydra](#mob-qtcraft-charred_hydra) · [Charred Skeleton](#mob-qtcraft-charred_skeleton) · [Chicken](#mob-qtcraft-chicken) · [Cod](#mob-qtcraft-cod) · [Cow](#mob-qtcraft-cow) · [Dog](#mob-qtcraft-dog) · [Drowned](#mob-qtcraft-drowned) · [Ember Wraith](#mob-qtcraft-ember_wraith) · [Firefly](#mob-qtcraft-firefly) · [Husk](#mob-qtcraft-husk) · [Iron golem](#mob-qtcraft-iron_golem) · [Kjut](#mob-qtcraft-kjut) · [Lava Wader](#mob-qtcraft-lava_wader) · [Little Kjut](#mob-qtcraft-kjut_child) · [Little Magma Slime](#mob-qtcraft-magma_slime_small) · [Magma Slime](#mob-qtcraft-magma_slime) · [Mannequin](#mob-qtcraft-mannequin) · [Ocelot](#mob-qtcraft-ocelot) · [Pig](#mob-qtcraft-pig) · [Rottusk](#mob-qtcraft-rottusk) · [Salmon](#mob-qtcraft-salmon) · [Sand golem](#mob-qtcraft-sand_golem) · [Shade Crystal](#mob-qtcraft-shade_crystal) · [Shade Dragon](#mob-qtcraft-shade_dragon) · [Shade Mite](#mob-qtcraft-shade_mite) · [Shadewalker](#mob-qtcraft-shadewalker) · [Sheep](#mob-qtcraft-sheep) · [Shellward](#mob-qtcraft-shellward) · [Silverfish](#mob-qtcraft-silverfish) · [Skeleton](#mob-qtcraft-skeleton) · [Slime](#mob-qtcraft-slime) · [Spider](#mob-qtcraft-spider) · [Squid](#mob-qtcraft-squid) · [Stray](#mob-qtcraft-stray) · [Tuskling](#mob-qtcraft-tuskling) · [Tuskling Bruiser](#mob-qtcraft-tuskling_bruiser) · [Villager](#mob-qtcraft-villager) · [Wailer](#mob-qtcraft-wailer) · [Witch](#mob-qtcraft-witch) · [Wolf](#mob-qtcraft-wolf) · [Zombie](#mob-qtcraft-zombie)
+**QtCraft:** [Bee](#mob-qtcraft-bee) · [Bristleboar](#mob-qtcraft-bristleboar) · [Caped mannequin](#mob-qtcraft-caped_mannequin) · [Cat](#mob-qtcraft-cat) · [Cave spider](#mob-qtcraft-cave_spider) · [Charred Hydra](#mob-qtcraft-charred_hydra) · [Charred Skeleton](#mob-qtcraft-charred_skeleton) · [Chicken](#mob-qtcraft-chicken) · [Cod](#mob-qtcraft-cod) · [Cow](#mob-qtcraft-cow) · [Dog](#mob-qtcraft-dog) · [Drowned](#mob-qtcraft-drowned) · [Ember Wraith](#mob-qtcraft-ember_wraith) · [Firefly](#mob-qtcraft-firefly) · [Goat](#mob-qtcraft-goat) · [Husk](#mob-qtcraft-husk) · [Iron golem](#mob-qtcraft-iron_golem) · [Kjut](#mob-qtcraft-kjut) · [Lava Wader](#mob-qtcraft-lava_wader) · [Little Kjut](#mob-qtcraft-kjut_child) · [Little Magma Slime](#mob-qtcraft-magma_slime_small) · [Magma Slime](#mob-qtcraft-magma_slime) · [Mannequin](#mob-qtcraft-mannequin) · [Ocelot](#mob-qtcraft-ocelot) · [Pig](#mob-qtcraft-pig) · [Rottusk](#mob-qtcraft-rottusk) · [Salmon](#mob-qtcraft-salmon) · [Sand golem](#mob-qtcraft-sand_golem) · [Screaming goat](#mob-qtcraft-screaming_goat) · [Shade Crystal](#mob-qtcraft-shade_crystal) · [Shade Dragon](#mob-qtcraft-shade_dragon) · [Shade Mite](#mob-qtcraft-shade_mite) · [Shadewalker](#mob-qtcraft-shadewalker) · [Sheep](#mob-qtcraft-sheep) · [Shellward](#mob-qtcraft-shellward) · [Silverfish](#mob-qtcraft-silverfish) · [Skeleton](#mob-qtcraft-skeleton) · [Slime](#mob-qtcraft-slime) · [Spider](#mob-qtcraft-spider) · [Squid](#mob-qtcraft-squid) · [Stray](#mob-qtcraft-stray) · [Tuskling](#mob-qtcraft-tuskling) · [Tuskling Bruiser](#mob-qtcraft-tuskling_bruiser) · [Villager](#mob-qtcraft-villager) · [Wailer](#mob-qtcraft-wailer) · [Witch](#mob-qtcraft-witch) · [Wolf](#mob-qtcraft-wolf) · [Zombie](#mob-qtcraft-zombie)
 
 ## QtCraft
 
@@ -325,6 +325,34 @@ Any solid block, glass and leaves too, or the surface of a liquid.
 **Appears in biomes**
 
 [Swamp](biomes.md#biome-qtcraft-swamp)
+
+### <a id="mob-qtcraft-goat"></a>Goat
+
+A nimble climber of the snowy slopes and peaks. Now and then it leaps far up or down the mountain, and it rams players and other creatures that stand a few blocks away. Milk it with a bucket; wheat makes it fall in love.
+
+| | |
+|---|---|
+| ID | `qtcraft:goat` |
+| Behaviour | peaceful: wanders, flees when hurt |
+| Health | 10 health points |
+| Size | 0.9 m wide, 1.3 m tall |
+| Speed | 1 m/s walking, 2.5 m/s fleeing |
+| Appears | by day |
+| Stays | never despawns and is saved with the world |
+| Group size | up to 3 |
+| Spawn weight | 2 |
+| Limit | all peaceful creatures together: 6 per player |
+| Breeds when fed | [Wheat](items.md#item-qtcraft-wheat) |
+| Breeding | again after 5 min, young grow up in 20 min |
+| Drops | nothing |
+
+**Appears on**
+
+[Gravel](blocks.md#block-qtcraft-gravel), [Packed ice](blocks.md#block-qtcraft-packed_ice), [Snow block](blocks.md#block-qtcraft-snow_block), [Stone](blocks.md#block-qtcraft-stone)
+
+**Appears in biomes**
+
+[Ice summit](biomes.md#biome-qtcraft-ice_summit), [Jagged summit](biomes.md#biome-qtcraft-jagged_summit), [Snow slope](biomes.md#biome-qtcraft-snow_slope)
 
 ### <a id="mob-qtcraft-husk"></a>Husk
 
@@ -658,6 +686,22 @@ A golem of sand that guards the cellar of a desert temple and attacks whoever cl
 | Sees players within | 14 m |
 | Appears | never by itself (/summon, showcase world) |
 | Drops | [Sand](blocks.md#block-qtcraft-sand) (2×), [Sand](blocks.md#block-qtcraft-sand) (50 %), [Gold nugget](items.md#item-qtcraft-gold_nugget) (30 %) |
+
+### <a id="mob-qtcraft-screaming_goat"></a>Screaming goat
+
+One goat in fifty screams instead of bleating and rams far more often. It breeds with ordinary goats like one of them.
+
+| | |
+|---|---|
+| ID | `qtcraft:screaming_goat` |
+| Behaviour | peaceful: wanders, flees when hurt |
+| Health | 10 health points |
+| Size | 0.9 m wide, 1.3 m tall |
+| Speed | 1 m/s walking, 2.5 m/s fleeing |
+| Appears | never by itself (/summon, showcase world) |
+| Breeds when fed | [Wheat](items.md#item-qtcraft-wheat) |
+| Breeding | again after 5 min, young grow up in 20 min |
+| Drops | nothing |
 
 ### <a id="mob-qtcraft-shade_crystal"></a>Shade Crystal
 

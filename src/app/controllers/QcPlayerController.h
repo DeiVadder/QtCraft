@@ -38,6 +38,8 @@ class QcPlayerController : public QObject, public QcSlotActions
     Q_PROPERTY(bool creditsShown READ creditsShown NOTIFY creditsChanged FINAL)
     // On fire (decision E-393): the HUD shows flames at the bottom of the view.
     Q_PROPERTY(bool burning READ burning NOTIFY healthChanged FINAL)
+    // How frozen the player is in powder snow, 0..1 (decision E-1505): the HUD's rim of ice.
+    Q_PROPERTY(double frost READ frost NOTIFY frostChanged FINAL)
     // Status effects (decision E-450): {name, label, icon, colour, seconds, level, levelName, text}
     // each, `text` the line of the HUD (the name, the level in Roman numerals from II on and the
     // time left as m:ss); the hearts take the colour of the first effect that tints them ("" for
@@ -105,6 +107,7 @@ public:
     double maxHealth() const;
     bool dead() const;
     bool burning() const;
+    double frost() const;
     QVariantList effects() const;
     QString heartColour() const;
     double absorption() const;
@@ -187,6 +190,7 @@ signals:
     void foodChanged();
     void experienceChanged();
     void airChanged();
+    void frostChanged();
     void machineChanged();
     void craftingChanged();
     void gameModeChanged();

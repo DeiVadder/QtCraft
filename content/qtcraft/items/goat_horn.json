@@ -1,0 +1,8 @@
+{
+    "name": "goat_horn",
+    "maxStack": 1,
+    "horn": {
+        "sound": "item.goat_horn.sound",
+        "cooldownSeconds": 7.0
+    }
+}

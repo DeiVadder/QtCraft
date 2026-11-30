@@ -98,6 +98,11 @@ bool QcPlayerController::burning() const
     return m_parts.session && m_parts.session->vitals().burning();
 }
 
+double QcPlayerController::frost() const
+{
+    return m_parts.session ? m_parts.session->vitals().frost() : 0.0;
+}
+
 QVariantList QcPlayerController::effects() const
 {
     QVariantList list;

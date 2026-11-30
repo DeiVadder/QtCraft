@@ -1,0 +1,19 @@
+{
+    "name": "mob.goat.hurt",
+    "volume": 0.7,
+    "variants": 2,
+    "pitchVariation": 0.1,
+    "layers": [
+        {
+            "wave": "saw",
+            "duration": 0.3,
+            "frequency": 520,
+            "endFrequency": 420,
+            "attack": 0.02,
+            "curve": 1.3,
+            "lowpass": 1600,
+            "tremoloRate": 22,
+            "tremoloDepth": 0.45
+        }
+    ]
+}

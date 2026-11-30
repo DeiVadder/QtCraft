@@ -3391,62 +3391,62 @@ Als Nächstes: %3</translation>
         <translation type="vanished">RT: abbauen/angreifen  LT: benutzen/setzen  B: fallen lassen  X: Block wählen  LB/RB oder ◀ halten: auswählen  Y: Inventar  ▼: Chat  Start: Menü</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="503"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="508"/>
         <source>Spectator: fly through blocks  %1/%2: up/down  wheel: flight speed ×%3  %4: chat  Esc: menu</source>
         <translation>Zuschauer: durch Blöcke fliegen  %1/%2: hoch/runter  Mausrad: Fluggeschwindigkeit ×%3  %4: Chat  Esc: Menü</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="506"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="511"/>
         <source>Left: mine/attack  %1: mine  Right/%2: place  %3: drop  %4–%5/wheel: select  %6: inventory  %7: chat  Esc: menu</source>
         <translation>Links: abbauen/angreifen  %1: abbauen  Rechts/%2: setzen  %3: werfen  %4–%5/Mausrad: wählen  %6: Inventar  %7: Chat  Esc: Menü</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="508"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="513"/>
         <source>Click to look around. %1%2%3%4 to move, %5 to jump, %6 to sneak.</source>
         <translation>Klicken, um dich umzusehen. %1%2%3%4 bewegt, %5 springt, %6 schleicht.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="531"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="536"/>
         <source>mine/attack</source>
         <translation>abbauen/angreifen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="532"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="537"/>
         <source>use/place</source>
         <translation>benutzen/setzen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="533"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="538"/>
         <source>drop</source>
         <translation>fallen lassen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="534"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="539"/>
         <source>pick block</source>
         <translation>Block wählen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="536"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="541"/>
         <source>select</source>
         <translation>auswählen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="537"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="542"/>
         <source>hold: all slots</source>
         <translation>halten: alle Felder</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="538"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="543"/>
         <source>inventory</source>
         <translation>Inventar</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="539"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="544"/>
         <source>chat</source>
         <translation>Chat</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="540"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="545"/>
         <source>menu</source>
         <translation>Menü</translation>
     </message>
@@ -7150,12 +7150,12 @@ Als Nächstes: %3</translation>
 <context>
     <name>QcInventoryModel</name>
     <message>
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="205"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="211"/>
         <source>%1 × %2</source>
         <translation>%1 × %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="208"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="214"/>
         <source>and %n more</source>
         <translation>
             <numerusform>und %n weiterer</numerusform>
@@ -7163,22 +7163,22 @@ Als Nächstes: %3</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="222"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="228"/>
         <source>Armour: +%1</source>
         <translation>Rüstung: +%1</translation>
     </message>
     <message>
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="226"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="232"/>
         <source>Map #%1</source>
         <translation>Karte Nr. %1</translation>
     </message>
     <message>
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="228"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="234"/>
         <source>Scale 1:%1</source>
         <translation>Maßstab 1:%1</translation>
     </message>
     <message>
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="232"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="238"/>
         <source>Durability: %1 / %2</source>
         <translation>Haltbarkeit: %1 / %2</translation>
     </message>
@@ -7758,27 +7758,27 @@ Jetzt: %2</translation>
 <context>
     <name>QcPlayerController</name>
     <message>
-        <location filename="../src/app/controllers/QcPlayerController.cpp" line="218"/>
+        <location filename="../src/app/controllers/QcPlayerController.cpp" line="223"/>
         <source>Adventure mode: not allowed here</source>
         <translation>Abenteuermodus: hier nicht erlaubt</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcPlayerController.cpp" line="218"/>
+        <location filename="../src/app/controllers/QcPlayerController.cpp" line="223"/>
         <source>Not allowed here</source>
         <translation>Hier nicht erlaubt</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcPlayerController.cpp" line="468"/>
+        <location filename="../src/app/controllers/QcPlayerController.cpp" line="473"/>
         <source>Advancement made!</source>
         <translation>Fortschritt erzielt!</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcPlayerController.cpp" line="470"/>
+        <location filename="../src/app/controllers/QcPlayerController.cpp" line="475"/>
         <source>Goal reached!</source>
         <translation>Ziel erreicht!</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcPlayerController.cpp" line="472"/>
+        <location filename="../src/app/controllers/QcPlayerController.cpp" line="477"/>
         <source>Challenge complete!</source>
         <translation>Herausforderung gemeistert!</translation>
     </message>
@@ -8331,14 +8331,14 @@ Jetzt: %2</translation>
         <translation type="vanished">Befehle: /help, /give &lt;Item&gt; [Anzahl], /save, /time set &lt;day|night|Sekunden&gt;, /time add &lt;Sekunden&gt;, /summon &lt;Wesen&gt; [Anzahl], /kill, /heal, /gamerule &lt;keepInventory|daylightCycle|mobSpawning&gt; [true|false], /spawnitem &lt;Item&gt; [Anzahl], /setblock &lt;x&gt; &lt;y&gt; &lt;z&gt; &lt;Block&gt;[Zustände], /fill &lt;x1&gt; &lt;y1&gt; &lt;z1&gt; &lt;x2&gt; &lt;y2&gt; &lt;z2&gt; &lt;Block&gt; (~ für relative Koordinaten), /feed [Nahrung], /locatebiome &lt;Biom&gt;, /equip &lt;Rüstung|Satz|clear&gt;, /armorstand &lt;nearest|looking|Id&gt; &lt;Eigenschaft&gt; [Werte], /summon armor_stand [Eigenschaft=Wert …]</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="469"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="474"/>
         <source>%1 is %2</source>
         <translation>%1 ist %2</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="451"/>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="478"/>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="499"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="456"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="483"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="504"/>
         <location filename="../src/server/commands/QcServerCommands.cpp" line="189"/>
         <location filename="../src/server/commands/QcWeatherCommands.cpp" line="91"/>
         <source>Only operators can use /%1</source>
@@ -8349,7 +8349,7 @@ Jetzt: %2</translation>
         <translation type="vanished">Verwendung: /gamerule &lt;keepInventory|daylightCycle|mobSpawning|randomTicks|fireSpread|quasiConnectivity|weatherCycle&gt; [true|false] | spawnChunkRadius [0-16] | maxEntityCramming [0-4096]</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="482"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="487"/>
         <source>%1 is now %2</source>
         <translation>%1 ist jetzt %2</translation>
     </message>
@@ -8478,7 +8478,7 @@ Jetzt: %2</translation>
     </message>
     <message>
         <location filename="../src/server/commands/QcCheatCommands.cpp" line="156"/>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="491"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="496"/>
         <source>Usage: /gamemode [survival|creative|adventure|spectator] [player]</source>
         <translation>Verwendung: /gamemode [survival|creative|adventure|spectator] [Spieler]</translation>
     </message>
@@ -8493,8 +8493,8 @@ Jetzt: %2</translation>
         <translation>Biome: %1</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="505"/>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="552"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="510"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="557"/>
         <source>Unknown game mode %1; use survival, creative, adventure or spectator</source>
         <translation>Unbekannter Spielmodus %1; möglich sind survival, creative, adventure und spectator</translation>
     </message>
@@ -8584,7 +8584,7 @@ Jetzt: %2</translation>
         <translation type="vanished">Verwendung: /gamerule &lt;keepInventory|daylightCycle|mobSpawning|randomTicks|quasiConnectivity&gt; [true|false]</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="519"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="524"/>
         <source>The console must name a player: /gamemode &lt;mode&gt; &lt;player&gt;</source>
         <translation>Die Konsole muss einen Spieler nennen: /gamemode &lt;Modus&gt; &lt;Spieler&gt;</translation>
     </message>
@@ -8610,7 +8610,7 @@ Jetzt: %2</translation>
     </message>
     <message>
         <location filename="../src/server/commands/QcCheatCommands.cpp" line="168"/>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="418"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="423"/>
         <source>Usage: /time set &lt;day|night|seconds&gt; or /time add &lt;seconds&gt;</source>
         <translation>Verwendung: /time set &lt;day|night|Sekunden&gt; oder /time add &lt;Sekunden&gt;</translation>
     </message>
@@ -8639,34 +8639,34 @@ Jetzt: %2</translation>
         <translation>Findet die nächste Stelle eines Bioms.</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="395"/>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="423"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="400"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="428"/>
         <source>Time is now %1 s (night)</source>
         <translation>Die Zeit ist jetzt %1 s (Nacht)</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="396"/>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="424"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="401"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="429"/>
         <source>Time is now %1 s (day)</source>
         <translation>Die Zeit ist jetzt %1 s (Tag)</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="446"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="451"/>
         <source>%1 is true</source>
         <translation>%1 ist wahr</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="446"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="451"/>
         <source>%1 is false</source>
         <translation>%1 ist falsch</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="456"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="461"/>
         <source>%1 is now true</source>
         <translation>%1 ist jetzt wahr</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="456"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="461"/>
         <source>%1 is now false</source>
         <translation>%1 ist jetzt falsch</translation>
     </message>
@@ -8695,7 +8695,7 @@ Jetzt: %2</translation>
     </message>
     <message>
         <location filename="../src/server/commands/QcAdvancementCommands.cpp" line="52"/>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="513"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="518"/>
         <location filename="../src/server/commands/QcEffectCommands.cpp" line="48"/>
         <location filename="../src/server/commands/QcExperienceCommands.cpp" line="57"/>
         <location filename="../src/server/commands/QcPlayerCommands.cpp" line="134"/>
@@ -8756,8 +8756,8 @@ Jetzt: %2</translation>
     </message>
     <message>
         <location filename="../src/server/commands/QcCheatCommands.cpp" line="235"/>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="277"/>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="313"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="282"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="318"/>
         <source>Unknown mob or invalid count: %1</source>
         <translation>Unbekanntes Wesen oder ungültige Anzahl: %1</translation>
     </message>
@@ -8767,9 +8767,9 @@ Jetzt: %2</translation>
         <translation>Zu viele gerufene Wesen in der Welt (höchstens %1)</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="264"/>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="298"/>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="334"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="269"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="303"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="339"/>
         <source>Summoned %1 x %2</source>
         <translation>%1 × %2 gerufen</translation>
     </message>
@@ -8983,18 +8983,18 @@ Jetzt: %2</translation>
         <translation type="vanished">Verwendung: /setblock &lt;x&gt; &lt;y&gt; &lt;z&gt; &lt;Block&gt;, /fill &lt;x1&gt; &lt;y1&gt; &lt;z1&gt; &lt;x2&gt; &lt;y2&gt; &lt;z2&gt; &lt;Block&gt; (höchstens %1 Blöcke; der Block darf Zustände tragen: name[eigenschaft=wert,...]) in geladenen Chunks</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="585"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="590"/>
         <source>%1 at %2 %3</source>
         <translation>%1 bei %2 %3</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="591"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="596"/>
         <source>No %1 within %2 blocks</source>
         <translation>Kein %1 im Umkreis von %2 Blöcken</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="362"/>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="381"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="367"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="386"/>
         <source>Respawn first</source>
         <translation>Erst wiederbeleben</translation>
     </message>
@@ -9033,17 +9033,17 @@ Jetzt: %2</translation>
         <translation type="vanished">Verwendung: /gamerule &lt;keepInventory|daylightCycle|mobSpawning|randomTicks|fireSpread|quasiConnectivity&gt; [true|false] | spawnChunkRadius [0-16]</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="368"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="373"/>
         <source>Usage: /feed [0..%1]</source>
         <translation>Verwendung: /feed [0..%1]</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="374"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="379"/>
         <source>Food is now %1</source>
         <translation>Nahrung ist jetzt %1</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="387"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="392"/>
         <source>Healed</source>
         <translation>Geheilt</translation>
     </message>
@@ -9244,22 +9244,22 @@ Jetzt: %2</translation>
         <translation>%1 × %2 gegeben</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServer.cpp" line="243"/>
+        <location filename="../src/server/core/QcServer.cpp" line="273"/>
         <source>The server stopped</source>
         <translation>Der Server wurde beendet</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServer.cpp" line="519"/>
+        <location filename="../src/server/core/QcServer.cpp" line="550"/>
         <source>Expected Hello</source>
         <translation>Anmeldung erwartet</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServer.cpp" line="550"/>
+        <location filename="../src/server/core/QcServer.cpp" line="581"/>
         <source>The host stopped sharing the world</source>
         <translation>Der Gastgeber teilt die Welt nicht mehr</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServerTick.cpp" line="343"/>
+        <location filename="../src/server/core/QcServerTick.cpp" line="345"/>
         <source>The saved data of the chunk at %1 %2 is damaged: it plays as generated and its changes are not saved. /regenerate there gives the data up.</source>
         <translation>Die gespeicherten Daten des Chunks bei %1 %2 sind beschädigt: Er spielt wie neu erzeugt, und seine Änderungen werden nicht gespeichert. /regenerate dort gibt die Daten auf.</translation>
     </message>
@@ -9289,54 +9289,59 @@ Jetzt: %2</translation>
         <translation>Automatisches Speichern fehlgeschlagen: %1</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="55"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="57"/>
         <source>%1 fell out of the world</source>
         <translation>%1 fiel aus der Welt</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="57"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="59"/>
         <source>%1 died of a status effect</source>
         <translation>%1 ist an einem Statuseffekt gestorben</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="59"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="61"/>
         <source>%1 drowned</source>
         <translation>%1 ist ertrunken</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="61"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="63"/>
         <source>%1 experienced kinetic energy</source>
         <translation>%1 hat kinetische Energie erfahren</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="69"/>
-        <location filename="../src/server/gameplay/QcServerCombat.cpp" line="190"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="65"/>
+        <source>%1 froze to death</source>
+        <translation>%1 ist erfroren</translation>
+    </message>
+    <message>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="75"/>
+        <location filename="../src/server/gameplay/QcServerCombat.cpp" line="250"/>
         <source>%1 died</source>
         <translation>%1 ist gestorben</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="231"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="313"/>
         <source>%1 was shot by %2</source>
         <translation>%1 wurde von %2 erschossen</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="232"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="314"/>
         <source>%1 was slain by %2</source>
         <translation>%1 wurde von %2 erschlagen</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="305"/>
+        <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="345"/>
         <location filename="../src/server/machines/QcBlockScreens.cpp" line="210"/>
         <source>Too many chests in the world (at most %1)</source>
         <translation>Zu viele Truhen in der Welt (höchstens %1)</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="313"/>
+        <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="353"/>
         <source>You have placed as many chunk loaders as you may (%1)</source>
         <translation>Du hast schon so viele Chunk-Lader gesetzt, wie du darfst (%1)</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="319"/>
+        <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="359"/>
         <location filename="../src/server/machines/QcBlockScreens.cpp" line="225"/>
         <source>Too many machines in the world (at most %1)</source>
         <translation>Zu viele Maschinen in der Welt (höchstens %1)</translation>
@@ -9788,7 +9793,7 @@ Jetzt: %2</translation>
         <translation>Spielernamen dürfen weder &lt;, &gt; noch &amp; enthalten</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServer.cpp" line="287"/>
+        <location filename="../src/server/core/QcServer.cpp" line="317"/>
         <location filename="../src/server/login/QcServerLogin.cpp" line="99"/>
         <source>Unexpected login message</source>
         <translation>Unerwartete Anmeldenachricht</translation>
@@ -9893,7 +9898,7 @@ Jetzt: %2</translation>
         <translation>%1 erzwungene Chunks: %2</translation>
     </message>
     <message>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="290"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="295"/>
         <location filename="../src/server/minecarts/QcServerMinecarts.cpp" line="130"/>
         <source>Too many minecarts in the world (at most %1)</source>
         <translation>Zu viele Loren in der Welt (höchstens %1)</translation>
@@ -10350,7 +10355,7 @@ Jetzt: %2</translation>
     </message>
     <message>
         <location filename="../src/server/boats/QcServerBoats.cpp" line="149"/>
-        <location filename="../src/server/commands/QcCheatCommands.cpp" line="326"/>
+        <location filename="../src/server/commands/QcCheatCommands.cpp" line="331"/>
         <source>Too many boats in the world (at most %1)</source>
         <translation>Zu viele Boote in der Welt (höchstens %1)</translation>
     </message>
@@ -10378,7 +10383,7 @@ Jetzt: %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/server/dimensions/QcServerPortals.cpp" line="220"/>
+        <location filename="../src/server/dimensions/QcServerPortals.cpp" line="222"/>
         <source>This portal leads nowhere: %1</source>
         <translation>Dieses Portal führt nirgendwohin: %1</translation>
     </message>
@@ -10735,27 +10740,27 @@ Jetzt: %2</translation>
 <context>
     <name>QcTradeController</name>
     <message>
-        <location filename="../src/app/inventory/QcTradeController.cpp" line="56"/>
+        <location filename="../src/app/inventory/QcTradeController.cpp" line="59"/>
         <source>Novice</source>
         <translation>Neuling</translation>
     </message>
     <message>
-        <location filename="../src/app/inventory/QcTradeController.cpp" line="58"/>
+        <location filename="../src/app/inventory/QcTradeController.cpp" line="61"/>
         <source>Apprentice</source>
         <translation>Lehrling</translation>
     </message>
     <message>
-        <location filename="../src/app/inventory/QcTradeController.cpp" line="60"/>
+        <location filename="../src/app/inventory/QcTradeController.cpp" line="63"/>
         <source>Journeyman</source>
         <translation>Geselle</translation>
     </message>
     <message>
-        <location filename="../src/app/inventory/QcTradeController.cpp" line="62"/>
+        <location filename="../src/app/inventory/QcTradeController.cpp" line="65"/>
         <source>Expert</source>
         <translation>Experte</translation>
     </message>
     <message>
-        <location filename="../src/app/inventory/QcTradeController.cpp" line="64"/>
+        <location filename="../src/app/inventory/QcTradeController.cpp" line="67"/>
         <source>Master</source>
         <translation>Meister</translation>
     </message>
@@ -11550,69 +11555,69 @@ Jetzt: %2</translation>
 <context>
     <name>TradeScreen</name>
     <message>
-        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="44"/>
+        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="46"/>
         <source>%1 × %2</source>
         <translation>%1 × %2</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="45"/>
+        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="47"/>
         <source>%1 for %2</source>
         <translation>%1 für %2</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="60"/>
-        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="115"/>
+        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="62"/>
+        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="123"/>
         <source>sold out</source>
         <translation>ausverkauft</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="60"/>
+        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="62"/>
         <source>%1 of %2 trades left</source>
         <translation>noch %1 von %2 Tauschen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="134"/>
         <location filename="../src/app/qml/inventory/TradeScreen.qml" line="142"/>
+        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="150"/>
         <source>Offers</source>
         <translation>Angebote</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="35"/>
+        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="37"/>
         <source>%1 – %2</source>
         <translation>%1 – %2</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="38"/>
+        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="40"/>
         <source>Click</source>
         <translation>Klick</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="38"/>
+        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="40"/>
         <source>on the result: trade once</source>
         <translation>auf dem Ergebnis: einmal handeln</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="39"/>
+        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="41"/>
         <source>Shift-click</source>
         <translation>Umschalt-Klick</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="39"/>
+        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="41"/>
         <source>as often as you can pay</source>
         <translation>so oft du bezahlen kannst</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="160"/>
+        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="168"/>
         <source>Villager&apos;s experience</source>
         <translation>Erfahrung des Händlers</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="212"/>
+        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="220"/>
         <source>Trade: %1</source>
         <translation>Tauschen: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="212"/>
+        <location filename="../src/app/qml/inventory/TradeScreen.qml" line="220"/>
         <source>No offer chosen</source>
         <translation>Kein Angebot gewählt</translation>
     </message>

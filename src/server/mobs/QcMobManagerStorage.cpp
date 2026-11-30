@@ -58,6 +58,7 @@ QcMobManager::Stored QcMobManager::storedOf(const QcCreature &mob)
     stored.kept = mob.kept;
     stored.playerBuilt = mob.golem && mob.golem->playerBuilt;
     stored.hydraCharge = mob.hydra ? mob.hydra->chargeTicks : 0;
+    stored.hornsLost = mob.hornsLost;
     stored.bee = mob.bee ? std::optional<QcBeeRecord>(mob.bee->record()) : std::nullopt;
     if (mob.dragon) {
         stored.dragonPhase = mob.dragon->phase;
@@ -130,6 +131,7 @@ void QcMobManager::restore(const QList<Stored> &mobs, const QSet<QcChunkPos> &po
         carryBlock(mob, stored.carried);
         mob.keptForBlock = stored.keptForBlock && mob.carried != qcAirBlockId;
         mob.saddled = stored.saddled;
+        mob.hornsLost = std::min<quint8>(stored.hornsLost, 2);
         // The counter is saved with the chunks in one journal, so it lies beyond every saved id; this
         // only guards against a world.json put back by hand.
         *m_nextUid = std::max(*m_nextUid, stored.uid + 1);

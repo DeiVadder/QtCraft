@@ -1395,5 +1395,21 @@
     "structure.qtcraft.deep_rock_station.copper": "Large copper vein: copper ore and raw copper blocks in granite, at heights 31 to 56",
     "structure.qtcraft.deep_rock_station.iron": "Large iron vein: iron ore and raw iron blocks in tuff, at heights 2 to 27",
     "structure.qtcraft.deep_rock_station.set": "Cobbled, polished, bricks, tiles and chiseled deepslate with stairs, slabs and walls",
-    "structure.qtcraft.deep_rock_station.pool": "An aquifer: caves fill with water up to a level of their own, walled off from the next"
+    "structure.qtcraft.deep_rock_station.pool": "An aquifer: caves fill with water up to a level of their own, walled off from the next",
+    "block.qtcraft.powder_snow": "Powder snow",
+    "block.qtcraft.powder_snow.description": "Loose snow that does not bear you: you sink in slowly, move at a crawl and freeze after a few seconds. Leather boots let you walk on top and climb out. Found in patches on snowy slopes and in spruce groves; take it with an empty bucket.",
+    "block.qtcraft.powder_snow_cauldron": "Powder snow cauldron",
+    "block.qtcraft.powder_snow_cauldron.description": "A cauldron filled with powder snow, by snowfall a little at a time or at once with a bucket of powder snow. An empty bucket takes it when it is full.",
+    "item.qtcraft.powder_snow_bucket": "Powder snow bucket",
+    "item.qtcraft.powder_snow_bucket.description": "A bucket of powder snow. Use it to put the snow down as a block or to fill an empty cauldron.",
+    "item.qtcraft.goat_horn": "Goat horn",
+    "item.qtcraft.goat_horn.description": "A horn a goat broke off when it rammed stone, ore, packed ice or a log. Blow it with the use button; it is heard far away and rests for a few seconds before it sounds again.",
+    "mob.qtcraft.goat": "Goat",
+    "mob.qtcraft.goat.description": "A nimble climber of the snowy slopes and peaks. Now and then it leaps far up or down the mountain, and it rams players and other creatures that stand a few blocks away. Milk it with a bucket; wheat makes it fall in love.",
+    "mob.qtcraft.screaming_goat": "Screaming goat",
+    "mob.qtcraft.screaming_goat.description": "One goat in fifty screams instead of bleating and rams far more often. It breeds with ordinary goats like one of them.",
+    "structure.qtcraft.powder_snow_station": "Powder snow and goats",
+    "structure.qtcraft.powder_snow_station.pit": "Powder snow, two blocks deep: leather boots walk on it",
+    "structure.qtcraft.powder_snow_station.cauldrons": "Cauldrons: one full of powder snow, one empty",
+    "structure.qtcraft.powder_snow_station.goats": "A goat and a screaming goat"
 }

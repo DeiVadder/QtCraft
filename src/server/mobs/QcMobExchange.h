@@ -63,6 +63,8 @@ struct Stored
     /*! The ticks a summoned charred hydra still charges (QcHydraState::chargeTicks, decision
         E-1126); 0 for none. */
     qint32 hydraCharge = 0;
+    /*! Horns a goat lost (QcCreature::hornsLost, decision E-1506), 0 to 2. */
+    quint8 hornsLost = 0;
     /*! The phase of a shade dragon and the ticks in it (QcDragonState, decision E-1262): a dragon
         saved while it dies dies on; the other phases start afresh. \qcshared */
     QcDragonPhase dragonPhase = QcDragonPhase::Circling;
@@ -185,6 +187,8 @@ struct PlayerHit
     /*! Entity id of the creature that struck (0: unknown); the player's pets turn on it
         (decision E-480). */
     quint32 mob = 0;
+    /*! Times a blow's usual push (a goat's ram, decision E-1506). */
+    double push = 1.0;
 };
 
 /*! \brief A blow of one creature at another (a golem at a hostile creature, decision E-471; a pet
@@ -201,6 +205,8 @@ struct CreatureHit
     QcVec3 from;
     /*! Times a blow's usual lift (PlayerHit::lift). */
     double lift = 1.0;
+    /*! Times a blow's usual push (PlayerHit::push). */
+    double knockback = 1.0;
 };
 
 } // namespace QcMobExchange
