@@ -111,6 +111,10 @@ private:
     void drawPlan(QRhiCommandBuffer *commandBuffer, QRhiResourceUpdateBatch *updates, const FrameView &view, QSize outputSize);
     void drawPass(QRhiCommandBuffer *commandBuffer, QcRenderPass pass, const FrameView &view);
     void drawOpaque(QRhiCommandBuffer *commandBuffer, const FrameView &view);
+    // One list of every visible section with faces in it (cut-out, portal), with `pipeline`;
+    // nothing without the pipeline.
+    void drawSectionList(QRhiCommandBuffer *commandBuffer, const FrameView &view, QRhiGraphicsPipeline *pipeline,
+                         QcGpuList QcGpuMesh::*list);
     void drawEntities(QRhiCommandBuffer *commandBuffer);
     // The cores and glows of the beacon beams, after the entities (decision E-1143).
     void drawBeams(QRhiCommandBuffer *commandBuffer);

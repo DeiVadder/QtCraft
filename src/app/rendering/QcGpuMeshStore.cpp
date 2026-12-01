@@ -91,6 +91,7 @@ QcGpuMesh QcGpuMeshStore::createMesh(QRhiResourceUpdateBatch *updates, const QcC
     gpuMesh.cutout = gpuList(*slot, packed.place(QcPackedMesh::List::Cutout));
     gpuMesh.translucent = gpuList(*slot, packed.place(QcPackedMesh::List::Translucent));
     gpuMesh.water = gpuList(*slot, packed.place(QcPackedMesh::List::Water));
+    gpuMesh.portal = gpuList(*slot, packed.place(QcPackedMesh::List::Portal));
     gpuMesh.underside = gpuList(*slot, packed.place(QcPackedMesh::List::Underside));
     return gpuMesh;
 }
@@ -137,7 +138,8 @@ quint64 QcGpuMeshStore::uploadQueued(QRhiResourceUpdateBatch *updates)
                       std::numeric_limits<float>::max());
         QVector3D high = -low;
         for (const QList<QcBlockVertex> *list :
-             {&mesh->opaqueVertices, &mesh->cutoutVertices, &mesh->translucentVertices, &mesh->waterVertices, &mesh->undersideVertices}) {
+             {&mesh->opaqueVertices, &mesh->cutoutVertices, &mesh->translucentVertices, &mesh->waterVertices, &mesh->portalVertices,
+              &mesh->undersideVertices}) {
             for (const QcBlockVertex &vertex : *list) {
                 low = QVector3D(std::min(low.x(), vertex.x), std::min(low.y(), vertex.y), std::min(low.z(), vertex.z));
                 high = QVector3D(std::max(high.x(), vertex.x), std::max(high.y(), vertex.y), std::max(high.z(), vertex.z));

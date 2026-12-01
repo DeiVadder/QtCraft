@@ -4,6 +4,7 @@
 #include "clientcore/meshing/QcBlockRenderTable.h"
 
 #include "clientcore/textures/QcTextureAtlas.h"
+#include "common/content/blocks/QcTextureDefinition.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/physics/QcBoatMotion.h"
 
@@ -261,6 +262,16 @@ QcSurfaceMaterial materialOf(const Entry &entry)
     return QcSurfaceMaterial::Solid;
 }
 
+// Whether the state shows the stars of the End's portals (decision E-1545): the texture of every
+// face is drawn by the star shader.
+bool drawnAsStars(const QcContentRegistry &content, const QcBlockState &state, const QcBlockDefinition &block)
+{
+    return std::ranges::all_of(qcAllBlockFaces, [&](QcBlockFace face) {
+        const QcTextureDefinition *texture = content.assets().texture(block.texture(state.faceSource[static_cast<std::size_t>(face)]));
+        return texture != nullptr && texture->drawnAsStars();
+    });
+}
+
 // Whether a liquid beside the state slopes down into its cell (Entry::liquidMayEnter).
 bool liquidMayEnter(const QcBlockState &state, const QcBlockDefinition &block)
 {
@@ -294,7 +305,7 @@ Entry entryOf(const QcContentRegistry &content, const QcTextureAtlas &atlas, QcB
     entry.lightOpacity = state.lightOpacity;
     entry.lightBlockedFaces = state.lightBlockedFaces;
     entry.lightLevel = state.light;
-    entry.material = materialOf(entry);
+    entry.material = drawnAsStars(content, state, block) ? QcSurfaceMaterial::Portal : materialOf(entry);
     // A full cube shows the slot of its one box where that box has one (the front of a full hive).
     for (const QcBlockFace face : qcAllBlockFaces) {
         const QString slot = state.fullCube ? slotOf(state, 0, face) : QString();

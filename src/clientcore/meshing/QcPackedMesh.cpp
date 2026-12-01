@@ -20,7 +20,7 @@ std::array<Source, QcPackedMesh::listCount> sources(const QcChunkMesh &mesh)
 {
     return {Source{&mesh.opaqueVertices, &mesh.opaqueIndices}, Source{&mesh.cutoutVertices, &mesh.cutoutIndices},
             Source{&mesh.translucentVertices, &mesh.translucentIndices}, Source{&mesh.waterVertices, &mesh.waterIndices},
-            Source{&mesh.undersideVertices, &mesh.undersideIndices}};
+            Source{&mesh.portalVertices, &mesh.portalIndices}, Source{&mesh.undersideVertices, &mesh.undersideIndices}};
 }
 
 qsizetype aligned(qsizetype bytes)

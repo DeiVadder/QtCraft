@@ -142,6 +142,8 @@ Animated textures (decision E-878) add three fields:
 
 The pattern is painted once per frame with the same seed and a phase from 0 to just below 1 (frame / frames); the patterns `fire`, `lava`, `water` and `portal` move with it so the last frame leads into the first without a jump, other patterns look the same in every frame. Each frame takes a tile of the atlas. A texture over several blocks (`tiles`) cannot animate.
 
+The End's portals (end portal and end gateway, texture `end_portal`) are drawn by their own star shader in every mode and with every pack (decision E-1545): a pack's `end_portal` picture or spec changes only their item icons, particles and map colour, not the faces in the world. Whether a texture is drawn that way is part of the content (`"shader": "stars"`, `docs/Modding.md`), not of a pack.
+
 ## Fallback order
 
 For every texture, in this order:

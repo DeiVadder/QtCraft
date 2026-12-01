@@ -101,11 +101,15 @@ public:
 private:
     static constexpr float maxLevel = static_cast<float>(QcMeshLighting::maxLevel);
 
-    // `open` is the cell the face looks into; translucent liquids go to the water lists, cut-out
-    // faces to the cutout lists (also below the world: they are never drawn without alpha test), a
-    // solid face looking below the world to the underside lists.
+    // `open` is the cell the face looks into; the faces of the End's portals go to the portal lists
+    // (decision E-1545), translucent liquids to the water lists, cut-out faces to the cutout lists
+    // (also below the world: they are never drawn without alpha test), a solid face looking below
+    // the world to the underside lists.
     QcMeshOutput outputFor(const Entry &entry, QcBlockPos open)
     {
+        if (entry.material == QcSurfaceMaterial::Portal) {
+            return {m_mesh.portalVertices, m_mesh.portalIndices};
+        }
         if (entry.material == QcSurfaceMaterial::Water) {
             return {m_mesh.waterVertices, m_mesh.waterIndices, &m_mesh.translucentRuns, QcMeshOutput::Run::Water};
         }
@@ -209,7 +213,8 @@ private:
             vertex.u = quad.uvs[corner][0];
             vertex.v = quad.uvs[corner][1];
         }
-        outputFor(block.entry, quad.boundary ? open : block.cell).appendQuad(corners, false, {quad.face, block.entry.material});
+        outputFor(block.entry, quad.boundary ? open : block.cell)
+            .appendQuad(withPortalRims(corners, block, quad.face), false, {quad.face, block.entry.material});
     }
 
     // Corners of the part `quad` with shading and light of the full face interpolated at them (their
@@ -348,8 +353,37 @@ private:
         }
 
         // Split along the brighter diagonal so occlusion gradients stay symmetric.
-        outputFor(block.entry, open).appendQuad(corners, values.ao[0] + values.ao[2] < values.ao[1] + values.ao[3],
-                                                {face, block.entry.material});
+        const bool flip = values.ao[0] + values.ao[2] < values.ao[1] + values.ao[3];
+        outputFor(block.entry, open).appendQuad(withPortalRims(corners, block, face), flip, {face, block.entry.material});
+    }
+
+    // The faces of the End's portals keep in their shade byte which of their edges border no cell of
+    // the same block (decision E-1546): bit 2 a + 1 for the edge towards +a, bit 2 a towards -a, for
+    // the world axes a in the face's plane; portal.frag darkens the face towards these edges, so a
+    // portal of many blocks has dark rims round the whole of it. The same at every corner.
+    [[nodiscard]] std::array<QcBlockVertex, 4> withPortalRims(std::array<QcBlockVertex, 4> corners, const PlacedBlock &block,
+                                                              QcBlockFace face) const
+    {
+        if (block.entry.material != QcSurfaceMaterial::Portal) {
+            return corners;
+        }
+
+        const auto [axisA, axisB] = QcBlockRenderTable::axes(face);
+        int rims = 0;
+        for (const int axis : {axisA, axisB}) {
+            for (const int side : {0, 1}) {
+                std::array<int, 3> cell{block.cell.x, block.cell.y, block.cell.z};
+                cell[static_cast<std::size_t>(axis)] += side * 2 - 1;
+                const std::optional<QcBlockId> next = m_around.block(cell[0], cell[1], cell[2]);
+                if (!next || m_table.entry(*next).type != block.entry.type) {
+                    rims |= 1 << (axis * 2 + side);
+                }
+            }
+        }
+        for (QcBlockVertex &vertex : corners) {
+            vertex.setShade(static_cast<float>(rims) / 255.0f);
+        }
+        return corners;
     }
 
     const QcBlockRenderTable &m_table;

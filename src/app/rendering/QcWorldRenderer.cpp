@@ -551,16 +551,29 @@ void QcWorldRenderer::drawOpaque(QRhiCommandBuffer *commandBuffer, const FrameVi
 
     // The cut-out faces after all solid ones (decision E-756): with the depth of the solid world
     // written first, most of their hidden fragments fail the depth test before shading too.
-    bool cutoutPipelineSet = false;
+    drawSectionList(commandBuffer, view, m_pass.cutoutPipeline.get(), &QcGpuMesh::cutout);
+    // The stars of the End's portals (decision E-1545), opaque as well.
+    drawSectionList(commandBuffer, view, m_pass.portalPipeline.get(), &QcGpuMesh::portal);
+}
+
+void QcWorldRenderer::drawSectionList(QRhiCommandBuffer *commandBuffer, const FrameView &view, QRhiGraphicsPipeline *pipeline,
+                                      QcGpuList QcGpuMesh::*list)
+{
+    if (!pipeline) {
+        return;
+    }
+    // The pipeline only once a section has faces in the list: most frames have none of the rarer ones.
+    bool pipelineSet = false;
     for (const auto &[mesh, origin] : view.visible) {
-        if (mesh->cutout.indexCount == 0) {
+        const QcGpuList &faces = mesh->*list;
+        if (faces.indexCount == 0) {
             continue;
         }
-        if (!cutoutPipelineSet) {
-            usePipeline(commandBuffer, m_pass.cutoutPipeline.get());
-            cutoutPipelineSet = true;
+        if (!pipelineSet) {
+            usePipeline(commandBuffer, pipeline);
+            pipelineSet = true;
         }
-        drawBuffers(commandBuffer, mesh->cutout, origin);
+        drawBuffers(commandBuffer, faces, origin);
     }
 }
 

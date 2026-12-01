@@ -35,6 +35,13 @@ layout(location = 8) out vec4 vLightParts;
 // The face's normal from the surface byte (0 for crossed planes).
 layout(location = 9) out vec3 vNormal;
 #endif
+#ifdef QC_PORTAL
+// The faces of the End's portals (block_portal.vert.qsb with portal.frag, decision E-1545): their
+// place in the world, the section's corner taken modulo cellPeriod (0 to cellPeriod + 16), so the
+// stars stay where the portal is wherever the render anchor lies. The sum is not wrapped: the
+// corners of one face would then lie on both sides of the wrap.
+layout(location = 8) out vec3 vCell;
+#endif
 
 layout(std140, binding = 0) uniform Frame {
     // The projection of the camera's rotation: positions are relative to the camera (decision E-883).
@@ -179,6 +186,9 @@ void main()
     // Both offsets from the anchor are small floats: the difference is exact to a few hundredths of a
     // millimetre near the camera.
     vShade = light.x;
+#ifdef QC_PORTAL
+    vCell = position + sectionCell();
+#endif
     vec3 relative = position + origin.xyz - frame.drawCamera.xyz;
     vDistance = length(relative - frame.cameraPosition.xyz);
     vPosition = relative;

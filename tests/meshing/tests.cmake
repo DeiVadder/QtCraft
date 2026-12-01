@@ -46,6 +46,8 @@ qc_add_test(test_squid_looks SOURCES meshing/test_squid_looks.cpp LIBRARIES qc_b
 qc_add_test(test_mesher_shapes SOURCES meshing/test_mesher_shapes.cpp fixtures/QcWorldMesh.h LIBRARIES qc_clientcore)
 # Piston heads and diode tops of the base content (decision E-874).
 qc_add_test(test_mesher_signal_shapes SOURCES meshing/test_mesher_signal_shapes.cpp fixtures/QcWorldMesh.h LIBRARIES qc_base_content qc_clientcore)
+# The faces of the End's portals in their own lists with their rims (decisions E-1545, E-1546).
+qc_add_test(test_mesher_portals SOURCES meshing/test_mesher_portals.cpp fixtures/QcWorldMesh.h LIBRARIES qc_base_content qc_clientcore)
 # Headless measurement of the section meshes (stage 33.2); QTCRAFT_MESH_MEASURE=full for the recorded sizes.
 qc_add_test(test_mesh_measure SOURCES meshing/test_mesh_measure.cpp LIBRARIES qc_base_content qc_worldgen qc_clientcore TIMEOUT 300)
 # Headless measurement of the mesh of many dropped items (decision E-991); QTCRAFT_DROP_MEASURE=full for the recorded sizes.

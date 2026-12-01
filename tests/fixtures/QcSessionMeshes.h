@@ -75,7 +75,8 @@ public:
 private:
     static qsizetype vertexCount(const QcChunkMesh &mesh)
     {
-        return mesh.opaqueVertices.size() + mesh.cutoutVertices.size() + mesh.translucentVertices.size() + mesh.waterVertices.size();
+        return mesh.opaqueVertices.size() + mesh.cutoutVertices.size() + mesh.translucentVertices.size() + mesh.waterVertices.size()
+               + mesh.portalVertices.size();
     }
 
     void arrived(quint64 key, qsizetype vertices)

@@ -130,7 +130,7 @@ Größe je Paket: ein Agent, höchstens rund 400k Tokens. Größen S/M/L wie in 
 | Paket | Inhalt | Hängt ab von | Größe |
 |-------|--------|--------------|-------|
 | 94.1 | Atmosphäre des Endes: erzeugte Musik (nach 88.3) für das Ende und den Drachenkampf, Umgebungsgeräusche, Partikel (Portal, Kristallstrahl, Atem), Klänge der neuen Blöcke und Wesen nachziehen | 91.1, 92.2 | M |
-| 94.1b | Aussehen der Portale (Mensch 2026-11-14: das grüne Labyrinth gefällt nicht): Endportal und Endtransitportal mit einem eigenen Shader nach dem Vorbild, fast schwarz, mehrere Lagen Sterne in Türkis und Blau mit Parallaxe zum Blick, langsames Driften, dunkle Ränder; Bilder zur Abnahme | 91.2, 94.1 | S |
+| 94.1b | Aussehen der Portale (Mensch 2026-11-14: das grüne Labyrinth gefällt nicht): Endportal und Endtransitportal mit einem eigenen Shader nach dem Vorbild, fast schwarz, mehrere Lagen Sterne in Türkis und Blau mit Parallaxe zum Blick, langsames Driften, dunkle Ränder; Bilder zur Abnahme. **Umgesetzt** auf `feature/94.1b-portal-shader` (E-1545–E-1549, Bilder `docs/screenshots/94-1b-*.jpg`, Abnahme offen) | 91.2, 94.1 | S |
 | 94.2 | Erreichbarkeit „von Null bis zum Drachen“ in `test_progression_reachability` (Festung, Augen, Portal, Sieg, Elytren); Fortschritts-Baum „Das Ende“ vervollständigen; Showcase; Texturpaket HD und realistischer Modus für alle neuen Blöcke gesammelt | alle | M |
 | 94.4 | Fortschritte in Reitern (Oberwelt, Nether, Ende …): Reiter als Datenfeld, Standard-Reiter für Mods ohne Feld, eigene Reiter für Mods, Oberfläche mit Reitern (Bildabnahme), Namen stabil | 94.2 | M |
 | 94.3 | Release 1.2.0: Benchmark gegen 1.1.0, voller Verify `--release`, Prüfsummen Oberwelt 4 und Ende 1 auf den VMs, `lastFrozen` setzen, Release-Notizen | alle | M |

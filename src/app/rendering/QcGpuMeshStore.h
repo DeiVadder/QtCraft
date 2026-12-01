@@ -66,6 +66,8 @@ struct QcGpuMesh
     QcGpuList cutout;
     QcGpuList translucent;
     QcGpuList water;
+    // Faces of the End's portals, drawn opaque with the star shader (decision E-1545).
+    QcGpuList portal;
     // Faces towards the void below the world, drawn only from below y = 0 (QcChunkMesh).
     QcGpuList underside;
     // Water and other translucent faces in the mesher's order (QcChunkMesh::translucentRuns).
@@ -86,7 +88,7 @@ struct QcGpuMesh
     bool isDrawable(bool belowWorld) const
     {
         return opaque.indexCount > 0 || cutout.indexCount > 0 || translucent.indexCount > 0 || water.indexCount > 0
-               || (belowWorld && underside.indexCount > 0);
+               || portal.indexCount > 0 || (belowWorld && underside.indexCount > 0);
     }
 };
 

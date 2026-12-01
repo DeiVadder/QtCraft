@@ -163,6 +163,15 @@ namespace QcContentParser {
         return qcError(u"texture '%1': %2"_s.arg(texture.name, animation.error()));
     }
     texture.procedural = merged(texture.procedural, *animation);
+
+    // A shader that draws the faces instead of the pixels (decision E-1545): only the stars of the
+    // End's portals.
+    const QJsonValue shader = json.value(QcTextureDefinition::shaderKey);
+    if (shader.toString() == QcTextureDefinition::starShader) {
+        texture.procedural.insert(QcTextureDefinition::shaderKey, shader);
+    } else if (!shader.isUndefined()) {
+        return qcError(u"texture '%1': 'shader' must be \"%2\""_s.arg(texture.name, QcTextureDefinition::starShader));
+    }
     return texture;
 }
 

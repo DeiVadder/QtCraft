@@ -243,6 +243,12 @@ void QcWorldPassResources::createAtlasPipelines(QRhi *rhi, QRhiRenderTarget *tar
     cutoutPipeline = blocks.build(shader(u"block_opaque"_s), false);
     translucentPipeline = blocks.build(fragmentShader, true);
     waterPipeline = blocks.build(fragmentShader, true);
+    // The stars of the End's portals (decision E-1545): block.vert built with QC_PORTAL hands on the
+    // faces' place in the world; one star shader for both modes, it reads neither the atlas nor
+    // the shadows.
+    BlockPipelines portals = blocks;
+    portals.vertexShader = loadShader(u":/shaders/block_portal.vert.qsb"_s, lcRenderer());
+    portalPipeline = portals.build(loadShader(u":/shaders/portal.frag.qsb"_s, lcRenderer()), false);
 
     const QShader entityFragment = shader(u"entity"_s);
     const QShader entityVertex = vertexShader(u"entity"_s);
@@ -295,6 +301,7 @@ void QcWorldPassResources::releaseAtlasPipelines()
     cutoutPipeline.reset();
     translucentPipeline.reset();
     waterPipeline.reset();
+    portalPipeline.reset();
     entityPipeline.reset();
     handPipeline.reset();
     glowPipeline.reset();

@@ -17,7 +17,7 @@ inline QcChunkMesh qcWorldMesh(const QcMeshInput &input)
     const auto y = static_cast<float>(mesh.origin.y);
     const auto z = static_cast<float>(mesh.origin.z);
     for (QList<QcBlockVertex> *list :
-         {&mesh.opaqueVertices, &mesh.cutoutVertices, &mesh.translucentVertices, &mesh.waterVertices, &mesh.undersideVertices}) {
+         {&mesh.opaqueVertices, &mesh.cutoutVertices, &mesh.translucentVertices, &mesh.waterVertices, &mesh.portalVertices, &mesh.undersideVertices}) {
         for (QcBlockVertex &vertex : *list) {
             vertex.x += x;
             vertex.y += y;

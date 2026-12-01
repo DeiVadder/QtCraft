@@ -125,6 +125,8 @@ struct QcWorldPassResources
     std::unique_ptr<QRhiGraphicsPipeline> translucentPipeline;
     // The water lists; today the same shaders and blending as translucentPipeline.
     std::unique_ptr<QRhiGraphicsPipeline> waterPipeline;
+    // The faces of the End's portals (decision E-1545): opaque, the star shader in both modes.
+    std::unique_ptr<QRhiGraphicsPipeline> portalPipeline;
     std::unique_ptr<QRhiGraphicsPipeline> outlinePipeline;
     std::unique_ptr<QRhiGraphicsPipeline> entityPipeline;
     std::unique_ptr<QRhiGraphicsPipeline> handPipeline;

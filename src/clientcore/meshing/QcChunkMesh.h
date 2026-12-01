@@ -20,7 +20,9 @@
     pass, within a section in the order the mesher emitted them (translucentRuns). The opaque faces
     towards the void below the world (the underside of the bottom layer, decision E-288) are kept
     apart: only a camera below y = 0 can see them, so the renderer skips them otherwise (one such
-    face per column would otherwise add a draw call to every bottom section).
+    face per column would otherwise add a draw call to every bottom section). The faces of the
+    End's portals have lists of their own as well: they are drawn opaque with the star shader
+    (decision E-1545).
 
     Vertex positions are relative to \c {origin}, the section's bottom north-west corner
     (decision E-883): from 0 to 16 along each axis, exact in a float wherever the section lies;
@@ -51,6 +53,11 @@ struct QcChunkMesh
         translucent faces; drawing the runs in turn blends coplanar and overlapping faces exactly
         as one mixed list would. */
     QList<quint32> translucentRuns;
+    /*! Vertices of the faces drawn with the star shader (QcSurfaceMaterial::Portal, decision
+        E-1545): opaque, after the cut-out faces. */
+    QList<QcBlockVertex> portalVertices;
+    /*! Indices into portalVertices. */
+    QList<quint32> portalIndices;
     /*! Vertices of the opaque faces towards the void below the world. */
     QList<QcBlockVertex> undersideVertices;
     /*! Indices into undersideVertices. */
@@ -63,6 +70,6 @@ struct QcChunkMesh
     bool isEmpty() const
     {
         return opaqueIndices.isEmpty() && cutoutIndices.isEmpty() && translucentIndices.isEmpty() && waterIndices.isEmpty()
-               && undersideIndices.isEmpty();
+               && portalIndices.isEmpty() && undersideIndices.isEmpty();
     }
 };

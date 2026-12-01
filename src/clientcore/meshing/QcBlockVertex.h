@@ -32,6 +32,10 @@ enum class QcSurfaceMaterial : quint8 {
     Liquid,
     /*! Blocks that give off light (torches, lamps). */
     Emissive,
+    /*! The faces of the End's portals (end portal, end gateway; decision E-1545), drawn from
+        their own list (QcChunkMesh) with the star shader instead of their texture; their shade
+        byte holds the edges that border no portal (decision E-1546). */
+    Portal,
 };
 
 /*! \brief Vertex layout shared by the mesher and the GPU pipeline: position (relative to the

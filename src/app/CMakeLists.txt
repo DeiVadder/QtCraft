@@ -531,6 +531,18 @@ qt_add_shaders(qtcraft "qtcraft_shaders"
         ${CMAKE_CURRENT_SOURCE_DIR}/shaders/shadow.frag
         ${CMAKE_CURRENT_SOURCE_DIR}/shaders/water.frag
         ${CMAKE_CURRENT_SOURCE_DIR}/shaders/water_behind.frag
+        ${CMAKE_CURRENT_SOURCE_DIR}/shaders/portal.frag
+)
+# The faces of the End's portals (decision E-1545): the block vertex shader also hands on their
+# place in the world to portal.frag.
+qt_add_shaders(qtcraft "qtcraft_portal_shaders"
+    BASE ${CMAKE_CURRENT_SOURCE_DIR}
+    PREFIX "/"
+    DEFINES QC_PORTAL=1
+    FILES
+        ${CMAKE_CURRENT_SOURCE_DIR}/shaders/block.vert
+    OUTPUTS
+        shaders/block_portal.vert.qsb
 )
 # The first halving of the bloom reads the HDR scene and keeps what exceeds the threshold (decision E-899).
 qt_add_shaders(qtcraft "qtcraft_bloom_prefilter_shaders"
