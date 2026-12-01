@@ -369,6 +369,7 @@ A squid with a glowing skin that lives in dark water deep below the sea level, i
 | Speed | 1 m/s walking, 3 m/s fleeing |
 | Appears | day and night |
 | Caves | also in caves at any time |
+| No sky | only where no sky light reaches its feet |
 | Spawn light | block light up to 0 |
 | Spawn height | up to y 46 |
 | Stays | never despawns and is saved with the world |

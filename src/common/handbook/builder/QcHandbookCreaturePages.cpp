@@ -142,6 +142,9 @@ QList<const QcVillageStyleDefinition *> villageStylesOf(const QcContentRegistry 
     if (mob.spawnUnderSky) {
         facts.append({text.label(u"fact.sky"_s), text.label(u"value.sky"_s), {}});
     }
+    if (mob.spawnWithoutSky) {
+        facts.append({text.label(u"fact.noSky"_s), text.label(u"value.noSky"_s), {}});
+    }
     if (mob.spawnInWater) {
         facts.append({text.label(u"fact.inWater"_s), text.label(u"value.inWater"_s), {}});
     }

@@ -649,6 +649,7 @@ Ein Tintenfisch mit leuchtender Haut, der in dunklem Wasser tief unter dem Meere
 | Geschwindigkeit | 1 m/s beim Gehen, 3 m/s auf der Flucht |
 | Erscheint | Tag und Nacht |
 | Höhlen | auch in Höhlen zu jeder Zeit |
+| Kein Himmel | nur wo kein Himmelslicht seine Füße erreicht |
 | Licht beim Erscheinen | Blocklicht bis 0 |
 | Spawnhöhe | bis y 46 |
 | Bleibt | verschwindet nie und wird mit der Welt gespeichert |

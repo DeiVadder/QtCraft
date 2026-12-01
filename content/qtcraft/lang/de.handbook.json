@@ -1573,6 +1573,8 @@
     "mob.qtcraft.drowned.description": "Ein Zombie, der unter Wasser lebt. Er erscheint im dunklen Wasser von Flüssen und seltener in tiefen Meeren und Seen, läuft über den Grund und schwimmt zu dir hoch, wenn du über ihm bist; ans Ufer klettert er dir nach. Brennt im direkten Sonnenlicht, sobald er das Wasser verlässt.",
     "handbook.fact.sky": "Offener Himmel",
     "handbook.value.sky": "nur wo seine Füße den offenen Himmel sehen (volles Himmelslicht)",
+    "handbook.fact.noSky": "Kein Himmel",
+    "handbook.value.noSky": "nur wo kein Himmelslicht seine Füße erreicht",
     "handbook.fact.inWater": "Im Wasser",
     "handbook.value.inWater": "im Wasser über festem Grund, nie an Land",
     "handbook.section.biomeWeights": "Gewicht in diesen Biomen",
