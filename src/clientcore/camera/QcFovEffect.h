@@ -47,11 +47,11 @@ public:
     double share() const { return m_share; }
 
     /*! Moves the factor towards the one for \a movement by \a seconds of easing and returns it. */
-    double advance(Movement movement, double seconds);
+    double advance(const Movement &movement, double seconds);
     /*! Returns the current factor on the field of view (1 without widening). */
     double factor() const { return m_factor; }
     /*! Returns the factor the easing heads for during \a movement. */
-    double target(Movement movement) const;
+    double target(const Movement &movement) const;
 
 private:
     double m_share = 1.0;

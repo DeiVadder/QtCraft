@@ -11,6 +11,7 @@
 #include <QSet>
 #include <QTest>
 
+#include <algorithm>
 #include <array>
 
 using namespace Qt::StringLiterals;
@@ -27,14 +28,15 @@ class TestGeodes : public QObject
 private:
     std::shared_ptr<const QcContentRegistry> m_content = QcTestUtil::loadContent();
     const qint64 m_randomSeed = QcTestUtil::randomSeed();
-    static constexpr std::array<qint64, 3> fixedSeeds{7, 42, 20261017};
+    // 1753368856: a geode at height 3 reaches into the bedrock the chunks keep.
+    static constexpr std::array<qint64, 4> fixedSeeds{7, 42, 20261017, 1753368856};
 
-    std::array<qint64, 4> seeds() const { return {fixedSeeds[0], fixedSeeds[1], fixedSeeds[2], m_randomSeed}; }
+    std::array<qint64, 5> seeds() const { return {fixedSeeds[0], fixedSeeds[1], fixedSeeds[2], fixedSeeds[3], m_randomSeed}; }
 
     QcBlockId id(const char *name) const { return *m_content->blockId(QString::fromLatin1(name)); }
     QString local(QcBlockId block) const { return m_content->block(block).name.section(u':', 1); }
 
-    static void addSeedRows(const std::array<qint64, 4> &seeds)
+    static void addSeedRows(const std::array<qint64, 5> &seeds)
     {
         QTest::addColumn<qint64>("seed");
         for (const qint64 seed : seeds) {
@@ -54,6 +56,65 @@ private:
             }
         }
         return std::nullopt;
+    }
+
+    // The cells of `cells` the geode sets, without the outermost layer of the box.
+    static QList<QcBlockPos> touchedInside(const QcGeodes::Cells &cells)
+    {
+        QList<QcBlockPos> touched;
+        for (int x = 1; x < QcGeodes::Cells::size - 1; ++x) {
+            for (int y = 1; y < QcGeodes::Cells::size - 1; ++y) {
+                for (int z = 1; z < QcGeodes::Cells::size - 1; ++z) {
+                    const QcBlockPos cell = cells.corner.offset(x, y, z);
+                    if (cells.at(cell) != QcGeodes::Cells::untouched) {
+                        touched.append(cell);
+                    }
+                }
+            }
+        }
+        return touched;
+    }
+
+    // Whether `cell` of `cells` lies beside a cell outside the geode.
+    static bool besideOutside(const QcGeodes::Cells &cells, QcBlockPos cell)
+    {
+        return std::ranges::any_of(qcAllBlockFaces, [&](QcBlockFace face) { return cells.at(qcNeighbour(cell, face)) == QcGeodes::Cells::untouched; });
+    }
+
+    // Whether the bud at `cell` of `cells` grows out of a budding block.
+    bool onBudding(const QcGeodes::Cells &cells, QcBlockPos cell) const
+    {
+        const QcBlockFace facing = *QcBlockRules::faceFromName(m_content->property(cells.at(cell), u"facing"_s));
+        return cells.at(qcNeighbour(cell, QcBlockRules::opposite(facing))) == id("qtcraft:budding_amethyst");
+    }
+
+    // How many cells of a geode a chunk holds as the geode, and how many differ.
+    struct Agreement
+    {
+        int same = 0;
+        int differ = 0;
+    };
+
+    // The cells of `cells` that set a block other than air, compared with `chunk`; the bedrock the
+    // chunk keeps does not count.
+    Agreement agreementOf(const QcGeodes::Cells &cells, const QcChunk &chunk) const
+    {
+        Agreement agreement;
+        const QcBlockId bedrock = id("qtcraft:bedrock");
+        const int baseX = chunk.pos().x * QcWorld::chunkSize;
+        const int baseZ = chunk.pos().z * QcWorld::chunkSize;
+        for (int x = 0; x < QcWorld::chunkSize; ++x) {
+            for (int z = 0; z < QcWorld::chunkSize; ++z) {
+                for (int y = 0; y < QcWorld::worldHeight; ++y) {
+                    const QcBlockId block = cells.at({baseX + x, y, baseZ + z});
+                    if (block == QcGeodes::Cells::untouched || block == qcAirBlockId || chunk.block(x, y, z) == bedrock) {
+                        continue;
+                    }
+                    (chunk.block(x, y, z) == block ? agreement.same : agreement.differ) += 1;
+                }
+            }
+        }
+        return agreement;
     }
 
 private slots:
@@ -110,34 +171,19 @@ private slots:
         QHash<QString, int> counts;
         const QSet<QString> inner{u"amethyst_block"_s, u"budding_amethyst"_s};
         const QSet<QString> buds{u"small_amethyst_bud"_s, u"medium_amethyst_bud"_s, u"large_amethyst_bud"_s, u"amethyst_cluster"_s};
+        int amethystAtEdge = 0;
         int budsWithoutBudding = 0;
-        for (int x = 1; x < QcGeodes::Cells::size - 1; ++x) {
-            for (int y = 1; y < QcGeodes::Cells::size - 1; ++y) {
-                for (int z = 1; z < QcGeodes::Cells::size - 1; ++z) {
-                    const QcBlockPos cell = cells.corner.offset(x, y, z);
-                    const QcBlockId block = cells.at(cell);
-                    if (block == QcGeodes::Cells::untouched) {
-                        continue;
-                    }
-                    const QString name = local(block);
-                    ++counts[name];
-                    for (const QcBlockFace face : qcAllBlockFaces) {
-                        const QcBlockId next = cells.at(qcNeighbour(cell, face));
-                        // Amethyst lies inside the calcite: no cell outside the geode beside it.
-                        if (inner.contains(name)) {
-                            QVERIFY2(next != QcGeodes::Cells::untouched, qPrintable(u"amethyst at the edge, seed %1"_s.arg(seed)));
-                        }
-                    }
-                    if (buds.contains(name)) {
-                        const QcBlockFace facing = *QcBlockRules::faceFromName(m_content->property(block, u"facing"_s));
-                        const QcBlockId behind = cells.at(qcNeighbour(cell, QcBlockRules::opposite(facing)));
-                        budsWithoutBudding += behind == id("qtcraft:budding_amethyst") ? 0 : 1;
-                    }
-                }
-            }
+        const QList<QcBlockPos> touched = touchedInside(cells);
+        for (const QcBlockPos &cell : touched) {
+            const QString name = local(cells.at(cell));
+            ++counts[name];
+            // Amethyst lies inside the calcite: no cell outside the geode beside it.
+            amethystAtEdge += inner.contains(name) && besideOutside(cells, cell) ? 1 : 0;
+            budsWithoutBudding += buds.contains(name) && !onBudding(cells, cell) ? 1 : 0;
         }
         qInfo("seed %lld: basalt %d, calcite %d, amethyst %d, budding %d, air %d", static_cast<long long>(seed), counts.value(u"smooth_basalt"_s),
               counts.value(u"calcite"_s), counts.value(u"amethyst_block"_s), counts.value(u"budding_amethyst"_s), counts.value(u"air"_s));
+        QCOMPARE(amethystAtEdge, 0);
         QCOMPARE(budsWithoutBudding, 0);
         QVERIFY(counts.value(u"smooth_basalt"_s) > counts.value(u"amethyst_block"_s) / 2);
         QVERIFY(counts.value(u"calcite"_s) > 0);
@@ -197,19 +243,9 @@ private slots:
         for (int dz = -1; dz <= 1; ++dz) {
             for (int dx = -1; dx <= 1; ++dx) {
                 const std::shared_ptr<QcChunk> chunk = generator.generate({centre.x + dx, centre.z + dz});
-                const int baseX = chunk->pos().x * QcWorld::chunkSize;
-                const int baseZ = chunk->pos().z * QcWorld::chunkSize;
-                for (int x = 0; x < QcWorld::chunkSize; ++x) {
-                    for (int z = 0; z < QcWorld::chunkSize; ++z) {
-                        for (int y = 0; y < QcWorld::worldHeight; ++y) {
-                            const QcBlockId block = cells.at({baseX + x, y, baseZ + z});
-                            if (block == QcGeodes::Cells::untouched || block == qcAirBlockId) {
-                                continue;
-                            }
-                            (chunk->block(x, y, z) == block ? same : differ) += 1;
-                        }
-                    }
-                }
+                const Agreement agreement = agreementOf(cells, *chunk);
+                same += agreement.same;
+                differ += agreement.differ;
             }
         }
         const std::optional<QcBlockPos> origin = generator.geodes().originIn(centre);

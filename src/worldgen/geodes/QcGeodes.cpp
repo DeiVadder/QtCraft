@@ -207,55 +207,67 @@ std::optional<QcGeodes::Cells> QcGeodes::geodeOf(QcChunkPos pos) const
 QcGeodes::Cells QcGeodes::fill(QcBlockPos origin, const QList<std::pair<QcBlockPos, int>> &points, const QList<QcBlockPos> &cracks, const Layers &layers,
                                Random &random) const
 {
-    Cells cells{.corner = origin.offset(-reach, -reach, -reach), .blocks = QList<QcBlockId>(Cells::size * Cells::size * Cells::size, Cells::untouched)};
-    const double noiseLimit = noiseBound * noiseMultiplier * static_cast<double>(points.size());
+    constexpr qsizetype area = static_cast<qsizetype>(Cells::size) * Cells::size;
+    Cells cells{.corner = origin.offset(-reach, -reach, -reach), .blocks = QList<QcBlockId>(area * Cells::size, Cells::untouched)};
     QList<QcBlockPos> budding;
     QList<QcBlockPos> hollow;
-    for (int x = 0; x < Cells::size; ++x) {
-        for (int y = 0; y < Cells::size; ++y) {
-            for (int z = 0; z < Cells::size; ++z) {
-                const QcBlockPos cell = cells.corner.offset(x, y, z);
-                double sum = 0.0;
-                for (const auto &[point, offset] : points) {
-                    sum += inverseRoot(distanceSquared(cell, point) + offset);
-                }
-                // Far outside even with the most noise: the cell stays.
-                if (sum + noiseLimit < layers.outer) {
-                    continue;
-                }
-                const double noise = m_noise.noise3(cell.x / noiseScale, cell.y / noiseScale, cell.z / noiseScale) * noiseMultiplier;
-                sum += noise * static_cast<double>(points.size());
-                double crack = 0.0;
-                for (const QcBlockPos &point : cracks) {
-                    crack += inverseRoot(distanceSquared(cell, point) + crackPointOffset) + noise;
-                }
-                const Layer layer = layerOf(sum, crack, layers);
-                if (layer == Layer::Outside) {
-                    continue;
-                }
-                QcBlockId block = layer == Layer::Hollow ? qcAirBlockId : (layer == Layer::Middle ? m_middle : m_outer);
-                if (layer == Layer::Inner) {
-                    // GeodeFeature: the alternate inner layer, and only its cells may get buds.
-                    const bool alternate = random.unit() < buddingChance;
-                    block = alternate && m_budding != qcAirBlockId ? m_budding : inner();
-                    if (alternate && random.unit() < placementChance) {
-                        budding.append(cell);
-                    }
-                }
-                if (layer == Layer::Hollow) {
-                    hollow.append(cell);
-                }
-                cells.set(cell, block);
+    // The cells in the order of their index: x, then y, then z, as the draws of the role model.
+    for (qsizetype index = 0; index < cells.blocks.size(); ++index) {
+        const auto x = static_cast<int>(index / area);
+        const auto y = static_cast<int>(index / Cells::size % Cells::size);
+        const auto z = static_cast<int>(index % Cells::size);
+        const QcBlockPos cell = cells.corner.offset(x, y, z);
+        const Layer layer = layerAt(cell, points, cracks, layers);
+        if (layer == Layer::Outside) {
+            continue;
+        }
+
+        QcBlockId block = layer == Layer::Hollow ? qcAirBlockId : (layer == Layer::Middle ? m_middle : m_outer);
+        if (layer == Layer::Inner) {
+            // GeodeFeature: the alternate inner layer, and only its cells may get buds.
+            const bool alternate = random.unit() < buddingChance;
+            block = alternate && m_budding != qcAirBlockId ? m_budding : inner();
+            if (alternate && random.unit() < placementChance) {
+                budding.append(cell);
             }
         }
+        if (layer == Layer::Hollow) {
+            hollow.append(cell);
+        }
+        cells.set(cell, block);
     }
-    for (const QcBlockPos &leak : leaksOf(cells, hollow)) {
+
+    const QList<QcBlockPos> leaks = leaksOf(cells, hollow);
+    for (const QcBlockPos &leak : leaks) {
         cells.set(leak, m_outer);
     }
-    for (const QcPlacedBlock &bud : budsOf(cells, budding, random)) {
+    const QList<QcPlacedBlock> buds = budsOf(cells, budding, random);
+    for (const QcPlacedBlock &bud : buds) {
         cells.set(bud.pos, bud.block);
     }
     return cells;
+}
+
+QcGeodes::Layer QcGeodes::layerAt(QcBlockPos cell, const QList<std::pair<QcBlockPos, int>> &points, const QList<QcBlockPos> &cracks,
+                                  const Layers &layers) const
+{
+    double sum = 0.0;
+    for (const auto &[point, offset] : points) {
+        sum += inverseRoot(distanceSquared(cell, point) + offset);
+    }
+    // Far outside even with the most noise: the cell stays.
+    const double noiseLimit = noiseBound * noiseMultiplier * static_cast<double>(points.size());
+    if (sum + noiseLimit < layers.outer) {
+        return Layer::Outside;
+    }
+
+    const double noise = m_noise.noise3(cell.x / noiseScale, cell.y / noiseScale, cell.z / noiseScale) * noiseMultiplier;
+    sum += noise * static_cast<double>(points.size());
+    double crack = 0.0;
+    for (const QcBlockPos &point : cracks) {
+        crack += inverseRoot(distanceSquared(cell, point) + crackPointOffset) + noise;
+    }
+    return layerOf(sum, crack, layers);
 }
 
 QcGeodes::Layer QcGeodes::layerOf(double sum, double crack, const Layers &layers)
@@ -284,7 +296,7 @@ QList<QcPlacedBlock> QcGeodes::budsOf(const Cells &cells, const QList<QcBlockPos
         const auto &stage = buds().at(static_cast<qsizetype>(random.unit() * static_cast<double>(buds().size())));
         for (const QcBlockFace face : budFaces) {
             const QcBlockPos target = qcNeighbour(cell, face);
-            const bool taken = std::ranges::any_of(placed, [target](const QcPlacedBlock &bud) { return bud.pos == target; });
+            const bool taken = std::ranges::any_of(placed, [target](QcPlacedBlock bud) { return bud.pos == target; });
             if (cells.at(target) != qcAirBlockId || taken) {
                 continue;
             }
@@ -353,22 +365,29 @@ void QcGeodes::build(QcChunk &chunk) const
 
 void QcGeodes::write(QcChunk &chunk, const Cells &geode, int baseX, int baseZ) const
 {
-    // Only the cells inside the chunk and the world; bedrock stays (the role model's
-    // features_cannot_replace).
+    // Only the cells inside the chunk and the world.
     const int fromX = std::max(geode.corner.x, baseX);
     const int toX = std::min(geode.corner.x + Cells::size, baseX + QcWorld::chunkSize);
     const int fromZ = std::max(geode.corner.z, baseZ);
     const int toZ = std::min(geode.corner.z + Cells::size, baseZ + QcWorld::chunkSize);
-    const int fromY = std::max(geode.corner.y, 0);
-    const int toY = std::min(geode.corner.y + Cells::size, QcWorld::worldHeight);
     for (int x = fromX; x < toX; ++x) {
         for (int z = fromZ; z < toZ; ++z) {
-            for (int y = fromY; y < toY; ++y) {
-                const QcBlockId block = geode.at({x, y, z});
-                if (block != Cells::untouched && chunk.block(x - baseX, y, z - baseZ) != m_bedrock) {
-                    chunk.setBlock(x - baseX, y, z - baseZ, block);
-                }
-            }
+            writeColumn(chunk, geode, x - baseX, z - baseZ);
+        }
+    }
+}
+
+void QcGeodes::writeColumn(QcChunk &chunk, const Cells &geode, int x, int z) const
+{
+    // Bedrock stays (the role model's features_cannot_replace).
+    const int worldX = chunk.pos().x * QcWorld::chunkSize + x;
+    const int worldZ = chunk.pos().z * QcWorld::chunkSize + z;
+    const int fromY = std::max(geode.corner.y, 0);
+    const int toY = std::min(geode.corner.y + Cells::size, QcWorld::worldHeight);
+    for (int y = fromY; y < toY; ++y) {
+        const QcBlockId block = geode.at({worldX, y, worldZ});
+        if (block != Cells::untouched && chunk.block(x, y, z) != m_bedrock) {
+            chunk.setBlock(x, y, z, block);
         }
     }
 }

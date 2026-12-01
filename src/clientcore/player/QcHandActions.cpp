@@ -383,6 +383,31 @@ QcHandActions::HandEffect QcHandActions::useLauncher(const QcItemDefinition &ite
     return QcClientLauncher::swingAfter(message, unchanged) == 0 ? HandEffect::Swing : HandEffect::Handled;
 }
 
+QcHandActions::HandEffect QcHandActions::raiseSpyglass(const QcItemDefinition &item)
+{
+    if (item.spyglass && spyglass().raise(item, m_view.inventory.inventory().selectedHotbarSlot())) {
+        cueSpyglass(item.spyglass->useSound);
+    }
+    return HandEffect::Handled;
+}
+
+QcHandActions::HandEffect QcHandActions::useInAir(const QcItemDefinition *item)
+{
+    // A backpack used in the air opens in the hand (decision E-833); the server answers with its
+    // screen, so it shows like a block's.
+    if (item && item->opensFromHand) {
+        send()(QcMsg::ConsumeItem{});
+        return HandEffect::UsedBlock;
+    }
+    // A glass bottle fills from a nearby cloud with a bottle item, wherever it is aimed
+    // (decision E-1402); the server knows the clouds, so the arm waits for it.
+    if (item && item->bottles) {
+        send()(QcMsg::ConsumeItem{});
+        return HandEffect::Handled;
+    }
+    return HandEffect::None;
+}
+
 QcHandActions::HandEffect QcHandActions::use(const QcClientWorld &world, const QcContentRegistry &content)
 {
     if (!m_gameMode.rules().interacts) {
@@ -414,10 +439,7 @@ QcHandActions::HandEffect QcHandActions::use(const QcClientWorld &world, const Q
     }
     // A spyglass is raised while the button is held (decision E-1529).
     if (item && item->spyglass && !opensScreen) {
-        if (spyglass().raise(*item, m_view.inventory.inventory().selectedHotbarSlot())) {
-            cueSpyglass(item->spyglass->useSound);
-        }
-        return HandEffect::Handled;
+        return raiseSpyglass(*item);
     }
 
     // Food is eaten, drinks drunk (decision E-500) and armour put on (all sent as ConsumeItem) unless
@@ -431,19 +453,7 @@ QcHandActions::HandEffect QcHandActions::use(const QcClientWorld &world, const Q
     }
 
     if (!m_target) {
-        // A backpack used in the air opens in the hand (decision E-833); the server answers with its
-        // screen, so it shows like a block's.
-        if (item && item->opensFromHand) {
-            send()(QcMsg::ConsumeItem{});
-            return HandEffect::UsedBlock;
-        }
-        // A glass bottle fills from a nearby cloud with a bottle item, wherever it is aimed
-        // (decision E-1402); the server knows the clouds, so the arm waits for it.
-        if (item && item->bottles) {
-            send()(QcMsg::ConsumeItem{});
-            return HandEffect::Handled;
-        }
-        return HandEffect::None;
+        return useInAir(item);
     }
     const QcRaycastHit target = *m_target;
 

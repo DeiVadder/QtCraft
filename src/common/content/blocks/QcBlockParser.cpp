@@ -346,13 +346,7 @@ void BlockReader::readDrops()
         }
         const QJsonObject dropJson = entry.toObject();
         QcJsonFieldReader dropReader{dropJson, m_reader.context, {}};
-        const QcItemDrop plain{dropReader.name(u"item"_s, m_namespace), dropReader.integer(u"count"_s, 1, 1, 64),
-                               dropReader.number(u"chance"_s, 1.0, 0.0, 1.0), QcShapeParser::parseConditions(dropJson, dropReader),
-                               dropReader.integer(u"maxCount"_s, 0, 0, 64)};
-        // Fortune and the reference's alternatives (decisions E-1251, E-1252).
-        QcItemDrop drop = QcDropBonusParser::withBonus(plain, dropReader, u"fortune"_s);
-        drop.otherwise = dropReader.boolean(u"otherwise"_s, false);
-        drop.withTool = dropReader.boolean(u"withTool"_s, false);
+        const QcItemDrop drop = QcDropBonusParser::blockDrop(dropReader, m_namespace);
         if (!dropReader.ok() || drop.item.isEmpty()) {
             // A problem inside the entry comes first; it names the place itself.
             m_reader.adopt(dropReader);

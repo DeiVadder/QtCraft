@@ -3,6 +3,7 @@
 
 #include "common/content/blocks/QcDropBonusParser.h"
 
+#include "common/content/blocks/QcShapeParser.h"
 #include "common/content/registry/QcJsonFieldReader.h"
 
 #include <QJsonArray>
@@ -86,6 +87,17 @@ QcItemDrop withBonus(QcItemDrop drop, QcJsonFieldReader &reader, const QString &
     if (!drop.bonus.chances.isEmpty()) {
         drop.chance = drop.bonus.chances.front();
     }
+    return drop;
+}
+
+QcItemDrop blockDrop(QcJsonFieldReader &reader, const QString &packNamespace)
+{
+    const QcItemDrop plain{reader.name(u"item"_s, packNamespace), reader.integer(u"count"_s, 1, 1, 64), reader.number(u"chance"_s, 1.0, 0.0, 1.0),
+                           QcShapeParser::parseConditions(reader.json, reader), reader.integer(u"maxCount"_s, 0, 0, 64)};
+    // Fortune and the reference's alternatives (decisions E-1251, E-1252).
+    QcItemDrop drop = withBonus(plain, reader, u"fortune"_s);
+    drop.otherwise = reader.boolean(u"otherwise"_s, false);
+    drop.withTool = reader.boolean(u"withTool"_s, false);
     return drop;
 }
 

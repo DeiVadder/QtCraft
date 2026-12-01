@@ -21,7 +21,7 @@ std::optional<QcSpyglassDefinition> QcClientSpyglass::lower()
     if (!state()) {
         return std::nullopt;
     }
-    const QcSpyglassDefinition glass = state()->glass;
+    QcSpyglassDefinition glass = state()->glass;
     setState(std::nullopt);
     return glass;
 }

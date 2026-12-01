@@ -94,6 +94,10 @@ private:
     // `cracks`, with the thresholds `layers`, drawing from `random`.
     [[nodiscard]] Cells fill(QcBlockPos origin, const QList<std::pair<QcBlockPos, int>> &points, const QList<QcBlockPos> &cracks, const Layers &layers,
                              Random &random) const;
+    // What `cell` is in the geode spanned by `points` and opened by `cracks`, with the thresholds
+    // `layers` and the noise.
+    [[nodiscard]] Layer layerAt(QcBlockPos cell, const QList<std::pair<QcBlockPos, int>> &points, const QList<QcBlockPos> &cracks,
+                                const Layers &layers) const;
     [[nodiscard]] static Layer layerOf(double sum, double crack, const Layers &layers);
     // Whether a point that spans a geode lies in liquid or bedrock (the role model's
     // geode_invalid_blocks), from the terrain noise.
@@ -108,6 +112,8 @@ private:
     // Writes the cells of `geode` that lie in `chunk`, whose west and north edge are `baseX` and
     // `baseZ`.
     void write(QcChunk &chunk, const Cells &geode, int baseX, int baseZ) const;
+    // Writes the cells of `geode` in the column `x`, `z` of `chunk` (chunk coordinates).
+    void writeColumn(QcChunk &chunk, const Cells &geode, int x, int z) const;
 
     quint64 mixedSeed() const { return m_seed; }
     QcBlockId inner() const { return m_inner; }

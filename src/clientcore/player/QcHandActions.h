@@ -212,6 +212,11 @@ private:
     // Draws the launcher `item` or throws it (decisions E-425, E-427) and returns how the hand
     // shows it.
     HandEffect useLauncher(const QcItemDefinition &item, const QcContentRegistry &content);
+    // Raises the spyglass `item` while the use button is held (decision E-1529).
+    HandEffect raiseSpyglass(const QcItemDefinition &item);
+    // Uses the held `item` (none for an empty hand) with no block aimed at: a backpack opens, a
+    // glass bottle fills from a cloud, anything else does nothing.
+    HandEffect useInAir(const QcItemDefinition *item);
     // Plays the spyglass sound `key` at the player's eyes (decision E-1529).
     void cueSpyglass(const QString &key) const;
     // Uses the held item on the targeted entity; None when the entity does not take it.
