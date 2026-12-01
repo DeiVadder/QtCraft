@@ -40,7 +40,7 @@ class TestLushCaves : public QObject
 private:
     std::shared_ptr<const QcContentRegistry> m_content = QcTestUtil::loadContent();
     const qint64 m_randomSeed = QcTestUtil::randomSeed();
-    static constexpr std::array<qint64, 4> fixedSeeds{7, 42, 20261017, 1560264463};
+    static constexpr std::array<qint64, 5> fixedSeeds{7, 42, 20261017, 1560264463, 180603589};
     static constexpr int window = 4;
 
     std::array<qint64, 4> seeds() const { return {fixedSeeds[0], fixedSeeds[1], fixedSeeds[2], m_randomSeed}; }
@@ -49,7 +49,9 @@ private:
 
     // The chunk nearest to the origin (on a ring search) whose middle column is damp enough for
     // the lush caves.
-    static std::optional<QcChunkPos> dampChunk(const QcTerrainGenerator &generator)
+    // The nearest chunk whose centre column is damp enough for a cave biome; with `onLand`, one
+    // whose surface lies above the sea (azalea trees stand only on dry land).
+    static std::optional<QcChunkPos> dampChunk(const QcTerrainGenerator &generator, bool onLand = false)
     {
         for (int ring = 0; ring < 64; ++ring) {
             for (int cz = -ring; cz <= ring; ++cz) {
@@ -58,7 +60,8 @@ private:
                         continue;
                     }
                     const QcTerrainColumn column = generator.column(cx * 16 + 8, cz * 16 + 8);
-                    if (column.humidity >= 0.86 && generator.caveBiomes().band(column).top > 0) {
+                    const bool land = !onLand || column.height - 1 > generator.seaLevel();
+                    if (column.humidity >= 0.86 && generator.caveBiomes().band(column).top > 0 && land) {
                         return QcChunkPos{cx, cz};
                     }
                 }
@@ -229,8 +232,8 @@ private slots:
         QFETCH(qint64, seed);
         QcTerrainGenerator generator(m_content, seed);
         generator.setVersion(4);
-        // The first site near damp chunks whose tree is built (none near a structure).
-        const std::optional<QcChunkPos> centre = dampChunk(generator);
+        // The first site near damp chunks on land whose tree is built (none near a structure).
+        const std::optional<QcChunkPos> centre = dampChunk(generator, true);
         QVERIFY(centre);
         int checked = 0;
         for (int dz = -10; dz <= 10 && checked < 3; ++dz) {
