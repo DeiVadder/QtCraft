@@ -14,6 +14,7 @@
 #include "worldgen/terrain/QcTerrainColumnGrid.h"
 
 #include <cstddef>
+#include <optional>
 
 namespace {
 
@@ -152,5 +153,70 @@ void QcDripstoneCaves::grow(QcChunk &chunk, const Biome &biome, const QcTerrainC
                 QcDripstonePatch::place(canvas, at, random);
             }
         }
+    }
+}
+
+void QcDripstoneCaves::settle(QcChunk &chunk, const QcTerrainColumnGrid &columns) const
+{
+    if (m_biomes.isEmpty() || !mayHold(chunk, columns)) {
+        return;
+    }
+    for (int z = 0; z < QcWorld::chunkSize; ++z) {
+        for (int x = 0; x < QcWorld::chunkSize; ++x) {
+            settleColumn(chunk, x, z);
+        }
+    }
+}
+
+void QcDripstoneCaves::settleColumn(QcChunk &chunk, int x, int z) const
+{
+    int y = 1;
+    while (y < QcWorld::worldHeight - 1) {
+        const std::optional<QcBlockFace> towards = QcDripstoneRules::direction(m_content, chunk.block(x, y, z));
+        if (!towards) {
+            ++y;
+            continue;
+        }
+
+        int top = y;
+        while (top + 1 < QcWorld::worldHeight - 1 && QcDripstoneRules::direction(m_content, chunk.block(x, top + 1, z)) == towards) {
+            ++top;
+        }
+        settleRun(chunk, {x, z, y, top, *towards});
+        y = top + 1;
+    }
+}
+
+void QcDripstoneCaves::settleRun(QcChunk &chunk, const Run &run) const
+{
+    const bool up = run.towards == QcBlockFace::Up;
+    const int behind = up ? run.bottom - 1 : run.top + 1;
+    if (!m_content.block(chunk.block(run.x, behind, run.z)).solid) {
+        for (int y = run.bottom; y <= run.top; ++y) {
+            chunk.setBlock(run.x, y, run.z, qcAirBlockId);
+        }
+        return;
+    }
+
+    // A merged tip needs the other spike's tip ahead; a cut run ends in a new tip.
+    const int tipY = up ? run.top : run.bottom;
+    const QcBlockId tip = chunk.block(run.x, tipY, run.z);
+    const std::optional<QcBlockFace> ahead = QcDripstoneRules::direction(m_content, chunk.block(run.x, up ? tipY + 1 : tipY - 1, run.z));
+    const bool merged = ahead && *ahead != run.towards;
+    if (QcDripstoneRules::isTip(m_content, tip, run.towards, merged)) {
+        return;
+    }
+    const int length = run.top - run.bottom + 1;
+    for (int index = 0; index < length; ++index) {
+        Thickness thickness = Thickness::Middle;
+        if (index == length - 1) {
+            thickness = merged ? Thickness::TipMerge : Thickness::Tip;
+        } else if (index == length - 2) {
+            thickness = Thickness::Frustum;
+        } else if (index == 0) {
+            thickness = Thickness::Base;
+        }
+        const int y = up ? run.bottom + index : run.top - index;
+        chunk.setBlock(run.x, y, run.z, QcDripstoneRules::spikeState(m_content, tip, run.towards, thickness));
     }
 }

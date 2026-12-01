@@ -71,7 +71,9 @@ bool embedded(const QcDripstoneCanvas &canvas, QcBlockPos centre, int radius)
         return false;
     }
     const double step = 6.0 / radius;
-    for (double angle = 0.0; angle < 2.0 * std::numbers::pi; angle += step) {
+    const int count = static_cast<int>(std::ceil(2.0 * std::numbers::pi / step));
+    for (int i = 0; i < count; ++i) {
+        const double angle = i * step;
         const int dx = static_cast<int>(std::cos(angle) * radius);
         const int dz = static_cast<int>(std::sin(angle) * radius);
         if (canvas.isFluidOrAir(centre.offset(dx, 0, dz))) {

@@ -678,7 +678,7 @@ std::shared_ptr<QcChunk> QcTerrainGenerator::generate(QcChunkPos pos) const
     QcOreVeins::placeAll(*chunk, m_definitions.ores, columns, version());
     m_pools.placeInCaves(*chunk);
     // The dripstone of the cave biomes (decision E-1518) in the finished caves, before the
-    // structures in them.
+    // structures in them, so their corridors stay open.
     m_dripstoneCaves->build(*chunk, columns);
     // Dungeons and mine shafts after the cave pools, so their corridors open into finished caves.
     m_dungeons->build(*chunk);
@@ -686,6 +686,8 @@ std::shared_ptr<QcChunk> QcTerrainGenerator::generate(QcChunkPos pos) const
     if (hasStrongholds()) {
         strongholds().build(*chunk);
     }
+    // Spikes whose rock or tip a corridor or room cut away fall or end in a new tip (E-1518).
+    m_dripstoneCaves->settle(*chunk, columns);
     // The cave biomes on the finished caves, their corridors and rooms included (decision E-1495).
     m_caveDecorator->decorate(*chunk, columns);
     // The ground blended around surface structures (decision E-889) before the features, which

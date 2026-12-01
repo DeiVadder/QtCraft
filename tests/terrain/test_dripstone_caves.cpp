@@ -28,9 +28,13 @@ class TestDripstoneCaves : public QObject
 private:
     std::shared_ptr<const QcContentRegistry> m_content = QcTestUtil::loadContent();
     const qint64 m_randomSeed = QcTestUtil::randomSeed();
-    static constexpr std::array<qint64, 3> fixedSeeds{7, 42, 20261017};
+    // 1525362777 and 452133834 had spikes whose rock a mine shaft corridor carved away later.
+    static constexpr std::array<qint64, 5> fixedSeeds{7, 42, 20261017, 1525362777, 452133834};
 
-    std::array<qint64, 4> seeds() const { return {fixedSeeds[0], fixedSeeds[1], fixedSeeds[2], m_randomSeed}; }
+    std::array<qint64, 6> seeds() const
+    {
+        return {fixedSeeds[0], fixedSeeds[1], fixedSeeds[2], fixedSeeds[3], fixedSeeds[4], m_randomSeed};
+    }
 
     QcBlockId block(const QString &name) const { return m_content->blockId(name).value_or(qcAirBlockId); }
 
@@ -69,6 +73,8 @@ private:
         int blocks = 0;
         int spikes = 0;
         int loose = 0;
+        // The first loose spike: local position, direction, thickness, behind and ahead.
+        QString firstLoose;
     };
 
     Count counted(const QcChunk &chunk) const
@@ -92,7 +98,15 @@ private:
                     const bool continues = QcDripstoneRules::direction(*m_content, ahead) == towards;
                     const std::optional<QcDripstoneRules::Thickness> thickness = QcDripstoneRules::thickness(*m_content, here);
                     const bool tip = thickness == QcDripstoneRules::Thickness::Tip || thickness == QcDripstoneRules::Thickness::TipMerge;
-                    count.loose += held && continues != tip ? 0 : 1;
+                    if (held && continues != tip) {
+                        continue;
+                    }
+                    ++count.loose;
+                    if (count.firstLoose.isEmpty()) {
+                        const int thick = thickness ? static_cast<int>(*thickness) : -1;
+                        count.firstLoose = u"%1 %2 %3 step %4 thickness %5 behind %6 ahead %7"_s.arg(x).arg(y).arg(z).arg(step).arg(thick)
+                                               .arg(m_content->block(behind).name, m_content->block(ahead).name);
+                    }
                 }
             }
         }
@@ -140,6 +154,9 @@ private slots:
                     total.blocks += count.blocks;
                     total.spikes += count.spikes;
                     total.loose += count.loose;
+                    if (!count.firstLoose.isEmpty()) {
+                        qWarning("seed %lld chunk %d %d: loose spike at %s", seed, centre->x + dx, centre->z + dz, qPrintable(count.firstLoose));
+                    }
                 }
             }
             qInfo("seed %lld: %d dripstone blocks, %d pointed dripstone in 5 x 5 chunks", seed, total.blocks, total.spikes);

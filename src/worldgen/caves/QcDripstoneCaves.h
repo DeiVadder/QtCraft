@@ -36,7 +36,23 @@ public:
         the surface and the cave biomes; nothing where no dripstone biome lies. */
     void build(QcChunk &chunk, const QcTerrainColumnGrid &columns) const;
 
+    /*! Settles the pointed dripstone of \a chunk after the structures carved their corridors and
+        rooms: a run of spikes that lost the solid block holding it disappears, one that lost its
+        tip ends in a new tip; untouched runs stay as grown. \a columns tell the cave biomes. */
+    void settle(QcChunk &chunk, const QcTerrainColumnGrid &columns) const;
+
 private:
+    // A run of pointed dripstone of one direction in a column: from `bottom` to `top`, both
+    // included, pointing to `towards`.
+    struct Run
+    {
+        int x = 0;
+        int z = 0;
+        int bottom = 0;
+        int top = 0;
+        QcBlockFace towards = QcBlockFace::Up;
+    };
+
     // A cave biome that grows dripstone: its index in QcTerrainDefinitions::biomes, its blocks.
     struct Biome
     {
@@ -50,6 +66,8 @@ private:
     [[nodiscard]] bool inBiome(const Biome &biome, QcChunkPos pos, QcBlockPos at, const QcDripstoneCanvas &canvas,
                                const QcTerrainColumnGrid &columns) const;
     void grow(QcChunk &chunk, const Biome &biome, const QcTerrainColumnGrid &columns) const;
+    void settleColumn(QcChunk &chunk, int x, int z) const;
+    void settleRun(QcChunk &chunk, const Run &run) const;
 
     const QcContentRegistry &m_content;
     const QcCaveBiomes &m_caveBiomes;

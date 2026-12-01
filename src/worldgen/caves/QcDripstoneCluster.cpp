@@ -71,7 +71,7 @@ bool takesPool(const QcDripstoneCanvas &canvas, QcBlockPos at)
     }
     const auto holds = [&canvas](QcBlockPos cell) { return canvas.isStone(cell) || canvas.isWater(cell); };
     static constexpr std::array<std::array<int, 2>, 4> sides = {{{0, -1}, {1, 0}, {0, 1}, {-1, 0}}};
-    return std::ranges::all_of(sides, [&](const std::array<int, 2> &side) { return holds(at.offset(side[0], 0, side[1])); })
+    return std::ranges::all_of(sides, [&](std::array<int, 2> side) { return holds(at.offset(side[0], 0, side[1])); })
            && holds(at.offset(0, -1, 0));
 }
 

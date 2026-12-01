@@ -13,6 +13,17 @@
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"
 
+namespace {
+
+// Whether a hanging pointed dripstone lost its hold and falls (decision E-1517); the blocks below
+// it follow.
+bool stalactiteFalls(const QcContentRegistry &content, const QcBlockAccess &world, QcBlockPos pos, QcBlockId block)
+{
+    return QcDripstoneRules::direction(content, block) == QcBlockFace::Down && !QcBlockRules::isSupported(world, pos, block);
+}
+
+} // namespace
+
 QcBlockSimulation::QcBlockSimulation(QcServerState &state, QcServerSounds &sounds, QcBlockUpdateQueue &updates,
                                      QcServerBlocks &blocks, QcServerFallingBlocks &falling)
     : m_state(state)
@@ -61,7 +72,7 @@ void QcBlockSimulation::processUpdate(QcBlockPos pos, QcBlockId block)
     } else if (const std::optional<QcBlockId> pressed = QcBlockRules::covered(m_state.world(), pos, block)) {
         // A path under a solid block becomes plain dirt (decision E-406).
         m_blocks.setAndBroadcast(pos, *pressed);
-    } else if (QcFallingBlockManager::shouldFall(m_state.world(), pos)) {
+    } else if (QcFallingBlockManager::shouldFall(m_state.world(), pos) || stalactiteFalls(content, m_state.world(), pos, block)) {
         m_falling.start(pos, block);
     } else if (QcLiquidFlow::flows(content, block)) {
         // Lava meeting water hardens at once; flowing waits for the liquid's next step.
@@ -77,9 +88,6 @@ void QcBlockSimulation::processUpdate(QcBlockPos pos, QcBlockId block)
     } else if (m_fireTable.of(block).fire && !QcFireRules::canStay(m_state.world(), m_fireTable, pos)) {
         // Fire whose ground or fuel went away goes out at once (decision E-392).
         m_blocks.setAndBroadcast(pos, qcAirBlockId);
-    } else if (QcDripstoneRules::direction(content, block) == QcBlockFace::Down && !QcBlockRules::isSupported(m_state.world(), pos, block)) {
-        // A stalactite that lost its hold falls (decision E-1517); the blocks below it follow.
-        m_falling.start(pos, block);
     } else if (!QcBlockRules::isSupported(m_state.world(), pos, block)) {
         // A door or bed half without its partner was cut off by a command or a removed mod: the
         // item went with the other half.
