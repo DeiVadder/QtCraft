@@ -280,7 +280,7 @@ void QcShowcasePlanner::addPlacement(QcStructurePlacement placement)
         m_plan.setup.growing.append(placement.toWorld(pos));
     }
     for (const QcStructureDefinition::Sign &sign : structure.signs) {
-        m_plan.setup.signs.append({placement.toWorld(sign.at), sign.lines, sign.color});
+        m_plan.setup.signs.append({placement.toWorld(sign.at), sign.lines, sign.color, sign.glowing});
     }
     for (const QcStructureDefinition::Hanging &hanging : structure.hangings) {
         m_plan.setup.hangings.append(placement.toWorld(hanging));

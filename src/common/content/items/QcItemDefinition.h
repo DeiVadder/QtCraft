@@ -266,6 +266,10 @@ struct QcItemDefinition
         has this value, sets it and takes one item (the signal indicator light, decision E-765);
         empty for none. Server side only. */
     QString dye;
+    /*! Used on a written sign (\c {"signInk"}, decision E-1541): \c {"glow"} makes its text glow
+        (the glow ink sac), \c {"plain"} stops it glowing (the ink sac); empty for neither. Takes
+        one item. Server side only. */
+    QString signInk;
     /*! Used on a block face, lights fire in the cell in front of it and wears by one (flint and
         steel, decision E-393). Also reaches the client (the creative inventory files it under
         tools). */

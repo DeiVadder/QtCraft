@@ -334,6 +334,8 @@ struct QcMobDefinition
     QStringList spawnBiomes;
     /*! Only where its feet see the open sky (sky light 15: husks, strays; decision E-838). */
     bool spawnUnderSky = false;
+    /*! Only where no sky light reaches its feet (glow squids; decision E-1540). Server side only. */
+    bool spawnWithoutSky = false;
     /*! In water instead of on dry ground: its feet in water above a solid block (drowned;
         decision E-838). Server side only. */
     bool spawnInWater = false;
@@ -367,6 +369,9 @@ struct QcMobDefinition
         bool darkness = false;
         /*! Only under the open sky (\c {"sky"}), as spawnUnderSky. */
         bool sky = false;
+        /*! Only where no sky light reaches the feet (\c {"noSky"}, decision E-1540), like the
+            original's test of the glow squid's raw brightness. */
+        bool noSky = false;
         /*! In water (\c {"water"}), as spawnInWater. */
         bool water = false;
         /*! On lava (\c {"lava"}), as spawnOnLava. */
@@ -378,7 +383,7 @@ struct QcMobDefinition
     QList<SpawnRule> spawnRules() const
     {
         QList<SpawnRule> rules{{spawnTime, spawnBlocks, spawnWeight, spawnsInCaves, maxSpawnLight, spawnChunkChance, spawnMaxY, spawnBiomes,
-                                 spawnInDarkness, spawnUnderSky, spawnInWater, spawnOnLava}};
+                                 spawnInDarkness, spawnUnderSky, spawnWithoutSky, spawnInWater, spawnOnLava}};
         rules.append(extraSpawns);
         return rules;
     }

@@ -408,7 +408,8 @@ void StructureReader::parseSpawnersAndLoot()
 
 // "signs": {"at": [x, y, z], "lines": ["...", ...], "color": "blue"}: the text of a sign (decision
 // E-766), at most four lines of 32 characters (cleaned like a player's when the world is made), and
-// optionally its colour, one of the 16 dye colours (decision E-830).
+// optionally its colour, one of the 16 dye colours (decision E-830), and "glowing": true for glowing
+// text (decision E-1541).
 void StructureReader::parseSigns()
 {
     const QJsonArray signs = extraArray(m_json, u"signs"_s, reader());
@@ -436,7 +437,7 @@ void StructureReader::parseSigns()
         for (const auto &line : lines) {
             text.append(line.toString());
         }
-        m_structure.signs.append({*cell, text, *color});
+        m_structure.signs.append({*cell, text, *color, object.value(u"glowing"_s).toBool()});
     }
 }
 

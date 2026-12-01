@@ -21,6 +21,7 @@
         "oak_vertical_slab",
         "oak_log",
         "stripped_oak_log",
-        "oak_sign"
+        "oak_sign",
+        "glow_ink_sac"
     ]
 }

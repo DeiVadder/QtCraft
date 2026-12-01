@@ -333,6 +333,7 @@ void writeShape(QDataStream &stream, const QcShapeDefinition &shape)
     stream >> block.floats >> biteFood >> campfireSlots >> block.cauldron.bottle >> block.cauldron.bucket >> block.cauldron.snowBucket
         >> block.cauldron.lavaBucket;
     stream >> block.dripstone.block;
+    stream >> block.flame.lights >> block.flame.perAmount;
     block.sign = {signLines, signLength};
     block.bites.food = biteFood;
     block.campfire.slotCount = campfireSlots;
@@ -352,7 +353,7 @@ void writeShape(QDataStream &stream, const QcShapeDefinition &shape)
 
     block.flow.distance = flowDistance;
     if (stream.status() != QDataStream::Ok || lightLevel < 0 || lightLevel > QcBlockDefinition::maxLightLevel
-        || facingRule > static_cast<quint8>(QcFacingRule::Out) || support > static_cast<quint8>(QcBlockSupport::Above) || containerSlots < 0
+        || facingRule > static_cast<quint8>(QcFacingRule::Out) || support > static_cast<quint8>(QcBlockSupport::Faces) || containerSlots < 0
         || containerColumns < 1 || containerColumns > 9
         || containerSlots > QcBlockDefinition::maxContainerSlots || biteFood < 0 || biteFood > QcItemDefinition::maxFood
         || campfireSlots < 0 || campfireSlots > QcCampfireDefinition::maxSlots || !QcBlockStateTable::problem(block).isEmpty()) {
@@ -440,6 +441,8 @@ void writeBlock(QDataStream &stream, const QcBlockDefinition &block, const QcSha
     stream << block.cauldron.bottle << block.cauldron.bucket << block.cauldron.snowBucket << block.cauldron.lavaBucket;
     // Pointed dripstone: the client places it by the same rules (decision E-1516).
     stream << block.dripstone.block;
+    // Candles and candle cakes: the light of each state (decision E-1537).
+    stream << block.flame.lights << block.flame.perAmount;
     // How a hand holds its item (decision E-831).
     QcHoldSerializer::write(stream, block.hold);
     // The material and family of a building part, "<material>/<family>" (the creative tab Building

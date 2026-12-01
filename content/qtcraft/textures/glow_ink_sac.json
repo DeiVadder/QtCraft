@@ -1,0 +1,31 @@
+{
+    "name": "glow_ink_sac",
+    "pattern": "icon",
+    "primary": "#2a8a8a",
+    "variation": 0.0,
+    "seed": 15391,
+    "palette": {
+        "K": "#145a5c",
+        "D": "#2a9a96",
+        "L": "#6ae0d0",
+        "W": "#d0fff4"
+    },
+    "bitmap": [
+        "",
+        "",
+        "      KKKK",
+        "     KDDDDK",
+        "    KDDLLDDK",
+        "   KDDLWLDDDK",
+        "   KDDLLDDDDK",
+        "  KDDDDDDDDDDK",
+        "  KDDDDDDDDDDK",
+        "  KDDDDDDDDDDK",
+        "   KDDDDDDDDK",
+        "   KKDDDDDDKK",
+        "     KKKKKK",
+        "",
+        "",
+        ""
+    ]
+}

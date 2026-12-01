@@ -1,0 +1,33 @@
+{
+    "name": "purple_candle_item",
+    "pattern": "icon",
+    "primary": "#7a2aa8",
+    "variation": 0.0,
+    "seed": 15496,
+    "palette": {
+        "P": "#7a2aa8",
+        "L": "#a252d0",
+        "K": "#541c78",
+        "W": "#3a3028",
+        "F": "#f0a030",
+        "Y": "#fff0a0"
+    },
+    "bitmap": [
+        "",
+        "",
+        "",
+        "       F",
+        "      FYF",
+        "       F",
+        "       W",
+        "      KPPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PPPK",
+        "      KKKK",
+        ""
+    ]
+}

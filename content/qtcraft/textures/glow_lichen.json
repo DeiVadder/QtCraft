@@ -1,0 +1,31 @@
+{
+    "name": "glow_lichen",
+    "pattern": "icon",
+    "primary": "#7aa890",
+    "variation": 0.0,
+    "seed": 15350,
+    "palette": {
+        "G": "#6a9a84",
+        "D": "#4e7a68",
+        "L": "#a8d8b8",
+        "Y": "#e8f4b0"
+    },
+    "bitmap": [
+        "GG   D    GG  D",
+        "GLG DGD  GYG DG",
+        " GG  G  D GG  G ",
+        "  D    GLG   GG",
+        " GLG   GG   GYG",
+        " GG  D     D GG",
+        "    DGD  GLG   ",
+        " GG  G   GG  GG",
+        "GYG    D     GLG",
+        " GG   GLG   D GG",
+        "   D  GG   DGD  ",
+        " DGD     GG  G  ",
+        "  G  GG  GYG    ",
+        " GG  GLG  GG  GG",
+        "GLG  GG     GYG ",
+        " G    D   D  G  "
+    ]
+}

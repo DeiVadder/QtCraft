@@ -40,6 +40,7 @@ target_sources(qc_worldgen PRIVATE
     caves/QcDripstoneCluster.h caves/QcDripstoneCluster.cpp
     caves/QcDripstonePatch.h caves/QcDripstonePatch.cpp
     caves/QcFeatureRandom.h
+    caves/QcGlowLichen.h caves/QcGlowLichen.cpp
     caves/QcLargeDripstone.h caves/QcLargeDripstone.cpp
 )
 target_sources(qc_worldgen PRIVATE

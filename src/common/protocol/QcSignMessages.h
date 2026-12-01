@@ -14,7 +14,7 @@ namespace QcMsg {
     and whenever it changes; all lines empty: no text (cleared, or the sign is gone).
 
     \c {color} is the colour a dye gave the text (QcSignText::Text::color, decision E-830; empty
-    for the default). */
+    for the default), \c {glowing} whether glow ink made it glow (decision E-1541). */
 struct SignText
 {
     /*! The sign's block. */
@@ -23,6 +23,8 @@ struct SignText
     QcSignText::Lines lines;
     /*! The text's colour (see the struct). */
     QString color;
+    /*! Whether the text glows (see the struct). */
+    bool glowing = false;
 };
 
 /*! \brief Server -> client: the player placed or used the sign at \c {pos}; the client opens its

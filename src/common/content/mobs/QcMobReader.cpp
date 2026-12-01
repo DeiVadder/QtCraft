@@ -252,6 +252,7 @@ QcMobDefinition::SpawnRule parseSpawnRule(const QJsonObject &spawn, QcJsonFieldR
     rule.chunkChance = reader.number(u"chunkChance"_s, 1.0, 0.0, 1.0);
     rule.maxY = reader.integer(u"maxY"_s, QcWorld::worldHeight, 1, QcWorld::worldHeight);
     rule.sky = reader.boolean(u"sky"_s, false);
+    rule.noSky = reader.boolean(u"noSky"_s, false);
     rule.water = reader.boolean(u"water"_s, false);
     rule.lava = reader.boolean(u"lava"_s, false);
 
@@ -514,6 +515,7 @@ void QcMobReader::parseSpawnConditions(const QJsonObject &spawn, QcJsonFieldRead
     m_mob.spawnMaxY = main.maxY;
     m_mob.spawnBiomes = main.biomes;
     m_mob.spawnUnderSky = main.sky;
+    m_mob.spawnWithoutSky = main.noSky;
     m_mob.spawnInWater = main.water;
     m_mob.spawnOnLava = main.lava;
     m_mob.maxGroup = spawnReader.integer(u"maxGroup"_s, 2, 1, 4);

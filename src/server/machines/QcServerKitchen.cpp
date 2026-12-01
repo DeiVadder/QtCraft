@@ -20,6 +20,7 @@ QcServerKitchen::QcServerKitchen(QcServerState &state, QcServerSounds &sounds, Q
     , m_blocks(blocks)
     , m_inventory(inventory)
     , m_health(health)
+    , m_candles(state, sounds, blocks, inventory)
 {
 }
 
@@ -31,6 +32,12 @@ bool QcServerKitchen::use(QcServerClient &client, QcBlockPos pos)
     }
 
     const QcBlockDefinition &definition = m_state.content().block(*block);
+    if (m_candles.use(client, pos, *block)) {
+        return true;
+    }
+    if (!definition.flame.eatsInto.isEmpty()) {
+        return eatCandleCake(client, pos, *block);
+    }
     if (definition.bites.isEdible()) {
         return eatBite(client, pos, *block);
     }
@@ -135,9 +142,30 @@ bool QcServerKitchen::eatBite(QcServerClient &client, QcBlockPos pos, QcBlockId 
 {
     // Full players and players whose hunger stands still (creative mode) leave the cake as it is; the
     // use is still the cake's, so nothing is placed against it.
+    bite(client, pos, block);
+    return true;
+}
+
+bool QcServerKitchen::eatCandleCake(QcServerClient &client, QcBlockPos pos, QcBlockId block)
+{
+    // A lighter lights the candle instead (QcFireIgnition calls light()).
+    const QcItemDefinition *held = m_state.heldItem(client);
+    if (held && held->ignites) {
+        return false;
+    }
+    // The use is the candle cake's even when nobody eats, so nothing is placed against it.
+    const std::optional<QcBlockId> cake = m_state.content().blockId(m_state.content().block(block).flame.eatsInto);
+    if (cake && bite(client, pos, *cake)) {
+        m_blocks.dropBlockItems(block, pos);
+    }
+    return true;
+}
+
+bool QcServerKitchen::bite(QcServerClient &client, QcBlockPos pos, QcBlockId block)
+{
     const QcBlockDefinition &definition = m_state.content().block(block);
     if (client.hunger.frozen() || !client.hunger.eat(definition.bites.food, definition.bites.saturation)) {
-        return true;
+        return false;
     }
 
     const QcBlockProperty *bites = definition.property(u"bites"_s);
@@ -202,6 +230,9 @@ bool QcServerKitchen::putsOut(const QcItemDefinition &held) const
 
 bool QcServerKitchen::light(QcBlockPos pos)
 {
+    if (m_candles.light(pos)) {
+        return true;
+    }
     const std::optional<QcBlockId> block = m_state.world().blockAt(pos);
     const std::optional<QcBlockId> lit = block ? m_state.content().blockId(m_state.content().block(*block).campfire.lightsInto) : std::nullopt;
     if (!lit) {

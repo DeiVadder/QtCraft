@@ -50,4 +50,4 @@ Flows up to 7 blocks from a source; two sources make a new one. Take it with a b
 
 **Creatures appearing on it**
 
-[Axolotl](creatures.md#mob-qtcraft-axolotl), [Cod](creatures.md#mob-qtcraft-cod), [Salmon](creatures.md#mob-qtcraft-salmon), [Squid](creatures.md#mob-qtcraft-squid)
+[Axolotl](creatures.md#mob-qtcraft-axolotl), [Cod](creatures.md#mob-qtcraft-cod), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Salmon](creatures.md#mob-qtcraft-salmon), [Squid](creatures.md#mob-qtcraft-squid)

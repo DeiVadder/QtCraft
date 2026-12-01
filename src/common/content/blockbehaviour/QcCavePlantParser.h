@@ -8,8 +8,8 @@
 struct QcJsonFieldReader;
 
 /*! \brief Parses the fields of the plants of the lush caves on a block (decisions E-1498,
-    E-1499): \c {"boneMeal"} (\c {"rule"}: patch, into, below, dripleaf or grow; \c {"block"},
-    \c {"biome"}), \c {"picks"} (\c {"into"}, \c {"drop"}, \c {"count"}, \c {"sound"}),
+    E-1499): \c {"boneMeal"} (\c {"rule"}: patch, into, below, dripleaf, grow or spread;
+    \c {"block"}, \c {"biome"}), \c {"picks"} (\c {"into"}, \c {"drop"}, \c {"count"}, \c {"sound"}),
     \c {"dripleaf"} (\c {"stem"}, \c {"tiltDown"}, \c {"tiltUp"}) and \c {"tillDrop"}. */
 namespace QcCavePlantParser {
 

@@ -44,6 +44,9 @@ public:
     static constexpr float thunderThreshold = 0.5f;
     /*! Strikes fall within this many blocks of the player (each axis). */
     static constexpr int strikeReach = 48;
+    /*! Lightning that would strike within this many blocks of a lightning rod on top of its
+        column strikes the nearest such rod instead (the role model's 128, decision E-1543). */
+    static constexpr int rodReach = 128;
     /*! Players within this many blocks (horizontally) of a strike see and hear it. */
     static constexpr double strikeHearing = 256.0;
     /*! A sent strength is sent again when it changed by this much (or reached 0 or 1). */
@@ -91,6 +94,9 @@ public:
     /*! Lightning strikes the column top \a pos: the players within strikeHearing are told, then
         the strike hook runs. */
     void strike(QcBlockPos pos);
+    /*! Returns where lightning meant for \a pos strikes (decision E-1543): the cell above the
+        nearest lightning rod within rodReach that tops its column, else \a pos. */
+    [[nodiscard]] QcBlockPos redirected(QcBlockPos pos) const;
     /*! Sets \a hook as what a strike does to the world. */
     void setStrikeHook(StrikeHook hook) { m_strikeHook = std::move(hook); }
     /*! Returns the strikes since the server started (tests, measurements). */

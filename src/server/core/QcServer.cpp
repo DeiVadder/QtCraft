@@ -125,7 +125,7 @@ QcServer::QcServer(QcServerConfig config, std::shared_ptr<const QcContentRegistr
     , m_environment(m_state, m_sounds, m_health)
     , m_burning(m_state, m_sounds, m_health)
     , m_effects(m_state, m_sounds, m_health)
-    , m_lightning(m_state, m_sounds, m_health, m_ignition)
+    , m_lightning(m_state, m_sounds, m_health, m_ignition, m_circuits)
     , m_snowfall(m_state, m_blocks, m_weather)
     , m_entitySync(m_state)
     , m_chunkLoading(m_state, m_blocks, m_blockUpdates)

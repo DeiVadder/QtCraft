@@ -129,8 +129,9 @@ private slots:
         // sheep, villager, iron golem, sand golem, witch, wolf, dog, cat, ocelot, cow, cod, salmon, the
         // Kjut and its child, the squid, the two mannequins of the showcase (one with a cape), and
         // the nether creatures up to the charred hydra, the shellward, the shade mite, the shade
-        // dragon and its crystal, the bee, the goat and the screaming goat, and the axolotl.
-        QCOMPARE(creatures.size(), 49);
+        // dragon and its crystal, the bee, the goat and the screaming goat, the axolotl and the glow
+        // squid.
+        QCOMPARE(creatures.size(), 50);
 
         const QJsonObject missing = ask(R"({"cmd":"handbook","entry":"no_such_block"})");
         QCOMPARE(missing.value(u"ok"_s).toBool(), false);

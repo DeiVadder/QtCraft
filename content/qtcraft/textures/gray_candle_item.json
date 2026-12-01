@@ -1,0 +1,33 @@
+{
+    "name": "gray_candle_item",
+    "pattern": "icon",
+    "primary": "#4c5054",
+    "variation": 0.0,
+    "seed": 15558,
+    "palette": {
+        "P": "#4c5054",
+        "L": "#74787c",
+        "K": "#34383c",
+        "W": "#3a3028",
+        "F": "#f0a030",
+        "Y": "#fff0a0"
+    },
+    "bitmap": [
+        "",
+        "",
+        "",
+        "       F",
+        "      FYF",
+        "       F",
+        "       W",
+        "      KPPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PPPK",
+        "      KKKK",
+        ""
+    ]
+}

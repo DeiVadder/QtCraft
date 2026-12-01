@@ -5,6 +5,7 @@
 
 #include "common/content/blocks/QcBlockDefinition.h"
 #include "common/protocol/QcMessages.h"
+#include "server/machines/QcServerCandles.h"
 
 class QcPlayerHealth;
 class QcServerBlocks;
@@ -23,7 +24,9 @@ class QcServerState;
     (light()). In the tick the items cook for the campfire's time and drop beside it when done,
     and clients that have the chunk hear what lies on each campfire (QcMsg::CampfireDisplay).
     Using a cauldron with a bottle or bucket takes water out of it or puts water in
-    (QcCauldronDefinition). */
+    (QcCauldronDefinition). Candles and candle cakes are lit, put out and put on cake by
+    QcServerCandles; eating a candle cake turns it into its cake with one bite taken and drops its
+    candle (decision E-1539). */
 class QcServerKitchen
 {
 public:
@@ -33,7 +36,8 @@ public:
     /*! Handles a use of the held item of \a client on the block at \a pos (not sneaking, within
         reach). Returns \c false when it is none of the uses above, so the item acts as usual. */
     bool use(QcServerClient &client, QcBlockPos pos);
-    /*! Lights the unlit campfire at \a pos. Returns \c false when there is none. */
+    /*! Lights the unlit campfire, candle or candle cake at \a pos. Returns \c false when there is
+        none. */
     bool light(QcBlockPos pos);
     /*! Cooks the items on the campfires and tells the clients what changed. */
     void tick();
@@ -43,6 +47,11 @@ public:
 
 private:
     bool eatBite(QcServerClient &client, QcBlockPos pos, QcBlockId block);
+    // Eats one bite of the cake `block` at `pos` when `client` is hungry; returns whether it did.
+    bool bite(QcServerClient &client, QcBlockPos pos, QcBlockId block);
+    // Eats from the candle cake `block` at `pos`: it becomes its cake with one bite taken and
+    // drops its candle (decision E-1539).
+    bool eatCandleCake(QcServerClient &client, QcBlockPos pos, QcBlockId block);
     // What the held item does to the cauldron at `pos`; false when nothing, so it acts as usual.
     bool useCauldron(QcServerClient &client, QcBlockPos pos, QcBlockId block);
     // Sets the cauldron at `pos` to `level` with a sound, and turns the held item into `item`.
@@ -66,4 +75,5 @@ private:
     QcServerBlocks &m_blocks;
     QcServerInventory &m_inventory;
     QcPlayerHealth &m_health;
+    QcServerCandles m_candles;
 };

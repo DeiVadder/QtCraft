@@ -39,6 +39,27 @@ constexpr std::array<std::pair<QStringView, Ink>, 16> inks{{
     {u"black", defaultInk},
 }};
 
+// The glowing ink of each dye colour (decision E-1541): the dye's full text colour, as the role
+// model draws glowing text; black glows in a light cream.
+constexpr std::array<std::pair<QStringView, Ink>, 16> glowInks{{
+    {u"white", {255, 255, 255}},
+    {u"orange", {255, 104, 31}},
+    {u"magenta", {255, 0, 255}},
+    {u"light_blue", {154, 192, 205}},
+    {u"yellow", {255, 255, 0}},
+    {u"lime", {191, 255, 0}},
+    {u"pink", {255, 105, 180}},
+    {u"gray", {128, 128, 128}},
+    {u"light_gray", {211, 211, 211}},
+    {u"cyan", {0, 255, 255}},
+    {u"purple", {160, 32, 240}},
+    {u"blue", {0, 0, 255}},
+    {u"brown", {139, 69, 19}},
+    {u"green", {0, 255, 0}},
+    {u"red", {255, 0, 0}},
+    {u"black", {240, 235, 204}},
+}};
+
 } // namespace
 
 Lines cleaned(const Lines &lines, int count, int lineLength)
@@ -58,7 +79,7 @@ bool isEmpty(const Lines &lines)
 
 bool isBlank(const Text &text)
 {
-    return isEmpty(text.lines) && text.color.isEmpty();
+    return isEmpty(text.lines) && text.color.isEmpty() && !text.glowing;
 }
 
 std::optional<QString> colorOfDye(QStringView dye)
@@ -74,6 +95,12 @@ Ink inkOf(QStringView color)
 {
     const auto found = std::ranges::find(inks, color, &std::pair<QStringView, Ink>::first);
     return found != inks.end() ? found->second : defaultInk;
+}
+
+Ink glowInkOf(QStringView color)
+{
+    const auto found = std::ranges::find(glowInks, color.isEmpty() ? QStringView(u"black") : color, &std::pair<QStringView, Ink>::first);
+    return found != glowInks.end() ? found->second : glowInks.back().second;
 }
 
 bool fitsWire(const Lines &lines)

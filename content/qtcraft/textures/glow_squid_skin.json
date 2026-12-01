@@ -1,0 +1,8 @@
+{
+    "name": "glow_squid_skin",
+    "pattern": "speckle",
+    "primary": "#1e6a72",
+    "secondary": "#5ee0d2",
+    "variation": 0.2,
+    "seed": 15393
+}

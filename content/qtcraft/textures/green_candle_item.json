@@ -1,0 +1,33 @@
+{
+    "name": "green_candle_item",
+    "pattern": "icon",
+    "primary": "#4a6a1a",
+    "variation": 0.0,
+    "seed": 15555,
+    "palette": {
+        "P": "#4a6a1a",
+        "L": "#729242",
+        "K": "#324810",
+        "W": "#3a3028",
+        "F": "#f0a030",
+        "Y": "#fff0a0"
+    },
+    "bitmap": [
+        "",
+        "",
+        "",
+        "       F",
+        "      FYF",
+        "       F",
+        "       W",
+        "      KPPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PPPK",
+        "      KKKK",
+        ""
+    ]
+}

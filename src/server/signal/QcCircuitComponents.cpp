@@ -139,6 +139,7 @@ void QcCircuitComponents::scheduled(QcBlockPos pos, QcCircuitPlan &plan)
         }
         break;
     case QcSignalKind::Button:
+    case QcSignalKind::Rod:
         if (state.on) {
             plan.write(pos, table().withFlag(*block, u"powered"_s, false));
         }

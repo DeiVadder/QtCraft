@@ -293,7 +293,7 @@ Entry entryOf(const QcContentRegistry &content, const QcTextureAtlas &atlas, QcB
     entry.liquidMayEnter = liquidMayEnter(state, block);
     entry.lightOpacity = state.lightOpacity;
     entry.lightBlockedFaces = state.lightBlockedFaces;
-    entry.lightLevel = block.lightLevel;
+    entry.lightLevel = state.light;
     entry.material = materialOf(entry);
     // A full cube shows the slot of its one box where that box has one (the front of a full hive).
     for (const QcBlockFace face : qcAllBlockFaces) {
@@ -381,7 +381,7 @@ QcBlockRenderTable::QcBlockRenderTable(const QcContentRegistry &content, const Q
 {
     m_entries.reserve(content.stateCount());
     for (qsizetype id = 0; id < content.stateCount(); ++id) {
-        m_hasLightSources = m_hasLightSources || content.block(static_cast<QcBlockId>(id)).lightLevel > 0;
+        m_hasLightSources = m_hasLightSources || content.state(static_cast<QcBlockId>(id)).light > 0;
         m_entries.append(entryOf(content, atlas, static_cast<QcBlockId>(id)));
     }
 }

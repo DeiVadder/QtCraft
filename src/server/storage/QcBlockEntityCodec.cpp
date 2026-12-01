@@ -435,11 +435,15 @@ private:
         }
         // The colour (decision E-830) from version 2 on; restore() turns an unknown one into the
         // default.
-        if (m_version >= signEntryVersion) {
+        if (m_version >= signColorVersion) {
             m_stream >> entry.color;
             if (m_stream.status() != QDataStream::Ok || entry.color.size() > QcSignText::maxColorUnits) {
                 return false;
             }
+        }
+        // Whether it glows (decision E-1541) from version 3 on.
+        if (m_version >= signEntryVersion) {
+            m_stream >> entry.glowing;
         }
         m_record.signs.append(entry);
         return m_signs.add(entry.pos);

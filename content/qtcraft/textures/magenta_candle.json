@@ -1,0 +1,8 @@
+{
+    "name": "magenta_candle",
+    "pattern": "noise",
+    "primary": "#c04cb4",
+    "secondary": "#8a3082",
+    "variation": 0.05,
+    "seed": 15563
+}

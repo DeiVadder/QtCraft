@@ -1,0 +1,15 @@
+{
+    "name": "candle",
+    "type": "shaped",
+    "pattern": [
+        "S",
+        "H"
+    ],
+    "key": {
+        "S": "string",
+        "H": "honeycomb"
+    },
+    "result": {
+        "item": "candle"
+    }
+}

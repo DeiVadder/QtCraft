@@ -184,6 +184,23 @@ bool QcServerCircuits::hitTarget(QcBlockPos pos, int power, bool stuck)
     return true;
 }
 
+bool QcServerCircuits::strikeRod(QcBlockPos pos)
+{
+    const std::optional<QcBlockId> block = m_state.world().blockAt(pos);
+    if (!block || m_table.at(*block).kind != QcSignalKind::Rod) {
+        return false;
+    }
+
+    if (!m_table.at(*block).on) {
+        m_blocks.setAndBroadcast(pos, m_table.withFlag(*block, u"powered"_s, true));
+    }
+    QcSignalSchedule &schedule = m_state.blockEntities().schedule();
+    schedule.remove(pos);
+    schedule.add(pos, m_state.clock().tick() + static_cast<quint64>(m_table.content().block(*block).signal.pulseTicks),
+        QcSignalSchedule::Priority::Release);
+    return true;
+}
+
 int QcServerCircuits::targetStrength(QcBlockPos pos, QcBlockFace face, const QcVec3 &point)
 {
     const std::array<double, 3> local{point.x - pos.x, point.y - pos.y, point.z - pos.z};

@@ -88,9 +88,10 @@ inline constexpr quint32 firstVersionWithClientText = 65;
     cherry_leaves in the content (decision E-1492), 126 PlayerFrost and how bodies sink
     into blocks in the content (powder snow, decision E-1505), 127 the particle kind
     spore_blossom in the content (decision E-1499), 128 pointed dripstone and the lava bucket
-    of cauldrons in the content (decisions E-1516, E-1517), 129 (next free) the spyglass of
-    items in the content (decision E-1529). */
-inline constexpr quint32 version = 129;
+    of cauldrons in the content (decisions E-1516, E-1517), 129 the spyglass of
+    items in the content (decision E-1529), 130 (next free) the glow of sign texts and of hangings
+    in the content (decisions E-1541, E-1542). */
+inline constexpr quint32 version = 130;
 /*! The largest frame decode() accepts. */
 inline constexpr int maxFrameBytes = 32 * 1024 * 1024;
 

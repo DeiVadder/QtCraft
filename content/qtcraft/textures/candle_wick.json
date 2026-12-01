@@ -1,0 +1,8 @@
+{
+    "name": "candle_wick",
+    "pattern": "noise",
+    "primary": "#3a3028",
+    "secondary": "#28201a",
+    "variation": 0.05,
+    "seed": 15381
+}

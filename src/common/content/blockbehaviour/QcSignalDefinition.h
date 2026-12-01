@@ -81,10 +81,14 @@ enum class QcSignalKind : quint8 {
         state \c {inverted} turns it round, and using the block switches that. Like \c {target}
         it powers dust and components on all sides, but no block. */
     Daylight,
+    /*! A source that lightning striking it switches on for \c {pulseTicks}, like a pressed
+        button that no hand presses (the lightning rod, decision E-1543): \c {powered} while on,
+        strongly into the block it is \c {attach}ed to. */
+    Rod,
 };
 
 /*! Number of values of QcSignalKind. */
-inline constexpr int qcSignalKindCount = static_cast<int>(QcSignalKind::Daylight) + 1;
+inline constexpr int qcSignalKindCount = static_cast<int>(QcSignalKind::Rod) + 1;
 
 /*! \brief The instruments of a note block (decision E-767): the sound it plays for the block below
     it, by that block's name, else by its sound material, else \c {fallback}.

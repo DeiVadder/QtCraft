@@ -40,6 +40,7 @@ QcCaveDecorator::QcCaveDecorator(const QcContentRegistry &content, const QcCaveB
     , m_ceilingNoise(qcMixSeed(seed, 0xCA72))
     , m_clayNoise(qcMixSeed(seed, 0xCA73))
     , m_poolNoise(qcMixSeed(seed, 0xCA74))
+    , m_lichen(content, seed)
 {
     const QList<QcBiomeDefinition> &definitions = content.worldgen().biomes();
     for (qsizetype i = 0; i < definitions.size(); ++i) {
@@ -101,6 +102,8 @@ bool QcCaveDecorator::covered(const QcNoise &noise, double cover, const Cell &ce
 
 void QcCaveDecorator::decorate(QcChunk &chunk, const QcTerrainColumnGrid &columns) const
 {
+    // The lichen first, as the role model's underground decoration before its vegetation.
+    m_lichen.place(chunk, columns);
     if (m_resolved.isEmpty() || !m_biomes.any()) {
         return;
     }

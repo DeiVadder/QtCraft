@@ -16,8 +16,12 @@ namespace {
 [[nodiscard]] QcBoneMealDefinition parseBoneMeal(QcJsonFieldReader &reader, const QString &packNamespace)
 {
     using Rule = QcBoneMealDefinition::Rule;
-    static constexpr std::array<std::pair<std::u16string_view, Rule>, 5> rules{
-        {{u"patch", Rule::Patch}, {u"into", Rule::Into}, {u"below", Rule::Below}, {u"dripleaf", Rule::Dripleaf}, {u"grow", Rule::Grow}}};
+    static constexpr std::array<std::pair<std::u16string_view, Rule>, 6> rules{{{u"patch", Rule::Patch},
+                                                                                {u"into", Rule::Into},
+                                                                                {u"below", Rule::Below},
+                                                                                {u"dripleaf", Rule::Dripleaf},
+                                                                                {u"grow", Rule::Grow},
+                                                                                {u"spread", Rule::Spread}}};
 
     QcBoneMealDefinition boneMeal;
     const QString rule = reader.string(u"rule"_s);
@@ -27,7 +31,7 @@ namespace {
         }
     }
     if (boneMeal.rule == Rule::None) {
-        reader.fail(u"'rule' must be patch, into, below, dripleaf or grow"_s);
+        reader.fail(u"'rule' must be patch, into, below, dripleaf, grow or spread"_s);
     }
     boneMeal.block = reader.name(u"block"_s, packNamespace);
     boneMeal.biome = reader.name(u"biome"_s, packNamespace);

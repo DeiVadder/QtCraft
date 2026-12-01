@@ -17,6 +17,7 @@ target_sources(qc_common PRIVATE
     blockrules/QcChorusRules.h blockrules/QcChorusRules.cpp
     blockrules/QcChorusSketch.h blockrules/QcChorusSketch.cpp
     blockrules/QcDripstoneRules.h blockrules/QcDripstoneRules.cpp
+    blockrules/QcMultifaceRules.h blockrules/QcMultifaceRules.cpp
     blockrules/QcPortalShapes.h blockrules/QcPortalShapes.cpp
     blockrules/QcRails.h blockrules/QcRails.cpp
     blockrules/QcSafeStand.h blockrules/QcSafeStand.cpp
@@ -32,6 +33,8 @@ target_sources(qc_common PRIVATE
     content/blockbehaviour/QcChorusDefinition.h
     content/blockbehaviour/QcDripstoneDefinition.h
     content/blockbehaviour/QcFireDefinition.h
+    content/blockbehaviour/QcFlameDefinition.h
+    content/blockbehaviour/QcFlameParser.h content/blockbehaviour/QcFlameParser.cpp
     content/blockbehaviour/QcHangingDefinition.h
     content/blockbehaviour/QcHangingParser.h content/blockbehaviour/QcHangingParser.cpp
     content/blockbehaviour/QcLiquidDefinition.h
@@ -54,6 +57,7 @@ target_sources(qc_common PRIVATE
     content/blocks/QcBlockSerializer.h content/blocks/QcBlockSerializer.cpp
     content/blocks/QcBlockState.h
     content/blocks/QcBlockStateTable.h content/blocks/QcBlockStateTable.cpp
+    content/blocks/QcBlockSupport.h
     content/blocks/QcBlockTextureParser.h content/blocks/QcBlockTextureParser.cpp
     content/blocks/QcDropBonusParser.h content/blocks/QcDropBonusParser.cpp
     content/blocks/QcGatewayDefinition.h content/blocks/QcGatewayDefinition.cpp
@@ -189,6 +193,8 @@ target_sources(qc_common PRIVATE
     content/worldgen/QcDungeonDefinition.h
     content/worldgen/QcGeodeDefinition.h
     content/worldgen/QcGeodeParser.h content/worldgen/QcGeodeParser.cpp
+    content/worldgen/QcLichenDefinition.h
+    content/worldgen/QcLichenParser.h content/worldgen/QcLichenParser.cpp
     content/worldgen/QcMineshaftDefinition.h
     content/worldgen/QcNetherDefinition.h
     content/worldgen/QcNetherParser.h content/worldgen/QcNetherParser.cpp

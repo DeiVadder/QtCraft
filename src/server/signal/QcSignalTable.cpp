@@ -84,6 +84,7 @@ bool emitsWhileOn(QcSignalKind kind)
     switch (kind) {
     case QcSignalKind::Lever:
     case QcSignalKind::Button:
+    case QcSignalKind::Rod:
     case QcSignalKind::Plate:
     case QcSignalKind::Torch:
     case QcSignalKind::Repeater:

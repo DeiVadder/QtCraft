@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Axolotl](#mob-qtcraft-axolotl) · [Biene](#mob-qtcraft-bee) · [Borstenkeiler](#mob-qtcraft-bristleboar) · [Dorfbewohner](#mob-qtcraft-villager) · [Eisengolem](#mob-qtcraft-iron_golem) · [Eiswanderer](#mob-qtcraft-stray) · [Ertrunkener](#mob-qtcraft-drowned) · [Gliederpuppe](#mob-qtcraft-mannequin) · [Gliederpuppe mit Umhang](#mob-qtcraft-caped_mannequin) · [Glühwürmchen](#mob-qtcraft-firefly) · [Glutgeist](#mob-qtcraft-ember_wraith) · [Hauerling](#mob-qtcraft-tuskling) · [Hauerling-Recke](#mob-qtcraft-tuskling_bruiser) · [Hexe](#mob-qtcraft-witch) · [Höhlenspinne](#mob-qtcraft-cave_spider) · [Huhn](#mob-qtcraft-chicken) · [Hund](#mob-qtcraft-dog) · [Kabeljau](#mob-qtcraft-cod) · [Katze](#mob-qtcraft-cat) · [Kjut](#mob-qtcraft-kjut) · [Klagegeist](#mob-qtcraft-wailer) · [Kleiner Kjut](#mob-qtcraft-kjut_child) · [Kleiner Magmaschleim](#mob-qtcraft-magma_slime_small) · [Kuh](#mob-qtcraft-cow) · [Lachs](#mob-qtcraft-salmon) · [Lavastelze](#mob-qtcraft-lava_wader) · [Magmaschleim](#mob-qtcraft-magma_slime) · [Moderhauer](#mob-qtcraft-rottusk) · [Ozelot](#mob-qtcraft-ocelot) · [Sandgolem](#mob-qtcraft-sand_golem) · [Schaf](#mob-qtcraft-sheep) · [Schalenwacht](#mob-qtcraft-shellward) · [Schattendrache](#mob-qtcraft-shade_dragon) · [Schattenkristall](#mob-qtcraft-shade_crystal) · [Schattenmilbe](#mob-qtcraft-shade_mite) · [Schattenwandler](#mob-qtcraft-shadewalker) · [Schleim](#mob-qtcraft-slime) · [Schreiende Ziege](#mob-qtcraft-screaming_goat) · [Schwein](#mob-qtcraft-pig) · [Silberfischchen](#mob-qtcraft-silverfish) · [Skelett](#mob-qtcraft-skeleton) · [Spinne](#mob-qtcraft-spider) · [Tintenfisch](#mob-qtcraft-squid) · [Verkohlte Hydra](#mob-qtcraft-charred_hydra) · [Verkohltes Skelett](#mob-qtcraft-charred_skeleton) · [Wolf](#mob-qtcraft-wolf) · [Wüstenzombie](#mob-qtcraft-husk) · [Ziege](#mob-qtcraft-goat) · [Zombie](#mob-qtcraft-zombie)
+**QtCraft:** [Axolotl](#mob-qtcraft-axolotl) · [Biene](#mob-qtcraft-bee) · [Borstenkeiler](#mob-qtcraft-bristleboar) · [Dorfbewohner](#mob-qtcraft-villager) · [Eisengolem](#mob-qtcraft-iron_golem) · [Eiswanderer](#mob-qtcraft-stray) · [Ertrunkener](#mob-qtcraft-drowned) · [Gliederpuppe](#mob-qtcraft-mannequin) · [Gliederpuppe mit Umhang](#mob-qtcraft-caped_mannequin) · [Glühwürmchen](#mob-qtcraft-firefly) · [Glutgeist](#mob-qtcraft-ember_wraith) · [Hauerling](#mob-qtcraft-tuskling) · [Hauerling-Recke](#mob-qtcraft-tuskling_bruiser) · [Hexe](#mob-qtcraft-witch) · [Höhlenspinne](#mob-qtcraft-cave_spider) · [Huhn](#mob-qtcraft-chicken) · [Hund](#mob-qtcraft-dog) · [Kabeljau](#mob-qtcraft-cod) · [Katze](#mob-qtcraft-cat) · [Kjut](#mob-qtcraft-kjut) · [Klagegeist](#mob-qtcraft-wailer) · [Kleiner Kjut](#mob-qtcraft-kjut_child) · [Kleiner Magmaschleim](#mob-qtcraft-magma_slime_small) · [Kuh](#mob-qtcraft-cow) · [Lachs](#mob-qtcraft-salmon) · [Lavastelze](#mob-qtcraft-lava_wader) · [Leuchttintenfisch](#mob-qtcraft-glow_squid) · [Magmaschleim](#mob-qtcraft-magma_slime) · [Moderhauer](#mob-qtcraft-rottusk) · [Ozelot](#mob-qtcraft-ocelot) · [Sandgolem](#mob-qtcraft-sand_golem) · [Schaf](#mob-qtcraft-sheep) · [Schalenwacht](#mob-qtcraft-shellward) · [Schattendrache](#mob-qtcraft-shade_dragon) · [Schattenkristall](#mob-qtcraft-shade_crystal) · [Schattenmilbe](#mob-qtcraft-shade_mite) · [Schattenwandler](#mob-qtcraft-shadewalker) · [Schleim](#mob-qtcraft-slime) · [Schreiende Ziege](#mob-qtcraft-screaming_goat) · [Schwein](#mob-qtcraft-pig) · [Silberfischchen](#mob-qtcraft-silverfish) · [Skelett](#mob-qtcraft-skeleton) · [Spinne](#mob-qtcraft-spider) · [Tintenfisch](#mob-qtcraft-squid) · [Verkohlte Hydra](#mob-qtcraft-charred_hydra) · [Verkohltes Skelett](#mob-qtcraft-charred_skeleton) · [Wolf](#mob-qtcraft-wolf) · [Wüstenzombie](#mob-qtcraft-husk) · [Ziege](#mob-qtcraft-goat) · [Zombie](#mob-qtcraft-zombie)
 
 ## QtCraft
 
@@ -635,6 +635,36 @@ Alle Biome.
 Tag und Nacht
 
 [Basaltdeltas](biomes.md#biome-qtcraft-basalt_deltas), [Karmesinwald](biomes.md#biome-qtcraft-crimson_forest), [Netherwüste](biomes.md#biome-qtcraft-nether_wastes), [Seelensandtal](biomes.md#biome-qtcraft-soul_sand_valley), [Wirrwald](biomes.md#biome-qtcraft-warped_forest)
+
+### <a id="mob-qtcraft-glow_squid"></a>Leuchttintenfisch
+
+Ein Tintenfisch mit leuchtender Haut, der in dunklem Wasser tief unter dem Meeresspiegel lebt, in Höhlen und tiefen Seen, wo kein Licht hinfällt. Er schwimmt und flieht wie ein Tintenfisch und lässt ein bis drei Leuchttintenbeutel fallen.
+
+| | |
+|---|---|
+| ID | `qtcraft:glow_squid` |
+| Verhalten | friedlich: wandert, flieht bei Treffern |
+| Gesundheit | 10 Lebenspunkte |
+| Größe | 0,8 m breit, 0,8 m hoch |
+| Geschwindigkeit | 1 m/s beim Gehen, 3 m/s auf der Flucht |
+| Erscheint | Tag und Nacht |
+| Höhlen | auch in Höhlen zu jeder Zeit |
+| Licht beim Erscheinen | Blocklicht bis 0 |
+| Spawnhöhe | bis y 46 |
+| Bleibt | verschwindet nie und wird mit der Welt gespeichert |
+| Gruppengröße | bis 4 |
+| Erscheinungsgewicht | 10 |
+| Obergrenze | alle friedlichen Wesen zusammen: 6 pro Spieler |
+| Leuchtet | 15 von 15 |
+| Beute | [Leuchttintenbeutel](items.md#item-qtcraft-glow_ink_sac) (1–3×) |
+
+**Erscheint auf**
+
+[Wasser](liquids.md#block-qtcraft-water)
+
+**Erscheint in Biomen**
+
+Alle Biome.
 
 ### <a id="mob-qtcraft-magma_slime"></a>Magmaschleim
 

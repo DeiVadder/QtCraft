@@ -73,7 +73,7 @@ void writeHanging(QDataStream &stream, const std::optional<QcHangingDefinition> 
     if (!hangs) {
         return;
     }
-    stream << static_cast<quint8>(hangs->type) << hangs->back << static_cast<quint32>(hangs->motifs.size());
+    stream << static_cast<quint8>(hangs->type) << hangs->back << hangs->glow << static_cast<quint32>(hangs->motifs.size());
     for (const QcPaintingMotif &motif : hangs->motifs) {
         stream << motif.name << motif.texture << static_cast<qint32>(motif.width) << static_cast<qint32>(motif.height);
     }
@@ -90,7 +90,7 @@ void writeHanging(QDataStream &stream, const std::optional<QcHangingDefinition> 
 
     QcHangingDefinition read;
     quint8 type = 0;
-    stream >> type >> read.back;
+    stream >> type >> read.back >> read.glow;
     const std::optional<quint32> count = QcStreamLimits::readCount(stream, QcHangingDefinition::maxMotifs);
     if (type >= qcHangingTypeCount || !count) {
         return std::nullopt;

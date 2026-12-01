@@ -357,6 +357,16 @@ bool hasSeparator(const QString &text)
     return text.contains(u',') || text.contains(u'=') || text.contains(u'[') || text.contains(u']');
 }
 
+// The light state `index` of `block` gives: lit candles more the more they are (decision E-1537).
+int stateLight(const QcBlockDefinition &block, quint32 index)
+{
+    if (!block.flame.lights) {
+        return block.lightLevel;
+    }
+    const bool lit = QcBlockStateTable::value(block, index, u"lit"_s) == u"true"_s;
+    return block.flame.lightOf(block.lightLevel, lit, QcBlockStateTable::value(block, index, u"amount"_s).toInt());
+}
+
 } // namespace
 
 qsizetype QcBlockStateTable::stateCountOf(const QcBlockDefinition &block)
@@ -458,6 +468,7 @@ QList<QcBlockState> QcBlockStateTable::computeAll(const QcBlockDefinition &block
             // Same boxes, faces and flags: share the lists of the first state of this variant.
             QcBlockState state = states[*variant];
             state.index = static_cast<quint32>(index);
+            state.light = stateLight(block, state.index);
             states.append(std::move(state));
             continue;
         }
@@ -570,6 +581,7 @@ QcBlockState QcBlockStateTable::compute(const QcBlockDefinition &block, const Qc
     state.fullCube = state.boxes.size() == 1 && state.boxes.constFirst() == unitBox && state.crosses.isEmpty();
     state.opaque = block.opaque && state.fullCube && block.renderLayer == QcRenderLayer::Opaque;
     state.lightOpacity = block.lightOpacity;
+    state.light = stateLight(block, index);
 
     for (const QcBlockFace face : qcAllBlockFaces) {
         state.fullFace[static_cast<std::size_t>(face)] = coversSide(state.boxes, face);

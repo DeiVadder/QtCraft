@@ -54,6 +54,8 @@ private:
     bool growBelow(QcBlockPos target, const QcBoneMealDefinition &boneMeal);
     bool growSmallDripleaf(QcBlockPos target, const QcBoneMealDefinition &boneMeal);
     bool growBigDripleaf(QcBlockPos target, const QcBlockDefinition &head);
+    // Glow lichen grows a side (QcMultifaceRules::spread, decision E-1535).
+    bool spreadFaces(QcBlockPos target);
     // One column of a moss patch at x, z around `origin`: the floor within reach turns into the
     // cover and may get a plant from `plants` (the role model's vegetation patch).
     bool patchColumn(QcBlockPos origin, int dx, int dz, const QcCaveCover &cover);

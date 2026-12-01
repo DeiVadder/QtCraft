@@ -1,0 +1,8 @@
+{
+    "name": "light_gray_candle",
+    "pattern": "noise",
+    "primary": "#9a9a92",
+    "secondary": "#6e6e68",
+    "variation": 0.05,
+    "seed": 15529
+}

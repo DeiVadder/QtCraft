@@ -2,7 +2,7 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [#beacon_base](#tag-qtcraft-beacon_base) · [#beacon_payment](#tag-qtcraft-beacon_payment) · [#fire_resistant](#tag-qtcraft-fire_resistant) · [#flowers](#tag-qtcraft-flowers) · [#shell_boxes](#tag-qtcraft-shell_boxes) · [#snaps_goat_horn](#tag-qtcraft-snaps_goat_horn) · [#treads_powder_snow](#tag-qtcraft-treads_powder_snow) · [#wards_off_frost](#tag-qtcraft-wards_off_frost) · [#wooden_slabs](#tag-qtcraft-wooden_slabs) · [Any arrow](#tag-qtcraft-arrows) · [Any bed](#tag-qtcraft-beds) · [Any chunk loader](#tag-qtcraft-chunk_loaders) · [Any dye](#tag-qtcraft-dyes) · [Any glazed terracotta](#tag-qtcraft-glazed_terracotta) · [Any log or wood](#tag-qtcraft-logs) · [Any planks](#tag-qtcraft-planks) · [Any terracotta](#tag-qtcraft-terracotta) · [Any wool](#tag-qtcraft-wool) · [Arrow that Infinity keeps](#tag-qtcraft-infinite_arrows) · [Coal or charcoal](#tag-qtcraft-coals) · [Cobblestone, blackstone or cobbled deepslate](#tag-qtcraft-stone_crafting_materials) · [Soul sand or soul soil](#tag-qtcraft-soul_blocks)
+**QtCraft:** [#beacon_base](#tag-qtcraft-beacon_base) · [#beacon_payment](#tag-qtcraft-beacon_payment) · [#candles](#tag-qtcraft-candles) · [#fire_resistant](#tag-qtcraft-fire_resistant) · [#flowers](#tag-qtcraft-flowers) · [#shell_boxes](#tag-qtcraft-shell_boxes) · [#snaps_goat_horn](#tag-qtcraft-snaps_goat_horn) · [#treads_powder_snow](#tag-qtcraft-treads_powder_snow) · [#wards_off_frost](#tag-qtcraft-wards_off_frost) · [#wooden_slabs](#tag-qtcraft-wooden_slabs) · [Any arrow](#tag-qtcraft-arrows) · [Any bed](#tag-qtcraft-beds) · [Any chunk loader](#tag-qtcraft-chunk_loaders) · [Any dye](#tag-qtcraft-dyes) · [Any glazed terracotta](#tag-qtcraft-glazed_terracotta) · [Any log or wood](#tag-qtcraft-logs) · [Any planks](#tag-qtcraft-planks) · [Any terracotta](#tag-qtcraft-terracotta) · [Any wool](#tag-qtcraft-wool) · [Arrow that Infinity keeps](#tag-qtcraft-infinite_arrows) · [Coal or charcoal](#tag-qtcraft-coals) · [Cobblestone, blackstone or cobbled deepslate](#tag-qtcraft-stone_crafting_materials) · [Soul sand or soul soil](#tag-qtcraft-soul_blocks)
 
 ## QtCraft
 
@@ -29,6 +29,18 @@ Recipes that ask for this group take any of its items.
 **Items in this group**
 
 [Diamond](items.md#item-qtcraft-diamond), [Emerald](items.md#item-qtcraft-emerald), [Gold ingot](items.md#item-qtcraft-gold_ingot), [Iron ingot](items.md#item-qtcraft-iron_ingot), [Netherite ingot](items.md#item-qtcraft-netherite_ingot)
+
+### <a id="tag-qtcraft-candles"></a>#candles
+
+Recipes that ask for this group take any of its items.
+
+| | |
+|---|---|
+| ID | `#qtcraft:candles` |
+
+**Items in this group**
+
+[Black candle](blocks.md#block-qtcraft-black_candle), [Blue candle](blocks.md#block-qtcraft-blue_candle), [Brown candle](blocks.md#block-qtcraft-brown_candle), [Candle](blocks.md#block-qtcraft-candle), [Cyan candle](blocks.md#block-qtcraft-cyan_candle), [Gray candle](blocks.md#block-qtcraft-gray_candle), [Green candle](blocks.md#block-qtcraft-green_candle), [Light blue candle](blocks.md#block-qtcraft-light_blue_candle), [Light gray candle](blocks.md#block-qtcraft-light_gray_candle), [Lime candle](blocks.md#block-qtcraft-lime_candle), [Magenta candle](blocks.md#block-qtcraft-magenta_candle), [Orange candle](blocks.md#block-qtcraft-orange_candle), [Pink candle](blocks.md#block-qtcraft-pink_candle), [Purple candle](blocks.md#block-qtcraft-purple_candle), [Red candle](blocks.md#block-qtcraft-red_candle), [White candle](blocks.md#block-qtcraft-white_candle), [Yellow candle](blocks.md#block-qtcraft-yellow_candle)
 
 ### <a id="tag-qtcraft-fire_resistant"></a>#fire_resistant
 

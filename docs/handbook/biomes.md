@@ -60,7 +60,7 @@ Light forest of birches.
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid), [Wolf](creatures.md#mob-qtcraft-wolf)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid), [Wolf](creatures.md#mob-qtcraft-wolf)
 
 ### <a id="biome-qtcraft-cherry_grove"></a>Cherry grove
 
@@ -95,7 +95,7 @@ A pink grove on the slopes of temperate mountains, below the meadows: wide cherr
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-crimson_forest"></a>Crimson forest
 
@@ -152,7 +152,7 @@ Sand and sandstone with cacti and little else.
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-dripstone_caves"></a>Dripstone caves
 
@@ -174,7 +174,7 @@ Caves deep under the land farthest from the sea: columns and clusters of dripsto
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-end_barrens"></a>End Barrens
 
@@ -263,7 +263,7 @@ A rare, sheltered valley in temperate land: a broad grassy floor between low hil
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-forest"></a>Forest
 
@@ -297,7 +297,7 @@ Dense oaks and birches with mushrooms in the shade.
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid), [Wolf](creatures.md#mob-qtcraft-wolf)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid), [Wolf](creatures.md#mob-qtcraft-wolf)
 
 ### <a id="biome-qtcraft-forest_steppe"></a>Forest Steppe
 
@@ -331,7 +331,7 @@ Warm, dry grassland between the plains and the desert: tall grass with scattered
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-frozen_river"></a>Frozen River
 
@@ -353,7 +353,7 @@ A river through cold land (tundra, snowy taiga, taiga): ice covers it, its bed a
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-frozen_delta"></a>Frozen River Delta
 
@@ -379,7 +379,7 @@ A river delta in cold land (tundra, snowy taiga, taiga): bare islands of gravel 
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-ice_summit"></a>Ice summit
 
@@ -403,7 +403,7 @@ Peaks of the cold, wet mountains, covered in snow with fields of packed ice; the
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Goat](creatures.md#mob-qtcraft-goat), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Goat](creatures.md#mob-qtcraft-goat), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-jagged_summit"></a>Jagged summit
 
@@ -427,7 +427,7 @@ The highest peaks of the cold mountains, sharp crests and spires of stone up to 
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Goat](creatures.md#mob-qtcraft-goat), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Goat](creatures.md#mob-qtcraft-goat), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-jungle"></a>Jungle
 
@@ -461,7 +461,7 @@ Hot, wet land under tall trees, with ferns, melons and sugar cane. Jungle temple
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Ocelot](creatures.md#mob-qtcraft-ocelot), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Ocelot](creatures.md#mob-qtcraft-ocelot), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-jungle_edge"></a>Jungle Edge
 
@@ -495,7 +495,7 @@ The thin edge of the jungle towards temperate forests: single jungle trees, many
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Ocelot](creatures.md#mob-qtcraft-ocelot), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Ocelot](creatures.md#mob-qtcraft-ocelot), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-lush_caves"></a>Lush caves
 
@@ -517,7 +517,7 @@ Caves deep under damp land: moss, azaleas, cave vines with glow berries, spore b
 
 **Creatures**
 
-[Axolotl](creatures.md#mob-qtcraft-axolotl), [Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Axolotl](creatures.md#mob-qtcraft-axolotl), [Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-lush_delta"></a>Lush River Delta
 
@@ -550,7 +550,7 @@ A river delta in warm, wet land (jungle, jungle edge, swamp): green islands of g
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-mountain_meadow"></a>Mountain meadow
 
@@ -585,7 +585,7 @@ A high, gentle meadow on the slopes of temperate and warm mountains, dense with 
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-mountains"></a>Mountains
 
@@ -621,7 +621,7 @@ High rocky peaks with snow on top. Only in worlds of generator versions 1 to 3; 
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-nether_wastes"></a>Nether Wastes
 
@@ -677,7 +677,7 @@ Open grassland with flowers and few trees; pigs and sheep graze here.
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-river"></a>River
 
@@ -698,7 +698,7 @@ The water of the winding rivers that run through the land down to the sea or int
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-delta"></a>River Delta
 
@@ -727,7 +727,7 @@ Where a wide river runs through flat land into the sea, it spreads into a fan of
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-end_small_islands"></a>Small End Islands
 
@@ -769,7 +769,7 @@ Bare slopes of snow below the peaks of cold, dry mountains; stone breaks through
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Goat](creatures.md#mob-qtcraft-goat), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Goat](creatures.md#mob-qtcraft-goat), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-snowy_taiga"></a>Snowy Taiga
 
@@ -797,7 +797,7 @@ Cold spruce forest on snow between the tundra and the taiga: fewer and smaller t
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid), [Wolf](creatures.md#mob-qtcraft-wolf)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid), [Wolf](creatures.md#mob-qtcraft-wolf)
 
 ### <a id="biome-qtcraft-soul_sand_valley"></a>Soul Sand Valley
 
@@ -847,7 +847,7 @@ A forest of spruces on the slopes of cold, wet mountains. Snow lies on the groun
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-stone_summit"></a>Stone summit
 
@@ -870,7 +870,7 @@ The peaks of warm mountains: bare stone without snow, crossed by winding bands o
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-swamp"></a>Swamp
 
@@ -904,7 +904,7 @@ Low wet land with clay, sugar cane and, at night, fireflies. Its villages stand 
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Firefly](creatures.md#mob-qtcraft-firefly), [Ocelot](creatures.md#mob-qtcraft-ocelot), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Firefly](creatures.md#mob-qtcraft-firefly), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Ocelot](creatures.md#mob-qtcraft-ocelot), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-taiga"></a>Taiga
 
@@ -936,7 +936,7 @@ Cool spruce forest with snow on the ground.
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid), [Wolf](creatures.md#mob-qtcraft-wolf)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid), [Wolf](creatures.md#mob-qtcraft-wolf)
 
 ### <a id="biome-qtcraft-the_end"></a>The End
 
@@ -981,7 +981,7 @@ Cold flat land under snow; its water freezes.
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid), [Wolf](creatures.md#mob-qtcraft-wolf)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid), [Wolf](creatures.md#mob-qtcraft-wolf)
 
 ### <a id="biome-qtcraft-warped_forest"></a>Warped forest
 
@@ -1043,7 +1043,7 @@ Windy hills of the cold, dry climate: loose gravel covers much of the ground bet
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-windy_hills"></a>Windy hills
 
@@ -1075,7 +1075,7 @@ Steep green hills at the foot of the mountain chains, where the land first rises
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
 
 ### <a id="biome-qtcraft-windy_wooded_hills"></a>Windy wooded hills
 
@@ -1107,4 +1107,4 @@ Windy hills of the wet climate, wooded with spruces and oaks between outcrops of
 
 **Creatures**
 
-[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)
+[Chicken](creatures.md#mob-qtcraft-chicken), [Cod](creatures.md#mob-qtcraft-cod), [Cow](creatures.md#mob-qtcraft-cow), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Pig](creatures.md#mob-qtcraft-pig), [Salmon](creatures.md#mob-qtcraft-salmon), [Sheep](creatures.md#mob-qtcraft-sheep), [Squid](creatures.md#mob-qtcraft-squid)

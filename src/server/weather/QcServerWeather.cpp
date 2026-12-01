@@ -10,6 +10,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <tuple>
 #include <utility>
 
 namespace {
@@ -140,7 +141,8 @@ void QcServerWeather::strikeNearPlayers()
         const QcBlockPos feet = feetOf(*client);
         const int x = feet.x + draws.bounded(-strikeReach, strikeReach + 1);
         const int z = feet.z + draws.bounded(-strikeReach, strikeReach + 1);
-        const QcBlockPos top{x, columnTop(x, z) + 1, z};
+        // A lightning rod near the place draws the strike (decision E-1543).
+        const QcBlockPos top = redirected({x, columnTop(x, z) + 1, z});
         // Only into rain: not into snow, a dry biome or a column that is not loaded.
         if (top.isInsideWorldHeight() && precipitationAt(top) == QcPrecipitation::Rain) {
             places.append(top);
@@ -151,6 +153,22 @@ void QcServerWeather::strikeNearPlayers()
     for (const QcBlockPos &place : places) {
         strike(place);
     }
+}
+
+QcBlockPos QcServerWeather::redirected(QcBlockPos pos) const
+{
+    // The nearest rod, ties broken by position so that every run strikes the same one.
+    std::optional<std::tuple<qint64, int, int, int>> nearest;
+    for (const QcBlockPos &rod : m_state.world().lightningRods().positions()) {
+        const qint64 dx = rod.x - pos.x;
+        const qint64 dy = rod.y - pos.y;
+        const qint64 dz = rod.z - pos.z;
+        const std::tuple<qint64, int, int, int> key{dx * dx + dy * dy + dz * dz, rod.x, rod.y, rod.z};
+        if (std::get<0>(key) <= qint64{rodReach} * rodReach && (!nearest || key < *nearest) && columnTop(rod.x, rod.z) == rod.y) {
+            nearest = key;
+        }
+    }
+    return nearest ? QcBlockPos{std::get<1>(*nearest), std::get<2>(*nearest) + 1, std::get<3>(*nearest)} : pos;
 }
 
 QcMsg::Weather QcServerWeather::messageFor(const QcServerClient &client) const

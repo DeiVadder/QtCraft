@@ -1,0 +1,8 @@
+{
+    "name": "brown_candle",
+    "pattern": "noise",
+    "primary": "#74482a",
+    "secondary": "#4e301a",
+    "variation": 0.05,
+    "seed": 15465
+}

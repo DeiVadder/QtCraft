@@ -14,6 +14,7 @@
         "shadewalkers",
         "cows_and_fish",
         "squids",
+        "glowsquids",
         "pets",
         "limits",
         "goats"
@@ -46,6 +47,9 @@
         "cod_bucket",
         "squid",
         "ink_sac",
+        "glow_squid",
+        "glow_ink_sac",
+        "glow_item_frame",
         "kjut",
         "kjut_child",
         "spark_gel",

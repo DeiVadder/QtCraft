@@ -1,0 +1,33 @@
+{
+    "name": "orange_candle_item",
+    "pattern": "icon",
+    "primary": "#e0782a",
+    "variation": 0.0,
+    "seed": 15565,
+    "palette": {
+        "P": "#e0782a",
+        "L": "#ffa052",
+        "K": "#a8541a",
+        "W": "#3a3028",
+        "F": "#f0a030",
+        "Y": "#fff0a0"
+    },
+    "bitmap": [
+        "",
+        "",
+        "",
+        "       F",
+        "      FYF",
+        "       F",
+        "       W",
+        "      KPPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PPPK",
+        "      KKKK",
+        ""
+    ]
+}

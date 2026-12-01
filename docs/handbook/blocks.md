@@ -2,7 +2,7 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [Activator Rail](#block-qtcraft-activator_rail) · [Allium](#block-qtcraft-allium) · [Amethyst cluster](#block-qtcraft-amethyst_cluster) · [Ancient debris](#block-qtcraft-ancient_debris) · [Anvil](#block-qtcraft-anvil) · [Azalea](#block-qtcraft-azalea) · [Azalea leaves](#block-qtcraft-azalea_leaves) · [Backpack](#block-qtcraft-backpack) · [Barrel](#block-qtcraft-barrel) · [Basalt](#block-qtcraft-basalt) · [Beacon](#block-qtcraft-beacon) · [Bed](#block-qtcraft-bed) · [Bedrock](#block-qtcraft-bedrock) · [Bee nest](#block-qtcraft-bee_nest) · [Beehive](#block-qtcraft-beehive) · [Bell](#block-qtcraft-bell) · [Big dripleaf](#block-qtcraft-big_dripleaf) · [Big dripleaf stem](#block-qtcraft-big_dripleaf_stem) · [Birch door](#block-qtcraft-birch_door) · [Birch leaves](#block-qtcraft-birch_leaves) · [Birch log](#block-qtcraft-birch_log) · [Birch planks](#block-qtcraft-birch_planks) · [Birch sapling](#block-qtcraft-birch_sapling) · [Birch Sign](#block-qtcraft-birch_sign) · [Birch trapdoor](#block-qtcraft-birch_trapdoor) · [Birch wood](#block-qtcraft-birch_wood) · [Black bed](#block-qtcraft-black_bed) · [Black concrete](#block-qtcraft-black_concrete) · [Black concrete powder](#block-qtcraft-black_concrete_powder) · [Black glazed terracotta](#block-qtcraft-black_glazed_terracotta) · [Black shell box](#block-qtcraft-black_shell_box) · [Black stained glass](#block-qtcraft-black_stained_glass) · [Black stained glass pane](#block-qtcraft-black_stained_glass_pane) · [Black terracotta](#block-qtcraft-black_terracotta) · [Black wool](#block-qtcraft-black_wool) · [Blackstone](#block-qtcraft-blackstone) · [Blast furnace](#block-qtcraft-blast_furnace) · [Block of amethyst](#block-qtcraft-amethyst_block) · [Block of coal](#block-qtcraft-coal_block) · [Block of copper](#block-qtcraft-copper_block) · [Block of diamond](#block-qtcraft-diamond_block) · [Block of emerald](#block-qtcraft-emerald_block) · [Block of gold](#block-qtcraft-gold_block) · [Block of iron](#block-qtcraft-iron_block) · [Block of lapis lazuli](#block-qtcraft-lapis_block) · [Block of netherite](#block-qtcraft-netherite_block) · [Block of quartz](#block-qtcraft-quartz_block) · [Block of raw copper](#block-qtcraft-raw_copper_block) · [Block of raw gold](#block-qtcraft-raw_gold_block) · [Block of raw iron](#block-qtcraft-raw_iron_block) · [Block of Signal Dust](#block-qtcraft-signal_dust_block) · [Blue bed](#block-qtcraft-blue_bed) · [Blue concrete](#block-qtcraft-blue_concrete) · [Blue concrete powder](#block-qtcraft-blue_concrete_powder) · [Blue glazed terracotta](#block-qtcraft-blue_glazed_terracotta) · [Blue ice](#block-qtcraft-blue_ice) · [Blue orchid](#block-qtcraft-blue_orchid) · [Blue shell box](#block-qtcraft-blue_shell_box) · [Blue stained glass](#block-qtcraft-blue_stained_glass) · [Blue stained glass pane](#block-qtcraft-blue_stained_glass_pane) · [Blue terracotta](#block-qtcraft-blue_terracotta) · [Blue wool](#block-qtcraft-blue_wool) · [Bone block](#block-qtcraft-bone_block) · [Bookshelf](#block-qtcraft-bookshelf) · [Brewing stand](#block-qtcraft-brewing_stand) · [Bricks](#block-qtcraft-bricks) · [Brown bed](#block-qtcraft-brown_bed) · [Brown concrete](#block-qtcraft-brown_concrete) · [Brown concrete powder](#block-qtcraft-brown_concrete_powder) · [Brown glazed terracotta](#block-qtcraft-brown_glazed_terracotta) · [Brown mushroom](#block-qtcraft-brown_mushroom) · [Brown shell box](#block-qtcraft-brown_shell_box) · [Brown stained glass](#block-qtcraft-brown_stained_glass) · [Brown stained glass pane](#block-qtcraft-brown_stained_glass_pane) · [Brown terracotta](#block-qtcraft-brown_terracotta) · [Brown wool](#block-qtcraft-brown_wool) · [Budding amethyst](#block-qtcraft-budding_amethyst) · [Cactus](#block-qtcraft-cactus) · [Cake](#block-qtcraft-cake) · [Calcite](#block-qtcraft-calcite) · [Campfire](#block-qtcraft-campfire) · [Carrot crop](#block-qtcraft-carrot_crop) · [Carved pumpkin](#block-qtcraft-carved_pumpkin) · [Carved sandstone](#block-qtcraft-carved_sandstone) · [Cauldron](#block-qtcraft-cauldron) · [Cave vines](#block-qtcraft-cave_vines) · [Cave vines with glow berries](#block-qtcraft-cave_vines_lit) · [Chain](#block-qtcraft-chain) · [Charred Skull](#block-qtcraft-charred_skull) · [Cherry door](#block-qtcraft-cherry_door) · [Cherry leaves](#block-qtcraft-cherry_leaves) · [Cherry log](#block-qtcraft-cherry_log) · [Cherry planks](#block-qtcraft-cherry_planks) · [Cherry sapling](#block-qtcraft-cherry_sapling) · [Cherry sign](#block-qtcraft-cherry_sign) · [Cherry trapdoor](#block-qtcraft-cherry_trapdoor) · [Cherry wood](#block-qtcraft-cherry_wood) · [Chest](#block-qtcraft-chest) · [Chipped Anvil](#block-qtcraft-chipped_anvil) · [Chiseled deepslate](#block-qtcraft-chiseled_deepslate) · [Chiseled nether bricks](#block-qtcraft-chiseled_nether_bricks) · [Chiseled polished blackstone](#block-qtcraft-chiseled_polished_blackstone) · [Chiseled quartz block](#block-qtcraft-chiseled_quartz_block) · [Chiseled stone bricks](#block-qtcraft-chiseled_stone_bricks) · [Chorus flower](#block-qtcraft-chorus_flower) · [Chorus plant](#block-qtcraft-chorus_plant) · [Chunk Loader](#block-qtcraft-chunk_loader) · [Clay](#block-qtcraft-clay) · [Coal ore](#block-qtcraft-coal_ore) · [Coarse dirt](#block-qtcraft-coarse_dirt) · [Cobbled deepslate](#block-qtcraft-cobbled_deepslate) · [Cobblestone](#block-qtcraft-cobblestone) · [Cobweb](#block-qtcraft-cobweb) · [Composter](#block-qtcraft-composter) · [Copper bars](#block-qtcraft-copper_bars) · [Copper chain](#block-qtcraft-copper_chain) · [Copper door](#block-qtcraft-copper_door) · [Copper lantern](#block-qtcraft-copper_lantern) · [Copper ore](#block-qtcraft-copper_ore) · [Copper trapdoor](#block-qtcraft-copper_trapdoor) · [Cornflower](#block-qtcraft-cornflower) · [Cracked deepslate bricks](#block-qtcraft-cracked_deepslate_bricks) · [Cracked deepslate tiles](#block-qtcraft-cracked_deepslate_tiles) · [Cracked nether bricks](#block-qtcraft-cracked_nether_bricks) · [Cracked polished blackstone bricks](#block-qtcraft-cracked_polished_blackstone_bricks) · [Cracked stone bricks](#block-qtcraft-cracked_stone_bricks) · [Crafting table](#block-qtcraft-crafting_table) · [Crimson door](#block-qtcraft-crimson_door) · [Crimson fungus](#block-qtcraft-crimson_fungus) · [Crimson hyphae](#block-qtcraft-crimson_hyphae) · [Crimson nylium](#block-qtcraft-crimson_nylium) · [Crimson planks](#block-qtcraft-crimson_planks) · [Crimson roots](#block-qtcraft-crimson_roots) · [Crimson sign](#block-qtcraft-crimson_sign) · [Crimson stem](#block-qtcraft-crimson_stem) · [Crimson trapdoor](#block-qtcraft-crimson_trapdoor) · [Crying obsidian](#block-qtcraft-crying_obsidian) · [Cut sandstone](#block-qtcraft-cut_sandstone) · [Cyan bed](#block-qtcraft-cyan_bed) · [Cyan concrete](#block-qtcraft-cyan_concrete) · [Cyan concrete powder](#block-qtcraft-cyan_concrete_powder) · [Cyan glazed terracotta](#block-qtcraft-cyan_glazed_terracotta) · [Cyan shell box](#block-qtcraft-cyan_shell_box) · [Cyan stained glass](#block-qtcraft-cyan_stained_glass) · [Cyan stained glass pane](#block-qtcraft-cyan_stained_glass_pane) · [Cyan terracotta](#block-qtcraft-cyan_terracotta) · [Cyan wool](#block-qtcraft-cyan_wool) · [Damaged Anvil](#block-qtcraft-damaged_anvil) · [Dandelion](#block-qtcraft-dandelion) · [Daylight Sensor](#block-qtcraft-daylight_sensor) · [Dead bush](#block-qtcraft-dead_bush) · [Decoupled Signal Dispenser](#block-qtcraft-decoupled_signal_dispenser) · [Decoupled Signal Dropper](#block-qtcraft-decoupled_signal_dropper) · [Decoupled Signal Piston](#block-qtcraft-decoupled_signal_piston) · [Decoupled Sticky Signal Piston](#block-qtcraft-decoupled_sticky_signal_piston) · [Deepslate](#block-qtcraft-deepslate) · [Deepslate bricks](#block-qtcraft-deepslate_bricks) · [Deepslate coal ore](#block-qtcraft-deepslate_coal_ore) · [Deepslate copper ore](#block-qtcraft-deepslate_copper_ore) · [Deepslate diamond ore](#block-qtcraft-deepslate_diamond_ore) · [Deepslate emerald ore](#block-qtcraft-deepslate_emerald_ore) · [Deepslate gold ore](#block-qtcraft-deepslate_gold_ore) · [Deepslate iron ore](#block-qtcraft-deepslate_iron_ore) · [Deepslate lapis lazuli ore](#block-qtcraft-deepslate_lapis_ore) · [Deepslate signal ore](#block-qtcraft-deepslate_signal_ore) · [Deepslate tiles](#block-qtcraft-deepslate_tiles) · [Detector Rail](#block-qtcraft-detector_rail) · [Diamond ore](#block-qtcraft-diamond_ore) · [Dirt](#block-qtcraft-dirt) · [Dirt path](#block-qtcraft-dirt_path) · [Dragon Head](#block-qtcraft-dragon_head) · [Dripstone block](#block-qtcraft-dripstone_block) · [Emerald ore](#block-qtcraft-emerald_ore) · [Enchanting Table](#block-qtcraft-enchanting_table) · [End gateway](#block-qtcraft-end_gateway) · [End portal](#block-qtcraft-end_portal) · [End portal frame](#block-qtcraft-end_portal_frame) · [End rod](#block-qtcraft-end_rod) · [End Stone](#block-qtcraft-end_stone) · [End stone bricks](#block-qtcraft-end_stone_bricks) · [Explosive](#block-qtcraft-explosive) · [Farmland](#block-qtcraft-farmland) · [Fern](#block-qtcraft-fern) · [Fire](#block-qtcraft-fire) · [Firefly glass](#block-qtcraft-firefly_glass) · [Flower pot](#block-qtcraft-flower_pot) · [Flowering azalea](#block-qtcraft-flowering_azalea) · [Flowering azalea leaves](#block-qtcraft-flowering_azalea_leaves) · [Furnace](#block-qtcraft-furnace) · [Gilded blackstone](#block-qtcraft-gilded_blackstone) · [Glass](#block-qtcraft-glass) · [Glass pane](#block-qtcraft-glass_pane) · [Glowstone](#block-qtcraft-glowstone) · [Gold ore](#block-qtcraft-gold_ore) · [Granite](#block-qtcraft-granite) · [Grass block](#block-qtcraft-grass_block) · [Gravel](#block-qtcraft-gravel) · [Gray bed](#block-qtcraft-gray_bed) · [Gray concrete](#block-qtcraft-gray_concrete) · [Gray concrete powder](#block-qtcraft-gray_concrete_powder) · [Gray glazed terracotta](#block-qtcraft-gray_glazed_terracotta) · [Gray shell box](#block-qtcraft-gray_shell_box) · [Gray stained glass](#block-qtcraft-gray_stained_glass) · [Gray stained glass pane](#block-qtcraft-gray_stained_glass_pane) · [Gray terracotta](#block-qtcraft-gray_terracotta) · [Gray wool](#block-qtcraft-gray_wool) · [Green bed](#block-qtcraft-green_bed) · [Green concrete](#block-qtcraft-green_concrete) · [Green concrete powder](#block-qtcraft-green_concrete_powder) · [Green glazed terracotta](#block-qtcraft-green_glazed_terracotta) · [Green shell box](#block-qtcraft-green_shell_box) · [Green stained glass](#block-qtcraft-green_stained_glass) · [Green stained glass pane](#block-qtcraft-green_stained_glass_pane) · [Green terracotta](#block-qtcraft-green_terracotta) · [Green wool](#block-qtcraft-green_wool) · [Grindstone](#block-qtcraft-grindstone) · [Hanging roots](#block-qtcraft-hanging_roots) · [Hay bale](#block-qtcraft-hay_block) · [Honey block](#block-qtcraft-honey_block) · [Honeycomb block](#block-qtcraft-honeycomb_block) · [Ice](#block-qtcraft-ice) · [Infested cobblestone](#block-qtcraft-infested_cobblestone) · [Infested stone](#block-qtcraft-infested_stone) · [Infested stone bricks](#block-qtcraft-infested_stone_bricks) · [Iron bars](#block-qtcraft-iron_bars) · [Iron door](#block-qtcraft-iron_door) · [Iron ore](#block-qtcraft-iron_ore) · [Iron trapdoor](#block-qtcraft-iron_trapdoor) · [Jack o'lantern](#block-qtcraft-jack_o_lantern) · [Jungle door](#block-qtcraft-jungle_door) · [Jungle leaves](#block-qtcraft-jungle_leaves) · [Jungle log](#block-qtcraft-jungle_log) · [Jungle planks](#block-qtcraft-jungle_planks) · [Jungle sapling](#block-qtcraft-jungle_sapling) · [Jungle sign](#block-qtcraft-jungle_sign) · [Jungle trapdoor](#block-qtcraft-jungle_trapdoor) · [Jungle wood](#block-qtcraft-jungle_wood) · [Ladder](#block-qtcraft-ladder) · [Lantern](#block-qtcraft-lantern) · [Lapis lazuli ore](#block-qtcraft-lapis_ore) · [Large amethyst bud](#block-qtcraft-large_amethyst_bud) · [Lava cauldron](#block-qtcraft-lava_cauldron) · [Lectern](#block-qtcraft-lectern) · [Lever](#block-qtcraft-lever) · [Light blue bed](#block-qtcraft-light_blue_bed) · [Light blue concrete](#block-qtcraft-light_blue_concrete) · [Light blue concrete powder](#block-qtcraft-light_blue_concrete_powder) · [Light blue glazed terracotta](#block-qtcraft-light_blue_glazed_terracotta) · [Light blue shell box](#block-qtcraft-light_blue_shell_box) · [Light blue stained glass](#block-qtcraft-light_blue_stained_glass) · [Light blue stained glass pane](#block-qtcraft-light_blue_stained_glass_pane) · [Light blue terracotta](#block-qtcraft-light_blue_terracotta) · [Light blue wool](#block-qtcraft-light_blue_wool) · [Light gray bed](#block-qtcraft-light_gray_bed) · [Light gray concrete](#block-qtcraft-light_gray_concrete) · [Light gray concrete powder](#block-qtcraft-light_gray_concrete_powder) · [Light gray glazed terracotta](#block-qtcraft-light_gray_glazed_terracotta) · [Light gray shell box](#block-qtcraft-light_gray_shell_box) · [Light gray stained glass](#block-qtcraft-light_gray_stained_glass) · [Light gray stained glass pane](#block-qtcraft-light_gray_stained_glass_pane) · [Light gray terracotta](#block-qtcraft-light_gray_terracotta) · [Light gray wool](#block-qtcraft-light_gray_wool) · [Lily of the valley](#block-qtcraft-lily_of_the_valley) · [Lily pad](#block-qtcraft-lily_pad) · [Lime bed](#block-qtcraft-lime_bed) · [Lime concrete](#block-qtcraft-lime_concrete) · [Lime concrete powder](#block-qtcraft-lime_concrete_powder) · [Lime glazed terracotta](#block-qtcraft-lime_glazed_terracotta) · [Lime shell box](#block-qtcraft-lime_shell_box) · [Lime stained glass](#block-qtcraft-lime_stained_glass) · [Lime stained glass pane](#block-qtcraft-lime_stained_glass_pane) · [Lime terracotta](#block-qtcraft-lime_terracotta) · [Lime wool](#block-qtcraft-lime_wool) · [Magenta bed](#block-qtcraft-magenta_bed) · [Magenta concrete](#block-qtcraft-magenta_concrete) · [Magenta concrete powder](#block-qtcraft-magenta_concrete_powder) · [Magenta glazed terracotta](#block-qtcraft-magenta_glazed_terracotta) · [Magenta shell box](#block-qtcraft-magenta_shell_box) · [Magenta stained glass](#block-qtcraft-magenta_stained_glass) · [Magenta stained glass pane](#block-qtcraft-magenta_stained_glass_pane) · [Magenta terracotta](#block-qtcraft-magenta_terracotta) · [Magenta wool](#block-qtcraft-magenta_wool) · [Magma block](#block-qtcraft-magma_block) · [Medium amethyst bud](#block-qtcraft-medium_amethyst_bud) · [Melon](#block-qtcraft-melon) · [Melon stem](#block-qtcraft-melon_stem) · [Mine lamp](#block-qtcraft-mine_lamp) · [Monster spawner](#block-qtcraft-spawner) · [Moss block](#block-qtcraft-moss_block) · [Moss carpet](#block-qtcraft-moss_carpet) · [Mossy cobblestone](#block-qtcraft-mossy_cobblestone) · [Mossy stone bricks](#block-qtcraft-mossy_stone_bricks) · [Mud](#block-qtcraft-mud) · [Mud bricks](#block-qtcraft-mud_bricks) · [Nether brick fence](#block-qtcraft-nether_brick_fence) · [Nether bricks](#block-qtcraft-nether_bricks) · [Nether gold ore](#block-qtcraft-nether_gold_ore) · [Nether portal](#block-qtcraft-nether_portal) · [Nether quartz ore](#block-qtcraft-nether_quartz_ore) · [Nether sprouts](#block-qtcraft-nether_sprouts) · [Nether wart (plant)](#block-qtcraft-nether_wart_crop) · [Nether wart block](#block-qtcraft-nether_wart_block) · [Netherrack](#block-qtcraft-netherrack) · [Note Block](#block-qtcraft-note_block) · [Oak button](#block-qtcraft-oak_button) · [Oak door](#block-qtcraft-oak_door) · [Oak leaves](#block-qtcraft-oak_leaves) · [Oak log](#block-qtcraft-oak_log) · [Oak planks](#block-qtcraft-oak_planks) · [Oak pressure plate](#block-qtcraft-oak_pressure_plate) · [Oak sapling](#block-qtcraft-oak_sapling) · [Oak Sign](#block-qtcraft-oak_sign) · [Oak trapdoor](#block-qtcraft-oak_trapdoor) · [Oak wood](#block-qtcraft-oak_wood) · [Obsidian](#block-qtcraft-obsidian) · [Orange bed](#block-qtcraft-orange_bed) · [Orange concrete](#block-qtcraft-orange_concrete) · [Orange concrete powder](#block-qtcraft-orange_concrete_powder) · [Orange glazed terracotta](#block-qtcraft-orange_glazed_terracotta) · [Orange shell box](#block-qtcraft-orange_shell_box) · [Orange stained glass](#block-qtcraft-orange_stained_glass) · [Orange stained glass pane](#block-qtcraft-orange_stained_glass_pane) · [Orange terracotta](#block-qtcraft-orange_terracotta) · [Orange tulip](#block-qtcraft-orange_tulip) · [Orange wool](#block-qtcraft-orange_wool) · [Oxeye daisy](#block-qtcraft-oxeye_daisy) · [Packed ice](#block-qtcraft-packed_ice) · [Packed mud](#block-qtcraft-packed_mud) · [Pink bed](#block-qtcraft-pink_bed) · [Pink concrete](#block-qtcraft-pink_concrete) · [Pink concrete powder](#block-qtcraft-pink_concrete_powder) · [Pink glazed terracotta](#block-qtcraft-pink_glazed_terracotta) · [Pink petals](#block-qtcraft-pink_petals) · [Pink shell box](#block-qtcraft-pink_shell_box) · [Pink stained glass](#block-qtcraft-pink_stained_glass) · [Pink stained glass pane](#block-qtcraft-pink_stained_glass_pane) · [Pink terracotta](#block-qtcraft-pink_terracotta) · [Pink tulip](#block-qtcraft-pink_tulip) · [Pink wool](#block-qtcraft-pink_wool) · [Piston head](#block-qtcraft-signal_piston_head) · [Pointed dripstone](#block-qtcraft-pointed_dripstone) · [Polished basalt](#block-qtcraft-polished_basalt) · [Polished blackstone](#block-qtcraft-polished_blackstone) · [Polished blackstone bricks](#block-qtcraft-polished_blackstone_bricks) · [Polished deepslate](#block-qtcraft-polished_deepslate) · [Polished stone](#block-qtcraft-polished_stone) · [Poppy](#block-qtcraft-poppy) · [Potato crop](#block-qtcraft-potato_crop) · [Powder snow](#block-qtcraft-powder_snow) · [Powder snow cauldron](#block-qtcraft-powder_snow_cauldron) · [Powered Rail](#block-qtcraft-powered_rail) · [Pumpkin](#block-qtcraft-pumpkin) · [Pumpkin stem](#block-qtcraft-pumpkin_stem) · [Purple bed](#block-qtcraft-purple_bed) · [Purple concrete](#block-qtcraft-purple_concrete) · [Purple concrete powder](#block-qtcraft-purple_concrete_powder) · [Purple glazed terracotta](#block-qtcraft-purple_glazed_terracotta) · [Purple shell box](#block-qtcraft-purple_shell_box) · [Purple stained glass](#block-qtcraft-purple_stained_glass) · [Purple stained glass pane](#block-qtcraft-purple_stained_glass_pane) · [Purple terracotta](#block-qtcraft-purple_terracotta) · [Purple wool](#block-qtcraft-purple_wool) · [Purpur block](#block-qtcraft-purpur_block) · [Purpur pillar](#block-qtcraft-purpur_pillar) · [Quartz bricks](#block-qtcraft-quartz_bricks) · [Quartz pillar](#block-qtcraft-quartz_pillar) · [Rail](#block-qtcraft-rail) · [Red concrete](#block-qtcraft-red_concrete) · [Red concrete powder](#block-qtcraft-red_concrete_powder) · [Red glazed terracotta](#block-qtcraft-red_glazed_terracotta) · [Red mushroom](#block-qtcraft-red_mushroom) · [Red nether bricks](#block-qtcraft-red_nether_bricks) · [Red shell box](#block-qtcraft-red_shell_box) · [Red stained glass](#block-qtcraft-red_stained_glass) · [Red stained glass pane](#block-qtcraft-red_stained_glass_pane) · [Red terracotta](#block-qtcraft-red_terracotta) · [Red wool](#block-qtcraft-red_wool) · [Reeds](#block-qtcraft-reeds) · [Rooted dirt](#block-qtcraft-rooted_dirt) · [Sand](#block-qtcraft-sand) · [Sandstone](#block-qtcraft-sandstone) · [Shade chest](#block-qtcraft-shade_chest) · [Shade Egg](#block-qtcraft-shade_egg) · [Shell box](#block-qtcraft-shell_box) · [Shroomlight](#block-qtcraft-shroomlight) · [Signal Comparator](#block-qtcraft-signal_comparator) · [Signal Dispenser](#block-qtcraft-signal_dispenser) · [Signal Dropper](#block-qtcraft-signal_dropper) · [Signal Dust](#block-qtcraft-signal_dust) · [Signal Hopper](#block-qtcraft-signal_hopper) · [Signal Indicator Light](#block-qtcraft-signal_indicator_light) · [Signal Indicator Light (lit)](#block-qtcraft-signal_indicator_light_lit) · [Signal Lamp](#block-qtcraft-signal_lamp) · [Signal Lamp (lit)](#block-qtcraft-signal_lamp_lit) · [Signal Observer](#block-qtcraft-signal_observer) · [Signal ore](#block-qtcraft-signal_ore) · [Signal Piston](#block-qtcraft-signal_piston) · [Signal Repeater](#block-qtcraft-signal_repeater) · [Signal Torch](#block-qtcraft-signal_torch) · [Signal Torch (off)](#block-qtcraft-signal_torch_off) · [Slime block](#block-qtcraft-slime_block) · [Small amethyst bud](#block-qtcraft-small_amethyst_bud) · [Small dripleaf](#block-qtcraft-small_dripleaf) · [Small jack o'lantern](#block-qtcraft-small_jack_o_lantern) · [Small Signal Torch](#block-qtcraft-small_signal_torch) · [Small Signal Torch (off)](#block-qtcraft-small_signal_torch_off) · [Small torch](#block-qtcraft-small_torch) · [Smithing table](#block-qtcraft-smithing_table) · [Smoker](#block-qtcraft-smoker) · [Smooth basalt](#block-qtcraft-smooth_basalt) · [Smooth quartz block](#block-qtcraft-smooth_quartz) · [Smooth sandstone](#block-qtcraft-smooth_sandstone) · [Smooth stone](#block-qtcraft-smooth_stone) · [Snow block](#block-qtcraft-snow_block) · [Snow layer](#block-qtcraft-snow_layer) · [Soul anchor](#block-qtcraft-soul_anchor) · [Soul anchor (1 of 4)](#block-qtcraft-soul_anchor_1) · [Soul anchor (2 of 4)](#block-qtcraft-soul_anchor_2) · [Soul anchor (3 of 4)](#block-qtcraft-soul_anchor_3) · [Soul anchor (4 of 4)](#block-qtcraft-soul_anchor_4) · [Soul fire](#block-qtcraft-soul_fire) · [Soul lantern](#block-qtcraft-soul_lantern) · [Soul sand](#block-qtcraft-soul_sand) · [Soul soil](#block-qtcraft-soul_soil) · [Soul torch](#block-qtcraft-soul_torch) · [Spore blossom](#block-qtcraft-spore_blossom) · [Spruce door](#block-qtcraft-spruce_door) · [Spruce leaves](#block-qtcraft-spruce_leaves) · [Spruce log](#block-qtcraft-spruce_log) · [Spruce planks](#block-qtcraft-spruce_planks) · [Spruce sapling](#block-qtcraft-spruce_sapling) · [Spruce Sign](#block-qtcraft-spruce_sign) · [Spruce trapdoor](#block-qtcraft-spruce_trapdoor) · [Spruce wood](#block-qtcraft-spruce_wood) · [Sticky Signal Piston](#block-qtcraft-sticky_signal_piston) · [Stone](#block-qtcraft-stone) · [Stone bricks](#block-qtcraft-stone_bricks) · [Stone button](#block-qtcraft-stone_button) · [Stone pressure plate](#block-qtcraft-stone_pressure_plate) · [Stonecutter](#block-qtcraft-stonecutter) · [Stripped birch log](#block-qtcraft-stripped_birch_log) · [Stripped birch wood](#block-qtcraft-stripped_birch_wood) · [Stripped cherry log](#block-qtcraft-stripped_cherry_log) · [Stripped cherry wood](#block-qtcraft-stripped_cherry_wood) · [Stripped crimson hyphae](#block-qtcraft-stripped_crimson_hyphae) · [Stripped crimson stem](#block-qtcraft-stripped_crimson_stem) · [Stripped jungle log](#block-qtcraft-stripped_jungle_log) · [Stripped jungle wood](#block-qtcraft-stripped_jungle_wood) · [Stripped oak log](#block-qtcraft-stripped_oak_log) · [Stripped oak wood](#block-qtcraft-stripped_oak_wood) · [Stripped spruce log](#block-qtcraft-stripped_spruce_log) · [Stripped spruce wood](#block-qtcraft-stripped_spruce_wood) · [Stripped warped hyphae](#block-qtcraft-stripped_warped_hyphae) · [Stripped warped stem](#block-qtcraft-stripped_warped_stem) · [Sugar cane](#block-qtcraft-sugar_cane) · [Tall grass](#block-qtcraft-tall_grass) · [Target](#block-qtcraft-target) · [Terracotta](#block-qtcraft-terracotta) · [Tinted glass](#block-qtcraft-tinted_glass) · [Torch](#block-qtcraft-torch) · [Trapped chest](#block-qtcraft-trapped_chest) · [Tripwire](#block-qtcraft-tripwire) · [Tripwire hook](#block-qtcraft-tripwire_hook) · [Tuff](#block-qtcraft-tuff) · [Twisting vines](#block-qtcraft-twisting_vines) · [Unlit campfire](#block-qtcraft-unlit_campfire) · [Vines](#block-qtcraft-vines) · [Warped door](#block-qtcraft-warped_door) · [Warped fungus](#block-qtcraft-warped_fungus) · [Warped hyphae](#block-qtcraft-warped_hyphae) · [Warped nylium](#block-qtcraft-warped_nylium) · [Warped planks](#block-qtcraft-warped_planks) · [Warped roots](#block-qtcraft-warped_roots) · [Warped sign](#block-qtcraft-warped_sign) · [Warped stem](#block-qtcraft-warped_stem) · [Warped trapdoor](#block-qtcraft-warped_trapdoor) · [Warped wart block](#block-qtcraft-warped_wart_block) · [Weeping vines](#block-qtcraft-weeping_vines) · [Wheat crop](#block-qtcraft-wheat_crop) · [White bed](#block-qtcraft-white_bed) · [White concrete](#block-qtcraft-white_concrete) · [White concrete powder](#block-qtcraft-white_concrete_powder) · [White glazed terracotta](#block-qtcraft-white_glazed_terracotta) · [White shell box](#block-qtcraft-white_shell_box) · [White stained glass](#block-qtcraft-white_stained_glass) · [White stained glass pane](#block-qtcraft-white_stained_glass_pane) · [White terracotta](#block-qtcraft-white_terracotta) · [White wool](#block-qtcraft-white_wool) · [Wild carrots](#block-qtcraft-wild_carrots) · [Wild potatoes](#block-qtcraft-wild_potatoes) · [Yellow bed](#block-qtcraft-yellow_bed) · [Yellow concrete](#block-qtcraft-yellow_concrete) · [Yellow concrete powder](#block-qtcraft-yellow_concrete_powder) · [Yellow glazed terracotta](#block-qtcraft-yellow_glazed_terracotta) · [Yellow shell box](#block-qtcraft-yellow_shell_box) · [Yellow stained glass](#block-qtcraft-yellow_stained_glass) · [Yellow stained glass pane](#block-qtcraft-yellow_stained_glass_pane) · [Yellow terracotta](#block-qtcraft-yellow_terracotta) · [Yellow wool](#block-qtcraft-yellow_wool)
+**QtCraft:** [Activator Rail](#block-qtcraft-activator_rail) · [Allium](#block-qtcraft-allium) · [Amethyst cluster](#block-qtcraft-amethyst_cluster) · [Ancient debris](#block-qtcraft-ancient_debris) · [Anvil](#block-qtcraft-anvil) · [Azalea](#block-qtcraft-azalea) · [Azalea leaves](#block-qtcraft-azalea_leaves) · [Backpack](#block-qtcraft-backpack) · [Barrel](#block-qtcraft-barrel) · [Basalt](#block-qtcraft-basalt) · [Beacon](#block-qtcraft-beacon) · [Bed](#block-qtcraft-bed) · [Bedrock](#block-qtcraft-bedrock) · [Bee nest](#block-qtcraft-bee_nest) · [Beehive](#block-qtcraft-beehive) · [Bell](#block-qtcraft-bell) · [Big dripleaf](#block-qtcraft-big_dripleaf) · [Big dripleaf stem](#block-qtcraft-big_dripleaf_stem) · [Birch door](#block-qtcraft-birch_door) · [Birch leaves](#block-qtcraft-birch_leaves) · [Birch log](#block-qtcraft-birch_log) · [Birch planks](#block-qtcraft-birch_planks) · [Birch sapling](#block-qtcraft-birch_sapling) · [Birch Sign](#block-qtcraft-birch_sign) · [Birch trapdoor](#block-qtcraft-birch_trapdoor) · [Birch wood](#block-qtcraft-birch_wood) · [Black bed](#block-qtcraft-black_bed) · [Black candle](#block-qtcraft-black_candle) · [Black concrete](#block-qtcraft-black_concrete) · [Black concrete powder](#block-qtcraft-black_concrete_powder) · [Black glazed terracotta](#block-qtcraft-black_glazed_terracotta) · [Black shell box](#block-qtcraft-black_shell_box) · [Black stained glass](#block-qtcraft-black_stained_glass) · [Black stained glass pane](#block-qtcraft-black_stained_glass_pane) · [Black terracotta](#block-qtcraft-black_terracotta) · [Black wool](#block-qtcraft-black_wool) · [Blackstone](#block-qtcraft-blackstone) · [Blast furnace](#block-qtcraft-blast_furnace) · [Block of amethyst](#block-qtcraft-amethyst_block) · [Block of coal](#block-qtcraft-coal_block) · [Block of copper](#block-qtcraft-copper_block) · [Block of diamond](#block-qtcraft-diamond_block) · [Block of emerald](#block-qtcraft-emerald_block) · [Block of gold](#block-qtcraft-gold_block) · [Block of iron](#block-qtcraft-iron_block) · [Block of lapis lazuli](#block-qtcraft-lapis_block) · [Block of netherite](#block-qtcraft-netherite_block) · [Block of quartz](#block-qtcraft-quartz_block) · [Block of raw copper](#block-qtcraft-raw_copper_block) · [Block of raw gold](#block-qtcraft-raw_gold_block) · [Block of raw iron](#block-qtcraft-raw_iron_block) · [Block of Signal Dust](#block-qtcraft-signal_dust_block) · [Blue bed](#block-qtcraft-blue_bed) · [Blue candle](#block-qtcraft-blue_candle) · [Blue concrete](#block-qtcraft-blue_concrete) · [Blue concrete powder](#block-qtcraft-blue_concrete_powder) · [Blue glazed terracotta](#block-qtcraft-blue_glazed_terracotta) · [Blue ice](#block-qtcraft-blue_ice) · [Blue orchid](#block-qtcraft-blue_orchid) · [Blue shell box](#block-qtcraft-blue_shell_box) · [Blue stained glass](#block-qtcraft-blue_stained_glass) · [Blue stained glass pane](#block-qtcraft-blue_stained_glass_pane) · [Blue terracotta](#block-qtcraft-blue_terracotta) · [Blue wool](#block-qtcraft-blue_wool) · [Bone block](#block-qtcraft-bone_block) · [Bookshelf](#block-qtcraft-bookshelf) · [Brewing stand](#block-qtcraft-brewing_stand) · [Bricks](#block-qtcraft-bricks) · [Brown bed](#block-qtcraft-brown_bed) · [Brown candle](#block-qtcraft-brown_candle) · [Brown concrete](#block-qtcraft-brown_concrete) · [Brown concrete powder](#block-qtcraft-brown_concrete_powder) · [Brown glazed terracotta](#block-qtcraft-brown_glazed_terracotta) · [Brown mushroom](#block-qtcraft-brown_mushroom) · [Brown shell box](#block-qtcraft-brown_shell_box) · [Brown stained glass](#block-qtcraft-brown_stained_glass) · [Brown stained glass pane](#block-qtcraft-brown_stained_glass_pane) · [Brown terracotta](#block-qtcraft-brown_terracotta) · [Brown wool](#block-qtcraft-brown_wool) · [Budding amethyst](#block-qtcraft-budding_amethyst) · [Cactus](#block-qtcraft-cactus) · [Cake](#block-qtcraft-cake) · [Cake with black candle](#block-qtcraft-black_candle_cake) · [Cake with blue candle](#block-qtcraft-blue_candle_cake) · [Cake with brown candle](#block-qtcraft-brown_candle_cake) · [Cake with candle](#block-qtcraft-candle_cake) · [Cake with cyan candle](#block-qtcraft-cyan_candle_cake) · [Cake with gray candle](#block-qtcraft-gray_candle_cake) · [Cake with green candle](#block-qtcraft-green_candle_cake) · [Cake with light blue candle](#block-qtcraft-light_blue_candle_cake) · [Cake with light gray candle](#block-qtcraft-light_gray_candle_cake) · [Cake with lime candle](#block-qtcraft-lime_candle_cake) · [Cake with magenta candle](#block-qtcraft-magenta_candle_cake) · [Cake with orange candle](#block-qtcraft-orange_candle_cake) · [Cake with pink candle](#block-qtcraft-pink_candle_cake) · [Cake with purple candle](#block-qtcraft-purple_candle_cake) · [Cake with red candle](#block-qtcraft-red_candle_cake) · [Cake with white candle](#block-qtcraft-white_candle_cake) · [Cake with yellow candle](#block-qtcraft-yellow_candle_cake) · [Calcite](#block-qtcraft-calcite) · [Campfire](#block-qtcraft-campfire) · [Candle](#block-qtcraft-candle) · [Carrot crop](#block-qtcraft-carrot_crop) · [Carved pumpkin](#block-qtcraft-carved_pumpkin) · [Carved sandstone](#block-qtcraft-carved_sandstone) · [Cauldron](#block-qtcraft-cauldron) · [Cave vines](#block-qtcraft-cave_vines) · [Cave vines with glow berries](#block-qtcraft-cave_vines_lit) · [Chain](#block-qtcraft-chain) · [Charred Skull](#block-qtcraft-charred_skull) · [Cherry door](#block-qtcraft-cherry_door) · [Cherry leaves](#block-qtcraft-cherry_leaves) · [Cherry log](#block-qtcraft-cherry_log) · [Cherry planks](#block-qtcraft-cherry_planks) · [Cherry sapling](#block-qtcraft-cherry_sapling) · [Cherry sign](#block-qtcraft-cherry_sign) · [Cherry trapdoor](#block-qtcraft-cherry_trapdoor) · [Cherry wood](#block-qtcraft-cherry_wood) · [Chest](#block-qtcraft-chest) · [Chipped Anvil](#block-qtcraft-chipped_anvil) · [Chiseled deepslate](#block-qtcraft-chiseled_deepslate) · [Chiseled nether bricks](#block-qtcraft-chiseled_nether_bricks) · [Chiseled polished blackstone](#block-qtcraft-chiseled_polished_blackstone) · [Chiseled quartz block](#block-qtcraft-chiseled_quartz_block) · [Chiseled stone bricks](#block-qtcraft-chiseled_stone_bricks) · [Chorus flower](#block-qtcraft-chorus_flower) · [Chorus plant](#block-qtcraft-chorus_plant) · [Chunk Loader](#block-qtcraft-chunk_loader) · [Clay](#block-qtcraft-clay) · [Coal ore](#block-qtcraft-coal_ore) · [Coarse dirt](#block-qtcraft-coarse_dirt) · [Cobbled deepslate](#block-qtcraft-cobbled_deepslate) · [Cobblestone](#block-qtcraft-cobblestone) · [Cobweb](#block-qtcraft-cobweb) · [Composter](#block-qtcraft-composter) · [Copper bars](#block-qtcraft-copper_bars) · [Copper chain](#block-qtcraft-copper_chain) · [Copper door](#block-qtcraft-copper_door) · [Copper lantern](#block-qtcraft-copper_lantern) · [Copper ore](#block-qtcraft-copper_ore) · [Copper trapdoor](#block-qtcraft-copper_trapdoor) · [Cornflower](#block-qtcraft-cornflower) · [Cracked deepslate bricks](#block-qtcraft-cracked_deepslate_bricks) · [Cracked deepslate tiles](#block-qtcraft-cracked_deepslate_tiles) · [Cracked nether bricks](#block-qtcraft-cracked_nether_bricks) · [Cracked polished blackstone bricks](#block-qtcraft-cracked_polished_blackstone_bricks) · [Cracked stone bricks](#block-qtcraft-cracked_stone_bricks) · [Crafting table](#block-qtcraft-crafting_table) · [Crimson door](#block-qtcraft-crimson_door) · [Crimson fungus](#block-qtcraft-crimson_fungus) · [Crimson hyphae](#block-qtcraft-crimson_hyphae) · [Crimson nylium](#block-qtcraft-crimson_nylium) · [Crimson planks](#block-qtcraft-crimson_planks) · [Crimson roots](#block-qtcraft-crimson_roots) · [Crimson sign](#block-qtcraft-crimson_sign) · [Crimson stem](#block-qtcraft-crimson_stem) · [Crimson trapdoor](#block-qtcraft-crimson_trapdoor) · [Crying obsidian](#block-qtcraft-crying_obsidian) · [Cut sandstone](#block-qtcraft-cut_sandstone) · [Cyan bed](#block-qtcraft-cyan_bed) · [Cyan candle](#block-qtcraft-cyan_candle) · [Cyan concrete](#block-qtcraft-cyan_concrete) · [Cyan concrete powder](#block-qtcraft-cyan_concrete_powder) · [Cyan glazed terracotta](#block-qtcraft-cyan_glazed_terracotta) · [Cyan shell box](#block-qtcraft-cyan_shell_box) · [Cyan stained glass](#block-qtcraft-cyan_stained_glass) · [Cyan stained glass pane](#block-qtcraft-cyan_stained_glass_pane) · [Cyan terracotta](#block-qtcraft-cyan_terracotta) · [Cyan wool](#block-qtcraft-cyan_wool) · [Damaged Anvil](#block-qtcraft-damaged_anvil) · [Dandelion](#block-qtcraft-dandelion) · [Daylight Sensor](#block-qtcraft-daylight_sensor) · [Dead bush](#block-qtcraft-dead_bush) · [Decoupled Signal Dispenser](#block-qtcraft-decoupled_signal_dispenser) · [Decoupled Signal Dropper](#block-qtcraft-decoupled_signal_dropper) · [Decoupled Signal Piston](#block-qtcraft-decoupled_signal_piston) · [Decoupled Sticky Signal Piston](#block-qtcraft-decoupled_sticky_signal_piston) · [Deepslate](#block-qtcraft-deepslate) · [Deepslate bricks](#block-qtcraft-deepslate_bricks) · [Deepslate coal ore](#block-qtcraft-deepslate_coal_ore) · [Deepslate copper ore](#block-qtcraft-deepslate_copper_ore) · [Deepslate diamond ore](#block-qtcraft-deepslate_diamond_ore) · [Deepslate emerald ore](#block-qtcraft-deepslate_emerald_ore) · [Deepslate gold ore](#block-qtcraft-deepslate_gold_ore) · [Deepslate iron ore](#block-qtcraft-deepslate_iron_ore) · [Deepslate lapis lazuli ore](#block-qtcraft-deepslate_lapis_ore) · [Deepslate signal ore](#block-qtcraft-deepslate_signal_ore) · [Deepslate tiles](#block-qtcraft-deepslate_tiles) · [Detector Rail](#block-qtcraft-detector_rail) · [Diamond ore](#block-qtcraft-diamond_ore) · [Dirt](#block-qtcraft-dirt) · [Dirt path](#block-qtcraft-dirt_path) · [Dragon Head](#block-qtcraft-dragon_head) · [Dripstone block](#block-qtcraft-dripstone_block) · [Emerald ore](#block-qtcraft-emerald_ore) · [Enchanting Table](#block-qtcraft-enchanting_table) · [End gateway](#block-qtcraft-end_gateway) · [End portal](#block-qtcraft-end_portal) · [End portal frame](#block-qtcraft-end_portal_frame) · [End rod](#block-qtcraft-end_rod) · [End Stone](#block-qtcraft-end_stone) · [End stone bricks](#block-qtcraft-end_stone_bricks) · [Explosive](#block-qtcraft-explosive) · [Farmland](#block-qtcraft-farmland) · [Fern](#block-qtcraft-fern) · [Fire](#block-qtcraft-fire) · [Firefly glass](#block-qtcraft-firefly_glass) · [Flower pot](#block-qtcraft-flower_pot) · [Flowering azalea](#block-qtcraft-flowering_azalea) · [Flowering azalea leaves](#block-qtcraft-flowering_azalea_leaves) · [Furnace](#block-qtcraft-furnace) · [Gilded blackstone](#block-qtcraft-gilded_blackstone) · [Glass](#block-qtcraft-glass) · [Glass pane](#block-qtcraft-glass_pane) · [Glow lichen](#block-qtcraft-glow_lichen) · [Glowstone](#block-qtcraft-glowstone) · [Gold ore](#block-qtcraft-gold_ore) · [Granite](#block-qtcraft-granite) · [Grass block](#block-qtcraft-grass_block) · [Gravel](#block-qtcraft-gravel) · [Gray bed](#block-qtcraft-gray_bed) · [Gray candle](#block-qtcraft-gray_candle) · [Gray concrete](#block-qtcraft-gray_concrete) · [Gray concrete powder](#block-qtcraft-gray_concrete_powder) · [Gray glazed terracotta](#block-qtcraft-gray_glazed_terracotta) · [Gray shell box](#block-qtcraft-gray_shell_box) · [Gray stained glass](#block-qtcraft-gray_stained_glass) · [Gray stained glass pane](#block-qtcraft-gray_stained_glass_pane) · [Gray terracotta](#block-qtcraft-gray_terracotta) · [Gray wool](#block-qtcraft-gray_wool) · [Green bed](#block-qtcraft-green_bed) · [Green candle](#block-qtcraft-green_candle) · [Green concrete](#block-qtcraft-green_concrete) · [Green concrete powder](#block-qtcraft-green_concrete_powder) · [Green glazed terracotta](#block-qtcraft-green_glazed_terracotta) · [Green shell box](#block-qtcraft-green_shell_box) · [Green stained glass](#block-qtcraft-green_stained_glass) · [Green stained glass pane](#block-qtcraft-green_stained_glass_pane) · [Green terracotta](#block-qtcraft-green_terracotta) · [Green wool](#block-qtcraft-green_wool) · [Grindstone](#block-qtcraft-grindstone) · [Hanging roots](#block-qtcraft-hanging_roots) · [Hay bale](#block-qtcraft-hay_block) · [Honey block](#block-qtcraft-honey_block) · [Honeycomb block](#block-qtcraft-honeycomb_block) · [Ice](#block-qtcraft-ice) · [Infested cobblestone](#block-qtcraft-infested_cobblestone) · [Infested stone](#block-qtcraft-infested_stone) · [Infested stone bricks](#block-qtcraft-infested_stone_bricks) · [Iron bars](#block-qtcraft-iron_bars) · [Iron door](#block-qtcraft-iron_door) · [Iron ore](#block-qtcraft-iron_ore) · [Iron trapdoor](#block-qtcraft-iron_trapdoor) · [Jack o'lantern](#block-qtcraft-jack_o_lantern) · [Jungle door](#block-qtcraft-jungle_door) · [Jungle leaves](#block-qtcraft-jungle_leaves) · [Jungle log](#block-qtcraft-jungle_log) · [Jungle planks](#block-qtcraft-jungle_planks) · [Jungle sapling](#block-qtcraft-jungle_sapling) · [Jungle sign](#block-qtcraft-jungle_sign) · [Jungle trapdoor](#block-qtcraft-jungle_trapdoor) · [Jungle wood](#block-qtcraft-jungle_wood) · [Ladder](#block-qtcraft-ladder) · [Lantern](#block-qtcraft-lantern) · [Lapis lazuli ore](#block-qtcraft-lapis_ore) · [Large amethyst bud](#block-qtcraft-large_amethyst_bud) · [Lava cauldron](#block-qtcraft-lava_cauldron) · [Lectern](#block-qtcraft-lectern) · [Lever](#block-qtcraft-lever) · [Light blue bed](#block-qtcraft-light_blue_bed) · [Light blue candle](#block-qtcraft-light_blue_candle) · [Light blue concrete](#block-qtcraft-light_blue_concrete) · [Light blue concrete powder](#block-qtcraft-light_blue_concrete_powder) · [Light blue glazed terracotta](#block-qtcraft-light_blue_glazed_terracotta) · [Light blue shell box](#block-qtcraft-light_blue_shell_box) · [Light blue stained glass](#block-qtcraft-light_blue_stained_glass) · [Light blue stained glass pane](#block-qtcraft-light_blue_stained_glass_pane) · [Light blue terracotta](#block-qtcraft-light_blue_terracotta) · [Light blue wool](#block-qtcraft-light_blue_wool) · [Light gray bed](#block-qtcraft-light_gray_bed) · [Light gray candle](#block-qtcraft-light_gray_candle) · [Light gray concrete](#block-qtcraft-light_gray_concrete) · [Light gray concrete powder](#block-qtcraft-light_gray_concrete_powder) · [Light gray glazed terracotta](#block-qtcraft-light_gray_glazed_terracotta) · [Light gray shell box](#block-qtcraft-light_gray_shell_box) · [Light gray stained glass](#block-qtcraft-light_gray_stained_glass) · [Light gray stained glass pane](#block-qtcraft-light_gray_stained_glass_pane) · [Light gray terracotta](#block-qtcraft-light_gray_terracotta) · [Light gray wool](#block-qtcraft-light_gray_wool) · [Lightning rod](#block-qtcraft-lightning_rod) · [Lily of the valley](#block-qtcraft-lily_of_the_valley) · [Lily pad](#block-qtcraft-lily_pad) · [Lime bed](#block-qtcraft-lime_bed) · [Lime candle](#block-qtcraft-lime_candle) · [Lime concrete](#block-qtcraft-lime_concrete) · [Lime concrete powder](#block-qtcraft-lime_concrete_powder) · [Lime glazed terracotta](#block-qtcraft-lime_glazed_terracotta) · [Lime shell box](#block-qtcraft-lime_shell_box) · [Lime stained glass](#block-qtcraft-lime_stained_glass) · [Lime stained glass pane](#block-qtcraft-lime_stained_glass_pane) · [Lime terracotta](#block-qtcraft-lime_terracotta) · [Lime wool](#block-qtcraft-lime_wool) · [Magenta bed](#block-qtcraft-magenta_bed) · [Magenta candle](#block-qtcraft-magenta_candle) · [Magenta concrete](#block-qtcraft-magenta_concrete) · [Magenta concrete powder](#block-qtcraft-magenta_concrete_powder) · [Magenta glazed terracotta](#block-qtcraft-magenta_glazed_terracotta) · [Magenta shell box](#block-qtcraft-magenta_shell_box) · [Magenta stained glass](#block-qtcraft-magenta_stained_glass) · [Magenta stained glass pane](#block-qtcraft-magenta_stained_glass_pane) · [Magenta terracotta](#block-qtcraft-magenta_terracotta) · [Magenta wool](#block-qtcraft-magenta_wool) · [Magma block](#block-qtcraft-magma_block) · [Medium amethyst bud](#block-qtcraft-medium_amethyst_bud) · [Melon](#block-qtcraft-melon) · [Melon stem](#block-qtcraft-melon_stem) · [Mine lamp](#block-qtcraft-mine_lamp) · [Monster spawner](#block-qtcraft-spawner) · [Moss block](#block-qtcraft-moss_block) · [Moss carpet](#block-qtcraft-moss_carpet) · [Mossy cobblestone](#block-qtcraft-mossy_cobblestone) · [Mossy stone bricks](#block-qtcraft-mossy_stone_bricks) · [Mud](#block-qtcraft-mud) · [Mud bricks](#block-qtcraft-mud_bricks) · [Nether brick fence](#block-qtcraft-nether_brick_fence) · [Nether bricks](#block-qtcraft-nether_bricks) · [Nether gold ore](#block-qtcraft-nether_gold_ore) · [Nether portal](#block-qtcraft-nether_portal) · [Nether quartz ore](#block-qtcraft-nether_quartz_ore) · [Nether sprouts](#block-qtcraft-nether_sprouts) · [Nether wart (plant)](#block-qtcraft-nether_wart_crop) · [Nether wart block](#block-qtcraft-nether_wart_block) · [Netherrack](#block-qtcraft-netherrack) · [Note Block](#block-qtcraft-note_block) · [Oak button](#block-qtcraft-oak_button) · [Oak door](#block-qtcraft-oak_door) · [Oak leaves](#block-qtcraft-oak_leaves) · [Oak log](#block-qtcraft-oak_log) · [Oak planks](#block-qtcraft-oak_planks) · [Oak pressure plate](#block-qtcraft-oak_pressure_plate) · [Oak sapling](#block-qtcraft-oak_sapling) · [Oak Sign](#block-qtcraft-oak_sign) · [Oak trapdoor](#block-qtcraft-oak_trapdoor) · [Oak wood](#block-qtcraft-oak_wood) · [Obsidian](#block-qtcraft-obsidian) · [Orange bed](#block-qtcraft-orange_bed) · [Orange candle](#block-qtcraft-orange_candle) · [Orange concrete](#block-qtcraft-orange_concrete) · [Orange concrete powder](#block-qtcraft-orange_concrete_powder) · [Orange glazed terracotta](#block-qtcraft-orange_glazed_terracotta) · [Orange shell box](#block-qtcraft-orange_shell_box) · [Orange stained glass](#block-qtcraft-orange_stained_glass) · [Orange stained glass pane](#block-qtcraft-orange_stained_glass_pane) · [Orange terracotta](#block-qtcraft-orange_terracotta) · [Orange tulip](#block-qtcraft-orange_tulip) · [Orange wool](#block-qtcraft-orange_wool) · [Oxeye daisy](#block-qtcraft-oxeye_daisy) · [Packed ice](#block-qtcraft-packed_ice) · [Packed mud](#block-qtcraft-packed_mud) · [Pink bed](#block-qtcraft-pink_bed) · [Pink candle](#block-qtcraft-pink_candle) · [Pink concrete](#block-qtcraft-pink_concrete) · [Pink concrete powder](#block-qtcraft-pink_concrete_powder) · [Pink glazed terracotta](#block-qtcraft-pink_glazed_terracotta) · [Pink petals](#block-qtcraft-pink_petals) · [Pink shell box](#block-qtcraft-pink_shell_box) · [Pink stained glass](#block-qtcraft-pink_stained_glass) · [Pink stained glass pane](#block-qtcraft-pink_stained_glass_pane) · [Pink terracotta](#block-qtcraft-pink_terracotta) · [Pink tulip](#block-qtcraft-pink_tulip) · [Pink wool](#block-qtcraft-pink_wool) · [Piston head](#block-qtcraft-signal_piston_head) · [Pointed dripstone](#block-qtcraft-pointed_dripstone) · [Polished basalt](#block-qtcraft-polished_basalt) · [Polished blackstone](#block-qtcraft-polished_blackstone) · [Polished blackstone bricks](#block-qtcraft-polished_blackstone_bricks) · [Polished deepslate](#block-qtcraft-polished_deepslate) · [Polished stone](#block-qtcraft-polished_stone) · [Poppy](#block-qtcraft-poppy) · [Potato crop](#block-qtcraft-potato_crop) · [Powder snow](#block-qtcraft-powder_snow) · [Powder snow cauldron](#block-qtcraft-powder_snow_cauldron) · [Powered Rail](#block-qtcraft-powered_rail) · [Pumpkin](#block-qtcraft-pumpkin) · [Pumpkin stem](#block-qtcraft-pumpkin_stem) · [Purple bed](#block-qtcraft-purple_bed) · [Purple candle](#block-qtcraft-purple_candle) · [Purple concrete](#block-qtcraft-purple_concrete) · [Purple concrete powder](#block-qtcraft-purple_concrete_powder) · [Purple glazed terracotta](#block-qtcraft-purple_glazed_terracotta) · [Purple shell box](#block-qtcraft-purple_shell_box) · [Purple stained glass](#block-qtcraft-purple_stained_glass) · [Purple stained glass pane](#block-qtcraft-purple_stained_glass_pane) · [Purple terracotta](#block-qtcraft-purple_terracotta) · [Purple wool](#block-qtcraft-purple_wool) · [Purpur block](#block-qtcraft-purpur_block) · [Purpur pillar](#block-qtcraft-purpur_pillar) · [Quartz bricks](#block-qtcraft-quartz_bricks) · [Quartz pillar](#block-qtcraft-quartz_pillar) · [Rail](#block-qtcraft-rail) · [Red candle](#block-qtcraft-red_candle) · [Red concrete](#block-qtcraft-red_concrete) · [Red concrete powder](#block-qtcraft-red_concrete_powder) · [Red glazed terracotta](#block-qtcraft-red_glazed_terracotta) · [Red mushroom](#block-qtcraft-red_mushroom) · [Red nether bricks](#block-qtcraft-red_nether_bricks) · [Red shell box](#block-qtcraft-red_shell_box) · [Red stained glass](#block-qtcraft-red_stained_glass) · [Red stained glass pane](#block-qtcraft-red_stained_glass_pane) · [Red terracotta](#block-qtcraft-red_terracotta) · [Red wool](#block-qtcraft-red_wool) · [Reeds](#block-qtcraft-reeds) · [Rooted dirt](#block-qtcraft-rooted_dirt) · [Sand](#block-qtcraft-sand) · [Sandstone](#block-qtcraft-sandstone) · [Shade chest](#block-qtcraft-shade_chest) · [Shade Egg](#block-qtcraft-shade_egg) · [Shell box](#block-qtcraft-shell_box) · [Shroomlight](#block-qtcraft-shroomlight) · [Signal Comparator](#block-qtcraft-signal_comparator) · [Signal Dispenser](#block-qtcraft-signal_dispenser) · [Signal Dropper](#block-qtcraft-signal_dropper) · [Signal Dust](#block-qtcraft-signal_dust) · [Signal Hopper](#block-qtcraft-signal_hopper) · [Signal Indicator Light](#block-qtcraft-signal_indicator_light) · [Signal Indicator Light (lit)](#block-qtcraft-signal_indicator_light_lit) · [Signal Lamp](#block-qtcraft-signal_lamp) · [Signal Lamp (lit)](#block-qtcraft-signal_lamp_lit) · [Signal Observer](#block-qtcraft-signal_observer) · [Signal ore](#block-qtcraft-signal_ore) · [Signal Piston](#block-qtcraft-signal_piston) · [Signal Repeater](#block-qtcraft-signal_repeater) · [Signal Torch](#block-qtcraft-signal_torch) · [Signal Torch (off)](#block-qtcraft-signal_torch_off) · [Slime block](#block-qtcraft-slime_block) · [Small amethyst bud](#block-qtcraft-small_amethyst_bud) · [Small dripleaf](#block-qtcraft-small_dripleaf) · [Small jack o'lantern](#block-qtcraft-small_jack_o_lantern) · [Small Signal Torch](#block-qtcraft-small_signal_torch) · [Small Signal Torch (off)](#block-qtcraft-small_signal_torch_off) · [Small torch](#block-qtcraft-small_torch) · [Smithing table](#block-qtcraft-smithing_table) · [Smoker](#block-qtcraft-smoker) · [Smooth basalt](#block-qtcraft-smooth_basalt) · [Smooth quartz block](#block-qtcraft-smooth_quartz) · [Smooth sandstone](#block-qtcraft-smooth_sandstone) · [Smooth stone](#block-qtcraft-smooth_stone) · [Snow block](#block-qtcraft-snow_block) · [Snow layer](#block-qtcraft-snow_layer) · [Soul anchor](#block-qtcraft-soul_anchor) · [Soul anchor (1 of 4)](#block-qtcraft-soul_anchor_1) · [Soul anchor (2 of 4)](#block-qtcraft-soul_anchor_2) · [Soul anchor (3 of 4)](#block-qtcraft-soul_anchor_3) · [Soul anchor (4 of 4)](#block-qtcraft-soul_anchor_4) · [Soul fire](#block-qtcraft-soul_fire) · [Soul lantern](#block-qtcraft-soul_lantern) · [Soul sand](#block-qtcraft-soul_sand) · [Soul soil](#block-qtcraft-soul_soil) · [Soul torch](#block-qtcraft-soul_torch) · [Spore blossom](#block-qtcraft-spore_blossom) · [Spruce door](#block-qtcraft-spruce_door) · [Spruce leaves](#block-qtcraft-spruce_leaves) · [Spruce log](#block-qtcraft-spruce_log) · [Spruce planks](#block-qtcraft-spruce_planks) · [Spruce sapling](#block-qtcraft-spruce_sapling) · [Spruce Sign](#block-qtcraft-spruce_sign) · [Spruce trapdoor](#block-qtcraft-spruce_trapdoor) · [Spruce wood](#block-qtcraft-spruce_wood) · [Sticky Signal Piston](#block-qtcraft-sticky_signal_piston) · [Stone](#block-qtcraft-stone) · [Stone bricks](#block-qtcraft-stone_bricks) · [Stone button](#block-qtcraft-stone_button) · [Stone pressure plate](#block-qtcraft-stone_pressure_plate) · [Stonecutter](#block-qtcraft-stonecutter) · [Stripped birch log](#block-qtcraft-stripped_birch_log) · [Stripped birch wood](#block-qtcraft-stripped_birch_wood) · [Stripped cherry log](#block-qtcraft-stripped_cherry_log) · [Stripped cherry wood](#block-qtcraft-stripped_cherry_wood) · [Stripped crimson hyphae](#block-qtcraft-stripped_crimson_hyphae) · [Stripped crimson stem](#block-qtcraft-stripped_crimson_stem) · [Stripped jungle log](#block-qtcraft-stripped_jungle_log) · [Stripped jungle wood](#block-qtcraft-stripped_jungle_wood) · [Stripped oak log](#block-qtcraft-stripped_oak_log) · [Stripped oak wood](#block-qtcraft-stripped_oak_wood) · [Stripped spruce log](#block-qtcraft-stripped_spruce_log) · [Stripped spruce wood](#block-qtcraft-stripped_spruce_wood) · [Stripped warped hyphae](#block-qtcraft-stripped_warped_hyphae) · [Stripped warped stem](#block-qtcraft-stripped_warped_stem) · [Sugar cane](#block-qtcraft-sugar_cane) · [Tall grass](#block-qtcraft-tall_grass) · [Target](#block-qtcraft-target) · [Terracotta](#block-qtcraft-terracotta) · [Tinted glass](#block-qtcraft-tinted_glass) · [Torch](#block-qtcraft-torch) · [Trapped chest](#block-qtcraft-trapped_chest) · [Tripwire](#block-qtcraft-tripwire) · [Tripwire hook](#block-qtcraft-tripwire_hook) · [Tuff](#block-qtcraft-tuff) · [Twisting vines](#block-qtcraft-twisting_vines) · [Unlit campfire](#block-qtcraft-unlit_campfire) · [Vines](#block-qtcraft-vines) · [Warped door](#block-qtcraft-warped_door) · [Warped fungus](#block-qtcraft-warped_fungus) · [Warped hyphae](#block-qtcraft-warped_hyphae) · [Warped nylium](#block-qtcraft-warped_nylium) · [Warped planks](#block-qtcraft-warped_planks) · [Warped roots](#block-qtcraft-warped_roots) · [Warped sign](#block-qtcraft-warped_sign) · [Warped stem](#block-qtcraft-warped_stem) · [Warped trapdoor](#block-qtcraft-warped_trapdoor) · [Warped wart block](#block-qtcraft-warped_wart_block) · [Weeping vines](#block-qtcraft-weeping_vines) · [Wheat crop](#block-qtcraft-wheat_crop) · [White bed](#block-qtcraft-white_bed) · [White candle](#block-qtcraft-white_candle) · [White concrete](#block-qtcraft-white_concrete) · [White concrete powder](#block-qtcraft-white_concrete_powder) · [White glazed terracotta](#block-qtcraft-white_glazed_terracotta) · [White shell box](#block-qtcraft-white_shell_box) · [White stained glass](#block-qtcraft-white_stained_glass) · [White stained glass pane](#block-qtcraft-white_stained_glass_pane) · [White terracotta](#block-qtcraft-white_terracotta) · [White wool](#block-qtcraft-white_wool) · [Wild carrots](#block-qtcraft-wild_carrots) · [Wild potatoes](#block-qtcraft-wild_potatoes) · [Yellow bed](#block-qtcraft-yellow_bed) · [Yellow candle](#block-qtcraft-yellow_candle) · [Yellow concrete](#block-qtcraft-yellow_concrete) · [Yellow concrete powder](#block-qtcraft-yellow_concrete_powder) · [Yellow glazed terracotta](#block-qtcraft-yellow_glazed_terracotta) · [Yellow shell box](#block-qtcraft-yellow_shell_box) · [Yellow stained glass](#block-qtcraft-yellow_stained_glass) · [Yellow stained glass pane](#block-qtcraft-yellow_stained_glass_pane) · [Yellow terracotta](#block-qtcraft-yellow_terracotta) · [Yellow wool](#block-qtcraft-yellow_wool)
 
 ## QtCraft
 
@@ -808,6 +808,35 @@ A bed in another colour: made from three wool of that colour and planks, or dyed
 **Faster with**
 
 [Golden axe](tools.md#item-qtcraft-golden_axe) (level 1), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (level 1), [Stone axe](tools.md#item-qtcraft-stone_axe) (level 2), [Iron axe](tools.md#item-qtcraft-iron_axe) (level 3), [Diamond axe](tools.md#item-qtcraft-diamond_axe) (level 4), [Netherite axe](tools.md#item-qtcraft-netherite_axe) (level 5)
+
+### <a id="block-qtcraft-black_candle"></a>Black candle
+
+A candle coloured with a dye. It works like every candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:black_candle` |
+| Hardness | 0.1 |
+| Breaking by hand | 0.15 s |
+| Drops | [Black candle](#block-qtcraft-black_candle) (amount: 1), [Black candle](#block-qtcraft-black_candle) (2×, amount: 2), [Black candle](#block-qtcraft-black_candle) (3×, amount: 3), [Black candle](#block-qtcraft-black_candle) (4×, amount: 4) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | wool |
+| States | amount (1, 2, 3, 4); lit (false, true) |
+| Groups | [#candles](tags.md#tag-qtcraft-candles) |
+
+**How to make it**
+
+*Crafting grid, any arrangement*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Candle](#block-qtcraft-candle) | [Black dye](items.md#item-qtcraft-black_dye) | [Black candle](#block-qtcraft-black_candle) |
+
+**Dropped by**
+
+[Cake with black candle](#block-qtcraft-black_candle_cake)
 
 ### <a id="block-qtcraft-black_concrete"></a>Black concrete
 
@@ -1844,6 +1873,35 @@ A bed in another colour: made from three wool of that colour and planks, or dyed
 
 [Golden axe](tools.md#item-qtcraft-golden_axe) (level 1), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (level 1), [Stone axe](tools.md#item-qtcraft-stone_axe) (level 2), [Iron axe](tools.md#item-qtcraft-iron_axe) (level 3), [Diamond axe](tools.md#item-qtcraft-diamond_axe) (level 4), [Netherite axe](tools.md#item-qtcraft-netherite_axe) (level 5)
 
+### <a id="block-qtcraft-blue_candle"></a>Blue candle
+
+A candle coloured with a dye. It works like every candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:blue_candle` |
+| Hardness | 0.1 |
+| Breaking by hand | 0.15 s |
+| Drops | [Blue candle](#block-qtcraft-blue_candle) (amount: 1), [Blue candle](#block-qtcraft-blue_candle) (2×, amount: 2), [Blue candle](#block-qtcraft-blue_candle) (3×, amount: 3), [Blue candle](#block-qtcraft-blue_candle) (4×, amount: 4) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | wool |
+| States | amount (1, 2, 3, 4); lit (false, true) |
+| Groups | [#candles](tags.md#tag-qtcraft-candles) |
+
+**How to make it**
+
+*Crafting grid, any arrangement*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Candle](#block-qtcraft-candle) | [Blue dye](items.md#item-qtcraft-blue_dye) | [Blue candle](#block-qtcraft-blue_candle) |
+
+**Dropped by**
+
+[Cake with blue candle](#block-qtcraft-blue_candle_cake)
+
 ### <a id="block-qtcraft-blue_concrete"></a>Blue concrete
 
 Hard, smooth and evenly coloured; made by wetting concrete powder.
@@ -2342,6 +2400,35 @@ A bed in another colour: made from three wool of that colour and planks, or dyed
 
 [Golden axe](tools.md#item-qtcraft-golden_axe) (level 1), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (level 1), [Stone axe](tools.md#item-qtcraft-stone_axe) (level 2), [Iron axe](tools.md#item-qtcraft-iron_axe) (level 3), [Diamond axe](tools.md#item-qtcraft-diamond_axe) (level 4), [Netherite axe](tools.md#item-qtcraft-netherite_axe) (level 5)
 
+### <a id="block-qtcraft-brown_candle"></a>Brown candle
+
+A candle coloured with a dye. It works like every candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:brown_candle` |
+| Hardness | 0.1 |
+| Breaking by hand | 0.15 s |
+| Drops | [Brown candle](#block-qtcraft-brown_candle) (amount: 1), [Brown candle](#block-qtcraft-brown_candle) (2×, amount: 2), [Brown candle](#block-qtcraft-brown_candle) (3×, amount: 3), [Brown candle](#block-qtcraft-brown_candle) (4×, amount: 4) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | wool |
+| States | amount (1, 2, 3, 4); lit (false, true) |
+| Groups | [#candles](tags.md#tag-qtcraft-candles) |
+
+**How to make it**
+
+*Crafting grid, any arrangement*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Candle](#block-qtcraft-candle) | [Brown dye](items.md#item-qtcraft-brown_dye) | [Brown candle](#block-qtcraft-brown_candle) |
+
+**Dropped by**
+
+[Cake with brown candle](#block-qtcraft-brown_candle_cake)
+
 ### <a id="block-qtcraft-brown_concrete"></a>Brown concrete
 
 Hard, smooth and evenly coloured; made by wetting concrete powder.
@@ -2672,6 +2759,278 @@ Placed, not eaten from the hand: each use eats one of its seven pieces and resto
 | [Sugar](items.md#item-qtcraft-sugar) | [Egg](items.md#item-qtcraft-egg) | [Sugar](items.md#item-qtcraft-sugar) |  |
 | [Wheat](items.md#item-qtcraft-wheat) | [Wheat](items.md#item-qtcraft-wheat) | [Wheat](items.md#item-qtcraft-wheat) |  |
 
+### <a id="block-qtcraft-black_candle_cake"></a>Cake with black candle
+
+A cake with a coloured candle. It works like every cake with candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:black_candle_cake` |
+| Hardness | 0.5 |
+| Breaking by hand | 0.75 s |
+| Drops | [Black candle](#block-qtcraft-black_candle) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | snow |
+| States | lit (false, true) |
+
+### <a id="block-qtcraft-blue_candle_cake"></a>Cake with blue candle
+
+A cake with a coloured candle. It works like every cake with candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:blue_candle_cake` |
+| Hardness | 0.5 |
+| Breaking by hand | 0.75 s |
+| Drops | [Blue candle](#block-qtcraft-blue_candle) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | snow |
+| States | lit (false, true) |
+
+### <a id="block-qtcraft-brown_candle_cake"></a>Cake with brown candle
+
+A cake with a coloured candle. It works like every cake with candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:brown_candle_cake` |
+| Hardness | 0.5 |
+| Breaking by hand | 0.75 s |
+| Drops | [Brown candle](#block-qtcraft-brown_candle) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | snow |
+| States | lit (false, true) |
+
+### <a id="block-qtcraft-candle_cake"></a>Cake with candle
+
+A whole cake with a candle on it, lit and put out like a candle (light level 3 while lit). Eating from it takes the first piece: it becomes a cake with one piece missing and the candle drops. Breaking it gives only the candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:candle_cake` |
+| Hardness | 0.5 |
+| Breaking by hand | 0.75 s |
+| Drops | [Candle](#block-qtcraft-candle) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | snow |
+| States | lit (false, true) |
+
+### <a id="block-qtcraft-cyan_candle_cake"></a>Cake with cyan candle
+
+A cake with a coloured candle. It works like every cake with candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:cyan_candle_cake` |
+| Hardness | 0.5 |
+| Breaking by hand | 0.75 s |
+| Drops | [Cyan candle](#block-qtcraft-cyan_candle) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | snow |
+| States | lit (false, true) |
+
+### <a id="block-qtcraft-gray_candle_cake"></a>Cake with gray candle
+
+A cake with a coloured candle. It works like every cake with candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:gray_candle_cake` |
+| Hardness | 0.5 |
+| Breaking by hand | 0.75 s |
+| Drops | [Gray candle](#block-qtcraft-gray_candle) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | snow |
+| States | lit (false, true) |
+
+### <a id="block-qtcraft-green_candle_cake"></a>Cake with green candle
+
+A cake with a coloured candle. It works like every cake with candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:green_candle_cake` |
+| Hardness | 0.5 |
+| Breaking by hand | 0.75 s |
+| Drops | [Green candle](#block-qtcraft-green_candle) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | snow |
+| States | lit (false, true) |
+
+### <a id="block-qtcraft-light_blue_candle_cake"></a>Cake with light blue candle
+
+A cake with a coloured candle. It works like every cake with candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:light_blue_candle_cake` |
+| Hardness | 0.5 |
+| Breaking by hand | 0.75 s |
+| Drops | [Light blue candle](#block-qtcraft-light_blue_candle) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | snow |
+| States | lit (false, true) |
+
+### <a id="block-qtcraft-light_gray_candle_cake"></a>Cake with light gray candle
+
+A cake with a coloured candle. It works like every cake with candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:light_gray_candle_cake` |
+| Hardness | 0.5 |
+| Breaking by hand | 0.75 s |
+| Drops | [Light gray candle](#block-qtcraft-light_gray_candle) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | snow |
+| States | lit (false, true) |
+
+### <a id="block-qtcraft-lime_candle_cake"></a>Cake with lime candle
+
+A cake with a coloured candle. It works like every cake with candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:lime_candle_cake` |
+| Hardness | 0.5 |
+| Breaking by hand | 0.75 s |
+| Drops | [Lime candle](#block-qtcraft-lime_candle) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | snow |
+| States | lit (false, true) |
+
+### <a id="block-qtcraft-magenta_candle_cake"></a>Cake with magenta candle
+
+A cake with a coloured candle. It works like every cake with candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:magenta_candle_cake` |
+| Hardness | 0.5 |
+| Breaking by hand | 0.75 s |
+| Drops | [Magenta candle](#block-qtcraft-magenta_candle) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | snow |
+| States | lit (false, true) |
+
+### <a id="block-qtcraft-orange_candle_cake"></a>Cake with orange candle
+
+A cake with a coloured candle. It works like every cake with candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:orange_candle_cake` |
+| Hardness | 0.5 |
+| Breaking by hand | 0.75 s |
+| Drops | [Orange candle](#block-qtcraft-orange_candle) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | snow |
+| States | lit (false, true) |
+
+### <a id="block-qtcraft-pink_candle_cake"></a>Cake with pink candle
+
+A cake with a coloured candle. It works like every cake with candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:pink_candle_cake` |
+| Hardness | 0.5 |
+| Breaking by hand | 0.75 s |
+| Drops | [Pink candle](#block-qtcraft-pink_candle) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | snow |
+| States | lit (false, true) |
+
+### <a id="block-qtcraft-purple_candle_cake"></a>Cake with purple candle
+
+A cake with a coloured candle. It works like every cake with candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:purple_candle_cake` |
+| Hardness | 0.5 |
+| Breaking by hand | 0.75 s |
+| Drops | [Purple candle](#block-qtcraft-purple_candle) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | snow |
+| States | lit (false, true) |
+
+### <a id="block-qtcraft-red_candle_cake"></a>Cake with red candle
+
+A cake with a coloured candle. It works like every cake with candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:red_candle_cake` |
+| Hardness | 0.5 |
+| Breaking by hand | 0.75 s |
+| Drops | [Red candle](#block-qtcraft-red_candle) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | snow |
+| States | lit (false, true) |
+
+### <a id="block-qtcraft-white_candle_cake"></a>Cake with white candle
+
+A cake with a coloured candle. It works like every cake with candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:white_candle_cake` |
+| Hardness | 0.5 |
+| Breaking by hand | 0.75 s |
+| Drops | [White candle](#block-qtcraft-white_candle) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | snow |
+| States | lit (false, true) |
+
+### <a id="block-qtcraft-yellow_candle_cake"></a>Cake with yellow candle
+
+A cake with a coloured candle. It works like every cake with candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:yellow_candle_cake` |
+| Hardness | 0.5 |
+| Breaking by hand | 0.75 s |
+| Drops | [Yellow candle](#block-qtcraft-yellow_candle) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | snow |
+| States | lit (false, true) |
+
 ### <a id="block-qtcraft-calcite"></a>Calcite
 
 A soft white stone that runs in winding bands through the bare peaks of warm mountains. Breaks quickly with a pickaxe and drops itself.
@@ -2780,6 +3139,40 @@ Gives light and cooks: use raw meat, fish or a potato on it to lay it on the fir
 | [Raw salmon](food.md#item-qtcraft-raw_salmon) | [Cooked salmon](food.md#item-qtcraft-cooked_salmon) |
 
 [Furnace](#block-qtcraft-furnace), [Campfire](#block-qtcraft-campfire) (30 s), [Smoker](#block-qtcraft-smoker) (speed × 2)
+
+### <a id="block-qtcraft-candle"></a>Candle
+
+Up to four candles stand in one place: place more on it. Flint and steel, a fireball, a signal dispenser with flint and steel or a burning arrow lights them, each lit candle giving light level 3 (up to 12 for four); a right click with an empty hand puts them out. Made from string over a honeycomb, coloured with a dye. A candle on a whole cake makes a cake with candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:candle` |
+| Hardness | 0.1 |
+| Breaking by hand | 0.15 s |
+| Drops | [Candle](#block-qtcraft-candle) (amount: 1), [Candle](#block-qtcraft-candle) (2×, amount: 2), [Candle](#block-qtcraft-candle) (3×, amount: 3), [Candle](#block-qtcraft-candle) (4×, amount: 4) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | wool |
+| States | amount (1, 2, 3, 4); lit (false, true) |
+| Groups | [#candles](tags.md#tag-qtcraft-candles) |
+
+**How to make it**
+
+*Crafting grid*
+
+| 1 | → |
+|---|---|
+| [String](items.md#item-qtcraft-string) | [Candle](#block-qtcraft-candle) |
+| [Honeycomb](items.md#item-qtcraft-honeycomb) |  |
+
+**Used in**
+
+[Black candle](#block-qtcraft-black_candle), [Blue candle](#block-qtcraft-blue_candle), [Brown candle](#block-qtcraft-brown_candle), [Cyan candle](#block-qtcraft-cyan_candle), [Gray candle](#block-qtcraft-gray_candle), [Green candle](#block-qtcraft-green_candle), [Light blue candle](#block-qtcraft-light_blue_candle), [Light gray candle](#block-qtcraft-light_gray_candle), [Lime candle](#block-qtcraft-lime_candle), [Magenta candle](#block-qtcraft-magenta_candle), [Orange candle](#block-qtcraft-orange_candle), [Pink candle](#block-qtcraft-pink_candle), [Purple candle](#block-qtcraft-purple_candle), [Red candle](#block-qtcraft-red_candle), [White candle](#block-qtcraft-white_candle), [Yellow candle](#block-qtcraft-yellow_candle)
+
+**Dropped by**
+
+[Cake with candle](#block-qtcraft-candle_cake)
 
 ### <a id="block-qtcraft-carrot_crop"></a>Carrot crop
 
@@ -4811,6 +5204,35 @@ A bed in another colour: made from three wool of that colour and planks, or dyed
 **Faster with**
 
 [Golden axe](tools.md#item-qtcraft-golden_axe) (level 1), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (level 1), [Stone axe](tools.md#item-qtcraft-stone_axe) (level 2), [Iron axe](tools.md#item-qtcraft-iron_axe) (level 3), [Diamond axe](tools.md#item-qtcraft-diamond_axe) (level 4), [Netherite axe](tools.md#item-qtcraft-netherite_axe) (level 5)
+
+### <a id="block-qtcraft-cyan_candle"></a>Cyan candle
+
+A candle coloured with a dye. It works like every candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:cyan_candle` |
+| Hardness | 0.1 |
+| Breaking by hand | 0.15 s |
+| Drops | [Cyan candle](#block-qtcraft-cyan_candle) (amount: 1), [Cyan candle](#block-qtcraft-cyan_candle) (2×, amount: 2), [Cyan candle](#block-qtcraft-cyan_candle) (3×, amount: 3), [Cyan candle](#block-qtcraft-cyan_candle) (4×, amount: 4) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | wool |
+| States | amount (1, 2, 3, 4); lit (false, true) |
+| Groups | [#candles](tags.md#tag-qtcraft-candles) |
+
+**How to make it**
+
+*Crafting grid, any arrangement*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Candle](#block-qtcraft-candle) | [Cyan dye](items.md#item-qtcraft-cyan_dye) | [Cyan candle](#block-qtcraft-cyan_candle) |
+
+**Dropped by**
+
+[Cake with cyan candle](#block-qtcraft-cyan_candle_cake)
 
 ### <a id="block-qtcraft-cyan_concrete"></a>Cyan concrete
 
@@ -6924,6 +7346,25 @@ A thin glass wall that connects to its neighbours.
 
 [Signal Indicator Light](#block-qtcraft-signal_indicator_light)
 
+### <a id="block-qtcraft-glow_lichen"></a>Glow lichen
+
+A thin glowing crust on the walls and ceilings of caves, shining at light level 7. One block can cover all six sides of its cell; place more on a cell to cover more sides. A side falls off when its block goes. Bone meal spreads it to a free side nearby. It breaks into nothing unless mined with silk touch, and it burns.
+
+| | |
+|---|---|
+| ID | `qtcraft:glow_lichen` |
+| Hardness | 0.2 |
+| Breaking by hand | 0.3 s |
+| Drops | nothing |
+| Light | 7 of 15 |
+| Light blocked | 0 of 15 |
+| Solid | no |
+| Replaced when building into it | yes |
+| Needs support | a solid face it hangs on |
+| Flammable | catches fire 15, burns away 100 (0 to 100) |
+| Sound | Cave vines |
+| States | down (false, true); east (false, true); north (false, true); south (false, true); up (false, true); west (false, true) |
+
 ### <a id="block-qtcraft-glowstone"></a>Glowstone
 
 A bright cluster of crystals. Mined, it falls apart into two to four glowstone dust; four dust make a block again.
@@ -7091,6 +7532,35 @@ A bed in another colour: made from three wool of that colour and planks, or dyed
 **Faster with**
 
 [Golden axe](tools.md#item-qtcraft-golden_axe) (level 1), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (level 1), [Stone axe](tools.md#item-qtcraft-stone_axe) (level 2), [Iron axe](tools.md#item-qtcraft-iron_axe) (level 3), [Diamond axe](tools.md#item-qtcraft-diamond_axe) (level 4), [Netherite axe](tools.md#item-qtcraft-netherite_axe) (level 5)
+
+### <a id="block-qtcraft-gray_candle"></a>Gray candle
+
+A candle coloured with a dye. It works like every candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:gray_candle` |
+| Hardness | 0.1 |
+| Breaking by hand | 0.15 s |
+| Drops | [Gray candle](#block-qtcraft-gray_candle) (amount: 1), [Gray candle](#block-qtcraft-gray_candle) (2×, amount: 2), [Gray candle](#block-qtcraft-gray_candle) (3×, amount: 3), [Gray candle](#block-qtcraft-gray_candle) (4×, amount: 4) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | wool |
+| States | amount (1, 2, 3, 4); lit (false, true) |
+| Groups | [#candles](tags.md#tag-qtcraft-candles) |
+
+**How to make it**
+
+*Crafting grid, any arrangement*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Candle](#block-qtcraft-candle) | [Gray dye](items.md#item-qtcraft-gray_dye) | [Gray candle](#block-qtcraft-gray_candle) |
+
+**Dropped by**
+
+[Cake with gray candle](#block-qtcraft-gray_candle_cake)
 
 ### <a id="block-qtcraft-gray_concrete"></a>Gray concrete
 
@@ -7365,6 +7835,35 @@ A bed in another colour: made from three wool of that colour and planks, or dyed
 **Faster with**
 
 [Golden axe](tools.md#item-qtcraft-golden_axe) (level 1), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (level 1), [Stone axe](tools.md#item-qtcraft-stone_axe) (level 2), [Iron axe](tools.md#item-qtcraft-iron_axe) (level 3), [Diamond axe](tools.md#item-qtcraft-diamond_axe) (level 4), [Netherite axe](tools.md#item-qtcraft-netherite_axe) (level 5)
+
+### <a id="block-qtcraft-green_candle"></a>Green candle
+
+A candle coloured with a dye. It works like every candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:green_candle` |
+| Hardness | 0.1 |
+| Breaking by hand | 0.15 s |
+| Drops | [Green candle](#block-qtcraft-green_candle) (amount: 1), [Green candle](#block-qtcraft-green_candle) (2×, amount: 2), [Green candle](#block-qtcraft-green_candle) (3×, amount: 3), [Green candle](#block-qtcraft-green_candle) (4×, amount: 4) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | wool |
+| States | amount (1, 2, 3, 4); lit (false, true) |
+| Groups | [#candles](tags.md#tag-qtcraft-candles) |
+
+**How to make it**
+
+*Crafting grid, any arrangement*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Candle](#block-qtcraft-candle) | [Green dye](items.md#item-qtcraft-green_dye) | [Green candle](#block-qtcraft-green_candle) |
+
+**Dropped by**
+
+[Cake with green candle](#block-qtcraft-green_candle_cake)
 
 ### <a id="block-qtcraft-green_concrete"></a>Green concrete
 
@@ -8467,6 +8966,35 @@ A bed in another colour: made from three wool of that colour and planks, or dyed
 
 [Golden axe](tools.md#item-qtcraft-golden_axe) (level 1), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (level 1), [Stone axe](tools.md#item-qtcraft-stone_axe) (level 2), [Iron axe](tools.md#item-qtcraft-iron_axe) (level 3), [Diamond axe](tools.md#item-qtcraft-diamond_axe) (level 4), [Netherite axe](tools.md#item-qtcraft-netherite_axe) (level 5)
 
+### <a id="block-qtcraft-light_blue_candle"></a>Light blue candle
+
+A candle coloured with a dye. It works like every candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:light_blue_candle` |
+| Hardness | 0.1 |
+| Breaking by hand | 0.15 s |
+| Drops | [Light blue candle](#block-qtcraft-light_blue_candle) (amount: 1), [Light blue candle](#block-qtcraft-light_blue_candle) (2×, amount: 2), [Light blue candle](#block-qtcraft-light_blue_candle) (3×, amount: 3), [Light blue candle](#block-qtcraft-light_blue_candle) (4×, amount: 4) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | wool |
+| States | amount (1, 2, 3, 4); lit (false, true) |
+| Groups | [#candles](tags.md#tag-qtcraft-candles) |
+
+**How to make it**
+
+*Crafting grid, any arrangement*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Candle](#block-qtcraft-candle) | [Light blue dye](items.md#item-qtcraft-light_blue_dye) | [Light blue candle](#block-qtcraft-light_blue_candle) |
+
+**Dropped by**
+
+[Cake with light blue candle](#block-qtcraft-light_blue_candle_cake)
+
 ### <a id="block-qtcraft-light_blue_concrete"></a>Light blue concrete
 
 Hard, smooth and evenly coloured; made by wetting concrete powder.
@@ -8741,6 +9269,35 @@ A bed in another colour: made from three wool of that colour and planks, or dyed
 
 [Golden axe](tools.md#item-qtcraft-golden_axe) (level 1), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (level 1), [Stone axe](tools.md#item-qtcraft-stone_axe) (level 2), [Iron axe](tools.md#item-qtcraft-iron_axe) (level 3), [Diamond axe](tools.md#item-qtcraft-diamond_axe) (level 4), [Netherite axe](tools.md#item-qtcraft-netherite_axe) (level 5)
 
+### <a id="block-qtcraft-light_gray_candle"></a>Light gray candle
+
+A candle coloured with a dye. It works like every candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:light_gray_candle` |
+| Hardness | 0.1 |
+| Breaking by hand | 0.15 s |
+| Drops | [Light gray candle](#block-qtcraft-light_gray_candle) (amount: 1), [Light gray candle](#block-qtcraft-light_gray_candle) (2×, amount: 2), [Light gray candle](#block-qtcraft-light_gray_candle) (3×, amount: 3), [Light gray candle](#block-qtcraft-light_gray_candle) (4×, amount: 4) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | wool |
+| States | amount (1, 2, 3, 4); lit (false, true) |
+| Groups | [#candles](tags.md#tag-qtcraft-candles) |
+
+**How to make it**
+
+*Crafting grid, any arrangement*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Candle](#block-qtcraft-candle) | [Light gray dye](items.md#item-qtcraft-light_gray_dye) | [Light gray candle](#block-qtcraft-light_gray_candle) |
+
+**Dropped by**
+
+[Cake with light gray candle](#block-qtcraft-light_gray_candle_cake)
+
 ### <a id="block-qtcraft-light_gray_concrete"></a>Light gray concrete
 
 Hard, smooth and evenly coloured; made by wetting concrete powder.
@@ -8974,6 +9531,36 @@ Soft, quiet and burnable; dye any wool with a dye.
 
 [Black wool](#block-qtcraft-black_wool) (Any wool), [Blue wool](#block-qtcraft-blue_wool) (Any wool), [Brown wool](#block-qtcraft-brown_wool) (Any wool), [Cyan wool](#block-qtcraft-cyan_wool) (Any wool), [Gray wool](#block-qtcraft-gray_wool) (Any wool), [Green wool](#block-qtcraft-green_wool) (Any wool), [Light blue wool](#block-qtcraft-light_blue_wool) (Any wool), [Light gray bed](#block-qtcraft-light_gray_bed), [Light gray carpet](parts.md#block-qtcraft-light_gray_wool_carpet), [Light gray wool](#block-qtcraft-light_gray_wool) (Any wool), [Lime wool](#block-qtcraft-lime_wool) (Any wool), [Magenta wool](#block-qtcraft-magenta_wool) (Any wool), [Orange wool](#block-qtcraft-orange_wool) (Any wool), [Painting](items.md#item-qtcraft-painting) (Any wool), [Pink wool](#block-qtcraft-pink_wool) (Any wool), [Purple wool](#block-qtcraft-purple_wool) (Any wool), [Red wool](#block-qtcraft-red_wool) (Any wool), [Yellow wool](#block-qtcraft-yellow_wool) (Any wool)
 
+### <a id="block-qtcraft-lightning_rod"></a>Lightning rod
+
+Lightning that strikes within 128 blocks hits the nearest lightning rod instead, as long as nothing stands above the rod. A struck rod gives a signal for a moment, strongly into the block it is fixed to. Made from three copper ingots in a column; it points away from the face you place it on.
+
+| | |
+|---|---|
+| ID | `qtcraft:lightning_rod` |
+| Hardness | 3 |
+| Breaking by hand | 4.5 s |
+| Tool | Pickaxe (faster, not needed) |
+| Breaking with the best tool | 0.38 s: [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) |
+| Drops | [Lightning rod](#block-qtcraft-lightning_rod) |
+| Light blocked | 0 of 15 |
+| Sound | metal |
+| States | attach (floor, ceiling, north, east, south, west); powered (false, true) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | → |
+|---|---|
+| [Copper ingot](items.md#item-qtcraft-copper_ingot) | [Lightning rod](#block-qtcraft-lightning_rod) |
+| [Copper ingot](items.md#item-qtcraft-copper_ingot) |  |
+| [Copper ingot](items.md#item-qtcraft-copper_ingot) |  |
+
+**Faster with**
+
+[Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
+
 ### <a id="block-qtcraft-lily_of_the_valley"></a>Lily of the valley
 
 A small white flower of the woods; gives white dye.
@@ -9059,6 +9646,35 @@ A bed in another colour: made from three wool of that colour and planks, or dyed
 **Faster with**
 
 [Golden axe](tools.md#item-qtcraft-golden_axe) (level 1), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (level 1), [Stone axe](tools.md#item-qtcraft-stone_axe) (level 2), [Iron axe](tools.md#item-qtcraft-iron_axe) (level 3), [Diamond axe](tools.md#item-qtcraft-diamond_axe) (level 4), [Netherite axe](tools.md#item-qtcraft-netherite_axe) (level 5)
+
+### <a id="block-qtcraft-lime_candle"></a>Lime candle
+
+A candle coloured with a dye. It works like every candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:lime_candle` |
+| Hardness | 0.1 |
+| Breaking by hand | 0.15 s |
+| Drops | [Lime candle](#block-qtcraft-lime_candle) (amount: 1), [Lime candle](#block-qtcraft-lime_candle) (2×, amount: 2), [Lime candle](#block-qtcraft-lime_candle) (3×, amount: 3), [Lime candle](#block-qtcraft-lime_candle) (4×, amount: 4) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | wool |
+| States | amount (1, 2, 3, 4); lit (false, true) |
+| Groups | [#candles](tags.md#tag-qtcraft-candles) |
+
+**How to make it**
+
+*Crafting grid, any arrangement*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Candle](#block-qtcraft-candle) | [Lime dye](items.md#item-qtcraft-lime_dye) | [Lime candle](#block-qtcraft-lime_candle) |
+
+**Dropped by**
+
+[Cake with lime candle](#block-qtcraft-lime_candle_cake)
 
 ### <a id="block-qtcraft-lime_concrete"></a>Lime concrete
 
@@ -9333,6 +9949,35 @@ A bed in another colour: made from three wool of that colour and planks, or dyed
 **Faster with**
 
 [Golden axe](tools.md#item-qtcraft-golden_axe) (level 1), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (level 1), [Stone axe](tools.md#item-qtcraft-stone_axe) (level 2), [Iron axe](tools.md#item-qtcraft-iron_axe) (level 3), [Diamond axe](tools.md#item-qtcraft-diamond_axe) (level 4), [Netherite axe](tools.md#item-qtcraft-netherite_axe) (level 5)
+
+### <a id="block-qtcraft-magenta_candle"></a>Magenta candle
+
+A candle coloured with a dye. It works like every candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:magenta_candle` |
+| Hardness | 0.1 |
+| Breaking by hand | 0.15 s |
+| Drops | [Magenta candle](#block-qtcraft-magenta_candle) (amount: 1), [Magenta candle](#block-qtcraft-magenta_candle) (2×, amount: 2), [Magenta candle](#block-qtcraft-magenta_candle) (3×, amount: 3), [Magenta candle](#block-qtcraft-magenta_candle) (4×, amount: 4) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | wool |
+| States | amount (1, 2, 3, 4); lit (false, true) |
+| Groups | [#candles](tags.md#tag-qtcraft-candles) |
+
+**How to make it**
+
+*Crafting grid, any arrangement*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Candle](#block-qtcraft-candle) | [Magenta dye](items.md#item-qtcraft-magenta_dye) | [Magenta candle](#block-qtcraft-magenta_candle) |
+
+**Dropped by**
+
+[Cake with magenta candle](#block-qtcraft-magenta_candle_cake)
 
 ### <a id="block-qtcraft-magenta_concrete"></a>Magenta concrete
 
@@ -10779,6 +11424,35 @@ A bed in another colour: made from three wool of that colour and planks, or dyed
 
 [Golden axe](tools.md#item-qtcraft-golden_axe) (level 1), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (level 1), [Stone axe](tools.md#item-qtcraft-stone_axe) (level 2), [Iron axe](tools.md#item-qtcraft-iron_axe) (level 3), [Diamond axe](tools.md#item-qtcraft-diamond_axe) (level 4), [Netherite axe](tools.md#item-qtcraft-netherite_axe) (level 5)
 
+### <a id="block-qtcraft-orange_candle"></a>Orange candle
+
+A candle coloured with a dye. It works like every candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:orange_candle` |
+| Hardness | 0.1 |
+| Breaking by hand | 0.15 s |
+| Drops | [Orange candle](#block-qtcraft-orange_candle) (amount: 1), [Orange candle](#block-qtcraft-orange_candle) (2×, amount: 2), [Orange candle](#block-qtcraft-orange_candle) (3×, amount: 3), [Orange candle](#block-qtcraft-orange_candle) (4×, amount: 4) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | wool |
+| States | amount (1, 2, 3, 4); lit (false, true) |
+| Groups | [#candles](tags.md#tag-qtcraft-candles) |
+
+**How to make it**
+
+*Crafting grid, any arrangement*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Candle](#block-qtcraft-candle) | [Orange dye](items.md#item-qtcraft-orange_dye) | [Orange candle](#block-qtcraft-orange_candle) |
+
+**Dropped by**
+
+[Cake with orange candle](#block-qtcraft-orange_candle_cake)
+
 ### <a id="block-qtcraft-orange_concrete"></a>Orange concrete
 
 Hard, smooth and evenly coloured; made by wetting concrete powder.
@@ -11180,6 +11854,35 @@ A bed in another colour: made from three wool of that colour and planks, or dyed
 **Faster with**
 
 [Golden axe](tools.md#item-qtcraft-golden_axe) (level 1), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (level 1), [Stone axe](tools.md#item-qtcraft-stone_axe) (level 2), [Iron axe](tools.md#item-qtcraft-iron_axe) (level 3), [Diamond axe](tools.md#item-qtcraft-diamond_axe) (level 4), [Netherite axe](tools.md#item-qtcraft-netherite_axe) (level 5)
+
+### <a id="block-qtcraft-pink_candle"></a>Pink candle
+
+A candle coloured with a dye. It works like every candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:pink_candle` |
+| Hardness | 0.1 |
+| Breaking by hand | 0.15 s |
+| Drops | [Pink candle](#block-qtcraft-pink_candle) (amount: 1), [Pink candle](#block-qtcraft-pink_candle) (2×, amount: 2), [Pink candle](#block-qtcraft-pink_candle) (3×, amount: 3), [Pink candle](#block-qtcraft-pink_candle) (4×, amount: 4) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | wool |
+| States | amount (1, 2, 3, 4); lit (false, true) |
+| Groups | [#candles](tags.md#tag-qtcraft-candles) |
+
+**How to make it**
+
+*Crafting grid, any arrangement*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Candle](#block-qtcraft-candle) | [Pink dye](items.md#item-qtcraft-pink_dye) | [Pink candle](#block-qtcraft-pink_candle) |
+
+**Dropped by**
+
+[Cake with pink candle](#block-qtcraft-pink_candle_cake)
 
 ### <a id="block-qtcraft-pink_concrete"></a>Pink concrete
 
@@ -12221,6 +12924,35 @@ A bed in another colour: made from three wool of that colour and planks, or dyed
 
 [Golden axe](tools.md#item-qtcraft-golden_axe) (level 1), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (level 1), [Stone axe](tools.md#item-qtcraft-stone_axe) (level 2), [Iron axe](tools.md#item-qtcraft-iron_axe) (level 3), [Diamond axe](tools.md#item-qtcraft-diamond_axe) (level 4), [Netherite axe](tools.md#item-qtcraft-netherite_axe) (level 5)
 
+### <a id="block-qtcraft-purple_candle"></a>Purple candle
+
+A candle coloured with a dye. It works like every candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:purple_candle` |
+| Hardness | 0.1 |
+| Breaking by hand | 0.15 s |
+| Drops | [Purple candle](#block-qtcraft-purple_candle) (amount: 1), [Purple candle](#block-qtcraft-purple_candle) (2×, amount: 2), [Purple candle](#block-qtcraft-purple_candle) (3×, amount: 3), [Purple candle](#block-qtcraft-purple_candle) (4×, amount: 4) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | wool |
+| States | amount (1, 2, 3, 4); lit (false, true) |
+| Groups | [#candles](tags.md#tag-qtcraft-candles) |
+
+**How to make it**
+
+*Crafting grid, any arrangement*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Candle](#block-qtcraft-candle) | [Purple dye](items.md#item-qtcraft-purple_dye) | [Purple candle](#block-qtcraft-purple_candle) |
+
+**Dropped by**
+
+[Cake with purple candle](#block-qtcraft-purple_candle_cake)
+
 ### <a id="block-qtcraft-purple_concrete"></a>Purple concrete
 
 Hard, smooth and evenly coloured; made by wetting concrete powder.
@@ -12672,6 +13404,35 @@ Track for minecarts. It needs a solid block below, joins the rails beside it and
 **Faster with**
 
 [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe) (level 1), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe) (level 1), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe) (level 2), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe) (level 3), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe) (level 4), [Netherite pickaxe](tools.md#item-qtcraft-netherite_pickaxe) (level 5)
+
+### <a id="block-qtcraft-red_candle"></a>Red candle
+
+A candle coloured with a dye. It works like every candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:red_candle` |
+| Hardness | 0.1 |
+| Breaking by hand | 0.15 s |
+| Drops | [Red candle](#block-qtcraft-red_candle) (amount: 1), [Red candle](#block-qtcraft-red_candle) (2×, amount: 2), [Red candle](#block-qtcraft-red_candle) (3×, amount: 3), [Red candle](#block-qtcraft-red_candle) (4×, amount: 4) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | wool |
+| States | amount (1, 2, 3, 4); lit (false, true) |
+| Groups | [#candles](tags.md#tag-qtcraft-candles) |
+
+**How to make it**
+
+*Crafting grid, any arrangement*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Candle](#block-qtcraft-candle) | [Red dye](items.md#item-qtcraft-red_dye) | [Red candle](#block-qtcraft-red_candle) |
+
+**Dropped by**
+
+[Cake with red candle](#block-qtcraft-red_candle_cake)
 
 ### <a id="block-qtcraft-red_concrete"></a>Red concrete
 
@@ -16469,6 +17230,35 @@ A bed in another colour: made from three wool of that colour and planks, or dyed
 
 [Golden axe](tools.md#item-qtcraft-golden_axe) (level 1), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (level 1), [Stone axe](tools.md#item-qtcraft-stone_axe) (level 2), [Iron axe](tools.md#item-qtcraft-iron_axe) (level 3), [Diamond axe](tools.md#item-qtcraft-diamond_axe) (level 4), [Netherite axe](tools.md#item-qtcraft-netherite_axe) (level 5)
 
+### <a id="block-qtcraft-white_candle"></a>White candle
+
+A candle coloured with a dye. It works like every candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:white_candle` |
+| Hardness | 0.1 |
+| Breaking by hand | 0.15 s |
+| Drops | [White candle](#block-qtcraft-white_candle) (amount: 1), [White candle](#block-qtcraft-white_candle) (2×, amount: 2), [White candle](#block-qtcraft-white_candle) (3×, amount: 3), [White candle](#block-qtcraft-white_candle) (4×, amount: 4) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | wool |
+| States | amount (1, 2, 3, 4); lit (false, true) |
+| Groups | [#candles](tags.md#tag-qtcraft-candles) |
+
+**How to make it**
+
+*Crafting grid, any arrangement*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Candle](#block-qtcraft-candle) | [White dye](items.md#item-qtcraft-white_dye) | [White candle](#block-qtcraft-white_candle) |
+
+**Dropped by**
+
+[Cake with white candle](#block-qtcraft-white_candle_cake)
+
 ### <a id="block-qtcraft-white_concrete"></a>White concrete
 
 Hard, smooth and evenly coloured; made by wetting concrete powder.
@@ -16779,6 +17569,35 @@ A bed in another colour: made from three wool of that colour and planks, or dyed
 **Faster with**
 
 [Golden axe](tools.md#item-qtcraft-golden_axe) (level 1), [Wooden axe](tools.md#item-qtcraft-wooden_axe) (level 1), [Stone axe](tools.md#item-qtcraft-stone_axe) (level 2), [Iron axe](tools.md#item-qtcraft-iron_axe) (level 3), [Diamond axe](tools.md#item-qtcraft-diamond_axe) (level 4), [Netherite axe](tools.md#item-qtcraft-netherite_axe) (level 5)
+
+### <a id="block-qtcraft-yellow_candle"></a>Yellow candle
+
+A candle coloured with a dye. It works like every candle.
+
+| | |
+|---|---|
+| ID | `qtcraft:yellow_candle` |
+| Hardness | 0.1 |
+| Breaking by hand | 0.15 s |
+| Drops | [Yellow candle](#block-qtcraft-yellow_candle) (amount: 1), [Yellow candle](#block-qtcraft-yellow_candle) (2×, amount: 2), [Yellow candle](#block-qtcraft-yellow_candle) (3×, amount: 3), [Yellow candle](#block-qtcraft-yellow_candle) (4×, amount: 4) |
+| Light | 3 of 15 |
+| Light blocked | 0 of 15 |
+| Needs support | a solid block below |
+| Sound | wool |
+| States | amount (1, 2, 3, 4); lit (false, true) |
+| Groups | [#candles](tags.md#tag-qtcraft-candles) |
+
+**How to make it**
+
+*Crafting grid, any arrangement*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Candle](#block-qtcraft-candle) | [Yellow dye](items.md#item-qtcraft-yellow_dye) | [Yellow candle](#block-qtcraft-yellow_candle) |
+
+**Dropped by**
+
+[Cake with yellow candle](#block-qtcraft-yellow_candle_cake)
 
 ### <a id="block-qtcraft-yellow_concrete"></a>Yellow concrete
 

@@ -37,6 +37,7 @@ constexpr std::array<std::pair<QcSignalKind, const char *>, qcSignalKindCount - 
     {QcSignalKind::Hook, "hook"},
     {QcSignalKind::Tripwire, "tripwire"},
     {QcSignalKind::Viewers, "viewers"},
+    {QcSignalKind::Rod, "rod"},
 }};
 
 [[nodiscard]] std::optional<QcSignalKind> kindFromName(const QString &name)
@@ -99,6 +100,7 @@ QList<std::pair<QString, QStringList>> requiredStates(QcSignalKind kind)
     case QcSignalKind::Lever:
     case QcSignalKind::Button:
     case QcSignalKind::Plate:
+    case QcSignalKind::Rod:
         return {{u"powered"_s, booleans}};
     case QcSignalKind::Torch:
         return {{u"attach"_s, {u"floor"_s}}};

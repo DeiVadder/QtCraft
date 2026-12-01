@@ -9088,3 +9088,96 @@ Werte (Quelle überall: das Vorbild, Java 1.21, `VillagerTrades.LIBRARIAN`, aus 
 - **Tests:** `test_geodes` (Seltenheit und Höhe der Ursprünge, verschachtelte Schichten, Knospen nur vor knospendem Amethyst, Anteile wie im Vorbild, Chunks stimmen über eine Geode überein, Version 3 ohne Amethyst), `test_amethyst` (Wachsen bis zum Haufen mit Licht 5 und Abfallen, Drops mit Hand, Spitzhacke, Glück und Behutsamkeit, Kolben, Glockenton bei Pfeiltreffer, getöntes Glas hält Licht ab, Rezepte, Fernrohr auf dem Client).
 - **Bilder zur Abnahme:** `docs/screenshots/101-4-geode.jpg` (im Inneren einer Geode der Welt, Seed 7 bei −321 16 −562: Amethyst, knospender Amethyst, Knospen), `101-4-buds.jpg` (die vier Stufen der Station aus der Nähe), `101-4-spyglass.jpg` (durch das Fernrohr auf die Station, mit HUD, denn die Linse gehört zum HUD), `101-4-station.jpg` (Station). Ein Schnitt durch eine Geode der Welt mit `/fill` gelang beim Start nicht (die Chunks waren beim `--chat` noch nicht geladen); den Schnitt zeigt die Station.
 - **Prüfsummen nach dem Rebase auf 101.2:** `test_generator_versions` Version 4 nur für `winnt-x86_64` neu aufgenommen, `test_texture_base_hash` für `winnt-x86_64` neu (`0533ffd6…`; die neuen Texturen ändern den Hash); `darwin-arm64` behält beide alten Werte und wird auf dem Mac neu aufgenommen.
+
+## E-1535 Leuchtflechte als Block der Seiten (Paket 101.5) — `QcMultifaceRules`, `QcBlockSupport::Faces`, `QcCavePlantDefinition::Rule::Spread` — `QcBlockRules::placement`, `QcBlockRules::isSupported`, `QcCavePlants::spreadFaces`
+
+- **Format:** `"support": "faces"` macht einen Block zum Block der Seiten (Vorbild `MultifaceBlock`): die Wahrheitszustände `north`, `east`, `south`, `west`, `up`, `down` nennen die bedeckten Seiten seiner Zelle, jede liegt auf der vollen festen Fläche des Nachbarn. Setzen auf eine Fläche bedeckt die Seite zum geklickten Block; liegt dort schon derselbe Block, kommt die Seite dazu. Verliert eine Seite ihren Halt, fällt sie weg (`connectedState`), die letzte bricht den Block. Knochenmehl (`"boneMeal": {"rule": "spread"}`) breitet eine Seite aus wie der `MultifaceSpreader` des Vorbilds: eine bedeckte Seite und eine Richtung quer dazu zufällig, dann dieselbe Zelle, die Nachbarzelle in der Ebene oder die Zelle um die Außenkante. Die Reihenfolge zieht `QcMultifaceRules::shuffledFaces` mit eigenem Fisher-Yates (gleich auf jeder Plattform; `std::shuffle` zieht je Standardbibliothek anders).
+- **Werte (Vorbild `GlowLichenBlock`; sicher):** Licht 7, Härte 0,2, nicht fest, ersetzbar, brennbar (Zünden 15, Brennen 100), Klang wie Höhlenranken.
+- **Abweichungen:** fällt nur mit Behutsamkeit ab (Vorbild: Schere oder Behutsamkeit; eine Schere als Abbauwerkzeug fehlt, offen wie bei den hängenden Wurzeln, E-1497); ein Block gibt einen Gegenstand, gleich wie viele Seiten er bedeckt (Vorbild: einen je Seite); kein Wasser im Block (Vorbild: wasserführend).
+
+| Wert | alt | neu | Quelle | Sicherheit |
+|---|---|---|---|---|
+| Licht | – | 7 | Vorbild `GlowLichenBlock` | sicher |
+| Härte | – | 0,2 | Vorbild | sicher |
+| Brennbarkeit | – | 15 / 100 | Vorbild `FireBlock` | sicher |
+| Knochenmehl | – | eine Seite | Vorbild `MultifaceSpreader` | sicher |
+
+## E-1536 Leuchtflechte in den Höhlen der Oberwelt-Version 4 (Paket 101.5) — `QcGlowLichen`, `QcLichenSettings`, `QcLichenParser` — `QcCaveDecorator::decorate`, `QcTerrainGenerator::setVersion`
+
+- **Vorbild (`glow_lichen` in `CaveFeatures`/`CavePlacements`; mittel sicher):** 104–157 Versuche je Chunk, Höhe gleichverteilt vom Boden bis 256, nur mindestens 13 Blöcke unter der Meeresgrund-Höhenkarte, Startzelle Luft oder Wasser; Suche 20 Zellen weit entlang der erlaubten Seiten (Decke und Wände, kein Boden) in gezogener Reihenfolge, Ausbreitung mit 0,5; wächst auf Stein, Andesit, Diorit, Granit, Tropfsteinblock, Kalzit, Tuff, Tiefenschiefer.
+- **Hier (`"lichen"` in `worldgen/terrain.json`):** 83–126 Versuche je Chunk (104–157 × 256/320, die Höhe des Vorbilds 320 auf unsere 256), Höhe 0–255, Tiefe 13 unter der Säulenoberfläche, Suche 20, Ausbreitung 0,5, auf `stone`, `granite`, `tuff`, `deepslate`, `calcite` (Andesit, Diorit und Tropfstein gibt es noch nicht). Die Suche schreitet Zelle für Zelle voran, durch Luft und Flechte, und bleibt im Chunk, damit jeder Chunk für sich gleich wächst. Zufall aus Seed und Chunk (`QRandomGenerator` mit zwei Wörtern, auf jeder Plattform gleich).
+- **Reihenfolge:** zuerst in `QcCaveDecorator::decorate`, vor der Ausstattung der Höhlenbiome (Vorbild: `UNDERGROUND_DECORATION` vor `VEGETAL_DECORATION`).
+- **Versionen 1–3:** keine Flechte (`QcGlowLichen::firstVersion` 4), Ausgabe bitgleich. Version 4 ist offen: Prüfsummen `winnt-x86_64` neu aufgenommen, `darwin-arm64` veraltet.
+
+| Wert | alt | neu | Quelle | Sicherheit |
+|---|---|---|---|---|
+| Versuche je Chunk | – | 83–126 | Vorbild 104–157, × 256/320 | mittel |
+| Höhe | – | 0–255 | Vorbild Boden bis 256 | mittel |
+| Abstand zur Oberfläche | – | ≥ 13 | Vorbild `SurfaceRelativeThresholdFilter` −13 | mittel |
+| Suchweite | – | 20 | Vorbild `search_range` | sicher |
+| Ausbreitung | – | 0,5 | Vorbild `chance_of_spreading` | sicher |
+
+## E-1537 Licht je Zustand: Flammen (Paket 101.5) — `QcBlockState::light`, `QcFlameDefinition`, `QcFlameParser` — `QcBlockStateTable`, `QcLightTable`, `QcBlockRenderTable`, `QcLightVolume`, `QcLightProbe`, `QcMovingLights`, `QcFigureLook`
+
+- **Alt:** Licht galt je Block (`lightLevel`); was an- und ausgeht, war ein zweiter Block (Lampen, Fackeln, Höhlenranken). **Neu:** jeder Zustand hat sein Licht (`QcBlockState::light`), das alle Lichtverbraucher lesen. Ohne `"flame"` ist es das Licht des Blocks. Ein Block mit `"flame": {}` braucht den Zustand `lit` (`false`, `true`) und leuchtet nur angezündet; `"perAmount": true` (braucht `amount`) gibt das Licht je Stück (Kerzen: 3 × Anzahl, höchstens 15). `"cake"` nennt den Kuchen mit Kerze, den eine Kerze auf einem ganzen Kuchen ergibt, `"eatsInto"` den Kuchen, zu dem ein Kuchen mit Kerze beim Essen wird. Client und Server lesen `lights` und `perAmount` aus dem Inhaltsstrom.
+
+## E-1538 Kerzen (Paket 101.5) — `QcServerCandles`, `candle.json` — `QcServerKitchen::use`, `QcServerKitchen::light`, `QcFireIgnition`
+
+- **17 Blöcke:** `candle` und 16 gefärbte (`<farbe>_candle`), Zustände `amount` 1–4 und `lit`. Weitere Kerzen derselben Farbe stapeln sich (die Mengenregel der Rosa Blütenblätter, E-1492). Feuerzeug, Feuerkugel, ein Signalspender mit Feuerzeug und brennende Pfeile zünden sie an (über `QcServerKitchen::light`, wie Lagerfeuer); eine leere Hand löscht sie. Fallen mit der Anzahl ab.
+- **Rezepte:** Faden über Honigwabe → Kerze; Kerze + Farbstoff → gefärbte Kerze (formlos).
+- **Abweichungen:** keine Flammen- und Rauchteilchen (Teilchen kennen keine Zustände); kein Wasser im Block; Regen löscht nicht.
+
+| Wert | alt | neu | Quelle | Sicherheit |
+|---|---|---|---|---|
+| Licht je brennender Kerze | – | 3 (bis 12) | Vorbild `CandleBlock` | sicher |
+| Härte | – | 0,1 | Vorbild | sicher |
+| Stapel | – | 1–4 | Vorbild | sicher |
+
+## E-1539 Kuchen mit Kerze (Paket 101.5) — `QcServerCandles::putOnCake`, `QcServerKitchen::eatCandleCake` — `candle_cake.json`
+
+- **17 Blöcke** (`candle_cake`, `<farbe>_candle_cake`) mit `lit`, Licht 3 angezündet. Eine Kerze auf einem ganzen Kuchen (`bites` 0) macht daraus den Kuchen mit dieser Kerze. Essen (nur hungrig) ergibt den Kuchen mit einem Stück weniger und wirft die Kerze ab; abgebaut gibt er nur die Kerze. Angezündet und gelöscht wie eine Kerze.
+- **Abweichungen:** Das Vorbild löscht mit leerer Hand nur bei einem Klick auf die Kerze, sonst isst man; hier löscht die leere Hand eine brennende Kerze immer zuerst. Ein Signal-Komparator liest den Kuchen mit Kerze nicht (Vorbild: 14).
+
+## E-1540 Leuchttintenfisch (Paket 101.5) — `glow_squid.json`
+
+- Der Tintenfisch mit eigener leuchtender Haut (`"glow": 15`, erhellt nichts), Leben 10, Tropfen 1–3 Leuchttintenbeutel mit Plünderung, Erfahrung 1–3.
+- **Spawn:** im Wasser in Höhlen (`caves`), nur wo kein Himmelslicht hinkommt (neues Feld `noSky`), höchstens Höhe 46 (Vorbild y ≤ 30 = Meeresspiegel − 33, nach E-1480: round((30 + 64) × 62/127) = 46), Blocklicht 0, Gruppe bis 4, Gewicht 10.
+- **Abweichungen:** Die Tintenwolke bleibt schwarz, das kurze Dunkeln der Haut nach einem Treffer fehlt.
+
+| Wert | alt | neu | Quelle | Sicherheit |
+|---|---|---|---|---|
+| Leben | – | 10 | Vorbild `GlowSquid` | sicher |
+| Höchste Spawnhöhe | – | 46 | Vorbild y 30 nach E-1480 | sicher |
+| Gewicht | – | 10 | Vorbild Biom-Spawns | sicher |
+| Gruppe | – | bis 4 | Vorbild 4–6; der Inhalt lässt höchstens 4 zu | mittel |
+| Tropfen | – | 1–3 Leuchttintenbeutel | Vorbild Beutetabelle | sicher |
+
+## E-1541 Leuchtende Schilder, Protokoll 130 (Paket 101.5) — `QcSignText::Text::glowing`, `QcSignTexts::setGlowing`, `QcBlockDyeing::inkSign`, `QcItemDefinition::signInk` — `QcMsg::SignText`, `QcBlockEntityFormat::signEntryVersion`, `QcSignTextMesher`
+
+- **Format:** ein Item mit `"signInk": "glow"` lässt den Text eines beschriebenen Schilds leuchten, `"plain"` (Tintenbeutel) nimmt das Leuchten weg; je Benutzung ein Item, keines im Kreativmodus und keines, wenn sich nichts ändert. Wie Farbstoffe nur auf beschriebenen Schildern und wo der Spieler schreiben darf.
+- **Darstellung:** leuchtender Text in voller Helligkeit (Blocklicht 1) in der vollen Farbe der Tinte (`glowInkOf`, Schwarz als 240/235/204 wie im Vorbild). Abweichung: ohne den dunklen Rand des Vorbilds.
+- **Speichern:** Schildeinträge Version 3 (Farbe ab 2, Leuchten ab 3), ältere Einträge lesen sich ohne Leuchten. Strukturschilder kennen `"glowing": true`.
+- **Protokoll 130:** `SignText` trägt `glowing`, Hängendes trägt `glow` (E-1542). 128 und 129 gehören 101.3 und 101.4.
+
+## E-1542 Leuchtrahmen (Paket 101.5) — `QcHangingDefinition::glow`, `QcHangingMesher::lightOf` — `QcItemSerializer`, `QcEntityFrameBuilder`
+
+- `"hangs": {"type": "item_frame", "glow": true}` zeichnet Rahmen und Item (auch eine Karte im Rahmen) in vollem Blocklicht; das Himmelslicht bleibt. Item `glow_item_frame` aus Rahmen + Leuchttintenbeutel (formlos, Vorbild). Sonst wie der Rahmen. `glow` nur bei Rahmen, nicht bei Bildern.
+
+## E-1543 Blitzableiter (Paket 101.5) — `QcSignalKind::Rod`, `QcServerCircuits::strikeRod`, `QcServerWeather::redirected`, `QcServerWorld::lightningRods` — `QcLightningStrike::strike`, `QcSignalPower`, `QcBlockIndex`
+
+- **Block:** Zustände `attach` (Boden, Decke, vier Wände) und `powered`, fest mit schmaler Kollision, Härte 3, Spitzhacke, aus drei Kupferbarren übereinander. Er braucht keinen Halt (Vorbild).
+- **Signal `rod`:** wie ein Knopf, den keine Hand drückt: ein Einschlag in die Zelle darüber schaltet ihn für `pulseTicks` 8 ein (ein neuer Einschlag beginnt die Zeit neu), Stärke 15 in alle Richtungen und stark in den Block, an dem er befestigt ist.
+- **Umleitung:** Ein Blitz des Gewitters, der höchstens 128 Blöcke (3D, Suchradius des Vorbilds) von einem Blitzableiter entfernt einschlagen würde, trifft die Zelle über dem nächsten Blitzableiter, der die Spitze seiner Säule ist (nichts hält Regen über ihm ab); bei gleichem Abstand entscheidet die Lage. Die Blitzableiter der geladenen Chunks stehen in einem Blockindex (`QcBlockIndex`, wie Trichter und Tageslichtsensoren).
+- **Abweichungen:** keine Oxidation und kein Wachs. Ein Einschlag auf den Blitzableiter zündet wie jeder Einschlag Funken in der Nähe (`QcFireIgnition::lightning`); ob das Vorbild dort Feuer legt, ist nicht geprüft.
+
+| Wert | alt | neu | Quelle | Sicherheit |
+|---|---|---|---|---|
+| Signaldauer | – | 8 Ticks | Vorbild `LightningRodBlock` | sicher |
+| Reichweite | – | 128 | Vorbild `findLightningRod` | sicher |
+| Härte | – | 3 | Vorbild | sicher |
+
+## E-1544 Vorführstation, Handbuch, Tests und Aufnahmen (Paket 101.5) — `glow_candle_station.json`, `test_glow_and_candles`, `test_glow_lichen`
+
+- **Station `glow_candle_station`** (Showcase, Reihenfolge 131, 13 × 8): dunkler Raum aus Tiefenschiefer mit Flechte an Decke und Wänden, Kerzen (1–4, angezündet und aus), Kuchen mit Kerze, einem Becken mit Leuchttintenfisch, einem leuchtenden und einem gewöhnlichen Schild in derselben Farbe, einem Leuchtrahmen neben einem Rahmen; draußen ein Blitzableiter auf einer Kupfersäule mit einer Lampe daneben.
+- **Handbuch:** Abschnitte „Leuchtflechte“ (Üppige Höhlen), „Blitzableiter“ (Wetter), „Leuchttintenfische“ (Wesen); Beschreibungen aller neuen Blöcke und Items; `docs/handbook` neu erzeugt.
+- **Tests:** `test_glow_and_candles` (Flechte setzen und abfallen, Knochenmehl, Kerzen stapeln, anzünden, löschen, Licht, Kuchen mit Kerze, Leuchttinte, Leuchtrahmen, Blitzableiter mit Umleitung und Signal), `test_glow_lichen` (Erzeugung in Version 4 mit festen Seeds und einem Zufalls-Seed, keine in Version 3, gleich bei jeder Erzeugung).

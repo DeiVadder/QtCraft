@@ -59,6 +59,10 @@ void ItemReader::parseBlockUses()
     m_item.carves = m_reader.boolean(u"carves"_s, false);
     m_item.strips = m_reader.boolean(u"strips"_s, false);
     m_item.dye = m_reader.string(u"dye"_s);
+    m_item.signInk = m_reader.string(u"signInk"_s);
+    if (!m_item.signInk.isEmpty() && m_item.signInk != u"glow"_s && m_item.signInk != u"plain"_s) {
+        m_reader.fail(u"'signInk' must be glow or plain"_s);
+    }
     const QString dial = m_reader.string(u"dial"_s);
     if (dial == u"compass"_s) {
         m_item.dial = QcItemDial::Compass;

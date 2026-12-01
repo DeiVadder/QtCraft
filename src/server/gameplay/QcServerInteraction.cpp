@@ -231,8 +231,10 @@ bool QcServerInteraction::useClickedBlock(QcServerClient &client, QcBlockPos tar
         return true;
     }
 
-    // A dye colours a sign's text, else the sign opens its editor (decisions E-830, E-766).
-    if (QcBlockDyeing(m_state, m_parts.blocks, m_parts.sounds, m_parts.inventory).dyeSign(client, target, m_state.heldItem(client))
+    // A dye colours a sign's text, glow ink makes it glow, else the sign opens its editor
+    // (decisions E-830, E-1541, E-766).
+    QcBlockDyeing dyeing(m_state, m_parts.blocks, m_parts.sounds, m_parts.inventory);
+    if (dyeing.dyeSign(client, target, m_state.heldItem(client)) || dyeing.inkSign(client, target, m_state.heldItem(client))
         || QcServerSigns(m_state).openEditor(client, target)) {
         return true;
     }

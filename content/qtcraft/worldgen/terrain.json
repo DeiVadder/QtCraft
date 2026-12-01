@@ -215,5 +215,24 @@
             "minY": 2,
             "maxY": 27
         }
+    },
+    "lichen": {
+        "block": "glow_lichen",
+        "on": [
+            "stone",
+            "granite",
+            "tuff",
+            "deepslate",
+            "calcite"
+        ],
+        "minTries": 83,
+        "maxTries": 126,
+        "minY": 0,
+        "maxY": 255,
+        "depth": 13,
+        "range": 20,
+        "spread": 0.5,
+        "ceilings": true,
+        "walls": true
     }
 }

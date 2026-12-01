@@ -9,12 +9,14 @@
 #include "common/content/blockbehaviour/QcChorusDefinition.h"
 #include "common/content/blockbehaviour/QcDripstoneDefinition.h"
 #include "common/content/blockbehaviour/QcFireDefinition.h"
+#include "common/content/blockbehaviour/QcFlameDefinition.h"
 #include "common/content/blockbehaviour/QcLiquidDefinition.h"
 #include "common/content/blockbehaviour/QcSignalDefinition.h"
 #include "common/content/blockbehaviour/QcSinkingDefinition.h"
 #include "common/content/blockbehaviour/QcSpawnerDefinition.h"
 #include "common/content/blocks/QcAnchorDefinition.h"
 #include "common/content/blocks/QcBlockProperty.h"
+#include "common/content/blocks/QcBlockSupport.h"
 #include "common/content/blocks/QcGatewayDefinition.h"
 #include "common/content/blocks/QcItemDrop.h"
 #include "common/content/blocks/QcShapeCondition.h"
@@ -51,20 +53,6 @@ enum class QcRenderLayer : quint8 {
     Cutout,
     /*! Alpha-blended (e.g. water, glass). */
     Translucent,
-};
-
-/*! \brief What a block needs next to it to stay in place; without it, it breaks and drops. */
-enum class QcBlockSupport : quint8 {
-    None, // Needs nothing next to it.
-    /*! A full solid top face below (plants, floor torches). */
-    Below,
-    /*! A full solid face on the side its \c {attach} property names (torches, ladders). */
-    Attached,
-    /*! The frame of a portal it fills, or more of itself, in the plane of the frame
-        (QcPortalShapes::isHeld, decision E-1021). */
-    Portal,
-    /*! A full solid bottom face above, or more of itself (hanging plants, decision E-1044). */
-    Above,
 };
 
 /*! \brief How a placed block's \c {facing} follows the player's horizontal view direction. */
@@ -396,6 +384,8 @@ struct QcBlockDefinition
     /*! Bone meal, picking, tilting dripleaves and tilling of the lush caves' plants (decisions
         E-1498, E-1499). Server side only. */
     QcCavePlantDefinition cavePlant;
+    /*! A small flame in the state \c {lit} (candles and candle cakes, decision E-1537). */
+    QcFlameDefinition flame;
     /*! Ripening in stages (crops, stems) and being soil for them (farmland); server side only.
         \qcshared */
     QcCropDefinition crop;

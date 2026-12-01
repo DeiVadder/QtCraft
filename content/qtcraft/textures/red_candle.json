@@ -1,0 +1,8 @@
+{
+    "name": "red_candle",
+    "pattern": "noise",
+    "primary": "#a02822",
+    "secondary": "#701a16",
+    "variation": 0.05,
+    "seed": 15505
+}

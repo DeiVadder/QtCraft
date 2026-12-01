@@ -37,7 +37,7 @@ QList<QcSignTexts::Entry> QcSignTexts::savedOf(QcChunkPos pos) const
     entries.reserve(positions.size());
     for (const QcBlockPos &at : std::as_const(positions)) {
         const QcSignText::Text text = m_entries.value(at);
-        entries.append({at, text.lines, text.color});
+        entries.append({at, text.lines, text.color, text.glowing});
     }
     return entries;
 }
@@ -59,20 +59,26 @@ void QcSignTexts::restore(const QList<Entry> &entries, const QcChunk &chunk)
         if (isSign(block)) {
             const QcSignDefinition &sign = m_sign[static_cast<std::size_t>(block)];
             const QString color = QcSignText::colorOfDye(entry.color).value_or(QString());
-            put(entry.pos, {QcSignText::cleaned(entry.lines, sign.lines, sign.lineLength), color});
+            put(entry.pos, {QcSignText::cleaned(entry.lines, sign.lines, sign.lineLength), color, entry.glowing});
         }
     }
 }
 
 void QcSignTexts::set(QcBlockPos pos, const Lines &lines)
 {
-    put(pos, {lines, colorAt(pos)});
+    put(pos, {lines, colorAt(pos), glowingAt(pos)});
 }
 
 void QcSignTexts::setColor(QcBlockPos pos, const QString &color)
 {
     const Lines *lines = at(pos);
-    put(pos, {lines ? *lines : Lines{}, color});
+    put(pos, {lines ? *lines : Lines{}, color, glowingAt(pos)});
+}
+
+void QcSignTexts::setGlowing(QcBlockPos pos, bool glowing)
+{
+    const Lines *lines = at(pos);
+    put(pos, {lines ? *lines : Lines{}, colorAt(pos), glowing});
 }
 
 void QcSignTexts::put(QcBlockPos pos, const QcSignText::Text &text)
@@ -105,6 +111,12 @@ QString QcSignTexts::colorAt(QcBlockPos pos) const
 {
     const auto it = m_entries.constFind(pos);
     return it != m_entries.cend() ? it->color : QString();
+}
+
+bool QcSignTexts::glowingAt(QcBlockPos pos) const
+{
+    const auto it = m_entries.constFind(pos);
+    return it != m_entries.cend() && it->glowing;
 }
 
 QList<QcBlockPos> QcSignTexts::takeChanges()

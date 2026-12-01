@@ -213,7 +213,7 @@ QcEntityMesher::ItemLook item(const QcContentRegistry &content, QcItemId item)
     look.glint = definition.glint;
     const std::optional<QcBlockId> block = content.blockId(definition.placesBlock);
     if (block) {
-        look.glow = static_cast<float>(content.block(*block).lightLevel) / static_cast<float>(QcLightVolume::maxLevel);
+        look.glow = static_cast<float>(content.state(*block).light) / static_cast<float>(QcLightVolume::maxLevel);
     }
     if (block && content.block(*block).itemTexture.isEmpty() && !content.state(*block).boxes.isEmpty()
         && content.block(*block).renderLayer != QcRenderLayer::Invisible) {

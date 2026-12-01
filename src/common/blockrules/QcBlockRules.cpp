@@ -5,6 +5,7 @@
 
 #include "common/blockrules/QcChorusRules.h"
 #include "common/blockrules/QcDripstoneRules.h"
+#include "common/blockrules/QcMultifaceRules.h"
 #include "common/blockrules/QcPortalShapes.h"
 #include "common/blockrules/QcRails.h"
 #include "common/blockrules/QcSlabRules.h"
@@ -64,6 +65,7 @@ bool isSignalAttachment(const QcContentRegistry &content, QcBlockId attached)
     switch (definition.signal.kind) {
     case QcSignalKind::Lever:
     case QcSignalKind::Button:
+    case QcSignalKind::Rod:
     case QcSignalKind::Torch:
     case QcSignalKind::Dust:
         return true;
@@ -434,6 +436,10 @@ bool pairSupported(const QcBlockAccess &world, QcBlockPos pos, QcBlockId id)
     // Upper or lower half from the clicked face, or from the height of the hit on a side face.
     const bool upper = face == QcBlockFace::Down || (face != QcBlockFace::Up && aim.hit.y > 0.5);
 
+    // Glow lichen adds the clicked side to the cell in front (decision E-1535).
+    if (definition.support == QcBlockSupport::Faces) {
+        return QcMultifaceRules::placed(world, state, clicked, face);
+    }
     if (const std::optional<QcPlacedBlock> added = addedAmount(world, state, clicked, face)) {
         return added;
     }
@@ -504,6 +510,9 @@ QcBlockId connectedState(const QcBlockAccess &world, QcBlockPos pos, QcBlockId i
     if (definition.dripstone.isSpike()) {
         return QcDripstoneRules::connectedState(world, pos, id);
     }
+    if (definition.support == QcBlockSupport::Faces) {
+        return QcMultifaceRules::heldState(world, pos, id);
+    }
     if (definition.connectsTo.isEmpty()) {
         return id;
     }
@@ -571,6 +580,8 @@ bool isSupported(const QcBlockAccess &world, QcBlockPos pos, QcBlockId id)
     }
     case QcBlockSupport::Portal:
         return QcPortalShapes::isHeld(world, pos, id);
+    case QcBlockSupport::Faces:
+        return QcMultifaceRules::isHeld(world, pos, id);
     }
     return true;
 }

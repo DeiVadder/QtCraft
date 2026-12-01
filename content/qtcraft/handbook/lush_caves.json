@@ -8,7 +8,8 @@
         "azaleas",
         "vines",
         "dripleaves",
-        "axolotls"
+        "axolotls",
+        "lichen"
     ],
     "related": [
         "lush_caves",
@@ -28,6 +29,7 @@
         "big_dripleaf_stem",
         "small_dripleaf",
         "axolotl",
-        "axolotl_bucket"
+        "axolotl_bucket",
+        "glow_lichen"
     ]
 }

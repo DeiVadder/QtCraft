@@ -529,6 +529,10 @@ bool QcNaturalSpawner::ruleAllows(const QcServerWorld &world, SpawnPlace &place,
     if (rule.sky && place.skyLightIn(world) < QcLightEngine::maxLevel) {
         return false;
     }
+    // Glow squids only where no sky light reaches (decision E-1540).
+    if (rule.noSky && place.skyLightIn(world) > 0) {
+        return false;
+    }
     if (!lightOk || !m_chunks.spawnsInChunk(candidate.type, QcBlockPos{place.x, 0, place.z}.chunk(), rule.chunkChance, ruleIndex)
         || (!definition.flying && !definition.aquatic && !roomAbove(world, {place.x, place.floorY + 1, place.z}, definition.height))) {
         return false;

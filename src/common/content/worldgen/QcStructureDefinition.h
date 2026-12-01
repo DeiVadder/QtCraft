@@ -145,6 +145,8 @@ struct QcStructureDefinition
         /*! The colour of the text (QcSignText::Text::color, decision E-830); empty for the
             default. */
         QString color;
+        /*! Whether the text glows (QcSignText::Text::glowing, decision E-1541). */
+        bool glowing = false;
     };
 
     /*! \brief An item frame or painting hung when the world is made (decision E-797, the

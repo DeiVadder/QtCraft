@@ -1,0 +1,101 @@
+{
+    "name": "glow_lichen",
+    "parts": [
+        {
+            "when": {
+                "north": true
+            },
+            "boxes": [
+                [
+                    0,
+                    0,
+                    0,
+                    1,
+                    1,
+                    0.01
+                ]
+            ],
+            "collision": []
+        },
+        {
+            "when": {
+                "south": true
+            },
+            "boxes": [
+                [
+                    0,
+                    0,
+                    0.99,
+                    1,
+                    1,
+                    1
+                ]
+            ],
+            "collision": []
+        },
+        {
+            "when": {
+                "west": true
+            },
+            "boxes": [
+                [
+                    0,
+                    0,
+                    0,
+                    0.01,
+                    1,
+                    1
+                ]
+            ],
+            "collision": []
+        },
+        {
+            "when": {
+                "east": true
+            },
+            "boxes": [
+                [
+                    0.99,
+                    0,
+                    0,
+                    1,
+                    1,
+                    1
+                ]
+            ],
+            "collision": []
+        },
+        {
+            "when": {
+                "up": true
+            },
+            "boxes": [
+                [
+                    0,
+                    0.99,
+                    0,
+                    1,
+                    1,
+                    1
+                ]
+            ],
+            "collision": []
+        },
+        {
+            "when": {
+                "down": true
+            },
+            "boxes": [
+                [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0.01,
+                    1
+                ]
+            ],
+            "collision": []
+        }
+    ]
+}

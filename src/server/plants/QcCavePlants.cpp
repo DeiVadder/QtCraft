@@ -4,6 +4,7 @@
 #include "server/plants/QcCavePlants.h"
 
 #include "common/blockrules/QcBlockRules.h"
+#include "common/blockrules/QcMultifaceRules.h"
 #include "server/blocks/QcServerBlocks.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"
@@ -72,8 +73,21 @@ bool QcCavePlants::fertilize(QcBlockPos target, const QcBlockDefinition &block)
         return growSmallDripleaf(target, boneMeal);
     case QcBoneMealDefinition::Rule::Grow:
         return growBigDripleaf(target, block);
+    case QcBoneMealDefinition::Rule::Spread:
+        return spreadFaces(target);
     }
     return false;
+}
+
+bool QcCavePlants::spreadFaces(QcBlockPos target)
+{
+    const QcServerWorld &world = m_state.world();
+    const std::optional<QcBlockId> block = world.blockAt(target);
+    const std::optional<QcPlacedBlock> grew = block ? QcMultifaceRules::spread(world, target, *block, m_state.random().generate64()) : std::nullopt;
+    if (grew) {
+        m_blocks.setAndBroadcast(grew->pos, grew->block);
+    }
+    return grew.has_value();
 }
 
 bool QcCavePlants::spreadPatch(QcBlockPos target, const QcBoneMealDefinition &boneMeal)

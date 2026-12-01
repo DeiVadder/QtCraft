@@ -2,7 +2,7 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [Axolotl](#mob-qtcraft-axolotl) · [Bee](#mob-qtcraft-bee) · [Bristleboar](#mob-qtcraft-bristleboar) · [Caped mannequin](#mob-qtcraft-caped_mannequin) · [Cat](#mob-qtcraft-cat) · [Cave spider](#mob-qtcraft-cave_spider) · [Charred Hydra](#mob-qtcraft-charred_hydra) · [Charred Skeleton](#mob-qtcraft-charred_skeleton) · [Chicken](#mob-qtcraft-chicken) · [Cod](#mob-qtcraft-cod) · [Cow](#mob-qtcraft-cow) · [Dog](#mob-qtcraft-dog) · [Drowned](#mob-qtcraft-drowned) · [Ember Wraith](#mob-qtcraft-ember_wraith) · [Firefly](#mob-qtcraft-firefly) · [Goat](#mob-qtcraft-goat) · [Husk](#mob-qtcraft-husk) · [Iron golem](#mob-qtcraft-iron_golem) · [Kjut](#mob-qtcraft-kjut) · [Lava Wader](#mob-qtcraft-lava_wader) · [Little Kjut](#mob-qtcraft-kjut_child) · [Little Magma Slime](#mob-qtcraft-magma_slime_small) · [Magma Slime](#mob-qtcraft-magma_slime) · [Mannequin](#mob-qtcraft-mannequin) · [Ocelot](#mob-qtcraft-ocelot) · [Pig](#mob-qtcraft-pig) · [Rottusk](#mob-qtcraft-rottusk) · [Salmon](#mob-qtcraft-salmon) · [Sand golem](#mob-qtcraft-sand_golem) · [Screaming goat](#mob-qtcraft-screaming_goat) · [Shade Crystal](#mob-qtcraft-shade_crystal) · [Shade Dragon](#mob-qtcraft-shade_dragon) · [Shade Mite](#mob-qtcraft-shade_mite) · [Shadewalker](#mob-qtcraft-shadewalker) · [Sheep](#mob-qtcraft-sheep) · [Shellward](#mob-qtcraft-shellward) · [Silverfish](#mob-qtcraft-silverfish) · [Skeleton](#mob-qtcraft-skeleton) · [Slime](#mob-qtcraft-slime) · [Spider](#mob-qtcraft-spider) · [Squid](#mob-qtcraft-squid) · [Stray](#mob-qtcraft-stray) · [Tuskling](#mob-qtcraft-tuskling) · [Tuskling Bruiser](#mob-qtcraft-tuskling_bruiser) · [Villager](#mob-qtcraft-villager) · [Wailer](#mob-qtcraft-wailer) · [Witch](#mob-qtcraft-witch) · [Wolf](#mob-qtcraft-wolf) · [Zombie](#mob-qtcraft-zombie)
+**QtCraft:** [Axolotl](#mob-qtcraft-axolotl) · [Bee](#mob-qtcraft-bee) · [Bristleboar](#mob-qtcraft-bristleboar) · [Caped mannequin](#mob-qtcraft-caped_mannequin) · [Cat](#mob-qtcraft-cat) · [Cave spider](#mob-qtcraft-cave_spider) · [Charred Hydra](#mob-qtcraft-charred_hydra) · [Charred Skeleton](#mob-qtcraft-charred_skeleton) · [Chicken](#mob-qtcraft-chicken) · [Cod](#mob-qtcraft-cod) · [Cow](#mob-qtcraft-cow) · [Dog](#mob-qtcraft-dog) · [Drowned](#mob-qtcraft-drowned) · [Ember Wraith](#mob-qtcraft-ember_wraith) · [Firefly](#mob-qtcraft-firefly) · [Glow squid](#mob-qtcraft-glow_squid) · [Goat](#mob-qtcraft-goat) · [Husk](#mob-qtcraft-husk) · [Iron golem](#mob-qtcraft-iron_golem) · [Kjut](#mob-qtcraft-kjut) · [Lava Wader](#mob-qtcraft-lava_wader) · [Little Kjut](#mob-qtcraft-kjut_child) · [Little Magma Slime](#mob-qtcraft-magma_slime_small) · [Magma Slime](#mob-qtcraft-magma_slime) · [Mannequin](#mob-qtcraft-mannequin) · [Ocelot](#mob-qtcraft-ocelot) · [Pig](#mob-qtcraft-pig) · [Rottusk](#mob-qtcraft-rottusk) · [Salmon](#mob-qtcraft-salmon) · [Sand golem](#mob-qtcraft-sand_golem) · [Screaming goat](#mob-qtcraft-screaming_goat) · [Shade Crystal](#mob-qtcraft-shade_crystal) · [Shade Dragon](#mob-qtcraft-shade_dragon) · [Shade Mite](#mob-qtcraft-shade_mite) · [Shadewalker](#mob-qtcraft-shadewalker) · [Sheep](#mob-qtcraft-sheep) · [Shellward](#mob-qtcraft-shellward) · [Silverfish](#mob-qtcraft-silverfish) · [Skeleton](#mob-qtcraft-skeleton) · [Slime](#mob-qtcraft-slime) · [Spider](#mob-qtcraft-spider) · [Squid](#mob-qtcraft-squid) · [Stray](#mob-qtcraft-stray) · [Tuskling](#mob-qtcraft-tuskling) · [Tuskling Bruiser](#mob-qtcraft-tuskling_bruiser) · [Villager](#mob-qtcraft-villager) · [Wailer](#mob-qtcraft-wailer) · [Witch](#mob-qtcraft-witch) · [Wolf](#mob-qtcraft-wolf) · [Zombie](#mob-qtcraft-zombie)
 
 ## QtCraft
 
@@ -355,6 +355,36 @@ Any solid block, glass and leaves too, or the surface of a liquid.
 **Appears in biomes**
 
 [Swamp](biomes.md#biome-qtcraft-swamp)
+
+### <a id="mob-qtcraft-glow_squid"></a>Glow squid
+
+A squid with a glowing skin that lives in dark water deep below the sea level, in caves and deep lakes where no light falls. It swims and flees like a squid and drops one to three glow ink sacs.
+
+| | |
+|---|---|
+| ID | `qtcraft:glow_squid` |
+| Behaviour | peaceful: wanders, flees when hurt |
+| Health | 10 health points |
+| Size | 0.8 m wide, 0.8 m tall |
+| Speed | 1 m/s walking, 3 m/s fleeing |
+| Appears | day and night |
+| Caves | also in caves at any time |
+| Spawn light | block light up to 0 |
+| Spawn height | up to y 46 |
+| Stays | never despawns and is saved with the world |
+| Group size | up to 4 |
+| Spawn weight | 10 |
+| Limit | all peaceful creatures together: 6 per player |
+| Glows | 15 of 15 |
+| Drops | [Glow ink sac](items.md#item-qtcraft-glow_ink_sac) (1–3×) |
+
+**Appears on**
+
+[Water](liquids.md#block-qtcraft-water)
+
+**Appears in biomes**
+
+All biomes.
 
 ### <a id="mob-qtcraft-goat"></a>Goat
 

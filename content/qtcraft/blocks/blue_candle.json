@@ -1,0 +1,68 @@
+{
+    "name": "blue_candle",
+    "sound": "wool",
+    "shape": "candle",
+    "render": "cutout",
+    "opaque": false,
+    "lightOpacity": 0,
+    "light": 3,
+    "hardness": 0.1,
+    "support": "below",
+    "drops": [
+        {
+            "item": "blue_candle",
+            "count": 1,
+            "when": {
+                "amount": "1"
+            }
+        },
+        {
+            "item": "blue_candle",
+            "count": 2,
+            "when": {
+                "amount": "2"
+            }
+        },
+        {
+            "item": "blue_candle",
+            "count": 3,
+            "when": {
+                "amount": "3"
+            }
+        },
+        {
+            "item": "blue_candle",
+            "count": 4,
+            "when": {
+                "amount": "4"
+            }
+        }
+    ],
+    "states": {
+        "amount": [
+            "1",
+            "2",
+            "3",
+            "4"
+        ],
+        "lit": [
+            false,
+            true
+        ]
+    },
+    "flame": {
+        "perAmount": true,
+        "cake": "blue_candle_cake"
+    },
+    "itemTexture": "blue_candle_item",
+    "textures": {
+        "all": "blue_candle",
+        "slots": {
+            "wick": "candle_wick",
+            "flame": "candle_flame"
+        }
+    },
+    "tags": [
+        "candles"
+    ]
+}

@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [#beacon_base](#tag-qtcraft-beacon_base) · [#beacon_payment](#tag-qtcraft-beacon_payment) · [#fire_resistant](#tag-qtcraft-fire_resistant) · [#flowers](#tag-qtcraft-flowers) · [#shell_boxes](#tag-qtcraft-shell_boxes) · [#snaps_goat_horn](#tag-qtcraft-snaps_goat_horn) · [#treads_powder_snow](#tag-qtcraft-treads_powder_snow) · [#wards_off_frost](#tag-qtcraft-wards_off_frost) · [#wooden_slabs](#tag-qtcraft-wooden_slabs) · [Beliebige Bretter](#tag-qtcraft-planks) · [Beliebige glasierte Terrakotta](#tag-qtcraft-glazed_terracotta) · [Beliebige Terrakotta](#tag-qtcraft-terracotta) · [Beliebige Wolle](#tag-qtcraft-wool) · [Beliebiger Chunk-Lader](#tag-qtcraft-chunk_loaders) · [Beliebiger Farbstoff](#tag-qtcraft-dyes) · [Beliebiger Pfeil](#tag-qtcraft-arrows) · [Beliebiger Stamm oder beliebiges Holz](#tag-qtcraft-logs) · [Beliebiges Bett](#tag-qtcraft-beds) · [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](#tag-qtcraft-stone_crafting_materials) · [Kohle oder Holzkohle](#tag-qtcraft-coals) · [Pfeil, den Unendlichkeit behält](#tag-qtcraft-infinite_arrows) · [Seelensand oder Seelenerde](#tag-qtcraft-soul_blocks)
+**QtCraft:** [#beacon_base](#tag-qtcraft-beacon_base) · [#beacon_payment](#tag-qtcraft-beacon_payment) · [#candles](#tag-qtcraft-candles) · [#fire_resistant](#tag-qtcraft-fire_resistant) · [#flowers](#tag-qtcraft-flowers) · [#shell_boxes](#tag-qtcraft-shell_boxes) · [#snaps_goat_horn](#tag-qtcraft-snaps_goat_horn) · [#treads_powder_snow](#tag-qtcraft-treads_powder_snow) · [#wards_off_frost](#tag-qtcraft-wards_off_frost) · [#wooden_slabs](#tag-qtcraft-wooden_slabs) · [Beliebige Bretter](#tag-qtcraft-planks) · [Beliebige glasierte Terrakotta](#tag-qtcraft-glazed_terracotta) · [Beliebige Terrakotta](#tag-qtcraft-terracotta) · [Beliebige Wolle](#tag-qtcraft-wool) · [Beliebiger Chunk-Lader](#tag-qtcraft-chunk_loaders) · [Beliebiger Farbstoff](#tag-qtcraft-dyes) · [Beliebiger Pfeil](#tag-qtcraft-arrows) · [Beliebiger Stamm oder beliebiges Holz](#tag-qtcraft-logs) · [Beliebiges Bett](#tag-qtcraft-beds) · [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](#tag-qtcraft-stone_crafting_materials) · [Kohle oder Holzkohle](#tag-qtcraft-coals) · [Pfeil, den Unendlichkeit behält](#tag-qtcraft-infinite_arrows) · [Seelensand oder Seelenerde](#tag-qtcraft-soul_blocks)
 
 ## QtCraft
 
@@ -29,6 +29,18 @@ Rezepte, die diese Gruppe verlangen, nehmen jedes ihrer Items.
 **Items dieser Gruppe**
 
 [Diamant](items.md#item-qtcraft-diamond), [Eisenbarren](items.md#item-qtcraft-iron_ingot), [Goldbarren](items.md#item-qtcraft-gold_ingot), [Netheritbarren](items.md#item-qtcraft-netherite_ingot), [Smaragd](items.md#item-qtcraft-emerald)
+
+### <a id="tag-qtcraft-candles"></a>#candles
+
+Rezepte, die diese Gruppe verlangen, nehmen jedes ihrer Items.
+
+| | |
+|---|---|
+| ID | `#qtcraft:candles` |
+
+**Items dieser Gruppe**
+
+[Blaue Kerze](blocks.md#block-qtcraft-blue_candle), [Braune Kerze](blocks.md#block-qtcraft-brown_candle), [Gelbe Kerze](blocks.md#block-qtcraft-yellow_candle), [Graue Kerze](blocks.md#block-qtcraft-gray_candle), [Grüne Kerze](blocks.md#block-qtcraft-green_candle), [Hellblaue Kerze](blocks.md#block-qtcraft-light_blue_candle), [Hellgraue Kerze](blocks.md#block-qtcraft-light_gray_candle), [Hellgrüne Kerze](blocks.md#block-qtcraft-lime_candle), [Kerze](blocks.md#block-qtcraft-candle), [Magentafarbene Kerze](blocks.md#block-qtcraft-magenta_candle), [Orangefarbene Kerze](blocks.md#block-qtcraft-orange_candle), [Rosafarbene Kerze](blocks.md#block-qtcraft-pink_candle), [Rote Kerze](blocks.md#block-qtcraft-red_candle), [Schwarze Kerze](blocks.md#block-qtcraft-black_candle), [Türkise Kerze](blocks.md#block-qtcraft-cyan_candle), [Violette Kerze](blocks.md#block-qtcraft-purple_candle), [Weiße Kerze](blocks.md#block-qtcraft-white_candle)
 
 ### <a id="tag-qtcraft-fire_resistant"></a>#fire_resistant
 

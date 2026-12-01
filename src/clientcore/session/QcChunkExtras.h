@@ -58,7 +58,7 @@ public:
     /*! Takes the text and colour of a sign from \a message; a blank sign is forgotten. */
     void setSign(const QcMsg::SignText &message)
     {
-        const QcSignText::Text text{message.lines, message.color};
+        const QcSignText::Text text{message.lines, message.color, message.glowing};
         if (QcSignText::isBlank(text)) {
             m_signGeneration += m_signs.remove(message.pos) ? 1 : 0;
             return;

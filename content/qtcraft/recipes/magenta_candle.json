@@ -1,0 +1,11 @@
+{
+    "name": "magenta_candle",
+    "type": "shapeless",
+    "ingredients": [
+        "candle",
+        "magenta_dye"
+    ],
+    "result": {
+        "item": "magenta_candle"
+    }
+}

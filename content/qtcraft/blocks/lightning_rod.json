@@ -1,0 +1,32 @@
+{
+    "name": "lightning_rod",
+    "sound": "metal",
+    "shape": "lightning_rod",
+    "render": "cutout",
+    "opaque": false,
+    "lightOpacity": 0,
+    "hardness": 3.0,
+    "tool": "pickaxe",
+    "states": {
+        "attach": [
+            "floor",
+            "ceiling",
+            "north",
+            "east",
+            "south",
+            "west"
+        ],
+        "powered": [
+            false,
+            true
+        ]
+    },
+    "signal": {
+        "type": "rod",
+        "pulseTicks": 8
+    },
+    "itemTexture": "lightning_rod_item",
+    "textures": {
+        "all": "lightning_rod"
+    }
+}

@@ -36,6 +36,8 @@ public:
         Lines lines;
         /*! QcSignText::Text::color: empty for the default. */
         QString color;
+        /*! QcSignText::Text::glowing (decision E-1541). */
+        bool glowing = false;
 
         bool operator==(const Entry &) const = default;
     };
@@ -63,11 +65,16 @@ public:
     /*! Sets the \a color of the text of the sign at \a pos (QcSignText::colorOfDye) and keeps its
         lines; the caller checked the block. A changed colour is announced to the clients. */
     void setColor(QcBlockPos pos, const QString &color);
+    /*! Makes the text of the sign at \a pos glow or not (glow ink, decision E-1541) and keeps its
+        lines and colour; the caller checked the block. A change is announced to the clients. */
+    void setGlowing(QcBlockPos pos, bool glowing);
 
     /*! Returns the lines at \a pos; null for a sign without an entry. */
     const Lines *at(QcBlockPos pos) const;
     /*! Returns the colour of the text at \a pos; empty for the default. */
     QString colorAt(QcBlockPos pos) const;
+    /*! Returns whether the text at \a pos glows. */
+    bool glowingAt(QcBlockPos pos) const;
     /*! Returns whether the sign at \a pos has an entry. */
     bool contains(QcBlockPos pos) const { return m_entries.contains(pos); }
     /*! Returns the number of entries. */

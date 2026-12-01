@@ -187,11 +187,21 @@ void append(QcEntityMesh &mesh, const QcClientEntity &entity, const QcContentReg
     if (!hangs) {
         return;
     }
+    const QcEntityLight shown = lightOf(entity, content, light);
     if (entity.hanging.type == QcHangingType::ItemFrame) {
-        appendFrame(mesh, entity, content, light, uv);
+        appendFrame(mesh, entity, content, shown, uv);
     } else if (entity.hanging.motif < hangs->motifs.size()) {
-        appendPainting(mesh, entity, *hangs, light, uv);
+        appendPainting(mesh, entity, *hangs, shown, uv);
     }
+}
+
+QcEntityLight lightOf(const QcClientEntity &entity, const QcContentRegistry &content, QcEntityLight light)
+{
+    if (!entity.isHanging() || !content.isValidItem(entity.held)) {
+        return light;
+    }
+    const std::optional<QcHangingDefinition> &hangs = content.item(entity.held).hangs;
+    return hangs && hangs->glow ? QcEntityLight{light.sky, 1.0f} : light;
 }
 
 } // namespace QcHangingMesher

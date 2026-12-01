@@ -93,6 +93,9 @@ public:
     /*! Returns the loaded daylight sensors (decision E-982): every chunk that arrives or leaves and
         every block set keeps them up to date, so that reading them scans no chunk. */
     const QcBlockIndex &daylightSensors() const { return m_daylightSensors; }
+    /*! Returns the loaded lightning rods (decision E-1543), kept like the daylight sensors:
+        lightning looks for one near where it strikes. */
+    const QcBlockIndex &lightningRods() const { return m_lightningRods; }
     /*! Returns the burning fires of the loaded chunks and their next steps (decision E-392),
         kept in step with every block set here and every chunk that arrives, leaves or is
         generated again. */
@@ -269,6 +272,8 @@ private:
     QcBlockIndex m_hoppers;
     // NOLINT(qc-member-access): the sensors' index, built in the constructor, kept by noteSections, forgetSections and setBlock, read only through daylightSensors().
     QcBlockIndex m_daylightSensors;
+    // NOLINT(qc-member-access): the rods' index, built in the constructor, kept by noteSections, forgetSections and setBlock, read only through lightningRods().
+    QcBlockIndex m_lightningRods;
     QcChunkLinks m_links;
     QcChunkLoaders m_loaders;
     // Refers to the generator, which lives as long as the world.

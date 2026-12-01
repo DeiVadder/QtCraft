@@ -23,3 +23,4 @@ qc_add_test(test_dirt_paths SOURCES items/test_dirt_paths.cpp fixtures/QcServerT
 qc_add_test(test_building SOURCES items/test_building.cpp LIBRARIES qc_server TIMEOUT 300)
 qc_add_test(test_signs SOURCES items/test_signs.cpp fixtures/QcPlayerUseFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server qc_clientcore TIMEOUT 180)
 qc_add_test(test_sign_colours SOURCES items/test_sign_colours.cpp fixtures/QcPlayerUseFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server qc_clientcore TIMEOUT 180)
+qc_add_test(test_glow_and_candles SOURCES items/test_glow_and_candles.cpp fixtures/QcPlayerUseFixture.h fixtures/QcCircuitFixture.h fixtures/QcServerTestFixture.h LIBRARIES qc_server TIMEOUT 180)

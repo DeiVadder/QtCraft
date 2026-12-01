@@ -82,6 +82,9 @@ struct QcHangingDefinition
     QList<QcPaintingMotif> motifs;
     /*! Paintings only: the texture of its back and edges. */
     QString back;
+    /*! Item frames only: drawn in full light wherever it hangs (\c {"glow"}, the glow item
+        frame, decision E-1542). */
+    bool glow = false;
 
     bool operator==(const QcHangingDefinition &) const = default;
 };

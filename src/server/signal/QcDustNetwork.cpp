@@ -18,6 +18,7 @@ bool connectsSideways(QcSignalState state, QcBlockFace towards)
     switch (state.kind) {
     case QcSignalKind::Lever:
     case QcSignalKind::Button:
+    case QcSignalKind::Rod:
     case QcSignalKind::Plate:
     case QcSignalKind::Torch:
     case QcSignalKind::Comparator:

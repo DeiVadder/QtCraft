@@ -10,6 +10,7 @@
 #include "common/content/worldgen/QcCaveBiomeParser.h"
 #include "common/content/worldgen/QcCoastalTowerParser.h"
 #include "common/content/worldgen/QcGeodeParser.h"
+#include "common/content/worldgen/QcLichenParser.h"
 #include "common/content/worldgen/QcStrongholdParser.h"
 #include "common/content/worldgen/QcVegetationParser.h"
 #include "common/core/QcWorldConstants.h"
@@ -608,6 +609,29 @@ QcColdEdgeSettings parseFreezing(QcJsonFieldReader &reader, const QString &packN
     return edges;
 }
 
+// The rock, ore veins, lichen and geodes of the caves (overworld version 4) added to `settings`.
+[[nodiscard]] QcTerrainSettings withCaveFeatures(QcJsonFieldReader &reader, const QString &packNamespace, QcTerrainSettings settings)
+{
+    reader.nestedObject(u"deepslate"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
+        settings.deepslate = parseDeepslate(nested, packNamespace);
+    });
+    reader.nestedObject(u"oreVeins"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &veins) {
+        veins.nestedObject(u"positive"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
+            settings.positiveVeins = parseOreVein(nested, packNamespace);
+        });
+        veins.nestedObject(u"negative"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
+            settings.negativeVeins = parseOreVein(nested, packNamespace);
+        });
+    });
+    reader.nestedObject(u"lichen"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
+        settings.lichen = QcLichenParser::parseLichen(nested, packNamespace);
+    });
+    reader.nestedObject(u"geodes"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
+        settings.geodes = QcGeodeParser::parseGeodes(nested, packNamespace);
+    });
+    return settings;
+}
+
 } // namespace
 
 [[nodiscard]] QcResult<QcTerrainSettings> parseTerrainSettings(const QJsonObject &json, const QString &packNamespace)
@@ -650,21 +674,7 @@ QcColdEdgeSettings parseFreezing(QcJsonFieldReader &reader, const QString &packN
     reader.nestedObject(u"strongholds"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
         settings.strongholds = QcStrongholdParser::parseStrongholds(nested, packNamespace);
     });
-    reader.nestedObject(u"deepslate"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
-        settings.deepslate = parseDeepslate(nested, packNamespace);
-    });
-    reader.nestedObject(u"oreVeins"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &veins) {
-        veins.nestedObject(u"positive"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
-            settings.positiveVeins = parseOreVein(nested, packNamespace);
-        });
-        veins.nestedObject(u"negative"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
-            settings.negativeVeins = parseOreVein(nested, packNamespace);
-        });
-    });
-
-    reader.nestedObject(u"geodes"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
-        settings.geodes = QcGeodeParser::parseGeodes(nested, packNamespace);
-    });
+    settings = withCaveFeatures(reader, packNamespace, settings);
 
     if (settings.stoneBlock.isEmpty() || settings.waterBlock.isEmpty()) {
         reader.fail(u"'stone' and 'water' are required"_s);

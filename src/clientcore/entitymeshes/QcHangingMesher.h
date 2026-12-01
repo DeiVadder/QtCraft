@@ -26,6 +26,10 @@ namespace QcHangingMesher {
 void append(QcEntityMesh &mesh, const QcClientEntity &entity, const QcContentRegistry &content, QcEntityLight light,
             const QcEntityMesher::UvLookup &uv);
 
+/*! Returns the light the hanging \a entity is drawn in where the world gives \a light: full block
+    light for one whose item glows (a glow item frame, QcHangingDefinition::glow, decision
+    E-1542), else \a light. Items of \a content. */
+[[nodiscard]] QcEntityLight lightOf(const QcClientEntity &entity, const QcContentRegistry &content, QcEntityLight light);
 /*! Returns the id of the filled map the item frame \a entity shows (items of \a content); unset
     for anything else. */
 [[nodiscard]] std::optional<quint32> framedMap(const QcClientEntity &entity, const QcContentRegistry &content);

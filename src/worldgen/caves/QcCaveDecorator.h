@@ -5,6 +5,7 @@
 
 #include "common/content/blocks/QcBlockDefinition.h"
 #include "worldgen/caves/QcCaveBiomes.h"
+#include "worldgen/caves/QcGlowLichen.h"
 #include "worldgen/terrain/QcNoise.h"
 
 #include <QHash>
@@ -19,7 +20,8 @@ class QcTerrainColumnGrid;
     and ceilings of the caves of a chunk (decision E-1495), after the caves, their liquids, the
     dungeons and the mine shafts: moss and its plants on the floors, moss with cave vines and spore
     blossoms on the ceilings, patches of clay with pools and dripleaves, as the role model's
-    vegetation patches of the lush caves.
+    vegetation patches of the lush caves. Before them the glow lichen grows in every cave from
+    generator version 4 on (QcGlowLichen, decision E-1536).
 
     Each cell decides by noise and random values of its position alone, so a chunk decorates the
     same whatever its neighbours hold; a pool keeps off the chunk's border. Deterministic per seed
@@ -30,6 +32,8 @@ public:
     /*! Decorates with the cave biomes of \a content found by \a biomes, from \a seed. */
     QcCaveDecorator(const QcContentRegistry &content, const QcCaveBiomes &biomes, quint64 seed);
 
+    /*! Sets the world generator version to \a version (the glow lichen's). */
+    void setVersion(int version) { m_lichen.setVersion(version); }
     /*! Decorates the caves of \a chunk, whose terrain \a columns tell the cave biomes. */
     void decorate(QcChunk &chunk, const QcTerrainColumnGrid &columns) const;
 
@@ -98,4 +102,5 @@ private:
     QcNoise m_ceilingNoise;
     QcNoise m_clayNoise;
     QcNoise m_poolNoise;
+    QcGlowLichen m_lichen;
 };

@@ -14,9 +14,11 @@ namespace QcBlockEntityFormat {
 /*! The version every table and every entry without a version of its own writes. \qcshared */
 inline constexpr quint16 tableVersion = 1;
 inline constexpr quint16 entryVersion = 1;
-/*! Signs write version 2: the colour of the text after the lines (decision E-830). Older readers
-    keep it as the tail of a newer version. */
-inline constexpr quint16 signEntryVersion = 2;
+/*! Signs from version 2 on: the colour of the text after the lines (decision E-830). */
+inline constexpr quint16 signColorVersion = 2;
+/*! Signs write version 3: whether the text glows after the colour (decision E-1541). Older
+    readers keep it as the tail of a newer version. */
+inline constexpr quint16 signEntryVersion = 3;
 /*! Containers and machines write version 2: their custom name after the fields (decision E-873).
     Older readers keep it as the tail of a newer version; version 1 entries have no name. */
 inline constexpr quint16 namedEntryVersion = 2;

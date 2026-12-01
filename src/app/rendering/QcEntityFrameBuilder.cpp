@@ -643,7 +643,8 @@ std::shared_ptr<QcEntityMesh> QcEntityFrameBuilder::buildFramedMaps(const Entity
     mesh->origin = origin;
     for (const Framed &each : std::as_const(framed)) {
         const QRectF tile = m_framedMaps.place(each.id, maps);
-        QcHangingMesher::appendFramedMap(*mesh, each.entity->hanging, tile, entityLight(frame.world, each.entity->position));
+        const QcEntityLight light = QcHangingMesher::lightOf(*each.entity, frame.content, entityLight(frame.world, each.entity->position));
+        QcHangingMesher::appendFramedMap(*mesh, each.entity->hanging, tile, light);
     }
     return mesh;
 }

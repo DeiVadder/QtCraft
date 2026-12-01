@@ -27,6 +27,9 @@ struct QcBoneMealDefinition
         Dripleaf,
         /*! The dripleaf grows one block taller ("grow", a big dripleaf). */
         Grow,
+        /*! A block of faces grows a side into its cell, the next cell on the same plane or around
+            the corner ("spread", glow lichen, QcMultifaceRules::spread, decision E-1535). */
+        Spread,
     };
 
     /*! What bone meal does (\c {"rule"}); \c {None} leaves the block as it is. */

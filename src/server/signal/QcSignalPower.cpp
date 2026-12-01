@@ -14,7 +14,7 @@ bool isSource(QcSignalKind kind)
     return kind == QcSignalKind::Lever || kind == QcSignalKind::Button || kind == QcSignalKind::Plate || kind == QcSignalKind::Torch
            || kind == QcSignalKind::Repeater || kind == QcSignalKind::Comparator || kind == QcSignalKind::Observer
            || kind == QcSignalKind::Constant || kind == QcSignalKind::Target || kind == QcSignalKind::Daylight
-           || kind == QcSignalKind::Hook || kind == QcSignalKind::Viewers;
+           || kind == QcSignalKind::Hook || kind == QcSignalKind::Viewers || kind == QcSignalKind::Rod;
 }
 
 // Whether dust points at the horizontal side `towards`: a line or arm on that side, or a lone dot,
@@ -48,6 +48,7 @@ int QcSignalPower::directPower(QcSignalState state, QcBlockFace towards)
     switch (state.kind) {
     case QcSignalKind::Lever:
     case QcSignalKind::Button:
+    case QcSignalKind::Rod:
     case QcSignalKind::Plate:
     case QcSignalKind::Constant:
     case QcSignalKind::Target:
@@ -77,6 +78,7 @@ int QcSignalPower::strongPower(QcSignalState state, QcBlockFace towards)
     switch (state.kind) {
     case QcSignalKind::Lever:
     case QcSignalKind::Button:
+    case QcSignalKind::Rod:
     case QcSignalKind::Hook:
     case QcSignalKind::Repeater:
     case QcSignalKind::Comparator:
@@ -176,6 +178,7 @@ QcSignalPower::Positions QcSignalPower::targets(QcBlockPos pos, QcSignalState st
     switch (state.kind) {
     case QcSignalKind::Lever:
     case QcSignalKind::Button:
+    case QcSignalKind::Rod:
     case QcSignalKind::Hook:
     case QcSignalKind::Repeater:
     case QcSignalKind::Comparator:

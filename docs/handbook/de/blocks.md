@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Ackerboden](#block-qtcraft-farmland) · [Aktivierungsschiene](#block-qtcraft-activator_rail) · [Amboss](#block-qtcraft-anvil) · [Amethystblock](#block-qtcraft-amethyst_block) · [Amethysthaufen](#block-qtcraft-amethyst_cluster) · [Angeschlagener Amboss](#block-qtcraft-chipped_anvil) · [Antiker Schrott](#block-qtcraft-ancient_debris) · [Antriebsschiene](#block-qtcraft-powered_rail) · [Azalee](#block-qtcraft-azalea) · [Azaleenlaub](#block-qtcraft-azalea_leaves) · [Basalt](#block-qtcraft-basalt) · [Befallene Steinziegel](#block-qtcraft-infested_stone_bricks) · [Befallener Bruchstein](#block-qtcraft-infested_cobblestone) · [Befallener Stein](#block-qtcraft-infested_stone) · [Bemooste Steinziegel](#block-qtcraft-mossy_stone_bricks) · [Bemooster Bruchstein](#block-qtcraft-mossy_cobblestone) · [Beschädigter Amboss](#block-qtcraft-damaged_anvil) · [Bett](#block-qtcraft-bed) · [Bienennest](#block-qtcraft-bee_nest) · [Bienenstock](#block-qtcraft-beehive) · [Birkenbretter](#block-qtcraft-birch_planks) · [Birkenfalltür](#block-qtcraft-birch_trapdoor) · [Birkenholz](#block-qtcraft-birch_wood) · [Birkenlaub](#block-qtcraft-birch_leaves) · [Birkenschild](#block-qtcraft-birch_sign) · [Birkensetzling](#block-qtcraft-birch_sapling) · [Birkenstamm](#block-qtcraft-birch_log) · [Birkentür](#block-qtcraft-birch_door) · [Blaue glasierte Terrakotta](#block-qtcraft-blue_glazed_terracotta) · [Blaue Glasscheibe](#block-qtcraft-blue_stained_glass_pane) · [Blaue Orchidee](#block-qtcraft-blue_orchid) · [Blaue Schalenkiste](#block-qtcraft-blue_shell_box) · [Blaue Terrakotta](#block-qtcraft-blue_terracotta) · [Blaue Wolle](#block-qtcraft-blue_wool) · [Blauer Beton](#block-qtcraft-blue_concrete) · [Blaues Betonpulver](#block-qtcraft-blue_concrete_powder) · [Blaues Bett](#block-qtcraft-blue_bed) · [Blaues Eis](#block-qtcraft-blue_ice) · [Blaues Glas](#block-qtcraft-blue_stained_glass) · [Blühende Azalee](#block-qtcraft-flowering_azalea) · [Blühendes Azaleenlaub](#block-qtcraft-flowering_azalea_leaves) · [Blumentopf](#block-qtcraft-flower_pot) · [Braune glasierte Terrakotta](#block-qtcraft-brown_glazed_terracotta) · [Braune Glasscheibe](#block-qtcraft-brown_stained_glass_pane) · [Braune Schalenkiste](#block-qtcraft-brown_shell_box) · [Braune Terrakotta](#block-qtcraft-brown_terracotta) · [Braune Wolle](#block-qtcraft-brown_wool) · [Brauner Beton](#block-qtcraft-brown_concrete) · [Brauner Pilz](#block-qtcraft-brown_mushroom) · [Braunes Betonpulver](#block-qtcraft-brown_concrete_powder) · [Braunes Bett](#block-qtcraft-brown_bed) · [Braunes Glas](#block-qtcraft-brown_stained_glass) · [Braustand](#block-qtcraft-brewing_stand) · [Bruchstein](#block-qtcraft-cobblestone) · [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) · [Bücherregal](#block-qtcraft-bookshelf) · [Calcit](#block-qtcraft-calcite) · [Chorusblüte](#block-qtcraft-chorus_flower) · [Choruspflanze](#block-qtcraft-chorus_plant) · [Chunk-Lader](#block-qtcraft-chunk_loader) · [Diamantblock](#block-qtcraft-diamond_block) · [Diamanterz](#block-qtcraft-diamond_ore) · [Drachenkopf](#block-qtcraft-dragon_head) · [Dschungelfalltür](#block-qtcraft-jungle_trapdoor) · [Dschungelholz](#block-qtcraft-jungle_wood) · [Dschungelholzbretter](#block-qtcraft-jungle_planks) · [Dschungellaub](#block-qtcraft-jungle_leaves) · [Dschungelschild](#block-qtcraft-jungle_sign) · [Dschungelsetzling](#block-qtcraft-jungle_sapling) · [Dschungelstamm](#block-qtcraft-jungle_log) · [Dschungeltür](#block-qtcraft-jungle_door) · [Eichenbretter](#block-qtcraft-oak_planks) · [Eichenfalltür](#block-qtcraft-oak_trapdoor) · [Eichenholz](#block-qtcraft-oak_wood) · [Eichenholzdruckplatte](#block-qtcraft-oak_pressure_plate) · [Eichenholzknopf](#block-qtcraft-oak_button) · [Eichenlaub](#block-qtcraft-oak_leaves) · [Eichenschild](#block-qtcraft-oak_sign) · [Eichensetzling](#block-qtcraft-oak_sapling) · [Eichenstamm](#block-qtcraft-oak_log) · [Eichentür](#block-qtcraft-oak_door) · [Eis](#block-qtcraft-ice) · [Eisenblock](#block-qtcraft-iron_block) · [Eisenerz](#block-qtcraft-iron_ore) · [Eisenfalltür](#block-qtcraft-iron_trapdoor) · [Eisengitter](#block-qtcraft-iron_bars) · [Eisentür](#block-qtcraft-iron_door) · [Endportal](#block-qtcraft-end_portal) · [Endportalrahmen](#block-qtcraft-end_portal_frame) · [Endstab](#block-qtcraft-end_rod) · [Endstein](#block-qtcraft-end_stone) · [Endsteinziegel](#block-qtcraft-end_stone_bricks) · [Endtransitportal](#block-qtcraft-end_gateway) · [Entkoppelter klebriger Signalkolben](#block-qtcraft-decoupled_sticky_signal_piston) · [Entkoppelter Signalkolben](#block-qtcraft-decoupled_signal_piston) · [Entkoppelter Signalspender](#block-qtcraft-decoupled_signal_dispenser) · [Entkoppelter Signalwerfer](#block-qtcraft-decoupled_signal_dropper) · [Entrindete karmesinhyphen](#block-qtcraft-stripped_crimson_hyphae) · [Entrindete wirrhyphen](#block-qtcraft-stripped_warped_hyphae) · [Entrindeter Birkenstamm](#block-qtcraft-stripped_birch_log) · [Entrindeter Dschungelstamm](#block-qtcraft-stripped_jungle_log) · [Entrindeter Eichenstamm](#block-qtcraft-stripped_oak_log) · [Entrindeter Fichtenstamm](#block-qtcraft-stripped_spruce_log) · [Entrindeter Karmesinstamm](#block-qtcraft-stripped_crimson_stem) · [Entrindeter Kirschstamm](#block-qtcraft-stripped_cherry_log) · [Entrindeter wirrstamm](#block-qtcraft-stripped_warped_stem) · [Entrindetes Birkenholz](#block-qtcraft-stripped_birch_wood) · [Entrindetes Dschungelholz](#block-qtcraft-stripped_jungle_wood) · [Entrindetes Eichenholz](#block-qtcraft-stripped_oak_wood) · [Entrindetes Fichtenholz](#block-qtcraft-stripped_spruce_wood) · [Entrindetes Kirschholz](#block-qtcraft-stripped_cherry_wood) · [Erde](#block-qtcraft-dirt) · [Erloschenes Lagerfeuer](#block-qtcraft-unlit_campfire) · [Fackel](#block-qtcraft-torch) · [Fallentruhe](#block-qtcraft-trapped_chest) · [Farn](#block-qtcraft-fern) · [Fass](#block-qtcraft-barrel) · [Feuer](#block-qtcraft-fire) · [Fichtenbretter](#block-qtcraft-spruce_planks) · [Fichtenfalltür](#block-qtcraft-spruce_trapdoor) · [Fichtenholz](#block-qtcraft-spruce_wood) · [Fichtennadeln](#block-qtcraft-spruce_leaves) · [Fichtenschild](#block-qtcraft-spruce_sign) · [Fichtensetzling](#block-qtcraft-spruce_sapling) · [Fichtenstamm](#block-qtcraft-spruce_log) · [Fichtentür](#block-qtcraft-spruce_door) · [Gelbe glasierte Terrakotta](#block-qtcraft-yellow_glazed_terracotta) · [Gelbe Glasscheibe](#block-qtcraft-yellow_stained_glass_pane) · [Gelbe Schalenkiste](#block-qtcraft-yellow_shell_box) · [Gelbe Terrakotta](#block-qtcraft-yellow_terracotta) · [Gelbe Wolle](#block-qtcraft-yellow_wool) · [Gelber Beton](#block-qtcraft-yellow_concrete) · [Gelbes Betonpulver](#block-qtcraft-yellow_concrete_powder) · [Gelbes Bett](#block-qtcraft-yellow_bed) · [Gelbes Glas](#block-qtcraft-yellow_stained_glass) · [Gemeißelte Netherziegel](#block-qtcraft-chiseled_nether_bricks) · [Gemeißelte Steinziegel](#block-qtcraft-chiseled_stone_bricks) · [Gemeißelter polierter Schwarzstein](#block-qtcraft-chiseled_polished_blackstone) · [Gemeißelter Quarzblock](#block-qtcraft-chiseled_quartz_block) · [Gemeißelter Sandstein](#block-qtcraft-carved_sandstone) · [Gemeißelter Tiefenschiefer](#block-qtcraft-chiseled_deepslate) · [Geschnittener Sandstein](#block-qtcraft-cut_sandstone) · [Geschnitzter Kürbis](#block-qtcraft-carved_pumpkin) · [Gestampfter Schlamm](#block-qtcraft-packed_mud) · [Getöntes Glas](#block-qtcraft-tinted_glass) · [Glas](#block-qtcraft-glass) · [Glasscheibe](#block-qtcraft-glass_pane) · [Glatter Basalt](#block-qtcraft-smooth_basalt) · [Glatter Quarzblock](#block-qtcraft-smooth_quartz) · [Glatter Sandstein](#block-qtcraft-smooth_sandstone) · [Glatter Stein](#block-qtcraft-smooth_stone) · [Glattstein](#block-qtcraft-polished_stone) · [Glocke](#block-qtcraft-bell) · [Glühwürmchenglas](#block-qtcraft-firefly_glass) · [Goldblock](#block-qtcraft-gold_block) · [Golddurchzogener Schwarzstein](#block-qtcraft-gilded_blackstone) · [Golderz](#block-qtcraft-gold_ore) · [Granit](#block-qtcraft-granite) · [Grasblock](#block-qtcraft-grass_block) · [Graue glasierte Terrakotta](#block-qtcraft-gray_glazed_terracotta) · [Graue Glasscheibe](#block-qtcraft-gray_stained_glass_pane) · [Graue Schalenkiste](#block-qtcraft-gray_shell_box) · [Graue Terrakotta](#block-qtcraft-gray_terracotta) · [Graue Wolle](#block-qtcraft-gray_wool) · [Grauer Beton](#block-qtcraft-gray_concrete) · [Graues Betonpulver](#block-qtcraft-gray_concrete_powder) · [Graues Bett](#block-qtcraft-gray_bed) · [Graues Glas](#block-qtcraft-gray_stained_glass) · [Grobe Erde](#block-qtcraft-coarse_dirt) · [Große Amethystknospe](#block-qtcraft-large_amethyst_bud) · [Großes Tropfblatt](#block-qtcraft-big_dripleaf) · [Grundgestein](#block-qtcraft-bedrock) · [Grüne glasierte Terrakotta](#block-qtcraft-green_glazed_terracotta) · [Grüne Glasscheibe](#block-qtcraft-green_stained_glass_pane) · [Grüne Schalenkiste](#block-qtcraft-green_shell_box) · [Grüne Terrakotta](#block-qtcraft-green_terracotta) · [Grüne Wolle](#block-qtcraft-green_wool) · [Grüner Beton](#block-qtcraft-green_concrete) · [Grünes Betonpulver](#block-qtcraft-green_concrete_powder) · [Grünes Bett](#block-qtcraft-green_bed) · [Grünes Glas](#block-qtcraft-green_stained_glass) · [Hängende Wurzeln](#block-qtcraft-hanging_roots) · [Hebel](#block-qtcraft-lever) · [Hellblaue glasierte Terrakotta](#block-qtcraft-light_blue_glazed_terracotta) · [Hellblaue Glasscheibe](#block-qtcraft-light_blue_stained_glass_pane) · [Hellblaue Schalenkiste](#block-qtcraft-light_blue_shell_box) · [Hellblaue Terrakotta](#block-qtcraft-light_blue_terracotta) · [Hellblaue Wolle](#block-qtcraft-light_blue_wool) · [Hellblauer Beton](#block-qtcraft-light_blue_concrete) · [Hellblaues Betonpulver](#block-qtcraft-light_blue_concrete_powder) · [Hellblaues Bett](#block-qtcraft-light_blue_bed) · [Hellblaues Glas](#block-qtcraft-light_blue_stained_glass) · [Hellgraue glasierte Terrakotta](#block-qtcraft-light_gray_glazed_terracotta) · [Hellgraue Glasscheibe](#block-qtcraft-light_gray_stained_glass_pane) · [Hellgraue Schalenkiste](#block-qtcraft-light_gray_shell_box) · [Hellgraue Terrakotta](#block-qtcraft-light_gray_terracotta) · [Hellgraue Wolle](#block-qtcraft-light_gray_wool) · [Hellgrauer Beton](#block-qtcraft-light_gray_concrete) · [Hellgraues Betonpulver](#block-qtcraft-light_gray_concrete_powder) · [Hellgraues Bett](#block-qtcraft-light_gray_bed) · [Hellgraues Glas](#block-qtcraft-light_gray_stained_glass) · [Hellgrüne glasierte Terrakotta](#block-qtcraft-lime_glazed_terracotta) · [Hellgrüne Glasscheibe](#block-qtcraft-lime_stained_glass_pane) · [Hellgrüne Schalenkiste](#block-qtcraft-lime_shell_box) · [Hellgrüne Terrakotta](#block-qtcraft-lime_terracotta) · [Hellgrüne Wolle](#block-qtcraft-lime_wool) · [Hellgrüner Beton](#block-qtcraft-lime_concrete) · [Hellgrünes Betonpulver](#block-qtcraft-lime_concrete_powder) · [Hellgrünes Bett](#block-qtcraft-lime_bed) · [Hellgrünes Glas](#block-qtcraft-lime_stained_glass) · [Hohes Gras](#block-qtcraft-tall_grass) · [Höhlenranken](#block-qtcraft-cave_vines) · [Höhlenranken mit Leuchtbeeren](#block-qtcraft-cave_vines_lit) · [Honigblock](#block-qtcraft-honey_block) · [Honigwabenblock](#block-qtcraft-honeycomb_block) · [Kaktus](#block-qtcraft-cactus) · [Karmesin-Nylium](#block-qtcraft-crimson_nylium) · [Karmesinbretter](#block-qtcraft-crimson_planks) · [Karmesinfalltür](#block-qtcraft-crimson_trapdoor) · [Karmesinhyphen](#block-qtcraft-crimson_hyphae) · [Karmesinpilz](#block-qtcraft-crimson_fungus) · [Karmesinschild](#block-qtcraft-crimson_sign) · [Karmesinstamm](#block-qtcraft-crimson_stem) · [Karmesintür](#block-qtcraft-crimson_door) · [Karmesinwurzeln](#block-qtcraft-crimson_roots) · [Karottenpflanze](#block-qtcraft-carrot_crop) · [Kartoffelpflanze](#block-qtcraft-potato_crop) · [Kessel](#block-qtcraft-cauldron) · [Kette](#block-qtcraft-chain) · [Kies](#block-qtcraft-gravel) · [Kirschholz](#block-qtcraft-cherry_wood) · [Kirschholzbretter](#block-qtcraft-cherry_planks) · [Kirschholzfalltür](#block-qtcraft-cherry_trapdoor) · [Kirschholzschild](#block-qtcraft-cherry_sign) · [Kirschholztür](#block-qtcraft-cherry_door) · [Kirschlaub](#block-qtcraft-cherry_leaves) · [Kirschsetzling](#block-qtcraft-cherry_sapling) · [Kirschstamm](#block-qtcraft-cherry_log) · [Klebriger Signalkolben](#block-qtcraft-sticky_signal_piston) · [Kleine Amethystknospe](#block-qtcraft-small_amethyst_bud) · [Kleine Fackel](#block-qtcraft-small_torch) · [Kleine Kürbislaterne](#block-qtcraft-small_jack_o_lantern) · [Kleine Signalfackel](#block-qtcraft-small_signal_torch) · [Kleine Signalfackel (aus)](#block-qtcraft-small_signal_torch_off) · [Kleines Tropfblatt](#block-qtcraft-small_dripleaf) · [Knochenblock](#block-qtcraft-bone_block) · [Knospender Amethyst](#block-qtcraft-budding_amethyst) · [Kohleblock](#block-qtcraft-coal_block) · [Kolbenkopf](#block-qtcraft-signal_piston_head) · [Komposter](#block-qtcraft-composter) · [Kornblume](#block-qtcraft-cornflower) · [Kuchen](#block-qtcraft-cake) · [Kupferblock](#block-qtcraft-copper_block) · [Kupfererz](#block-qtcraft-copper_ore) · [Kupferfalltür](#block-qtcraft-copper_trapdoor) · [Kupfergitter](#block-qtcraft-copper_bars) · [Kupferkette](#block-qtcraft-copper_chain) · [Kupferlaterne](#block-qtcraft-copper_lantern) · [Kupfertür](#block-qtcraft-copper_door) · [Kürbis](#block-qtcraft-pumpkin) · [Kürbislaterne](#block-qtcraft-jack_o_lantern) · [Kürbisstängel](#block-qtcraft-pumpkin_stem) · [Lagerfeuer](#block-qtcraft-campfire) · [Lapislazuliblock](#block-qtcraft-lapis_block) · [Lapislazulierz](#block-qtcraft-lapis_ore) · [Laterne](#block-qtcraft-lantern) · [Lavakessel](#block-qtcraft-lava_cauldron) · [Lehmziegel](#block-qtcraft-mud_bricks) · [Leiter](#block-qtcraft-ladder) · [Lesepult](#block-qtcraft-lectern) · [Leuchtfeuer](#block-qtcraft-beacon) · [Leuchtstein](#block-qtcraft-glowstone) · [Löwenzahn](#block-qtcraft-dandelion) · [Magentafarbene glasierte Terrakotta](#block-qtcraft-magenta_glazed_terracotta) · [Magentafarbene Glasscheibe](#block-qtcraft-magenta_stained_glass_pane) · [Magentafarbene Schalenkiste](#block-qtcraft-magenta_shell_box) · [Magentafarbene Terrakotta](#block-qtcraft-magenta_terracotta) · [Magentafarbene Wolle](#block-qtcraft-magenta_wool) · [Magentafarbener Beton](#block-qtcraft-magenta_concrete) · [Magentafarbenes Betonpulver](#block-qtcraft-magenta_concrete_powder) · [Magentafarbenes Bett](#block-qtcraft-magenta_bed) · [Magentafarbenes Glas](#block-qtcraft-magenta_stained_glass) · [Magmablock](#block-qtcraft-magma_block) · [Maiglöckchen](#block-qtcraft-lily_of_the_valley) · [Margerite](#block-qtcraft-oxeye_daisy) · [Melone](#block-qtcraft-melon) · [Melonenstängel](#block-qtcraft-melon_stem) · [Minenlampe](#block-qtcraft-mine_lamp) · [Mittlere Amethystknospe](#block-qtcraft-medium_amethyst_bud) · [Mohn](#block-qtcraft-poppy) · [Monster-Spawner](#block-qtcraft-spawner) · [Moosblock](#block-qtcraft-moss_block) · [Moosteppich](#block-qtcraft-moss_carpet) · [Nethergolderz](#block-qtcraft-nether_gold_ore) · [Netheritblock](#block-qtcraft-netherite_block) · [Netherportal](#block-qtcraft-nether_portal) · [Netherquarzerz](#block-qtcraft-nether_quartz_ore) · [Netherrack](#block-qtcraft-netherrack) · [Nethersprossen](#block-qtcraft-nether_sprouts) · [Netherwarze (Pflanze)](#block-qtcraft-nether_wart_crop) · [Netherwarzenblock](#block-qtcraft-nether_wart_block) · [Netherziegel](#block-qtcraft-nether_bricks) · [Netherziegelzaun](#block-qtcraft-nether_brick_fence) · [Notenblock](#block-qtcraft-note_block) · [Obsidian](#block-qtcraft-obsidian) · [Ofen](#block-qtcraft-furnace) · [Orange Tulpe](#block-qtcraft-orange_tulip) · [Orangefarbene glasierte Terrakotta](#block-qtcraft-orange_glazed_terracotta) · [Orangefarbene Glasscheibe](#block-qtcraft-orange_stained_glass_pane) · [Orangefarbene Schalenkiste](#block-qtcraft-orange_shell_box) · [Orangefarbene Terrakotta](#block-qtcraft-orange_terracotta) · [Orangefarbene Wolle](#block-qtcraft-orange_wool) · [Orangefarbener Beton](#block-qtcraft-orange_concrete) · [Orangefarbenes Betonpulver](#block-qtcraft-orange_concrete_powder) · [Orangefarbenes Bett](#block-qtcraft-orange_bed) · [Orangefarbenes Glas](#block-qtcraft-orange_stained_glass) · [Packeis](#block-qtcraft-packed_ice) · [Pilzlicht](#block-qtcraft-shroomlight) · [Polierte Schwarzsteinziegel](#block-qtcraft-polished_blackstone_bricks) · [Polierter Basalt](#block-qtcraft-polished_basalt) · [Polierter Schwarzstein](#block-qtcraft-polished_blackstone) · [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) · [Pulverschnee](#block-qtcraft-powder_snow) · [Pulverschneekessel](#block-qtcraft-powder_snow_cauldron) · [Purpurblock](#block-qtcraft-purpur_block) · [Purpursäule](#block-qtcraft-purpur_pillar) · [Quarzblock](#block-qtcraft-quartz_block) · [Quarzsäule](#block-qtcraft-quartz_pillar) · [Quarzziegel](#block-qtcraft-quartz_bricks) · [Ranken](#block-qtcraft-vines) · [Räucherofen](#block-qtcraft-smoker) · [Rissige Netherziegel](#block-qtcraft-cracked_nether_bricks) · [Rissige polierte Schwarzsteinziegel](#block-qtcraft-cracked_polished_blackstone_bricks) · [Rissige Steinziegel](#block-qtcraft-cracked_stone_bricks) · [Rissige Tiefenschieferfliesen](#block-qtcraft-cracked_deepslate_tiles) · [Rissige Tiefenschieferziegel](#block-qtcraft-cracked_deepslate_bricks) · [Roheisenblock](#block-qtcraft-raw_iron_block) · [Rohgoldblock](#block-qtcraft-raw_gold_block) · [Rohkupferblock](#block-qtcraft-raw_copper_block) · [Rosa Blütenblätter](#block-qtcraft-pink_petals) · [Rosa Tulpe](#block-qtcraft-pink_tulip) · [Rosafarbene glasierte Terrakotta](#block-qtcraft-pink_glazed_terracotta) · [Rosafarbene Glasscheibe](#block-qtcraft-pink_stained_glass_pane) · [Rosafarbene Schalenkiste](#block-qtcraft-pink_shell_box) · [Rosafarbene Terrakotta](#block-qtcraft-pink_terracotta) · [Rosafarbene Wolle](#block-qtcraft-pink_wool) · [Rosafarbener Beton](#block-qtcraft-pink_concrete) · [Rosafarbenes Betonpulver](#block-qtcraft-pink_concrete_powder) · [Rosafarbenes Bett](#block-qtcraft-pink_bed) · [Rosafarbenes Glas](#block-qtcraft-pink_stained_glass) · [Rote glasierte Terrakotta](#block-qtcraft-red_glazed_terracotta) · [Rote Glasscheibe](#block-qtcraft-red_stained_glass_pane) · [Rote Netherziegel](#block-qtcraft-red_nether_bricks) · [Rote Schalenkiste](#block-qtcraft-red_shell_box) · [Rote Terrakotta](#block-qtcraft-red_terracotta) · [Rote Wolle](#block-qtcraft-red_wool) · [Roter Beton](#block-qtcraft-red_concrete) · [Roter Pilz](#block-qtcraft-red_mushroom) · [Rotes Betonpulver](#block-qtcraft-red_concrete_powder) · [Rotes Glas](#block-qtcraft-red_stained_glass) · [Rucksack](#block-qtcraft-backpack) · [Sand](#block-qtcraft-sand) · [Sandstein](#block-qtcraft-sandstone) · [Schalenkiste](#block-qtcraft-shell_box) · [Schattenei](#block-qtcraft-shade_egg) · [Schattentruhe](#block-qtcraft-shade_chest) · [Schiene](#block-qtcraft-rail) · [Schilf](#block-qtcraft-reeds) · [Schlamm](#block-qtcraft-mud) · [Schleifstein](#block-qtcraft-grindstone) · [Schleimblock](#block-qtcraft-slime_block) · [Schmelzofen](#block-qtcraft-blast_furnace) · [Schmiedetisch](#block-qtcraft-smithing_table) · [Schneeblock](#block-qtcraft-snow_block) · [Schneeschicht](#block-qtcraft-snow_layer) · [Schwarze glasierte Terrakotta](#block-qtcraft-black_glazed_terracotta) · [Schwarze Glasscheibe](#block-qtcraft-black_stained_glass_pane) · [Schwarze Schalenkiste](#block-qtcraft-black_shell_box) · [Schwarze Terrakotta](#block-qtcraft-black_terracotta) · [Schwarze Wolle](#block-qtcraft-black_wool) · [Schwarzer Beton](#block-qtcraft-black_concrete) · [Schwarzes Betonpulver](#block-qtcraft-black_concrete_powder) · [Schwarzes Bett](#block-qtcraft-black_bed) · [Schwarzes Glas](#block-qtcraft-black_stained_glass) · [Schwarzstein](#block-qtcraft-blackstone) · [Seelenanker](#block-qtcraft-soul_anchor) · [Seelenanker (1 von 4)](#block-qtcraft-soul_anchor_1) · [Seelenanker (2 von 4)](#block-qtcraft-soul_anchor_2) · [Seelenanker (3 von 4)](#block-qtcraft-soul_anchor_3) · [Seelenanker (4 von 4)](#block-qtcraft-soul_anchor_4) · [Seelenerde](#block-qtcraft-soul_soil) · [Seelenfackel](#block-qtcraft-soul_torch) · [Seelenfeuer](#block-qtcraft-soul_fire) · [Seelenlaterne](#block-qtcraft-soul_lantern) · [Seelensand](#block-qtcraft-soul_sand) · [Seerose](#block-qtcraft-lily_pad) · [Sensorschiene](#block-qtcraft-detector_rail) · [Signal-Kontrollleuchte](#block-qtcraft-signal_indicator_light) · [Signal-Kontrollleuchte (an)](#block-qtcraft-signal_indicator_light_lit) · [Signal-Repeater](#block-qtcraft-signal_repeater) · [Signalbeobachter](#block-qtcraft-signal_observer) · [Signalerz](#block-qtcraft-signal_ore) · [Signalfackel](#block-qtcraft-signal_torch) · [Signalfackel (aus)](#block-qtcraft-signal_torch_off) · [Signalkolben](#block-qtcraft-signal_piston) · [Signalkomparator](#block-qtcraft-signal_comparator) · [Signallampe](#block-qtcraft-signal_lamp) · [Signallampe (an)](#block-qtcraft-signal_lamp_lit) · [Signalspender](#block-qtcraft-signal_dispenser) · [Signalstaub](#block-qtcraft-signal_dust) · [Signalstaubblock](#block-qtcraft-signal_dust_block) · [Signaltrichter](#block-qtcraft-signal_hopper) · [Signalwerfer](#block-qtcraft-signal_dropper) · [Smaragdblock](#block-qtcraft-emerald_block) · [Smaragderz](#block-qtcraft-emerald_ore) · [Spinnennetz](#block-qtcraft-cobweb) · [Spitzer Tropfstein](#block-qtcraft-pointed_dripstone) · [Sporenblüte](#block-qtcraft-spore_blossom) · [Sprengstoff](#block-qtcraft-explosive) · [Stein](#block-qtcraft-stone) · [Steindruckplatte](#block-qtcraft-stone_pressure_plate) · [Steinknopf](#block-qtcraft-stone_button) · [Steinkohle](#block-qtcraft-coal_ore) · [Steinschneider](#block-qtcraft-stonecutter) · [Steinziegel](#block-qtcraft-stone_bricks) · [Stiel des großen Tropfblatts](#block-qtcraft-big_dripleaf_stem) · [Stolperdraht](#block-qtcraft-tripwire) · [Stolperdrahthaken](#block-qtcraft-tripwire_hook) · [Strohballen](#block-qtcraft-hay_block) · [Tageslichtsensor](#block-qtcraft-daylight_sensor) · [Terrakotta](#block-qtcraft-terracotta) · [Tiefenschiefer](#block-qtcraft-deepslate) · [Tiefenschiefer-Diamanterz](#block-qtcraft-deepslate_diamond_ore) · [Tiefenschiefer-Eisenerz](#block-qtcraft-deepslate_iron_ore) · [Tiefenschiefer-Golderz](#block-qtcraft-deepslate_gold_ore) · [Tiefenschiefer-Kupfererz](#block-qtcraft-deepslate_copper_ore) · [Tiefenschiefer-Lapislazulierz](#block-qtcraft-deepslate_lapis_ore) · [Tiefenschiefer-Signalerz](#block-qtcraft-deepslate_signal_ore) · [Tiefenschiefer-Smaragderz](#block-qtcraft-deepslate_emerald_ore) · [Tiefenschiefer-Steinkohle](#block-qtcraft-deepslate_coal_ore) · [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) · [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) · [Ton](#block-qtcraft-clay) · [Toter Busch](#block-qtcraft-dead_bush) · [Trampelpfad](#block-qtcraft-dirt_path) · [Trauerranken](#block-qtcraft-weeping_vines) · [Tropfsteinblock](#block-qtcraft-dripstone_block) · [Truhe](#block-qtcraft-chest) · [Tuffstein](#block-qtcraft-tuff) · [Türkise glasierte Terrakotta](#block-qtcraft-cyan_glazed_terracotta) · [Türkise Glasscheibe](#block-qtcraft-cyan_stained_glass_pane) · [Türkise Schalenkiste](#block-qtcraft-cyan_shell_box) · [Türkise Terrakotta](#block-qtcraft-cyan_terracotta) · [Türkise Wolle](#block-qtcraft-cyan_wool) · [Türkiser Beton](#block-qtcraft-cyan_concrete) · [Türkises Betonpulver](#block-qtcraft-cyan_concrete_powder) · [Türkises Bett](#block-qtcraft-cyan_bed) · [Türkises Glas](#block-qtcraft-cyan_stained_glass) · [Verkohlter Schädel](#block-qtcraft-charred_skull) · [Violette glasierte Terrakotta](#block-qtcraft-purple_glazed_terracotta) · [Violette Glasscheibe](#block-qtcraft-purple_stained_glass_pane) · [Violette Schalenkiste](#block-qtcraft-purple_shell_box) · [Violette Terrakotta](#block-qtcraft-purple_terracotta) · [Violette Wolle](#block-qtcraft-purple_wool) · [Violetter Beton](#block-qtcraft-purple_concrete) · [Violettes Betonpulver](#block-qtcraft-purple_concrete_powder) · [Violettes Bett](#block-qtcraft-purple_bed) · [Violettes Glas](#block-qtcraft-purple_stained_glass) · [Weinender Obsidian](#block-qtcraft-crying_obsidian) · [Weizenpflanze](#block-qtcraft-wheat_crop) · [Weiße glasierte Terrakotta](#block-qtcraft-white_glazed_terracotta) · [Weiße Glasscheibe](#block-qtcraft-white_stained_glass_pane) · [Weiße Schalenkiste](#block-qtcraft-white_shell_box) · [Weiße Terrakotta](#block-qtcraft-white_terracotta) · [Weiße Wolle](#block-qtcraft-white_wool) · [Weißer Beton](#block-qtcraft-white_concrete) · [Weißes Betonpulver](#block-qtcraft-white_concrete_powder) · [Weißes Bett](#block-qtcraft-white_bed) · [Weißes Glas](#block-qtcraft-white_stained_glass) · [Werkbank](#block-qtcraft-crafting_table) · [Wilde Karotten](#block-qtcraft-wild_carrots) · [Wilde Kartoffeln](#block-qtcraft-wild_potatoes) · [Wirr-Nylium](#block-qtcraft-warped_nylium) · [Wirrbretter](#block-qtcraft-warped_planks) · [Wirrfalltür](#block-qtcraft-warped_trapdoor) · [Wirrhyphen](#block-qtcraft-warped_hyphae) · [Wirrpilz](#block-qtcraft-warped_fungus) · [Wirrschild](#block-qtcraft-warped_sign) · [Wirrstamm](#block-qtcraft-warped_stem) · [Wirrtür](#block-qtcraft-warped_door) · [Wirrwarzenblock](#block-qtcraft-warped_wart_block) · [Wirrwurzeln](#block-qtcraft-warped_roots) · [Wurzelerde](#block-qtcraft-rooted_dirt) · [Zaubertisch](#block-qtcraft-enchanting_table) · [Ziegel](#block-qtcraft-bricks) · [Zielscheibe](#block-qtcraft-target) · [Zierlauch](#block-qtcraft-allium) · [Zuckerrohr](#block-qtcraft-sugar_cane) · [Zwirbelranken](#block-qtcraft-twisting_vines)
+**QtCraft:** [Ackerboden](#block-qtcraft-farmland) · [Aktivierungsschiene](#block-qtcraft-activator_rail) · [Amboss](#block-qtcraft-anvil) · [Amethystblock](#block-qtcraft-amethyst_block) · [Amethysthaufen](#block-qtcraft-amethyst_cluster) · [Angeschlagener Amboss](#block-qtcraft-chipped_anvil) · [Antiker Schrott](#block-qtcraft-ancient_debris) · [Antriebsschiene](#block-qtcraft-powered_rail) · [Azalee](#block-qtcraft-azalea) · [Azaleenlaub](#block-qtcraft-azalea_leaves) · [Basalt](#block-qtcraft-basalt) · [Befallene Steinziegel](#block-qtcraft-infested_stone_bricks) · [Befallener Bruchstein](#block-qtcraft-infested_cobblestone) · [Befallener Stein](#block-qtcraft-infested_stone) · [Bemooste Steinziegel](#block-qtcraft-mossy_stone_bricks) · [Bemooster Bruchstein](#block-qtcraft-mossy_cobblestone) · [Beschädigter Amboss](#block-qtcraft-damaged_anvil) · [Bett](#block-qtcraft-bed) · [Bienennest](#block-qtcraft-bee_nest) · [Bienenstock](#block-qtcraft-beehive) · [Birkenbretter](#block-qtcraft-birch_planks) · [Birkenfalltür](#block-qtcraft-birch_trapdoor) · [Birkenholz](#block-qtcraft-birch_wood) · [Birkenlaub](#block-qtcraft-birch_leaves) · [Birkenschild](#block-qtcraft-birch_sign) · [Birkensetzling](#block-qtcraft-birch_sapling) · [Birkenstamm](#block-qtcraft-birch_log) · [Birkentür](#block-qtcraft-birch_door) · [Blaue glasierte Terrakotta](#block-qtcraft-blue_glazed_terracotta) · [Blaue Glasscheibe](#block-qtcraft-blue_stained_glass_pane) · [Blaue Kerze](#block-qtcraft-blue_candle) · [Blaue Orchidee](#block-qtcraft-blue_orchid) · [Blaue Schalenkiste](#block-qtcraft-blue_shell_box) · [Blaue Terrakotta](#block-qtcraft-blue_terracotta) · [Blaue Wolle](#block-qtcraft-blue_wool) · [Blauer Beton](#block-qtcraft-blue_concrete) · [Blaues Betonpulver](#block-qtcraft-blue_concrete_powder) · [Blaues Bett](#block-qtcraft-blue_bed) · [Blaues Eis](#block-qtcraft-blue_ice) · [Blaues Glas](#block-qtcraft-blue_stained_glass) · [Blitzableiter](#block-qtcraft-lightning_rod) · [Blühende Azalee](#block-qtcraft-flowering_azalea) · [Blühendes Azaleenlaub](#block-qtcraft-flowering_azalea_leaves) · [Blumentopf](#block-qtcraft-flower_pot) · [Braune glasierte Terrakotta](#block-qtcraft-brown_glazed_terracotta) · [Braune Glasscheibe](#block-qtcraft-brown_stained_glass_pane) · [Braune Kerze](#block-qtcraft-brown_candle) · [Braune Schalenkiste](#block-qtcraft-brown_shell_box) · [Braune Terrakotta](#block-qtcraft-brown_terracotta) · [Braune Wolle](#block-qtcraft-brown_wool) · [Brauner Beton](#block-qtcraft-brown_concrete) · [Brauner Pilz](#block-qtcraft-brown_mushroom) · [Braunes Betonpulver](#block-qtcraft-brown_concrete_powder) · [Braunes Bett](#block-qtcraft-brown_bed) · [Braunes Glas](#block-qtcraft-brown_stained_glass) · [Braustand](#block-qtcraft-brewing_stand) · [Bruchstein](#block-qtcraft-cobblestone) · [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) · [Bücherregal](#block-qtcraft-bookshelf) · [Calcit](#block-qtcraft-calcite) · [Chorusblüte](#block-qtcraft-chorus_flower) · [Choruspflanze](#block-qtcraft-chorus_plant) · [Chunk-Lader](#block-qtcraft-chunk_loader) · [Diamantblock](#block-qtcraft-diamond_block) · [Diamanterz](#block-qtcraft-diamond_ore) · [Drachenkopf](#block-qtcraft-dragon_head) · [Dschungelfalltür](#block-qtcraft-jungle_trapdoor) · [Dschungelholz](#block-qtcraft-jungle_wood) · [Dschungelholzbretter](#block-qtcraft-jungle_planks) · [Dschungellaub](#block-qtcraft-jungle_leaves) · [Dschungelschild](#block-qtcraft-jungle_sign) · [Dschungelsetzling](#block-qtcraft-jungle_sapling) · [Dschungelstamm](#block-qtcraft-jungle_log) · [Dschungeltür](#block-qtcraft-jungle_door) · [Eichenbretter](#block-qtcraft-oak_planks) · [Eichenfalltür](#block-qtcraft-oak_trapdoor) · [Eichenholz](#block-qtcraft-oak_wood) · [Eichenholzdruckplatte](#block-qtcraft-oak_pressure_plate) · [Eichenholzknopf](#block-qtcraft-oak_button) · [Eichenlaub](#block-qtcraft-oak_leaves) · [Eichenschild](#block-qtcraft-oak_sign) · [Eichensetzling](#block-qtcraft-oak_sapling) · [Eichenstamm](#block-qtcraft-oak_log) · [Eichentür](#block-qtcraft-oak_door) · [Eis](#block-qtcraft-ice) · [Eisenblock](#block-qtcraft-iron_block) · [Eisenerz](#block-qtcraft-iron_ore) · [Eisenfalltür](#block-qtcraft-iron_trapdoor) · [Eisengitter](#block-qtcraft-iron_bars) · [Eisentür](#block-qtcraft-iron_door) · [Endportal](#block-qtcraft-end_portal) · [Endportalrahmen](#block-qtcraft-end_portal_frame) · [Endstab](#block-qtcraft-end_rod) · [Endstein](#block-qtcraft-end_stone) · [Endsteinziegel](#block-qtcraft-end_stone_bricks) · [Endtransitportal](#block-qtcraft-end_gateway) · [Entkoppelter klebriger Signalkolben](#block-qtcraft-decoupled_sticky_signal_piston) · [Entkoppelter Signalkolben](#block-qtcraft-decoupled_signal_piston) · [Entkoppelter Signalspender](#block-qtcraft-decoupled_signal_dispenser) · [Entkoppelter Signalwerfer](#block-qtcraft-decoupled_signal_dropper) · [Entrindete karmesinhyphen](#block-qtcraft-stripped_crimson_hyphae) · [Entrindete wirrhyphen](#block-qtcraft-stripped_warped_hyphae) · [Entrindeter Birkenstamm](#block-qtcraft-stripped_birch_log) · [Entrindeter Dschungelstamm](#block-qtcraft-stripped_jungle_log) · [Entrindeter Eichenstamm](#block-qtcraft-stripped_oak_log) · [Entrindeter Fichtenstamm](#block-qtcraft-stripped_spruce_log) · [Entrindeter Karmesinstamm](#block-qtcraft-stripped_crimson_stem) · [Entrindeter Kirschstamm](#block-qtcraft-stripped_cherry_log) · [Entrindeter wirrstamm](#block-qtcraft-stripped_warped_stem) · [Entrindetes Birkenholz](#block-qtcraft-stripped_birch_wood) · [Entrindetes Dschungelholz](#block-qtcraft-stripped_jungle_wood) · [Entrindetes Eichenholz](#block-qtcraft-stripped_oak_wood) · [Entrindetes Fichtenholz](#block-qtcraft-stripped_spruce_wood) · [Entrindetes Kirschholz](#block-qtcraft-stripped_cherry_wood) · [Erde](#block-qtcraft-dirt) · [Erloschenes Lagerfeuer](#block-qtcraft-unlit_campfire) · [Fackel](#block-qtcraft-torch) · [Fallentruhe](#block-qtcraft-trapped_chest) · [Farn](#block-qtcraft-fern) · [Fass](#block-qtcraft-barrel) · [Feuer](#block-qtcraft-fire) · [Fichtenbretter](#block-qtcraft-spruce_planks) · [Fichtenfalltür](#block-qtcraft-spruce_trapdoor) · [Fichtenholz](#block-qtcraft-spruce_wood) · [Fichtennadeln](#block-qtcraft-spruce_leaves) · [Fichtenschild](#block-qtcraft-spruce_sign) · [Fichtensetzling](#block-qtcraft-spruce_sapling) · [Fichtenstamm](#block-qtcraft-spruce_log) · [Fichtentür](#block-qtcraft-spruce_door) · [Gelbe glasierte Terrakotta](#block-qtcraft-yellow_glazed_terracotta) · [Gelbe Glasscheibe](#block-qtcraft-yellow_stained_glass_pane) · [Gelbe Kerze](#block-qtcraft-yellow_candle) · [Gelbe Schalenkiste](#block-qtcraft-yellow_shell_box) · [Gelbe Terrakotta](#block-qtcraft-yellow_terracotta) · [Gelbe Wolle](#block-qtcraft-yellow_wool) · [Gelber Beton](#block-qtcraft-yellow_concrete) · [Gelbes Betonpulver](#block-qtcraft-yellow_concrete_powder) · [Gelbes Bett](#block-qtcraft-yellow_bed) · [Gelbes Glas](#block-qtcraft-yellow_stained_glass) · [Gemeißelte Netherziegel](#block-qtcraft-chiseled_nether_bricks) · [Gemeißelte Steinziegel](#block-qtcraft-chiseled_stone_bricks) · [Gemeißelter polierter Schwarzstein](#block-qtcraft-chiseled_polished_blackstone) · [Gemeißelter Quarzblock](#block-qtcraft-chiseled_quartz_block) · [Gemeißelter Sandstein](#block-qtcraft-carved_sandstone) · [Gemeißelter Tiefenschiefer](#block-qtcraft-chiseled_deepslate) · [Geschnittener Sandstein](#block-qtcraft-cut_sandstone) · [Geschnitzter Kürbis](#block-qtcraft-carved_pumpkin) · [Gestampfter Schlamm](#block-qtcraft-packed_mud) · [Getöntes Glas](#block-qtcraft-tinted_glass) · [Glas](#block-qtcraft-glass) · [Glasscheibe](#block-qtcraft-glass_pane) · [Glatter Basalt](#block-qtcraft-smooth_basalt) · [Glatter Quarzblock](#block-qtcraft-smooth_quartz) · [Glatter Sandstein](#block-qtcraft-smooth_sandstone) · [Glatter Stein](#block-qtcraft-smooth_stone) · [Glattstein](#block-qtcraft-polished_stone) · [Glocke](#block-qtcraft-bell) · [Glühwürmchenglas](#block-qtcraft-firefly_glass) · [Goldblock](#block-qtcraft-gold_block) · [Golddurchzogener Schwarzstein](#block-qtcraft-gilded_blackstone) · [Golderz](#block-qtcraft-gold_ore) · [Granit](#block-qtcraft-granite) · [Grasblock](#block-qtcraft-grass_block) · [Graue glasierte Terrakotta](#block-qtcraft-gray_glazed_terracotta) · [Graue Glasscheibe](#block-qtcraft-gray_stained_glass_pane) · [Graue Kerze](#block-qtcraft-gray_candle) · [Graue Schalenkiste](#block-qtcraft-gray_shell_box) · [Graue Terrakotta](#block-qtcraft-gray_terracotta) · [Graue Wolle](#block-qtcraft-gray_wool) · [Grauer Beton](#block-qtcraft-gray_concrete) · [Graues Betonpulver](#block-qtcraft-gray_concrete_powder) · [Graues Bett](#block-qtcraft-gray_bed) · [Graues Glas](#block-qtcraft-gray_stained_glass) · [Grobe Erde](#block-qtcraft-coarse_dirt) · [Große Amethystknospe](#block-qtcraft-large_amethyst_bud) · [Großes Tropfblatt](#block-qtcraft-big_dripleaf) · [Grundgestein](#block-qtcraft-bedrock) · [Grüne glasierte Terrakotta](#block-qtcraft-green_glazed_terracotta) · [Grüne Glasscheibe](#block-qtcraft-green_stained_glass_pane) · [Grüne Kerze](#block-qtcraft-green_candle) · [Grüne Schalenkiste](#block-qtcraft-green_shell_box) · [Grüne Terrakotta](#block-qtcraft-green_terracotta) · [Grüne Wolle](#block-qtcraft-green_wool) · [Grüner Beton](#block-qtcraft-green_concrete) · [Grünes Betonpulver](#block-qtcraft-green_concrete_powder) · [Grünes Bett](#block-qtcraft-green_bed) · [Grünes Glas](#block-qtcraft-green_stained_glass) · [Hängende Wurzeln](#block-qtcraft-hanging_roots) · [Hebel](#block-qtcraft-lever) · [Hellblaue glasierte Terrakotta](#block-qtcraft-light_blue_glazed_terracotta) · [Hellblaue Glasscheibe](#block-qtcraft-light_blue_stained_glass_pane) · [Hellblaue Kerze](#block-qtcraft-light_blue_candle) · [Hellblaue Schalenkiste](#block-qtcraft-light_blue_shell_box) · [Hellblaue Terrakotta](#block-qtcraft-light_blue_terracotta) · [Hellblaue Wolle](#block-qtcraft-light_blue_wool) · [Hellblauer Beton](#block-qtcraft-light_blue_concrete) · [Hellblaues Betonpulver](#block-qtcraft-light_blue_concrete_powder) · [Hellblaues Bett](#block-qtcraft-light_blue_bed) · [Hellblaues Glas](#block-qtcraft-light_blue_stained_glass) · [Hellgraue glasierte Terrakotta](#block-qtcraft-light_gray_glazed_terracotta) · [Hellgraue Glasscheibe](#block-qtcraft-light_gray_stained_glass_pane) · [Hellgraue Kerze](#block-qtcraft-light_gray_candle) · [Hellgraue Schalenkiste](#block-qtcraft-light_gray_shell_box) · [Hellgraue Terrakotta](#block-qtcraft-light_gray_terracotta) · [Hellgraue Wolle](#block-qtcraft-light_gray_wool) · [Hellgrauer Beton](#block-qtcraft-light_gray_concrete) · [Hellgraues Betonpulver](#block-qtcraft-light_gray_concrete_powder) · [Hellgraues Bett](#block-qtcraft-light_gray_bed) · [Hellgraues Glas](#block-qtcraft-light_gray_stained_glass) · [Hellgrüne glasierte Terrakotta](#block-qtcraft-lime_glazed_terracotta) · [Hellgrüne Glasscheibe](#block-qtcraft-lime_stained_glass_pane) · [Hellgrüne Kerze](#block-qtcraft-lime_candle) · [Hellgrüne Schalenkiste](#block-qtcraft-lime_shell_box) · [Hellgrüne Terrakotta](#block-qtcraft-lime_terracotta) · [Hellgrüne Wolle](#block-qtcraft-lime_wool) · [Hellgrüner Beton](#block-qtcraft-lime_concrete) · [Hellgrünes Betonpulver](#block-qtcraft-lime_concrete_powder) · [Hellgrünes Bett](#block-qtcraft-lime_bed) · [Hellgrünes Glas](#block-qtcraft-lime_stained_glass) · [Hohes Gras](#block-qtcraft-tall_grass) · [Höhlenranken](#block-qtcraft-cave_vines) · [Höhlenranken mit Leuchtbeeren](#block-qtcraft-cave_vines_lit) · [Honigblock](#block-qtcraft-honey_block) · [Honigwabenblock](#block-qtcraft-honeycomb_block) · [Kaktus](#block-qtcraft-cactus) · [Karmesin-Nylium](#block-qtcraft-crimson_nylium) · [Karmesinbretter](#block-qtcraft-crimson_planks) · [Karmesinfalltür](#block-qtcraft-crimson_trapdoor) · [Karmesinhyphen](#block-qtcraft-crimson_hyphae) · [Karmesinpilz](#block-qtcraft-crimson_fungus) · [Karmesinschild](#block-qtcraft-crimson_sign) · [Karmesinstamm](#block-qtcraft-crimson_stem) · [Karmesintür](#block-qtcraft-crimson_door) · [Karmesinwurzeln](#block-qtcraft-crimson_roots) · [Karottenpflanze](#block-qtcraft-carrot_crop) · [Kartoffelpflanze](#block-qtcraft-potato_crop) · [Kerze](#block-qtcraft-candle) · [Kessel](#block-qtcraft-cauldron) · [Kette](#block-qtcraft-chain) · [Kies](#block-qtcraft-gravel) · [Kirschholz](#block-qtcraft-cherry_wood) · [Kirschholzbretter](#block-qtcraft-cherry_planks) · [Kirschholzfalltür](#block-qtcraft-cherry_trapdoor) · [Kirschholzschild](#block-qtcraft-cherry_sign) · [Kirschholztür](#block-qtcraft-cherry_door) · [Kirschlaub](#block-qtcraft-cherry_leaves) · [Kirschsetzling](#block-qtcraft-cherry_sapling) · [Kirschstamm](#block-qtcraft-cherry_log) · [Klebriger Signalkolben](#block-qtcraft-sticky_signal_piston) · [Kleine Amethystknospe](#block-qtcraft-small_amethyst_bud) · [Kleine Fackel](#block-qtcraft-small_torch) · [Kleine Kürbislaterne](#block-qtcraft-small_jack_o_lantern) · [Kleine Signalfackel](#block-qtcraft-small_signal_torch) · [Kleine Signalfackel (aus)](#block-qtcraft-small_signal_torch_off) · [Kleines Tropfblatt](#block-qtcraft-small_dripleaf) · [Knochenblock](#block-qtcraft-bone_block) · [Knospender Amethyst](#block-qtcraft-budding_amethyst) · [Kohleblock](#block-qtcraft-coal_block) · [Kolbenkopf](#block-qtcraft-signal_piston_head) · [Komposter](#block-qtcraft-composter) · [Kornblume](#block-qtcraft-cornflower) · [Kuchen](#block-qtcraft-cake) · [Kuchen mit blauer Kerze](#block-qtcraft-blue_candle_cake) · [Kuchen mit brauner Kerze](#block-qtcraft-brown_candle_cake) · [Kuchen mit gelber Kerze](#block-qtcraft-yellow_candle_cake) · [Kuchen mit grauer Kerze](#block-qtcraft-gray_candle_cake) · [Kuchen mit grüner Kerze](#block-qtcraft-green_candle_cake) · [Kuchen mit hellblauer Kerze](#block-qtcraft-light_blue_candle_cake) · [Kuchen mit hellgrauer Kerze](#block-qtcraft-light_gray_candle_cake) · [Kuchen mit hellgrüner Kerze](#block-qtcraft-lime_candle_cake) · [Kuchen mit Kerze](#block-qtcraft-candle_cake) · [Kuchen mit magentafarbener Kerze](#block-qtcraft-magenta_candle_cake) · [Kuchen mit orangefarbener Kerze](#block-qtcraft-orange_candle_cake) · [Kuchen mit rosafarbener Kerze](#block-qtcraft-pink_candle_cake) · [Kuchen mit roter Kerze](#block-qtcraft-red_candle_cake) · [Kuchen mit schwarzer Kerze](#block-qtcraft-black_candle_cake) · [Kuchen mit türkiser Kerze](#block-qtcraft-cyan_candle_cake) · [Kuchen mit violetter Kerze](#block-qtcraft-purple_candle_cake) · [Kuchen mit weißer Kerze](#block-qtcraft-white_candle_cake) · [Kupferblock](#block-qtcraft-copper_block) · [Kupfererz](#block-qtcraft-copper_ore) · [Kupferfalltür](#block-qtcraft-copper_trapdoor) · [Kupfergitter](#block-qtcraft-copper_bars) · [Kupferkette](#block-qtcraft-copper_chain) · [Kupferlaterne](#block-qtcraft-copper_lantern) · [Kupfertür](#block-qtcraft-copper_door) · [Kürbis](#block-qtcraft-pumpkin) · [Kürbislaterne](#block-qtcraft-jack_o_lantern) · [Kürbisstängel](#block-qtcraft-pumpkin_stem) · [Lagerfeuer](#block-qtcraft-campfire) · [Lapislazuliblock](#block-qtcraft-lapis_block) · [Lapislazulierz](#block-qtcraft-lapis_ore) · [Laterne](#block-qtcraft-lantern) · [Lavakessel](#block-qtcraft-lava_cauldron) · [Lehmziegel](#block-qtcraft-mud_bricks) · [Leiter](#block-qtcraft-ladder) · [Lesepult](#block-qtcraft-lectern) · [Leuchtfeuer](#block-qtcraft-beacon) · [Leuchtflechte](#block-qtcraft-glow_lichen) · [Leuchtstein](#block-qtcraft-glowstone) · [Löwenzahn](#block-qtcraft-dandelion) · [Magentafarbene glasierte Terrakotta](#block-qtcraft-magenta_glazed_terracotta) · [Magentafarbene Glasscheibe](#block-qtcraft-magenta_stained_glass_pane) · [Magentafarbene Kerze](#block-qtcraft-magenta_candle) · [Magentafarbene Schalenkiste](#block-qtcraft-magenta_shell_box) · [Magentafarbene Terrakotta](#block-qtcraft-magenta_terracotta) · [Magentafarbene Wolle](#block-qtcraft-magenta_wool) · [Magentafarbener Beton](#block-qtcraft-magenta_concrete) · [Magentafarbenes Betonpulver](#block-qtcraft-magenta_concrete_powder) · [Magentafarbenes Bett](#block-qtcraft-magenta_bed) · [Magentafarbenes Glas](#block-qtcraft-magenta_stained_glass) · [Magmablock](#block-qtcraft-magma_block) · [Maiglöckchen](#block-qtcraft-lily_of_the_valley) · [Margerite](#block-qtcraft-oxeye_daisy) · [Melone](#block-qtcraft-melon) · [Melonenstängel](#block-qtcraft-melon_stem) · [Minenlampe](#block-qtcraft-mine_lamp) · [Mittlere Amethystknospe](#block-qtcraft-medium_amethyst_bud) · [Mohn](#block-qtcraft-poppy) · [Monster-Spawner](#block-qtcraft-spawner) · [Moosblock](#block-qtcraft-moss_block) · [Moosteppich](#block-qtcraft-moss_carpet) · [Nethergolderz](#block-qtcraft-nether_gold_ore) · [Netheritblock](#block-qtcraft-netherite_block) · [Netherportal](#block-qtcraft-nether_portal) · [Netherquarzerz](#block-qtcraft-nether_quartz_ore) · [Netherrack](#block-qtcraft-netherrack) · [Nethersprossen](#block-qtcraft-nether_sprouts) · [Netherwarze (Pflanze)](#block-qtcraft-nether_wart_crop) · [Netherwarzenblock](#block-qtcraft-nether_wart_block) · [Netherziegel](#block-qtcraft-nether_bricks) · [Netherziegelzaun](#block-qtcraft-nether_brick_fence) · [Notenblock](#block-qtcraft-note_block) · [Obsidian](#block-qtcraft-obsidian) · [Ofen](#block-qtcraft-furnace) · [Orange Tulpe](#block-qtcraft-orange_tulip) · [Orangefarbene glasierte Terrakotta](#block-qtcraft-orange_glazed_terracotta) · [Orangefarbene Glasscheibe](#block-qtcraft-orange_stained_glass_pane) · [Orangefarbene Kerze](#block-qtcraft-orange_candle) · [Orangefarbene Schalenkiste](#block-qtcraft-orange_shell_box) · [Orangefarbene Terrakotta](#block-qtcraft-orange_terracotta) · [Orangefarbene Wolle](#block-qtcraft-orange_wool) · [Orangefarbener Beton](#block-qtcraft-orange_concrete) · [Orangefarbenes Betonpulver](#block-qtcraft-orange_concrete_powder) · [Orangefarbenes Bett](#block-qtcraft-orange_bed) · [Orangefarbenes Glas](#block-qtcraft-orange_stained_glass) · [Packeis](#block-qtcraft-packed_ice) · [Pilzlicht](#block-qtcraft-shroomlight) · [Polierte Schwarzsteinziegel](#block-qtcraft-polished_blackstone_bricks) · [Polierter Basalt](#block-qtcraft-polished_basalt) · [Polierter Schwarzstein](#block-qtcraft-polished_blackstone) · [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) · [Pulverschnee](#block-qtcraft-powder_snow) · [Pulverschneekessel](#block-qtcraft-powder_snow_cauldron) · [Purpurblock](#block-qtcraft-purpur_block) · [Purpursäule](#block-qtcraft-purpur_pillar) · [Quarzblock](#block-qtcraft-quartz_block) · [Quarzsäule](#block-qtcraft-quartz_pillar) · [Quarzziegel](#block-qtcraft-quartz_bricks) · [Ranken](#block-qtcraft-vines) · [Räucherofen](#block-qtcraft-smoker) · [Rissige Netherziegel](#block-qtcraft-cracked_nether_bricks) · [Rissige polierte Schwarzsteinziegel](#block-qtcraft-cracked_polished_blackstone_bricks) · [Rissige Steinziegel](#block-qtcraft-cracked_stone_bricks) · [Rissige Tiefenschieferfliesen](#block-qtcraft-cracked_deepslate_tiles) · [Rissige Tiefenschieferziegel](#block-qtcraft-cracked_deepslate_bricks) · [Roheisenblock](#block-qtcraft-raw_iron_block) · [Rohgoldblock](#block-qtcraft-raw_gold_block) · [Rohkupferblock](#block-qtcraft-raw_copper_block) · [Rosa Blütenblätter](#block-qtcraft-pink_petals) · [Rosa Tulpe](#block-qtcraft-pink_tulip) · [Rosafarbene glasierte Terrakotta](#block-qtcraft-pink_glazed_terracotta) · [Rosafarbene Glasscheibe](#block-qtcraft-pink_stained_glass_pane) · [Rosafarbene Kerze](#block-qtcraft-pink_candle) · [Rosafarbene Schalenkiste](#block-qtcraft-pink_shell_box) · [Rosafarbene Terrakotta](#block-qtcraft-pink_terracotta) · [Rosafarbene Wolle](#block-qtcraft-pink_wool) · [Rosafarbener Beton](#block-qtcraft-pink_concrete) · [Rosafarbenes Betonpulver](#block-qtcraft-pink_concrete_powder) · [Rosafarbenes Bett](#block-qtcraft-pink_bed) · [Rosafarbenes Glas](#block-qtcraft-pink_stained_glass) · [Rote glasierte Terrakotta](#block-qtcraft-red_glazed_terracotta) · [Rote Glasscheibe](#block-qtcraft-red_stained_glass_pane) · [Rote Kerze](#block-qtcraft-red_candle) · [Rote Netherziegel](#block-qtcraft-red_nether_bricks) · [Rote Schalenkiste](#block-qtcraft-red_shell_box) · [Rote Terrakotta](#block-qtcraft-red_terracotta) · [Rote Wolle](#block-qtcraft-red_wool) · [Roter Beton](#block-qtcraft-red_concrete) · [Roter Pilz](#block-qtcraft-red_mushroom) · [Rotes Betonpulver](#block-qtcraft-red_concrete_powder) · [Rotes Glas](#block-qtcraft-red_stained_glass) · [Rucksack](#block-qtcraft-backpack) · [Sand](#block-qtcraft-sand) · [Sandstein](#block-qtcraft-sandstone) · [Schalenkiste](#block-qtcraft-shell_box) · [Schattenei](#block-qtcraft-shade_egg) · [Schattentruhe](#block-qtcraft-shade_chest) · [Schiene](#block-qtcraft-rail) · [Schilf](#block-qtcraft-reeds) · [Schlamm](#block-qtcraft-mud) · [Schleifstein](#block-qtcraft-grindstone) · [Schleimblock](#block-qtcraft-slime_block) · [Schmelzofen](#block-qtcraft-blast_furnace) · [Schmiedetisch](#block-qtcraft-smithing_table) · [Schneeblock](#block-qtcraft-snow_block) · [Schneeschicht](#block-qtcraft-snow_layer) · [Schwarze glasierte Terrakotta](#block-qtcraft-black_glazed_terracotta) · [Schwarze Glasscheibe](#block-qtcraft-black_stained_glass_pane) · [Schwarze Kerze](#block-qtcraft-black_candle) · [Schwarze Schalenkiste](#block-qtcraft-black_shell_box) · [Schwarze Terrakotta](#block-qtcraft-black_terracotta) · [Schwarze Wolle](#block-qtcraft-black_wool) · [Schwarzer Beton](#block-qtcraft-black_concrete) · [Schwarzes Betonpulver](#block-qtcraft-black_concrete_powder) · [Schwarzes Bett](#block-qtcraft-black_bed) · [Schwarzes Glas](#block-qtcraft-black_stained_glass) · [Schwarzstein](#block-qtcraft-blackstone) · [Seelenanker](#block-qtcraft-soul_anchor) · [Seelenanker (1 von 4)](#block-qtcraft-soul_anchor_1) · [Seelenanker (2 von 4)](#block-qtcraft-soul_anchor_2) · [Seelenanker (3 von 4)](#block-qtcraft-soul_anchor_3) · [Seelenanker (4 von 4)](#block-qtcraft-soul_anchor_4) · [Seelenerde](#block-qtcraft-soul_soil) · [Seelenfackel](#block-qtcraft-soul_torch) · [Seelenfeuer](#block-qtcraft-soul_fire) · [Seelenlaterne](#block-qtcraft-soul_lantern) · [Seelensand](#block-qtcraft-soul_sand) · [Seerose](#block-qtcraft-lily_pad) · [Sensorschiene](#block-qtcraft-detector_rail) · [Signal-Kontrollleuchte](#block-qtcraft-signal_indicator_light) · [Signal-Kontrollleuchte (an)](#block-qtcraft-signal_indicator_light_lit) · [Signal-Repeater](#block-qtcraft-signal_repeater) · [Signalbeobachter](#block-qtcraft-signal_observer) · [Signalerz](#block-qtcraft-signal_ore) · [Signalfackel](#block-qtcraft-signal_torch) · [Signalfackel (aus)](#block-qtcraft-signal_torch_off) · [Signalkolben](#block-qtcraft-signal_piston) · [Signalkomparator](#block-qtcraft-signal_comparator) · [Signallampe](#block-qtcraft-signal_lamp) · [Signallampe (an)](#block-qtcraft-signal_lamp_lit) · [Signalspender](#block-qtcraft-signal_dispenser) · [Signalstaub](#block-qtcraft-signal_dust) · [Signalstaubblock](#block-qtcraft-signal_dust_block) · [Signaltrichter](#block-qtcraft-signal_hopper) · [Signalwerfer](#block-qtcraft-signal_dropper) · [Smaragdblock](#block-qtcraft-emerald_block) · [Smaragderz](#block-qtcraft-emerald_ore) · [Spinnennetz](#block-qtcraft-cobweb) · [Spitzer Tropfstein](#block-qtcraft-pointed_dripstone) · [Sporenblüte](#block-qtcraft-spore_blossom) · [Sprengstoff](#block-qtcraft-explosive) · [Stein](#block-qtcraft-stone) · [Steindruckplatte](#block-qtcraft-stone_pressure_plate) · [Steinknopf](#block-qtcraft-stone_button) · [Steinkohle](#block-qtcraft-coal_ore) · [Steinschneider](#block-qtcraft-stonecutter) · [Steinziegel](#block-qtcraft-stone_bricks) · [Stiel des großen Tropfblatts](#block-qtcraft-big_dripleaf_stem) · [Stolperdraht](#block-qtcraft-tripwire) · [Stolperdrahthaken](#block-qtcraft-tripwire_hook) · [Strohballen](#block-qtcraft-hay_block) · [Tageslichtsensor](#block-qtcraft-daylight_sensor) · [Terrakotta](#block-qtcraft-terracotta) · [Tiefenschiefer](#block-qtcraft-deepslate) · [Tiefenschiefer-Diamanterz](#block-qtcraft-deepslate_diamond_ore) · [Tiefenschiefer-Eisenerz](#block-qtcraft-deepslate_iron_ore) · [Tiefenschiefer-Golderz](#block-qtcraft-deepslate_gold_ore) · [Tiefenschiefer-Kupfererz](#block-qtcraft-deepslate_copper_ore) · [Tiefenschiefer-Lapislazulierz](#block-qtcraft-deepslate_lapis_ore) · [Tiefenschiefer-Signalerz](#block-qtcraft-deepslate_signal_ore) · [Tiefenschiefer-Smaragderz](#block-qtcraft-deepslate_emerald_ore) · [Tiefenschiefer-Steinkohle](#block-qtcraft-deepslate_coal_ore) · [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) · [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) · [Ton](#block-qtcraft-clay) · [Toter Busch](#block-qtcraft-dead_bush) · [Trampelpfad](#block-qtcraft-dirt_path) · [Trauerranken](#block-qtcraft-weeping_vines) · [Tropfsteinblock](#block-qtcraft-dripstone_block) · [Truhe](#block-qtcraft-chest) · [Tuffstein](#block-qtcraft-tuff) · [Türkise glasierte Terrakotta](#block-qtcraft-cyan_glazed_terracotta) · [Türkise Glasscheibe](#block-qtcraft-cyan_stained_glass_pane) · [Türkise Kerze](#block-qtcraft-cyan_candle) · [Türkise Schalenkiste](#block-qtcraft-cyan_shell_box) · [Türkise Terrakotta](#block-qtcraft-cyan_terracotta) · [Türkise Wolle](#block-qtcraft-cyan_wool) · [Türkiser Beton](#block-qtcraft-cyan_concrete) · [Türkises Betonpulver](#block-qtcraft-cyan_concrete_powder) · [Türkises Bett](#block-qtcraft-cyan_bed) · [Türkises Glas](#block-qtcraft-cyan_stained_glass) · [Verkohlter Schädel](#block-qtcraft-charred_skull) · [Violette glasierte Terrakotta](#block-qtcraft-purple_glazed_terracotta) · [Violette Glasscheibe](#block-qtcraft-purple_stained_glass_pane) · [Violette Kerze](#block-qtcraft-purple_candle) · [Violette Schalenkiste](#block-qtcraft-purple_shell_box) · [Violette Terrakotta](#block-qtcraft-purple_terracotta) · [Violette Wolle](#block-qtcraft-purple_wool) · [Violetter Beton](#block-qtcraft-purple_concrete) · [Violettes Betonpulver](#block-qtcraft-purple_concrete_powder) · [Violettes Bett](#block-qtcraft-purple_bed) · [Violettes Glas](#block-qtcraft-purple_stained_glass) · [Weinender Obsidian](#block-qtcraft-crying_obsidian) · [Weizenpflanze](#block-qtcraft-wheat_crop) · [Weiße glasierte Terrakotta](#block-qtcraft-white_glazed_terracotta) · [Weiße Glasscheibe](#block-qtcraft-white_stained_glass_pane) · [Weiße Kerze](#block-qtcraft-white_candle) · [Weiße Schalenkiste](#block-qtcraft-white_shell_box) · [Weiße Terrakotta](#block-qtcraft-white_terracotta) · [Weiße Wolle](#block-qtcraft-white_wool) · [Weißer Beton](#block-qtcraft-white_concrete) · [Weißes Betonpulver](#block-qtcraft-white_concrete_powder) · [Weißes Bett](#block-qtcraft-white_bed) · [Weißes Glas](#block-qtcraft-white_stained_glass) · [Werkbank](#block-qtcraft-crafting_table) · [Wilde Karotten](#block-qtcraft-wild_carrots) · [Wilde Kartoffeln](#block-qtcraft-wild_potatoes) · [Wirr-Nylium](#block-qtcraft-warped_nylium) · [Wirrbretter](#block-qtcraft-warped_planks) · [Wirrfalltür](#block-qtcraft-warped_trapdoor) · [Wirrhyphen](#block-qtcraft-warped_hyphae) · [Wirrpilz](#block-qtcraft-warped_fungus) · [Wirrschild](#block-qtcraft-warped_sign) · [Wirrstamm](#block-qtcraft-warped_stem) · [Wirrtür](#block-qtcraft-warped_door) · [Wirrwarzenblock](#block-qtcraft-warped_wart_block) · [Wirrwurzeln](#block-qtcraft-warped_roots) · [Wurzelerde](#block-qtcraft-rooted_dirt) · [Zaubertisch](#block-qtcraft-enchanting_table) · [Ziegel](#block-qtcraft-bricks) · [Zielscheibe](#block-qtcraft-target) · [Zierlauch](#block-qtcraft-allium) · [Zuckerrohr](#block-qtcraft-sugar_cane) · [Zwirbelranken](#block-qtcraft-twisting_vines)
 
 ## QtCraft
 
@@ -968,6 +968,35 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 | [Blaues Glas](#block-qtcraft-blue_stained_glass) | [Blaues Glas](#block-qtcraft-blue_stained_glass) | [Blaues Glas](#block-qtcraft-blue_stained_glass) | 16 × [Blaue Glasscheibe](#block-qtcraft-blue_stained_glass_pane) |
 | [Blaues Glas](#block-qtcraft-blue_stained_glass) | [Blaues Glas](#block-qtcraft-blue_stained_glass) | [Blaues Glas](#block-qtcraft-blue_stained_glass) |  |
 
+### <a id="block-qtcraft-blue_candle"></a>Blaue Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:blue_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Blaue Kerze](#block-qtcraft-blue_candle) (amount: 1), [Blaue Kerze](#block-qtcraft-blue_candle) (2×, amount: 2), [Blaue Kerze](#block-qtcraft-blue_candle) (3×, amount: 3), [Blaue Kerze](#block-qtcraft-blue_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Blauer Farbstoff](items.md#item-qtcraft-blue_dye) | [Blaue Kerze](#block-qtcraft-blue_candle) |
+
+**Droppt aus**
+
+[Kuchen mit blauer Kerze](#block-qtcraft-blue_candle_cake)
+
 ### <a id="block-qtcraft-blue_orchid"></a>Blaue Orchidee
 
 Eine Blume, die nur im Sumpf wächst; ergibt hellblauen Farbstoff.
@@ -1240,6 +1269,36 @@ Gefärbtes Glas; wie Glas zerbricht es ohne Drop.
 
 [Blaue Glasscheibe](#block-qtcraft-blue_stained_glass_pane)
 
+### <a id="block-qtcraft-lightning_rod"></a>Blitzableiter
+
+Ein Blitz, der im Umkreis von 128 Blöcken einschlägt, trifft stattdessen den nächsten Blitzableiter, solange nichts über ihm steht. Ein getroffener Blitzableiter gibt kurz ein Signal, stark in den Block, an dem er befestigt ist. Aus drei Kupferbarren übereinander; er zeigt von der Fläche weg, auf die du ihn setzt.
+
+| | |
+|---|---|
+| ID | `qtcraft:lightning_rod` |
+| Härte | 3 |
+| Abbauen mit der Hand | 4,5 s |
+| Werkzeug | Spitzhacke (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,38 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Blitzableiter](#block-qtcraft-lightning_rod) |
+| Lichtdämpfung | 0 von 15 |
+| Klang | Metall |
+| Zustände | attach (floor, ceiling, north, east, south, west); powered (false, true) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | → |
+|---|---|
+| [Kupferbarren](items.md#item-qtcraft-copper_ingot) | [Blitzableiter](#block-qtcraft-lightning_rod) |
+| [Kupferbarren](items.md#item-qtcraft-copper_ingot) |  |
+| [Kupferbarren](items.md#item-qtcraft-copper_ingot) |  |
+
+**Schneller mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
 ### <a id="block-qtcraft-flowering_azalea"></a>Blühende Azalee
 
 Eine blühende Azalee; Knochenmehl lässt daraus einen Azaleenbaum wachsen.
@@ -1356,6 +1415,35 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 |---|---|---|---|
 | [Braunes Glas](#block-qtcraft-brown_stained_glass) | [Braunes Glas](#block-qtcraft-brown_stained_glass) | [Braunes Glas](#block-qtcraft-brown_stained_glass) | 16 × [Braune Glasscheibe](#block-qtcraft-brown_stained_glass_pane) |
 | [Braunes Glas](#block-qtcraft-brown_stained_glass) | [Braunes Glas](#block-qtcraft-brown_stained_glass) | [Braunes Glas](#block-qtcraft-brown_stained_glass) |  |
+
+### <a id="block-qtcraft-brown_candle"></a>Braune Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:brown_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Braune Kerze](#block-qtcraft-brown_candle) (amount: 1), [Braune Kerze](#block-qtcraft-brown_candle) (2×, amount: 2), [Braune Kerze](#block-qtcraft-brown_candle) (3×, amount: 3), [Braune Kerze](#block-qtcraft-brown_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Brauner Farbstoff](items.md#item-qtcraft-brown_dye) | [Braune Kerze](#block-qtcraft-brown_candle) |
+
+**Droppt aus**
+
+[Kuchen mit brauner Kerze](#block-qtcraft-brown_candle_cake)
 
 ### <a id="block-qtcraft-brown_shell_box"></a>Braune Schalenkiste
 
@@ -4221,6 +4309,35 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 | [Gelbes Glas](#block-qtcraft-yellow_stained_glass) | [Gelbes Glas](#block-qtcraft-yellow_stained_glass) | [Gelbes Glas](#block-qtcraft-yellow_stained_glass) | 16 × [Gelbe Glasscheibe](#block-qtcraft-yellow_stained_glass_pane) |
 | [Gelbes Glas](#block-qtcraft-yellow_stained_glass) | [Gelbes Glas](#block-qtcraft-yellow_stained_glass) | [Gelbes Glas](#block-qtcraft-yellow_stained_glass) |  |
 
+### <a id="block-qtcraft-yellow_candle"></a>Gelbe Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:yellow_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Gelbe Kerze](#block-qtcraft-yellow_candle) (amount: 1), [Gelbe Kerze](#block-qtcraft-yellow_candle) (2×, amount: 2), [Gelbe Kerze](#block-qtcraft-yellow_candle) (3×, amount: 3), [Gelbe Kerze](#block-qtcraft-yellow_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Gelber Farbstoff](items.md#item-qtcraft-yellow_dye) | [Gelbe Kerze](#block-qtcraft-yellow_candle) |
+
+**Droppt aus**
+
+[Kuchen mit gelber Kerze](#block-qtcraft-yellow_candle_cake)
+
 ### <a id="block-qtcraft-yellow_shell_box"></a>Gelbe Schalenkiste
 
 Eine Schalenkiste in einer anderen Farbe: aus einer beliebigen Schalenkiste und einem Farbstoff gefertigt, gefüllt oder leer. Sie funktioniert wie jede Schalenkiste.
@@ -5411,6 +5528,35 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 | [Graues Glas](#block-qtcraft-gray_stained_glass) | [Graues Glas](#block-qtcraft-gray_stained_glass) | [Graues Glas](#block-qtcraft-gray_stained_glass) | 16 × [Graue Glasscheibe](#block-qtcraft-gray_stained_glass_pane) |
 | [Graues Glas](#block-qtcraft-gray_stained_glass) | [Graues Glas](#block-qtcraft-gray_stained_glass) | [Graues Glas](#block-qtcraft-gray_stained_glass) |  |
 
+### <a id="block-qtcraft-gray_candle"></a>Graue Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:gray_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Graue Kerze](#block-qtcraft-gray_candle) (amount: 1), [Graue Kerze](#block-qtcraft-gray_candle) (2×, amount: 2), [Graue Kerze](#block-qtcraft-gray_candle) (3×, amount: 3), [Graue Kerze](#block-qtcraft-gray_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Grauer Farbstoff](items.md#item-qtcraft-gray_dye) | [Graue Kerze](#block-qtcraft-gray_candle) |
+
+**Droppt aus**
+
+[Kuchen mit grauer Kerze](#block-qtcraft-gray_candle_cake)
+
 ### <a id="block-qtcraft-gray_shell_box"></a>Graue Schalenkiste
 
 Eine Schalenkiste in einer anderen Farbe: aus einer beliebigen Schalenkiste und einem Farbstoff gefertigt, gefüllt oder leer. Sie funktioniert wie jede Schalenkiste.
@@ -5771,6 +5917,35 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 | [Grünes Glas](#block-qtcraft-green_stained_glass) | [Grünes Glas](#block-qtcraft-green_stained_glass) | [Grünes Glas](#block-qtcraft-green_stained_glass) | 16 × [Grüne Glasscheibe](#block-qtcraft-green_stained_glass_pane) |
 | [Grünes Glas](#block-qtcraft-green_stained_glass) | [Grünes Glas](#block-qtcraft-green_stained_glass) | [Grünes Glas](#block-qtcraft-green_stained_glass) |  |
 
+### <a id="block-qtcraft-green_candle"></a>Grüne Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:green_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Grüne Kerze](#block-qtcraft-green_candle) (amount: 1), [Grüne Kerze](#block-qtcraft-green_candle) (2×, amount: 2), [Grüne Kerze](#block-qtcraft-green_candle) (3×, amount: 3), [Grüne Kerze](#block-qtcraft-green_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Grüner Farbstoff](items.md#item-qtcraft-green_dye) | [Grüne Kerze](#block-qtcraft-green_candle) |
+
+**Droppt aus**
+
+[Kuchen mit grüner Kerze](#block-qtcraft-green_candle_cake)
+
 ### <a id="block-qtcraft-green_shell_box"></a>Grüne Schalenkiste
 
 Eine Schalenkiste in einer anderen Farbe: aus einer beliebigen Schalenkiste und einem Farbstoff gefertigt, gefüllt oder leer. Sie funktioniert wie jede Schalenkiste.
@@ -6088,6 +6263,35 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 | [Hellblaues Glas](#block-qtcraft-light_blue_stained_glass) | [Hellblaues Glas](#block-qtcraft-light_blue_stained_glass) | [Hellblaues Glas](#block-qtcraft-light_blue_stained_glass) | 16 × [Hellblaue Glasscheibe](#block-qtcraft-light_blue_stained_glass_pane) |
 | [Hellblaues Glas](#block-qtcraft-light_blue_stained_glass) | [Hellblaues Glas](#block-qtcraft-light_blue_stained_glass) | [Hellblaues Glas](#block-qtcraft-light_blue_stained_glass) |  |
 
+### <a id="block-qtcraft-light_blue_candle"></a>Hellblaue Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:light_blue_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Hellblaue Kerze](#block-qtcraft-light_blue_candle) (amount: 1), [Hellblaue Kerze](#block-qtcraft-light_blue_candle) (2×, amount: 2), [Hellblaue Kerze](#block-qtcraft-light_blue_candle) (3×, amount: 3), [Hellblaue Kerze](#block-qtcraft-light_blue_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Hellblauer Farbstoff](items.md#item-qtcraft-light_blue_dye) | [Hellblaue Kerze](#block-qtcraft-light_blue_candle) |
+
+**Droppt aus**
+
+[Kuchen mit hellblauer Kerze](#block-qtcraft-light_blue_candle_cake)
+
 ### <a id="block-qtcraft-light_blue_shell_box"></a>Hellblaue Schalenkiste
 
 Eine Schalenkiste in einer anderen Farbe: aus einer beliebigen Schalenkiste und einem Farbstoff gefertigt, gefüllt oder leer. Sie funktioniert wie jede Schalenkiste.
@@ -6362,6 +6566,35 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 | [Hellgraues Glas](#block-qtcraft-light_gray_stained_glass) | [Hellgraues Glas](#block-qtcraft-light_gray_stained_glass) | [Hellgraues Glas](#block-qtcraft-light_gray_stained_glass) | 16 × [Hellgraue Glasscheibe](#block-qtcraft-light_gray_stained_glass_pane) |
 | [Hellgraues Glas](#block-qtcraft-light_gray_stained_glass) | [Hellgraues Glas](#block-qtcraft-light_gray_stained_glass) | [Hellgraues Glas](#block-qtcraft-light_gray_stained_glass) |  |
 
+### <a id="block-qtcraft-light_gray_candle"></a>Hellgraue Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:light_gray_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Hellgraue Kerze](#block-qtcraft-light_gray_candle) (amount: 1), [Hellgraue Kerze](#block-qtcraft-light_gray_candle) (2×, amount: 2), [Hellgraue Kerze](#block-qtcraft-light_gray_candle) (3×, amount: 3), [Hellgraue Kerze](#block-qtcraft-light_gray_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Hellgrauer Farbstoff](items.md#item-qtcraft-light_gray_dye) | [Hellgraue Kerze](#block-qtcraft-light_gray_candle) |
+
+**Droppt aus**
+
+[Kuchen mit hellgrauer Kerze](#block-qtcraft-light_gray_candle_cake)
+
 ### <a id="block-qtcraft-light_gray_shell_box"></a>Hellgraue Schalenkiste
 
 Eine Schalenkiste in einer anderen Farbe: aus einer beliebigen Schalenkiste und einem Farbstoff gefertigt, gefüllt oder leer. Sie funktioniert wie jede Schalenkiste.
@@ -6635,6 +6868,35 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 |---|---|---|---|
 | [Hellgrünes Glas](#block-qtcraft-lime_stained_glass) | [Hellgrünes Glas](#block-qtcraft-lime_stained_glass) | [Hellgrünes Glas](#block-qtcraft-lime_stained_glass) | 16 × [Hellgrüne Glasscheibe](#block-qtcraft-lime_stained_glass_pane) |
 | [Hellgrünes Glas](#block-qtcraft-lime_stained_glass) | [Hellgrünes Glas](#block-qtcraft-lime_stained_glass) | [Hellgrünes Glas](#block-qtcraft-lime_stained_glass) |  |
+
+### <a id="block-qtcraft-lime_candle"></a>Hellgrüne Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:lime_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Hellgrüne Kerze](#block-qtcraft-lime_candle) (amount: 1), [Hellgrüne Kerze](#block-qtcraft-lime_candle) (2×, amount: 2), [Hellgrüne Kerze](#block-qtcraft-lime_candle) (3×, amount: 3), [Hellgrüne Kerze](#block-qtcraft-lime_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Hellgrüner Farbstoff](items.md#item-qtcraft-lime_dye) | [Hellgrüne Kerze](#block-qtcraft-lime_candle) |
+
+**Droppt aus**
+
+[Kuchen mit hellgrüner Kerze](#block-qtcraft-lime_candle_cake)
 
 ### <a id="block-qtcraft-lime_shell_box"></a>Hellgrüne Schalenkiste
 
@@ -7305,6 +7567,40 @@ Wächst aus einer Kartoffel auf Ackerboden in vier Stufen. Reife Pflanzen geben 
 | Fallengelassene Saat pflanzt sich auf Ackerboden | 90 % |
 | Klang | Gras und Pflanzen |
 | Zustände | age (0, 1, 2, 3) |
+
+### <a id="block-qtcraft-candle"></a>Kerze
+
+Bis zu vier Kerzen stehen an einem Platz: setze weitere darauf. Feuerzeug, Feuerkugel, ein Signalspender mit Feuerzeug oder ein brennender Pfeil zünden sie an, jede brennende Kerze gibt Lichtstufe 3 (bis zu 12 für vier); ein Rechtsklick mit leerer Hand löscht sie. Aus einem Faden über einer Honigwabe, mit Farbstoff gefärbt. Eine Kerze auf einem ganzen Kuchen ergibt einen Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Kerze](#block-qtcraft-candle) (amount: 1), [Kerze](#block-qtcraft-candle) (2×, amount: 2), [Kerze](#block-qtcraft-candle) (3×, amount: 3), [Kerze](#block-qtcraft-candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster*
+
+| 1 | → |
+|---|---|
+| [Faden](items.md#item-qtcraft-string) | [Kerze](#block-qtcraft-candle) |
+| [Honigwabe](items.md#item-qtcraft-honeycomb) |  |
+
+**Wird verwendet für**
+
+[Blaue Kerze](#block-qtcraft-blue_candle), [Braune Kerze](#block-qtcraft-brown_candle), [Gelbe Kerze](#block-qtcraft-yellow_candle), [Graue Kerze](#block-qtcraft-gray_candle), [Grüne Kerze](#block-qtcraft-green_candle), [Hellblaue Kerze](#block-qtcraft-light_blue_candle), [Hellgraue Kerze](#block-qtcraft-light_gray_candle), [Hellgrüne Kerze](#block-qtcraft-lime_candle), [Magentafarbene Kerze](#block-qtcraft-magenta_candle), [Orangefarbene Kerze](#block-qtcraft-orange_candle), [Rosafarbene Kerze](#block-qtcraft-pink_candle), [Rote Kerze](#block-qtcraft-red_candle), [Schwarze Kerze](#block-qtcraft-black_candle), [Türkise Kerze](#block-qtcraft-cyan_candle), [Violette Kerze](#block-qtcraft-purple_candle), [Weiße Kerze](#block-qtcraft-white_candle)
+
+**Droppt aus**
+
+[Kuchen mit Kerze](#block-qtcraft-candle_cake)
 
 ### <a id="block-qtcraft-cauldron"></a>Kessel
 
@@ -8053,6 +8349,278 @@ Wird aufgestellt, nicht aus der Hand gegessen: Jede Benutzung isst eines seiner 
 | [Zucker](items.md#item-qtcraft-sugar) | [Ei](items.md#item-qtcraft-egg) | [Zucker](items.md#item-qtcraft-sugar) |  |
 | [Weizen](items.md#item-qtcraft-wheat) | [Weizen](items.md#item-qtcraft-wheat) | [Weizen](items.md#item-qtcraft-wheat) |  |
 
+### <a id="block-qtcraft-blue_candle_cake"></a>Kuchen mit blauer Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:blue_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Blaue Kerze](#block-qtcraft-blue_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-brown_candle_cake"></a>Kuchen mit brauner Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:brown_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Braune Kerze](#block-qtcraft-brown_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-yellow_candle_cake"></a>Kuchen mit gelber Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:yellow_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Gelbe Kerze](#block-qtcraft-yellow_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-gray_candle_cake"></a>Kuchen mit grauer Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:gray_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Graue Kerze](#block-qtcraft-gray_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-green_candle_cake"></a>Kuchen mit grüner Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:green_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Grüne Kerze](#block-qtcraft-green_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-light_blue_candle_cake"></a>Kuchen mit hellblauer Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:light_blue_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Hellblaue Kerze](#block-qtcraft-light_blue_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-light_gray_candle_cake"></a>Kuchen mit hellgrauer Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:light_gray_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Hellgraue Kerze](#block-qtcraft-light_gray_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-lime_candle_cake"></a>Kuchen mit hellgrüner Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:lime_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Hellgrüne Kerze](#block-qtcraft-lime_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-candle_cake"></a>Kuchen mit Kerze
+
+Ein ganzer Kuchen mit einer Kerze darauf, angezündet und gelöscht wie eine Kerze (Lichtstufe 3, solange sie brennt). Wer davon isst, nimmt das erste Stück: Es wird ein Kuchen mit einem fehlenden Stück, und die Kerze fällt herunter. Abgebaut gibt er nur die Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Kerze](#block-qtcraft-candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-magenta_candle_cake"></a>Kuchen mit magentafarbener Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:magenta_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Magentafarbene Kerze](#block-qtcraft-magenta_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-orange_candle_cake"></a>Kuchen mit orangefarbener Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:orange_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Orangefarbene Kerze](#block-qtcraft-orange_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-pink_candle_cake"></a>Kuchen mit rosafarbener Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:pink_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Rosafarbene Kerze](#block-qtcraft-pink_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-red_candle_cake"></a>Kuchen mit roter Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:red_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Rote Kerze](#block-qtcraft-red_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-black_candle_cake"></a>Kuchen mit schwarzer Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:black_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Schwarze Kerze](#block-qtcraft-black_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-cyan_candle_cake"></a>Kuchen mit türkiser Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:cyan_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Türkise Kerze](#block-qtcraft-cyan_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-purple_candle_cake"></a>Kuchen mit violetter Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:purple_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Violette Kerze](#block-qtcraft-purple_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-white_candle_cake"></a>Kuchen mit weißer Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:white_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Weiße Kerze](#block-qtcraft-white_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
 ### <a id="block-qtcraft-copper_block"></a>Kupferblock
 
 Neun Kupferbarren als Block; zurück ergibt er alle neun.
@@ -8711,6 +9279,25 @@ Ein Block aus Glas um einen Kern, der einen Strahl in den Himmel wirft, wenn er 
 | [Glas](#block-qtcraft-glass) | [Netherstern](items.md#item-qtcraft-nether_star) | [Glas](#block-qtcraft-glass) |  |
 | [Obsidian](#block-qtcraft-obsidian) | [Obsidian](#block-qtcraft-obsidian) | [Obsidian](#block-qtcraft-obsidian) |  |
 
+### <a id="block-qtcraft-glow_lichen"></a>Leuchtflechte
+
+Eine dünne leuchtende Kruste an Wänden und Decken von Höhlen, die mit Lichtstufe 7 leuchtet. Ein Block kann alle sechs Seiten seiner Zelle bedecken; setze mehr auf eine Zelle, um mehr Seiten zu bedecken. Eine Seite fällt ab, wenn ihr Block verschwindet. Knochenmehl breitet sie auf eine freie Seite in der Nähe aus. Abgebaut zerfällt sie, außer mit Behutsamkeit, und sie brennt.
+
+| | |
+|---|---|
+| ID | `qtcraft:glow_lichen` |
+| Härte | 0,2 |
+| Abbauen mit der Hand | 0,3 s |
+| Beute | nichts |
+| Licht | 7 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Fest | nein |
+| Wird beim Bauen ersetzt | ja |
+| Braucht Halt | eine feste Fläche, an der es hängt |
+| Brennbar | fängt Feuer 15, brennt ab 100 (0 bis 100) |
+| Klang | Cave vines |
+| Zustände | down (false, true); east (false, true); north (false, true); south (false, true); up (false, true); west (false, true) |
+
 ### <a id="block-qtcraft-glowstone"></a>Leuchtstein
 
 Eine hell leuchtende Kristalltraube. Abgebaut zerfällt sie in zwei bis vier Leuchtsteinstaub; vier Staub ergeben wieder einen Block.
@@ -8819,6 +9406,35 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 |---|---|---|---|
 | [Magentafarbenes Glas](#block-qtcraft-magenta_stained_glass) | [Magentafarbenes Glas](#block-qtcraft-magenta_stained_glass) | [Magentafarbenes Glas](#block-qtcraft-magenta_stained_glass) | 16 × [Magentafarbene Glasscheibe](#block-qtcraft-magenta_stained_glass_pane) |
 | [Magentafarbenes Glas](#block-qtcraft-magenta_stained_glass) | [Magentafarbenes Glas](#block-qtcraft-magenta_stained_glass) | [Magentafarbenes Glas](#block-qtcraft-magenta_stained_glass) |  |
+
+### <a id="block-qtcraft-magenta_candle"></a>Magentafarbene Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:magenta_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Magentafarbene Kerze](#block-qtcraft-magenta_candle) (amount: 1), [Magentafarbene Kerze](#block-qtcraft-magenta_candle) (2×, amount: 2), [Magentafarbene Kerze](#block-qtcraft-magenta_candle) (3×, amount: 3), [Magentafarbene Kerze](#block-qtcraft-magenta_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Magentafarbener Farbstoff](items.md#item-qtcraft-magenta_dye) | [Magentafarbene Kerze](#block-qtcraft-magenta_candle) |
+
+**Droppt aus**
+
+[Kuchen mit magentafarbener Kerze](#block-qtcraft-magenta_candle_cake)
 
 ### <a id="block-qtcraft-magenta_shell_box"></a>Magentafarbene Schalenkiste
 
@@ -10379,6 +10995,35 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 | [Orangefarbenes Glas](#block-qtcraft-orange_stained_glass) | [Orangefarbenes Glas](#block-qtcraft-orange_stained_glass) | [Orangefarbenes Glas](#block-qtcraft-orange_stained_glass) | 16 × [Orangefarbene Glasscheibe](#block-qtcraft-orange_stained_glass_pane) |
 | [Orangefarbenes Glas](#block-qtcraft-orange_stained_glass) | [Orangefarbenes Glas](#block-qtcraft-orange_stained_glass) | [Orangefarbenes Glas](#block-qtcraft-orange_stained_glass) |  |
 
+### <a id="block-qtcraft-orange_candle"></a>Orangefarbene Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:orange_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Orangefarbene Kerze](#block-qtcraft-orange_candle) (amount: 1), [Orangefarbene Kerze](#block-qtcraft-orange_candle) (2×, amount: 2), [Orangefarbene Kerze](#block-qtcraft-orange_candle) (3×, amount: 3), [Orangefarbene Kerze](#block-qtcraft-orange_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Orangefarbener Farbstoff](items.md#item-qtcraft-orange_dye) | [Orangefarbene Kerze](#block-qtcraft-orange_candle) |
+
+**Droppt aus**
+
+[Kuchen mit orangefarbener Kerze](#block-qtcraft-orange_candle_cake)
+
 ### <a id="block-qtcraft-orange_shell_box"></a>Orangefarbene Schalenkiste
 
 Eine Schalenkiste in einer anderen Farbe: aus einer beliebigen Schalenkiste und einem Farbstoff gefertigt, gefüllt oder leer. Sie funktioniert wie jede Schalenkiste.
@@ -11883,6 +12528,35 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 | [Rosafarbenes Glas](#block-qtcraft-pink_stained_glass) | [Rosafarbenes Glas](#block-qtcraft-pink_stained_glass) | [Rosafarbenes Glas](#block-qtcraft-pink_stained_glass) | 16 × [Rosafarbene Glasscheibe](#block-qtcraft-pink_stained_glass_pane) |
 | [Rosafarbenes Glas](#block-qtcraft-pink_stained_glass) | [Rosafarbenes Glas](#block-qtcraft-pink_stained_glass) | [Rosafarbenes Glas](#block-qtcraft-pink_stained_glass) |  |
 
+### <a id="block-qtcraft-pink_candle"></a>Rosafarbene Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:pink_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Rosafarbene Kerze](#block-qtcraft-pink_candle) (amount: 1), [Rosafarbene Kerze](#block-qtcraft-pink_candle) (2×, amount: 2), [Rosafarbene Kerze](#block-qtcraft-pink_candle) (3×, amount: 3), [Rosafarbene Kerze](#block-qtcraft-pink_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Rosafarbener Farbstoff](items.md#item-qtcraft-pink_dye) | [Rosafarbene Kerze](#block-qtcraft-pink_candle) |
+
+**Droppt aus**
+
+[Kuchen mit rosafarbener Kerze](#block-qtcraft-pink_candle_cake)
+
 ### <a id="block-qtcraft-pink_shell_box"></a>Rosafarbene Schalenkiste
 
 Eine Schalenkiste in einer anderen Farbe: aus einer beliebigen Schalenkiste und einem Farbstoff gefertigt, gefüllt oder leer. Sie funktioniert wie jede Schalenkiste.
@@ -12156,6 +12830,35 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 |---|---|---|---|
 | [Rotes Glas](#block-qtcraft-red_stained_glass) | [Rotes Glas](#block-qtcraft-red_stained_glass) | [Rotes Glas](#block-qtcraft-red_stained_glass) | 16 × [Rote Glasscheibe](#block-qtcraft-red_stained_glass_pane) |
 | [Rotes Glas](#block-qtcraft-red_stained_glass) | [Rotes Glas](#block-qtcraft-red_stained_glass) | [Rotes Glas](#block-qtcraft-red_stained_glass) |  |
+
+### <a id="block-qtcraft-red_candle"></a>Rote Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:red_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Rote Kerze](#block-qtcraft-red_candle) (amount: 1), [Rote Kerze](#block-qtcraft-red_candle) (2×, amount: 2), [Rote Kerze](#block-qtcraft-red_candle) (3×, amount: 3), [Rote Kerze](#block-qtcraft-red_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Roter Farbstoff](items.md#item-qtcraft-red_dye) | [Rote Kerze](#block-qtcraft-red_candle) |
+
+**Droppt aus**
+
+[Kuchen mit roter Kerze](#block-qtcraft-red_candle_cake)
 
 ### <a id="block-qtcraft-red_nether_bricks"></a>Rote Netherziegel
 
@@ -13088,6 +13791,35 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 |---|---|---|---|
 | [Schwarzes Glas](#block-qtcraft-black_stained_glass) | [Schwarzes Glas](#block-qtcraft-black_stained_glass) | [Schwarzes Glas](#block-qtcraft-black_stained_glass) | 16 × [Schwarze Glasscheibe](#block-qtcraft-black_stained_glass_pane) |
 | [Schwarzes Glas](#block-qtcraft-black_stained_glass) | [Schwarzes Glas](#block-qtcraft-black_stained_glass) | [Schwarzes Glas](#block-qtcraft-black_stained_glass) |  |
+
+### <a id="block-qtcraft-black_candle"></a>Schwarze Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:black_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Schwarze Kerze](#block-qtcraft-black_candle) (amount: 1), [Schwarze Kerze](#block-qtcraft-black_candle) (2×, amount: 2), [Schwarze Kerze](#block-qtcraft-black_candle) (3×, amount: 3), [Schwarze Kerze](#block-qtcraft-black_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Schwarzer Farbstoff](items.md#item-qtcraft-black_dye) | [Schwarze Kerze](#block-qtcraft-black_candle) |
+
+**Droppt aus**
+
+[Kuchen mit schwarzer Kerze](#block-qtcraft-black_candle_cake)
 
 ### <a id="block-qtcraft-black_shell_box"></a>Schwarze Schalenkiste
 
@@ -15592,6 +16324,35 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 | [Türkises Glas](#block-qtcraft-cyan_stained_glass) | [Türkises Glas](#block-qtcraft-cyan_stained_glass) | [Türkises Glas](#block-qtcraft-cyan_stained_glass) | 16 × [Türkise Glasscheibe](#block-qtcraft-cyan_stained_glass_pane) |
 | [Türkises Glas](#block-qtcraft-cyan_stained_glass) | [Türkises Glas](#block-qtcraft-cyan_stained_glass) | [Türkises Glas](#block-qtcraft-cyan_stained_glass) |  |
 
+### <a id="block-qtcraft-cyan_candle"></a>Türkise Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:cyan_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Türkise Kerze](#block-qtcraft-cyan_candle) (amount: 1), [Türkise Kerze](#block-qtcraft-cyan_candle) (2×, amount: 2), [Türkise Kerze](#block-qtcraft-cyan_candle) (3×, amount: 3), [Türkise Kerze](#block-qtcraft-cyan_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Türkiser Farbstoff](items.md#item-qtcraft-cyan_dye) | [Türkise Kerze](#block-qtcraft-cyan_candle) |
+
+**Droppt aus**
+
+[Kuchen mit türkiser Kerze](#block-qtcraft-cyan_candle_cake)
+
 ### <a id="block-qtcraft-cyan_shell_box"></a>Türkise Schalenkiste
 
 Eine Schalenkiste in einer anderen Farbe: aus einer beliebigen Schalenkiste und einem Farbstoff gefertigt, gefüllt oder leer. Sie funktioniert wie jede Schalenkiste.
@@ -15884,6 +16645,35 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 |---|---|---|---|
 | [Violettes Glas](#block-qtcraft-purple_stained_glass) | [Violettes Glas](#block-qtcraft-purple_stained_glass) | [Violettes Glas](#block-qtcraft-purple_stained_glass) | 16 × [Violette Glasscheibe](#block-qtcraft-purple_stained_glass_pane) |
 | [Violettes Glas](#block-qtcraft-purple_stained_glass) | [Violettes Glas](#block-qtcraft-purple_stained_glass) | [Violettes Glas](#block-qtcraft-purple_stained_glass) |  |
+
+### <a id="block-qtcraft-purple_candle"></a>Violette Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:purple_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Violette Kerze](#block-qtcraft-purple_candle) (amount: 1), [Violette Kerze](#block-qtcraft-purple_candle) (2×, amount: 2), [Violette Kerze](#block-qtcraft-purple_candle) (3×, amount: 3), [Violette Kerze](#block-qtcraft-purple_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Violetter Farbstoff](items.md#item-qtcraft-purple_dye) | [Violette Kerze](#block-qtcraft-purple_candle) |
+
+**Droppt aus**
+
+[Kuchen mit violetter Kerze](#block-qtcraft-purple_candle_cake)
 
 ### <a id="block-qtcraft-purple_shell_box"></a>Violette Schalenkiste
 
@@ -16202,6 +16992,35 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 |---|---|---|---|
 | [Weißes Glas](#block-qtcraft-white_stained_glass) | [Weißes Glas](#block-qtcraft-white_stained_glass) | [Weißes Glas](#block-qtcraft-white_stained_glass) | 16 × [Weiße Glasscheibe](#block-qtcraft-white_stained_glass_pane) |
 | [Weißes Glas](#block-qtcraft-white_stained_glass) | [Weißes Glas](#block-qtcraft-white_stained_glass) | [Weißes Glas](#block-qtcraft-white_stained_glass) |  |
+
+### <a id="block-qtcraft-white_candle"></a>Weiße Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:white_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Weiße Kerze](#block-qtcraft-white_candle) (amount: 1), [Weiße Kerze](#block-qtcraft-white_candle) (2×, amount: 2), [Weiße Kerze](#block-qtcraft-white_candle) (3×, amount: 3), [Weiße Kerze](#block-qtcraft-white_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Weißer Farbstoff](items.md#item-qtcraft-white_dye) | [Weiße Kerze](#block-qtcraft-white_candle) |
+
+**Droppt aus**
+
+[Kuchen mit weißer Kerze](#block-qtcraft-white_candle_cake)
 
 ### <a id="block-qtcraft-white_shell_box"></a>Weiße Schalenkiste
 

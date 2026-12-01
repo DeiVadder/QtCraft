@@ -86,7 +86,7 @@ float QcMovingLights::itemLevel(const QcContentRegistry &content, QcItemId item)
     }
     const QString &places = content.item(item).placesBlock;
     const std::optional<QcBlockId> block = places.isEmpty() ? std::nullopt : content.blockId(places);
-    return block ? static_cast<float>(std::clamp(content.block(*block).lightLevel, 0, QcBlockDefinition::maxLightLevel)) : 0.0f;
+    return block ? static_cast<float>(std::clamp(content.state(*block).light, 0, QcBlockDefinition::maxLightLevel)) : 0.0f;
 }
 
 float QcMovingLights::creatureLevel(const QcMobDefinition &mob)

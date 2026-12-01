@@ -8,7 +8,8 @@
         "thunder",
         "effects",
         "changing",
-        "powder_snow"
+        "powder_snow",
+        "rods"
     ],
     "related": [
         "snow_block",
@@ -18,6 +19,7 @@
         "fire",
         "powder_snow",
         "powder_snow_bucket",
-        "powder_snow_cauldron"
+        "powder_snow_cauldron",
+        "lightning_rod"
     ]
 }

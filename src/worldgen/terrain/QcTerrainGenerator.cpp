@@ -165,6 +165,7 @@ void QcTerrainGenerator::setVersion(int version)
     m_caves.setVersion(version);
     m_deepRock.setVersion(version);
     m_geodes.setVersion(version);
+    m_caveDecorator->setVersion(version);
 }
 
 std::shared_ptr<const QcVillagePlan> QcTerrainGenerator::villageFor(QcChunkPos pos) const

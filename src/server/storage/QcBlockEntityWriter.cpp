@@ -139,7 +139,7 @@ private:
             for (const QString &line : sign.lines) {
                 m_stream << line;
             }
-            m_stream << sign.color;
+            m_stream << sign.color << sign.glowing;
         });
         entries(Table::Beacons, m_record.beacons, [this](const QcBeacons::Saved &beacon) {
             writePos(m_stream, beacon.pos);

@@ -1,0 +1,8 @@
+{
+    "name": "candle",
+    "pattern": "noise",
+    "primary": "#e8d29a",
+    "secondary": "#b89e64",
+    "variation": 0.05,
+    "seed": 15455
+}

@@ -11,6 +11,7 @@
 #include "common/content/worldgen/QcCoastalTowerDefinition.h"
 #include "common/content/worldgen/QcDungeonDefinition.h"
 #include "common/content/worldgen/QcGeodeDefinition.h"
+#include "common/content/worldgen/QcLichenDefinition.h"
 #include "common/content/worldgen/QcMineshaftDefinition.h"
 #include "common/content/worldgen/QcStrongholdDefinition.h"
 #include "common/content/worldgen/QcVegetationDefinition.h"
@@ -460,4 +461,6 @@ struct QcTerrainSettings
     QcOreVeinSettings negativeVeins;
     /*! The amethyst geodes, from generator version 4 on (decision E-1525). */
     QcGeodeSettings geodes;
+    /*! The glow lichen of the caves, from generator version 4 on (decision E-1536). */
+    QcLichenSettings lichen;
 };

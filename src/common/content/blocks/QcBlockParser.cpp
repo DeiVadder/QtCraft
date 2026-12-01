@@ -5,6 +5,7 @@
 
 #include "common/content/blockbehaviour/QcBlastParser.h"
 #include "common/content/blockbehaviour/QcCavePlantParser.h"
+#include "common/content/blockbehaviour/QcFlameParser.h"
 #include "common/content/blockbehaviour/QcLiquidParser.h"
 #include "common/content/blockbehaviour/QcRailParser.h"
 #include "common/content/blockbehaviour/QcSignalParser.h"
@@ -219,13 +220,13 @@ void BlockReader::readPlacementFields()
     m_block.stairs = stairShape && hasValues(m_block, u"half"_s, {u"bottom"_s, u"top"_s})
                      && hasValues(m_block, u"facing"_s, {u"north"_s, u"east"_s, u"south"_s, u"west"_s});
 
-    static constexpr std::array<std::pair<QStringView, QcBlockSupport>, 5> supports{
+    static constexpr std::array<std::pair<QStringView, QcBlockSupport>, 6> supports{
         {{u"none", QcBlockSupport::None}, {u"below", QcBlockSupport::Below}, {u"above", QcBlockSupport::Above},
-         {u"attached", QcBlockSupport::Attached}, {u"portal", QcBlockSupport::Portal}}};
+         {u"attached", QcBlockSupport::Attached}, {u"portal", QcBlockSupport::Portal}, {u"faces", QcBlockSupport::Faces}}};
     const std::optional<QcBlockSupport> support = named(supports, m_reader.string(u"support"_s, isCross(m_block) ? u"below"_s : u"none"_s));
     m_block.support = support.value_or(QcBlockSupport::None);
     if (!support) {
-        m_reader.fail(u"'support' must be none, below, above, attached or portal"_s);
+        m_reader.fail(u"'support' must be none, below, above, attached, portal or faces"_s);
     }
 }
 
@@ -654,6 +655,7 @@ QcResult<QcBlockDefinition> BlockReader::read()
     readGround();
     m_reader.nestedObject(u"growth"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) { readGrowth(nested); });
     m_block.cavePlant = QcCavePlantParser::parse(m_reader, m_namespace);
+    m_block.flame = QcFlameParser::parse(m_block, m_reader, m_namespace);
     readFarming();
     m_reader.nestedObject(u"signal"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
         m_block.signal = QcSignalParser::parseSignal(m_block, nested, m_namespace);

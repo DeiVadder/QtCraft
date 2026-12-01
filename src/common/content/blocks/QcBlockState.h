@@ -64,6 +64,9 @@ struct QcBlockState
         quarter turns of the boxes: the 16 directions of a standing sign
         (QcShapeDefinition::spin). */
     quint8 fineTurns = 0;
+    /*! Block light the state gives, 0..15: its block's light, by the flame of candles
+        (QcFlameDefinition::lightOf, decision E-1537). */
+    int light = 0;
 
     /*! Returns the boxes that can be pointed at: the drawn boxes, the regions of crossed planes
         and one box around all single planes (a crop's "#"), or the shape's own target boxes. */

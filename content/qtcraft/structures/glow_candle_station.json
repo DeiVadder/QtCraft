@@ -1,0 +1,182 @@
+{
+    "name": "glow_candle_station",
+    "showcase": {
+        "order": 131
+    },
+    "palette": {
+        ".": "air",
+        "R": "stone",
+        "D": "deepslate",
+        "X": "water",
+        "Q": "copper_block",
+        "T": "lightning_rod[attach=floor]",
+        "M": "signal_lamp",
+        "1": "candle[amount=1,lit=true]",
+        "2": "red_candle[amount=2,lit=true]",
+        "3": "blue_candle[amount=3,lit=true]",
+        "4": "lime_candle[amount=4,lit=true]",
+        "5": "yellow_candle[amount=4,lit=false]",
+        "c": "candle_cake[lit=true]",
+        "p": "pink_candle_cake[lit=false]",
+        "G": "oak_sign[attach=north]",
+        "g": "birch_sign[attach=north]",
+        "U": "glow_lichen[up=true]",
+        "E": "glow_lichen[east=true]",
+        "V": "glow_lichen[west=true]",
+        "N": "glow_lichen[north=true,up=true]"
+    },
+    "layers": [
+        [
+            "RRRRRRRRRRRRR",
+            "RRRRRXXXRRRRR",
+            "RRRRRXXXRRRRR",
+            "RRRRRXXXRRRRR",
+            "RRRRRRRRRRRRR",
+            "RRRRRRRRRRRRR",
+            "RRRRRRRRRRRRR",
+            "RRRRRRRRRRRRR"
+        ],
+        [
+            "RRRRRRRRRRRRR",
+            "RRRRRXXXRRRRR",
+            "RRRRRXXXRRRRR",
+            "RRRRRXXXRRRRR",
+            "RRRRRRRRRRRRR",
+            "RRRRRRRRRRRRR",
+            "RRRRRRRRRRRRR",
+            "RRRRRRRRRRRRR"
+        ],
+        [
+            "DDDDDDDDD....",
+            "D.......D....",
+            "D4cp....D....",
+            "D.......D.RQ.",
+            "D123....D....",
+            "D5......D....",
+            "DDDD.DDDD....",
+            "............."
+        ],
+        [
+            "DDDDDDDDD....",
+            "D.Gg....D....",
+            "D.......D....",
+            "D.......D.MQ.",
+            "D......ED....",
+            "D......ED....",
+            "DDDD.DDDD....",
+            "............."
+        ],
+        [
+            "DDDDDDDDD....",
+            "D.....N.D....",
+            "D....UU.D....",
+            "DVUU..U.D..T.",
+            "D......ED....",
+            "D.......D....",
+            "DDDDDDDDD....",
+            "............."
+        ],
+        [
+            "DDDDDDDDD....",
+            "DDDDDDDDD....",
+            "DDDDDDDDD....",
+            "DDDDDDDDD....",
+            "DDDDDDDDD....",
+            "DDDDDDDDD....",
+            "DDDDDDDDD....",
+            "............."
+        ]
+    ],
+    "mobs": [
+        {
+            "mob": "glow_squid",
+            "at": [
+                6.5,
+                1.0,
+                2.5
+            ],
+            "confined": true
+        }
+    ],
+    "signs": [
+        {
+            "at": [
+                2,
+                3,
+                1
+            ],
+            "lines": [
+                "Glow ink",
+                "makes signs",
+                "shine in",
+                "the dark"
+            ],
+            "color": "lime",
+            "glowing": true
+        },
+        {
+            "at": [
+                3,
+                3,
+                1
+            ],
+            "lines": [
+                "Plain ink",
+                "in the",
+                "same",
+                "colour"
+            ],
+            "color": "lime"
+        }
+    ],
+    "hangings": [
+        {
+            "at": [
+                4,
+                3,
+                1
+            ],
+            "face": "south",
+            "item": "glow_item_frame",
+            "held": "glow_berries",
+            "rotation": 0
+        },
+        {
+            "at": [
+                5,
+                3,
+                1
+            ],
+            "face": "south",
+            "item": "item_frame",
+            "held": "glow_berries",
+            "rotation": 0
+        }
+    ],
+    "labels": [
+        {
+            "at": [
+                4.5,
+                6.6,
+                3.5
+            ],
+            "text": "structure.qtcraft.glow_candle_station"
+        },
+        {
+            "at": [
+                4.5,
+                4.0,
+                7.2
+            ],
+            "text": "structure.qtcraft.glow_candle_station.room"
+        },
+        {
+            "at": [
+                11.5,
+                5.8,
+                3.5
+            ],
+            "text": "structure.qtcraft.glow_candle_station.rod"
+        }
+    ]
+}
