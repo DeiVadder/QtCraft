@@ -77,6 +77,25 @@ private:
         QString firstLoose;
     };
 
+    // A description of the spike at `x y z` pointing `towards` if it is loose: no hold behind it,
+    // or a tip where it goes on (or none where it ends).
+    std::optional<QString> looseSpike(const QcChunk &chunk, QcBlockPos at, QcBlockFace towards) const
+    {
+        const int step = towards == QcBlockFace::Up ? 1 : -1;
+        const QcBlockId behind = chunk.block(at.x, at.y - step, at.z);
+        const QcBlockId ahead = chunk.block(at.x, at.y + step, at.z);
+        const bool held = QcDripstoneRules::direction(*m_content, behind) == towards || m_content->block(behind).solid;
+        const bool continues = QcDripstoneRules::direction(*m_content, ahead) == towards;
+        const std::optional<QcDripstoneRules::Thickness> thickness = QcDripstoneRules::thickness(*m_content, chunk.block(at.x, at.y, at.z));
+        const bool tip = thickness == QcDripstoneRules::Thickness::Tip || thickness == QcDripstoneRules::Thickness::TipMerge;
+        if (held && continues != tip) {
+            return std::nullopt;
+        }
+        const int thick = thickness ? static_cast<int>(*thickness) : -1;
+        return u"%1 %2 %3 step %4 thickness %5 behind %6 ahead %7"_s.arg(at.x).arg(at.y).arg(at.z).arg(step).arg(thick)
+            .arg(m_content->block(behind).name, m_content->block(ahead).name);
+    }
+
     Count counted(const QcChunk &chunk) const
     {
         Count count;
@@ -91,21 +110,10 @@ private:
                         continue;
                     }
                     ++count.spikes;
-                    const int step = *towards == QcBlockFace::Up ? 1 : -1;
-                    const QcBlockId behind = chunk.block(x, y - step, z);
-                    const QcBlockId ahead = chunk.block(x, y + step, z);
-                    const bool held = QcDripstoneRules::direction(*m_content, behind) == towards || m_content->block(behind).solid;
-                    const bool continues = QcDripstoneRules::direction(*m_content, ahead) == towards;
-                    const std::optional<QcDripstoneRules::Thickness> thickness = QcDripstoneRules::thickness(*m_content, here);
-                    const bool tip = thickness == QcDripstoneRules::Thickness::Tip || thickness == QcDripstoneRules::Thickness::TipMerge;
-                    if (held && continues != tip) {
-                        continue;
-                    }
-                    ++count.loose;
-                    if (count.firstLoose.isEmpty()) {
-                        const int thick = thickness ? static_cast<int>(*thickness) : -1;
-                        count.firstLoose = u"%1 %2 %3 step %4 thickness %5 behind %6 ahead %7"_s.arg(x).arg(y).arg(z).arg(step).arg(thick)
-                                               .arg(m_content->block(behind).name, m_content->block(ahead).name);
+                    const std::optional<QString> loose = looseSpike(chunk, {x, y, z}, *towards);
+                    count.loose += loose ? 1 : 0;
+                    if (loose && count.firstLoose.isEmpty()) {
+                        count.firstLoose = *loose;
                     }
                 }
             }
