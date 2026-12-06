@@ -14,15 +14,10 @@
 
 namespace {
 
-QcVec3 shownAt(const QcClientEntity &entity, double alpha)
-{
-    return entity.previousPosition + (entity.position - entity.previousPosition) * alpha;
-}
-
 // The middle of the crystal `crystal` at `alpha`, where its beams start.
 QcVec3 middleOf(const QcClientEntity &crystal, const QcContentRegistry &content, double alpha)
 {
-    return shownAt(crystal, alpha) + QcVec3{0.0, crystal.creature(content)->height * 0.5, 0.0};
+    return crystal.shownPosition(alpha) + QcVec3{0.0, crystal.creature(content)->height * 0.5, 0.0};
 }
 
 // The nearest crystal among `entities` inside `around`, from `dragon`; none for none.
@@ -44,17 +39,12 @@ const QcClientEntity *nearestCrystal(const QHash<quint32, QcClientEntity> &entit
     return nearest;
 }
 
-QcVec3 cross(const QcVec3 &a, const QcVec3 &b)
-{
-    return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x};
-}
-
 // A unit vector at right angles to `along`, and the third at right angles to both.
 std::pair<QcVec3, QcVec3> acrossOf(const QcVec3 &along)
 {
     const QcVec3 helper = std::abs(along.y) < 0.9 ? QcVec3{0.0, 1.0, 0.0} : QcVec3{1.0, 0.0, 0.0};
-    const QcVec3 first = cross(along, helper).normalized();
-    return {first, cross(along, first).normalized()};
+    const QcVec3 first = along.cross(helper).normalized();
+    return {first, along.cross(first).normalized()};
 }
 
 std::array<quint8, 4> tintOf(quint32 colour, double strength)
@@ -184,7 +174,7 @@ QList<Beam> find(const QHash<quint32, QcClientEntity> &entities, const QcContent
         if (!crystal) {
             continue;
         }
-        beams.append({middleOf(*crystal, content, alpha), shownAt(dragon, alpha) + QcVec3{0.0, dragonHeight, 0.0}, crystal->id, dragon.id});
+        beams.append({middleOf(*crystal, content, alpha), dragon.shownPosition(alpha) + QcVec3{0.0, dragonHeight, 0.0}, crystal->id, dragon.id});
     }
     for (const QcClientEntity &crystal : entities) {
         const QcMobDefinition *kind = crystal.creature(content);

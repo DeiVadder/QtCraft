@@ -13,11 +13,6 @@ namespace QcBoatRiders {
 
 namespace {
 
-QcVec3 lerp(const QcVec3 &a, const QcVec3 &b, double t)
-{
-    return a + (b - a) * t;
-}
-
 double lerpYaw(float from, float to, double t)
 {
     const float delta = std::fmod(to - from + 540.0f, 360.0f) - 180.0f;
@@ -28,7 +23,7 @@ double lerpYaw(float from, float to, double t)
 
 Drawn drawn(const QcClientEntity &entity, double alpha, double seconds)
 {
-    Drawn boat{lerp(entity.previousPosition, entity.position, alpha), lerpYaw(entity.previousYaw, entity.yaw, alpha), -1.0};
+    Drawn boat{entity.shownPosition(alpha), lerpYaw(entity.previousYaw, entity.yaw, alpha), -1.0};
     if ((entity.flags & QcMsg::InWater) != 0) {
         boat.position.y += QcBoatModel::bob(seconds, entity.id);
     }
@@ -59,7 +54,7 @@ QHash<quint32, Seat> seats(const QHash<quint32, QcClientEntity> &entities, doubl
             continue;
         }
         // The bob moves the drawn seat a little; the driver's own place does not bob.
-        const QcVec3 at = lerp(entity.previousPosition, entity.position, alpha);
+        const QcVec3 at = entity.shownPosition(alpha);
         for (const Seat &seat : std::as_const(boats)) {
             if ((seat.feet - at).length() <= seatReach) {
                 found.insert(entity.id, seat);

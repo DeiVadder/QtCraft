@@ -40,6 +40,20 @@ void writePacks(QDataStream &stream, const QList<QcPackFingerprint> &packs)
     return stream.status() == QDataStream::Ok ? std::optional(std::move(packs)) : std::nullopt;
 }
 
+// The pack list that ends both login messages, after their view distance, which must lie between
+// `lowest` and the largest the protocol allows.
+[[nodiscard]] QcResult<QList<QcPackFingerprint>> readCheckedPacks(QDataStream &stream, int viewDistance, int lowest)
+{
+    if (viewDistance < lowest || viewDistance > QcMsg::Welcome::maxViewDistance) {
+        return qcError(u"Invalid view distance"_s);
+    }
+    std::optional<QList<QcPackFingerprint>> packs = readPacks(stream);
+    if (!packs) {
+        return qcError(u"Invalid content pack list"_s);
+    }
+    return std::move(*packs);
+}
+
 bool withinProofSize(const QByteArray &bytes)
 {
     return bytes.size() <= QcMsg::LoginResponse::maxProofBytes;
@@ -80,12 +94,9 @@ void encode(QDataStream &stream, const QcMsg::PlayerList &m)
     if (m.nonce.size() != QcMsg::LoginChallenge::nonceBytes || m.salt.size() != QcMsg::LoginChallenge::saltBytes) {
         return qcError(u"Invalid login challenge"_s);
     }
-    if (m.maxViewDistance < 1 || m.maxViewDistance > QcMsg::Welcome::maxViewDistance) {
-        return qcError(u"Invalid view distance"_s);
-    }
-    std::optional<QList<QcPackFingerprint>> packs = readPacks(stream);
+    QcResult<QList<QcPackFingerprint>> packs = readCheckedPacks(stream, m.maxViewDistance, 1);
     if (!packs) {
-        return qcError(u"Invalid content pack list"_s);
+        return std::unexpected(packs.error());
     }
     m.packs = std::move(*packs);
     return m;
@@ -98,12 +109,9 @@ void encode(QDataStream &stream, const QcMsg::PlayerList &m)
     if (!withinProofSize(m.passwordProof) || !withinProofSize(m.identityProof) || !withinProofSize(m.identity)) {
         return qcError(u"Login proof too long"_s);
     }
-    if (m.viewDistance < 0 || m.viewDistance > QcMsg::Welcome::maxViewDistance) {
-        return qcError(u"Invalid view distance"_s);
-    }
-    std::optional<QList<QcPackFingerprint>> packs = readPacks(stream);
+    QcResult<QList<QcPackFingerprint>> packs = readCheckedPacks(stream, m.viewDistance, 0);
     if (!packs) {
-        return qcError(u"Invalid content pack list"_s);
+        return std::unexpected(packs.error());
     }
     m.packs = std::move(*packs);
     return m;

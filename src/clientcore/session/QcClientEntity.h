@@ -97,6 +97,9 @@ struct QcClientEntity
         into the glide over the first of them. */
     double glideTicks = 0.0;
 
+    /*! Returns where the entity is shown the share \a alpha of the way from its previous to its
+        current position (0 previous, 1 current). */
+    QcVec3 shownPosition(double alpha) const { return qcLerp(previousPosition, position, alpha); }
     /*! Returns whether the entity is a dropped item. */
     bool isItem() const { return kind == QcEntityKind::Item; }
     /*! Returns whether the entity is a player. */

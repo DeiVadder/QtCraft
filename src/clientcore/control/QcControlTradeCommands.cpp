@@ -72,7 +72,6 @@ void QcControlTradeCommands::trades(const QJsonObject &request)
 void QcControlTradeCommands::openTrade(const QJsonObject &request)
 {
     // Looks at the villager and uses it like a player; answers once the server opened its screen.
-    const quint64 startTick = session().tickCount();
     const quint32 wanted = static_cast<quint32>(request.value(u"entity"_s).toInteger(-1));
     const auto entity = session().entities().constFind(wanted);
     const std::shared_ptr<const QcContentRegistry> content = session().content();
@@ -82,35 +81,12 @@ void QcControlTradeCommands::openTrade(const QJsonObject &request)
         return;
     }
     QcControlAim::lookAtPoint(session(), entity->position + QcVec3{0.0, creature->height * 0.5, 0.0});
-    QcPlayerInput intent = session().intent();
-    intent.sneak = false;
-    session().setIntent(intent);
-
-    bool used = false;
-    constexpr int openTicks = 10;
-    m_context.begin({request, QcControlActiveCommand::timeoutPolls(openTicks),
-                     [this, startTick, used, wanted]() mutable {
-                         if (session().trading().isOpen() && session().trading().state().villager == wanted) {
-                             return true;
-                         }
-                         if (!used) {
-                             if (session().tickCount() <= startTick) {
-                                 return false;
-                             }
-                             if (session().hand().targetEntity() != std::optional<quint32>(wanted) || !session().useItem()) {
-                                 m_context.setActiveError(u"The villager is not in reach or not in sight"_s);
-                                 return true;
-                             }
-                             used = true;
-                             return false;
-                         }
-                         if (session().tickCount() >= startTick + openTicks) {
-                             m_context.setActiveError(u"The villager does not trade now (no profession, asleep, fleeing or busy)"_s);
-                             return true;
-                         }
-                         return false;
-                     },
-                     [this] { return tradesJson(); }});
+    m_context.openByUse(request,
+                        {[this, wanted] { return session().trading().isOpen() && session().trading().state().villager == wanted; },
+                         [this, wanted] { return session().hand().targetEntity() == std::optional<quint32>(wanted); },
+                         u"The villager is not in reach or not in sight"_s,
+                         u"The villager does not trade now (no profession, asleep, fleeing or busy)"_s},
+                        [this] { return tradesJson(); });
 }
 
 void QcControlTradeCommands::trade(const QJsonObject &request)

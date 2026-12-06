@@ -16,11 +16,6 @@
 
 namespace {
 
-QcVec3 between(const QcVec3 &a, const QcVec3 &b, double t)
-{
-    return a + (b - a) * t;
-}
-
 // The light levels of items, looked up once per item in one gathering.
 class ItemLevels
 {
@@ -57,7 +52,7 @@ private:
 QList<QcMovingLight> lightsOf(ItemLevels &items, const QcClientEntity &entity, double alpha)
 {
     QList<QcMovingLight> lights;
-    const QcVec3 feet = between(entity.previousPosition, entity.position, alpha);
+    const QcVec3 feet = entity.shownPosition(alpha);
     const auto add = [&lights](std::optional<QcMovingLight> light) {
         if (light) {
             lights.append(*light);

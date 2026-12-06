@@ -16,11 +16,6 @@ QcVec3 vectorOf(QcFaceOffset offset)
     return {static_cast<double>(offset.dx), static_cast<double>(offset.dy), static_cast<double>(offset.dz)};
 }
 
-QcVec3 cross(const QcVec3 &a, const QcVec3 &b)
-{
-    return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x};
-}
-
 // The wall's own axes: `right` and `up` as seen from the front, `out` away from the wall, and
 // `origin`, the lower left corner of the hanging's first cell on the wall.
 struct Axes
@@ -34,7 +29,7 @@ struct Axes
         : right(vectorOf(QcHanging::rightOf(hanging.face)))
         , out(vectorOf(qcFaceOffset(hanging.face)))
     {
-        up = cross(out, right);
+        up = out.cross(right);
         const QcVec3 centre{hanging.cell.x + 0.5, hanging.cell.y + 0.5, hanging.cell.z + 0.5};
         origin = centre - out * 0.5 - right * 0.5 - up * 0.5;
     }

@@ -31,6 +31,11 @@ struct QcVec3
 
     /*! Returns the dot product with \a other. */
     constexpr double dot(const QcVec3 &other) const { return x * other.x + y * other.y + z * other.z; }
+    /*! Returns the cross product with \a other (right-handed). */
+    constexpr QcVec3 cross(const QcVec3 &other) const
+    {
+        return {y * other.z - z * other.y, z * other.x - x * other.z, x * other.y - y * other.x};
+    }
     /*! Returns the length. */
     double length() const { return std::sqrt(dot(*this)); }
     /*! Returns the vector scaled to length 1; the zero vector stays zero. */
@@ -40,3 +45,10 @@ struct QcVec3
         return len > 0.0 ? *this * (1.0 / len) : QcVec3{};
     }
 };
+
+/*! Returns the point the share \a t of the way from \a from to \a to (\a t outside 0..1
+    extrapolates). */
+constexpr QcVec3 qcLerp(const QcVec3 &from, const QcVec3 &to, double t)
+{
+    return from + (to - from) * t;
+}

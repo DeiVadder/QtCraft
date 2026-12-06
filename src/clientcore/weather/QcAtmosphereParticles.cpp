@@ -87,7 +87,7 @@ bool isOpaque(const QcBlockAccess &world, QcBlockPos pos)
 
 bool isSolid(const QcBlockAccess &world, const QcVec3 &position)
 {
-    const QcBlockPos cell{static_cast<int>(std::floor(position.x)), static_cast<int>(std::floor(position.y)), static_cast<int>(std::floor(position.z))};
+    const QcBlockPos cell = QcPhysics::blockContaining(position);
     const std::optional<QcBlockId> id = world.blockAt(cell);
     if (!id || !world.content().isValidBlock(*id)) {
         return true;
@@ -172,7 +172,7 @@ void QcAtmosphereParticles::update(const QcBlockAccess &world, const QcBiomeAtmo
 
 void QcAtmosphereParticles::spawnTick(const QcBlockAccess &world, const QcBiomeAtmosphere &atmosphere, const QcVec3 &eye)
 {
-    const QcBlockPos centre{static_cast<int>(std::floor(eye.x)), static_cast<int>(std::floor(eye.y)), static_cast<int>(std::floor(eye.z))};
+    const QcBlockPos centre = QcPhysics::blockContaining(eye);
     // The corners of the far cube lie beyond keepDistance; what spawned there would end at once.
     const auto keep = static_cast<int>(keepDistance * keepDistance);
     // Without particles of the biome only blocks give off any; the overworld mostly has none.

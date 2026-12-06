@@ -145,7 +145,7 @@ private:
         // Texel space has y down, so the winding is checked in the local space.
         const QcVec3 a = local(corners[1].point) - local(corners[0].point);
         const QcVec3 b = local(corners[2].point) - local(corners[0].point);
-        const QcVec3 normal{a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x};
+        const QcVec3 normal = a.cross(b);
         if (normal.dot(outward) < 0.0) {
             std::swap(corners[1], corners[3]);
         }

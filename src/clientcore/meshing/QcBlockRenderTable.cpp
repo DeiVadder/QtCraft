@@ -6,6 +6,7 @@
 #include "clientcore/textures/QcTextureAtlas.h"
 #include "common/content/blocks/QcTextureDefinition.h"
 #include "common/content/registry/QcContentRegistry.h"
+#include "common/core/QcBlockFace.h"
 #include "common/physics/QcBoatMotion.h"
 
 #include <algorithm>
@@ -30,25 +31,6 @@ constexpr std::array<std::array<std::array<int, 3>, 4>, 6> faceCorners = {{
     {{{0, 0, 1}, {1, 0, 1}, {1, 1, 1}, {0, 1, 1}}}, // South
     {{{1, 0, 0}, {0, 0, 0}, {0, 1, 0}, {1, 1, 0}}}, // North
 }};
-
-QcBlockFace opposite(QcBlockFace face)
-{
-    switch (face) {
-    case QcBlockFace::East:
-        return QcBlockFace::West;
-    case QcBlockFace::West:
-        return QcBlockFace::East;
-    case QcBlockFace::Up:
-        return QcBlockFace::Down;
-    case QcBlockFace::Down:
-        return QcBlockFace::Up;
-    case QcBlockFace::South:
-        return QcBlockFace::North;
-    case QcBlockFace::North:
-        return QcBlockFace::South;
-    }
-    return face;
-}
 
 int normalAxis(QcBlockFace face)
 {
@@ -149,7 +131,7 @@ bool insideShape(const QList<QcAabb> &boxes, const QcAabb &box, QcBlockFace face
     const SideRect rect = rectOf(box, face);
     const double plane = planeOf(box, face);
     return std::ranges::any_of(boxes, [&](const QcAabb &other) {
-        return &other != &box && planeOf(other, opposite(face)) == plane && rectOf(other, opposite(face)).contains(rect);
+        return &other != &box && planeOf(other, qcOppositeFace(face)) == plane && rectOf(other, qcOppositeFace(face)).contains(rect);
     });
 }
 
@@ -375,7 +357,7 @@ bool QcBlockRenderTable::hides(const Entry &self, SideRect rect, QcBlockFace fac
     if (neighbour.layer != QcRenderLayer::Opaque && !sameTranslucent) {
         return false;
     }
-    const QList<SideRect> &covers = neighbour.cover[static_cast<std::size_t>(opposite(face))];
+    const QList<SideRect> &covers = neighbour.cover[static_cast<std::size_t>(qcOppositeFace(face))];
     return std::ranges::any_of(covers, [rect](SideRect cover) { return cover.contains(rect); });
 }
 

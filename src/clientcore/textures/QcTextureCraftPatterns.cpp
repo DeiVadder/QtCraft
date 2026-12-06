@@ -259,15 +259,7 @@ QColor paintBarrelTop(const QcTextureSpec &spec, int x, int y, QColor color)
 
 QColor paintStainedGlass(const QcTextureSpec &spec, int x, int y, QColor)
 {
-    const bool frame = x == 0 || y == 0 || x == size - 1 || y == size - 1;
-    const bool streak = (x - y == 3 || x - y == 4) && x > 2 && x < 10;
-    if (frame) {
-        return varied(spec, spec.secondary, x, y, 5);
-    }
-    if (streak) {
-        return QColor(255, 255, 255, 150);
-    }
-    return QColor(spec.primary.red(), spec.primary.green(), spec.primary.blue(), 120);
+    return glassPane(spec, x, y, 150, 120);
 }
 
 // A chunk of raw metal: three overlapping lumps with a ragged rim, lighter towards the top left,

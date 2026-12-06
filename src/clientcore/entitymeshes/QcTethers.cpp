@@ -14,7 +14,7 @@ namespace {
 // The middle of a creature's body at `alpha`.
 QcVec3 middleOf(const QcClientEntity &entity, const QcMobDefinition &kind, double alpha)
 {
-    return entity.previousPosition + (entity.position - entity.previousPosition) * alpha + QcVec3{0.0, kind.height * 0.5, 0.0};
+    return entity.shownPosition(alpha) + QcVec3{0.0, kind.height * 0.5, 0.0};
 }
 
 } // namespace

@@ -9426,3 +9426,9 @@ Werte (Quelle überall: das Vorbild, Java 1.21, `VillagerTrades.LIBRARIAN`, aus 
 
 - Die Inhaltssynchronisation trägt die Reiterliste (Name, Symbol, Titelschlüssel, Reihenfolge, geprüfte Grenzen) vor den Fortschritten und je Fortschritt seinen aufgelösten Reiter; deshalb Protokollversion 131. Spielerdateien ändern sich nicht: der Fortschritt ist nach Namen und Kriterien gespeichert, und keiner wurde umbenannt.
 - **Test:** `progressFromBeforeTheTabsStillCounts` hält alle 66 Fortschritte des Grundspiels von 1.1.0 (dev 17d2a58) mit ihren Kriterien fest, schreibt sie als Spielerdatei-Bytes, liest sie zurück und prüft, dass jeder davon im Inhalt existiert und erreicht ist.
+
+## E-1616 Himmelslicht des Meshers über QcLightVolume (Paket 96.3) — `QcMeshLighting`, `QcLightVolume::setLevel`, `QcLightVolume::spreadFrom`
+
+- `QcMeshLighting` flutete das Himmelslicht mit einer eigenen Kopie der Breitensuche von `QcLightVolume::propagate` (Kosten je Schritt max(1, Opazität), Flächen nach `QcLightPassage`). Jetzt hält es das Himmelslicht in einem zweiten `QcLightVolume` (y ab `m_minY` gezählt), wie schon das Blocklicht.
+- Das Himmelslicht braucht zwei Dinge, die `addSource` nicht kann: Zellen über der Säulenspitze sind hell, fluten aber nicht selbst (sonst stünde fast das ganze Volumen in der Warteschlange), und nur die Ränder des Schattens fluten. Dafür bekommt `QcLightVolume` `setLevel` (setzt ohne Warteschlange) und `spreadFrom` (stellt eine helle Zelle in die Warteschlange).
+- Das Ergebnis ist derselbe Fixpunkt (hellste Quelle minus billigster Weg), unabhängig von der Reihenfolge der Warteschlange; `setOpacity` begrenzt auf 0..15, was für Opazitäten über 15 und unter 0 dieselben Schritte ergibt. Leistung im Mesher ungemessen (Sprint ohne Benchmarks): je Zugriff eine Bereichsprüfung mehr, sonst dieselbe Arbeit.

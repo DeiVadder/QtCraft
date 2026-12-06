@@ -5,6 +5,7 @@
 
 #include "clientcore/textures/QcRuneGlyphs.h"
 #include "common/gameplay/QcEnchantingTable.h"
+#include "common/physics/QcPhysics.h"
 
 #include <algorithm>
 #include <cmath>
@@ -83,7 +84,7 @@ QList<QcBlockPos> QcEnchantingAura::tablesIn(const QcChunkSection &section, QcBl
 
 QList<QcEnchantingAura::Table> QcEnchantingAura::scan(const QcClientWorld &world, const QcVec3 &eye) const
 {
-    const QcBlockPos centre{static_cast<int>(std::floor(eye.x)), static_cast<int>(std::floor(eye.y)), static_cast<int>(std::floor(eye.z))};
+    const QcBlockPos centre = QcPhysics::blockContaining(eye);
     const int lowest = std::max(0, (centre.y - radius) / QcWorld::sectionHeight);
     const int highest = std::min(QcWorld::sectionCount - 1, (centre.y + radius) / QcWorld::sectionHeight);
     const QcChunkPos first = QcBlockPos{centre.x - radius, 0, centre.z - radius}.chunk();

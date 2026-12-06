@@ -57,6 +57,20 @@ void QcLightVolume::addSource(int x, int y, int z, int level)
     }
 }
 
+void QcLightVolume::setLevel(int x, int y, int z, int level)
+{
+    if (contains(x, y, z)) {
+        m_levels[index(x, y, z)] = static_cast<quint8>(std::clamp(level, 0, maxLevel));
+    }
+}
+
+void QcLightVolume::spreadFrom(int x, int y, int z)
+{
+    if (contains(x, y, z)) {
+        m_queue.append({x, y, z});
+    }
+}
+
 void QcLightVolume::propagate()
 {
     for (qsizetype head = 0; head < m_queue.size(); ++head) {

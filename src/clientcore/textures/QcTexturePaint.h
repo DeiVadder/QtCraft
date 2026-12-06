@@ -54,6 +54,22 @@ inline QColor varied(const QcTextureSpec &spec, const QColor &color, int x, int 
     return scaled(color, 1.0 + spec.variation * noise(spec.seed + salt, x, y));
 }
 
+/*! Returns pixel (\a x, \a y) of a glass pane under \a spec: a varied frame of the secondary
+    colour, a white streak of alpha \a streakAlpha and the primary colour at alpha \a paneAlpha
+    between. */
+inline QColor glassPane(const QcTextureSpec &spec, int x, int y, int streakAlpha, int paneAlpha)
+{
+    const bool frame = x == 0 || y == 0 || x == size - 1 || y == size - 1;
+    const bool streak = (x - y == 3 || x - y == 4) && x > 2 && x < 10;
+    if (frame) {
+        return varied(spec, spec.secondary, x, y, 5);
+    }
+    if (streak) {
+        return QColor(255, 255, 255, streakAlpha);
+    }
+    return QColor(spec.primary.red(), spec.primary.green(), spec.primary.blue(), paneAlpha);
+}
+
 /*! Colour of the pixel (x, y) of a pattern; \c {color} is the varied primary colour every
     pattern starts from. */
 using Painter = QColor (*)(const QcTextureSpec &spec, int x, int y, QColor color);

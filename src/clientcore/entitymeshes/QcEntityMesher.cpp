@@ -588,7 +588,7 @@ void appendModel(QcEntityMesh &mesh, const Figure &figure, const QcAnimator::Bod
 
 void appendItem(QcEntityMesh &mesh, const QcClientEntity &entity, const ItemLook &look, const ItemFrame &frame, const UvLookup &uv)
 {
-    const QcVec3 position = entity.previousPosition + (entity.position - entity.previousPosition) * frame.alpha;
+    const QcVec3 position = entity.shownPosition(frame.alpha);
     // Every item spins at the same speed but starts at its own angle.
     const double yaw = std::fmod(frame.seconds * 60.0 + (entity.id % 360) * 37.0, 360.0);
     const double bob = 0.06 + 0.05 * std::sin(frame.seconds * 2.5 + entity.id);
@@ -633,7 +633,7 @@ void appendOrb(QcEntityMesh &mesh, const QcClientEntity &entity, const ItemFrame
 {
     // From 0.2 m for one point up to half a metre for the biggest orbs.
     const double size = std::clamp(0.2 + 0.03 * std::log2(std::max(1.0, entity.health)), 0.2, 0.5);
-    const QcVec3 position = entity.previousPosition + (entity.position - entity.previousPosition) * frame.alpha;
+    const QcVec3 position = entity.shownPosition(frame.alpha);
     const double yaw = std::fmod(frame.seconds * 140.0 + (entity.id % 360) * 37.0, 360.0);
     const double bob = 0.05 + 0.04 * std::sin(frame.seconds * 5.0 + entity.id);
     const QcVec3 origin = position + QcVec3{0.0, bob, 0.0};

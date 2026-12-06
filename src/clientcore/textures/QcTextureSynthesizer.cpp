@@ -87,15 +87,7 @@ QColor paintLeaves(const QcTextureSpec &spec, int x, int y, QColor color)
 
 QColor paintGlass(const QcTextureSpec &spec, int x, int y, QColor)
 {
-    const bool frame = x == 0 || y == 0 || x == size - 1 || y == size - 1;
-    const bool streak = (x - y == 3 || x - y == 4) && x > 2 && x < 10;
-    if (frame) {
-        return varied(spec, spec.secondary, x, y, 5);
-    }
-    if (streak) {
-        return QColor(255, 255, 255, 140);
-    }
-    return QColor(spec.primary.red(), spec.primary.green(), spec.primary.blue(), 40);
+    return glassPane(spec, x, y, 140, 40);
 }
 
 QColor paintGrassSide(const QcTextureSpec &spec, int x, int y, QColor color)
