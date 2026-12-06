@@ -4,5 +4,8 @@
     "primary": "#6c6d65",
     "secondary": "#585a52",
     "variation": 0.1,
-    "seed": 10108
+    "seed": 10108,
+    "hd": {
+        "pattern": "granular_stone"
+    }
 }

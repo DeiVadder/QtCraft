@@ -4,5 +4,8 @@
     "primary": "#f6f2ea",
     "secondary": "#ddd2ea",
     "variation": 0.04,
-    "seed": 9340
+    "seed": 9340,
+    "hd": {
+        "pattern": "polished_glass"
+    }
 }

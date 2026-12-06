@@ -4,5 +4,8 @@
     "primary": "#b79cc0",
     "secondary": "#8a6f95",
     "variation": 0.05,
-    "seed": 9341
+    "seed": 9341,
+    "hd": {
+        "pattern": "flow_bands"
+    }
 }

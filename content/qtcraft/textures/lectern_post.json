@@ -28,5 +28,10 @@
         "abaascaasaasaabc",
         "baaasaabsabsabca",
         "caabsabasbasacaa"
-    ]
+    ],
+    "material": {
+        "smoothness": 0.28,
+        "bump": 0.9,
+        "porosity": 0.6
+    }
 }

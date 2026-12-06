@@ -27,5 +27,10 @@
         "...oorrrrrroo...",
         ".....oooooo.....",
         "................"
-    ]
+    ],
+    "material": {
+        "smoothness": 0.2,
+        "bump": 1.2,
+        "porosity": 0.3
+    }
 }

@@ -18,6 +18,10 @@ qc_add_test(test_texture_relief SOURCES textures/test_texture_relief.cpp LIBRARI
 qc_add_test(test_item_icon_patterns SOURCES textures/test_item_icon_patterns.cpp LIBRARIES qc_base_content qc_clientcore)
 # The base content's 16 x 16 textures stay byte for byte (decision E-1000): one hash per platform.
 qc_add_test(test_texture_base_hash SOURCES textures/test_texture_base_hash.cpp LIBRARIES qc_base_content qc_clientcore)
+# HD looks and materials of every block and item texture (decisions E-1575 to E-1578), with the list
+# of old gaps and exceptions; QC_TEXTURE_SHEETS=<dir> writes contact sheets for sign-off.
+qc_add_test(test_texture_variants SOURCES textures/test_texture_variants.cpp LIBRARIES qc_base_content qc_clientcore)
+target_compile_definitions(test_texture_variants PRIVATE QTCRAFT_TEXTURE_VARIANTS="${CMAKE_CURRENT_SOURCE_DIR}/data/texture-variants.json")
 # Animated textures (decision E-878): frames by time, definitions, pack strips, frames in the atlas.
 qc_add_test(test_texture_animation SOURCES textures/test_texture_animation.cpp LIBRARIES qc_base_content qc_clientcore)
 qc_add_test(test_atlas_fill SOURCES textures/test_atlas_fill.cpp LIBRARIES qc_base_content qc_clientcore)

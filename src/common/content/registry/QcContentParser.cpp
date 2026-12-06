@@ -58,6 +58,19 @@ bool isDetail(const QJsonValue &value)
            });
 }
 
+// The look above 16 x 16 (decision E-1575): a pattern, colours, variation and seed that replace
+// those of the definition only when it is painted at a higher resolution.
+bool isHd(const QJsonValue &value)
+{
+    const QJsonObject hd = value.toObject();
+    return value.isObject() && std::ranges::all_of(hd.keys(), [&hd](const QString &key) {
+               const QJsonValue field = hd.value(key);
+               const bool text = key == u"pattern"_s || key == u"primary"_s || key == u"secondary"_s;
+               const bool number = key == u"variation"_s || key == u"seed"_s;
+               return (text && field.isString() && field.toString().size() <= 32) || (number && field.isDouble());
+           });
+}
+
 // `base` with the fields of `extra` added (replacing those of the same name).
 [[nodiscard]] QJsonObject merged(QJsonObject base, const QJsonObject &extra)
 {
@@ -85,9 +98,12 @@ bool isDetail(const QJsonValue &value)
     if (json.contains(u"material"_s) && !json.value(u"material"_s).isObject()) {
         return qcError(u"'material' must be an object"_s);
     }
+    if (json.contains(u"hd"_s) && !isHd(json.value(u"hd"_s))) {
+        return qcError(u"'hd' may only hold 'pattern', 'primary' and 'secondary' (short strings), 'variation' and 'seed' (numbers)"_s);
+    }
 
     QJsonObject fields;
-    for (const QString &key : {u"bitmap"_s, u"palette"_s, u"detail"_s, u"tiles"_s, u"material"_s}) {
+    for (const QString &key : {u"bitmap"_s, u"palette"_s, u"detail"_s, u"tiles"_s, u"material"_s, u"hd"_s}) {
         if (json.contains(key)) {
             fields.insert(key, json.value(key));
         }

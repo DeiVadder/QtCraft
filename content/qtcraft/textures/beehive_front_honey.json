@@ -4,5 +4,10 @@
     "primary": "#c8a060",
     "secondary": "#f0a818",
     "variation": 0.08,
-    "seed": 9811
+    "seed": 9811,
+    "material": {
+        "smoothness": 0.28,
+        "bump": 0.9,
+        "porosity": 0.6
+    }
 }

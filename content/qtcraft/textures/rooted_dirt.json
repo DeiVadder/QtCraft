@@ -4,5 +4,10 @@
     "primary": "#8a6442",
     "secondary": "#c8a070",
     "variation": 0.14,
-    "seed": 10122
+    "seed": 10122,
+    "hd": {
+        "pattern": "fungal_felt",
+        "primary": "#b08a5c",
+        "secondary": "#5a3e26"
+    }
 }

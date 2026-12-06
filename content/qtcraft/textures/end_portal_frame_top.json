@@ -26,5 +26,10 @@
         "r.gggggggggggg.r",
         "r..............r",
         "rrrrrrrrrrrrrrrr"
-    ]
+    ],
+    "material": {
+        "smoothness": 0.35,
+        "bump": 0.9,
+        "porosity": 0.1
+    }
 }

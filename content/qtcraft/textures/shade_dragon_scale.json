@@ -25,5 +25,10 @@
         "................",
         ".dd..dd..dd..dd.",
         "d..dd..dd..dd..d"
-    ]
+    ],
+    "material": {
+        "smoothness": 0.45,
+        "bump": 1.2,
+        "porosity": 0.1
+    }
 }

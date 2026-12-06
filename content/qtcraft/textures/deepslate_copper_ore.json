@@ -4,5 +4,8 @@
     "primary": "#505056",
     "secondary": "#e0844c",
     "variation": 0.08,
-    "seed": 10113
+    "seed": 10113,
+    "hd": {
+        "pattern": "embedded_ore"
+    }
 }

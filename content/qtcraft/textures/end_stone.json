@@ -4,5 +4,9 @@
     "primary": "#dbdea0",
     "secondary": "#b9b97f",
     "variation": 0.07,
-    "seed": 9801
+    "seed": 9801,
+    "hd": {
+        "pattern": "fused_rock",
+        "secondary": "#8f8d5c"
+    }
 }

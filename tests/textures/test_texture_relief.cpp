@@ -34,7 +34,8 @@ constexpr std::array patterns{"fused_rock", "hollow_sand", "crusted_soil", "colu
                               "carved_fired_bricks", "quartz_ore", "gold_vein_ore", "magma_crust", "glow_cluster",
                               "fungal_felt", "moss_cushions", "rope_stem", "pored_stem", "stem_section", "peeled_fibre",
                               "fibre_boards", "pitted_boards", "wart_lumps", "wart_folds", "glow_lobes", "mat_edge",
-                              "mottled_stem", "petal_cells", "square_tiles", "cracked_square_tiles"};
+                              "mottled_stem", "petal_cells", "square_tiles", "cracked_square_tiles", "crystal_facets", "cobbles",
+                              "embedded_ore", "granular_stone", "wax", "leaf_veins", "brushed_metal"};
 
 QJsonObject definition(const QString &pattern, int seed = 8401)
 {

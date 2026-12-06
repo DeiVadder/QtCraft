@@ -4,5 +4,8 @@
     "primary": "#fbfdff",
     "secondary": "#c9def0",
     "variation": 0.06,
-    "seed": 1505
+    "seed": 1505,
+    "hd": {
+        "pattern": "hollow_sand"
+    }
 }

@@ -25,5 +25,10 @@
         "       ST",
         "       ST",
         "       ST"
-    ]
+    ],
+    "material": {
+        "smoothness": 0.32,
+        "bump": 0.6,
+        "porosity": 0.0
+    }
 }

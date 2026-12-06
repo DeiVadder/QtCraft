@@ -4,5 +4,9 @@
     "primary": "#ffd060",
     "secondary": "#fff4c0",
     "variation": 0.1,
-    "seed": 15382
+    "seed": 15382,
+    "hd": {
+        "pattern": "glow_cluster",
+        "secondary": "#e08a30"
+    }
 }

@@ -154,6 +154,7 @@ set_tests_properties(test_music_library PROPERTIES REQUIRED_FILES "${PROJECT_SOU
 set_tests_properties(test_music_stream test_music_player PROPERTIES REQUIRED_FILES "${PROJECT_SOURCE_DIR}/tests/data/music/stereo_tone.ogg;${PROJECT_SOURCE_DIR}/tests/data/music/mono_tone.ogg")
 set_tests_properties(test_world_options PROPERTIES REQUIRED_FILES "${PROJECT_SOURCE_DIR}/mods/rubies/pack.json")
 set_tests_properties(test_generator_versions PROPERTIES REQUIRED_FILES "${CMAKE_CURRENT_SOURCE_DIR}/data/generator-versions.json")
+set_tests_properties(test_texture_variants PROPERTIES REQUIRED_FILES "${CMAKE_CURRENT_SOURCE_DIR}/data/texture-variants.json")
 set_tests_properties(test_server_messages PROPERTIES REQUIRED_FILES "${PROJECT_SOURCE_DIR}/src/server")
 set_tests_properties(test_english_plurals PROPERTIES REQUIRED_FILES "${PROJECT_SOURCE_DIR}/translations/qtcraft_de.ts;${PROJECT_SOURCE_DIR}/translations/qtcraft_en.ts")
 set_tests_properties(test_gamepad_sdl PROPERTIES

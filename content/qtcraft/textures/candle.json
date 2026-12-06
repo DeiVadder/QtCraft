@@ -4,5 +4,8 @@
     "primary": "#e8d29a",
     "secondary": "#b89e64",
     "variation": 0.05,
-    "seed": 15455
+    "seed": 15455,
+    "hd": {
+        "pattern": "wax"
+    }
 }

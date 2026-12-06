@@ -4,5 +4,9 @@
     "primary": "#5a7a2c",
     "secondary": "#4a6a24",
     "variation": 0.12,
-    "seed": 10121
+    "seed": 10121,
+    "hd": {
+        "pattern": "moss_cushions",
+        "secondary": "#2e4416"
+    }
 }
