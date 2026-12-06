@@ -19,28 +19,15 @@ ScreenFrame {
     default property alias content: column.data
     readonly property real room: parent.height - reservedBottom - 2 * Ui.screen.marginVertical
 
-    // Scrolls the content so that `item` shows whole, with a small margin.
-    function reveal(item: Item) {
-        if (!item || !view.interactive)
-            return;
-
-        const top = item.mapToItem(view.contentItem, 0, 0).y;
-        if (top < view.contentY)
-            view.contentY = Math.max(0, top - Ui.space.s);
-        else if (top + item.height > view.contentY + view.height)
-            view.contentY = Math.min(view.contentHeight - view.height, top + item.height - view.height + Ui.space.s);
-    }
-
     objectName: "worldCard"
     anchors.horizontalCenter: parent.horizontalCenter
     y: Ui.screen.marginVertical + Math.max(0, (room - height) / 2)
     width: Math.min(parent.width - 2 * Ui.screen.margin, Ui.screen.s)
     height: Math.max(0, Math.min(column.implicitHeight + 2 * Ui.space.xl, room))
 
-    Flickable {
+    ScrollArea {
         id: view
 
-        objectName: "worldCardView"
         anchors.fill: parent
         anchors.margins: Ui.space.xl
         // The scroll bar runs in a gutter of the right padding.
@@ -67,7 +54,7 @@ ScreenFrame {
             const item = card.Window.activeFocusItem;
             for (let at = item; at; at = at.parent) {
                 if (at === column) {
-                    card.reveal(item);
+                    view.reveal(item);
                     return;
                 }
             }

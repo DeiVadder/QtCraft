@@ -56,19 +56,14 @@ Rectangle {
                 font.capitalization: card.world !== null ? Font.AllUppercase : Font.MixedCase
                 color: Theme.heading
             }
-            Label {
+            TitleLabel {
                 Layout.fillWidth: true
                 textFormat: Text.PlainText
                 text: card.world !== null ? card.world.name
                       : card.hasWorlds ? qsTr("None of your worlds can be opened.") : qsTr("Create your first world.")
-                font.pixelSize: Ui.type.title
-                font.bold: true
-                color: Theme.text
                 wrapMode: Text.Wrap
                 maximumLineCount: 2
                 elide: Text.ElideRight
-                Accessible.role: Accessible.Heading
-                Accessible.name: text
             }
             Label {
                 Layout.fillWidth: true

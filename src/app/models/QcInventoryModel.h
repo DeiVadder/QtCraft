@@ -73,6 +73,9 @@ public:
     int selectedSlot() const { return m_inventory.selectedHotbarSlot(); }
     QString selectedLabel() const;
 
+    // The name of `stack` in `language`: its custom name (decision E-866), else its item's; empty
+    // for an unknown item.
+    static QString shownName(const QcContentRegistry &content, const QcItemStack &stack, const QString &language);
     // The tooltip of a stack: its name, armour points and durability left (decision E-234); for a
     // filled map its number and, with `mapScale` (when the client has the map), its scale.
     static QString tooltipOf(const QcContentRegistry &content, const QcItemStack &stack, const QString &label,

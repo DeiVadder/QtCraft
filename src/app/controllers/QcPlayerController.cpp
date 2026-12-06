@@ -436,11 +436,8 @@ void QcPlayerController::nameOpenMachine()
         const QcItemStack &stack = session.inventory().slot(held);
         const bool known = content->isValidItem(stack.item);
         const std::optional<QcBlockId> block = known ? content->blockId(content->item(stack.item).placesBlock) : std::nullopt;
-        setMachineLabel(known ? content->translations().translate(content->item(stack.item).translationKey, m_settings.contentLanguage()) : QString());
         // A backpack named at the anvil shows its name (decision E-866).
-        if (!stack.name().isEmpty()) {
-            setMachineLabel(stack.name());
-        }
+        setMachineLabel(QcInventoryModel::shownName(*content, stack, m_settings.contentLanguage()));
         setContainerColumns(block ? content->block(*block).containerColumns : 9);
         setMachineBlock({});
         return;

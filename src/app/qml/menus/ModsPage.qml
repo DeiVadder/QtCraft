@@ -41,13 +41,8 @@ ColumnLayout {
                                                   && event.key !== Qt.Key_Backtab
         spacing: Ui.space.m
 
-        Label {
+        TitleLabel {
             text: qsTr("Mods & packs")
-            font.pixelSize: Ui.type.title
-            font.bold: true
-            color: Theme.text
-            Accessible.role: Accessible.Heading
-            Accessible.name: text
         }
 
         Label {

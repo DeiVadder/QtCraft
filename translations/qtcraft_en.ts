@@ -84,8 +84,8 @@
 <context>
     <name>GeneratorUpgradeDialog</name>
     <message numerus="yes">
-        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="100"/>
-        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="101"/>
+        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="90"/>
+        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="91"/>
         <source>%n chunk(s)</source>
         <translation>
             <numerusform>%n chunk</numerusform>
@@ -177,7 +177,7 @@
 <context>
     <name>QcInventoryModel</name>
     <message numerus="yes">
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="214"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="209"/>
         <source>and %n more</source>
         <translation>
             <numerusform>and %n more</numerusform>

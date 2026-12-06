@@ -148,37 +148,16 @@ ColumnLayout {
         }
     }
 
-    Rectangle {
-        Layout.fillWidth: true
-        Layout.preferredHeight: Ui.size.line
-        color: Theme.separator
-    }
+    NewWorldFooter {
+        backName: qsTr("Back to the new world")
+        onBackRequested: page.backRequested()
+        onCreateRequested: page.createRequested()
 
-    RowLayout {
-        Layout.fillWidth: true
-        Layout.topMargin: Ui.space.l
-        spacing: Ui.space.s
-
-        GameButton {
-            kind: GameButton.Quiet
-            text: qsTr("‹ Back")
-            Accessible.name: qsTr("Back to the new world")
-            onClicked: page.backRequested()
-        }
         GameButton {
             objectName: "worldOptionsDefaults"
             enabled: page.options.changedCount > 0
             text: qsTr("Restore defaults")
             onClicked: page.options.choosePreset("")
-        }
-        Item {
-            Layout.fillWidth: true
-        }
-        GameButton {
-            kind: GameButton.Primary
-            large: true
-            text: qsTr("Create and play")
-            onClicked: page.createRequested()
         }
     }
 }

@@ -44,17 +44,7 @@ ModalDialog {
     onConvertingChanged: focusButton()
     onFailedChanged: focusButton()
 
-    header: Label {
-        leftPadding: Ui.space.xl
-        rightPadding: Ui.space.xl
-        topPadding: Ui.space.xl
-        text: dialog.converting ? qsTr("Switching the world generator") : qsTr("Newer world generator")
-        font.pixelSize: Ui.type.title
-        font.bold: true
-        color: Theme.text
-        Accessible.role: Accessible.Heading
-        Accessible.name: text
-    }
+    title: dialog.converting ? qsTr("Switching the world generator") : qsTr("Newer world generator")
 
     ColumnLayout {
         width: dialog.availableWidth

@@ -88,15 +88,10 @@ Rectangle {
             Layout.fillWidth: true
             spacing: Ui.space.xs
 
-            Label {
+            TitleLabel {
                 Layout.fillWidth: true
                 // The world runs on while others play in it (decision E-877).
                 text: menu.game.pause.hint === WorldPause.None ? qsTr("Game paused") : qsTr("Game menu")
-                color: Theme.text
-                font.pixelSize: Ui.type.title
-                font.bold: true
-                Accessible.role: Accessible.Heading
-                Accessible.name: text
             }
 
             Label {

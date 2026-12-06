@@ -32,14 +32,9 @@ Rectangle {
             Layout.fillWidth: true
             spacing: Ui.space.xs
 
-            Label {
+            TitleLabel {
                 Layout.fillWidth: true
                 text: qsTr("You died")
-                color: Theme.text
-                font.pixelSize: Ui.type.title
-                font.bold: true
-                Accessible.role: Accessible.Heading
-                Accessible.name: text
             }
 
             Label {

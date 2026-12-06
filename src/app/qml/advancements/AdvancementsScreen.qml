@@ -199,13 +199,8 @@ Item {
                 Layout.fillWidth: true
                 spacing: Ui.space.m
 
-                Label {
+                TitleLabel {
                     text: qsTr("Advancements")
-                    color: Theme.text
-                    font.pixelSize: Ui.type.title
-                    font.bold: true
-                    Accessible.role: Accessible.Heading
-                    Accessible.name: text
                 }
                 Label {
                     Layout.fillWidth: true

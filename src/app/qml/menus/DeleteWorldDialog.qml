@@ -17,17 +17,7 @@ ModalDialog {
     // A tab focus shows the outline (GameButton draws it on visualFocus).
     onOpened: cancelButton.forceActiveFocus(Qt.TabFocusReason)
 
-    header: Label {
-        leftPadding: Ui.space.xl
-        rightPadding: Ui.space.xl
-        topPadding: Ui.space.xl
-        text: qsTr("Delete world")
-        font.pixelSize: Ui.type.title
-        font.bold: true
-        color: Theme.text
-        Accessible.role: Accessible.Heading
-        Accessible.name: text
-    }
+    title: qsTr("Delete world")
 
     Label {
         objectName: "deleteWorldMessage"

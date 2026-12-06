@@ -75,7 +75,7 @@ QVariant QcInventoryModel::data(const QModelIndex &index, int role) const
     case ItemNameRole:
         return item.name;
     case LabelRole:
-        return stack.name().isEmpty() ? m_content->translations().translate(item.translationKey, m_language) : stack.name();
+        return shownName(*m_content, stack, m_language);
     case CountRole:
         return stack.count;
     case IconRole:
@@ -84,8 +84,7 @@ QVariant QcInventoryModel::data(const QModelIndex &index, int role) const
         return item.durability > 0 ? 1.0 - static_cast<double>(stack.damage) / item.durability : -1.0;
     case TooltipRole: {
         // A custom name stands in for the item's name on the first line (decision E-866).
-        const QString title = stack.name().isEmpty() ? m_content->translations().translate(item.translationKey, m_language) : stack.name();
-        return fullTooltipOf(*m_content, stack, title, m_language, mapScaleOf(item, stack));
+        return fullTooltipOf(*m_content, stack, shownName(*m_content, stack, m_language), m_language, mapScaleOf(item, stack));
     }
     default:
         return {};
@@ -210,6 +209,14 @@ QStringList QcInventoryModel::contentsLines(const QcContentRegistry &content, co
         lines.append(tr("and %n more", nullptr, more));
     }
     return lines;
+}
+
+QString QcInventoryModel::shownName(const QcContentRegistry &content, const QcItemStack &stack, const QString &language)
+{
+    if (!stack.name().isEmpty()) {
+        return stack.name();
+    }
+    return content.isValidItem(stack.item) ? content.translations().translate(content.item(stack.item).translationKey, language) : QString();
 }
 
 QString QcInventoryModel::tooltipOf(const QcContentRegistry &content, const QcItemStack &stack, const QString &label, std::optional<int> mapScale)

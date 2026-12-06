@@ -40,15 +40,10 @@ Rectangle {
                 Layout.fillWidth: true
                 spacing: Ui.space.xs
 
-                Label {
+                TitleLabel {
                     Layout.fillWidth: true
                     text: screen.game.multiplayer.networkGame ? qsTr("Disconnected from the server") : qsTr("The game ended")
-                    color: Theme.text
-                    font.pixelSize: Ui.type.title
-                    font.bold: true
                     wrapMode: Text.Wrap
-                    Accessible.role: Accessible.Heading
-                    Accessible.name: text
                 }
 
                 Label {

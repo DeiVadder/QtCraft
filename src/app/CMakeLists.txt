@@ -270,11 +270,13 @@ qt_add_qml_module(qc_app_core
         qml/character/CharacterScreen.qml
         qml/controls/Bevel.qml
         qml/controls/ControlSlot.qml
+        qml/controls/FieldLabel.qml
         qml/controls/FocusOutline.qml
         qml/controls/GameButton.qml
         qml/controls/GameLogo.qml
         qml/controls/GameSwitch.qml
         qml/controls/GameTextField.qml
+        qml/controls/HelpLine.qml
         qml/controls/Hint.qml
         qml/controls/ItemGlint.qml
         qml/controls/ItemSlot.qml
@@ -282,10 +284,12 @@ qt_add_qml_module(qc_app_core
         qml/controls/KeyHintRow.qml
         qml/controls/LineChart.qml
         qml/controls/ListRow.qml
+        qml/controls/ScrollArea.qml
         qml/controls/Segments.qml
         qml/controls/ThemedComboBox.qml
         qml/controls/ThemedScrollBar.qml
         qml/controls/ThemedToolTip.qml
+        qml/controls/TitleLabel.qml
         qml/controls/Ui.qml
         qml/controls/WindowFont.qml
         qml/frames/KeepAlive.qml
@@ -374,6 +378,7 @@ qt_add_qml_module(qc_app_core
         qml/menus/MessageScreen.qml
         qml/menus/ModsPage.qml
         qml/menus/MultiplayerPage.qml
+        qml/menus/NewWorldFooter.qml
         qml/menus/NewWorldPage.qml
         qml/menus/PauseMenu.qml
         qml/menus/ProfileCard.qml

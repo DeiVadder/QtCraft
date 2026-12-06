@@ -63,7 +63,7 @@ ColumnLayout {
     function gamepadCommand(command: int): bool {
         if (command !== GamepadMenuInput.Command.Down || !page.holdsFocus(page.terrain ? moreOptions : keepInventory))
             return false;
-        createButton.forceActiveFocus(Qt.TabFocusReason);
+        footer.createButton.forceActiveFocus(Qt.TabFocusReason);
         return true;
     }
 
@@ -328,34 +328,12 @@ ColumnLayout {
         }
     }
 
-    Rectangle {
-        Layout.fillWidth: true
-        Layout.preferredHeight: Ui.size.line
-        color: Theme.separator
-    }
+    NewWorldFooter {
+        id: footer
 
-    RowLayout {
-        Layout.fillWidth: true
-        Layout.topMargin: Ui.space.l
-        spacing: Ui.space.s
-
-        GameButton {
-            kind: GameButton.Quiet
-            text: qsTr("‹ Back")
-            Accessible.name: qsTr("Back to the start page")
-            onClicked: page.backRequested()
-        }
-        Item {
-            Layout.fillWidth: true
-        }
-        GameButton {
-            id: createButton
-
-            objectName: "createWorldButton"
-            kind: GameButton.Primary
-            large: true
-            text: qsTr("Create and play")
-            onClicked: page.create()
-        }
+        backName: qsTr("Back to the start page")
+        createButton.objectName: "createWorldButton"
+        onBackRequested: page.backRequested()
+        onCreateRequested: page.create()
     }
 }

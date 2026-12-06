@@ -61,13 +61,8 @@ Flickable {
             ColumnLayout {
                 spacing: Ui.size.slotGap
 
-                Label {
+                TitleLabel {
                     text: view.page.title || ""
-                    color: Theme.text
-                    font.pixelSize: Ui.type.title
-                    font.bold: true
-                    Accessible.role: Accessible.Heading
-                    Accessible.name: text
                 }
 
                 Label {

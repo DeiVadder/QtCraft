@@ -32,33 +32,63 @@
 <context>
     <name>AdminActionDialog</name>
     <message>
-        <location filename="../src/app/qml/admin/AdminActionDialog.qml" line="31"/>
+        <location filename="../src/app/qml/admin/AdminActionDialog.qml" line="32"/>
         <source>Take your own rights</source>
         <translation>Eigene Rechte entziehen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminActionDialog.qml" line="32"/>
+        <location filename="../src/app/qml/admin/AdminActionDialog.qml" line="33"/>
         <source>You are no operator afterwards and cannot manage this server until another operator makes you one again.</source>
         <translation>Danach bist du kein Operator mehr und kannst diesen Server nicht verwalten, bis dich ein anderer Operator wieder dazu macht.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminActionDialog.qml" line="33"/>
+        <location filename="../src/app/qml/admin/AdminActionDialog.qml" line="34"/>
         <source>Take rights</source>
         <translation>Rechte entziehen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminActionDialog.qml" line="82"/>
-        <location filename="../src/app/qml/admin/AdminActionDialog.qml" line="94"/>
+        <location filename="../src/app/qml/admin/AdminActionDialog.qml" line="39"/>
+        <source>Kick %1</source>
+        <translation>%1 rauswerfen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/admin/AdminActionDialog.qml" line="39"/>
+        <source>%1 leaves the server now and may join again.</source>
+        <translation>%1 verlässt den Server sofort und darf wieder beitreten.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/admin/AdminActionDialog.qml" line="40"/>
+        <source>Kick</source>
+        <translation>Rauswerfen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/admin/AdminActionDialog.qml" line="45"/>
+        <source>Ban %1</source>
+        <translation>%1 sperren</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/admin/AdminActionDialog.qml" line="46"/>
+        <source>%1 leaves the server now and may not join again until unbanned on the Lists page.</source>
+        <translation>%1 verlässt den Server sofort und darf erst wieder beitreten, wenn du ihn auf der Seite „Listen“ entsperrst.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/admin/AdminActionDialog.qml" line="47"/>
+        <source>Ban</source>
+        <translation>Sperren</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/admin/AdminActionDialog.qml" line="83"/>
+        <location filename="../src/app/qml/admin/AdminActionDialog.qml" line="95"/>
         <source>Reason</source>
         <translation>Grund</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminActionDialog.qml" line="93"/>
+        <location filename="../src/app/qml/admin/AdminActionDialog.qml" line="94"/>
         <source>Optional, the player reads it</source>
         <translation>Optional, der Spieler liest ihn</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminActionDialog.qml" line="110"/>
+        <location filename="../src/app/qml/admin/AdminActionDialog.qml" line="111"/>
         <source>Cancel</source>
         <translation>Abbrechen</translation>
     </message>
@@ -390,37 +420,37 @@ Als Nächstes: %3</translation>
         <translation>Übersicht</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="30"/>
+        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="38"/>
         <source>Waiting for the server&apos;s status …</source>
         <translation>Warte auf den Status des Servers …</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="36"/>
+        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="44"/>
         <source>Load</source>
         <translation>Last</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="40"/>
+        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="48"/>
         <source>Span</source>
         <translation>Zeitraum</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="41"/>
+        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="49"/>
         <source>10 minutes</source>
         <translation>10 Minuten</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="41"/>
+        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="49"/>
         <source>24 hours</source>
         <translation>24 Stunden</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="55"/>
+        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="61"/>
         <source>Ticks per second</source>
         <translation>Ticks je Sekunde</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="65"/>
+        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="67"/>
         <source>Tick time, 99th percentile</source>
         <translation>Tickdauer, 99. Perzentil</translation>
     </message>
@@ -429,22 +459,22 @@ Als Nächstes: %3</translation>
         <translation type="vanished">%1 ms (Mittel %2)</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="75"/>
+        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="76"/>
         <source>Players</source>
         <translation>Spieler</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="84"/>
+        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="77"/>
         <source>Loaded chunks</source>
         <translation>Geladene Chunks</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="93"/>
+        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="78"/>
         <source>Entities</source>
         <translation>Wesen und Objekte</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="102"/>
+        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="79"/>
         <source>Memory</source>
         <translation>Speicher</translation>
     </message>
@@ -453,7 +483,7 @@ Als Nächstes: %3</translation>
         <translation type="vanished">%1 MB</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="111"/>
+        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="80"/>
         <source>Network sent</source>
         <translation>Netz gesendet</translation>
     </message>
@@ -462,12 +492,12 @@ Als Nächstes: %3</translation>
         <translation type="vanished">%1 KB/s</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="120"/>
+        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="81"/>
         <source>Network received</source>
         <translation>Netz empfangen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="130"/>
+        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="96"/>
         <source>Slowest tick phases</source>
         <translation>Langsamste Tick-Phasen</translation>
     </message>
@@ -476,17 +506,17 @@ Als Nächstes: %3</translation>
         <translation type="vanished">%1 ms</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="151"/>
+        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="117"/>
         <source>Server</source>
         <translation>Server</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="155"/>
+        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="121"/>
         <source>World</source>
         <translation>Welt</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="156"/>
+        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="122"/>
         <source>Version</source>
         <translation>Version</translation>
     </message>
@@ -495,27 +525,27 @@ Als Nächstes: %3</translation>
         <translation type="vanished">%1 (Protokoll %2)</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="157"/>
+        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="123"/>
         <source>Running for</source>
         <translation>Läuft seit</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="158"/>
+        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="124"/>
         <source>Peak memory</source>
         <translation>Höchster Speicher</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="159"/>
+        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="125"/>
         <source>Skipped ticks</source>
         <translation>Ausgelassene Ticks</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="160"/>
+        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="126"/>
         <source>Seed</source>
         <translation>Seed</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="161"/>
+        <location filename="../src/app/qml/admin/AdminOverviewPage.qml" line="127"/>
         <source>Generator</source>
         <translation>Generator</translation>
     </message>
@@ -599,39 +629,33 @@ Als Nächstes: %3</translation>
         <translation>Rauswerfen …</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminPlayersPage.qml" line="91"/>
         <source>Kick %1</source>
-        <translation>%1 rauswerfen</translation>
+        <translation type="vanished">%1 rauswerfen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminPlayersPage.qml" line="92"/>
         <source>%1 leaves the server now and may join again.</source>
-        <translation>%1 verlässt den Server sofort und darf wieder beitreten.</translation>
+        <translation type="vanished">%1 verlässt den Server sofort und darf wieder beitreten.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminPlayersPage.qml" line="93"/>
         <source>Kick</source>
-        <translation>Rauswerfen</translation>
+        <translation type="vanished">Rauswerfen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminPlayersPage.qml" line="99"/>
+        <location filename="../src/app/qml/admin/AdminPlayersPage.qml" line="97"/>
         <source>Ban …</source>
         <translation>Sperren …</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminPlayersPage.qml" line="100"/>
         <source>Ban %1</source>
-        <translation>%1 sperren</translation>
+        <translation type="vanished">%1 sperren</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminPlayersPage.qml" line="101"/>
         <source>%1 leaves the server now and may not join again until unbanned on the Lists page.</source>
-        <translation>%1 verlässt den Server sofort und darf erst wieder beitreten, wenn du ihn auf der Seite „Listen“ entsperrst.</translation>
+        <translation type="vanished">%1 verlässt den Server sofort und darf erst wieder beitreten, wenn du ihn auf der Seite „Listen“ entsperrst.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/admin/AdminPlayersPage.qml" line="102"/>
         <source>Ban</source>
-        <translation>Sperren</translation>
+        <translation type="vanished">Sperren</translation>
     </message>
 </context>
 <context>
@@ -1104,17 +1128,17 @@ Als Nächstes: %3</translation>
         <translation>Fortschritte</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/advancements/AdvancementsScreen.qml" line="213"/>
+        <location filename="../src/app/qml/advancements/AdvancementsScreen.qml" line="208"/>
         <source>%1 of %2 reached</source>
         <translation>%1 von %2 erreicht</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/advancements/AdvancementsScreen.qml" line="221"/>
+        <location filename="../src/app/qml/advancements/AdvancementsScreen.qml" line="216"/>
         <source>Close</source>
         <translation>Schließen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/advancements/AdvancementsScreen.qml" line="222"/>
+        <location filename="../src/app/qml/advancements/AdvancementsScreen.qml" line="217"/>
         <source>Esc</source>
         <translation>Esc</translation>
     </message>
@@ -1444,60 +1468,60 @@ Als Nächstes: %3</translation>
     <name>CharacterEditor</name>
     <message>
         <location filename="../src/app/qml/character/CharacterEditor.qml" line="168"/>
-        <location filename="../src/app/qml/character/CharacterEditor.qml" line="178"/>
+        <location filename="../src/app/qml/character/CharacterEditor.qml" line="173"/>
         <source>Character</source>
         <translation>Charakter</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/character/CharacterEditor.qml" line="185"/>
+        <location filename="../src/app/qml/character/CharacterEditor.qml" line="180"/>
         <source>Appearance</source>
         <translation>Aussehen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/character/CharacterEditor.qml" line="195"/>
-        <location filename="../src/app/qml/character/CharacterEditor.qml" line="202"/>
+        <location filename="../src/app/qml/character/CharacterEditor.qml" line="190"/>
+        <location filename="../src/app/qml/character/CharacterEditor.qml" line="197"/>
         <source>Outfit</source>
         <translation>Kleidung</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/character/CharacterEditor.qml" line="211"/>
-        <location filename="../src/app/qml/character/CharacterEditor.qml" line="218"/>
+        <location filename="../src/app/qml/character/CharacterEditor.qml" line="206"/>
+        <location filename="../src/app/qml/character/CharacterEditor.qml" line="213"/>
         <source>Hair</source>
         <translation>Frisur</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/character/CharacterEditor.qml" line="227"/>
-        <location filename="../src/app/qml/character/CharacterEditor.qml" line="234"/>
+        <location filename="../src/app/qml/character/CharacterEditor.qml" line="222"/>
+        <location filename="../src/app/qml/character/CharacterEditor.qml" line="229"/>
         <source>Cape</source>
         <translation>Umhang</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/character/CharacterEditor.qml" line="244"/>
+        <location filename="../src/app/qml/character/CharacterEditor.qml" line="239"/>
         <source>Colours</source>
         <translation>Farben</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/character/CharacterEditor.qml" line="247"/>
+        <location filename="../src/app/qml/character/CharacterEditor.qml" line="242"/>
         <source>Skin</source>
         <translation>Haut</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/character/CharacterEditor.qml" line="252"/>
+        <location filename="../src/app/qml/character/CharacterEditor.qml" line="247"/>
         <source>Hair colour</source>
         <translation>Haarfarbe</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/character/CharacterEditor.qml" line="257"/>
+        <location filename="../src/app/qml/character/CharacterEditor.qml" line="252"/>
         <source>Shirt</source>
         <translation>Oberteil</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/character/CharacterEditor.qml" line="262"/>
+        <location filename="../src/app/qml/character/CharacterEditor.qml" line="257"/>
         <source>Trousers</source>
         <translation>Hose</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/character/CharacterEditor.qml" line="268"/>
+        <location filename="../src/app/qml/character/CharacterEditor.qml" line="263"/>
         <source>Presets</source>
         <translation>Vorlagen</translation>
     </message>
@@ -1506,17 +1530,17 @@ Als Nächstes: %3</translation>
         <translation type="vanished">Mit %1 im Spiel siehst du deinen Charakter von hinten oder von vorne.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/character/CharacterEditor.qml" line="292"/>
+        <location filename="../src/app/qml/character/CharacterEditor.qml" line="287"/>
         <source>Random</source>
         <translation>Zufall</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/character/CharacterEditor.qml" line="297"/>
+        <location filename="../src/app/qml/character/CharacterEditor.qml" line="292"/>
         <source>Default look</source>
         <translation>Standardaussehen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/character/CharacterEditor.qml" line="303"/>
+        <location filename="../src/app/qml/character/CharacterEditor.qml" line="298"/>
         <source>Unsaved changes</source>
         <translation>Ungespeicherte Änderungen</translation>
     </message>
@@ -1525,12 +1549,12 @@ Als Nächstes: %3</translation>
         <translation type="vanished">Schließen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/character/CharacterEditor.qml" line="315"/>
+        <location filename="../src/app/qml/character/CharacterEditor.qml" line="310"/>
         <source>Discard</source>
         <translation>Verwerfen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/character/CharacterEditor.qml" line="325"/>
+        <location filename="../src/app/qml/character/CharacterEditor.qml" line="320"/>
         <source>Save</source>
         <translation>Speichern</translation>
     </message>
@@ -1824,22 +1848,22 @@ Als Nächstes: %3</translation>
         <translation>Erstelle deine erste Welt.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/ContinueCard.qml" line="77"/>
+        <location filename="../src/app/qml/menus/ContinueCard.qml" line="72"/>
         <source>Choose a name, a type of world and a game mode; the world is saved as you play.</source>
         <translation>Wähle einen Namen, einen Welttyp und einen Spielmodus; die Welt wird beim Spielen gespeichert.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/ContinueCard.qml" line="88"/>
+        <location filename="../src/app/qml/menus/ContinueCard.qml" line="83"/>
         <source>Continue</source>
         <translation>Weiterspielen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/ContinueCard.qml" line="88"/>
+        <location filename="../src/app/qml/menus/ContinueCard.qml" line="83"/>
         <source>Create a new world</source>
         <translation>Neue Welt erstellen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/ContinueCard.qml" line="89"/>
+        <location filename="../src/app/qml/menus/ContinueCard.qml" line="84"/>
         <source>Continue %1</source>
         <translation>%1 weiterspielen</translation>
     </message>
@@ -2097,12 +2121,12 @@ Als Nächstes: %3</translation>
         <translation>Du bist gestorben</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/DeathScreen.qml" line="47"/>
+        <location filename="../src/app/qml/menus/DeathScreen.qml" line="42"/>
         <source>Your inventory is kept.</source>
         <translation>Dein Inventar bleibt erhalten.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/DeathScreen.qml" line="63"/>
+        <location filename="../src/app/qml/menus/DeathScreen.qml" line="58"/>
         <source>Respawn</source>
         <translation>Wiederbeleben</translation>
     </message>
@@ -2200,22 +2224,22 @@ Als Nächstes: %3</translation>
 <context>
     <name>DeleteWorldDialog</name>
     <message>
-        <location filename="../src/app/qml/menus/DeleteWorldDialog.qml" line="24"/>
+        <location filename="../src/app/qml/menus/DeleteWorldDialog.qml" line="20"/>
         <source>Delete world</source>
         <translation>Welt löschen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/DeleteWorldDialog.qml" line="37"/>
+        <location filename="../src/app/qml/menus/DeleteWorldDialog.qml" line="27"/>
         <source>Delete “%1” permanently? This cannot be undone.</source>
         <translation>„%1“ endgültig löschen? Das lässt sich nicht rückgängig machen.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/DeleteWorldDialog.qml" line="52"/>
+        <location filename="../src/app/qml/menus/DeleteWorldDialog.qml" line="42"/>
         <source>Cancel</source>
         <translation>Abbrechen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/DeleteWorldDialog.qml" line="59"/>
+        <location filename="../src/app/qml/menus/DeleteWorldDialog.qml" line="49"/>
         <source>Delete</source>
         <translation>Löschen</translation>
     </message>
@@ -2304,12 +2328,12 @@ Als Nächstes: %3</translation>
         <translation>Das Spiel wurde beendet</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/DisconnectScreen.qml" line="81"/>
+        <location filename="../src/app/qml/menus/DisconnectScreen.qml" line="76"/>
         <source>Join again</source>
         <translation>Erneut beitreten</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/DisconnectScreen.qml" line="72"/>
+        <location filename="../src/app/qml/menus/DisconnectScreen.qml" line="67"/>
         <source>Back to menu</source>
         <translation>Zurück zum Menü</translation>
     </message>
@@ -2748,17 +2772,17 @@ Als Nächstes: %3</translation>
 <context>
     <name>GeneratorUpgradeDialog</name>
     <message>
-        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="51"/>
+        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="47"/>
         <source>Switching the world generator</source>
         <translation>Der Weltgenerator wird umgestellt</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="51"/>
+        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="47"/>
         <source>Newer world generator</source>
         <translation>Neuerer Weltgenerator</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="67"/>
+        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="57"/>
         <source>“%1” comes from an older world generator (%2).</source>
         <translation>„%1“ stammt von einem älteren Weltgenerator (%2).</translation>
     </message>
@@ -2767,33 +2791,33 @@ Als Nächstes: %3</translation>
         <translation type="vanished">Alles, was du erkundet hast, bleibt, wie es ist. Nur neues Land kommt vom neuen Generator. An der Grenze kann eine Kante entstehen.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="74"/>
+        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="64"/>
         <source>Everything you have explored stays as it is. Only new land comes from the new generator. A plain switch may leave an edge at the border; a transition blends the land around it.</source>
         <translation>Alles, was du erkundet hast, bleibt, wie es ist. Nur neues Land kommt vom neuen Generator. Beim einfachen Umstellen kann an der Grenze eine Kante entstehen; ein Übergang mischt das Land drumherum.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="81"/>
+        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="71"/>
         <source>A backup is made first.</source>
         <translation>Vorher wird eine Sicherung angelegt.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="86"/>
+        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="76"/>
         <source>Only the overworld gets a transition; the other dimensions get a plain border.</source>
         <translation>Nur die Oberwelt bekommt einen Übergang; die anderen Dimensionen bekommen eine einfache Grenze.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="92"/>
+        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="82"/>
         <source>Width of the transition</source>
         <translation>Breite des Übergangs</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="93"/>
+        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="83"/>
         <source>Land around the explored area that blends into the new generator</source>
         <translation>Land um das erkundete Gebiet, das in den neuen Generator übergeht</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="100"/>
-        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="101"/>
+        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="90"/>
+        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="91"/>
         <source>%n chunk(s)</source>
         <translation>
             <numerusform>%n Chunk</numerusform>
@@ -2801,12 +2825,12 @@ Als Nächstes: %3</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="109"/>
+        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="99"/>
         <source>Don&apos;t ask again</source>
         <translation>Nicht mehr fragen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="143"/>
+        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="133"/>
         <source>Switch with transition</source>
         <translation>Mit Übergang umstellen</translation>
     </message>
@@ -2815,27 +2839,27 @@ Als Nächstes: %3</translation>
         <translation type="vanished">Kommt in einer späteren Version</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="150"/>
+        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="140"/>
         <source>Switch</source>
         <translation>Umstellen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="159"/>
+        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="149"/>
         <source>Keep version %1</source>
         <translation>Version %1 behalten</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="159"/>
+        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="149"/>
         <source>Keep versions</source>
         <translation>Versionen behalten</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="169"/>
+        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="159"/>
         <source>Cancel</source>
         <translation>Abbrechen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="177"/>
+        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="167"/>
         <source>Close</source>
         <translation>Schließen</translation>
     </message>
@@ -3155,8 +3179,8 @@ Als Nächstes: %3</translation>
 <context>
     <name>HandbookPage</name>
     <message>
-        <location filename="../src/app/qml/handbook/HandbookPage.qml" line="104"/>
-        <location filename="../src/app/qml/handbook/HandbookPage.qml" line="105"/>
+        <location filename="../src/app/qml/handbook/HandbookPage.qml" line="99"/>
+        <location filename="../src/app/qml/handbook/HandbookPage.qml" line="100"/>
         <source>Technical</source>
         <translation>Technisches</translation>
     </message>
@@ -3695,12 +3719,12 @@ Als Nächstes: %3</translation>
 <context>
     <name>LanScreen</name>
     <message>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="67"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="52"/>
         <source>Open to LAN</source>
         <translation>Im LAN öffnen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="83"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="63"/>
         <source>Other players can join this world while you play. It stays open until you stop hosting or leave the world.</source>
         <translation>Andere Spieler können dieser Welt beitreten, während du spielst. Sie bleibt offen, bis du das Hosten beendest oder die Welt verlässt.</translation>
     </message>
@@ -3713,98 +3737,98 @@ Als Nächstes: %3</translation>
         <translation type="vanished">Passwort (leer: jeder darf beitreten)</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="128"/>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="134"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="108"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="114"/>
         <source>Players at most</source>
         <translation>Höchstens Spieler</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="173"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="153"/>
         <source>Could not open the world: %1</source>
         <translation>Die Welt konnte nicht geöffnet werden: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="192"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="172"/>
         <source>Open to other players</source>
         <translation>Für andere Spieler öffnen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="186"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="166"/>
         <source>Cancel</source>
         <translation>Abbrechen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="90"/>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="96"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="70"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="76"/>
         <source>Port</source>
         <translation>Port</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="97"/>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="107"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="77"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="87"/>
         <source>0 takes any free port.</source>
         <translation>0 nimmt einen beliebigen freien Port.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="111"/>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="117"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="91"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="97"/>
         <source>Password</source>
         <translation>Passwort</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="118"/>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="124"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="98"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="104"/>
         <source>Empty: anyone may join.</source>
         <translation>Leer: jeder darf beitreten.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="151"/>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="157"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="131"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="137"/>
         <source>Also over IPv6</source>
         <translation>Auch über IPv6</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="165"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="145"/>
         <source>Off: only IPv4, which the router keeps inside your network. On: IPv6 addresses too, which are often reachable from the internet; then set a password.</source>
         <translation>Aus: nur IPv4, das der Router in deinem Netz hält. An: auch IPv6-Adressen, die oft aus dem Internet erreichbar sind; setze dann ein Passwort.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="207"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="187"/>
         <source>The world is open on port %1.</source>
         <translation>Die Welt ist auf Port %1 offen.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="216"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="196"/>
         <source>Friends in your network choose Multiplayer in the main menu and join with one of these addresses:</source>
         <translation>Freunde in deinem Netzwerk wählen im Hauptmenü „Mehrspieler“ und treten mit einer dieser Adressen bei:</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="229"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="209"/>
         <source>Address %1</source>
         <translation>Adresse %1</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="240"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="220"/>
         <source>This computer has no network address other players could reach.</source>
         <translation>Dieser Computer hat keine Netzwerkadresse, die andere Spieler erreichen könnten.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="244"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="224"/>
         <source>The firewall may ask whether QtCraft may accept incoming connections: allow it. Players over the internet need the port forwarded in your router (see the handbook).</source>
         <translation>Die Firewall fragt eventuell, ob QtCraft eingehende Verbindungen annehmen darf: erlaube es. Spieler über das Internet brauchen eine Portweiterleitung im Router (siehe Handbuch).</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="252"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="232"/>
         <source>The connection is encrypted. Fingerprint of this computer&apos;s certificate, for friends who want to compare it with the one their game pinned: %1</source>
         <translation>Die Verbindung ist verschlüsselt. Fingerabdruck des Zertifikats dieses Computers, für Freunde, die ihn mit dem vergleichen wollen, den ihr Spiel sich gemerkt hat: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="262"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="242"/>
         <source>Stop hosting</source>
         <translation>Hosten beenden</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/LanScreen.qml" line="271"/>
+        <location filename="../src/app/qml/menus/LanScreen.qml" line="251"/>
         <source>Close</source>
         <translation>Schließen</translation>
     </message>
@@ -4391,12 +4415,12 @@ Als Nächstes: %3</translation>
 <context>
     <name>ModsPage</name>
     <message>
-        <location filename="../src/app/qml/menus/ModsPage.qml" line="95"/>
+        <location filename="../src/app/qml/menus/ModsPage.qml" line="90"/>
         <source>Mods</source>
         <translation>Mods</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/ModsPage.qml" line="58"/>
+        <location filename="../src/app/qml/menus/ModsPage.qml" line="53"/>
         <source>Changes take effect when a world is started. Mods are loaded from this folder:</source>
         <translation>Änderungen wirken beim nächsten Weltstart. Mods werden aus diesem Ordner geladen:</translation>
     </message>
@@ -4406,17 +4430,17 @@ Als Nächstes: %3</translation>
         <translation>Mods &amp; Pakete</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/ModsPage.qml" line="59"/>
+        <location filename="../src/app/qml/menus/ModsPage.qml" line="54"/>
         <source>Mods are switched off for this session.</source>
         <translation>Mods sind in dieser Sitzung abgeschaltet.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/ModsPage.qml" line="80"/>
+        <location filename="../src/app/qml/menus/ModsPage.qml" line="75"/>
         <source>Mods folder: %1</source>
         <translation>Mod-Ordner: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/ModsPage.qml" line="89"/>
+        <location filename="../src/app/qml/menus/ModsPage.qml" line="84"/>
         <source>Opening a world without a mod it was played with removes that mod&apos;s blocks and items from it.</source>
         <translation>Wer eine Welt ohne einen Mod öffnet, mit dem sie gespielt wurde, verliert darin dessen Blöcke und Items.</translation>
     </message>
@@ -4425,48 +4449,48 @@ Als Nächstes: %3</translation>
         <translation type="vanished">Keine Mods installiert. Lege einen Mod-Ordner mit pack.json in das Mod-Verzeichnis.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/ModsPage.qml" line="146"/>
+        <location filename="../src/app/qml/menus/ModsPage.qml" line="141"/>
         <source>%1 %2</source>
         <translation>%1 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/ModsPage.qml" line="153"/>
+        <location filename="../src/app/qml/menus/ModsPage.qml" line="148"/>
         <source>Active</source>
         <translation>Aktiv</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/ModsPage.qml" line="154"/>
+        <location filename="../src/app/qml/menus/ModsPage.qml" line="149"/>
         <source>Disabled</source>
         <translation>Abgeschaltet</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/ModsPage.qml" line="155"/>
+        <location filename="../src/app/qml/menus/ModsPage.qml" line="150"/>
         <source>Not loaded: %1</source>
         <translation>Nicht geladen: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/ModsPage.qml" line="162"/>
+        <location filename="../src/app/qml/menus/ModsPage.qml" line="157"/>
         <source>Enable %1</source>
         <translation>%1 einschalten</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/ModsPage.qml" line="134"/>
-        <location filename="../src/app/qml/menus/ModsPage.qml" line="179"/>
+        <location filename="../src/app/qml/menus/ModsPage.qml" line="129"/>
+        <location filename="../src/app/qml/menus/ModsPage.qml" line="174"/>
         <source>Open mods folder</source>
         <translation>Mod-Ordner öffnen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/ModsPage.qml" line="115"/>
+        <location filename="../src/app/qml/menus/ModsPage.qml" line="110"/>
         <source>No mods yet.</source>
         <translation>Noch keine Mods.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/ModsPage.qml" line="124"/>
+        <location filename="../src/app/qml/menus/ModsPage.qml" line="119"/>
         <source>A mod is a folder that you copy into the mods folder.</source>
         <translation>Ein Mod ist ein Ordner, den du in den Mod-Ordner kopierst.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/ModsPage.qml" line="188"/>
+        <location filename="../src/app/qml/menus/ModsPage.qml" line="183"/>
         <source>Texture packs…</source>
         <translation>Texturpakete …</translation>
     </message>
@@ -4541,13 +4565,13 @@ Als Nächstes: %3</translation>
         <translation type="vanished">Spieler</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="88"/>
+        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="73"/>
         <source>Multiplayer</source>
         <translation>Mehrspieler</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="108"/>
-        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="117"/>
+        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="88"/>
+        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="97"/>
         <source>Recent servers</source>
         <translation>Zuletzt genutzte Server</translation>
     </message>
@@ -4556,31 +4580,31 @@ Als Nächstes: %3</translation>
         <translation type="vanished">Server, denen du beitrittst, erscheinen hier.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="150"/>
-        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="157"/>
+        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="130"/>
+        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="137"/>
         <source>Server address</source>
         <translation>Serveradresse</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="159"/>
+        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="139"/>
         <source>host, host:port or [IPv6]:port</source>
         <translation>Host, Host:Port oder [IPv6]:Port</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="164"/>
-        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="170"/>
+        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="144"/>
+        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="150"/>
         <source>Player name</source>
         <translation>Spielername</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="177"/>
-        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="183"/>
+        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="157"/>
+        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="163"/>
         <source>Password</source>
         <translation>Passwort</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="184"/>
-        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="191"/>
+        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="164"/>
+        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="171"/>
         <source>Only needed if the server has one.</source>
         <translation>Nur nötig, wenn der Server eines hat.</translation>
     </message>
@@ -4593,12 +4617,12 @@ Als Nächstes: %3</translation>
         <translation type="vanished">Nur nötig, wenn der Server eines hat. Passwörter werden nie gespeichert; das Spiel verbindet sich direkt und unverschlüsselt mit der Adresse.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="199"/>
+        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="179"/>
         <source>Join</source>
         <translation>Beitreten</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="237"/>
+        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="217"/>
         <source>In the local network</source>
         <translation>Im lokalen Netzwerk</translation>
     </message>
@@ -4607,37 +4631,37 @@ Als Nächstes: %3</translation>
         <translation type="vanished">Wer eine Welt spielt, öffnet sie im Pausenmenü mit „Im LAN öffnen“ und nennt dir eine der Adressen, die dort stehen. Deine eigene Welt öffnest du genauso, sobald du sie spielst.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="269"/>
+        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="249"/>
         <source>Connecting to %1 …</source>
         <translation>Verbinde mit %1 …</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="270"/>
+        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="250"/>
         <source>Logging in …</source>
         <translation>Melde an …</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="212"/>
+        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="192"/>
         <source>Could not join: %1</source>
         <translation>Beitreten fehlgeschlagen: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="226"/>
+        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="206"/>
         <source>Forget the old certificate</source>
         <translation>Altes Zertifikat vergessen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="229"/>
+        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="209"/>
         <source>The old certificate is forgotten. Join again only if you are sure the server&apos;s owner made a new one.</source>
         <translation>Das alte Zertifikat ist vergessen. Tritt nur wieder bei, wenn du sicher bist, dass der Betreiber des Servers ein neues gemacht hat.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="246"/>
+        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="226"/>
         <source>A running world is opened with “Open to LAN” in the pause menu; join it with one of the addresses shown there.</source>
         <translation>Eine laufende Welt öffnet man mit „Im LAN öffnen“ im Pausenmenü; tritt ihr mit einer der dort gezeigten Adressen bei.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="278"/>
+        <location filename="../src/app/qml/menus/MultiplayerPage.qml" line="258"/>
         <source>Cancel</source>
         <translation>Abbrechen</translation>
     </message>
@@ -4715,6 +4739,19 @@ Als Nächstes: %3</translation>
     <message>
         <source>Close</source>
         <translation type="vanished">Schließen</translation>
+    </message>
+</context>
+<context>
+    <name>NewWorldFooter</name>
+    <message>
+        <location filename="../src/app/qml/menus/NewWorldFooter.qml" line="38"/>
+        <source>‹ Back</source>
+        <translation>‹ Zurück</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/menus/NewWorldFooter.qml" line="55"/>
+        <source>Create and play</source>
+        <translation>Erstellen und spielen</translation>
     </message>
 </context>
 <context>
@@ -4966,12 +5003,11 @@ Als Nächstes: %3</translation>
         <translation>Weltoptionen anpassen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/NewWorldPage.qml" line="344"/>
         <source>‹ Back</source>
-        <translation>‹ Zurück</translation>
+        <translation type="vanished">‹ Zurück</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/NewWorldPage.qml" line="345"/>
+        <location filename="../src/app/qml/menus/NewWorldPage.qml" line="334"/>
         <source>Back to the start page</source>
         <translation>Zurück zur Startseite</translation>
     </message>
@@ -4980,9 +5016,8 @@ Als Nächstes: %3</translation>
         <translation type="obsolete">Hinten</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/NewWorldPage.qml" line="357"/>
         <source>Create and play</source>
-        <translation>Erstellen und spielen</translation>
+        <translation type="vanished">Erstellen und spielen</translation>
     </message>
 </context>
 <context>
@@ -5144,17 +5179,17 @@ Als Nächstes: %3</translation>
         <translation>Spielmenü</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/PauseMenu.qml" line="106"/>
+        <location filename="../src/app/qml/menus/PauseMenu.qml" line="101"/>
         <source>The game keeps running: other players are connected.</source>
         <translation>Das Spiel läuft weiter: andere Spieler sind verbunden.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/PauseMenu.qml" line="108"/>
+        <location filename="../src/app/qml/menus/PauseMenu.qml" line="103"/>
         <source>The game pauses as soon as the world around you has loaded.</source>
         <translation>Das Spiel hält an, sobald die Welt um dich geladen ist.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/PauseMenu.qml" line="109"/>
+        <location filename="../src/app/qml/menus/PauseMenu.qml" line="104"/>
         <source>The game keeps running on the server.</source>
         <translation>Das Spiel läuft auf dem Server weiter.</translation>
     </message>
@@ -5163,62 +5198,62 @@ Als Nächstes: %3</translation>
         <translation type="vanished">Zurück zum Spiel</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/PauseMenu.qml" line="170"/>
+        <location filename="../src/app/qml/menus/PauseMenu.qml" line="165"/>
         <source>Save world</source>
         <translation>Welt speichern</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/PauseMenu.qml" line="134"/>
+        <location filename="../src/app/qml/menus/PauseMenu.qml" line="129"/>
         <source>Settings</source>
         <translation>Einstellungen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/PauseMenu.qml" line="121"/>
+        <location filename="../src/app/qml/menus/PauseMenu.qml" line="116"/>
         <source>Continue</source>
         <translation>Weiterspielen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/PauseMenu.qml" line="122"/>
+        <location filename="../src/app/qml/menus/PauseMenu.qml" line="117"/>
         <source>Esc</source>
         <translation>Esc</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/PauseMenu.qml" line="147"/>
+        <location filename="../src/app/qml/menus/PauseMenu.qml" line="142"/>
         <source>Character</source>
         <translation>Charakter</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/PauseMenu.qml" line="181"/>
+        <location filename="../src/app/qml/menus/PauseMenu.qml" line="176"/>
         <source>Open on port %1</source>
         <translation>Offen auf Port %1</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/PauseMenu.qml" line="181"/>
+        <location filename="../src/app/qml/menus/PauseMenu.qml" line="176"/>
         <source>Open to LAN</source>
         <translation>Im LAN öffnen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/PauseMenu.qml" line="190"/>
+        <location filename="../src/app/qml/menus/PauseMenu.qml" line="185"/>
         <source>Manage server</source>
         <translation>Server verwalten</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/PauseMenu.qml" line="153"/>
+        <location filename="../src/app/qml/menus/PauseMenu.qml" line="148"/>
         <source>Advancements</source>
         <translation>Fortschritte</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/PauseMenu.qml" line="140"/>
+        <location filename="../src/app/qml/menus/PauseMenu.qml" line="135"/>
         <source>Handbook</source>
         <translation>Handbuch</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/PauseMenu.qml" line="259"/>
+        <location filename="../src/app/qml/menus/PauseMenu.qml" line="254"/>
         <source>‹ Back to game</source>
         <translation>‹ Zurück zum Spiel</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/PauseMenu.qml" line="259"/>
+        <location filename="../src/app/qml/menus/PauseMenu.qml" line="254"/>
         <source>‹ Pause menu</source>
         <translation>‹ Pausenmenü</translation>
     </message>
@@ -6329,37 +6364,37 @@ Als Nächstes: %3</translation>
 <context>
     <name>QcCreativeItemModel</name>
     <message>
-        <location filename="../src/app/models/QcCreativeItemModel.cpp" line="110"/>
+        <location filename="../src/app/models/QcCreativeItemModel.cpp" line="106"/>
         <source>All</source>
         <translation>Alle</translation>
     </message>
     <message>
-        <location filename="../src/app/models/QcCreativeItemModel.cpp" line="111"/>
+        <location filename="../src/app/models/QcCreativeItemModel.cpp" line="107"/>
         <source>Blocks</source>
         <translation>Blöcke</translation>
     </message>
     <message>
-        <location filename="../src/app/models/QcCreativeItemModel.cpp" line="112"/>
+        <location filename="../src/app/models/QcCreativeItemModel.cpp" line="108"/>
         <source>Building parts</source>
         <translation>Bauteile</translation>
     </message>
     <message>
-        <location filename="../src/app/models/QcCreativeItemModel.cpp" line="114"/>
+        <location filename="../src/app/models/QcCreativeItemModel.cpp" line="110"/>
         <source>Tools and armour</source>
         <translation>Werkzeuge und Rüstung</translation>
     </message>
     <message>
-        <location filename="../src/app/models/QcCreativeItemModel.cpp" line="115"/>
+        <location filename="../src/app/models/QcCreativeItemModel.cpp" line="111"/>
         <source>Food</source>
         <translation>Nahrung</translation>
     </message>
     <message>
-        <location filename="../src/app/models/QcCreativeItemModel.cpp" line="116"/>
+        <location filename="../src/app/models/QcCreativeItemModel.cpp" line="112"/>
         <source>Other items</source>
         <translation>Sonstiges</translation>
     </message>
     <message>
-        <location filename="../src/app/models/QcCreativeItemModel.cpp" line="113"/>
+        <location filename="../src/app/models/QcCreativeItemModel.cpp" line="109"/>
         <source>Signal Dust</source>
         <translation>Signalstaub</translation>
     </message>
@@ -7122,26 +7157,26 @@ Als Nächstes: %3</translation>
 <context>
     <name>QcHudState</name>
     <message>
-        <location filename="../src/app/controllers/QcHudState.cpp" line="85"/>
+        <location filename="../src/app/controllers/QcHudState.cpp" line="77"/>
         <source>%1 (%2)</source>
         <comment>item frame with its item</comment>
         <extracomment>An item frame in the target text: %1 the frame, %2 the item it holds.</extracomment>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcHudState.cpp" line="99"/>
+        <location filename="../src/app/controllers/QcHudState.cpp" line="91"/>
         <source>%1 (%2)</source>
         <comment>named creature</comment>
         <extracomment>A named creature in the target text: %1 its name, %2 its kind.</extracomment>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcHudState.cpp" line="137"/>
+        <location filename="../src/app/controllers/QcHudState.cpp" line="129"/>
         <source>Night</source>
         <translation>Nacht</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcHudState.cpp" line="137"/>
+        <location filename="../src/app/controllers/QcHudState.cpp" line="129"/>
         <source>Day</source>
         <translation>Tag</translation>
     </message>
@@ -7149,12 +7184,12 @@ Als Nächstes: %3</translation>
 <context>
     <name>QcInventoryModel</name>
     <message>
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="211"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="206"/>
         <source>%1 × %2</source>
         <translation>%1 × %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="214"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="209"/>
         <source>and %n more</source>
         <translation>
             <numerusform>und %n weiterer</numerusform>
@@ -7162,22 +7197,22 @@ Als Nächstes: %3</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="228"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="231"/>
         <source>Armour: +%1</source>
         <translation>Rüstung: +%1</translation>
     </message>
     <message>
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="232"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="235"/>
         <source>Map #%1</source>
         <translation>Karte Nr. %1</translation>
     </message>
     <message>
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="234"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="237"/>
         <source>Scale 1:%1</source>
         <translation>Maßstab 1:%1</translation>
     </message>
     <message>
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="238"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="241"/>
         <source>Durability: %1 / %2</source>
         <translation>Haltbarkeit: %1 / %2</translation>
     </message>
@@ -7767,17 +7802,17 @@ Jetzt: %2</translation>
         <translation>Hier nicht erlaubt</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcPlayerController.cpp" line="482"/>
+        <location filename="../src/app/controllers/QcPlayerController.cpp" line="479"/>
         <source>Advancement made!</source>
         <translation>Fortschritt erzielt!</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcPlayerController.cpp" line="484"/>
+        <location filename="../src/app/controllers/QcPlayerController.cpp" line="481"/>
         <source>Goal reached!</source>
         <translation>Ziel erreicht!</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcPlayerController.cpp" line="486"/>
+        <location filename="../src/app/controllers/QcPlayerController.cpp" line="483"/>
         <source>Challenge complete!</source>
         <translation>Herausforderung gemeistert!</translation>
     </message>
@@ -10967,7 +11002,7 @@ Jetzt: %2</translation>
         <translation>Esc</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/frames/ScreenHeader.qml" line="44"/>
+        <location filename="../src/app/qml/frames/ScreenHeader.qml" line="39"/>
         <source>Close</source>
         <translation>Schließen</translation>
     </message>
@@ -11636,27 +11671,27 @@ Jetzt: %2</translation>
 <context>
     <name>UnsavedChangesDialog</name>
     <message>
-        <location filename="../src/app/qml/frames/UnsavedChangesDialog.qml" line="48"/>
+        <location filename="../src/app/qml/frames/UnsavedChangesDialog.qml" line="44"/>
         <source>Unsaved changes</source>
         <translation>Ungespeicherte Änderungen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/frames/UnsavedChangesDialog.qml" line="59"/>
+        <location filename="../src/app/qml/frames/UnsavedChangesDialog.qml" line="49"/>
         <source>Save your changes before you leave, or discard them?</source>
         <translation>Möchtest du deine Änderungen speichern oder verwerfen, bevor du gehst?</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/frames/UnsavedChangesDialog.qml" line="74"/>
+        <location filename="../src/app/qml/frames/UnsavedChangesDialog.qml" line="64"/>
         <source>Discard</source>
         <translation>Verwerfen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/frames/UnsavedChangesDialog.qml" line="82"/>
+        <location filename="../src/app/qml/frames/UnsavedChangesDialog.qml" line="72"/>
         <source>Keep editing</source>
         <translation>Weiter bearbeiten</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/frames/UnsavedChangesDialog.qml" line="92"/>
+        <location filename="../src/app/qml/frames/UnsavedChangesDialog.qml" line="82"/>
         <source>Save</source>
         <translation>Speichern</translation>
     </message>
@@ -11718,24 +11753,22 @@ Jetzt: %2</translation>
         <translation>Standard</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/WorldOptionsPage.qml" line="164"/>
         <source>‹ Back</source>
-        <translation>‹ Zurück</translation>
+        <translation type="vanished">‹ Zurück</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/WorldOptionsPage.qml" line="165"/>
+        <location filename="../src/app/qml/menus/WorldOptionsPage.qml" line="152"/>
         <source>Back to the new world</source>
         <translation>Zurück zur neuen Welt</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/WorldOptionsPage.qml" line="171"/>
+        <location filename="../src/app/qml/menus/WorldOptionsPage.qml" line="159"/>
         <source>Restore defaults</source>
         <translation>Standard wiederherstellen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/WorldOptionsPage.qml" line="180"/>
         <source>Create and play</source>
-        <translation>Erstellen und spielen</translation>
+        <translation type="vanished">Erstellen und spielen</translation>
     </message>
 </context>
 <context>

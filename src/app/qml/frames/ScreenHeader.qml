@@ -26,16 +26,11 @@ RowLayout {
 
     spacing: Ui.space.m
 
-    Label {
+    TitleLabel {
         id: titleLabel
 
         Layout.fillWidth: true
-        color: Theme.text
-        font.pixelSize: Ui.type.title
-        font.bold: true
         elide: Text.ElideRight
-        Accessible.role: Accessible.Heading
-        Accessible.name: text
     }
     GameButton {
         id: closeButton

@@ -24,6 +24,14 @@ SettingsPage {
 
     title: qsTr("Overview")
 
+    // A chart of the load over the chosen span, two to a row.
+    component Chart: LineChart {
+        Layout.fillWidth: true
+        Layout.preferredWidth: 1
+        capacity: page.capacity
+        measured: page.measured
+    }
+
     Label {
         Layout.fillWidth: true
         visible: !page.measured
@@ -49,79 +57,37 @@ SettingsPage {
             columnSpacing: Ui.space.l
             rowSpacing: Ui.space.m
 
-            LineChart {
-                Layout.fillWidth: true
-                Layout.preferredWidth: 1
+            Chart {
                 title: qsTr("Ticks per second")
                 valueText: page.status.tpsText
                 values: page.charts.tps ?? []
-                capacity: page.capacity
-                measured: page.measured
                 limit: page.admin.ticksPerSecond
             }
-            LineChart {
-                Layout.fillWidth: true
-                Layout.preferredWidth: 1
+            Chart {
                 title: qsTr("Tick time, 99th percentile")
                 valueText: page.status.tickText
                 values: page.charts.tickP99 ?? []
-                capacity: page.capacity
-                measured: page.measured
                 limit: page.admin.tickBudgetMs
             }
-            LineChart {
-                Layout.fillWidth: true
-                Layout.preferredWidth: 1
-                title: qsTr("Players")
-                valueText: page.status.playersText
-                values: page.charts.players ?? []
-                capacity: page.capacity
-                measured: page.measured
-            }
-            LineChart {
-                Layout.fillWidth: true
-                Layout.preferredWidth: 1
-                title: qsTr("Loaded chunks")
-                valueText: page.status.chunksText
-                values: page.charts.chunks ?? []
-                capacity: page.capacity
-                measured: page.measured
-            }
-            LineChart {
-                Layout.fillWidth: true
-                Layout.preferredWidth: 1
-                title: qsTr("Entities")
-                valueText: page.status.entitiesText
-                values: page.charts.entities ?? []
-                capacity: page.capacity
-                measured: page.measured
-            }
-            LineChart {
-                Layout.fillWidth: true
-                Layout.preferredWidth: 1
-                title: qsTr("Memory")
-                valueText: page.status.memoryText
-                values: page.charts.memory ?? []
-                capacity: page.capacity
-                measured: page.measured
-            }
-            LineChart {
-                Layout.fillWidth: true
-                Layout.preferredWidth: 1
-                title: qsTr("Network sent")
-                valueText: page.status.sentText
-                values: page.charts.sent ?? []
-                capacity: page.capacity
-                measured: page.measured
-            }
-            LineChart {
-                Layout.fillWidth: true
-                Layout.preferredWidth: 1
-                title: qsTr("Network received")
-                valueText: page.status.receivedText
-                values: page.charts.received ?? []
-                capacity: page.capacity
-                measured: page.measured
+            // The charts without a limit line: their title, the key of their values in
+            // AdminController.charts and of their current value's text in AdminController.status.
+            Repeater {
+                model: [
+                    { title: qsTr("Players"), chart: "players", text: "playersText" },
+                    { title: qsTr("Loaded chunks"), chart: "chunks", text: "chunksText" },
+                    { title: qsTr("Entities"), chart: "entities", text: "entitiesText" },
+                    { title: qsTr("Memory"), chart: "memory", text: "memoryText" },
+                    { title: qsTr("Network sent"), chart: "sent", text: "sentText" },
+                    { title: qsTr("Network received"), chart: "received", text: "receivedText" }
+                ]
+
+                delegate: Chart {
+                    required property var modelData
+
+                    title: modelData.title
+                    valueText: page.status[modelData.text]
+                    values: page.charts[modelData.chart] ?? []
+                }
             }
         }
     }

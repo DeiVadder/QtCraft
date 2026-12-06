@@ -9,7 +9,7 @@ import QtCraft
 // One page of the settings (decision E-845, docs/UI-Leitfaden.md 5): its title and its groups one
 // below the other; the page scrolls as a whole while the screen's category list and footer stay. A
 // page with defaults to go back to sets `resettable` and handles resetRequested().
-Flickable {
+ScrollArea {
     id: page
 
     property alias title: heading.text
@@ -25,18 +25,6 @@ Flickable {
     // Back to the defaults: from the page's reset button, or from the pad's Y (`byPad`: the focus
     // stays in view, the screen shows `message` as a notice).
     signal resetRequested(bool byPad)
-
-    // Scrolls the page so that `item` (on the page) shows whole, with a small margin.
-    function reveal(item: Item) {
-        if (!item)
-            return;
-
-        const top = item.mapToItem(contentItem, 0, 0).y;
-        if (top < contentY)
-            contentY = Math.max(0, top - Ui.space.s);
-        else if (top + item.height > contentY + height)
-            contentY = Math.min(contentHeight - height, top + item.height - height + Ui.space.s);
-    }
 
     clip: true
     contentWidth: width
