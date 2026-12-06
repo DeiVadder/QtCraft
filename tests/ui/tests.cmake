@@ -316,18 +316,19 @@ add_test(NAME app_offscreen_pad_lazy_advancements
     COMMAND ${CMAKE_COMMAND}
         "-DCOMMAND=$<TARGET_FILE:qtcraft>;--play;--world-type;flat;--view-distance;2;--no-audio;--overlay;@1000 press:J;--overlay;@1500 pad:dpadRight;--overlay;@2000 press:J;--overlay;@2500 press:J;--overlay;@3000 pad:dpadRight"
         -DEXPECTED_EXIT_CODE=0
-        "-DEXPECTED_ERROR=AdvancementsScreen[^\n]* made in.*padFocus: advancement_qtcraft_sticky_situation[^\n]*\n.*AdvancementsScreen[^\n]* made in.*padFocus: advancement_qtcraft_sticky_situation"
+        "-DEXPECTED_ERROR=AdvancementsScreen[^\n]* made in.*padFocus: advancement_qtcraft_crafting_table[^\n]*\n.*AdvancementsScreen[^\n]* made in.*padFocus: advancement_qtcraft_crafting_table"
         -DEXPECTED_FILE=${CMAKE_CURRENT_BINARY_DIR}/offscreen-pad-lazy_advancements.png
         "-DFORBIDDEN_ERROR=${pad_qml_errors}"
         -P ${CMAKE_CURRENT_SOURCE_DIR}/expect_exit_code.cmake)
 # The advancement tree (decision E-924): the pad walks along the tree, right to the nearest child,
-# down in the column, left back to the parent. The steps run one after another (QcScriptedPad), no
-# wall clock; the first press only shows the focus.
+# down in the column, left back to the parent; the right shoulder switches to the next tab (The
+# Nether, decision E-1588) with the focus on its root, the left one back. The steps run one after
+# another (QcScriptedPad), no wall clock; the first press only shows the focus.
 add_test(NAME app_offscreen_pad_advancements
     COMMAND ${CMAKE_COMMAND}
-        "-DCOMMAND=$<TARGET_FILE:qtcraft>;--play;--world-type;flat;--view-distance;2;--no-audio;--overlay;advancements;--overlay;@0 pad:dpadRight;--overlay;@0 pad:dpadRight;--overlay;@0 pad:dpadDown;--overlay;@0 pad:dpadLeft"
+        "-DCOMMAND=$<TARGET_FILE:qtcraft>;--play;--world-type;flat;--view-distance;2;--no-audio;--overlay;advancements;--overlay;@0 pad:dpadRight;--overlay;@0 pad:dpadRight;--overlay;@0 pad:dpadDown;--overlay;@0 pad:dpadLeft;--overlay;@0 pad:rightShoulder;--overlay;@0 pad:leftShoulder"
         -DEXPECTED_EXIT_CODE=0
-        "-DEXPECTED_ERROR=padFocus: advancement_qtcraft_adventure[^\n]*\n.*padFocus: advancement_qtcraft_sticky_situation[^\n]*\n.*padFocus: advancement_qtcraft_village[^\n]*\n.*padFocus: advancement_qtcraft_adventure"
+        "-DEXPECTED_ERROR=padFocus: advancement_qtcraft_adventure[^\n]*\n.*padFocus: advancement_qtcraft_crafting_table[^\n]*\n.*padFocus: advancement_qtcraft_mountain_top[^\n]*\n.*padFocus: advancement_qtcraft_adventure[^\n]*\n.*padFocus: advancement_qtcraft_enter_nether[^\n]*\n.*padFocus: advancement_qtcraft_adventure"
         -DEXPECTED_FILE=${CMAKE_CURRENT_BINARY_DIR}/offscreen-pad-advancements.png
         "-DFORBIDDEN_ERROR=${pad_qml_errors}"
         -P ${CMAKE_CURRENT_SOURCE_DIR}/expect_exit_code.cmake)

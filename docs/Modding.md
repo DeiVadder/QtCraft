@@ -77,6 +77,7 @@ All files are optional. Names without a namespace get the pack id (`ruby` in pac
 | `commands/` | command macro | A chat and console command made of other commands; see below. |
 | `flights/` | camera flight | A track of waypoints and the world it runs in, flown with `--flight` or `/flight` (decisions E-1290 to E-1296; read by the game from its own content, not synchronised); see Camera flights below. |
 | `advancements/` | advancement | A step of the adventure guide: place in the tree, icon, texts, handbook link, criteria; add, replace or switch off by name; see below. |
+| `advancement_tabs/` | advancement tab | A tab of the adventure guide's tree view: icon, title, order; add or replace by name; see Advancements below. |
 | `worldgen/terrain.json` | – | Global terrain settings (replaces the earlier one). |
 | `structures/` | structure | Buildings from block layers with creatures, armour stands, contents, labels; a `showcase` entry makes it a demo of the showcase world; see below. |
 | `villages/` | village style | The pieces, roads, lamp posts and block swaps of the villages of some biomes (E-403); see Villages below. |
@@ -898,6 +899,7 @@ The adventure guide (decision E-923) leads players from step to step: each advan
 ```
 
 - `name`: the id (namespaced like other content). `parent`: the advancement it hangs below in the tree; none makes a root. A parent no pack has, or parents that form a loop, make the advancement a root with a warning.
+- `tab` (decision E-1585): the tab of the tree view it shows in (a name of `advancement_tabs/`, namespaced like other content). Without it the advancement takes its parent's tab, and a root without it lands in the default tab `qtcraft:other` ("More"); a tab no pack has is a warning and the default tab as well. An advancement in another tab than its parent starts a tree of its own in its tab; whether it shows still follows its parent (a hidden one, or one below a hidden one, waits as before). The base game sets it on the root of each part only: `adventure` (Overworld), `enter_nether` (The Nether), `stronghold` (The End), `village` and `monster_hunter` (Adventure), `farming` (Husbandry). Names of advancements never change for a tab, so saved progress stays valid when a mod moves an advancement to another tab.
 - `icon` (required): an item. `title` and `description`: translation keys, default `advancement.<namespace>.<name>` and `<title>.description`; fill them in `lang/`.
 - `frame`: `task` (default), `goal` or `challenge`; the toast says "Advancement made!", "Goal reached!" or "Challenge complete!". `hidden`: true keeps it and the advancements below it out of the tree until it or one below it is reached (decision E-924). `announce` (default true): false keeps it out of the chat of the other players (the toast still shows).
 - `handbook`: the handbook entry it leads to, `chapter:<name>`, `item:<name>`, `block:<name>`, `mob:<name>` or `biome:<name>`; an entry the handbook does not have is a warning.
@@ -933,6 +935,7 @@ The adventure guide (decision E-923) leads players from step to step: each advan
 
 - `requirements`: `"all"` (default, every criterion), `"any"` (one is enough) or a list of groups such as `[["a", "b"], ["c"]]`: every group needs one met criterion.
 - **Replacing and switching off:** a file with the name of an earlier advancement replaces it whole. `{"name": "qtcraft:furnace", "disabled": true}` switches it off; its children then hang below its parent, so the tree stays connected.
+- **Tabs** (`advancement_tabs/<name>.json`, decision E-1585): `{"name": "spells", "icon": "book", "order": 25}`. `name` (required), `icon` (required, an item), `title` (translation key, default `advancement_tab.<namespace>.<name>`; fill it in `lang/`), `order` (−10000 to 10000, default 0; lower first, equal orders in load order). A file with the name of an earlier tab replaces it. The base game's tabs: `overworld` (10), `nether` (20), `end` (30), `adventure` (40), `husbandry` (50) and the default tab `other` (1000; it is there even without the base game). At most 64 tabs; a tab without a shown advancement stays out of the view. The tree view lists the tabs on the left with the count of their reached advancements; several trees of one tab stand one below the other.
 - Progress of advancements the content no longer has (a removed mod) stays in the player file and counts again when the mod comes back. `/advancement grant|revoke <player> <name|everything>` and `/advancement query <player> [name]` are for operators.
 
 ### Commands (stage 24)

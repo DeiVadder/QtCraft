@@ -162,7 +162,7 @@ QStringList QcContentPackLoader::contentFiles(const QString &directory)
     const QDir root(directory);
     QStringList files;
     for (const char *folder :
-         {"textures", "shapes", "parts", "materials", "blocks", "items", "recipes", "smelting", "stonecutting", "smithing", "mobs", "models", "appearance", "biomes", "features", "ores", "lang", "sounds", "handbook", "structures", "commands", "villages", "trades", "professions", "villagers", "projectiles", "effects", "potions", "brewing", "enchantments", "loot", "advancements", "dimensions", "portals", "progression", "flights"}) {
+         {"textures", "shapes", "parts", "materials", "blocks", "items", "recipes", "smelting", "stonecutting", "smithing", "mobs", "models", "appearance", "biomes", "features", "ores", "lang", "sounds", "handbook", "structures", "commands", "villages", "trades", "professions", "villagers", "projectiles", "effects", "potions", "brewing", "enchantments", "loot", "advancement_tabs", "advancements", "dimensions", "portals", "progression", "flights"}) {
         files += filesIn(root.filePath(QString::fromLatin1(folder)), u"*.json"_s);
     }
 
@@ -502,6 +502,8 @@ void PackReader::loadLaterDefinitions()
                     [this](QcEnchantmentDefinition enchantment) { m_registry.registerEnchantment(std::move(enchantment)); });
     loadDefinitions(u"loot"_s, QcContentParser::parseLootTable,
                     [this](QcLootTableDefinition table) { m_registry.lootTables().add(std::move(table)); });
+    loadDefinitions(u"advancement_tabs"_s, QcAdvancementParser::parseTab,
+                    [this](QcAdvancementTab tab) { m_registry.advancements().addTab(std::move(tab)); });
     loadDefinitions(u"advancements"_s, QcContentParser::parseAdvancement,
                     [this](QcAdvancementDefinition advancement) { m_registry.advancements().add(std::move(advancement)); });
     loadDefinitions(u"commands"_s, QcContentParser::parseCommandMacro,

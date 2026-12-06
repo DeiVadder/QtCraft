@@ -8,6 +8,8 @@
 #include <QHash>
 #include <QSet>
 
+#include <algorithm>
+
 using namespace Qt::StringLiterals;
 
 namespace {
@@ -155,5 +157,68 @@ QStringList QcAdvancementCatalog::resolve(const QcContentRegistry &content)
     for (const QcAdvancementDefinition &advancement : m_advancements.items()) {
         warnings.append(checkAgainst(content, advancement));
     }
+    warnings.append(resolveTabs(content));
+    return warnings;
+}
+
+QStringList QcAdvancementCatalog::sortTabs(const QcContentRegistry &content)
+{
+    QStringList warnings;
+    if (!m_tabs.find(QcAdvancementTab::defaultTab())) {
+        m_tabs.set(QcAdvancementTab{QcAdvancementTab::defaultTab(), {}, u"advancement_tab.qtcraft.other"_s, QcAdvancementTab::maxOrder});
+    }
+    QList<QcAdvancementTab> sorted = m_tabs.items();
+    std::ranges::stable_sort(sorted, {}, &QcAdvancementTab::order);
+    while (sorted.size() > maxTabs) {
+        // The last ones go, but never the default tab.
+        const qsizetype cut = sorted.constLast().name == QcAdvancementTab::defaultTab() ? sorted.size() - 2 : sorted.size() - 1;
+        warnings.append(u"advancement tab '%1': more than %2 tabs; left out"_s.arg(sorted[cut].name).arg(maxTabs));
+        sorted.removeAt(cut);
+    }
+
+    m_tabs = {};
+    for (QcAdvancementTab &tab : sorted) {
+        // The default tab added above has no icon and is not checked.
+        const QString where = u"advancement tab '%1'"_s.arg(tab.name);
+        if (!tab.icon.isEmpty() && !content.itemId(tab.icon)) {
+            warnings.append(u"%1: icon names no item '%2'"_s.arg(where, tab.icon));
+        }
+        if (!tab.icon.isEmpty() && !content.translations().has(tab.titleKey, u"en"_s)) {
+            warnings.append(u"%1: no English text for '%2'"_s.arg(where, tab.titleKey));
+        }
+        m_tabs.set(std::move(tab));
+    }
+    return warnings;
+}
+
+QStringList QcAdvancementCatalog::resolveTabs(const QcContentRegistry &content)
+{
+    QStringList warnings = sortTabs(content);
+
+    // The tab each advancement names itself; an unknown one is the default.
+    QHash<QString, QString> own;
+    QHash<QString, QString> parentOf;
+    for (const QcAdvancementDefinition &advancement : m_advancements.items()) {
+        parentOf.insert(advancement.name, advancement.parent);
+        if (advancement.tab.isEmpty()) {
+            continue;
+        }
+        if (!m_tabs.find(advancement.tab)) {
+            warnings.append(u"advancement '%1': no tab '%2'; it shows in '%3'"_s.arg(advancement.name, advancement.tab, QcAdvancementTab::defaultTab()));
+        }
+        own.insert(advancement.name, m_tabs.find(advancement.tab) ? advancement.tab : QcAdvancementTab::defaultTab());
+    }
+
+    // The nearest one up the tree that names a tab gives it; a bounded walk (loops are cut already).
+    const auto shownTab = [&](QString at) {
+        for (qsizetype step = 0; step <= maxAdvancements && !at.isEmpty(); ++step) {
+            if (const auto found = own.constFind(at); found != own.constEnd()) {
+                return *found;
+            }
+            at = parentOf.value(at);
+        }
+        return QcAdvancementTab::defaultTab();
+    };
+    m_advancements.updateAll([&](QcAdvancementDefinition &advancement) { advancement.tab = shownTab(advancement.name); });
     return warnings;
 }

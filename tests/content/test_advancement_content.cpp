@@ -3,7 +3,9 @@
 
 // The advancements of the content (decision E-923): parsing and validation, mods adding,
 // replacing and switching off advancements by name, the requirement groups, the base tree, the
-// content sync, the saved progress and the protocol message with its bounds.
+// content sync, the saved progress and the protocol message with its bounds; the tabs of the tree
+// view (decision E-1585): parsing, mods adding tabs, the default tab, the content sync, and saved
+// progress from before the tabs.
 
 #include "common/content/loader/QcBaseContent.h"
 #include "common/content/loader/QcContentPackLoader.h"
@@ -20,6 +22,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 
+#include <array>
 #include <utility>
 
 using namespace Qt::StringLiterals;
@@ -78,6 +81,82 @@ QcResult<QcAdvancementDefinition> parse(const QByteArray &json)
 QcResult<QcMessage> roundTrip(const QcMessage &message)
 {
     return QcProtocol::decode(QcProtocol::encode(message), QcProtocol::Peer::Server);
+}
+
+// Every advancement of the base game in 1.1.0 (before the tabs, dev 17d2a58) with its criteria,
+// "<name>:<criterion>,<criterion>": what player files of that time hold.
+constexpr std::array<const char *, 66> progressBeforeTabs{
+    "adventure:log",
+    "ancient_debris:ancient_debris",
+    "archery:bow",
+    "barter:barter",
+    "bastion:bastion",
+    "beacon:constructed",
+    "beaconator:constructed",
+    "bee_our_guest:harvested",
+    "boat:ride",
+    "bottled_breath:breath",
+    "bread:bread",
+    "breeding:bred",
+    "brewing:potion",
+    "bright_words:oak,spruce,birch,jungle,cherry,crimson,warped",
+    "cave_explorer:lush_caves,dripstone_caves",
+    "charred_skull:skull",
+    "cooked_food:cooked_beef,cooked_porkchop,cooked_chicken,cooked_mutton,cooked_cod,cooked_salmon,baked_potato",
+    "crafting_table:table",
+    "crystal_clear:shard",
+    "cutest_hunter:caught",
+    "deep_down:deep",
+    "diamond_armour:diamond_helmet,diamond_chestplate,diamond_leggings,diamond_boots",
+    "diamonds:diamond",
+    "ember_rod:ember_rod",
+    "enchanter:enchant",
+    "end_city:city",
+    "enter_end:entered",
+    "enter_end_gateway:entered",
+    "enter_nether:entered",
+    "farming:wooden_hoe,stone_hoe,iron_hoe,golden_hoe,diamond_hoe",
+    "fortress:fortress",
+    "full_anchor:full",
+    "furnace:furnace",
+    "high_flight:wings",
+    "iron:iron",
+    "iron_armour:iron_helmet,iron_chestplate,iron_leggings,iron_boots",
+    "iron_pickaxe:pickaxe",
+    "kill_dragon:killed",
+    "kill_hydra:killed",
+    "level_thirty:level",
+    "map:map",
+    "minecart:ride",
+    "monster_hunter:zombie,skeleton,spider,cave_spider,husk,stray,drowned,witch,slime,silverfish",
+    "mountain_top:high",
+    "nether_biomes:nether_wastes,crimson_forest,warped_forest,soul_sand_valley,basalt_deltas",
+    "netherite_armour:netherite_helmet,netherite_chestplate,netherite_leggings,netherite_boots",
+    "next_brood:egg",
+    "obsidian:obsidian",
+    "potion_cocktail:speed,slowness,strength,weakness,regeneration,poison,fire_resistance,night_vision,invisibility,water_breathing",
+    "respawn_dragon:summoned",
+    "return_fireball:returned",
+    "shelter:bed",
+    "sniper_duel:skeleton",
+    "soul_anchor:charge_1,charge_2,charge_3,charge_4",
+    "sticky_situation:slid",
+    "stone_age:stone",
+    "stone_tools:pickaxe",
+    "stronghold:stronghold",
+    "summon_hydra:summoned",
+    "take_aim:shot",
+    "tame:tamed",
+    "torch:torch",
+    "trade:trade",
+    "view_from_above:levitation",
+    "village:village",
+    "wooden_pickaxe:pickaxe",
+};
+
+QcResult<QcAdvancementTab> parseTab(const QByteArray &json)
+{
+    return QcAdvancementParser::parseTab(QJsonDocument::fromJson(json).object(), u"mymod"_s);
 }
 
 } // namespace
@@ -344,7 +423,8 @@ private slots:
             QByteArray content;
             QDataStream sync(&content, QIODevice::WriteOnly);
             sync.setVersion(QDataStream::Qt_6_8);
-            sync << quint32{1} << u"qtcraft:iron"_s << QString() << u"qtcraft:iron_ingot"_s << u"t"_s << u"d"_s << QString() << quint8{0} << false;
+            sync << quint32{0} << quint32{1} << u"qtcraft:iron"_s << QString() << u"qtcraft:iron_ingot"_s << u"t"_s << u"d"_s << QString() << quint8{0}
+                 << false << QString();
             if (inGroup) {
                 sync << QStringList{u"iron"_s} << quint32{1} << forged;
             } else {
@@ -361,7 +441,8 @@ private slots:
             QByteArray content;
             QDataStream sync(&content, QIODevice::WriteOnly);
             sync.setVersion(QDataStream::Qt_6_8);
-            sync << quint32{1} << u"qtcraft:iron"_s << QString() << u"qtcraft:iron_ingot"_s << u"t"_s << u"d"_s << QString() << quint8{0} << false;
+            sync << quint32{0} << quint32{1} << u"qtcraft:iron"_s << QString() << u"qtcraft:iron_ingot"_s << u"t"_s << u"d"_s << QString() << quint8{0}
+                 << false << QString();
             sync << QStringList{u"iron"_s} << quint32{1} << group;
             QDataStream in(content);
             in.setVersion(QDataStream::Qt_6_8);
@@ -371,6 +452,27 @@ private slots:
         QVERIFY(readsGroup({u"iron"_s}));
         QVERIFY(!readsGroup({u"gold"_s}));
         QVERIFY(!readsGroup({}));
+    }
+
+    // The table of tabs in the content sync (decision E-1585): a forged count, and a tab without a
+    // name.
+    void forgedTabsFailTheRead()
+    {
+        constexpr quint32 forged = 0xfffffff0u;
+        for (const bool named : {false, true}) {
+            QByteArray content;
+            QDataStream sync(&content, QIODevice::WriteOnly);
+            sync.setVersion(QDataStream::Qt_6_8);
+            if (named) {
+                sync << quint32{1} << QString() << u"qtcraft:book"_s << u"t"_s << qint32{0};
+            } else {
+                sync << forged;
+            }
+            QDataStream in(content);
+            in.setVersion(QDataStream::Qt_6_8);
+            QcContentRegistry registry;
+            QVERIFY2(!QcAdvancementSerializer::read(in, registry), named ? "tab without a name" : "tab count");
+        }
     }
 
     // The conditions of the Nether branch (decisions E-1160 to E-1163) take names of the pack.
@@ -396,6 +498,143 @@ private slots:
             "conditions": {"minY": 50, "maxY": 10}}}})");
         QVERIFY(!parsed);
         QVERIFY2(parsed.error().contains(u"'minY' is above 'maxY'"_s), qPrintable(parsed.error()));
+    }
+
+    void parsesTabs()
+    {
+        const QcResult<QcAdvancementTab> tab = parseTab(R"({"name": "magic", "icon": "wand"})");
+        QVERIFY2(tab, qPrintable(tab ? QString() : tab.error()));
+        QCOMPARE(tab->name, u"mymod:magic"_s);
+        QCOMPARE(tab->icon, u"mymod:wand"_s);
+        QCOMPARE(tab->titleKey, u"advancement_tab.mymod.magic"_s);
+        QCOMPARE(tab->order, 0);
+        const QcResult<QcAdvancementTab> ordered = parseTab(R"({"name": "x", "icon": "qtcraft:book", "order": -5, "title": "my.title"})");
+        QVERIFY(ordered);
+        QCOMPARE(ordered->order, -5);
+        QCOMPARE(ordered->titleKey, u"my.title"_s);
+
+        QVERIFY(!parseTab(R"({"icon": "qtcraft:book"})"));
+        QVERIFY(parseTab(R"({"name": "x"})").error().contains(u"'icon' is required"_s));
+        QVERIFY(!parseTab(R"({"name": "x", "icon": "qtcraft:book", "order": 10001})"));
+
+        const QcResult<QcAdvancementDefinition> advancement = parse(R"({"name": "a", "tab": "magic", "icon": "qtcraft:stick",
+            "criteria": {"a": {"trigger": "impossible"}}})");
+        QVERIFY(advancement);
+        QCOMPARE(advancement->tab, u"mymod:magic"_s);
+    }
+
+    // The base game's tabs in their order, translated, and the roots of each.
+    void baseTabs()
+    {
+        const QcResult<QcBaseContent::Loaded> base = QcBaseContent::load();
+        QVERIFY(base);
+        const QcAdvancementCatalog &advancements = base->registry->advancements();
+        QStringList names;
+        for (const QcAdvancementTab &tab : advancements.tabs()) {
+            names.append(tab.name);
+            QVERIFY(base->registry->translations().has(tab.titleKey, u"de"_s));
+        }
+        QCOMPARE(names, (QStringList{u"qtcraft:overworld"_s, u"qtcraft:nether"_s, u"qtcraft:end"_s, u"qtcraft:adventure"_s,
+                                     u"qtcraft:husbandry"_s, QcAdvancementTab::defaultTab()}));
+
+        const auto tabOf = [&advancements](const char *name) { return advancements.find(u"qtcraft:"_s + QLatin1StringView(name))->tab; };
+        QCOMPARE(tabOf("adventure"), u"qtcraft:overworld"_s);
+        QCOMPARE(tabOf("obsidian"), u"qtcraft:overworld"_s);
+        QCOMPARE(tabOf("enter_nether"), u"qtcraft:nether"_s);
+        QCOMPARE(tabOf("beaconator"), u"qtcraft:nether"_s);
+        QCOMPARE(tabOf("stronghold"), u"qtcraft:end"_s);
+        QCOMPARE(tabOf("view_from_above"), u"qtcraft:end"_s);
+        QCOMPARE(tabOf("trade"), u"qtcraft:adventure"_s);
+        QCOMPARE(tabOf("sniper_duel"), u"qtcraft:adventure"_s);
+        QCOMPARE(tabOf("cutest_hunter"), u"qtcraft:husbandry"_s);
+        // Nothing of the base game in the default tab.
+        QVERIFY(std::ranges::none_of(advancements.items(), [](const auto &advancement) { return advancement.tab == QcAdvancementTab::defaultTab(); }));
+    }
+
+    // A mod adds a tab between the base game's, gives its tree to it, hangs a step below a base
+    // advancement (its tab), and leaves a root without a tab (the default tab); an unknown tab is a
+    // warning and the default.
+    void modsAddTabs()
+    {
+        QTemporaryDir dir;
+        const QByteArray criteria = R"("criteria": {"a": {"trigger": "impossible"}})";
+        const QString mod = writePack(dir.path(), u"magic"_s,
+                                      {{u"advancement_tabs/spells.json"_s, R"({"name": "spells", "icon": "qtcraft:book", "order": 25})"},
+                                       {u"lang/en.json"_s, R"({"advancement_tab.magic.spells": "Spells"})"},
+                                       {u"advancements/first.json"_s, R"({"name": "first", "tab": "spells", "icon": "qtcraft:stick", )" + criteria + "}"},
+                                       {u"advancements/second.json"_s, R"({"name": "second", "parent": "first", "icon": "qtcraft:stick", )" + criteria + "}"},
+                                       {u"advancements/hot.json"_s, R"({"name": "hot", "parent": "qtcraft:enter_nether", "icon": "qtcraft:stick", )" + criteria + "}"},
+                                       {u"advancements/lone.json"_s, R"({"name": "lone", "icon": "qtcraft:stick", )" + criteria + "}"},
+                                       {u"advancements/lost.json"_s, R"({"name": "lost", "tab": "nowhere", "icon": "qtcraft:stick", )" + criteria + "}"}});
+        const Loaded loaded = load({mod});
+        const QcAdvancementCatalog &advancements = loaded.content->advancements();
+        QCOMPARE(advancements.tabs()[2].name, u"magic:spells"_s);
+        QCOMPARE(advancements.find(u"magic:first"_s)->tab, u"magic:spells"_s);
+        QCOMPARE(advancements.find(u"magic:second"_s)->tab, u"magic:spells"_s);
+        QCOMPARE(advancements.find(u"magic:hot"_s)->tab, u"qtcraft:nether"_s);
+        QCOMPARE(advancements.find(u"magic:lone"_s)->tab, QcAdvancementTab::defaultTab());
+        QCOMPARE(advancements.find(u"magic:lost"_s)->tab, QcAdvancementTab::defaultTab());
+        QVERIFY2(anyContains(loaded.warnings, u"advancement 'magic:lost': no tab 'magic:nowhere'"_s), qPrintable(loaded.warnings.join(u'\n')));
+        QVERIFY(!anyContains(loaded.warnings, u"advancement tab 'magic:spells'"_s));
+    }
+
+    // Content without any tab (a mod set without the base game) gets the default tab.
+    void theDefaultTabIsAlwaysThere()
+    {
+        QcContentRegistry registry;
+        QcAdvancementDefinition root;
+        root.name = u"t:root"_s;
+        root.icon = u"qtcraft:stick"_s;
+        registry.advancements().add(root);
+        // Warnings only about the empty content (no icon item, no texts).
+        QVERIFY(!registry.advancements().resolve(registry).isEmpty());
+        QCOMPARE(registry.advancements().tabs().size(), qsizetype{1});
+        QCOMPARE(registry.advancements().tabs().constFirst().name, QcAdvancementTab::defaultTab());
+        QCOMPARE(registry.advancements().find(u"t:root"_s)->tab, QcAdvancementTab::defaultTab());
+    }
+
+    void contentSyncCarriesTheTabs()
+    {
+        const QcResult<QcBaseContent::Loaded> base = QcBaseContent::load();
+        QVERIFY(base);
+        QByteArray bytes;
+        QDataStream out(&bytes, QIODevice::WriteOnly);
+        base->registry->writeTo(out);
+        QDataStream in(bytes);
+        const QcResult<QcContentRegistry> received = QcContentRegistry::readFrom(in);
+        QVERIFY2(received, qPrintable(received ? QString() : received.error()));
+        QCOMPARE(received->advancements().tabs(), base->registry->advancements().tabs());
+        const QList<QcAdvancementDefinition> &sent = base->registry->advancements().items();
+        for (qsizetype i = 0; i < sent.size(); ++i) {
+            QCOMPARE(received->advancements().items()[i].tab, sent[i].tab);
+        }
+    }
+
+    // A player file from before the tabs: every advancement it names is still there with the same
+    // criteria, so the saved progress counts as before.
+    void progressFromBeforeTheTabsStillCounts()
+    {
+        const QcResult<QcBaseContent::Loaded> base = QcBaseContent::load();
+        QVERIFY(base);
+        QcAdvancementProgress saved;
+        for (const char *text : progressBeforeTabs) {
+            const QString entry = QString::fromLatin1(text);
+            const QString name = u"qtcraft:"_s + entry.section(u':', 0, 0);
+            for (const QString &criterion : entry.section(u':', 1).split(u',')) {
+                QVERIFY(saved.grant(name, criterion));
+            }
+        }
+        const std::optional<QcAdvancementProgress> read = QcAdvancementProgress::fromBytes(saved.bytes());
+        QVERIFY(read);
+
+        const QcAdvancementCatalog &advancements = base->registry->advancements();
+        QCOMPARE(advancements.items().size(), static_cast<qsizetype>(progressBeforeTabs.size()));
+        for (const QString &name : read->advancements()) {
+            const QcAdvancementDefinition *advancement = advancements.find(name);
+            QVERIFY2(advancement, qPrintable(name));
+            QVERIFY2(read->isDone(*advancement), qPrintable(name));
+            QCOMPARE(read->criteria(name).size(), advancement->criteria.size());
+        }
     }
 };
 

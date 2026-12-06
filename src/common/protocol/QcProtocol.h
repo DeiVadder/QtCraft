@@ -89,9 +89,10 @@ inline constexpr quint32 firstVersionWithClientText = 65;
     into blocks in the content (powder snow, decision E-1505), 127 the particle kind
     spore_blossom in the content (decision E-1499), 128 pointed dripstone and the lava bucket
     of cauldrons in the content (decisions E-1516, E-1517), 129 the spyglass of
-    items in the content (decision E-1529), 130 (next free) the glow of sign texts and of hangings
-    in the content (decisions E-1541, E-1542). */
-inline constexpr quint32 version = 130;
+    items in the content (decision E-1529), 130 the glow of sign texts and of hangings
+    in the content (decisions E-1541, E-1542), 131 (next free) the tabs of the advancements in
+    the content (decision E-1585). */
+inline constexpr quint32 version = 131;
 /*! The largest frame decode() accepts. */
 inline constexpr int maxFrameBytes = 32 * 1024 * 1024;
 

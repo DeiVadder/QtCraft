@@ -1099,29 +1099,28 @@ Als Nächstes: %3</translation>
 <context>
     <name>AdvancementsScreen</name>
     <message>
-        <location filename="../src/app/qml/advancements/AdvancementsScreen.qml" line="210"/>
+        <location filename="../src/app/qml/advancements/AdvancementsScreen.qml" line="203"/>
         <source>Advancements</source>
         <translation>Fortschritte</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/advancements/AdvancementsScreen.qml" line="220"/>
+        <location filename="../src/app/qml/advancements/AdvancementsScreen.qml" line="213"/>
         <source>%1 of %2 reached</source>
         <translation>%1 von %2 erreicht</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/advancements/AdvancementsScreen.qml" line="228"/>
+        <location filename="../src/app/qml/advancements/AdvancementsScreen.qml" line="221"/>
         <source>Close</source>
         <translation>Schließen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/advancements/AdvancementsScreen.qml" line="229"/>
+        <location filename="../src/app/qml/advancements/AdvancementsScreen.qml" line="222"/>
         <source>Esc</source>
         <translation>Esc</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/advancements/AdvancementsScreen.qml" line="237"/>
         <source>Tree</source>
-        <translation>Baum</translation>
+        <translation type="vanished">Baum</translation>
     </message>
 </context>
 <context>
@@ -3391,62 +3390,62 @@ Als Nächstes: %3</translation>
         <translation type="vanished">RT: abbauen/angreifen  LT: benutzen/setzen  B: fallen lassen  X: Block wählen  LB/RB oder ◀ halten: auswählen  Y: Inventar  ▼: Chat  Start: Menü</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="508"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="513"/>
         <source>Spectator: fly through blocks  %1/%2: up/down  wheel: flight speed ×%3  %4: chat  Esc: menu</source>
         <translation>Zuschauer: durch Blöcke fliegen  %1/%2: hoch/runter  Mausrad: Fluggeschwindigkeit ×%3  %4: Chat  Esc: Menü</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="511"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="516"/>
         <source>Left: mine/attack  %1: mine  Right/%2: place  %3: drop  %4–%5/wheel: select  %6: inventory  %7: chat  Esc: menu</source>
         <translation>Links: abbauen/angreifen  %1: abbauen  Rechts/%2: setzen  %3: werfen  %4–%5/Mausrad: wählen  %6: Inventar  %7: Chat  Esc: Menü</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="513"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="518"/>
         <source>Click to look around. %1%2%3%4 to move, %5 to jump, %6 to sneak.</source>
         <translation>Klicken, um dich umzusehen. %1%2%3%4 bewegt, %5 springt, %6 schleicht.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="536"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="541"/>
         <source>mine/attack</source>
         <translation>abbauen/angreifen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="537"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="542"/>
         <source>use/place</source>
         <translation>benutzen/setzen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="538"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="543"/>
         <source>drop</source>
         <translation>fallen lassen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="539"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="544"/>
         <source>pick block</source>
         <translation>Block wählen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="541"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="546"/>
         <source>select</source>
         <translation>auswählen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="542"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="547"/>
         <source>hold: all slots</source>
         <translation>halten: alle Felder</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="543"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="548"/>
         <source>inventory</source>
         <translation>Inventar</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="544"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="549"/>
         <source>chat</source>
         <translation>Chat</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/hud/Hud.qml" line="545"/>
+        <location filename="../src/app/qml/hud/Hud.qml" line="550"/>
         <source>menu</source>
         <translation>Menü</translation>
     </message>
@@ -7758,27 +7757,27 @@ Jetzt: %2</translation>
 <context>
     <name>QcPlayerController</name>
     <message>
-        <location filename="../src/app/controllers/QcPlayerController.cpp" line="223"/>
+        <location filename="../src/app/controllers/QcPlayerController.cpp" line="232"/>
         <source>Adventure mode: not allowed here</source>
         <translation>Abenteuermodus: hier nicht erlaubt</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcPlayerController.cpp" line="223"/>
+        <location filename="../src/app/controllers/QcPlayerController.cpp" line="232"/>
         <source>Not allowed here</source>
         <translation>Hier nicht erlaubt</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcPlayerController.cpp" line="473"/>
+        <location filename="../src/app/controllers/QcPlayerController.cpp" line="482"/>
         <source>Advancement made!</source>
         <translation>Fortschritt erzielt!</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcPlayerController.cpp" line="475"/>
+        <location filename="../src/app/controllers/QcPlayerController.cpp" line="484"/>
         <source>Goal reached!</source>
         <translation>Ziel erreicht!</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcPlayerController.cpp" line="477"/>
+        <location filename="../src/app/controllers/QcPlayerController.cpp" line="486"/>
         <source>Challenge complete!</source>
         <translation>Herausforderung gemeistert!</translation>
     </message>
@@ -9244,17 +9243,17 @@ Jetzt: %2</translation>
         <translation>%1 × %2 gegeben</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServer.cpp" line="273"/>
+        <location filename="../src/server/core/QcServer.cpp" line="278"/>
         <source>The server stopped</source>
         <translation>Der Server wurde beendet</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServer.cpp" line="550"/>
+        <location filename="../src/server/core/QcServer.cpp" line="555"/>
         <source>Expected Hello</source>
         <translation>Anmeldung erwartet</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServer.cpp" line="581"/>
+        <location filename="../src/server/core/QcServer.cpp" line="586"/>
         <source>The host stopped sharing the world</source>
         <translation>Der Gastgeber teilt die Welt nicht mehr</translation>
     </message>
@@ -9289,59 +9288,59 @@ Jetzt: %2</translation>
         <translation>Automatisches Speichern fehlgeschlagen: %1</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="57"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="78"/>
         <source>%1 fell out of the world</source>
         <translation>%1 fiel aus der Welt</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="59"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="80"/>
         <source>%1 died of a status effect</source>
         <translation>%1 ist an einem Statuseffekt gestorben</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="61"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="82"/>
         <source>%1 drowned</source>
         <translation>%1 ist ertrunken</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="63"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="84"/>
         <source>%1 experienced kinetic energy</source>
         <translation>%1 hat kinetische Energie erfahren</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="65"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="86"/>
         <source>%1 froze to death</source>
         <translation>%1 ist erfroren</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="75"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="96"/>
         <location filename="../src/server/gameplay/QcServerCombat.cpp" line="250"/>
         <source>%1 died</source>
         <translation>%1 ist gestorben</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="313"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="334"/>
         <source>%1 was shot by %2</source>
         <translation>%1 wurde von %2 erschossen</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="314"/>
+        <location filename="../src/server/gameplay/QcPlayerHealth.cpp" line="335"/>
         <source>%1 was slain by %2</source>
         <translation>%1 wurde von %2 erschlagen</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="345"/>
+        <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="357"/>
         <location filename="../src/server/machines/QcBlockScreens.cpp" line="210"/>
         <source>Too many chests in the world (at most %1)</source>
         <translation>Zu viele Truhen in der Welt (höchstens %1)</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="353"/>
+        <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="365"/>
         <source>You have placed as many chunk loaders as you may (%1)</source>
         <translation>Du hast schon so viele Chunk-Lader gesetzt, wie du darfst (%1)</translation>
     </message>
     <message>
-        <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="359"/>
+        <location filename="../src/server/gameplay/QcServerInteraction.cpp" line="371"/>
         <location filename="../src/server/machines/QcBlockScreens.cpp" line="225"/>
         <source>Too many machines in the world (at most %1)</source>
         <translation>Zu viele Maschinen in der Welt (höchstens %1)</translation>
@@ -9793,7 +9792,7 @@ Jetzt: %2</translation>
         <translation>Spielernamen dürfen weder &lt;, &gt; noch &amp; enthalten</translation>
     </message>
     <message>
-        <location filename="../src/server/core/QcServer.cpp" line="317"/>
+        <location filename="../src/server/core/QcServer.cpp" line="322"/>
         <location filename="../src/server/login/QcServerLogin.cpp" line="99"/>
         <source>Unexpected login message</source>
         <translation>Unerwartete Anmeldenachricht</translation>
@@ -10383,7 +10382,7 @@ Jetzt: %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/server/dimensions/QcServerPortals.cpp" line="222"/>
+        <location filename="../src/server/dimensions/QcServerPortals.cpp" line="224"/>
         <source>This portal leads nowhere: %1</source>
         <translation>Dieses Portal führt nirgendwohin: %1</translation>
     </message>

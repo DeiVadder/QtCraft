@@ -9388,3 +9388,41 @@ Werte (Quelle überall: das Vorbild, Java 1.21, `VillagerTrades.LIBRARIAN`, aus 
 - **Tiefenschiefer oben:** Die Ringe von `slate_layers` (E-1579) lasen sich wie ein Baumstumpf oder eine Höhenkarte. Das Muster heißt jetzt `slate_flakes`: dünne, flache Schuppen in drei Lagen, breiter als hoch, mit ausgebrochenen Rändern. Eine Schuppe einer höheren Lage liegt dort, wo sie vorhanden ist, über den unteren; an ihrem Rand steigt die Fläche leicht an. Risse (secondary) trennen die Schuppen einer Lage. Die Fläche bleibt fast eben, keine Ringe. Material etwas glatter als zuvor (Glätte 0,26, Relief 1,0, Porosität 0,25), wie gespaltener Schiefer. Der alte Name entfällt; vor einem Release gibt es keine Packs, die ihn nennen.
 - **Wurzelerde:** Die hellen Wurzeln lasen sich als Risse. Wurzeln und Fasern sind jetzt dunkler als die Erde (HD-secondary `#33200f`), etwas breiter und kaum erhaben, damit ihre beleuchtete Kante keine helle Linie zieht.
 - **Prüfsummen:** Das 16 × 16-Bild bleibt gleich (`test_texture_base_hash`). Bild `docs/screenshots/94-2d-deepslate-top.jpg` (klassisch, HD 94.2c, HD neu, realistisch; mit Tiefenschiefer und Tiefenschiefer-Bruchstein zum Vergleich).
+
+## E-1585 Fortschritte in Reitern: Reiter als Datenfeld und eigene Reiter-Dateien (Paket 94.4) — `QcAdvancementTab`, `QcAdvancementDefinition::tab`, `QcAdvancementParser::parseTab`, `QcAdvancementCatalog::resolveTabs`
+
+- **Entscheidung des Menschen (2026-11-10, zweite Runde, Punkt 8):** Reiter als Datenfeld des Fortschritts bzw. der Wurzel; Mods ohne das Feld landen in einem Standard-Reiter, Mods können eigene Reiter anlegen; die Namen der Fortschritte bleiben stabil.
+- **Reiter:** eigener Inhaltsordner `advancement_tabs/<name>.json` mit `name`, `icon` (Pflicht, ein Item), `title` (Übersetzungsschlüssel, Standard `advancement_tab.<namespace>.<name>`) und `order` (−10000 bis 10000, Standard 0; kleiner zuerst, gleiche in Ladereihenfolge). Ersetzen nach Namen wie bei anderen Definitionen; höchstens 64 (`QcAdvancementCatalog::maxTabs`). Ein eigener Ordner statt eines Objekts im Fortschritt, weil ein Reiter mehrere Bäume und mehrere Mods tragen kann und Titel, Symbol und Reihenfolge an genau einer Stelle stehen sollen.
+- **Feld `tab` des Fortschritts:** fehlt es, gilt der Reiter des Elternteils; eine Wurzel ohne Feld kommt in den Standard-Reiter `qtcraft:other` („More“/„Weitere“, Reihenfolge 1000). Ein unbekannter Reiter ist eine Ladewarnung und ebenfalls der Standard-Reiter. Den Standard-Reiter legt `resolve()` selbst an, wenn kein Paket ihn hat (Inhalt ohne Grundspiel). Nach `resolve()` trägt jeder Fortschritt den Reiter, in dem er erscheint; Server und Client lesen nur noch dieses Feld.
+- **Vererbung statt Standard für Kinder:** Ein Mod-Fortschritt unter einem Fortschritt des Grundspiels (z. B. unter `enter_nether`) erscheint ohne Feld in dessen Reiter; nur Mod-Wurzeln ohne Feld landen im Standard-Reiter. So muss ein Mod, der einen Schritt in den Nether-Zweig hängt, nichts über Reiter wissen.
+
+## E-1586 Schnitt des Baums an Reitergrenzen (Paket 94.4) — `QcAdvancementTree::trees`, `QcAdvancementTree::pages`, `QcAdvancementTree::Page`
+
+- Die Elternverweise bleiben, wie sie sind (Fortschrittskette und Sichtbarkeit). Ein Fortschritt in einem anderen Reiter als sein Elternteil beginnt in der Anzeige einen eigenen Baum in seinem Reiter. Ob er sichtbar ist, entscheidet weiter der ganze Baum (E-924): ein versteckter oder einer unter einem versteckten wartet wie bisher.
+- Eine Seite (`Page`) zeigt die Bäume ihres Reiters in Inhaltsreihenfolge untereinander, mit einer halben Zeile Abstand (`Page::treeGap`); ihre Knoten verweisen auf Eltern in der Seite. Reiter ohne sichtbaren Fortschritt fehlen in der Ansicht; Reiter, die ein Fortschritt nennt, die aber nicht in der Liste stehen (nur ohne `resolve()`, Tests), kommen ans Ende.
+- Der Elternteil wird nicht über Reitergrenzen hinweg als Linie gezeichnet; die Wurzel des Nether-Reiters (`enter_nether`) steht ohne Linie zum Obsidian.
+
+## E-1587 Aufteilung des Grundspiels auf Reiter (Paket 94.4) — `content/qtcraft/advancement_tabs/*.json`, `content/qtcraft/advancements/*.json`
+
+- Nach dem Vorbild (Minecraft, Nether, End, Adventure, Husbandry), mit `tab` nur an der Wurzel jedes Teils:
+  - **Oberwelt** (`overworld`, Grasblock, 10): `adventure` und darunter Werkzeuge, Ofen, Eisen, Diamanten, Obsidian, Verzauberung, Höhlen, Unterkunft, Boot, Lore, Karte, Bergspitze, Honigblock, Schilder (26).
+  - **Nether** (`nether`, Netherrack, 20): `enter_nether` und darunter Festung, Bastion, Tauschhandel, Antiker Schutt, Netherit, Glutstab, Brauen, Hydra, Leuchtfeuer, Seelenanker, Biome, Feuerball (18).
+  - **Das Ende** (`end`, Endstein, 30): `stronghold` und darunter Endportal, Drache, Drachenatem, Endtransitportal, Endsiedlung, Flug, Ausblick, nächste Brut, Drache zurück (10).
+  - **Abenteuer** (`adventure`, Eisenschwert, 40): `village` mit Handel, `monster_hunter` mit Bogenschießen, Ziel, Scharfschützenduell (zwei Bäume, 6).
+  - **Landwirtschaft** (`husbandry`, Weizen, 50): `farming` mit Brot, Zucht, Zähmen, Jagd, Bienen (6).
+  - **Weitere** (`other`, Buch, 1000): Standard-Reiter, im Grundspiel leer und daher nicht zu sehen.
+- Die Festung (`stronghold`) hängt unter `enter_nether` (Augen des Enders aus dem Nether) und ist im Vorbild ein Schritt der Hauptgeschichte; hier beginnt sie den End-Reiter, weil sie der Weg ins Ende ist und sonst ein einzelner Oberwelt-Baum unter dem Nether stünde.
+
+## E-1588 Reiterleiste als Seitenleiste mit Symbol und Zähler (Paket 94.4) — `AdvancementsScreen.qml`, `NavList.icons`, `NavButton.iconSource`, `QcAdvancementTreeModel::tabs`, `Ui.size.advancementTabs`
+
+- Fünf Reiter sind mehr als die 2–4 Möglichkeiten von `Segments` (UI-Leitfaden 6.6); die Reiter stehen daher als `NavList` (6.11) links neben dem Baum, wie die Kategorien des Kreativ-Inventars und des Handbuchs: Klick wählt, Strg+Tab/Strg+Umschalt+Tab und LB/RB wechseln (mit Umlauf), danach bekommt die erste Wurzel des neuen Reiters den Fokus; Hoch/Runter wandern durch die Einträge.
+- `NavList` bekommt `icons` (optional, je Eintrag eine URL), `NavButton` `iconSource` (Item-Symbol links, `Ui.size.icon`). Jeder Eintrag zeigt rechts leise die erreichten und alle Fortschritte des Reiters („3/26“, `tabs[].note`).
+- `AdvancementTree.tabs` liefert `{name, title, icon, note}` je Reiter mit sichtbarem Baum; `stepTab` entfällt (die Liste wechselt selbst). Die Wahl folgt dem Namen des Reiters, wenn Reiter erscheinen oder verschwinden.
+- Mit nur einem Reiter (Mods ohne Grundspiel) bleibt die Leiste unsichtbar.
+- Breite `Ui.size.advancementTabs` = `ui.px(200)`: bei 170 wurde „Landwirtschaft“ auf Deutsch bei 200 % gekürzt. Die Leiste füllt ihre Breite nicht (`Layout.fillWidth: false`; ihre Einträge füllen sie, sonst nähme sie dem Baum den Platz). Das frühere Segment „Baum“ entfällt mit seiner Übersetzung.
+- **Bilder zur Abnahme** (1280 × 720, offscreen, ohne Pad-Fokusring): `docs/screenshots/94-4-overworld.jpg` (Oberwelt, Fokus auf „Acquire Hardware“), `94-4-nether.jpg` (Nether-Reiter per Klick), `94-4-adventure-de-200.jpg` (Abenteuer mit zwei Bäumen, Deutsch, 200 %); Layout-, Überlappungs- und Barrierefreiheitsprüfung je 0.
+
+## E-1589 Protokoll 131 und stabile Namen (Paket 94.4) — `QcAdvancementSerializer`, `QcProtocol::version`, `test_advancement_content`
+
+- Die Inhaltssynchronisation trägt die Reiterliste (Name, Symbol, Titelschlüssel, Reihenfolge, geprüfte Grenzen) vor den Fortschritten und je Fortschritt seinen aufgelösten Reiter; deshalb Protokollversion 131. Spielerdateien ändern sich nicht: der Fortschritt ist nach Namen und Kriterien gespeichert, und keiner wurde umbenannt.
+- **Test:** `progressFromBeforeTheTabsStillCounts` hält alle 66 Fortschritte des Grundspiels von 1.1.0 (dev 17d2a58) mit ihren Kriterien fest, schreibt sie als Spielerdatei-Bytes, liest sie zurück und prüft, dass jeder davon im Inhalt existiert und erreicht ist.

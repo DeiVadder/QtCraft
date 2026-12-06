@@ -4,6 +4,7 @@
 #pragma once
 
 #include "common/content/registry/QcAdvancementDefinition.h"
+#include "common/content/registry/QcAdvancementTab.h"
 #include "common/gameplay/QcAdvancementProgress.h"
 
 #include <QList>
@@ -18,7 +19,11 @@
     ancestors, so the lines stay connected. Unreached advancements below a hidden one that has
     not shown yet stay out as well (their parent is not there to hang from). The places come from
     QcTidyTreeLayout over the shown advancements only, in the content's order, so the tree closes
-    up around what is hidden. */
+    up around what is hidden.
+
+    The tabs (decision E-1585): an advancement in another tab than its parent starts a tree of its
+    own in its tab (visibility still follows the whole tree), and a tab's page shows its trees one
+    below the other. */
 namespace QcAdvancementTree {
 
 /*! \brief Reached, some requirement groups met (a progress count such as "2/4" shows it), or
@@ -61,13 +66,43 @@ struct Tree
     double rows = 0.0;
 };
 
+/*! \brief The trees of one tab, one below the other. */
+struct Page
+{
+    /*! The rows between two trees of a page. */
+    static constexpr double treeGap = 0.5;
+
+    /*! The tab's qualified name. */
+    QString tab;
+    /*! The shown advancements of its trees, each tree in preorder (its root first); a node's
+        parent indexes this list. */
+    QList<Node> nodes;
+    /*! Columns the widest tree takes. */
+    int columns = 0;
+    /*! Rows the trees take with the gaps between them. */
+    double rows = 0.0;
+
+    /*! Adds \a tree below the trees already on the page. */
+    void append(const Tree &tree);
+};
+
 /*! Returns per advancement of \a advancements (the content's, resolved: parents name
     advancements of the list or none) whether the player with \a progress sees it. */
 [[nodiscard]] QList<bool> visible(const QList<QcAdvancementDefinition> &advancements, const QcAdvancementProgress &progress);
 
 /*! Returns the trees of the shown roots of \a advancements with the player's \a progress, in the
-    content's order. */
+    content's order; an advancement in another tab than its parent roots a tree. */
 [[nodiscard]] QList<Tree> trees(const QList<QcAdvancementDefinition> &advancements, const QcAdvancementProgress &progress);
+
+/*! Returns the pages of the tabs that show a tree of \a advancements with the player's
+    \a progress: by the order of \a tabs, then the tabs the advancements name that \a tabs does
+    not have, in the content's order. */
+[[nodiscard]] QList<Page> pages(const QList<QcAdvancementDefinition> &advancements, const QList<QcAdvancementTab> &tabs,
+                                const QcAdvancementProgress &progress);
+
+/*! Returns the tab \a advancement shows in: its own, QcAdvancementTab::defaultTab() without
+    one. */
+[[nodiscard]] QString tabOf(const QcAdvancementDefinition &advancement);
 
 /*! Returns the parent of each advancement as an index into \a advancements, -1 for a root or a
     parent the list does not have. */

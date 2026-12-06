@@ -1,5 +1,6 @@
 {
     "name": "village",
+    "tab": "adventure",
     "parent": "adventure",
     "icon": "emerald",
     "frame": "task",

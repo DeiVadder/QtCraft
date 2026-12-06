@@ -281,6 +281,7 @@ QcResult<QcAdvancementDefinition> parseAdvancement(const QJsonObject &json, cons
 
     advancement.parent = reader.name(u"parent"_s, packNamespace);
     advancement.icon = reader.name(u"icon"_s, packNamespace);
+    advancement.tab = reader.name(u"tab"_s, packNamespace);
     advancement.titleKey = reader.string(u"title"_s, QcContentFields::translationKey(u"advancement"_s, advancement.name));
     advancement.descriptionKey = reader.string(u"description"_s, advancement.titleKey + u".description"_s);
     advancement.handbook = parseHandbookLink(packNamespace, reader);
@@ -301,6 +302,30 @@ QcResult<QcAdvancementDefinition> parseAdvancement(const QJsonObject &json, cons
         return qcError(reader.error);
     }
     return advancement;
+}
+
+QcResult<QcAdvancementTab> parseTab(const QJsonObject &json, const QString &packNamespace)
+{
+    QcJsonFieldReader reader{json, u"advancement tab"_s, {}};
+    QcAdvancementTab tab;
+    tab.name = reader.name(u"name"_s, packNamespace);
+    if (tab.name.isEmpty()) {
+        return qcError(reader.ok() ? u"advancement tab: 'name' is required"_s : reader.error);
+    }
+    reader.context = u"advancement tab '%1'"_s.arg(tab.name);
+    tab.icon = reader.name(u"icon"_s, packNamespace);
+    tab.titleKey = reader.string(u"title"_s, QcContentFields::translationKey(u"advancement_tab"_s, tab.name));
+    tab.order = reader.integer(u"order"_s, 0, -QcAdvancementTab::maxOrder, QcAdvancementTab::maxOrder);
+    if (tab.icon.isEmpty()) {
+        reader.fail(u"'icon' is required"_s);
+    }
+    if (tab.name.size() > QcAdvancementTab::maxNameLength || tab.icon.size() > QcAdvancementTab::maxNameLength) {
+        reader.fail(u"names are limited to %1 characters"_s.arg(QcAdvancementTab::maxNameLength));
+    }
+    if (!reader.ok()) {
+        return qcError(reader.error);
+    }
+    return tab;
 }
 
 } // namespace QcAdvancementParser

@@ -4,6 +4,7 @@
 #pragma once
 
 #include "common/content/registry/QcAdvancementDefinition.h"
+#include "common/content/registry/QcAdvancementTab.h"
 #include "common/content/registry/QcNamedList.h"
 
 #include <QStringList>
@@ -14,7 +15,8 @@ class QcContentRegistry;
     order and replaced by name like other definitions.
 
     A pack switches one off with \c {"disabled": true}; resolve() then takes it out and hangs its
-    children on its parent, so a mod can drop a step of the base tree without cutting it. */
+    children on its parent, so a mod can drop a step of the base tree without cutting it. The tabs
+    of the tree view (decision E-1585) come along, replaced by name as well. */
 class QcAdvancementCatalog
 {
 public:
@@ -30,6 +32,16 @@ public:
         }
         m_advancements.set(std::move(advancement));
     }
+    /*! The most tabs a content holds. */
+    static constexpr qsizetype maxTabs = 64;
+
+    /*! Adds \a tab, replacing one of the same name. */
+    void addTab(QcAdvancementTab tab) { m_tabs.set(std::move(tab)); }
+    /*! Returns the tabs; after resolve() by their order, equal orders in load order. */
+    [[nodiscard]] const QList<QcAdvancementTab> &tabs() const { return m_tabs.items(); }
+    /*! Returns the tab named \a name, or null if there is none. */
+    [[nodiscard]] const QcAdvancementTab *findTab(const QString &name) const { return m_tabs.find(name); }
+
     /*! Returns the advancements in load order. */
     [[nodiscard]] const QList<QcAdvancementDefinition> &items() const { return m_advancements.items(); }
     /*! Returns the advancement named \a name, or null if there is none. */
@@ -41,12 +53,17 @@ public:
         advancements, keeps at most maxAdvancements, makes an advancement whose parent is unknown
         or part of a loop a root, and checks the rest against \a content: icons, handbook links,
         English texts and conditions naming nothing of the content (such a criterion never
-        matches). Returns the warnings. */
+        matches). Then gives every advancement the tab it shows in (its own, else its parent's,
+        else QcAdvancementTab::defaultTab(), which is added when no pack has it) and sorts the
+        tabs. Returns the warnings. */
     [[nodiscard]] QStringList resolve(const QcContentRegistry &content);
 
 private:
     void removeDisabled();
     QStringList cutLoops();
+    QStringList resolveTabs(const QcContentRegistry &content);
+    QStringList sortTabs(const QcContentRegistry &content);
 
     QcNamedList<QcAdvancementDefinition> m_advancements;  // NOLINT(qc-member-access): the whole state of the class; its methods are the accessors
+    QcNamedList<QcAdvancementTab> m_tabs;  // NOLINT(qc-member-access): with m_advancements the whole state of the class
 };

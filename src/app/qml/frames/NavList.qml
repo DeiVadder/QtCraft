@@ -22,6 +22,8 @@ ColumnLayout {
     property int currentIndex
     // A short muted text at the right of each category (the handbook's counts); empty for none.
     property list<string> notes
+    // An icon at the left of each category (the advancement tabs' items); empty for none.
+    property list<url> icons
     // Names the entries "<entryName><index>" for the test hooks ("click:adminSection1"); the
     // entries stay unnamed without it (the pad's focus is then logged as "NavButton:<text>").
     property string entryName
@@ -94,6 +96,7 @@ ColumnLayout {
             checked: index === nav.currentIndex
             text: modelData
             note: index < nav.notes.length ? nav.notes[index] : ""
+            iconSource: index < nav.icons.length ? nav.icons[index] : ""
             onClicked: nav.currentIndex = index
             onActiveFocusChanged: {
                 if (activeFocus)

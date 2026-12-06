@@ -151,6 +151,7 @@ target_sources(qc_common PRIVATE
     content/registry/QcAdvancementDefinition.h
     content/registry/QcAdvancementParser.h content/registry/QcAdvancementParser.cpp
     content/registry/QcAdvancementSerializer.h content/registry/QcAdvancementSerializer.cpp
+    content/registry/QcAdvancementTab.h
     content/registry/QcAssetCatalog.h
     content/registry/QcCommandMacroDefinition.h
     content/registry/QcCommandMacroParser.h content/registry/QcCommandMacroParser.cpp

@@ -1,5 +1,6 @@
 {
     "name": "farming",
+    "tab": "husbandry",
     "parent": "crafting_table",
     "icon": "wooden_hoe",
     "frame": "task",

@@ -149,6 +149,10 @@ struct QcAdvancementDefinition
     QString parent;
     /*! The qualified name of the item shown as its icon. */
     QString icon;
+    /*! The qualified name of its tab in the tree view (JSON \c {"tab"}, decision E-1585): empty
+        in the file takes the parent's; QcAdvancementCatalog::resolve() fills in the tab it shows
+        in, QcAdvancementTab::defaultTab() for a root without one or an unknown tab. */
+    QString tab;
     /*! The translation key of the title (JSON \c {"title"}, by default
         QcContentFields::translationKey() with the prefix \c {advancement}). */
     QString titleKey;

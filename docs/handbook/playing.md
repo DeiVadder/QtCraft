@@ -36,7 +36,7 @@ The adventure guide is a tree of advancements that leads you from your first log
 
 **Reaching an advancement**
 
-When you reach an advancement a small notice slides in at the top right: "Advancement made!" for an ordinary step, "Goal reached!" for a goal and "Challenge complete!" for a challenge. The other players read in the chat that you made it (the game rule announceAdvancements switches this off). The whole tree opens with J (a key of its own in the controls) or Advancements in the pause menu: one tab per root, a check mark on what you reached, a count like 2/4 on what you reached in part, and hidden advancements only once you reach them. Point at an advancement or move the focus to it to see its description and criteria, click it to open its handbook page; drag or scroll to move the tree, Ctrl and the wheel or + and - zoom.
+When you reach an advancement a small notice slides in at the top right: "Advancement made!" for an ordinary step, "Goal reached!" for a goal and "Challenge complete!" for a challenge. The other players read in the chat that you made it (the game rule announceAdvancements switches this off). The whole tree opens with J (a key of its own in the controls) or Advancements in the pause menu: the tabs Overworld, The Nether, The End, Adventure and Husbandry on the left with how many of their advancements you reached (Ctrl+Tab or the shoulder buttons switch them), a check mark on what you reached, a count like 2/4 on what you reached in part, and hidden advancements only once you reach them. Point at an advancement or move the focus to it to see its description and criteria, click it to open its handbook page; drag or scroll to move the tree, Ctrl and the wheel or + and - zoom.
 
 **The /advancement command**
 

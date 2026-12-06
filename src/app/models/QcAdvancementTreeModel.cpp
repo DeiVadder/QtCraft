@@ -32,7 +32,7 @@ void QcAdvancementTreeModel::setTab(int tab)
     }
 
     m_tab = tab;
-    setTabRoot(tabs()[tab].toMap().value(u"name"_s).toString());
+    setTabName(tabs()[tab].toMap().value(u"name"_s).toString());
     emit changed();
     emit selectedChanged();
 }
@@ -66,18 +66,6 @@ int QcAdvancementTreeModel::neighbour(int index, int dx, int dy) const
         }
     }
     return best;
-}
-
-bool QcAdvancementTreeModel::stepTab(int direction)
-{
-    // Past the first or the last tab nothing happens: the pad's shoulders ask at both ends.
-    const int next = tab() + direction;
-    if (next < 0 || next >= tabs().size()) {
-        return false;
-    }
-
-    setTab(next);
-    return true;
 }
 
 void QcAdvancementTreeModel::setSelected(const QString &name)
@@ -133,20 +121,19 @@ void QcAdvancementTreeModel::show(const QcContentRegistry *content, const QcAdva
         const QList<QcAdvancementDefinition> &advancements = content->advancements().items();
         total = static_cast<int>(advancements.size());
         reached = static_cast<int>(std::ranges::count_if(advancements, [&progress](const auto &advancement) { return progress.isDone(advancement); }));
-        const QList<QcAdvancementTree::Tree> trees = QcAdvancementTree::trees(advancements, progress);
-        for (const QcAdvancementTree::Tree &tree : trees) {
-            const QcAdvancementDefinition &root = advancements[tree.root];
-            tabs.append(QVariantMap{{u"name"_s, root.name}, {u"title"_s, text(*content, root.titleKey)}, {u"icon"_s, root.icon}});
-            shown.append(shownTree(*content, progress, tree));
+        const QList<QcAdvancementTree::Page> pages = QcAdvancementTree::pages(advancements, content->advancements().tabs(), progress);
+        for (const QcAdvancementTree::Page &page : pages) {
+            tabs.append(tabMap(*content, progress, page));
+            shown.append(shownPage(*content, progress, page));
         }
     }
 
-    // The tab stays on its root, wherever that went; a root no longer shown falls back to the first.
-    const int tab = tabOf(tabs, tabRoot());
+    // The choice stays on its tab, wherever that went; a tab no longer shown falls back to the first.
+    const int tab = tabOf(tabs, tabName());
     const bool same = tabs == this->tabs() && tab == this->tab() && reached == this->reached() && total == this->total()
                       && (tab < shown.size() ? shown[tab] : Shown{}) == current();
     if (!tabs.isEmpty()) {
-        setTabRoot(tabs[tab].toMap().value(u"name"_s).toString());
+        setTabName(tabs[tab].toMap().value(u"name"_s).toString());
     }
     setTabs(std::move(tabs));
     setShown(std::move(shown));
@@ -161,36 +148,55 @@ void QcAdvancementTreeModel::show(const QcContentRegistry *content, const QcAdva
     emit selectedChanged();
 }
 
-int QcAdvancementTreeModel::tabOf(const QVariantList &tabs, const QString &root)
+int QcAdvancementTreeModel::tabOf(const QVariantList &tabs, const QString &name)
 {
     for (qsizetype index = 0; index < tabs.size(); ++index) {
-        if (tabs[index].toMap().value(u"name"_s).toString() == root) {
+        if (tabs[index].toMap().value(u"name"_s).toString() == name) {
             return static_cast<int>(index);
         }
     }
     return 0;
 }
 
-QcAdvancementTreeModel::Shown QcAdvancementTreeModel::shownTree(const QcContentRegistry &content, const QcAdvancementProgress &progress,
-                                                                const QcAdvancementTree::Tree &tree) const
+QVariantMap QcAdvancementTreeModel::tabMap(const QcContentRegistry &content, const QcAdvancementProgress &progress,
+                                           const QcAdvancementTree::Page &page) const
 {
-    Shown shown{{}, tree.columns, tree.rows};
-    for (qsizetype index = 0; index < tree.nodes.size(); ++index) {
-        shown.nodes.append(nodeMap(content, progress, tree, index));
+    int reached = 0;
+    int total = 0;
+    for (const QcAdvancementDefinition &advancement : content.advancements().items()) {
+        if (QcAdvancementTree::tabOf(advancement) == page.tab) {
+            ++total;
+            reached += progress.isDone(advancement) ? 1 : 0;
+        }
+    }
+    // A tab the content does not describe (not resolved) shows its name.
+    const QcAdvancementTab *tab = content.advancements().findTab(page.tab);
+    return {{u"name"_s, page.tab},
+            {u"title"_s, tab ? text(content, tab->titleKey) : page.tab},
+            {u"icon"_s, tab ? tab->icon : QString()},
+            {u"note"_s, u"%1/%2"_s.arg(reached).arg(total)}};
+}
+
+QcAdvancementTreeModel::Shown QcAdvancementTreeModel::shownPage(const QcContentRegistry &content, const QcAdvancementProgress &progress,
+                                                                const QcAdvancementTree::Page &page) const
+{
+    Shown shown{{}, page.columns, page.rows};
+    for (qsizetype index = 0; index < page.nodes.size(); ++index) {
+        shown.nodes.append(nodeMap(content, progress, page, index));
     }
     return shown;
 }
 
-QVariantMap QcAdvancementTreeModel::nodeMap(const QcContentRegistry &content, const QcAdvancementProgress &progress, const QcAdvancementTree::Tree &tree,
+QVariantMap QcAdvancementTreeModel::nodeMap(const QcContentRegistry &content, const QcAdvancementProgress &progress, const QcAdvancementTree::Page &page,
                                             qsizetype index) const
 {
-    const QcAdvancementTree::Node &node = tree.nodes[index];
+    const QcAdvancementTree::Node &node = page.nodes[index];
     Q_ASSERT_X(node.advancement >= 0 && node.advancement < content.advancements().items().size(), "QcAdvancementTreeModel::nodeMap",
                "advancement index out of range");
     const QcAdvancementDefinition &advancement = content.advancements().items()[node.advancement];
     const bool partial = node.state == QcAdvancementTree::State::Partial;
     // The parent's place travels with the child: a line reads it without looking the parent up.
-    const QcAdvancementTree::Node *parent = node.parent >= 0 ? &tree.nodes[node.parent] : nullptr;
+    const QcAdvancementTree::Node *parent = node.parent >= 0 ? &page.nodes[node.parent] : nullptr;
     return {{u"name"_s, advancement.name},
             {u"column"_s, node.column},
             {u"row"_s, node.row},
