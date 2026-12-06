@@ -31,14 +31,6 @@ namespace {
 
 constexpr int timeoutMs = 30'000;
 
-void writeFile(const QString &path, const QByteArray &bytes)
-{
-    QDir().mkpath(QFileInfo(path).absolutePath());
-    QFile file(path);
-    QVERIFY(file.open(QIODevice::WriteOnly));
-    file.write(bytes);
-}
-
 } // namespace
 
 // The dedicated server qtcraft-headless --server (decision E-255): server.json and the command
@@ -168,7 +160,7 @@ private slots:
         // Invalid operator names are named instead of becoming "Player".
         const QcResult<QcServerSettings> badOperator = QcServerSettings::fromJson(QJsonObject{{u"operators"_s, QJsonArray{u"Ann"_s, u"?!"_s}}});
         QVERIFY(!badOperator && badOperator.error().contains(u"\"?!\""_s));
-        writeFile(path, "{ no json");
+        QcTestFiles::writeFile(path, "{ no json");
         QVERIFY(!QcServerSettings::read(path).has_value());
     }
 
@@ -211,7 +203,7 @@ private slots:
 
     void invalidSettingsStopTheStart()
     {
-        writeFile(m_data.filePath(u"server.json"_s), R"({"maxPlayers": -1})");
+        QcTestFiles::writeFile(m_data.filePath(u"server.json"_s), R"({"maxPlayers": -1})");
         QCOMPARE(startServer({}), quint16(0));
         finish();
         QCOMPARE(m_process.exitCode(), 1);
@@ -317,30 +309,30 @@ private slots:
         const QString directory = QDir(mods).filePath(u"rubies"_s);
         const QString before = *QcContentFingerprint::hashOf(directory);
         QCOMPARE(*QcContentFingerprint::hashOf(directory), before);
-        writeFile(QDir(directory).filePath(u".DS_Store"_s), "finder");
-        writeFile(QDir(directory).filePath(u"items/._ruby.json"_s), "apple double");
-        writeFile(QDir(directory).filePath(u"README.txt"_s), "notes");
-        writeFile(QDir(directory).filePath(u"items/old/ruby.json"_s), "{}");
+        QcTestFiles::writeFile(QDir(directory).filePath(u".DS_Store"_s), "finder");
+        QcTestFiles::writeFile(QDir(directory).filePath(u"items/._ruby.json"_s), "apple double");
+        QcTestFiles::writeFile(QDir(directory).filePath(u"README.txt"_s), "notes");
+        QcTestFiles::writeFile(QDir(directory).filePath(u"items/old/ruby.json"_s), "{}");
         QCOMPARE(*QcContentFingerprint::hashOf(directory), before);
 
         // Any change of a file it reads, its name or a new one changes the hash.
-        writeFile(QDir(directory).filePath(u"items/extra.json"_s), "{}");
+        QcTestFiles::writeFile(QDir(directory).filePath(u"items/extra.json"_s), "{}");
         const QString added = *QcContentFingerprint::hashOf(directory);
         QVERIFY(added != before);
         QVERIFY(QFile::rename(QDir(directory).filePath(u"items/extra.json"_s), QDir(directory).filePath(u"items/other.json"_s)));
         QVERIFY(*QcContentFingerprint::hashOf(directory) != added);
-        writeFile(QDir(directory).filePath(u"items/other.json"_s), "{ }");
+        QcTestFiles::writeFile(QDir(directory).filePath(u"items/other.json"_s), "{ }");
         QVERIFY(*QcContentFingerprint::hashOf(directory) != added);
-        writeFile(QDir(directory).filePath(u"pack.json"_s), "{}");
+        QcTestFiles::writeFile(QDir(directory).filePath(u"pack.json"_s), "{}");
         QVERIFY(*QcContentFingerprint::hashOf(directory) != added);
 
         // The village files of decision E-421 count: a profession and a villager species.
-        writeFile(QDir(directory).filePath(u"professions/baker.json"_s), R"({"name": "baker"})");
+        QcTestFiles::writeFile(QDir(directory).filePath(u"professions/baker.json"_s), R"({"name": "baker"})");
         const QString withProfession = *QcContentFingerprint::hashOf(directory);
-        writeFile(QDir(directory).filePath(u"professions/baker.json"_s), R"({"name": "baker", "offersPerLevel": 3})");
+        QcTestFiles::writeFile(QDir(directory).filePath(u"professions/baker.json"_s), R"({"name": "baker", "offersPerLevel": 3})");
         QVERIFY(*QcContentFingerprint::hashOf(directory) != withProfession);
         const QString changedProfession = *QcContentFingerprint::hashOf(directory);
-        writeFile(QDir(directory).filePath(u"villagers/gnome.json"_s), R"({"name": "gnome"})");
+        QcTestFiles::writeFile(QDir(directory).filePath(u"villagers/gnome.json"_s), R"({"name": "gnome"})");
         QVERIFY(*QcContentFingerprint::hashOf(directory) != changedProfession);
     }
 };

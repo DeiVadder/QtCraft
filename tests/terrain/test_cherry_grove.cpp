@@ -22,12 +22,6 @@ namespace {
 
 constexpr int groundY = 63;
 
-QcChunkPos chunkOf(QcBlockPos pos)
-{
-    return {static_cast<int>(std::floor(pos.x / static_cast<double>(QcWorld::chunkSize))),
-            static_cast<int>(std::floor(pos.z / static_cast<double>(QcWorld::chunkSize)))};
-}
-
 // Whether a log of `logs` lies within `reach` blocks of `pos` on every axis.
 bool nearLog(const QList<QcBlockPos> &logs, QcBlockPos pos, int reach)
 {
@@ -219,7 +213,7 @@ private slots:
             return true;
         };
         const auto breakBlock = [&world](QcBlockPos pos) { world.set(pos, qcAirBlockId); };
-        const int ticks = static_cast<int>(std::ceil((m_content->block(sapling).sapling.maxSeconds + 1.0) / QcPhysics::tickDuration));
+        const int ticks = QcTestUtil::ticksFor(m_content->block(sapling).sapling.maxSeconds + 1.0);
         for (int tick = 0; tick < ticks; ++tick) {
             plants.tick(world, entities, QcPhysics::tickDuration, {[](QcBlockPos) { return true; }, setBlock, breakBlock});
         }
@@ -253,7 +247,7 @@ private slots:
         QVERIFY2(grove.has_value(), "no cherry grove near the origin");
 
         // The 5 × 5 chunks around the grove's column, the inner 3 × 3 counted.
-        const QcChunkPos centre = chunkOf(*grove);
+        const QcChunkPos centre = grove->chunk();
         QHash<QcChunkPos, std::shared_ptr<QcChunk>> chunks;
         for (int dz = -2; dz <= 2; ++dz) {
             for (int dx = -2; dx <= 2; ++dx) {

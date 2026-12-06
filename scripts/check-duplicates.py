@@ -34,14 +34,11 @@ Usage: scripts/check-duplicates.py [--list] [--changed] [--tests] [--min-lines N
 """
 
 import argparse
-import importlib.util
 import os
 import re
-import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE_BRANCH = os.environ.get("QC_BASE_BRANCH", "dev")
 NOLINT = "NOLINT(qc-duplicate):"
 SUFFIXES = (".cpp", ".h", ".mm", ".qml", ".js")
 MAX_GROUP = 40
@@ -63,16 +60,10 @@ KEYWORDS = {"if", "else", "for", "while", "do", "switch", "case", "default", "re
             "virtual", "template", "typename", "using", "namespace", "operator", "inline", "explicit"}
 
 
-def load_module(name):
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"{name}.py")
-    spec = importlib.util.spec_from_file_location(name, path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-QC_CODE_LINES = load_module("qc_code_lines")
-QC_RATCHET = load_module("qc_ratchet")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import qc_code_lines as QC_CODE_LINES  # noqa: E402
+import qc_git_files  # noqa: E402
+import qc_ratchet as QC_RATCHET  # noqa: E402
 
 
 class Tokens:
@@ -337,20 +328,12 @@ def analyse(sources, min_lines=10, min_tokens=60, repeat_lines=5, repeat_count=3
 
 def source_files(with_tests):
     folders = ["src/"] + (["tests/"] if with_tests else [])
-    output = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard", *folders], cwd=ROOT,
-                            capture_output=True, text=True, check=False).stdout
-    return sorted({line for line in output.split("\n") if line.endswith(SUFFIXES)})
+    return [path for path in qc_git_files.tree_files(*folders) if path.endswith(SUFFIXES)]
 
 
 def changed_files():
     """Files below src/ and tests/ changed against the base branch: committed, staged, unstaged and new."""
-    commands = (["git", "diff", "--name-only", f"{BASE_BRANCH}...HEAD"], ["git", "diff", "--name-only", "HEAD"],
-                ["git", "ls-files", "--others", "--exclude-standard"])
-    files = set()
-    for command in commands:
-        output = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, check=False).stdout
-        files.update(line for line in output.split("\n") if line.startswith(("src/", "tests/")))
-    return files
+    return qc_git_files.changed_files(("src/", "tests/"))
 
 
 def message(finding):

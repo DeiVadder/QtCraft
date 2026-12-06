@@ -3,6 +3,7 @@
 
 #include "common/physics/QcPhysics.h"
 #include "fixtures/QcServerTestFixture.h"
+#include "fixtures/QcTestArena.h"
 #include "server/animals/QcMobFamilies.h"
 #include "server/entities/QcHurtWindow.h"
 #include "server/explosions/QcServerExplosions.h"
@@ -70,14 +71,7 @@ private:
         chat(u"/gamerule explosionBlockDamage false"_s);
         loadAround(m_feet, 1);
         m_server->mobs().setNaturalSpawning(false);
-        for (int dx = -12; dx <= 12; ++dx) {
-            for (int dz = -12; dz <= 12; ++dz) {
-                m_server->world().setBlock(m_feet.offset(dx, -1, dz), id("qtcraft:grass_block"));
-                for (int dy = 0; dy <= 5; ++dy) {
-                    m_server->world().setBlock(m_feet.offset(dx, dy, dz), qcAirBlockId);
-                }
-            }
-        }
+        QcTestArena::lay(m_server->world(), m_feet, 12, id("qtcraft:grass_block"), 5);
         m_server->mobs().removeAll();
     }
 

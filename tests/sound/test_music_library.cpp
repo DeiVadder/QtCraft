@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "clientcore/music/QcMusicLibrary.h"
+#include "fixtures/QcTestFiles.h"
 
 #include <QDir>
 #include <QFile>
@@ -16,28 +17,20 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
-void writeFile(const QString &path, const QByteArray &bytes)
-{
-    QVERIFY(QDir().mkpath(QFileInfo(path).path()));
-    QFile file(path);
-    QVERIFY(file.open(QIODevice::WriteOnly));
-    QCOMPARE(file.write(bytes), bytes.size());
-}
-
 // A pack folder `id` below `root` with pack.json.
 QString makePack(const QTemporaryDir &root, const QString &id)
 {
     const QString directory = root.filePath(id);
-    writeFile(QDir(directory).filePath(u"pack.json"_s), QJsonDocument(QJsonObject{{u"id"_s, id}, {u"name"_s, id}, {u"version"_s, u"1.0.0"_s}}).toJson());
+    QcTestFiles::writeFile(QDir(directory).filePath(u"pack.json"_s), QJsonDocument(QJsonObject{{u"id"_s, id}, {u"name"_s, id}, {u"version"_s, u"1.0.0"_s}}).toJson());
     return directory;
 }
 
 // The description music/<name>.json of `pack`, and (with `withFile`) a stand-in music file.
 void addTrack(const QString &pack, const QString &name, const QJsonObject &json, bool withFile = true)
 {
-    writeFile(QDir(pack).filePath(u"music/%1.json"_s.arg(name)), QJsonDocument(json).toJson());
+    QcTestFiles::writeFile(QDir(pack).filePath(u"music/%1.json"_s.arg(name)), QJsonDocument(json).toJson());
     if (withFile) {
-        writeFile(QDir(pack).filePath(u"music/%1.ogg"_s.arg(name)), "OggS");
+        QcTestFiles::writeFile(QDir(pack).filePath(u"music/%1.ogg"_s.arg(name)), "OggS");
     }
 }
 
@@ -120,7 +113,7 @@ private slots:
         addTrack(pack, u"silent"_s, {{u"slots"_s, QJsonArray{u"day"_s}}}, false);
         addTrack(pack, u"listless"_s, {{u"slots"_s, u"day"_s}});
         addTrack(pack, u"renamed"_s, {{u"file"_s, u"other.ogg"_s}, {u"slots"_s, QJsonArray{u"day"_s}}}, false);
-        writeFile(QDir(pack).filePath(u"music/other.ogg"_s), "OggS");
+        QcTestFiles::writeFile(QDir(pack).filePath(u"music/other.ogg"_s), "OggS");
 
         const QcMusicLibrary library = QcMusicLibrary::load({pack});
         QCOMPARE(library.tracksFor(u"day"_s), QStringList{u"songs:renamed"_s});
@@ -139,7 +132,7 @@ private slots:
         addTrack(first, u"b"_s, {{u"slots"_s, QJsonArray{u"night"_s}}});
         // A second folder with the same namespace: its track "a" has the same name.
         const QString second = root.filePath(u"override"_s);
-        writeFile(QDir(second).filePath(u"pack.json"_s), QJsonDocument(QJsonObject{{u"id"_s, u"songs"_s}, {u"name"_s, u"x"_s}, {u"version"_s, u"1.0.0"_s}}).toJson());
+        QcTestFiles::writeFile(QDir(second).filePath(u"pack.json"_s), QJsonDocument(QJsonObject{{u"id"_s, u"songs"_s}, {u"name"_s, u"x"_s}, {u"version"_s, u"1.0.0"_s}}).toJson());
         addTrack(second, u"a"_s, {{u"title"_s, u"New"_s}, {u"slots"_s, QJsonArray{u"cave"_s}}});
 
         const QcMusicLibrary library = QcMusicLibrary::load({first, root.filePath(u"missing"_s), second});
@@ -156,8 +149,8 @@ private slots:
         QTemporaryDir root;
         const QString pack = makePack(root, u"wild"_s);
         const QJsonObject atmosphere{{u"ambience"_s, QJsonObject{{u"loop"_s, u"ambient.glade.loop"_s}}}};
-        writeFile(QDir(pack).filePath(u"biomes/glade.json"_s), QJsonDocument(QJsonObject{{u"name"_s, u"glade"_s}, {u"atmosphere"_s, atmosphere}}).toJson());
-        writeFile(QDir(pack).filePath(u"biomes/plain.json"_s), QJsonDocument(QJsonObject{{u"name"_s, u"plain"_s}}).toJson());
+        QcTestFiles::writeFile(QDir(pack).filePath(u"biomes/glade.json"_s), QJsonDocument(QJsonObject{{u"name"_s, u"glade"_s}, {u"atmosphere"_s, atmosphere}}).toJson());
+        QcTestFiles::writeFile(QDir(pack).filePath(u"biomes/plain.json"_s), QJsonDocument(QJsonObject{{u"name"_s, u"plain"_s}}).toJson());
 
         const QcMusicLibrary library = QcMusicLibrary::load({pack});
         QCOMPARE(library.biomeOfLoop(u"wild:ambient.glade.loop"_s), u"wild:glade"_s);

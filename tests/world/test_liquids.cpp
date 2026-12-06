@@ -15,11 +15,6 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
-QJsonObject json(const char *text)
-{
-    return QJsonDocument::fromJson(QByteArray(text)).object();
-}
-
 // Stone, water (7 blocks, every 5 ticks, infinite), lava (3 blocks, every 30 ticks, turns into
 // obsidian or cobble next to water), a washable plant and a thin non-washable post.
 std::shared_ptr<QcContentRegistry> makeContent()
@@ -41,7 +36,7 @@ std::shared_ptr<QcContentRegistry> makeContent()
     };
 
     for (const char *text : blocks) {
-        const auto block = QcContentParser::parseBlock(json(text), u"t"_s);
+        const auto block = QcContentParser::parseBlock(QcTestUtil::json(text), u"t"_s);
         if (!block) {
             // Builds content for a member initialiser, outside any test case; no case can run without it.
             qFatal("%s", qPrintable(block.error()));
@@ -104,18 +99,18 @@ private slots:
     {
         // Levels must count from "0" to the distance, in order.
         const auto missing = QcContentParser::parseBlock(
-            json(R"({"name":"w","liquid":true,"solid":false,"flow":{"distance":3},"states":{"level":["0","1","2"]},"textures":{"all":"x"}})"),
+            QcTestUtil::json(R"({"name":"w","liquid":true,"solid":false,"flow":{"distance":3},"states":{"level":["0","1","2"]},"textures":{"all":"x"}})"),
             u"t"_s);
         QVERIFY(!missing);
         QVERIFY(missing.error().contains(u"level"_s));
 
         const auto shuffled = QcContentParser::parseBlock(
-            json(R"({"name":"w","liquid":true,"solid":false,"flow":{"distance":1},"states":{"level":["1","0"]},"textures":{"all":"x"}})"),
+            QcTestUtil::json(R"({"name":"w","liquid":true,"solid":false,"flow":{"distance":1},"states":{"level":["1","0"]},"textures":{"all":"x"}})"),
             u"t"_s);
         QVERIFY(!shuffled);
 
         // A flow needs a liquid.
-        QVERIFY(!QcContentParser::parseBlock(json(R"({"name":"w","flow":{},"textures":{"all":"x"}})"), u"t"_s));
+        QVERIFY(!QcContentParser::parseBlock(QcTestUtil::json(R"({"name":"w","flow":{},"textures":{"all":"x"}})"), u"t"_s));
 
         const QcBlockDefinition &lava = m_content->block(id(u"lava"_s));
         QCOMPARE(lava.flow.distance, 3);
@@ -221,12 +216,12 @@ private slots:
     {
         QCOMPARE(m_content->block(id(u"water"_s)).flow.dropSearch, 4);
         const auto still = QcContentParser::parseBlock(
-            json(R"({"name":"w","liquid":true,"solid":false,"flow":{"distance":1,"dropSearch":0},"states":{"level":["0","1"]},"textures":{"all":"x"}})"),
+            QcTestUtil::json(R"({"name":"w","liquid":true,"solid":false,"flow":{"distance":1,"dropSearch":0},"states":{"level":["0","1"]},"textures":{"all":"x"}})"),
             u"t"_s);
         QVERIFY2(still.has_value(), qcErrorText(still).constData());
         QCOMPARE(still->flow.dropSearch, 0);
         QVERIFY(!QcContentParser::parseBlock(
-            json(R"({"name":"w","liquid":true,"solid":false,"flow":{"distance":1,"dropSearch":9},"states":{"level":["0","1"]},"textures":{"all":"x"}})"),
+            QcTestUtil::json(R"({"name":"w","liquid":true,"solid":false,"flow":{"distance":1,"dropSearch":9},"states":{"level":["0","1"]},"textures":{"all":"x"}})"),
             u"t"_s));
 
         // Without the search the water spreads evenly despite the hole.

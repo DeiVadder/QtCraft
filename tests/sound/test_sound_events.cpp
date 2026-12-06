@@ -4,6 +4,7 @@
 #include "common/physics/QcPhysics.h"
 #include "common/protocol/QcConnection.h"
 #include "common/protocol/QcInProcessTransport.h"
+#include "fixtures/QcTestArena.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/core/QcServer.h"
 #include "worldgen/generators/QcTestTerrainGenerator.h"
@@ -156,14 +157,7 @@ private:
         }
 
         // A flat stage around the player.
-        for (int dx = -4; dx <= 4; ++dx) {
-            for (int dz = -4; dz <= 4; ++dz) {
-                m_server->world().setBlock(m_feet.offset(dx, -1, dz), id("qtcraft:grass_block"));
-                for (int dy = 0; dy <= 3; ++dy) {
-                    m_server->world().setBlock(m_feet.offset(dx, dy, dz), qcAirBlockId);
-                }
-            }
-        }
+        QcTestArena::lay(m_server->world(), m_feet, 4, id("qtcraft:grass_block"), 3);
         m_client->sounds.clear();
     }
 

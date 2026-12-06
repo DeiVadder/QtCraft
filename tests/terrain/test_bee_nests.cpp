@@ -131,7 +131,7 @@ private:
             return true;
         };
         const auto breakBlock = [&world](QcBlockPos pos) { world.set(pos, qcAirBlockId); };
-        const int ticks = static_cast<int>(std::ceil((m_content->block(sapling).sapling.maxSeconds + 1.0) / QcPhysics::tickDuration));
+        const int ticks = QcTestUtil::ticksFor(m_content->block(sapling).sapling.maxSeconds + 1.0);
         for (int tick = 0; tick < ticks; ++tick) {
             plants.tick(world, entities, QcPhysics::tickDuration, {[](QcBlockPos) { return true; }, setBlock, breakBlock});
         }

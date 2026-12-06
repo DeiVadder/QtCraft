@@ -45,11 +45,9 @@ Usage: scripts/check-member-access.py [--list] [--changed] [file ...]
 import importlib.util
 import os
 import re
-import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE_BRANCH = os.environ.get("QC_BASE_BRANCH", "dev")
 NOLINT = "NOLINT(qc-member-access):"
 
 KEYWORDS = {"if", "for", "while", "switch", "return", "catch", "sizeof", "decltype", "static_assert", "alignof",
@@ -71,6 +69,10 @@ CLASS = re.compile(r"(?<![\w:])(?<!enum )(?<!enum  )(class|struct)\s+(?:\w+_EXPO
                    r"|alignas\s*\([^()]*\)\s+)?(\w+)(?:\s+final)?\s*(?::(?!:)[^;{}()]*)?\{")
 FUNCTION_NAME = re.compile(r"((?:\w+(?:<[^<>;{}()]*>)?::)*)(~?\w+|operator\s*(?:\(\s*\)|[^\s\w(]+|\w+))\s*\(")
 ACCESS = re.compile(r"\b(public|private|protected|signals|Q_SIGNALS)\b\s*(?:Q_SLOTS\s*|slots\s*)?:(?!:)")
+
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import qc_git_files  # noqa: E402
 
 
 def load_function_length():
@@ -389,13 +391,7 @@ def source_files():
 
 def changed_files():
     """Files below src/ changed against the base branch: committed, staged, unstaged and new."""
-    commands = (["git", "diff", "--name-only", f"{BASE_BRANCH}...HEAD"], ["git", "diff", "--name-only", "HEAD"],
-                ["git", "ls-files", "--others", "--exclude-standard"])
-    files = set()
-    for command in commands:
-        output = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, check=False).stdout
-        files.update(line for line in output.split("\n") if line.startswith("src/"))
-    return files
+    return qc_git_files.changed_files("src/")
 
 
 def message(finding):

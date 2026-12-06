@@ -4,6 +4,8 @@
 #include "common/content/registry/QcContentParser.h"
 #include "common/world/QcVegetationTable.h"
 #include "fixtures/QcServerTestFixture.h"
+#include "fixtures/QcTestArena.h"
+#include "fixtures/QcTestUtil.h"
 #include "server/plants/QcVegetationSpread.h"
 #include "worldgen/terrain/QcTerrainColumnGrid.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
@@ -28,11 +30,6 @@ public:
 private:
     QString m_biome;
 };
-
-QJsonObject json(const char *text)
-{
-    return QJsonDocument::fromJson(QByteArray(text)).object();
-}
 
 } // namespace
 
@@ -63,14 +60,7 @@ class TestVegetation : public QcServerTestFixture
     // A flat grass floor around the player with air above it.
     void clearArena()
     {
-        for (int dx = -arena; dx <= arena; ++dx) {
-            for (int dz = -arena; dz <= arena; ++dz) {
-                m_server->world().setBlock(m_feet.offset(dx, -1, dz), id("qtcraft:grass_block"));
-                for (int dy = 0; dy <= 3; ++dy) {
-                    m_server->world().setBlock(m_feet.offset(dx, dy, dz), qcAirBlockId);
-                }
-            }
-        }
+        QcTestArena::lay(m_server->world(), m_feet, arena, id("qtcraft:grass_block"), 3);
     }
 
     // Uses bone meal `uses` times on the grass next to the player and counts the plants by name.
@@ -215,7 +205,7 @@ class TestVegetation : public QcServerTestFixture
 private slots:
     void parsesTheVegetationTables()
     {
-        const auto biome = QcContentParser::parseBiome(json(R"({"name":"meadow","surface":"grass","vegetation":{
+        const auto biome = QcContentParser::parseBiome(QcTestUtil::json(R"({"name":"meadow","surface":"grass","vegetation":{
             "grass":{"density":0.2,"plants":["short_grass",{"block":"q:fern","weight":3}]},
             "flowers":{"density":0.05,"patchSize":12,"plants":[{"block":"rose","weight":7}],"patches":{"chance":0.4,"tries":20,"radius":6}}}})"),
                                                        u"b"_s);
@@ -238,7 +228,7 @@ private slots:
                                    R"({"flowers":{"plants":["a"],"patches":{"radius":9}}})", R"({"flowers":{"plants":[3]}})",
                                    R"({"grass":{"plants":["a"],"density":2}})", R"({"grass":[]})"}) {
             const QByteArray text = R"({"name":"x","surface":"s","vegetation":)" + QByteArray(broken) + "}";
-            QVERIFY2(!QcContentParser::parseBiome(json(text.constData()), u"b"_s).has_value(), broken);
+            QVERIFY2(!QcContentParser::parseBiome(QcTestUtil::json(text.constData()), u"b"_s).has_value(), broken);
         }
     }
 

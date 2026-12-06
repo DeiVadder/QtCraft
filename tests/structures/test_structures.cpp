@@ -25,11 +25,6 @@ QString text(const char *raw)
     return QString::fromUtf8(raw);
 }
 
-QJsonObject json(const char *text)
-{
-    return QJsonDocument::fromJson(QByteArray(text)).object();
-}
-
 QcBlockId id(const QcContentRegistry &content, const QString &state)
 {
     const std::optional<QcBlockId> found = content.stateId(state);
@@ -125,7 +120,7 @@ private slots:
 
     void parsesLayersPaletteAndExtras()
     {
-        const QcResult<QcStructureDefinition> parsed = QcContentParser::parseStructure(json("{ \"name\": \"hut\", \"showcase\": { \"order\": 5 }, \"palette\": { \"#\": \"stone\", \"T\": \"torch[attach=north]\", \".\": \"air\" }, \"layers\": [ [\"###\", \"#.#\"], [\"T  \", \"  #\"] ], \"mobs\": [ { \"mob\": \"pig\", \"at\": [1.5, 1, 0.5] } ], \"contents\": [ { \"at\": [2, 1, 1], \"items\": [ { \"item\": \"coal\", \"count\": 3 }, { \"item\": \"stick\" } ] } ], \"labels\": [ { \"at\": [1, 3.5, 1], \"text\": \"block.qtcraft.stone\", \"detail\": \"x\", \"heading\": true } ], \"updates\": [ [0, 0, 0] ], \"growing\": [ [1, 1, 1] ] }"), u"qtcraft"_s);
+        const QcResult<QcStructureDefinition> parsed = QcContentParser::parseStructure(QcTestUtil::json("{ \"name\": \"hut\", \"showcase\": { \"order\": 5 }, \"palette\": { \"#\": \"stone\", \"T\": \"torch[attach=north]\", \".\": \"air\" }, \"layers\": [ [\"###\", \"#.#\"], [\"T  \", \"  #\"] ], \"mobs\": [ { \"mob\": \"pig\", \"at\": [1.5, 1, 0.5] } ], \"contents\": [ { \"at\": [2, 1, 1], \"items\": [ { \"item\": \"coal\", \"count\": 3 }, { \"item\": \"stick\" } ] } ], \"labels\": [ { \"at\": [1, 3.5, 1], \"text\": \"block.qtcraft.stone\", \"detail\": \"x\", \"heading\": true } ], \"updates\": [ [0, 0, 0] ], \"growing\": [ [1, 1, 1] ] }"), u"qtcraft"_s);
         QVERIFY2(parsed, qPrintable(parsed ? QString() : parsed.error()));
 
         const QcStructureDefinition &hut = *parsed;
@@ -220,7 +215,7 @@ private slots:
     {
         // Choices swap names in every option, parts are cells over the structure (decision E-404).
         const QcResult<QcStructureDefinition> parsed = QcContentParser::parseStructure(
-            json("{ \"name\": \"hut\", \"palette\": { \"#\": \"stone\", \"C\": \"cobblestone\" }, \"layers\": [ [\"##\"], [\"  \"] ], "
+            QcTestUtil::json("{ \"name\": \"hut\", \"palette\": { \"#\": \"stone\", \"C\": \"cobblestone\" }, \"layers\": [ [\"##\"], [\"  \"] ], "
                  "\"choices\": { \"rock\": [ {}, { \"stone\": \"bricks\" } ] }, \"parts\": [ { \"name\": \"top\", \"chance\": 0.25, \"at\": [1, 1, 0], \"layers\": [[\"C\"]] } ] }"),
             u"qtcraft"_s);
         QVERIFY2(parsed, qcErrorText(parsed).constData());
@@ -241,7 +236,7 @@ private slots:
     {
         // A kind with several blueprints and rules (decision E-404); a single "structure" still works.
         const QcResult<QcVillageStyleDefinition> parsed = QcContentParser::parseVillageStyle(
-            json("{ \"name\": \"s\", \"centre\": \"well\", \"pieces\": [ { \"structures\": [ { \"structure\": \"a\", \"weight\": 3 }, { \"structure\": \"b\" } ], \"weight\": 2 }, "
+            QcTestUtil::json("{ \"name\": \"s\", \"centre\": \"well\", \"pieces\": [ { \"structures\": [ { \"structure\": \"a\", \"weight\": 3 }, { \"structure\": \"b\" } ], \"weight\": 2 }, "
                  "{ \"structure\": \"hut\", \"max\": 1, \"chance\": 0.5, \"minRoadLength\": 120, \"water\": 10, \"jetty\": { \"deck\": \"spruce_planks\", \"width\": 2, \"over\": 3 } } ] }"),
             u"mod"_s);
         QVERIFY2(parsed, qcErrorText(parsed).constData());
@@ -265,7 +260,7 @@ private slots:
         QVERIFY(hut.hasRules());
 
         const QcResult<QcVillageStyleDefinition> broken = QcContentParser::parseVillageStyle(
-            json("{ \"name\": \"s\", \"centre\": \"well\", \"pieces\": [ { \"structures\": [] } ] }"), u"mod"_s);
+            QcTestUtil::json("{ \"name\": \"s\", \"centre\": \"well\", \"pieces\": [ { \"structures\": [] } ] }"), u"mod"_s);
         QVERIFY(!broken);
     }
 
@@ -273,7 +268,7 @@ private slots:
     {
         // Street plans with their parameters over the kind's defaults (decision E-408).
         const QcResult<QcVillageStyleDefinition> parsed = QcContentParser::parseVillageStyle(
-            json("{ \"name\": \"s\", \"centre\": \"well\", \"pieces\": [ { \"structure\": \"a\" } ], \"layouts\": [ "
+            QcTestUtil::json("{ \"name\": \"s\", \"centre\": \"well\", \"pieces\": [ { \"structure\": \"a\" } ], \"layouts\": [ "
                  "{ \"kind\": \"street\", \"weight\": 3, \"winding\": 0.5, \"branches\": { \"every\": 12, \"length\": [0.2, 0.4] } }, "
                  "{ \"kind\": \"tree\", \"arms\": [3, 4], \"bends\": 1, \"diagonals\": false }, { \"kind\": \"plaza\", \"ring\": [10, 12] } ] }"),
             u"mod"_s);
@@ -299,7 +294,7 @@ private slots:
 
         // Without layouts the default mix of all six kinds.
         const QcResult<QcVillageStyleDefinition> plain =
-            QcContentParser::parseVillageStyle(json("{ \"name\": \"s\", \"centre\": \"well\", \"pieces\": [ { \"structure\": \"a\" } ] }"), u"mod"_s);
+            QcContentParser::parseVillageStyle(QcTestUtil::json("{ \"name\": \"s\", \"centre\": \"well\", \"pieces\": [ { \"structure\": \"a\" } ] }"), u"mod"_s);
         QVERIFY(plain);
         QCOMPARE(plain->layouts.size(), 6);
 

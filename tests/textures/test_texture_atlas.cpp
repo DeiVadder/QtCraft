@@ -13,6 +13,7 @@
 #include "clientcore/textures/QcTextureSynthesizer.h"
 #include "common/content/loader/QcBaseContent.h"
 #include "common/content/registry/QcContentRegistry.h"
+#include "fixtures/QcTestImages.h"
 #include "fixtures/QcTestUtil.h"
 
 #include <QBuffer>
@@ -29,22 +30,6 @@
 using namespace Qt::StringLiterals;
 
 namespace {
-
-QImage filled(int size, const QColor &colour)
-{
-    QImage image(size, size, QImage::Format_RGBA8888);
-    image.fill(colour);
-    return image;
-}
-
-QByteArray png(const QImage &image)
-{
-    QByteArray bytes;
-    QBuffer buffer(&bytes);
-    buffer.open(QIODevice::WriteOnly);
-    image.save(&buffer, "PNG");
-    return bytes;
-}
 
 QJsonObject procedural(const char *pattern, const char *primary, const char *secondary = "#202020")
 {
@@ -83,7 +68,7 @@ QcContentRegistry smallContent()
     content.assets().registerTexture({u"t:red"_s, procedural("noise", "#c00000"), {}});
     content.assets().registerTexture({u"t:green"_s, procedural("noise", "#00c000"), {}});
     content.assets().registerTexture({u"t:blue"_s, procedural("noise", "#0000c0"), {}});
-    content.assets().registerTexture({u"t:picture"_s, {}, png(filled(16, QColor(200, 200, 0)))});
+    content.assets().registerTexture({u"t:picture"_s, {}, QcTestImages::png(QcTestImages::filled(16, QColor(200, 200, 0)))});
     return content;
 }
 
@@ -125,7 +110,7 @@ bool writePack(const QString &directory, int resolution, const QString &texture,
     QFile manifest(directory + u"/texturepack.json"_s);
     const QByteArray json = QJsonDocument(QJsonObject{{u"format"_s, 1}, {u"name"_s, u"Pack"_s}, {u"resolution"_s, resolution}}).toJson();
     return manifest.open(QIODevice::WriteOnly) && manifest.write(json) == json.size()
-           && filled(resolution, colour).save(directory + u"/textures/t/"_s + texture + u".png"_s);
+           && QcTestImages::filled(resolution, colour).save(directory + u"/textures/t/"_s + texture + u".png"_s);
 }
 
 } // namespace
@@ -145,8 +130,8 @@ private slots:
     void fallbackFollowsThePackOrder()
     {
         const QcContentRegistry content = smallContent();
-        const QcTexturePackRef high = pack(u"high"_s, 32, {{u"t:red"_s, filled(32, Qt::white)}});
-        const QcTexturePackRef low = pack(u"low"_s, 32, {{u"t:red"_s, filled(32, Qt::black)}, {u"t:green"_s, filled(32, Qt::black)}},
+        const QcTexturePackRef high = pack(u"high"_s, 32, {{u"t:red"_s, QcTestImages::filled(32, Qt::white)}});
+        const QcTexturePackRef low = pack(u"low"_s, 32, {{u"t:red"_s, QcTestImages::filled(32, Qt::black)}, {u"t:green"_s, QcTestImages::filled(32, Qt::black)}},
                                           {{u"t:picture"_s, flat("#123456")}});
         const QcTextureAtlas atlas = QcTextureAtlas::build(content, {high, low});
 
@@ -167,7 +152,7 @@ private slots:
     void imageBeforeSpecWithinOnePack()
     {
         const QcTextureDefinition definition{u"t:red"_s, procedural("noise", "#c00000"), {}};
-        const QcTexturePackRef both = pack(u"both"_s, 16, {{u"t:red"_s, filled(16, Qt::white)}}, {{u"t:red"_s, procedural("noise", "#000000")}});
+        const QcTexturePackRef both = pack(u"both"_s, 16, {{u"t:red"_s, QcTestImages::filled(16, Qt::white)}}, {{u"t:red"_s, procedural("noise", "#000000")}});
         const auto resolved = QcTextureSources::resolve(definition, {both}, 16);
         QVERIFY(resolved.has_value());
         QCOMPARE(resolved->pack, u"both"_s);
@@ -178,7 +163,7 @@ private slots:
     {
         const QcContentRegistry content = smallContent();
         const QcTexturePackRef hd = pack(u"hd"_s, 64, {}, {}, true);
-        const QcTexturePackRef images = pack(u"images"_s, 32, {{u"t:green"_s, filled(32, Qt::white)}, {u"t:picture"_s, filled(32, Qt::white)}});
+        const QcTexturePackRef images = pack(u"images"_s, 32, {{u"t:green"_s, QcTestImages::filled(32, Qt::white)}, {u"t:picture"_s, QcTestImages::filled(32, Qt::white)}});
 
         const QcTextureAtlas atlas = QcTextureAtlas::build(content, {hd, images});
         QCOMPARE(atlas.tileSize(), 64);
@@ -245,11 +230,11 @@ private slots:
         QFETCH(int, resolution);
         QFETCH(int, extra);
         QcContentRegistry content;
-        content.assets().registerTexture({u"t:red"_s, {}, png(filled(16, Qt::red))});
-        content.assets().registerTexture({u"t:blue"_s, {}, png(filled(16, Qt::blue))});
-        content.assets().registerTexture({u"t:green"_s, {}, png(filled(16, Qt::green))});
+        content.assets().registerTexture({u"t:red"_s, {}, QcTestImages::png(QcTestImages::filled(16, Qt::red))});
+        content.assets().registerTexture({u"t:blue"_s, {}, QcTestImages::png(QcTestImages::filled(16, Qt::blue))});
+        content.assets().registerTexture({u"t:green"_s, {}, QcTestImages::png(QcTestImages::filled(16, Qt::green))});
         for (int i = 0; i < extra; ++i) {
-            content.assets().registerTexture({u"t:white%1"_s.arg(i), {}, png(filled(16, Qt::white))});
+            content.assets().registerTexture({u"t:white%1"_s.arg(i), {}, QcTestImages::png(QcTestImages::filled(16, Qt::white))});
         }
         const QcTextureAtlas atlas = QcTextureAtlas::build(content, {pack(u"p"_s, resolution, {})});
         QCOMPARE(atlas.image().width() != atlas.image().height(), extra > 0);
@@ -284,8 +269,8 @@ private slots:
         QImage glass(16, 16, QImage::Format_RGBA8888);
         glass.fill(QColor(200, 220, 255, 60));
         QcContentRegistry content;
-        content.assets().registerTexture({u"t:line"_s, {}, png(line)});
-        content.assets().registerTexture({u"t:glass"_s, {}, png(glass)});
+        content.assets().registerTexture({u"t:line"_s, {}, QcTestImages::png(line)});
+        content.assets().registerTexture({u"t:glass"_s, {}, QcTestImages::png(glass)});
         const QcTextureAtlas atlas = QcTextureAtlas::build(content, {pack(u"p"_s, 128, {})});
         QCOMPARE(atlas.levels().size(), 5);
 
@@ -661,7 +646,7 @@ private slots:
     void buildsInWorkerThreadsShareTheirInput()
     {
         const auto content = std::make_shared<const QcContentRegistry>(smallContent());
-        const QcTexturePackRef hd = pack(u"hd"_s, 64, {{u"t:green"_s, filled(64, Qt::white)}}, {}, true);
+        const QcTexturePackRef hd = pack(u"hd"_s, 64, {{u"t:green"_s, QcTestImages::filled(64, Qt::white)}}, {}, true);
         const QcTextureStackBuild::Request request = stackRequest({u"hd"_s}, {}, {{u"hd"_s, hd}}, content);
         QList<QFuture<QcTextureStackBuild::Result>> builds;
         for (int i = 0; i < 4; ++i) {

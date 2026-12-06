@@ -4,6 +4,7 @@
 #include "common/content/registry/QcContentParser.h"
 #include "common/physics/QcPhysics.h"
 #include "common/physics/QcRaycast.h"
+#include "fixtures/QcTestUtil.h"
 #include "fixtures/QcTestWorld.h"
 
 #include <QJsonArray>
@@ -19,11 +20,6 @@ namespace {
 
 // The player-sized collision box the entity tests move.
 constexpr QcPhysics::BodySize playerBody{0.6, 1.8};
-
-QJsonObject json(const char *text)
-{
-    return QJsonDocument::fromJson(QByteArray(text)).object();
-}
 
 // Order-independent comparison of box lists.
 bool sameBoxes(const QList<QcAabb> &actualBoxes, const QList<QcAabb> &expectedBoxes)
@@ -66,7 +62,7 @@ struct Fixture
                  R"({"name":"ladder","rotate":"attach","boxes":[[0,0,0,1,1,0.0625]]})",
                  R"({"name":"torch","boxes":[[0.4375,0,0.4375,0.5625,0.625,0.5625]],"uv":"box"})",
                  R"({"name":"facing_cube","rotate":"facing","boxes":[[0,0,0,1,1,1]]})"}) {
-            const QcResult<QcShapeDefinition> parsed = QcContentParser::parseShape(json(shape), u"t"_s);
+            const QcResult<QcShapeDefinition> parsed = QcContentParser::parseShape(QcTestUtil::json(shape), u"t"_s);
             if (!parsed) {
                 // Builds content for a member initialiser, outside any test case; no case can run without it.
                 qFatal("%s", qPrintable(parsed.error()));
@@ -82,7 +78,7 @@ struct Fixture
                  R"({"name":"ladder","shape":"ladder","render":"cutout","climbable":true,"lightOpacity":0,"states":{"attach":["north","east","south","west"]},"textures":{"all":"x"}})",
                  R"({"name":"torch","shape":"torch","solid":false,"render":"cutout","light":14,"lightOpacity":0,"textures":{"all":"x"}})",
                  R"({"name":"furnace","shape":"facing_cube","states":{"facing":["north","east","south","west"]},"textures":{"all":"side","north":"front"}})"}) {
-            const QcResult<QcBlockDefinition> parsed = QcContentParser::parseBlock(json(block), u"t"_s);
+            const QcResult<QcBlockDefinition> parsed = QcContentParser::parseBlock(QcTestUtil::json(block), u"t"_s);
             if (!parsed || !content.registerBlock(*parsed)) {
                 // Builds content for a member initialiser, outside any test case; no case can run without it.
                 qFatal("cannot register %s", block);
@@ -231,15 +227,15 @@ private slots:
     void parserRejectsBadStates()
     {
         const auto tooMany = QcContentParser::parseBlock(
-            json(R"({"name":"x","states":{"a":["1","2","3","4","5","6","7","8"],"b":["1","2","3","4","5","6","7","8"],)"
+            QcTestUtil::json(R"({"name":"x","states":{"a":["1","2","3","4","5","6","7","8"],"b":["1","2","3","4","5","6","7","8"],)"
                  R"("c":["1","2","3","4","5","6","7","8"],"d":["1","2","3","4","5"]},"textures":{"all":"x"}})"),
             u"t"_s);
         QVERIFY(!tooMany.has_value());
         QVERIFY2(tooMany.error().contains(u"states per block"_s), qPrintable(tooMany.error()));
-        const auto duplicate = QcContentParser::parseBlock(json(R"({"name":"x","states":{"a":["1","1"]},"textures":{"all":"x"}})"), u"t"_s);
+        const auto duplicate = QcContentParser::parseBlock(QcTestUtil::json(R"({"name":"x","states":{"a":["1","1"]},"textures":{"all":"x"}})"), u"t"_s);
         QVERIFY(!duplicate.has_value());
         const auto slot = QcContentParser::parseBlock(
-            json(R"({"name":"x","shape":{"boxes":[[0,0,0,1,1,1]],"texture":"lid"},"textures":{"all":"x"}})"), u"t"_s);
+            QcTestUtil::json(R"({"name":"x","shape":{"boxes":[[0,0,0,1,1,1]],"texture":"lid"},"textures":{"all":"x"}})"), u"t"_s);
         QVERIFY(!slot.has_value());
         QVERIFY2(slot.error().contains(u"lid"_s), qPrintable(slot.error()));
     }

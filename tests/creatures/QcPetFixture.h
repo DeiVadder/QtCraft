@@ -5,6 +5,7 @@
 
 #include "common/world/QcDayCycle.h"
 #include "fixtures/QcServerTestFixture.h"
+#include "fixtures/QcTestArena.h"
 #include "server/animals/QcPetCare.h"
 #include "server/animals/QcPetOwners.h"
 
@@ -36,14 +37,7 @@ protected:
         m_server->mobs().setNaturalSpawning(false);
         m_server->mobs().removeAll();
         loadAround(m_feet, 3);
-        for (int dx = -arena; dx <= arena; ++dx) {
-            for (int dz = -arena; dz <= arena; ++dz) {
-                m_server->world().setBlock(m_feet.offset(dx, -1, dz), id("qtcraft:grass_block"));
-                for (int dy = 0; dy <= 6; ++dy) {
-                    m_server->world().setBlock(m_feet.offset(dx, dy, dz), qcAirBlockId);
-                }
-            }
-        }
+        QcTestArena::lay(m_server->world(), m_feet, arena, id("qtcraft:grass_block"), 6);
     }
 
     QcVec3 at(double dx, double dz) const { return {m_feet.x + dx + 0.5, static_cast<double>(m_feet.y), m_feet.z + dz + 0.5}; }

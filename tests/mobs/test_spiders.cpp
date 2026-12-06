@@ -3,6 +3,7 @@
 
 #include "common/world/QcDayCycle.h"
 #include "fixtures/QcServerTestFixture.h"
+#include "fixtures/QcTestArena.h"
 #include "fixtures/QcTestUtil.h"
 #include "fixtures/QcTestWorld.h"
 #include "server/mobbrains/QcMobSteering.h"
@@ -35,14 +36,7 @@ private:
         chat(u"/gamemode survival"_s);
         m_server->setWorldTime(time);
         loadAround(m_feet, 1);
-        for (int dx = -arena; dx <= arena; ++dx) {
-            for (int dz = -arena; dz <= arena; ++dz) {
-                m_server->world().setBlock(m_feet.offset(dx, -1, dz), id("qtcraft:stone"));
-                for (int dy = 0; dy <= 10; ++dy) {
-                    m_server->world().setBlock(m_feet.offset(dx, dy, dz), qcAirBlockId);
-                }
-            }
-        }
+        QcTestArena::lay(m_server->world(), m_feet, arena, id("qtcraft:stone"), 10);
         player().hunger.restore(10, 0.0, 0.0);
     }
 

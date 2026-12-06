@@ -5,6 +5,7 @@
 
 #include "common/protocol/QcInProcessTransport.h"
 #include "fixtures/QcRawClient.h"
+#include "fixtures/QcTestArena.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/core/QcServer.h"
 #include "worldgen/generators/QcTestTerrainGenerator.h"
@@ -175,14 +176,7 @@ protected:
         }
 
         // A flat 7 x 7 stage around the player, independent of the generated hills.
-        for (int dx = -3; dx <= 3; ++dx) {
-            for (int dz = -3; dz <= 3; ++dz) {
-                m_server->world().setBlock(m_feet.offset(dx, -1, dz), id("qtcraft:grass_block"));
-                for (int dy = 0; dy <= 3; ++dy) {
-                    m_server->world().setBlock(m_feet.offset(dx, dy, dz), qcAirBlockId);
-                }
-            }
-        }
+        QcTestArena::lay(m_server->world(), m_feet, 3, id("qtcraft:grass_block"), 3);
     }
 
     // A config whose raw client is no operator.

@@ -4,6 +4,7 @@
 #include "common/gameplay/QcCrafting.h"
 #include "common/gameplay/QcGrindstone.h"
 #include "common/protocol/QcProtocol.h"
+#include "fixtures/QcTestProtocol.h"
 #include "fixtures/QcTestUtil.h"
 #include "machines/QcEnchantingFixture.h"
 #include "server/items/QcExperienceOrbManager.h"
@@ -12,22 +13,6 @@
 #include <QTemporaryDir>
 
 using namespace Qt::StringLiterals;
-
-namespace {
-
-// `message` encoded and decoded again as the server sends it (`sender`).
-template<typename T>
-T roundTrip(const T &message, QcProtocol::Peer sender)
-{
-    const QcResult<QcMessage> decoded = QcProtocol::decode(QcProtocol::encode(QcMessage{message}), sender);
-    if (!decoded) {
-        qWarning() << "decode failed:" << decoded.error();
-        return {};
-    }
-    return std::get<T>(*decoded);
-}
-
-} // namespace
 
 // The grindstone (decisions E-1243 to E-1245): its rules (enchantments but curses go, a book
 // left without any becomes a plain book, two items of a kind repair each other with the curses
@@ -277,13 +262,13 @@ private slots:
     void theMessagesSurviveTheWire()
     {
         const QcBlockPos at{3, 64, -7};
-        QCOMPARE(roundTrip(QcMsg::OpenGrindstone{at}, QcProtocol::Peer::Server).pos, at);
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::OpenGrindstone{at}).pos, at);
         const QcMsg::GrindstoneState state{cursedSword(), pickaxe(5), ground({cursedSword(), {}})};
-        const QcMsg::GrindstoneState copy = roundTrip(state, QcProtocol::Peer::Server);
+        const QcMsg::GrindstoneState copy = QcTestProtocol::roundTrip(state);
         QCOMPARE(copy.top, state.top);
         QCOMPARE(copy.bottom, state.bottom);
         QCOMPARE(copy.output, state.output);
-        QCOMPARE(roundTrip(QcMsg::GrindItem{state.output}, QcProtocol::Peer::Client).output, state.output);
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::GrindItem{state.output}).output, state.output);
         // Grinding comes only from clients, a close from both.
         QVERIFY(!QcProtocol::decode(QcProtocol::encode(QcMsg::GrindItem{}), QcProtocol::Peer::Server));
         QVERIFY(QcProtocol::decode(QcProtocol::encode(QcMsg::CloseGrindstone{}), QcProtocol::Peer::Server));

@@ -3,6 +3,7 @@
 
 #include "common/content/worldgen/QcDimensionParser.h"
 #include "common/world/QcWorldInfo.h"
+#include "fixtures/QcTestFiles.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/core/QcServer.h"
 #include "server/core/QcServerConfig.h"
@@ -43,22 +44,6 @@ std::array<long, 4> riverAt(const QcTerrainGenerator &generator, int x, int z)
     const QcTerrainColumn column = generator.column(x, z);
     const auto quarters = [](double value) { return value < 1.0e8 ? std::lround(value * 4.0) : -1; };
     return {quarters(column.riverDistance), quarters(column.riverNearDistance), quarters(column.riverHalfWidth), column.height};
-}
-
-QByteArray fileBytes(const QString &path)
-{
-    QFile file(path);
-    return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
-}
-
-// Puts `content` into the file `path`, its folder made first.
-void putFile(const QString &path, const QByteArray &content)
-{
-    QDir().mkpath(QFileInfo(path).path());
-    QFile file(path);
-    if (!file.open(QIODevice::WriteOnly) || file.write(content) != content.size()) {
-        QcTestUtil::failCase(u"Cannot write %1"_s.arg(path));
-    }
 }
 
 // The base content with a terrain dimension of its own (decision E-978).
@@ -291,12 +276,12 @@ private slots:
             auto world = testWorld(dir.path(), QString::fromLatin1(QcWorldGenerators::terrain));
             QVERIFY(refusal(dir.path(), overworldName, 1).contains(u"is open in QtCraft"_s));
         }
-        const QByteArray before = fileBytes(info);
+        const QByteArray before = QcTestFiles::readFile(info);
         QVERIFY(refusal(dir.path(), overworldName, QcGeneratorVersion::current).contains(u"already"_s));
         QVERIFY(refusal(dir.path(), overworldName, QcGeneratorVersion::current + 1).contains(u"cannot be generated as version"_s));
         QVERIFY(refusal(dir.path(), u"test:nowhere"_s, 1).contains(u"There is no dimension"_s));
         QVERIFY(refusal(QDir(dir.path()).filePath(u"none"_s), overworldName, 1).contains(u"There is no world"_s));
-        QCOMPARE(fileBytes(info), before);
+        QCOMPARE(QcTestFiles::readFile(info), before);
         QVERIFY(!QFile::exists(QDir(dir.path()).filePath(QcVersionMapFile::fileName.toString())));
 
         QTemporaryDir showcaseDir;
@@ -311,11 +296,11 @@ private slots:
         QTemporaryDir dir;
         testWorld(dir.path(), QString::fromLatin1(QcWorldGenerators::terrain)).reset();
         const QString info = QDir(dir.path()).filePath(QString::fromLatin1(QcWorldStorage::infoFileName));
-        const QByteArray before = fileBytes(info);
-        putFile(QDir(dir.path()).filePath(QcGeneratedChunks::fileName.toString()), "QCGC damaged");
+        const QByteArray before = QcTestFiles::readFile(info);
+        QcTestFiles::writeFile(QDir(dir.path()).filePath(QcGeneratedChunks::fileName.toString()), "QCGC damaged");
         QVERIFY(refusal(dir.path(), overworldName, 1).contains(u"damaged"_s));
         QVERIFY(refusal(dir.path(), overworldName, 1).contains(u"kept aside"_s));
-        QCOMPARE(fileBytes(info), before);
+        QCOMPARE(QcTestFiles::readFile(info), before);
         QVERIFY(!QFile::exists(QDir(dir.path()).filePath(QcVersionMapFile::fileName.toString())));
     }
 
@@ -328,7 +313,7 @@ private slots:
         testWorld(dir.path(), QString::fromLatin1(QcWorldGenerators::terrain)).reset();
         const QString path = QDir(dir.path()).filePath(QcVersionMapFile::fileName.toString());
         const QString info = QDir(dir.path()).filePath(QString::fromLatin1(QcWorldStorage::infoFileName));
-        const QByteArray before = fileBytes(info);
+        const QByteArray before = QcTestFiles::readFile(info);
         QcGeneratorVersionMap map;
         QcChunkSet origin;
         origin.insert({0, 0});
@@ -339,14 +324,14 @@ private slots:
         const QList<QByteArray> files{"QCVM damaged", QcSaveFile::bytes(QcVersionMapFile::magic, map.bytes(), QcVersionMapFile::formatVersion + 1),
                                       QcSaveFile::bytes(QcVersionMapFile::magic, unknown.bytes(), QcVersionMapFile::formatVersion)};
         for (const QByteArray &bytes : files) {
-            putFile(path, bytes);
+            QcTestFiles::writeFile(path, bytes);
             QcServer world(config(dir.path(), QcGeneratorVersion::current), m_content, std::make_unique<QcTestTerrainGenerator>(m_content));
             const QcStatus opened = world.openWorld();
             QVERIFY(!opened.has_value());
             QVERIFY2(opened.error().contains(u"generatorversions.qcv"_s) || opened.error().contains(u"version %1"_s.arg(QcGeneratorVersion::current + 1)),
                      qPrintable(opened.error()));
         }
-        QCOMPARE(fileBytes(info), before);
+        QCOMPARE(QcTestFiles::readFile(info), before);
     }
 
     // A dimension with a damaged map stays closed; the world plays on.
@@ -354,7 +339,7 @@ private slots:
     {
         QTemporaryDir dir;
         testWorld(dir.path(), QString::fromLatin1(QcWorldGenerators::terrain)).reset();
-        putFile(QDir(dir.path()).filePath(u"dimensions/test/terrain/"_s + QcVersionMapFile::fileName.toString()), "QCVM damaged");
+        QcTestFiles::writeFile(QDir(dir.path()).filePath(u"dimensions/test/terrain/"_s + QcVersionMapFile::fileName.toString()), "QCVM damaged");
         auto world = testWorld(dir.path(), QString::fromLatin1(QcWorldGenerators::terrain));
         const QcResult<QcServerDimension *> dimension = world->openDimension(terrainName);
         QVERIFY(!dimension.has_value());

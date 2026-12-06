@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "common/content/worldgen/QcWorldOptionParser.h"
+#include "fixtures/QcTestFiles.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/core/QcServer.h"
 #include "server/storage/QcWorldStorage.h"
@@ -170,12 +171,6 @@ int biomeBorders(const QcWorldGenerator &generator)
         }
     }
     return borders;
-}
-
-QJsonObject readJson(const QString &path)
-{
-    QFile file(path);
-    return file.open(QIODevice::ReadOnly) ? QJsonDocument::fromJson(file.readAll()).object() : QJsonObject{};
 }
 
 } // namespace
@@ -457,7 +452,7 @@ private slots:
         const QcResult<QcWorldLibrary::Entry> created =
             library.create(u"Options"_s, 5, {.generator = terrain, .options = {}, .worldOptions = values, .gameMode = QcGameMode::Survival});
         QVERIFY(created);
-        const QJsonObject json = readJson(QDir(created->directory).filePath(u"world.json"_s));
+        const QJsonObject json = QcTestFiles::readJson(QDir(created->directory).filePath(u"world.json"_s));
         QCOMPARE(json.value(u"formatVersion"_s).toInt(), QcWorldInfo::formatVersion);
         QCOMPARE(json.value(u"generator"_s).toObject().value(u"worldOptions"_s).toObject(), values);
         const QList<QcWorldLibrary::Entry> listed = library.list();
@@ -497,7 +492,7 @@ private slots:
         const QcResult<QcWorldLibrary::Entry> created = library.create(u"Plain"_s, 9);
         QVERIFY(created);
         const QString path = QDir(created->directory).filePath(u"world.json"_s);
-        QJsonObject json = readJson(path);
+        QJsonObject json = QcTestFiles::readJson(path);
         QVERIFY(!json.value(u"generator"_s).toObject().contains(u"worldOptions"_s));
 
         // As an older version wrote it.

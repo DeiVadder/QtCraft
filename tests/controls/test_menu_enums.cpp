@@ -14,6 +14,7 @@
 #include "clientcore/session/QcClientSession.h"
 #include "clientcore/texturepacks/QcTexturePack.h"
 #include "common/gameplay/QcGameMode.h"
+#include "fixtures/QcTestFiles.h"
 #include "worldgen/generators/QcWorldGenerators.h"
 #include "worlds/QcLocalServerHost.h"
 #include "worlds/QcModLoader.h"
@@ -37,13 +38,6 @@
 using namespace Qt::StringLiterals;
 
 namespace {
-
-bool writeText(const QString &path, const QByteArray &text)
-{
-    QDir().mkpath(QFileInfo(path).path());
-    QFile file(path);
-    return file.open(QIODevice::WriteOnly) && file.write(text) == text.size();
-}
 
 // The value of `key` in each map of `list`, by the map's `by`.
 QHash<QString, int> valuesBy(const QVariantList &list, const QString &by, const QString &key)
@@ -123,10 +117,10 @@ private slots:
     void modStatesAreEnums()
     {
         QTemporaryDir mods;
-        QVERIFY(writeText(mods.filePath(u"good/pack.json"_s), R"({"id":"good","version":"1.0.0"})"));
-        QVERIFY(writeText(mods.filePath(u"off/pack.json"_s), R"({"id":"off","version":"1.0.0"})"));
-        QVERIFY(writeText(mods.filePath(u"broken/pack.json"_s), R"({"id":"broken","version":"soon"})"));
-        QVERIFY(writeText(mods.filePath(u"refused/pack.json"_s), R"({"id":"refused","version":"1.0.0"})"));
+        QcTestFiles::writeFile(mods.filePath(u"good/pack.json"_s), R"({"id":"good","version":"1.0.0"})");
+        QcTestFiles::writeFile(mods.filePath(u"off/pack.json"_s), R"({"id":"off","version":"1.0.0"})");
+        QcTestFiles::writeFile(mods.filePath(u"broken/pack.json"_s), R"({"id":"broken","version":"soon"})");
+        QcTestFiles::writeFile(mods.filePath(u"refused/pack.json"_s), R"({"id":"refused","version":"1.0.0"})");
         QVERIFY(QcModLoader::setModEnabled(mods.path(), u"off"_s, false).has_value());
 
         QcWorldLibraryController controller;

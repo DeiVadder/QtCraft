@@ -6,7 +6,7 @@
 # properties at the end of that file (labels, costs, required files) apply to these tests.
 
 # Maps on the client (decisions E-801, E-802): the cache, the colours from the atlas, the image.
-qc_add_test(test_client_maps SOURCES session/test_client_maps.cpp LIBRARIES qc_clientcore)
+qc_add_test(test_client_maps SOURCES session/test_client_maps.cpp fixtures/QcTestImages.h LIBRARIES qc_clientcore)
 # The threads between Kjuts and their children (decision E-839).
 qc_add_test(test_kjut_threads SOURCES session/test_kjut_threads.cpp LIBRARIES qc_base_content qc_clientcore)
 # The animations' clock (decision E-962): smoke and runes run without the daylight cycle, stand

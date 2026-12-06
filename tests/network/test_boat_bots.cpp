@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "fixtures/QcBotProcess.h"
+#include "fixtures/QcServerProcess.h"
 
 #include <QJsonArray>
-#include <QRegularExpression>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -19,16 +19,8 @@ const QString headless = QStringLiteral(QTCRAFT_HEADLESS_PATH);
 // The lake east of Alice: from 2 to lakeEnd blocks east, three blocks to either side, two deep.
 constexpr int lakeEnd = 40;
 
-QJsonObject command(const QString &name, QJsonObject arguments = {})
-{
-    arguments.insert(u"cmd"_s, name);
-    return arguments;
-}
-
-QString describe(const QJsonObject &response)
-{
-    return QString::fromUtf8(QJsonDocument(response).toJson(QJsonDocument::Compact));
-}
+using QcBotRequests::command;
+using QcBotRequests::describe;
 
 } // namespace
 
@@ -43,37 +35,12 @@ class TestBoatBots : public QObject
 
 private:
     QTemporaryDir m_root;
-    QProcess m_server;
-    QString m_serverOutput;
-    quint16 m_port = 0;
+    QcServerProcess m_server;
     QcBotProcess m_alice{u"Alice"_s, m_root.filePath(u"bots/Alice"_s)};
     QcBotProcess m_bob{u"Bob"_s, m_root.filePath(u"bots/Bob"_s)};
     int m_x = 0;
     int m_y = 0;
     int m_z = 0;
-
-    void readServer() { m_serverOutput += QString::fromUtf8(m_server.readAll()); }
-
-    bool console(const QString &line, const QString &expected)
-    {
-        m_server.write(line.toUtf8() + '\n');
-        const qsizetype from = m_serverOutput.size();
-        const bool answered = QTest::qWaitFor([&] {
-            readServer();
-            return m_serverOutput.indexOf(expected, from) >= 0;
-        }, timeoutMs);
-        if (!answered) {
-            qWarning("%s", qPrintable(m_serverOutput.mid(from)));
-        }
-        return answered;
-    }
-
-    void joinAndWait(QcBotProcess &joining) const
-    {
-        QVERIFY(joining.start(headless, m_port));
-        const QJsonObject ready = joining.request(command(u"waitUntilReady"_s), timeoutMs);
-        QVERIFY2(ready.value(u"ok"_s).toBool(), qPrintable(describe(ready) + joining.errorOutput()));
-    }
 
     // The entity `bot` sees with this id or, for -1, the first boat; empty for none.
     static QJsonObject boatSeenBy(QcBotProcess &bot, qint64 id = -1)
@@ -92,34 +59,22 @@ private slots:
     void initTestCase()
     {
         QVERIFY(m_root.isValid());
-        m_server.setProgram(headless);
-        m_server.setArguments({u"--server"_s, u"--console"_s, u"--data-dir"_s, m_root.filePath(u"server"_s), u"--bind"_s, u"127.0.0.1"_s,
-                               u"--port"_s, u"0"_s, u"--no-mods"_s, u"--generator"_s, u"flat"_s, u"--seed"_s, u"79"_s,
-                               u"--view-distance"_s, u"4"_s, u"--time-limit"_s, u"600"_s});
-        m_server.setProcessChannelMode(QProcess::MergedChannels);
-        m_server.start();
-        QVERIFY(m_server.waitForStarted(timeoutMs));
+        QVERIFY2(m_server.start(headless, m_root.filePath(u"server"_s), {u"--seed"_s, u"79"_s, u"--view-distance"_s, u"4"_s, u"--time-limit"_s, u"600"_s}),
+                 qPrintable(m_server.output()));
+        QVERIFY(m_server.console(u"gamerule mobSpawning false"_s, u"mobSpawning"_s));
 
-        static const QRegularExpression listening(u"Listening on port (\\d+)"_s);
-        QVERIFY2(QTest::qWaitFor([&] {
-            readServer();
-            m_port = static_cast<quint16>(listening.match(m_serverOutput).captured(1).toUInt());
-            return m_port != 0 || m_server.state() == QProcess::NotRunning;
-        }, timeoutMs), qPrintable(m_serverOutput));
-        QVERIFY(console(u"gamerule mobSpawning false"_s, u"mobSpawning"_s));
-
-        joinAndWait(m_alice);
-        joinAndWait(m_bob);
+        m_alice.joinAndWait(headless, m_server.port());
+        m_bob.joinAndWait(headless, m_server.port());
         // Bob steps aside to watch; the bots join on the same spot.
         QVERIFY(m_bob.request(command(u"look"_s, {{u"yaw"_s, 270.0}, {u"pitch"_s, 0.0}})).value(u"ok"_s).toBool());
         QVERIFY(m_bob.request(command(u"move"_s, {{u"forward"_s, 1.0}, {u"ticks"_s, 15}})).value(u"ok"_s).toBool());
-        QVERIFY(console(u"op Alice"_s, u"Alice"_s));
+        QVERIFY(m_server.console(u"op Alice"_s, u"Alice"_s));
         const QJsonArray position = m_alice.request(command(u"status"_s)).value(u"position"_s).toArray();
         m_x = static_cast<int>(std::floor(position[0].toDouble()));
         m_y = static_cast<int>(std::floor(position[1].toDouble()));
         m_z = static_cast<int>(std::floor(position[2].toDouble()));
         // The lake, its surface a little below the ground the bots stand on.
-        QVERIFY(console(u"fill %1 %2 %3 %4 %5 %6 water"_s.arg(m_x + 2).arg(m_y - 2).arg(m_z - 3).arg(m_x + lakeEnd).arg(m_y - 1).arg(m_z + 3),
+        QVERIFY(m_server.console(u"fill %1 %2 %3 %4 %5 %6 water"_s.arg(m_x + 2).arg(m_y - 2).arg(m_z - 3).arg(m_x + lakeEnd).arg(m_y - 1).arg(m_z + 3),
                         u"Filled"_s));
     }
 
@@ -130,10 +85,8 @@ private slots:
                 QCOMPARE(bot->quit(), 0);
             }
         }
-        if (m_server.state() != QProcess::NotRunning) {
-            m_server.write("stop\n");
-            QVERIFY(m_server.waitForFinished(timeoutMs));
-            QCOMPARE(m_server.exitCode(), 0);
+        if (m_server.isRunning()) {
+            QCOMPARE(m_server.stop(), 0);
         }
     }
 

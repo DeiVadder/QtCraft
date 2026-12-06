@@ -23,11 +23,6 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
-QJsonObject json(const char *text)
-{
-    return QJsonDocument::fromJson(QByteArray(text)).object();
-}
-
 // The four planes of a crop's "#" up to `height`.
 QList<QcAabb> hashOf(double height)
 {
@@ -48,7 +43,7 @@ struct Fixture
     Fixture()
     {
         const QcResult<QcShapeDefinition> shape = QcContentParser::parseShape(
-            json(R"({"name":"crop","planes":[[0.25,0,0,0.25,0.625,1],[0.75,0,0,0.75,0.625,1],[0,0,0.25,1,0.625,0.25],[0,0,0.75,1,0.625,0.75]]})"),
+            QcTestUtil::json(R"({"name":"crop","planes":[[0.25,0,0,0.25,0.625,1],[0.75,0,0,0.75,0.625,1],[0,0,0.25,1,0.625,0.25],[0,0,0.75,1,0.625,0.75]]})"),
             u"t"_s);
         if (!shape || !content.registerShape(*shape)) {
             // Builds content for a member initialiser, outside any test case; no case can run without it.
@@ -56,7 +51,7 @@ struct Fixture
         }
         for (const char *block : {R"({"name":"stone","textures":{"all":"stone"}})",
                                   R"({"name":"crop","shape":"crop","solid":false,"render":"cutout","lightOpacity":0,"textures":{"all":"stone"}})"}) {
-            const QcResult<QcBlockDefinition> parsed = QcContentParser::parseBlock(json(block), u"t"_s);
+            const QcResult<QcBlockDefinition> parsed = QcContentParser::parseBlock(QcTestUtil::json(block), u"t"_s);
             if (!parsed || !content.registerBlock(*parsed)) {
                 qFatal("cannot register %s", block);
             }
@@ -120,7 +115,7 @@ private slots:
                                   R"({"name":"s","planes":[[0.5,0,0,0.5,0,1]]})",
                                   R"({"name":"s","planes":[[1.5,0,0,1.5,1,1]]})",
                                   R"({"name":"s","crosses":[[0.5,0,0,0.5,1,1]]})"}) {
-            const QcResult<QcShapeDefinition> parsed = QcContentParser::parseShape(json(wrong), u"t"_s);
+            const QcResult<QcShapeDefinition> parsed = QcContentParser::parseShape(QcTestUtil::json(wrong), u"t"_s);
             QVERIFY2(!parsed, wrong);
         }
     }

@@ -7,6 +7,7 @@
 #include "common/content/loader/QcBaseContent.h"
 #include "common/content/loader/QcContentPackLoader.h"
 #include "common/gameplay/QcCrafting.h"
+#include "fixtures/QcTestFiles.h"
 #include "fixtures/QcTestUtil.h"
 
 #include <QBuffer>
@@ -17,17 +18,6 @@
 #include <QTest>
 
 using namespace Qt::StringLiterals;
-
-namespace {
-
-void writeFile(const QString &path, const QByteArray &content)
-{
-    QFile file(path);
-    QVERIFY(file.open(QIODevice::WriteOnly));
-    file.write(content);
-}
-
-} // namespace
 
 class TestContentPack : public QObject
 {
@@ -53,7 +43,7 @@ private slots:
         QTemporaryDir dir;
         for (const QString &folder : std::as_const(folders)) {
             QVERIFY(QDir(dir.path()).mkpath(folder));
-            writeFile(QDir(dir.path()).filePath(folder + u"/x.json"_s), "{}");
+            QcTestFiles::writeFile(QDir(dir.path()).filePath(folder + u"/x.json"_s), "{}");
         }
         const QStringList files = QcContentPackLoader::contentFiles(dir.path());
         for (const QString &folder : std::as_const(folders)) {
@@ -232,11 +222,11 @@ private slots:
         QVERIFY(dir.isValid());
         QVERIFY(QDir(dir.path()).mkpath(u"blocks"_s));
         QVERIFY(QDir(dir.path()).mkpath(u"textures"_s));
-        writeFile(dir.filePath(u"pack.json"_s), "{\"id\":\"testpack\",\"version\":\"1.0\"}");
-        writeFile(dir.filePath(u"blocks/good.json"_s), "{\"name\":\"good\",\"textures\":{\"all\":\"good\"}}");
-        writeFile(dir.filePath(u"blocks/bad.json"_s), "{\"name\":\"bad\",\"solid\":\"maybe\",\"textures\":{\"all\":\"x\"}}");
-        writeFile(dir.filePath(u"blocks/broken.json"_s), "{ not json");
-        writeFile(dir.filePath(u"textures/good.json"_s), "{\"name\":\"good\",\"pattern\":\"noise\",\"primary\":\"#808080\"}");
+        QcTestFiles::writeFile(dir.filePath(u"pack.json"_s), "{\"id\":\"testpack\",\"version\":\"1.0\"}");
+        QcTestFiles::writeFile(dir.filePath(u"blocks/good.json"_s), "{\"name\":\"good\",\"textures\":{\"all\":\"good\"}}");
+        QcTestFiles::writeFile(dir.filePath(u"blocks/bad.json"_s), "{\"name\":\"bad\",\"solid\":\"maybe\",\"textures\":{\"all\":\"x\"}}");
+        QcTestFiles::writeFile(dir.filePath(u"blocks/broken.json"_s), "{ not json");
+        QcTestFiles::writeFile(dir.filePath(u"textures/good.json"_s), "{\"name\":\"good\",\"pattern\":\"noise\",\"primary\":\"#808080\"}");
 
         QcContentRegistry registry;
         const auto loaded = QcContentPackLoader::load(dir.path(), registry);
@@ -266,12 +256,12 @@ private slots:
         QFETCH(bool, accepted);
         QTemporaryDir dir;
         QVERIFY(QDir(dir.path()).mkpath(u"blocks"_s));
-        writeFile(dir.filePath(u"pack.json"_s), R"({"id":"testpack","version":"1.0"})");
-        writeFile(dir.filePath(u"blocks/powder.json"_s),
+        QcTestFiles::writeFile(dir.filePath(u"pack.json"_s), R"({"id":"testpack","version":"1.0"})");
+        QcTestFiles::writeFile(dir.filePath(u"blocks/powder.json"_s),
                   R"({"name":"powder","opaque":false,"support":"below","textures":{"all":"powder"}})");
-        writeFile(dir.filePath(u"blocks/stone.json"_s), R"({"name":"stone","support":"below","textures":{"all":"stone"}})");
-        writeFile(dir.filePath(u"blocks/glass.json"_s), R"({"name":"glass","opaque":false,"textures":{"all":"glass"}})");
-        writeFile(dir.filePath(u"weather.json"_s), R"({"lightning": {"damage": 2}, "snow": {"layer": ")" + layer + R"("}})");
+        QcTestFiles::writeFile(dir.filePath(u"blocks/stone.json"_s), R"({"name":"stone","support":"below","textures":{"all":"stone"}})");
+        QcTestFiles::writeFile(dir.filePath(u"blocks/glass.json"_s), R"({"name":"glass","opaque":false,"textures":{"all":"glass"}})");
+        QcTestFiles::writeFile(dir.filePath(u"weather.json"_s), R"({"lightning": {"damage": 2}, "snow": {"layer": ")" + layer + R"("}})");
 
         QcContentRegistry registry;
         const QcResult<QcLoadedPack> loaded = QcContentPackLoader::load(dir.path(), registry);
@@ -300,7 +290,7 @@ private slots:
         QFETCH(QByteArray, manifest);
         QTemporaryDir dir;
         if (!manifest.isEmpty()) {
-            writeFile(dir.filePath(u"pack.json"_s), manifest);
+            QcTestFiles::writeFile(dir.filePath(u"pack.json"_s), manifest);
         }
         QcContentRegistry registry;
         QVERIFY(!QcContentPackLoader::load(dir.path(), registry).has_value());

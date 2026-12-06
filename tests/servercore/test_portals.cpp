@@ -5,6 +5,7 @@
 #include "common/content/worldgen/QcPortalParser.h"
 #include "common/physics/QcPhysics.h"
 #include "fixtures/QcServerTestFixture.h"
+#include "fixtures/QcTestUtil.h"
 #include "server/dimensions/QcEntityTravel.h"
 #include "worldgen/structures/QcStructure.h"
 
@@ -298,7 +299,7 @@ private slots:
         join();
         const QcBlockPos inner = litFrame();
         standIn(inner);
-        const int wait = static_cast<int>(std::ceil(nether().survivalWait / QcPhysics::tickDuration));
+        const int wait = QcTestUtil::ticksFor(nether().survivalWait);
         idle(wait - 10);
         QVERIFY(!inNether());
         QVERIFY(m_server->systems().portals.travellers().ticksInside(m_client->entityId) > 0);

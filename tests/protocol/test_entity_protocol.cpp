@@ -3,6 +3,7 @@
 
 #include "common/protocol/QcProtocol.h"
 #include "common/protocol/QcStreamLimits.h"
+#include "fixtures/QcTestProtocol.h"
 #include "fixtures/QcTestUtil.h"
 
 #include <QTest>
@@ -10,22 +11,6 @@
 #include <limits>
 
 using namespace Qt::StringLiterals;
-
-namespace {
-
-template<typename T>
-T roundTrip(const T &message)
-{
-    const QcMessage wrapped(message);
-    const QcResult<QcMessage> decoded = QcProtocol::decode(QcProtocol::encode(wrapped), QcProtocol::Peer::Server);
-    if (!decoded || !std::holds_alternative<T>(*decoded)) {
-        QcTestUtil::failCase(QStringLiteral("decode failed"));
-        return T{};
-    }
-    return std::get<T>(*decoded);
-}
-
-} // namespace
 
 // The entity messages of the protocol (stage 31.2, decision E-365): every kind with what it carries
 // (a creature's type, the block of falling and sliding blocks, the armour and pose of stands and
@@ -44,7 +29,7 @@ private slots:
             spawn.kind = static_cast<QcEntityKind>(value);
             spawn.creatureType = QcCreatureKindId{5};
             spawn.name = u"Kind"_s;
-            const QcMsg::EntitySpawn copy = roundTrip(spawn);
+            const QcMsg::EntitySpawn copy = QcTestProtocol::roundTrip(spawn);
             QCOMPARE(copy.kind, spawn.kind);
             QCOMPARE(copy.creatureType, QcCreatureKindId{spawn.kind == QcEntityKind::Creature ? 5 : 0});
             QCOMPARE(copy.name, u"Kind"_s);
@@ -75,13 +60,13 @@ private slots:
         }
         QcMsg::EntitySpawn last = creature;
         last.creatureType = QcCreatureKindId{static_cast<int>(QcStreamLimits::maxDefinitions) - 1};
-        QCOMPARE(roundTrip(last).creatureType, last.creatureType);
+        QCOMPARE(QcTestProtocol::roundTrip(last).creatureType, last.creatureType);
 
         // A creature's beam target travels with it (decision E-1380), none stays none.
-        QVERIFY(!roundTrip(creature).beamTarget);
+        QVERIFY(!QcTestProtocol::roundTrip(creature).beamTarget);
         QcMsg::EntitySpawn beaming = creature;
         beaming.beamTarget = QcBlockPos{0, 128, -3};
-        QCOMPARE(roundTrip(beaming).beamTarget, beaming.beamTarget);
+        QCOMPARE(QcTestProtocol::roundTrip(beaming).beamTarget, beaming.beamTarget);
     }
 
     void equipmentOfOthersRoundTrips()
@@ -91,7 +76,7 @@ private slots:
         spawn.name = u"Ann"_s;
         spawn.equipment.at(QcEquipmentSlot::Head) = {3, 1, 0};
         spawn.equipment.at(QcEquipmentSlot::Feet) = {4, 1, 120};
-        const QcMsg::EntitySpawn copy = roundTrip(spawn);
+        const QcMsg::EntitySpawn copy = QcTestProtocol::roundTrip(spawn);
         QCOMPARE(copy.equipment, spawn.equipment);
         QCOMPARE(copy.equipment.at(QcEquipmentSlot::Feet).damage, 120);
         QCOMPARE(copy.name, u"Ann"_s);
@@ -110,7 +95,7 @@ private slots:
         spawn.stand.at(QcStandPose::Part::RightArm) = {-90.0f, 5.0f, 370.0f};
         spawn.stand.small = true;
         spawn.stand.basePlate = false;
-        const QcMsg::EntitySpawn copy = roundTrip(spawn);
+        const QcMsg::EntitySpawn copy = QcTestProtocol::roundTrip(spawn);
         QCOMPARE(copy.equipment, spawn.equipment);
         QCOMPARE(copy.held, QcItemId(12));
         // Angles arrive normalised.
@@ -119,15 +104,15 @@ private slots:
 
         QcMsg::EntitySpawn player = spawn;
         player.kind = QcEntityKind::Player;
-        QCOMPARE(roundTrip(player).stand, QcStandPose());
+        QCOMPARE(QcTestProtocol::roundTrip(player).stand, QcStandPose());
 
         // An experience orb carries its value (decision E-398).
         QcMsg::EntitySpawn orb;
         orb.id = 77;
         orb.kind = QcEntityKind::ExperienceOrb;
         orb.health = 37.0;
-        QCOMPARE(roundTrip(orb).kind, QcEntityKind::ExperienceOrb);
-        QCOMPARE(roundTrip(orb).health, 37.0);
+        QCOMPARE(QcTestProtocol::roundTrip(orb).kind, QcEntityKind::ExperienceOrb);
+        QCOMPARE(QcTestProtocol::roundTrip(orb).health, 37.0);
         QVERIFY(QcProtocol::version >= 107u);
     }
 
@@ -139,9 +124,9 @@ private slots:
         spawn.kind = QcEntityKind::Player;
         spawn.name = u"Ann"_s;
         spawn.held = 12;
-        QVERIFY(!roundTrip(spawn).heldGlints);
+        QVERIFY(!QcTestProtocol::roundTrip(spawn).heldGlints);
         spawn.heldGlints = true;
-        const QcMsg::EntitySpawn copy = roundTrip(spawn);
+        const QcMsg::EntitySpawn copy = QcTestProtocol::roundTrip(spawn);
         QVERIFY(copy.heldGlints);
         QCOMPARE(copy.held, QcItemId(12));
         QCOMPARE(copy.name, u"Ann"_s);
@@ -156,7 +141,7 @@ private slots:
         plain.id = 7;
         plain.heldGlints = false;
         moves.moves = {shiny, plain};
-        const QcMsg::EntityMoves movesCopy = roundTrip(moves);
+        const QcMsg::EntityMoves movesCopy = QcTestProtocol::roundTrip(moves);
         QCOMPARE(movesCopy.moves.size(), 2);
         QVERIFY(movesCopy.moves.at(0).heldGlints);
         QCOMPARE(movesCopy.moves.at(0).held, QcItemId(12));
@@ -169,14 +154,14 @@ private slots:
         // Falling blocks carry their block state.
         QcMsg::EntitySpawn falling{11, QcEntityKind::FallingBlock, QString(), {0.5, 80.0, 0.5}, 0.0f, 0.0, {}, {}, 0.0f, 0, qcNoItem};
         falling.block = 37;
-        const QcMsg::EntitySpawn fallingCopy = roundTrip(falling);
+        const QcMsg::EntitySpawn fallingCopy = QcTestProtocol::roundTrip(falling);
         QCOMPARE(fallingCopy.kind, QcEntityKind::FallingBlock);
         QCOMPARE(fallingCopy.block, 37u);
         // So do blocks a piston moves (decision E-337).
         QcMsg::EntitySpawn moving = falling;
         moving.kind = QcEntityKind::MovingBlock;
         moving.block = 4242;
-        const QcMsg::EntitySpawn movingCopy = roundTrip(moving);
+        const QcMsg::EntitySpawn movingCopy = QcTestProtocol::roundTrip(moving);
         QCOMPARE(movingCopy.kind, QcEntityKind::MovingBlock);
         QCOMPARE(movingCopy.block, 4242u);
         QCOMPARE(movingCopy.position, moving.position);
@@ -187,7 +172,7 @@ private slots:
         // A minecart is kind 6 (protocol 34, decision E-382): its spawn carries its place and yaw only.
         QcMsg::EntitySpawn cart{12, QcEntityKind::Minecart, QString(), {3.5, 64.0, -7.5}, 90.0f, 0.0, {}, {}, 0.0f, QcMsg::OnGround, qcNoItem};
         QCOMPARE(quint8(QcEntityKind::Minecart), quint8(6));
-        const QcMsg::EntitySpawn cartCopy = roundTrip(cart);
+        const QcMsg::EntitySpawn cartCopy = QcTestProtocol::roundTrip(cart);
         QCOMPARE(cartCopy.kind, QcEntityKind::Minecart);
         QCOMPARE(cartCopy.position, cart.position);
         QCOMPARE(cartCopy.yaw, 90.0f);
@@ -198,15 +183,15 @@ private slots:
         state.lastInputSequence = 41;
         state.motion.position = {3.5, 63.65, -7.5};
         state.vehicle = 12;
-        const QcMsg::PlayerState stateCopy = roundTrip(state);
+        const QcMsg::PlayerState stateCopy = QcTestProtocol::roundTrip(state);
         QCOMPARE(stateCopy.vehicle, 12u);
         QCOMPARE(stateCopy.lastInputSequence, 41u);
         QCOMPARE(stateCopy.motion.position, state.motion.position);
         state.vehicle = 0;
-        QCOMPARE(roundTrip(state).vehicle, 0u);
+        QCOMPARE(QcTestProtocol::roundTrip(state).vehicle, 0u);
         QcMsg::EntityMove move{7, {}, 0.0f, 20.0, false, false, 0.0f, QcMsg::Riding, qcNoItem};
         QcMsg::EntityMoves moves{{move}, 5};
-        QCOMPARE(roundTrip(moves).moves.constFirst().flags, quint8(QcMsg::Riding));
+        QCOMPARE(QcTestProtocol::roundTrip(moves).moves.constFirst().flags, static_cast<quint8>(QcMsg::Riding));
         QCOMPARE(int(QcMsg::Riding), 128);
     }
 
@@ -215,7 +200,7 @@ private slots:
         // A boat is kind 11 (protocol 82, decision E-920): its spawn carries its item (the wood).
         QcMsg::EntitySpawn boat{21, QcEntityKind::Boat, QString(), {3.5, 62.8, -7.5}, 135.0f, 0.0, {7, 1, 0}, {}, 0.0f, QcMsg::InWater, qcNoItem};
         QCOMPARE(quint8(QcEntityKind::Boat), quint8(11));
-        const QcMsg::EntitySpawn boatCopy = roundTrip(boat);
+        const QcMsg::EntitySpawn boatCopy = QcTestProtocol::roundTrip(boat);
         QCOMPARE(boatCopy.kind, QcEntityKind::Boat);
         QCOMPARE(boatCopy.position, boat.position);
         QCOMPARE(boatCopy.yaw, 135.0f);
@@ -236,12 +221,12 @@ private slots:
         driven.yaw = 271.25f;
         driven.spin = -8.5f;
         state.boat = driven;
-        const QcMsg::PlayerState stateCopy = roundTrip(state);
+        const QcMsg::PlayerState stateCopy = QcTestProtocol::roundTrip(state);
         QCOMPARE(stateCopy.vehicle, 21u);
         QVERIFY(stateCopy.boat.has_value());
         QCOMPARE(*stateCopy.boat, driven);
         state.boat.reset();
-        QVERIFY(!roundTrip(state).boat.has_value());
+        QVERIFY(!QcTestProtocol::roundTrip(state).boat.has_value());
     }
 };
 

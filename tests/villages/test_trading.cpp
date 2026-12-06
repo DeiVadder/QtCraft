@@ -5,6 +5,7 @@
 #include "common/gameplay/QcExperience.h"
 #include "common/world/QcDayCycle.h"
 #include "fixtures/QcServerTestFixture.h"
+#include "fixtures/QcTestArena.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/gameplay/QcEnvironmentDamage.h"
 #include "server/items/QcExperienceOrbManager.h"
@@ -76,14 +77,7 @@ private:
         chat(u"/gamerule mobSpawning false"_s);
         chat(u"/gamerule weatherCycle false"_s);
         loadAround(m_feet, 2);
-        for (int dx = -8; dx <= 8; ++dx) {
-            for (int dz = -8; dz <= 8; ++dz) {
-                m_server->world().setBlock(m_feet.offset(dx, -1, dz), id("qtcraft:stone"));
-                for (int dy = 0; dy <= 3; ++dy) {
-                    m_server->world().setBlock(m_feet.offset(dx, dy, dz), qcAirBlockId);
-                }
-            }
-        }
+        QcTestArena::lay(m_server->world(), m_feet, 8, id("qtcraft:stone"), 3);
         setPhase(phase);
 
         const QcBlockPos foot = m_feet.offset(4, 0, 2);

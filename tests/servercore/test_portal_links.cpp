@@ -5,6 +5,7 @@
 #include "common/content/worldgen/QcPortalParser.h"
 #include "common/physics/QcPhysics.h"
 #include "fixtures/QcServerTestFixture.h"
+#include "fixtures/QcTestUtil.h"
 #include "server/dimensions/QcPortalIndex.h"
 
 #include <QJsonObject>
@@ -153,7 +154,7 @@ private slots:
         QVERIFY(holdsItem(nether(), dirt));
 
         // It lies in the arrival portal and rests there for its cooldown.
-        const int cooldown = static_cast<int>(std::ceil(m_content->worldgen().portal(u"qtcraft:nether"_s)->cooldown / QcPhysics::tickDuration));
+        const int cooldown = QcTestUtil::ticksFor(m_content->worldgen().portal(u"qtcraft:nether"_s)->cooldown);
         ticks(cooldown - 20);
         QVERIFY(holdsItem(nether(), dirt));
         ticks(40);

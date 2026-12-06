@@ -92,11 +92,6 @@ private:
     bool m_everySection = false;
 };
 
-QcBlockPos cellOf(const QcVec3 &position)
-{
-    return {static_cast<int>(std::floor(position.x)), static_cast<int>(std::floor(position.y)), static_cast<int>(std::floor(position.z))};
-}
-
 } // namespace
 
 class TestAtmosphereClient : public QObject
@@ -241,8 +236,8 @@ private slots:
         for (const QcAtmosphereParticles::Particle &tear : open.particles()) {
             QCOMPARE(tear.kind, QcParticleKind::DrippingTear);
             QVERIFY(tear.position.y < obsidian.y + 1.0);
-            QVERIFY(cellOf(tear.position) != obsidian);
-            QVERIFY(world.blockAt(cellOf(tear.position)) == qcAirBlockId);
+            QVERIFY(QcPhysics::blockContaining(tear.position) != obsidian);
+            QVERIFY(world.blockAt(QcPhysics::blockContaining(tear.position)) == qcAirBlockId);
         }
 
         // Covered on all sides but below, it only drips down.
@@ -253,7 +248,7 @@ private slots:
         QVERIFY(!covered.particles().isEmpty());
         QVERIFY(covered.particles().size() < 200);
         for (const QcAtmosphereParticles::Particle &tear : covered.particles()) {
-            QCOMPARE(cellOf(tear.position), (QcBlockPos{0, 63, 0}));
+            QCOMPARE(QcPhysics::blockContaining(tear.position), (QcBlockPos{0, 63, 0}));
         }
     }
 
@@ -270,7 +265,7 @@ private slots:
         QVERIFY2(drips.particles().size() > 60 && drips.particles().size() < 140, qPrintable(QString::number(drips.particles().size())));
         for (const QcAtmosphereParticles::Particle &drip : drips.particles()) {
             QCOMPARE(drip.kind, QcParticleKind::DrippingLava);
-            QCOMPARE(cellOf(drip.position), (QcBlockPos{0, 68, 0}));
+            QCOMPARE(QcPhysics::blockContaining(drip.position), (QcBlockPos{0, 68, 0}));
         }
 
         world.set(lava.offset(0, -2, 0), id(u"qtcraft:netherrack"_s));
@@ -287,7 +282,7 @@ private slots:
         QVERIFY2(souls.particles().size() > 20 && souls.particles().size() < 70, qPrintable(QString::number(souls.particles().size())));
         for (const QcAtmosphereParticles::Particle &soul : souls.particles()) {
             QCOMPARE(soul.kind, QcParticleKind::Soul);
-            QCOMPARE(cellOf(soul.position), (QcBlockPos{0, 65, 0}));
+            QCOMPARE(QcPhysics::blockContaining(soul.position), (QcBlockPos{0, 65, 0}));
         }
 
         world.set(sand.offset(0, 1, 0), id(u"qtcraft:netherrack"_s));

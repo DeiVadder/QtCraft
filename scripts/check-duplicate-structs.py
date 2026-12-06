@@ -25,14 +25,11 @@ Usage: scripts/check-duplicate-structs.py [--list] [--changed] [file ...]
 """
 
 import argparse
-import importlib.util
 import os
 import re
-import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE_BRANCH = os.environ.get("QC_BASE_BRANCH", "dev")
 NOLINT = "NOLINT(qc-duplicate-struct):"
 SUFFIXES = (".cpp", ".h", ".mm")
 MIN_FIELDS = 2
@@ -44,16 +41,10 @@ TEMPLATE_BEFORE = re.compile(r"\btemplate\s*<[^;{}]*>\s*$")
 DECLARATOR = re.compile(r"^(.*?)([A-Za-z_]\w*)\s*(\[[^\]]*\])?\s*$", re.DOTALL)
 
 
-def load_module(name):
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"{name}.py")
-    spec = importlib.util.spec_from_file_location(name, path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-QC_CODE_LINES = load_module("qc_code_lines")
-QC_RATCHET = load_module("qc_ratchet")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import qc_code_lines as QC_CODE_LINES  # noqa: E402
+import qc_git_files  # noqa: E402
+import qc_ratchet as QC_RATCHET  # noqa: E402
 
 
 def matching(text, start, opening, closing):
@@ -219,20 +210,12 @@ def analyse(sources):
 
 
 def source_files():
-    output = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard", "src/"], cwd=ROOT,
-                            capture_output=True, text=True, check=False).stdout
-    return sorted({line for line in output.split("\n") if line.endswith(SUFFIXES)})
+    return [path for path in qc_git_files.tree_files("src/") if path.endswith(SUFFIXES)]
 
 
 def changed_files():
     """Files below src/ changed against the base branch: committed, staged, unstaged and new."""
-    commands = (["git", "diff", "--name-only", f"{BASE_BRANCH}...HEAD"], ["git", "diff", "--name-only", "HEAD"],
-                ["git", "ls-files", "--others", "--exclude-standard"])
-    files = set()
-    for command in commands:
-        output = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, check=False).stdout
-        files.update(line for line in output.split("\n") if line.startswith("src/"))
-    return files
+    return qc_git_files.changed_files("src/")
 
 
 def message(group):

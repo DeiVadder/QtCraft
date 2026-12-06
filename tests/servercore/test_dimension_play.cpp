@@ -3,6 +3,7 @@
 
 #include "clientcore/session/QcClientSession.h"
 #include "common/content/worldgen/QcDimensionParser.h"
+#include "fixtures/QcTestDimensions.h"
 #include "fixtures/QcTestUtil.h"
 #include "fixtures/QcTestWorldFiles.h"
 #include "server/core/QcServer.h"
@@ -33,20 +34,11 @@ QJsonObject voidDimension(const QString &name)
             {u"weather"_s, false}};
 }
 
-QcDimensionDefinition parsed(const QJsonObject &json)
-{
-    QcResult<QcDimensionDefinition> dimension = QcDimensionParser::parseDimension(json, u"test"_s);
-    if (!dimension) {
-        qFatal("test dimension does not parse: %s", qPrintable(dimension.error()));
-    }
-    return std::move(*dimension);
-}
-
 // The base content with an empty test dimension (decision E-978).
 std::shared_ptr<QcContentRegistry> contentWithDimension()
 {
     std::shared_ptr<QcContentRegistry> content = QcTestUtil::loadContent();
-    content->worldgen().registerDimension(parsed(voidDimension(QString::fromLatin1(emptyName))));
+    content->worldgen().registerDimension(QcTestUtil::parsedDimension(voidDimension(QString::fromLatin1(emptyName))));
     return content;
 }
 
@@ -493,7 +485,7 @@ private slots:
         QFETCH(QString, expected);
         const std::shared_ptr<QcContentRegistry> content = QcTestUtil::loadContent();
         QVERIFY(QcDimensions::definitionWarnings(*content).isEmpty());
-        content->worldgen().registerDimension(parsed(json));
+        content->worldgen().registerDimension(QcTestUtil::parsedDimension(json));
         const QStringList warnings = QcDimensions::definitionWarnings(*content);
         QCOMPARE(warnings.size(), 1);
         QVERIFY2(warnings.first().contains(expected), qPrintable(warnings.first()));
@@ -503,7 +495,7 @@ private slots:
     {
         // The parser refuses this in a file; a definition made in code reaches the check.
         const std::shared_ptr<QcContentRegistry> content = QcTestUtil::loadContent();
-        QcDimensionDefinition dimension = parsed(voidDimension(u"test:bad"_s));
+        QcDimensionDefinition dimension = QcTestUtil::parsedDimension(voidDimension(u"test:bad"_s));
         dimension.generatorType = QString::fromLatin1(QcDimensionDefinition::worldGenerator);
         content->worldgen().registerDimension(dimension);
         const QStringList warnings = QcDimensions::definitionWarnings(*content);

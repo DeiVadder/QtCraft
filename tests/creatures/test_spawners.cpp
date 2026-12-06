@@ -6,6 +6,7 @@
 #include "common/physics/QcPhysics.h"
 #include "common/protocol/QcProtocol.h"
 #include "fixtures/QcServerTestFixture.h"
+#include "fixtures/QcTestArena.h"
 #include "server/spawners/QcSpawnerRules.h"
 #include "server/storage/QcBlockEntityCodec.h"
 #include "server/storage/QcSaveFile.h"
@@ -102,14 +103,7 @@ private:
         chat(u"/gamerule daylightCycle false"_s);
         chat(u"/time set 18000"_s);
         loadAround(m_feet, 2);
-        for (int dx = -arena; dx <= arena; ++dx) {
-            for (int dz = -arena; dz <= arena; ++dz) {
-                m_server->world().setBlock(m_feet.offset(dx, -1, dz), id("qtcraft:stone"));
-                for (int dy = 0; dy <= 6; ++dy) {
-                    m_server->world().setBlock(m_feet.offset(dx, dy, dz), qcAirBlockId);
-                }
-            }
-        }
+        QcTestArena::lay(m_server->world(), m_feet, arena, id("qtcraft:stone"), 6);
         m_server->mobs().removeAll();
     }
 

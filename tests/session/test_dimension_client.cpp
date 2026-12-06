@@ -7,6 +7,7 @@
 #include "clientcore/session/QcClientSession.h"
 #include "common/content/worldgen/QcDimensionParser.h"
 #include "common/protocol/QcProtocol.h"
+#include "fixtures/QcTestDimensions.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/core/QcServerConfig.h"
 #include "worldgen/generators/QcTestTerrainGenerator.h"
@@ -30,19 +31,10 @@ constexpr auto emptyName = "test:empty";
 constexpr auto netherName = "test:nether";
 constexpr auto overworld = QcDimensionDefinition::overworldName;
 
-QcDimensionDefinition parsed(const QJsonObject &json)
-{
-    QcResult<QcDimensionDefinition> dimension = QcDimensionParser::parseDimension(json, u"test"_s);
-    if (!dimension) {
-        qFatal("test dimension does not parse: %s", qPrintable(dimension.error()));
-    }
-    return std::move(*dimension);
-}
-
 // A dimension like the nether without its generator: fog, no sky light, no day, no weather.
 QcDimensionDefinition netherLike()
 {
-    return parsed({{u"name"_s, QString::fromLatin1(netherName)},
+    return QcTestUtil::parsedDimension({{u"name"_s, QString::fromLatin1(netherName)},
                    {u"generator"_s, QJsonObject{{u"type"_s, u"void"_s}, {u"options"_s, u"platform=qtcraft:stone,radius=1,y=1"_s}}},
                    {u"ceiling"_s, 127},
                    {u"coordinateScale"_s, 8.0},
@@ -61,7 +53,7 @@ std::shared_ptr<QcContentRegistry> contentWithDimensions()
 {
     std::shared_ptr<QcContentRegistry> content = QcTestUtil::loadContent();
     content->worldgen().registerDimension(
-        parsed({{u"name"_s, QString::fromLatin1(emptyName)},
+        QcTestUtil::parsedDimension({{u"name"_s, QString::fromLatin1(emptyName)},
                 {u"generator"_s, QJsonObject{{u"type"_s, u"void"_s}, {u"options"_s, u"platform=qtcraft:stone,radius=1,y=1"_s}}},
                 {u"weather"_s, false}}));
     content->worldgen().registerDimension(netherLike());

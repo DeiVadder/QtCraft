@@ -11,6 +11,8 @@
 #include "common/content/loader/QcContentPackLoader.h"
 #include "common/content/registry/QcContentParser.h"
 #include "common/content/registry/QcContentRegistry.h"
+#include "fixtures/QcTestFiles.h"
+#include "fixtures/QcTestImages.h"
 #include "fixtures/QcTestUtil.h"
 
 #include <QBuffer>
@@ -26,15 +28,6 @@
 using namespace Qt::StringLiterals;
 
 namespace {
-
-QByteArray png(const QImage &image)
-{
-    QByteArray bytes;
-    QBuffer buffer(&bytes);
-    buffer.open(QIODevice::WriteOnly);
-    image.save(&buffer, "PNG");
-    return bytes;
-}
 
 // A vertical strip of square frames of `edge` pixels on a side, one plain colour each.
 QImage strip(const QList<QColor> &colours, int edge)
@@ -78,13 +71,6 @@ QcTextureAtlasOptions singleThread()
     QcTextureAtlasOptions options;
     options.threads = 1;
     return options;
-}
-
-void writeFile(const QString &path, const QByteArray &content)
-{
-    QFile file(path);
-    QVERIFY(file.open(QIODevice::WriteOnly));
-    QCOMPARE(file.write(content), content.size());
 }
 
 QcTexturePackRef stripPack(const QString &texture, const QImage &frames, int edge)
@@ -190,11 +176,11 @@ private slots:
         QTemporaryDir dir;
         QVERIFY(dir.isValid());
         QVERIFY(QDir(dir.path()).mkpath(u"textures"_s));
-        writeFile(dir.filePath(u"pack.json"_s), "{\"id\": \"anim\", \"version\": \"1.0\"}");
-        writeFile(dir.filePath(u"textures/glow.json"_s), "{\"name\": \"glow\", \"pattern\": \"water\", \"primary\": \"#808080\", \"frames\": 4, \"frameTime\": 2}");
-        writeFile(dir.filePath(u"textures/flat.json"_s), "{\"name\": \"flat\", \"pattern\": \"noise\", \"primary\": \"#808080\", \"frames\": 2}");
-        writeFile(dir.filePath(u"textures/bad.json"_s), "{\"name\": \"bad\", \"pattern\": \"noise\", \"primary\": \"#808080\", \"frames\": 99}");
-        writeFile(dir.filePath(u"textures/wide.json"_s),
+        QcTestFiles::writeFile(dir.filePath(u"pack.json"_s), "{\"id\": \"anim\", \"version\": \"1.0\"}");
+        QcTestFiles::writeFile(dir.filePath(u"textures/glow.json"_s), "{\"name\": \"glow\", \"pattern\": \"water\", \"primary\": \"#808080\", \"frames\": 4, \"frameTime\": 2}");
+        QcTestFiles::writeFile(dir.filePath(u"textures/flat.json"_s), "{\"name\": \"flat\", \"pattern\": \"noise\", \"primary\": \"#808080\", \"frames\": 2}");
+        QcTestFiles::writeFile(dir.filePath(u"textures/bad.json"_s), "{\"name\": \"bad\", \"pattern\": \"noise\", \"primary\": \"#808080\", \"frames\": 99}");
+        QcTestFiles::writeFile(dir.filePath(u"textures/wide.json"_s),
                   "{\"name\": \"wide\", \"pattern\": \"painting_sea\", \"primary\": \"#808080\", \"tiles\": [2, 1], \"frames\": 2}");
 
         QcContentRegistry registry;
@@ -293,7 +279,7 @@ private slots:
         QFETCH(QString, problem);
         QImage image(size, QImage::Format_RGBA8888);
         image.fill(Qt::darkCyan);
-        const QcTextureDefinition definition{u"mod:strip"_s, {}, png(image)};
+        const QcTextureDefinition definition{u"mod:strip"_s, {}, QcTestImages::png(image)};
         const QcResult<QcTextureSources::Resolved> resolved = QcTextureSources::resolve(definition, {}, 16);
         if (!problem.isEmpty()) {
             QVERIFY(!resolved.has_value());
@@ -338,7 +324,7 @@ private slots:
         QcContentRegistry content;
         content.assets().registerTexture({u"t:grey"_s, still("#808080"), {}});
         const QList<QColor> colours = {Qt::red, Qt::green, Qt::blue};
-        content.assets().registerTexture({u"t:flash"_s, {}, png(strip(colours, 16))});
+        content.assets().registerTexture({u"t:flash"_s, {}, QcTestImages::png(strip(colours, 16))});
         content.assets().registerTexture({u"t:white"_s, still("#ffffff"), {}});
 
         const QcTextureAtlas atlas = QcTextureAtlas::build(content, {}, singleThread());
@@ -373,7 +359,7 @@ private slots:
     {
         QcContentRegistry content;
         content.assets().registerTexture({u"t:grey"_s, still("#808080"), {}});
-        content.assets().registerTexture({u"t:flash"_s, {}, png(strip({Qt::red, Qt::green, Qt::blue}, 16))});
+        content.assets().registerTexture({u"t:flash"_s, {}, QcTestImages::png(strip({Qt::red, Qt::green, Qt::blue}, 16))});
         const QcTextureAtlas atlas = QcTextureAtlas::build(content, {}, singleThread());
         const QcTextureAnimation flash = atlas.animation(u"t:flash"_s);
         QCOMPARE(flash.frameTicks, 2);

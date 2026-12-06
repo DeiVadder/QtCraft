@@ -5,14 +5,18 @@
 
 #include "common/content/blocks/QcBlockDefinition.h"
 #include "common/content/loader/QcBaseContent.h"
+#include "common/physics/QcPhysics.h"
 #include "common/world/QcChunk.h"
 
 #include <QByteArray>
 #include <QCoreApplication>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QRandomGenerator>
 #include <QTest>
 #include <QtLogging>
 
+#include <cmath>
 #include <memory>
 #include <source_location>
 
@@ -77,6 +81,12 @@ inline qint64 randomSeed()
     return seed;
 }
 
+// The server ticks that `seconds` of game time take, rounded up.
+inline int ticksFor(double seconds)
+{
+    return static_cast<int>(std::ceil(seconds / QcPhysics::tickDuration));
+}
+
 // Whether chunks `a` and `b` hold the same block in every cell.
 inline bool sameBlocks(const QcChunk &a, const QcChunk &b)
 {
@@ -98,6 +108,18 @@ inline bool sameBlocks(const QcChunk &a, const QcChunk &b)
 inline void failCase(const QString &message, std::source_location where = std::source_location::current())
 {
     QTest::qFail(qPrintable(message), where.file_name(), static_cast<int>(where.line()));
+}
+
+// The JSON object written in `text`. Text that holds no JSON object fails the running test case
+// (see failCase()) and gives an empty object.
+inline QJsonObject json(const char *text, std::source_location where = std::source_location::current())
+{
+    const QJsonDocument document = QJsonDocument::fromJson(QByteArray(text));
+    if (!document.isObject()) {
+        failCase(QStringLiteral("test JSON is not an object: %1").arg(QString::fromUtf8(text)), where);
+        return {};
+    }
+    return document.object();
 }
 
 // Delivers the messages queued between a server and an in-process client.

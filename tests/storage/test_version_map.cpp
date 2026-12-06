@@ -6,6 +6,7 @@
 #include "common/maps/QcMapPixel.h"
 #include "common/world/QcChunkSet.h"
 #include "common/world/QcGeneratorVersionMap.h"
+#include "fixtures/QcTestFiles.h"
 #include "fixtures/QcTestTerrainServer.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/core/QcServer.h"
@@ -24,7 +25,6 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
-#include <QSaveFile>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -169,17 +169,6 @@ int tagOf(const QcWorldGenerator &generator, QcChunkPos pos)
     return static_cast<int>(generator.generate(pos)->block(0, 0, 0));
 }
 
-// Puts `content` into the file `path`, its folder made first.
-void putFile(const QString &path, const QByteArray &content)
-{
-    QDir().mkpath(QFileInfo(path).path());
-    QSaveFile file(path);
-    const bool written = file.open(QIODevice::WriteOnly) && file.write(content) == content.size() && file.commit();
-    if (!written) {
-        QcTestUtil::failCase(u"Cannot write %1"_s.arg(path));
-    }
-}
-
 } // namespace
 
 // The generator version map of a dimension (package 87.1, decisions E-1010 to E-1012): the chunk
@@ -290,11 +279,11 @@ private slots:
         QCOMPARE(*QcVersionMapFile::read(dir.path()), map);
 
         const QString path = QDir(dir.path()).filePath(QcVersionMapFile::fileName.toString());
-        putFile(path, QcSaveFile::bytes(QcVersionMapFile::magic, map.bytes(), QcVersionMapFile::formatVersion + 1));
+        QcTestFiles::writeFile(path, QcSaveFile::bytes(QcVersionMapFile::magic, map.bytes(), QcVersionMapFile::formatVersion + 1));
         const QcResult<QcGeneratorVersionMap> newer = QcVersionMapFile::read(dir.path());
         QVERIFY(!newer.has_value());
         QVERIFY2(newer.error().contains(u"newer"_s), qPrintable(newer.error()));
-        putFile(path, QcSaveFile::bytes(QcVersionMapFile::magic, map.bytes().chopped(1), QcVersionMapFile::formatVersion));
+        QcTestFiles::writeFile(path, QcSaveFile::bytes(QcVersionMapFile::magic, map.bytes().chopped(1), QcVersionMapFile::formatVersion));
         QVERIFY(!QcVersionMapFile::read(dir.path()).has_value());
         QVERIFY(QcVersionMapFile::write(dir.path(), map).has_value());
         QCOMPARE(*QcVersionMapFile::read(dir.path()), map);
@@ -440,8 +429,8 @@ private slots:
                 underPixel.insert(QcBlockPos{x, 0, z}.chunk());
             }
         }
-        putFile(QDir(dir.path()).filePath(QcMapSaveCodec::fileName(1)), QcMapSaveCodec::write(map, *m_content));
-        putFile(QDir(dir.path()).filePath(QcMapSaveCodec::fileName(2)), "not a map");
+        QcTestFiles::writeFile(QDir(dir.path()).filePath(QcMapSaveCodec::fileName(1)), QcMapSaveCodec::write(map, *m_content));
+        QcTestFiles::writeFile(QDir(dir.path()).filePath(QcMapSaveCodec::fileName(2)), "not a map");
 
         QVERIFY(QFile::remove(QDir(dir.path()).filePath(QcGeneratedChunks::fileName.toString())));
         QcResult<QcExploredArea::Explored> without = QcExploredArea::of(dir.path(), overworld, *m_content);

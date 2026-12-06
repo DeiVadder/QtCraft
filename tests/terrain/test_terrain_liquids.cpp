@@ -46,22 +46,6 @@ private:
     QHash<QcChunkPos, std::shared_ptr<QcChunk>> m_chunks;
 };
 
-bool sameBlocks(const QcChunk &chunk, const QcChunk &other)
-{
-    for (int s = 0; s < QcWorld::sectionCount; ++s) {
-        for (int y = 0; y < QcWorld::sectionHeight; ++y) {
-            for (int z = 0; z < 16; ++z) {
-                for (int x = 0; x < 16; ++x) {
-                    if (chunk.section(s).block(x, y, z) != other.section(s).block(x, y, z)) {
-                        return false;
-                    }
-                }
-            }
-        }
-    }
-    return true;
-}
-
 // Liquid cells of a generated region and the flow steps planned for those next to something else.
 struct LiquidSurvey
 {
@@ -231,7 +215,7 @@ private slots:
 
         std::ranges::reverse(order);
         for (const QcChunkPos pos : std::as_const(order)) {
-            if (!sameBlocks(*generator.generate(pos), *region.chunks().value(pos))) {
+            if (!QcTestUtil::sameBlocks(*generator.generate(pos), *region.chunks().value(pos))) {
                 QFAIL(qPrintable(u"chunk %1 %2 differs"_s.arg(pos.x).arg(pos.z)));
             }
         }

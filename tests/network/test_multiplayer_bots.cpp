@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "fixtures/QcBotProcess.h"
+#include "fixtures/QcServerProcess.h"
 #include "server/storage/QcWorldStorage.h"
 
 #include <QDateTime>
 #include <QDir>
 #include <QFileInfo>
 #include <QJsonArray>
-#include <QRegularExpression>
 #include <QTemporaryDir>
 #include <QTest>
 #include <QtMath>
@@ -25,11 +25,7 @@ namespace {
 constexpr int timeoutMs = 60'000;
 const QString headless = QStringLiteral(QTCRAFT_HEADLESS_PATH);
 
-QJsonObject command(const QString &name, QJsonObject arguments = {})
-{
-    arguments.insert(u"cmd"_s, name);
-    return arguments;
-}
+using QcBotRequests::command;
 
 QJsonObject blockAt(int x, int y, int z)
 {
@@ -61,10 +57,7 @@ QStringList playerNames(const QJsonObject &players)
     return names;
 }
 
-QString describe(const QJsonObject &response)
-{
-    return QString::fromUtf8(QJsonDocument(response).toJson(QJsonDocument::Compact));
-}
+using QcBotRequests::describe;
 
 } // namespace
 
@@ -80,9 +73,7 @@ class TestMultiplayerBots : public QObject
 
 private:
     QTemporaryDir m_root;
-    QProcess m_server;
-    QString m_serverOutput;
-    quint16 m_port = 0;
+    QcServerProcess m_server;
     std::vector<std::unique_ptr<QcBotProcess>> m_bots;
 
     QcBotProcess &bot(qsizetype index) { return *m_bots[static_cast<std::size_t>(index)]; }
@@ -94,53 +85,12 @@ private:
     QString botDirectory(const QString &name) const { return m_root.filePath(u"bots/"_s + name); }
     QString worldDirectory() const { return m_root.filePath(u"server/worlds/World"_s); }
 
-    void readServer() { m_serverOutput += QString::fromUtf8(m_server.readAll()); }
-
-    // The end of the server's output, or a sanitizer report (it starts with "WARNING") whole.
-    QString serverReport()
-    {
-        readServer();
-        const qsizetype report = m_serverOutput.indexOf(u"WARNING:"_s);
-        return report >= 0 ? m_serverOutput.mid(report, 30'000) : m_serverOutput.right(8000);
-    }
-
-    // A line on the server console; waits until the reply containing `expected` was printed.
-    bool console(const QString &line, const QString &expected)
-    {
-        m_server.write(line.toUtf8() + '\n');
-        const qsizetype from = m_serverOutput.size();
-        return QTest::qWaitFor([&] {
-            readServer();
-            return m_serverOutput.indexOf(expected, from) >= 0;
-        }, timeoutMs);
-    }
-
     void startServer()
     {
-        m_server.setProgram(headless);
-        m_server.setArguments({u"--server"_s, u"--console"_s, u"--data-dir"_s, m_root.filePath(u"server"_s), u"--bind"_s, u"127.0.0.1"_s,
-                               u"--port"_s, u"0"_s, u"--no-mods"_s, u"--generator"_s, u"flat"_s, u"--seed"_s, u"7"_s,
-                               u"--view-distance"_s, u"2"_s, u"--time-limit"_s, u"900"_s});
-        m_server.setProcessChannelMode(QProcess::MergedChannels);
-        m_server.start();
-        QVERIFY(m_server.waitForStarted(timeoutMs));
-
-        static const QRegularExpression listening(u"Listening on port (\\d+)"_s);
-        QVERIFY2(QTest::qWaitFor([&] {
-            readServer();
-            m_port = static_cast<quint16>(listening.match(m_serverOutput).captured(1).toUInt());
-            return m_port != 0 || m_server.state() == QProcess::NotRunning;
-        }, timeoutMs), qPrintable(m_serverOutput));
-        QVERIFY2(m_port != 0, qPrintable(m_serverOutput));
+        QVERIFY2(m_server.start(headless, m_root.filePath(u"server"_s), {u"--seed"_s, u"7"_s, u"--view-distance"_s, u"2"_s, u"--time-limit"_s, u"900"_s}),
+                 qPrintable(m_server.output()));
         // Nothing should walk in and hit the bots; the day keeps running.
-        QVERIFY(console(u"gamerule mobSpawning false"_s, u"mobSpawning"_s));
-    }
-
-    void joinAndWait(QcBotProcess &joining) const
-    {
-        QVERIFY(joining.start(headless, m_port));
-        const QJsonObject ready = joining.request(command(u"waitUntilReady"_s), timeoutMs);
-        QVERIFY2(ready[u"ok"_s].toBool(), qPrintable(describe(ready) + joining.errorOutput()));
+        QVERIFY(m_server.console(u"gamerule mobSpawning false"_s, u"mobSpawning"_s));
     }
 
     // Every bot but `except` until `done` accepts its answer to `request`.
@@ -194,7 +144,7 @@ private slots:
         const QStringList names{u"Alice"_s, u"Bob"_s, u"Carol"_s, u"Dave"_s};
         for (qsizetype i = 0; i < names.size(); ++i) {
             m_bots.push_back(std::make_unique<QcBotProcess>(names[i], botDirectory(names[i])));
-            joinAndWait(*m_bots.back());
+            m_bots.back()->joinAndWait(headless, m_server.port());
             QVERIFY(bot(i).request(command(u"look"_s, {{u"yaw"_s, 90 * i}, {u"pitch"_s, 0}}))[u"ok"_s].toBool());
             QVERIFY(bot(i).request(command(u"move"_s, {{u"forward"_s, 1}, {u"ticks"_s, 12}}))[u"ok"_s].toBool());
         }
@@ -207,10 +157,8 @@ private slots:
                 QCOMPARE(each->quit(), 0);
             }
         }
-        if (m_server.state() != QProcess::NotRunning) {
-            m_server.write("stop\n");
-            QVERIFY(m_server.waitForFinished(timeoutMs));
-            QCOMPARE(m_server.exitCode(), 0);
+        if (m_server.isRunning()) {
+            QCOMPARE(m_server.stop(), 0);
         }
     }
 
@@ -255,7 +203,7 @@ private slots:
         QVERIFY(bob().request(command(u"status"_s))[u"worldTime"_s].toDouble() < 200.0);
 
         // The console makes Alice an operator, bound to her identity; everyone's list shows it.
-        QVERIFY(console(u"op Alice"_s, u"Alice is an operator"_s));
+        QVERIFY(m_server.console(u"op Alice"_s, u"Alice is an operator"_s));
         pollOthers(nullptr, command(u"players"_s), [](const QJsonObject &answer) {
             const QJsonArray players = answer[u"players"_s].toArray();
             return std::ranges::all_of(players, [](const auto &player) {
@@ -373,7 +321,7 @@ private slots:
     {
         QCOMPARE(dave().process().state(), QProcess::NotRunning);
         QVERIFY(!m_davePosition.isEmpty());
-        joinAndWait(dave());
+        dave().joinAndWait(headless, m_server.port());
         const QJsonObject status = dave().request(command(u"status"_s));
         const QJsonArray position = status[u"position"_s].toArray();
         for (qsizetype axis = 0; axis < 3; ++axis) {
@@ -387,7 +335,7 @@ private slots:
     {
         // Another installation (its own key) cannot take a name somebody already uses here.
         QcBotProcess impostor(u"Alice"_s, botDirectory(u"Impostor"_s));
-        QVERIFY(impostor.start(headless, m_port));
+        QVERIFY(impostor.start(headless, m_server.port()));
         QVERIFY(impostor.process().waitForFinished(timeoutMs));
         QCOMPARE(impostor.process().exitCode(), 3);
         QVERIFY2(impostor.errorOutput().contains(u"belongs to another player"_s), qPrintable(impostor.errorOutput()));
@@ -401,12 +349,8 @@ private slots:
 
     void stoppingTheServerEndsTheBots()
     {
-        readServer();
-        QVERIFY2(m_server.state() == QProcess::Running, qPrintable(serverReport()));
-        m_server.write("stop\n");
-        QVERIFY(m_server.waitForFinished(timeoutMs));
-        readServer();
-        QVERIFY2(m_server.exitStatus() == QProcess::NormalExit && m_server.exitCode() == 0, qPrintable(serverReport()));
+        QVERIFY2(m_server.isRunning(), qPrintable(m_server.report()));
+        QVERIFY2(m_server.stop() == 0, qPrintable(m_server.report()));
         for (const auto &each : m_bots) {
             QVERIFY(each->process().waitForFinished(timeoutMs));
             QCOMPARE(each->process().exitCode(), 4);

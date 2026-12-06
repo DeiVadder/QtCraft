@@ -15,6 +15,7 @@
 #include "common/content/registry/QcContentSerializer.h"
 #include "common/gameplay/QcAdvancementProgress.h"
 #include "common/protocol/QcProtocol.h"
+#include "fixtures/QcTestPacks.h"
 
 #include <QDir>
 #include <QFile>
@@ -28,50 +29,6 @@
 using namespace Qt::StringLiterals;
 
 namespace {
-
-void writeFile(const QString &path, const QByteArray &content)
-{
-    QDir().mkpath(QFileInfo(path).path());
-    QFile file(path);
-    QVERIFY(file.open(QIODevice::WriteOnly));
-    file.write(content);
-}
-
-QString writePack(const QString &root, const QString &id, const QList<std::pair<QString, QByteArray>> &files)
-{
-    const QString directory = QDir(root).filePath(id);
-    writeFile(QDir(directory).filePath(u"pack.json"_s), u"{\"id\": \"%1\", \"version\": \"1.0.0\"}"_s.arg(id).toUtf8());
-    for (const auto &[path, content] : files) {
-        writeFile(QDir(directory).filePath(path), content);
-    }
-    return directory;
-}
-
-struct Loaded
-{
-    std::shared_ptr<QcContentRegistry> content;
-    QStringList warnings;
-};
-
-// The base pack and then `packs` in that order, finished; only the warnings of the packs and finish().
-Loaded load(const QStringList &packs)
-{
-    Loaded loaded{std::make_shared<QcContentRegistry>(), {}};
-    if (!QcBaseContent::loadInto(*loaded.content)) {
-        return loaded;
-    }
-    for (const QString &pack : packs) {
-        const QcResult<QcLoadedPack> read = QcContentPackLoader::load(pack, *loaded.content);
-        loaded.warnings += read ? read->warnings : QStringList{read.error()};
-    }
-    loaded.warnings += loaded.content->finish();
-    return loaded;
-}
-
-bool anyContains(const QStringList &warnings, const QString &text)
-{
-    return std::ranges::any_of(warnings, [&text](const QString &warning) { return warning.contains(text); });
-}
 
 QcResult<QcAdvancementDefinition> parse(const QByteArray &json)
 {
@@ -276,14 +233,14 @@ private slots:
     void modsAddReplaceAndSwitchOff()
     {
         QTemporaryDir dir;
-        const QString mod = writePack(dir.path(), u"guide"_s,
+        const QString mod = QcTestPacks::writePack(dir.path(), u"guide"_s,
                                       {{u"advancements/furnace.json"_s, R"({"name": "qtcraft:furnace", "disabled": true})"},
                                        {u"advancements/crafting_table.json"_s, R"({"name": "qtcraft:crafting_table", "parent": "qtcraft:adventure",
                                            "icon": "qtcraft:crafting_table", "frame": "goal",
                                            "criteria": {"placed": {"trigger": "block_placed", "conditions": {"block": "qtcraft:crafting_table"}}}})"},
                                        {u"advancements/ruby.json"_s, R"({"name": "ruby", "parent": "qtcraft:iron", "icon": "qtcraft:stick",
                                            "handbook": "chapter:nothing", "criteria": {"x": {"trigger": "entity_killed", "conditions": {"entity": "dragon"}}}})"}});
-        const Loaded loaded = load({mod});
+        const QcTestPacks::Loaded loaded = QcTestPacks::load({mod});
         const QcAdvancementCatalog &advancements = loaded.content->advancements();
 
         QVERIFY(!advancements.find(u"qtcraft:furnace"_s));
@@ -296,23 +253,23 @@ private slots:
         QCOMPARE(table->criteria.constFirst().trigger, QcAdvancementTrigger::BlockPlaced);
 
         QVERIFY(advancements.find(u"guide:ruby"_s));
-        QVERIFY2(anyContains(loaded.warnings, u"the handbook has no entry 'chapter:guide:nothing'"_s), qPrintable(loaded.warnings.join(u'\n')));
-        QVERIFY(anyContains(loaded.warnings, u"criterion 'x' names 'guide:dragon'"_s));
-        QVERIFY(anyContains(loaded.warnings, u"no English text for 'advancement.guide.ruby'"_s));
+        QVERIFY2(QcTestPacks::anyContains(loaded.warnings, u"the handbook has no entry 'chapter:guide:nothing'"_s), qPrintable(loaded.warnings.join(u'\n')));
+        QVERIFY(QcTestPacks::anyContains(loaded.warnings, u"criterion 'x' names 'guide:dragon'"_s));
+        QVERIFY(QcTestPacks::anyContains(loaded.warnings, u"no English text for 'advancement.guide.ruby'"_s));
     }
 
     void unknownParentsAndLoopsBecomeRoots()
     {
         QTemporaryDir dir;
         const QByteArray criteria = R"("criteria": {"a": {"trigger": "impossible"}})";
-        const QString mod = writePack(dir.path(), u"loops"_s,
+        const QString mod = QcTestPacks::writePack(dir.path(), u"loops"_s,
                                       {{u"advancements/a.json"_s, R"({"name": "a", "parent": "b", "icon": "qtcraft:stick", )" + criteria + "}"},
                                        {u"advancements/b.json"_s, R"({"name": "b", "parent": "a", "icon": "qtcraft:stick", )" + criteria + "}"},
                                        {u"advancements/c.json"_s, R"({"name": "c", "parent": "missing", "icon": "qtcraft:stick", )" + criteria + "}"}});
-        const Loaded loaded = load({mod});
+        const QcTestPacks::Loaded loaded = QcTestPacks::load({mod});
         const QcAdvancementCatalog &advancements = loaded.content->advancements();
-        QVERIFY(anyContains(loaded.warnings, u"advancement 'loops:c': no parent 'loops:missing'"_s));
-        QVERIFY(anyContains(loaded.warnings, u"its parents form a loop"_s));
+        QVERIFY(QcTestPacks::anyContains(loaded.warnings, u"advancement 'loops:c': no parent 'loops:missing'"_s));
+        QVERIFY(QcTestPacks::anyContains(loaded.warnings, u"its parents form a loop"_s));
         QVERIFY(advancements.find(u"loops:c"_s)->parent.isEmpty());
         // Exactly one of the loop becomes a root, the other hangs on it.
         QCOMPARE(advancements.find(u"loops:a"_s)->parent.isEmpty() + advancements.find(u"loops:b"_s)->parent.isEmpty(), 1);
@@ -558,7 +515,7 @@ private slots:
     {
         QTemporaryDir dir;
         const QByteArray criteria = R"("criteria": {"a": {"trigger": "impossible"}})";
-        const QString mod = writePack(dir.path(), u"magic"_s,
+        const QString mod = QcTestPacks::writePack(dir.path(), u"magic"_s,
                                       {{u"advancement_tabs/spells.json"_s, R"({"name": "spells", "icon": "qtcraft:book", "order": 25})"},
                                        {u"lang/en.json"_s, R"({"advancement_tab.magic.spells": "Spells"})"},
                                        {u"advancements/first.json"_s, R"({"name": "first", "tab": "spells", "icon": "qtcraft:stick", )" + criteria + "}"},
@@ -566,7 +523,7 @@ private slots:
                                        {u"advancements/hot.json"_s, R"({"name": "hot", "parent": "qtcraft:enter_nether", "icon": "qtcraft:stick", )" + criteria + "}"},
                                        {u"advancements/lone.json"_s, R"({"name": "lone", "icon": "qtcraft:stick", )" + criteria + "}"},
                                        {u"advancements/lost.json"_s, R"({"name": "lost", "tab": "nowhere", "icon": "qtcraft:stick", )" + criteria + "}"}});
-        const Loaded loaded = load({mod});
+        const QcTestPacks::Loaded loaded = QcTestPacks::load({mod});
         const QcAdvancementCatalog &advancements = loaded.content->advancements();
         QCOMPARE(advancements.tabs()[2].name, u"magic:spells"_s);
         QCOMPARE(advancements.find(u"magic:first"_s)->tab, u"magic:spells"_s);
@@ -574,8 +531,8 @@ private slots:
         QCOMPARE(advancements.find(u"magic:hot"_s)->tab, u"qtcraft:nether"_s);
         QCOMPARE(advancements.find(u"magic:lone"_s)->tab, QcAdvancementTab::defaultTab());
         QCOMPARE(advancements.find(u"magic:lost"_s)->tab, QcAdvancementTab::defaultTab());
-        QVERIFY2(anyContains(loaded.warnings, u"advancement 'magic:lost': no tab 'magic:nowhere'"_s), qPrintable(loaded.warnings.join(u'\n')));
-        QVERIFY(!anyContains(loaded.warnings, u"advancement tab 'magic:spells'"_s));
+        QVERIFY2(QcTestPacks::anyContains(loaded.warnings, u"advancement 'magic:lost': no tab 'magic:nowhere'"_s), qPrintable(loaded.warnings.join(u'\n')));
+        QVERIFY(!QcTestPacks::anyContains(loaded.warnings, u"advancement tab 'magic:spells'"_s));
     }
 
     // Content without any tab (a mod set without the base game) gets the default tab.

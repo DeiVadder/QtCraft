@@ -15,7 +15,6 @@
 #include <QJsonObject>
 #include <QMap>
 #include <QPoint>
-#include <QRandomGenerator>
 #include <QScopeGuard>
 #include <QSet>
 #include <QTest>
@@ -270,16 +269,7 @@ class TestRivers : public QObject
 private:
     std::shared_ptr<const QcContentRegistry> m_content = QcTestUtil::loadContent();
     // The random seed of this run besides the fixed ones (decision E-846): QC_TEST_SEED if set.
-    const qint64 m_randomSeed = randomSeed();
-
-    static qint64 randomSeed()
-    {
-        bool ok = false;
-        const qint64 fixed = qEnvironmentVariable("QC_TEST_SEED").toLongLong(&ok);
-        const qint64 seed = ok ? fixed : static_cast<qint64>(QRandomGenerator::global()->generate() & 0x7fffffff);
-        qInfo("random seed %lld (set QC_TEST_SEED to repeat)", seed);
-        return seed;
-    }
+    const qint64 m_randomSeed = QcTestUtil::randomSeed();
 
     [[nodiscard]] QcBlockId id(const QString &name) const { return m_content->blockId(name).value_or(qcAirBlockId); }
 

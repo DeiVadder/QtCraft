@@ -8,7 +8,6 @@
 
 #include <QHash>
 #include <QMap>
-#include <QRandomGenerator>
 #include <QTest>
 
 #include <algorithm>
@@ -204,15 +203,10 @@ class TestNetherForests : public QObject
 private:
     std::shared_ptr<const QcContentRegistry> m_content = QcTestUtil::loadContent();
 
+    // The random seed of this run besides the fixed ones, drawn once for all tests (decision E-846).
     static qint64 randomSeed()
     {
-        static const qint64 seed = [] {
-            bool ok = false;
-            const qint64 fixed = qEnvironmentVariable("QC_TEST_SEED").toLongLong(&ok);
-            const qint64 drawn = ok ? fixed : static_cast<qint64>(QRandomGenerator::global()->generate());
-            qInfo("random seed %lld (set QC_TEST_SEED to repeat)", static_cast<long long>(drawn));
-            return drawn;
-        }();
+        static const qint64 seed = QcTestUtil::randomSeed();
         return seed;
     }
 

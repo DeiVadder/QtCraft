@@ -83,14 +83,11 @@ Usage: scripts/check-qml.py [--list] [--changed] [--max-function-lines N] [file 
   --self-test checks samples held in memory
 """
 
-import importlib.util
 import os
 import re
-import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE_BRANCH = os.environ.get("QC_BASE_BRANCH", "dev")
 RULES = ("long-function", "connections-write", "enum-list", "id-shadows-property", "unread-object-name", "raw-size",
          "on-property", "loader-item", "anchors-layout", "image-source-size", "pad-command-string",
          "mode-string", "screen-key", "input-check", "string-compare", "long-binding", "slot-literal",
@@ -189,16 +186,10 @@ INTERACTIVE = re.compile(r"(?:Button|Field|Switch|Slider|Dropdown|Choice|Check|C
                          r"|Slot|TextEdit|TextInput|Flickable|ListView|GridView)$")
 
 
-def load_module(name):
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"{name}.py")
-    spec = importlib.util.spec_from_file_location(name, path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-QC_CODE_LINES = load_module("qc_code_lines")
-QC_RATCHET = load_module("qc_ratchet")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import qc_code_lines as QC_CODE_LINES  # noqa: E402
+import qc_git_files  # noqa: E402
+import qc_ratchet as QC_RATCHET  # noqa: E402
 
 
 def matching(text, start):
@@ -707,14 +698,9 @@ def check_file(path, text, corpus, limit=FUNCTION_LINES):
     return kept
 
 
-def git_files(*arguments):
-    output = subprocess.run(["git", *arguments], cwd=ROOT, capture_output=True, text=True, check=False).stdout
-    return [line for line in output.split("\n") if line]
-
-
 def read_corpus():
     texts = {}
-    for path in git_files("ls-files", "--cached", "--others", "--exclude-standard", *READ_FOLDERS):
+    for path in qc_git_files.tree_files(*READ_FOLDERS):
         full = os.path.join(ROOT, path)
         if os.path.isfile(full) and os.path.getsize(full) < 2_000_000:
             try:
@@ -727,10 +713,7 @@ def read_corpus():
 
 def changed_files():
     """QML files below src/ changed against the base branch: committed, staged, unstaged and new."""
-    files = set(git_files("diff", "--name-only", f"{BASE_BRANCH}...HEAD"))
-    files |= set(git_files("diff", "--name-only", "HEAD"))
-    files |= set(git_files("ls-files", "--others", "--exclude-standard"))
-    return {path for path in files if path.startswith("src/") and path.endswith(".qml")}
+    return {path for path in qc_git_files.changed_files("src/") if path.endswith(".qml")}
 
 
 def main(arguments):

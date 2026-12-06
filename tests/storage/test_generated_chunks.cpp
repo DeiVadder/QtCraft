@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "common/core/QcWorldConstants.h"
+#include "fixtures/QcTestFiles.h"
 #include "fixtures/QcTestTerrainServer.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/core/QcServer.h"
@@ -34,20 +35,6 @@ QSet<QcChunkPos> indexOn(const QString &directory)
         QcTestUtil::failCase(u"The store in %1 does not open"_s.arg(directory));
     }
     return store.generated().chunks();
-}
-
-QByteArray readFile(const QString &path)
-{
-    QFile file(path);
-    return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
-}
-
-void writeFile(const QString &path, const QByteArray &content)
-{
-    QFile file(path);
-    if (!file.open(QIODevice::WriteOnly) || file.write(content) != content.size()) {
-        QcTestUtil::failCase(u"Cannot write %1"_s.arg(path));
-    }
 }
 
 // The payload of the bytes of an index file.
@@ -248,7 +235,7 @@ private slots:
     {
         QTemporaryDir dir;
         const QString file = QDir(dir.path()).filePath(QcGeneratedChunks::fileName.toString());
-        writeFile(file, "QCGC and then nothing that fits");
+        QcTestFiles::writeFile(file, "QCGC and then nothing that fits");
         {
             auto world = server(dir.path());
             const QString warnings = world->openWarnings().join(u'\n');
@@ -258,7 +245,7 @@ private slots:
             QVERIFY(world->save().has_value());
         }
         QVERIFY(QFile::exists(file + u".damaged"_s));
-        QCOMPARE(readFile(file + u".damaged"_s), QByteArray("QCGC and then nothing that fits"));
+        QCOMPARE(QcTestFiles::readFile(file + u".damaged"_s), QByteArray("QCGC and then nothing that fits"));
 
         // The world opened and saved again: a fresh index replaced the damaged one.
         QVERIFY(indexOn(dir.path()).contains({2, 2}));
@@ -270,16 +257,16 @@ private slots:
     {
         QTemporaryDir dir;
         const QString file = QDir(dir.path()).filePath(QcGeneratedChunks::fileName.toString());
-        writeFile(file, "damaged");
+        QcTestFiles::writeFile(file, "damaged");
         for (int attempt = 1; attempt <= QcSaveFile::maxDamagedCopies; ++attempt) {
-            writeFile(attempt == 1 ? file + u".damaged"_s : u"%1.damaged.%2"_s.arg(file).arg(attempt), "older copy");
+            QcTestFiles::writeFile(attempt == 1 ? file + u".damaged"_s : u"%1.damaged.%2"_s.arg(file).arg(attempt), "older copy");
         }
         QcChunkStore store(dir.path());
         QVERIFY(store.open().has_value());
         const QString warnings = store.openWarnings().join(u'\n');
         QVERIFY2(warnings.contains(u"are taken: the next save replaces the damaged file"_s), qPrintable(warnings));
-        QCOMPARE(readFile(file), QByteArray("damaged"));
-        QCOMPARE(readFile(file + u".damaged.16"_s), QByteArray("older copy"));
+        QCOMPARE(QcTestFiles::readFile(file), QByteArray("damaged"));
+        QCOMPARE(QcTestFiles::readFile(file + u".damaged.16"_s), QByteArray("older copy"));
     }
 
     // A newer build's index is left alone; this build keeps what it adds in its own file and reads
@@ -289,7 +276,7 @@ private slots:
         QTemporaryDir dir;
         const QString file = QDir(dir.path()).filePath(QcGeneratedChunks::fileName.toString());
         const QByteArray newer = QcSaveFile::bytes(QcGeneratedChunks::magic, QByteArray("whatever version 2 holds"), 2);
-        writeFile(file, newer);
+        QcTestFiles::writeFile(file, newer);
         {
             QcChunkStore store(dir.path());
             QVERIFY(store.open().has_value());
@@ -299,7 +286,7 @@ private slots:
             store.noteGenerated({4, 4});
             QVERIFY(store.commit({}).has_value());
         }
-        QCOMPARE(readFile(file), newer);
+        QCOMPARE(QcTestFiles::readFile(file), newer);
         QCOMPARE(indexOn(dir.path()), (QSet<QcChunkPos>{{4, 4}}));
         QVERIFY(!QFile::exists(file + u".damaged"_s));
     }
@@ -315,11 +302,11 @@ private slots:
         QVERIFY(store.commit({}).has_value());
 
         const QString file = QDir(dir.path()).filePath(QcGeneratedChunks::fileName.toString());
-        const QByteArray before = readFile(file);
+        const QByteArray before = QcTestFiles::readFile(file);
         QVERIFY(QDir(dir.path()).mkdir(u"save.journal"_s));
         store.noteGenerated({1, 1});
         QVERIFY(!store.commit({}).has_value());
-        QCOMPARE(readFile(file), before);
+        QCOMPARE(QcTestFiles::readFile(file), before);
         QVERIFY(!QFile::exists(file + u".next"_s));
         QVERIFY(QDir(dir.path()).rmdir(u"save.journal"_s));
         QCOMPARE(indexOn(dir.path()), (QSet<QcChunkPos>{{0, 0}}));

@@ -4,6 +4,7 @@
 #include "common/gameplay/QcMining.h"
 #include "common/physics/QcPhysics.h"
 #include "fixtures/QcServerTestFixture.h"
+#include "fixtures/QcTestArena.h"
 #include "server/mobs/QcInfestation.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
@@ -35,14 +36,7 @@ private:
         join();
         chat(u"/gamemode "_s + mode);
         loadAround(m_feet, 1);
-        for (int dx = -arena; dx <= arena; ++dx) {
-            for (int dz = -arena; dz <= arena; ++dz) {
-                m_server->world().setBlock(m_feet.offset(dx, -1, dz), id("qtcraft:stone"));
-                for (int dy = 0; dy <= 6; ++dy) {
-                    m_server->world().setBlock(m_feet.offset(dx, dy, dz), qcAirBlockId);
-                }
-            }
-        }
+        QcTestArena::lay(m_server->world(), m_feet, arena, id("qtcraft:stone"), 6);
         m_server->mobs().removeAll();
     }
 

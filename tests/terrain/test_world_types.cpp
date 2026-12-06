@@ -6,6 +6,7 @@
 #include "common/content/worldgen/QcWorldTypeParser.h"
 #include "common/protocol/QcInProcessTransport.h"
 #include "fixtures/QcRawClient.h"
+#include "fixtures/QcTestFiles.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/core/QcServer.h"
 #include "worldgen/generators/QcFlatGenerator.h"
@@ -135,15 +136,8 @@ private slots:
     void unknownFlatPresetBlocksWarn()
     {
         QTemporaryDir dir;
-        QVERIFY(QDir(dir.path()).mkpath(u"worldgen"_s));
-        QFile manifest(dir.filePath(u"pack.json"_s));
-        QVERIFY(manifest.open(QIODevice::WriteOnly));
-        manifest.write(R"({"id": "flatmod", "version": "1.0"})");
-        manifest.close();
-        QFile flat(dir.filePath(u"worldgen/flat.json"_s));
-        QVERIFY(flat.open(QIODevice::WriteOnly));
-        flat.write(R"({"preset": "bedrock,3*stone", "mobSpawning": true})");
-        flat.close();
+        QcTestFiles::writeFile(dir.filePath(u"pack.json"_s), R"({"id": "flatmod", "version": "1.0"})");
+        QcTestFiles::writeFile(dir.filePath(u"worldgen/flat.json"_s), R"({"preset": "bedrock,3*stone", "mobSpawning": true})");
 
         QcContentRegistry registry;
         const QString before = registry.worldgen().flatWorld().preset;

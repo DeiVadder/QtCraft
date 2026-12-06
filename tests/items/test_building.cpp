@@ -24,11 +24,6 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
-QJsonObject json(const char *text)
-{
-    return QJsonDocument::fromJson(QByteArray(text)).object();
-}
-
 // Base content plus a test block that needs a solid block below and is one itself, so that columns
 // of it fall apart one by one.
 std::shared_ptr<const QcContentRegistry> buildingContent()
@@ -168,7 +163,7 @@ private slots:
         const auto family = [](const char *tags) {
             const QByteArray text = QByteArray(R"({"name":"steps","kinds":["rock"],"tags":)") + tags
                                     + R"(,"block":{"shape":{"boxes":[[0,0,0,1,0.5,1]]}},"recipe":{"pattern":["##"],"key":{"#":"@"}}})";
-            return QcContentParser::parsePartFamily(json(text.constData()), u"m"_s);
+            return QcContentParser::parsePartFamily(QcTestUtil::json(text.constData()), u"m"_s);
         };
         const auto good = family(R"({"rock":["stones"]})");
         QVERIFY(good.has_value());
@@ -291,15 +286,15 @@ private slots:
                                   R"({"name":"basalt","textures":{"all":"basalt"}})",
                                   R"({"name":"crystal","render":"translucent","opaque":false,"textures":{"all":"crystal"}})",
                                   R"({"name":"basalt_steps","textures":{"all":"basalt"}})"}) {
-            QVERIFY(registry.registerBlock(*QcContentParser::parseBlock(json(block), u"m"_s)));
+            QVERIFY(registry.registerBlock(*QcContentParser::parseBlock(QcTestUtil::json(block), u"m"_s)));
         }
 
         registry.registerPartFamily(*QcContentParser::parsePartFamily(
-            json(R"({"name":"steps","suffix":"steps","kinds":["rock"],"hardness":0.5,"block":{"shape":{"boxes":[[0,0,0,1,0.5,1]]}},)"
+            QcTestUtil::json(R"({"name":"steps","suffix":"steps","kinds":["rock"],"hardness":0.5,"block":{"shape":{"boxes":[[0,0,0,1,0.5,1]]}},)"
                  "\"recipe\":{\"pattern\":[\"##\"],\"key\":{\"#\":\"@\"},\"count\":3},\"translations\":{\"en\":\"%1 steps\"}}"),
             u"m"_s));
         registry.registerPartFamily(*QcContentParser::parsePartFamily(
-            json(R"({"name":"posts","kinds":["rock"],"block":{"shape":{"boxes":[[0.25,0,0.25,0.75,1,0.75]]}},)"
+            QcTestUtil::json(R"({"name":"posts","kinds":["rock"],"block":{"shape":{"boxes":[[0.25,0,0.25,0.75,1,0.75]]}},)"
                  "\"recipe\":{\"pattern\":[\"#\",\"#\"],\"key\":{\"#\":\"@\"}}}"),
             u"m"_s));
 
@@ -308,7 +303,7 @@ private slots:
                                      R"({"name":"crystal","block":"crystal","kind":"rock"})",
                                      R"({"name":"wood","block":"marble","kind":"wood"})",
                                      R"({"name":"none","excluded":true,"blocks":["basalt"]})"}) {
-            registry.registerMaterial(*QcContentParser::parseMaterial(json(material), u"m"_s));
+            registry.registerMaterial(*QcContentParser::parseMaterial(QcTestUtil::json(material), u"m"_s));
         }
 
         registry.translations().add(u"en"_s, {{u"material.m.marble"_s, u"Marble"_s}});
@@ -347,23 +342,23 @@ private slots:
     {
         QcContentRegistry registry;
         for (const char *block : {R"({"name":"marble","textures":{"all":"marble"}})", R"({"name":"granite","textures":{"all":"granite"}})"}) {
-            QVERIFY(registry.registerBlock(*QcContentParser::parseBlock(json(block), u"m"_s)));
+            QVERIFY(registry.registerBlock(*QcContentParser::parseBlock(QcTestUtil::json(block), u"m"_s)));
         }
         registry.registerPartFamily(*QcContentParser::parsePartFamily(
-            json(R"({"name":"steps","kinds":["rock"],"block":{"shape":{"boxes":[[0,0,0,1,0.5,1]]}},)"
+            QcTestUtil::json(R"({"name":"steps","kinds":["rock"],"block":{"shape":{"boxes":[[0,0,0,1,0.5,1]]}},)"
                  "\"recipe\":{\"pattern\":[\"##\"],\"key\":{\"#\":\"@\"},\"count\":3}}"),
             u"m"_s));
         registry.registerPartFamily(*QcContentParser::parsePartFamily(
-            json(R"({"name":"posts","kinds":["rock"],"block":{"shape":{"boxes":[[0.25,0,0.25,0.75,1,0.75]]}},)"
+            QcTestUtil::json(R"({"name":"posts","kinds":["rock"],"block":{"shape":{"boxes":[[0.25,0,0.25,0.75,1,0.75]]}},)"
                  "\"recipe\":{\"pattern\":[\"#\",\"#\"],\"key\":{\"#\":\"@\"}}}"),
             u"m"_s));
         // A material of another pack ("o") leaves out a family of pack "m" by its full name.
-        registry.registerMaterial(*QcContentParser::parseMaterial(json(R"({"name":"marble","block":"m:marble","kind":"rock","exclude":["m:posts"]})"), u"o"_s));
-        registry.registerMaterial(*QcContentParser::parseMaterial(json(R"({"name":"granite","block":"m:granite","kind":"rock"})"), u"o"_s));
+        registry.registerMaterial(*QcContentParser::parseMaterial(QcTestUtil::json(R"({"name":"marble","block":"m:marble","kind":"rock","exclude":["m:posts"]})"), u"o"_s));
+        registry.registerMaterial(*QcContentParser::parseMaterial(QcTestUtil::json(R"({"name":"granite","block":"m:granite","kind":"rock"})"), u"o"_s));
 
         // A pack's own recipe under the name of a generated part is kept.
         registry.registerRecipe(*QcContentParser::parseRecipe(
-            json("{\"name\":\"granite_steps\",\"pattern\":[\"#\"],\"key\":{\"#\":\"m:marble\"},\"result\":{\"item\":\"o:granite_steps\",\"count\":7}}"),
+            QcTestUtil::json("{\"name\":\"granite_steps\",\"pattern\":[\"#\"],\"key\":{\"#\":\"m:marble\"},\"result\":{\"item\":\"o:granite_steps\",\"count\":7}}"),
             u"o"_s));
         const QStringList warnings = registry.finish();
         QVERIFY2(warnings.isEmpty(), qPrintable(warnings.join(u'\n')));

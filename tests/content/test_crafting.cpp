@@ -14,14 +14,9 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
-QJsonObject json(const char *text)
-{
-    return QJsonDocument::fromJson(QByteArray(text)).object();
-}
-
 QcRecipeDefinition recipe(const char *text)
 {
-    const auto parsed = QcContentParser::parseRecipe(json(text), u"t"_s);
+    const auto parsed = QcContentParser::parseRecipe(QcTestUtil::json(text), u"t"_s);
     if (!parsed) {
         QcTestUtil::failCase(QStringLiteral("recipe: %1").arg(parsed.error()));
         return {};

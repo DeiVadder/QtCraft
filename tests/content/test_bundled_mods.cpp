@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "fixtures/QcTestFiles.h"
 #include "worlds/QcBundledMods.h"
 #include "worlds/QcModLoader.h"
 
@@ -14,20 +15,6 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
-void writeText(const QString &path, const QByteArray &text)
-{
-    QDir().mkpath(QFileInfo(path).path());
-    QFile file(path);
-    QVERIFY(file.open(QIODevice::WriteOnly));
-    file.write(text);
-}
-
-QByteArray readAll(const QString &path)
-{
-    QFile file(path);
-    return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
-}
-
 // Relative path and SHA-256 of every regular file below `root`, sorted.
 QStringList fingerprint(const QString &root)
 {
@@ -39,7 +26,7 @@ QStringList fingerprint(const QString &root)
         if (relative.startsWith(u'.') || relative.contains(u"/."_s)) {
             continue;
         }
-        entries.append(relative + u' ' + QString::fromLatin1(QCryptographicHash::hash(readAll(path), QCryptographicHash::Sha256).toHex()));
+        entries.append(relative + u' ' + QString::fromLatin1(QCryptographicHash::hash(QcTestFiles::readFile(path), QCryptographicHash::Sha256).toHex()));
     }
 
     entries.sort();
@@ -159,12 +146,12 @@ private slots:
 #endif
         QTemporaryDir dir;
         const QString source = dir.filePath(u"bundle"_s);
-        writeText(source + u"/one/pack.json"_s, R"({"id": "one", "name": "One", "version": "1.0.0"})");
-        writeText(source + u"/one/blocks/a.json"_s, "{}");
-        writeText(source + u"/one/.DS_Store"_s, "x");
-        writeText(dir.filePath(u"outside.txt"_s), "secret");
+        QcTestFiles::writeFile(source + u"/one/pack.json"_s, R"({"id": "one", "name": "One", "version": "1.0.0"})");
+        QcTestFiles::writeFile(source + u"/one/blocks/a.json"_s, "{}");
+        QcTestFiles::writeFile(source + u"/one/.DS_Store"_s, "x");
+        QcTestFiles::writeFile(dir.filePath(u"outside.txt"_s), "secret");
         QVERIFY(QFile::link(dir.filePath(u"outside.txt"_s), source + u"/one/blocks/leak.json"_s));
-        writeText(source + u"/notes/readme.txt"_s, "no manifest");
+        QcTestFiles::writeFile(source + u"/notes/readme.txt"_s, "no manifest");
         QVERIFY(QFile::link(source + u"/one"_s, source + u"/linked"_s));
 
         // A real folder whose manifest is a link.
@@ -173,7 +160,7 @@ private slots:
 
         // A folder of the player with a similar name stays untouched.
         const QString mods = dir.filePath(u"data/mods"_s);
-        writeText(mods + u".installing/mine/pack.json"_s, "{}");
+        QcTestFiles::writeFile(mods + u".installing/mine/pack.json"_s, "{}");
 
         const QcResult<QStringList> installed = QcBundledMods::installDisabled(source, mods);
         QVERIFY2(installed, qPrintable(installed ? QString() : installed.error()));
@@ -185,7 +172,7 @@ private slots:
         QCOMPARE(fingerprint(mods + u"/one"_s), fingerprint(source + u"/one"_s).filter(u"a.json"_s) + fingerprint(source + u"/one"_s).filter(u"pack.json"_s));
         QVERIFY(!QFileInfo::exists(mods + u"/one/blocks/leak.json"_s));
         QVERIFY(!QFileInfo::exists(mods + u"/one/.DS_Store"_s));
-        QCOMPARE(readAll(mods + u".installing/mine/pack.json"_s), QByteArray("{}"));
+        QCOMPARE(QcTestFiles::readFile(mods + u".installing/mine/pack.json"_s), QByteArray("{}"));
         QVERIFY(stagingFolders(mods).isEmpty());
     }
 
@@ -204,9 +191,9 @@ private slots:
     {
         QTemporaryDir dir;
         const QString source = dir.filePath(u"bundle"_s);
-        writeText(source + u"/big/pack.json"_s, R"({"id": "big", "name": "Big", "version": "1.0.0"})");
+        QcTestFiles::writeFile(source + u"/big/pack.json"_s, R"({"id": "big", "name": "Big", "version": "1.0.0"})");
         for (int i = 0; i < QcBundledMods::maxFiles; ++i) {
-            writeText(source + u"/big/blocks/b%1.json"_s.arg(i), "{}");
+            QcTestFiles::writeFile(source + u"/big/blocks/b%1.json"_s.arg(i), "{}");
         }
 
         const QString mods = dir.filePath(u"mods"_s);
@@ -221,20 +208,20 @@ private slots:
     {
         QTemporaryDir dir;
         const QString source = dir.filePath(u"bundle"_s);
-        writeText(source + u"/deep/pack.json"_s, R"({"id": "deep", "name": "Deep", "version": "1.0.0"})");
+        QcTestFiles::writeFile(source + u"/deep/pack.json"_s, R"({"id": "deep", "name": "Deep", "version": "1.0.0"})");
 
         // maxDepth folders below the mod folder are copied, one more is refused.
         QString allowed = source + u"/deep"_s;
         for (int level = 0; level < QcBundledMods::maxDepth; ++level) {
             allowed += u"/d"_s;
         }
-        writeText(allowed + u"/file.json"_s, "{}");
+        QcTestFiles::writeFile(allowed + u"/file.json"_s, "{}");
         const QString mods = dir.filePath(u"mods"_s);
         const QcResult<QStringList> installed = QcBundledMods::installDisabled(source, mods);
         QVERIFY2(installed, qPrintable(installed ? QString() : installed.error()));
         QCOMPARE(*installed, QStringList{u"deep"_s});
 
-        writeText(allowed + u"/d/file.json"_s, "{}");
+        QcTestFiles::writeFile(allowed + u"/d/file.json"_s, "{}");
         const QString second = dir.filePath(u"second"_s);
         const QcResult<QStringList> refused = QcBundledMods::installDisabled(source, second);
         QVERIFY(!refused);

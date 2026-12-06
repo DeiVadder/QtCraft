@@ -49,6 +49,16 @@ public:
         return m_process.waitForStarted(defaultTimeoutMs);
     }
 
+    // Starts the bot on `port` and waits until it stands in the world; a bot that does not start or
+    // get ready fails the running test case with its answer and error output.
+    void joinAndWait(const QString &program, quint16 port)
+    {
+        QVERIFY(start(program, port));
+        const QJsonObject ready = request(QJsonObject{{QStringLiteral("cmd"), QStringLiteral("waitUntilReady")}});
+        QVERIFY2(ready.value(QStringLiteral("ok")).toBool(),
+                 qPrintable(QString::fromUtf8(QJsonDocument(ready).toJson(QJsonDocument::Compact)) + errorOutput()));
+    }
+
     int send(QJsonObject request)
     {
         const int id = ++m_nextId;
@@ -139,3 +149,21 @@ private:
     QHash<int, QJsonObject> m_responses;
     int m_nextId = 0;
 };
+
+// Requests to a bot and its answers in failure messages.
+namespace QcBotRequests {
+
+// The control-interface request `name` with `arguments`.
+inline QJsonObject command(const QString &name, QJsonObject arguments = {})
+{
+    arguments.insert(QStringLiteral("cmd"), name);
+    return arguments;
+}
+
+// `response` as one line of JSON, for failure messages.
+inline QString describe(const QJsonObject &response)
+{
+    return QString::fromUtf8(QJsonDocument(response).toJson(QJsonDocument::Compact));
+}
+
+} // namespace QcBotRequests

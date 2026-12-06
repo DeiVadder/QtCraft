@@ -240,10 +240,7 @@ private slots:
         QcRawClient client(std::move(clientEnd));
         client.hello(u"Viewer"_s);
         QcTestUtil::pump();
-        for (int i = 0; i < 10; ++i) {
-            server.tick();
-            QcTestUtil::pump();
-        }
+        QcTestUtil::ticks(server, 10);
         for (const auto &[x, z] : {std::pair{8, 2}, {10, 2}, {11, 10}}) {
             const QcBlockEntities::Container *dispenser = server.blockEntities().container(temple->toWorld(QcBlockPos{x, 1, z}));
             QVERIFY(dispenser && std::ranges::any_of(dispenser->stacks, [](const QcItemStack &stack) { return !stack.isEmpty(); }));
@@ -251,20 +248,14 @@ private slots:
         const QcBlockPos door = temple->toWorld(QcBlockPos{4, 1, 4});
         QCOMPARE(m_content->block(*server.world().blockAt(door)).name, u"qtcraft:mossy_cobblestone"_s);
         QVERIFY(server.systems().circuits.use(temple->toWorld(QcBlockPos{6, 1, 3})));
-        for (int i = 0; i < 12; ++i) {
-            server.tick();
-            QcTestUtil::pump();
-        }
+        QcTestUtil::ticks(server, 12);
         QCOMPARE(*server.world().blockAt(door), qcAirBlockId);
 
         // The witch: confined in her hut, still inside after a while.
         const QcCreatureKindId witchType = *m_content->mobKind(u"qtcraft:witch"_s);
         server.world().loadChunk(hut->origin().chunk());
         server.world().loadChunk(hut->toWorld(QcBlockPos{8, 0, 10}).chunk());
-        for (int i = 0; i < 100; ++i) {
-            server.tick();
-            QcTestUtil::pump();
-        }
+        QcTestUtil::ticks(server, 100);
         const auto witch = std::ranges::find_if(server.mobs().mobs(), [&](const QcCreature &mob) {
             const QcBlockPos at = QcPhysics::blockContaining(mob.motion.position);
             return mob.type == witchType && at.x >= hut->origin().x && at.x < hut->origin().x + hut->sizeX() && at.z >= hut->origin().z
