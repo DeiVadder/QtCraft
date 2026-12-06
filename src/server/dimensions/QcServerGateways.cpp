@@ -15,15 +15,6 @@
 #include <algorithm>
 #include <cmath>
 
-namespace {
-
-QcBlockPos cellAt(const QcVec3 &point)
-{
-    return {static_cast<int>(std::floor(point.x)), static_cast<int>(std::floor(point.y)), static_cast<int>(std::floor(point.z))};
-}
-
-} // namespace
-
 QcServerGateways::QcServerGateways(QcServerState &state, QcServerBlocks &blocks)
     : m_state(state)
     , m_blocks(blocks)
@@ -50,8 +41,8 @@ std::optional<QcBlockPos> QcServerGateways::gatewayAt(const QcVec3 &position, do
 {
     // The cells the body touches, grown by touchMargin.
     const double half = width / 2.0 + touchMargin;
-    const QcBlockPos low = cellAt({position.x - half, position.y - touchMargin, position.z - half});
-    const QcBlockPos high = cellAt({position.x + half, position.y + height + touchMargin, position.z + half});
+    const QcBlockPos low = QcPhysics::blockContaining({position.x - half, position.y - touchMargin, position.z - half});
+    const QcBlockPos high = QcPhysics::blockContaining({position.x + half, position.y + height + touchMargin, position.z + half});
     for (int y = low.y; y <= high.y; ++y) {
         for (int x = low.x; x <= high.x; ++x) {
             for (int z = low.z; z <= high.z; ++z) {
@@ -190,10 +181,10 @@ std::optional<QcBlockPos> QcServerGateways::exitOf(QcBlockPos gateway)
     }
 
     const QcVec3 point = tentativeExit(gateway);
-    std::optional<QcBlockPos> ground = groundIn(*m_state.world().loadChunk(cellAt(point).chunk()));
+    std::optional<QcBlockPos> ground = groundIn(*m_state.world().loadChunk(QcPhysics::blockContaining(point).chunk()));
     if (!ground) {
         // The role model's end island where the far end finds no land.
-        const QcBlockPos top = cellAt({point.x + 0.5, static_cast<double>(QcEndGateways::height), point.z + 0.5});
+        const QcBlockPos top = QcPhysics::blockContaining({point.x + 0.5, static_cast<double>(QcEndGateways::height), point.z + 0.5});
         build(QcEndGateways::island(top, static_cast<quint64>(m_state.info().seed), *island));
         ground = top;
     }
@@ -236,7 +227,7 @@ QcVec3 QcServerGateways::tentativeExit(QcBlockPos gateway)
 
 bool QcServerGateways::emptyAt(const QcVec3 &point)
 {
-    const std::shared_ptr<const QcChunk> chunk = m_state.world().loadChunk(cellAt(point).chunk());
+    const std::shared_ptr<const QcChunk> chunk = m_state.world().loadChunk(QcPhysics::blockContaining(point).chunk());
     for (int section = 0; chunk && section < QcWorld::sectionCount; ++section) {
         if (!chunk->section(section).isEmpty()) {
             return false;

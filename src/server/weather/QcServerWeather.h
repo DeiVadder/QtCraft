@@ -131,8 +131,8 @@ private:
     // The biomes of the columns of a dimension (the generators differ); null for none.
     struct Climates
     {
-        QHash<quint64, const QcBiomeDefinition *> biomes;
-        QHash<quint64, const QcBiomeDefinition *> olderBiomes;
+        QHash<qint64, const QcBiomeDefinition *> biomes;
+        QHash<qint64, const QcBiomeDefinition *> olderBiomes;
     };
     // Of the current dimension.
     Climates &here() const;

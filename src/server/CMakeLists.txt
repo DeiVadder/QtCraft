@@ -89,6 +89,7 @@ target_sources(qc_server PRIVATE
 )
 target_sources(qc_server PRIVATE
     chunks/QcBlockIndex.h chunks/QcBlockIndex.cpp
+    chunks/QcChunkFiled.h
     chunks/QcChunkGroups.h chunks/QcChunkGroups.cpp
     chunks/QcChunkLinks.h chunks/QcChunkLinks.cpp
     chunks/QcChunkLoaders.h chunks/QcChunkLoaders.cpp
@@ -413,6 +414,7 @@ target_sources(qc_server PRIVATE
     storage/QcGeneratedChunks.h storage/QcGeneratedChunks.cpp
     storage/QcHangingCodec.h storage/QcHangingCodec.cpp
     storage/QcItemDataCodec.h storage/QcItemDataCodec.cpp
+    storage/QcItemEntityEntries.h
     storage/QcLoadWarnings.h
     storage/QcMinecartCodec.h storage/QcMinecartCodec.cpp
     storage/QcPlayerRecords.h storage/QcPlayerRecords.cpp

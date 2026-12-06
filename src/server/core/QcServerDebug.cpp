@@ -3,6 +3,7 @@
 
 #include "server/core/QcServerDebug.h"
 
+#include "common/physics/QcPhysics.h"
 #include "server/blocks/QcBlockUpdateQueue.h"
 #include "server/chunks/QcChunkLoading.h"
 #include "server/core/QcServerClient.h"
@@ -74,8 +75,7 @@ QcMsg::ServerDebug QcServerDebug::build(const QcServerClient &client) const
     message.fallingBlocks = static_cast<quint32>(m_state.entities().fallingBlocks().all().size());
     message.pendingBlockUpdates = static_cast<quint32>(m_updates.pendingPlayerCount() + m_updates.pendingCommandCount());
     message.waitingBlockUpdates = static_cast<quint32>(m_updates.waitingCount());
-    const QcVec3 &feet = client.motion.position;
-    const QcBlockPos at{static_cast<int>(std::floor(feet.x)), static_cast<int>(std::floor(feet.y)), static_cast<int>(std::floor(feet.z))};
+    const QcBlockPos at = QcPhysics::blockContaining(client.motion.position);
     message.biome = m_state.world().generator().biomeAtBlock(at).left(QcMsg::ServerDebug::maxTextLength);
     message.worldType = m_state.config().generator.left(QcMsg::ServerDebug::maxTextLength);
 

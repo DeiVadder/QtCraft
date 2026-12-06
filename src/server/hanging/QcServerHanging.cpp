@@ -67,9 +67,7 @@ bool QcServerHanging::place(QcServerClient &client, const QcMsg::UseItem &messag
         return true;
     }
 
-    if (!client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-    }
+    client.consumeHeldItem();
     m_sounds.play(placeSound, spawned->motion.position);
     m_inventory.send(client);
     return true;
@@ -124,9 +122,7 @@ void QcServerHanging::useFrame(QcServerClient &client, quint32 id)
     }
     frame.held = held.withCount(1);
     frame.hanging.rotation = 0;
-    if (!client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-    }
+    client.consumeHeldItem();
     m_sounds.play(QString::fromLatin1(QcSoundKeys::armourEquip), frame.motion.position);
     changed(frame);
     m_inventory.send(client);

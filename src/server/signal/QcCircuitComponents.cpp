@@ -54,15 +54,22 @@ const QcSignalDefinition &QcCircuitComponents::definition(QcBlockId block) const
     return table().content().block(block).signal;
 }
 
-void QcCircuitComponents::react(QcBlockPos pos, QcCircuitPlan &plan)
+std::optional<QcBlockId> QcCircuitComponents::visit(QcBlockPos pos, QcCircuitPlan &plan) const
 {
     const std::optional<QcBlockId> block = m_context.power.blockAt(pos);
+    if (block) {
+        plan.addWork(1);
+    }
+    return block;
+}
+
+void QcCircuitComponents::react(QcBlockPos pos, QcCircuitPlan &plan)
+{
+    const std::optional<QcBlockId> block = visit(pos, plan);
     if (!block) {
         return;
     }
-
     const QcSignalState &state = table().at(*block);
-    plan.addWork(1);
     switch (state.kind) {
     case QcSignalKind::Torch:
         reactTorch(pos, state, plan);
@@ -119,13 +126,11 @@ void QcCircuitComponents::react(QcBlockPos pos, QcCircuitPlan &plan)
 
 void QcCircuitComponents::scheduled(QcBlockPos pos, QcCircuitPlan &plan)
 {
-    const std::optional<QcBlockId> block = m_context.power.blockAt(pos);
+    const std::optional<QcBlockId> block = visit(pos, plan);
     if (!block) {
         return;
     }
-
     const QcSignalState &state = table().at(*block);
-    plan.addWork(1);
     switch (state.kind) {
     case QcSignalKind::Torch:
         switchTorch(pos, *block, state, plan);
@@ -251,11 +256,11 @@ bool QcCircuitComponents::repeaterLocked(QcBlockPos pos, QcSignalState state) co
         return false;
     }
 
-    for (const QcBlockFace side : {leftOf(*state.facing), QcBlockRules::opposite(leftOf(*state.facing))}) {
+    for (const QcBlockFace side : {leftOf(*state.facing), qcOppositeFace(leftOf(*state.facing))}) {
         const QcSignalState &neighbour = m_context.power.at(qcNeighbour(pos, side));
         // Powered repeaters and comparators pointing at the side lock it (as in the reference).
         const bool diode = neighbour.kind == QcSignalKind::Repeater || neighbour.kind == QcSignalKind::Comparator;
-        if (diode && neighbour.power > 0 && neighbour.facing == QcBlockRules::opposite(side)) {
+        if (diode && neighbour.power > 0 && neighbour.facing == qcOppositeFace(side)) {
             return true;
         }
     }
@@ -272,7 +277,7 @@ void QcCircuitComponents::reactRepeater(QcBlockPos pos, QcBlockId block, QcSigna
         return;
     }
 
-    const bool input = m_context.power.inputFrom(pos, QcBlockRules::opposite(*state.facing)) > 0;
+    const bool input = m_context.power.inputFrom(pos, qcOppositeFace(*state.facing)) > 0;
     if (input != state.on && !m_context.entities.schedule().contains(pos)) {
         plan.schedule(pos, state.delay * repeaterStepTicks, Priority::Diode);
     }
@@ -286,7 +291,7 @@ void QcCircuitComponents::switchRepeater(QcBlockPos pos, QcBlockId block, QcSign
 
     // As in the reference: an unpowered repeater always turns on for at least its delay, so short
     // pulses come out stretched to the delay.
-    const bool input = m_context.power.inputFrom(pos, QcBlockRules::opposite(*state.facing)) > 0;
+    const bool input = m_context.power.inputFrom(pos, qcOppositeFace(*state.facing)) > 0;
     if (state.on && !input) {
         plan.write(pos, table().withFlag(block, u"powered"_s, false));
     } else if (!state.on) {
@@ -402,7 +407,7 @@ void QcCircuitComponents::reactHead(QcBlockPos pos, QcSignalState state, QcCircu
     }
 
     // A head belongs to the extended piston behind it; alone it vanishes.
-    const QcBlockPos basePos = qcNeighbour(pos, QcBlockRules::opposite(*state.facing));
+    const QcBlockPos basePos = qcNeighbour(pos, qcOppositeFace(*state.facing));
     const QcSignalState &base = m_context.power.at(basePos);
     const bool held = base.kind == QcSignalKind::Piston && base.on && base.facing == state.facing;
     if (!held && m_context.power.blockAt(basePos)) {
@@ -445,7 +450,7 @@ int QcCircuitComponents::backInput(QcBlockPos pos, QcBlockFace back) const
 int QcCircuitComponents::sideInput(QcBlockPos pos, QcBlockFace side) const
 {
     const QcSignalState &neighbour = m_context.power.at(qcNeighbour(pos, side));
-    const QcBlockFace towards = QcBlockRules::opposite(side);
+    const QcBlockFace towards = qcOppositeFace(side);
     switch (neighbour.kind) {
     case QcSignalKind::Dust:
     // The Signal Dust block feeds a side with its full strength, like the role model's (decision E-887).
@@ -465,9 +470,9 @@ int QcCircuitComponents::comparatorOutput(QcBlockPos pos, QcSignalState state) c
         return 0;
     }
 
-    const int back = backInput(pos, QcBlockRules::opposite(*state.facing));
+    const int back = backInput(pos, qcOppositeFace(*state.facing));
     const QcBlockFace left = leftOf(*state.facing);
-    const int side = std::max(sideInput(pos, left), sideInput(pos, QcBlockRules::opposite(left)));
+    const int side = std::max(sideInput(pos, left), sideInput(pos, qcOppositeFace(left)));
     if (state.subtract) {
         return std::max(0, back - side);
     }

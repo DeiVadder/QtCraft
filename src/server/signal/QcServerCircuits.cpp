@@ -405,7 +405,7 @@ void QcServerCircuits::Collected::addObservers(QcBlockPos pos, const QcServerWor
     for (const QcBlockFace face : qcAllBlockFaces) {
         const QcBlockPos next = qcNeighbour(pos, face);
         const QcSignalState &state = table.at(world.blockAt(next).value_or(qcAirBlockId));
-        if (state.kind == QcSignalKind::Observer && state.facing == QcBlockRules::opposite(face)) {
+        if (state.kind == QcSignalKind::Observer && state.facing == qcOppositeFace(face)) {
             observers.push_back(next);
         }
     }

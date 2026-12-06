@@ -5,9 +5,9 @@
 
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/physics/QcPhysics.h"
-#include "common/protocol/QcStreamLimits.h"
 #include "server/storage/QcComponentFrames.h"
 #include "server/storage/QcEntityCodec.h"
+#include "server/storage/QcItemEntityEntries.h"
 #include "server/storage/QcSaveFile.h"
 #include "server/storage/QcStackReader.h"
 
@@ -48,24 +48,7 @@ public:
 
     [[nodiscard]] std::optional<QList<Entry>> read()
     {
-        QList<Entry> entries;
-        if (m_stream.atEnd()) {
-            return entries;
-        }
-        const std::optional<quint32> count = QcStreamLimits::readCount(m_stream, QcEntityCodec::maxPerChunk);
-        if (!count) {
-            return std::nullopt;
-        }
-        for (quint32 i = 0; i < *count; ++i) {
-            const std::optional<std::optional<Entry>> entry = readEntry();
-            if (!entry) {
-                return std::nullopt;
-            }
-            if (*entry) {
-                entries.append(**entry);
-            }
-        }
-        return entries;
+        return QcItemEntityEntries::read<QcHangingEntity>(m_stream, [this] { return readEntry(); });
     }
 
 private:
@@ -152,28 +135,18 @@ namespace QcHangingCodec {
 
 void write(QDataStream &stream, const QList<Entry> &hangings, const QcContentRegistry &content)
 {
-    if (hangings.isEmpty()) {
-        return;
-    }
-    stream << static_cast<quint32>(hangings.size());
-    for (const auto &[hanging, order] : hangings) {
-        stream << hanging.item << order;
+    QcItemEntityEntries::write(stream, hangings, Component::Hanging, [&content](QDataStream &out, const QcHangingEntity &hanging) {
         QString motif;
         if (const std::optional<QcItemId> item = content.itemId(hanging.item)) {
             if (const std::optional<QcHangingDefinition> &hangs = content.item(*item).hangs) {
                 motif = hangs->motifs.value(hanging.hanging.motif).name;
             }
         }
-        QcComponentFrames::Writer components(stream, hanging.kept.components);
-        components.add(static_cast<quint16>(Component::Hanging), QcEntityCodec::kindVersion, [&](QDataStream &out) {
-            const QcBlockPos cell = hanging.hanging.cell;
-            out << static_cast<quint8>(hanging.hanging.type) << static_cast<quint8>(hanging.hanging.face) << static_cast<qint32>(cell.x)
-                << static_cast<qint32>(cell.y) << static_cast<qint32>(cell.z) << motif
-                << hanging.hanging.rotation;
-            QcSaveFile::writeStack(out, hanging.held, content);
-        });
-        components.finish();
-    }
+        const QcBlockPos cell = hanging.hanging.cell;
+        out << static_cast<quint8>(hanging.hanging.type) << static_cast<quint8>(hanging.hanging.face) << static_cast<qint32>(cell.x)
+            << static_cast<qint32>(cell.y) << static_cast<qint32>(cell.z) << motif << hanging.hanging.rotation;
+        QcSaveFile::writeStack(out, hanging.held, content);
+    });
 }
 
 [[nodiscard]] std::optional<QList<Entry>> read(QDataStream &stream, QcChunkPos chunk, const QcContentRegistry &content, QcLoadWarnings &warnings)

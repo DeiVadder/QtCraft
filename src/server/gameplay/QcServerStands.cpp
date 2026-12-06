@@ -104,9 +104,7 @@ bool QcServerStands::place(QcServerClient &client, const QcMsg::UseItem &message
         return true;
     }
 
-    if (!client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-    }
+    client.consumeHeldItem();
     m_sounds.play(placeSound, stand.motion.position);
     m_inventory.send(client);
     return true;
@@ -150,10 +148,7 @@ void QcServerStands::changed(const QcArmourStand &stand)
 
 bool QcServerStands::canReach(const QcServerClient &client, const QcArmourStand &stand) const
 {
-    const QcAabb body = QcArmourStandManager::bodyOf(stand);
-    const QcVec3 eye = QcLineOfSight::eyeOf(client);
-    const QcVec3 centre = (body.min + body.max) * 0.5;
-    return !client.dead && (centre - eye).length() <= QcServerCombat::attackReach + 1.0 && QcLineOfSight::canSee(m_state.world(), client, body);
+    return QcLineOfSight::canTouch(m_state.world(), client, QcLineOfSight::eyeOf(client), QcArmourStandManager::bodyOf(stand));
 }
 
 std::optional<double> QcServerStands::aimedHeight(const QcServerClient &client, const QcArmourStand &stand) const

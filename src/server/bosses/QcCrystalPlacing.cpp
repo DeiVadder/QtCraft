@@ -34,9 +34,7 @@ bool QcCrystalPlacing::place(QcServerClient &client, const QcMsg::UseItem &messa
     }
 
     m_state.entities().creatures().spawn(*kind, {feet.x + 0.5, static_cast<double>(feet.y), feet.z + 0.5}, m_state.entities().newId());
-    if (!client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-    }
+    client.consumeHeldItem();
     m_inventory.send(client);
     if (!m_state.current().definition().boss.isEmpty()) {
         m_state.current().fight().askRevival();

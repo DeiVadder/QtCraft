@@ -51,7 +51,7 @@ void QcTripwires::setFlag(QcCircuitPlan &plan, QcBlockPos pos, const QString &pr
 QcTripwires::Line QcTripwires::lineOf(QcBlockPos hook, QcBlockFace facing, int reach) const
 {
     Line line{hook, std::nullopt, {}, false};
-    const QcBlockFace along = QcBlockRules::opposite(facing);
+    const QcBlockFace along = qcOppositeFace(facing);
     QcBlockPos cell = hook;
     for (int step = 0; step <= reach; ++step) {
         cell = qcNeighbour(cell, along);
@@ -148,7 +148,7 @@ void QcTripwires::removed(QcBlockPos pos, QcBlockId before, QcCircuitPlan &plan)
     const QcSignalState &was = m_power.table().at(before);
     if (was.kind == QcSignalKind::Hook && was.facing) {
         // The wires of a hook that is gone hang loose; its partner sees the broken line.
-        const QcBlockFace along = QcBlockRules::opposite(*was.facing);
+        const QcBlockFace along = qcOppositeFace(*was.facing);
         const Line loose = lineOf(pos, *was.facing, QcSignalDefinition::maxWireReach);
         for (const QcBlockPos &wire : loose.wires) {
             setFlag(plan, wire, attachedName, false);

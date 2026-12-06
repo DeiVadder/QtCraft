@@ -217,7 +217,7 @@ void QcBlockUpdateQueue::handleLoadedChunks()
             const QcChunkPos neighbour{chunk.x + offset.dx, chunk.z + offset.dz};
             if (m_state.world().chunk(neighbour)) {
                 queueBorderUpdates(chunk, side);
-                queueBorderUpdates(neighbour, QcBlockRules::opposite(side));
+                queueBorderUpdates(neighbour, qcOppositeFace(side));
             }
         }
 

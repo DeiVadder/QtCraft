@@ -3,6 +3,7 @@
 
 #include "server/minecarts/QcMinecartCollisions.h"
 
+#include "common/core/QcIntMath.h"
 #include "common/physics/QcPhysics.h"
 #include "server/minecarts/QcMinecartManager.h"
 #include "server/minecarts/QcMinecartMotion.h"
@@ -21,11 +22,6 @@ namespace {
 constexpr int sharedRounds = 16;
 // Closer than this along their line counts as not closer (rounding).
 constexpr double closingTolerance = 1e-9;
-
-qint64 columnKey(int x, int z)
-{
-    return (static_cast<qint64>(x) << 32) ^ static_cast<qint64>(static_cast<quint32>(z));
-}
 
 QcVec3 centreOf(const QcAabb &box)
 {
@@ -101,7 +97,7 @@ QList<Pair> touching(const QList<QcMinecart> &carts, const QcRails::Table &rails
     for (qsizetype i = 0; i < carts.size(); ++i) {
         if (!carts[i].dormant) {
             const QcBlockPos at = QcPhysics::blockContaining(carts[i].motion.position);
-            columns[columnKey(at.x, at.z)].append(i);
+            columns[qcXzKey(at.x, at.z)].append(i);
         }
     }
 
@@ -114,7 +110,7 @@ QList<Pair> touching(const QList<QcMinecart> &carts, const QcRails::Table &rails
         const QcBlockPos at = QcPhysics::blockContaining(carts[i].motion.position);
         const auto overlapping = [&](qsizetype j) { return j > i && box.intersects(QcMinecartManager::bodyOf(carts[j])); };
         for (int column = 0; column < 9; ++column) {
-            const QList<qsizetype> near = columns.value(columnKey(at.x + column % 3 - 1, at.z + column / 3 - 1));
+            const QList<qsizetype> near = columns.value(qcXzKey(at.x + column % 3 - 1, at.z + column / 3 - 1));
             for (const qsizetype j : near | std::views::filter(overlapping)) {
                 const std::optional<QcVec3> line = horizontalDirection(carts[i].motion.position, carts[j].motion.position);
                 pairs.append({i, j, line ? *line : sameSpotLine(carts[i], carts[j], rails, world)});

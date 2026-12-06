@@ -135,8 +135,6 @@ void QcPetCare::tame(QcEntities &entities, const QcContentRegistry &content, QcC
 
 void QcPetCare::consume(QcServerClient &client)
 {
-    if (!client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-    }
+    client.consumeHeldItem();
     m_inventory.send(client);
 }

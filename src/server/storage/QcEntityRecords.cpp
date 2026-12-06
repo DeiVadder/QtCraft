@@ -46,6 +46,17 @@ private:
     // transient projectiles (fishing bobbers, decision E-503) are never saved.
     template<typename Wanted>
     void addObjects(const QcEntities &entities, Wanted wanted);
+    // Adds the entities of `all` that `wanted` accepts to the list `list` of their records, in
+    // the order of their ids.
+    template<typename Range, typename Entry, typename Wanted>
+    void addEach(const Range &all, QList<QcEntityRecord::Ordered<Entry>> QcEntityRecord::*list, Wanted wanted)
+    {
+        for (const Entry &entity : all) {
+            if (const QcChunkPos chunk = QcEntities::chunkOf(entity); wanted(chunk)) {
+                (recordOf(chunk).*list).append({entity, entity.id});
+            }
+        }
+    }
 
     // The record of `chunk`, made on first use.
     QcEntityRecord &recordOf(QcChunkPos chunk)
@@ -61,36 +72,16 @@ private:
 template<typename Wanted>
 void RecordCollector::addObjects(const QcEntities &entities, Wanted wanted)
 {
-    for (const QcArmourStand &stand : entities.stands().stands()) {
-        if (const QcChunkPos chunk = QcEntities::chunkOf(stand); wanted(chunk)) {
-            recordOf(chunk).stands.append({stand, stand.id});
-        }
-    }
-    for (const QcMinecart &cart : entities.minecarts().all()) {
-        if (const QcChunkPos chunk = QcEntities::chunkOf(cart); wanted(chunk)) {
-            recordOf(chunk).minecarts.append({cart, cart.id});
-        }
-    }
-    for (const QcExperienceOrb &orb : entities.orbs().orbs()) {
-        if (const QcChunkPos chunk = QcEntities::chunkOf(orb); wanted(chunk)) {
-            recordOf(chunk).orbs.append({orb, orb.id});
-        }
-    }
+    addEach(entities.stands().stands(), &QcEntityRecord::stands, wanted);
+    addEach(entities.minecarts().all(), &QcEntityRecord::minecarts, wanted);
+    addEach(entities.orbs().orbs(), &QcEntityRecord::orbs, wanted);
     for (const QcProjectile &shot : entities.projectiles().all()) {
         if (const QcChunkPos chunk = QcEntities::chunkOf(shot); !shot.transient && wanted(chunk)) {
             recordOf(chunk).projectiles.append({shot, shot.id});
         }
     }
-    for (const QcHangingEntity &hanging : entities.hangings().all()) {
-        if (const QcChunkPos chunk = QcEntities::chunkOf(hanging); wanted(chunk)) {
-            recordOf(chunk).hangings.append({hanging, hanging.id});
-        }
-    }
-    for (const QcBoat &boat : entities.boats().all()) {
-        if (const QcChunkPos chunk = QcEntities::chunkOf(boat); wanted(chunk)) {
-            recordOf(chunk).boats.append({boat, boat.id});
-        }
-    }
+    addEach(entities.hangings().all(), &QcEntityRecord::hangings, wanted);
+    addEach(entities.boats().all(), &QcEntityRecord::boats, wanted);
 }
 
 template<typename Wanted>
@@ -110,16 +101,8 @@ void RecordCollector::add(const QcEntities &entities, Wanted wanted)
         }
         ++waiting;
     }
-    for (const QcFallingBlock &falling : entities.fallingBlocks().all()) {
-        if (const QcChunkPos chunk = QcEntities::chunkOf(falling); wanted(chunk)) {
-            recordOf(chunk).fallingBlocks.append({falling, falling.id});
-        }
-    }
-    for (const QcPrimedExplosive &primed : entities.explosives().all()) {
-        if (const QcChunkPos chunk = QcEntities::chunkOf(primed); wanted(chunk)) {
-            recordOf(chunk).primedExplosives.append({primed, primed.id});
-        }
-    }
+    addEach(entities.fallingBlocks().all(), &QcEntityRecord::fallingBlocks, wanted);
+    addEach(entities.explosives().all(), &QcEntityRecord::primedExplosives, wanted);
     for (const QcCreature &creature : entities.creatures().mobs()) {
         if (const QcChunkPos chunk = QcEntities::chunkOf(creature); creature.persistent && wanted(chunk)) {
             recordOf(chunk).creatures.append({QcMobManager::storedOf(creature), creature.id});
@@ -189,15 +172,15 @@ QHash<QcChunkPos, QcEntityRecord> take(QcEntities &entities, const QSet<QcChunkP
 
 namespace {
 
-// Gives the boats of a record new ids and adds them (decision E-920); returns how many were left
-// out at the limit.
-qsizetype adoptBoats(const QList<QcBoat> &saved, QcEntities &entities)
+// Gives the `saved` entities of a record ids from `newId` and adds them to `manager` (boats:
+// decision E-920); returns how many were left out at the limit.
+template<typename Manager, typename Entity, typename NewId>
+qsizetype adoptWithNewIds(Manager &manager, QList<Entity> saved, NewId newId)
 {
-    QList<QcBoat> boats = saved;
-    for (QcBoat &boat : boats) {
-        boat.id = entities.newId();
+    for (Entity &entity : saved) {
+        entity.id = newId();
     }
-    return entities.boats().adopt(boats);
+    return manager.adopt(saved);
 }
 
 } // namespace
@@ -220,29 +203,17 @@ QStringList apply(const QcEntityRecord &record, QcEntities &entities)
     }
     entities.creatures().restore(inOrder(record.creatures), {}, newId);
 
-    QList<QcArmourStand> stands = inOrder(record.stands);
-    for (QcArmourStand &stand : stands) {
-        stand.id = entities.newId();
-    }
-    if (const qsizetype dropped = entities.stands().adopt(stands); dropped > 0) {
+    if (const qsizetype dropped = adoptWithNewIds(entities.stands(), inOrder(record.stands), newId); dropped > 0) {
         warnings.append(u"%1 armour stands beyond the limit of %2 were left out"_s.arg(dropped).arg(entities.stands().limit()));
     }
 
-    QList<QcMinecart> carts = inOrder(record.minecarts);
-    for (QcMinecart &cart : carts) {
-        cart.id = entities.newId();
-    }
-    if (const qsizetype dropped = entities.minecarts().adopt(carts); dropped > 0) {
+    if (const qsizetype dropped = adoptWithNewIds(entities.minecarts(), inOrder(record.minecarts), newId); dropped > 0) {
         warnings.append(u"%1 minecarts beyond the limit of %2 were left out"_s.arg(dropped).arg(entities.minecarts().limit()));
     }
-    QList<QcHangingEntity> hangings = inOrder(record.hangings);
-    for (QcHangingEntity &hanging : hangings) {
-        hanging.id = entities.newId();
-    }
-    if (const qsizetype dropped = entities.hangings().adopt(hangings); dropped > 0) {
+    if (const qsizetype dropped = adoptWithNewIds(entities.hangings(), inOrder(record.hangings), newId); dropped > 0) {
         warnings.append(u"%1 item frames and paintings beyond the limit of %2 were left out"_s.arg(dropped).arg(entities.hangings().limit()));
     }
-    if (const qsizetype dropped = adoptBoats(inOrder(record.boats), entities); dropped > 0) {
+    if (const qsizetype dropped = adoptWithNewIds(entities.boats(), inOrder(record.boats), newId); dropped > 0) {
         warnings.append(u"%1 boats beyond the limit of %2 were left out"_s.arg(dropped).arg(entities.boats().limit()));
     }
     if (const qsizetype merged = entities.orbs().adopt(inOrder(record.orbs), newId); merged > 0) {

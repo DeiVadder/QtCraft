@@ -111,7 +111,7 @@ QList<QcDispenserActions::Shot> QcDispenserActions::insertDropped(const QList<Sh
         const QcBlockPos front = qcNeighbour(shots[i].dispenser, shots[i].facing);
         const bool dropper = !m_state.content().block(m_state.world().blockAt(shots[i].dispenser).value_or(qcAirBlockId)).signal.usesItems;
         if (dropper && access.hasInventory(front) && access.ensure(front)) {
-            insertions.append({front, QcBlockRules::opposite(shots[i].facing), shots[i].unit, static_cast<int>(i), -1});
+            insertions.append({front, qcOppositeFace(shots[i].facing), shots[i].unit, static_cast<int>(i), -1});
         } else {
             others.append(shots[i]);
         }

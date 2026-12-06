@@ -120,6 +120,8 @@ public:
     void replaced(QcBlockPos pos, QcBlockId before, QcBlockId after, QcCircuitPlan &plan) const;
 
 private:
+    // The block at `pos`, counted as work of `plan`; nothing where none is loaded.
+    std::optional<QcBlockId> visit(QcBlockPos pos, QcCircuitPlan &plan) const;
     void reactTorch(QcBlockPos pos, QcSignalState state, QcCircuitPlan &plan) const;
     void switchTorch(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan);
     bool torchShouldLight(QcBlockPos pos, QcSignalState state) const;

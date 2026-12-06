@@ -7,9 +7,9 @@
 #include "common/core/QcWorldConstants.h"
 #include "common/physics/QcBoatMotion.h"
 #include "common/physics/QcPhysics.h"
-#include "common/protocol/QcStreamLimits.h"
 #include "server/storage/QcComponentFrames.h"
 #include "server/storage/QcEntityCodec.h"
+#include "server/storage/QcItemEntityEntries.h"
 
 #include <algorithm>
 #include <cmath>
@@ -54,24 +54,7 @@ public:
 
     [[nodiscard]] std::optional<QList<Entry>> read()
     {
-        QList<Entry> entries;
-        if (m_stream.atEnd()) {
-            return entries;
-        }
-        const std::optional<quint32> count = QcStreamLimits::readCount(m_stream, QcEntityCodec::maxPerChunk);
-        if (!count) {
-            return std::nullopt;
-        }
-        for (quint32 i = 0; i < *count; ++i) {
-            const std::optional<std::optional<Entry>> entry = readEntry();
-            if (!entry) {
-                return std::nullopt;
-            }
-            if (*entry) {
-                entries.append(**entry);
-            }
-        }
-        return entries;
+        return QcItemEntityEntries::read<QcBoat>(m_stream, [this] { return readEntry(); });
     }
 
 private:
@@ -128,20 +111,11 @@ namespace QcBoatCodec {
 
 void write(QDataStream &stream, const QList<Entry> &boats)
 {
-    if (boats.isEmpty()) {
-        return;
-    }
-    stream << static_cast<quint32>(boats.size());
-    for (const auto &[boat, order] : boats) {
-        stream << boat.item << order;
-        QcComponentFrames::Writer components(stream, boat.kept.components);
-        components.add(static_cast<quint16>(Component::Boat), QcEntityCodec::kindVersion, [&boat](QDataStream &out) {
-            const QcVec3 &feet = boat.motion.position;
-            const QcVec3 velocity = savedVelocity(boat.motion.velocity);
-            out << feet.x << feet.y << feet.z << velocity.x << velocity.y << velocity.z << boat.yaw;
-        });
-        components.finish();
-    }
+    QcItemEntityEntries::write(stream, boats, Component::Boat, [](QDataStream &out, const QcBoat &boat) {
+        const QcVec3 &feet = boat.motion.position;
+        const QcVec3 velocity = savedVelocity(boat.motion.velocity);
+        out << feet.x << feet.y << feet.z << velocity.x << velocity.y << velocity.z << boat.yaw;
+    });
 }
 
 [[nodiscard]] std::optional<QList<Entry>> read(QDataStream &stream, QcChunkPos chunk, const QcContentRegistry &content, QcLoadWarnings &warnings)

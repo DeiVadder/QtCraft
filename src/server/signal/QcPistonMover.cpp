@@ -136,7 +136,7 @@ void QcPistonMover::pull(const QcPistonPlan &plan)
 
     // Read every block first, then move from the near end, so each lands in a cell already emptied
     // (the head's cell first).
-    const QcBlockFace back = QcBlockRules::opposite(plan.facing);
+    const QcBlockFace back = qcOppositeFace(plan.facing);
     QList<QcBlockId> blocks;
     QList<QcBlockPos> targets;
     for (const QcBlockPos &cell : plan.moved) {

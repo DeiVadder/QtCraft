@@ -4,6 +4,7 @@
 #include "server/weather/QcServerWeather.h"
 
 #include "common/content/worldgen/QcWorldgenDefinitions.h"
+#include "common/core/QcIntMath.h"
 #include "common/physics/QcPhysics.h"
 #include "server/core/QcServerClient.h"
 #include "server/core/QcServerState.h"
@@ -15,15 +16,9 @@
 
 namespace {
 
-quint64 columnKey(int x, int z)
-{
-    return (static_cast<quint64>(static_cast<quint32>(x)) << 32) | static_cast<quint32>(z);
-}
-
 QcBlockPos feetOf(const QcServerClient &client)
 {
-    const QcVec3 &position = client.motion.position;
-    return {static_cast<int>(std::floor(position.x)), static_cast<int>(std::floor(position.y)), static_cast<int>(std::floor(position.z))};
+    return QcPhysics::blockContaining(client.motion.position);
 }
 
 } // namespace
@@ -72,7 +67,7 @@ QcWeather::Climate QcServerWeather::climateAt(int x, int z) const
 
 const QcBiomeDefinition *QcServerWeather::biomeAt(int x, int z) const
 {
-    const quint64 key = columnKey(x, z);
+    const qint64 key = qcXzKey(x, z);
     if (const auto it = here().biomes.constFind(key); it != here().biomes.constEnd()) {
         return *it;
     }

@@ -71,9 +71,7 @@ bool QcServerMounts::saddle(QcServerClient &client, QcCreature &mob)
     mob.saddled = true;
     // What a player put on it stays with the world.
     m_state.entities().creatures().keep(mob, true);
-    if (!client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-    }
+    client.consumeHeldItem();
     m_inventory.send(client);
     m_sounds.play(QString::fromLatin1(QcSoundKeys::armourEquip), mob.motion.position, 0.6f);
     return true;

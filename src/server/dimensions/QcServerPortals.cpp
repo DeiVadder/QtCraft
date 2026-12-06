@@ -85,9 +85,7 @@ bool QcServerPortals::use(QcServerClient &client, const QcMsg::UseItem &message)
     if (!portal->insertSound.isEmpty()) {
         m_sounds.play(portal->insertSound, middleOf(message.target));
     }
-    if (!client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-    }
+    client.consumeHeldItem();
     m_inventory.send(client);
 
     const std::optional<QcPortalFrame> ring = QcPortalShapes::ringBeside(m_state.world(), *portal, message.target);

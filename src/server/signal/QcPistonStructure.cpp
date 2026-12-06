@@ -18,7 +18,7 @@ QcBlockPos along(QcBlockPos pos, QcBlockFace face, int steps)
 
 bool sameAxis(QcBlockFace a, QcBlockFace b)
 {
-    return a == b || a == QcBlockRules::opposite(b);
+    return a == b || a == qcOppositeFace(b);
 }
 
 } // namespace
@@ -27,7 +27,7 @@ QcPistonStructure::QcPistonStructure(QcSignalPower world, QcBlockPos piston, QcB
     : m_power(world)
     , m_base(piston)
     , m_facing(facing)
-    , m_push(extend ? facing : QcBlockRules::opposite(facing))
+    , m_push(extend ? facing : qcOppositeFace(facing))
     , m_extend(extend)
     , m_limit(limit)
 {

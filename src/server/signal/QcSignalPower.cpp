@@ -62,7 +62,7 @@ int QcSignalPower::directPower(QcSignalState state, QcBlockFace towards)
     case QcSignalKind::Comparator:
         return state.facing == towards ? state.power : 0;
     case QcSignalKind::Observer:
-        return state.facing && QcBlockRules::opposite(*state.facing) == towards ? state.power : 0;
+        return state.facing && qcOppositeFace(*state.facing) == towards ? state.power : 0;
     case QcSignalKind::Dust:
         if (towards == QcBlockFace::Down) {
             return state.power;
@@ -84,7 +84,7 @@ int QcSignalPower::strongPower(QcSignalState state, QcBlockFace towards)
     case QcSignalKind::Comparator:
         return state.facing == towards ? state.power : 0;
     case QcSignalKind::Observer:
-        return state.facing && QcBlockRules::opposite(*state.facing) == towards ? state.power : 0;
+        return state.facing && qcOppositeFace(*state.facing) == towards ? state.power : 0;
     case QcSignalKind::Plate:
     case QcSignalKind::Viewers:
         return towards == QcBlockFace::Down ? state.power : 0;
@@ -103,7 +103,7 @@ int QcSignalPower::strongLevel(QcBlockPos pos) const
 
     int level = 0;
     for (const QcBlockFace face : qcAllBlockFaces) {
-        level = std::max(level, strongPower(at(qcNeighbour(pos, face)), QcBlockRules::opposite(face)));
+        level = std::max(level, strongPower(at(qcNeighbour(pos, face)), qcOppositeFace(face)));
     }
     return level;
 }
@@ -117,7 +117,7 @@ int QcSignalPower::weakLevel(QcBlockPos pos) const
     int level = 0;
     for (const QcBlockFace face : qcAllBlockFaces) {
         const QcSignalState &neighbour = at(qcNeighbour(pos, face));
-        const QcBlockFace back = QcBlockRules::opposite(face);
+        const QcBlockFace back = qcOppositeFace(face);
         level = std::max({level, strongPower(neighbour, back), neighbour.kind == QcSignalKind::Dust ? directPower(neighbour, back) : 0});
     }
     return level;
@@ -128,7 +128,7 @@ int QcSignalPower::inputFrom(QcBlockPos pos, QcBlockFace face) const
     const QcBlockPos neighbourPos = qcNeighbour(pos, face);
     const QcSignalState &neighbour = at(neighbourPos);
     if (isSource(neighbour.kind) || neighbour.kind == QcSignalKind::Dust) {
-        return directPower(neighbour, QcBlockRules::opposite(face));
+        return directPower(neighbour, qcOppositeFace(face));
     }
     return neighbour.conductor ? weakLevel(neighbourPos) : 0;
 }
@@ -151,7 +151,7 @@ int QcSignalPower::dustInput(QcBlockPos pos) const
         const QcBlockPos neighbourPos = qcNeighbour(pos, face);
         const QcSignalState &neighbour = at(neighbourPos);
         if (isSource(neighbour.kind)) {
-            level = std::max(level, directPower(neighbour, QcBlockRules::opposite(face)));
+            level = std::max(level, directPower(neighbour, qcOppositeFace(face)));
         } else if (neighbour.conductor) {
             level = std::max(level, strongLevel(neighbourPos));
         }
@@ -188,7 +188,7 @@ QcSignalPower::Positions QcSignalPower::targets(QcBlockPos pos, QcSignalState st
         break;
     case QcSignalKind::Observer:
         if (state.facing) {
-            cells.append(qcNeighbour(pos, QcBlockRules::opposite(*state.facing)));
+            cells.append(qcNeighbour(pos, qcOppositeFace(*state.facing)));
         }
         break;
     case QcSignalKind::Plate:

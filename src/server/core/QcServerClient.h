@@ -236,6 +236,14 @@ struct QcServerClient : QcEntity
     QcEquipment keptEquipment;
     /*! Returns the rules of the player's game mode. */
     QcGameModes::Rules rules() const { return QcGameModes::rules(gameMode); }
+    /*! Uses up one item of the selected hotbar slot, unless the game mode gives endless items
+        (QcGameModes::Rules::infiniteItems). */
+    void consumeHeldItem()
+    {
+        if (!rules().infiniteItems) {
+            inventory.removeFromSlot(inventory.selectedHotbarSlot(), 1);
+        }
+    }
     /*! Returns whether the player's body is in the world: playing, alive, no spectator (decision
         E-730) and not waiting for his way home from the End (inCredits). Only such a body is seen
         by others, noticed by creatures, hit, pushed and pressing plates. */

@@ -166,7 +166,7 @@ void QcCircuitState::chunkLoaded(const QcServerWorld &world, QcChunkPos chunk)
         const QcChunkPos neighbour{chunk.x + offset.dx, chunk.z + offset.dz};
         if (world.chunk(neighbour)) {
             wakeBorder(world, chunk, side);
-            wakeBorder(world, neighbour, QcBlockRules::opposite(side));
+            wakeBorder(world, neighbour, qcOppositeFace(side));
         }
     }
 

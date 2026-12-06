@@ -3,6 +3,7 @@
 
 #include "server/villages/QcVillagerRoads.h"
 
+#include "common/core/QcIntMath.h"
 #include "worldgen/villages/QcVillagePlan.h"
 
 #include <algorithm>
@@ -12,11 +13,6 @@
 namespace {
 
 constexpr std::array<std::pair<int, int>, 8> directions{{{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {1, -1}, {-1, 1}, {-1, -1}}};
-
-quint64 columnKey(int x, int z)
-{
-    return (static_cast<quint64>(static_cast<quint32>(x)) << 32) | static_cast<quint32>(z);
-}
 
 bool withinReach(QcBlockPos a, QcBlockPos b, int reach)
 {
@@ -94,11 +90,11 @@ QcVillagerRoads::Graph &QcVillagerRoads::graphOf(const QcVillagePlan &plan)
 std::shared_ptr<QcVillagerRoads::Graph> QcVillagerRoads::build(const QcVillagePlan &plan)
 {
     auto graph = std::make_shared<Graph>();
-    QHash<quint64, int> index;
+    QHash<qint64, int> index;
     const auto add = [&](QcBlockPos ground) {
         const QcBlockPos stand = ground.offset(0, 1, 0);
-        if (!index.contains(columnKey(stand.x, stand.z))) {
-            index.insert(columnKey(stand.x, stand.z), static_cast<int>(graph->cells.size()));
+        if (!index.contains(qcXzKey(stand.x, stand.z))) {
+            index.insert(qcXzKey(stand.x, stand.z), static_cast<int>(graph->cells.size()));
             graph->cells.push_back(stand);
         }
     };
@@ -120,7 +116,7 @@ std::shared_ptr<QcVillagerRoads::Graph> QcVillagerRoads::build(const QcVillagePl
     for (std::size_t i = 0; i < graph->cells.size(); ++i) {
         const QcBlockPos cell = graph->cells[i];
         for (std::size_t d = 0; d < directions.size(); ++d) {
-            const int other = index.value(columnKey(cell.x + directions[d].first, cell.z + directions[d].second), -1);
+            const int other = index.value(qcXzKey(cell.x + directions[d].first, cell.z + directions[d].second), -1);
             const bool joined = other >= 0 && std::abs(graph->cells[static_cast<std::size_t>(other)].y - cell.y) <= 1;
             graph->neighbours[i][d] = joined ? other : -1;
         }

@@ -6,6 +6,7 @@
 #include "common/content/mobs/QcMobDefinition.h"
 #include "common/content/mobs/QcMobVariants.h"
 #include "common/content/registry/QcContentRegistry.h"
+#include "common/physics/QcPhysics.h"
 #include "server/animals/QcGoatLeap.h"
 #include "server/animals/QcRamState.h"
 #include "server/core/QcServerWorld.h"
@@ -243,7 +244,7 @@ void QcRammerBrain::runIntoWall(QcCreature &mob, const QcMobDefinition &definiti
 
     // The block in front of its head at the height of its body's middle.
     const QcVec3 ahead = mob.motion.position + state.direction * (definition.width * 0.5 + 0.3) + QcVec3{0.0, definition.height * 0.5, 0.0};
-    const QcBlockPos cell{static_cast<int>(std::floor(ahead.x)), static_cast<int>(std::floor(ahead.y)), static_cast<int>(std::floor(ahead.z))};
+    const QcBlockPos cell = QcPhysics::blockContaining(ahead);
     const std::optional<QcBlockId> block = context.world.blockAt(cell);
     if (!block) {
         return;

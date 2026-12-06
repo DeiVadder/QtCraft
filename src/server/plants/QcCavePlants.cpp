@@ -5,6 +5,7 @@
 
 #include "common/blockrules/QcBlockRules.h"
 #include "common/blockrules/QcMultifaceRules.h"
+#include "common/physics/QcPhysics.h"
 #include "server/blocks/QcServerBlocks.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"
@@ -262,7 +263,7 @@ void QcCavePlants::startTilts()
             continue;
         }
         const QcVec3 feet = client->motion.position;
-        const QcBlockPos cell{static_cast<int>(std::floor(feet.x)), static_cast<int>(std::floor(feet.y - 0.01)), static_cast<int>(std::floor(feet.z))};
+        const QcBlockPos cell = QcPhysics::blockContaining(feet - QcVec3{0.0, 0.01, 0.0});
         const std::optional<QcBlockId> block = m_state.world().blockAt(cell);
         const bool onLeaf = block && content.isValidBlock(*block) && content.block(*block).cavePlant.dripleaf.isHead() && feet.y > cell.y + leafFloor;
         if (onLeaf && content.property(*block, u"tilt"_s) == u"none"_s && !m_tilting.contains(cell)) {

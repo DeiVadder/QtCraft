@@ -274,9 +274,7 @@ bool QcServerPlants::fertilize(QcServerClient &client, QcBlockPos target, const 
     }
 
     m_sounds.playBlock(block, QcBlockSoundAction::Place, target);
-    if (!client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-    }
+    client.consumeHeldItem();
     m_inventory.send(client);
     return true;
 }

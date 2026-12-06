@@ -91,24 +91,11 @@ void QcBlockEntities::unindex(QcBlockPos pos, QList<QcBlockPos> ChunkIndex::*lis
     }
 }
 
-void QcBlockEntities::removeContainer(QcBlockPos pos)
+template<typename Entry>
+void QcBlockEntities::removeEntry(QHash<QcBlockPos, Entry> QcBlockEntities::*table, QList<QcBlockPos> ChunkIndex::*positions, QcBlockPos pos)
 {
-    if (m_containers.remove(pos)) {
-        unindex(pos, &ChunkIndex::containers);
-    }
-}
-
-void QcBlockEntities::removeMachine(QcBlockPos pos)
-{
-    if (m_machines.remove(pos)) {
-        unindex(pos, &ChunkIndex::machines);
-    }
-}
-
-void QcBlockEntities::removeMemory(QcBlockPos pos)
-{
-    if (m_memories.remove(pos)) {
-        unindex(pos, &ChunkIndex::memories);
+    if ((this->*table).remove(pos)) {
+        unindex(pos, positions);
     }
 }
 
@@ -144,7 +131,7 @@ void QcBlockEntities::placedMachine(QcBlockPos pos, QcBlockId after)
     const auto it = m_machines.constFind(pos);
     if (it != m_machines.constEnd()) {
         spill(pos, it->stacks, it->experience);
-        removeMachine(pos);
+        removeEntry(&QcBlockEntities::m_machines, &ChunkIndex::machines, pos);
     }
 }
 
@@ -175,7 +162,7 @@ void QcBlockEntities::placedContainer(QcBlockPos pos, QcBlockId before, QcBlockI
     // another state of the same block (its facing) keeps them.
     if (isPortable(before) && !(m_content->isValidBlock(after) && m_content->isSameBlock(before, after))) {
         spillPortable(before, *existing);
-        removeContainer(pos);
+        removeEntry(&QcBlockEntities::m_containers, &ChunkIndex::containers, pos);
         if (slotCount > 0) {
             ensure(pos, after);
         }
@@ -184,7 +171,7 @@ void QcBlockEntities::placedContainer(QcBlockPos pos, QcBlockId before, QcBlockI
 
     if (slotCount == 0) {
         spill(pos, existing->stacks);
-        removeContainer(pos);
+        removeEntry(&QcBlockEntities::m_containers, &ChunkIndex::containers, pos);
     } else if (existing->stacks.size() != slotCount) {
         // A container of another size keeps what fits and spills the rest.
         QList<QcItemStack> cut = existing->stacks.size() > slotCount ? existing->stacks.mid(slotCount) : QList<QcItemStack>();
@@ -223,7 +210,7 @@ void QcBlockEntities::placedMemory(QcBlockPos pos, QcBlockId before, QcBlockId a
 
     const auto it = m_memories.find(pos);
     if (it != m_memories.end() && it->forgetUnfitting(now)) {
-        removeMemory(pos);
+        removeEntry(&QcBlockEntities::m_memories, &ChunkIndex::memories, pos);
     }
 }
 
@@ -358,7 +345,7 @@ void QcBlockEntities::reconcile(const QcChunk &chunk)
     for (const QcBlockPos &pos : positions.memories) {
         const auto it = m_memories.find(pos);
         if (it != m_memories.end() && it->forgetUnfitting(kindOf(blockAt(pos)))) {
-            removeMemory(pos);
+            removeEntry(&QcBlockEntities::m_memories, &ChunkIndex::memories, pos);
         }
     }
 }
@@ -596,7 +583,7 @@ void QcBlockEntities::prune(quint64 now, quint64 torchWindow, quint64 extensionT
         }
     }
     for (const QcBlockPos &pos : std::as_const(empty)) {
-        removeMemory(pos);
+        removeEntry(&QcBlockEntities::m_memories, &ChunkIndex::memories, pos);
     }
     for (Container &container : m_containers) {
         if (container.readyAt != 0 && container.readyAt <= now) {
@@ -621,12 +608,12 @@ void QcBlockEntities::chunkLeft(QcChunkPos pos)
     const ChunkIndex positions = *index;
     for (const QcBlockPos &entry : positions.containers) {
         if (m_containers[entry].isPlain()) {
-            removeContainer(entry);
+            removeEntry(&QcBlockEntities::m_containers, &ChunkIndex::containers, entry);
         }
     }
     for (const QcBlockPos &entry : positions.machines) {
         if (m_machines[entry].isIdle()) {
-            removeMachine(entry);
+            removeEntry(&QcBlockEntities::m_machines, &ChunkIndex::machines, entry);
         }
     }
 }

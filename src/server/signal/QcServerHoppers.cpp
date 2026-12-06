@@ -185,7 +185,7 @@ QSet<QcBlockPos> QcServerHoppers::push(const QList<QcBlockPos> &hoppers, QcInven
         }
 
         // The first slot whose item fits, as in the reference.
-        const QcBlockFace face = QcBlockRules::opposite(*facing);
+        const QcBlockFace face = qcOppositeFace(*facing);
         const QList<QcItemStack> stacks = access.slotsAt(hopper);
         const QList<QcItemStack> room = access.slotsAt(target);
         const QList<int> cells = access.slotsIn(target, face);

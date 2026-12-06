@@ -49,7 +49,7 @@ QcServerWorld::QcServerWorld(std::shared_ptr<const QcContentRegistry> content, s
     m_daylightSensors = QcBlockIndex(std::move(daylightSensors), QcBlockIndex::Touching::Ignored);
     m_lightningRods = QcBlockIndex(std::move(lightningRods), QcBlockIndex::Touching::Ignored);
     m_fires = QcFireQueue(std::move(fires), std::move(eternalGround));
-    m_villages->setLoadedQuery([this](QcChunkPos pos) { return m_chunks.contains(pos); });
+    m_villages->setLoadedQuery([this](QcChunkPos pos) { return m_chunks.value(pos) != nullptr; });
 }
 
 void QcServerWorld::setStorage(QcChunkIo *io, QHash<QcChunkPos, Stored> catalog)
@@ -236,6 +236,11 @@ void QcServerWorld::forgetSections(QcChunkPos pos)
 std::shared_ptr<const QcChunk> QcServerWorld::chunk(QcChunkPos pos) const
 {
     return m_chunks.value(pos);
+}
+
+bool QcServerWorld::chunksLoaded(QcXzRect area) const
+{
+    return std::ranges::all_of(area.chunks(), [this](QcChunkPos pos) { return m_chunks.value(pos) != nullptr; });
 }
 
 QcServerWorld::Arrival QcServerWorld::produceNow(QcChunkPos pos)

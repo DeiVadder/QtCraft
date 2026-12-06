@@ -27,11 +27,6 @@ namespace {
 const QString placeSound = u"qtcraft:block.stone.place"_s;
 const QString breakSound = u"qtcraft:block.stone.break"_s;
 
-bool isPresent(const QcServerClient &client)
-{
-    return client.hasBody();
-}
-
 // Whether a player standing with the feet at the bottom of `cell` fits there.
 bool fitsPlayer(const QcBlockAccess &world, QcBlockPos cell)
 {
@@ -133,9 +128,7 @@ bool QcServerMinecarts::place(QcServerClient &client, const QcMsg::UseItem &mess
         return true;
     }
 
-    if (!client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-    }
+    client.consumeHeldItem();
     m_sounds.play(placeSound, *spot);
     m_inventory.send(client);
     return true;
@@ -143,10 +136,8 @@ bool QcServerMinecarts::place(QcServerClient &client, const QcMsg::UseItem &mess
 
 bool QcServerMinecarts::canReach(const QcServerClient &client, const QcMinecart &cart) const
 {
-    const QcAabb body = QcMinecartManager::bodyOf(cart);
     const QcVec3 eye = client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0};
-    const QcVec3 centre = (body.min + body.max) * 0.5;
-    return !client.dead && (centre - eye).length() <= QcServerCombat::attackReach + 1.0 && QcLineOfSight::canSee(m_state.world(), client, body);
+    return QcLineOfSight::canTouch(m_state.world(), client, eye, QcMinecartManager::bodyOf(cart));
 }
 
 bool QcServerMinecarts::use(QcServerClient &client, quint32 id)
@@ -321,7 +312,7 @@ void QcServerMinecarts::releaseLostRiders()
             continue;
         }
         const QcServerClient *riding = rider(cart);
-        if (!riding || !isPresent(*riding) || (riding->motion.position - cart.seat).length() > seatTolerance) {
+        if (!riding || !riding->hasBody() || (riding->motion.position - cart.seat).length() > seatTolerance) {
             cart.rider = 0;
         }
     }
@@ -358,7 +349,7 @@ void QcServerMinecarts::tick()
         }
     }
     for (const auto &client : m_state.clients()) {
-        if (isPresent(*client) && !carts.ridden(client->id)) {
+        if (client->hasBody() && !carts.ridden(client->id)) {
             bodies.append(QcPhysics::boxAt(client->motion.position, QcPhysics::playerWidth, QcPhysics::playerHeight));
         }
     }

@@ -186,8 +186,8 @@ bool QcServerKitchen::putOnCampfire(QcServerClient &client, QcBlockPos pos, QcBl
     }
 
     // A full campfire takes nothing more; the use is still the campfire's (the food is not eaten).
-    if (m_state.world().campfires().put(pos, campfire.slotCount, held.item) && !client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
+    if (m_state.world().campfires().put(pos, campfire.slotCount, held.item)) {
+        client.consumeHeldItem();
     }
     m_sounds.playBlock(m_state.content().block(block), QcBlockSoundAction::Place, pos);
     m_inventory.send(client);

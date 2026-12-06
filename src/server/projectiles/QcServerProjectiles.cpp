@@ -27,11 +27,6 @@
 
 namespace {
 
-bool isPresent(const QcServerClient &client)
-{
-    return client.hasBody();
-}
-
 // The share of a splash at `at` with `radius` that reaches a body (decision E-624): 1 at the body,
 // falling with the distance to its nearest point, 0 at the radius and beyond.
 double splashShare(const QcVec3 &at, double radius, const QcAabb &box)
@@ -156,7 +151,7 @@ void QcServerProjectiles::endSeek(const QcProjectile &projectile, const QcProjec
 
 bool QcServerProjectiles::byPresentPlayer(quint32 shooter) const
 {
-    return std::ranges::any_of(m_state.clients(), [&](const auto &client) { return client->id == shooter && isPresent(*client); });
+    return std::ranges::any_of(m_state.clients(), [&](const auto &client) { return client->id == shooter && client->hasBody(); });
 }
 
 bool QcServerProjectiles::mayKindle(quint32 shooter) const
@@ -202,7 +197,7 @@ QList<QcProjectileFlight::Body> QcServerProjectiles::bodies() const
         }
     }
     for (const auto &client : m_state.clients()) {
-        if (const std::optional<QcAabb> box = isPresent(*client) ? entities.boxOf(*client) : std::nullopt) {
+        if (const std::optional<QcAabb> box = client->hasBody() ? entities.boxOf(*client) : std::nullopt) {
             bodies.append({client->id, *box});
         }
     }
@@ -213,7 +208,7 @@ QList<QcProjectileManager::PlayerView> QcServerProjectiles::collectors() const
 {
     QList<QcProjectileManager::PlayerView> players;
     for (const auto &client : m_state.clients()) {
-        if (const std::optional<QcAabb> box = isPresent(*client) ? m_state.entities().boxOf(*client) : std::nullopt) {
+        if (const std::optional<QcAabb> box = client->hasBody() ? m_state.entities().boxOf(*client) : std::nullopt) {
             players.append({client->id, *box});
         }
     }
@@ -245,7 +240,7 @@ bool QcServerProjectiles::hit(const QcProjectileManager::Hit &hit)
             if (client->id == hit.body && hit.definition.effect(QcHitEffect::kindle) && QcEffectRules::fireProof(m_state.content(), client->effects.all())) {
                 return false;
             }
-            if (client->id == hit.body && isPresent(*client) && client->hurt.wouldTake(impact.damage) != QcHurtWindow::Take::Ignored
+            if (client->id == hit.body && client->hasBody() && client->hurt.wouldTake(impact.damage) != QcHurtWindow::Take::Ignored
                 && !client->rules().invulnerable) {
                 // A killing shot names the shooter when it is a creature (decision E-873).
                 hitPlayer(*client, impact, along, noteShot(projectile.shooter, *client));
@@ -431,7 +426,7 @@ void QcServerProjectiles::splashCreatures(const QcProjectile &projectile, const 
 void QcServerProjectiles::splashPlayers(const QcProjectile &projectile, const QcProjectileDefinition &definition, double radius)
 {
     for (const auto &client : m_state.clients()) {
-        const bool exposed = isPresent(*client) && client->id != projectile.shooter && !client->rules().invulnerable;
+        const bool exposed = client->hasBody() && client->id != projectile.shooter && !client->rules().invulnerable;
         const std::optional<QcAabb> box = exposed ? m_state.entities().boxOf(*client) : std::nullopt;
         const double share = box ? splashShare(projectile.motion.position, radius, *box) : 0.0;
         if (share <= 0.0) {
@@ -456,7 +451,7 @@ void QcServerProjectiles::teleportThrower(const QcProjectile &projectile, const 
     // Only a player who is still there; the thrower is not saved, so a pearl that flew on after a
     // load teleports nobody.
     const auto it = std::ranges::find_if(m_state.clients(), [&](const auto &client) { return client->id == projectile.shooter; });
-    if (it == m_state.clients().end() || !isPresent(**it)) {
+    if (it == m_state.clients().end() || !(*it)->hasBody()) {
         return;
     }
 

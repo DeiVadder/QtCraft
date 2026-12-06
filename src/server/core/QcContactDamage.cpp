@@ -3,7 +3,7 @@
 
 #include "server/core/QcContactDamage.h"
 
-#include "common/core/QcIntMath.h"
+#include "common/core/QcXzRect.h"
 #include "common/physics/QcPhysics.h"
 #include "server/core/QcServerWorld.h"
 
@@ -110,8 +110,9 @@ QcContactDamage::Touch QcContactDamage::touching(const QcServerWorld &world, con
     }
 
     Touch touch;
-    for (int chunkX = qcFloorDiv(bounds.minX, size); chunkX <= qcFloorDiv(bounds.maxX, size); ++chunkX) {
-        for (int chunkZ = qcFloorDiv(bounds.minZ, size); chunkZ <= qcFloorDiv(bounds.maxZ, size); ++chunkZ) {
+    const QcXzRect chunks = QcXzRect{bounds.minX, bounds.minZ, bounds.maxX, bounds.maxZ}.regions(size);
+    for (int chunkX = chunks.minX; chunkX <= chunks.maxX; ++chunkX) {
+        for (int chunkZ = chunks.minZ; chunkZ <= chunks.maxZ; ++chunkZ) {
             const QcChunkPos pos{chunkX, chunkZ};
             const quint32 sections = world.marks().sectionsOf(pos, QcBlockTrait::ContactDamage);
             if (sections == 0) {

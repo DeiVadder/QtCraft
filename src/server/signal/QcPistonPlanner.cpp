@@ -15,7 +15,7 @@
 QList<QcBlockPos> QcPistonPlan::touched() const
 {
     QList<QcBlockPos> cells{base, head()};
-    const QcBlockFace towards = extend ? facing : QcBlockRules::opposite(facing);
+    const QcBlockFace towards = extend ? facing : qcOppositeFace(facing);
     for (const QcBlockPos &pos : moved) {
         cells.append(pos);
         cells.append(qcNeighbour(pos, towards));

@@ -33,12 +33,6 @@ int ticksOf(double seconds)
     return std::max(1, static_cast<int>(std::lround(seconds / QcPhysics::tickDuration)));
 }
 
-// A spectator has no body to fish with (decision E-730): a cast bobber goes.
-bool isPresent(const QcServerClient &client)
-{
-    return client.hasBody();
-}
-
 } // namespace
 
 QcPlayerFishing::QcPlayerFishing(QcServerState &state, QcServerSounds &sounds, QcServerInventory &inventory)
@@ -74,7 +68,7 @@ const QcFishingLoot *QcPlayerFishing::draw(const QcFishingDefinition &rod, QRand
 bool QcPlayerFishing::use(QcServerClient &client)
 {
     const QcItemDefinition *held = m_state.heldItem(client);
-    if (!isPresent(client) || !held || !held->fishing) {
+    if (!client.hasBody() || !held || !held->fishing) {
         return false;
     }
 
@@ -172,7 +166,8 @@ void QcPlayerFishing::tick()
         }
 
         QcProjectile *bobber = bobberOf(*client);
-        const QcFishingDefinition *rod = isPresent(*client) ? rodOf(*client) : nullptr;
+        // A spectator has no body to fish with (decision E-730): a cast bobber goes.
+        const QcFishingDefinition *rod = client->hasBody() ? rodOf(*client) : nullptr;
         if (!bobber || !rod || !tickBobber(*client, *bobber, *rod)) {
             stop(*client);
         }

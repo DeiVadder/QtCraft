@@ -19,7 +19,7 @@ bool QcVillagerRelocation::strayed(const QcVillage &village, const QcVec3 &at)
 {
     const int beyond = QcVillage::reach + QcVillagerHomes::strayReach;
     const QcBlockPos cell = QcPhysics::blockContaining(at);
-    return cell.x < village.minX - beyond || cell.x > village.maxX + beyond || cell.z < village.minZ - beyond || cell.z > village.maxZ + beyond;
+    return !village.columns().grown(beyond).contains(cell.x, cell.z);
 }
 
 int QcVillagerRelocation::check(QList<QcCreature> &mobs, const Context &context) const

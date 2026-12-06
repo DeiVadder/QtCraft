@@ -5,8 +5,8 @@
 
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/world/QcChunk.h"
+#include "server/chunks/QcChunkFiled.h"
 
-#include <QHash>
 #include <QList>
 #include <QString>
 
@@ -80,7 +80,7 @@ public:
     /*! Returns the number of entries. */
     qsizetype size() const { return m_entries.size(); }
     /*! Returns the positions of the entries in the chunk at \a pos. */
-    QList<QcBlockPos> positionsIn(QcChunkPos pos) const { return m_byChunk.value(pos); }
+    QList<QcBlockPos> positionsIn(QcChunkPos pos) const { return m_entries.positionsIn(pos); }
     /*! Returns the signs whose text changed, appeared or went since the last call, in position
         order. */
     [[nodiscard]] QList<QcBlockPos> takeChanges();
@@ -93,7 +93,6 @@ private:
 
     // Per block state: its sign definition (no lines: no sign).
     std::vector<QcSignDefinition> m_sign;
-    QHash<QcBlockPos, QcSignText::Text> m_entries;
-    QHash<QcChunkPos, QList<QcBlockPos>> m_byChunk;
+    QcChunkFiled<QcSignText::Text> m_entries;
     QList<QcBlockPos> m_changes;
 };

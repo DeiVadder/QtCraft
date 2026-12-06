@@ -3,7 +3,7 @@
 
 #include "server/blockentities/QcSignTexts.h"
 
-#include <algorithm>
+#include <utility>
 
 QcSignTexts::QcSignTexts(const QcContentRegistry &content)
 {
@@ -23,19 +23,15 @@ void QcSignTexts::noteBlock(QcBlockPos pos, QcBlockId after)
 
 void QcSignTexts::forgetChunk(QcChunkPos pos)
 {
-    const QList<QcBlockPos> positions = m_byChunk.take(pos);
-    for (const QcBlockPos &at : positions) {
-        m_entries.remove(at);
-    }
+    m_entries.forgetChunk(pos);
 }
 
 QList<QcSignTexts::Entry> QcSignTexts::savedOf(QcChunkPos pos) const
 {
-    QList<QcBlockPos> positions = m_byChunk.value(pos);
-    std::ranges::sort(positions);
+    const QList<QcBlockPos> positions = m_entries.savedPositionsIn(pos);
     QList<Entry> entries;
     entries.reserve(positions.size());
-    for (const QcBlockPos &at : std::as_const(positions)) {
+    for (const QcBlockPos &at : positions) {
         const QcSignText::Text text = m_entries.value(at);
         entries.append({at, text.lines, text.color, text.glowing});
     }
@@ -88,65 +84,46 @@ void QcSignTexts::put(QcBlockPos pos, const QcSignText::Text &text)
         return;
     }
 
-    const auto it = m_entries.find(pos);
-    if (it != m_entries.end()) {
-        if (*it != text) {
-            *it = text;
-            m_changes.append(pos);
-        }
+    const QcSignText::Text *old = m_entries.find(pos);
+    if (old && *old == text) {
         return;
     }
     m_entries.insert(pos, text);
-    m_byChunk[pos.chunk()].append(pos);
     m_changes.append(pos);
 }
 
 const QcSignTexts::Lines *QcSignTexts::at(QcBlockPos pos) const
 {
-    const auto it = m_entries.constFind(pos);
-    return it != m_entries.cend() ? &it->lines : nullptr;
+    const QcSignText::Text *text = m_entries.find(pos);
+    return text ? &text->lines : nullptr;
 }
 
 QString QcSignTexts::colorAt(QcBlockPos pos) const
 {
-    const auto it = m_entries.constFind(pos);
-    return it != m_entries.cend() ? it->color : QString();
+    const QcSignText::Text *text = m_entries.find(pos);
+    return text ? text->color : QString();
 }
 
 bool QcSignTexts::glowingAt(QcBlockPos pos) const
 {
-    const auto it = m_entries.constFind(pos);
-    return it != m_entries.cend() && it->glowing;
+    const QcSignText::Text *text = m_entries.find(pos);
+    return text && text->glowing;
 }
 
 QList<QcBlockPos> QcSignTexts::takeChanges()
 {
-    QList<QcBlockPos> changes = std::move(m_changes);
-    m_changes.clear();
-    std::ranges::sort(changes);
-    const auto [first, last] = std::ranges::unique(changes);
-    changes.erase(first, last);
-    return changes;
+    return qcSortedUnique(std::exchange(m_changes, {}));
 }
 
 void QcSignTexts::clear()
 {
     m_entries.clear();
-    m_byChunk.clear();
     m_changes.clear();
 }
 
 void QcSignTexts::remove(QcBlockPos pos)
 {
-    if (!m_entries.remove(pos)) {
-        return;
+    if (m_entries.remove(pos)) {
+        m_changes.append(pos);
     }
-    const auto chunk = m_byChunk.find(pos.chunk());
-    if (chunk != m_byChunk.end()) {
-        chunk->removeOne(pos);
-        if (chunk->isEmpty()) {
-            m_byChunk.erase(chunk);
-        }
-    }
-    m_changes.append(pos);
 }

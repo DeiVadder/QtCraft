@@ -152,9 +152,7 @@ bool QcServerBoats::place(QcServerClient &client, const QcMsg::UseItem &message)
         return true;
     }
 
-    if (!client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-    }
+    client.consumeHeldItem();
     m_sounds.play(placeSound, *spot);
     m_inventory.send(client);
     return true;
@@ -162,10 +160,8 @@ bool QcServerBoats::place(QcServerClient &client, const QcMsg::UseItem &message)
 
 bool QcServerBoats::canReach(const QcServerClient &client, const QcBoat &boat) const
 {
-    const QcAabb body = QcBoatManager::bodyOf(boat);
     const QcVec3 eye = client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0};
-    const QcVec3 centre = (body.min + body.max) * 0.5;
-    return !client.dead && (centre - eye).length() <= QcServerCombat::attackReach + 1.0 && QcLineOfSight::canSee(m_state.world(), client, body);
+    return QcLineOfSight::canTouch(m_state.world(), client, eye, QcBoatManager::bodyOf(boat));
 }
 
 bool QcServerBoats::use(QcServerClient &client, quint32 id)

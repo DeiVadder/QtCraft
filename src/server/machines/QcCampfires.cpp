@@ -4,6 +4,7 @@
 #include "server/machines/QcCampfires.h"
 
 #include <algorithm>
+#include <utility>
 
 bool QcCampfires::Entry::isEmpty() const
 {
@@ -21,8 +22,8 @@ QcCampfires::QcCampfires(const QcContentRegistry &content)
 
 void QcCampfires::noteBlock(QcBlockPos pos, QcBlockId after)
 {
-    const auto it = m_entries.constFind(pos);
-    if (it == m_entries.cend()) {
+    const Entry *it = m_entries.find(pos);
+    if (!it) {
         return;
     }
 
@@ -42,32 +43,6 @@ void QcCampfires::noteBlock(QcBlockPos pos, QcBlockId after)
     set(kept);
 }
 
-void QcCampfires::forgetChunk(QcChunkPos pos)
-{
-    const QList<QcBlockPos> positions = m_byChunk.take(pos);
-    for (const QcBlockPos &at : positions) {
-        m_entries.remove(at);
-    }
-}
-
-QList<QcCampfires::Entry> QcCampfires::savedOf(QcChunkPos pos) const
-{
-    QList<QcBlockPos> positions = m_byChunk.value(pos);
-    std::ranges::sort(positions);
-    QList<Entry> entries;
-    entries.reserve(positions.size());
-    for (const QcBlockPos &at : std::as_const(positions)) {
-        entries.append(m_entries.value(at));
-    }
-    return entries;
-}
-
-QList<QcCampfires::Entry> QcCampfires::takeChunk(QcChunkPos pos)
-{
-    QList<Entry> entries = savedOf(pos);
-    forgetChunk(pos);
-    return entries;
-}
 
 void QcCampfires::restore(const QList<Entry> &entries, const QcChunk &chunk)
 {
@@ -95,9 +70,8 @@ bool QcCampfires::put(QcBlockPos pos, int slotCount, QcItemId item)
 
 void QcCampfires::set(const Entry &entry)
 {
-    const auto it = m_entries.find(entry.pos);
-    const bool changed = it == m_entries.end() ? !entry.isEmpty()
-                                               : !std::ranges::equal(it->places, entry.places, {}, &Slot::stack, &Slot::stack);
+    const Entry *it = m_entries.find(entry.pos);
+    const bool changed = !it ? !entry.isEmpty() : !std::ranges::equal(it->places, entry.places, {}, &Slot::stack, &Slot::stack);
     if (changed) {
         m_changes.append(entry.pos);
     }
@@ -105,16 +79,13 @@ void QcCampfires::set(const Entry &entry)
         remove(entry.pos);
         return;
     }
-    if (it == m_entries.end()) {
-        m_byChunk[entry.pos.chunk()].append(entry.pos);
-    }
     m_entries.insert(entry.pos, entry);
 }
 
 void QcCampfires::addCookingTime(QcBlockPos pos, double seconds)
 {
-    const auto it = m_entries.find(pos);
-    if (it == m_entries.end()) {
+    Entry *it = m_entries.find(pos);
+    if (!it) {
         return;
     }
     for (Slot &slot : it->places) {
@@ -122,27 +93,9 @@ void QcCampfires::addCookingTime(QcBlockPos pos, double seconds)
     }
 }
 
-const QcCampfires::Entry *QcCampfires::at(QcBlockPos pos) const
-{
-    const auto it = m_entries.constFind(pos);
-    return it != m_entries.cend() ? &*it : nullptr;
-}
-
-QList<QcBlockPos> QcCampfires::positions() const
-{
-    QList<QcBlockPos> positions = m_entries.keys();
-    std::ranges::sort(positions);
-    return positions;
-}
-
 QList<QcBlockPos> QcCampfires::takeChanges()
 {
-    QList<QcBlockPos> changes = std::move(m_changes);
-    m_changes.clear();
-    std::ranges::sort(changes);
-    const auto [first, last] = std::ranges::unique(changes);
-    changes.erase(first, last);
-    return changes;
+    return qcSortedUnique(std::exchange(m_changes, {}));
 }
 
 QList<QcCampfires::Spill> QcCampfires::takeSpills()
@@ -155,21 +108,11 @@ QList<QcCampfires::Spill> QcCampfires::takeSpills()
 void QcCampfires::clear()
 {
     m_entries.clear();
-    m_byChunk.clear();
     m_changes.clear();
     m_spills.clear();
 }
 
 void QcCampfires::remove(QcBlockPos pos)
 {
-    if (!m_entries.remove(pos)) {
-        return;
-    }
-    const auto chunk = m_byChunk.find(pos.chunk());
-    if (chunk != m_byChunk.end()) {
-        chunk->removeOne(pos);
-        if (chunk->isEmpty()) {
-            m_byChunk.erase(chunk);
-        }
-    }
+    m_entries.remove(pos);
 }

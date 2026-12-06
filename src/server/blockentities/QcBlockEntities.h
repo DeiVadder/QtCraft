@@ -365,9 +365,9 @@ private:
     template<typename Entry>
     bool relocateEntry(QHash<QcBlockPos, Entry> QcBlockEntities::*table, QList<QcBlockPos> ChunkIndex::*positions, QcBlockPos from,
                        QcBlockPos to);
-    void removeContainer(QcBlockPos pos);
-    void removeMachine(QcBlockPos pos);
-    void removeMemory(QcBlockPos pos);
+    // Removes the entry of `table` at `pos` with its place in the chunk index.
+    template<typename Entry>
+    void removeEntry(QHash<QcBlockPos, Entry> QcBlockEntities::*table, QList<QcBlockPos> ChunkIndex::*positions, QcBlockPos pos);
     // The missing containers and machines of the blocks of one section of a chunk.
     void ensureSection(const QcChunk &chunk, int sectionIndex);
     void placedContainer(QcBlockPos pos, QcBlockId before, QcBlockId after);

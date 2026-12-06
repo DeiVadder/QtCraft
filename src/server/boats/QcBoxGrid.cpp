@@ -3,6 +3,8 @@
 
 #include "server/boats/QcBoxGrid.h"
 
+#include "common/core/QcIntMath.h"
+
 #include <algorithm>
 #include <cmath>
 
@@ -13,18 +15,13 @@ int columnOf(double coordinate)
     return static_cast<int>(std::floor(coordinate / QcBoxGrid::columnSize));
 }
 
-qint64 keyOf(int x, int z)
-{
-    return (static_cast<qint64>(x) << 32) | static_cast<quint32>(z);
-}
-
 } // namespace
 
 void QcBoxGrid::add(qsizetype index, const QcAabb &box)
 {
     for (int x = columnOf(box.min.x); x <= columnOf(box.max.x); ++x) {
         for (int z = columnOf(box.min.z); z <= columnOf(box.max.z); ++z) {
-            m_columns[keyOf(x, z)].append(index);
+            m_columns[qcXzKey(x, z)].append(index);
         }
     }
 }
@@ -35,7 +32,7 @@ QList<qsizetype> QcBoxGrid::near(const QcAabb &box) const
     int columns = 0;
     for (int x = columnOf(box.min.x); x <= columnOf(box.max.x); ++x) {
         for (int z = columnOf(box.min.z); z <= columnOf(box.max.z); ++z) {
-            const auto it = m_columns.constFind(keyOf(x, z));
+            const auto it = m_columns.constFind(qcXzKey(x, z));
             if (it != m_columns.constEnd()) {
                 found.append(*it);
                 ++columns;

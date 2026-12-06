@@ -120,9 +120,7 @@ bool QcServerGolems::repair(QcServerClient &client, quint32 entityId, const QcIt
 
     mob->health = std::min(definition.maxHealth, mob->health + definition.golem.repairHealth);
     m_sounds.play(definition.golem.repairSound, centre);
-    if (!client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-    }
+    client.consumeHeldItem();
     m_inventory.send(client);
     return true;
 }

@@ -7,6 +7,7 @@
 #include "common/core/QcNameText.h"
 #include "common/gameplay/QcArmour.h"
 #include "common/gameplay/QcEnchanting.h"
+#include "server/commands/QcCommandArguments.h"
 
 #include <algorithm>
 #include <cmath>
@@ -15,10 +16,7 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
-QString qualified(const QString &name)
-{
-    return name.contains(u':') ? name : u"qtcraft:"_s + name;
-}
+using QcCommandArguments::qualified;
 
 [[nodiscard]] std::optional<bool> parseBool(const QString &value)
 {

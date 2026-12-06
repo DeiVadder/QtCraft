@@ -6,6 +6,7 @@
 #include "common/content/mobs/QcMobVariants.h"
 #include "common/core/QcWeightedChoice.h"
 #include "common/core/QcWorldConstants.h"
+#include "common/physics/QcPhysics.h"
 #include "server/core/QcServerWorld.h"
 #include "server/mobs/QcMobManager.h"
 #include "worldgen/terrain/QcNoise.h"
@@ -124,7 +125,7 @@ void QcChunkSpawns::spawnVillageMobs(const QcServerWorld &world, QcChunkPos pos,
     }
     for (const QcVillagePlan::Mob &mob : village->mobs) {
         const std::optional<QcCreatureKindId> type = m_content->mobKind(mob.mob);
-        const QcBlockPos cell{static_cast<int>(std::floor(mob.at.x)), static_cast<int>(std::floor(mob.at.y)), static_cast<int>(std::floor(mob.at.z))};
+        const QcBlockPos cell = QcPhysics::blockContaining(mob.at);
         if (type && cell.chunk() == pos) {
             const quint32 id = m_mobs.spawn(*type, mob.at, nextEntityId(), false, true);
             QcCreature &creature = *m_mobs.find(id);

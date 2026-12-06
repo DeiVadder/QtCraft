@@ -79,9 +79,7 @@ void QcServerAnchors::charge(QcServerClient &client, QcBlockPos pos, const QcBlo
         return;
     }
     m_blocks.setAndBroadcast(pos, *charged);
-    if (!client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-    }
+    client.consumeHeldItem();
     m_inventory.send(client);
     const QcBlockDefinition &now = m_state.content().block(*charged);
     m_sounds.playBlock(now, QcBlockSoundAction::Place, pos);

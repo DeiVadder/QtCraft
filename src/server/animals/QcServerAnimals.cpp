@@ -82,9 +82,7 @@ QcServerAnimals::Feeding QcServerAnimals::feed(QcServerClient &client, quint32 m
         return Feeding::Refused;
     }
 
-    if (!client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-    }
+    client.consumeHeldItem();
     m_inventory.send(client);
     m_sounds.play(QString::fromLatin1(QcSoundKeys::playerEat), centre, 0.6f);
     // What a player fed stays with the world, also a wild one of a hostile kind (decision E-1082).

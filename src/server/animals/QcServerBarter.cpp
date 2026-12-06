@@ -90,9 +90,7 @@ QcServerBarter::Giving QcServerBarter::give(QcServerClient &client, quint32 mobI
         return Giving::Refused;
     }
     const QcItemStack stack = client.inventory.selectedStack().withCount(1);
-    if (!client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-    }
+    client.consumeHeldItem();
     m_inventory.send(client);
     take(*mob, *barter, stack, client.id);
     return Giving::Given;

@@ -7,6 +7,7 @@
 #include "common/core/QcAabb.h"
 #include "common/core/QcMailbox.h"
 #include "common/core/QcWorkerPool.h"
+#include "common/core/QcXzRect.h"
 #include "common/light/QcLightEngine.h"
 #include "common/world/QcBlockAccess.h"
 #include "common/world/QcChunk.h"
@@ -168,6 +169,8 @@ public:
 
     /*! Returns the loaded chunk \a pos; null when it is not loaded. */
     std::shared_ptr<const QcChunk> chunk(QcChunkPos pos) const;
+    /*! Returns whether every chunk under the columns of \a area is loaded. */
+    bool chunksLoaded(QcXzRect area) const;
     /*! Returns the chunk \a pos, reading or generating it synchronously when needed (spawn,
         commands, tests). */
     std::shared_ptr<const QcChunk> loadChunk(QcChunkPos pos);

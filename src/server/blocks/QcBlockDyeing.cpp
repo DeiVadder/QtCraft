@@ -80,8 +80,6 @@ bool QcBlockDyeing::inkSign(QcServerClient &client, QcBlockPos target, const QcI
 void QcBlockDyeing::useDye(QcServerClient &client, QcBlockPos target, const QcBlockDefinition &block)
 {
     m_sounds.playBlock(block, QcBlockSoundAction::Place, target);
-    if (!client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-    }
+    client.consumeHeldItem();
     m_inventory.send(client);
 }

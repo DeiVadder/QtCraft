@@ -7,6 +7,7 @@
 #include "common/physics/QcPhysics.h"
 #include "common/physics/QcRaycast.h"
 #include "common/protocol/QcChatText.h"
+#include "server/commands/QcCommandArguments.h"
 #include "server/core/QcServerState.h"
 #include "server/gameplay/QcServerInventory.h"
 #include "server/gameplay/QcServerStands.h"
@@ -20,10 +21,7 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
-QString qualified(const QString &name)
-{
-    return name.contains(u':') ? name : u"qtcraft:"_s + name;
-}
+using QcCommandArguments::qualified;
 
 void reply(const QcServerClient &client, const char *key, const QStringList &arguments = {})
 {

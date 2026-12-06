@@ -99,21 +99,17 @@ public:
         const auto saplings = entriesOf(Table::Saplings, &RecordReader::sapling);
         const auto memories = entriesOf(Table::Memories, &RecordReader::memory);
         const auto scheduled = entriesOf(Table::Scheduled, &RecordReader::scheduled);
-        const auto wakes = [this](QDataStream &, quint16) {
-            const std::optional<QList<QcBlockPos>> read = positions();
-            m_record.wakes = read.value_or(QList<QcBlockPos>());
-            return read.has_value();
+        // The reader of a table of positions into the field `list` of the record.
+        const auto positionsInto = [this](QList<QcBlockPos> QcBlockEntityRecord::*list) {
+            return [this, list](QDataStream &, quint16) {
+                const std::optional<QList<QcBlockPos>> read = positions();
+                m_record.*list = read.value_or(QList<QcBlockPos>());
+                return read.has_value();
+            };
         };
-        const auto signalWakes = [this](QDataStream &, quint16) {
-            const std::optional<QList<QcBlockPos>> read = positions();
-            m_record.signalWakes = read.value_or(QList<QcBlockPos>());
-            return read.has_value();
-        };
-        const auto updates = [this](QDataStream &, quint16) {
-            const std::optional<QList<QcBlockPos>> read = positions();
-            m_record.blockUpdates = read.value_or(QList<QcBlockPos>());
-            return read.has_value();
-        };
+        const auto wakes = positionsInto(&QcBlockEntityRecord::wakes);
+        const auto signalWakes = positionsInto(&QcBlockEntityRecord::signalWakes);
+        const auto updates = positionsInto(&QcBlockEntityRecord::blockUpdates);
         const auto fires = entriesOf(Table::Fires, &RecordReader::fire);
         const auto spawners = entriesOf(Table::Spawners, &RecordReader::spawner);
         const auto campfires = entriesOf(Table::Campfires, &RecordReader::campfire);
