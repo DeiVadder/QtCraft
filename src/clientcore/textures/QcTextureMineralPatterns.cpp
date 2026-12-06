@@ -25,8 +25,8 @@ constexpr int nuggetsPerCluster = 4;
 // Roots and the finer fibres hanging through rooted soil.
 constexpr int rootCount = 4;
 constexpr int fibreCount = 6;
-// Pixels between two layers of cut slate.
-constexpr double layerWidth = 1.2;
+// Layers of flakes on a face of slate.
+constexpr int flakeLayers = 3;
 
 // How far `point` lies along the direction `turn` (radians) from `centre`: a face tilted that way.
 double tiltOf(QPointF point, QPointF centre, double turn)
@@ -170,21 +170,29 @@ Surface paintCrystallineStone(const QcTextureSpec &spec, QPointF point)
     return {height, mixed(body, QColor(255, 255, 255), 0.7 * glint)};
 }
 
-// Slate cut across its layers: rings round the middle of the face, each layer a flake a little
-// lower than the one inside it with a thin dark step (secondary) at its rim, broken by flaking.
-Surface paintSlateLayers(const QcTextureSpec &spec, QPointF point)
+// Slate split along its cleavage: thin flat flakes in a few layers, each flake wider than tall
+// and lying over the ones below where it is present, so the face steps up a little at the
+// chipped edge of a flake; cracks (secondary) part the flakes of one layer.
+Surface paintSlateFlakes(const QcTextureSpec &spec, QPointF point)
 {
-    const QPointF bent = warped(spec.seed + 1, point, 8.0, 1.6);
-    const double radius = length(wrappedOffset(QPointF(0.5 * tile, 0.5 * tile), bent));
-    const double ring = radius / layerWidth + 1.1 * fractal(spec.seed + 2, point, 4.0, 2);
-    const double band = ring - std::floor(ring);
-    const double tone = unit(QcTexturePaint::hashPixel(spec.seed + 3, static_cast<int>(std::floor(ring)), 0));
+    int top = 0;
+    Cell flake = cellAt(spec.seed + 2, warped(spec.seed + 1, point, 2.0, 0.35), {3, 5, 0.8, false});
+    for (int layer = 1; layer < flakeLayers; ++layer) {
+        const quint32 seed = spec.seed + 10 * static_cast<quint32>(layer);
+        const QPointF chipped = warped(seed + 1, warped(seed + 3, point, 8.0, 1.2), 2.0, 0.35);
+        const Cell above = cellAt(seed + 2, chipped, {3, 5, 0.8, false});
+        if (unit(above.id >> 4) < 0.5) {
+            top = layer;
+            flake = above;
+        }
+    }
     const double rough = fractal(spec.seed + 4, point, 2.0, 3);
-    const double step = 1.0 - smooth(0.0, 0.14, 1.0 - band);
+    const double tilt = 0.04 * tiltOf(point, flake.centre, 2.0 * std::numbers::pi * unit(flake.id >> 8));
+    const double crack = 1.0 - smooth(0.03, 0.2, flake.edge);
 
-    const double height = -0.45 * band + 0.25 * rough;
-    const QColor layer = scaled(spec.primary, 0.86 + 0.2 * tone + 0.12 * rough);
-    return {height, mixed(layer, spec.secondary, 0.55 * step)};
+    const double height = 0.3 * top + tilt + 0.12 * rough - 0.25 * crack;
+    const QColor stone = scaled(spec.primary, 0.88 + 0.14 * unit(flake.id) + 0.08 * rough + 0.04 * top);
+    return {height, mixed(stone, spec.secondary, 0.4 * crack)};
 }
 
 // How much of a strand lies at `point`: `count` strands hang down through the tile at places
@@ -203,17 +211,18 @@ double strandAt(quint32 seed, QPointF point, int count, double width)
     return strand;
 }
 
-// Soil (primary) in crumbs with thin pale roots (secondary) and finer fibres hanging through it.
+// Soil (primary) in crumbs with thin dark roots (secondary) and finer fibres hanging through it,
+// sunk a little into the soil so their lit edge does not read as a crack.
 Surface paintRootedSoil(const QcTextureSpec &spec, QPointF point)
 {
     const double crumb = fractal(spec.seed + 1, point, 2.0, 3);
     const double clod = fractal(spec.seed + 2, point, 8.0, 2);
-    const double root = strandAt(spec.seed + 3, point, rootCount, 0.32);
-    const double fibre = strandAt(spec.seed + 7, point, fibreCount, 0.14);
+    const double root = strandAt(spec.seed + 3, point, rootCount, 0.42);
+    const double fibre = strandAt(spec.seed + 7, point, fibreCount, 0.2);
 
-    const double height = 0.35 * crumb + 0.3 * clod + 0.6 * root + 0.25 * fibre;
+    const double height = 0.35 * crumb + 0.3 * clod + 0.2 * root + 0.1 * fibre;
     const QColor soil = scaled(spec.primary, 0.85 + 0.2 * clod + 0.15 * crumb);
-    return {height, mixed(soil, spec.secondary, std::max(0.8 * root, 0.5 * fibre))};
+    return {height, mixed(soil, spec.secondary, std::max(0.85 * root, 0.6 * fibre))};
 }
 
 constexpr std::array<Entry, 8> surfaces = {{
@@ -223,7 +232,7 @@ constexpr std::array<Entry, 8> surfaces = {{
     {Pattern::GranularStone, paintGranularStone},
     {Pattern::PorousStone, paintPorousStone},
     {Pattern::CrystallineStone, paintCrystallineStone},
-    {Pattern::SlateLayers, paintSlateLayers},
+    {Pattern::SlateFlakes, paintSlateFlakes},
     {Pattern::RootedSoil, paintRootedSoil},
 }};
 

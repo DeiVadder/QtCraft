@@ -9382,3 +9382,9 @@ Werte (Quelle überall: das Vorbild, Java 1.21, `VillagerTrades.LIBRARIAN`, aus 
 
 - `writesContactSheets` legt je Textur zusätzlich das HD-Bild als `<Name>-hd.png` ab. Ist `QC_TEXTURE_SHEET_BEFORE=<Ordner>` gesetzt, kommt das HD-Bild aus diesem Ordner als zweite Spalte dazu (klassisch, HD vorher, HD neu, realistisch). Bilder `docs/screenshots/94-2c-stone.jpg` und `-glow.jpg`, offscreen erzeugt.
 - **Prüfsummen:** Das 16 × 16-Bild bleibt gleich, `test_texture_base_hash` besteht unverändert.
+
+## E-1582 Tiefenschiefer oben in Schuppen, dunkle Wurzeln (Paket 94.2d) — `paintSlateFlakes`, `paintRootedSoil`, `QcMaterialRules`
+
+- **Tiefenschiefer oben:** Die Ringe von `slate_layers` (E-1579) lasen sich wie ein Baumstumpf oder eine Höhenkarte. Das Muster heißt jetzt `slate_flakes`: dünne, flache Schuppen in drei Lagen, breiter als hoch, mit ausgebrochenen Rändern. Eine Schuppe einer höheren Lage liegt dort, wo sie vorhanden ist, über den unteren; an ihrem Rand steigt die Fläche leicht an. Risse (secondary) trennen die Schuppen einer Lage. Die Fläche bleibt fast eben, keine Ringe. Material etwas glatter als zuvor (Glätte 0,26, Relief 1,0, Porosität 0,25), wie gespaltener Schiefer. Der alte Name entfällt; vor einem Release gibt es keine Packs, die ihn nennen.
+- **Wurzelerde:** Die hellen Wurzeln lasen sich als Risse. Wurzeln und Fasern sind jetzt dunkler als die Erde (HD-secondary `#33200f`), etwas breiter und kaum erhaben, damit ihre beleuchtete Kante keine helle Linie zieht.
+- **Prüfsummen:** Das 16 × 16-Bild bleibt gleich (`test_texture_base_hash`). Bild `docs/screenshots/94-2d-deepslate-top.jpg` (klassisch, HD 94.2c, HD neu, realistisch; mit Tiefenschiefer und Tiefenschiefer-Bruchstein zum Vergleich).

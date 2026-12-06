@@ -98,7 +98,7 @@ constexpr std::array<Surface, 51> reliefSurfaces{{
     {"brushed_metal", 0.55f, 10, 0.6f, 0.0f},
     // Polished looks (decision E-1579): slate and grains rough, rod, amber and shell smooth; the
     // flame has no relief.
-    {"slate_layers", 0.18f, 10, 1.1f, 0.3f},
+    {"slate_flakes", 0.26f, 10, 1.0f, 0.25f},
     {"porous_stone", 0.12f, 10, 1.3f, 0.5f},
     {"crystalline_stone", 0.38f, 12, 0.8f, 0.1f},
     {"rooted_soil", 0.1f, 10, 1.2f, 0.7f},

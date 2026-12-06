@@ -124,7 +124,7 @@ constexpr std::pair<QStringView, Pattern> patternNames[] = {
     {u"embedded_ore", Pattern::EmbeddedOre}, {u"granular_stone", Pattern::GranularStone},
     {u"wax", Pattern::Wax},           {u"leaf_veins", Pattern::LeafVeins},
     {u"brushed_metal", Pattern::BrushedMetal},
-    {u"slate_layers", Pattern::SlateLayers}, {u"porous_stone", Pattern::PorousStone},
+    {u"slate_flakes", Pattern::SlateFlakes}, {u"porous_stone", Pattern::PorousStone},
     {u"crystalline_stone", Pattern::CrystallineStone}, {u"rooted_soil", Pattern::RootedSoil},
     {u"soft_flame", Pattern::SoftFlame}, {u"glow_rod", Pattern::GlowRod},
     {u"amber_bubbles", Pattern::AmberBubbles}, {u"speckled_shell", Pattern::SpeckledShell},
