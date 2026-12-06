@@ -106,6 +106,10 @@ std::shared_ptr<const QcMineshaftPlan> QcMineshaftPlanner::plan(int regionX, int
         plan->corridors[corridor].rails = true;
     }
     plan->entrance = m_access->entranceOf(*plan, site, frame, randomFrom(AccessBase));
+    if (plan->entrance) {
+        // Frozen versions keep the plant over the shaft (decision E-1557).
+        plan->entrance->clearsPlantAbove = m_terrain.version() >= 4;
+    }
     plan->bound();
     return plan;
 }

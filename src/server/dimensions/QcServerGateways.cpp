@@ -8,9 +8,11 @@
 #include "server/blocks/QcServerBlocks.h"
 #include "server/core/QcServerLogging.h"
 #include "server/core/QcServerState.h"
+#include "server/dimensions/QcEntityTravel.h"
 #include "server/dimensions/QcPlayerTravel.h"
 #include "worldgen/end/QcEndGateways.h"
 
+#include <algorithm>
 #include <cmath>
 
 namespace {
@@ -113,30 +115,59 @@ void QcServerGateways::carryPlayers()
 
 void QcServerGateways::carryEntities()
 {
-    const auto &kinds = m_state.content().mobs();
-    for (QcCreature &mob : m_state.entities().creatures().editableMobs()) {
-        // Bosses and the dragon's crystals stay (the role model's canUsePortal of the dragon and
-        // the wither).
-        const bool stays = mob.vehicle != 0 || mob.dragon || mob.hydra || kinds[mob.type].crystal;
-        const std::optional<QcBlockPos> gateway = !stays ? gatewayAt(mob.motion.position, kinds[mob.type].width, kinds[mob.type].height) : std::nullopt;
-        if (const std::optional<QcVec3> arrival = gateway ? passage(mob.id, *gateway) : std::nullopt) {
-            mob.motion.position = *arrival;
-            mob.motion.velocity = {};
+    // First who is in a gateway, then through: finding a far end loads chunks, whose stored
+    // creatures, items and projectiles join the very lists searched here.
+    for (const Entering &entering : enteringEntities()) {
+        if (const std::optional<QcVec3> arrival = passage(entering.id, entering.gateway)) {
+            place(entering, *arrival);
         }
     }
-    for (QcItemEntity &item : m_state.entities().items().editableItems()) {
-        const std::optional<QcBlockPos> gateway = gatewayAt(item.motion.position, smallSize, smallSize);
-        if (const std::optional<QcVec3> arrival = gateway ? passage(item.id, *gateway) : std::nullopt) {
-            item.motion.position = *arrival;
-            item.motion.velocity = {};
+}
+
+QList<QcServerGateways::Entering> QcServerGateways::enteringEntities() const
+{
+    QList<Entering> found;
+    const auto &kinds = m_state.content().mobs();
+    for (const QcCreature &mob : m_state.entities().creatures().mobs()) {
+        const bool stays = QcEntityTravel::staysBehind(m_state.content(), mob);
+        if (const std::optional<QcBlockPos> gateway = !stays ? gatewayAt(mob.motion.position, kinds[mob.type].width, kinds[mob.type].height) : std::nullopt) {
+            found.append({QcEntityKind::Creature, mob.id, *gateway});
         }
+    }
+    for (const QcItemEntity &item : m_state.entities().items().items()) {
+        if (const std::optional<QcBlockPos> gateway = gatewayAt(item.motion.position, smallSize, smallSize)) {
+            found.append({QcEntityKind::Item, item.id, *gateway});
+        }
+    }
+    for (const QcProjectile &projectile : m_state.entities().projectiles().all()) {
+        if (const std::optional<QcBlockPos> gateway = projectile.stuck ? std::nullopt : gatewayAt(projectile.motion.position, smallSize, smallSize)) {
+            found.append({QcEntityKind::Projectile, projectile.id, *gateway});
+        }
+    }
+    return found;
+}
+
+void QcServerGateways::place(const Entering &entering, const QcVec3 &arrival)
+{
+    QcEntities &entities = m_state.entities();
+    if (entering.kind == QcEntityKind::Creature) {
+        if (QcCreature *mob = entities.creatures().find(entering.id)) {
+            mob->motion.position = arrival;
+            mob->motion.velocity = {};
+        }
+        return;
+    }
+    if (entering.kind == QcEntityKind::Item) {
+        QList<QcItemEntity> &items = entities.items().editableItems();
+        if (const auto item = std::ranges::find(items, entering.id, &QcItemEntity::id); item != items.end()) {
+            item->motion.position = arrival;
+            item->motion.velocity = {};
+        }
+        return;
     }
     // A thrown pearl flies on from the far end, as in the role model.
-    for (QcProjectile &projectile : m_state.entities().projectiles().editableAll()) {
-        const std::optional<QcBlockPos> gateway = projectile.stuck ? std::nullopt : gatewayAt(projectile.motion.position, smallSize, smallSize);
-        if (const std::optional<QcVec3> arrival = gateway ? passage(projectile.id, *gateway) : std::nullopt) {
-            projectile.motion.position = *arrival;
-        }
+    if (QcProjectile *projectile = entities.projectiles().find(entering.id)) {
+        projectile->motion.position = arrival;
     }
 }
 

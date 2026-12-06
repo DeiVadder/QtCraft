@@ -130,6 +130,9 @@ struct QcMineshaftPlan
         /*! The ladder from the room's floor up and the headframe, or the tunnel's supports and
             rails. */
         QList<QcPlacedBlock> blocks;
+        /*! Whether a plant on a cell above the shaft goes with it (generator version 4 on,
+            decisions E-1464, E-1557). */
+        bool clearsPlantAbove = false;
     };
 
     /*! \brief A spawner with its spawn area (inclusive corners). */

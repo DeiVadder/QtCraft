@@ -231,11 +231,14 @@ target_sources(qc_worldgen PRIVATE
     villages/QcWetlandShaper.h villages/QcWetlandShaper.cpp
 )
 qc_configure_target(qc_worldgen)
-# Identical terrain on every compiler and CPU: no fused multiply-add contraction in noise maths.
+# Identical terrain on every compiler and CPU: no fused multiply-add contraction in noise maths, nor
+# in any other source of the generators that computes with floating point (decision E-1559).
 set(qc_worldgen_fp_sources
-    caves/QcAzaleaRoots.cpp caves/QcCaveBiomes.cpp caves/QcCaveDecorator.cpp
+    caves/QcAzaleaRoots.cpp caves/QcCaveBiomes.cpp caves/QcCaveDecorator.cpp caves/QcDripstoneCaves.cpp caves/QcDripstoneCluster.cpp caves/QcDripstonePatch.cpp caves/QcLargeDripstone.cpp
     end/QcEndDensity.cpp end/QcEndIslandField.cpp end/QcEndIslands.cpp end/QcEndOuterIslands.cpp end/QcEndRockGrid.cpp end/QcEndSmallIslands.cpp
+    geodes/QcGeodes.cpp
     nether/QcNetherColumns.cpp nether/QcNetherDecorator.cpp nether/QcNetherDeltas.cpp nether/QcNetherGrowth.cpp nether/QcNetherStructures.cpp nether/QcNetherTerrain.cpp
+    strongholds/QcStrongholdCanvas.cpp strongholds/QcStrongholdPlanner.cpp strongholds/QcStrongholdRings.cpp strongholds/QcStrongholdRooms.cpp
     terrain/QcAquifers.cpp terrain/QcAzaleaCrown.cpp terrain/QcCaveCarver.cpp terrain/QcCherryCrown.cpp terrain/QcClimateBiomes.cpp terrain/QcColdEdges.cpp terrain/QcDeepRock.cpp terrain/QcDeltaArms.cpp terrain/QcDeltaSites.cpp terrain/QcFungusCrown.cpp terrain/QcGiantTreePlacer.cpp terrain/QcNoise.cpp terrain/QcOreVeins.cpp terrain/QcPoolPlacer.cpp
     terrain/QcRiverDelta.cpp terrain/QcRiverField.cpp terrain/QcRiverPieces.cpp terrain/QcRiverValleys.cpp terrain/QcSimplexNoise.cpp terrain/QcSurfaceLakes.cpp terrain/QcTerrainClimate.cpp terrain/QcTerrainColumnGrid.cpp terrain/QcTerrainDefinitions.cpp
     terrain/QcTerrainGenerator.cpp terrain/QcTerrainGround.cpp terrain/QcTerrainRivers.cpp terrain/QcTerrainSurface.cpp terrain/QcTreeLayout.cpp terrain/QcTreeNests.cpp terrain/QcTreeShape.cpp

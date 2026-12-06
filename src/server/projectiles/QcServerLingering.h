@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "server/dimensions/QcPerDimension.h"
 #include "server/projectiles/QcProjectileManager.h"
 
 #include <QHash>
@@ -57,11 +58,13 @@ private:
     // Whether the cloud may give its effect to `body` now; notes the next time it may.
     [[nodiscard]] bool due(quint32 cloud, quint32 body, double reapplySeconds);
 
-    [[nodiscard]] const QHash<quint64, quint64> &next() const { return m_next; }
-    void setNext(QHash<quint64, quint64> times) { m_next = std::move(times); }
+    // The times of the clouds of the current dimension.
+    [[nodiscard]] QHash<quint64, quint64> &next();
 
     QcServerState &m_state;
     QList<QcProjectileManager::Launch> m_left;
-    // The tick from which each cloud may give its effect to each body again, by (cloud, body).
-    QHash<quint64, quint64> m_next;
+    // The tick from which each cloud may give its effect to each body again, by (cloud, body), per
+    // dimension: the projectiles tick once in each, and each pass forgets the clouds gone from its
+    // own (decision E-1556).
+    QcPerDimension<QHash<quint64, quint64>> m_next;
 };

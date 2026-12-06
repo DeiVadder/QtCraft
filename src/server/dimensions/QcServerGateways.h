@@ -6,6 +6,7 @@
 #include "common/content/blocks/QcPlacedBlock.h"
 #include "common/core/QcBlockPos.h"
 #include "common/core/QcVec3.h"
+#include "common/world/QcEntityKind.h"
 
 #include <QHash>
 #include <QList>
@@ -84,8 +85,23 @@ private:
     void passed(quint32 id, QcBlockPos gateway);
     // Where `id` arrives through `gateway`, noted as passed; none when it may not pass.
     std::optional<QcVec3> passage(quint32 id, QcBlockPos gateway);
+    // A creature, item or projectile found in a gateway.
+    struct Entering
+    {
+        QcEntityKind kind = QcEntityKind::Item;
+        quint32 id = 0;
+        QcBlockPos gateway;
+    };
+
     void carryPlayers();
+    // Carries the creatures, items and projectiles in gateways: all found first, then each
+    // through by its id (a far end that loads chunks adds to their lists, decision E-1555).
     void carryEntities();
+    // The creatures (but those that stay, QcEntityTravel::staysBehind), items and flying
+    // projectiles in gateways.
+    [[nodiscard]] QList<Entering> enteringEntities() const;
+    // Puts the one of `entering` at `arrival`, if it is still there.
+    void place(const Entering &entering, const QcVec3 &arrival);
     // Where the far end of `gateway` lies before it is built: the role model's tentative point.
     QcVec3 tentativeExit(QcBlockPos gateway);
     // Whether the chunk at `point` holds no block at all.

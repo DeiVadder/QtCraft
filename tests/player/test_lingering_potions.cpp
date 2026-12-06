@@ -6,6 +6,7 @@
 #include "common/physics/QcPhysics.h"
 #include "common/protocol/QcProtocol.h"
 #include "fixtures/QcMachineFixture.h"
+#include "server/dimensions/QcServerDimension.h"
 #include "server/machines/QcBrewingRules.h"
 
 #include <QJsonArray>
@@ -212,6 +213,28 @@ private slots:
         QCOMPARE(projectiles().find(cloud)->shrunk, 0.5);
         ticks(10);
         QCOMPARE(projectiles().find(cloud)->shrunk, 1.0);
+    }
+
+    // The projectiles tick once in each open dimension; with a second one open a cloud still
+    // reaches a body only once a second (decision E-1556).
+    void aCloudRepeatsOncePerSecondWithTwoDimensionsOpen()
+    {
+        // The pass of a dimension runs only while it has projectiles: a cloud there too.
+        const QcResult<QcServerDimension *> nether = m_server->openDimension(u"qtcraft:nether"_s);
+        QVERIFY(nether);
+        (*nether)->world().loadChunk({0, 0});
+        const QcProjectileManager::Launch there{.shooter = 0, .type = u"qtcraft:speed_lingering_potion_cloud"_s, .position = {8.5, 70.0, 8.5}, .velocity = {}, .pickup = QcProjectilePickup::Never, .damageFactor = 1.0, .transient = true, .target = {}, .homingTarget = 0};
+        QVERIFY((*nether)->entities().projectiles().launch(there, m_server->entities().newId()));
+        static_cast<void>(pigAt(4, 4));
+        const quint32 cloud = cloudAt(u"qtcraft:speed_lingering_potion_cloud"_s, 4, 4);
+        QVERIFY(cloud != 0);
+        QVERIFY(tickUntil([&] { return projectiles().find(cloud)->shrunk > 0.0; }, 20));
+        QCOMPARE(projectiles().find(cloud)->shrunk, 0.5);
+        ticks(15);
+        QCOMPARE(projectiles().find(cloud)->shrunk, 0.5);
+        ticks(10);
+        QCOMPARE(projectiles().find(cloud)->shrunk, 1.0);
+        QCOMPARE((*nether)->entities().projectiles().all().size(), 1);
     }
 
     void instantEffectsActAtHalfStrength()

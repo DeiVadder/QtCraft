@@ -142,7 +142,9 @@ void QcServerPortals::noteEntities()
             continue;
         }
         for (const QcCreature &mob : m_state.entities().creatures().mobs()) {
-            noteEntity(QcEntityKind::Creature, mob.id, mob.motion.position, entry);
+            if (!QcEntityTravel::staysBehind(m_state.content(), mob)) {
+                noteEntity(QcEntityKind::Creature, mob.id, mob.motion.position, entry);
+            }
         }
         for (const QcItemEntity &item : m_state.entities().items().items()) {
             noteEntity(QcEntityKind::Item, item.id, item.motion.position, entry);

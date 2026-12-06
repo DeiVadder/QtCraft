@@ -9251,3 +9251,33 @@ Werte (Quelle überall: das Vorbild, Java 1.21, `VillagerTrades.LIBRARIAN`, aus 
 - **Vorher:** unter beiden Stalaktiten ein leerer Kessel; die Vorführwelt hat `randomTicks` aus (E-295), also füllte sich nie einer (Hinweis auf dem Schild, E-1519).
 - **Jetzt** wie bei den anderen Stationen mit Zufallsticks (Hof, Chorus, Amethyst: die Stufen nebeneinander): unter dem Wasser-Stalaktiten ein halb voller Kessel (Stufe 2), unter dem Lava-Stalaktiten der Lavakessel; in der vorderen Reihe auf der Seite der Truhe die Wasserstufen 0 bis 3 und daneben leer und Lavakessel (vorher und nachher, Lava füllt auf einmal). Die Schilder stehen über dieser Reihe und sagen es („davor die Stufen von leer bis voll (Zufallsticks sind hier aus)“, „davor vorher und nachher“).
 - **Bild:** `docs/screenshots/103-1-dripstone-cauldrons.jpg` (Showcase offscreen, Halt `demo-dripstone_station` der Tour: schräg von oben auf Wasserstufen und Lavakessel).
+
+## E-1555 End-Gateways tragen Wesen, Items und Projektile erst nach der Suche hindurch (Paket 103.2) — `QcServerGateways::carryEntities`, `QcServerGateways::enteringEntities`, `QcServerGateways::place`
+
+- **Befund (Review 2026-12-06, H1):** `carryEntities` hielt Referenzen in die Listen der Wesen, Items und Projektile und rief in der Schleife `passage()` auf. Ein fernes Ende, das noch nicht geladen ist, lädt seine Chunks synchron (`exitOf`, `arrivalAt`); deren gespeicherte Wesen, Items und Projektile kommen in genau diese Listen (`QcEntityRecords::apply`), neue Endstadt-Bewohner ebenso. Reicht die Kapazität nicht, wird die Liste neu angelegt und die Referenz zeigt in freigegebenen Speicher.
+- **Jetzt:** wie `QcServerPortals` (`m_due`) und `carryPlayers` (Kopie der Spielerliste) zuerst sammeln (`enteringEntities`: Art, Id, Gateway), dann je Eintrag `passage()` und das Ziel über die Id suchen (`place`). Wer nicht mehr da ist, wird übergangen.
+- **Test:** `test_end_gateways::aFarEndWithStoredItemsTakesTheComer` – 200 verschiedene Stapel am fernen Ende gespeichert, Neustart, ein Item durch das Gateway: es kommt am fernen Ende an, die gespeicherten Stapel liegen dort.
+
+## E-1556 Zeiten der Verweilwolken je Dimension (Paket 103.2) — `QcServerLingering`, `QcPerDimension`
+
+- **Befund (Review 2026-12-06, H2):** `QcServerLingering` gibt es einmal je Server, das System `Projectiles` läuft aber einmal je offener Dimension. Jeder Durchlauf löschte aus der Tabelle der nächsten Zeiten alle Wolken, die er in seiner Dimension nicht fand, also die der anderen Dimensionen. Mit zwei offenen Dimensionen wirkte jede Wolke bei jeder Prüfung (alle 0,25 s) statt nach `reapplySeconds` (1 s): Drachenatem viermal so stark, Verweiltränke viermal so oft.
+- **Jetzt:** die Tabelle liegt in `QcPerDimension<QHash<quint64, quint64>>` (wie die anderen Teile, die einmal je Server bestehen, E-988); jeder Durchlauf vergisst nur Wolken seiner Dimension.
+- **Test:** `test_lingering_potions::aCloudRepeatsOncePerSecondWithTwoDimensionsOpen` (Nether offen mit einer eigenen Wolke, weil der Durchlauf einer Dimension ohne Projektile früh endet; die Wolke wirkt auf das Schwein nur einmal je Sekunde; ohne den Fix schrumpft sie in derselben Zeit um 2,0 statt 0,5).
+
+## E-1557 Pflanze über Minenschacht-Rampen erst ab Version 4 entfernen (Paket 103.2) — `QcMineshaftPlan::Entrance::clearsPlantAbove`, `QcMineshaftBuilder::buildEntrance`, `QcMineshaftPlanner`
+
+- **Befund (Review 2026-12-06, M1):** E-1464 sagt, Versionen 1–3 blieben gleich, `buildEntrance` entfernte die Pflanze über einer geöffneten Zelle aber ohne Versionsprüfung. Eine Welt der eingefrorenen Versionen 1–3 hätte in neuen Chunks über einer Rampenmündung eine Pflanze verloren, die 1.1.0 dort erzeugt (E-922, E-940). Die Prüfsummen merkten es nicht, weil kein Prüfsummen-Chunk eine solche Mündung mit Pflanze enthält.
+- **Jetzt:** der Planer setzt im Eingang `clearsPlantAbove = version() >= 4` (wie die Versionsprüfung für die Einrichtung, E-1487); der Builder kennt keine Version und folgt dem Flag.
+- **Test:** `test_mineshaft_inclines::onlyVersion4ClearsThePlantAboveTheShaft` (Pläne von Version 3 ohne, Version 4 mit Flag; der Builder lässt bzw. entfernt eine Blume über einer Schachtzelle). Prüfsummen der Versionen 1–4 unverändert.
+
+## E-1558 Bosse, Kristalle und Reiter gehen durch kein Portal (Paket 103.2) — `QcEntityTravel::staysBehind`, `QcServerPortals::noteEntities`, `QcServerGateways::enteringEntities`
+
+- **Befund (Review 2026-12-06, N3):** Die End-Gateways ließen Wesen, die reiten, den Drachen, die Hydra und Kristalle zurück (Vorbild `canUsePortal`), die Dimensionsportale meldeten dagegen jedes Wesen im Rahmen: eine Hydra neben einem Netherportal zog mit ihrem Kampf in den Nether, ein Wesen in Lore oder Boot reiste ohne sein Fahrzeug.
+- **Jetzt:** eine gemeinsame Bedingung `QcEntityTravel::staysBehind` (reitet, `dragon`, `hydra` oder Art mit `crystal`) für beide.
+- **Test:** `test_portals::bossesCrystalsAndRidersStay` (Schwein reist, Kristall und Hydra bleiben; Reiter über `staysBehind`).
+
+## E-1559 Alle Weltgen-Quellen mit Gleitkomma ohne FMA-Kontraktion (Paket 103.2) — `qc_worldgen_fp_sources`, `QcFeatureRandom`
+
+- **Befund (Review 2026-12-06, N2):** Die Quellen der Geoden, des Tropfsteins und der Festungen rechnen mit `double`, standen aber nicht in `qc_worldgen_fp_sources` (`-ffp-contract=off` bzw. `/fp:precise`, E-300, E-901). Clang zieht auf arm64 `a + b*c` zu FMA zusammen, MSVC x64 nicht; an einer Schwelle entstünden je Plattform andere Blöcke. Die Inline-Rechnung von `QcFeatureRandom` (`uniform`, `gaussian`, `clampedNormal`) wird in jeder einbindenden Übersetzungseinheit übersetzt.
+- **Jetzt in der Liste:** `caves/QcDripstoneCaves.cpp`, `caves/QcDripstoneCluster.cpp`, `caves/QcDripstonePatch.cpp`, `caves/QcLargeDripstone.cpp` (alle Einbinder von `QcFeatureRandom.h`; `terrain/QcTerrainGenerator.cpp` stand schon darin), `geodes/QcGeodes.cpp`, `strongholds/QcStrongholdCanvas.cpp`, `strongholds/QcStrongholdPlanner.cpp`, `strongholds/QcStrongholdRings.cpp`, `strongholds/QcStrongholdRooms.cpp`. Neue Weltgen-Quellen mit Gleitkomma kommen in diese Liste, solange ihre Version offen ist.
+- **Generator-Versionen:** `test_generator_versions` besteht auf darwin-arm64 (Debug) unverändert: Versionen 1–3 bitgleich, auch Version 4 unverändert, also keine neue Aufnahme. Ob winnt/linux für Version 4 dieselben Werte geben, zeigt erst ihr nächster Lauf (Version 4 ist offen).

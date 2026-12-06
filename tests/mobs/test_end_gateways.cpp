@@ -189,6 +189,60 @@ private slots:
         QCOMPARE(end().gateways().exitOf(gateway), exit);
     }
 
+    // Going through a gateway loads its far end, whose stored items join the list of items while
+    // the gateway carries them (decision E-1555): the item that went in arrives all the same, and
+    // the stored ones are there.
+    void aFarEndWithStoredItemsTakesTheComer()
+    {
+        QTemporaryDir dir;
+        QcServerConfig config;
+        config.worldDirectory = dir.path();
+        join(config);
+        goToEnd();
+        QVERIFY(killAndWait(stillDragon()) > 0);
+        const QcBlockPos gateway = arena().gateways.constFirst();
+        stepInto(gateway);
+        ticks(2);
+        const std::optional<QcBlockPos> exit = end().gateways().exitOf(gateway);
+        QVERIFY(exit);
+
+        // Stacks of different items (none merge) round the arrival, saved with the far end.
+        constexpr int stored = 200;
+        QVERIFY(m_content->itemCount() >= stored);
+        const QcVec3 arrival = player().motion.position;
+        for (int i = 0; i < stored; ++i) {
+            QcItemEntityManager::Drop drop;
+            drop.stack = {.item = static_cast<QcItemId>(i + 1), .count = 1};
+            drop.position = arrival + QcVec3{i % 5 - 2.0, 0.5, i / 5 % 5 - 2.0};
+            end().entities().items().spawn(drop, m_server->entities().newId());
+        }
+        ticks(QcServerGateways::entityRestTicks);
+        stepInto(*exit);
+        ticks(2);
+        QVERIFY(playerReach() < 2.0 * QcEndGateways::radius);
+        QVERIFY(m_server->save());
+        m_client.reset();
+        m_server.reset();
+        join(config);
+
+        const auto farOut = [this] {
+            return std::ranges::count_if(end().entities().items().items(), [](const QcItemEntity &item) {
+                return std::hypot(item.motion.position.x, item.motion.position.z) > QcServerGateways::searchDistance - 300.0;
+            });
+        };
+        QCOMPARE(farOut(), 0);
+        QcItemEntityManager::Drop thrown;
+        thrown.stack = {.item = item("qtcraft:end_stone"), .count = 1};
+        thrown.position = {gateway.x + 0.5, gateway.y + 0.3, gateway.z + 0.5};
+        const quint32 itemId = end().entities().items().spawn(thrown, m_server->entities().newId());
+        ticks(2);
+        const QList<QcItemEntity> &items = end().entities().items().items();
+        const auto carried = std::ranges::find(items, itemId, &QcItemEntity::id);
+        QVERIFY(carried != items.end());
+        QVERIFY2(std::hypot(carried->motion.position.x, carried->motion.position.z) > QcServerGateways::searchDistance - 300.0, qPrintable(u"%1 %2"_s.arg(carried->motion.position.x).arg(carried->motion.position.z)));
+        QVERIFY2(farOut() > stored / 2, qPrintable(u"%1"_s.arg(farOut())));
+    }
+
     // Hit or used, the egg hops to a free cell within 15 sideways and 7 up or down (then falls);
     // in creative mode a hit breaks it as any other block.
     void theEggHops()

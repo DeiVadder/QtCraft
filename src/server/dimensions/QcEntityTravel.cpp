@@ -3,6 +3,7 @@
 
 #include "server/dimensions/QcEntityTravel.h"
 
+#include "common/content/registry/QcContentRegistry.h"
 #include "server/dimensions/QcServerDimension.h"
 
 namespace {
@@ -90,6 +91,11 @@ bool move(const Journey &journey)
     default:
         return false;
     }
+}
+
+bool staysBehind(const QcContentRegistry &content, const QcCreature &mob)
+{
+    return mob.vehicle != 0 || mob.dragon || mob.hydra || content.mobs()[mob.type].crystal;
 }
 
 } // namespace QcEntityTravel

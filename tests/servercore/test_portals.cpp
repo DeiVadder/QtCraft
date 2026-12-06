@@ -5,6 +5,7 @@
 #include "common/content/worldgen/QcPortalParser.h"
 #include "common/physics/QcPhysics.h"
 #include "fixtures/QcServerTestFixture.h"
+#include "server/dimensions/QcEntityTravel.h"
 #include "worldgen/structures/QcStructure.h"
 
 #include <QJsonArray>
@@ -315,6 +316,35 @@ private slots:
         QVERIFY(ground && m_content->block(*ground).solid);
         QCOMPARE(arrived.portals().entries().size(), 1);
         QVERIFY(std::abs(m_client->motion.position.x - m_feet.x / 8.0) < 18.0);
+    }
+
+    // A creature in the portal goes through, but not a boss, a crystal of the dragon or one that
+    // rides (decision E-1558, the role model's canUsePortal).
+    void bossesCrystalsAndRidersStay()
+    {
+        join();
+        const QcBlockPos inner = litFrame();
+        ticks(1);
+        QVERIFY(isPortal(inner));
+        QcMobManager &here = overworld().entities().creatures();
+        const QcVec3 middle{inner.x + 0.5, static_cast<double>(inner.y), inner.z + 0.5};
+        const auto spawn = [&](const QString &kind) { return here.spawn(*m_content->mobKind(kind), middle, m_server->entities().newId()); };
+        const quint32 pig = spawn(u"qtcraft:pig"_s);
+        const quint32 crystal = spawn(u"qtcraft:shade_crystal"_s);
+        const quint32 hydra = spawn(u"qtcraft:charred_hydra"_s);
+        QVERIFY(pig != 0 && crystal != 0 && hydra != 0);
+        QVERIFY(QcEntityTravel::staysBehind(*m_content, *here.find(hydra)));
+        QVERIFY(QcEntityTravel::staysBehind(*m_content, *here.find(crystal)));
+        QVERIFY(!QcEntityTravel::staysBehind(*m_content, *here.find(pig)));
+        QcCreature riding = *here.find(pig);
+        riding.vehicle = 1;
+        QVERIFY(QcEntityTravel::staysBehind(*m_content, riding));
+
+        ticks(2);
+        QVERIFY(here.find(pig) == nullptr);
+        QVERIFY(netherDimension().entities().creatures().find(pig) != nullptr);
+        QVERIFY(here.find(crystal) != nullptr);
+        QVERIFY(here.find(hydra) != nullptr);
     }
 
     void stepOutBeforeGoingBack()

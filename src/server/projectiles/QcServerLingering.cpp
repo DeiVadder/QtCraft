@@ -62,11 +62,13 @@ void QcServerLingering::tick()
             apply(cloud, *definition->linger);
         }
     }
-    // Only the clouds that are still there keep their bodies.
-    QHash<quint64, quint64> times = next();
-    setNext({});
-    times.removeIf([&clouds](const auto &entry) { return !clouds.contains(static_cast<quint32>(entry.key() >> 32U)); });
-    setNext(std::move(times));
+    // Only the clouds of this dimension that are still there keep their bodies.
+    next().removeIf([&clouds](const auto &entry) { return !clouds.contains(static_cast<quint32>(entry.key() >> 32U)); });
+}
+
+QHash<quint64, quint64> &QcServerLingering::next()
+{
+    return m_next.of(m_state.current());
 }
 
 void QcServerLingering::apply(QcProjectile &cloud, const QcLingerDefinition &linger)
@@ -147,10 +149,6 @@ bool QcServerLingering::due(quint32 cloud, quint32 body, double reapplySeconds)
     if (next().value(key, 0) > now) {
         return false;
     }
-    // Taken out and put back, so the table is not shared and grows in place.
-    QHash<quint64, quint64> times = next();
-    setNext({});
-    times.insert(key, now + static_cast<quint64>(std::lround(reapplySeconds / QcPhysics::tickDuration)));
-    setNext(std::move(times));
+    next().insert(key, now + static_cast<quint64>(std::lround(reapplySeconds / QcPhysics::tickDuration)));
     return true;
 }
