@@ -7,6 +7,7 @@
 #include <QString>
 #include <QtQmlIntegration/qqmlintegration.h>
 
+class QAbstractListModel;
 class QJSEngine;
 class QQmlEngine;
 
@@ -30,6 +31,14 @@ public:
 
     // The URL of the item's icon of the current generation; empty for an empty name.
     static QString url(const QString &itemName);
+    // Calls `refresh` in `context`'s thread whenever the icons, and with them their URLs, change.
+    template <typename Refresh>
+    static void onNewIcons(const QObject *context, Refresh refresh)
+    {
+        connect(instance(), &QcItemIconUrls::generationChanged, context, std::move(refresh));
+    }
+    // Tells `model`'s views that the URLs in `iconRole` of all its rows change with new icons.
+    static void followIcons(QAbstractListModel *model, int iconRole);
 
     int generation() const { return m_generation; }
     // QML passes the generation so that bindings follow generationChanged.

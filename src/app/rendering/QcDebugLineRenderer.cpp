@@ -10,7 +10,8 @@
 #include <cstddef>
 
 using namespace Qt::StringLiterals;
-using QcRenderPipelines::loadShader;
+using QcRenderPipelines::alphaBlendedBase;
+using QcRenderPipelines::created;
 
 void QcDebugLineRenderer::reset()
 {
@@ -84,33 +85,13 @@ void QcDebugLineRenderer::createPipeline(QRhi *rhi, QRhiRenderTarget *target, QR
     m_bindings->setBindings({QRhiShaderResourceBinding::uniformBuffer(0, QRhiShaderResourceBinding::VertexStage, frameUniforms)});
     m_bindings->create();
 
-    std::unique_ptr<QRhiGraphicsPipeline> pipeline(rhi->newGraphicsPipeline());
-    pipeline->setShaderStages({{QRhiShaderStage::Vertex, loadShader(u":/shaders/debugline.vert.qsb"_s, lcRenderer())},
-                               {QRhiShaderStage::Fragment, loadShader(u":/shaders/debugline.frag.qsb"_s, lcRenderer())}});
     QRhiVertexInputLayout inputLayout;
     inputLayout.setBindings({{sizeof(Corner)}});
     inputLayout.setAttributes({{0, 0, QRhiVertexInputAttribute::Float3, static_cast<quint32>(offsetof(Corner, position))},
                                {0, 1, QRhiVertexInputAttribute::Float3, static_cast<quint32>(offsetof(Corner, other))},
                                {0, 2, QRhiVertexInputAttribute::Float, static_cast<quint32>(offsetof(Corner, side))},
                                {0, 3, QRhiVertexInputAttribute::UNormByte4, static_cast<quint32>(offsetof(Corner, rgba))}});
-    pipeline->setVertexInputLayout(inputLayout);
+    std::unique_ptr<QRhiGraphicsPipeline> pipeline = alphaBlendedBase(rhi, target, m_bindings.get(), u"debugline"_s, inputLayout);
     pipeline->setTopology(QRhiGraphicsPipeline::Triangles);
-    pipeline->setCullMode(QRhiGraphicsPipeline::None);
-    pipeline->setShaderResourceBindings(m_bindings.get());
-    pipeline->setRenderPassDescriptor(target->renderPassDescriptor());
-    pipeline->setSampleCount(target->sampleCount());
-    pipeline->setDepthTest(true);
-    pipeline->setDepthWrite(false);
-
-    QRhiGraphicsPipeline::TargetBlend blend;
-    blend.enable = true;
-    blend.srcColor = QRhiGraphicsPipeline::SrcAlpha;
-    blend.dstColor = QRhiGraphicsPipeline::OneMinusSrcAlpha;
-    pipeline->setTargetBlends({blend});
-
-    if (pipeline->create()) {
-        m_pipeline = std::move(pipeline);
-    } else {
-        qCCritical(lcRenderer) << "Cannot create debug line pipeline";
-    }
+    m_pipeline = created(std::move(pipeline), "debug line");
 }

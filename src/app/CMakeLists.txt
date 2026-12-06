@@ -116,6 +116,7 @@ target_sources(qc_app_core PRIVATE
     models/QcMapImageProvider.h models/QcMapImageProvider.cpp
     models/QcModStatusForeign.h
     models/QcPixelArtProvider.h models/QcPixelArtProvider.cpp
+    models/QcPixelImage.h models/QcPixelImage.cpp
     models/QcPointsRow.h models/QcPointsRow.cpp
     models/QcSlotRange.h models/QcSlotRange.cpp
     models/QcTexturePackForeign.h

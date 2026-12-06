@@ -6,12 +6,11 @@
 #include "app/debug/QcAppLogging.h"
 #include "clientcore/session/QcClientSession.h"
 #include "common/content/worldgen/QcDimensionDefinition.h"
+#include "common/physics/QcPhysics.h"
 #include "common/world/QcGeneratorVersion.h"
 #include "worldgen/generators/QcWorldGenerators.h"
 
 #include <QCoreApplication>
-
-#include <cmath>
 
 using namespace Qt::StringLiterals;
 
@@ -70,8 +69,8 @@ std::array<int, 2> QcFlightRun::spawnColumn() const
     if (!track()) {
         return {0, 0};
     }
-    const QcVec3 eye = QcFlightPath(*track()).at(holdSeconds().value_or(0.0)).eye;
-    return {static_cast<int>(std::floor(eye.x)), static_cast<int>(std::floor(eye.z))};
+    const QcBlockPos cell = QcPhysics::blockContaining(QcFlightPath(*track()).at(holdSeconds().value_or(0.0)).eye);
+    return {cell.x, cell.z};
 }
 
 void QcFlightRun::setPhase(Phase phase)

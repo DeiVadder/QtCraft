@@ -40,7 +40,7 @@ QcPlayerController::QcPlayerController(const QcSessionParts &parts, const QcSett
     connect(this, &QcPlayerController::contentChanged, this, &QcPlayerController::updateStatusRows);
     updateStatusRows();
     // The craftable recipes carry icon URLs, which change with new icons (decision E-650).
-    connect(QcItemIconUrls::instance(), &QcItemIconUrls::generationChanged, this, [this] {
+    QcItemIconUrls::onNewIcons(this, [this] {
         if (m_parts.session) {
             updateCraftableRecipes();
             emit craftingChanged();

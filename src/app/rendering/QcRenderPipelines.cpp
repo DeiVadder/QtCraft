@@ -12,6 +12,8 @@
 
 #include <cstddef>
 
+using namespace Qt::StringLiterals;
+
 namespace {
 
 // The parts the entity, the glow and the glint pipelines share: shaders, the entity vertex input, depth test,
@@ -47,7 +49,10 @@ std::unique_ptr<QRhiGraphicsPipeline> added(std::unique_ptr<QRhiGraphicsPipeline
     return pipeline;
 }
 
-// `pipeline` once created; null, with a message naming `what`, when that fails.
+} // namespace
+
+namespace QcRenderPipelines {
+
 std::unique_ptr<QRhiGraphicsPipeline> created(std::unique_ptr<QRhiGraphicsPipeline> pipeline, const char *what)
 {
     if (!pipeline->create()) {
@@ -57,9 +62,26 @@ std::unique_ptr<QRhiGraphicsPipeline> created(std::unique_ptr<QRhiGraphicsPipeli
     return pipeline;
 }
 
-} // namespace
+std::unique_ptr<QRhiGraphicsPipeline> alphaBlendedBase(QRhi *rhi, QRhiRenderTarget *target, QRhiShaderResourceBindings *bindings,
+                                                       const QString &shader, const QRhiVertexInputLayout &inputLayout)
+{
+    std::unique_ptr<QRhiGraphicsPipeline> pipeline(rhi->newGraphicsPipeline());
+    pipeline->setShaderStages({{QRhiShaderStage::Vertex, loadShader(u":/shaders/%1.vert.qsb"_s.arg(shader), lcRenderer())},
+                               {QRhiShaderStage::Fragment, loadShader(u":/shaders/%1.frag.qsb"_s.arg(shader), lcRenderer())}});
+    pipeline->setVertexInputLayout(inputLayout);
+    pipeline->setShaderResourceBindings(bindings);
+    pipeline->setRenderPassDescriptor(target->renderPassDescriptor());
+    pipeline->setSampleCount(target->sampleCount());
+    pipeline->setDepthTest(true);
+    pipeline->setDepthWrite(false);
 
-namespace QcRenderPipelines {
+    QRhiGraphicsPipeline::TargetBlend blend;
+    blend.enable = true;
+    blend.srcColor = QRhiGraphicsPipeline::SrcAlpha;
+    blend.dstColor = QRhiGraphicsPipeline::OneMinusSrcAlpha;
+    pipeline->setTargetBlends({blend});
+    return pipeline;
+}
 
 QRhiVertexInputLayout blockLayout()
 {

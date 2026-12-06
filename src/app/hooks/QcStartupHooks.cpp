@@ -19,6 +19,7 @@
 #include "clientcore/session/QcClientSession.h"
 #include "common/core/QcBlockPos.h"
 #include "common/core/QcWorldConstants.h"
+#include "common/physics/QcPhysics.h"
 
 #include <QCoreApplication>
 #include <QKeyEvent>
@@ -29,7 +30,6 @@
 #include <QTimer>
 
 #include <algorithm>
-#include <cmath>
 
 using namespace Qt::StringLiterals;
 
@@ -664,8 +664,7 @@ void QcStartupHooks::releaseScreenshotWhenLoaded(int viewDistance, bool playing)
     // may grant less than the settings ask for.
     const int streamed = m_parts.session->welcome().viewDistance > 0 ? m_parts.session->welcome().viewDistance : viewDistance + 1;
     // Near the bound of the world (decision E-883) the server sends only the chunks inside it.
-    const QcVec3 &feet = m_parts.session->playerMotion().position;
-    const QcChunkPos centre = QcBlockPos{static_cast<int>(std::floor(feet.x)), 0, static_cast<int>(std::floor(feet.z))}.chunk();
+    const QcChunkPos centre = QcPhysics::blockContaining(m_parts.session->playerMotion().position).chunk();
     const qsizetype expected = chunksInsideWorld(centre.x, streamed) * chunksInsideWorld(centre.z, streamed);
     const qsizetype arrived = m_parts.session->world()->chunkCount();
     const qsizetype dirty = m_parts.meshes->dirtyCount();

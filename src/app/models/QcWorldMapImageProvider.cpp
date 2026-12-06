@@ -3,6 +3,8 @@
 
 #include "app/models/QcWorldMapImageProvider.h"
 
+#include "app/models/QcPixelImage.h"
+
 #include <mutex>
 
 QcWorldMapImageProvider::QcWorldMapImageProvider()
@@ -24,17 +26,6 @@ QImage QcWorldMapImageProvider::requestImage(const QString &id, QSize *size, con
         const std::scoped_lock locker(m_mutex);
         image = m_image;
     }
-    if (image.isNull()) {
-        image = QImage(1, 1, QImage::Format_ARGB32);
-        image.fill(Qt::transparent);
-    }
-    if (size) {
-        *size = image.size();
-    }
-
-    // One pixel per cell: scaled without smoothing, the cells stay sharp.
-    if (requestedSize.isValid() && !requestedSize.isEmpty()) {
-        return image.scaled(requestedSize, Qt::KeepAspectRatio, Qt::FastTransformation);
-    }
-    return image;
+    // One pixel per cell.
+    return QcPixelImage::served(image, QSize(1, 1), size, requestedSize);
 }

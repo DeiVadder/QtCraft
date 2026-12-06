@@ -19,7 +19,7 @@ QcStonecutterController::QcStonecutterController(const QcSessionParts &parts, co
     , m_settings(settings)
 {
     // The lists carry icon URLs, which change with new icons (decision E-650).
-    connect(QcItemIconUrls::instance(), &QcItemIconUrls::generationChanged, this, [this] {
+    QcItemIconUrls::onNewIcons(this, [this] {
         if (m_parts.session) {
             update();
         }

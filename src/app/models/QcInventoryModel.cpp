@@ -19,11 +19,7 @@ QcInventoryModel::QcInventoryModel(QObject *parent)
     : QAbstractListModel(parent)
 {
     // New icons come with new URLs (decision E-650).
-    connect(QcItemIconUrls::instance(), &QcItemIconUrls::generationChanged, this, [this] {
-        if (rowCount() > 0) {
-            emit dataChanged(index(0), index(rowCount() - 1), {IconRole});
-        }
-    });
+    QcItemIconUrls::followIcons(this, IconRole);
 }
 
 int QcInventoryModel::rowCount(const QModelIndex &parent) const

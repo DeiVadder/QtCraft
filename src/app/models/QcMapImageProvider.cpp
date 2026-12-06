@@ -3,6 +3,7 @@
 
 #include "app/models/QcMapImageProvider.h"
 
+#include "app/models/QcPixelImage.h"
 #include "common/maps/QcMapData.h"
 
 #include <mutex>
@@ -32,18 +33,5 @@ QImage QcMapImageProvider::requestImage(const QString &id, QSize *size, const QS
         const std::scoped_lock locker(m_mutex);
         image = m_images.value(mapId);
     }
-
-    if (image.isNull()) {
-        image = QImage(QcMapData::size, QcMapData::size, QImage::Format_ARGB32);
-        image.fill(Qt::transparent);
-    }
-    if (size) {
-        *size = image.size();
-    }
-
-    // Pixel art: scale without smoothing.
-    if (requestedSize.isValid() && !requestedSize.isEmpty()) {
-        return image.scaled(requestedSize, Qt::KeepAspectRatio, Qt::FastTransformation);
-    }
-    return image;
+    return QcPixelImage::served(image, QSize(QcMapData::size, QcMapData::size), size, requestedSize);
 }

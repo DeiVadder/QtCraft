@@ -59,6 +59,15 @@ inline constexpr float skyLightFloor = 0.16f;
 // (the renderer that needs it) when missing.
 QShader loadShader(const QString &path, const QLoggingCategory &category);
 
+// `pipeline` once created; null, with a message naming `what`, when that fails.
+std::unique_ptr<QRhiGraphicsPipeline> created(std::unique_ptr<QRhiGraphicsPipeline> pipeline, const char *what);
+
+// A pipeline, not yet created, for translucent overlays over the scene (debug lines, precipitation,
+// the block outline): the baked shaders ":/shaders/<shader>.vert/.frag", `inputLayout`, depth test
+// without depth write, the colour blended by the fragment's alpha. The caller sets the topology.
+std::unique_ptr<QRhiGraphicsPipeline> alphaBlendedBase(QRhi *rhi, QRhiRenderTarget *target, QRhiShaderResourceBindings *bindings,
+                                                       const QString &shader, const QRhiVertexInputLayout &inputLayout);
+
 // The vertex input of section meshes (QcBlockVertex) and of entity meshes (QcEntityVertex), each
 // with the draw's origin per instance at binding 1 (QcDrawOrigins, decision E-883).
 QRhiVertexInputLayout blockLayout();

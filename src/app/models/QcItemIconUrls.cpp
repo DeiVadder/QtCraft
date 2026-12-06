@@ -3,6 +3,7 @@
 
 #include "app/models/QcItemIconUrls.h"
 
+#include <QAbstractListModel>
 #include <QQmlEngine>
 
 using namespace Qt::StringLiterals;
@@ -26,6 +27,16 @@ QcItemIconUrls *QcItemIconUrls::create(QQmlEngine *qmlEngine, QJSEngine *jsEngin
 QString QcItemIconUrls::url(const QString &itemName)
 {
     return instance()->source(itemName, instance()->generation());
+}
+
+void QcItemIconUrls::followIcons(QAbstractListModel *model, int iconRole)
+{
+    onNewIcons(model, [model, iconRole] {
+        const int rows = model->rowCount();
+        if (rows > 0) {
+            emit model->dataChanged(model->index(0), model->index(rows - 1), {iconRole});
+        }
+    });
 }
 
 QString QcItemIconUrls::source(const QString &itemName, int generation) const

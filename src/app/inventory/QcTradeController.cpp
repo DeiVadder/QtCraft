@@ -22,7 +22,7 @@ QcTradeController::QcTradeController(const QcSessionParts &parts, const QcSettin
     , m_settings(settings)
 {
     // The offers carry icon URLs, which change with new icons (decision E-650).
-    connect(QcItemIconUrls::instance(), &QcItemIconUrls::generationChanged, this, [this] {
+    QcItemIconUrls::onNewIcons(this, [this] {
         if (m_parts.session) {
             update();
         }

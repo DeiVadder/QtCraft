@@ -267,32 +267,12 @@ void QcWorldPassResources::createAtlasPipelines(QRhi *rhi, QRhiRenderTarget *tar
 void QcWorldPassResources::createOutlinePipeline(QRhi *rhi, QRhiRenderTarget *target, QRhiShaderResourceBindings *outlineBindings)
 {
     outlinePipelineTried = true;
-    std::unique_ptr<QRhiGraphicsPipeline> pipeline(rhi->newGraphicsPipeline());
-    pipeline->setShaderStages({{QRhiShaderStage::Vertex, loadShader(u":/shaders/outline.vert.qsb"_s, lcRenderer())},
-                               {QRhiShaderStage::Fragment, loadShader(u":/shaders/outline.frag.qsb"_s, lcRenderer())}});
-
     QRhiVertexInputLayout inputLayout;
     inputLayout.setBindings({{3 * sizeof(float)}});
     inputLayout.setAttributes({{0, 0, QRhiVertexInputAttribute::Float3, 0}});
-    pipeline->setVertexInputLayout(inputLayout);
+    std::unique_ptr<QRhiGraphicsPipeline> pipeline = QcRenderPipelines::alphaBlendedBase(rhi, target, outlineBindings, u"outline"_s, inputLayout);
     pipeline->setTopology(QRhiGraphicsPipeline::Lines);
-    pipeline->setShaderResourceBindings(outlineBindings);
-    pipeline->setRenderPassDescriptor(target->renderPassDescriptor());
-    pipeline->setSampleCount(target->sampleCount());
-    pipeline->setDepthTest(true);
-    pipeline->setDepthWrite(false);
-
-    QRhiGraphicsPipeline::TargetBlend blend;
-    blend.enable = true;
-    blend.srcColor = QRhiGraphicsPipeline::SrcAlpha;
-    blend.dstColor = QRhiGraphicsPipeline::OneMinusSrcAlpha;
-    pipeline->setTargetBlends({blend});
-
-    if (pipeline->create()) {
-        outlinePipeline = std::move(pipeline);
-    } else {
-        qCCritical(lcRenderer) << "Cannot create outline pipeline";
-    }
+    outlinePipeline = QcRenderPipelines::created(std::move(pipeline), "outline");
 }
 
 void QcWorldPassResources::releaseAtlasPipelines()
