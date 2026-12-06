@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "common/blockrules/QcBlockRules.h"
+#include "common/content/registry/QcContentRegistry.h"
 #include "common/world/QcChunk.h"
 #include "fixtures/QcTestUtil.h"
 #include "worldgen/caves/QcGlowLichen.h"
@@ -9,7 +10,9 @@
 
 #include <QTest>
 
+#include <algorithm>
 #include <array>
+#include <cstdlib>
 
 using namespace Qt::StringLiterals;
 
@@ -18,7 +21,7 @@ using namespace Qt::StringLiterals;
 // from a cave cell at least 13 blocks below the surface onto the ceiling or a wall of stone, tuff,
 // granite, calcite or deepslate, and spreads it once with a chance of one half. Every covered side
 // lies on a solid block; version 3 has none; a chunk grows the same every time. Fixed seeds plus
-// one random seed per run (decision E-846).
+// one random seed per run (decision E-846); seed 710843805 has little cave room near the origin.
 class TestGlowLichen : public QObject
 {
     Q_OBJECT
@@ -26,8 +29,12 @@ class TestGlowLichen : public QObject
 private:
     std::shared_ptr<const QcContentRegistry> m_content = QcTestUtil::loadContent();
     const qint64 m_randomSeed = QcTestUtil::randomSeed();
-    static constexpr std::array<qint64, 3> fixedSeeds{7, 42, 20261017};
+    static constexpr std::array<qint64, 4> fixedSeeds{7, 42, 20261017, 710843805};
     static constexpr int window = 4;
+    // Open cells deep enough for lichen that a sample of chunks gathers: a try starts in one with
+    // a chance of cells / (256 * 256) per chunk, so these give about 30 starts. A fixed window of
+    // chunks may hold only a third of that and then grows too few cells to say anything.
+    static constexpr int sampledCaveCells = 20000;
 
     // What the lichen of a window of chunks looks like.
     struct Census
@@ -58,6 +65,58 @@ private:
             return true;
         }
         return m_content->block(chunk.block(beside.x, beside.y, beside.z)).solid;
+    }
+
+    // The lichen of the chunks around the origin, ring by ring until they hold enough cave room.
+    struct Sample
+    {
+        Census census;
+        int caveCells = 0;
+        int chunks = 0;
+    };
+
+    Sample sample(const QcTerrainGenerator &generator) const
+    {
+        Sample sample;
+        for (int ring = 0; ring < 8 && sample.caveCells < sampledCaveCells; ++ring) {
+            for (const QcChunkPos pos : ringAround(ring)) {
+                const std::shared_ptr<QcChunk> chunk = generator.generate(pos);
+                sample.census += countChunk(*chunk);
+                sample.caveCells += caveCells(generator, *chunk);
+                ++sample.chunks;
+            }
+        }
+        return sample;
+    }
+
+    // The chunks at a distance of `ring` chunks (Chebyshev) from the origin.
+    static QList<QcChunkPos> ringAround(int ring)
+    {
+        QList<QcChunkPos> positions;
+        for (int cz = -ring; cz <= ring; ++cz) {
+            for (int cx = -ring; cx <= ring; ++cx) {
+                if (std::max(std::abs(cx), std::abs(cz)) == ring) {
+                    positions.append({cx, cz});
+                }
+            }
+        }
+        return positions;
+    }
+
+    // The open cells of `chunk` deep enough below their column's surface for lichen to start in.
+    int caveCells(const QcTerrainGenerator &generator, const QcChunk &chunk) const
+    {
+        const int depth = m_content->worldgen().terrainSettings().lichen.depth;
+        int cells = 0;
+        for (int z = 0; z < QcWorld::chunkSize; ++z) {
+            for (int x = 0; x < QcWorld::chunkSize; ++x) {
+                const int top = generator.column(chunk.pos().x * QcWorld::chunkSize + x, chunk.pos().z * QcWorld::chunkSize + z).height - depth;
+                for (int y = 1; y <= std::min(top, QcWorld::worldHeight - 1); ++y) {
+                    cells += chunk.block(x, y, z) == qcAirBlockId ? 1 : 0;
+                }
+            }
+        }
+        return cells;
     }
 
     Census census(const QcTerrainGenerator &generator) const
@@ -126,10 +185,13 @@ private slots:
         QFETCH(qint64, seed);
         QcTerrainGenerator generator(m_content, seed);
         generator.setVersion(QcGlowLichen::firstVersion);
-        const Census found = census(generator);
-        qInfo("seed %lld: %d lichen cells, %d sides, %d on floors", static_cast<long long>(seed), found.cells, found.sides, found.floors);
+        const Sample sampled = sample(generator);
+        const Census &found = sampled.census;
+        qInfo("seed %lld: %d chunks, %d cave cells, %d lichen cells, %d sides, %d on floors", static_cast<long long>(seed),
+              sampled.chunks, sampled.caveCells, found.cells, found.sides, found.floors);
 
-        // Caves are in every window of 16 chunks; the lichen of a few dozen tries finds them.
+        // The lichen of about 30 starts in caves finds a wall or ceiling most of the time.
+        QVERIFY2(sampled.caveCells >= sampledCaveCells, qPrintable(QString::number(sampled.caveCells)));
         QVERIFY2(found.cells >= 10, qPrintable(QString::number(found.cells)));
         QVERIFY(found.sides >= found.cells);
         QCOMPARE(found.unheld, 0);
