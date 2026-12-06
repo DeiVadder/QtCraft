@@ -5,6 +5,8 @@
 
 #include "worldgen/generators/QcWorldGenerator.h"
 
+#include <algorithm>
+
 namespace {
 
 // The shape of the column `x`, `z` of `chunk`.
@@ -27,6 +29,15 @@ QcColumnShape shapeOf(const QcChunk &chunk, int x, int z, const QcWorldGenerator
             break;
         }
         ++shape.stack;
+    }
+    const auto isOpen = [&](int y) { return chunk.block(x, y, z) == qcAirBlockId || generator.isWaterBlock(chunk.block(x, y, z)); };
+    const int top = std::min(chunk.highestNonAir(x, z), shape.ground + QcColumnShape::filledBits);
+    for (int y = shape.ground + 1; y <= top; ++y) {
+        shape.filledAbove |= isOpen(y) ? 0U : quint64{1} << (y - shape.ground - 1);
+    }
+    const int bottom = std::max(0, shape.ground - QcColumnShape::filledBits);
+    for (int y = shape.ground - 1; y >= bottom; --y) {
+        shape.openBelow |= isOpen(y) ? quint64{1} << (shape.ground - 1 - y) : 0U;
     }
     return shape;
 }

@@ -10,6 +10,7 @@
 #include <QList>
 
 #include <array>
+#include <optional>
 
 class QcWorldGenerator;
 
@@ -20,6 +21,8 @@ struct QcColumnShape
     /*! The stack from which what stands on the ground is a tree or the like: it keeps its shape
         and takes the crown around it along. */
     static constexpr int rootHeight = 3;
+    /*! How many blocks above the ground filledAbove covers, and below it openBelow. */
+    static constexpr int filledBits = 64;
 
     /*! The highest natural ground; 0 without any. */
     int ground = 0;
@@ -27,6 +30,29 @@ struct QcColumnShape
     int water = -1;
     /*! The blocks standing on the ground without a gap, neither air nor water. */
     int stack = 0;
+    /*! The blocks above the ground that are neither air nor water: bit \c i for the block
+        \c {ground + 1 + i} (decision E-1560). */
+    quint64 filledAbove = 0;
+    /*! The blocks below the ground that are air or water, a cave or an overhang: bit \c i for the
+        block \c {ground - 1 - i}. */
+    quint64 openBelow = 0;
+
+    /*! Returns whether the block \a y is neither air nor water; none above the blocks filledAbove
+        covers. Deeper than openBelow reaches, the ground counts as filled. */
+    [[nodiscard]] std::optional<bool> isFilled(int y) const
+    {
+        if (y < ground) {
+            const int depth = ground - 1 - y;
+            return depth >= filledBits || ((openBelow >> depth) & 1U) == 0;
+        }
+        if (y == ground) {
+            return true;
+        }
+        const int bit = y - ground - 1;
+        return bit < filledBits ? std::optional<bool>{((filledAbove >> bit) & 1U) != 0} : std::nullopt;
+    }
+    /*! Returns whether something hangs above the ground beyond the stack standing on it: a crown. */
+    [[nodiscard]] bool isCrowned() const { return stack < filledBits && (filledAbove >> stack) != 0; }
 
     /*! Returns whether a tree or the like stands here. */
     [[nodiscard]] bool isRoot() const { return stack >= rootHeight; }
@@ -38,6 +64,9 @@ struct QcColumnShape
 class QcChunkShape
 {
 public:
+    /*! A crown belongs to a trunk at most this far away. */
+    static constexpr int crownReach = 10;
+
     /*! \brief A column with a tree or the like, in world coordinates. \qcfields */
     struct Root
     {

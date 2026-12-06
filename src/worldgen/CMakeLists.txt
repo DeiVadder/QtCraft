@@ -30,6 +30,7 @@ target_sources(qc_worldgen PRIVATE
     blending/QcBlendGrid.h blending/QcBlendGrid.cpp
     blending/QcChunkShape.h blending/QcChunkShape.cpp
     blending/QcRingBlender.h blending/QcRingBlender.cpp
+    blending/QcStandingMoves.h blending/QcStandingMoves.cpp
 )
 target_sources(qc_worldgen PRIVATE
     caves/QcAzaleaRoots.h caves/QcAzaleaRoots.cpp
