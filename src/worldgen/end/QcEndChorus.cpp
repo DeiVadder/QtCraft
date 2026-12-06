@@ -4,6 +4,7 @@
 #include "worldgen/end/QcEndChorus.h"
 
 #include "common/content/blocks/QcPlacedBlock.h"
+#include "common/core/QcIntMath.h"
 #include "common/core/QcWorldConstants.h"
 #include "worldgen/terrain/QcNoise.h"
 
@@ -80,7 +81,7 @@ private:
     // The density of the column `x`, `z`, blended on the first ask.
     [[nodiscard]] const QcEndRockColumn &column(int x, int z)
     {
-        const quint64 key = (static_cast<quint64>(static_cast<quint32>(x)) << 32) | static_cast<quint32>(z);
+        const quint64 key = static_cast<quint64>(qcXzKey(x, z));
         if (const auto found = m_columns.constFind(key); found != m_columns.cend()) {
             return *found;
         }

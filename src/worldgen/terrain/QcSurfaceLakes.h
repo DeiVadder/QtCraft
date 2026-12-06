@@ -5,15 +5,15 @@
 
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/world/QcChunk.h"
+#include "worldgen/generators/QcPlanCache.h"
 #include "worldgen/surface/QcSurfacePlanner.h"
 #include "worldgen/terrain/QcTerrainDefinitions.h"
 
-#include <QHash>
+#include <QPair>
 #include <QSet>
 #include <QVarLengthArray>
 
 #include <array>
-#include <mutex>
 #include <optional>
 
 class QcTerrainColumnGrid;
@@ -120,8 +120,8 @@ private:
     QSet<QcBlockId> m_soil;
     QcBlockId m_stone = qcAirBlockId;
     int m_seaLevel = 62;
-    // Every thread that generates or plans with this generator (the server's generation pool,
-    // headless tools) hands the plans to the others under this mutex.
-    mutable std::mutex m_mutex;
-    mutable QHash<QPair<int, qint64>, std::optional<Site>> m_plans;
+    // Squares whose plans are kept at most; beyond, the cache starts over.
+    static constexpr qsizetype cacheCapacity = 4096;
+    // By pool and region.
+    QcPlanCache<QPair<int, qint64>, std::optional<Site>> m_plans{cacheCapacity};
 };

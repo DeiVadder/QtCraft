@@ -21,11 +21,6 @@ constexpr double hangingShare = 0.3;
 // A stem from this height on carries a shelf under its canopy.
 constexpr int shelfHeight = 9;
 
-double roll(quint64 seed, QcBlockPos pos, int salt)
-{
-    return qcPositionRandom(seed + static_cast<quint64>(salt), pos.x, pos.y, pos.z);
-}
-
 // A distance from the stem, in blocks.
 double distance(int dx, int dz)
 {
@@ -45,10 +40,10 @@ void eachColumn(int radius, Visit visit)
 
 void hang(const QcTreeShape::Params &params, QcBlockPos from, quint64 seed, QcTreeLayout &layout)
 {
-    if (params.hanging == qcAirBlockId || roll(seed, from, 1) >= hangingShare) {
+    if (params.hanging == qcAirBlockId || qcCellRandom(seed, from, 1) >= hangingShare) {
         return;
     }
-    const int length = 1 + static_cast<int>(roll(seed, from, 2) * longestHanging);
+    const int length = 1 + static_cast<int>(qcCellRandom(seed, from, 2) * longestHanging);
     for (int step = 1; step <= length; ++step) {
         layout.leaf(from.offset(0, -step, 0), params.hanging, false);
     }
@@ -57,7 +52,7 @@ void hang(const QcTreeShape::Params &params, QcBlockPos from, quint64 seed, QcTr
 // A cell of the cap; on the inside now and then the glowing block instead of the flesh.
 void capCell(const QcTreeShape::Params &params, QcBlockPos pos, quint64 seed, bool inside, QcTreeLayout &layout)
 {
-    const bool glows = inside && params.glow != qcAirBlockId && roll(seed, pos, 3) < glowShare;
+    const bool glows = inside && params.glow != qcAirBlockId && qcCellRandom(seed, pos, 3) < glowShare;
     layout.leaf(pos, glows ? params.glow : params.leaves, false);
 }
 
@@ -67,9 +62,9 @@ void buttress(const QcTreeShape::Params &params, QcBlockPos base, quint64 seed, 
     static constexpr std::array<std::pair<int, int>, 4> sides{{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}};
     for (const auto &[dx, dz] : sides) {
         const QcBlockPos side = base.offset(dx, 0, dz);
-        if (roll(seed, side, 4) < 0.55) {
+        if (qcCellRandom(seed, side, 4) < 0.55) {
             layout.leaf(side, params.trunk, false);
-            if (roll(seed, side, 5) < 0.35) {
+            if (qcCellRandom(seed, side, 5) < 0.35) {
                 layout.leaf(side.offset(0, 1, 0), params.trunk, false);
             }
         }
@@ -86,7 +81,7 @@ double canopyOutline(double radius, int dx, int dz, double phase)
 
 void buildDisc(const QcTreeShape::Params &params, QcBlockPos centre, double radius, quint64 seed, QcTreeLayout &layout)
 {
-    const double phase = 2.0 * std::numbers::pi * roll(seed, centre, 5);
+    const double phase = 2.0 * std::numbers::pi * qcCellRandom(seed, centre, 5);
     eachColumn(QcFungusCrown::reach, [&](int dx, int dz) {
         const double away = distance(dx, dz);
         const double outline = canopyOutline(radius, dx, dz, phase);
@@ -98,7 +93,7 @@ void buildDisc(const QcTreeShape::Params &params, QcBlockPos centre, double radi
         capCell(params, top, seed, false, layout);
         // The rim droops by a block or two, and the middle bulges up.
         if (away > outline - 1.2) {
-            const int droop = 1 + static_cast<int>(roll(seed, top, 6) * 2.4);
+            const int droop = 1 + static_cast<int>(qcCellRandom(seed, top, 6) * 2.4);
             for (int step = 1; step <= droop; ++step) {
                 capCell(params, top.offset(0, -step, 0), seed, step == droop, layout);
             }
@@ -127,8 +122,8 @@ void buildDome(const QcTreeShape::Params &params, QcBlockPos base, int stemHeigh
         const bool lowest = depth == capHeight - 1;
         eachColumn(radius + 1, [&](int dx, int dz) {
             const QcBlockPos cell = top.offset(dx, -depth, dz);
-            const double away = distance(dx, dz) + 0.9 * roll(seed, cell, 7) - 0.45;
-            if (away > layerRadius || (lowest && roll(seed, cell, 8) < 0.3)) {
+            const double away = distance(dx, dz) + 0.9 * qcCellRandom(seed, cell, 7) - 0.45;
+            if (away > layerRadius || (lowest && qcCellRandom(seed, cell, 8) < 0.3)) {
                 return;
             }
             // Hollow inside: a shell one to two blocks thick, closed at the top.

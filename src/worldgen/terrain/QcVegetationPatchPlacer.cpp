@@ -61,7 +61,7 @@ std::optional<QcVegetationPatchPlacer::Patch> QcVegetationPatchPlacer::patchIn(i
 
     patch.radius = layerPatches.patches.radius;
     patch.block = layerPatches.plants.pick(qcPositionRandom(seed, cellX, 3, cellZ)).block;
-    const quint64 patchSeed = qcMixSeed(seed, static_cast<quint64>(static_cast<quint32>(cellX)) << 32 | static_cast<quint32>(cellZ));
+    const quint64 patchSeed = qcMixSeed(seed, static_cast<quint64>(qcXzKey(cellX, cellZ)));
     const int span = patch.radius + 1;
     for (int attempt = 0; attempt < layerPatches.patches.tries; ++attempt) {
         // The difference of two even draws: most tries near the centre, as in the reference.

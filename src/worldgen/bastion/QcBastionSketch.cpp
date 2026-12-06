@@ -190,10 +190,7 @@ void QcBastionSketch::finish()
 {
     QcXzRect bounds{std::numeric_limits<int>::max(), std::numeric_limits<int>::max(), std::numeric_limits<int>::min(), std::numeric_limits<int>::min()};
     for (const Plan::Stroke &stroke : std::as_const(plan().strokes)) {
-        bounds.minX = std::min(bounds.minX, stroke.box.low.x);
-        bounds.minZ = std::min(bounds.minZ, stroke.box.low.z);
-        bounds.maxX = std::max(bounds.maxX, stroke.box.high.x);
-        bounds.maxZ = std::max(bounds.maxZ, stroke.box.high.z);
+        bounds = bounds.united(stroke.box.columns());
     }
     // The seals lie one cell out.
     plan().bounds = bounds.grown(2);

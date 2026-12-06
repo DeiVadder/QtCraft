@@ -92,6 +92,7 @@ target_sources(qc_worldgen PRIVATE
     generators/QcFlatGenerator.h generators/QcFlatGenerator.cpp
     generators/QcGuardSite.h
     generators/QcLocatedPlace.h
+    generators/QcPlanCache.h
     generators/QcRegionPlans.h
     generators/QcStateResolver.h generators/QcStateResolver.cpp
     generators/QcStructureClosure.h generators/QcStructureClosure.cpp
@@ -193,6 +194,7 @@ target_sources(qc_worldgen PRIVATE
     terrain/QcTerrainClimate.h terrain/QcTerrainClimate.cpp
     terrain/QcTerrainColumn.h
     terrain/QcTerrainColumnGrid.h terrain/QcTerrainColumnGrid.cpp
+    terrain/QcTerrainColumnMemo.h terrain/QcTerrainColumnMemo.cpp
     terrain/QcTerrainDefinitions.h terrain/QcTerrainDefinitions.cpp
     terrain/QcTerrainGenerator.h terrain/QcTerrainGenerator.cpp
     terrain/QcTerrainGround.cpp

@@ -3,6 +3,7 @@
 
 #include "worldgen/terrain/QcRiverField.h"
 
+#include "common/core/QcIntMath.h"
 #include "worldgen/terrain/QcTerrainMath.h"
 
 #include <algorithm>
@@ -108,7 +109,7 @@ quint64 QcRiverField::nextInstance()
 
 std::size_t QcRiverField::TopKeyHash::operator()(const TopKey &key) const
 {
-    const quint64 cell = (static_cast<quint64>(static_cast<quint32>(key.cellX)) << 32) | static_cast<quint32>(key.cellZ);
+    const quint64 cell = static_cast<quint64>(qcXzKey(key.cellX, key.cellZ));
     return static_cast<std::size_t>(qcMixSeed(key.field ^ cell, key.hill ? 1 : 2));
 }
 

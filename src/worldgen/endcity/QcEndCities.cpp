@@ -5,12 +5,12 @@
 
 #include "common/core/QcBlockFace.h"
 #include "common/core/QcIntMath.h"
+#include "common/physics/QcPhysics.h"
 #include "worldgen/endcity/QcEndCityPlanner.h"
 #include "worldgen/generators/QcWorldGenerator.h"
 #include "worldgen/terrain/QcNoise.h"
 
 #include <algorithm>
-#include <cmath>
 #include <iterator>
 
 using namespace Qt::StringLiterals;
@@ -41,24 +41,6 @@ constexpr int deckMargin = 3;
 constexpr int demonstrationShipGap = 6;
 constexpr int demonstrationShipRise = 2;
 
-// The cell holding the point `at`.
-QcBlockPos cellOf(const QcVec3 &at)
-{
-    return {static_cast<int>(std::floor(at.x)), static_cast<int>(std::floor(at.y)), static_cast<int>(std::floor(at.z))};
-}
-
-// The rectangle of columns of `box`.
-QcXzRect columnsOf(const QcBlockBox &box)
-{
-    return {box.low.x, box.low.z, box.high.x, box.high.z};
-}
-
-// The smallest rectangle around `a` and `b`.
-QcXzRect around(QcXzRect a, QcXzRect b)
-{
-    return {std::min(a.minX, b.minX), std::min(a.minZ, b.minZ), std::max(a.maxX, b.maxX), std::max(a.maxZ, b.maxZ)};
-}
-
 // The part of `a` inside `b` (they intersect).
 QcXzRect within(QcXzRect a, QcXzRect b)
 {
@@ -73,7 +55,7 @@ bool fitsAsDemonstration(const Plan &plan, QcXzRect keepClear)
     const bool bridge = std::ranges::any_of(plan.pieces, [](const QcEndCityPiece &piece) { return piece.kind == QcEndCityPiece::Kind::BridgePiece; });
     const bool ship = std::ranges::any_of(plan.pieces, [](const QcEndCityPiece &piece) { return piece.kind == QcEndCityPiece::Kind::Ship; });
     const bool whole = std::ranges::all_of(plan.pieces, [&plan](const QcEndCityPiece &piece) {
-        const QcXzRect columns = columnsOf(piece.box());
+        const QcXzRect columns = piece.box().columns();
         return plan.reach.contains(columns.minX, columns.minZ) && plan.reach.contains(columns.maxX, columns.maxZ);
     });
     const qsizetype count = plan.pieces.size();
@@ -93,7 +75,7 @@ void addPlacement(Plan &plan, QcStructurePlacement placement)
         }
     }
     for (const QcStructureDefinition::Mob &mob : structure.mobs) {
-        const QcBlockPos at = cellOf(placement.toWorld(mob.at));
+        const QcBlockPos at = QcPhysics::blockContaining(placement.toWorld(mob.at));
         if (plan.reach.contains(at.x, at.z)) {
             plan.sentries.append({at, mob.mob});
         }
@@ -183,7 +165,7 @@ void QcEndCities::setDemonstration(QcBlockPos start, QcXzRect keepClear)
     const QcBlockBox base = withDeck->pieces.constFirst().box();
     withDeck->deck = QcBlockBox{{base.low.x - deckMargin, base.low.y - deckDepth, base.low.z - deckMargin},
                                 {base.high.x + deckMargin, base.low.y - 1, base.high.z + deckMargin}};
-    withDeck->bounds = around(withDeck->bounds, columnsOf(*withDeck->deck));
+    withDeck->bounds = withDeck->bounds.united(withDeck->deck->columns());
     addDemonstrationShip(*withDeck);
     m_plans.keepClearOf(withDeck->bounds.grown(reachBlocks));
     m_plans.addDemonstration(std::move(withDeck));
@@ -201,7 +183,7 @@ void QcEndCities::addDemonstrationShip(QcEndCityPlan &plan) const
         return;
     }
     plan.pieces.append(ship);
-    plan.bounds = around(plan.bounds, columnsOf(ship.box()));
+    plan.bounds = plan.bounds.united(ship.box().columns());
     addPlacement(plan, std::move(*placement));
 }
 
@@ -215,11 +197,11 @@ std::shared_ptr<const QcEndCityPlan> QcEndCities::planAt(QcBlockPos start, int t
     const QcXzRect first = QcXzRect::ofChunk(chunk);
     constexpr int reach = Plan::reachChunks * QcWorld::chunkSize;
     plan->reach = {first.minX - reach, first.minZ - reach, first.maxX + reach, first.maxZ + reach};
-    plan->bounds = columnsOf(plan->pieces.constFirst().box());
+    plan->bounds = plan->pieces.constFirst().box().columns();
     for (const QcEndCityPiece &piece : std::as_const(plan->pieces)) {
-        const QcXzRect columns = columnsOf(piece.box());
+        const QcXzRect columns = piece.box().columns();
         if (columns.intersects(plan->reach)) {
-            plan->bounds = around(plan->bounds, within(columns, plan->reach));
+            plan->bounds = plan->bounds.united(within(columns, plan->reach));
         }
         if (std::optional<QcStructurePlacement> placement = templates().placementOf(piece)) {
             addPlacement(*plan, std::move(*placement));
@@ -352,14 +334,14 @@ QList<QcWorldLabel> QcEndCities::labelsIn(QcChunkPos pos) const
     for (const PlanPointer &city : plans().demonstrations()) {
         const QcBlockBox base = city->pieces.constFirst().box();
         const QcVec3 at{base.low.x + 5.0, base.low.y + 2.5, base.high.z + 2.5};
-        if (cellOf(at).chunk() == pos) {
+        if (QcPhysics::blockContaining(at).chunk() == pos) {
             labels.append({at, u"structure.qtcraft.end_city"_s, {}, true});
         }
         // The ship's sign hangs beside its hull, towards the city.
         for (const QcEndCityPiece &piece : city->pieces) {
             const QcBlockBox ship = piece.box();
             const QcVec3 side{ship.low.x - 1.5, ship.low.y + 9.5, (ship.low.z + ship.high.z) / 2.0 + 0.5};
-            if (piece.kind == QcEndCityPiece::Kind::Ship && cellOf(side).chunk() == pos) {
+            if (piece.kind == QcEndCityPiece::Kind::Ship && QcPhysics::blockContaining(side).chunk() == pos) {
                 labels.append({side, u"structure.qtcraft.end_arrival.ship"_s, {}, true});
             }
         }

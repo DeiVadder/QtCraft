@@ -38,9 +38,10 @@ inline constexpr float verticalFacingPitch = 45.0F;
 /*! Returns the horizontal direction ("north", "east", "south", "west") a player with \a yaw
     (degrees) looks. */
 QString lookDirection(float yaw);
-/*! Returns the direction name of \a face ("up" and "down" for the vertical ones). */
+/*! Returns the direction name of \a face ("up" and "down" for the vertical ones), which is also
+    the state property of a block of faces (QcMultifaceRules) naming that side of its cell. */
 QString faceName(QcBlockFace face);
-/*! Returns the face opposite \a face. */
+/*! Returns the face opposite \a face, as qcOppositeFace() does. */
 QcBlockFace opposite(QcBlockFace face);
 /*! Returns the face the direction name \a name ("north" … "down", "floor", "ceiling") stands
     for. */

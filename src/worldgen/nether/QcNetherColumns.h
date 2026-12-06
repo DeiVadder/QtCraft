@@ -4,13 +4,12 @@
 #pragma once
 
 #include "common/world/QcChunk.h"
+#include "worldgen/generators/QcPlanCache.h"
 #include "worldgen/nether/QcNetherDefinitions.h"
 
-#include <QHash>
 #include <QList>
 
 #include <memory>
-#include <mutex>
 #include <optional>
 
 class QcNetherTerrain;
@@ -79,7 +78,7 @@ private:
 
     const QcNetherDefinitions &m_definitions;
     const QcNetherTerrain &m_terrain;
-    // Every thread that generates with this generator shares the plans under this mutex.
-    mutable std::mutex m_mutex;
-    mutable QHash<qint64, std::shared_ptr<const Plan>> m_plans; // NOLINT(qc-member-access): read and written only in planOf()
+    // Chunks whose plans are kept at most; beyond, the cache starts over.
+    static constexpr qsizetype cacheCapacity = 4096;
+    QcPlanCache<qint64, std::shared_ptr<const Plan>> m_plans{cacheCapacity};
 };

@@ -53,53 +53,46 @@ struct QcAabb
         a wall a rounding error inside it is not stopped by the seam to the next block. */
     constexpr double clipX(const QcAabb &obstacle, double delta) const
     {
-        constexpr double t = touchTolerance;
-        if (max.y <= obstacle.min.y + t || min.y >= obstacle.max.y - t || max.z <= obstacle.min.z + t
-            || min.z >= obstacle.max.z - t) {
+        if (apart(min.y, max.y, obstacle.min.y, obstacle.max.y) || apart(min.z, max.z, obstacle.min.z, obstacle.max.z)) {
             return delta;
         }
-
-        if (delta > 0.0 && max.x <= obstacle.min.x + t) {
-            return std::min(delta, obstacle.min.x - max.x);
-        }
-        if (delta < 0.0 && min.x >= obstacle.max.x - t) {
-            return std::max(delta, obstacle.max.x - min.x);
-        }
-        return delta;
+        return clipAlong(min.x, max.x, obstacle.min.x, obstacle.max.x, delta);
     }
     /*! Returns the movement \a delta along Y limited so this box does not enter \a obstacle, as
         clipX() does along X. */
     constexpr double clipY(const QcAabb &obstacle, double delta) const
     {
-        constexpr double t = touchTolerance;
-        if (max.x <= obstacle.min.x + t || min.x >= obstacle.max.x - t || max.z <= obstacle.min.z + t
-            || min.z >= obstacle.max.z - t) {
+        if (apart(min.x, max.x, obstacle.min.x, obstacle.max.x) || apart(min.z, max.z, obstacle.min.z, obstacle.max.z)) {
             return delta;
         }
-
-        if (delta > 0.0 && max.y <= obstacle.min.y + t) {
-            return std::min(delta, obstacle.min.y - max.y);
-        }
-        if (delta < 0.0 && min.y >= obstacle.max.y - t) {
-            return std::max(delta, obstacle.max.y - min.y);
-        }
-        return delta;
+        return clipAlong(min.y, max.y, obstacle.min.y, obstacle.max.y, delta);
     }
     /*! Returns the movement \a delta along Z limited so this box does not enter \a obstacle, as
         clipX() does along X. */
     constexpr double clipZ(const QcAabb &obstacle, double delta) const
     {
-        constexpr double t = touchTolerance;
-        if (max.x <= obstacle.min.x + t || min.x >= obstacle.max.x - t || max.y <= obstacle.min.y + t
-            || min.y >= obstacle.max.y - t) {
+        if (apart(min.x, max.x, obstacle.min.x, obstacle.max.x) || apart(min.y, max.y, obstacle.min.y, obstacle.max.y)) {
             return delta;
         }
+        return clipAlong(min.z, max.z, obstacle.min.z, obstacle.max.z, delta);
+    }
 
-        if (delta > 0.0 && max.z <= obstacle.min.z + t) {
-            return std::min(delta, obstacle.min.z - max.z);
+private:
+    // Whether the spans low..high and the obstacle's otherLow..otherHigh on one axis at most touch
+    // (within touchTolerance).
+    static constexpr bool apart(double low, double high, double otherLow, double otherHigh)
+    {
+        return high <= otherLow + touchTolerance || low >= otherHigh - touchTolerance;
+    }
+    // The movement `delta` along one axis limited so the span low..high does not enter the
+    // obstacle's span otherLow..otherHigh, as clipX() describes.
+    static constexpr double clipAlong(double low, double high, double otherLow, double otherHigh, double delta)
+    {
+        if (delta > 0.0 && high <= otherLow + touchTolerance) {
+            return std::min(delta, otherLow - high);
         }
-        if (delta < 0.0 && min.z >= obstacle.max.z - t) {
-            return std::max(delta, obstacle.max.z - min.z);
+        if (delta < 0.0 && low >= otherHigh - touchTolerance) {
+            return std::max(delta, otherHigh - low);
         }
         return delta;
     }

@@ -48,7 +48,7 @@ namespace QcSlabRules {
     };
 
     // Clicked on its open side: the face looking away from the side it stands against.
-    if (const std::optional<QcBlockId> open = singleAt(clicked, QcBlockRules::faceName(QcBlockRules::opposite(face)))) {
+    if (const std::optional<QcBlockId> open = singleAt(clicked, QcBlockRules::faceName(qcOppositeFace(face)))) {
         return QcPlacedBlock{clicked, content.withProperty(*open, u"double"_s, u"true"_s)};
     }
 
@@ -58,7 +58,7 @@ namespace QcSlabRules {
         return std::nullopt;
     }
     const QcBlockPos target = qcNeighbour(clicked, face);
-    if (const std::optional<QcBlockId> facingBack = singleAt(target, QcBlockRules::faceName(QcBlockRules::opposite(*towards)))) {
+    if (const std::optional<QcBlockId> facingBack = singleAt(target, QcBlockRules::faceName(qcOppositeFace(*towards)))) {
         return QcPlacedBlock{target, content.withProperty(*facingBack, u"double"_s, u"true"_s)};
     }
     return std::nullopt;

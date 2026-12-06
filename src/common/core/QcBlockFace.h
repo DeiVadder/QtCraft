@@ -60,6 +60,26 @@ constexpr QcFaceOffset qcFaceOffset(QcBlockFace face)
     return {};
 }
 
+/*! Returns the face opposite \a face. */
+constexpr QcBlockFace qcOppositeFace(QcBlockFace face)
+{
+    switch (face) {
+    case QcBlockFace::East:
+        return QcBlockFace::West;
+    case QcBlockFace::West:
+        return QcBlockFace::East;
+    case QcBlockFace::Up:
+        return QcBlockFace::Down;
+    case QcBlockFace::Down:
+        return QcBlockFace::Up;
+    case QcBlockFace::South:
+        return QcBlockFace::North;
+    case QcBlockFace::North:
+        return QcBlockFace::South;
+    }
+    return face;
+}
+
 /*! Returns the block next to \a pos across \a face. */
 constexpr QcBlockPos qcNeighbour(QcBlockPos pos, QcBlockFace face)
 {

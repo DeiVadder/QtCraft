@@ -20,7 +20,7 @@ namespace {
 // Whether `a` and `b` lie on the same axis.
 [[nodiscard]] bool sameAxis(QcBlockFace a, QcBlockFace b)
 {
-    return a == b || QcBlockRules::opposite(a) == b;
+    return a == b || qcOppositeFace(a) == b;
 }
 
 // `id` (a block of faces) covering exactly `face`.
@@ -28,7 +28,7 @@ namespace {
 {
     QcBlockId state = id;
     for (const QcBlockFace side : qcAllBlockFaces) {
-        state = content.withProperty(state, propertyOf(side), side == face ? u"true"_s : u"false"_s);
+        state = content.withProperty(state, QcBlockRules::faceName(side), side == face ? u"true"_s : u"false"_s);
     }
     return state;
 }
@@ -47,31 +47,12 @@ namespace {
         return QcPlacedBlock{cell, onlyFace(content, block, face)};
     }
     if (content.isSameBlock(*there, block) && !covers(world, *there, face)) {
-        return QcPlacedBlock{cell, content.withProperty(*there, propertyOf(face), u"true"_s)};
+        return QcPlacedBlock{cell, content.withProperty(*there, QcBlockRules::faceName(face), u"true"_s)};
     }
     return std::nullopt;
 }
 
 } // namespace
-
-QString propertyOf(QcBlockFace face)
-{
-    switch (face) {
-    case QcBlockFace::East:
-        return u"east"_s;
-    case QcBlockFace::West:
-        return u"west"_s;
-    case QcBlockFace::Up:
-        return u"up"_s;
-    case QcBlockFace::Down:
-        return u"down"_s;
-    case QcBlockFace::South:
-        return u"south"_s;
-    case QcBlockFace::North:
-        return u"north"_s;
-    }
-    return {};
-}
 
 bool isMultiface(const QcBlockAccess &world, QcBlockId id)
 {
@@ -81,7 +62,7 @@ bool isMultiface(const QcBlockAccess &world, QcBlockId id)
 
 bool covers(const QcBlockAccess &world, QcBlockId id, QcBlockFace face)
 {
-    return isMultiface(world, id) && world.content().property(id, propertyOf(face)) == u"true"_s;
+    return isMultiface(world, id) && world.content().property(id, QcBlockRules::faceName(face)) == u"true"_s;
 }
 
 int faceCount(const QcBlockAccess &world, QcBlockId id)
@@ -96,7 +77,7 @@ bool holds(const QcBlockAccess &world, QcBlockPos pos, QcBlockFace face)
         return true;
     }
     const QcContentRegistry &content = world.content();
-    const auto towards = static_cast<std::size_t>(QcBlockRules::opposite(face));
+    const auto towards = static_cast<std::size_t>(qcOppositeFace(face));
     return content.isValidBlock(*holder) && content.block(*holder).solid && content.state(*holder).fullFace[towards];
 }
 
@@ -104,7 +85,7 @@ std::optional<QcPlacedBlock> placed(const QcBlockAccess &world, QcBlockId block,
 {
     // The new side lies on the clicked face: towards the clicked block from the cell in front.
     const QcBlockPos cell = qcNeighbour(clicked, face);
-    const QcBlockFace side = QcBlockRules::opposite(face);
+    const QcBlockFace side = qcOppositeFace(face);
     const std::optional<QcBlockId> there = world.blockAt(cell);
     const QcContentRegistry &content = world.content();
     const bool replaceable = there && content.isValidBlock(*there) && content.block(*there).replaceable && !content.block(*there).liquid
@@ -125,7 +106,7 @@ QcBlockId heldState(const QcBlockAccess &world, QcBlockPos pos, QcBlockId id)
     QcBlockId state = id;
     for (const QcBlockFace face : qcAllBlockFaces) {
         if (covers(world, id, face) && !holds(world, pos, face)) {
-            state = world.content().withProperty(state, propertyOf(face), u"false"_s);
+            state = world.content().withProperty(state, QcBlockRules::faceName(face), u"false"_s);
         }
     }
     return state;
@@ -156,7 +137,7 @@ std::optional<QcPlacedBlock> spread(const QcBlockAccess &world, QcBlockPos pos, 
             // The same cell, the same plane, around the outer corner (the role model's order).
             const QcBlockPos beside = qcNeighbour(pos, direction);
             const std::array<std::pair<QcBlockPos, QcBlockFace>, 3> candidates{
-                {{pos, direction}, {beside, face}, {qcNeighbour(beside, face), QcBlockRules::opposite(direction)}}};
+                {{pos, direction}, {beside, face}, {qcNeighbour(beside, face), qcOppositeFace(direction)}}};
             for (const auto &[cell, side] : candidates) {
                 if (const std::optional<QcPlacedBlock> grew = grown(world, id, cell, side)) {
                     return grew;

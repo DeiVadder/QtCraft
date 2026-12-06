@@ -5,6 +5,7 @@
 
 #include "common/world/QcChunk.h"
 #include "worldgen/generators/QcChunkFurnishing.h"
+#include "worldgen/generators/QcPlanCache.h"
 #include "worldgen/generators/QcStructureSites.h"
 #include "worldgen/surface/QcSurfaceBlend.h"
 #include "worldgen/surface/QcSurfacePlanner.h"
@@ -13,7 +14,6 @@
 #include <QHash>
 
 #include <memory>
-#include <mutex>
 #include <optional>
 
 class QcVillageGenerator;
@@ -146,11 +146,6 @@ private:
     QcSurfaceBlend m_blend;
     // Per block state: ground a foundation stops at (solid and not a liquid).
     std::vector<bool> m_ground;
-    // Every thread that generates or plans with this generator (the server's generation pool,
-    // headless tools, the world map preview's worker) hands the plans to the others under this
-    // mutex.
-    mutable std::mutex m_mutex;
     // By kind and region (planKey).
-    // NOLINT(qc-member-access): read and written only under m_mutex; an accessor would hide that the lock must be held
-    mutable QHash<PlanKey, std::shared_ptr<const QcStructurePlacement>> m_plans;
+    QcPlanCache<PlanKey, std::shared_ptr<const QcStructurePlacement>> m_plans{cacheCapacity};
 };

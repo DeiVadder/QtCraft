@@ -104,7 +104,7 @@ private:
     void hangBelow(QcBlockPos centre, int range, int dy);
     void hang(QcBlockPos cell, QcBlockPos limit);
     bool leaf(QcBlockPos pos);
-    [[nodiscard]] double roll(QcBlockPos pos, quint64 salt) const { return qcPositionRandom(m_seed + salt, pos.x, pos.y, pos.z); }
+    [[nodiscard]] double roll(QcBlockPos pos, quint64 salt) const { return qcCellRandom(m_seed, pos, salt); }
 
     const QcTreeShape::Params &m_params;
     QcTreeLayout &m_layout;

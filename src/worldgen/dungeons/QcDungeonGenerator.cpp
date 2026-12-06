@@ -3,25 +3,13 @@
 
 #include "worldgen/dungeons/QcDungeonGenerator.h"
 
+#include "common/core/QcIntMath.h"
 #include "worldgen/terrain/QcNoise.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
 #include <QSet>
 
 #include <array>
-#include <cmath>
-
-namespace {
-
-// Regions whose plans are kept at most; beyond, the cache starts over.
-constexpr qsizetype cacheCapacity = 4096;
-
-int floorDiv(int value, int divisor)
-{
-    return static_cast<int>(std::floor(static_cast<double>(value) / divisor));
-}
-
-} // namespace
 
 QcDungeonGenerator::QcDungeonGenerator(const QcTerrainGenerator &terrain, const QcContentRegistry &content, quint64 seed)
     : m_terrain(terrain)
@@ -40,25 +28,13 @@ QcDungeonGenerator::QcDungeonGenerator(const QcTerrainGenerator &terrain, const 
 
 std::shared_ptr<const QcDungeonPlan> QcDungeonGenerator::planOf(int regionX, int regionZ) const
 {
-    const qint64 key = (static_cast<qint64>(regionX) << 32) ^ static_cast<qint64>(static_cast<quint32>(regionZ));
-    {
-        const std::scoped_lock lock(m_mutex);
-        if (const auto it = m_plans.constFind(key); it != m_plans.cend()) {
-            return *it;
-        }
-    }
-    const std::shared_ptr<const QcDungeonPlan> plan = m_planner.plan(regionX, regionZ);
-    const std::scoped_lock lock(m_mutex);
-    if (m_plans.size() >= cacheCapacity) {
-        m_plans.clear();
-    }
-    return *m_plans.insert(key, plan);
+    return m_plans.get(qcXzKey(regionX, regionZ), [&] { return m_planner.plan(regionX, regionZ); });
 }
 
 std::shared_ptr<const QcDungeonPlan> QcDungeonGenerator::builtPlanOf(int regionX, int regionZ) const
 {
     const std::shared_ptr<const QcDungeonPlan> plan = planOf(regionX, regionZ);
-    return plan && m_terrain.buildsStructure(plan->bounds()) ? plan : nullptr;
+    return plan && m_terrain.buildsStructure(plan->bounds) ? plan : nullptr;
 }
 
 QList<std::shared_ptr<const QcDungeonPlan>> QcDungeonGenerator::plansTouching(QcChunkPos pos) const
@@ -67,15 +43,12 @@ QList<std::shared_ptr<const QcDungeonPlan>> QcDungeonGenerator::plansTouching(Qc
     if (!m_planner.enabled()) {
         return plans;
     }
-    const int region = m_planner.settings().regionSize;
-    const int x0 = pos.x * QcWorld::chunkSize;
-    const int z0 = pos.z * QcWorld::chunkSize;
-    const int x1 = x0 + QcWorld::chunkSize - 1;
-    const int z1 = z0 + QcWorld::chunkSize - 1;
-    for (int rz = floorDiv(z0 - m_planner.reach(), region); rz <= floorDiv(z1 + m_planner.reach(), region); ++rz) {
-        for (int rx = floorDiv(x0 - m_planner.reach(), region); rx <= floorDiv(x1 + m_planner.reach(), region); ++rx) {
+    const QcXzRect chunk = QcXzRect::ofChunk(pos);
+    const QcXzRect regions = chunk.grown(m_planner.reach()).regions(m_planner.settings().regionSize);
+    for (int rz = regions.minZ; rz <= regions.maxZ; ++rz) {
+        for (int rx = regions.minX; rx <= regions.maxX; ++rx) {
             std::shared_ptr<const QcDungeonPlan> plan = planOf(rx, rz);
-            if (plan && plan->touches(x0, z0, x1, z1)) {
+            if (plan && plan->touches(chunk)) {
                 plans.append(std::move(plan));
             }
         }
@@ -86,15 +59,16 @@ QList<std::shared_ptr<const QcDungeonPlan>> QcDungeonGenerator::plansTouching(Qc
 QList<std::shared_ptr<const QcDungeonPlan>> QcDungeonGenerator::builtPlansTouching(QcChunkPos pos) const
 {
     QList<std::shared_ptr<const QcDungeonPlan>> plans = plansTouching(pos);
-    plans.removeIf([this](const std::shared_ptr<const QcDungeonPlan> &plan) { return !m_terrain.buildsStructure(plan->bounds()); });
+    plans.removeIf([this](const std::shared_ptr<const QcDungeonPlan> &plan) { return !m_terrain.buildsStructure(plan->bounds); });
     return plans;
 }
 
 void QcDungeonGenerator::build(QcChunk &chunk) const
 {
     const QList<std::shared_ptr<const QcDungeonPlan>> plans = builtPlansTouching(chunk.pos());
+    QcChunkCanvas canvas(chunk, m_seed);
     for (const std::shared_ptr<const QcDungeonPlan> &plan : plans) {
-        build(chunk, *plan);
+        build(canvas, *plan);
     }
 }
 
@@ -104,15 +78,8 @@ QcBlockId QcDungeonGenerator::wallAt(QcBlockPos pos, bool floor) const
     return qcPositionRandom(m_seed, pos.x, pos.y, pos.z) < moss ? m_planner.blocks().moss : m_planner.blocks().wall;
 }
 
-void QcDungeonGenerator::build(QcChunk &chunk, const QcDungeonPlan &plan) const
+void QcDungeonGenerator::build(QcChunkCanvas &canvas, const QcDungeonPlan &plan) const
 {
-    const QcChunkPos pos = chunk.pos();
-    const auto inChunk = [pos](QcBlockPos cell) { return cell.chunk() == pos && cell.isInsideWorldHeight(); };
-    const auto set = [&](QcBlockPos cell, QcBlockId block) {
-        if (inChunk(cell)) {
-            chunk.setBlock(cell.localX(), cell.y, cell.localZ(), block);
-        }
-    };
 
     // The room: a shell around air.
     for (int dy = 0; dy < plan.sizeY; ++dy) {
@@ -120,7 +87,7 @@ void QcDungeonGenerator::build(QcChunk &chunk, const QcDungeonPlan &plan) const
             for (int dx = 0; dx < plan.sizeX; ++dx) {
                 const QcBlockPos cell = plan.origin.offset(dx, dy, dz);
                 const bool shell = dy == 0 || dy == plan.sizeY - 1 || dx == 0 || dz == 0 || dx == plan.sizeX - 1 || dz == plan.sizeZ - 1;
-                set(cell, shell ? wallAt(cell, dy == 0) : qcAirBlockId);
+                canvas.set(cell, shell ? wallAt(cell, dy == 0) : qcAirBlockId);
             }
         }
     }
@@ -128,28 +95,28 @@ void QcDungeonGenerator::build(QcChunk &chunk, const QcDungeonPlan &plan) const
     // The corridors: lined where they border no rock, then carved.
     const int floorY = plan.origin.y;
     for (const QcBlockPos &cell : plan.lining) {
-        if (inChunk(cell) && !m_rock[static_cast<std::size_t>(chunk.block(cell.localX(), cell.y, cell.localZ()))]) {
-            set(cell, wallAt(cell, cell.y <= floorY));
+        if (canvas.holds(cell) && !m_rock[static_cast<std::size_t>(canvas.at(cell))]) {
+            canvas.set(cell, wallAt(cell, cell.y <= floorY));
         }
     }
     for (const QcDungeonPlan::Corridor &corridor : plan.corridors) {
         for (const QcBlockPos &feet : corridor.path) {
-            set(feet, qcAirBlockId);
-            set(feet.offset(0, 1, 0), qcAirBlockId);
+            canvas.set(feet, qcAirBlockId);
+            canvas.set(feet.offset(0, 1, 0), qcAirBlockId);
         }
     }
-    sealLiquids(chunk, plan);
+    sealLiquids(canvas, plan);
 
-    set(plan.spawner, m_planner.blocks().spawner);
+    canvas.set(plan.spawner, m_planner.blocks().spawner);
     for (const QcPlacedBlock &placed : plan.chests) {
-        set(placed.pos, placed.block);
+        canvas.set(placed.pos, placed.block);
     }
     for (const QcPlacedBlock &placed : plan.lights) {
-        set(placed.pos, placed.block);
+        canvas.set(placed.pos, placed.block);
     }
 }
 
-void QcDungeonGenerator::sealLiquids(QcChunk &chunk, const QcDungeonPlan &plan) const
+void QcDungeonGenerator::sealLiquids(QcChunkCanvas &canvas, const QcDungeonPlan &plan) const
 {
     QSet<QcBlockPos> carved;
     for (const QcDungeonPlan::Corridor &corridor : plan.corridors) {
@@ -164,11 +131,11 @@ void QcDungeonGenerator::sealLiquids(QcChunk &chunk, const QcDungeonPlan &plan) 
     for (const QcBlockPos &cell : std::as_const(carved)) {
         for (const auto &[dx, dy, dz] : around) {
             const QcBlockPos next = cell.offset(dx, dy, dz);
-            if (next.chunk() != chunk.pos() || !next.isInsideWorldHeight() || carved.contains(next) || plan.inRoom(next)) {
+            if (!canvas.holds(next) || carved.contains(next) || plan.inRoom(next)) {
                 continue;
             }
-            if (m_liquid[static_cast<std::size_t>(chunk.block(next.localX(), next.y, next.localZ()))]) {
-                chunk.setBlock(next.localX(), next.y, next.localZ(), wallAt(next, false));
+            if (m_liquid[static_cast<std::size_t>(canvas.at(next))]) {
+                canvas.set(next, wallAt(next, false));
             }
         }
     }
@@ -183,12 +150,10 @@ QcChunkFurnishing QcDungeonGenerator::furnishingIn(QcChunkPos pos) const
 
     // The room, and with it the spawner and the chests, lies inside its region (QcDungeonPlanner
     // keeps it off the region's edges): only the regions the chunk overlaps can furnish it.
-    const int region = m_planner.settings().regionSize;
-    const int x0 = pos.x * QcWorld::chunkSize;
-    const int z0 = pos.z * QcWorld::chunkSize;
+    const QcXzRect regions = QcXzRect::ofChunk(pos).regions(m_planner.settings().regionSize);
     QList<std::shared_ptr<const QcDungeonPlan>> plans;
-    for (int rz = floorDiv(z0, region); rz <= floorDiv(z0 + QcWorld::chunkSize - 1, region); ++rz) {
-        for (int rx = floorDiv(x0, region); rx <= floorDiv(x0 + QcWorld::chunkSize - 1, region); ++rx) {
+    for (int rz = regions.minZ; rz <= regions.maxZ; ++rz) {
+        for (int rx = regions.minX; rx <= regions.maxX; ++rx) {
             if (std::shared_ptr<const QcDungeonPlan> plan = builtPlanOf(rx, rz)) {
                 plans.append(std::move(plan));
             }

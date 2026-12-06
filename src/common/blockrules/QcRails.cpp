@@ -48,7 +48,7 @@ bool isNorthOrEast(QcBlockFace side)
 // The canonical facing of a straight track along the axis of `side` (north or east).
 QcBlockFace axisOf(QcBlockFace side)
 {
-    return isNorthOrEast(side) ? side : QcBlockRules::opposite(side);
+    return isNorthOrEast(side) ? side : qcOppositeFace(side);
 }
 
 QString kindName(Kind kind)
@@ -114,7 +114,7 @@ QcBlockFace keptAxis(const QcContentRegistry &content, QcBlockId id)
 // A straight track along the axis of `side`, rising towards the one end with a rail above.
 QcBlockId straightState(const QcContentRegistry &content, QcBlockId id, QcBlockFace side, std::array<Level, 4> levels)
 {
-    const QcBlockFace back = QcBlockRules::opposite(side);
+    const QcBlockFace back = qcOppositeFace(side);
     const bool upFront = levels[indexOf(side)] == Level::Higher;
     const bool upBack = levels[indexOf(back)] == Level::Higher;
     if (upFront != upBack) {
@@ -136,13 +136,13 @@ QcBlockId shapeFrom(const QcContentRegistry &content, QcBlockId id, std::array<L
         }
     }
 
-    const bool corner = connected.size() == 2 && connected[1] != QcBlockRules::opposite(connected[0]);
+    const bool corner = connected.size() == 2 && connected[1] != qcOppositeFace(connected[0]);
     if (corner && canCurve(content, id)) {
         const QcBlockFace first = clockwise(connected[0]) == connected[1] ? connected[0] : connected[1];
         return stateOf(content, id, Kind::Curve, first);
     }
     if (connected.size() == 3) {
-        const auto paired = std::ranges::find_if(connected, [&](QcBlockFace side) { return connected.contains(QcBlockRules::opposite(side)); });
+        const auto paired = std::ranges::find_if(connected, [&](QcBlockFace side) { return connected.contains(qcOppositeFace(side)); });
         return straightState(content, id, *paired, levels);
     }
     if (connected.size() == 1 || (connected.size() == 2 && !corner)) {
@@ -218,12 +218,12 @@ std::optional<Track> trackOf(const QcContentRegistry &content, QcBlockId block)
     const QcBlockFace facing = sideFromName(content.property(block, u"facing"_s)).value_or(QcBlockFace::North);
     const QString shape = content.property(block, u"shape"_s);
     if (shape == u"ascending"_s) {
-        return Track{{End{facing, true}, End{QcBlockRules::opposite(facing), false}}};
+        return Track{{End{facing, true}, End{qcOppositeFace(facing), false}}};
     }
     if (shape == u"curve"_s) {
         return Track{{End{facing, false}, End{clockwise(facing), false}}};
     }
-    return Track{{End{facing, false}, End{QcBlockRules::opposite(facing), false}}};
+    return Track{{End{facing, false}, End{qcOppositeFace(facing), false}}};
 }
 
 QcVec3 endPoint(QcBlockPos cell, End end)

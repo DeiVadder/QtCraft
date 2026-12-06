@@ -6,6 +6,7 @@
 #include "common/core/QcVec3.h"
 #include "common/world/QcChunk.h"
 #include "common/world/QcWorldLabel.h"
+#include "worldgen/generators/QcChunkFurnishing.h"
 #include "worldgen/structures/QcStructure.h"
 
 #include <memory>
@@ -55,6 +56,10 @@ public:
     void writeInto(QcChunk &chunk) const;
     /*! Returns the structure's labels whose point lies in the chunk \a pos, in the world. */
     [[nodiscard]] QList<QcWorldLabel> labelsIn(QcChunkPos pos) const;
+    /*! Returns the structure's chests (loot seeded from \a lootSeed and the cell,
+        QcChunkFurnishing::chestSeed()), spawners and minecarts in the chunk \a pos, in the
+        world. */
+    [[nodiscard]] QcChunkFurnishing furnishingIn(QcChunkPos pos, quint64 lootSeed) const;
 
 private:
     // The local cell column of a world column at this offset from the origin: toWorld() inverted.

@@ -3,6 +3,7 @@
 
 #include "worldgen/surface/QcSurfaceStructures.h"
 
+#include "common/core/QcIntMath.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 #include "worldgen/villages/QcVillageGenerator.h"
 
@@ -11,17 +12,13 @@
 
 namespace {
 
-int floorDiv(int value, int divisor)
-{
-    return static_cast<int>(std::floor(static_cast<double>(value) / divisor));
-}
-
 // The regions of size `spacing` that the columns x0..maxX, z0..maxZ reach into.
 QList<std::pair<int, int>> regionsOver(QcXzRect columns, int spacing)
 {
     QList<std::pair<int, int>> regions;
-    for (int rz = floorDiv(columns.minZ, spacing); rz <= floorDiv(columns.maxZ, spacing); ++rz) {
-        for (int rx = floorDiv(columns.minX, spacing); rx <= floorDiv(columns.maxX, spacing); ++rx) {
+    const QcXzRect cells = columns.regions(spacing);
+    for (int rz = cells.minZ; rz <= cells.maxZ; ++rz) {
+        for (int rx = cells.minX; rx <= cells.maxX; ++rx) {
             regions.append({rx, rz});
         }
     }
@@ -44,7 +41,7 @@ QcXzRect chunkRect(QcChunkPos pos)
 
 QcSurfaceStructures::PlanKey QcSurfaceStructures::planKey(QcSurfacePlanner::KindId kind, int regionX, int regionZ)
 {
-    return {kind, static_cast<qint64>((static_cast<quint64>(static_cast<quint32>(regionX)) << 32) | static_cast<quint32>(regionZ))};
+    return {kind, qcXzKey(regionX, regionZ)};
 }
 
 QcSurfaceStructures::QcSurfaceStructures(const QcTerrainGenerator &terrain, const QcVillageGenerator &villages, const QcContentRegistry &content,
@@ -63,30 +60,17 @@ QcSurfaceStructures::QcSurfaceStructures(const QcTerrainGenerator &terrain, cons
 
 std::shared_ptr<const QcStructurePlacement> QcSurfaceStructures::planOf(QcSurfacePlanner::KindId kind, int regionX, int regionZ) const
 {
-    const PlanKey key = planKey(kind, regionX, regionZ);
-    {
-        const std::scoped_lock lock(m_mutex);
-        if (const auto it = m_plans.constFind(key); it != m_plans.cend()) {
-            return *it;
-        }
-    }
-    // Planned outside the lock: planning asks the villages and the kinds before this one.
-    const auto occupied = [this](QcSurfacePlanner::KindId planned, QcXzRect footprint, int margin) { return this->occupied(planned, footprint, margin); };
-    std::optional<QcStructurePlacement> placement = planner().plan(kind, regionX, regionZ, occupied);
-    const std::shared_ptr<const QcStructurePlacement> plan =
-        placement ? std::make_shared<const QcStructurePlacement>(std::move(*placement)) : nullptr;
-    const std::scoped_lock lock(m_mutex);
-    if (m_plans.size() >= cacheCapacity) {
-        m_plans.clear();
-    }
-    return *m_plans.insert(key, plan);
+    // Planned outside the cache's lock: planning asks the villages and the kinds before this one.
+    return m_plans.get(planKey(kind, regionX, regionZ), [&]() -> std::shared_ptr<const QcStructurePlacement> {
+        const auto occupied = [this](QcSurfacePlanner::KindId planned, QcXzRect footprint, int margin) { return this->occupied(planned, footprint, margin); };
+        std::optional<QcStructurePlacement> placement = planner().plan(kind, regionX, regionZ, occupied);
+        return placement ? std::make_shared<const QcStructurePlacement>(std::move(*placement)) : nullptr;
+    });
 }
 
 std::optional<std::shared_ptr<const QcStructurePlacement>> QcSurfaceStructures::plannedOf(QcSurfacePlanner::KindId kind, int regionX, int regionZ) const
 {
-    const std::scoped_lock lock(m_mutex);
-    const auto it = m_plans.constFind(planKey(kind, regionX, regionZ));
-    return it == m_plans.cend() ? std::nullopt : std::optional(*it);
+    return m_plans.find(planKey(kind, regionX, regionZ));
 }
 
 bool QcSurfaceStructures::occupied(QcSurfacePlanner::KindId kind, QcXzRect footprint, int margin) const

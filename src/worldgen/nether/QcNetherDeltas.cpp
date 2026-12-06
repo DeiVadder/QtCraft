@@ -41,7 +41,8 @@ bool QcNetherDeltas::holdsLiquid(const QcChunk &chunk, QcBlockPos local) const
     if (local.x >= 0 && local.x < QcWorld::chunkSize && local.z >= 0 && local.z < QcWorld::chunkSize) {
         return chunk.block(local.x, local.y, local.z) != qcAirBlockId;
     }
-    return m_terrain.isSolid(chunk.pos().x * QcWorld::chunkSize + local.x, local.y, chunk.pos().z * QcWorld::chunkSize + local.z);
+    const QcBlockPos world = chunk.worldCell(local);
+    return m_terrain.isSolid(world.x, world.y, world.z);
 }
 
 void QcNetherDeltas::rockColumn(QcChunk &chunk, const QcNetherDefinitions::Biome &biome, int localX, int localZ) const

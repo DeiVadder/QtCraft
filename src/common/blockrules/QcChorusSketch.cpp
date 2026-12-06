@@ -114,7 +114,7 @@ void QcChorusSketch::growFlower(QcBlockPos flower, int age, const Draw &draw)
     for (int i = 0; i < branches; ++i) {
         const QcBlockFace face = drawnSide(draw);
         const QcBlockPos side = qcNeighbour(flower, face);
-        if (at(side) == Cell::Empty && at(side.offset(0, -1, 0)) == Cell::Empty && emptyAround(side, QcBlockRules::opposite(face))) {
+        if (at(side) == Cell::Empty && at(side.offset(0, -1, 0)) == Cell::Empty && emptyAround(side, qcOppositeFace(face))) {
             place(side, Cell::Flower, age + 1);
             grew = true;
         }
@@ -153,7 +153,7 @@ void QcChorusSketch::growBranch(QcBlockPos branch, const Draw &draw, QcBlockPos 
             const QcBlockPos side = qcNeighbour(top, face);
             const bool near = std::abs(side.x - origin.x) < spread && std::abs(side.z - origin.z) < spread;
             if (near && at(side) == Cell::Empty && at(side.offset(0, -1, 0)) == Cell::Empty
-                && emptyAround(side, QcBlockRules::opposite(face))) {
+                && emptyAround(side, qcOppositeFace(face))) {
                 grew = true;
                 place(side, Cell::Stem);
                 growBranch(side, draw, origin, spread, storey + 1);

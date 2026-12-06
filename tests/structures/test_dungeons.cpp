@@ -51,8 +51,8 @@ private:
     static QList<QcChunkPos> chunksOf(const QcDungeonPlan &plan)
     {
         QList<QcChunkPos> chunks;
-        for (int cx = QcBlockPos{plan.minX, 0, 0}.chunk().x; cx <= QcBlockPos{plan.maxX, 0, 0}.chunk().x; ++cx) {
-            for (int cz = QcBlockPos{0, 0, plan.minZ}.chunk().z; cz <= QcBlockPos{0, 0, plan.maxZ}.chunk().z; ++cz) {
+        for (int cx = QcBlockPos{plan.bounds.minX, 0, 0}.chunk().x; cx <= QcBlockPos{plan.bounds.maxX, 0, 0}.chunk().x; ++cx) {
+            for (int cz = QcBlockPos{0, 0, plan.bounds.minZ}.chunk().z; cz <= QcBlockPos{0, 0, plan.bounds.maxZ}.chunk().z; ++cz) {
                 chunks.append({cx, cz});
             }
         }
@@ -215,7 +215,7 @@ private slots:
                     if (carved.contains(next) || plan->inRoom(next)) {
                         continue;
                     }
-                    QVERIFY(plan->touches(next.x, next.z, next.x, next.z));
+                    QVERIFY(plan->touches({next.x, next.z, next.x, next.z}));
                     QVERIFY(chunks.contains(next.chunk()));
                     QVERIFY2(!m_content->block(at(chunks, next)).liquid, qPrintable(u"%1 %2 %3"_s.arg(next.x).arg(next.y).arg(next.z)));
                     if (next.chunk() != cell.chunk()) {

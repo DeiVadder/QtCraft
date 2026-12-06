@@ -15,6 +15,7 @@
 #include <QJsonArray>
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 
 using namespace Qt::StringLiterals;
@@ -153,31 +154,29 @@ void ItemReader::parseProjectileUses()
 // "dispense": throw (default), place_liquid, scoop, equip, ignite or shoot, checked against what the item is.
 void ItemReader::parseDispense()
 {
+    // Each action but throw, and what the item needs for it.
+    struct Action
+    {
+        const char16_t *name;
+        QcDispenseAction action;
+        bool (*fits)(const QcItemDefinition &item);
+        const char16_t *needs;
+    };
+    static constexpr std::array<Action, 5> actions{{
+        {u"place_liquid", QcDispenseAction::PlaceLiquid,
+         [](const QcItemDefinition &item) { return !item.placesBlock.isEmpty() && !item.emptiesTo.isEmpty(); }, u"'places' and 'emptiesTo'"},
+        {u"scoop", QcDispenseAction::Scoop, [](const QcItemDefinition &item) { return item.scoops; }, u"'scoops'"},
+        {u"equip", QcDispenseAction::Equip, [](const QcItemDefinition &item) { return item.armour.has_value(); }, u"'armour'"},
+        {u"ignite", QcDispenseAction::Ignite, [](const QcItemDefinition &item) { return item.ignites; }, u"'ignites'"},
+        {u"shoot", QcDispenseAction::Shoot, [](const QcItemDefinition &item) { return !item.projectile.isEmpty(); }, u"'projectile'"},
+    }};
+
     const QString action = m_reader.string(u"dispense"_s, u"throw"_s);
-    if (action == u"place_liquid"_s) {
-        m_item.dispense = QcDispenseAction::PlaceLiquid;
-        if (m_item.placesBlock.isEmpty() || m_item.emptiesTo.isEmpty()) {
-            m_reader.fail(u"'dispense': place_liquid needs 'places' and 'emptiesTo'"_s);
-        }
-    } else if (action == u"scoop"_s) {
-        m_item.dispense = QcDispenseAction::Scoop;
-        if (!m_item.scoops) {
-            m_reader.fail(u"'dispense': scoop needs 'scoops'"_s);
-        }
-    } else if (action == u"equip"_s) {
-        m_item.dispense = QcDispenseAction::Equip;
-        if (!m_item.armour) {
-            m_reader.fail(u"'dispense': equip needs 'armour'"_s);
-        }
-    } else if (action == u"ignite"_s) {
-        m_item.dispense = QcDispenseAction::Ignite;
-        if (!m_item.ignites) {
-            m_reader.fail(u"'dispense': ignite needs 'ignites'"_s);
-        }
-    } else if (action == u"shoot"_s) {
-        m_item.dispense = QcDispenseAction::Shoot;
-        if (m_item.projectile.isEmpty()) {
-            m_reader.fail(u"'dispense': shoot needs 'projectile'"_s);
+    const auto found = std::ranges::find_if(actions, [&action](const Action &candidate) { return action == QStringView(candidate.name); });
+    if (found != actions.end()) {
+        m_item.dispense = found->action;
+        if (!found->fits(m_item)) {
+            m_reader.fail(u"'dispense': %1 needs %2"_s.arg(action, QStringView(found->needs)));
         }
     } else if (action != u"throw"_s) {
         m_reader.fail(u"'dispense' must be throw, place_liquid, scoop, equip, ignite or shoot"_s);

@@ -5,8 +5,11 @@
 
 #include "common/core/QcBlockPos.h"
 #include "common/core/QcChunkPos.h"
+#include "common/core/QcIntMath.h"
 
 #include <QList>
+
+#include <algorithm>
 
 /*! \brief A rectangle of columns (or of other cells on the x-z plane, such as regions) from
     (\c {minX}, \c {minZ}) to (\c {maxX}, \c {maxZ}), both corners inclusive.
@@ -42,6 +45,11 @@ struct QcXzRect
     {
         return minX - gap <= other.maxX && maxX + gap >= other.minX && minZ - gap <= other.maxZ && maxZ + gap >= other.minZ;
     }
+    /*! Returns the smallest rectangle holding this one and \a other. */
+    [[nodiscard]] QcXzRect united(QcXzRect other) const
+    {
+        return {std::min(minX, other.minX), std::min(minZ, other.minZ), std::max(maxX, other.maxX), std::max(maxZ, other.maxZ)};
+    }
     /*! Returns the rectangle grown by \a margin columns on every side. */
     QcXzRect grown(int margin) const { return {minX - margin, minZ - margin, maxX + margin, maxZ + margin}; }
     /*! Returns the middle column along x, summed in 64 bits: near the edge of the world (E-883)
@@ -49,14 +57,19 @@ struct QcXzRect
     int middleX() const { return static_cast<int>((qint64{minX} + maxX) / 2); }
     /*! Returns the middle row along z, summed in 64 bits like middleX(). */
     int middleZ() const { return static_cast<int>((qint64{minZ} + maxZ) / 2); }
+    /*! Returns the squares of \a size by \a size columns (regions, aligned to column 0) the
+        rectangle reaches into, as a rectangle of squares. */
+    [[nodiscard]] QcXzRect regions(int size) const
+    {
+        return {qcFloorDiv(minX, size), qcFloorDiv(minZ, size), qcFloorDiv(maxX, size), qcFloorDiv(maxZ, size)};
+    }
     /*! Returns the chunks the columns lie in, row by row from the north-west. */
     QList<QcChunkPos> chunks() const
     {
         QList<QcChunkPos> found;
-        const QcChunkPos low = QcBlockPos{minX, 0, minZ}.chunk();
-        const QcChunkPos high = QcBlockPos{maxX, 0, maxZ}.chunk();
-        for (int cz = low.z; cz <= high.z; ++cz) {
-            for (int cx = low.x; cx <= high.x; ++cx) {
+        const QcXzRect cells = regions(QcWorld::chunkSize);
+        for (int cz = cells.minZ; cz <= cells.maxZ; ++cz) {
+            for (int cx = cells.minX; cx <= cells.maxX; ++cx) {
                 found.append({cx, cz});
             }
         }

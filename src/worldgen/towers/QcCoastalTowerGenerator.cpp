@@ -3,6 +3,7 @@
 
 #include "worldgen/towers/QcCoastalTowerGenerator.h"
 
+#include "common/core/QcIntMath.h"
 #include "worldgen/terrain/QcNoise.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
@@ -15,11 +16,6 @@ namespace {
 constexpr int clearAbove = 4;
 // Cells above the floor kept open in front of the door.
 constexpr int doorHeight = 3;
-
-int floorDiv(int value, int divisor)
-{
-    return static_cast<int>(std::floor(static_cast<double>(value) / divisor));
-}
 
 } // namespace
 
@@ -42,21 +38,16 @@ qint64 squared(int value)
     return static_cast<qint64>(value) * value;
 }
 
-qint64 regionKey(int regionX, int regionZ)
-{
-    return (static_cast<qint64>(regionX) << 32) ^ static_cast<qint64>(static_cast<quint32>(regionZ));
-}
-
 } // namespace
 
 std::shared_ptr<const QcCoastalTowerPlan> QcCoastalTowerGenerator::plannedOf(int regionX, int regionZ) const
 {
-    return m_planned.get(regionKey(regionX, regionZ), [&] { return m_planner.plan(regionX, regionZ); });
+    return m_planned.get(qcXzKey(regionX, regionZ), [&] { return m_planner.plan(regionX, regionZ); });
 }
 
 std::shared_ptr<const QcCoastalTowerPlan> QcCoastalTowerGenerator::planOf(int regionX, int regionZ) const
 {
-    return m_plans.get(regionKey(regionX, regionZ), [&]() -> std::shared_ptr<const QcCoastalTowerPlan> {
+    return m_plans.get(qcXzKey(regionX, regionZ), [&]() -> std::shared_ptr<const QcCoastalTowerPlan> {
         const std::shared_ptr<const QcCoastalTowerPlan> plan = plannedOf(regionX, regionZ);
         return plan && crowded(*plan) ? nullptr : plan;
     });
@@ -141,13 +132,10 @@ QList<std::shared_ptr<const QcCoastalTowerPlan>> QcCoastalTowerGenerator::plansN
     if (!m_planner.enabled()) {
         return plans;
     }
-    const int region = m_planner.settings().regionSize;
-    const int x0 = pos.x * QcWorld::chunkSize;
-    const int z0 = pos.z * QcWorld::chunkSize;
-    const QcXzRect chunk{x0, z0, x0 + QcWorld::chunkSize - 1, z0 + QcWorld::chunkSize - 1};
-    const QcXzRect around = chunk.grown(margin);
-    for (int rz = floorDiv(around.minZ, region); rz <= floorDiv(around.maxZ, region); ++rz) {
-        for (int rx = floorDiv(around.minX, region); rx <= floorDiv(around.maxX, region); ++rx) {
+    const QcXzRect chunk = QcXzRect::ofChunk(pos);
+    const QcXzRect regions = chunk.grown(margin).regions(m_planner.settings().regionSize);
+    for (int rz = regions.minZ; rz <= regions.maxZ; ++rz) {
+        for (int rx = regions.minX; rx <= regions.maxX; ++rx) {
             std::shared_ptr<const QcCoastalTowerPlan> plan = planOf(rx, rz);
             if (plan && plan->footprint().grown(margin).intersects(chunk)) {
                 plans.append(std::move(plan));
@@ -211,18 +199,8 @@ QcChunkFurnishing QcCoastalTowerGenerator::furnishingIn(QcChunkPos pos) const
     QcChunkFurnishing furnishing;
     const QList<std::shared_ptr<const QcCoastalTowerPlan>> plans = builtPlansTouching(pos);
     for (const std::shared_ptr<const QcCoastalTowerPlan> &plan : plans) {
-        const QcStructurePlacement &placement = plan->placement;
         const quint64 seed = qcMixSeed(m_seed, static_cast<quint64>(qcPositionRandom(m_seed ^ 0x5eed, plan->regionX, 0, plan->regionZ) * 4294967296.0));
-        for (const QcStructureDefinition::Loot &loot : placement.structure().loot) {
-            if (const QcBlockPos at = placement.toWorld(loot.at); at.chunk() == pos) {
-                furnishing.chests.append({at, loot.table, qcMixSeed(seed, static_cast<quint64>(qcPositionRandom(seed, at.x, at.y, at.z) * 4294967296.0))});
-            }
-        }
-        for (const QcStructureDefinition::Spawner &spawner : placement.structure().spawners) {
-            if (const QcBlockPos at = placement.toWorld(spawner.at); at.chunk() == pos) {
-                furnishing.spawners.append({at, spawner.mob, spawner.confined});
-            }
-        }
+        furnishing.add(plan->placement.furnishingIn(pos, seed));
     }
     return furnishing;
 }

@@ -4,6 +4,7 @@
 #pragma once
 
 #include "common/core/QcBlockPos.h"
+#include "common/core/QcXzRect.h"
 
 /*! \brief A box of block cells from \c {low} to \c {high}, both corners inclusive (decision
     E-975). */
@@ -21,6 +22,8 @@ struct QcBlockBox
     {
         return pos.x >= low.x && pos.x <= high.x && pos.y >= low.y && pos.y <= high.y && pos.z >= low.z && pos.z <= high.z;
     }
+    /*! Returns the columns of the box. */
+    [[nodiscard]] QcXzRect columns() const { return {low.x, low.z, high.x, high.z}; }
     /*! Returns whether \a other shares at least one cell with this box. */
     bool intersects(const QcBlockBox &other) const
     {

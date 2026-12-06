@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "common/core/QcBlockPos.h"
+
 #include <QString>
 
 #include <QtGlobal>
@@ -42,3 +44,9 @@ quint64 qcMixSeed(quint64 seed, quint64 salt);
 quint64 qcNameSalt(const QString &name);
 /*! Returns a uniform value in [0, 1) for the integer position \a x, \a y, \a z and \a seed. */
 double qcPositionRandom(quint64 seed, int x, int y, int z);
+/*! Returns qcPositionRandom() of the cell \a pos with \a seed plus \a salt: draws of one cell
+    with different salts are independent. */
+inline double qcCellRandom(quint64 seed, QcBlockPos pos, quint64 salt = 0)
+{
+    return qcPositionRandom(seed + salt, pos.x, pos.y, pos.z);
+}

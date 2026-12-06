@@ -3,7 +3,6 @@
 
 #include "worldgen/nether/QcNetherStructures.h"
 
-#include "common/core/QcIntMath.h"
 #include "worldgen/bastion/QcBastionGenerator.h"
 #include "worldgen/fortress/QcFortressGenerator.h"
 #include "worldgen/nether/QcNetherTerrain.h"
@@ -82,8 +81,9 @@ QList<QcStructurePlacement> QcNetherStructures::plansIn(const QcNetherDefinition
 {
     QList<QcStructurePlacement> plans;
     // A region's size is no multiple of a chunk's for every spacing: a chunk may touch four.
-    for (int regionZ = qcFloorDiv(area.minZ, kind.spacing); regionZ <= qcFloorDiv(area.maxZ, kind.spacing); ++regionZ) {
-        for (int regionX = qcFloorDiv(area.minX, kind.spacing); regionX <= qcFloorDiv(area.maxX, kind.spacing); ++regionX) {
+    const QcXzRect regions = area.regions(kind.spacing);
+    for (int regionZ = regions.minZ; regionZ <= regions.maxZ; ++regionZ) {
+        for (int regionX = regions.minX; regionX <= regions.maxX; ++regionX) {
             if (std::optional<QcStructurePlacement> plan = planOf(kind, regionX, regionZ)) {
                 plans.append(std::move(*plan));
             }

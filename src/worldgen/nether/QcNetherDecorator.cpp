@@ -267,7 +267,7 @@ std::optional<QcBlockPos> QcNetherDecorator::springOf(const QcChunk &chunk, cons
     if (chunk.block(cell.x, cell.y, cell.z) != spring.block || chunk.block(opening.x, opening.y, opening.z) != qcAirBlockId) {
         return std::nullopt;
     }
-    return QcBlockPos{chunk.pos().x * QcWorld::chunkSize + cell.x, cell.y, chunk.pos().z * QcWorld::chunkSize + cell.z};
+    return chunk.worldCell(cell);
 }
 
 QList<QcBlockPos> QcNetherDecorator::springsIn(const QcChunk &chunk) const

@@ -5,12 +5,10 @@
 
 #include "common/world/QcChunk.h"
 #include "worldgen/generators/QcChunkFurnishing.h"
+#include "worldgen/generators/QcPlanCache.h"
 #include "worldgen/towers/QcCoastalTowerPlanner.h"
 
-#include <QHash>
-
 #include <memory>
-#include <mutex>
 #include <vector>
 
 /*! \brief Builds the coastal towers of the terrain generator into its chunks (decision E-605): each
@@ -76,40 +74,9 @@ private:
     quint64 m_seed = 0;
     // Per block state: ground a foundation stands on (solid, opaque, no liquid).
     std::vector<bool> m_ground;
-    // Plans of regions by key, each made once outside the lock and kept up to a capacity (then the
-    // cache starts over); thread-safe.
-    class PlanCache
-    {
-    public:
-        using Plan = std::shared_ptr<const QcCoastalTowerPlan>;
-
-        template<typename Make>
-        Plan get(qint64 key, Make make)
-        {
-            {
-                const std::scoped_lock lock(m_mutex);
-                if (const auto it = m_plans.constFind(key); it != m_plans.cend()) {
-                    return *it;
-                }
-            }
-            const Plan plan = make();
-            const std::scoped_lock lock(m_mutex);
-            if (m_plans.size() >= capacity) {
-                m_plans.clear();
-            }
-            return *m_plans.insert(key, plan);
-        }
-
-    private:
-        static constexpr qsizetype capacity = 1024;
-        // Every thread that generates or plans with this generator (the server's generation pool,
-        // headless tools, the world map preview's worker) hands the plans to the others under this
-        // mutex.
-        std::mutex m_mutex;
-        QHash<qint64, Plan> m_plans;
-    };
-
+    // Regions whose plans are kept at most; beyond, the cache starts over.
+    static constexpr qsizetype cacheCapacity = 1024;
     // Plans after the spacing rule, and before it (what the neighbours compare).
-    mutable PlanCache m_plans;
-    mutable PlanCache m_planned;
+    QcPlanCache<qint64, std::shared_ptr<const QcCoastalTowerPlan>> m_plans{cacheCapacity};
+    QcPlanCache<qint64, std::shared_ptr<const QcCoastalTowerPlan>> m_planned{cacheCapacity};
 };

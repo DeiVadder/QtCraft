@@ -5,6 +5,7 @@
 
 #include "common/core/QcXzRect.h"
 #include "common/world/QcChunk.h"
+#include "worldgen/generators/QcChunkCanvas.h"
 #include "worldgen/mineshafts/QcMineshaftBlocks.h"
 #include "worldgen/mineshafts/QcMineshaftPlan.h"
 
@@ -33,17 +34,17 @@ public:
     void buildEntrance(QcChunk &chunk, const QcMineshaftPlan::Entrance &entrance) const;
 
 private:
-    void placePillars(QcChunk &chunk, const QcMineshaftPlan &plan) const;
-    void placeNodeFloors(QcChunk &chunk, const QcMineshaftPlan &plan, QcXzRect area) const;
-    void placeCorridorFloors(QcChunk &chunk, const QcMineshaftPlan &plan, QcXzRect area) const;
+    void placePillars(QcChunkCanvas &canvas, const QcMineshaftPlan &plan) const;
+    void placeNodeFloors(QcChunkCanvas &canvas, const QcMineshaftPlan &plan, QcXzRect area) const;
+    void placeCorridorFloors(QcChunkCanvas &canvas, const QcMineshaftPlan &plan, QcXzRect area) const;
     // Whether a corridor (with its walls) reaches into the area.
     static bool near(const QcMineshaftPlan::Corridor &corridor, QcXzRect area);
     // Opens the cells of the plan's nodes and corridors in the chunk; seals liquid beside them and
     // sand or gravel above them (also beside cells in the neighbouring chunks).
-    void open(QcChunk &chunk, const QcMineshaftPlan &plan, QcXzRect area) const;
-    void seal(QcChunk &chunk, QcBlockPos cell) const;
+    void open(QcChunkCanvas &canvas, const QcMineshaftPlan &plan, QcXzRect area) const;
+    void seal(QcChunkCanvas &canvas, QcBlockPos cell) const;
     // Planks where the cell is open (not solid or liquid); nothing outside the chunk.
-    void plankIfOpen(QcChunk &chunk, QcBlockPos cell) const;
+    void plankIfOpen(QcChunkCanvas &canvas, QcBlockPos cell) const;
 
     const QcMineshaftBlocks &m_blocks;
     int m_maxPillar = 20;

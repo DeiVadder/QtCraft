@@ -5,6 +5,7 @@
 
 #include "common/core/QcWeightedChoice.h"
 #include "worldgen/terrain/QcNoise.h"
+#include "worldgen/terrain/QcTerrainColumnMemo.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
 #include <QSet>
@@ -53,29 +54,19 @@ class QcDungeonPlanner::Probe
 {
 public:
     explicit Probe(const QcTerrainGenerator &terrain)
-        : m_terrain(terrain)
+        : m_columns(terrain)
     {
     }
 
-    const QcTerrainColumn &column(int x, int z)
-    {
-        const qint64 key = (static_cast<qint64>(x) << 32) ^ static_cast<qint64>(static_cast<quint32>(z));
-        auto it = m_columns.find(key);
-        if (it == m_columns.end()) {
-            it = m_columns.insert(key, m_terrain.column(x, z));
-        }
-        return *it;
-    }
-
-    bool cave(QcBlockPos pos) { return m_terrain.isCave(pos.x, pos.y, pos.z, column(pos.x, pos.z)); }
+    const QcTerrainColumn &column(int x, int z) { return m_columns.column(x, z); }
+    bool cave(QcBlockPos pos) { return m_columns.isCave(pos); }
     // Open for a body: the feet cell or the head cell is cave.
     bool open(QcBlockPos feet) { return cave(feet) || cave(feet.offset(0, 1, 0)); }
     // Deep enough below the ground for a corridor's cells.
     bool covered(QcBlockPos feet) { return feet.y + 2 + groundCover <= column(feet.x, feet.z).height; }
 
 private:
-    const QcTerrainGenerator &m_terrain;
-    QHash<qint64, QcTerrainColumn> m_columns;
+    QcTerrainColumnMemo m_columns;
 };
 
 QcDungeonPlanner::QcDungeonPlanner(const QcTerrainGenerator &terrain, const QcContentRegistry &content, quint64 seed)

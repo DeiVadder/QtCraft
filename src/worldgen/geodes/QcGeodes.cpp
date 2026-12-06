@@ -5,6 +5,7 @@
 
 #include "common/blockrules/QcBuddingRules.h"
 #include "common/content/registry/QcContentRegistry.h"
+#include "common/core/QcIntMath.h"
 #include "common/core/QcWorldConstants.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
@@ -168,7 +169,7 @@ std::optional<QcGeodes::Cells> QcGeodes::geodeOf(QcChunkPos pos) const
     if (!origin) {
         return std::nullopt;
     }
-    Random random(qcMixSeed(mixedSeed(), (static_cast<quint64>(static_cast<quint32>(pos.x)) << 32) | static_cast<quint32>(pos.z)));
+    Random random(qcMixSeed(mixedSeed(), static_cast<quint64>(qcXzKey(pos.x, pos.z))));
 
     // GeodeFeature.place: the points, the layer thresholds and whether the shell cracks.
     const int count = random.between(minPoints, maxPoints);

@@ -4,11 +4,11 @@
 #include "worldgen/structures/QcStructurePlacement.h"
 
 #include "common/gameplay/QcHanging.h"
+#include "common/physics/QcPhysics.h"
 #include "worldgen/structures/QcStateRotation.h"
 
 #include <algorithm>
 #include <array>
-#include <cmath>
 
 QcStructurePlacement::QcStructurePlacement(std::shared_ptr<const QcStructure> structure, QcBlockPos origin, int turns,
                                            const QcContentRegistry &content)
@@ -148,12 +148,32 @@ QList<QcWorldLabel> QcStructurePlacement::labelsIn(QcChunkPos pos) const
     }
     for (const QcStructure::Label &label : structure().labels) {
         const QcVec3 at = toWorld(label.at);
-        const QcBlockPos cell{static_cast<int>(std::floor(at.x)), static_cast<int>(std::floor(at.y)), static_cast<int>(std::floor(at.z))};
-        if (cell.chunk() == pos) {
+        if (QcPhysics::blockContaining(at).chunk() == pos) {
             labels.append({at, label.text, label.detail, label.heading});
         }
     }
     return labels;
+}
+
+QcChunkFurnishing QcStructurePlacement::furnishingIn(QcChunkPos pos, quint64 lootSeed) const
+{
+    QcChunkFurnishing furnishing;
+    for (const QcStructureDefinition::Loot &loot : structure().loot) {
+        if (const QcBlockPos at = toWorld(loot.at); at.chunk() == pos) {
+            furnishing.chests.append({at, loot.table, QcChunkFurnishing::chestSeed(lootSeed, at)});
+        }
+    }
+    for (const QcStructureDefinition::Spawner &spawner : structure().spawners) {
+        if (const QcBlockPos at = toWorld(spawner.at); at.chunk() == pos) {
+            furnishing.spawners.append({at, spawner.mob, spawner.confined});
+        }
+    }
+    for (const QcStructureDefinition::Cart &cart : structure().minecarts) {
+        if (const QcBlockPos at = toWorld(cart.at); at.chunk() == pos) {
+            furnishing.carts.append({at, cart.item, {}, 0});
+        }
+    }
+    return furnishing;
 }
 
 void QcStructurePlacement::writeInto(QcChunk &chunk) const

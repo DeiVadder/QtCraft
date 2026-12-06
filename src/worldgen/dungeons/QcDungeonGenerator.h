@@ -5,12 +5,11 @@
 
 #include "common/world/QcChunk.h"
 #include "worldgen/dungeons/QcDungeonPlanner.h"
+#include "worldgen/generators/QcChunkCanvas.h"
 #include "worldgen/generators/QcChunkFurnishing.h"
-
-#include <QHash>
+#include "worldgen/generators/QcPlanCache.h"
 
 #include <memory>
-#include <mutex>
 #include <vector>
 
 /*! \brief Builds the dungeons of the terrain generator into its chunks (decision E-522): each chunk
@@ -46,9 +45,9 @@ public:
     QcChunkFurnishing furnishingIn(QcChunkPos pos) const;
 
 private:
-    void build(QcChunk &chunk, const QcDungeonPlan &plan) const;
+    void build(QcChunkCanvas &canvas, const QcDungeonPlan &plan) const;
     // Turns liquid of the chunk next to the corridors into wall.
-    void sealLiquids(QcChunk &chunk, const QcDungeonPlan &plan) const;
+    void sealLiquids(QcChunkCanvas &canvas, const QcDungeonPlan &plan) const;
     // A wall block at `pos`: moss with the settings' share (twice that on the floor).
     QcBlockId wallAt(QcBlockPos pos, bool floor) const;
 
@@ -59,8 +58,7 @@ private:
     // Per block state: rock that corridors keep as their wall (solid, opaque, mined with a pickaxe).
     std::vector<bool> m_rock;
     std::vector<bool> m_liquid;
-    // Every thread that generates or plans with this generator (the server's generation pool,
-    // headless tools) hands the plans to the others under this mutex.
-    mutable std::mutex m_mutex;
-    mutable QHash<qint64, std::shared_ptr<const QcDungeonPlan>> m_plans;
+    // Regions whose plans are kept at most; beyond, the cache starts over.
+    static constexpr qsizetype cacheCapacity = 4096;
+    QcPlanCache<qint64, std::shared_ptr<const QcDungeonPlan>> m_plans{cacheCapacity};
 };

@@ -19,31 +19,11 @@ constexpr quint8 bit(QcBlockFace face)
     return static_cast<quint8>(1u << static_cast<unsigned>(face));
 }
 
-/*! Returns the face opposite \a face. */
-constexpr QcBlockFace opposite(QcBlockFace face)
-{
-    switch (face) {
-    case QcBlockFace::East:
-        return QcBlockFace::West;
-    case QcBlockFace::West:
-        return QcBlockFace::East;
-    case QcBlockFace::Up:
-        return QcBlockFace::Down;
-    case QcBlockFace::Down:
-        return QcBlockFace::Up;
-    case QcBlockFace::South:
-        return QcBlockFace::North;
-    case QcBlockFace::North:
-        return QcBlockFace::South;
-    }
-    return face;
-}
-
 /*! Returns whether light leaves a cell whose state blocks the faces \a fromBlocked across
     \a face into the neighbour whose state blocks \a toBlocked. */
 constexpr bool crosses(quint8 fromBlocked, quint8 toBlocked, QcBlockFace face)
 {
-    return (fromBlocked & bit(face)) == 0 && (toBlocked & bit(opposite(face))) == 0;
+    return (fromBlocked & bit(face)) == 0 && (toBlocked & bit(qcOppositeFace(face))) == 0;
 }
 
 /*! \brief What a cell does to sky light coming straight down: nothing, keeps it out of the cell

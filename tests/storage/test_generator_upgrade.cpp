@@ -81,7 +81,7 @@ QList<QcXzRect> plannedAround(const QcTerrainGenerator &terrain, QcXzRect area)
     for (const QcChunkPos chunk : chunks) {
         const auto mineshafts = terrain.mineshafts().plansTouching(chunk);
         for (const auto &plan : mineshafts) {
-            plans.append(plan->bounds());
+            plans.append(plan->bounds);
         }
         const auto towers = terrain.coastalTowers().plansTouching(chunk);
         for (const auto &plan : towers) {

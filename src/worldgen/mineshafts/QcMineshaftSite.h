@@ -7,9 +7,8 @@
 #include "common/core/QcBlockBox.h"
 #include "worldgen/mineshafts/QcMineshaftNetwork.h"
 #include "worldgen/mineshafts/QcMineshaftPlan.h"
-#include "worldgen/terrain/QcTerrainColumn.h"
+#include "worldgen/terrain/QcTerrainColumnMemo.h"
 
-#include <QHash>
 #include <QList>
 
 class QcTerrainGenerator;
@@ -62,7 +61,6 @@ private:
 
     const QcTerrainGenerator &m_terrain;
     const QcMineshaftSettings &m_settings;
-    // NOLINT(qc-member-access): the cache of column(), which is its only user (lookup and fill).
-    QHash<qint64, QcTerrainColumn> m_columns;
+    QcTerrainColumnMemo m_columns;
     QList<QcBlockBox> m_dungeons;
 };

@@ -56,12 +56,9 @@ struct QcDungeonPlan
     /*! The spawner's spawn area, its lower and upper corner (inclusive). \qcshared */
     QcBlockPos areaLow;
     QcBlockPos areaHigh;
-    /*! Columns touched by the room, its corridors and their lining (inclusive): the lowest and
-        highest x and z, set by bound(). \qcshared */
-    int minX = 0;
-    int minZ = 0;
-    int maxX = 0;
-    int maxZ = 0;
+    /*! Columns touched by the room, its corridors and their lining, set by bound(): what a
+        generator switch asks about (QcWorldGenerator::buildsStructure). */
+    QcXzRect bounds;
 
     /*! Returns whether \a pos lies in the room (walls included). */
     bool inRoom(QcBlockPos pos) const
@@ -69,28 +66,16 @@ struct QcDungeonPlan
         return pos.x >= origin.x && pos.x < origin.x + sizeX && pos.y >= origin.y && pos.y < origin.y + sizeY && pos.z >= origin.z
                && pos.z < origin.z + sizeZ;
     }
-    /*! Returns whether the columns \a x0 to \a x1, \a z0 to \a z1 (inclusive) share a column with
-        the plan's bounds (bound()). */
-    bool touches(int x0, int z0, int x1, int z1) const { return x1 >= minX && x0 <= maxX && z1 >= minZ && z0 <= maxZ; }
-    /*! Returns the plan's bounds as a rectangle of columns: what a generator switch asks
-        about (QcWorldGenerator::buildsStructure). */
-    QcXzRect bounds() const { return {minX, minZ, maxX, maxZ}; }
+    /*! Returns whether \a area shares a column with the plan's bounds. */
+    [[nodiscard]] bool touches(QcXzRect area) const { return bounds.intersects(area); }
     /*! Sets the columns the plan touches from its room, its corridors and their lining, and one
         column more around every corridor cell, where liquid beside the path is sealed (the cave
         end has no lining; a pool across a chunk edge from it is sealed by the neighbouring
         chunk, which must run the plan too). */
     void bound()
     {
-        minX = origin.x;
-        minZ = origin.z;
-        maxX = origin.x + sizeX - 1;
-        maxZ = origin.z + sizeZ - 1;
-        const auto add = [this](QcBlockPos cell) {
-            minX = std::min(minX, cell.x);
-            minZ = std::min(minZ, cell.z);
-            maxX = std::max(maxX, cell.x);
-            maxZ = std::max(maxZ, cell.z);
-        };
+        bounds = {origin.x, origin.z, origin.x + sizeX - 1, origin.z + sizeZ - 1};
+        const auto add = [this](QcBlockPos cell) { bounds = bounds.united({cell.x, cell.z, cell.x, cell.z}); };
         for (const QcBlockPos &cell : std::as_const(lining)) {
             add(cell);
         }

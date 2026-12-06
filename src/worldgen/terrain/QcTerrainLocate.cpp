@@ -110,11 +110,11 @@ QList<QcXzRect> QcTerrainGenerator::structuresTouching(QcChunkPos pos) const
     QList<QcXzRect> reaches = surfaceStructures().reachesTouching(pos);
     const QList<std::shared_ptr<const QcDungeonPlan>> dungeonPlans = dungeons().builtPlansTouching(pos);
     for (const std::shared_ptr<const QcDungeonPlan> &plan : dungeonPlans) {
-        reaches.append(plan->bounds());
+        reaches.append(plan->bounds);
     }
     const QList<std::shared_ptr<const QcMineshaftPlan>> shafts = mineshafts().builtPlansTouching(pos);
     for (const std::shared_ptr<const QcMineshaftPlan> &plan : shafts) {
-        reaches.append(plan->bounds());
+        reaches.append(plan->bounds);
     }
     const QList<std::shared_ptr<const QcCoastalTowerPlan>> towers = coastalTowers().builtPlansTouching(pos);
     for (const std::shared_ptr<const QcCoastalTowerPlan> &plan : towers) {

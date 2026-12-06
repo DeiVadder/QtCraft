@@ -3,6 +3,7 @@
 
 #include "worldgen/nether/QcNetherColumns.h"
 
+#include "common/core/QcIntMath.h"
 #include "worldgen/nether/QcNetherTerrain.h"
 
 #include <algorithm>
@@ -21,8 +22,6 @@ constexpr int looseSpread = 8;
 constexpr int looseTries = 15;
 // The cells a column looks up or down for its floor at least.
 constexpr int minSearch = 3;
-// Plans the cache keeps before it starts anew.
-constexpr qsizetype cacheCapacity = 4096;
 
 // A stream of values from one seed, the same on every platform.
 class Draws
@@ -44,11 +43,6 @@ private:
     quint64 m_count = 0;
 };
 
-qint64 keyOf(QcChunkPos pos)
-{
-    return static_cast<qint64>((static_cast<quint64>(static_cast<quint32>(pos.x)) << 32) | static_cast<quint32>(pos.z));
-}
-
 } // namespace
 
 QcNetherColumns::QcNetherColumns(const QcNetherDefinitions &definitions, const QcNetherTerrain &terrain)
@@ -59,27 +53,15 @@ QcNetherColumns::QcNetherColumns(const QcNetherDefinitions &definitions, const Q
 
 std::shared_ptr<const QcNetherColumns::Plan> QcNetherColumns::planOf(QcChunkPos pos) const
 {
-    const qint64 key = keyOf(pos);
-    {
-        const std::scoped_lock lock(m_mutex);
-        if (const auto it = m_plans.constFind(key); it != m_plans.cend()) {
-            return *it;
-        }
-    }
-    // Planned outside the lock; two threads planning the same chunk get the same plan.
-    auto planned = std::make_shared<const Plan>(plan(pos));
-    const std::scoped_lock lock(m_mutex);
-    if (m_plans.size() >= cacheCapacity) {
-        m_plans.clear();
-    }
-    return *m_plans.insert(key, std::move(planned));
+    // Two threads planning the same chunk get equal plans.
+    return m_plans.get(qcXzKey(pos.x, pos.z), [&] { return std::make_shared<const Plan>(plan(pos)); });
 }
 
 QcNetherColumns::Plan QcNetherColumns::plan(QcChunkPos pos) const
 {
     Plan clusters;
     for (const QcNetherDefinitions::Columns &kind : m_definitions.columns) {
-        Draws draws(qcMixSeed(kind.seed, static_cast<quint64>(keyOf(pos))));
+        Draws draws(qcMixSeed(kind.seed, static_cast<quint64>(qcXzKey(pos.x, pos.z))));
         for (int i = 0; i < kind.count; ++i) {
             const int x = pos.x * QcWorld::chunkSize + draws.between(0, QcWorld::chunkSize - 1);
             const int z = pos.z * QcWorld::chunkSize + draws.between(0, QcWorld::chunkSize - 1);

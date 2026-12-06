@@ -7,25 +7,6 @@
 #include <array>
 #include <cstdlib>
 
-namespace {
-
-bool inChunk(const QcChunk &chunk, QcBlockPos cell)
-{
-    return cell.chunk() == chunk.pos() && cell.isInsideWorldHeight();
-}
-
-QcBlockId blockAt(const QcChunk &chunk, QcBlockPos cell)
-{
-    return chunk.block(cell.localX(), cell.y, cell.localZ());
-}
-
-void setAt(QcChunk &chunk, QcBlockPos cell, QcBlockId block)
-{
-    chunk.setBlock(cell.localX(), cell.y, cell.localZ(), block);
-}
-
-} // namespace
-
 QcMineshaftBuilder::QcMineshaftBuilder(const QcMineshaftBlocks &blocks, int maxPillar)
     : m_blocks(blocks)
     , m_maxPillar(maxPillar)
@@ -34,28 +15,26 @@ QcMineshaftBuilder::QcMineshaftBuilder(const QcMineshaftBlocks &blocks, int maxP
 
 void QcMineshaftBuilder::build(QcChunk &chunk, const QcMineshaftPlan &plan) const
 {
-    const int x0 = chunk.pos().x * QcWorld::chunkSize;
-    const int z0 = chunk.pos().z * QcWorld::chunkSize;
-    const QcXzRect area{x0 - 1, z0 - 1, x0 + QcWorld::chunkSize, z0 + QcWorld::chunkSize};
+    QcChunkCanvas canvas(chunk, 0);
+    const QcXzRect area = QcXzRect::ofChunk(chunk.pos()).grown(1);
 
-    placePillars(chunk, plan);
-    placeNodeFloors(chunk, plan, area);
-    placeCorridorFloors(chunk, plan, area);
-    open(chunk, plan, area);
+    placePillars(canvas, plan);
+    placeNodeFloors(canvas, plan, area);
+    placeCorridorFloors(canvas, plan, area);
+    open(canvas, plan, area);
     for (const QcMineshaftPlan::Room &room : plan.rooms) {
         if (room.placement.overlaps(chunk.pos())) {
             room.placement.writeInto(chunk);
         }
     }
     for (const QcPlacedBlock &placed : plan.blocks) {
-        if (inChunk(chunk, placed.pos)) {
-            setAt(chunk, placed.pos, placed.block);
-        }
+        canvas.set(placed.pos, placed.block);
     }
 }
 
 void QcMineshaftBuilder::buildEntrance(QcChunk &chunk, const QcMineshaftPlan::Entrance &entrance) const
 {
+    QcChunkCanvas canvas(chunk, 0);
     // The headframe's box above the ground's top is emptied of whatever grew or pooled there, the
     // ring around it of leaves and cacti, so one steps out onto the ground.
     for (int i = 0; i < 75; ++i) {
@@ -63,62 +42,56 @@ void QcMineshaftBuilder::buildEntrance(QcChunk &chunk, const QcMineshaftPlan::En
         const int dz = i / 5 % 5 - 2;
         const QcBlockPos cell = entrance.top.offset(dx, 1 + i / 25, dz);
         const bool box = std::abs(dx) <= 1 && std::abs(dz) <= 1;
-        if (!box && (!inChunk(chunk, cell) || !m_blocks.isFoliage(blockAt(chunk, cell)))) {
+        if (!box && (!canvas.holds(cell) || !m_blocks.isFoliage(canvas.at(cell)))) {
             continue;
         }
-        if (inChunk(chunk, cell)) {
-            setAt(chunk, cell, qcAirBlockId);
-        }
-        seal(chunk, cell);
+        canvas.set(cell, qcAirBlockId);
+        seal(canvas, cell);
     }
 
     for (const QcBlockPos &cell : entrance.shaft) {
-        if (inChunk(chunk, cell)) {
-            setAt(chunk, cell, qcAirBlockId);
-        }
-        seal(chunk, cell);
+        canvas.set(cell, qcAirBlockId);
+        seal(canvas, cell);
         // A plant that grew on the ground the tunnel opens goes with it (decisions E-1464, E-1557).
         const QcBlockPos above = cell.offset(0, 1, 0);
-        if (entrance.clearsPlantAbove && inChunk(chunk, above) && blockAt(chunk, above) != qcAirBlockId && m_blocks.isOpen(blockAt(chunk, above))
-            && !m_blocks.isLiquid(blockAt(chunk, above))) {
-            setAt(chunk, above, qcAirBlockId);
+        if (entrance.clearsPlantAbove && canvas.holds(above) && canvas.at(above) != qcAirBlockId && m_blocks.isOpen(canvas.at(above))
+            && !m_blocks.isLiquid(canvas.at(above))) {
+            canvas.set(above, qcAirBlockId);
         }
     }
     for (const QcBlockPos &cell : entrance.lining) {
-        plankIfOpen(chunk, cell);
+        plankIfOpen(canvas, cell);
     }
     for (const QcPlacedBlock &placed : entrance.blocks) {
-        if (inChunk(chunk, placed.pos)) {
-            setAt(chunk, placed.pos, placed.block);
-        }
+        canvas.set(placed.pos, placed.block);
     }
 }
 
-void QcMineshaftBuilder::plankIfOpen(QcChunk &chunk, QcBlockPos cell) const
+void QcMineshaftBuilder::plankIfOpen(QcChunkCanvas &canvas, QcBlockPos cell) const
 {
-    if (inChunk(chunk, cell) && m_blocks.isOpen(blockAt(chunk, cell))) {
-        setAt(chunk, cell, m_blocks.planks);
+    if (canvas.holds(cell) && m_blocks.isOpen(canvas.at(cell))) {
+        canvas.set(cell, m_blocks.planks);
     }
 }
 
-void QcMineshaftBuilder::placePillars(QcChunk &chunk, const QcMineshaftPlan &plan) const
+void QcMineshaftBuilder::placePillars(QcChunkCanvas &canvas, const QcMineshaftPlan &plan) const
 {
     // Down from below an open floor cell while the cells are open; the floor gets its planks next.
     for (const QcBlockPos &floor : plan.pillars) {
-        if (!inChunk(chunk, floor) || !m_blocks.isOpen(blockAt(chunk, floor))) {
+        if (!canvas.holds(floor) || !m_blocks.isOpen(canvas.at(floor))) {
             continue;
         }
         for (int depth = 1; depth <= m_maxPillar; ++depth) {
             const QcBlockPos cell = floor.offset(0, -depth, 0);
-            if (!cell.isInsideWorldHeight() || !m_blocks.isOpen(blockAt(chunk, cell))) {
+            if (!cell.isInsideWorldHeight() || !m_blocks.isOpen(canvas.at(cell))) {
                 break;
             }
-            setAt(chunk, cell, m_blocks.post);
+            canvas.set(cell, m_blocks.post);
         }
     }
 }
 
-void QcMineshaftBuilder::placeNodeFloors(QcChunk &chunk, const QcMineshaftPlan &plan, QcXzRect area) const
+void QcMineshaftBuilder::placeNodeFloors(QcChunkCanvas &canvas, const QcMineshaftPlan &plan, QcXzRect area) const
 {
     for (const QcMineshaftPlan::Node &node : plan.nodes) {
         const QcBlockPos c = node.centre;
@@ -127,7 +100,7 @@ void QcMineshaftBuilder::placeNodeFloors(QcChunk &chunk, const QcMineshaftPlan &
         }
         const int side = 2 * node.half + 1;
         for (int i = 0; i < side * side; ++i) {
-            plankIfOpen(chunk, c.offset(i % side - node.half, -1, i / side - node.half));
+            plankIfOpen(canvas, c.offset(i % side - node.half, -1, i / side - node.half));
         }
     }
 }
@@ -139,7 +112,7 @@ bool QcMineshaftBuilder::near(const QcMineshaftPlan::Corridor &corridor, QcXzRec
     return area.intersects({std::min(first.x, last.x) - 1, std::min(first.z, last.z) - 1, std::max(first.x, last.x) + 1, std::max(first.z, last.z) + 1});
 }
 
-void QcMineshaftBuilder::placeCorridorFloors(QcChunk &chunk, const QcMineshaftPlan &plan, QcXzRect area) const
+void QcMineshaftBuilder::placeCorridorFloors(QcChunkCanvas &canvas, const QcMineshaftPlan &plan, QcXzRect area) const
 {
     // Corridors far from the chunk are skipped whole (a large mine shaft has hundreds).
     for (const QcMineshaftPlan::Corridor &corridor : plan.corridors) {
@@ -147,12 +120,12 @@ void QcMineshaftBuilder::placeCorridorFloors(QcChunk &chunk, const QcMineshaftPl
             continue;
         }
         for (int i = 0; i < 3 * corridor.length; ++i) {
-            plankIfOpen(chunk, corridor.cell(i / 3, i % 3 - 1).offset(0, -1, 0));
+            plankIfOpen(canvas, corridor.cell(i / 3, i % 3 - 1).offset(0, -1, 0));
         }
     }
 }
 
-void QcMineshaftBuilder::open(QcChunk &chunk, const QcMineshaftPlan &plan, QcXzRect area) const
+void QcMineshaftBuilder::open(QcChunkCanvas &canvas, const QcMineshaftPlan &plan, QcXzRect area) const
 {
     // Nodes and corridors far from the chunk are skipped whole.
     QcMineshaftPlan near;
@@ -169,28 +142,26 @@ void QcMineshaftBuilder::open(QcChunk &chunk, const QcMineshaftPlan &plan, QcXzR
 
     // A liquid sealed beside one cell may be opened as another cell later: it ends open.
     near.forEachOpenCell([&](QcBlockPos cell) {
-        if (cell.x < area.minX || cell.x > area.maxX || cell.z < area.minZ || cell.z > area.maxZ) {
+        if (!area.contains(cell.x, cell.z)) {
             return;
         }
-        if (inChunk(chunk, cell)) {
-            setAt(chunk, cell, qcAirBlockId);
-        }
-        seal(chunk, cell);
+        canvas.set(cell, qcAirBlockId);
+        seal(canvas, cell);
     });
 }
 
-void QcMineshaftBuilder::seal(QcChunk &chunk, QcBlockPos cell) const
+void QcMineshaftBuilder::seal(QcChunkCanvas &canvas, QcBlockPos cell) const
 {
     constexpr std::array<std::array<int, 3>, 5> around{{{1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1}, {0, 1, 0}}};
     for (const auto &[dx, dy, dz] : around) {
         const QcBlockPos next = cell.offset(dx, dy, dz);
-        if (!inChunk(chunk, next)) {
+        if (!canvas.holds(next)) {
             continue;
         }
         // Sand and gravel above would fall in once a neighbour changes.
-        const QcBlockId block = blockAt(chunk, next);
+        const QcBlockId block = canvas.at(next);
         if (m_blocks.isLiquid(block) || (dy == 1 && m_blocks.falls(block))) {
-            setAt(chunk, next, m_blocks.seal);
+            canvas.set(next, m_blocks.seal);
         }
     }
 }

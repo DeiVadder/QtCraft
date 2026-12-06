@@ -11,9 +11,9 @@
         "save-settings": 0
     },
     "check-duplicates.py": {
-        "clone": 31,
+        "clone": 27,
         "near-repeat": 5,
-        "repeat": 11
+        "repeat": 9
     },
     "check-duplicate-structs.py": {
         "struct": 0

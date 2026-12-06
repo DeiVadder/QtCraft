@@ -193,21 +193,7 @@ QString faceName(QcBlockFace face)
 
 QcBlockFace opposite(QcBlockFace face)
 {
-    switch (face) {
-    case QcBlockFace::East:
-        return QcBlockFace::West;
-    case QcBlockFace::West:
-        return QcBlockFace::East;
-    case QcBlockFace::Up:
-        return QcBlockFace::Down;
-    case QcBlockFace::Down:
-        return QcBlockFace::Up;
-    case QcBlockFace::South:
-        return QcBlockFace::North;
-    case QcBlockFace::North:
-        return QcBlockFace::South;
-    }
-    return face;
+    return qcOppositeFace(face);
 }
 
 namespace {

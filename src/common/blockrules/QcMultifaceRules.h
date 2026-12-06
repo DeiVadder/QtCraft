@@ -22,8 +22,6 @@ class QRandomGenerator;
     cell, along the same plane or around an outer corner (the role model's MultifaceSpreader). */
 namespace QcMultifaceRules {
 
-/*! Returns the state property naming the side \a face of the cell ("north" … "up", "down"). */
-[[nodiscard]] QString propertyOf(QcBlockFace face);
 /*! Returns whether the block state \a id of \a world's content is a block of faces. */
 [[nodiscard]] bool isMultiface(const QcBlockAccess &world, QcBlockId id);
 /*! Returns whether the state \a id covers the side \a face of its cell. */

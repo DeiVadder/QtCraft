@@ -3,6 +3,8 @@
 
 #include "common/physics/QcBodyGrid.h"
 
+#include "common/core/QcIntMath.h"
+
 #include <algorithm>
 #include <cmath>
 #include <functional>
@@ -10,7 +12,7 @@
 
 qint64 QcBodyGrid::columnOf(int x, int z)
 {
-    return (static_cast<qint64>(x) << 32) | static_cast<qint64>(static_cast<quint32>(z));
+    return qcXzKey(x, z);
 }
 
 void QcBodyGrid::clear()

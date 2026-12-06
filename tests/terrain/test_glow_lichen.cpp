@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/blockrules/QcMultifaceRules.h"
+#include "common/blockrules/QcBlockRules.h"
 #include "common/world/QcChunk.h"
 #include "fixtures/QcTestUtil.h"
 #include "worldgen/caves/QcGlowLichen.h"
@@ -83,7 +83,7 @@ private:
                     }
                     ++census.cells;
                     for (const QcBlockFace face : qcAllBlockFaces) {
-                        if (m_content->property(id, QcMultifaceRules::propertyOf(face)) != u"true"_s) {
+                        if (m_content->property(id, QcBlockRules::faceName(face)) != u"true"_s) {
                             continue;
                         }
                         ++census.sides;

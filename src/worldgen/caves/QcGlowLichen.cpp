@@ -62,12 +62,12 @@ QcGlowLichen::QcGlowLichen(const QcContentRegistry &content, quint64 seed)
     , m_seed(qcMixSeed(seed, 0x11C4E))
 {
     const std::optional<QcBlockId> block = m_settings.block.isEmpty() ? std::nullopt : content.blockId(m_settings.block);
-    if (!block || !content.block(*block).property(QcMultifaceRules::propertyOf(QcBlockFace::Up))) {
+    if (!block || !content.block(*block).property(QcBlockRules::faceName(QcBlockFace::Up))) {
         return;
     }
     m_bare = *block;
     for (const QcBlockFace face : qcAllBlockFaces) {
-        m_bare = content.withProperty(m_bare, QcMultifaceRules::propertyOf(face), u"false"_s);
+        m_bare = content.withProperty(m_bare, QcBlockRules::faceName(face), u"false"_s);
     }
     m_on = QSet<QString>(m_settings.on.cbegin(), m_settings.on.cend());
 }
@@ -104,7 +104,7 @@ bool QcGlowLichen::growFrom(QcChunk &chunk, QcBlockPos origin, QRandomGenerator 
 
     // Along each side in turn up to the range, through air and lichen, never out of the chunk.
     for (const QcBlockFace direction : directions) {
-        const std::vector<QcBlockFace> around = sides(random, QcBlockRules::opposite(direction));
+        const std::vector<QcBlockFace> around = sides(random, qcOppositeFace(direction));
         QcBlockPos cell = origin;
         for (int step = 0; step < m_settings.range; ++step) {
             cell = qcNeighbour(cell, direction);
@@ -136,7 +136,7 @@ bool QcGlowLichen::coverSide(QcChunk &chunk, QcBlockPos pos, const std::vector<Q
         if (QcMultifaceRules::covers(cells, base, side)) {
             return false;
         }
-        const QcBlockId state = m_content.withProperty(base, QcMultifaceRules::propertyOf(side), u"true"_s);
+        const QcBlockId state = m_content.withProperty(base, QcBlockRules::faceName(side), u"true"_s);
         chunk.setBlock(pos.localX(), pos.y, pos.localZ(), state);
         if (random.generateDouble() < m_settings.spread) {
             const std::optional<QcPlacedBlock> grown = QcMultifaceRules::spread(cells, pos, state, random.generate64());

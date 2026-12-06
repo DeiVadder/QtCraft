@@ -23,8 +23,6 @@ constexpr int Shape = 5;
 constexpr int Level = 6;
 constexpr int Edge = 7;
 
-// Squares whose plans are kept at most; beyond, the cache starts over.
-constexpr qsizetype cacheCapacity = 4096;
 // The basin reaches at most this far from the chunk's middle, so its rim and the ground cleared
 // around it stay inside the chunk.
 constexpr double maxReach = 5.5;
@@ -70,19 +68,7 @@ std::optional<QcSurfaceLakes::Site> QcSurfaceLakes::siteIn(QcChunkPos pos) const
 
 std::optional<QcSurfaceLakes::Site> QcSurfaceLakes::planOf(int pool, int regionX, int regionZ) const
 {
-    const QPair<int, qint64> key{pool, (static_cast<qint64>(regionX) << 32) ^ static_cast<qint64>(static_cast<quint32>(regionZ))};
-    {
-        const std::scoped_lock lock(m_mutex);
-        if (const auto it = m_plans.constFind(key); it != m_plans.cend()) {
-            return *it;
-        }
-    }
-    const std::optional<Site> site = plan(pool, regionX, regionZ);
-    const std::scoped_lock lock(m_mutex);
-    if (m_plans.size() >= cacheCapacity) {
-        m_plans.clear();
-    }
-    return *m_plans.insert(key, site);
+    return m_plans.get(QPair<int, qint64>{pool, qcXzKey(regionX, regionZ)}, [&] { return plan(pool, regionX, regionZ); });
 }
 
 std::optional<QcSurfaceLakes::Site> QcSurfaceLakes::plan(int pool, int regionX, int regionZ) const

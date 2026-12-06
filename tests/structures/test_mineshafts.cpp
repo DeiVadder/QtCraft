@@ -55,8 +55,8 @@ private:
     static QList<QcChunkPos> chunksOf(const QcMineshaftPlan &plan)
     {
         QList<QcChunkPos> chunks;
-        for (int cx = QcBlockPos{plan.minX, 0, 0}.chunk().x; cx <= QcBlockPos{plan.maxX, 0, 0}.chunk().x; ++cx) {
-            for (int cz = QcBlockPos{0, 0, plan.minZ}.chunk().z; cz <= QcBlockPos{0, 0, plan.maxZ}.chunk().z; ++cz) {
+        for (int cx = QcBlockPos{plan.bounds.minX, 0, 0}.chunk().x; cx <= QcBlockPos{plan.bounds.maxX, 0, 0}.chunk().x; ++cx) {
+            for (int cz = QcBlockPos{0, 0, plan.bounds.minZ}.chunk().z; cz <= QcBlockPos{0, 0, plan.bounds.maxZ}.chunk().z; ++cz) {
                 chunks.append({cx, cz});
             }
         }
@@ -333,8 +333,8 @@ private slots:
             levels += plan->levels;
             nodes += static_cast<int>(plan->nodes.size());
             const int region = settings.regionSize;
-            QVERIFY(plan->minX >= plan->regionX * region && plan->maxX < (plan->regionX + 1) * region);
-            QVERIFY(plan->minZ >= plan->regionZ * region && plan->maxZ < (plan->regionZ + 1) * region);
+            QVERIFY(plan->bounds.minX >= plan->regionX * region && plan->bounds.maxX < (plan->regionX + 1) * region);
+            QVERIFY(plan->bounds.minZ >= plan->regionZ * region && plan->bounds.maxZ < (plan->regionZ + 1) * region);
             for (const QcMineshaftPlan::Node &node : plan->nodes) {
                 QVERIFY(node.centre.y >= settings.minY && node.centre.y <= settings.maxY);
             }
