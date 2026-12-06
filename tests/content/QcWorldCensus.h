@@ -10,6 +10,7 @@
 #include <QHash>
 #include <QList>
 #include <QString>
+#include <QStringList>
 
 #include <optional>
 
@@ -35,6 +36,9 @@ struct QcWorldCensus
     QString dimension;
     // Node -> how many there are in the sample.
     QHash<QString, qint64> found;
+    // What it takes beyond standing in the dimension to get to the land of the sample (the outer
+    // islands of the end behind a gateway); empty for the land around the arrival.
+    QStringList reachedBy = {}; // NOLINT(readability-redundant-member-init): keeps aggregate initialisations warning-free
 
     // The census of `generator`, which generates the dimension `definition` of `content`.
     [[nodiscard]] static QcWorldCensus take(const QcWorldGenerator &generator, const QcDimensionDefinition &definition, const QcContentRegistry &content,

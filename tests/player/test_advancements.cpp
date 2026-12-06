@@ -290,6 +290,24 @@ private slots:
         QVERIFY(done("qtcraft:shelter"));
     }
 
+    // The end and the caves of 1.2.0 (decision E-1567) with the events that already exist: the
+    // egg and a caught axolotl in the inventory, the shellward's levitation, glow ink on a sign.
+    void theEndAndTheCavesUseTheirEvents()
+    {
+        chat(u"/give shade_egg"_s);
+        chat(u"/give axolotl_bucket"_s);
+        chat(u"/effect give Raw levitation 2 1"_s);
+        ticks(1);
+        QVERIFY(done("qtcraft:next_brood"));
+        QVERIFY(done("qtcraft:cutest_hunter"));
+        QVERIFY(done("qtcraft:view_from_above"));
+
+        trigger({.trigger = QcAdvancementTrigger::ItemUsedOnBlock, .item = u"qtcraft:ink_sac"_s, .block = u"qtcraft:cherry_sign"_s});
+        QVERIFY(!done("qtcraft:bright_words"));
+        trigger({.trigger = QcAdvancementTrigger::ItemUsedOnBlock, .item = u"qtcraft:glow_ink_sac"_s, .block = u"qtcraft:cherry_sign"_s});
+        QVERIFY(done("qtcraft:bright_words"));
+    }
+
     // The Nether branch (decisions E-1160 to E-1163): arriving in another dimension, the biome
     // and the structure of the player's own dimension, a creature killed with a projectile.
     void theNetherCountsInItsOwnDimension()

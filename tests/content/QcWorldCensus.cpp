@@ -18,6 +18,9 @@ namespace {
 
 namespace Node = QcProgressionNode;
 
+// The heights at which a chunk is asked for its cave biomes.
+constexpr int caveStep = 8;
+
 // Counts what a sample of chunks of one dimension holds.
 class Survey
 {
@@ -81,13 +84,33 @@ void Survey::countFurnishing(QcChunkPos pos)
     for (const QcChunkFurnishing::Resident &resident : furnishing.residents) {
         ++m_found[Node::creature(resident.mob)];
     }
+    // What hangs on the walls and stands in machines from the start (the wings of an end ship).
+    for (const QcStructureDefinition::Hanging &hanging : furnishing.hangings) {
+        if (!hanging.item.isEmpty()) {
+            ++m_found[Node::item(hanging.item)];
+        }
+        if (!hanging.held.isEmpty()) {
+            ++m_found[Node::item(hanging.held)];
+        }
+    }
+    for (const QcStructureDefinition::Contents &contents : furnishing.contents) {
+        for (const QcStructureDefinition::Stack &stack : contents.items) {
+            m_found[Node::item(stack.item)] += stack.count;
+        }
+    }
 }
 
 void Survey::visitChunk(QcChunkPos pos)
 {
     countBlocks(*m_generator.generate(pos));
     countFurnishing(pos);
-    m_biomes.insert(m_generator.biomeAt(pos.x * QcWorld::chunkSize, pos.z * QcWorld::chunkSize));
+    const int x = pos.x * QcWorld::chunkSize;
+    const int z = pos.z * QcWorld::chunkSize;
+    m_biomes.insert(m_generator.biomeAt(x, z));
+    // The cave biomes lie below the surface (decision E-1495).
+    for (int y = caveStep; y < QcWorld::worldHeight; y += caveStep) {
+        m_biomes.insert(m_generator.biomeAtBlock({x, y, z}));
+    }
     if (m_generator.villageFor(pos)) {
         ++m_found[Node::villagers()];
     }
@@ -145,7 +168,9 @@ QList<QcProgressionRule> QcWorldCensus::rules() const
 {
     QList<QcProgressionRule> rules;
     for (const auto [node, count] : found.asKeyValueRange()) {
-        rules.append({u"found in %1"_s.arg(dimension), {Node::dimension(dimension)}, {node}, count});
+        QStringList needs{Node::dimension(dimension)};
+        needs.append(reachedBy);
+        rules.append({u"found in %1"_s.arg(dimension), needs, {node}, count});
     }
     return rules;
 }

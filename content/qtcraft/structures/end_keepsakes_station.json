@@ -1,0 +1,153 @@
+{
+    "name": "end_keepsakes_station",
+    "showcase": {
+        "order": 132
+    },
+    "palette": {
+        ".": "air",
+        "P": "purpur_block",
+        "B": "end_stone_bricks",
+        "O": "obsidian",
+        "X": "bedrock",
+        "1": "shell_box",
+        "2": "purple_shell_box",
+        "3": "lime_shell_box",
+        "4": "black_shell_box",
+        "E": "shade_chest[facing=south]",
+        "H": "chest[facing=south]",
+        "G": "shade_egg",
+        "D": "dragon_head[attach=floor,rotation=8]",
+        "R": "end_rod"
+    },
+    "layers": [
+        [
+            "PPPPPPPPPPP",
+            "PPPPPPPPPPP",
+            "PPPPPPPPPPP",
+            "PPPPPPPPPPP",
+            "PPPPPPPPPPP",
+            "PPPPPPPPPPP"
+        ],
+        [
+            "R.........R",
+            ".1.2.3.4.D.",
+            "...........",
+            "...........",
+            ".E...E..H..",
+            "R.........R"
+        ],
+        [
+            "...........",
+            "...........",
+            "...........",
+            "........X..",
+            "...........",
+            "..........."
+        ],
+        [
+            "...........",
+            "...........",
+            "...........",
+            "........G..",
+            "...........",
+            "..........."
+        ]
+    ],
+    "contents": [
+        {
+            "at": [
+                8,
+                1,
+                4
+            ],
+            "items": [
+                {
+                    "item": "shell_box",
+                    "count": 1
+                },
+                {
+                    "item": "shellward_shell",
+                    "count": 4
+                },
+                {
+                    "item": "shade_chest",
+                    "count": 1
+                },
+                {
+                    "item": "shade_crystal",
+                    "count": 4
+                },
+                {
+                    "item": "void_dust",
+                    "count": 4
+                },
+                {
+                    "item": "void_membrane",
+                    "count": 2
+                },
+                {
+                    "item": "chorus_fruit",
+                    "count": 8
+                },
+                {
+                    "item": "shade_eye",
+                    "count": 4
+                },
+                {
+                    "item": "purple_dye",
+                    "count": 2
+                }
+            ]
+        }
+    ],
+    "labels": [
+        {
+            "at": [
+                5.5,
+                4.6,
+                1.5
+            ],
+            "text": "structure.qtcraft.end_keepsakes_station"
+        },
+        {
+            "at": [
+                4.5,
+                2.6,
+                1.5
+            ],
+            "text": "structure.qtcraft.end_keepsakes_station.boxes"
+        },
+        {
+            "at": [
+                3.5,
+                2.6,
+                4.5
+            ],
+            "text": "structure.qtcraft.end_keepsakes_station.chests"
+        },
+        {
+            "at": [
+                8.5,
+                4.6,
+                2.5
+            ],
+            "text": "structure.qtcraft.end_keepsakes_station.egg"
+        },
+        {
+            "at": [
+                9.5,
+                2.6,
+                4.5
+            ],
+            "text": "structure.qtcraft.end_keepsakes_station.chest"
+        },
+        {
+            "at": [
+                9.5,
+                2.6,
+                1.5
+            ],
+            "text": "structure.qtcraft.end_keepsakes_station.head"
+        }
+    ]
+}

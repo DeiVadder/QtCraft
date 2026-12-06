@@ -18,6 +18,7 @@
 #include <algorithm>
 #include <array>
 #include <memory>
+#include <utility>
 
 using namespace Qt::StringLiterals;
 
@@ -33,8 +34,92 @@ constexpr std::array<qint64, 3> fixedSeeds{42, 1, 20261106};
 
 const QString overworld = QString::fromLatin1(QcDimensionDefinition::overworldName);
 const QString nether = u"qtcraft:nether"_s;
+const QString end = u"qtcraft:end"_s;
 // The blocks of the smallest frame of the nether portal, 4 x 5 without corners.
 constexpr int frameBlocks = 10;
+// Where the search for end cities starts, in four directions: on the outer islands.
+constexpr int outerReach = 1200;
+
+// What the way to the dragon and beyond asks for, with how much of it.
+[[nodiscard]] QList<std::pair<QString, qint64>> endGoals()
+{
+    return {{Node::item(u"qtcraft:shade_eye"_s), 12},           {Node::portal(u"qtcraft:end"_s), 1},
+            {Node::dimension(end), 1},                           {Node::defeated(u"qtcraft:shade_dragon"_s), 1},
+            {Node::item(u"qtcraft:shade_egg"_s), 1},             {Node::item(u"qtcraft:shade_breath"_s), 1},
+            {Node::item(u"qtcraft:shade_crystal"_s), 4},         {Node::beyond(u"qtcraft:end_gateway"_s), 1},
+            {Node::item(u"qtcraft:shellward_shell"_s), 2},
+            {Node::item(u"qtcraft:shell_box"_s), 1},             {Node::item(u"qtcraft:void_membrane"_s), 1},
+            {Node::item(u"qtcraft:firework_rocket"_s), 1},       {Node::item(u"qtcraft:shade_chest"_s), 1},
+            {Node::item(u"qtcraft:chorus_fruit"_s), 1},          {Node::item(u"qtcraft:purpur_block"_s), 1}};
+}
+
+// What only some end cities hold (a ship), asked of the fixed seeds together.
+[[nodiscard]] QStringList rareEndGoals()
+{
+    return {Node::item(u"qtcraft:shade_wings"_s), Node::item(u"qtcraft:dragon_head"_s)};
+}
+
+// Items no survival player gets, with the reason (decision E-1566); the test fails when one of
+// them becomes obtainable, so that the list stays true.
+constexpr std::array<std::pair<const char *, const char *>, 22> creativeOnly{{
+    {"bedrock", "unbreakable, as in the role model"},
+    {"end_portal_frame", "unbreakable, as in the role model"},
+    {"spawner", "drops nothing, as in the role model"},
+    {"budding_amethyst", "drops nothing even with silk touch, as in the role model"},
+    {"chorus_plant", "only its fruit drops, as in the role model"},
+    {"infested_stone", "silk touch gives the plain block, as in the role model"},
+    {"infested_cobblestone", "silk touch gives the plain block, as in the role model"},
+    {"infested_stone_bricks", "silk touch gives the plain block, as in the role model"},
+    {"farmland", "turns back to dirt when broken, as in the role model"},
+    {"carrot_crop", "a crop block; the seed item plants it"},
+    {"potato_crop", "a crop block; the seed item plants it"},
+    {"wheat_crop", "a crop block; the seed item plants it"},
+    {"melon_stem", "a crop block; the seed item plants it"},
+    {"pumpkin_stem", "a crop block; the seed item plants it"},
+    {"chunk_loader", "placed in creative mode only (decision E-1036)"},
+    {"decoupled_signal_piston", "a demonstration block of the signal showcase"},
+    {"decoupled_sticky_signal_piston", "a demonstration block of the signal showcase"},
+    {"decoupled_signal_dispenser", "a demonstration block of the signal showcase"},
+    {"decoupled_signal_dropper", "a demonstration block of the signal showcase"},
+    {"shade_flame", "the dragon's fireball as a projectile, no item for players"},
+    {"shellward_spark", "the shellward's spark as a projectile, no item for players"},
+    {"fishing_bobber", "the float of a cast rod as a projectile, no item for players"},
+}};
+
+// Items a survival player does get, but by ways the graph has no rule for or in places the
+// samples rarely hold (decision E-1566).
+constexpr std::array<std::pair<const char *, const char *>, 25> beyondTheGraph{{
+    {"hydra_skull", "the hydra's shot as a projectile; no item for players"},
+    {"charged_hydra_skull", "the hydra's shot as a projectile; no item for players"},
+    {"nether_star", "from the hydra, which players build; the graph knows no summoning"},
+    {"beacon", "needs the hydra's nether star"},
+    {"filled_map", "an empty map used in the hand; the graph knows no using of items"},
+    {"chipped_anvil", "an anvil worn by use; the graph knows no wear"},
+    {"damaged_anvil", "an anvil worn by use; the graph knows no wear"},
+    {"water_breathing_potion", "no pufferfish yet: the potion has no brewing recipe"},
+    {"water_breathing_splash_potion", "no pufferfish yet: the potion has no brewing recipe"},
+    {"water_breathing_lingering_potion", "no pufferfish yet: the potion has no brewing recipe"},
+    {"long_water_breathing_potion", "no pufferfish yet: the potion has no brewing recipe"},
+    {"long_water_breathing_splash_potion", "no pufferfish yet: the potion has no brewing recipe"},
+    {"long_water_breathing_lingering_potion", "no pufferfish yet: the potion has no brewing recipe"},
+    {"water_breathing_tipped_arrow", "no pufferfish yet: the potion has no brewing recipe"},
+    {"long_water_breathing_tipped_arrow", "no pufferfish yet: the potion has no brewing recipe"},
+    {"emerald_ore", "silk touch in mountains, which the samples around the spawn rarely hold"},
+    {"deepslate_emerald_ore", "silk touch deep under mountains, rare in the samples"},
+    {"hanging_roots", "silk touch under azalea trees, rare in the samples"},
+    {"wild_carrots", "silk touch on a rare wild plant the samples miss"},
+    {"wild_potatoes", "silk touch on a rare wild plant the samples miss"},
+    {"carrot", "from wild carrots, which the samples miss"},
+    {"tall_grass", "silk touch on grass the samples rarely hold"},
+    {"dead_bush", "silk touch in badlands, rare in the samples"},
+    {"nether_sprouts", "silk touch in warped forests, rare in the samples"},
+    {"reeds", "silk touch on reeds the samples rarely hold"},
+}};
+
+[[nodiscard]] bool listed(const auto &table, const QString &item)
+{
+    return std::ranges::any_of(table, [&item](const auto &entry) { return item == u"qtcraft:"_s + QString::fromLatin1(entry.first); });
+}
 
 // The censuses of the dimensions of one world.
 struct WorldSample
@@ -89,7 +174,53 @@ private:
         const QcDimensionDefinition *dimension = m_content->worldgen().dimension(nether);
         const auto generator = QcWorldGenerators::createDimension(*dimension, m_content, seed, QcWorldGenerators::versionForNewWorld(*dimension));
         sample.censuses.append(QcWorldCensus::take(*generator, *dimension, *m_content, area));
+        // A fortress for the rods of the eyes, wherever the nearest one stands.
+        const QcLocateResult fortress = generator->locate(u"fortress", generator->spawnPoint(), 4000);
+        if (fortress.place) {
+            sample.censuses.append(QcWorldCensus::take(*generator, *dimension, *m_content, {6, 2, fortress.place->at}));
+        }
+        sample.censuses.append(farCensuses(*terrain, seed));
         return sample;
+    }
+
+    // What lies far from the spawns (decision E-1565): a stronghold with its portal room, the
+    // main island of the end and an end city on the outer islands, which only the gateway of a
+    // defeated dragon opens.
+    [[nodiscard]] QList<QcWorldCensus> farCensuses(const QcWorldGenerator &terrain, qint64 seed) const
+    {
+        QList<QcWorldCensus> censuses;
+        const QcLocateResult stronghold = terrain.locate(u"stronghold", terrain.spawnPoint(), 6000);
+        if (stronghold.place) {
+            censuses.append(QcWorldCensus::take(terrain, m_content->worldgen().overworld(), *m_content, {6, 1, stronghold.place->at}));
+        }
+
+        const QcDimensionDefinition *dimension = m_content->worldgen().dimension(end);
+        const auto islands = QcWorldGenerators::createDimension(*dimension, m_content, seed, QcWorldGenerators::versionForNewWorld(*dimension));
+        censuses.append(QcWorldCensus::take(*islands, *dimension, *m_content, {8, 2, {}}));
+        // Not every city has a ship: the nearest city in each of four directions.
+        QList<QcBlockPos> cities;
+        for (const QcBlockPos from : {QcBlockPos{outerReach, 64, 0}, QcBlockPos{0, 64, outerReach}, QcBlockPos{-outerReach, 64, 0}, QcBlockPos{0, 64, -outerReach}}) {
+            const QcLocateResult city = islands->locate(u"end_city", from, 4000);
+            if (city.place && !cities.contains(city.place->at)) {
+                cities.append(city.place->at);
+                QcWorldCensus outer = QcWorldCensus::take(*islands, *dimension, *m_content, {6, 1, city.place->at});
+                outer.reachedBy = {Node::beyond(u"qtcraft:end_gateway"_s)};
+                censuses.append(outer);
+            }
+        }
+        return censuses;
+    }
+
+    // A player who starts in the overworld with the land of all `samples`.
+    [[nodiscard]] QcProgressionSolver solverOf(const QList<WorldSample> &samples) const
+    {
+        QList<QcProgressionRule> rules = m_rules;
+        for (const WorldSample &sample : samples) {
+            for (const QcWorldCensus &census : sample.censuses) {
+                rules.append(census.rules());
+            }
+        }
+        return {std::move(rules), {Node::dimension(overworld)}};
     }
 
     [[nodiscard]] QList<QcProgressionResult> resultsOf(const WorldSample &sample, const QString &start) const
@@ -211,6 +342,50 @@ private slots:
                 QVERIFY2(result.met, qPrintable(u"seed %1, %2"_s.arg(sample.seed).arg(result.describe())));
             }
         }
+    }
+
+    // From zero to the dragon and beyond (decision E-1565): a player who starts in the overworld
+    // finds a stronghold with eyes made of what the nether and its creatures give, lights the end
+    // portal, beats the dragon, bottles its breath, goes through the gateway to an end city and
+    // takes shells home. The log shows each way.
+    void overworldStartReachesTheDragon()
+    {
+        for (const WorldSample &sample : std::as_const(m_samples)) {
+            const QcProgressionSolver solver = solverOf({sample});
+            for (const auto &[node, count] : endGoals()) {
+                const bool met = solver.reached(node) && solver.supply(node) >= count;
+                const QString way = met ? solver.wayTo(node).join(u", "_s) : solver.gapTo(node).missing.join(u", "_s);
+                qInfo("seed %lld %s: %s", sample.seed, qPrintable(node), qPrintable(way));
+                QVERIFY2(met, qPrintable(u"seed %1, %2 x %3: missing %4 (way: %5)"_s.arg(sample.seed).arg(count).arg(node, way, solver.gapTo(node).path.join(u" <- "_s))));
+            }
+        }
+    }
+
+    // What only some end cities hold: a ship with its wings and the dragon's head.
+    void someEndCityHasAShip()
+    {
+        const auto fixedSamples = m_samples.first(std::ssize(fixedSeeds));
+        for (const QString &node : rareEndGoals()) {
+            const bool met = std::ranges::any_of(fixedSamples, [this, &node](const WorldSample &sample) { return solverOf({sample}).reached(node); });
+            QVERIFY2(met, qPrintable(node));
+        }
+    }
+
+    // Every item of the content comes to a survival player in one of the sampled worlds, or is
+    // named as one for creative play only or as one beyond the graph, each with the reason
+    // (decision E-1566).
+    void everyItemIsObtainable()
+    {
+        const QcProgressionSolver solver = solverOf(m_samples);
+        QStringList missing;
+        for (const QcItemDefinition &item : m_content->items()) {
+            const bool reached = solver.reached(Node::item(item.name));
+            QVERIFY2(!reached || !listed(creativeOnly, item.name), qPrintable(item.name + u" is obtainable now: take it off the list"_s));
+            if (!reached && !listed(creativeOnly, item.name) && !listed(beyondTheGraph, item.name)) {
+                missing.append(item.name);
+            }
+        }
+        QVERIFY2(missing.isEmpty(), qPrintable(missing.join(u' ')));
     }
 
     // The way of the plan without water and iron ore, inside the nether alone: without the census of

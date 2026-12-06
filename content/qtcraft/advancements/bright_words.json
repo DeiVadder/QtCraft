@@ -1,0 +1,59 @@
+{
+    "name": "bright_words",
+    "parent": "adventure",
+    "icon": "glow_ink_sac",
+    "frame": "task",
+    "handbook": "item:glow_ink_sac",
+    "criteria": {
+        "oak": {
+            "trigger": "item_used_on_block",
+            "conditions": {
+                "item": "glow_ink_sac",
+                "block": "oak_sign"
+            }
+        },
+        "spruce": {
+            "trigger": "item_used_on_block",
+            "conditions": {
+                "item": "glow_ink_sac",
+                "block": "spruce_sign"
+            }
+        },
+        "birch": {
+            "trigger": "item_used_on_block",
+            "conditions": {
+                "item": "glow_ink_sac",
+                "block": "birch_sign"
+            }
+        },
+        "jungle": {
+            "trigger": "item_used_on_block",
+            "conditions": {
+                "item": "glow_ink_sac",
+                "block": "jungle_sign"
+            }
+        },
+        "cherry": {
+            "trigger": "item_used_on_block",
+            "conditions": {
+                "item": "glow_ink_sac",
+                "block": "cherry_sign"
+            }
+        },
+        "crimson": {
+            "trigger": "item_used_on_block",
+            "conditions": {
+                "item": "glow_ink_sac",
+                "block": "crimson_sign"
+            }
+        },
+        "warped": {
+            "trigger": "item_used_on_block",
+            "conditions": {
+                "item": "glow_ink_sac",
+                "block": "warped_sign"
+            }
+        }
+    },
+    "requirements": "any"
+}

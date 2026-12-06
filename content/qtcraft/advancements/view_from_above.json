@@ -1,0 +1,15 @@
+{
+    "name": "view_from_above",
+    "parent": "end_city",
+    "icon": "shellward_shell",
+    "frame": "task",
+    "handbook": "chapter:end",
+    "criteria": {
+        "levitation": {
+            "trigger": "effect_gained",
+            "conditions": {
+                "effect": "levitation"
+            }
+        }
+    }
+}
