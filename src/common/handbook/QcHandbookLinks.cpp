@@ -63,6 +63,13 @@ bool QcHandbookLinks::hasBlockEntry(const QString &name) const
     return id && m_content.block(*id).renderLayer != QcRenderLayer::Invisible;
 }
 
+bool QcHandbookLinks::drawsBlockIcon(const QcContentRegistry &content, QcBlockId block)
+{
+    const QcBlockDefinition &definition = content.block(block);
+    return !definition.hasItem && !definition.liquid && definition.itemTexture.isEmpty() && definition.renderLayer != QcRenderLayer::Invisible
+           && !content.state(block).boxes.isEmpty();
+}
+
 QString QcHandbookLinks::itemEntryId(const QString &item) const
 {
     if (hasBlockEntry(item)) {
@@ -106,9 +113,9 @@ Link QcHandbookLinks::itemLink(const QString &item, const QString &note) const
 {
     QString icon = itemIcon(item);
     if (icon.isEmpty()) {
-        // Liquids show their bucket.
+        // Liquids show their bucket, other blocks without an item the picture of their model.
         if (const std::optional<QcBlockId> block = m_content.blockId(item)) {
-            icon = itemIcon(m_content.block(*block).flow.bucket);
+            icon = drawsBlockIcon(m_content, *block) ? blockIcon(item) : itemIcon(m_content.block(*block).flow.bucket);
         }
     }
 

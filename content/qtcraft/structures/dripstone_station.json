@@ -10,6 +10,10 @@
         "W": "water",
         "L": "lava",
         "C": "cauldron[level=0]",
+        "1": "cauldron[level=1]",
+        "2": "cauldron[level=2]",
+        "3": "cauldron[level=3]",
+        "V": "lava_cauldron",
         "H": "chest[facing=north]",
         "a": "pointed_dripstone[tip_direction=up,thickness=base]",
         "b": "pointed_dripstone[tip_direction=up,thickness=frustum]",
@@ -34,8 +38,8 @@
             "...........",
             "...........",
             "R.........R",
-            "R.C...C.a.R",
-            "R.........R",
+            "R.2...V.a.R",
+            "RC123.CV..R",
             "...........",
             ".....H....."
         ],
@@ -158,17 +162,17 @@
         },
         {
             "at": [
-                2.5,
+                3.0,
                 2.8,
-                1.5
+                4.8
             ],
             "text": "structure.qtcraft.dripstone_station.water"
         },
         {
             "at": [
-                6.5,
+                7.0,
                 2.8,
-                1.5
+                4.8
             ],
             "text": "structure.qtcraft.dripstone_station.lava"
         },

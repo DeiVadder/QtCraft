@@ -245,7 +245,8 @@ private slots:
     void seeds_data()
     {
         QTest::addColumn<qint64>("seed");
-        for (const qint64 seed : {qint64{42}, qint64{7}, qint64{1110}, qint64{20261105}, randomSeed()}) {
+        // 1958444286 stood its spawn on a warped stem (decision E-1550).
+        for (const qint64 seed : {qint64{42}, qint64{7}, qint64{1110}, qint64{20261105}, qint64{1958444286}, randomSeed()}) {
             QTest::addRow("seed %lld", static_cast<long long>(seed)) << seed;
         }
     }
@@ -510,7 +511,8 @@ private slots:
         const QcBlockPos spawn = nether->spawnPoint();
         const std::shared_ptr<QcChunk> chunk = nether->generate(spawn.chunk());
         QVERIFY(spawn.y > lavaLevel);
-        QVERIFY(nether->isNaturalGround(chunk->block(spawn.localX(), spawn.y - 1, spawn.localZ())));
+        const QcBlockId ground = chunk->block(spawn.localX(), spawn.y - 1, spawn.localZ());
+        QVERIFY2(nether->isNaturalGround(ground), qPrintable(u"%1 at %2 %3 %4"_s.arg(m_content->block(ground).name).arg(spawn.x).arg(spawn.y - 1).arg(spawn.z)));
         QVERIFY(!nether->terrain().isSolid(spawn.x, spawn.y, spawn.z));
         QVERIFY(!nether->terrain().isSolid(spawn.x, spawn.y + 1, spawn.z));
         const QString unsafe = unsafeAt(Generated(*nether, *m_content), spawn);

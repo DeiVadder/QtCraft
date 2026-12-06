@@ -8861,6 +8861,7 @@ A cauldron full of lava, filled with a lava bucket or by pointed dripstone dripp
 | Light | 15 of 15 |
 | Light blocked | 0 of 15 |
 | Damage on contact | 3 health points |
+| Sets bodies on fire for | 15 s |
 | Sound | metal |
 | States | level (3) |
 

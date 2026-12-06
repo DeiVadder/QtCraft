@@ -50,12 +50,13 @@ int lerped(int from, int to, float share)
     return static_cast<int>(std::lround(from + (to - from) * static_cast<double>(share)));
 }
 
-// The column between `older` and `newer` at `share`.
-QcBlendGrid::Cell blended(QcColumnShape older, QcColumnShape newer, float share)
+// The column between `older` and `newer` at `share`, with the sea's surface at `seaTop`.
+QcBlendGrid::Cell blended(QcColumnShape older, QcColumnShape newer, float share, int seaTop)
 {
     QcBlendGrid::Cell cell;
     cell.share = share;
     cell.wetInVersion = older.water >= 0 || newer.water >= 0;
+    cell.dryHole = !cell.wetInVersion && std::max(older.ground, newer.ground) < seaTop;
     if (share < wholeShare || share > 1.0F - wholeShare) {
         const QcColumnShape &source = share < wholeShare ? older : newer;
         cell.whole = true;
@@ -83,7 +84,7 @@ QcBlendGrid::QcBlendGrid(const QcBlendField &field, const QcBlendSources &source
         for (int z = 0; z < QcWorld::chunkSize; ++z) {
             for (int x = 0; x < QcWorld::chunkSize; ++x) {
                 const auto index = static_cast<std::size_t>(QcBlendField::columnIndex(x, z));
-                Cell cell = blended(it->olderShape->column(x, z), it->newerShape->column(x, z), shares[index]);
+                Cell cell = blended(it->olderShape->column(x, z), it->newerShape->column(x, z), shares[index], seaTop);
                 const bool newerPatch = patches.showsNewer(pos.x * QcWorld::chunkSize + x, pos.z * QcWorld::chunkSize + z, cell.share);
                 cell.newerSurface = cell.whole ? cell.newerSurface : newerPatch;
                 cells[index] = cell;
@@ -143,7 +144,7 @@ void QcBlendGrid::floodLowLand()
         open.pop_back();
         for (const auto &[stepX, stepZ] : neighbours) {
             Cell *next = cell(x + stepX, z + stepZ);
-            if (next != nullptr && !next->whole && next->height < m_seaTop && next->water < m_seaTop) {
+            if (next != nullptr && !next->whole && !next->dryHole && next->height < m_seaTop && next->water < m_seaTop) {
                 next->water = m_seaTop;
                 open.emplace_back(x + stepX, z + stepZ);
             }

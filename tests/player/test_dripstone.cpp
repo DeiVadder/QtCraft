@@ -12,8 +12,8 @@ using QcDripstoneRules::Thickness;
 // placed by a player that point the way the player looks and thicken towards their base, water,
 // lava and mud above a stalactite dripping into a cauldron or drying, the growth of stalactite
 // and stalagmite, a stalactite falling when its hold breaks, the stalagmite's harder landing and
-// the lava bucket filling a cauldron. Ticks are stepped by hand; the random draws of the growth
-// are given.
+// the lava bucket filling a cauldron that then sets bodies alight. Ticks are stepped by hand; the
+// random draws of the growth are given.
 class TestDripstone : public QcPlayerUseFixture
 {
     Q_OBJECT
@@ -227,6 +227,20 @@ private slots:
         QCOMPARE(blockNameAt(pot), u"qtcraft:cauldron"_s);
         QCOMPARE(level(pot), u"0"_s);
         QCOMPARE(countOf(baseItem(u"lava_bucket"_s)), 1);
+    }
+
+    // The lava in a cauldron sets a body alight like lava, as heat (decision E-1552).
+    void aLavaCauldronSetsAlight()
+    {
+        const QcBlockDefinition &pot = m_content->block(id("qtcraft:lava_cauldron"));
+        QCOMPARE(pot.fire.setsAlightSeconds, 15);
+        QVERIFY(pot.contactFire);
+        QVERIFY(!m_client->burning);
+
+        chat(u"/tp %1 %2 %3"_s.arg(m_feet.x + 0.5).arg(m_feet.y).arg(m_feet.z + 0.5));
+        putAt(m_feet, id("qtcraft:lava_cauldron"));
+        idle(2);
+        QVERIFY(m_client->burning);
     }
 };
 

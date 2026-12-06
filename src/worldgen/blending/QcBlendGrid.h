@@ -30,7 +30,7 @@ using QcBlendSources = QHash<QcChunkPos, QcBlendSource>;
     so a lake flattens out towards a dry side and a river gets shallower. Water that a lower
     neighbour could not hold sinks to its level (settleWater()), the sea stays at sea level and
     reaches the land below it that is open to a column wet in a version (floodLowLand()); a low
-    spot dry in both versions stays dry. */
+    spot dry in both versions stays dry, and so does a hole below the sea in both (Cell::dryHole). */
 class QcBlendGrid
 {
 public:
@@ -56,6 +56,10 @@ public:
         bool whole = false;
         /*! The column has water in one of the versions. */
         bool wetInVersion = false;
+        /*! The column is dry in both versions with its ground below the sea's surface in both: a
+            hole the sea reaches in neither, which the sea of the blend leaves dry as well (decision
+            E-1551). */
+        bool dryHole = false;
     };
 
     /*! Blends the columns of \a sources, the chunks of the ring of \a field, with the sea's surface

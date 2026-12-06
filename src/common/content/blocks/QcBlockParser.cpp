@@ -436,8 +436,10 @@ void BlockReader::readFireFields()
     if (m_block.liquid && fire.isFlammable()) {
         m_reader.fail(u"a liquid cannot be flammable"_s);
     }
-    if (fire.setsAlightSeconds > 0 && m_block.solid) {
-        m_reader.fail(u"'setsAlight' needs a block bodies can stand in (not solid)"_s);
+    // A solid block with a shape of its own (a cauldron) has room inside for a body; a full cube does not.
+    const bool fullCube = m_block.shapeName.isEmpty() && m_block.shape.isEmpty();
+    if (fire.setsAlightSeconds > 0 && m_block.solid && fullCube) {
+        m_reader.fail(u"'setsAlight' needs a block bodies can stand in (not a solid full cube)"_s);
     }
 }
 

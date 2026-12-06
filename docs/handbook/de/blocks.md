@@ -9113,6 +9113,7 @@ Ein Kessel voll Lava, gefüllt mit einem Lavaeimer oder von spitzem Tropfstein, 
 | Licht | 15 von 15 |
 | Lichtdämpfung | 0 von 15 |
 | Schaden bei Berührung | 3 Lebenspunkte |
+| Setzt Körper in Brand für | 15 s |
 | Klang | Metall |
 | Zustände | level (3) |
 

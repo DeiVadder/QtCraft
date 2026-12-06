@@ -41,7 +41,8 @@ QSet<QRgb> opaqueColours(const QImage &icon)
 } // namespace
 
 // Icons of blocks that fill several cells (decision E-885): a bed shows its foot and its head, a
-// figure of one part draws exactly like the single-state icon.
+// figure of one part draws exactly like the single-state icon; creatures and blocks without an item
+// get the picture of their model (decisions E-944, E-1552).
 class TestBlockIcons : public QObject
 {
     Q_OBJECT
@@ -161,6 +162,32 @@ private slots:
         };
         const int stone = height(icons.value(u"qtcraft:stone"_s));
         QVERIFY2(height(zombie) * 10 >= stone * 9, qPrintable(u"%1 vs %2"_s.arg(height(zombie)).arg(stone)));
+    }
+
+    // A block without an item has the picture of its model for the handbook (decision E-1552): the
+    // lava cauldron, unlike the empty cauldron's item; a liquid keeps its bucket, an item its own.
+    void aBlockWithoutItemHasAPicture()
+    {
+        const auto content = QcTestUtil::baseContent();
+        QVERIFY(content.has_value());
+        const QcContentRegistry &registry = *content->registry;
+        const QcTextureAtlas atlas = QcTextureAtlas::build(registry);
+        const QcBlockRenderTable table(registry, atlas);
+        const QHash<QString, QImage> icons = QcItemIconSet::draw(registry, atlas, &table, QcBlockIcon::iconSize);
+
+        const auto drawn = [&registry](const QString &name) { return QcHandbookLinks::drawsBlockIcon(registry, *registry.blockId(name)); };
+        QVERIFY(drawn(u"qtcraft:lava_cauldron"_s));
+        QVERIFY(drawn(u"qtcraft:powder_snow_cauldron"_s));
+        QVERIFY(!drawn(u"qtcraft:lava"_s));
+        QVERIFY(!drawn(u"qtcraft:cauldron"_s));
+
+        const QString name = QcHandbookLinks::blockIcon(u"qtcraft:lava_cauldron"_s);
+        QVERIFY2(icons.contains(name), qPrintable(name));
+        const QImage lava = icons.value(name);
+        QCOMPARE(lava.size(), QSize(QcBlockIcon::iconSize, QcBlockIcon::iconSize));
+        QVERIFY(opaqueColours(lava).size() > 3);
+        QVERIFY(lava != icons.value(u"qtcraft:cauldron"_s));
+        QVERIFY(!icons.contains(QcHandbookLinks::blockIcon(u"qtcraft:cauldron"_s)));
     }
 
     // A creature whose skeleton is unknown and that has no boxes gets an empty icon and a warning.

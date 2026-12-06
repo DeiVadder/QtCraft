@@ -458,11 +458,14 @@ private slots:
         const qint64 random = QcTestUtil::randomSeed();
         // A river of seed 7 changed between the versions around the chunk (-18, -8).
         QTest::newRow("frozen versions, seed 7") << frozenSeed << 1 << frozenSeed << 2 << QcChunkPos{-24, -8};
-        QTest::newRow("frozen versions, drawn seed") << random << 1 << random << 2 << QcChunkPos{4, -3};
+        // A hole below the sea, dry in both versions, which the sea flooded and walled in (decision E-1551).
+        QTest::newRow("frozen versions, seed 1024") << qint64{1024} << 1 << qint64{1024} << 2 << QcChunkPos{4, -3};
+        // The drawn seed stands in the row's name, so a red row names it (decision E-846).
+        QTest::addRow("frozen versions, drawn seed %lld", static_cast<long long>(random)) << random << 1 << random << 2 << QcChunkPos{4, -3};
         QTest::newRow("all different, seeds 7 and 8") << frozenSeed << 2 << qint64{8} << 2 << QcChunkPos{0, 0};
         QTest::newRow("all different, seeds 3 and 11") << qint64{3} << 2 << qint64{11} << 2 << QcChunkPos{20, 5};
         QTest::newRow("all different, seeds 129 and 130") << qint64{129} << 2 << qint64{130} << 2 << QcChunkPos{-9, 12};
-        QTest::newRow("all different, drawn seed") << random << 2 << random + 1 << 2 << QcChunkPos{-9, 12};
+        QTest::addRow("all different, drawn seed %lld", static_cast<long long>(random)) << random << 2 << random + 1 << 2 << QcChunkPos{-9, 12};
     }
 
     // Inner end old, outer end new, in between no step beyond what the slope of the blend explains
