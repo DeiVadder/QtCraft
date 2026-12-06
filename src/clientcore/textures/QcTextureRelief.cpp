@@ -66,7 +66,9 @@ QColor colourAt(const QcTextureSpec &spec, Painter painter, QPoint pixel, int re
     const double slope = (here.height - beyond.height) / step;
     const double light = std::clamp(1.0 + lightStrength * slope, darkest, brightest);
     const double grain = 0.5 * spec.variation * QcTexturePaint::noise(spec.seed + 3, pixel.x(), pixel.y());
-    return QcTexturePaint::scaled(here.colour, light * (1.0 + grain));
+    // Relief patterns are opaque; only the amber of honey keeps the alpha its painter gives.
+    const int alpha = spec.pattern == QcTextureSpec::Pattern::AmberBubbles ? here.colour.alpha() : 255;
+    return QcTexturePaint::scaled(here.colour, light * (1.0 + grain), alpha);
 }
 
 } // namespace

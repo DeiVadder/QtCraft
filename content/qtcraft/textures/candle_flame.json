@@ -6,7 +6,7 @@
     "variation": 0.1,
     "seed": 15382,
     "hd": {
-        "pattern": "glow_cluster",
+        "pattern": "soft_flame",
         "secondary": "#e08a30"
     }
 }

@@ -188,7 +188,9 @@ QColor colourOf(const QJsonObject &definition, const QString &key)
 
 // Classic (16 x 16, enlarged without smoothing), HD at 128 x 128 and the realistic preview of the
 // HD picture with the maps the material atlas paints (base definition, as QcMaterialAtlas does).
-std::array<QImage, 3> looksOf(const QcTextureDefinition &texture)
+// With QC_TEXTURE_SHEET_BEFORE=<directory> the HD picture of an earlier run (<name>-hd.png there)
+// comes second, for comparing an old look with the new one.
+QList<QImage> looksOf(const QcTextureDefinition &texture)
 {
     const QJsonObject &definition = texture.procedural;
     const QImage classic = QcProceduralTexture::render(definition, 16)->scaled(tilePixels, tilePixels);
@@ -196,7 +198,12 @@ std::array<QImage, 3> looksOf(const QcTextureDefinition &texture)
     const QcMaterialParams params = QcMaterialRules::forTexture(texture.name, definition, false);
     const QcMaterialSynthesizer::Maps maps =
         QcMaterialSynthesizer::paint(hd, params, {colourOf(definition, u"primary"_s), colourOf(definition, u"secondary"_s)});
-    return {classic, hd, litPicture(hd, maps)};
+    QList<QImage> looks{classic, hd, litPicture(hd, maps)};
+    const QString before = qEnvironmentVariable("QC_TEXTURE_SHEET_BEFORE");
+    if (!before.isEmpty()) {
+        looks.insert(1, QImage(u"%1/%2-hd.png"_s.arg(before, texture.name.section(u':', -1))));
+    }
+    return looks;
 }
 
 // `text` in the game's pixel font, white, `scale` pixels per font pixel, from `at` (top left).
@@ -224,10 +231,11 @@ void drawLabel(QImage &sheet, QPoint at, const QString &text, int scale)
     }
 }
 
-// One sheet of `textures`: per texture its name over classic, HD and realistic side by side.
+// One sheet of `textures`: per texture its name over its looks (looksOf) side by side.
 QImage sheetOf(const QList<QcTextureDefinition> &textures)
 {
-    const int tripleWidth = 3 * tilePixels + 4 * gap;
+    const int columns = qEnvironmentVariableIsEmpty("QC_TEXTURE_SHEET_BEFORE") ? 3 : 4;
+    const int tripleWidth = columns * tilePixels + (columns + 1) * gap;
     const int rowHeight = labelHeight + tilePixels + gap;
     const auto rows = static_cast<int>((textures.size() + triplesPerRow - 1) / triplesPerRow);
     QImage sheet(triplesPerRow * tripleWidth, rows * rowHeight + gap, QImage::Format_RGB32);
@@ -238,8 +246,8 @@ QImage sheetOf(const QList<QcTextureDefinition> &textures)
     {
         QPainter painter(&sheet);
         for (qsizetype index = 0; index < textures.size(); ++index) {
-            const std::array<QImage, 3> looks = looksOf(textures[index]);
-            for (std::size_t look = 0; look < looks.size(); ++look) {
+            const QList<QImage> looks = looksOf(textures[index]);
+            for (qsizetype look = 0; look < looks.size(); ++look) {
                 const QPoint at = originOf(index) + QPoint(gap + static_cast<int>(look) * (tilePixels + gap), labelHeight);
                 painter.fillRect(QRect(at, QSize(tilePixels, tilePixels)), QColor(90, 92, 96));
                 painter.drawImage(at, looks[look]);
@@ -331,16 +339,17 @@ private slots:
         if (directory.isEmpty()) {
             QSKIP("set QC_TEXTURE_SHEETS=<directory> for the contact sheets");
         }
+        QVERIFY(QDir().mkpath(directory));
         QList<QcTextureDefinition> shown;
         for (const QcTextureDefinition &texture : m_content->assets().textures()) {
             const QStringList only = qEnvironmentVariable("QC_TEXTURE_SHEET_NAMES").split(u',', Qt::SkipEmptyParts);
             const bool chosen = only.isEmpty() ? texture.procedural.contains(u"hd"_s) : only.contains(texture.name.section(u':', -1));
             if (chosen) {
                 shown.append(texture);
+                QVERIFY(QcProceduralTexture::render(texture.procedural, tilePixels)->save(u"%1/%2-hd.png"_s.arg(directory, texture.name.section(u':', -1))));
             }
         }
         std::ranges::sort(shown, {}, &QcTextureDefinition::name);
-        QVERIFY(QDir().mkpath(directory));
         const qsizetype perSheet = static_cast<qsizetype>(triplesPerRow) * rowsPerSheet;
         for (qsizetype first = 0; first < shown.size(); first += perSheet) {
             const QString path = u"%1/sheet-%2.png"_s.arg(directory).arg(first / perSheet + 1);

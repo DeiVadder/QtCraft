@@ -51,7 +51,7 @@ constexpr std::array<Surface, 21> surfaces{{
 
 // The relief patterns (decision E-1043) say their finish themselves; words of the texture's name
 // do not change it.
-constexpr std::array<Surface, 43> reliefSurfaces{{
+constexpr std::array<Surface, 51> reliefSurfaces{{
     {"square_tiles", 0.3f, 10, 1.3f, 0.2f},
     {"cracked_square_tiles", 0.24f, 10, 1.5f, 0.25f},
     {"fused_rock", 0.14f, 10, 1.4f, 0.45f},
@@ -89,13 +89,23 @@ constexpr std::array<Surface, 43> reliefSurfaces{{
     {"mottled_stem", 0.3f, 10, 1.2f, 0.35f},
     {"petal_cells", 0.28f, 10, 1.0f, 0.3f},
     // The blocks since 1.1.0 (decision E-1577): wax and crystal smooth, cobbles and grains rough.
-    {"wax", 0.45f, 10, 0.7f, 0.0f},
+    {"wax", 0.5f, 10, 0.5f, 0.0f},
     {"crystal_facets", 0.82f, 14, 0.6f, 0.0f},
     {"cobbles", 0.16f, 10, 1.5f, 0.4f},
     {"embedded_ore", 0.14f, 10, 1.4f, 0.4f},
     {"granular_stone", 0.22f, 10, 1.1f, 0.3f},
     {"leaf_veins", 0.32f, 10, 0.8f, 0.0f},
     {"brushed_metal", 0.55f, 10, 0.6f, 0.0f},
+    // Polished looks (decision E-1579): slate and grains rough, rod, amber and shell smooth; the
+    // flame has no relief.
+    {"slate_layers", 0.18f, 10, 1.1f, 0.3f},
+    {"porous_stone", 0.12f, 10, 1.3f, 0.5f},
+    {"crystalline_stone", 0.38f, 12, 0.8f, 0.1f},
+    {"rooted_soil", 0.1f, 10, 1.2f, 0.7f},
+    {"soft_flame", 0.3f, 10, 0.0f, 0.0f},
+    {"glow_rod", 0.7f, 10, 0.2f, 0.0f},
+    {"amber_bubbles", 0.85f, 10, 0.3f, 0.0f},
+    {"speckled_shell", 0.6f, 10, 0.6f, 0.0f},
 }};
 
 // Patterns whose material follows from words of the name or from light (withMetal, the ores,

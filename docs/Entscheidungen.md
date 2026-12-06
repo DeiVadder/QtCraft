@@ -9365,3 +9365,20 @@ Werte (Quelle überall: das Vorbild, Java 1.21, `VillagerTrades.LIBRARIAN`, aus 
 
 - **Bilder:** Kontaktbögen direkt aus den Generatoren, ohne Fenster: je Textur klassisch (16 × 16, ohne Glätten vergrößert), HD 128× und eine Vorschau des realistischen Modus (das HD-Bild mit den Karten, die der Material-Atlas malt, von oben links beleuchtet: Normalen, Verdeckung, Glanz nach Glätte, Metall farbig, Leuchten). `QC_TEXTURE_SHEETS=<Ordner>` schreibt sie, `QC_TEXTURE_SHEET_NAMES` wählt die Texturen. Bilder `docs/screenshots/94-2b-stone.jpg`, `-ores.jpg`, `-crystals.jpg`, `-materials.jpg`.
 - **Prüfsummen:** Das 16 × 16-Bild aller Texturen bleibt gleich, `test_texture_base_hash` besteht mit dem aufgenommenen Wert (darwin-arm64 und winnt-x86_64 unverändert). HD- und Material-Bilder haben keine aufgenommene Prüfsumme; es gibt also nichts neu aufzunehmen.
+
+## E-1579 Neue HD-Aussehen der Steine, Kerzen und Leuchtblöcke (Paket 94.2c) — `QcTextureMineralPatterns`, `QcTextureFinishPatterns`, `QcMaterialRules`
+
+- **Anlass:** In 94.2b sahen mehrere HD-Bilder nach Zellen aus (Vieleck-Muster) statt nach ihrem Stoff. Nur die HD-Bilder (über 16×) ändern sich; das 16 × 16-Bild bleibt über das Feld `hd` (E-1575) gleich.
+- **Neue Relief-Muster:** `slate_layers` (Tiefenschiefer oben: Schichten wie bei einem quer geschnittenen Schieferblock, unregelmäßige Ringe, jede Schicht etwas tiefer mit dunkler Stufe), `porous_stone` (Tuff: Poren in zwei Größen, einzelne Bruchstücke), `crystalline_stone` (Calcit: winzige, verschieden geneigte Körner, graue Körner, viele Glanzpunkte), `rooted_soil` (Wurzelerde: Krümel und Klumpen, wenige dünne Wurzeln und feinere Fasern, die von oben herabhängen und abbrechen), `soft_flame` (Kerzenflamme: weicher Verlauf vom weißen Kern über die Farbe zum warmen Rand, ohne Relief), `glow_rod` (Endstab: glatter weißer Stab mit einem weichen Glanz längs), `amber_bubbles` (Honigblock: durchscheinender Bernstein in Wolken mit Bläschen, hellem Rand und Glanzpunkt), `speckled_shell` (Schattendrachen-Ei: dunkle, wolkige Schale mit violetten und blassen Sprenkeln und schwachem violettem Schimmer).
+- **Überarbeitet:** `granular_stone` (Granit) aus unregelmäßigen hellen Körnern, dunklen Sprenkeln und feinem Salz, mehr gefärbt als erhaben, ohne Zellränder; `cobbles` (Tiefenschiefer-Bruchstein) kleinere, rundere Steine, die sich berühren; `wax` (alle Kerzen) glatt mit schwachen Streifen und runden Tropfen am oberen Rand statt Falten.
+- **Materialien:** je neues Muster ein Eintrag in `reliefSurfaces` (Glätte, Relief, Porosität): Schiefer, Tuff und Erde rau, Calcit mittel, Endstab, Bernstein und Schale glatt, die Flamme ohne Relief (Leuchten wie bisher über das Licht des Blocks); Wachs etwas glatter (0,5) und flacher (Relief 0,5). Honig und Ei behalten ihr eigenes `material`.
+
+## E-1580 Bernstein behält die Deckkraft seiner Farben (Paket 94.2c) — `QcTextureRelief`, `paintAmberBubbles`
+
+- Relief-Muster sind deckend (E-1043). Der Honigblock ist durchscheinend, sein HD-Bild muss es bleiben. Deshalb übernimmt `QcTextureRelief` nur für `amber_bubbles` das Alpha, das der Maler liefert. Der Maler skaliert die Durchlässigkeit der Grundfarbe: Bläschen lassen mehr Licht durch, Ränder und Glanzpunkte weniger; eine deckende Grundfarbe bleibt deckend (darum prüft `everyPatternIsPaintedAtEachResolution` weiter Alpha 255). `amberKeepsTheAlphaOfItsColours` prüft das Alpha mit den Farben des Honigs.
+- Kein allgemeines Alpha für alle Relief-Muster: undurchsichtige Blöcke zeigen Alpha nicht als Loch (E-756), ein versehentlich durchscheinendes HD-Bild wäre dort ein Fehler.
+
+## E-1581 Bilder vorher/nachher (Paket 94.2c) — `test_texture_variants` (`QC_TEXTURE_SHEET_BEFORE`)
+
+- `writesContactSheets` legt je Textur zusätzlich das HD-Bild als `<Name>-hd.png` ab. Ist `QC_TEXTURE_SHEET_BEFORE=<Ordner>` gesetzt, kommt das HD-Bild aus diesem Ordner als zweite Spalte dazu (klassisch, HD vorher, HD neu, realistisch). Bilder `docs/screenshots/94-2c-stone.jpg` und `-glow.jpg`, offscreen erzeugt.
+- **Prüfsummen:** Das 16 × 16-Bild bleibt gleich, `test_texture_base_hash` besteht unverändert.

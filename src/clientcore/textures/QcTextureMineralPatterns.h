@@ -7,7 +7,8 @@
 
 #include <span>
 
-/*! Returns the relief patterns of the stones and crystals since 1.1.0 (decision E-1577): crystal
-    facets (amethyst), cobbles (cobbled deepslate), ore in slate (the deepslate ores) and a stone
-    of crystal grains (calcite, granite, tuff). */
+/*! Returns the relief patterns of the stones, crystals and soils since 1.1.0 (decisions E-1577,
+    E-1579): crystal facets (amethyst), cobbles (cobbled deepslate), ore in slate (the deepslate
+    ores), grained, porous and crystalline stone (granite, tuff, calcite), slate cut across its
+    layers (deepslate top) and soil with roots (rooted dirt). */
 [[nodiscard]] std::span<const QcTextureRelief::Entry> qcMineralSurfaces();

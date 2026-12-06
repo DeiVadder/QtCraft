@@ -31,5 +31,10 @@
         "smoothness": 0.6,
         "bump": 0.6,
         "porosity": 0.0
+    },
+    "hd": {
+        "pattern": "speckled_shell",
+        "primary": "#1b1820",
+        "secondary": "#8f4fc0"
     }
 }

@@ -9,5 +9,8 @@
         "smoothness": 0.85,
         "bump": 0.3,
         "porosity": 0.0
+    },
+    "hd": {
+        "pattern": "amber_bubbles"
     }
 }

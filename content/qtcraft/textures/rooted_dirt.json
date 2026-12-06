@@ -6,8 +6,8 @@
     "variation": 0.14,
     "seed": 10122,
     "hd": {
-        "pattern": "fungal_felt",
-        "primary": "#b08a5c",
-        "secondary": "#5a3e26"
+        "pattern": "rooted_soil",
+        "primary": "#7a5536",
+        "secondary": "#d0b07c"
     }
 }
