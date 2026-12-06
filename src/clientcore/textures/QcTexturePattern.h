@@ -3,6 +3,8 @@
 
 #pragma once
 
+// NOLINT(qc-file-length): one enum with a comment per pattern; splitting it would scatter the list
+
 /*! \brief What a procedural texture shows (QcTextureSpec::Pattern); the colours, the seed and the
     bitmap of the QcTextureSpec fill it in. The names of the patterns in texture definitions are
     those of qcTexturePatternFromName. */
