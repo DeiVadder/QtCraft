@@ -46,8 +46,8 @@ private:
     };
     [[nodiscard]] Side side(bool newer) const;
     [[nodiscard]] QcChunkPos pos() const { return m_pos; }
-    [[nodiscard]] int worldX(int localX) const { return pos().x * QcWorld::chunkSize + localX; }
-    [[nodiscard]] int worldZ(int localZ) const { return pos().z * QcWorld::chunkSize + localZ; }
+    [[nodiscard]] int worldX(int localX) const { return pos().blockX() + localX; }
+    [[nodiscard]] int worldZ(int localZ) const { return pos().blockZ() + localZ; }
     // The block filling a column of `side` below its surface layers.
     [[nodiscard]] QcBlockId fillerOf(const Side &side, int x, int z) const;
     // Writes ground and water of the column `x`, `z` into `out`.

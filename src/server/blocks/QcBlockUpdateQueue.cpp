@@ -211,8 +211,7 @@ void QcBlockUpdateQueue::handleLoadedChunks()
             here().waitingUpdates.erase(waiting);
         }
 
-        constexpr std::array<QcBlockFace, 4> sides = {QcBlockFace::North, QcBlockFace::East, QcBlockFace::South, QcBlockFace::West};
-        for (const QcBlockFace side : sides) {
+        for (const QcBlockFace side : qcHorizontalFaces) {
             const QcFaceOffset offset = qcFaceOffset(side);
             const QcChunkPos neighbour{chunk.x + offset.dx, chunk.z + offset.dz};
             if (m_state.world().chunk(neighbour)) {

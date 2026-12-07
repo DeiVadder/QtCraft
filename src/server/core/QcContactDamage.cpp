@@ -3,6 +3,7 @@
 
 #include "server/core/QcContactDamage.h"
 
+#include "common/core/QcBlockBox.h"
 #include "common/core/QcXzRect.h"
 #include "common/physics/QcPhysics.h"
 #include "server/core/QcServerWorld.h"
@@ -11,17 +12,6 @@
 #include <cmath>
 
 namespace {
-
-// Inclusive block bounds.
-struct BlockBounds
-{
-    int minX = 0;
-    int maxX = 0;
-    int minY = 0;
-    int maxY = 0;
-    int minZ = 0;
-    int maxZ = 0;
-};
 
 using Touch = QcContactDamage::Touch;
 
@@ -37,12 +27,12 @@ Touch strongest(const Touch &a, const Touch &b)
 }
 
 // Highest contact damage and burning in `section` within `local` (coordinates local to the section).
-Touch touchInSection(const QcChunkSection &section, const BlockBounds &local, const std::vector<Touch> &table)
+Touch touchInSection(const QcChunkSection &section, const QcBlockBox &local, const std::vector<Touch> &table)
 {
     Touch touch;
-    for (int x = local.minX; x <= local.maxX; ++x) {
-        for (int y = local.minY; y <= local.maxY; ++y) {
-            for (int z = local.minZ; z <= local.maxZ; ++z) {
+    for (int x = local.low.x; x <= local.high.x; ++x) {
+        for (int y = local.low.y; y <= local.high.y; ++y) {
+            for (int z = local.low.z; z <= local.high.z; ++z) {
                 touch = strongest(touch, touchOf(table, section.block(x, y, z)));
             }
         }
@@ -52,18 +42,18 @@ Touch touchInSection(const QcChunkSection &section, const BlockBounds &local, co
 
 // Highest contact damage and burning in the sections of `chunk` marked in `mask`, within `local`
 // (x and z local to the chunk, y in the world).
-Touch touchInChunk(const QcChunk &chunk, quint32 mask, const BlockBounds &local, const std::vector<Touch> &table)
+Touch touchInChunk(const QcChunk &chunk, quint32 mask, const QcBlockBox &local, const std::vector<Touch> &table)
 {
     constexpr int height = QcWorld::sectionHeight;
     Touch touch;
-    for (int index = local.minY / height; index <= local.maxY / height; ++index) {
+    for (int index = local.low.y / height; index <= local.high.y / height; ++index) {
         if ((mask & (1u << index)) == 0) {
             continue;
         }
 
-        BlockBounds inSection = local;
-        inSection.minY = std::max(local.minY, index * height) - index * height;
-        inSection.maxY = std::min(local.maxY, index * height + height - 1) - index * height;
+        QcBlockBox inSection = local;
+        inSection.low.y = std::max(local.low.y, index * height) - index * height;
+        inSection.high.y = std::min(local.high.y, index * height + height - 1) - index * height;
         touch = strongest(touch, touchInSection(chunk.section(index), inSection, table));
     }
     return touch;
@@ -96,21 +86,21 @@ QcContactDamage::Touch QcContactDamage::touching(const QcServerWorld &world, con
     constexpr double inset = 1e-3;
     constexpr int size = QcWorld::chunkSize;
 
-    BlockBounds bounds;
-    bounds.minX = static_cast<int>(std::floor(box.min.x + inset));
-    bounds.maxX = static_cast<int>(std::floor(box.max.x - inset));
-    bounds.minZ = static_cast<int>(std::floor(box.min.z + inset));
-    bounds.maxZ = static_cast<int>(std::floor(box.max.z - inset));
+    QcBlockBox bounds;
+    bounds.low.x = static_cast<int>(std::floor(box.min.x + inset));
+    bounds.high.x = static_cast<int>(std::floor(box.max.x - inset));
+    bounds.low.z = static_cast<int>(std::floor(box.min.z + inset));
+    bounds.high.z = static_cast<int>(std::floor(box.max.z - inset));
 
     // Outside the world height there is only air, which does no damage.
-    bounds.minY = std::max(static_cast<int>(std::floor(box.min.y + inset)), 0);
-    bounds.maxY = std::min(static_cast<int>(std::floor(box.max.y - inset)), QcWorld::worldHeight - 1);
-    if (!isPossibleIn(world) || bounds.minX > bounds.maxX || bounds.minY > bounds.maxY || bounds.minZ > bounds.maxZ) {
+    bounds.low.y = std::max(static_cast<int>(std::floor(box.min.y + inset)), 0);
+    bounds.high.y = std::min(static_cast<int>(std::floor(box.max.y - inset)), QcWorld::worldHeight - 1);
+    if (!isPossibleIn(world) || bounds.low.x > bounds.high.x || bounds.low.y > bounds.high.y || bounds.low.z > bounds.high.z) {
         return {};
     }
 
     Touch touch;
-    const QcXzRect chunks = QcXzRect{bounds.minX, bounds.minZ, bounds.maxX, bounds.maxZ}.regions(size);
+    const QcXzRect chunks = bounds.columns().regions(size);
     for (int chunkX = chunks.minX; chunkX <= chunks.maxX; ++chunkX) {
         for (int chunkZ = chunks.minZ; chunkZ <= chunks.maxZ; ++chunkZ) {
             const QcChunkPos pos{chunkX, chunkZ};
@@ -119,11 +109,11 @@ QcContactDamage::Touch QcContactDamage::touching(const QcServerWorld &world, con
                 continue;
             }
 
-            BlockBounds local = bounds;
-            local.minX = std::max(bounds.minX, chunkX * size) - chunkX * size;
-            local.maxX = std::min(bounds.maxX, chunkX * size + size - 1) - chunkX * size;
-            local.minZ = std::max(bounds.minZ, chunkZ * size) - chunkZ * size;
-            local.maxZ = std::min(bounds.maxZ, chunkZ * size + size - 1) - chunkZ * size;
+            QcBlockBox local = bounds;
+            local.low.x = std::max(bounds.low.x, chunkX * size) - chunkX * size;
+            local.high.x = std::min(bounds.high.x, chunkX * size + size - 1) - chunkX * size;
+            local.low.z = std::max(bounds.low.z, chunkZ * size) - chunkZ * size;
+            local.high.z = std::min(bounds.high.z, chunkZ * size + size - 1) - chunkZ * size;
             touch = strongest(touch, touchInChunk(*world.chunk(pos), sections, local, m_touch));
         }
     }

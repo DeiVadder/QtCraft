@@ -16,9 +16,6 @@ namespace QcSinking {
 /*! Returns the sinking of a block of \a world that \a box reaches into and bodies sink into (the
     slowest of them), none when it reaches into none. */
 [[nodiscard]] std::optional<QcSinkingDefinition> inside(const QcBlockAccess &world, const QcAabb &box);
-/*! Returns whether \a point lies in a block of \a world that bodies sink into (the client's view
-    from eyes in powder snow). */
-[[nodiscard]] bool sinksAt(const QcBlockAccess &world, const QcVec3 &point);
 /*! Returns the vertical velocity of a body inside \a sinking whose physics gave it \a velocityY
     this tick: no faster down than its sink speed, and its climb speed when it \a climbs (it treads
     on the block and jumps or walks into a wall). */

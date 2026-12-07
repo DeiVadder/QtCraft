@@ -114,8 +114,8 @@ QList<QcBlockPos> QcEndPodium::portalCells() const
 
 void QcEndPodium::build(QcChunk &chunk, const QcEndBlocks &states) const
 {
-    const int baseX = chunk.pos().x * QcWorld::chunkSize;
-    const int baseZ = chunk.pos().z * QcWorld::chunkSize;
+    const int baseX = chunk.pos().blockX();
+    const int baseZ = chunk.pos().blockZ();
     // Only the chunks around the middle hold a cell of the podium.
     if (baseX > reach || baseX + QcWorld::chunkSize <= -reach || baseZ > reach || baseZ + QcWorld::chunkSize <= -reach) {
         return;

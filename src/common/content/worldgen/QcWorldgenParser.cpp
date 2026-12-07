@@ -301,7 +301,7 @@ namespace QcWorldgenParser {
 
     reader.context = u"biome '%1'"_s.arg(biome.name);
     biome.translationKey = reader.string(
-        u"translation"_s, u"biome.%1.%2"_s.arg(biome.name.left(biome.name.indexOf(u':')), QcContentFields::localPart(biome.name)));
+        u"translation"_s, u"biome.%1.%2"_s.arg(QcContentFields::namespaceOf(biome.name), QcContentFields::localPart(biome.name)));
     biome.descriptionKey = reader.string(u"description"_s, biome.translationKey + u".description"_s);
     biome.mapColour = reader.colour(u"mapColour"_s);
 

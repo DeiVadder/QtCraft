@@ -12,12 +12,12 @@
 
 namespace QcMobLegs {
 
-namespace {
-
 QcBlockPos feetOf(const QcCreature &mob)
 {
     return QcPhysics::blockContaining(mob.motion.position + QcVec3{0.0, 0.1, 0.0});
 }
+
+namespace {
 
 double horizontalDistanceTo(const QcCreature &mob, QcBlockPos cell)
 {

@@ -3,6 +3,7 @@
 
 #include "server/items/QcExperienceOrbManager.h"
 
+#include "common/core/QcIntMath.h"
 #include "common/core/QcWorldConstants.h"
 #include "common/gameplay/QcExperience.h"
 #include "common/physics/QcPhysics.h"
@@ -20,13 +21,6 @@ constexpr double restSpeed = 0.01;
 constexpr double airDrag = 0.04;
 // Orbs float up in water with this speed.
 constexpr double floatSpeed = 1.0;
-
-// A cell of the merge grid as one key: mergeRadius-sized cells, 21 bits per axis.
-quint64 cellKey(qint64 x, qint64 y, qint64 z)
-{
-    constexpr qint64 mask = (qint64{1} << 21) - 1;
-    return (static_cast<quint64>(x & mask) << 42) | (static_cast<quint64>(y & mask) << 21) | static_cast<quint64>(z & mask);
-}
 
 qint64 cellOf(double coordinate)
 {
@@ -189,7 +183,7 @@ QcExperienceOrb *QcExperienceOrbManager::mergeTarget(const MergeGrid &grid, cons
 
     // The 27 cells of the 3 x 3 x 3 block around the orb's cell.
     for (qint64 neighbour = 0; neighbour < 27; ++neighbour) {
-        const auto cell = grid.constFind(cellKey(cx + neighbour % 3 - 1, cy + neighbour / 3 % 3 - 1, cz + neighbour / 9 - 1));
+        const auto cell = grid.constFind(qcXyzKey(cx + neighbour % 3 - 1, cy + neighbour / 3 % 3 - 1, cz + neighbour / 9 - 1));
         if (cell == grid.cend()) {
             continue;
         }
@@ -219,7 +213,7 @@ void QcExperienceOrbManager::merge()
         QcExperienceOrb *target = mergeTarget(grid, orb.motion.position, orb.value);
         if (!target) {
             const QcVec3 &p = orb.motion.position;
-            grid[cellKey(cellOf(p.x), cellOf(p.y), cellOf(p.z))].append(i);
+            grid[qcXyzKey(cellOf(p.x), cellOf(p.y), cellOf(p.z))].append(i);
             continue;
         }
 

@@ -3,6 +3,7 @@
 
 #include "common/handbook/QcHandbookLinks.h"
 
+#include "common/content/registry/QcContentFields.h"
 #include "common/handbook/builder/QcHandbookText.h"
 #include "common/handbook/QcHandbook.h"
 
@@ -30,7 +31,7 @@ QString QcHandbookLinks::packOf(const QString &name)
 
 QString QcHandbookLinks::localPart(const QString &name)
 {
-    return name.mid(name.indexOf(u':') + 1);
+    return QcContentFields::localPart(name);
 }
 
 QString QcHandbookLinks::humanized(const QString &name)

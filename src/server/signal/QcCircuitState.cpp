@@ -160,8 +160,7 @@ void QcCircuitState::chunkLoaded(const QcServerWorld &world, QcChunkPos chunk)
         changes.append({pos, qcAirBlockId, qcAirBlockId, false, signalWaits.remove(pos)});
     }
 
-    constexpr std::array<QcBlockFace, 4> sides{QcBlockFace::North, QcBlockFace::East, QcBlockFace::South, QcBlockFace::West};
-    for (const QcBlockFace side : sides) {
+    for (const QcBlockFace side : qcHorizontalFaces) {
         const QcFaceOffset offset = qcFaceOffset(side);
         const QcChunkPos neighbour{chunk.x + offset.dx, chunk.z + offset.dz};
         if (world.chunk(neighbour)) {

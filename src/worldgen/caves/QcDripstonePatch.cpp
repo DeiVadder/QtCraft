@@ -15,9 +15,6 @@ constexpr double directionalSpread = 0.7;
 constexpr double spreadRadius2 = 0.5;
 constexpr double spreadRadius3 = 0.5;
 
-// The four sides in the order of the role model (north, east, south, west).
-constexpr std::array<QcBlockFace, 4> sides = {QcBlockFace::North, QcBlockFace::East, QcBlockFace::South, QcBlockFace::West};
-
 // Which way a spike at `at` points: down from rock above, up from rock below, either when both.
 std::optional<QcBlockFace> tipDirection(const QcDripstoneCanvas &canvas, QcBlockPos at, QcFeatureRandom &random)
 {
@@ -39,7 +36,7 @@ std::optional<QcBlockFace> tipDirection(const QcDripstoneCanvas &canvas, QcBlock
 void patch(QcDripstoneCanvas &canvas, QcBlockPos base, QcFeatureRandom &random)
 {
     canvas.replaceStone(base);
-    for (const QcBlockFace side : sides) {
+    for (const QcBlockFace side : qcHorizontalFaces) {
         if (random.next() > directionalSpread) {
             continue;
         }

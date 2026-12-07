@@ -89,8 +89,8 @@ QcDripstoneCaves::QcDripstoneCaves(const QcContentRegistry &content, const QcCav
 
 bool QcDripstoneCaves::mayHold(const QcChunk &chunk, const QcTerrainColumnGrid &columns) const
 {
-    const int baseX = chunk.pos().x * QcWorld::chunkSize;
-    const int baseZ = chunk.pos().z * QcWorld::chunkSize;
+    const int baseX = chunk.pos().blockX();
+    const int baseZ = chunk.pos().blockZ();
     for (int lz = 0; lz < QcWorld::chunkSize; ++lz) {
         for (int lx = 0; lx < QcWorld::chunkSize; ++lx) {
             const QcCaveBiomes::Band band = m_caveBiomes.band(columns.at(baseX + lx, baseZ + lz));

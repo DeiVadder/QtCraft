@@ -595,14 +595,6 @@ void QcLightEngine::changeBlock(QcBlockPos pos, QcBlockId before, const QcChunk 
     change(pos, before, chunk, nullptr);
 }
 
-void QcLightEngine::rebind(const QcChunk &chunk)
-{
-    if (Column *own = find(chunk.pos())) {
-        own->blocks = &chunk;
-        own->owner.reset();
-    }
-}
-
 int QcLightEngine::level(Channel channel, QcBlockPos pos) const
 {
     if (channel == Channel::Sky && !m_options.sky) {

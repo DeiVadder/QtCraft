@@ -4,6 +4,7 @@
 #include "common/content/blockbehaviour/QcRailParser.h"
 
 #include "common/content/registry/QcJsonFieldReader.h"
+#include "common/core/QcBlockFace.h"
 
 #include <algorithm>
 
@@ -32,9 +33,8 @@ void checkStates(const QcBlockDefinition &block, QcJsonFieldReader &reader)
 {
     const QcBlockProperty *facing = block.property(u"facing"_s);
     const QcBlockProperty *shape = block.property(u"shape"_s);
-    const QStringList sides{u"north"_s, u"east"_s, u"south"_s, u"west"_s};
     const QStringList shapes{u"straight"_s, u"ascending"_s};
-    const bool facingOk = facing && std::ranges::all_of(sides, [facing](const QString &side) { return facing->values.contains(side); });
+    const bool facingOk = facing && std::ranges::all_of(qcHorizontalFaceNameStrings(), [facing](const QString &side) { return facing->values.contains(side); });
     const bool shapeOk = shape && std::ranges::all_of(shapes, [shape](const QString &value) { return shape->values.contains(value); });
     if (!facingOk || !shapeOk) {
         reader.fail(u"a rail needs the states 'facing' (north, east, south, west) and 'shape' (straight, ascending and optionally curve)"_s);

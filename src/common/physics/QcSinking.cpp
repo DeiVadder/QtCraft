@@ -52,11 +52,6 @@ std::optional<QcSinkingDefinition> inside(const QcBlockAccess &world, const QcAa
     return found;
 }
 
-bool sinksAt(const QcBlockAccess &world, const QcVec3 &point)
-{
-    return sinkingAt(world, QcPhysics::blockContaining(point)).has_value();
-}
-
 double verticalSpeed(const QcSinkingDefinition &sinking, double velocityY, bool climbs)
 {
     if (climbs && sinking.climbSpeed > 0.0) {

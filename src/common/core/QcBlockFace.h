@@ -5,6 +5,9 @@
 
 #include "common/core/QcBlockPos.h"
 
+#include <QString>
+#include <QStringView>
+
 #include <array>
 
 /*! \brief Six axis-aligned block faces.
@@ -31,6 +34,22 @@ inline constexpr int qcBlockFaceCount = 6;
 /*! All faces in the order of the enum. */
 inline constexpr std::array<QcBlockFace, qcBlockFaceCount> qcAllBlockFaces = {
     QcBlockFace::East, QcBlockFace::West, QcBlockFace::Up, QcBlockFace::Down, QcBlockFace::South, QcBlockFace::North};
+
+/*! The four horizontal faces clockwise seen from above, starting in the north: north, east,
+    south, west (the role model's order of horizontal directions; decision E-1648). */
+inline constexpr std::array<QcBlockFace, 4> qcHorizontalFaces = {QcBlockFace::North, QcBlockFace::East, QcBlockFace::South, QcBlockFace::West};
+
+/*! The direction names of qcHorizontalFaces in the same order: "north", "east", "south" and
+    "west", the values of a block's \c {facing} and \c {attach} states. */
+inline constexpr std::array<QStringView, 4> qcHorizontalFaceNames = {u"north", u"east", u"south", u"west"};
+
+/*! Returns qcHorizontalFaceNames as strings, made once. */
+inline const std::array<QString, 4> &qcHorizontalFaceNameStrings()
+{
+    static const std::array<QString, 4> names{qcHorizontalFaceNames[0].toString(), qcHorizontalFaceNames[1].toString(),
+                                              qcHorizontalFaceNames[2].toString(), qcHorizontalFaceNames[3].toString()};
+    return names;
+}
 
 /*! \brief The step from a block to its neighbour across one face, in blocks. \qcfields */
 struct QcFaceOffset

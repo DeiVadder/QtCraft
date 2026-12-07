@@ -3,6 +3,8 @@
 
 #include "clientcore/control/QcControlArguments.h"
 
+#include "common/blockrules/QcBlockRules.h"
+
 #include <QJsonValue>
 
 #include <algorithm>
@@ -48,15 +50,9 @@ std::optional<QcBlockFace> QcControlArguments::face(const QJsonObject &request)
 {
     const QString name = request.value(u"face"_s).toString(u"up"_s);
     for (const QcBlockFace face : qcAllBlockFaces) {
-        if (faceName(face) == name) {
+        if (QcBlockRules::faceName(face) == name) {
             return face;
         }
     }
     return std::nullopt;
-}
-
-QString QcControlArguments::faceName(QcBlockFace face)
-{
-    static const std::array<QString, qcBlockFaceCount> names = {u"east"_s, u"west"_s, u"up"_s, u"down"_s, u"south"_s, u"north"_s};
-    return names[static_cast<std::size_t>(face)];
 }

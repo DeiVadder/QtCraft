@@ -79,8 +79,8 @@ void QcGlowLichen::place(QcChunk &chunk, const QcTerrainColumnGrid &columns) con
     }
     QRandomGenerator random = chunkRandom(m_seed, chunk.pos());
     const int tries = m_settings.minTries + static_cast<int>(random.bounded(static_cast<quint32>(m_settings.maxTries - m_settings.minTries + 1)));
-    const int baseX = chunk.pos().x * QcWorld::chunkSize;
-    const int baseZ = chunk.pos().z * QcWorld::chunkSize;
+    const int baseX = chunk.pos().blockX();
+    const int baseZ = chunk.pos().blockZ();
     for (int attempt = 0; attempt < tries; ++attempt) {
         const int lx = static_cast<int>(random.bounded(static_cast<quint32>(QcWorld::chunkSize)));
         const int lz = static_cast<int>(random.bounded(static_cast<quint32>(QcWorld::chunkSize)));

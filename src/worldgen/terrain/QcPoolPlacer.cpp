@@ -81,8 +81,8 @@ void QcPoolPlacer::sink(QcChunk &chunk, const Pool &pool, QcBlockPos floor, int 
 
 QSet<int> QcPoolPlacer::bowl(const QcChunk &chunk, const Pool &pool, QcBlockPos floor, int attempt) const
 {
-    const int baseX = chunk.pos().x * QcWorld::chunkSize;
-    const int baseZ = chunk.pos().z * QcWorld::chunkSize;
+    const int baseX = chunk.pos().blockX();
+    const int baseZ = chunk.pos().blockZ();
     const double radius = pool.radius - 0.6 * qcPositionRandom(pool.seed, baseX + floor.x, floor.y + attempt, baseZ + floor.z);
     QSet<int> cells;
     // Columns within the radius, one block off the chunk's edges.
@@ -109,8 +109,8 @@ QSet<int> QcPoolPlacer::bowl(const QcChunk &chunk, const Pool &pool, QcBlockPos 
 
 bool QcPoolPlacer::inBowl(const QcChunk &chunk, const Pool &pool, const BowlLayer &layer, int x, int z) const
 {
-    const int baseX = chunk.pos().x * QcWorld::chunkSize;
-    const int baseZ = chunk.pos().z * QcWorld::chunkSize;
+    const int baseX = chunk.pos().blockX();
+    const int baseZ = chunk.pos().blockZ();
     const auto [centreX, y, centreZ] = layer.centre;
     const double distance = std::hypot(x - centreX, z - centreZ) + 0.8 * qcPositionRandom(pool.seed, baseX + x, y, baseZ + z);
     const QcBlockId block = chunk.block(x, y, z);

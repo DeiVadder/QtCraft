@@ -237,8 +237,8 @@ void QcNetherDefinitions::sealPools(QcChunk &chunk, const QcBlockBox &box) const
     const int lowest = std::max(box.low.y, settings.liquidLevel + 2);
     const int top = std::min(box.high.y, settings.roof - 1);
     // The box in the chunk's own columns.
-    const int originX = chunk.pos().x * QcWorld::chunkSize;
-    const int originZ = chunk.pos().z * QcWorld::chunkSize;
+    const int originX = chunk.pos().blockX();
+    const int originZ = chunk.pos().blockZ();
     const int firstX = std::max(box.low.x - originX, 0);
     const int lastX = std::min(box.high.x - originX, QcWorld::chunkSize - 1);
     const int firstZ = std::max(box.low.z - originZ, 0);

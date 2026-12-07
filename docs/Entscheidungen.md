@@ -9488,3 +9488,52 @@ Werte (Quelle überall: das Vorbild, Java 1.21, `VillagerTrades.LIBRARIAN`, aus 
 - **Takt-Statistik und Chunk-Tabelle:** `QcTickStats`/`QcTickTiming` und `QcServerWorld`/`QcClientWorld` teilen Code mit `clientcore` (Klone der Prüfung).
 - **Boote und Loren** (`QcServerBoats`, `QcServerMinecarts`) sind parallele Klassen (Setzen, Treffen, Fahren, Aussteigen); eine gemeinsame Basis wäre ein eigener Umbau mit Verhaltensrisiko, hier nicht gemacht.
 - **Offen:** Die 3D-Schlüssel (21 Bit je Achse) in `QcFishSwimming::cellKey` und `QcExperienceOrbManager` gehören als `qcXyzKey` neben `qcXzKey` in `common/core/QcIntMath.h` (96.1 hat ihn nicht angelegt; über die Bibliotheksgrenze, daher 96.6). `QcVillagePlan` (worldgen) hat schon `bounds()`, führt aber weiter vier Felder; `QcVillages::adopt` kopiert sie einzeln. `BlockBounds` in `QcContactDamage` baut `QcBlockBox` nach. `QcBlockRules::opposite` hat im Server keine Nutzer mehr.
+
+## E-1645 Kleine gemeinsame Helfer statt Kopien (Paket 96.6, Review A/M) — `qcAdvancementNameLength`, `qcFitsAdvancementName`, `QcContentFields::namespaceOf`, `QcContentNames::withNamespace`, `QcContentRegistry::itemLabel`, `QcContentRegistry::blockLabel`
+
+- **Namensgrenze der Fortschritte (A10, A14):** alt vier gleiche Konstanten 128 (`QcAdvancementDefinition`, `QcAdvancementTab`, `QcAdvancementProgress`, `QcMsg::AdvancementProgress`) und zwei gleiche `fitsName`; neu `qcAdvancementNameLength` und `qcFitsAdvancementName` in `common/content/registry/QcAdvancementNames.h`, die vier Konstanten bleiben als Aliase mit ihrem Typ. Die beiden `QDataStream::Qt_6_8` in `QcAdvancementProgress.cpp` sind eine lokale Konstante. Grund: eine Grenze für Inhalt, Speicherstand und Nachricht. Die übrigen `maxNameLength` (Abenteuerregeln, Dimension, Regionsgrößen) bleiben: andere Bedeutung.
+- **Teile eines Inhaltsnamens (A6):** alt eigene `localPart`/`namespaceOf` in `QcPartGenerator` und `QcPotionGenerator`, `mid(indexOf(':') + 1)` von Hand in Weltgenerierungs-Parser und Vorführwelt; neu `QcContentFields::localPart`/`namespaceOf` (ohne ':' der ganze Text, wie die Kopien). `QcHandbookLinks::localPart` ruft den Helfer, `packOf` bleibt (leer ohne ':'). Die `mid(8)`-Stellen bleiben.
+- **„qtcraft:“ voranstellen (M8):** alt fünf Stellen von Hand (`QcWorldMapTexts`, `QcControlInventoryCommands`, `QcMusicLibrary`, `QcHeadlessGame`, `QcCommandArguments::qualified`); neu `QcContentNames::withNamespace(name, ns = "qtcraft")` ohne Prüfung, auch in `qualify`. `QcBlockCommands` (Zustände mit '[') und `QcBlockParser` bleiben.
+- **Namen von Items und Blöcken in der App (M12):** alt `translations().translate(item(id).translationKey, language)` an sechs Stellen; neu `QcContentRegistry::itemLabel`/`blockLabel` ohne Gültigkeitsprüfung (die Aufrufer prüfen wie bisher).
+- **Flächennamen (A16):** `QcSignalTable` nimmt `QcBlockRules::faceFromName` (gleich samt „floor“/„ceiling“), `QcControlArguments::faceName` ist gestrichen zugunsten `QcBlockRules::faceName`. `QcStructureParser` bleibt: er lehnt „floor“/„ceiling“ ab.
+
+## E-1646 Zufallsbits und Namensprüfsummen in common (Paket 96.6, Review A/M) — `qcMix64`, `qcSplitMix64`, `QcSplitMix64`, `qcUnitDouble`, `qcFnv1aUtf16`, `qcRegionRandom`, `qcDimensionSeed`
+
+- **Befund (A2, M11, M7):** SplitMix64 (Schritt und Finalisierer) stand in `QcNoise`, `QcGeodes::Random`, den Würfen der Festungen, Lagerfeuer-Rauch, Klängen, Zauberaura, Explosionen, Runenschrift, Feuer, Explosionsstrahlen und Wetter; `(bits >> 11) * 2^-53` sechsmal in vier Schreibweisen; FNV-1a über UTF-16 in `QcWorldLibrary::seedFromText` und `QcDimensions`, über UTF-8 in `QcChunkSpawns` neben `qcNameSalt`; `random(plan, purpose, index)` gleich in Verliesen, Minen und Küstentürmen; Ende- und Nether-Samen gleich gebaut.
+- **Regel:** `common/core/QcRandomBits.h` hält `qcMix64` (Finalisierer), `qcSplitMix64` (Zähler plus `qcGoldenGamma`, dann `qcMix64`), `QcSplitMix64` (Strom), `qcUnitDouble` und `qcFnv1aUtf16`; `QcNoise.h` dazu `qcRegionRandom` und `qcDimensionSeed`. Jede Stelle behält ihr Vormischen und ihre Reihenfolge der Würfe; ersetzt sind nur wörtlich gleiche Zeilen. `x / 2^53` und `x * 2^-53` sind für ganze Zahlen unter 2^53 bitgleich. `QcChunkSpawns` nimmt `qcNameSalt` (gleiche Konstanten über UTF-8).
+- **Nicht übernommen:** `QcNetherColumns::Draws` und `QcFeatureRandom` bleiben getrennt (Vor- gegen Nachinkrement); `Rolls::below` behält seine Klammer; `QcDispenserActions` mischt anders (kein Finalisierer).
+
+## E-1647 Interpolation des Generators an einer Stelle (Paket 96.6, Review A/M) — `QcTerrainMath::lerp`, `QcTerrainMath::smoothstep`
+
+- **A5:** alt `lerp` in `QcNoise`, `blend` in `QcEndDensity` und `QcEndRockGrid`, `mix(from, to, part)` in `QcNetherTerrain`, ein ausgeschriebenes Smoothstep in `QcBlendField::shareAt`; neu `QcTerrainMath::lerp(t, a, b)` = `a + t * (b - a)` (constexpr) und `QcTerrainMath::smoothstep(0, reach, distance)`. Bei `mix` sind die Argumente getauscht; das Produkt ist kommutativ, die Ausdrücke bleiben bitgleich, die Eckwerte sind reine Funktionen.
+- **Nicht übernommen:** die drei Trilinearen (andere Eckreihenfolge), die eingebaute Form in `QcCaveCarver`, `std::lerp` in `QcDeepRock` und beide `smoothMin` (das Delta prüft `k <= 0`).
+
+## E-1648 Waagrechte Seiten und Zustände je Seite (Paket 96.6, Review A/M) — `qcHorizontalFaces`, `qcHorizontalFaceNames`, `qcHorizontalFaceNameStrings`, `QcStateResolver::bySide`
+
+- **A1:** alt zwölf gleiche Tabellen Nord, Ost, Süd, West aus `QcBlockFace` (Blockregeln, Chorus, Schienen, Zustandstabelle, Licht, Tropfstein, Strukturplatzierung, Blockaktualisierung, Flüssigkeiten, Schaltkreise, Signaltabelle) und elf gleiche Namenstabellen „north, east, south, west“; neu `qcHorizontalFaces` und `qcHorizontalFaceNames` (dazu `qcHorizontalFaceNameStrings()` für `QString`) in `common/core/QcBlockFace.h`. `QcLightCells::horizontalFaces` und `QcSignalTable::horizontal` bleiben als Aliase. Jede Stelle wandelt in ihren Typ, die Texte sind gleich. Die Tabellen in der Reihenfolge Ost, West, Süd, Nord (`QcBlendGrid`, `QcCaveDecorator`, `QcNetherDeltas`, `QcFungusCrown`, `QcVillageRoads`) bleiben: die Reihenfolge bestimmt die Generator-Ausgabe. Seiten-Enums, Drehen und `sideOf` bleiben.
+- **A3:** `QcDungeonPlanner` löst seine Zustände mit `QcStateResolver` („dungeons“, „no dungeons“: dieselben Warnungen); `QcStateResolver::bySide(name, property)` ersetzt die Schleifen der Festungen und der Fackeln im Ende. Verliese und Minen behalten ihre Schleife je Seite (Truhe und Licht bzw. Licht, Leiter und Schiene im Wechsel), damit die Warnungen ihre Reihenfolge behalten. Die vier `Resolved`-Structs bleiben.
+
+## E-1649 Rechtecke, Quader und Abstände (Paket 96.6, Review A/M) — `QcXzRect::intersected`, `QcBlockBox::taxicabDistance`, `QcXzRect::ofChunk`, `QcXzRect::grown`, `QcVillagePlan::bounds`, `QcPlaceSearch::distance`
+
+- **A7:** alt `grown`/`chunkRect` in `QcSurfaceStructures`, Chunk-Rechtecke von Hand in `QcEndPillars` und `QcTerrainGenerator`, `within` in `QcEndCities`, Manhattan-Abstand zum Spawnbereich in `QcDungeonPlan` und `QcMineshaftDetails`; neu die Methoden von `QcXzRect` (`intersected` neu) und `QcBlockBox::taxicabDistance` (Quader aus `areaLow`/`areaHigh` am Aufruf). Die Felder der Pläne bleiben.
+- **M2:** `QcSurfaceStructures` und `QcCoastalTowerPlanner` nehmen `QcVillagePlan::bounds()` statt vier Felder; ein zweites `columns()` wäre eine Kopie von `bounds()`, daher kein neuer Name.
+- **A17:** `QcStrongholdRings` und `QcVillageGenerator` nehmen `QcPlaceSearch::distance` (gleiche Reihenfolge der Operanden).
+- **M10:** `BlockBounds` in `QcContactDamage` ist ein `QcBlockBox` (Schleifen weiter x, y, z).
+- **M3:** `pos().x * QcWorld::chunkSize` (104 Stellen in `src/worldgen`) ist `QcChunkPos::blockX()`/`blockZ()`, derselbe Ausdruck in `int`. Die Paare aus Registrieren und Suchen in `QcContentRegistry` bleiben.
+
+## E-1650 Generator-Versionen mit Namen (Paket 96.6, Review A/M) — `QcGeneratorVersion::longRivers`, `QcGeneratorVersion::deepWorld`, `QcGeneratorVersion::inRange`
+
+- **A4:** alt Zahlen 2 und 4 in den Abfragen (`QcMineshaftPlanner`, `QcRiverDelta`, `QcRiverPieces`, `QcTerrainGenerator`, `QcTerrainGround`, `QcTerrainRivers`) und fünfmal `firstVersion = 4`; neu `longRivers = 2` und `deepWorld = 4` (Oberwelt), die `firstVersion` bleiben als Aliase. `inRange(version, first, last)` (letzte 0 oder kleiner: offen) für `QcTerrainDefinitions::knownIn` und `QcOreVeins` (gleicher Wahrheitswert). `QcOreDefinition::placedIn` (prüft `== 0`) und `QcNetherDeltas` bleiben.
+
+## E-1651 Gemeinsame Helfer im Server (Paket 96.6, Review A/M) — `qcHorizontalDistance`, `QcMobLegs::feetOf`, `QcPhysics::roundedTicks`, `QcPhysics::ceiledTicks`, `qcXyzKey`
+
+- **M5:** alt `std::hypot(a.x - b.x, a.z - b.z)` als eigene Funktion in Golem-, Wesen-, Zähm- und Rammergehirn, Türdurchgang, Navigator und Dorfbewohnern; neu `qcHorizontalDistance` in `QcVec3.h`, derselbe Ausdruck. `QcMobSteering` (mit `std::sqrt`) bleibt: das letzte Bit kann abweichen.
+- **M10:** `feetOf` aus `QcDoorPassage` und `QcMobLegs` ist `QcMobLegs::feetOf`.
+- **M6:** `max(1, lround(s / tickDuration))` (Hydra, Angeln) ist `QcPhysics::roundedTicks`, `ceil(s / tickDuration)` (Portale, `QcTestUtil::ticksFor`) ist `QcPhysics::ceiledTicks`. Rammer und Trinken bleiben (andere Rundung).
+- **M1:** die 3D-Schlüssel mit 21 Bit je Achse in `QcFishSwimming::cellKey` und `QcExperienceOrbManager` sind `qcXyzKey` in `QcIntMath.h`; die Fische behalten ihren Schlüsseltyp `qint64` (der Schlüssel liegt unter 2^63).
+
+## E-1652 Gestrichener Code und gemeinsame Release-Meldungen (Paket 96.6, Review A/M) — `scripts/release-common.sh`
+
+- **A9:** ohne Aufrufer gestrichen: `QcLightEngine::rebind`, `QcLightEngine::hasSky`, `QcSinking::sinksAt`, `QcMultifaceRules::faceCount`, `QcAdvancementParser::triggerName`, `QcDiagnosticsSession::crashReportPath`, `QcLightVolume::hasSources`, `QcDeepRock::veinBlockAt`, `QcBlendField::isOld`, `QcMineshaftAccess::roomKinds`.
+- **M4:** `QcBlockRules::opposite` ist gestrichen; die Blockregeln und zwei Tests nehmen `qcOppositeFace`.
+- **M13:** `abort`, `problem` und `ok` von `scripts/release.sh` und `scripts/release-linux.sh` stehen in `scripts/release-common.sh` (eingebunden mit `.`). `limited` bleibt je Skript (`perl alarm` gegen `timeout`), `pid_is_ancestor` bleibt.

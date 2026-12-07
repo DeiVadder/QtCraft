@@ -286,6 +286,11 @@ public:
     QcTranslations &translations() { return m_translations; }
     /*! Returns the texts of the content by language (QcTranslations). */
     const QcTranslations &translations() const { return m_translations; }
+    /*! Returns the name of the item \a id in \a language. Precondition: isValidItem(id). */
+    QString itemLabel(QcItemId id, const QString &language) const { return translations().translate(item(id).translationKey, language); }
+    /*! Returns the name of the block of state \a id in \a language. Precondition:
+        isValidBlock(id). */
+    QString blockLabel(QcBlockId id, const QString &language) const { return translations().translate(block(id).translationKey, language); }
 
     /*! Writes the content to \a stream in the wire format of the content sync message
         (QcContentSerializer::write()). */

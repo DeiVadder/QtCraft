@@ -5,6 +5,7 @@
 
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/world/QcChunk.h"
+#include "common/world/QcGeneratorVersion.h"
 #include "worldgen/generators/QcChunkFurnishing.h"
 #include "worldgen/generators/QcLocatedPlace.h"
 #include "worldgen/strongholds/QcStrongholdBlocks.h"
@@ -33,7 +34,7 @@ class QcStrongholdGenerator
 {
 public:
     /*! The first overworld generator version with strongholds (decision E-1170). */
-    static constexpr int firstVersion = 4;
+    static constexpr int firstVersion = QcGeneratorVersion::deepWorld;
 
     /*! Generates in \a terrain, which outlives it, with the blocks of \a content; the places
         and rolls follow \a seed. */

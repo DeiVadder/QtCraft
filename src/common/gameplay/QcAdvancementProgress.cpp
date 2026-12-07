@@ -13,11 +13,7 @@
 namespace {
 
 constexpr quint16 formatVersion = 1;
-
-bool fitsName(const QString &name)
-{
-    return !name.isEmpty() && name.size() <= QcAdvancementProgress::maxNameLength;
-}
+constexpr QDataStream::Version streamVersion = QDataStream::Qt_6_8;
 
 } // namespace
 
@@ -25,7 +21,7 @@ bool QcAdvancementProgress::grant(const QString &advancement, const QString &cri
 {
     const auto it = m_done.constFind(advancement);
     const bool room = it != m_done.constEnd() ? it->size() < QcAdvancementDefinition::maxCriteria : m_done.size() < maxAdvancements;
-    if (!room || !fitsName(advancement) || !fitsName(criterion) || has(advancement, criterion)) {
+    if (!room || !qcFitsAdvancementName(advancement) || !qcFitsAdvancementName(criterion) || has(advancement, criterion)) {
         return false;
     }
     m_done[advancement].insert(criterion);
@@ -50,7 +46,7 @@ bool QcAdvancementProgress::setCriteria(const QString &advancement, const QSet<Q
         m_done.remove(advancement);
         return true;
     }
-    const bool fits = fitsName(advancement) && criteria.size() <= QcAdvancementDefinition::maxCriteria && std::ranges::all_of(criteria, fitsName);
+    const bool fits = qcFitsAdvancementName(advancement) && criteria.size() <= QcAdvancementDefinition::maxCriteria && std::ranges::all_of(criteria, qcFitsAdvancementName);
     if (!fits || (!m_done.contains(advancement) && m_done.size() >= maxAdvancements)) {
         return false;
     }
@@ -75,7 +71,7 @@ QByteArray QcAdvancementProgress::bytes() const
 {
     QByteArray bytes;
     QDataStream stream(&bytes, QIODevice::WriteOnly);
-    stream.setVersion(QDataStream::Qt_6_8);
+    stream.setVersion(streamVersion);
     stream << formatVersion << static_cast<quint32>(m_done.size());
     const QStringList names = advancements();
     for (const QString &name : names) {
@@ -89,7 +85,7 @@ QByteArray QcAdvancementProgress::bytes() const
 std::optional<QcAdvancementProgress> QcAdvancementProgress::fromBytes(const QByteArray &bytes)
 {
     QDataStream stream(bytes);
-    stream.setVersion(QDataStream::Qt_6_8);
+    stream.setVersion(streamVersion);
     quint16 version = 0;
     stream >> version;
     const std::optional<quint32> count = QcStreamLimits::readCount(stream, maxAdvancements);
@@ -102,7 +98,7 @@ std::optional<QcAdvancementProgress> QcAdvancementProgress::fromBytes(const QByt
         QString name;
         stream >> name;
         const std::optional<QStringList> criteria = QcStreamLimits::readBoundedStrings(stream, QcAdvancementDefinition::maxCriteria, maxNameLength);
-        if (stream.status() != QDataStream::Ok || !criteria || !fitsName(name) || !std::ranges::all_of(*criteria, fitsName)) {
+        if (stream.status() != QDataStream::Ok || !criteria || !qcFitsAdvancementName(name) || !std::ranges::all_of(*criteria, qcFitsAdvancementName)) {
             return std::nullopt;
         }
         progress.setCriteria(name, QSet<QString>(criteria->cbegin(), criteria->cend()));

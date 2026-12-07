@@ -50,11 +50,6 @@ QcVec3 flatTowards(const QcVec3 &from, const QcVec3 &to)
     return QcVec3{to.x - from.x, 0.0, to.z - from.z}.normalized();
 }
 
-double flatDistance(const QcVec3 &a, const QcVec3 &b)
-{
-    return std::hypot(a.x - b.x, a.z - b.z);
-}
-
 int secondsToTicks(double seconds)
 {
     return static_cast<int>(std::lround(seconds * QcPhysics::tickRate));
@@ -133,7 +128,7 @@ bool QcRammerBrain::startRam(QcCreature &mob, const QcMobDefinition &definition,
     double best = ramming.maxDistance;
     bool found = false;
     const auto consider = [&](quint32 id, bool player, const QcVec3 &feet) {
-        const double distance = flatDistance(at, feet);
+        const double distance = qcHorizontalDistance(at, feet);
         if (distance >= ramming.minDistance && distance <= best && std::abs(feet.y - at.y) < ramming.maxDistance) {
             best = distance;
             state.target = id;
@@ -217,7 +212,7 @@ bool QcRammerBrain::meetTarget(QcCreature &mob, const QcMobDefinition &definitio
     }
     const double reach = (definition.width + target->size.width) * 0.5 + 0.25;
     const bool overlapsY = target->feet.y < mob.motion.position.y + definition.height && mob.motion.position.y < target->feet.y + target->size.height;
-    if (flatDistance(mob.motion.position, target->feet) > reach || !overlapsY) {
+    if (qcHorizontalDistance(mob.motion.position, target->feet) > reach || !overlapsY) {
         return false;
     }
 

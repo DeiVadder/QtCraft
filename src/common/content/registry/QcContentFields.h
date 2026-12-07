@@ -30,6 +30,9 @@ QString invalidCategoryMessage();
 /*! Returns \a qualifiedName without its namespace (the part after the first ':'; the whole text
     when there is none). */
 QString localPart(const QString &qualifiedName);
+/*! Returns the namespace of \a qualifiedName (the part before the first ':'; the whole text when
+    there is none). */
+QString namespaceOf(const QString &qualifiedName);
 /*! Returns "<prefix>.<namespace>.<path with '/' as '.'>" for \a prefix and \a qualifiedName, the
     default translation key of a content name. */
 QString translationKey(const QString &prefix, const QString &qualifiedName);

@@ -4,6 +4,7 @@
 #include "worldgen/terrain/QcRiverPieces.h"
 
 #include "common/core/QcIntMath.h"
+#include "common/world/QcGeneratorVersion.h"
 #include "worldgen/terrain/QcNoise.h"
 
 #include <algorithm>
@@ -88,7 +89,7 @@ QcRiverPieces::QcRiverPieces(const QcRiverField &rivers)
 
 void QcRiverPieces::setVersion(int version)
 {
-    m_longest = version >= 2 ? longestVersion2 : longestVersion1;
+    m_longest = version >= QcGeneratorVersion::longRivers ? longestVersion2 : longestVersion1;
     // The answers remembered per thread belong to the instance: a new one leaves them unread.
     m_instance = nextInstance();
 }

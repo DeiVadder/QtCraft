@@ -22,6 +22,12 @@ struct QcBlockBox
     {
         return pos.x >= low.x && pos.x <= high.x && pos.y >= low.y && pos.y <= high.y && pos.z >= low.z && pos.z <= high.z;
     }
+    /*! Returns the taxicab distance from \a pos to the nearest cell of the box (0 inside). */
+    [[nodiscard]] int taxicabDistance(QcBlockPos pos) const
+    {
+        const auto axis = [](int value, int lowest, int highest) { return value < lowest ? lowest - value : (value > highest ? value - highest : 0); };
+        return axis(pos.x, low.x, high.x) + axis(pos.y, low.y, high.y) + axis(pos.z, low.z, high.z);
+    }
     /*! Returns the columns of the box. */
     [[nodiscard]] QcXzRect columns() const { return {low.x, low.z, high.x, high.z}; }
     /*! Returns whether \a other shares at least one cell with this box. */

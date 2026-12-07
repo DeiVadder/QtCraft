@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "common/content/registry/QcAdvancementNames.h"
+
 #include <QList>
 #include <QSet>
 #include <QString>
@@ -141,7 +143,7 @@ struct QcAdvancementDefinition
     /*! The most criteria, and requirement groups, an advancement may have. */
     static constexpr int maxCriteria = 32;
     /*! The longest qualified name of an advancement, its parent and its icon. */
-    static constexpr int maxNameLength = 128;
+    static constexpr int maxNameLength = qcAdvancementNameLength;
 
     /*! The qualified name (JSON \c {"name"}). */
     QString name;

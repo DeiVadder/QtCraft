@@ -3,6 +3,8 @@
 
 #include "worldgen/villages/QcWetlandPattern.h"
 
+#include "common/core/QcRandomBits.h"
+
 #include <algorithm>
 #include <cmath>
 #include <vector>
@@ -116,5 +118,5 @@ bool QcWetlandPattern::floatingPlantAt(const QcVillageStyle::Wetland &settings, 
 double QcWetlandPattern::plantDraw(int x, int z) const
 {
     const quint64 hash = qcMixSeed(qcMixSeed(m_plantSeed, static_cast<quint32>(x)), static_cast<quint32>(z));
-    return static_cast<double>(hash >> 11) * 0x1.0p-53;
+    return qcUnitDouble(hash);
 }

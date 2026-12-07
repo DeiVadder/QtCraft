@@ -3,6 +3,8 @@
 
 #include "worldgen/mineshafts/QcMineshaftDetails.h"
 
+#include "common/core/QcBlockBox.h"
+
 #include <algorithm>
 #include <array>
 #include <limits>
@@ -75,11 +77,9 @@ bool QcMineshaftDetails::isPlain(const QcMineshaftPlan &plan, const QcMineshaftP
 
 int QcMineshaftDetails::distanceToSpawners(const QList<QcMineshaftPlan::Spawner> &spawners, QcBlockPos pos)
 {
-    const auto axis = [](int value, int low, int high) { return value < low ? low - value : (value > high ? value - high : 0); };
     int nearest = std::numeric_limits<int>::max();
     for (const QcMineshaftPlan::Spawner &spawner : spawners) {
-        const int distance = axis(pos.x, spawner.areaLow.x, spawner.areaHigh.x) + axis(pos.y, spawner.areaLow.y, spawner.areaHigh.y)
-                             + axis(pos.z, spawner.areaLow.z, spawner.areaHigh.z);
+        const int distance = QcBlockBox{spawner.areaLow, spawner.areaHigh}.taxicabDistance(pos);
         nearest = std::min(nearest, distance);
     }
     return nearest;

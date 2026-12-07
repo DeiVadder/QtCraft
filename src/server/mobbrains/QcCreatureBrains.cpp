@@ -16,11 +16,6 @@
 
 namespace {
 
-double horizontalDistance(const QcVec3 &a, const QcVec3 &b)
-{
-    return std::hypot(a.x - b.x, a.z - b.z);
-}
-
 QcVec3 eyeOf(const QcCreature &mob, const QcMobDefinition &definition)
 {
     return mob.motion.position + QcVec3{0.0, definition.height * QcMobSteering::eyeShare, 0.0};
@@ -181,7 +176,7 @@ QcPhysics::Steering QcPassiveBrain::pursue(QcCreature &mob, const QcMobDefinitio
 bool QcPassiveBrain::inReach(const QcCreature &mob, const QcMobDefinition &definition, const QcVec3 &position, QcPhysics::BodySize body,
                            const QcBlockAccess &world)
 {
-    if (horizontalDistance(position, mob.motion.position) > definition.attackRange + body.width * 0.5
+    if (qcHorizontalDistance(position, mob.motion.position) > definition.attackRange + body.width * 0.5
         || std::abs(position.y - mob.motion.position.y) > QcMobSteering::verticalReach) {
         return false;
     }

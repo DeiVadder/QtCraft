@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "common/world/QcGeneratorVersion.h"
 #include "worldgen/terrain/QcDeltaSites.h"
 #include "worldgen/terrain/QcNoise.h"
 #include "worldgen/terrain/QcRiverField.h"
@@ -32,7 +33,7 @@ public:
 
     /*! Generates as generator \a version does: from version 4 on, cells far out on a fan look
         further for its site (QcDeltaSites::setWideSearch, decision E-1175). */
-    void setVersion(int version) { m_sites.setWideSearch(version >= 4); }
+    void setVersion(int version) { m_sites.setWideSearch(version >= QcGeneratorVersion::deepWorld); }
 
     /*! Returns whether a column with the value \a continent (the terrain's, before the coast's
         smoothstep) can lie in a delta at all: a band along the coasts, widened by \a pad on both

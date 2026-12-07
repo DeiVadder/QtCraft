@@ -49,7 +49,7 @@ QVariantMap QcStonecutterController::stackMap(const QString &item, int count) co
     }
     return {{u"icon"_s, QcItemIconUrls::url(item)},
             {u"count"_s, count},
-            {u"label"_s, content->translations().translate(content->item(*id).translationKey, m_settings.contentLanguage())}};
+            {u"label"_s, content->itemLabel(*id, m_settings.contentLanguage())}};
 }
 
 void QcStonecutterController::update()

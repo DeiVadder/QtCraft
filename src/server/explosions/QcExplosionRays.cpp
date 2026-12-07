@@ -4,6 +4,7 @@
 #include "server/explosions/QcExplosionRays.h"
 
 #include "common/content/blockbehaviour/QcBlastDefinition.h"
+#include "common/core/QcRandomBits.h"
 #include "common/physics/QcPhysics.h"
 #include "server/explosions/QcBlastField.h"
 
@@ -21,12 +22,9 @@ double forceOf(const QcExplosionRays::Blast &blast, QcBlockPos centre, int ray)
     quint64 h = blast.seed ^ 0x9E3779B97F4A7C15ull;
     const auto word = [](int value) { return static_cast<quint64>(static_cast<quint32>(value)); };
     for (const quint64 value : {word(centre.x), word(centre.y), word(centre.z), word(ray)}) {
-        h += value + 0x9E3779B97F4A7C15ull;
-        h = (h ^ (h >> 30)) * 0xBF58476D1CE4E5B9ull;
-        h = (h ^ (h >> 27)) * 0x94D049BB133111EBull;
-        h ^= h >> 31;
+        h = qcSplitMix64(h + value);
     }
-    const double unit = static_cast<double>(h >> 11) / static_cast<double>(1ull << 53);
+    const double unit = qcUnitDouble(h);
     return blast.power * (0.7 + 0.6 * unit);
 }
 

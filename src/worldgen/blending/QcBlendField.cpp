@@ -4,6 +4,7 @@
 #include "worldgen/blending/QcBlendField.h"
 
 #include "common/core/QcBlockPos.h"
+#include "worldgen/terrain/QcTerrainMath.h"
 
 #include <algorithm>
 #include <array>
@@ -26,8 +27,7 @@ qint64 squaredDistance(QcXzRect a, QcXzRect b)
 // The share `distance` columns from the old land, `reach` columns being all the way.
 float shareAt(double distance, int reach)
 {
-    const double t = std::clamp(distance / reach, 0.0, 1.0);
-    return static_cast<float>(t * t * (3.0 - 2.0 * t));
+    return static_cast<float>(QcTerrainMath::smoothstep(0.0, reach, distance));
 }
 
 // Whether a neighbour of `pos` is missing in `chunks`.

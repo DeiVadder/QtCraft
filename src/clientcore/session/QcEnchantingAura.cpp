@@ -4,6 +4,7 @@
 #include "clientcore/session/QcEnchantingAura.h"
 
 #include "clientcore/textures/QcRuneGlyphs.h"
+#include "common/core/QcRandomBits.h"
 #include "common/gameplay/QcEnchantingTable.h"
 #include "common/physics/QcPhysics.h"
 
@@ -20,15 +21,13 @@ quint64 hashOf(QcBlockPos pos, qint64 round, quint32 salt)
         ^ static_cast<quint64>(static_cast<qint64>(pos.y)) * 0xC2B2AE3D27D4EB4Full
         ^ static_cast<quint64>(static_cast<qint64>(pos.z)) * 0x165667B19E3779F9ull;
     h += static_cast<quint64>(round) * 0x94D049BB133111EBull + salt;
-    h = (h ^ (h >> 30)) * 0xBF58476D1CE4E5B9ull;
-    h = (h ^ (h >> 27)) * 0x94D049BB133111EBull;
-    return h ^ (h >> 31);
+    return qcMix64(h);
 }
 
 // A number in [0, 1) for `pos`, `round` and `salt`.
 double unitOf(QcBlockPos pos, qint64 round, quint32 salt)
 {
-    return static_cast<double>(hashOf(pos, round, salt) >> 11) / static_cast<double>(1ull << 53);
+    return qcUnitDouble(hashOf(pos, round, salt));
 }
 
 // The height of the book's spine above the table's feet.

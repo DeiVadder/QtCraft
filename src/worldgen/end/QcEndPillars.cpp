@@ -68,8 +68,8 @@ using Put = std::function<void(QcBlockPos, QcBlockId)>;
 // Sets the block of the world cell `at` when it lies in `chunk`.
 void setIn(QcChunk &chunk, QcBlockPos at, QcBlockId block)
 {
-    const int localX = at.x - chunk.pos().x * QcWorld::chunkSize;
-    const int localZ = at.z - chunk.pos().z * QcWorld::chunkSize;
+    const int localX = at.x - chunk.pos().blockX();
+    const int localZ = at.z - chunk.pos().blockZ();
     if (localX >= 0 && localX < QcWorld::chunkSize && localZ >= 0 && localZ < QcWorld::chunkSize && at.y >= 0 && at.y < QcWorld::worldHeight) {
         chunk.setBlock(localX, at.y, localZ, block);
     }
@@ -148,9 +148,7 @@ QList<QcBlockPos> QcEndPillars::crystals() const
 
 void QcEndPillars::build(QcChunk &chunk, const QcEndBlocks &blocks) const
 {
-    const int minX = chunk.pos().x * QcWorld::chunkSize;
-    const int minZ = chunk.pos().z * QcWorld::chunkSize;
-    const QcXzRect area{minX, minZ, minX + QcWorld::chunkSize - 1, minZ + QcWorld::chunkSize - 1};
+    const QcXzRect area = QcXzRect::ofChunk(chunk.pos());
     for (const QcEndPillar &pillar : m_pillars) {
         if (!pillar.columns().grown(cageReach).intersects(area)) {
             continue;

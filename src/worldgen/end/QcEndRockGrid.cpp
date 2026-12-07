@@ -5,6 +5,7 @@
 
 #include "common/core/QcIntMath.h"
 #include "worldgen/end/QcEndIslandField.h"
+#include "worldgen/terrain/QcTerrainMath.h"
 
 namespace {
 
@@ -12,12 +13,6 @@ constexpr int width = QcEndDensity::cellWidth;
 constexpr int height = QcEndDensity::cellHeight;
 // The density of the blocks outside the corner levels and of an empty column.
 constexpr double air = -1.0;
-
-// The value a share `t` of the way from `a` to `b`, written out so every compiler rounds alike.
-double blend(double t, double a, double b)
-{
-    return a + t * (b - a);
-}
 
 // Where the column `x` lies between the corners `x8` and `x8 + 1`: 0 to 7/8, exact.
 double shareOf(int x, int x8)
@@ -36,7 +31,7 @@ double QcEndRockColumn::densityAt(int y) const
     const int above = y - QcEndDensity::lowestY;
     const auto level = static_cast<std::size_t>(above / height);
     const double share = static_cast<double>(above % height) / height;
-    return blend(share, (*corners)[level], (*corners)[level + 1]);
+    return QcTerrainMath::lerp(share, (*corners)[level], (*corners)[level + 1]);
 }
 
 std::optional<QcEndColumn> QcEndRockColumn::topRun() const
@@ -100,9 +95,9 @@ QcEndRockColumn QcEndRockGrid::columnAt(int x, int z) const
     const QcEndDensity::Levels &southEast = corner(x8 + 1, z8 + 1);
     QcEndDensity::Levels levels{};
     for (std::size_t i = 0; i < levels.size(); ++i) {
-        const double north = blend(tx, northWest[i], northEast[i]);
-        const double south = blend(tx, southWest[i], southEast[i]);
-        levels[i] = blend(tz, north, south);
+        const double north = QcTerrainMath::lerp(tx, northWest[i], northEast[i]);
+        const double south = QcTerrainMath::lerp(tx, southWest[i], southEast[i]);
+        levels[i] = QcTerrainMath::lerp(tz, north, south);
     }
     return QcEndRockColumn(levels);
 }

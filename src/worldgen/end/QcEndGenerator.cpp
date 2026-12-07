@@ -11,7 +11,7 @@ namespace {
 
 quint64 endSeed(qint64 seed)
 {
-    return qcMixSeed(static_cast<quint64>(seed), qcNameSalt(u"qtcraft:end"_s));
+    return qcDimensionSeed(seed, u"qtcraft:end"_s);
 }
 
 // Where the first house of a demonstration world's end city stands: south of the arrival, on the

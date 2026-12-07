@@ -20,27 +20,27 @@ bool QcChunkCanvas::holds(QcBlockPos cell) const
 
 bool QcChunkCanvas::reaches(const QcBlockBox &box) const
 {
-    const int x = m_chunk.pos().x * QcWorld::chunkSize;
-    const int z = m_chunk.pos().z * QcWorld::chunkSize;
+    const int x = m_chunk.pos().blockX();
+    const int z = m_chunk.pos().blockZ();
     return box.low.x < x + QcWorld::chunkSize && box.high.x >= x && box.low.z < z + QcWorld::chunkSize && box.high.z >= z;
 }
 
 QcBlockId QcChunkCanvas::at(QcBlockPos cell) const
 {
-    return m_chunk.block(cell.x - m_chunk.pos().x * QcWorld::chunkSize, cell.y, cell.z - m_chunk.pos().z * QcWorld::chunkSize);
+    return m_chunk.block(cell.x - m_chunk.pos().blockX(), cell.y, cell.z - m_chunk.pos().blockZ());
 }
 
 void QcChunkCanvas::set(QcBlockPos cell, QcBlockId block)
 {
     if (holds(cell)) {
-        m_chunk.setBlock(cell.x - m_chunk.pos().x * QcWorld::chunkSize, cell.y, cell.z - m_chunk.pos().z * QcWorld::chunkSize, block);
+        m_chunk.setBlock(cell.x - m_chunk.pos().blockX(), cell.y, cell.z - m_chunk.pos().blockZ(), block);
     }
 }
 
 QcBlockBox QcChunkCanvas::clipped(const QcBlockBox &box) const
 {
-    const int x = m_chunk.pos().x * QcWorld::chunkSize;
-    const int z = m_chunk.pos().z * QcWorld::chunkSize;
+    const int x = m_chunk.pos().blockX();
+    const int z = m_chunk.pos().blockZ();
     return {{std::max(box.low.x, x), std::max(box.low.y, 0), std::max(box.low.z, z)},
             {std::min(box.high.x, x + QcWorld::chunkSize - 1), std::min(box.high.y, QcWorld::worldHeight - 1), std::min(box.high.z, z + QcWorld::chunkSize - 1)}};
 }

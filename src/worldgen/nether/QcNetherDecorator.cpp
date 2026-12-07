@@ -78,8 +78,8 @@ double QcNetherDecorator::patchRoll(const QcNetherDefinitions::Biome &biome, int
 
 void QcNetherDecorator::groundColumn(QcChunk &chunk, int localX, int localZ) const
 {
-    const int worldX = chunk.pos().x * QcWorld::chunkSize + localX;
-    const int worldZ = chunk.pos().z * QcWorld::chunkSize + localZ;
+    const int worldX = chunk.pos().blockX() + localX;
+    const int worldZ = chunk.pos().blockZ() + localZ;
     const QcNetherDefinitions::Biome &biome = m_definitions.biomes[m_terrain.biomeAt(worldX, worldZ)];
     if (biome.surface == m_definitions.filler && biome.patches.isEmpty()) {
         return;
@@ -108,8 +108,8 @@ void QcNetherDecorator::groundColumn(QcChunk &chunk, int localX, int localZ) con
 
 void QcNetherDecorator::shoreColumn(QcChunk &chunk, int localX, int localZ) const
 {
-    const int worldX = chunk.pos().x * QcWorld::chunkSize + localX;
-    const int worldZ = chunk.pos().z * QcWorld::chunkSize + localZ;
+    const int worldX = chunk.pos().blockX() + localX;
+    const int worldZ = chunk.pos().blockZ() + localZ;
     const int level = m_definitions.settings.liquidLevel;
     for (const QcNetherDefinitions::Shore &shore : m_definitions.shores) {
         if (shore.noise.fractal2(worldX / shore.scale, worldZ / shore.scale, 2) <= shore.threshold) {

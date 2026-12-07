@@ -81,8 +81,8 @@ void QcNetherGrowth::growFungi(QcChunk &chunk) const
 
 void QcNetherGrowth::growFungiOf(QcChunk &chunk, const QcNetherDefinitions::Fungus &fungus, qsizetype biome) const
 {
-    const int startX = chunk.pos().x * QcWorld::chunkSize;
-    const int startZ = chunk.pos().z * QcWorld::chunkSize;
+    const int startX = chunk.pos().blockX();
+    const int startZ = chunk.pos().blockZ();
     const int reach = QcTreeShape::reach(fungus.params);
     for (int z = startZ - reach; z < startZ + QcWorld::chunkSize + reach; ++z) {
         for (int x = startX - reach; x < startX + QcWorld::chunkSize + reach; ++x) {

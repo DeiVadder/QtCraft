@@ -42,7 +42,7 @@ QString QcBeaconController::paymentItems() const
     for (qsizetype index = 1; index <= content->itemCount(); ++index) {
         const auto id = static_cast<QcItemId>(index);
         if (QcBeacon::isPayment(*content, id)) {
-            names.append(content->translations().translate(content->item(id).translationKey, m_settings.contentLanguage()));
+            names.append(content->itemLabel(id, m_settings.contentLanguage()));
         }
     }
     return names.join(u", "_s);

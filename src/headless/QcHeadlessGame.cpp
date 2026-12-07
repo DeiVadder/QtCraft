@@ -8,6 +8,7 @@
 #include "clientcore/debug/QcDebugJson.h"
 #include "clientcore/debug/QcStatsLog.h"
 #include "clientcore/session/QcClientSession.h"
+#include "common/content/registry/QcContentNames.h"
 #include "common/core/QcConsole.h"
 #include "common/diagnostics/QcDiagnosticsSession.h"
 #include "common/diagnostics/QcHealthLog.h"
@@ -638,7 +639,7 @@ QJsonObject QcHeadlessGame::handbookCommand(const QJsonObject &request)
         // An entry id ("block:qtcraft:stone") or a content name ("stone", "qtcraft:zombie").
         QString id = request.value(u"entry"_s).toString();
         const QcHandbookEntry *entry = book.entry(id);
-        const QString name = id.contains(u':') ? id : u"qtcraft:"_s + id;
+        const QString name = QcContentNames::withNamespace(id);
         for (const QString &prefix : {u"block:"_s, u"item:"_s, u"mob:"_s, u"biome:"_s, u"chapter:"_s, u"tag:"_s, u"feature:"_s, u"ore:"_s}) {
             if (entry) {
                 break;

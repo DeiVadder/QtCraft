@@ -5,6 +5,7 @@
 
 #include "common/content/registry/QcContentNames.h"
 #include "common/content/registry/QcJsonFieldReader.h"
+#include "common/core/QcBlockFace.h"
 
 #include <array>
 #include <utility>
@@ -66,7 +67,7 @@ bool hasValues(const QcBlockDefinition &block, const QString &property, const QS
 }
 
 const QStringList booleans{u"false"_s, u"true"_s};
-const QStringList horizontal{u"north"_s, u"east"_s, u"south"_s, u"west"_s};
+const QStringList horizontal(qcHorizontalFaceNameStrings().begin(), qcHorizontalFaceNameStrings().end());
 const QStringList allSides{u"north"_s, u"east"_s, u"south"_s, u"west"_s, u"up"_s, u"down"_s};
 
 QStringList powerValues()

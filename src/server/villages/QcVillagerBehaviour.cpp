@@ -28,11 +28,6 @@ QcVec3 centreOf(QcBlockPos cell)
     return {cell.x + 0.5, static_cast<double>(cell.y), cell.z + 0.5};
 }
 
-double horizontalDistance(const QcVec3 &a, const QcVec3 &b)
-{
-    return std::hypot(a.x - b.x, a.z - b.z);
-}
-
 // Legs along the roads of a villager's village (QcMobLegs); none without one. The plan is looked up
 // only when a leg is asked for.
 class VillageRoutes : public QcMobLegs::Routes
@@ -392,7 +387,7 @@ QcPhysics::Steering QcVillagerBehaviour::walk(QcCreature &mob, const QcMobDefini
     if (mob.fleeTimer > 0.0) {
         // Home when it has one and is not there yet, otherwise away from the danger.
         speed = definition.chaseSpeed;
-        if (villager.home && horizontalDistance(mob.motion.position, centreOf(*villager.home)) > reach) {
+        if (villager.home && qcHorizontalDistance(mob.motion.position, centreOf(*villager.home)) > reach) {
             const QcBlockPos cell = legTowards(mob, *villager.home, context);
             QcMobNavigator::setGoal(mob, QcMobPath::Purpose::Flee, centreOf(cell), 1);
         } else if (!villager.home) {
@@ -447,7 +442,7 @@ void QcVillagerBehaviour::arrive(QcCreature &mob, const Context &context)
         return;
     }
     const QcBlockPos target = *villager.target;
-    const double distance = horizontalDistance(mob.motion.position, centreOf(target));
+    const double distance = qcHorizontalDistance(mob.motion.position, centreOf(target));
     const bool level = std::abs(mob.motion.position.y - target.y) <= 1.5;
     const bool there = distance <= reach && level;
     if (villager.strolling) {

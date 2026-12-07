@@ -3,6 +3,8 @@
 
 #include "worldgen/showcase/QcShowcaseCategories.h"
 
+#include "common/content/registry/QcContentFields.h"
+
 #include <algorithm>
 #include <functional>
 
@@ -61,7 +63,7 @@ bool matches(const QcShowcaseMatch &match, const QcBlockDefinition &block)
         return false;
     }
 
-    const QString path = block.name.mid(block.name.indexOf(u':') + 1);
+    const QString path = QcContentFields::localPart(block.name);
     return anyHolds(match.render, [&block](const QString &layer) { return layer == renderName(block.renderLayer); })
            && anyHolds(match.tools, [&block](const QString &tool) { return tool == block.tool; })
            && anyHolds(match.nameContains, [&path](const QString &part) { return path.contains(part); });

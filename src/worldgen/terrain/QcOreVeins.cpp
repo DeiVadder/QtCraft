@@ -3,6 +3,7 @@
 
 #include "worldgen/terrain/QcOreVeins.h"
 
+#include "common/world/QcGeneratorVersion.h"
 #include "worldgen/terrain/QcNoise.h"
 #include "worldgen/terrain/QcTerrainColumnGrid.h"
 
@@ -83,8 +84,8 @@ bool discards(const QcChunk &chunk, const QcTerrainDefinitions::Ore &ore, QcBloc
     if (ore.hidden) {
         return true;
     }
-    const int x = chunk.pos().x * QcWorld::chunkSize + cell.x;
-    const int z = chunk.pos().z * QcWorld::chunkSize + cell.z;
+    const int x = chunk.pos().blockX() + cell.x;
+    const int z = chunk.pos().blockZ() + cell.z;
     return qcPositionRandom(qcMixSeed(ore.seed, 0xd15c), x, cell.y, z) < ore.discardOnAir;
 }
 
@@ -123,7 +124,7 @@ void placeAll(QcChunk &chunk, const QList<QcTerrainDefinitions::Ore> &ores, cons
 {
     const QcChunkPos pos = chunk.pos();
     for (const QcTerrainDefinitions::Ore &ore : ores) {
-        if (version < ore.firstVersion || (ore.lastVersion > 0 && version > ore.lastVersion) || !chunkGets(ore, pos)) {
+        if (!QcGeneratorVersion::inRange(version, ore.firstVersion, ore.lastVersion) || !chunkGets(ore, pos)) {
             continue;
         }
         for (int vein = 0; vein < ore.veins; ++vein) {

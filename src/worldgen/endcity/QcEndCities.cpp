@@ -41,12 +41,6 @@ constexpr int deckMargin = 3;
 constexpr int demonstrationShipGap = 6;
 constexpr int demonstrationShipRise = 2;
 
-// The part of `a` inside `b` (they intersect).
-QcXzRect within(QcXzRect a, QcXzRect b)
-{
-    return {std::max(a.minX, b.minX), std::max(a.minZ, b.minZ), std::min(a.maxX, b.maxX), std::min(a.maxZ, b.maxZ)};
-}
-
 // Whether a demonstration city of `plan` is small enough, has a fat tower with its chests and
 // keeps clear of `keepClear`.
 bool fitsAsDemonstration(const Plan &plan, QcXzRect keepClear)
@@ -201,7 +195,7 @@ std::shared_ptr<const QcEndCityPlan> QcEndCities::planAt(QcBlockPos start, int t
     for (const QcEndCityPiece &piece : std::as_const(plan->pieces)) {
         const QcXzRect columns = piece.box().columns();
         if (columns.intersects(plan->reach)) {
-            plan->bounds = plan->bounds.united(within(columns, plan->reach));
+            plan->bounds = plan->bounds.united(columns.intersected(plan->reach));
         }
         if (std::optional<QcStructurePlacement> placement = templates().placementOf(piece)) {
             addPlacement(*plan, std::move(*placement));

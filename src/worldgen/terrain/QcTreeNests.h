@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "common/world/QcGeneratorVersion.h"
 #include "worldgen/terrain/QcTreeShape.h"
 
 #include <optional>
@@ -21,7 +22,7 @@ namespace QcTreeNests {
 inline constexpr double saplingChance = 0.05;
 
 /*! The first world generator version whose trees get nests (decision E-922). */
-inline constexpr int firstVersion = 4;
+inline constexpr int firstVersion = QcGeneratorVersion::deepWorld;
 
 /*! Returns whether the tree of the feature with \a featureSeed on \a base gets its nest, with the
     biome's \a chance; the roll is the tree's own, apart from the rolls of its shape. */

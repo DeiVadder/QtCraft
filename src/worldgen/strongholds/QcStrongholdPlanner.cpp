@@ -3,6 +3,7 @@
 
 #include "worldgen/strongholds/QcStrongholdPlanner.h"
 
+#include "common/core/QcRandomBits.h"
 #include "common/core/QcWorldConstants.h"
 #include "worldgen/strongholds/QcStrongholdRooms.h"
 #include "worldgen/terrain/QcNoise.h"
@@ -54,23 +55,15 @@ class Rolls
 {
 public:
     explicit Rolls(quint64 seed)
-        : m_state(seed)
+        : m_random{seed}
     {
     }
 
-    [[nodiscard]] double next()
-    {
-        m_state += 0x9e3779b97f4a7c15ULL;
-        quint64 z = m_state;
-        z = (z ^ (z >> 30U)) * 0xbf58476d1ce4e5b9ULL;
-        z = (z ^ (z >> 27U)) * 0x94d049bb133111ebULL;
-        z ^= z >> 31U;
-        return static_cast<double>(z >> 11U) / 9007199254740992.0;
-    }
+    [[nodiscard]] double next() { return qcUnitDouble(m_random.next()); }
     [[nodiscard]] int below(qsizetype count) { return std::min(static_cast<int>(next() * static_cast<double>(count)), static_cast<int>(count) - 1); }
 
 private:
-    quint64 m_state = 0;
+    QcSplitMix64 m_random;
 };
 
 // A doorway a further piece may lead on from: the piece and exit it leaves, the middle lowest

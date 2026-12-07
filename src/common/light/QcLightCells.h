@@ -14,7 +14,7 @@
 namespace QcLightCells {
 
 /*! The four faces that lead to the neighbour columns. */
-inline constexpr std::array horizontalFaces{QcBlockFace::North, QcBlockFace::East, QcBlockFace::South, QcBlockFace::West};
+inline constexpr std::array horizontalFaces = qcHorizontalFaces;
 
 /*! Returns the chunk coordinate of the block coordinate \a block (rounding down for negative
     blocks). */

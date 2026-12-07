@@ -11,8 +11,6 @@
 
 namespace {
 
-// The sides in the order the role model draws them from (Direction.Plane.HORIZONTAL).
-constexpr std::array<QcBlockFace, 4> sides{QcBlockFace::North, QcBlockFace::East, QcBlockFace::South, QcBlockFace::West};
 // The branches a flower or a storey of a generated plant tries at most, before the bonus of the
 // ground or the first storey (the role model's nextInt(4)).
 constexpr int branchChoices = 4;
@@ -28,7 +26,7 @@ constexpr int floatingChoices = 4;
 
 QcBlockFace drawnSide(const QcChorusSketch::Draw &draw)
 {
-    return sides[static_cast<std::size_t>(draw(static_cast<int>(sides.size())))];
+    return qcHorizontalFaces[static_cast<std::size_t>(draw(static_cast<int>(qcHorizontalFaces.size())))];
 }
 
 } // namespace
@@ -58,7 +56,7 @@ void QcChorusSketch::place(QcBlockPos pos, Cell cell, int age)
 
 bool QcChorusSketch::emptyAround(QcBlockPos pos, std::optional<QcBlockFace> except) const
 {
-    for (const QcBlockFace face : sides) {
+    for (const QcBlockFace face : qcHorizontalFaces) {
         if (face != except && at(qcNeighbour(pos, face)) != Cell::Empty) {
             return false;
         }

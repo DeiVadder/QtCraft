@@ -108,8 +108,8 @@ const QcVegetationTable::Plant *QcVegetationPatchPlacer::plantOf(const Patch &pa
 void QcVegetationPatchPlacer::place(QcChunk &chunk, const QcTerrainColumnGrid &columns, const QList<bool> &carved,
                                     const ColumnFilter &allowed) const
 {
-    const int baseX = chunk.pos().x * QcWorld::chunkSize;
-    const int baseZ = chunk.pos().z * QcWorld::chunkSize;
+    const int baseX = chunk.pos().blockX();
+    const int baseZ = chunk.pos().blockZ();
     const QList<Patch> patches = patchesNear(chunk.pos());
     for (const Patch &patch : patches) {
         const QcVegetationTable::Plant *chosen = plantOf(patch);

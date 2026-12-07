@@ -5,6 +5,7 @@
 
 #include "common/content/worldgen/QcDimensionDefinition.h"
 #include "common/core/QcDataRoot.h"
+#include "common/core/QcRandomBits.h"
 #include "server/storage/QcWorldStorage.h"
 
 #include <QDir>
@@ -56,12 +57,7 @@ qint64 QcWorldLibrary::seedFromText(const QString &text)
     if (ok) {
         return number;
     }
-    quint64 hash = 14695981039346656037ull;
-    for (const QChar c : text) {
-        hash ^= c.unicode();
-        hash *= 1099511628211ull;
-    }
-    return static_cast<qint64>(hash);
+    return static_cast<qint64>(qcFnv1aUtf16(text));
 }
 
 QString QcWorldLibrary::directoryOf(const QString &folder) const

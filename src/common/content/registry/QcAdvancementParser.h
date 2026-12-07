@@ -27,8 +27,6 @@ namespace QcAdvancementParser {
 /*! Returns the trigger named \a text ("item_obtained", "block_broken", …); none for an unknown
     name. */
 [[nodiscard]] std::optional<QcAdvancementTrigger> triggerOf(const QString &text);
-/*! Returns the JSON name of \a trigger, the inverse of triggerOf(). */
-[[nodiscard]] QString triggerName(QcAdvancementTrigger trigger);
 /*! Returns the JSON name of \a frame: "task", "goal" or "challenge". */
 [[nodiscard]] QString frameName(QcAdvancementFrame frame);
 

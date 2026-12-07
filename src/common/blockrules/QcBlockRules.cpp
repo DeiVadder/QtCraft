@@ -21,8 +21,6 @@ namespace QcBlockRules {
 
 namespace {
 
-constexpr std::array<QcBlockFace, 4> horizontal = {QcBlockFace::North, QcBlockFace::East, QcBlockFace::South, QcBlockFace::West};
-
 bool hasProperty(const QcContentRegistry &content, QcBlockId id, const QString &property)
 {
     return content.block(id).property(property) != nullptr;
@@ -162,14 +160,14 @@ bool connectsTo(const QcBlockAccess &world, const QcBlockDefinition &self, QcBlo
 
 QcBlockFace rightOf(QcBlockFace face)
 {
-    const auto it = std::ranges::find(horizontal, face);
-    return it == horizontal.end() ? face : horizontal[static_cast<std::size_t>((it - horizontal.begin() + 1) % std::ssize(horizontal))];
+    const auto it = std::ranges::find(qcHorizontalFaces, face);
+    return it == qcHorizontalFaces.end() ? face : qcHorizontalFaces[static_cast<std::size_t>((it - qcHorizontalFaces.begin() + 1) % std::ssize(qcHorizontalFaces))];
 }
 
 QString lookDirection(float yaw)
 {
     const int quarter = static_cast<int>(std::lround(static_cast<double>(yaw) / 90.0)) % 4;
-    return faceName(horizontal[static_cast<std::size_t>((quarter + 4) % 4)]);
+    return faceName(qcHorizontalFaces[static_cast<std::size_t>((quarter + 4) % 4)]);
 }
 
 QString faceName(QcBlockFace face)
@@ -191,11 +189,6 @@ QString faceName(QcBlockFace face)
     return {};
 }
 
-QcBlockFace opposite(QcBlockFace face)
-{
-    return qcOppositeFace(face);
-}
-
 namespace {
 
 // The facing value a block placed while looking along `yaw` and `pitch` against the clicked `face`
@@ -206,14 +199,14 @@ QString facingFor(const QcBlockDefinition &definition, float yaw, float pitch, Q
     if (definition.facingRule == QcFacingRule::Against) {
         // Against the clicked block on a side face, else where the player looks (decision E-755).
         const bool side = face != QcBlockFace::Up && face != QcBlockFace::Down;
-        return side ? faceName(opposite(face)) : lookDirection(yaw);
+        return side ? faceName(qcOppositeFace(face)) : lookDirection(yaw);
     }
     if (definition.facingRule == QcFacingRule::Out) {
         return faceName(face);
     }
     if (definition.facingRule == QcFacingRule::Into) {
         // Into the clicked block; where that is not allowed (a hopper under a ceiling), down.
-        const QString into = faceName(opposite(face));
+        const QString into = faceName(qcOppositeFace(face));
         return facing && facing->values.contains(into) ? into : u"down"_s;
     }
 
@@ -225,7 +218,7 @@ QString facingFor(const QcBlockDefinition &definition, float yaw, float pitch, Q
 
     const QString look = lookDirection(yaw);
     const QcBlockFace lookFace = faceFromName(look).value_or(QcBlockFace::North);
-    return definition.facingRule == QcFacingRule::Toward ? faceName(opposite(lookFace)) : look;
+    return definition.facingRule == QcFacingRule::Toward ? faceName(qcOppositeFace(lookFace)) : look;
 }
 
 // What placing a slab or a vertical slab does before the other rules: it doubles one up, a slab of
@@ -301,7 +294,7 @@ std::optional<QcPlacedBlock> addedAmount(const QcBlockAccess &world, QcBlockId s
 
     if (oriented && hasProperty(content, *oriented, u"attach"_s)) {
         // Towards the block the new one hangs on: the clicked block.
-        const QcBlockFace towards = opposite(face);
+        const QcBlockFace towards = qcOppositeFace(face);
         const QString attach = towards == QcBlockFace::Down ? u"floor"_s : (towards == QcBlockFace::Up ? u"ceiling"_s : faceName(towards));
         oriented = assigned(content, *oriented, u"attach"_s, attach);
     }
@@ -378,7 +371,7 @@ bool belowSupported(const QcBlockAccess &world, QcBlockPos pos, QcBlockId id)
     }
 
     // The liquid has to touch the ground block from a side (water next to the sand of a cane).
-    return std::ranges::any_of(horizontal, [&](QcBlockFace face) {
+    return std::ranges::any_of(qcHorizontalFaces, [&](QcBlockFace face) {
         const std::optional<QcBlockId> side = world.blockAt(qcNeighbour(below, face));
         return !side || (content.isValidBlock(*side) && content.block(*side).name == definition.groundLiquid);
     });
@@ -446,7 +439,7 @@ bool pairSupported(const QcBlockAccess &world, QcBlockPos pos, QcBlockId id)
     // An end rod clicked on the end of one facing the same way points back at it (decision E-1363).
     if (definition.facingRule == QcFacingRule::Out && !intoClicked && clickedBlock && content.isValidBlock(*clickedBlock)
         && content.isSameBlock(*clickedBlock, block) && content.property(*clickedBlock, u"facing"_s) == facing) {
-        facing = faceName(opposite(face));
+        facing = faceName(qcOppositeFace(face));
     }
     std::optional<QcBlockId> oriented = orientedState(content, state, facing, face, upper);
     if (oriented) {
@@ -505,9 +498,9 @@ QcBlockId connectedState(const QcBlockAccess &world, QcBlockPos pos, QcBlockId i
 
     QcBlockId state = id;
     std::array<bool, 4> connected{};
-    for (std::size_t i = 0; i < horizontal.size(); ++i) {
-        const QcBlockPos neighbour = qcNeighbour(pos, horizontal[i]);
-        const QString side = faceName(horizontal[i]);
+    for (std::size_t i = 0; i < qcHorizontalFaces.size(); ++i) {
+        const QcBlockPos neighbour = qcNeighbour(pos, qcHorizontalFaces[i]);
+        const QString side = faceName(qcHorizontalFaces[i]);
         // Towards an unloaded chunk the side stays as it is; loading the chunk updates it.
         connected[i] = world.blockAt(neighbour) ? connectsTo(world, definition, neighbour) : content.property(id, side) == u"true"_s;
         state = assigned(content, state, side, connected[i] ? u"true"_s : u"false"_s).value_or(state);
@@ -556,13 +549,13 @@ bool isSupported(const QcBlockAccess &world, QcBlockPos pos, QcBlockId id)
         // E-1526).
         const std::optional<QcBlockFace> facing = faceFromName(content.property(id, u"facing"_s));
         const bool attaches = hasProperty(content, id, u"attach"_s);
-        const std::optional<QcBlockFace> towards = attaches || !facing ? faceFromName(content.property(id, u"attach"_s)) : opposite(*facing);
+        const std::optional<QcBlockFace> towards = attaches || !facing ? faceFromName(content.property(id, u"attach"_s)) : qcOppositeFace(*facing);
         if (!towards) {
             return true;
         }
 
         const QcBlockPos holder = qcNeighbour(pos, *towards);
-        return !world.blockAt(holder) || holdsAttached(world, holder, opposite(*towards), id);
+        return !world.blockAt(holder) || holdsAttached(world, holder, qcOppositeFace(*towards), id);
     }
     case QcBlockSupport::Portal:
         return QcPortalShapes::isHeld(world, pos, id);

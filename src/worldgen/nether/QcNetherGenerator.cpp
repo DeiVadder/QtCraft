@@ -24,7 +24,7 @@ constexpr QStringView locatableBastion = u"bastion";
 
 quint64 netherSeed(qint64 seed)
 {
-    return qcMixSeed(static_cast<quint64>(seed), qcNameSalt(u"qtcraft:nether"_s));
+    return qcDimensionSeed(seed, u"qtcraft:nether"_s);
 }
 
 } // namespace

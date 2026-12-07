@@ -121,8 +121,8 @@ void QcNetherStructures::prepare(QcChunk &chunk, const QcStructurePlacement &pla
     const QcBlockPos origin = plan.origin();
     for (int z = 0; z < QcWorld::chunkSize; ++z) {
         for (int x = 0; x < QcWorld::chunkSize; ++x) {
-            const int worldX = chunk.pos().x * QcWorld::chunkSize + x;
-            const int worldZ = chunk.pos().z * QcWorld::chunkSize + z;
+            const int worldX = chunk.pos().blockX() + x;
+            const int worldZ = chunk.pos().blockZ() + z;
             if (worldX < origin.x || worldX >= origin.x + plan.sizeX() || worldZ < origin.z || worldZ >= origin.z + plan.sizeZ()) {
                 continue;
             }

@@ -3,6 +3,7 @@
 
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
+#include "common/world/QcGeneratorVersion.h"
 #include "worldgen/caves/QcAzaleaRoots.h"
 #include "worldgen/caves/QcCaveBiomes.h"
 #include "worldgen/caves/QcCaveDecorator.h"
@@ -156,11 +157,11 @@ QcTerrainGenerator::~QcTerrainGenerator() = default;
 void QcTerrainGenerator::setVersion(int version)
 {
     QcWorldGenerator::setVersion(version);
-    m_rivers.setSmoothRings(version >= 2);
+    m_rivers.setSmoothRings(version >= QcGeneratorVersion::longRivers);
     m_riverPieces.setVersion(version);
     m_deltas.setVersion(version);
-    m_climate.setRuggednessSharpness(version >= 4 ? QcTerrainClimate::sharpnessVersion4 : QcTerrainClimate::sharpnessVersion1);
-    m_valleys.setEnabled(version >= 4);
+    m_climate.setRuggednessSharpness(version >= QcGeneratorVersion::deepWorld ? QcTerrainClimate::sharpnessVersion4 : QcTerrainClimate::sharpnessVersion1);
+    m_valleys.setEnabled(version >= QcGeneratorVersion::deepWorld);
     m_definitions.setVersion(version);
     m_caves.setVersion(version);
     m_deepRock.setVersion(version);
@@ -415,8 +416,8 @@ void QcTerrainGenerator::fillColumn(QcChunk &chunk, int localX, int localZ, cons
     const QcBlockId stone = m_definitions.stone;
     const QcBlockId bedrock = m_definitions.bedrock;
     const int bedrockLayers = m_definitions.bedrockLayers;
-    const int worldX = chunk.pos().x * QcWorld::chunkSize + localX;
-    const int worldZ = chunk.pos().z * QcWorld::chunkSize + localZ;
+    const int worldX = chunk.pos().blockX() + localX;
+    const int worldZ = chunk.pos().blockZ() + localZ;
     const QcBlockId surface = m_ground.surface(column, worldX, worldZ);
     const QcBlockId subsurface = m_ground.subsurface(column, surface);
     const int patchDepth = m_ground.patchDepth(column, surface);
@@ -530,8 +531,8 @@ void QcTerrainGenerator::placeFeatureInColumn(QcChunk &chunk, const QcTerrainCol
     }
 
     const Feature &feature = m_definitions.features[*featureIndex];
-    const int baseX = chunk.pos().x * QcWorld::chunkSize;
-    const int baseZ = chunk.pos().z * QcWorld::chunkSize;
+    const int baseX = chunk.pos().blockX();
+    const int baseZ = chunk.pos().blockZ();
     const auto waterBeside = [&] {
         return columns.at(x + 1, z).height - 1 < seaLevel() || columns.at(x - 1, z).height - 1 < seaLevel()
                || columns.at(x, z + 1).height - 1 < seaLevel() || columns.at(x, z - 1).height - 1 < seaLevel();
@@ -569,8 +570,8 @@ void QcTerrainGenerator::placeFeatureInColumn(QcChunk &chunk, const QcTerrainCol
 
 void QcTerrainGenerator::placeFeatureOnWater(QcChunk &chunk, const Column &column, const QList<bool> &carved, int x, int z) const
 {
-    const int localX = x - chunk.pos().x * QcWorld::chunkSize;
-    const int localZ = z - chunk.pos().z * QcWorld::chunkSize;
+    const int localX = x - chunk.pos().blockX();
+    const int localZ = z - chunk.pos().blockZ();
     if (localX < 0 || localX >= QcWorld::chunkSize || localZ < 0 || localZ >= QcWorld::chunkSize) {
         return;
     }
@@ -596,8 +597,8 @@ void QcTerrainGenerator::placeFeatureOnWater(QcChunk &chunk, const Column &colum
 void QcTerrainGenerator::placeFeatures(QcChunk &chunk, const QcTerrainColumnGrid &columns, const QList<bool> &carved,
                                        const QcVillagePlan *village, const QList<QcXzRect> &structures) const
 {
-    const int baseX = chunk.pos().x * QcWorld::chunkSize;
-    const int baseZ = chunk.pos().z * QcWorld::chunkSize;
+    const int baseX = chunk.pos().blockX();
+    const int baseZ = chunk.pos().blockZ();
     // Trees reach featureMargin blocks from their trunk: none grows into a village, nor into a
     // surface structure, where it would be cut or left floating.
     const auto allowed = [&](int x, int z) {
@@ -625,8 +626,7 @@ QList<QcXzRect> QcTerrainGenerator::structureFootprintsNear(QcChunkPos pos, int 
     }
     // A lake lies inside its chunk: the chunks within the margin.
     const int reach = (margin + QcWorld::chunkSize - 1) / QcWorld::chunkSize;
-    const QcXzRect area{pos.x * QcWorld::chunkSize, pos.z * QcWorld::chunkSize, pos.x * QcWorld::chunkSize + QcWorld::chunkSize - 1,
-                                      pos.z * QcWorld::chunkSize + QcWorld::chunkSize - 1};
+    const QcXzRect area = QcXzRect::ofChunk(pos);
     for (int dz = -reach; dz <= reach; ++dz) {
         for (int dx = -reach; dx <= reach; ++dx) {
             if (const std::optional<QcSurfaceLakes::Site> lake = lakeIn({pos.x + dx, pos.z + dz}); lake && lake->footprint.intersects(area, margin)) {

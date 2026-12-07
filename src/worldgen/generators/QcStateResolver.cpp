@@ -3,6 +3,8 @@
 
 #include "worldgen/generators/QcStateResolver.h"
 
+#include "common/core/QcBlockFace.h"
+
 #include <utility>
 
 using namespace Qt::StringLiterals;
@@ -26,10 +28,20 @@ QcBlockId QcStateResolver::state(const QString &name)
 
 std::array<QcBlockId, 4> QcStateResolver::facing(const QString &name, const QString &others)
 {
-    static constexpr std::array<const char *, 4> sides{"north", "east", "south", "west"};
+    const std::array<QString, 4> &sides = qcHorizontalFaceNameStrings();
     std::array<QcBlockId, 4> states{};
     for (std::size_t i = 0; i < sides.size(); ++i) {
-        states[i] = state(name + u"[facing="_s + QString::fromLatin1(sides[i]) + others + u']');
+        states[i] = state(name + u"[facing="_s + sides[i] + others + u']');
+    }
+    return states;
+}
+
+std::array<QcBlockId, 4> QcStateResolver::bySide(const QString &name, const QString &property)
+{
+    const std::array<QString, 4> &sides = qcHorizontalFaceNameStrings();
+    std::array<QcBlockId, 4> states{};
+    for (std::size_t i = 0; i < sides.size(); ++i) {
+        states[i] = state(u"%1[%2=%3]"_s.arg(name, property, sides[i]));
     }
     return states;
 }

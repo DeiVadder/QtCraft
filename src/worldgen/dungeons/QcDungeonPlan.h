@@ -5,6 +5,7 @@
 
 #include "common/content/blocks/QcBlockDefinition.h"
 #include "common/content/blocks/QcPlacedBlock.h"
+#include "common/core/QcBlockBox.h"
 #include "common/core/QcBlockPos.h"
 #include "common/core/QcXzRect.h"
 
@@ -87,9 +88,5 @@ struct QcDungeonPlan
         }
     }
     /*! Returns the taxicab distance from \a pos to the nearest cell of the spawn area. */
-    int distanceToArea(QcBlockPos pos) const
-    {
-        const auto axis = [](int value, int low, int high) { return value < low ? low - value : (value > high ? value - high : 0); };
-        return axis(pos.x, areaLow.x, areaHigh.x) + axis(pos.y, areaLow.y, areaHigh.y) + axis(pos.z, areaLow.z, areaHigh.z);
-    }
+    int distanceToArea(QcBlockPos pos) const { return QcBlockBox{areaLow, areaHigh}.taxicabDistance(pos); }
 };

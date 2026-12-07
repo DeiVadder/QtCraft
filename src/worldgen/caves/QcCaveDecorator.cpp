@@ -4,6 +4,7 @@
 #include "worldgen/caves/QcCaveDecorator.h"
 
 #include "common/content/registry/QcContentRegistry.h"
+#include "common/core/QcBlockFace.h"
 #include "common/world/QcChunk.h"
 #include "worldgen/terrain/QcTerrainColumnGrid.h"
 
@@ -107,8 +108,8 @@ void QcCaveDecorator::decorate(QcChunk &chunk, const QcTerrainColumnGrid &column
     if (m_resolved.isEmpty() || !m_biomes.any()) {
         return;
     }
-    const int baseX = chunk.pos().x * QcWorld::chunkSize;
-    const int baseZ = chunk.pos().z * QcWorld::chunkSize;
+    const int baseX = chunk.pos().blockX();
+    const int baseZ = chunk.pos().blockZ();
     for (int lz = 0; lz < QcWorld::chunkSize; ++lz) {
         for (int lx = 0; lx < QcWorld::chunkSize; ++lx) {
             decorateColumn(chunk, columns.at(baseX + lx, baseZ + lz), lx, lz);
@@ -118,8 +119,8 @@ void QcCaveDecorator::decorate(QcChunk &chunk, const QcTerrainColumnGrid &column
 
 void QcCaveDecorator::decorateColumn(QcChunk &chunk, const QcTerrainColumn &column, int lx, int lz) const
 {
-    const int x = chunk.pos().x * QcWorld::chunkSize + lx;
-    const int z = chunk.pos().z * QcWorld::chunkSize + lz;
+    const int x = chunk.pos().blockX() + lx;
+    const int z = chunk.pos().blockZ() + lz;
     const QcCaveBiomes::Band band = m_biomes.band(column);
     // The cells of the caves, below the ground of the surface.
     const int top = std::min({band.top, column.height - 2, QcWorld::worldHeight - 3});
@@ -253,9 +254,8 @@ void QcCaveDecorator::placePlant(QcChunk &chunk, const Plants &plants, const Cel
         return;
     }
 
-    static constexpr std::array<QStringView, 4> sides{u"north", u"east", u"south", u"west"};
     const auto side = static_cast<std::size_t>(qcPositionRandom(salted(m_seed, Salt::Facing), cell.x, cell.y, cell.z) * 4.0) % 4;
-    const QString facing = sides[side].toString();
+    const QString facing = qcHorizontalFaceNames[side].toString();
     const QcBlockDefinition &definition = m_content.block(plant);
     if (definition.cavePlant.dripleaf.isHead()) {
         placeColumnPlant(chunk, plant, cell, facing);

@@ -14,8 +14,6 @@ namespace {
 
 using Cell = QcChorusSketch::Cell;
 
-constexpr std::array<QcBlockFace, 4> sides{QcBlockFace::North, QcBlockFace::East, QcBlockFace::South, QcBlockFace::West};
-
 // The cells a part of a chorus plant reads, remembering whether one of them lies in a chunk that is
 // not loaded.
 class Reader
@@ -47,7 +45,7 @@ bool stemHeld(Reader &read, QcBlockPos pos)
 {
     const Cell below = read(pos.offset(0, -1, 0));
     const bool between = read(pos.offset(0, 1, 0)) != Cell::Empty && below != Cell::Empty;
-    for (const QcBlockFace face : sides) {
+    for (const QcBlockFace face : qcHorizontalFaces) {
         const QcBlockPos side = qcNeighbour(pos, face);
         if (read(side) != Cell::Stem) {
             continue;
@@ -76,7 +74,7 @@ bool flowerHeld(Reader &read, QcBlockPos pos)
 
     // Over air: exactly one stem beside it and air on the other sides.
     bool stem = false;
-    for (const QcBlockFace face : sides) {
+    for (const QcBlockFace face : qcHorizontalFaces) {
         const Cell cell = read(qcNeighbour(pos, face));
         if (cell == Cell::Stem) {
             if (stem) {

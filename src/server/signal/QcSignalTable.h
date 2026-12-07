@@ -70,8 +70,7 @@ class QcSignalTable
 {
 public:
     /*! North, east, south and west, the order of QcSignalState::sides. */
-    static constexpr std::array<QcBlockFace, 4> horizontal{QcBlockFace::North, QcBlockFace::East, QcBlockFace::South,
-                                                          QcBlockFace::West};
+    static constexpr std::array<QcBlockFace, 4> horizontal = qcHorizontalFaces;
     /*! Returns the index of \a face in horizontal, or -1 for up and down. */
     static int horizontalIndex(QcBlockFace face);
 

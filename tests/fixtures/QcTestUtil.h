@@ -84,7 +84,7 @@ inline qint64 randomSeed()
 // The server ticks that `seconds` of game time take, rounded up.
 inline int ticksFor(double seconds)
 {
-    return static_cast<int>(std::ceil(seconds / QcPhysics::tickDuration));
+    return QcPhysics::ceiledTicks(seconds);
 }
 
 // Whether chunks `a` and `b` hold the same block in every cell.

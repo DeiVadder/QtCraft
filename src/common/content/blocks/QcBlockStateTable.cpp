@@ -97,10 +97,9 @@ QcBlockFace turnedFace(QcBlockFace face, int turns)
         return it == tilt.end() ? face : tilt[(static_cast<std::size_t>(it - tilt.begin()) + step) % tilt.size()];
     }
 
-    constexpr std::array<QcBlockFace, 4> ring = {QcBlockFace::North, QcBlockFace::East, QcBlockFace::South, QcBlockFace::West};
-    for (std::size_t i = 0; i < ring.size(); ++i) {
-        if (ring[i] == face) {
-            return ring[(i + static_cast<std::size_t>(turns)) % ring.size()];
+    for (std::size_t i = 0; i < qcHorizontalFaces.size(); ++i) {
+        if (qcHorizontalFaces[i] == face) {
+            return qcHorizontalFaces[(i + static_cast<std::size_t>(turns)) % qcHorizontalFaces.size()];
         }
     }
     return face;

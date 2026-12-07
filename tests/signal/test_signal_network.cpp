@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/blockrules/QcBlockRules.h"
 #include "common/content/loader/QcBaseContent.h"
+#include "common/core/QcBlockFace.h"
 #include "fixtures/QcTestUtil.h"
 #include "fixtures/QcTestWorld.h"
 #include "server/signal/QcDustNetwork.h"
@@ -183,7 +183,7 @@ private slots:
 
         const QcSignalPower power(world, m_table);
         for (const QcBlockFace face : QcSignalTable::horizontal) {
-            QCOMPARE(power.inputFrom(qcNeighbour({1, 2, 1}, face), QcBlockRules::opposite(face)), 15);
+            QCOMPARE(power.inputFrom(qcNeighbour({1, 2, 1}, face), qcOppositeFace(face)), 15);
         }
     }
 

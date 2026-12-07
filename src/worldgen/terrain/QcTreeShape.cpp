@@ -246,8 +246,8 @@ bool mayReplace(const Params &params, QcBlockId existing, QcBlockId block, bool 
 
 void buildInChunk(QcChunk &chunk, const Params &params, QcBlockPos base, double random, quint64 seed)
 {
-    const int baseX = chunk.pos().x * QcWorld::chunkSize;
-    const int baseZ = chunk.pos().z * QcWorld::chunkSize;
+    const int baseX = chunk.pos().blockX();
+    const int baseZ = chunk.pos().blockZ();
     build(params, base, random, seed, [&](QcBlockPos pos, QcBlockId block, bool onlyIntoAir) {
         const int lx = pos.x - baseX;
         const int lz = pos.z - baseZ;

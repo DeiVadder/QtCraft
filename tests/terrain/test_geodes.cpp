@@ -85,7 +85,7 @@ private:
     bool onBudding(const QcGeodes::Cells &cells, QcBlockPos cell) const
     {
         const QcBlockFace facing = *QcBlockRules::faceFromName(m_content->property(cells.at(cell), u"facing"_s));
-        return cells.at(qcNeighbour(cell, QcBlockRules::opposite(facing))) == id("qtcraft:budding_amethyst");
+        return cells.at(qcNeighbour(cell, qcOppositeFace(facing))) == id("qtcraft:budding_amethyst");
     }
 
     // How many cells of a geode a chunk holds as the geode, and how many differ.

@@ -12,16 +12,11 @@
 
 namespace {
 
-double horizontalDistance(const QcVec3 &a, const QcVec3 &b)
-{
-    return std::hypot(a.x - b.x, a.z - b.z);
-}
-
 // Whether `other` is prey for a golem: an awake hostile creature within its sight range.
 bool isPrey(const QcCreature &mob, const QcMobDefinition &definition, const QcCreature &other, const QcContentRegistry &content)
 {
     return other.id != mob.id && !other.dormant && other.health > 0.0 && content.mobs()[other.type].hostile
-           && horizontalDistance(other.motion.position, mob.motion.position) < definition.sightRange
+           && qcHorizontalDistance(other.motion.position, mob.motion.position) < definition.sightRange
            && std::abs(other.motion.position.y - mob.motion.position.y) <= QcGolemBrain::verticalSight;
 }
 

@@ -28,11 +28,6 @@ constexpr double dipDepth = 0.3;
 constexpr double catchFlightSeconds = 0.8;
 constexpr double catchLift = 0.6;
 
-int ticksOf(double seconds)
-{
-    return std::max(1, static_cast<int>(std::lround(seconds / QcPhysics::tickDuration)));
-}
-
 } // namespace
 
 QcPlayerFishing::QcPlayerFishing(QcServerState &state, QcServerSounds &sounds, QcServerInventory &inventory)
@@ -46,10 +41,10 @@ int QcPlayerFishing::waitTicks(const QcFishingDefinition &rod, bool raining, QRa
 {
     const double seconds = (rod.minSeconds + random.generateDouble() * (rod.maxSeconds - rod.minSeconds)) * (raining ? rod.rainFactor : 1.0);
     if (lure <= 0) {
-        return ticksOf(seconds);
+        return QcPhysics::roundedTicks(seconds);
     }
     // Lure takes a fixed time off the wait, as in the reference (decision E-1255).
-    return ticksOf(std::max(QcEnchanting::lureShortestSeconds, seconds - QcEnchanting::lureSeconds * lure));
+    return QcPhysics::roundedTicks(std::max(QcEnchanting::lureShortestSeconds, seconds - QcEnchanting::lureSeconds * lure));
 }
 
 const QcFishingLoot *QcPlayerFishing::draw(const QcFishingDefinition &rod, QRandomGenerator &random, int luck)
@@ -233,7 +228,7 @@ bool QcPlayerFishing::tickBobber(QcServerClient &client, QcProjectile &bobber, c
 void QcPlayerFishing::bite(QcServerClient &client, QcProjectile &bobber, const QcFishingDefinition &rod)
 {
     client.fishing.waitTicks = 0;
-    client.fishing.biteTicks = ticksOf(rod.biteSeconds);
+    client.fishing.biteTicks = QcPhysics::roundedTicks(rod.biteSeconds);
     bobber.motion.position.y -= dipDepth;
     bobber.motion.velocity = {};
     if (!rod.biteSound.isEmpty()) {

@@ -4,6 +4,7 @@
 #include "common/content/items/QcPotionGenerator.h"
 
 #include "common/content/items/QcPotionParser.h"
+#include "common/content/registry/QcContentFields.h"
 #include "common/content/registry/QcContentParser.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/physics/QcPhysics.h"
@@ -52,16 +53,6 @@ constexpr auto splashGlass = "#d9cfe8";
 constexpr auto lingeringGlass = "#e6dcc0";
 constexpr quint32 waterColour = 0x385dc6;
 
-QString namespaceOf(const QString &name)
-{
-    return name.left(name.indexOf(u':'));
-}
-
-QString localPart(const QString &name)
-{
-    return name.mid(name.indexOf(u':') + 1);
-}
-
 // The qualified item name of `form` of `potion`.
 QString itemName(const QcPotionDefinition &potion, QcPotionForm form)
 {
@@ -69,7 +60,7 @@ QString itemName(const QcPotionDefinition &potion, QcPotionForm form)
         return potion.item;
     }
     const QString infix = form == QcPotionForm::Drink ? QString() : QcPotionParser::formName(form) + u'_';
-    return u"%1:%2_%3potion"_s.arg(namespaceOf(potion.name), localPart(potion.name), infix);
+    return u"%1:%2_%3potion"_s.arg(QcContentFields::namespaceOf(potion.name), QcContentFields::localPart(potion.name), infix);
 }
 
 // What the potion is called in `language`; a variant without text of its own says what it is.
@@ -141,7 +132,7 @@ void addTexture(QcContentRegistry &registry, const QcPotionDefinition &potion, c
                                  {u"primary"_s, primary},
                                  {u"secondary"_s, liquidColour(registry, potion)},
                                  {u"variation"_s, 0.06},
-                                 {u"seed"_s, static_cast<int>(qChecksum(localPart(name).toUtf8()) % 9973U)}};
+                                 {u"seed"_s, static_cast<int>(qChecksum(QcContentFields::localPart(name).toUtf8()) % 9973U)}};
     registry.assets().registerTexture({name, procedural, {}});
 }
 
@@ -241,7 +232,7 @@ QJsonObject cloudJson(const QcPotionDefinition &potion, const QString &name)
 // lingering one, unless a pack defined them; the error is the warning.
 QcStatus addProjectile(QcContentRegistry &registry, const QcPotionDefinition &potion, QcPotionForm form, const QString &name)
 {
-    const QString packNamespace = namespaceOf(name);
+    const QString packNamespace = QcContentFields::namespaceOf(name);
     if (form == QcPotionForm::Lingering && !registry.projectile(cloudName(name))) {
         QcResult<QcProjectileDefinition> cloud = QcContentParser::parseProjectile(cloudJson(potion, name), packNamespace);
         if (!cloud) {
@@ -265,8 +256,8 @@ QcResult<QcItemId> addItem(QcContentRegistry &registry, const QcPotionDefinition
         return *existing;
     }
 
-    const QString packNamespace = namespaceOf(name);
-    const QString key = u"item.%1.%2"_s.arg(packNamespace, localPart(name));
+    const QString packNamespace = QcContentFields::namespaceOf(name);
+    const QString key = u"item.%1.%2"_s.arg(packNamespace, QcContentFields::localPart(name));
     if (form != QcPotionForm::Drink) {
         if (const QcStatus projectile = addProjectile(registry, potion, form, name); !projectile) {
             return qcError(projectile.error());
@@ -337,13 +328,13 @@ QString shaftColour(const QcContentRegistry &registry)
 // texture. The error is the warning.
 QcResult<QcItemId> addArrow(QcContentRegistry &registry, const QcPotionDefinition &potion, const QcProjectileDefinition &plain)
 {
-    const QString name = u"%1:%2_tipped_arrow"_s.arg(namespaceOf(potion.name), localPart(potion.name));
+    const QString name = u"%1:%2_tipped_arrow"_s.arg(QcContentFields::namespaceOf(potion.name), QcContentFields::localPart(potion.name));
     if (const std::optional<QcItemId> existing = registry.itemId(name)) {
         return *existing;
     }
 
-    const QString packNamespace = namespaceOf(name);
-    const QString key = u"item.%1.%2"_s.arg(packNamespace, localPart(name));
+    const QString packNamespace = QcContentFields::namespaceOf(name);
+    const QString key = u"item.%1.%2"_s.arg(packNamespace, QcContentFields::localPart(name));
     QcResult<QcItemDefinition> item = QcContentParser::parseItem(arrowItemJson(name, key, liquidColour(registry, potion)), packNamespace);
     if (!item) {
         return qcError(item.error());

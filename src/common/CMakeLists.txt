@@ -149,6 +149,7 @@ target_sources(qc_common PRIVATE
 target_sources(qc_common PRIVATE
     content/registry/QcAdvancementCatalog.h content/registry/QcAdvancementCatalog.cpp
     content/registry/QcAdvancementDefinition.h
+    content/registry/QcAdvancementNames.h
     content/registry/QcAdvancementParser.h content/registry/QcAdvancementParser.cpp
     content/registry/QcAdvancementSerializer.h content/registry/QcAdvancementSerializer.cpp
     content/registry/QcAdvancementTab.h
@@ -246,6 +247,7 @@ target_sources(qc_common PRIVATE
     core/QcNameText.h core/QcNameText.cpp
     core/QcPhaseWindow.h core/QcPhaseWindow.cpp
     core/QcProcessMemory.h core/QcProcessMemory.cpp
+    core/QcRandomBits.h
     core/QcResult.h
     core/QcSectionKey.h
     core/QcTickPhase.h

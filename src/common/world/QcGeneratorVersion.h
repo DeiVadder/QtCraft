@@ -33,6 +33,19 @@ inline constexpr int current = 4;
 inline constexpr int lastFrozen = 3;
 /*! Highest number world.json may name (a newer game's version) before it counts as damaged. */
 inline constexpr int maxStored = 1000;
+/*! The overworld version with smooth river rings, longer closed river pieces (decision E-976),
+    the river freeze ramp (decision E-969) and mixed ground blocks. */
+inline constexpr int longRivers = 2;
+/*! The overworld version with deep rock, geodes, glow lichen, strongholds, nests, river valleys
+    and the wide delta search (decisions E-1170, E-1175, E-1282, E-1440, E-1481). */
+inline constexpr int deepWorld = 4;
+
+/*! Returns whether \a version lies from \a first to \a last, both included; a \a last of 0 or
+    less means no upper end. */
+[[nodiscard]] constexpr bool inRange(int version, int first, int last)
+{
+    return version >= first && (last <= 0 || version <= last);
+}
 
 /*! Returns whether this game generates \a version (oldest to current). */
 [[nodiscard]] constexpr bool isKnown(int version)

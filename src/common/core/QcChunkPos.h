@@ -20,6 +20,11 @@ struct QcChunkPos
 
     auto operator<=>(const QcChunkPos &) const = default;
 
+    /*! Returns the x of the chunk's west-most column: \c {x * QcWorld::chunkSize}. */
+    constexpr int blockX() const { return x * QcWorld::chunkSize; }
+    /*! Returns the z of the chunk's north-most row: \c {z * QcWorld::chunkSize}. */
+    constexpr int blockZ() const { return z * QcWorld::chunkSize; }
+
     /*! Returns whether the chunk lies within the technical bound of the world
         (QcWorld::maxHorizontalChunk, decision E-883); the server loads, generates and saves no
         chunk beyond it. */

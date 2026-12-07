@@ -7,6 +7,7 @@
 #include "common/content/blocks/QcPlacedBlock.h"
 #include "common/core/QcBlockPos.h"
 #include "common/world/QcChunk.h"
+#include "common/world/QcGeneratorVersion.h"
 #include "worldgen/terrain/QcNoise.h"
 
 #include <QList>
@@ -35,7 +36,7 @@ class QcGeodes
 {
 public:
     /*! The first generator version with geodes. */
-    static constexpr int firstVersion = 4;
+    static constexpr int firstVersion = QcGeneratorVersion::deepWorld;
     /*! A geode reaches this many blocks from its origin on each axis (the role model's
         \c {min_gen_offset} and \c {max_gen_offset}). */
     static constexpr int reach = 16;

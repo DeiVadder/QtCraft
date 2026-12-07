@@ -3,6 +3,8 @@
 
 #include "clientcore/session/QcCampfireSmoke.h"
 
+#include "common/core/QcRandomBits.h"
+
 #include <cmath>
 #include <numbers>
 
@@ -12,10 +14,7 @@ double QcCampfireSmoke::unitOf(QcBlockPos pos, int index, qint64 round, quint32 
         ^ static_cast<quint64>(static_cast<qint64>(pos.y)) * 0xC2B2AE3D27D4EB4Full
                 ^ static_cast<quint64>(static_cast<qint64>(pos.z)) * 0x165667B19E3779F9ull;
     h += static_cast<quint64>(index) * 0x27D4EB2F165667C5ull + static_cast<quint64>(round) * 0x94D049BB133111EBull + salt;
-    h = (h ^ (h >> 30)) * 0xBF58476D1CE4E5B9ull;
-    h = (h ^ (h >> 27)) * 0x94D049BB133111EBull;
-    h ^= h >> 31;
-    return static_cast<double>(h >> 11) / static_cast<double>(1ull << 53);
+    return qcUnitDouble(qcMix64(h));
 }
 
 QList<QcEffectPuff> QcCampfireSmoke::puffsOf(QcBlockPos pos, double seconds)

@@ -26,8 +26,6 @@ namespace QcMultifaceRules {
 [[nodiscard]] bool isMultiface(const QcBlockAccess &world, QcBlockId id);
 /*! Returns whether the state \a id covers the side \a face of its cell. */
 [[nodiscard]] bool covers(const QcBlockAccess &world, QcBlockId id, QcBlockFace face);
-/*! Returns how many sides the state \a id covers. */
-[[nodiscard]] int faceCount(const QcBlockAccess &world, QcBlockId id);
 /*! Returns whether the block beside \a pos across \a face holds a side lying on it: a solid
     block whose face towards \a pos is full. An unloaded neighbour holds. */
 [[nodiscard]] bool holds(const QcBlockAccess &world, QcBlockPos pos, QcBlockFace face);

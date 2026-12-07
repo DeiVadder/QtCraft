@@ -181,11 +181,7 @@ bool QcChunkSpawns::spawnsInChunk(QcCreatureKindId type, QcChunkPos pos, double 
     }
     // Each kind has its own set of chunks, the same for every start of the world (FNV-1a of the
     // name: stable across Qt versions, unlike qHash).
-    quint64 kind = 14695981039346656037ULL;
-    const QByteArray utf8 = definition.name.toUtf8();
-    for (const char byte : utf8) {
-        kind = (kind ^ static_cast<quint8>(byte)) * 1099511628211ULL;
-    }
+    const quint64 kind = qcNameSalt(definition.name);
     // Extra rules (index above 0) get their own set of chunks.
     return qcPositionRandom(qcMixSeed(m_seed, 5000 + kind + static_cast<quint64>(rule) * 7919), pos.x, 0, pos.z) < chance;
 }

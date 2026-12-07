@@ -5,6 +5,7 @@
 
 #include "common/core/QcIntMath.h"
 #include "common/core/QcWorldConstants.h"
+#include "worldgen/generators/QcLocatedPlace.h"
 #include "worldgen/terrain/QcNoise.h"
 
 #include <algorithm>
@@ -202,7 +203,7 @@ std::optional<int> QcStrongholdRings::nearest(QcBlockPos from, const std::functi
         const int ring = order[k].second;
         const QList<QcBlockPos> placed = positions(ring);
         for (qsizetype i = 0; i < placed.size(); ++i) {
-            const double distance = std::hypot(static_cast<double>(placed[i].x - from.x), static_cast<double>(placed[i].z - from.z));
+            const double distance = QcPlaceSearch::distance(placed[i], from);
             candidates.append({distance, firstOf(ring) + static_cast<int>(i)});
         }
         std::ranges::sort(candidates);

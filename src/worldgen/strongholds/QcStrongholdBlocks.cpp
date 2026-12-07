@@ -7,29 +7,10 @@
 
 using namespace Qt::StringLiterals;
 
-namespace {
-
-// The names of the sides, north, east, south and west.
-const std::array<QString, 4> &sideNames()
-{
-    static const std::array<QString, 4> names{u"north"_s, u"east"_s, u"south"_s, u"west"_s};
-    return names;
-}
-
-} // namespace
-
 QcStrongholdBlocks::Resolved QcStrongholdBlocks::resolve(const QcStrongholdSettings &settings, const QcContentRegistry &content)
 {
     QcStateResolver resolver(content, u"stronghold"_s, u"no strongholds"_s);
     const auto state = [&resolver](const QString &name) { return resolver.state(name); };
-    // The states of `name` with `property` set to each side.
-    const auto bySide = [&resolver](const QString &name, const QString &property) {
-        BySide states{};
-        for (std::size_t side = 0; side < sideNames().size(); ++side) {
-            states[side] = resolver.state(u"%1[%2=%3]"_s.arg(name, property, sideNames()[side]));
-        }
-        return states;
-    };
 
     QcStrongholdBlocks blocks;
     blocks.bricks = state(settings.bricks);
@@ -48,9 +29,9 @@ QcStrongholdBlocks::Resolved QcStrongholdBlocks::resolve(const QcStrongholdSetti
     blocks.water = state(settings.water);
     blocks.lava = state(settings.lava);
     blocks.spawner = state(settings.spawner);
-    blocks.buttons = bySide(settings.button, u"attach"_s);
-    blocks.ladders = bySide(settings.ladder, u"attach"_s);
-    blocks.torches = bySide(settings.torch, u"attach"_s);
+    blocks.buttons = resolver.bySide(settings.button, u"attach"_s);
+    blocks.ladders = resolver.bySide(settings.ladder, u"attach"_s);
+    blocks.torches = resolver.bySide(settings.torch, u"attach"_s);
     blocks.stairs = resolver.facing(settings.stairs, u",half=bottom,shape=straight"_s);
     blocks.woodDoorLower = resolver.facing(settings.woodDoor, u",half=bottom"_s);
     blocks.woodDoorUpper = resolver.facing(settings.woodDoor, u",half=top"_s);

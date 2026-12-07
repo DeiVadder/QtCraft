@@ -18,11 +18,6 @@
 
 namespace {
 
-int ticksOf(double seconds)
-{
-    return static_cast<int>(std::ceil(seconds / QcPhysics::tickDuration));
-}
-
 // A number from the position of a portal, so that portals do not hum in step.
 quint64 phaseOf(QcBlockPos pos)
 {
@@ -126,7 +121,7 @@ void QcServerPortals::notePlayers()
             continue;
         }
         const double wait = client->gameMode == QcGameMode::Creative ? portal->creativeWait : portal->survivalWait;
-        if (m_travellers.stand(client->id, ticksOf(wait))) {
+        if (m_travellers.stand(client->id, QcPhysics::ceiledTicks(wait))) {
             m_due.append({QcEntityKind::Player, client->id, &m_state.current(), portal, cell});
         }
     }
@@ -253,7 +248,7 @@ void QcServerPortals::carry(const Departure &departure)
         QcPlayerTravel::move(m_state, *player, *destination->dimension, destination->position);
         m_travellers.playerArrived(departure.id);
     } else if (QcEntityTravel::move({departure.kind, departure.id, departure.from, destination->dimension, destination->position})) {
-        const quint64 rested = m_state.clock().tick() + static_cast<quint64>(ticksOf(departure.portal->cooldown));
+        const quint64 rested = m_state.clock().tick() + static_cast<quint64>(QcPhysics::ceiledTicks(departure.portal->cooldown));
         m_travellers.entityArrived(departure.id, rested);
     } else {
         return;

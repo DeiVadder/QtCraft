@@ -446,13 +446,13 @@ void QcPlayerController::nameOpenMachine()
         // A container cart: named after its item, its rows as long as those of the block it carries.
         const QcClientEntity cart = session.entities().value(session.machine().entity());
         const std::optional<QcBlockId> carried = cart.cartBlock(*content);
-        setMachineLabel(content->isValidItem(cart.item.item) ? content->translations().translate(content->item(cart.item.item).translationKey, m_settings.contentLanguage()) : QString());
+        setMachineLabel(content->isValidItem(cart.item.item) ? content->itemLabel(cart.item.item, m_settings.contentLanguage()) : QString());
         setContainerColumns(carried ? content->block(*carried).containerColumns : 9);
         setMachineBlock({});
         return;
     }
     const std::optional<QcBlockId> block = pos && session.world() ? session.world()->blockAt(*pos) : std::nullopt;
-    setMachineLabel(block ? content->translations().translate(content->block(*block).translationKey, m_settings.contentLanguage()) : QString());
+    setMachineLabel(block ? content->blockLabel(*block, m_settings.contentLanguage()) : QString());
     setMachineBlock(block ? content->block(*block).name : QString());
     // A chest or furnace placed from a named item shows the name (decision E-873).
     if (!session.machine().name().isEmpty()) {

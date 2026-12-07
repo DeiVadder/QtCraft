@@ -52,3 +52,9 @@ constexpr QcVec3 qcLerp(const QcVec3 &from, const QcVec3 &to, double t)
 {
     return from + (to - from) * t;
 }
+
+/*! Returns the distance from \a a to \a b along x and z (std::hypot), ignoring y. */
+inline double qcHorizontalDistance(const QcVec3 &a, const QcVec3 &b)
+{
+    return std::hypot(a.x - b.x, a.z - b.z);
+}

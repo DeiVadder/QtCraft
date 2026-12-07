@@ -51,7 +51,7 @@ QcChunkShape::QcChunkShape(const QcChunk &chunk, const QcWorldGenerator &generat
             const QcColumnShape shape = shapeOf(chunk, x, z, generator);
             m_columns[static_cast<std::size_t>(QcBlendField::columnIndex(x, z))] = shape;
             if (shape.isRoot()) {
-                m_roots.append({chunk.pos().x * QcWorld::chunkSize + x, chunk.pos().z * QcWorld::chunkSize + z, shape.ground});
+                m_roots.append({chunk.pos().blockX() + x, chunk.pos().blockZ() + z, shape.ground});
             }
         }
     }

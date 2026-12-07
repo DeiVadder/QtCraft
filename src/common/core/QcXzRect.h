@@ -50,6 +50,11 @@ struct QcXzRect
     {
         return {std::min(minX, other.minX), std::min(minZ, other.minZ), std::max(maxX, other.maxX), std::max(maxZ, other.maxZ)};
     }
+    /*! Returns the part of this rectangle inside \a other; only meaningful when they intersect. */
+    [[nodiscard]] QcXzRect intersected(QcXzRect other) const
+    {
+        return {std::max(minX, other.minX), std::max(minZ, other.minZ), std::min(maxX, other.maxX), std::min(maxZ, other.maxZ)};
+    }
     /*! Returns the rectangle grown by \a margin columns on every side. */
     QcXzRect grown(int margin) const { return {minX - margin, minZ - margin, maxX + margin, maxZ + margin}; }
     /*! Returns the middle column along x, summed in 64 bits: near the edge of the world (E-883)

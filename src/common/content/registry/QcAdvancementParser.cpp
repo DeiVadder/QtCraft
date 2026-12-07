@@ -244,11 +244,6 @@ std::optional<QcAdvancementTrigger> triggerOf(const QString &text)
     return std::nullopt;
 }
 
-QString triggerName(QcAdvancementTrigger trigger)
-{
-    return entryOf(trigger).name.toString();
-}
-
 QString frameName(QcAdvancementFrame frame)
 {
     switch (frame) {

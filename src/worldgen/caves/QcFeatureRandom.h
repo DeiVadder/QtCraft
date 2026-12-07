@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "common/core/QcRandomBits.h"
 #include "worldgen/terrain/QcNoise.h"
 
 #include <algorithm>
@@ -24,8 +25,7 @@ public:
     /*! Returns the next draw, uniform in [0, 1). */
     double next()
     {
-        constexpr double unit = 1.0 / 9007199254740992.0; // 2^-53
-        return static_cast<double>(qcMixSeed(m_seed, m_count++) >> 11U) * unit;
+        return qcUnitDouble(qcMixSeed(m_seed, m_count++));
     }
     /*! Returns a whole number uniform from \a low to \a high, both included. */
     int between(int low, int high) { return std::min(high, low + static_cast<int>(next() * (high - low + 1))); }

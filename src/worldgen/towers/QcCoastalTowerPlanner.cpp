@@ -70,7 +70,7 @@ void QcCoastalTowerPlanner::resolve(const QcContentRegistry &content)
 
 double QcCoastalTowerPlanner::random(int regionX, int regionZ, int purpose, int index) const
 {
-    return qcPositionRandom(qcMixSeed(m_seed, static_cast<quint64>(purpose)), regionX, index, regionZ);
+    return qcRegionRandom(m_seed, purpose, regionX, regionZ, index);
 }
 
 double QcCoastalTowerPlanner::priority(int regionX, int regionZ) const
@@ -335,7 +335,7 @@ bool QcCoastalTowerPlanner::nearVillage(QcXzRect around) const
             continue;
         }
         seen.insert(village.get());
-        if (around.intersects({village->minX, village->minZ, village->maxX, village->maxZ})) {
+        if (around.intersects(village->bounds())) {
             return true;
         }
     }

@@ -14,14 +14,12 @@ namespace QcRails {
 
 namespace {
 
-constexpr std::array<QcBlockFace, 4> sides = {QcBlockFace::North, QcBlockFace::East, QcBlockFace::South, QcBlockFace::West};
-
 // How a side of a rail meets the rail beside it.
 enum class Level : quint8 { None, Level, Higher, Lower };
 
 [[nodiscard]] std::optional<QcBlockFace> sideFromName(const QString &name)
 {
-    for (const QcBlockFace side : sides) {
+    for (const QcBlockFace side : qcHorizontalFaces) {
         if (QcBlockRules::faceName(side) == name) {
             return side;
         }
@@ -31,13 +29,13 @@ enum class Level : quint8 { None, Level, Higher, Lower };
 
 std::size_t indexOf(QcBlockFace side)
 {
-    return static_cast<std::size_t>(std::ranges::find(sides, side) - sides.begin());
+    return static_cast<std::size_t>(std::ranges::find(qcHorizontalFaces, side) - qcHorizontalFaces.begin());
 }
 
 // The side clockwise of `side` seen from above.
 QcBlockFace clockwise(QcBlockFace side)
 {
-    return sides[(indexOf(side) + 1) % sides.size()];
+    return qcHorizontalFaces[(indexOf(side) + 1) % qcHorizontalFaces.size()];
 }
 
 bool isNorthOrEast(QcBlockFace side)
@@ -74,7 +72,7 @@ bool canCurve(const QcContentRegistry &content, QcBlockId id)
 // Whether any side's neighbour column lies in a chunk that is not loaded.
 bool besideUnloaded(const QcBlockAccess &world, QcBlockPos pos)
 {
-    return std::ranges::any_of(sides, [&](QcBlockFace side) { return !world.blockAt(qcNeighbour(pos, side)); });
+    return std::ranges::any_of(qcHorizontalFaces, [&](QcBlockFace side) { return !world.blockAt(qcNeighbour(pos, side)); });
 }
 
 // How the side `side` of the rail at `pos` meets a rail beside it, by where rails lie alone.
@@ -98,7 +96,7 @@ Level levelTowards(const QcBlockAccess &world, QcBlockPos pos, QcBlockFace side)
 std::array<Level, 4> levelsAround(const QcBlockAccess &world, QcBlockPos pos)
 {
     std::array<Level, 4> levels{};
-    for (const QcBlockFace side : sides) {
+    for (const QcBlockFace side : qcHorizontalFaces) {
         levels[indexOf(side)] = levelTowards(world, pos, side);
     }
     return levels;
@@ -130,7 +128,7 @@ QcBlockId straightState(const QcContentRegistry &content, QcBlockId id, QcBlockF
 QcBlockId shapeFrom(const QcContentRegistry &content, QcBlockId id, std::array<Level, 4> levels, std::optional<QcBlockFace> lookSide)
 {
     QList<QcBlockFace> connected;
-    for (const QcBlockFace side : sides) {
+    for (const QcBlockFace side : qcHorizontalFaces) {
         if (levels[indexOf(side)] != Level::None) {
             connected.append(side);
         }
@@ -248,7 +246,7 @@ QcBlockId shapedState(const QcBlockAccess &world, QcBlockPos pos, QcBlockId id, 
     // A rail one higher or lower counts only if it reaches this rail (decision E-382): a line of
     // rails passing beside and above does not bend or raise the rail at the end of another line.
     std::array<Level, 4> levels = levelsAround(world, pos);
-    for (const QcBlockFace side : sides) {
+    for (const QcBlockFace side : qcHorizontalFaces) {
         Level &level = levels[indexOf(side)];
         if (level != Level::Higher && level != Level::Lower) {
             continue;
@@ -268,7 +266,7 @@ std::array<QcBlockPos, 8> slopeNeighbours(QcBlockPos pos)
 {
     std::array<QcBlockPos, 8> positions;
     std::size_t next = 0;
-    for (const QcBlockFace side : sides) {
+    for (const QcBlockFace side : qcHorizontalFaces) {
         const QcBlockPos beside = qcNeighbour(pos, side);
         positions[next++] = beside.offset(0, 1, 0);
         positions[next++] = beside.offset(0, -1, 0);

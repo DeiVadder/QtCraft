@@ -7,6 +7,7 @@
 #include "common/core/QcBlockFace.h"
 #include "common/core/QcBlockPos.h"
 #include "common/world/QcChunk.h"
+#include "common/world/QcGeneratorVersion.h"
 
 #include <QSet>
 
@@ -29,7 +30,7 @@ class QcGlowLichen
 {
 public:
     /*! The first generator version with glow lichen. */
-    static constexpr int firstVersion = 4;
+    static constexpr int firstVersion = QcGeneratorVersion::deepWorld;
 
     /*! The lichen of the world with \a seed from the terrain settings of \a content. */
     QcGlowLichen(const QcContentRegistry &content, quint64 seed);

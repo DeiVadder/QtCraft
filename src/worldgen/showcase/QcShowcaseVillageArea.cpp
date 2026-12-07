@@ -3,6 +3,7 @@
 
 #include "worldgen/showcase/QcShowcaseVillageArea.h"
 
+#include "common/content/registry/QcContentFields.h"
 #include "common/world/QcGeneratorVersion.h"
 
 #include "worldgen/showcase/QcShowcaseSettlement.h"
@@ -177,7 +178,7 @@ QcShowcaseArea build(const QcShowcaseContext &context, QcBlockPos anchor)
                 plan->fields.insert(pieceOrigin.offset(cell.x, cell.y, cell.z));
             }
             area->labels.append({{x + piece->sizeX() / 2.0, static_cast<double>(piece->sizeY()) + 1.5, road + 0.5}, titleOf(*piece),
-                                 style->name.mid(style->name.indexOf(u':') + 1), false});
+                                 QcContentFields::localPart(style->name), false});
             x += piece->sizeX() + pieceGap;
         }
         villages.append(plan);

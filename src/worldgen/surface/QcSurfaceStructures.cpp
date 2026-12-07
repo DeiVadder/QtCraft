@@ -25,18 +25,6 @@ QList<std::pair<int, int>> regionsOver(QcXzRect columns, int spacing)
     return regions;
 }
 
-QcXzRect grown(QcXzRect rect, int margin)
-{
-    return {rect.minX - margin, rect.minZ - margin, rect.maxX + margin, rect.maxZ + margin};
-}
-
-QcXzRect chunkRect(QcChunkPos pos)
-{
-    const int x = pos.x * QcWorld::chunkSize;
-    const int z = pos.z * QcWorld::chunkSize;
-    return {x, z, x + QcWorld::chunkSize - 1, z + QcWorld::chunkSize - 1};
-}
-
 } // namespace
 
 QcSurfaceStructures::PlanKey QcSurfaceStructures::planKey(QcSurfacePlanner::KindId kind, int regionX, int regionZ)
@@ -81,10 +69,10 @@ bool QcSurfaceStructures::occupied(QcSurfacePlanner::KindId kind, QcXzRect footp
 
     // Villages: every region of their spacing the footprint and its margin reach into.
     const int villageGap = std::max(margin, blend);
-    const QList<std::pair<int, int>> villageRegions = regionsOver(grown(footprint, villageGap), m_villages.spacing());
+    const QList<std::pair<int, int>> villageRegions = regionsOver(footprint.grown(villageGap), m_villages.spacing());
     for (const auto &[rx, rz] : villageRegions) {
         const std::shared_ptr<const QcVillagePlan> village = m_villages.regionPlan(rx, rz);
-        if (village && footprint.intersects({village->minX, village->minZ, village->maxX, village->maxZ}, villageGap)) {
+        if (village && footprint.intersects(village->bounds(), villageGap)) {
             return true;
         }
     }
@@ -97,7 +85,7 @@ bool QcSurfaceStructures::occupied(QcSurfacePlanner::KindId kind, QcXzRect footp
         const QcStructureDefinition::Surface &rule = planner().kinds()[other].rule;
         // Two blends must not overlap either, so their widths add up.
         const int gap = std::max(margin, blend + rule.blend);
-        const QList<std::pair<int, int>> regions = regionsOver(grown(footprint, gap), rule.spacing);
+        const QList<std::pair<int, int>> regions = regionsOver(footprint.grown(gap), rule.spacing);
         for (const auto &[rx, rz] : regions) {
             const std::shared_ptr<const QcStructurePlacement> plan = planOf(other, rx, rz);
             if (plan && footprint.intersects(QcSurfacePlanner::footprintOf(*plan), gap)) {
@@ -117,16 +105,16 @@ std::shared_ptr<const QcStructurePlacement> QcSurfaceStructures::builtPlanOf(QcS
 QcXzRect QcSurfaceStructures::reachOf(const QcStructurePlacement &plan, QcSurfacePlanner::KindId kind) const
 {
     // The blended ground moves the heights of the column grids it reaches into (blendedGround).
-    return grown(QcSurfacePlanner::footprintOf(plan), planner().kinds()[kind].rule.blend + QcTerrainColumnGrid::margin);
+    return QcSurfacePlanner::footprintOf(plan).grown(planner().kinds()[kind].rule.blend + QcTerrainColumnGrid::margin);
 }
 
 QList<QcXzRect> QcSurfaceStructures::reachesTouching(QcChunkPos pos) const
 {
     QList<QcXzRect> reaches;
-    const QcXzRect chunk = chunkRect(pos);
+    const QcXzRect chunk = QcXzRect::ofChunk(pos);
     for (const QcSurfacePlanner::KindId kind : planner().kinds().ids()) {
         const QcStructureDefinition::Surface &rule = planner().kinds()[kind].rule;
-        const QList<std::pair<int, int>> regions = regionsOver(grown(chunk, rule.blend + QcTerrainColumnGrid::margin), rule.spacing);
+        const QList<std::pair<int, int>> regions = regionsOver(chunk.grown(rule.blend + QcTerrainColumnGrid::margin), rule.spacing);
         for (const auto &[rx, rz] : regions) {
             const std::shared_ptr<const QcStructurePlacement> plan = builtPlanOf(kind, rx, rz);
             if (plan && reachOf(*plan, kind).intersects(chunk)) {
@@ -152,7 +140,7 @@ QList<std::shared_ptr<const QcStructurePlacement>> QcSurfaceStructures::touching
     // A copy and its blended ground (decision E-889) lie wholly in its region: the regions of each
     // kind the chunk reaches into.
     QList<std::shared_ptr<const QcStructurePlacement>> touching;
-    const QcXzRect chunk = chunkRect(pos);
+    const QcXzRect chunk = QcXzRect::ofChunk(pos);
     for (const QcSurfacePlanner::KindId kind : planner().kinds().ids()) {
         const QcSurfacePlanner::Kind &type = planner().kinds()[kind];
         const QList<std::pair<int, int>> regions = regionsOver(chunk, type.rule.spacing);
@@ -180,16 +168,16 @@ QList<QcXzRect> QcSurfaceStructures::bareNear(QcChunkPos pos, int margin) const
 QList<QcXzRect> QcSurfaceStructures::grownFootprintsNear(QcChunkPos pos, int margin, bool plantsOnBlend) const
 {
     QList<QcXzRect> footprints;
-    const QcXzRect chunk = chunkRect(pos);
+    const QcXzRect chunk = QcXzRect::ofChunk(pos);
     for (const QcSurfacePlanner::KindId kind : planner().kinds().ids()) {
         const QcStructureDefinition::Surface &rule = planner().kinds()[kind].rule;
         // With plants on the blend two columns stay bare beside the walls: no leaves and no bush right
         // before an opening.
         const int around = plantsOnBlend && rule.blendVegetation ? 2 : rule.blend;
-        const QList<std::pair<int, int>> regions = regionsOver(grown(chunk, margin), rule.spacing);
+        const QList<std::pair<int, int>> regions = regionsOver(chunk.grown(margin), rule.spacing);
         for (const auto &[rx, rz] : regions) {
             const std::shared_ptr<const QcStructurePlacement> plan = planOf(kind, rx, rz);
-            const QcXzRect footprint = plan ? grown(QcSurfacePlanner::footprintOf(*plan), around) : QcXzRect{};
+            const QcXzRect footprint = plan ? QcSurfacePlanner::footprintOf(*plan).grown(around) : QcXzRect{};
             if (plan && chunk.intersects(footprint, margin)) {
                 footprints.append(footprint);
             }
@@ -211,7 +199,7 @@ void QcSurfaceStructures::blend(QcChunk &chunk) const
 QList<QcSurfaceStructures::Moved> QcSurfaceStructures::blendedGround(const QcTerrainColumnGrid &columns, QcChunkPos pos) const
 {
     QList<Moved> moved;
-    const QcXzRect grid = grown(chunkRect(pos), QcTerrainColumnGrid::margin);
+    const QcXzRect grid = QcXzRect::ofChunk(pos).grown(QcTerrainColumnGrid::margin);
     for (const QcSurfacePlanner::KindId kind : planner().kinds().ids()) {
         const QcStructureDefinition::Surface &rule = planner().kinds()[kind].rule;
         const QList<std::pair<int, int>> regions = regionsOver(grid, rule.spacing);
@@ -229,7 +217,7 @@ QList<QcSurfaceStructures::Moved> QcSurfaceStructures::movedAround(const QcStruc
                                                                    QcXzRect grid) const
 {
     QList<Moved> moved;
-    const QcXzRect ground = grown(QcSurfacePlanner::footprintOf(plan), blend);
+    const QcXzRect ground = QcSurfacePlanner::footprintOf(plan).grown(blend);
     for (int z = std::max(ground.minZ, grid.minZ); z <= std::min(ground.maxZ, grid.maxZ); ++z) {
         for (int x = std::max(ground.minX, grid.minX); x <= std::min(ground.maxX, grid.maxX); ++x) {
             if (const std::optional<int> top = m_blend.topAt(plan, blend, x, z, columns.at(x, z).height - 1)) {
@@ -258,8 +246,8 @@ void QcSurfaceStructures::build(QcChunk &chunk, const QcStructurePlacement &plac
 {
     const QcBlockId foundation = kind.foundation;
     const int clearFrom = kind.rule.clearFrom;
-    const int chunkX = chunk.pos().x * QcWorld::chunkSize;
-    const int chunkZ = chunk.pos().z * QcWorld::chunkSize;
+    const int chunkX = chunk.pos().blockX();
+    const int chunkZ = chunk.pos().blockZ();
     const QcBlockPos origin = placement.origin();
     const int top = std::min(QcWorld::worldHeight - 1, origin.y + placement.structure().sizeY() + clearance);
     const int x0 = std::max(chunkX, origin.x);

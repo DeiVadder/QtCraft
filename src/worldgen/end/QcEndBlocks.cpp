@@ -34,10 +34,7 @@ QcEndBlocks::QcEndBlocks(const QcContentRegistry &content)
                                                                                               flag((sides & 4) != 0), flag((sides & 8) != 0));
         m_bars[static_cast<std::size_t>(sides)] = states.state(state);
     }
-    static constexpr std::array sides{"north", "east", "south", "west"};
-    for (std::size_t side = 0; side < sides.size(); ++side) {
-        m_torches[side] = states.state(u"qtcraft:torch[attach=%1]"_s.arg(QLatin1StringView(sides[side])));
-    }
+    m_torches = states.bySide(u"qtcraft:torch"_s, u"attach"_s);
     for (int joined = 0; joined < std::ssize(m_chorusStems); ++joined) {
         QStringList joins;
         for (std::size_t face = 0; face < qcAllBlockFaces.size(); ++face) {

@@ -4,6 +4,7 @@
 #include "app/preview/QcWorldMapTexts.h"
 
 #include "app/preview/QcWorldMapPainter.h"
+#include "common/content/registry/QcContentNames.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/content/worldgen/QcDimensionDefinition.h"
 #include "common/content/worldgen/QcStructureDefinition.h"
@@ -48,7 +49,7 @@ QString QcWorldMapTexts::kind(const QString &kind) const
     // A structure of the content ("qtcraft:desert_temple"; the coastal tower is named without
     // its pack); one without a structure file (the nether fortress, decision E-1077) by its key
     // "structure.<pack>.<name>".
-    const QString name = kind.contains(u':') ? kind : u"qtcraft:"_s + kind;
+    const QString name = QcContentNames::withNamespace(kind);
     if (!m_content) {
         return kind.section(u':', -1);
     }

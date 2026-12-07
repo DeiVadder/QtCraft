@@ -46,8 +46,8 @@ void QcSurfaceBlend::shape(QcChunk &chunk, const QcStructurePlacement &placement
     // planner keeps overhangs off the ring beside the walls, QcSurfacePlanner::levelsBeside), and a
     // cave the cut opens stays open, its liquid unsealed (caves rarely reach this close to the
     // surface; mine shafts seal theirs, QcMineshaftBuilder::seal).
-    const int chunkX = chunk.pos().x * QcWorld::chunkSize;
-    const int chunkZ = chunk.pos().z * QcWorld::chunkSize;
+    const int chunkX = chunk.pos().blockX();
+    const int chunkZ = chunk.pos().blockZ();
     for (int lz = 0; lz < QcWorld::chunkSize; ++lz) {
         for (int lx = 0; lx < QcWorld::chunkSize; ++lx) {
             if (distanceTo(placement, chunkX + lx, chunkZ + lz) > blend) {
@@ -79,8 +79,8 @@ void QcSurfaceBlend::shapeColumn(QcChunk &chunk, QcBlockPos local, int ground, i
     if (target <= 1 || std::max(ground, target) + plantHeight >= QcWorld::worldHeight) {
         return;
     }
-    const int x = chunk.pos().x * QcWorld::chunkSize + local.x;
-    const int z = chunk.pos().z * QcWorld::chunkSize + local.z;
+    const int x = chunk.pos().blockX() + local.x;
+    const int z = chunk.pos().blockZ() + local.z;
     // The surface block of the new height: the one the plants of the column check (a beach or snow
     // line follows the height), so no plant stands on a top block it does not grow on.
     const QcBlockId surface = m_terrain.surfaceBlockAt(x, z, target + 1);

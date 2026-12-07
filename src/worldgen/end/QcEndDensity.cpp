@@ -3,6 +3,8 @@
 
 #include "worldgen/end/QcEndDensity.h"
 
+#include "worldgen/terrain/QcTerrainMath.h"
+
 #include <algorithm>
 
 using namespace Qt::StringLiterals;
@@ -41,12 +43,6 @@ constexpr double noiseBound = 1.1;
 // The highest island value (QcEndIslandField::highest).
 constexpr double highestValue = 80.0;
 
-// The value a share `t` of the way from `a` to `b`, written out so every compiler rounds alike.
-constexpr double blend(double t, double a, double b)
-{
-    return a + t * (b - a);
-}
-
 constexpr double islandDensityOf(double islandValue)
 {
     return (islandValue - 8.0) / 128.0;
@@ -56,9 +52,9 @@ constexpr double slide(double density, int y)
 {
     const auto height = static_cast<double>(y);
     const double top = std::clamp((topEnd - height) / (topEnd - topStart), 0.0, 1.0);
-    const double upper = blend(top, topTarget, density);
+    const double upper = QcTerrainMath::lerp(top, topTarget, density);
     const double bottom = std::clamp((height - bottomStart) / (bottomEnd - bottomStart), 0.0, 1.0);
-    return blend(bottom, bottomTarget, upper);
+    return QcTerrainMath::lerp(bottom, bottomTarget, upper);
 }
 
 // The slides only pull the density down, so no corner above the highest or below the lowest may
@@ -99,7 +95,7 @@ double QcEndDensity::baseNoise(int x, int y, int z) const
     if (share >= 1.0) {
         return limit(m_upper);
     }
-    return blend(share, limit(m_lower), limit(m_upper));
+    return QcTerrainMath::lerp(share, limit(m_lower), limit(m_upper));
 }
 
 QcEndDensity::Levels QcEndDensity::cornerAt(double islandValue, int x, int z) const

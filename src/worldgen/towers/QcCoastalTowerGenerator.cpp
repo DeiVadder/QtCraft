@@ -156,8 +156,8 @@ void QcCoastalTowerGenerator::build(QcChunk &chunk) const
 void QcCoastalTowerGenerator::build(QcChunk &chunk, const QcCoastalTowerPlan &plan) const
 {
     const QcXzRect footprint = plan.footprint();
-    const int x0 = chunk.pos().x * QcWorld::chunkSize;
-    const int z0 = chunk.pos().z * QcWorld::chunkSize;
+    const int x0 = chunk.pos().blockX();
+    const int z0 = chunk.pos().blockZ();
     for (int z = std::max(z0, footprint.minZ); z <= std::min(z0 + QcWorld::chunkSize - 1, footprint.maxZ); ++z) {
         for (int x = std::max(x0, footprint.minX); x <= std::min(x0 + QcWorld::chunkSize - 1, footprint.maxX); ++x) {
             prepareColumn(chunk, plan, x, z);

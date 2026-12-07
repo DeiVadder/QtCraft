@@ -136,8 +136,8 @@ void QcWetlandShaper::shape(QcChunk &chunk, const QcVillagePlan &plan) const
         return;
     }
 
-    const int chunkX = chunk.pos().x * QcWorld::chunkSize;
-    const int chunkZ = chunk.pos().z * QcWorld::chunkSize;
+    const int chunkX = chunk.pos().blockX();
+    const int chunkZ = chunk.pos().blockZ();
     for (int lz = 0; lz < QcWorld::chunkSize; ++lz) {
         for (int lx = 0; lx < QcWorld::chunkSize; ++lx) {
             const int x = chunkX + lx;
@@ -157,8 +157,8 @@ void QcWetlandShaper::shape(QcChunk &chunk, const QcVillagePlan &plan) const
 void QcWetlandShaper::shapeColumn(QcChunk &chunk, QcBlockPos local, Column column, const QcVillageStyle::Wetland &settings) const
 {
     const QcBlockId bottom = settings.bottom;
-    const int x = chunk.pos().x * QcWorld::chunkSize + local.x;
-    const int z = chunk.pos().z * QcWorld::chunkSize + local.z;
+    const int x = chunk.pos().blockX() + local.x;
+    const int z = chunk.pos().blockZ() + local.z;
     const int ground = local.y;
     const int target = column.top;
     const int waterSurface = m_terrain.seaLevel() - 1;
@@ -193,8 +193,8 @@ void QcWetlandShaper::shapeColumn(QcChunk &chunk, QcBlockPos local, Column colum
 void QcWetlandShaper::plant(QcChunk &chunk, QcBlockPos local, const QcVillagePlan &plan) const
 {
     const QcVillageStyle::Wetland &settings = plan.wetland.settings;
-    const int x = chunk.pos().x * QcWorld::chunkSize + local.x;
-    const int z = chunk.pos().z * QcWorld::chunkSize + local.z;
+    const int x = chunk.pos().blockX() + local.x;
+    const int z = chunk.pos().blockZ() + local.z;
     const int waterSurface = m_terrain.seaLevel() - 1;
     // A pool's water may carry the floating plant (lily pads, decision E-774); pieces and boardwalks
     // have no pools.

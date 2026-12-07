@@ -36,7 +36,6 @@ constexpr int RidgeA = 1;
 constexpr int RidgeB = 2;
 constexpr int Gap = 3;
 constexpr int fieldCount = 4;
-using Fields = std::array<double, fieldCount>;
 
 // Trilinear interpolation between the eight lattice values `value(dx, dy, dz)`.
 template<typename Value>
@@ -125,8 +124,8 @@ void QcDeepRock::layer(QcChunk &chunk) const
 
 void QcDeepRock::layerSlice(QcChunk &chunk, int y) const
 {
-    const int baseX = chunk.pos().x * QcWorld::chunkSize;
-    const int baseZ = chunk.pos().z * QcWorld::chunkSize;
+    const int baseX = chunk.pos().blockX();
+    const int baseZ = chunk.pos().blockZ();
 
     // From the full height down all of it, above that thinning out linearly to the top.
     const double share = y <= m_full ? 1.0 : static_cast<double>(m_top - y) / (m_top - m_full);
@@ -205,8 +204,8 @@ void QcDeepRock::lay(QcChunk &chunk) const
 
 void QcDeepRock::laySlice(QcChunk &chunk, const Lattice &lattice, int y) const
 {
-    const int baseX = chunk.pos().x * QcWorld::chunkSize;
-    const int baseZ = chunk.pos().z * QcWorld::chunkSize;
+    const int baseX = chunk.pos().blockX();
+    const int baseZ = chunk.pos().blockZ();
     for (int lz = 0; lz < QcWorld::chunkSize; ++lz) {
         for (int lx = 0; lx < QcWorld::chunkSize; ++lx) {
             // Most cells lie where the toggle is too weak for any vein: decided before the other
@@ -222,26 +221,4 @@ void QcDeepRock::laySlice(QcChunk &chunk, const Lattice &lattice, int y) const
             }
         }
     }
-}
-
-QcBlockId QcDeepRock::veinBlockAt(int x, int y, int z, QcBlockId rock) const
-{
-    if (!m_enabled) {
-        return qcAirBlockId;
-    }
-
-    // The same lattice and interpolation as lay().
-    const int lx = qcFloorDiv(x, veinLattice) * veinLattice;
-    const int ly = qcFloorDiv(y, veinLattice) * veinLattice;
-    const int lz = qcFloorDiv(z, veinLattice) * veinLattice;
-    Fields fields{};
-    for (int field = 0; field < fieldCount; ++field) {
-        const auto value = [&](int dx, int dy, int dz) { return noiseAt(field, lx + dx * veinLattice, ly + dy * veinLattice, lz + dz * veinLattice); };
-        const double fx = static_cast<double>(x - lx) / veinLattice;
-        const double fy = static_cast<double>(y - ly) / veinLattice;
-        const double fz = static_cast<double>(z - lz) / veinLattice;
-        fields[static_cast<std::size_t>(field)] = interpolated(value, fx, fy, fz);
-    }
-    const double ridge = std::max(std::abs(fields[RidgeA]), std::abs(fields[RidgeB]));
-    return veinBlock(fields[Toggle], ridge, fields[Gap], {x, y, z}, rock);
 }

@@ -3,6 +3,7 @@
 
 #include "worldgen/mineshafts/QcMineshaftPlanner.h"
 
+#include "common/world/QcGeneratorVersion.h"
 #include "worldgen/mineshafts/QcMineshaftFrame.h"
 #include "worldgen/mineshafts/QcMineshaftNetwork.h"
 #include "worldgen/mineshafts/QcMineshaftSite.h"
@@ -59,7 +60,7 @@ QcMineshaftPlanner::~QcMineshaftPlanner() = default;
 
 double QcMineshaftPlanner::random(const QcMineshaftPlan &plan, int purpose, int index) const
 {
-    return qcPositionRandom(qcMixSeed(m_seed, static_cast<quint64>(purpose)), plan.regionX, index, plan.regionZ);
+    return qcRegionRandom(m_seed, purpose, plan.regionX, plan.regionZ, index);
 }
 
 std::shared_ptr<const QcMineshaftPlan> QcMineshaftPlanner::plan(int regionX, int regionZ) const
@@ -94,7 +95,7 @@ std::shared_ptr<const QcMineshaftPlan> QcMineshaftPlanner::plan(int regionX, int
     plan->rooms = m_access->roomsOf(*plan, network, site, randomFrom(AccessBase));
     // From version 4 the corridors furnish only the room they cut themselves (decision E-1487).
     QcMineshaftDetails::Carved carved;
-    if (m_terrain.version() >= 4) {
+    if (m_terrain.version() >= QcGeneratorVersion::deepWorld) {
         carved = [&site](QcBlockPos cell) { return site.cave(cell); };
     }
     QcMineshaftDetails::Furnishing furnishing = m_details->furnish(*plan, randomFrom(DetailsBase), carved);
@@ -108,7 +109,7 @@ std::shared_ptr<const QcMineshaftPlan> QcMineshaftPlanner::plan(int regionX, int
     plan->entrance = m_access->entranceOf(*plan, site, frame, randomFrom(AccessBase));
     if (plan->entrance) {
         // Frozen versions keep the plant over the shaft (decision E-1557).
-        plan->entrance->clearsPlantAbove = m_terrain.version() >= 4;
+        plan->entrance->clearsPlantAbove = m_terrain.version() >= QcGeneratorVersion::deepWorld;
     }
     plan->bound();
     return plan;

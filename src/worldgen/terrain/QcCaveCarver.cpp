@@ -341,8 +341,8 @@ void QcCaveCarver::carveColumn(QcChunk &chunk, const Lattice &lattice, QcBlockPo
 
 void QcCaveCarver::carveNoiseColumn(QcChunk &chunk, const Lattice &lattice, const QcAquifers::Near &aquifers, QcBlockPos columnTop) const
 {
-    const int x = chunk.pos().x * QcWorld::chunkSize + columnTop.x;
-    const int z = chunk.pos().z * QcWorld::chunkSize + columnTop.z;
+    const int x = chunk.pos().blockX() + columnTop.x;
+    const int z = chunk.pos().blockZ() + columnTop.z;
     for (int y = 1; y <= columnTop.y; ++y) {
         if (!carvesNoise(lattice.at(columnTop.x, y, columnTop.z), y) || chunk.block(columnTop.x, y, columnTop.z) == m_bedrock) {
             continue;
@@ -359,8 +359,8 @@ void QcCaveCarver::carve(QcChunk &chunk, const QcTerrainColumnGrid &columns) con
         return;
     }
 
-    const int baseX = chunk.pos().x * QcWorld::chunkSize;
-    const int baseZ = chunk.pos().z * QcWorld::chunkSize;
+    const int baseX = chunk.pos().blockX();
+    const int baseZ = chunk.pos().blockZ();
     const int highest = highestColumn(columns, baseX, baseZ);
     const Lattice values = lattice(chunk.pos(), std::min(latticeRows, highest / caveLattice + 2));
     const std::optional<QcAquifers::Near> aquifers = m_noiseCaves ? std::optional(m_aquifers.near(chunk.pos(), highest)) : std::nullopt;
@@ -384,8 +384,8 @@ bool QcCaveCarver::openAt(const QcChunk &chunk, const QcTerrainColumnGrid &colum
     if (at.y <= 0 || at.y > top(columns.at(at.x, at.z), at.x, at.z)) {
         return false;
     }
-    const int lx = at.x - chunk.pos().x * QcWorld::chunkSize;
-    const int lz = at.z - chunk.pos().z * QcWorld::chunkSize;
+    const int lx = at.x - chunk.pos().blockX();
+    const int lz = at.z - chunk.pos().blockZ();
     if (lx >= 0 && lx < QcWorld::chunkSize && lz >= 0 && lz < QcWorld::chunkSize) {
         return chunk.block(lx, at.y, lz) == qcAirBlockId;
     }
@@ -411,8 +411,8 @@ void QcCaveCarver::sealColumn(QcChunk &chunk, const QcTerrainColumnGrid &columns
                               int localZ) const
 {
     const QcAquifers::Settings &liquids = m_aquifers.settings();
-    const int x = chunk.pos().x * QcWorld::chunkSize + localX;
-    const int z = chunk.pos().z * QcWorld::chunkSize + localZ;
+    const int x = chunk.pos().blockX() + localX;
+    const int z = chunk.pos().blockZ() + localZ;
     static constexpr std::array<std::array<int, 3>, 5> sides{{{1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1}, {0, -1, 0}}};
     const int columnTop = top(columns.at(x, z), x, z);
     for (int y = m_liquidLevel + 1; y <= columnTop; ++y) {

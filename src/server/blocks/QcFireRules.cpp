@@ -4,6 +4,7 @@
 #include "server/blocks/QcFireRules.h"
 
 #include "common/core/QcBlockFace.h"
+#include "common/core/QcRandomBits.h"
 
 #include <algorithm>
 #include <cstdlib>
@@ -79,10 +80,7 @@ quint32 Dice::roll(QcBlockPos target, quint32 salt, quint32 bound) const
     const auto word = [](int value) { return static_cast<quint64>(static_cast<quint32>(value)); };
     for (const quint64 value : {word(fire.x), word(fire.y), word(fire.z), word(age), word(target.x), word(target.y), word(target.z),
         static_cast<quint64>(salt)}) {
-        h += value + 0x9E3779B97F4A7C15ull;
-        h = (h ^ (h >> 30)) * 0xBF58476D1CE4E5B9ull;
-        h = (h ^ (h >> 27)) * 0x94D049BB133111EBull;
-        h ^= h >> 31;
+        h = qcSplitMix64(h + value);
     }
     return bound == 0 ? 0 : static_cast<quint32>(h % bound);
 }

@@ -26,6 +26,10 @@ inline constexpr int retryTicks = 40;
 class Routes;
 struct Budget;
 
+/*! Returns the cell of the feet of \a mob: the cell holding the point a tenth of a block above
+    its position (also used by QcDoorPassage). */
+[[nodiscard]] QcBlockPos feetOf(const QcCreature &mob);
+
 /*! \brief The cell to search a path to, and how many questions it asked the routes (the caller
     takes them from its budget). */
 struct Towards

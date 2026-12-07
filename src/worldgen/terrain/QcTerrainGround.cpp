@@ -3,6 +3,7 @@
 
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
+#include "common/world/QcGeneratorVersion.h"
 #include "worldgen/caves/QcCaveBiomes.h"
 #include "worldgen/terrain/QcTerrainMath.h"
 
@@ -30,7 +31,7 @@ double QcTerrainGenerator::riverFreezeShare(const Column &column) const
     // about a block per block, up to `reach` of that distance. Generator version 1 keeps the plain
     // distance, which grows by several blocks per block where the noise flattens, so its threshold
     // steps there and where that distance passes `reach` (decision E-969).
-    const bool plain = version() < 2;
+    const bool plain = version() < QcGeneratorVersion::longRivers;
     const double distance = plain ? column.riverDistance : column.riverNearDistance;
     const double halfWidth = plain ? column.riverHalfWidth : column.riverNearHalfWidth;
     if (halfWidth <= 0.0 || distance >= QcRiverField::reach) {

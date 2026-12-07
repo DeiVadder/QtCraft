@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "common/content/registry/QcAdvancementNames.h"
+
 #include <QString>
 
 /*! \brief A tab of the adventure guide's tree view (advancement_tabs/<name>.json, decision
@@ -15,7 +17,7 @@
 struct QcAdvancementTab
 {
     /*! The longest qualified name of a tab and of its icon. */
-    static constexpr int maxNameLength = 128;
+    static constexpr int maxNameLength = qcAdvancementNameLength;
     /*! The lowest and the highest \c {order}. */
     static constexpr int maxOrder = 10000;
 

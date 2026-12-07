@@ -9,6 +9,13 @@
     loops. */
 namespace QcTerrainMath {
 
+/*! Returns the value a share \a t of the way from \a a to \a b, written out as
+    \c {a + t * (b - a)} so every compiler rounds alike (decision E-1647). */
+constexpr double lerp(double t, double a, double b)
+{
+    return a + t * (b - a);
+}
+
 /*! Returns the smoothstep of \a x between \a edge0 and \a edge1: 0 at or below \a edge0, 1 at
     or above \a edge1, a cubic Hermite curve between. */
 inline double smoothstep(double edge0, double edge1, double x)

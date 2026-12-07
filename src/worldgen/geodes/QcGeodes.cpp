@@ -6,6 +6,7 @@
 #include "common/blockrules/QcBuddingRules.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/core/QcIntMath.h"
+#include "common/core/QcRandomBits.h"
 #include "common/core/QcWorldConstants.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
@@ -69,23 +70,16 @@ class QcGeodes::Random
 {
 public:
     explicit Random(quint64 seed)
-        : m_state(seed)
+        : m_random{seed}
     {
     }
 
-    quint64 next()
-    {
-        m_state += 0x9E3779B97F4A7C15ULL;
-        quint64 z = m_state;
-        z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ULL;
-        z = (z ^ (z >> 27)) * 0x94D049BB133111EBULL;
-        return z ^ (z >> 31);
-    }
-    double unit() { return static_cast<double>(next() >> 11) * 0x1.0p-53; }
+    quint64 next() { return m_random.next(); }
+    double unit() { return qcUnitDouble(next()); }
     int between(int low, int high) { return low + static_cast<int>(unit() * (high - low + 1)); }
 
 private:
-    quint64 m_state = 0;
+    QcSplitMix64 m_random;
 };
 
 // The thresholds of the sum of inverse distances: a cell is hollow from `filling` on, amethyst
@@ -381,8 +375,8 @@ void QcGeodes::write(QcChunk &chunk, const Cells &geode, int baseX, int baseZ) c
 void QcGeodes::writeColumn(QcChunk &chunk, const Cells &geode, int x, int z) const
 {
     // Bedrock stays (the role model's features_cannot_replace).
-    const int worldX = chunk.pos().x * QcWorld::chunkSize + x;
-    const int worldZ = chunk.pos().z * QcWorld::chunkSize + z;
+    const int worldX = chunk.pos().blockX() + x;
+    const int worldZ = chunk.pos().blockZ() + z;
     const int fromY = std::max(geode.corner.y, 0);
     const int toY = std::min(geode.corner.y + Cells::size, QcWorld::worldHeight);
     for (int y = fromY; y < toY; ++y) {

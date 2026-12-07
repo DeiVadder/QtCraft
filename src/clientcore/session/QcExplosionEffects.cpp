@@ -3,6 +3,7 @@
 
 #include "clientcore/session/QcExplosionEffects.h"
 
+#include "common/core/QcRandomBits.h"
 #include "common/physics/QcPhysics.h"
 
 #include <algorithm>
@@ -18,10 +19,7 @@ double unitOf(const QcVec3 &centre, int index, quint32 salt)
     h ^= static_cast<quint64>(static_cast<qint64>(std::floor(centre.y * 8.0))) * 0xC2B2AE3D27D4EB4Full;
     h ^= static_cast<quint64>(static_cast<qint64>(std::floor(centre.z * 8.0))) * 0x165667B19E3779F9ull;
     h += static_cast<quint64>(index) * 0x27D4EB2F165667C5ull + salt;
-    h = (h ^ (h >> 30)) * 0xBF58476D1CE4E5B9ull;
-    h = (h ^ (h >> 27)) * 0x94D049BB133111EBull;
-    h ^= h >> 31;
-    return static_cast<double>(h >> 11) / static_cast<double>(1ull << 53);
+    return qcUnitDouble(qcMix64(h));
 }
 
 // A direction spread over the sphere, a little more upwards.

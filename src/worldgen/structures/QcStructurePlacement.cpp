@@ -26,10 +26,9 @@ QcStructurePlacement::QcStructurePlacement(std::shared_ptr<const QcStructure> st
 QcStructureDefinition::Hanging QcStructurePlacement::toWorld(QcStructureDefinition::Hanging local) const
 {
     // Turned like the stands' yaw: north, east, south, west per quarter turn.
-    static constexpr std::array<QcBlockFace, 4> clockwise = {QcBlockFace::North, QcBlockFace::East, QcBlockFace::South, QcBlockFace::West};
     if (QcHanging::isWallFace(local.face)) {
-        const auto index = std::ranges::find(clockwise, local.face) - clockwise.begin();
-        local.face = clockwise.at(static_cast<std::size_t>((index + turns()) % 4));
+        const auto index = std::ranges::find(qcHorizontalFaces, local.face) - qcHorizontalFaces.begin();
+        local.face = qcHorizontalFaces.at(static_cast<std::size_t>((index + turns()) % 4));
     } else if (!local.map) {
         // Clockwise as seen from above is the other way round as seen from below.
         const int eighths = 2 * turns() * (local.face == QcBlockFace::Up ? 1 : -1);
@@ -134,7 +133,7 @@ void QcStructurePlacement::writeColumn(QcChunk &chunk, int worldX, int worldZ) c
     for (int y = lowY; y < highY; ++y) {
         const qint16 index = structure().paletteIndex(lx, y, lz);
         if (index >= 0) {
-            chunk.setBlock(worldX - chunk.pos().x * QcWorld::chunkSize, origin().y + y, worldZ - chunk.pos().z * QcWorld::chunkSize,
+            chunk.setBlock(worldX - chunk.pos().blockX(), origin().y + y, worldZ - chunk.pos().blockZ(),
                            m_palette[index]);
         }
     }
@@ -178,8 +177,8 @@ QcChunkFurnishing QcStructurePlacement::furnishingIn(QcChunkPos pos, quint64 loo
 
 void QcStructurePlacement::writeInto(QcChunk &chunk) const
 {
-    const int chunkX = chunk.pos().x * QcWorld::chunkSize;
-    const int chunkZ = chunk.pos().z * QcWorld::chunkSize;
+    const int chunkX = chunk.pos().blockX();
+    const int chunkZ = chunk.pos().blockZ();
     for (int wz = std::max(chunkZ, origin().z); wz < std::min(chunkZ + QcWorld::chunkSize, origin().z + sizeZ()); ++wz) {
         for (int wx = std::max(chunkX, origin().x); wx < std::min(chunkX + QcWorld::chunkSize, origin().x + sizeX()); ++wx) {
             writeColumn(chunk, wx, wz);

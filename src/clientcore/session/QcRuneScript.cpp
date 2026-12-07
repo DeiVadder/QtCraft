@@ -4,6 +4,7 @@
 #include "clientcore/session/QcRuneScript.h"
 
 #include "clientcore/textures/QcRuneGlyphs.h"
+#include "common/core/QcRandomBits.h"
 
 #include <QList>
 
@@ -12,25 +13,16 @@
 
 namespace {
 
-// A well mixed 64-bit value of `value` (splitmix64's finaliser).
-quint64 mix(quint64 value)
-{
-    value += 0x9E3779B97F4A7C15ull;
-    value = (value ^ (value >> 30)) * 0xBF58476D1CE4E5B9ull;
-    value = (value ^ (value >> 27)) * 0x94D049BB133111EBull;
-    return value ^ (value >> 31);
-}
-
 // Where letter `position` of offer `slot` stands in the order the letters become readable.
 quint64 rankOf(quint32 seed, int slot, int position)
 {
-    return mix(mix(quint64{seed} * 3 + static_cast<quint64>(slot)) ^ static_cast<quint64>(position));
+    return qcSplitMix64(qcSplitMix64(quint64{seed} * 3 + static_cast<quint64>(slot)) ^ static_cast<quint64>(position));
 }
 
 // The rune that hides `character` for `seed`.
 int runeOf(quint32 seed, char32_t character)
 {
-    return static_cast<int>(mix((quint64{seed} << 21) ^ character) % QcRuneGlyphs::count);
+    return static_cast<int>(qcSplitMix64((quint64{seed} << 21) ^ character) % QcRuneGlyphs::count);
 }
 
 } // namespace

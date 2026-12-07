@@ -26,7 +26,7 @@ public:
         are bounded by QcAdvancementDefinition::maxCriteria. */
     static constexpr qsizetype maxAdvancements = 4096;
     /*! The longest name of an advancement or criterion it keeps. */
-    static constexpr qsizetype maxNameLength = 128;
+    static constexpr qsizetype maxNameLength = qcAdvancementNameLength;
 
     /*! Marks \a criterion of \a advancement met. Returns false when it was already (or the
         bounds are full, or a name is too long). */

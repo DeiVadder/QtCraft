@@ -32,11 +32,6 @@ constexpr double stepLookAhead = 0.7;
 // How far around the leading edge of a body wider than a block safeStep looks.
 constexpr double edgeReach = 0.05;
 
-double horizontalDistance(const QcVec3 &a, const QcVec3 &b)
-{
-    return std::hypot(a.x - b.x, a.z - b.z);
-}
-
 // Cells a goal may move before its path is searched anew: a hunter follows its prey loosely, the
 // more loosely the farther away it is (a quarter of the distance).
 int tolerance(const QcCreature &mob)
@@ -44,7 +39,7 @@ int tolerance(const QcCreature &mob)
     if (mob.path.purpose != QcMobPath::Purpose::Chase) {
         return 0;
     }
-    return std::max(1, static_cast<int>(horizontalDistance(mob.motion.position, mob.path.goal) / 4.0));
+    return std::max(1, static_cast<int>(qcHorizontalDistance(mob.motion.position, mob.path.goal) / 4.0));
 }
 
 int cellsApart(QcBlockPos a, QcBlockPos b)
@@ -104,7 +99,7 @@ std::optional<QcOpeningSteering::Point> follow(QcCreature &mob, const QcPathGrou
         const QcBlockPos waypoint = path.cells[path.next];
         point = QcOpeningSteering::waypointPoint(path, path.next, ground);
         const bool lined = point->onLane(mob.motion.position) || path.stuckTicks >= stuckTicks / 2;
-        if (horizontalDistance(mob.motion.position, point->at) >= arriveDistance || !lined || mob.motion.position.y < waypoint.y - climbSlack
+        if (qcHorizontalDistance(mob.motion.position, point->at) >= arriveDistance || !lined || mob.motion.position.y < waypoint.y - climbSlack
             || ((mob.motion.climbing || downwards(path, path.next)) && mob.motion.position.y > waypoint.y + descendSlack)) {
             break;
         }
@@ -115,7 +110,7 @@ std::optional<QcOpeningSteering::Point> follow(QcCreature &mob, const QcPathGrou
     }
 
     if (point) {
-        const double distance = horizontalDistance(mob.motion.position, point->at);
+        const double distance = qcHorizontalDistance(mob.motion.position, point->at);
         if (distance < path.closest - 0.05) {
             path.closest = distance;
             path.stuckTicks = 0;
@@ -164,7 +159,7 @@ QcPhysics::Steering along(const QcCreature &mob, double speed, const std::option
         return {{}, speed};
     }
     if (path.next >= path.cells.size() || !point) {
-        const double left = horizontalDistance(mob.motion.position, path.goal);
+        const double left = qcHorizontalDistance(mob.motion.position, path.goal);
         const QcPhysics::Steering last =
             path.reachesGoal ? towards(mob, path.goal, brakedSpeed(mob, speed, left, ground.world)) : QcPhysics::Steering{{}, speed};
         return safeStep(mob, last.wish, ground) ? last : QcPhysics::Steering{{}, speed};
@@ -173,11 +168,11 @@ QcPhysics::Steering along(const QcCreature &mob, double speed, const std::option
     const QcBlockPos waypoint = path.cells[path.next];
     const QcOpeningSteering::Target target = QcOpeningSteering::target(mob, *point, ground);
     // The way left: to the waypoint, then about a metre per waypoint after it.
-    const double left = horizontalDistance(mob.motion.position, point->at) + static_cast<double>(path.cells.size() - path.next - 1);
+    const double left = qcHorizontalDistance(mob.motion.position, point->at) + static_cast<double>(path.cells.size() - path.next - 1);
     QcPhysics::Steering steering = towards(mob, QcOpeningSteering::aimAt(mob, target), brakedSpeed(mob, speed, left, ground.world));
     steering = QcOpeningSteering::lineUp(mob, *point, steering);
     const QcBlockPos feet = QcPhysics::blockContaining(mob.motion.position + QcVec3{0.0, floorSink, 0.0});
-    steering.jump = waypoint.y > feet.y && horizontalDistance(mob.motion.position, point->at) < jumpDistance;
+    steering.jump = waypoint.y > feet.y && qcHorizontalDistance(mob.motion.position, point->at) < jumpDistance;
 
     // Down a ladder straight to the waypoint's level: pushing sideways on it would climb it.
     if (mob.motion.climbing && waypoint.y < feet.y) {

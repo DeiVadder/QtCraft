@@ -4,6 +4,7 @@
 #include "worldgen/nether/QcNetherColumns.h"
 
 #include "common/core/QcIntMath.h"
+#include "common/core/QcRandomBits.h"
 #include "worldgen/nether/QcNetherTerrain.h"
 
 #include <algorithm>
@@ -34,7 +35,7 @@ public:
 
     quint64 raw() { return qcMixSeed(m_seed, ++m_count); }
     // A value in [0, 1).
-    double unit() { return static_cast<double>(raw() >> 11) * 0x1.0p-53; }
+    double unit() { return qcUnitDouble(raw()); }
     // A whole number from `low` to `high`, both included.
     int between(int low, int high) { return low + static_cast<int>(unit() * (high - low + 1)); }
 
@@ -134,8 +135,8 @@ std::optional<QcNetherColumns::Column> QcNetherColumns::columnAt(const QcChunk &
 
 QList<QcNetherColumns::Column> QcNetherColumns::squareOf(const QcChunk &chunk, const Cluster &cluster, QcBlockPos centre, int reach, int left) const
 {
-    const int chunkX = chunk.pos().x * QcWorld::chunkSize;
-    const int chunkZ = chunk.pos().z * QcWorld::chunkSize;
+    const int chunkX = chunk.pos().blockX();
+    const int chunkZ = chunk.pos().blockZ();
     QList<Column> columns;
     for (int dz = -reach; dz <= reach; ++dz) {
         for (int dx = -reach; dx <= reach; ++dx) {

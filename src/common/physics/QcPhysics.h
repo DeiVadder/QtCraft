@@ -8,6 +8,9 @@
 #include "common/physics/QcPlayerInput.h"
 #include "common/world/QcBlockAccess.h"
 
+#include <algorithm>
+#include <cmath>
+
 /*! \brief Deterministic movement and collision shared by server (authoritative) and client
     (prediction).
 
@@ -18,6 +21,17 @@ namespace QcPhysics {
 inline constexpr double tickRate = 20.0;
 /*! Seconds per tick. */
 inline constexpr double tickDuration = 1.0 / tickRate;
+
+/*! Returns \a seconds in ticks rounded to the nearest (std::lround), at least one. */
+inline int roundedTicks(double seconds)
+{
+    return std::max(1, static_cast<int>(std::lround(seconds / tickDuration)));
+}
+/*! Returns \a seconds in ticks rounded up (std::ceil). */
+inline int ceiledTicks(double seconds)
+{
+    return static_cast<int>(std::ceil(seconds / tickDuration));
+}
 
 /*! Width of the player's collision box. */
 inline constexpr double playerWidth = 0.6;

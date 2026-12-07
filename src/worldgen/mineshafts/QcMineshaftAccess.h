@@ -37,8 +37,6 @@ public:
     QcMineshaftAccess(const QcTerrainGenerator &terrain, const QcContentRegistry &content, const QcMineshaftSettings &settings,
                       const QcMineshaftBlocks &blocks);
 
-    /*! Returns the number of room structures that fit. */
-    qsizetype roomKinds() const { return roomList().size(); }
     /*! Returns the rooms at the dead ends of the laid out \a plan, at most \c {maxRooms}: at
         each node other than the central room joined by one level corridor of \a network, with
         \c {roomChance} drawn from \a random, where no pillar of another level passes and a

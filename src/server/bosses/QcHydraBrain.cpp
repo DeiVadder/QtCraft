@@ -15,12 +15,6 @@
 
 namespace {
 
-// Ticks of `seconds`, at least one.
-int ticksOf(double seconds)
-{
-    return std::max(1, static_cast<int>(std::lround(seconds / QcPhysics::tickDuration)));
-}
-
 QcVec3 middleOf(const QcHydraBrain::Foe &foe)
 {
     return foe.feet + QcVec3{0.0, foe.height * 0.5, 0.0};
@@ -96,7 +90,7 @@ void QcHydraBrain::charge(QcCreature &mob, const QcMobDefinition &definition, in
     QcHydraState &state = *mob.hydra;
     state.chargeTicks -= ticks;
     state.healTicks += ticks;
-    const int healEvery = ticksOf(QcHydraDefinition::chargeHealSeconds);
+    const int healEvery = QcPhysics::roundedTicks(QcHydraDefinition::chargeHealSeconds);
     while (state.healTicks >= healEvery) {
         mob.health = std::min(definition.maxHealth, mob.health + definition.hydra->chargeHeal); // NOLINT(bugprone-unchecked-optional-access): think() checked it
         state.healTicks -= healEvery;
@@ -163,7 +157,7 @@ void QcHydraBrain::mainHead(QcCreature &mob, const QcHydraDefinition &hydra, con
         return;
     }
     // Out of reach or out of sight when it is time, it waits a whole round again.
-    state.attackTicks = ticksOf(hydra.attackSeconds);
+    state.attackTicks = QcPhysics::roundedTicks(hydra.attackSeconds);
     const QcVec3 aim = middleOf(target);
     const QcVec3 head = headOf(mob, 0);
     if ((aim - head).length() > hydra.attackRange || !QcLineOfSight::seesPoint(context.world, head, aim)) {

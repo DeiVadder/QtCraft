@@ -202,7 +202,7 @@ QStringList QcInventoryModel::contentsLines(const QcContentRegistry &content, co
             more += 1;
             continue;
         }
-        const QString name = content.translations().translate(content.item(inside.item).translationKey, language);
+        const QString name = content.itemLabel(inside.item, language);
         lines.append(inside.count > 1 ? tr("%1 × %2").arg(name).arg(inside.count) : name);
     }
     if (more > 0) {
@@ -216,7 +216,7 @@ QString QcInventoryModel::shownName(const QcContentRegistry &content, const QcIt
     if (!stack.name().isEmpty()) {
         return stack.name();
     }
-    return content.isValidItem(stack.item) ? content.translations().translate(content.item(stack.item).translationKey, language) : QString();
+    return content.isValidItem(stack.item) ? content.itemLabel(stack.item, language) : QString();
 }
 
 QString QcInventoryModel::tooltipOf(const QcContentRegistry &content, const QcItemStack &stack, const QString &label, std::optional<int> mapScale)

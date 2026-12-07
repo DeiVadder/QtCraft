@@ -3,6 +3,7 @@
 
 #include "worldgen/showcase/QcShowcaseTreeArea.h"
 
+#include "common/content/registry/QcContentFields.h"
 #include "worldgen/terrain/QcTreeShape.h"
 
 #include <algorithm>
@@ -54,7 +55,7 @@ void growTree(QcStructure &structure, const QcShowcaseContext &context, const Qc
 
     const QString trunk = context.content.blockId(feature.trunkBlock) ? context.content.block(params.trunk).translationKey : feature.name;
     const int top = QcTreeShape::height(params, 0.5) + 2;
-    structure.addLabel({{x + 0.5, top + 1.5, treeZ + 0.5}, trunk, feature.name.mid(feature.name.indexOf(u':') + 1), false});
+    structure.addLabel({{x + 0.5, top + 1.5, treeZ + 0.5}, trunk, QcContentFields::localPart(feature.name), false});
 }
 
 // The saplings that grow into `feature`, side by side south of the tree: one each, or four in a

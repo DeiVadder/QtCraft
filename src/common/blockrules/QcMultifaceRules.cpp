@@ -65,11 +65,6 @@ bool covers(const QcBlockAccess &world, QcBlockId id, QcBlockFace face)
     return isMultiface(world, id) && world.content().property(id, QcBlockRules::faceName(face)) == u"true"_s;
 }
 
-int faceCount(const QcBlockAccess &world, QcBlockId id)
-{
-    return static_cast<int>(std::ranges::count_if(qcAllBlockFaces, [&](QcBlockFace face) { return covers(world, id, face); }));
-}
-
 bool holds(const QcBlockAccess &world, QcBlockPos pos, QcBlockFace face)
 {
     const std::optional<QcBlockId> holder = world.blockAt(qcNeighbour(pos, face));

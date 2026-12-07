@@ -4,6 +4,7 @@
 #include "common/content/blocks/QcPartGenerator.h"
 
 #include "common/content/blocks/QcMaterialParser.h"
+#include "common/content/registry/QcContentFields.h"
 #include "common/content/registry/QcContentParser.h"
 #include "common/content/registry/QcContentRegistry.h"
 
@@ -18,16 +19,6 @@ using namespace Qt::StringLiterals;
 namespace QcPartGenerator {
 
 namespace {
-
-QString localPart(const QString &name)
-{
-    return name.mid(name.indexOf(u':') + 1);
-}
-
-QString namespaceOf(const QString &name)
-{
-    return name.left(name.indexOf(u':'));
-}
 
 // Blocks that exclusion materials keep free of parts.
 QSet<QString> excludedBlocks(const QcContentRegistry &registry)
@@ -60,7 +51,7 @@ QJsonObject partBlockJson(const PartSource &source, const QString &name, const Q
     json.insert(u"translation"_s, translationKey);
     // All parts of a family share one handbook text unless the family's template names one.
     if (!json.contains(u"description"_s)) {
-        json.insert(u"description"_s, u"part.%1.%2.description"_s.arg(namespaceOf(family.name), localPart(family.name)));
+        json.insert(u"description"_s, u"part.%1.%2.description"_s.arg(QcContentFields::namespaceOf(family.name), QcContentFields::localPart(family.name)));
     }
 
     json.insert(u"textures"_s, QJsonObject{{u"east"_s, base.texture(QcBlockFace::East)},
@@ -107,13 +98,13 @@ void addPartTranslations(QcContentRegistry &registry, const PartSource &source, 
 {
     const QcMaterialDefinition &material = source.material;
     const QcPartFamily &family = source.family;
-    const QString materialNamespace = namespaceOf(material.name);
-    const QString name = u"%1:%2_%3"_s.arg(materialNamespace, localPart(material.name), family.suffix);
+    const QString materialNamespace = QcContentFields::namespaceOf(material.name);
+    const QString name = u"%1:%2_%3"_s.arg(materialNamespace, QcContentFields::localPart(material.name), family.suffix);
     if (const std::optional<QcBlockId> existing = registry.blockId(name); existing && registry.block(*existing).partOf.isEmpty()) {
         return {};
     }
 
-    const QString translationKey = u"block.%1.%2"_s.arg(materialNamespace, localPart(name).replace(u'/', u'.'));
+    const QString translationKey = u"block.%1.%2"_s.arg(materialNamespace, QcContentFields::localPart(name).replace(u'/', u'.'));
     QcResult<QcBlockDefinition> block = QcContentParser::parseBlock(partBlockJson(source, name, translationKey), materialNamespace);
     if (!block) {
         return qcError(u"material %1, part %2: %3"_s.arg(material.name, family.name, block.error()));
@@ -144,7 +135,7 @@ void addPartTranslations(QcContentRegistry &registry, const PartSource &source, 
 // slab, decision E-755).
 bool hasSiblings(const QcContentRegistry &registry, const QcMaterialDefinition &material, const QcPartFamily &family)
 {
-    const QString prefix = u"%1:%2_"_s.arg(namespaceOf(material.name), localPart(material.name));
+    const QString prefix = u"%1:%2_"_s.arg(QcContentFields::namespaceOf(material.name), QcContentFields::localPart(material.name));
     const QStringList suffixes = QcMaterialParser::siblingSuffixes(family);
     return std::ranges::all_of(suffixes, [&](const QString &suffix) { return registry.blockId(prefix + suffix).has_value(); });
 }

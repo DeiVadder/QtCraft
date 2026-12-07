@@ -14,8 +14,7 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
-constexpr std::array<QcBlockFace, 4> sideways = {QcBlockFace::North, QcBlockFace::East, QcBlockFace::South, QcBlockFace::West};
-constexpr int sideCount = static_cast<int>(sideways.size());
+constexpr int sideCount = static_cast<int>(qcHorizontalFaces.size());
 
 // Cells the liquid `spread` may run through: those it could flow into at any level (air, replaceable
 // and washable blocks, flowing parts of the same liquid).
@@ -30,7 +29,7 @@ bool isPassable(const QcBlockAccess &world, QcBlockPos pos, QcBlockId spread)
 
 // Breadth-first search over the cells around a spreading liquid at the same height for the nearest
 // drops (cells the liquid can fall out of). Each cell remembers through which of the four first
-// steps (bit per entry of `sideways`) it is reached on a shortest way.
+// steps (bit per entry of qcHorizontalFaces) it is reached on a shortest way.
 class DropSearch
 {
 public:
@@ -51,7 +50,7 @@ public:
         QList<QcBlockPos> frontier;
         for (int i = 0; i < sideCount; ++i) {
             if (openSteps & (1 << i)) {
-                const QcBlockPos side = qcNeighbour(m_centre, sideways[static_cast<std::size_t>(i)]);
+                const QcBlockPos side = qcNeighbour(m_centre, qcHorizontalFaces[static_cast<std::size_t>(i)]);
                 cell(side) = {1, 1 << i};
                 frontier.append(side);
             }
@@ -105,7 +104,7 @@ private:
     {
         QList<QcBlockPos> next;
         for (const QcBlockPos &pos : frontier) {
-            for (const QcBlockFace face : sideways) {
+            for (const QcBlockFace face : qcHorizontalFaces) {
                 const QcBlockPos neighbour = qcNeighbour(pos, face);
                 if (std::max(std::abs(neighbour.x - m_centre.x), std::abs(neighbour.z - m_centre.z)) > m_radius) {
                     continue;
@@ -210,7 +209,7 @@ QcVec3 QcLiquidFlow::current(const QcBlockAccess &world, QcBlockPos pos)
     const auto depthOf = [&content](QcBlockId id) { return isFalling(content, id) ? 8 : 8 - level(content, id); };
     const int depth = depthOf(*here);
     QcVec3 push;
-    for (const QcBlockFace side : sideways) {
+    for (const QcBlockFace side : qcHorizontalFaces) {
         const QcBlockPos next = qcNeighbour(pos, side);
         const std::optional<QcBlockId> block = world.blockAt(next);
         if (!block || !content.isValidBlock(*block)) {
@@ -282,7 +281,7 @@ std::optional<QcBlockId> QcLiquidFlow::fedState(const QcBlockAccess &world, QcBl
     int best = distance + 1;
     int sources = 0;
 
-    for (const QcBlockFace face : sideways) {
+    for (const QcBlockFace face : qcHorizontalFaces) {
         const std::optional<QcBlockId> neighbour = world.blockAt(qcNeighbour(pos, face));
         if (!neighbour) {
             return std::nullopt;
@@ -500,7 +499,7 @@ QList<QcBlockFace> QcLiquidFlow::spreadFaces(const QcBlockAccess &world, QcBlock
     int flowable = 0;
     int passable = 0;
     for (int i = 0; i < sideCount; ++i) {
-        const QcBlockPos side = qcNeighbour(pos, sideways[static_cast<std::size_t>(i)]);
+        const QcBlockPos side = qcNeighbour(pos, qcHorizontalFaces[static_cast<std::size_t>(i)]);
         flowable |= canFlowInto(world, side, spread) ? 1 << i : 0;
         passable |= isPassable(world, side, spread) ? 1 << i : 0;
     }
@@ -514,7 +513,7 @@ QList<QcBlockFace> QcLiquidFlow::spreadFaces(const QcBlockAccess &world, QcBlock
     QList<QcBlockFace> faces;
     for (int i = 0; i < sideCount; ++i) {
         if (chosen & (1 << i)) {
-            faces.append(sideways[static_cast<std::size_t>(i)]);
+            faces.append(qcHorizontalFaces[static_cast<std::size_t>(i)]);
         }
     }
     return faces;

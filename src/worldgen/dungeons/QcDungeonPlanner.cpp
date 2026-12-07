@@ -3,7 +3,9 @@
 
 #include "worldgen/dungeons/QcDungeonPlanner.h"
 
+#include "common/core/QcBlockFace.h"
 #include "common/core/QcWeightedChoice.h"
+#include "worldgen/generators/QcStateResolver.h"
 #include "worldgen/terrain/QcNoise.h"
 #include "worldgen/terrain/QcTerrainColumnMemo.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
@@ -20,7 +22,6 @@ namespace {
 
 // The four sides in the order of the blocks' facing tables: north, east, south, west.
 constexpr std::array<std::pair<int, int>, 4> sides{{{0, -1}, {1, 0}, {0, 1}, {-1, 0}}};
-constexpr std::array<const char *, 4> sideNames{"north", "east", "south", "west"};
 
 int sideOf(int dx, int dz)
 {
@@ -78,23 +79,18 @@ QcDungeonPlanner::QcDungeonPlanner(const QcTerrainGenerator &terrain, const QcCo
         return;
     }
 
-    bool resolved = true;
-    const auto state = [&](const QString &name) {
-        const std::optional<QcBlockId> id = content.stateId(name);
-        if (!id) {
-            m_warnings.append(u"dungeons: unknown block '%1', no dungeons"_s.arg(name));
-        }
-        resolved = resolved && id.has_value();
-        return id.value_or(qcAirBlockId);
-    };
-    m_blocks.wall = state(m_settings.wall);
-    m_blocks.moss = state(m_settings.moss);
-    m_blocks.spawner = state(m_settings.spawner);
+    // Chest and light per side in turn, so the warnings keep their order.
+    QcStateResolver resolver(content, u"dungeons"_s, u"no dungeons"_s);
+    m_blocks.wall = resolver.state(m_settings.wall);
+    m_blocks.moss = resolver.state(m_settings.moss);
+    m_blocks.spawner = resolver.state(m_settings.spawner);
     for (std::size_t side = 0; side < sides.size(); ++side) {
-        const QString name = QString::fromLatin1(sideNames[side]);
-        m_blocks.chests[side] = state(m_settings.chest + u"[facing="_s + name + u']');
-        m_blocks.lights[side] = state(m_settings.light + u"[attach="_s + name + u']');
+        const QString &name = qcHorizontalFaceNameStrings()[side];
+        m_blocks.chests[side] = resolver.state(m_settings.chest + u"[facing="_s + name + u']');
+        m_blocks.lights[side] = resolver.state(m_settings.light + u"[attach="_s + name + u']');
     }
+    m_warnings.append(resolver.warnings());
+    const bool resolved = resolver.resolved();
     const QcSpawnerDefinition &spawner = content.block(m_blocks.spawner).spawner;
     m_areaX = spawner.areaX / 2;
     m_areaY = spawner.areaY / 2;
@@ -104,7 +100,7 @@ QcDungeonPlanner::QcDungeonPlanner(const QcTerrainGenerator &terrain, const QcCo
 
 double QcDungeonPlanner::random(const QcDungeonPlan &plan, int purpose, int index) const
 {
-    return qcPositionRandom(qcMixSeed(m_seed, static_cast<quint64>(purpose)), plan.regionX, index, plan.regionZ);
+    return qcRegionRandom(m_seed, purpose, plan.regionX, plan.regionZ, index);
 }
 
 namespace {

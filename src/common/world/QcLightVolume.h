@@ -54,8 +54,6 @@ public:
     /*! Floods from the cell (\a x, \a y, \a z) at its current level on the next propagate();
         cells outside are ignored. */
     void spreadFrom(int x, int y, int z);
-    /*! Returns whether sources wait to be flooded. */
-    bool hasSources() const { return !m_queue.isEmpty(); }
     /*! Floods all sources added so far. */
     void propagate();
     /*! Returns the level of the cell (\a x, \a y, \a z); 0 outside. */

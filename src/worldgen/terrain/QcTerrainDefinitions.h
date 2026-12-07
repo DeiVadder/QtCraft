@@ -4,6 +4,7 @@
 #pragma once
 
 #include "common/content/registry/QcContentRegistry.h"
+#include "common/world/QcGeneratorVersion.h"
 #include "common/world/QcVegetationTable.h"
 #include "worldgen/terrain/QcNoise.h"
 #include "worldgen/terrain/QcTreeShape.h"
@@ -158,7 +159,7 @@ struct QcTerrainDefinitions
             one of another dimension or generator version). */
         [[nodiscard]] bool byClimate() const { return !river && !delta && !cave && !elsewhere && inVersion; }
         /*! Returns whether the generator version \a version knows the biome. */
-        [[nodiscard]] bool knownIn(int version) const { return version >= firstVersion && (lastVersion <= 0 || version <= lastVersion); }
+        [[nodiscard]] bool knownIn(int version) const { return QcGeneratorVersion::inRange(version, firstVersion, lastVersion); }
     };
 
     /*! \brief A pool of liquid with its blocks resolved: sunk into a cave floor (QcPoolPlacer),

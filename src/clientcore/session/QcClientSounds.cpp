@@ -4,30 +4,12 @@
 #include "clientcore/session/QcClientSounds.h"
 
 #include "common/content/registry/QcSoundKeys.h"
+#include "common/core/QcRandomBits.h"
 #include "common/physics/QcPhysics.h"
 
 #include <algorithm>
 #include <cmath>
 #include <numbers>
-
-namespace {
-
-// splitmix64: a well-mixed 64-bit word from a counter.
-quint64 splitMix64(quint64 value)
-{
-    value += 0x9E3779B97F4A7C15ULL;
-    value = (value ^ (value >> 30)) * 0xBF58476D1CE4E5B9ULL;
-    value = (value ^ (value >> 27)) * 0x94D049BB133111EBULL;
-    return value ^ (value >> 31);
-}
-
-// The top 53 bits of `word` as a share in [0, 1).
-double unitOf(quint64 word)
-{
-    return static_cast<double>(word >> 11) / static_cast<double>(1ULL << 53);
-}
-
-} // namespace
 
 std::optional<QcSoundCue> QcClientSounds::record(QcSoundCue cue, quint64 tick)
 {
@@ -80,8 +62,8 @@ void QcClientSounds::updateBiomeAmbience(const QcBiomeAtmosphere &atmosphere, co
         return;
     }
     // Whether and where from two mixed words of the tick, so sessions stay reproducible.
-    if (unitOf(splitMix64(2 * tick)) < atmosphere.additionsChance) {
-        const double angle = 2.0 * std::numbers::pi * unitOf(splitMix64(2 * tick + 1));
+    if (qcUnitDouble(qcSplitMix64(2 * tick)) < atmosphere.additionsChance) {
+        const double angle = 2.0 * std::numbers::pi * qcUnitDouble(qcSplitMix64(2 * tick + 1));
         const QcVec3 at{eye.x + additionsDistance * std::cos(angle), eye.y, eye.z + additionsDistance * std::sin(angle)};
         play({atmosphere.additions, at, 1.0f, 1.0f, QcSoundCue::Origin::Local, 0});
     }

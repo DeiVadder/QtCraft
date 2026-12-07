@@ -4,6 +4,7 @@
 #pragma once
 
 #include "common/world/QcChunk.h"
+#include "common/world/QcGeneratorVersion.h"
 #include "worldgen/terrain/QcNoise.h"
 
 class QcContentRegistry;
@@ -20,7 +21,7 @@ class QcDeepRock
 {
 public:
     /*! The first generator version with the deep rock. */
-    static constexpr int firstVersion = 4;
+    static constexpr int firstVersion = QcGeneratorVersion::deepWorld;
 
     /*! The deep rock of the world with \a seed from the terrain settings of \a content and its
         \a stone. */
@@ -34,10 +35,6 @@ public:
     /*! Turns the stone of \a chunk into deepslate in the layer and lays the large veins into it;
         nothing before version 4. */
     void build(QcChunk &chunk) const;
-
-    /*! Returns the block a large vein puts at \a x, \a y, \a z in place of \a rock, or air where
-        there is none (also before version 4). */
-    QcBlockId veinBlockAt(int x, int y, int z, QcBlockId rock) const;
 
 private:
     // One kind of large vein with its blocks resolved.

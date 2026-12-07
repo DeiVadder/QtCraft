@@ -138,8 +138,8 @@ std::optional<QcAzaleaRoots::Site> QcAzaleaRoots::siteOfTry(int x, int z, int at
 
 void QcAzaleaRoots::buildRoots(QcChunk &chunk, const Site &site, const Trees &trees) const
 {
-    const int lx = site.base.x - chunk.pos().x * QcWorld::chunkSize;
-    const int lz = site.base.z - chunk.pos().z * QcWorld::chunkSize;
+    const int lx = site.base.x - chunk.pos().blockX();
+    const int lz = site.base.z - chunk.pos().blockZ();
     const auto inside = [](int x, int z) { return x >= 0 && x < QcWorld::chunkSize && z >= 0 && z < QcWorld::chunkSize; };
     for (int y = site.ceiling.y + 1; y < site.base.y; ++y) {
         if (inside(lx, lz)) {
@@ -170,8 +170,8 @@ void QcAzaleaRoots::hangRoots(QcChunk &chunk, const Site &site, const Trees &tre
     };
     for (int attempt = 0; attempt < hangingAttempts && trees.hanging != qcAirBlockId; ++attempt) {
         const QcBlockPos at = site.ceiling.offset(offset(Salt::HangX, attempt, hangingRadius), offset(Salt::HangY, attempt, hangingSpan), offset(Salt::HangZ, attempt, hangingRadius));
-        const int lx = at.x - chunk.pos().x * QcWorld::chunkSize;
-        const int lz = at.z - chunk.pos().z * QcWorld::chunkSize;
+        const int lx = at.x - chunk.pos().blockX();
+        const int lz = at.z - chunk.pos().blockZ();
         if (lx < 0 || lx >= QcWorld::chunkSize || lz < 0 || lz >= QcWorld::chunkSize || at.y < 1 || at.y >= QcWorld::worldHeight - 1) {
             continue;
         }

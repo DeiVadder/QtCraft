@@ -3,6 +3,7 @@
 
 #include "worldgen/showcase/QcShowcasePlanner.h"
 
+#include "common/content/registry/QcContentFields.h"
 #include "worldgen/showcase/QcShowcaseArmourArea.h"
 #include "worldgen/showcase/QcShowcaseBlockArea.h"
 #include "worldgen/showcase/QcShowcaseCategories.h"
@@ -122,7 +123,7 @@ QList<QcShowcaseAreaBuilder> QcShowcasePlanner::demoBuilders()
         }
 
         auto shared = std::make_shared<const QcStructure>(std::move(*structure));
-        const QString name = u"demo-"_s + definition->name.mid(definition->name.indexOf(u':') + 1);
+        const QString name = u"demo-"_s + QcContentFields::localPart(definition->name);
         const QString title = definition->translationKey;
         const bool fromFront = definition->showcaseFromFront;
         builders.append([shared, name, title, fromFront](QcBlockPos anchor) {
