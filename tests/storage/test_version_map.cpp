@@ -103,7 +103,7 @@ public:
         QcStructureSites sites;
         const QList<QcBlockPos> built = builtWithin(from, reach);
         for (const QcBlockPos site : built) {
-            sites.guards.append(QcGuardSite{0, site, site, {}});
+            sites.guards.append(QcGuardSite{0, {site, site}, {}});
             sites.spawnAreas.append(QcSpawnArea{site, site, {}, {}});
         }
         return sites;
