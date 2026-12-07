@@ -29,7 +29,7 @@ private slots:
     // forgotten there.
     void contentFilesCoverEveryDefinitionFolder()
     {
-        QFile source(QStringLiteral(QTCRAFT_SOURCE_DIR "/src/common/content/loader/QcContentPackLoader.cpp"));
+        QFile source(QStringLiteral(QTCRAFT_SOURCE_DIR "/src/common/content/registry/QcContentPackLoader.cpp"));
         QVERIFY(source.open(QIODevice::ReadOnly));
         const QString code = QString::fromUtf8(source.readAll());
         static const QRegularExpression folderOf(uR"re(loadDefinitions\(u"([a-z]+)"_s)re"_s);
