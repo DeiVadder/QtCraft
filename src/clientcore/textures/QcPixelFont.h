@@ -55,8 +55,8 @@ QString pageName(int page);
 QImage page(int page, int tileSize);
 /*! Returns page \a page of \a glyphCount glyphs as a tile of \a tileSize pixels (a multiple of
     16), scaled without smoothing: glyphsPerPage cells of cellSize pixels, cellsPerRow in a row,
-    glyph \a index drawn by \a drawn(index) from the top left of its cell. The font and the
-    runes (QcRuneGlyphs) lay out their pages so. */
+    each glyph drawn by \a drawn (called with its index) from the top left of its cell. The font
+    and the runes (QcRuneGlyphs) lay out their pages so. */
 QImage glyphPage(int page, int tileSize, int glyphCount, const std::function<QImage(int)> &drawn);
 
 } // namespace QcPixelFont

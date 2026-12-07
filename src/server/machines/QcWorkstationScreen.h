@@ -10,7 +10,7 @@
     a member of QcPlayerScreen, named by \c member, and gives its slots back on closing. */
 namespace QcWorkstationScreen {
 
-/*! Ends the screen \c member of \a client, if open: its slots go back to the player
+/*! Ends the screen \a member of \a client, if open: its slots go back to the player
     (QcServerInventory::returnScreenInputs of \a inventory); a client still connected is sent
     \c CloseMessage when \a notify is set, then its inventory. */
 template<auto member, typename CloseMessage>
@@ -30,7 +30,7 @@ void close(QcServerInventory &inventory, QcServerClient &client, bool notify)
     inventory.send(client);
 }
 
-/*! Closes the screen \c member of every playing client of \a clients for whom \a canStayOpen
+/*! Closes the screen \a member of every playing client of \a clients for whom \a canStayOpen
     (called with the client) is false, by \a close (called with the client and \c true), in the
     order of \a clients. */
 template<auto member>
