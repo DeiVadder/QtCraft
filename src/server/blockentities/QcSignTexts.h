@@ -65,8 +65,9 @@ public:
     /*! Sets the \a color of the text of the sign at \a pos (QcSignText::colorOfDye) and keeps its
         lines; the caller checked the block. A changed colour is announced to the clients. */
     void setColor(QcBlockPos pos, const QString &color);
-    /*! Makes the text of the sign at \a pos glow or not (glow ink, decision E-1541) and keeps its
-        lines and colour; the caller checked the block. A change is announced to the clients. */
+    /*! Makes the text of the sign at \a pos glow when \a glowing is true, or not (glow ink,
+        decision E-1541) and keeps its lines and colour; the caller checked the block. A change
+        is announced to the clients. */
     void setGlowing(QcBlockPos pos, bool glowing);
 
     /*! Returns the lines at \a pos; null for a sign without an entry. */

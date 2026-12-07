@@ -16,12 +16,13 @@
 
     A tree (QcChunkShape::Root) goes with the choice at its trunk and moves by the height its
     trunk moved, its crown with it, column by column (a tree the grid keeps,
-    QcBlendGrid::Cell::keepsTree(), stays whatever the choice); small plants go with their own column, ice
-    and water plants with the water. A block of a crown that would touch no block of its version
-    and no ground where it goes is left out: trees whose trunks move apart tear their crowns, and
-    a leaf torn off alone would float; so is one that floats in its version already. Works in world coordinates on every column of the ring, so
-    a chunk can judge the columns beside its own. Each chunk is built on one thread: the moves of
-    the crowns are remembered as they are found. */
+    QcBlendGrid::Cell::keepsTree(), stays whatever the choice); small plants go with their own
+    column, ice and water plants with the water. A block of a crown that would touch no block of
+    its version and no ground where it goes is left out: trees whose trunks move apart tear their
+    crowns, and a leaf torn off alone would float; so is one that floats in its version already.
+    Works in world coordinates on every column of the ring, so a chunk can judge the columns
+    beside its own. Each chunk is built on one thread: the moves of the crowns are remembered as
+    they are found. */
 class QcStandingMoves
 {
 public:

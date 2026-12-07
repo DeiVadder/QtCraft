@@ -14,13 +14,13 @@ class QcNetherGenerator;
 /*! \brief The spawn search of the nether (decision E-1111): on the blocks the generator really
     places, not on the bare rock.
 
-    Columns on rings of chunks around the origin, each chunk generated once and looked at in
-    five columns: the lowest cell there that QcSafeStand::fits (firm ground, two free cells, no
-    lava, fire or magma near) is the spawn; from groundVersion on its floor must also be natural
-    ground (QcNetherGenerator::isNaturalGround), not a fungus stem or a structure. First only in the biomes of
-    QcNetherSettings::spawnBiomes within preferredRings, then in every biome within rings; chunks
-    with residents (a bastion's) are left out. Without any fitting cell the first floor above the
-    lava on the bare rock, as before. */
+    Columns on rings of chunks around the origin, each chunk generated once and looked at in five
+    columns: the lowest cell there that QcSafeStand::fits (firm ground, two free cells, no lava,
+    fire or magma near) is the spawn; from groundVersion on its floor must also be natural ground
+    (QcNetherGenerator::isNaturalGround), not a fungus stem or a structure. First only in the
+    biomes of QcNetherSettings::spawnBiomes within preferredRings, then in every biome within
+    rings; chunks with residents (a bastion's) are left out. Without any fitting cell the first
+    floor above the lava on the bare rock, as before. */
 class QcNetherSpawn
 {
 public:

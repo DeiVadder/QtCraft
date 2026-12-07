@@ -51,7 +51,8 @@ struct QcColumnShape
         const int bit = y - ground - 1;
         return bit < filledBits ? std::optional<bool>{((filledAbove >> bit) & 1U) != 0} : std::nullopt;
     }
-    /*! Returns whether something hangs above the ground beyond the stack standing on it: a crown. */
+    /*! Returns whether something hangs above the ground beyond the stack standing on it: a
+        crown. */
     [[nodiscard]] bool isCrowned() const { return stack < filledBits && (filledAbove >> stack) != 0; }
 
     /*! Returns whether a tree or the like stands here. */

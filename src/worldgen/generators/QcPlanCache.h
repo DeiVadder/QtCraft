@@ -13,8 +13,9 @@
     the threads that generate, up to a capacity: a full cache starts over.
 
     A plan is made outside the lock, so planning may ask the cache for other keys; two threads
-    making the same plan at once each keep their own, equal one. \c {Value} is cheap to copy (a
-    shared pointer or a small optional). Thread-safe. */
+    making the same plan at once each keep their own, equal one. Plans of the type \a Value are
+    found by keys of the type \a Key; \a Value is cheap to copy (a shared pointer or a small
+    optional). Thread-safe. */
 template <typename Key, typename Value>
 class QcPlanCache
 {
@@ -25,7 +26,7 @@ public:
     {
     }
 
-    /*! Returns the plan of \a key, made by \a make() when it is not cached yet. */
+    /*! Returns the plan of \a key, made by calling \a make when it is not cached yet. */
     template <typename Make>
     [[nodiscard]] Value get(const Key &key, Make make) const
     {

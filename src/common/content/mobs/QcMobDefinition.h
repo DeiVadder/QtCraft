@@ -334,7 +334,8 @@ struct QcMobDefinition
     QStringList spawnBiomes;
     /*! Only where its feet see the open sky (sky light 15: husks, strays; decision E-838). */
     bool spawnUnderSky = false;
-    /*! Only where no sky light reaches its feet (glow squids; decision E-1540). Server side only. */
+    /*! Only where no sky light reaches its feet (glow squids; decision E-1540). Server side
+        only. */
     bool spawnWithoutSky = false;
     /*! In water instead of on dry ground: its feet in water above a solid block (drowned;
         decision E-838). Server side only. */

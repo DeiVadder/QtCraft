@@ -10,9 +10,9 @@
 
 #include <algorithm>
 
-/*! \brief Values at block positions, filed by chunk so that a chunk's values are saved,
-    unloaded and loaded with it (the block entity tables of signs, campfires, spawners and
-    beacons).
+/*! \brief Values of the type \a Value at block positions, filed by chunk so that a chunk's values
+    are saved, unloaded and loaded with it (the block entity tables of signs, campfires, spawners
+    and beacons).
 
     The positions of a chunk are kept in the order they were added; savedPositionsIn() and
     positions() sort them, for saves and for the stable order of random draws. */
