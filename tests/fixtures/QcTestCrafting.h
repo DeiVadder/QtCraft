@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcCrafting.h"
+#include "common/inventory/QcCrafting.h"
 #include "fixtures/QcTestUtil.h"
 
 #include <QList>

@@ -6,7 +6,7 @@
 #include "clientcore/light/QcShadowCascades.h"
 #include "clientcore/light/QcSky.h"
 #include "clientcore/settings/QcRenderOptions.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 
 #include <QMatrix4x4>
 #include <QSize>

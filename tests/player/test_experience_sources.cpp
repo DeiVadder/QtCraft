@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/gameplay/QcCrafting.h"
 #include "common/gameplay/QcMining.h"
+#include "common/inventory/QcCrafting.h"
 #include "fixtures/QcServerTestFixture.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 

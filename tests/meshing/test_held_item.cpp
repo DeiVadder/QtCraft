@@ -7,7 +7,7 @@
 #include "clientcore/figures/QcAnimator.h"
 #include "clientcore/figures/QcFigureLook.h"
 #include "clientcore/figures/QcHandSwing.h"
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "common/content/registry/QcContentRegistry.h"
 
 #include <QImage>

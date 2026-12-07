@@ -5,10 +5,10 @@
 
 #include "common/content/mobs/QcMobHitbox.h"
 #include "common/content/registry/QcSoundKeys.h"
-#include "common/gameplay/QcArmour.h"
-#include "common/gameplay/QcArmourEnchanting.h"
-#include "common/gameplay/QcBowEnchanting.h"
+#include "common/enchanting/QcArmourEnchanting.h"
+#include "common/enchanting/QcBowEnchanting.h"
 #include "common/gameplay/QcEffectRules.h"
+#include "common/inventory/QcArmour.h"
 #include "common/physics/QcPhysics.h"
 #include "server/animals/QcPetOwners.h"
 #include "server/animals/QcServerAnimals.h"

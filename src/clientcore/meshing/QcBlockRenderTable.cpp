@@ -6,7 +6,7 @@
 #include "clientcore/textures/QcTextureAtlas.h"
 #include "common/content/blocks/QcTextureDefinition.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/core/QcBlockFace.h"
+#include "common/geometry/QcBlockFace.h"
 #include "common/physics/QcBoatMotion.h"
 
 #include <algorithm>

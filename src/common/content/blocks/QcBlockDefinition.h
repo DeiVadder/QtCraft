@@ -26,7 +26,7 @@
 #include "common/content/recipes/QcCookingDefinitions.h"
 #include "common/content/recipes/QcFarmingDefinitions.h"
 #include "common/content/recipes/QcMachineDefinition.h"
-#include "common/core/QcBlockFace.h"
+#include "common/geometry/QcBlockFace.h"
 #include "common/world/QcAtmosphere.h"
 #include "common/world/QcSignText.h"
 

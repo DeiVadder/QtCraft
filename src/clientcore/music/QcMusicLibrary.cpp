@@ -3,8 +3,8 @@
 
 #include "clientcore/music/QcMusicLibrary.h"
 
-#include "common/content/loader/QcContentPackLoader.h"
 #include "common/content/registry/QcContentNames.h"
+#include "common/content/registry/QcContentPackLoader.h"
 #include "common/content/registry/QcJsonFieldReader.h"
 
 #include <QDir>

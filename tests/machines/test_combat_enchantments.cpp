@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "common/content/recipes/QcLootTables.h"
+#include "common/enchanting/QcArmourEnchanting.h"
+#include "common/enchanting/QcCombatEnchanting.h"
+#include "common/enchanting/QcEnchanting.h"
+#include "common/enchanting/QcEnchantingTable.h"
+#include "common/enchanting/QcLootEnchanting.h"
 #include "common/gameplay/QcAirSupply.h"
-#include "common/gameplay/QcArmourEnchanting.h"
-#include "common/gameplay/QcCombatEnchanting.h"
-#include "common/gameplay/QcEnchanting.h"
-#include "common/gameplay/QcEnchantingTable.h"
-#include "common/gameplay/QcLootEnchanting.h"
 #include "common/gameplay/QcMining.h"
 #include "common/physics/QcPhysics.h"
 #include "fixtures/QcTestUtil.h"

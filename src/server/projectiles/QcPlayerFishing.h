@@ -4,8 +4,8 @@
 #pragma once
 
 #include "common/content/items/QcProjectileDefinition.h"
-#include "common/core/QcBlockPos.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/inventory/QcItemStack.h"
 
 #include <QRandomGenerator>
 

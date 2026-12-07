@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/content/mobs/QcSpawnWeights.h"
-#include "common/content/worldgen/QcDimensionDefinition.h"
 #include "fixtures/QcTestUtil.h"
 #include "worldgen/end/QcEndGenerator.h"
 #include "worldgen/end/QcEndMap.h"

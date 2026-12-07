@@ -5,7 +5,7 @@
 
 #include "common/content/blocks/QcBlockDefinition.h"
 #include "common/content/worldgen/QcCaveBiomeDefinition.h"
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 
 #include <QHash>
 #include <QRandomGenerator>

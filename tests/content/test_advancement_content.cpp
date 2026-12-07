@@ -7,10 +7,10 @@
 // view (decision E-1585): parsing, mods adding tabs, the default tab, the content sync, and saved
 // progress from before the tabs.
 
-#include "common/content/loader/QcBaseContent.h"
-#include "common/content/loader/QcContentPackLoader.h"
 #include "common/content/registry/QcAdvancementParser.h"
 #include "common/content/registry/QcAdvancementSerializer.h"
+#include "common/content/registry/QcBaseContent.h"
+#include "common/content/registry/QcContentPackLoader.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/content/registry/QcContentSerializer.h"
 #include "common/gameplay/QcAdvancementProgress.h"

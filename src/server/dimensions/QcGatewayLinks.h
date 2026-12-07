@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/core/QcBlockPos.h"
 #include "common/core/QcResult.h"
+#include "common/geometry/QcBlockPos.h"
 
 #include <QByteArray>
 #include <QHash>

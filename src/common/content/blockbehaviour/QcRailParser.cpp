@@ -4,7 +4,7 @@
 #include "common/content/blockbehaviour/QcRailParser.h"
 
 #include "common/content/registry/QcJsonFieldReader.h"
-#include "common/core/QcBlockFace.h"
+#include "common/geometry/QcBlockFace.h"
 
 #include <algorithm>
 

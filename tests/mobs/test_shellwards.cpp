@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/gameplay/QcContainerCrafting.h"
 #include "common/gameplay/QcEffectRules.h"
+#include "common/inventory/QcContainerCrafting.h"
 #include "common/protocol/QcEntityMessages.h"
 #include "mobs/QcShadewalkerFixture.h"
 #include "server/mobbrains/QcShellBrain.h"

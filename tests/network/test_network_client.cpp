@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "clientcore/network/QcKnownServers.h"
-#include "clientcore/network/QcNetworkClient.h"
 #include "clientcore/session/QcClientSession.h"
+#include "clientcore/session/QcKnownServers.h"
+#include "clientcore/session/QcNetworkClient.h"
 #include "clientcore/tick/QcSessionLink.h"
 #include "fixtures/QcTestTls.h"
 #include "fixtures/QcTestUtil.h"

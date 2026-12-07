@@ -3,7 +3,7 @@
 
 #include "worlds/QcWorldLibrary.h"
 
-#include "common/content/worldgen/QcDimensionDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/core/QcDataRoot.h"
 #include "common/core/QcRandomBits.h"
 #include "server/storage/QcWorldStorage.h"

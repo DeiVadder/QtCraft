@@ -17,8 +17,8 @@
 #include "app/session/QcSessionParts.h"
 #include "clientcore/meshing/QcMeshScheduler.h"
 #include "clientcore/session/QcClientSession.h"
-#include "common/core/QcBlockPos.h"
 #include "common/core/QcWorldConstants.h"
+#include "common/geometry/QcBlockPos.h"
 #include "common/physics/QcPhysics.h"
 
 #include <QCoreApplication>

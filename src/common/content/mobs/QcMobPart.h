@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/content/mobs/QcAppearanceDefinition.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 
 #include <QString>
 

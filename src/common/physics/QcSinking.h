@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/content/blockbehaviour/QcSinkingDefinition.h"
-#include "common/core/QcAabb.h"
+#include "common/geometry/QcAabb.h"
 #include "common/world/QcBlockAccess.h"
 
 #include <optional>

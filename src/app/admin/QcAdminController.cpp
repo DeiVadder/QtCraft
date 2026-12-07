@@ -5,7 +5,7 @@
 
 #include "app/admin/QcAdminViews.h"
 #include "app/debug/QcAppLogging.h"
-#include "clientcore/admin/QcAdminCompletion.h"
+#include "clientcore/session/QcAdminCompletion.h"
 #include "clientcore/session/QcClientSession.h"
 #include "common/auth/QcProfileValidation.h"
 #include "common/core/QcNameText.h"

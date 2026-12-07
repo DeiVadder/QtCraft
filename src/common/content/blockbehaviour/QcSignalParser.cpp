@@ -5,7 +5,7 @@
 
 #include "common/content/registry/QcContentNames.h"
 #include "common/content/registry/QcJsonFieldReader.h"
-#include "common/core/QcBlockFace.h"
+#include "common/geometry/QcBlockFace.h"
 
 #include <array>
 #include <utility>

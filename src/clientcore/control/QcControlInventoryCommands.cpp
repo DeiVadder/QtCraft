@@ -10,7 +10,7 @@
 #include "clientcore/session/QcClientSession.h"
 #include "common/content/registry/QcContentNames.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcCrafting.h"
+#include "common/inventory/QcCrafting.h"
 
 #include <QJsonArray>
 

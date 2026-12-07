@@ -5,7 +5,7 @@
 
 #include "server/bees/QcBeeRules.h"
 #include "server/core/QcServerLogging.h"
-#include "worldgen/terrain/QcTreeNests.h"
+#include "worldgen/vegetation/QcTreeNests.h"
 
 #include <algorithm>
 

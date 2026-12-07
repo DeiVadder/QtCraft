@@ -75,13 +75,30 @@ target_sources(qc_common PRIVATE
     content/blocks/QcTextureDefinition.h
 )
 target_sources(qc_common PRIVATE
+    content/dimensions/QcAtmosphereParser.h content/dimensions/QcAtmosphereParser.cpp
+    content/dimensions/QcDimensionDefinition.h
+    content/dimensions/QcDimensionParser.h content/dimensions/QcDimensionParser.cpp
+    content/dimensions/QcNetherDefinition.h
+    content/dimensions/QcNetherParser.h content/dimensions/QcNetherParser.cpp
+    content/dimensions/QcPortalDefinition.h
+    content/dimensions/QcPortalParser.h content/dimensions/QcPortalParser.cpp
+    content/dimensions/QcWeatherDefinition.h
+    content/dimensions/QcWeatherParser.h content/dimensions/QcWeatherParser.cpp
+)
+target_sources(qc_common PRIVATE
+    content/effects/QcEffectDefinition.h
+    content/effects/QcEffectParser.h content/effects/QcEffectParser.cpp
+    content/effects/QcPotionCatalog.h content/effects/QcPotionCatalog.cpp
+    content/effects/QcPotionDefinition.h
+    content/effects/QcPotionGenerator.h content/effects/QcPotionGenerator.cpp
+    content/effects/QcPotionParser.h content/effects/QcPotionParser.cpp
+)
+target_sources(qc_common PRIVATE
     content/items/QcAnvilSwap.h
     content/items/QcAnvilSwaps.h content/items/QcAnvilSwaps.cpp
     content/items/QcArmourDefinition.h content/items/QcArmourDefinition.cpp
     content/items/QcArmourParser.h content/items/QcArmourParser.cpp
     content/items/QcArmourSerializer.h content/items/QcArmourSerializer.cpp
-    content/items/QcEffectDefinition.h
-    content/items/QcEffectParser.h content/items/QcEffectParser.cpp
     content/items/QcEnchantmentDefinition.h
     content/items/QcEnchantmentParser.h content/items/QcEnchantmentParser.cpp
     content/items/QcEnchantmentSerializer.h content/items/QcEnchantmentSerializer.cpp
@@ -94,16 +111,9 @@ target_sources(qc_common PRIVATE
     content/items/QcItemDefinition.h content/items/QcItemDefinition.cpp
     content/items/QcItemParser.h content/items/QcItemParser.cpp
     content/items/QcItemSerializer.h content/items/QcItemSerializer.cpp
-    content/items/QcPotionCatalog.h content/items/QcPotionCatalog.cpp
-    content/items/QcPotionDefinition.h
-    content/items/QcPotionGenerator.h content/items/QcPotionGenerator.cpp
-    content/items/QcPotionParser.h content/items/QcPotionParser.cpp
     content/items/QcProjectileDefinition.h
     content/items/QcProjectileParser.h content/items/QcProjectileParser.cpp
     content/items/QcSpyglassDefinition.h
-)
-target_sources(qc_common PRIVATE
-    content/loader/QcContentPackLoader.h content/loader/QcContentPackLoader.cpp
 )
 target_sources(qc_common PRIVATE
     content/mobs/QcAppearance.h
@@ -159,6 +169,7 @@ target_sources(qc_common PRIVATE
     content/registry/QcContentFields.h content/registry/QcContentFields.cpp
     content/registry/QcContentLoot.h content/registry/QcContentLoot.cpp
     content/registry/QcContentNames.h content/registry/QcContentNames.cpp
+    content/registry/QcContentPackLoader.h content/registry/QcContentPackLoader.cpp
     content/registry/QcContentParser.h content/registry/QcContentParser.cpp
     content/registry/QcContentRegistry.h content/registry/QcContentRegistry.cpp
     content/registry/QcContentSerializer.h content/registry/QcContentSerializer.cpp
@@ -173,6 +184,20 @@ target_sources(qc_common PRIVATE
     content/registry/QcWeightedNames.h
 )
 target_sources(qc_common PRIVATE
+    content/structures/QcCoastalTowerDefinition.h
+    content/structures/QcCoastalTowerParser.h content/structures/QcCoastalTowerParser.cpp
+    content/structures/QcDungeonDefinition.h
+    content/structures/QcMineshaftDefinition.h
+    content/structures/QcShowcaseDefinition.h
+    content/structures/QcShowcaseParser.h content/structures/QcShowcaseParser.cpp
+    content/structures/QcStrongholdDefinition.h
+    content/structures/QcStrongholdParser.h content/structures/QcStrongholdParser.cpp
+    content/structures/QcStructureDefinition.h
+    content/structures/QcStructureParser.h content/structures/QcStructureParser.cpp
+    content/structures/QcStructureSiteParser.h content/structures/QcStructureSiteParser.cpp
+    content/structures/QcStructureVariationParser.h content/structures/QcStructureVariationParser.cpp
+)
+target_sources(qc_common PRIVATE
     content/villages/QcTradeDefinitions.h
     content/villages/QcTradeParser.h content/villages/QcTradeParser.cpp
     content/villages/QcVillageCatalog.h content/villages/QcVillageCatalog.cpp
@@ -185,37 +210,16 @@ target_sources(qc_common PRIVATE
     content/villages/QcVillagerParser.h content/villages/QcVillagerParser.cpp
 )
 target_sources(qc_common PRIVATE
-    content/worldgen/QcAtmosphereParser.h content/worldgen/QcAtmosphereParser.cpp
     content/worldgen/QcCaveBiomeDefinition.h
     content/worldgen/QcCaveBiomeParser.h content/worldgen/QcCaveBiomeParser.cpp
-    content/worldgen/QcCoastalTowerDefinition.h
-    content/worldgen/QcCoastalTowerParser.h content/worldgen/QcCoastalTowerParser.cpp
-    content/worldgen/QcDimensionDefinition.h
-    content/worldgen/QcDimensionParser.h content/worldgen/QcDimensionParser.cpp
-    content/worldgen/QcDungeonDefinition.h
     content/worldgen/QcGeodeDefinition.h
     content/worldgen/QcGeodeParser.h content/worldgen/QcGeodeParser.cpp
     content/worldgen/QcLichenDefinition.h
     content/worldgen/QcLichenParser.h content/worldgen/QcLichenParser.cpp
-    content/worldgen/QcMineshaftDefinition.h
-    content/worldgen/QcNetherDefinition.h
-    content/worldgen/QcNetherParser.h content/worldgen/QcNetherParser.cpp
-    content/worldgen/QcPortalDefinition.h
-    content/worldgen/QcPortalParser.h content/worldgen/QcPortalParser.cpp
     content/worldgen/QcProgressionGoal.h
     content/worldgen/QcProgressionGoalParser.h content/worldgen/QcProgressionGoalParser.cpp
-    content/worldgen/QcShowcaseDefinition.h
-    content/worldgen/QcShowcaseParser.h content/worldgen/QcShowcaseParser.cpp
-    content/worldgen/QcStrongholdDefinition.h
-    content/worldgen/QcStrongholdParser.h content/worldgen/QcStrongholdParser.cpp
-    content/worldgen/QcStructureDefinition.h
-    content/worldgen/QcStructureParser.h content/worldgen/QcStructureParser.cpp
-    content/worldgen/QcStructureSiteParser.h content/worldgen/QcStructureSiteParser.cpp
-    content/worldgen/QcStructureVariationParser.h content/worldgen/QcStructureVariationParser.cpp
     content/worldgen/QcVegetationDefinition.h
     content/worldgen/QcVegetationParser.h content/worldgen/QcVegetationParser.cpp
-    content/worldgen/QcWeatherDefinition.h
-    content/worldgen/QcWeatherParser.h content/worldgen/QcWeatherParser.cpp
     content/worldgen/QcWorldgenCatalog.h
     content/worldgen/QcWorldgenDefinitions.h
     content/worldgen/QcWorldgenParser.h content/worldgen/QcWorldgenParser.cpp
@@ -225,11 +229,6 @@ target_sources(qc_common PRIVATE
     content/worldgen/QcWorldTypeParser.h content/worldgen/QcWorldTypeParser.cpp
 )
 target_sources(qc_common PRIVATE
-    core/QcAabb.h
-    core/QcBlockBox.h
-    core/QcBlockFace.h
-    core/QcBlockPos.h core/QcBlockPos.cpp
-    core/QcChunkPos.h core/QcChunkPos.cpp
     core/QcCommandCategory.h core/QcCommandCategory.cpp
     core/QcCommandSyntax.h core/QcCommandSyntax.cpp
     core/QcConsole.h core/QcConsole.cpp
@@ -249,14 +248,11 @@ target_sources(qc_common PRIVATE
     core/QcProcessMemory.h core/QcProcessMemory.cpp
     core/QcRandomBits.h
     core/QcResult.h
-    core/QcSectionKey.h
     core/QcTickPhase.h
     core/QcTickSummary.h core/QcTickSummary.cpp
-    core/QcVec3.h
     core/QcWeightedChoice.h
     core/QcWorkerPool.h core/QcWorkerPool.cpp
     core/QcWorldConstants.h
-    core/QcXzRect.h
 )
 target_sources(qc_common PRIVATE
     diagnostics/QcBuildInfo.h diagnostics/QcBuildInfo.cpp
@@ -275,6 +271,20 @@ target_sources(qc_common PRIVATE
     diagnostics/QcThreadCpuClock.h diagnostics/QcThreadCpuClock.cpp
 )
 target_sources(qc_common PRIVATE
+    enchanting/QcAnvil.h enchanting/QcAnvil.cpp
+    enchanting/QcArmourEnchanting.h enchanting/QcArmourEnchanting.cpp
+    enchanting/QcBowEnchanting.h enchanting/QcBowEnchanting.cpp
+    enchanting/QcCombatEnchanting.h enchanting/QcCombatEnchanting.cpp
+    enchanting/QcEnchanting.h enchanting/QcEnchanting.cpp
+    enchanting/QcEnchantingTable.h enchanting/QcEnchantingTable.cpp
+    enchanting/QcGlintRule.h enchanting/QcGlintRule.cpp
+    enchanting/QcGrindstone.h enchanting/QcGrindstone.cpp
+    enchanting/QcLootEnchanting.h enchanting/QcLootEnchanting.cpp
+    enchanting/QcMending.h enchanting/QcMending.cpp
+    enchanting/QcRepair.h enchanting/QcRepair.cpp
+    enchanting/QcSmithing.h enchanting/QcSmithing.cpp
+)
+target_sources(qc_common PRIVATE
     flight/QcFlightPath.h flight/QcFlightPath.cpp
     flight/QcFlightSpline.h flight/QcFlightSpline.cpp
     flight/QcFlightTrack.h
@@ -284,41 +294,29 @@ target_sources(qc_common PRIVATE
     gameplay/QcAdvancementProgress.h gameplay/QcAdvancementProgress.cpp
     gameplay/QcAdventureRules.h gameplay/QcAdventureRules.cpp
     gameplay/QcAirSupply.h gameplay/QcAirSupply.cpp
-    gameplay/QcAnvil.h gameplay/QcAnvil.cpp
-    gameplay/QcArmour.h gameplay/QcArmour.cpp
-    gameplay/QcArmourEnchanting.h gameplay/QcArmourEnchanting.cpp
     gameplay/QcBeacon.h gameplay/QcBeacon.cpp
-    gameplay/QcBowEnchanting.h gameplay/QcBowEnchanting.cpp
-    gameplay/QcCombatEnchanting.h gameplay/QcCombatEnchanting.cpp
-    gameplay/QcContainerCrafting.h gameplay/QcContainerCrafting.cpp
-    gameplay/QcCrafting.h gameplay/QcCrafting.cpp
-    gameplay/QcCreativeCatalog.h gameplay/QcCreativeCatalog.cpp
     gameplay/QcDropRolls.h gameplay/QcDropRolls.cpp
     gameplay/QcEffectRules.h gameplay/QcEffectRules.cpp
-    gameplay/QcEnchanting.h gameplay/QcEnchanting.cpp
-    gameplay/QcEnchantingTable.h gameplay/QcEnchantingTable.cpp
-    gameplay/QcEquipment.h gameplay/QcEquipment.cpp
     gameplay/QcExperience.h gameplay/QcExperience.cpp
     gameplay/QcFrost.h gameplay/QcFrost.cpp
     gameplay/QcGameMode.h gameplay/QcGameMode.cpp
-    gameplay/QcGlintRule.h gameplay/QcGlintRule.cpp
-    gameplay/QcGrindstone.h gameplay/QcGrindstone.cpp
     gameplay/QcHanging.h gameplay/QcHanging.cpp
     gameplay/QcHiveBees.h gameplay/QcHiveBees.cpp
-    gameplay/QcInventory.h gameplay/QcInventory.cpp
-    gameplay/QcItemStack.h gameplay/QcItemStack.cpp
     gameplay/QcKeyBindings.h gameplay/QcKeyBindings.cpp
-    gameplay/QcLootEnchanting.h gameplay/QcLootEnchanting.cpp
-    gameplay/QcMending.h gameplay/QcMending.cpp
     gameplay/QcMining.h gameplay/QcMining.cpp
-    gameplay/QcPortableContainers.h gameplay/QcPortableContainers.cpp
-    gameplay/QcQuickMove.h gameplay/QcQuickMove.cpp
-    gameplay/QcRepair.h gameplay/QcRepair.cpp
-    gameplay/QcSlotList.h gameplay/QcSlotList.cpp
-    gameplay/QcSmithing.h gameplay/QcSmithing.cpp
     gameplay/QcStandPose.h gameplay/QcStandPose.cpp
     gameplay/QcStatusEffects.h gameplay/QcStatusEffects.cpp
     gameplay/QcSwingSpeed.h gameplay/QcSwingSpeed.cpp
+)
+target_sources(qc_common PRIVATE
+    geometry/QcAabb.h
+    geometry/QcBlockBox.h
+    geometry/QcBlockFace.h
+    geometry/QcBlockPos.h geometry/QcBlockPos.cpp
+    geometry/QcChunkPos.h geometry/QcChunkPos.cpp
+    geometry/QcSectionKey.h
+    geometry/QcVec3.h
+    geometry/QcXzRect.h
 )
 target_sources(qc_common PRIVATE
     handbook/QcHandbook.h handbook/QcHandbook.cpp
@@ -344,6 +342,18 @@ target_sources(qc_common PRIVATE
     handbook/builder/QcHandbookRecipes.h handbook/builder/QcHandbookRecipes.cpp
     handbook/builder/QcHandbookText.h handbook/builder/QcHandbookText.cpp
     handbook/builder/QcHandbookWorldPages.h handbook/builder/QcHandbookWorldPages.cpp
+)
+target_sources(qc_common PRIVATE
+    inventory/QcArmour.h inventory/QcArmour.cpp
+    inventory/QcContainerCrafting.h inventory/QcContainerCrafting.cpp
+    inventory/QcCrafting.h inventory/QcCrafting.cpp
+    inventory/QcCreativeCatalog.h inventory/QcCreativeCatalog.cpp
+    inventory/QcEquipment.h inventory/QcEquipment.cpp
+    inventory/QcInventory.h inventory/QcInventory.cpp
+    inventory/QcItemStack.h inventory/QcItemStack.cpp
+    inventory/QcPortableContainers.h inventory/QcPortableContainers.cpp
+    inventory/QcQuickMove.h inventory/QcQuickMove.cpp
+    inventory/QcSlotList.h inventory/QcSlotList.cpp
 )
 target_sources(qc_common PRIVATE
     light/QcLightCells.h
@@ -379,8 +389,6 @@ target_sources(qc_common PRIVATE
     protocol/QcAdminSamples.h protocol/QcAdminSamples.cpp
     protocol/QcAdvancementCodec.cpp
     protocol/QcAdvancementMessages.h
-    protocol/QcBeaconCodec.h protocol/QcBeaconCodec.cpp
-    protocol/QcBeaconMessages.h
     protocol/QcBossBarCodec.cpp
     protocol/QcBossBarMessages.h
     protocol/QcChatText.h protocol/QcChatText.cpp
@@ -394,13 +402,11 @@ target_sources(qc_common PRIVATE
     protocol/QcEntityMessages.h
     protocol/QcFrameReader.h protocol/QcFrameReader.cpp
     protocol/QcGrindstoneCodec.cpp
-    protocol/QcGrindstoneMessages.h
     protocol/QcInProcessTransport.h protocol/QcInProcessTransport.cpp
     protocol/QcLoginCodec.cpp
     protocol/QcLoginMessages.h
     protocol/QcLoginSettings.h
     protocol/QcMachineCodec.cpp
-    protocol/QcMachineMessages.h
     protocol/QcMapCodec.cpp
     protocol/QcMapMessages.h
     protocol/QcMessages.h
@@ -412,15 +418,21 @@ target_sources(qc_common PRIVATE
     protocol/QcSessionCodec.cpp
     protocol/QcSessionMessages.h
     protocol/QcSignCodec.cpp
-    protocol/QcSignMessages.h
     protocol/QcSmithingCodec.cpp
-    protocol/QcSmithingMessages.h
     protocol/QcStreamLimits.h
     protocol/QcTradeCodec.cpp
-    protocol/QcTradeMessages.h
     protocol/QcTransport.h
     protocol/QcWorldCodec.cpp
     protocol/QcWorldMessages.h
+)
+target_sources(qc_common PRIVATE
+    screenprotocol/QcBeaconCodec.h screenprotocol/QcBeaconCodec.cpp
+    screenprotocol/QcBeaconMessages.h
+    screenprotocol/QcGrindstoneMessages.h
+    screenprotocol/QcMachineMessages.h
+    screenprotocol/QcSignMessages.h
+    screenprotocol/QcSmithingMessages.h
+    screenprotocol/QcTradeMessages.h
 )
 target_sources(qc_common PRIVATE
     world/QcAtmosphere.h world/QcAtmosphere.cpp
@@ -494,6 +506,6 @@ set_source_files_properties(diagnostics/QcBuildInfo.cpp PROPERTIES
 # qc_base_content, so only the targets that load the base content embed it (decision E-419): the
 # server, the headless program and the tests that load it.
 target_sources(qc_base_content PRIVATE
-    content/loader/QcBaseContent.h content/loader/QcBaseContent.cpp
+    content/registry/QcBaseContent.h content/registry/QcBaseContent.cpp
 )
 target_link_libraries(qc_base_content PUBLIC qc_common)

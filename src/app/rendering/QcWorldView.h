@@ -13,8 +13,8 @@
 #include "clientcore/meshing/QcChunkMesh.h"
 #include "clientcore/settings/QcGameSettings.h"
 #include "clientcore/weather/QcPrecipitationField.h"
-#include "common/core/QcAabb.h"
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcAabb.h"
+#include "common/geometry/QcBlockPos.h"
 #include "common/world/QcDayCycle.h"
 
 #include <QColor>

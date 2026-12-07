@@ -4,7 +4,7 @@
 #include "worldgen/caves/QcCaveDecorator.h"
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/core/QcBlockFace.h"
+#include "common/geometry/QcBlockFace.h"
 #include "common/world/QcChunk.h"
 #include "worldgen/terrain/QcTerrainColumnGrid.h"
 

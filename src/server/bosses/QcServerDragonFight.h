@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/core/QcChunkPos.h"
 #include "common/core/QcCreatureKindId.h"
+#include "common/geometry/QcChunkPos.h"
 #include "worldgen/generators/QcBossArena.h"
 
 #include <QHash>

@@ -11,7 +11,7 @@
 #include "server/spawning/QcNaturalSpawner.h"
 #include "server/spawning/QcSpawnAreas.h"
 #include "worldgen/generators/QcTestTerrainGenerator.h"
-#include "worldgen/surface/QcSurfaceStructures.h"
+#include "worldgen/structures/QcSurfaceStructures.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
 #include <QJsonDocument>

@@ -3,9 +3,9 @@
 
 #include "common/flight/QcFlightPath.h"
 
-#include "common/core/QcBlockPos.h"
 #include "common/flight/QcFlightSpline.h"
 #include "common/flight/QcFlightTrackParser.h"
+#include "common/geometry/QcBlockPos.h"
 #include "common/physics/QcPhysics.h"
 
 #include <QtMath>

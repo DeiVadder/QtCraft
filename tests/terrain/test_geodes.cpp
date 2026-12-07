@@ -4,7 +4,7 @@
 #include "common/blockrules/QcBlockRules.h"
 #include "common/world/QcChunk.h"
 #include "fixtures/QcTestUtil.h"
-#include "worldgen/geodes/QcGeodes.h"
+#include "worldgen/caves/QcGeodes.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
 #include <QHash>

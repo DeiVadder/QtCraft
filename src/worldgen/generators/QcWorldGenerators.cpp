@@ -3,7 +3,7 @@
 
 #include "worldgen/generators/QcWorldGenerators.h"
 
-#include "common/content/worldgen/QcDimensionDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/content/worldgen/QcWorldTypeParser.h"
 #include "worldgen/benchmark/QcBenchmarkGenerator.h"
 #include "worldgen/benchmark/QcBenchmarkWorlds.h"

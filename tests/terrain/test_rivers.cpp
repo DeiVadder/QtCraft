@@ -6,7 +6,7 @@
 #include "fixtures/QcTestUtil.h"
 #include "terrain/QcRiverChainSurvey.h"
 #include "terrain/QcWaterTestUtil.h"
-#include "worldgen/terrain/QcRiverPieces.h"
+#include "worldgen/rivers/QcRiverPieces.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 #include "worldgen/villages/QcVillagePlan.h"
 

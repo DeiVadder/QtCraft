@@ -4,7 +4,7 @@
 #include "server/core/QcServer.h"
 
 #include "common/auth/QcProfileValidation.h"
-#include "common/gameplay/QcArmourEnchanting.h"
+#include "common/enchanting/QcArmourEnchanting.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "common/physics/QcGlideFlight.h"
 #include "common/physics/QcPhysics.h"

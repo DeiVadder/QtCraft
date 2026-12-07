@@ -3,10 +3,10 @@
 
 #pragma once
 
-#include "common/core/QcBlockBox.h"
-#include "common/core/QcBlockPos.h"
 #include "common/core/QcWorldConstants.h"
-#include "common/core/QcXzRect.h"
+#include "common/geometry/QcBlockBox.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcXzRect.h"
 #include "worldgen/generators/QcGuardSite.h"
 #include "worldgen/structures/QcStructurePlacement.h"
 

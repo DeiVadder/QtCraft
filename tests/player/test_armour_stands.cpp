@@ -1,14 +1,14 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/gameplay/QcArmour.h"
+#include "common/inventory/QcArmour.h"
 #include "common/protocol/QcProtocolCodec.h"
 #include "fixtures/QcServerTestFixture.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/gameplay/QcServerCombat.h"
 #include "server/gameplay/QcServerStands.h"
 #include "server/gameplay/QcStandProperties.h"
-#include "server/storage/QcEntityCodec.h"
+#include "server/records/QcEntityCodec.h"
 #include "server/storage/QcRegionFile.h"
 #include "server/storage/QcSaveFile.h"
 #include "server/storage/QcServerPersistence.h"

@@ -8,7 +8,7 @@
 #include "clientcore/textures/QcProceduralTexture.h"
 #include "clientcore/textures/QcTextureAtlas.h"
 #include "common/content/blocks/QcTextureAnimation.h"
-#include "common/content/loader/QcContentPackLoader.h"
+#include "common/content/registry/QcContentPackLoader.h"
 #include "common/content/registry/QcContentParser.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "fixtures/QcTestFiles.h"

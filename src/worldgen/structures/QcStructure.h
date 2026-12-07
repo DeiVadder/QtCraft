@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/content/worldgen/QcStructureDefinition.h"
+#include "common/content/structures/QcStructureDefinition.h"
 #include "common/core/QcLoadFailure.h"
 #include "common/core/QcResult.h"
 

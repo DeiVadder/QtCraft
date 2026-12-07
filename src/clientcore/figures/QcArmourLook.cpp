@@ -4,8 +4,8 @@
 #include "clientcore/figures/QcArmourLook.h"
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcArmour.h"
-#include "common/gameplay/QcGlintRule.h"
+#include "common/enchanting/QcGlintRule.h"
+#include "common/inventory/QcArmour.h"
 
 #include <algorithm>
 #include <utility>

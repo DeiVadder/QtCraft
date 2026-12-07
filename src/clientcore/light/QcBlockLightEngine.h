@@ -5,8 +5,8 @@
 
 #include "clientcore/light/QcChunkLight.h"
 #include "clientcore/meshing/QcBlockRenderTable.h"
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcSectionKey.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcSectionKey.h"
 #include "common/light/QcLightEngine.h"
 #include "common/world/QcChunk.h"
 

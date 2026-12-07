@@ -3,7 +3,7 @@
 
 #include "common/content/registry/QcAdvancementDefinition.h"
 #include "common/content/registry/QcContentSerializer.h"
-#include "common/gameplay/QcCrafting.h"
+#include "common/inventory/QcCrafting.h"
 #include "common/physics/QcEntityMotion.h"
 #include "common/physics/QcPhysics.h"
 #include "common/physics/QcPlayerInput.h"

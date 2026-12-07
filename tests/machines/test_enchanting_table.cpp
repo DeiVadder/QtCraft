@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "common/content/registry/QcContentParser.h"
-#include "common/gameplay/QcArmour.h"
-#include "common/gameplay/QcEnchanting.h"
+#include "common/enchanting/QcEnchanting.h"
 #include "common/gameplay/QcMining.h"
+#include "common/inventory/QcArmour.h"
 #include "fixtures/QcTestUtil.h"
 #include "machines/QcEnchantingFixture.h"
 #include "server/storage/QcPlayerRecords.h"

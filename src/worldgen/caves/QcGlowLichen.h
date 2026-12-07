@@ -4,8 +4,8 @@
 #pragma once
 
 #include "common/content/worldgen/QcLichenDefinition.h"
-#include "common/core/QcBlockFace.h"
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockFace.h"
+#include "common/geometry/QcBlockPos.h"
 #include "common/world/QcChunk.h"
 #include "common/world/QcGeneratorVersion.h"
 

@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "common/content/registry/QcContentParser.h"
-#include "common/gameplay/QcCrafting.h"
-#include "common/gameplay/QcInventory.h"
-#include "common/gameplay/QcSlotList.h"
+#include "common/inventory/QcCrafting.h"
+#include "common/inventory/QcInventory.h"
+#include "common/inventory/QcSlotList.h"
 #include "fixtures/QcTestUtil.h"
 
 #include <QJsonDocument>

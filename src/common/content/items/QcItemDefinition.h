@@ -4,11 +4,11 @@
 #pragma once
 
 #include "common/content/blockbehaviour/QcHangingDefinition.h"
+#include "common/content/effects/QcPotionDefinition.h"
 #include "common/content/items/QcAnvilSwap.h"
 #include "common/content/items/QcArmourDefinition.h"
 #include "common/content/items/QcHoldDisplay.h"
 #include "common/content/items/QcHornDefinition.h"
-#include "common/content/items/QcPotionDefinition.h"
 #include "common/content/items/QcProjectileDefinition.h"
 #include "common/content/items/QcSpyglassDefinition.h"
 #include "common/world/QcAtmosphere.h"

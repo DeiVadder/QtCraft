@@ -4,7 +4,7 @@
 #pragma once
 
 #include "clientcore/settings/QcDebugOptions.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 
 #include <QElapsedTimer>
 #include <QHash>

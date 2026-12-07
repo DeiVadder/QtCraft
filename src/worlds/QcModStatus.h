@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/content/loader/QcContentPackLoader.h"
+#include "common/content/registry/QcContentPackLoader.h"
 
 #include <QString>
 #include <QtCore/qobjectdefs.h>

@@ -3,7 +3,7 @@
 
 #include "server/machines/QcBrewingRules.h"
 
-#include "common/gameplay/QcCrafting.h"
+#include "common/inventory/QcCrafting.h"
 
 #include <algorithm>
 

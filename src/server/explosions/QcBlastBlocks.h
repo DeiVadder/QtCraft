@@ -5,7 +5,7 @@
 
 #include "common/content/blocks/QcBlockDefinition.h"
 #include "common/content/blocks/QcPlacedBlock.h"
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 #include "common/protocol/QcWorldMessages.h"
 #include "server/dimensions/QcPerDimension.h"
 

@@ -4,9 +4,9 @@
 #pragma once
 
 #include "common/content/registry/QcPackReference.h"
-#include "common/core/QcChunkPos.h"
 #include "common/gameplay/QcAdventureRules.h"
 #include "common/gameplay/QcGameMode.h"
+#include "common/geometry/QcChunkPos.h"
 #include "common/world/QcGeneratorVersion.h"
 #include "common/world/QcPlacedChunkLoader.h"
 #include "common/world/QcWeather.h"

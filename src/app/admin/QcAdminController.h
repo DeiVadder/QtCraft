@@ -6,7 +6,7 @@
 #include "app/admin/QcAdminCommandList.h"
 #include "app/admin/QcAdminLineModel.h"
 #include "app/admin/QcAdminSettingsDraft.h"
-#include "clientcore/admin/QcClientAdmin.h"
+#include "clientcore/session/QcClientAdmin.h"
 
 #include <QHash>
 #include <QObject>

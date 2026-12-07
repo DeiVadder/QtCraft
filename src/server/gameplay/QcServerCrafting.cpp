@@ -3,9 +3,9 @@
 
 #include "server/gameplay/QcServerCrafting.h"
 
-#include "common/gameplay/QcContainerCrafting.h"
-#include "common/gameplay/QcCrafting.h"
-#include "common/gameplay/QcRepair.h"
+#include "common/enchanting/QcRepair.h"
+#include "common/inventory/QcContainerCrafting.h"
+#include "common/inventory/QcCrafting.h"
 #include "common/maps/QcMapCrafting.h"
 #include "common/maps/QcMapData.h"
 #include "common/physics/QcPhysics.h"

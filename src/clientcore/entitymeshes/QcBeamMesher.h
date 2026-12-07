@@ -4,10 +4,10 @@
 #pragma once
 
 #include "clientcore/entitymeshes/QcEntityMesh.h"
-#include "common/core/QcAabb.h"
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcVec3.h"
-#include "common/protocol/QcBeaconMessages.h"
+#include "common/geometry/QcAabb.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcVec3.h"
+#include "common/screenprotocol/QcBeaconMessages.h"
 
 #include <QList>
 #include <QRectF>

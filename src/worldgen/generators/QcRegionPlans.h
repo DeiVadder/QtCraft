@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/core/QcIntMath.h"
-#include "common/core/QcXzRect.h"
+#include "common/geometry/QcXzRect.h"
 #include "worldgen/generators/QcLocatedPlace.h"
 #include "worldgen/generators/QcPlanCache.h"
 

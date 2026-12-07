@@ -3,7 +3,7 @@
 
 #include "worldgen/blending/QcBlendGrid.h"
 
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 #include "worldgen/terrain/QcNoise.h"
 
 #include <algorithm>

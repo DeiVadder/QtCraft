@@ -3,15 +3,15 @@
 
 #include "common/content/worldgen/QcWorldgenParser.h"
 
+#include "common/content/dimensions/QcAtmosphereParser.h"
 #include "common/content/registry/QcContentFields.h"
 #include "common/content/registry/QcContentNames.h"
 #include "common/content/registry/QcJsonFieldReader.h"
-#include "common/content/worldgen/QcAtmosphereParser.h"
+#include "common/content/structures/QcCoastalTowerParser.h"
+#include "common/content/structures/QcStrongholdParser.h"
 #include "common/content/worldgen/QcCaveBiomeParser.h"
-#include "common/content/worldgen/QcCoastalTowerParser.h"
 #include "common/content/worldgen/QcGeodeParser.h"
 #include "common/content/worldgen/QcLichenParser.h"
-#include "common/content/worldgen/QcStrongholdParser.h"
 #include "common/content/worldgen/QcVegetationParser.h"
 #include "common/core/QcWorldConstants.h"
 #include "common/world/QcGeneratorVersion.h"

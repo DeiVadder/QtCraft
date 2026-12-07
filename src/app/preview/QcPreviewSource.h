@@ -7,8 +7,8 @@
 #include "common/content/items/QcItemDefinition.h"
 #include "common/content/mobs/QcAppearance.h"
 #include "common/core/QcMailbox.h"
-#include "common/gameplay/QcEquipment.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/inventory/QcEquipment.h"
+#include "common/inventory/QcItemStack.h"
 
 #include <QElapsedTimer>
 #include <QObject>

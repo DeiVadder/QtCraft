@@ -358,12 +358,9 @@ qt_add_qml_module(qc_app_core
         qml/inventory/TradeScreen.qml
         qml/inventory/WorkbenchOutput.qml
         qml/menus/CharacterPage.qml
-        qml/menus/ContinueCard.qml
         qml/menus/CreditsScreen.qml
         qml/menus/DeathScreen.qml
-        qml/menus/DeleteWorldDialog.qml
         qml/menus/DisconnectScreen.qml
-        qml/menus/GeneratorUpgradeDialog.qml
         qml/menus/HomePage.qml
         qml/menus/LanScreen.qml
         qml/menus/LeaveGameButton.qml
@@ -378,16 +375,10 @@ qt_add_qml_module(qc_app_core
         qml/menus/MessageScreen.qml
         qml/menus/ModsPage.qml
         qml/menus/MultiplayerPage.qml
-        qml/menus/NewWorldFooter.qml
-        qml/menus/NewWorldPage.qml
         qml/menus/PauseMenu.qml
         qml/menus/ProfileCard.qml
         qml/menus/RecentServerRow.qml
         qml/menus/StartScreen.qml
-        qml/menus/WorldCard.qml
-        qml/menus/WorldOptionsPage.qml
-        qml/menus/WorldRow.qml
-        qml/menus/WorldTile.qml
         qml/settings/AboutPage.qml
         qml/settings/AdvancedPage.qml
         qml/settings/AudioPage.qml
@@ -412,6 +403,15 @@ qt_add_qml_module(qc_app_core
         qml/settings/SettingsScreen.qml
         qml/settings/TexturePackRow.qml
         qml/settings/TexturePacksPage.qml
+        qml/worlds/ContinueCard.qml
+        qml/worlds/DeleteWorldDialog.qml
+        qml/worlds/GeneratorUpgradeDialog.qml
+        qml/worlds/NewWorldFooter.qml
+        qml/worlds/NewWorldPage.qml
+        qml/worlds/WorldCard.qml
+        qml/worlds/WorldOptionsPage.qml
+        qml/worlds/WorldRow.qml
+        qml/worlds/WorldTile.qml
     # The logo's pixel font (Pixelify Sans, SIL Open Font License 1.1) with its licence.
     RESOURCES
         fonts/OFL.txt

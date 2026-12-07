@@ -4,7 +4,7 @@
 #include "server/explosions/QcBlastBodies.h"
 
 #include "common/content/mobs/QcMobHitbox.h"
-#include "common/gameplay/QcArmourEnchanting.h"
+#include "common/enchanting/QcArmourEnchanting.h"
 #include "server/core/QcServerState.h"
 #include "server/explosions/QcBlastField.h"
 #include "server/explosions/QcExplosionRays.h"

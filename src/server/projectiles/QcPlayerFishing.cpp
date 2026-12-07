@@ -7,7 +7,7 @@
 #include "common/content/registry/QcContentLoot.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/core/QcWeightedChoice.h"
-#include "common/gameplay/QcEnchanting.h"
+#include "common/enchanting/QcEnchanting.h"
 #include "common/physics/QcPhysics.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"

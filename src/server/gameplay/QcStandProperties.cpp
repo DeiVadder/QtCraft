@@ -5,8 +5,8 @@
 
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/core/QcNameText.h"
-#include "common/gameplay/QcArmour.h"
-#include "common/gameplay/QcEnchanting.h"
+#include "common/enchanting/QcEnchanting.h"
+#include "common/inventory/QcArmour.h"
 #include "server/commands/QcCommandArguments.h"
 
 #include <algorithm>

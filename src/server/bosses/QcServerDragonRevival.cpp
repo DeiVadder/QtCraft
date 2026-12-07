@@ -3,7 +3,7 @@
 
 #include "server/bosses/QcServerDragonRevival.h"
 
-#include "common/core/QcAabb.h"
+#include "common/geometry/QcAabb.h"
 #include "server/blocks/QcServerBlocks.h"
 #include "server/bosses/QcServerDragonFight.h"
 #include "server/core/QcServerLogging.h"

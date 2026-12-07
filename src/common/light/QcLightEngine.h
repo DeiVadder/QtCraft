@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcSectionKey.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcSectionKey.h"
 #include "common/light/QcLightNibbles.h"
 #include "common/light/QcLightTable.h"
 #include "common/light/QcSkyLight.h"

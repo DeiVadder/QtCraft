@@ -5,7 +5,7 @@
 #include "clientcore/light/QcSky.h"
 #include "clientcore/player/QcDials.h"
 #include "clientcore/session/QcClientSession.h"
-#include "common/content/worldgen/QcDimensionParser.h"
+#include "common/content/dimensions/QcDimensionParser.h"
 #include "common/protocol/QcProtocol.h"
 #include "fixtures/QcTestDimensions.h"
 #include "fixtures/QcTestUtil.h"

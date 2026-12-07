@@ -4,7 +4,7 @@
 #include "server/items/QcServerExperience.h"
 
 #include "common/content/registry/QcSoundKeys.h"
-#include "common/gameplay/QcMending.h"
+#include "common/enchanting/QcMending.h"
 #include "common/physics/QcPhysics.h"
 #include "server/core/QcServerClient.h"
 #include "server/core/QcServerSounds.h"

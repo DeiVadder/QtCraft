@@ -11,8 +11,8 @@
 #include "server/explosions/QcServerExplosions.h"
 #include "server/gameplay/QcServerEffects.h"
 #include "server/mobs/QcMobBehaviour.h"
-#include "server/storage/QcBlockEntityCodec.h"
-#include "server/storage/QcEntityCodec.h"
+#include "server/records/QcBlockEntityCodec.h"
+#include "server/records/QcEntityCodec.h"
 #include "worldgen/generators/QcTestTerrainGenerator.h"
 
 #include <QBuffer>

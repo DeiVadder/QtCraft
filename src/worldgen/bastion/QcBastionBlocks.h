@@ -4,8 +4,8 @@
 #pragma once
 
 #include "common/content/blocks/QcBlockDefinition.h"
+#include "common/content/dimensions/QcNetherDefinition.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/content/worldgen/QcNetherDefinition.h"
 #include "worldgen/bastion/QcBastionPlan.h"
 
 #include <QStringList>

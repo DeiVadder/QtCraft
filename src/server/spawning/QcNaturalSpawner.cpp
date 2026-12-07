@@ -3,8 +3,8 @@
 
 #include "server/spawning/QcNaturalSpawner.h"
 
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/content/mobs/QcMobVariants.h"
-#include "common/content/worldgen/QcDimensionDefinition.h"
 #include "common/core/QcWeightedChoice.h"
 #include "common/core/QcWorldConstants.h"
 #include "common/physics/QcSpawnGround.h"

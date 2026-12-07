@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "common/content/blockbehaviour/QcHangingParser.h"
-#include "common/content/worldgen/QcStructureParser.h"
+#include "common/content/structures/QcStructureParser.h"
 #include "common/protocol/QcProtocol.h"
 #include "fixtures/QcMachineFixture.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/gameplay/QcServerCombat.h"
 #include "server/hanging/QcHangingRules.h"
-#include "server/storage/QcEntityCodec.h"
+#include "server/records/QcEntityCodec.h"
 
 #include <QJsonDocument>
 #include <QTest>

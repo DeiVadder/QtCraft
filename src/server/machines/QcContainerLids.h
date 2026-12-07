@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/content/blocks/QcBlockDefinition.h"
-#include "common/core/QcChunkPos.h"
+#include "common/geometry/QcChunkPos.h"
 
 class QcContentRegistry;
 class QcServerWorld;

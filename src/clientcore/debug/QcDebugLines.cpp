@@ -5,8 +5,8 @@
 
 #include "clientcore/session/QcClientSession.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/core/QcSectionKey.h"
 #include "common/core/QcWorldConstants.h"
+#include "common/geometry/QcSectionKey.h"
 #include "common/physics/QcPhysics.h"
 #include "common/physics/QcPose.h"
 #include "common/world/QcBoatBody.h"

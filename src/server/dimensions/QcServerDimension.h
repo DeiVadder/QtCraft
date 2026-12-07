@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/content/worldgen/QcDimensionDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "server/blocks/QcLiquidFlow.h"
 #include "server/bosses/QcDragonFight.h"
 #include "server/core/QcServerWorld.h"

@@ -5,12 +5,12 @@
 // coastal towers, strongholds (decision E-1173) and the surface structures; and where they reach
 // (decision E-1013).
 
-#include "worldgen/dungeons/QcDungeonGenerator.h"
 #include "worldgen/mineshafts/QcMineshaftGenerator.h"
 #include "worldgen/strongholds/QcStrongholdGenerator.h"
-#include "worldgen/surface/QcSurfaceStructures.h"
+#include "worldgen/structures/QcCoastalTowerGenerator.h"
+#include "worldgen/structures/QcDungeonGenerator.h"
+#include "worldgen/structures/QcSurfaceStructures.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
-#include "worldgen/towers/QcCoastalTowerGenerator.h"
 #include "worldgen/villages/QcVillageGenerator.h"
 
 #include <cmath>

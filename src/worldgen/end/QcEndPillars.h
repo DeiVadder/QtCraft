@@ -4,8 +4,8 @@
 #pragma once
 
 #include "common/content/blocks/QcPlacedBlock.h"
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcXzRect.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcXzRect.h"
 #include "common/world/QcChunk.h"
 
 #include <QList>

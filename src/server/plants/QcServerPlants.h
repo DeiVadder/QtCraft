@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/content/items/QcItemDefinition.h"
-#include "common/core/QcBlockFace.h"
+#include "common/geometry/QcBlockFace.h"
 #include "server/items/QcItemEntityManager.h"
 #include "server/plants/QcCavePlants.h"
 #include "server/plants/QcVegetationSpread.h"

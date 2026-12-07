@@ -4,9 +4,9 @@
 #include "common/content/items/QcItemParser.h"
 
 #include "common/content/blockbehaviour/QcHangingParser.h"
+#include "common/content/effects/QcPotionParser.h"
 #include "common/content/items/QcArmourParser.h"
 #include "common/content/items/QcHoldParser.h"
-#include "common/content/items/QcPotionParser.h"
 #include "common/content/registry/QcContentFields.h"
 #include "common/content/registry/QcJsonFieldReader.h"
 #include "common/core/QcLogging.h"

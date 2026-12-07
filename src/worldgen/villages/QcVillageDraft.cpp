@@ -5,7 +5,7 @@
 
 #include "common/content/villages/QcVillageLayoutParser.h"
 #include "common/core/QcIntMath.h"
-#include "worldgen/surface/QcSurfaceBlend.h"
+#include "worldgen/structures/QcSurfaceBlend.h"
 #include "worldgen/terrain/QcNoise.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 #include "worldgen/villages/QcBoardwalkPlanner.h"

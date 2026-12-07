@@ -4,7 +4,7 @@
 #include "common/core/QcIntMath.h"
 #include "common/diagnostics/QcThreadCpuClock.h"
 #include "fixtures/QcTestUtil.h"
-#include "worldgen/surface/QcSurfaceStructures.h"
+#include "worldgen/structures/QcSurfaceStructures.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 #include "worldgen/villages/QcVillageGenerator.h"
 

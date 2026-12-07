@@ -3,9 +3,9 @@
 
 #pragma once
 
-#include "server/boats/QcServerBoats.h"
-#include "server/minecarts/QcServerMinecarts.h"
 #include "server/mobs/QcServerMounts.h"
+#include "server/vehicles/QcServerBoats.h"
+#include "server/vehicles/QcServerMinecarts.h"
 
 #include <optional>
 

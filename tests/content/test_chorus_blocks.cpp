@@ -7,9 +7,9 @@
 
 #include "common/blockrules/QcBlockRules.h"
 #include "common/blockrules/QcChorusSketch.h"
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcCrafting.h"
+#include "common/inventory/QcCrafting.h"
 #include "fixtures/QcTestWorld.h"
 
 #include <QHash>

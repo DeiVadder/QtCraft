@@ -4,7 +4,7 @@
 #include "clientcore/camera/QcLabelProjector.h"
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 #include "common/physics/QcPhysics.h"
 
 #include <QMatrix4x4>

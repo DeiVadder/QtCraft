@@ -3,7 +3,7 @@
 
 #include "clientcore/tick/QcSessionCore.h"
 
-#include "common/gameplay/QcArmourEnchanting.h"
+#include "common/enchanting/QcArmourEnchanting.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "common/physics/QcGlideFlight.h"
 #include "common/physics/QcPhysics.h"

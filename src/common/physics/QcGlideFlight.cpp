@@ -4,7 +4,7 @@
 #include "common/physics/QcGlideFlight.h"
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/inventory/QcItemStack.h"
 #include "common/physics/QcPhysics.h"
 
 #include <QtMath>

@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/core/QcChunkPos.h"
 #include "common/core/QcResult.h"
+#include "common/geometry/QcChunkPos.h"
 #include "common/world/QcChunkSet.h"
 
 #include <QByteArray>

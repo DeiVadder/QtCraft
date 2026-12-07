@@ -4,9 +4,9 @@
 #pragma once
 
 #include "common/content/blocks/QcBlockDefinition.h"
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcChunkPos.h"
-#include "common/core/QcXzRect.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcChunkPos.h"
+#include "common/geometry/QcXzRect.h"
 #include "worldgen/caves/QcCaveBiomes.h"
 
 #include <QHash>

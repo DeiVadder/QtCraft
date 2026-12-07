@@ -6,8 +6,8 @@
 #include "app/rendering/QcEntityFrameBuilder.h"
 
 #include "app/session/QcSessionParts.h"
+#include "clientcore/effects/QcSpawnerActivity.h"
 #include "clientcore/session/QcClientSession.h"
-#include "clientcore/session/QcSpawnerActivity.h"
 #include "common/content/registry/QcContentRegistry.h"
 
 #include <algorithm>

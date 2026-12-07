@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "clientcore/session/QcClientStonecutter.h"
+#include "clientcore/screens/QcClientStonecutter.h"
 #include "common/content/recipes/QcStonecutting.h"
 #include "common/content/registry/QcContentParser.h"
 #include "common/content/registry/QcContentSerializer.h"

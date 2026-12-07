@@ -7,12 +7,12 @@
 #include "common/protocol/QcProtocol.h"
 #include "fixtures/QcServerTestFixture.h"
 #include "fixtures/QcTestArena.h"
+#include "server/records/QcBlockEntityCodec.h"
 #include "server/spawners/QcSpawnerRules.h"
-#include "server/storage/QcBlockEntityCodec.h"
 #include "server/storage/QcSaveFile.h"
-#include "worldgen/dungeons/QcDungeonGenerator.h"
 #include "worldgen/generators/QcTestTerrainGenerator.h"
 #include "worldgen/mineshafts/QcMineshaftGenerator.h"
+#include "worldgen/structures/QcDungeonGenerator.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
 #include <QElapsedTimer>

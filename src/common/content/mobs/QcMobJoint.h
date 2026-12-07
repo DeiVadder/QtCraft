@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 
 /*! \brief A joint of a creature's box model (\c {"joints"}, decision E-1237): the boxes that name
     it (QcMobPart::joint) turn about its \c {pivot}, and with it every joint that names it as its

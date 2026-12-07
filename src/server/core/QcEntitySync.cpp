@@ -3,8 +3,8 @@
 
 #include "server/core/QcEntitySync.h"
 
+#include "common/enchanting/QcGlintRule.h"
 #include "common/gameplay/QcEffectRules.h"
-#include "common/gameplay/QcGlintRule.h"
 #include "server/bosses/QcHydraRules.h"
 #include "server/core/QcServerState.h"
 #include "server/villages/QcVillagerLooks.h"

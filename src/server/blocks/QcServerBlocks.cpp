@@ -5,8 +5,8 @@
 
 #include "common/blockrules/QcBlockRules.h"
 #include "common/blockrules/QcRails.h"
+#include "common/enchanting/QcEnchanting.h"
 #include "common/gameplay/QcDropRolls.h"
-#include "common/gameplay/QcEnchanting.h"
 #include "common/gameplay/QcMining.h"
 #include "server/bees/QcBeehives.h"
 #include "server/bees/QcBeeRules.h"

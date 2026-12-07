@@ -5,7 +5,7 @@
 #include "common/core/QcWorkerPool.h"
 #include "fixtures/QcTestUtil.h"
 #include "terrain/QcTerrainTestUtil.h"
-#include "worldgen/surface/QcSurfaceStructures.h"
+#include "worldgen/structures/QcSurfaceStructures.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
 #include <QJsonObject>

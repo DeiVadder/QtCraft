@@ -12,7 +12,7 @@
 #include "clientcore/meshing/QcMeshScheduler.h"
 #include "clientcore/session/QcClientSession.h"
 #include "clientcore/textures/QcTextureAtlas.h"
-#include "common/gameplay/QcInventory.h"
+#include "common/inventory/QcInventory.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/core/QcServerConfig.h"
 #include "worldgen/generators/QcTestTerrainGenerator.h"

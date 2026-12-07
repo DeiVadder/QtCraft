@@ -4,7 +4,7 @@
 #pragma once
 
 #include "clientcore/camera/QcCamera.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 
 /*! \brief View of the character preview: the figure stands at the origin and turns on the spot
     (dragging turns it), the camera looks at it from +Z along -Z and zooms from the whole body to

@@ -10,8 +10,8 @@
 #include "common/content/items/QcHoldParser.h"
 #include "common/content/items/QcHoldSerializer.h"
 #include "common/content/items/QcItemParser.h"
-#include "common/content/loader/QcBaseContent.h"
-#include "common/content/loader/QcContentPackLoader.h"
+#include "common/content/registry/QcBaseContent.h"
+#include "common/content/registry/QcContentPackLoader.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "fixtures/QcTestFiles.h"
 

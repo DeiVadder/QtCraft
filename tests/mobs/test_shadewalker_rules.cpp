@@ -6,8 +6,8 @@
 #include "server/gameplay/QcSafeSpot.h"
 #include "server/mobbrains/QcMobSteering.h"
 #include "server/projectiles/QcProjectileFlight.h"
-#include "server/storage/QcEntityCodec.h"
-#include "server/storage/QcEntityRecords.h"
+#include "server/records/QcEntityCodec.h"
+#include "server/records/QcEntityRecords.h"
 
 using namespace Qt::StringLiterals;
 

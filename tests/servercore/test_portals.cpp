@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "common/blockrules/QcPortalShapes.h"
-#include "common/content/worldgen/QcPortalParser.h"
+#include "common/content/dimensions/QcPortalParser.h"
 #include "common/physics/QcPhysics.h"
 #include "fixtures/QcServerTestFixture.h"
 #include "fixtures/QcTestUtil.h"

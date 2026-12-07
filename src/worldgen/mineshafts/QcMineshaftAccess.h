@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/content/worldgen/QcMineshaftDefinition.h"
+#include "common/content/structures/QcMineshaftDefinition.h"
 #include "worldgen/mineshafts/QcMineshaftBlocks.h"
 #include "worldgen/mineshafts/QcMineshaftFrame.h"
 #include "worldgen/mineshafts/QcMineshaftIncline.h"

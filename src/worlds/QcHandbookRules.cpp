@@ -3,13 +3,13 @@
 
 #include "worlds/QcHandbookRules.h"
 
+#include "common/content/dimensions/QcWeatherDefinition.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/content/worldgen/QcWeatherDefinition.h"
 #include "common/core/QcWorldConstants.h"
 #include "common/gameplay/QcAirSupply.h"
 #include "common/gameplay/QcExperience.h"
-#include "common/gameplay/QcInventory.h"
 #include "common/gameplay/QcMining.h"
+#include "common/inventory/QcInventory.h"
 #include "common/physics/QcPhysics.h"
 #include "common/physics/QcRaycast.h"
 #include "common/world/QcDayCycle.h"

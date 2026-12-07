@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "common/enchanting/QcEnchanting.h"
+#include "common/enchanting/QcEnchantingTable.h"
+#include "common/enchanting/QcMending.h"
 #include "common/gameplay/QcDropRolls.h"
-#include "common/gameplay/QcEnchanting.h"
-#include "common/gameplay/QcEnchantingTable.h"
-#include "common/gameplay/QcMending.h"
 #include "fixtures/QcTestUtil.h"
 #include "machines/QcEnchantingFixture.h"
 #include "server/projectiles/QcPlayerFishing.h"

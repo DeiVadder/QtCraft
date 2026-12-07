@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/core/QcAabb.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcAabb.h"
+#include "common/geometry/QcVec3.h"
 #include "server/signal/QcPistonPlanner.h"
 
 #include <QHash>

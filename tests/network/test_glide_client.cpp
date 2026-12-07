@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "clientcore/session/QcClientSession.h"
-#include "common/gameplay/QcEquipment.h"
+#include "common/inventory/QcEquipment.h"
 #include "common/protocol/QcPlayerMessages.h"
 #include "fixtures/QcFlatLocalHost.h"
 #include "fixtures/QcLatencySession.h"

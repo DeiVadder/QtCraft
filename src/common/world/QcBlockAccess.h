@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/content/blocks/QcBlockDefinition.h"
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 
 #include <limits>
 #include <optional>

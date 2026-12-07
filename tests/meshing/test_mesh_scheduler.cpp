@@ -5,8 +5,8 @@
 #include "clientcore/meshing/QcMeshScheduler.h"
 #include "clientcore/session/QcClientWorld.h"
 #include "clientcore/textures/QcTextureAtlas.h"
-#include "common/core/QcSectionKey.h"
 #include "common/core/QcWorkerPool.h"
+#include "common/geometry/QcSectionKey.h"
 
 #include <QRandomGenerator>
 #include <QSignalSpy>

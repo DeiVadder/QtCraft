@@ -5,7 +5,7 @@
 
 #include "app/debug/QcAppLogging.h"
 #include "clientcore/session/QcClientSession.h"
-#include "common/content/worldgen/QcDimensionDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/physics/QcPhysics.h"
 #include "common/world/QcGeneratorVersion.h"
 #include "worldgen/generators/QcWorldGenerators.h"

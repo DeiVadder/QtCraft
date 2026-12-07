@@ -8,8 +8,8 @@
 #include "clientcore/figures/QcCapeSwing.h"
 #include "clientcore/figures/QcEntityPose.h"
 #include "common/content/mobs/QcAppearance.h"
-#include "common/gameplay/QcEquipment.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/inventory/QcEquipment.h"
+#include "common/inventory/QcItemStack.h"
 
 class QcContentRegistry;
 

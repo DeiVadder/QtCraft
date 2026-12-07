@@ -7,7 +7,7 @@
 #include "clientcore/icons/QcWebHandbookAssets.h"
 #include "clientcore/meshing/QcBlockRenderTable.h"
 #include "clientcore/textures/QcTextureAtlas.h"
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "common/gameplay/QcKeyBindings.h"
 #include "common/handbook/builder/QcHandbookBuilder.h"
 #include "common/handbook/QcHandbookMarkdown.h"

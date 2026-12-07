@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/core/QcXzRect.h"
+#include "common/geometry/QcXzRect.h"
 #include "worldgen/benchmark/QcBenchmarkPlan.h"
 
 class QcContentRegistry;

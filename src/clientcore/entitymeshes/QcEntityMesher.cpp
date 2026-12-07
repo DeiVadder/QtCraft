@@ -6,7 +6,7 @@
 #include "clientcore/entitymeshes/QcHeldItemMesher.h"
 #include "clientcore/entitymeshes/QcJointPose.h"
 #include "clientcore/entitymeshes/QcMeshRotation.h"
-#include "common/core/QcBlockFace.h"
+#include "common/geometry/QcBlockFace.h"
 
 #include <QtMath>
 

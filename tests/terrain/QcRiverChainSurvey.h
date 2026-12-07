@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "worldgen/terrain/QcRiverField.h"
+#include "worldgen/rivers/QcRiverField.h"
 
 #include <QSet>
 #include <QtGlobal>

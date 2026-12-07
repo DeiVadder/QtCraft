@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/core/QcBlockFace.h"
+#include "common/geometry/QcBlockFace.h"
 #include "common/light/QcLightCells.h"
 #include "common/light/QcLightNibbles.h"
 #include "common/light/QcLightTable.h"

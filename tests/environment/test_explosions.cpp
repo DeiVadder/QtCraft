@@ -7,7 +7,7 @@
 #include "server/explosions/QcBlastField.h"
 #include "server/explosions/QcExplosionRays.h"
 #include "server/explosions/QcServerExplosions.h"
-#include "server/storage/QcEntityCodec.h"
+#include "server/records/QcEntityCodec.h"
 #include "worldgen/structures/QcStructure.h"
 
 #include <QElapsedTimer>

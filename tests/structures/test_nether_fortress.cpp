@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/content/worldgen/QcNetherParser.h"
+#include "common/content/dimensions/QcNetherParser.h"
 #include "fixtures/QcChunkSite.h"
 #include "fixtures/QcTestUtil.h"
 #include "worldgen/fortress/QcFortressGenerator.h"

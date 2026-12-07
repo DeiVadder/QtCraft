@@ -4,7 +4,7 @@
 #include "server/blocks/QcServerFallingBlocks.h"
 
 #include "common/blockrules/QcBlockRules.h"
-#include "common/gameplay/QcAnvil.h"
+#include "common/enchanting/QcAnvil.h"
 #include "common/physics/QcPhysics.h"
 #include "server/blocks/QcBlockUpdateQueue.h"
 #include "server/blocks/QcServerBlocks.h"

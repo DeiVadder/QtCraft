@@ -5,7 +5,7 @@
 
 #include "clientcore/entitymeshes/QcEntityMesh.h"
 #include "clientcore/light/QcEntityLight.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 
 #include <QRectF>
 

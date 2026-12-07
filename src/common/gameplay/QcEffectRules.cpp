@@ -3,7 +3,7 @@
 
 #include "common/gameplay/QcEffectRules.h"
 
-#include "common/content/items/QcEffectDefinition.h"
+#include "common/content/effects/QcEffectDefinition.h"
 #include "common/content/registry/QcContentRegistry.h"
 
 #include <algorithm>

@@ -4,8 +4,8 @@
 #pragma once
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/core/QcChunkPos.h"
 #include "common/core/QcCreatureKindId.h"
+#include "common/geometry/QcChunkPos.h"
 #include "common/physics/QcEntityMotion.h"
 #include "common/physics/QcPhysics.h"
 #include "server/entities/QcCreature.h"

@@ -4,7 +4,7 @@
 #include "common/core/QcCrc32.h"
 #include "fixtures/QcTestFiles.h"
 #include "fixtures/QcTestUtil.h"
-#include "server/storage/QcBlockEntityCodec.h"
+#include "server/records/QcBlockEntityCodec.h"
 #include "server/storage/QcChunkCodec.h"
 #include "server/storage/QcChunkIo.h"
 #include "server/storage/QcChunkStore.h"

@@ -3,12 +3,12 @@
 
 #pragma once
 
-#include "clientcore/session/QcExplosionEffects.h"
-#include "clientcore/session/QcSpawnerActivity.h"
-#include "common/core/QcBlockPos.h"
-#include "common/protocol/QcBeaconMessages.h"
-#include "common/protocol/QcSignMessages.h"
+#include "clientcore/effects/QcExplosionEffects.h"
+#include "clientcore/effects/QcSpawnerActivity.h"
+#include "common/geometry/QcBlockPos.h"
 #include "common/protocol/QcWorldMessages.h"
+#include "common/screenprotocol/QcBeaconMessages.h"
+#include "common/screenprotocol/QcSignMessages.h"
 #include "common/world/QcWorldLabel.h"
 
 #include <QHash>

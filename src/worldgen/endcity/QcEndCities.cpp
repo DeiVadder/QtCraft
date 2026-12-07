@@ -3,8 +3,8 @@
 
 #include "worldgen/endcity/QcEndCities.h"
 
-#include "common/core/QcBlockFace.h"
 #include "common/core/QcIntMath.h"
+#include "common/geometry/QcBlockFace.h"
 #include "common/physics/QcPhysics.h"
 #include "worldgen/endcity/QcEndCityPlanner.h"
 #include "worldgen/generators/QcWorldGenerator.h"

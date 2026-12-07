@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/gameplay/QcAnvil.h"
-#include "common/gameplay/QcEnchanting.h"
-#include "common/gameplay/QcEquipment.h"
+#include "common/enchanting/QcAnvil.h"
+#include "common/enchanting/QcEnchanting.h"
+#include "common/inventory/QcEquipment.h"
 #include "common/physics/QcGlideFlight.h"
 #include "fixtures/QcServerTestFixture.h"
 

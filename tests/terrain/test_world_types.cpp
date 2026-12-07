@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/content/loader/QcBaseContent.h"
-#include "common/content/loader/QcContentPackLoader.h"
+#include "common/content/registry/QcBaseContent.h"
+#include "common/content/registry/QcContentPackLoader.h"
 #include "common/content/worldgen/QcWorldTypeParser.h"
 #include "common/protocol/QcInProcessTransport.h"
 #include "fixtures/QcRawClient.h"

@@ -4,10 +4,10 @@
 #pragma once
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/core/QcAabb.h"
 #include "common/core/QcMailbox.h"
 #include "common/core/QcWorkerPool.h"
-#include "common/core/QcXzRect.h"
+#include "common/geometry/QcAabb.h"
+#include "common/geometry/QcXzRect.h"
 #include "common/light/QcLightEngine.h"
 #include "common/world/QcBlockAccess.h"
 #include "common/world/QcChunk.h"

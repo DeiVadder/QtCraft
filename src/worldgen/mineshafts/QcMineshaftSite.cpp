@@ -3,8 +3,8 @@
 
 #include "worldgen/mineshafts/QcMineshaftSite.h"
 
-#include "worldgen/dungeons/QcDungeonGenerator.h"
-#include "worldgen/surface/QcSurfaceStructures.h"
+#include "worldgen/structures/QcDungeonGenerator.h"
+#include "worldgen/structures/QcSurfaceStructures.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 #include "worldgen/villages/QcVillageGenerator.h"
 #include "worldgen/villages/QcVillagePlan.h"

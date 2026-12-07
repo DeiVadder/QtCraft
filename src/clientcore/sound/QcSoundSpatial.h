@@ -5,7 +5,7 @@
 
 #include "clientcore/sound/QcSoundCue.h"
 #include "common/content/registry/QcSoundDefinition.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 
 /*! \brief Loudness and stereo position of a sound at a world position, heard from a listener's
     ears.

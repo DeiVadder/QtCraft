@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcXzRect.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcXzRect.h"
 #include "worldgen/villages/QcVillagePlan.h"
 
 #include <QHash>

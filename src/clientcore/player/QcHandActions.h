@@ -6,9 +6,9 @@
 #include "clientcore/player/QcClientSpyglass.h"
 #include "clientcore/session/QcClientLauncher.h"
 #include "clientcore/sound/QcSoundCue.h"
-#include "common/core/QcAabb.h"
-#include "common/core/QcBlockPos.h"
 #include "common/gameplay/QcAdventureRules.h"
+#include "common/geometry/QcAabb.h"
+#include "common/geometry/QcBlockPos.h"
 #include "common/physics/QcRaycast.h"
 #include "common/protocol/QcMessages.h"
 

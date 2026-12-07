@@ -4,18 +4,18 @@
 #pragma once
 
 #include "common/content/blocks/QcBlockDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/content/items/QcItemDefinition.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/content/worldgen/QcDimensionDefinition.h"
 #include "common/core/QcLoadFailure.h"
 #include "common/core/QcResult.h"
 #include "common/gameplay/QcAdvancementProgress.h"
 #include "common/gameplay/QcAirSupply.h"
-#include "common/gameplay/QcEquipment.h"
 #include "common/gameplay/QcExperience.h"
 #include "common/gameplay/QcGameMode.h"
-#include "common/gameplay/QcInventory.h"
 #include "common/gameplay/QcStatusEffects.h"
+#include "common/inventory/QcEquipment.h"
+#include "common/inventory/QcInventory.h"
 #include "common/physics/QcEntityMotion.h"
 #include "server/storage/QcPlayerReturn.h"
 

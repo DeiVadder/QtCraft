@@ -8,9 +8,9 @@
 #include "server/core/QcServerLogging.h"
 #include "server/core/QcServerState.h"
 #include "server/machines/QcBlockScreens.h"
+#include "server/records/QcBlockEntityRecords.h"
+#include "server/records/QcEntityRecords.h"
 #include "server/spawners/QcFurnishing.h"
-#include "server/storage/QcBlockEntityRecords.h"
-#include "server/storage/QcEntityRecords.h"
 
 #include <QElapsedTimer>
 

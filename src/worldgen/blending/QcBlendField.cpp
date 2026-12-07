@@ -3,7 +3,7 @@
 
 #include "worldgen/blending/QcBlendField.h"
 
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 #include "worldgen/terrain/QcTerrainMath.h"
 
 #include <algorithm>

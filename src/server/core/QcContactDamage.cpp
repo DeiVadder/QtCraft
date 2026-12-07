@@ -3,8 +3,8 @@
 
 #include "server/core/QcContactDamage.h"
 
-#include "common/core/QcBlockBox.h"
-#include "common/core/QcXzRect.h"
+#include "common/geometry/QcBlockBox.h"
+#include "common/geometry/QcXzRect.h"
 #include "common/physics/QcPhysics.h"
 #include "server/core/QcServerWorld.h"
 

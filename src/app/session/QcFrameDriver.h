@@ -4,8 +4,8 @@
 #pragma once
 
 #include "clientcore/camera/QcEyeHeight.h"
-#include "common/core/QcVec3.h"
 #include "common/diagnostics/QcIntervalStats.h"
+#include "common/geometry/QcVec3.h"
 
 #include <QElapsedTimer>
 

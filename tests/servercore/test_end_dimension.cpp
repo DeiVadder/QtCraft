@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/content/worldgen/QcPortalParser.h"
+#include "common/content/dimensions/QcPortalParser.h"
 #include "fixtures/QcServerTestFixture.h"
 #include "server/dimensions/QcServerDimension.h"
 #include "worldgen/end/QcEndGenerator.h"

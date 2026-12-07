@@ -3,10 +3,10 @@
 
 #include "clientcore/entitymeshes/QcSignTextCache.h"
 #include "clientcore/session/QcChunkExtras.h"
-#include "common/content/worldgen/QcStructureParser.h"
+#include "common/content/structures/QcStructureParser.h"
 #include "common/protocol/QcProtocol.h"
 #include "fixtures/QcPlayerUseFixture.h"
-#include "server/storage/QcBlockEntityCodec.h"
+#include "server/records/QcBlockEntityCodec.h"
 #include "server/storage/QcSaveFile.h"
 
 #include <QJsonDocument>

@@ -3,8 +3,8 @@
 
 #include "fixtures/QcTestUtil.h"
 #include "server/entities/QcEntities.h"
-#include "server/storage/QcEntityCodec.h"
-#include "server/storage/QcEntityRecords.h"
+#include "server/records/QcEntityCodec.h"
+#include "server/records/QcEntityRecords.h"
 
 #include <QTest>
 

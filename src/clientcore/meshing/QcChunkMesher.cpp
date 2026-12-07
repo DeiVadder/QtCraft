@@ -7,7 +7,7 @@
 #include "clientcore/meshing/QcMeshLighting.h"
 #include "clientcore/meshing/QcMeshNeighbourhood.h"
 #include "clientcore/meshing/QcMeshOutput.h"
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 
 #include <algorithm>
 

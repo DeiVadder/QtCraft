@@ -8,10 +8,10 @@
 #include "worldgen/generators/QcWorldOptions.h"
 #include "worldgen/nether/QcNetherColumns.h"
 #include "worldgen/nether/QcNetherGenerator.h"
-#include "worldgen/terrain/QcRiverField.h"
-#include "worldgen/terrain/QcSurfaceLakes.h"
+#include "worldgen/rivers/QcRiverField.h"
+#include "worldgen/rivers/QcSurfaceLakes.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
-#include "worldgen/terrain/QcTreeNests.h"
+#include "worldgen/vegetation/QcTreeNests.h"
 
 #include <QCryptographicHash>
 #include <QFile>

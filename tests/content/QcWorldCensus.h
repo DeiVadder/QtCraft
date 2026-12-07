@@ -5,7 +5,7 @@
 
 #include "content/QcProgressionSolver.h"
 
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 
 #include <QHash>
 #include <QList>

@@ -5,10 +5,10 @@
 
 #include "common/content/blocks/QcBlockDefinition.h"
 #include "common/content/items/QcItemDefinition.h"
-#include "common/core/QcAabb.h"
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcVec3.h"
 #include "common/gameplay/QcStatusEffects.h"
+#include "common/geometry/QcAabb.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcVec3.h"
 
 #include <QLatin1StringView>
 #include <QList>

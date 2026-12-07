@@ -10,7 +10,7 @@
 #include "app/settings/QcSettingsController.h"
 #include "clientcore/session/QcClientSession.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcGlintRule.h"
+#include "common/enchanting/QcGlintRule.h"
 
 #include <algorithm>
 

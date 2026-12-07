@@ -3,9 +3,9 @@
 
 #pragma once
 
-#include "common/content/worldgen/QcPortalDefinition.h"
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcVec3.h"
+#include "common/content/dimensions/QcPortalDefinition.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcVec3.h"
 #include "common/world/QcBlockAccess.h"
 
 #include <QList>

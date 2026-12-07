@@ -4,8 +4,8 @@
 #pragma once
 
 #include "common/content/blocks/QcBlockDefinition.h"
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcVec3.h"
 #include "server/dimensions/QcPortalLinks.h"
 
 #include <optional>

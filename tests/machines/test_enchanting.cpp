@@ -1,16 +1,16 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "clientcore/effects/QcEnchantingAura.h"
 #include "clientcore/session/QcClientWorld.h"
-#include "clientcore/session/QcEnchantingAura.h"
 #include "common/content/items/QcEnchantmentSerializer.h"
 #include "common/content/registry/QcContentParser.h"
 #include "common/content/registry/QcContentSerializer.h"
-#include "common/gameplay/QcArmourEnchanting.h"
-#include "common/gameplay/QcEnchanting.h"
-#include "common/gameplay/QcEnchantingTable.h"
-#include "common/gameplay/QcEquipment.h"
+#include "common/enchanting/QcArmourEnchanting.h"
+#include "common/enchanting/QcEnchanting.h"
+#include "common/enchanting/QcEnchantingTable.h"
 #include "common/gameplay/QcMining.h"
+#include "common/inventory/QcEquipment.h"
 #include "common/protocol/QcProtocol.h"
 #include "common/world/QcChunk.h"
 #include "fixtures/QcTestUtil.h"

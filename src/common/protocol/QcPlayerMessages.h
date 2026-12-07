@@ -7,12 +7,12 @@
 // Part of the QcMessage variant (QcMessages.h).
 
 #include "common/content/mobs/QcAppearance.h"
-#include "common/core/QcBlockPos.h"
 #include "common/gameplay/QcAdventureRules.h"
-#include "common/gameplay/QcEquipment.h"
 #include "common/gameplay/QcGameMode.h"
-#include "common/gameplay/QcItemStack.h"
 #include "common/gameplay/QcStatusEffects.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/inventory/QcEquipment.h"
+#include "common/inventory/QcItemStack.h"
 #include "common/physics/QcBoatMotion.h"
 #include "common/physics/QcEntityMotion.h"
 #include "common/physics/QcPlayerInput.h"

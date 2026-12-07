@@ -10,7 +10,7 @@
 #include "server/bosses/QcServerDragonFight.h"
 #include "server/chunks/QcChunkStreaming.h"
 #include "server/core/QcServerState.h"
-#include "server/storage/QcBlockEntityRecords.h"
+#include "server/records/QcBlockEntityRecords.h"
 
 #include <algorithm>
 

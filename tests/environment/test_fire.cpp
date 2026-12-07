@@ -4,7 +4,7 @@
 #include "fixtures/QcMachineFixture.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/blockentities/QcBlockEntityChecks.h"
-#include "server/storage/QcBlockEntityCodec.h"
+#include "server/records/QcBlockEntityCodec.h"
 
 #include <QCryptographicHash>
 #include <QElapsedTimer>

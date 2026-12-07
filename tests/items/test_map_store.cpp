@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/gameplay/QcInventory.h"
-#include "common/gameplay/QcSlotList.h"
+#include "common/inventory/QcInventory.h"
+#include "common/inventory/QcSlotList.h"
 #include "common/maps/QcMapPixel.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/maps/QcMapPending.h"

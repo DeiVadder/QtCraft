@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/content/items/QcItemDefinition.h"
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 
 class QcServerBlocks;
 struct QcBlockDefinition;

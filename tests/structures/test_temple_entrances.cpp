@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "fixtures/QcTestUtil.h"
-#include "worldgen/surface/QcSurfaceBlend.h"
-#include "worldgen/surface/QcSurfaceStructures.h"
+#include "worldgen/structures/QcSurfaceBlend.h"
+#include "worldgen/structures/QcSurfaceStructures.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 #include "worldgen/villages/QcVillageGenerator.h"
 #include "worldgen/villages/QcVillagePlan.h"

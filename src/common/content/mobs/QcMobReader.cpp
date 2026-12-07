@@ -4,7 +4,7 @@
 #include "common/content/mobs/QcMobReader.h"
 
 #include "common/content/blocks/QcDropBonusParser.h"
-#include "common/content/items/QcEffectDefinition.h"
+#include "common/content/effects/QcEffectDefinition.h"
 #include "common/content/registry/QcContentFields.h"
 #include "common/content/registry/QcContentNames.h"
 #include "common/content/registry/QcSoundKeys.h"

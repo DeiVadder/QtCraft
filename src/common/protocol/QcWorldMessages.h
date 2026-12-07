@@ -7,8 +7,8 @@
 // Part of the QcMessage variant (QcMessages.h).
 
 #include "common/content/blocks/QcBlockDefinition.h"
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcVec3.h"
 #include "common/world/QcChunk.h"
 #include "common/world/QcWeather.h"
 #include "common/world/QcWorldLabel.h"

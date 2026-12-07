@@ -3,9 +3,9 @@
 
 #pragma once
 
-#include "common/core/QcChunkPos.h"
 #include "common/core/QcWorldConstants.h"
-#include "common/core/QcXzRect.h"
+#include "common/geometry/QcChunkPos.h"
+#include "common/geometry/QcXzRect.h"
 #include "common/world/QcChunkSet.h"
 
 #include <QList>

@@ -4,9 +4,9 @@
 #include "server/storage/QcChunkIo.h"
 
 #include "server/core/QcServerLogging.h"
-#include "server/storage/QcBlockEntityCodec.h"
+#include "server/records/QcBlockEntityCodec.h"
+#include "server/records/QcEntityCodec.h"
 #include "server/storage/QcChunkCodec.h"
-#include "server/storage/QcEntityCodec.h"
 
 #include <QDir>
 #include <QFile>

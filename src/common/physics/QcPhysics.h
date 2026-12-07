@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/core/QcAabb.h"
+#include "common/geometry/QcAabb.h"
 #include "common/physics/QcEntityMotion.h"
 #include "common/physics/QcPlayerInput.h"
 #include "common/world/QcBlockAccess.h"

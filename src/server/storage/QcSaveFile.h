@@ -5,7 +5,7 @@
 
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/core/QcResult.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/inventory/QcItemStack.h"
 
 #include <QByteArray>
 #include <QByteArrayView>

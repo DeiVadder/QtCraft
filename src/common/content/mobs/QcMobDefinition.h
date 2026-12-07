@@ -21,9 +21,9 @@
 #include "common/content/mobs/QcShellDefinition.h"
 #include "common/core/QcCreatureKindId.h"
 #include "common/core/QcIdList.h"
-#include "common/core/QcVec3.h"
 #include "common/core/QcWorldConstants.h"
 #include "common/gameplay/QcStatusEffects.h"
+#include "common/geometry/QcVec3.h"
 
 #include <QList>
 #include <QString>

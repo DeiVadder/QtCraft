@@ -3,8 +3,8 @@
 
 #include "server/gameplay/QcServerGliding.h"
 
-#include "common/gameplay/QcArmourEnchanting.h"
-#include "common/gameplay/QcEnchanting.h"
+#include "common/enchanting/QcArmourEnchanting.h"
+#include "common/enchanting/QcEnchanting.h"
 #include "common/physics/QcGlideFlight.h"
 #include "common/physics/QcPhysics.h"
 #include "server/core/QcServerClient.h"

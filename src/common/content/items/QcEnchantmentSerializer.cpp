@@ -5,7 +5,7 @@
 
 #include "common/content/items/QcEnchantmentParser.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/inventory/QcItemStack.h"
 #include "common/protocol/QcStreamLimits.h"
 
 #include <algorithm>

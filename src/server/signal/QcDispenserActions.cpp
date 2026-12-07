@@ -5,7 +5,7 @@
 
 #include "common/blockrules/QcBlockRules.h"
 #include "common/content/registry/QcSoundKeys.h"
-#include "common/gameplay/QcArmour.h"
+#include "common/inventory/QcArmour.h"
 #include "common/physics/QcPhysics.h"
 #include "server/animals/QcServerAnimals.h"
 #include "server/blocks/QcLiquidFlow.h"

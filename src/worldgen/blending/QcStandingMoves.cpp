@@ -3,7 +3,7 @@
 
 #include "worldgen/blending/QcStandingMoves.h"
 
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 
 
 namespace {

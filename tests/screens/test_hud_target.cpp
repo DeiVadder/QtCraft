@@ -3,7 +3,7 @@
 
 #include "app/controllers/QcHudState.h"
 #include "clientcore/session/QcClientEntity.h"
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "common/content/registry/QcContentRegistry.h"
 
 #include <QTest>

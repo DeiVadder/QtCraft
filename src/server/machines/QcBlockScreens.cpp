@@ -3,7 +3,7 @@
 
 #include "server/machines/QcBlockScreens.h"
 
-#include "common/gameplay/QcPortableContainers.h"
+#include "common/inventory/QcPortableContainers.h"
 #include "common/physics/QcPhysics.h"
 #include "common/protocol/QcChatText.h"
 #include "server/blocks/QcServerBlocks.h"

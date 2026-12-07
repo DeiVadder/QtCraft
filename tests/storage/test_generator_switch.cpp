@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/content/worldgen/QcDimensionParser.h"
+#include "common/content/dimensions/QcDimensionParser.h"
 #include "common/world/QcWorldInfo.h"
 #include "fixtures/QcTestFiles.h"
 #include "fixtures/QcTestUtil.h"

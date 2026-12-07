@@ -4,7 +4,7 @@
 #include "server/commands/QcEnchantCommands.h"
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcEnchanting.h"
+#include "common/enchanting/QcEnchanting.h"
 #include "common/protocol/QcChatText.h"
 #include "server/commands/QcCommandArguments.h"
 #include "server/core/QcServerClient.h"

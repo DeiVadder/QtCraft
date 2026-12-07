@@ -4,9 +4,9 @@
 #include "content/QcProgressionRules.h"
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcCrafting.h"
-#include "common/gameplay/QcEnchantingTable.h"
+#include "common/enchanting/QcEnchantingTable.h"
 #include "common/gameplay/QcMining.h"
+#include "common/inventory/QcCrafting.h"
 #include "server/bees/QcBeeRules.h"
 
 #include <QSet>

@@ -1,14 +1,14 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/gameplay/QcAnvil.h"
+#include "common/enchanting/QcAnvil.h"
 #include "common/protocol/QcProtocol.h"
 #include "fixtures/QcTestUtil.h"
 #include "machines/QcEnchantingFixture.h"
 #include "server/items/QcItemEntityManager.h"
 #include "server/mobs/QcMobManager.h"
-#include "server/storage/QcEntityCodec.h"
-#include "server/storage/QcEntityRecord.h"
+#include "server/records/QcEntityCodec.h"
+#include "server/records/QcEntityRecord.h"
 #include "server/storage/QcLoadWarnings.h"
 
 using namespace Qt::StringLiterals;

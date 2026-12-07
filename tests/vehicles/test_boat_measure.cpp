@@ -3,8 +3,8 @@
 
 #include "common/physics/QcBoatMotion.h"
 #include "fixtures/QcServerTestFixture.h"
-#include "server/boats/QcServerBoats.h"
 #include "server/entities/QcEntityChecks.h"
+#include "server/vehicles/QcServerBoats.h"
 
 #include <QElapsedTimer>
 

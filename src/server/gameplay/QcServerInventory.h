@@ -3,9 +3,9 @@
 
 #pragma once
 
-#include "common/core/QcBlockPos.h"
-#include "common/gameplay/QcItemStack.h"
-#include "common/gameplay/QcSlotList.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/inventory/QcItemStack.h"
+#include "common/inventory/QcSlotList.h"
 #include "common/protocol/QcMessages.h"
 #include "server/blockentities/QcBlockEntities.h"
 #include "server/core/QcServerClient.h"

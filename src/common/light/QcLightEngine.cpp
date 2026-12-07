@@ -3,8 +3,8 @@
 
 #include "common/light/QcLightEngine.h"
 
-#include "common/core/QcBlockFace.h"
-#include "common/core/QcSectionKey.h"
+#include "common/geometry/QcBlockFace.h"
+#include "common/geometry/QcSectionKey.h"
 #include "common/light/QcLightCells.h"
 #include "common/light/QcSkyLight.h"
 #include "common/world/QcLightPassage.h"

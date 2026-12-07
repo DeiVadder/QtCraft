@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/content/worldgen/QcDimensionDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/world/QcGeneratorVersion.h"
 #include "worldgen/generators/QcBiomeMap.h"
 

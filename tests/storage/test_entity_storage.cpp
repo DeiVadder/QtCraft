@@ -1,15 +1,15 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "fixtures/QcStoredWorld.h"
 #include "fixtures/QcTestFiles.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/core/QcServer.h"
-#include "server/storage/QcComponentFrames.h"
-#include "server/storage/QcEntityCodec.h"
+#include "server/records/QcComponentFrames.h"
+#include "server/records/QcEntityCodec.h"
+#include "server/records/QcVillagerCodec.h"
 #include "server/storage/QcSaveFile.h"
-#include "server/storage/QcVillagerCodec.h"
 #include "server/storage/QcWorldStorage.h"
 #include "worldgen/generators/QcTestTerrainGenerator.h"
 #include "worlds/QcWorldLibrary.h"

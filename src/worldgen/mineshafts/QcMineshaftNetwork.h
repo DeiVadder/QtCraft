@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/content/worldgen/QcMineshaftDefinition.h"
+#include "common/content/structures/QcMineshaftDefinition.h"
 
 #include <QHash>
 #include <QList>

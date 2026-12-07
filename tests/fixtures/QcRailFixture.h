@@ -8,7 +8,7 @@
 #include "fixtures/QcCircuitFixture.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/entities/QcEntityChecks.h"
-#include "server/minecarts/QcMinecartMotion.h"
+#include "server/vehicles/QcMinecartMotion.h"
 
 #include <algorithm>
 #include <array>

@@ -5,7 +5,7 @@
 
 #include "common/content/registry/QcContentFields.h"
 #include "common/content/registry/QcJsonFieldReader.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/inventory/QcItemStack.h"
 
 #include <QJsonArray>
 

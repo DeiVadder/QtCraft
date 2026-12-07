@@ -4,7 +4,7 @@
 #include "common/world/QcLightVolume.h"
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/core/QcBlockFace.h"
+#include "common/geometry/QcBlockFace.h"
 #include "common/world/QcLightPassage.h"
 
 #include <algorithm>

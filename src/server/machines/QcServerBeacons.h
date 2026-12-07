@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 #include "common/protocol/QcMessages.h"
 #include "server/machines/QcBeacons.h"
 

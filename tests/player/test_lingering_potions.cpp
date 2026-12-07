@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/content/items/QcPotionParser.h"
+#include "common/content/effects/QcPotionParser.h"
 #include "common/content/registry/QcContentSerializer.h"
 #include "common/physics/QcPhysics.h"
 #include "common/protocol/QcProtocol.h"

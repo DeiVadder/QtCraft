@@ -19,7 +19,7 @@
 #include "clientcore/music/QcMusicLibrary.h"
 #include "clientcore/textures/QcTextureAtlas.h"
 #include "common/content/worldgen/QcWorldTypeParser.h"
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 #include "worldgen/generators/QcWorldGenerators.h"
 #include "worldgen/generators/QcWorldOptions.h"
 #include "worlds/QcLocalServerHost.h"

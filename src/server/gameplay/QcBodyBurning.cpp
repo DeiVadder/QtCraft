@@ -3,7 +3,7 @@
 
 #include "server/gameplay/QcBodyBurning.h"
 
-#include "common/gameplay/QcArmourEnchanting.h"
+#include "common/enchanting/QcArmourEnchanting.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "common/light/QcLightTable.h"
 #include "common/physics/QcPhysics.h"

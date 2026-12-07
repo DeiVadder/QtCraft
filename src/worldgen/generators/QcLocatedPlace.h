@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/core/QcBlockPos.h"
 #include "common/core/QcIntMath.h"
+#include "common/geometry/QcBlockPos.h"
 
 #include <QList>
 

@@ -4,7 +4,7 @@
 #include "server/advancements/QcAdvancementMatch.h"
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcInventory.h"
+#include "common/inventory/QcInventory.h"
 
 namespace QcAdvancementMatch {
 

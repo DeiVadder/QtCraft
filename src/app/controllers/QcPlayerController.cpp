@@ -10,8 +10,8 @@
 #include "app/settings/QcSettingsController.h"
 #include "clientcore/session/QcClientSession.h"
 #include "common/gameplay/QcAirSupply.h"
-#include "common/gameplay/QcArmour.h"
-#include "common/gameplay/QcCrafting.h"
+#include "common/inventory/QcArmour.h"
+#include "common/inventory/QcCrafting.h"
 
 #include <QColor>
 #include <QVariantMap>

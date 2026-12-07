@@ -4,7 +4,7 @@
 #include "server/machines/QcServerSmithing.h"
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcSmithing.h"
+#include "common/enchanting/QcSmithing.h"
 #include "server/core/QcServerLogging.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"

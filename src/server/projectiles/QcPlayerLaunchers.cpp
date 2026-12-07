@@ -4,7 +4,7 @@
 #include "server/projectiles/QcPlayerLaunchers.h"
 
 #include "common/content/registry/QcSoundKeys.h"
-#include "common/gameplay/QcBowEnchanting.h"
+#include "common/enchanting/QcBowEnchanting.h"
 #include "common/physics/QcPhysics.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"

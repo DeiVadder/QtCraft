@@ -4,7 +4,7 @@
 #pragma once
 
 #include "clientcore/figures/QcEntityPose.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 
 /*! \brief How a figure moves, as far as its cape cares: speeds in m/s in the figure's own frame. */
 struct QcCapeDrive

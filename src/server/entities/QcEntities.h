@@ -3,20 +3,20 @@
 
 #pragma once
 
-#include "common/core/QcAabb.h"
+#include "common/geometry/QcAabb.h"
 #include "common/physics/QcPhysics.h"
 #include "server/blocks/QcFallingBlockManager.h"
-#include "server/boats/QcBoatManager.h"
 #include "server/core/QcServerClient.h"
 #include "server/explosions/QcPrimedExplosives.h"
 #include "server/gameplay/QcArmourStandManager.h"
 #include "server/hanging/QcHangingManager.h"
 #include "server/items/QcExperienceOrbManager.h"
 #include "server/items/QcItemEntityManager.h"
-#include "server/minecarts/QcMinecartManager.h"
 #include "server/mobs/QcMobManager.h"
 #include "server/projectiles/QcProjectileManager.h"
 #include "server/signal/QcMovingBlocks.h"
+#include "server/vehicles/QcBoatManager.h"
+#include "server/vehicles/QcMinecartManager.h"
 
 #include <QList>
 #include <QSet>

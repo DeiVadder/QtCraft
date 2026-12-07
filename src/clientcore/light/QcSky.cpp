@@ -3,7 +3,7 @@
 
 #include "clientcore/light/QcSky.h"
 
-#include "common/content/worldgen/QcDimensionDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/core/QcWorldConstants.h"
 #include "common/world/QcDayCycle.h"
 

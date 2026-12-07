@@ -8,11 +8,11 @@
 #include "clientcore/meshing/QcBlockRenderTable.h"
 #include "clientcore/meshing/QcChunkMesh.h"
 #include "clientcore/meshing/QcChunkMesher.h"
-#include "common/core/QcBlockPos.h"
 #include "common/core/QcMailbox.h"
-#include "common/core/QcSectionKey.h"
-#include "common/core/QcVec3.h"
 #include "common/core/QcWorkerPool.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcSectionKey.h"
+#include "common/geometry/QcVec3.h"
 
 #include <QElapsedTimer>
 #include <QHash>

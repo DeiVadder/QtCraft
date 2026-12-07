@@ -3,12 +3,12 @@
 
 #pragma once
 
+#include "clientcore/effects/QcEffectClock.h"
+#include "clientcore/effects/QcInkClouds.h"
 #include "clientcore/maps/QcClientMaps.h"
 #include "clientcore/session/QcBlockMirror.h"
 #include "clientcore/session/QcChunkExtras.h"
 #include "clientcore/session/QcClientWorld.h"
-#include "clientcore/session/QcEffectClock.h"
-#include "clientcore/session/QcInkClouds.h"
 #include "clientcore/weather/QcClientAtmosphere.h"
 #include "clientcore/weather/QcClientWeather.h"
 #include "common/protocol/QcMessages.h"

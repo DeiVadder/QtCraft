@@ -5,7 +5,7 @@
 
 #include "common/content/blocks/QcBlockDefinition.h"
 #include "common/content/recipes/QcLootTableDefinition.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/inventory/QcItemStack.h"
 
 #include <QHash>
 #include <QList>

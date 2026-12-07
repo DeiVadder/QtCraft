@@ -11,14 +11,14 @@
 
 #include "common/content/blockbehaviour/QcSignalLinks.h"
 #include "common/content/blocks/QcPartGenerator.h"
+#include "common/content/effects/QcPotionGenerator.h"
 #include "common/content/items/QcAnvilSwaps.h"
-#include "common/content/items/QcPotionGenerator.h"
 #include "common/content/recipes/QcStonecutting.h"
 #include "common/content/registry/QcContentNames.h"
 #include "common/content/registry/QcContentSerializer.h"
 #include "common/content/worldgen/QcProgressionGoalParser.h"
-#include "common/gameplay/QcEnchanting.h"
-#include "common/gameplay/QcLootEnchanting.h"
+#include "common/enchanting/QcEnchanting.h"
+#include "common/enchanting/QcLootEnchanting.h"
 
 #include <algorithm>
 

@@ -4,7 +4,7 @@
 #include "fixtures/QcServerTestFixture.h"
 #include "server/animals/QcMobLaying.h"
 #include "server/projectiles/QcHitEffects.h"
-#include "server/storage/QcEntityCodec.h"
+#include "server/records/QcEntityCodec.h"
 
 using namespace Qt::StringLiterals;
 

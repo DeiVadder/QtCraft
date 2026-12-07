@@ -7,7 +7,6 @@
 #include "common/physics/QcPhysics.h"
 #include "common/protocol/QcChatText.h"
 #include "common/world/QcDayCycle.h"
-#include "server/boats/QcServerBoats.h"
 #include "server/commands/QcCommandArguments.h"
 #include "server/commands/QcGameRules.h"
 #include "server/commands/QcMobCommands.h"
@@ -15,7 +14,8 @@
 #include "server/gameplay/QcPlayerHealth.h"
 #include "server/gameplay/QcServerGameModes.h"
 #include "server/gameplay/QcServerInventory.h"
-#include "server/minecarts/QcServerMinecarts.h"
+#include "server/vehicles/QcServerBoats.h"
+#include "server/vehicles/QcServerMinecarts.h"
 
 #include <QtMath>
 

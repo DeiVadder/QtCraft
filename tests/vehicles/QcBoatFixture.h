@@ -7,8 +7,8 @@
 #include "common/world/QcBoatBody.h"
 #include "fixtures/QcServerTestFixture.h"
 #include "fixtures/QcTestUtil.h"
-#include "server/boats/QcServerBoats.h"
 #include "server/entities/QcEntityChecks.h"
+#include "server/vehicles/QcServerBoats.h"
 
 #include <QTest>
 

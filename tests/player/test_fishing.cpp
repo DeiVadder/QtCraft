@@ -5,7 +5,7 @@
 #include "fixtures/QcTestUtil.h"
 #include "server/core/QcServerSystems.h"
 #include "server/projectiles/QcPlayerFishing.h"
-#include "server/storage/QcEntityRecords.h"
+#include "server/records/QcEntityRecords.h"
 #include "server/weather/QcServerWeather.h"
 #include "server/weather/QcWeatherCycle.h"
 

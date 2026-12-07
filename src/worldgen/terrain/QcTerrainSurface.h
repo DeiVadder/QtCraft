@@ -3,8 +3,8 @@
 
 #pragma once
 
+#include "worldgen/rivers/QcRiverField.h"
 #include "worldgen/terrain/QcNoise.h"
-#include "worldgen/terrain/QcRiverField.h"
 #include "worldgen/terrain/QcTerrainColumn.h"
 #include "worldgen/terrain/QcTerrainDefinitions.h"
 

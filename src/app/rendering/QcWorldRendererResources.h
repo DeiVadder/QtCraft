@@ -8,7 +8,7 @@
 #include "app/rendering/QcGpuMeshStore.h"
 #include "app/rendering/QcPrecipitationRenderer.h"
 #include "app/rendering/QcSkyRenderer.h"
-#include "common/core/QcAabb.h"
+#include "common/geometry/QcAabb.h"
 
 #include <QImage>
 #include <QList>

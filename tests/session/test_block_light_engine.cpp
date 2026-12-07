@@ -4,7 +4,7 @@
 #include "clientcore/light/QcBlockLightEngine.h"
 #include "clientcore/textures/QcTextureAtlas.h"
 #include "common/content/registry/QcContentParser.h"
-#include "common/core/QcSectionKey.h"
+#include "common/geometry/QcSectionKey.h"
 #include "common/world/QcLightVolume.h"
 #include "fixtures/QcTestUtil.h"
 

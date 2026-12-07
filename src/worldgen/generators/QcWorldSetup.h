@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/content/worldgen/QcStructureDefinition.h"
+#include "common/content/structures/QcStructureDefinition.h"
 #include "common/content/worldgen/QcWorldTypeDefinitions.h"
 
 #include <QList>

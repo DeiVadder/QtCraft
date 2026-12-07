@@ -4,7 +4,7 @@
 #include "server/core/QcServerSetup.h"
 
 #include "common/blockrules/QcRails.h"
-#include "common/gameplay/QcAnvil.h"
+#include "common/enchanting/QcAnvil.h"
 #include "common/gameplay/QcBeacon.h"
 #include "common/physics/QcPhysics.h"
 #include "server/animals/QcMobFamilies.h"
@@ -16,7 +16,7 @@
 #include "server/hanging/QcHangingRules.h"
 #include "server/hanging/QcServerHanging.h"
 #include "server/maps/QcMapSurvey.h"
-#include "server/minecarts/QcMinecartMotion.h"
+#include "server/vehicles/QcMinecartMotion.h"
 
 
 #include <algorithm>

@@ -4,10 +4,10 @@
 #pragma once
 
 #include "clientcore/light/QcLightProbe.h"
-#include "common/core/QcBlockFace.h"
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcVec3.h"
 #include "common/diagnostics/QcRoundTripStats.h"
+#include "common/geometry/QcBlockFace.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcVec3.h"
 #include "common/protocol/QcDebugMessages.h"
 
 #include <QList>

@@ -3,9 +3,9 @@
 
 #include "common/content/registry/QcContentParser.h"
 #include "common/content/registry/QcContentSerializer.h"
-#include "common/gameplay/QcAnvil.h"
-#include "common/gameplay/QcEnchanting.h"
-#include "common/gameplay/QcEnchantingTable.h"
+#include "common/enchanting/QcAnvil.h"
+#include "common/enchanting/QcEnchanting.h"
+#include "common/enchanting/QcEnchantingTable.h"
 #include "fixtures/QcTestUtil.h"
 #include "machines/QcEnchantingFixture.h"
 

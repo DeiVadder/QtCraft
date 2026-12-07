@@ -5,7 +5,7 @@
 
 #include "clientcore/icons/QcAppIcon.h"
 #include "clientcore/textures/QcTextureAtlas.h"
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "common/core/QcConsole.h"
 #include "headless/QcHandbookExport.h"
 #include "headless/QcMapRenderer.h"

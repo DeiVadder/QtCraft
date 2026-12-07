@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "clientcore/admin/QcAdminCompletion.h"
 #include "clientcore/control/QcControlInterface.h"
+#include "clientcore/session/QcAdminCompletion.h"
 #include "clientcore/session/QcClientSession.h"
 #include "common/protocol/QcChatText.h"
 #include "fixtures/QcTestUtil.h"

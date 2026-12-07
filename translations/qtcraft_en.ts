@@ -84,8 +84,8 @@
 <context>
     <name>GeneratorUpgradeDialog</name>
     <message numerus="yes">
-        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="90"/>
-        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="91"/>
+        <location filename="../src/app/qml/worlds/GeneratorUpgradeDialog.qml" line="90"/>
+        <location filename="../src/app/qml/worlds/GeneratorUpgradeDialog.qml" line="91"/>
         <source>%n chunk(s)</source>
         <translation>
             <numerusform>%n chunk</numerusform>

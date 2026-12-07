@@ -9,8 +9,8 @@
 #include "app/debug/QcDebugHud.h"
 #include "app/models/QcBossBarModel.h"
 #include "app/models/QcWorldLabelModel.h"
-#include "common/core/QcChunkPos.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcChunkPos.h"
+#include "common/geometry/QcVec3.h"
 #include "common/world/QcWorldLabel.h"
 
 #include <QHash>

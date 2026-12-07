@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/core/QcBlockFace.h"
 #include "common/core/QcWorldConstants.h"
+#include "common/geometry/QcBlockFace.h"
 
 #include <array>
 

@@ -5,7 +5,7 @@
 
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/world/QcChunk.h"
-#include "server/chunks/QcChunkFiled.h"
+#include "server/blockentities/QcChunkFiled.h"
 
 #include <QList>
 #include <QString>

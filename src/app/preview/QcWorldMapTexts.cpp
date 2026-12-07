@@ -4,10 +4,10 @@
 #include "app/preview/QcWorldMapTexts.h"
 
 #include "app/preview/QcWorldMapPainter.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/content/registry/QcContentNames.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/content/worldgen/QcDimensionDefinition.h"
-#include "common/content/worldgen/QcStructureDefinition.h"
+#include "common/content/structures/QcStructureDefinition.h"
 
 #include <QColor>
 

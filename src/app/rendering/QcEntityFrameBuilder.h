@@ -6,6 +6,10 @@
 #include "app/rendering/QcForcedPose.h"
 #include "clientcore/camera/QcFlightPlayback.h"
 #include "clientcore/camera/QcViewCamera.h"
+#include "clientcore/effects/QcCampfireSmoke.h"
+#include "clientcore/effects/QcEffectPuff.h"
+#include "clientcore/effects/QcEnchantingAura.h"
+#include "clientcore/effects/QcPortalSparkles.h"
 #include "clientcore/entitymeshes/QcBoatRiders.h"
 #include "clientcore/entitymeshes/QcEntityCulling.h"
 #include "clientcore/entitymeshes/QcEntityMesher.h"
@@ -14,11 +18,7 @@
 #include "clientcore/entitymeshes/QcTethers.h"
 #include "clientcore/figures/QcCapeTracker.h"
 #include "clientcore/maps/QcFramedMapAtlas.h"
-#include "clientcore/session/QcCampfireSmoke.h"
-#include "clientcore/session/QcEffectPuff.h"
-#include "clientcore/session/QcEnchantingAura.h"
-#include "clientcore/session/QcPortalSparkles.h"
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 #include "common/physics/QcPhysics.h"
 
 #include <QElapsedTimer>

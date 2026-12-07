@@ -5,7 +5,7 @@
 
 #include "app/controllers/QcGeneratorUpgradeController.h"
 #include "app/debug/QcAppLogging.h"
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/gameplay/QcGameMode.h"
 #include "worldgen/generators/QcWorldGenerators.h"

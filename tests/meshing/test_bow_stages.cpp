@@ -11,7 +11,7 @@
 #include "clientcore/session/QcClientEntities.h"
 #include "clientcore/textures/QcProceduralTexture.h"
 #include "clientcore/textures/QcTextureAtlas.h"
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/physics/QcPhysics.h"
 

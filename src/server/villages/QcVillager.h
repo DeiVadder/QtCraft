@@ -4,8 +4,8 @@
 #pragma once
 
 #include "common/content/villages/QcVillagerDefinitions.h"
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcVec3.h"
 #include "server/pathing/QcMobLegs.h"
 
 #include <QString>

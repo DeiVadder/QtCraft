@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "common/blockrules/QcBlockRules.h"
-#include "common/gameplay/QcCrafting.h"
 #include "common/gameplay/QcMining.h"
+#include "common/inventory/QcCrafting.h"
 #include "fixtures/QcCircuitFixture.h"
 
 #include <QTest>

@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcInventory.h"
-#include "common/gameplay/QcQuickMove.h"
-#include "common/gameplay/QcSlotList.h"
+#include "common/inventory/QcInventory.h"
+#include "common/inventory/QcQuickMove.h"
+#include "common/inventory/QcSlotList.h"
 #include "fixtures/QcServerTestFixture.h"
 
 #include <QTest>

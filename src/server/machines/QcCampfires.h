@@ -4,9 +4,9 @@
 #pragma once
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/inventory/QcItemStack.h"
 #include "common/world/QcChunk.h"
-#include "server/chunks/QcChunkFiled.h"
+#include "server/blockentities/QcChunkFiled.h"
 
 #include <QList>
 

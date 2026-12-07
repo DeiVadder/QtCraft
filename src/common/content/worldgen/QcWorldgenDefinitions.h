@@ -7,13 +7,13 @@
 // Plain data structs grouped in one header because they are only meaningful together; block and
 // feature references are content names resolved by the generator.
 
+#include "common/content/structures/QcCoastalTowerDefinition.h"
+#include "common/content/structures/QcDungeonDefinition.h"
+#include "common/content/structures/QcMineshaftDefinition.h"
+#include "common/content/structures/QcStrongholdDefinition.h"
 #include "common/content/worldgen/QcCaveBiomeDefinition.h"
-#include "common/content/worldgen/QcCoastalTowerDefinition.h"
-#include "common/content/worldgen/QcDungeonDefinition.h"
 #include "common/content/worldgen/QcGeodeDefinition.h"
 #include "common/content/worldgen/QcLichenDefinition.h"
-#include "common/content/worldgen/QcMineshaftDefinition.h"
-#include "common/content/worldgen/QcStrongholdDefinition.h"
 #include "common/content/worldgen/QcVegetationDefinition.h"
 #include "common/core/QcWorldConstants.h"
 #include "common/world/QcAtmosphere.h"

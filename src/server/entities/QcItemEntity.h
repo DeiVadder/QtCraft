@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/gameplay/QcItemStack.h"
+#include "common/inventory/QcItemStack.h"
 #include "server/entities/QcEntity.h"
 
 /*! \brief A dropped item stack lying in the world (decision E-364); QcItemEntityManager moves,

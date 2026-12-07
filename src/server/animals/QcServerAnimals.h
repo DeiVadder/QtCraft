@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/core/QcAabb.h"
 #include "common/core/QcCreatureKindId.h"
+#include "common/geometry/QcAabb.h"
 #include "server/animals/QcMobBreeding.h"
 #include "server/animals/QcPetCare.h"
 #include "server/animals/QcServerBarter.h"

@@ -3,11 +3,11 @@
 
 #include "clientcore/entitymeshes/QcSignTextCache.h"
 #include "clientcore/entitymeshes/QcSignTextMesher.h"
+#include "clientcore/screens/QcClientSignEditor.h"
 #include "clientcore/session/QcChunkExtras.h"
-#include "clientcore/session/QcClientSignEditor.h"
 #include "common/protocol/QcProtocol.h"
 #include "fixtures/QcPlayerUseFixture.h"
-#include "server/storage/QcBlockEntityCodec.h"
+#include "server/records/QcBlockEntityCodec.h"
 
 using namespace Qt::StringLiterals;
 

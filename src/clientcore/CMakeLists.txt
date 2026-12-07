@@ -5,10 +5,6 @@ qt_add_library(qc_clientcore ${QC_LIBRARY_TYPE})
 # Sources per folder, sorted, each header next to its sources (decision E-417;
 # scripts/check-cmake-lists.py checks the lists).
 target_sources(qc_clientcore PRIVATE
-    admin/QcAdminCompletion.h admin/QcAdminCompletion.cpp
-    admin/QcClientAdmin.h admin/QcClientAdmin.cpp
-)
-target_sources(qc_clientcore PRIVATE
     camera/QcCamera.h camera/QcCamera.cpp
     camera/QcEyeHeight.h camera/QcEyeHeight.cpp
     camera/QcFlightCamera.h camera/QcFlightCamera.cpp
@@ -48,6 +44,16 @@ target_sources(qc_clientcore PRIVATE
     debug/QcDebugSnapshot.h debug/QcDebugSnapshot.cpp
     debug/QcDebugText.h debug/QcDebugText.cpp
     debug/QcStatsLog.h debug/QcStatsLog.cpp
+)
+target_sources(qc_clientcore PRIVATE
+    effects/QcCampfireSmoke.h effects/QcCampfireSmoke.cpp
+    effects/QcEffectClock.h effects/QcEffectClock.cpp
+    effects/QcEffectPuff.h
+    effects/QcEnchantingAura.h effects/QcEnchantingAura.cpp
+    effects/QcExplosionEffects.h effects/QcExplosionEffects.cpp
+    effects/QcInkClouds.h effects/QcInkClouds.cpp
+    effects/QcPortalSparkles.h effects/QcPortalSparkles.cpp
+    effects/QcSpawnerActivity.h effects/QcSpawnerActivity.cpp
 )
 target_sources(qc_clientcore PRIVATE
     entitymeshes/QcBeamMesher.h entitymeshes/QcBeamMesher.cpp
@@ -150,10 +156,6 @@ target_sources(qc_clientcore PRIVATE
     music/QcVorbisStream.h music/QcVorbisStream.cpp
 )
 target_sources(qc_clientcore PRIVATE
-    network/QcKnownServers.h network/QcKnownServers.cpp
-    network/QcNetworkClient.h network/QcNetworkClient.cpp
-)
-target_sources(qc_clientcore PRIVATE
     player/QcAdvancementTree.h player/QcAdvancementTree.cpp
     player/QcBlockForecast.h player/QcBlockForecast.cpp
     player/QcBlockPrediction.h player/QcBlockPrediction.cpp
@@ -184,41 +186,39 @@ target_sources(qc_clientcore PRIVATE
     preview/QcPreviewScene.h preview/QcPreviewScene.cpp
 )
 target_sources(qc_clientcore PRIVATE
+    screens/QcClientAnvil.h screens/QcClientAnvil.cpp
+    screens/QcClientBeacon.h screens/QcClientBeacon.cpp
+    screens/QcClientBlockScreen.h screens/QcClientBlockScreen.cpp
+    screens/QcClientEnchanting.h screens/QcClientEnchanting.cpp
+    screens/QcClientGrindstone.h screens/QcClientGrindstone.cpp
+    screens/QcClientMachineScreen.h screens/QcClientMachineScreen.cpp
+    screens/QcClientSignEditor.h screens/QcClientSignEditor.cpp
+    screens/QcClientSmithing.h screens/QcClientSmithing.cpp
+    screens/QcClientStonecutter.h screens/QcClientStonecutter.cpp
+    screens/QcClientTrading.h screens/QcClientTrading.cpp
+)
+target_sources(qc_clientcore PRIVATE
+    session/QcAdminCompletion.h session/QcAdminCompletion.cpp
     session/QcBlockMirror.h session/QcBlockMirror.cpp
-    session/QcCampfireSmoke.h session/QcCampfireSmoke.cpp
     session/QcChunkExtras.h
-    session/QcClientAnvil.h session/QcClientAnvil.cpp
-    session/QcClientBeacon.h session/QcClientBeacon.cpp
-    session/QcClientBlockScreen.h session/QcClientBlockScreen.cpp
+    session/QcClientAdmin.h session/QcClientAdmin.cpp
     session/QcClientBossBars.h session/QcClientBossBars.cpp
     session/QcClientDebugSubscription.h session/QcClientDebugSubscription.cpp
-    session/QcClientEnchanting.h session/QcClientEnchanting.cpp
     session/QcClientEntities.h session/QcClientEntities.cpp
     session/QcClientEntity.h
-    session/QcClientGrindstone.h session/QcClientGrindstone.cpp
     session/QcClientLauncher.h session/QcClientLauncher.cpp
     session/QcClientLogin.h session/QcClientLogin.cpp
-    session/QcClientMachineScreen.h session/QcClientMachineScreen.cpp
     session/QcClientSession.h session/QcClientSession.cpp
-    session/QcClientSignEditor.h session/QcClientSignEditor.cpp
-    session/QcClientSmithing.h session/QcClientSmithing.cpp
     session/QcClientSounds.h session/QcClientSounds.cpp
-    session/QcClientStonecutter.h session/QcClientStonecutter.cpp
-    session/QcClientTrading.h session/QcClientTrading.cpp
     session/QcClientWorld.h session/QcClientWorld.cpp
-    session/QcEffectClock.h session/QcEffectClock.cpp
-    session/QcEffectPuff.h
-    session/QcEnchantingAura.h session/QcEnchantingAura.cpp
-    session/QcExplosionEffects.h session/QcExplosionEffects.cpp
-    session/QcInkClouds.h session/QcInkClouds.cpp
+    session/QcKnownServers.h session/QcKnownServers.cpp
     session/QcNearbyBlocks.h session/QcNearbyBlocks.cpp
-    session/QcPortalSparkles.h session/QcPortalSparkles.cpp
+    session/QcNetworkClient.h session/QcNetworkClient.cpp
     session/QcRuneScript.h session/QcRuneScript.cpp
     session/QcServerDebugMirror.h session/QcServerDebugMirror.cpp
     session/QcSessionState.h
     session/QcSnapshotBuffer.h session/QcSnapshotBuffer.cpp
     session/QcSnapshotClock.h session/QcSnapshotClock.cpp
-    session/QcSpawnerActivity.h session/QcSpawnerActivity.cpp
     session/QcWorldMirror.h session/QcWorldMirror.cpp
 )
 target_sources(qc_clientcore PRIVATE
@@ -267,6 +267,29 @@ target_sources(qc_clientcore PRIVATE
     texturepacks/QcTextureStackBuild.h texturepacks/QcTextureStackBuild.cpp
 )
 target_sources(qc_clientcore PRIVATE
+    texturepatterns/QcTextureArmourPatterns.h texturepatterns/QcTextureArmourPatterns.cpp
+    texturepatterns/QcTextureBuildingPatterns.h texturepatterns/QcTextureBuildingPatterns.cpp
+    texturepatterns/QcTextureCavePatterns.h texturepatterns/QcTextureCavePatterns.cpp
+    texturepatterns/QcTextureCoatPatterns.h texturepatterns/QcTextureCoatPatterns.cpp
+    texturepatterns/QcTextureCraftPatterns.h texturepatterns/QcTextureCraftPatterns.cpp
+    texturepatterns/QcTextureDropPatterns.h texturepatterns/QcTextureDropPatterns.cpp
+    texturepatterns/QcTextureEndPatterns.h texturepatterns/QcTextureEndPatterns.cpp
+    texturepatterns/QcTextureFarmPatterns.h texturepatterns/QcTextureFarmPatterns.cpp
+    texturepatterns/QcTextureFinishPatterns.h texturepatterns/QcTextureFinishPatterns.cpp
+    texturepatterns/QcTextureFoodPatterns.h texturepatterns/QcTextureFoodPatterns.cpp
+    texturepatterns/QcTextureFungalPatterns.h texturepatterns/QcTextureFungalPatterns.cpp
+    texturepatterns/QcTextureKitchenPatterns.h texturepatterns/QcTextureKitchenPatterns.cpp
+    texturepatterns/QcTextureMasonryPatterns.h texturepatterns/QcTextureMasonryPatterns.cpp
+    texturepatterns/QcTextureMineralPatterns.h texturepatterns/QcTextureMineralPatterns.cpp
+    texturepatterns/QcTexturePaintingPatterns.h texturepatterns/QcTexturePaintingPatterns.cpp
+    texturepatterns/QcTexturePattern.h
+    texturepatterns/QcTextureRangedPatterns.h texturepatterns/QcTextureRangedPatterns.cpp
+    texturepatterns/QcTextureRockPatterns.h texturepatterns/QcTextureRockPatterns.cpp
+    texturepatterns/QcTextureSignalPatterns.h texturepatterns/QcTextureSignalPatterns.cpp
+    texturepatterns/QcTextureStonePatterns.h texturepatterns/QcTextureStonePatterns.cpp
+    texturepatterns/QcTextureToolPatterns.h texturepatterns/QcTextureToolPatterns.cpp
+)
+target_sources(qc_clientcore PRIVATE
     textures/QcAlphaCoverage.h textures/QcAlphaCoverage.cpp
     textures/QcAnimationClock.h textures/QcAnimationClock.cpp
     textures/QcAtlasLayout.h textures/QcAtlasLayout.cpp
@@ -274,36 +297,15 @@ target_sources(qc_clientcore PRIVATE
     textures/QcPixelFont.h textures/QcPixelFont.cpp
     textures/QcProceduralTexture.h textures/QcProceduralTexture.cpp
     textures/QcRuneGlyphs.h textures/QcRuneGlyphs.cpp
-    textures/QcTextureArmourPatterns.h textures/QcTextureArmourPatterns.cpp
     textures/QcTextureAtlas.h textures/QcTextureAtlas.cpp
-    textures/QcTextureBuildingPatterns.h textures/QcTextureBuildingPatterns.cpp
-    textures/QcTextureCavePatterns.h textures/QcTextureCavePatterns.cpp
-    textures/QcTextureCoatPatterns.h textures/QcTextureCoatPatterns.cpp
-    textures/QcTextureCraftPatterns.h textures/QcTextureCraftPatterns.cpp
     textures/QcTextureDetail.h textures/QcTextureDetail.cpp
-    textures/QcTextureDropPatterns.h textures/QcTextureDropPatterns.cpp
     textures/QcTextureEmblem.h textures/QcTextureEmblem.cpp
-    textures/QcTextureEndPatterns.h textures/QcTextureEndPatterns.cpp
-    textures/QcTextureFarmPatterns.h textures/QcTextureFarmPatterns.cpp
     textures/QcTextureField.h textures/QcTextureField.cpp
-    textures/QcTextureFinishPatterns.h textures/QcTextureFinishPatterns.cpp
-    textures/QcTextureFoodPatterns.h textures/QcTextureFoodPatterns.cpp
-    textures/QcTextureFungalPatterns.h textures/QcTextureFungalPatterns.cpp
-    textures/QcTextureKitchenPatterns.h textures/QcTextureKitchenPatterns.cpp
-    textures/QcTextureMasonryPatterns.h textures/QcTextureMasonryPatterns.cpp
-    textures/QcTextureMineralPatterns.h textures/QcTextureMineralPatterns.cpp
     textures/QcTextureOutline.h textures/QcTextureOutline.cpp
     textures/QcTexturePaint.h
-    textures/QcTexturePaintingPatterns.h textures/QcTexturePaintingPatterns.cpp
-    textures/QcTexturePattern.h
-    textures/QcTextureRangedPatterns.h textures/QcTextureRangedPatterns.cpp
     textures/QcTextureRelief.h textures/QcTextureRelief.cpp
-    textures/QcTextureRockPatterns.h textures/QcTextureRockPatterns.cpp
-    textures/QcTextureSignalPatterns.h textures/QcTextureSignalPatterns.cpp
     textures/QcTextureSpec.h textures/QcTextureSpec.cpp
-    textures/QcTextureStonePatterns.h textures/QcTextureStonePatterns.cpp
     textures/QcTextureSynthesizer.h textures/QcTextureSynthesizer.cpp
-    textures/QcTextureToolPatterns.h textures/QcTextureToolPatterns.cpp
 )
 target_sources(qc_clientcore PRIVATE
     tick/QcLatencyProbe.h tick/QcLatencyProbe.cpp
@@ -336,9 +338,9 @@ target_link_libraries(qc_clientcore PRIVATE qc_stb_vorbis)
 # Procedural textures must be bit-identical on every architecture (decision E-300): no fused
 # multiply-add contractions in the pattern code (MSVC does not contract without /fp:contract).
 set_source_files_properties(
-    textures/QcTextureSynthesizer.cpp textures/QcTextureCraftPatterns.cpp textures/QcTextureFarmPatterns.cpp
-    textures/QcTextureRangedPatterns.cpp textures/QcTextureArmourPatterns.cpp textures/QcTextureEmblem.cpp textures/QcTextureDetail.cpp textures/QcTextureOutline.cpp
-    textures/QcTextureToolPatterns.cpp
+    textures/QcTextureSynthesizer.cpp texturepatterns/QcTextureCraftPatterns.cpp texturepatterns/QcTextureFarmPatterns.cpp
+    texturepatterns/QcTextureRangedPatterns.cpp texturepatterns/QcTextureArmourPatterns.cpp textures/QcTextureEmblem.cpp textures/QcTextureDetail.cpp textures/QcTextureOutline.cpp
+    texturepatterns/QcTextureToolPatterns.cpp
     textures/QcProceduralTexture.cpp textures/QcAtlasLayout.cpp textures/QcAlphaCoverage.cpp
     # Block icons as well: the projection and the depth of their faces, from the render table's
     # quads (decision E-901).

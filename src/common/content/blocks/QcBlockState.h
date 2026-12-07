@@ -4,8 +4,8 @@
 #pragma once
 
 #include "common/content/blocks/QcShapePart.h"
-#include "common/core/QcAabb.h"
-#include "common/core/QcBlockFace.h"
+#include "common/geometry/QcAabb.h"
+#include "common/geometry/QcBlockFace.h"
 
 #include <QList>
 #include <QString>

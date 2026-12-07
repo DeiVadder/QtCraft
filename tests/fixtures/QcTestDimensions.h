@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/content/worldgen/QcDimensionParser.h"
+#include "common/content/dimensions/QcDimensionParser.h"
 #include "fixtures/QcTestUtil.h"
 
 #include <QJsonObject>

@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/core/QcChunkPos.h"
+#include "common/geometry/QcChunkPos.h"
 #include "server/pathing/QcPathTerrain.h"
 #include "server/villages/QcVillage.h"
 #include "server/villages/QcVillager.h"

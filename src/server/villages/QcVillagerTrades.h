@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/content/villages/QcTradeDefinitions.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/inventory/QcItemStack.h"
 #include "server/villages/QcTradeBooks.h"
 #include "server/villages/QcVillager.h"
 

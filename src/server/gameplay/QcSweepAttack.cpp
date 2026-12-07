@@ -3,8 +3,8 @@
 
 #include "server/gameplay/QcSweepAttack.h"
 
-#include "common/gameplay/QcCombatEnchanting.h"
-#include "common/gameplay/QcEnchanting.h"
+#include "common/enchanting/QcCombatEnchanting.h"
+#include "common/enchanting/QcEnchanting.h"
 #include "common/physics/QcPhysics.h"
 #include "server/core/QcServerState.h"
 #include "server/gameplay/QcServerCombat.h"

@@ -7,7 +7,7 @@
 #include "app/hooks/QcFrameMonitor.h"
 #include "app/models/QcWorldLabelModel.h"
 #include "clientcore/debug/QcDebugSnapshot.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 #include "common/world/QcWorldLabel.h"
 
 #include <QElapsedTimer>

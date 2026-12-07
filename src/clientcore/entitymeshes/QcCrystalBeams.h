@@ -5,7 +5,7 @@
 
 #include "clientcore/entitymeshes/QcBeamMesher.h"
 #include "clientcore/entitymeshes/QcEntityMesh.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 
 #include <QHash>
 #include <QList>

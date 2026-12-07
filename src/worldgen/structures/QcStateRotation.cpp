@@ -3,7 +3,7 @@
 
 #include "worldgen/structures/QcStateRotation.h"
 
-#include "common/core/QcBlockFace.h"
+#include "common/geometry/QcBlockFace.h"
 #include "worldgen/generators/QcWorldgenLogging.h"
 
 #include <QHash>

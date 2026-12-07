@@ -3,7 +3,7 @@
 
 #include "server/machines/QcInventoryAccess.h"
 
-#include "common/gameplay/QcPortableContainers.h"
+#include "common/inventory/QcPortableContainers.h"
 #include "server/core/QcServerState.h"
 #include "server/machines/QcBrewingRules.h"
 

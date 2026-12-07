@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "clientcore/textures/QcTexturePattern.h"
+#include "clientcore/texturepatterns/QcTexturePattern.h"
 
 #include <QColor>
 #include <QHash>

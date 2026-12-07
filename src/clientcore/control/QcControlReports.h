@@ -4,8 +4,8 @@
 #pragma once
 
 #include "common/content/mobs/QcAppearance.h"
-#include "common/core/QcVec3.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/geometry/QcVec3.h"
+#include "common/inventory/QcItemStack.h"
 
 #include <QJsonArray>
 #include <QJsonObject>

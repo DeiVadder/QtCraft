@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/core/QcVec3.h"
 #include "common/gameplay/QcGameMode.h"
+#include "common/geometry/QcVec3.h"
 #include "server/commands/QcCommandRegistry.h"
 #include "server/commands/QcStandCommands.h"
 

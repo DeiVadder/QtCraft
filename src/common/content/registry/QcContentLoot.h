@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/content/recipes/QcLootTables.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/inventory/QcItemStack.h"
 
 #include <QList>
 #include <QString>

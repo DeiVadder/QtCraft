@@ -3,8 +3,8 @@
 
 #include "server/blocks/QcFireRules.h"
 
-#include "common/core/QcBlockFace.h"
 #include "common/core/QcRandomBits.h"
+#include "common/geometry/QcBlockFace.h"
 
 #include <algorithm>
 #include <cstdlib>

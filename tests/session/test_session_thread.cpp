@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "clientcore/control/QcControlAim.h"
-#include "clientcore/network/QcNetworkClient.h"
 #include "clientcore/session/QcClientSession.h"
+#include "clientcore/session/QcNetworkClient.h"
 #include "common/physics/QcPhysics.h"
 #include "fixtures/QcRecordingTransport.h"
 #include "fixtures/QcTestTls.h"

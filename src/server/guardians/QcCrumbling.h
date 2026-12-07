@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/content/mobs/QcMobDefinition.h"
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 
 #include <QList>
 

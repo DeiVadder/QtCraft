@@ -1,14 +1,14 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/content/items/QcPotionParser.h"
-#include "common/gameplay/QcCrafting.h"
+#include "common/content/effects/QcPotionParser.h"
+#include "common/inventory/QcCrafting.h"
 #include "fixtures/QcMachineFixture.h"
 #include "server/machines/QcBrewingRules.h"
 #include "server/projectiles/QcHitEffects.h"
 #include "server/projectiles/QcPlayerLaunchers.h"
-#include "server/storage/QcEntityCodec.h"
-#include "server/storage/QcEntityRecords.h"
+#include "server/records/QcEntityCodec.h"
+#include "server/records/QcEntityRecords.h"
 
 #include <QJsonArray>
 #include <QJsonObject>

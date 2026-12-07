@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/core/QcBlockFace.h"
+#include "common/geometry/QcBlockFace.h"
 
 /*! \brief How light passes block states whose shape is not a full cube (decision E-104): such a
     state of a light-dimming block lets light into its cell (opacity 0) but not across the faces its

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "fixtures/QcTestUtil.h"
-#include "worldgen/dungeons/QcDungeonGenerator.h"
+#include "worldgen/structures/QcDungeonGenerator.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
 #include <QElapsedTimer>

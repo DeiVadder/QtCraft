@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/core/QcChunkPos.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcChunkPos.h"
+#include "common/geometry/QcVec3.h"
 
 #include <QList>
 

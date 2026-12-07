@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/content/worldgen/QcMineshaftDefinition.h"
-#include "common/core/QcBlockBox.h"
+#include "common/content/structures/QcMineshaftDefinition.h"
+#include "common/geometry/QcBlockBox.h"
 #include "worldgen/mineshafts/QcMineshaftNetwork.h"
 #include "worldgen/mineshafts/QcMineshaftPlan.h"
 #include "worldgen/terrain/QcTerrainColumnMemo.h"

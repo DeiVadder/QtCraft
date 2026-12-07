@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/content/items/QcItemDefinition.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 
 #include <QtGlobal>
 

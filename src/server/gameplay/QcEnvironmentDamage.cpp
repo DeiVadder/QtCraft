@@ -4,8 +4,8 @@
 #include "server/gameplay/QcEnvironmentDamage.h"
 
 #include "common/content/registry/QcContentRegistry.h"
+#include "common/enchanting/QcEnchanting.h"
 #include "common/gameplay/QcEffectRules.h"
-#include "common/gameplay/QcEnchanting.h"
 #include "common/physics/QcPhysics.h"
 #include "common/physics/QcPose.h"
 #include "server/core/QcServerSounds.h"

@@ -9,7 +9,7 @@
 #include "clientcore/figures/QcFigureLook.h"
 #include "clientcore/preview/QcPreviewScene.h"
 #include "clientcore/session/QcClientEntities.h"
-#include "common/gameplay/QcGlintRule.h"
+#include "common/enchanting/QcGlintRule.h"
 #include "fixtures/QcTestUtil.h"
 
 #include <QTest>

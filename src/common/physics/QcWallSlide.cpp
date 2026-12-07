@@ -4,7 +4,7 @@
 #include "common/physics/QcWallSlide.h"
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/core/QcBlockBox.h"
+#include "common/geometry/QcBlockBox.h"
 #include "common/physics/QcPhysics.h"
 
 #include <cmath>

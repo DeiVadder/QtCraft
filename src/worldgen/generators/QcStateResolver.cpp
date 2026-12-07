@@ -3,7 +3,7 @@
 
 #include "worldgen/generators/QcStateResolver.h"
 
-#include "common/core/QcBlockFace.h"
+#include "common/geometry/QcBlockFace.h"
 
 #include <utility>
 

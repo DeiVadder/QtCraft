@@ -3,7 +3,7 @@
 
 #include "server/gameplay/QcToolWear.h"
 
-#include "common/gameplay/QcEnchanting.h"
+#include "common/enchanting/QcEnchanting.h"
 #include "server/core/QcServerState.h"
 
 namespace QcToolWear {

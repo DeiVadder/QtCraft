@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/content/worldgen/QcDimensionDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/core/QcWorldConstants.h"
 #include "common/world/QcChunkSet.h"
 #include "common/world/QcGeneratorVersion.h"
@@ -16,8 +16,8 @@
 #include "worldgen/generators/QcVersionedGenerator.h"
 #include "worldgen/generators/QcWorldGenerators.h"
 #include "worldgen/mineshafts/QcMineshaftGenerator.h"
+#include "worldgen/structures/QcCoastalTowerGenerator.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
-#include "worldgen/towers/QcCoastalTowerGenerator.h"
 #include "worldgen/villages/QcVillageGenerator.h"
 #include "worlds/QcGeneratorUpgrade.h"
 

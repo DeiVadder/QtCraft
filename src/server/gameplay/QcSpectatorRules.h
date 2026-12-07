@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 #include "common/protocol/QcMessages.h"
 
 #include <optional>

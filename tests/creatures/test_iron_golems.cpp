@@ -6,7 +6,7 @@
 #include "fixtures/QcServerTestFixture.h"
 #include "fixtures/QcTestArena.h"
 #include "server/golems/QcGolemGrudges.h"
-#include "server/storage/QcEntityCodec.h"
+#include "server/records/QcEntityCodec.h"
 #include "server/villages/QcVillage.h"
 #include "server/villages/QcVillages.h"
 

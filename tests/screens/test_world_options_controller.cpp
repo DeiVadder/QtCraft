@@ -4,8 +4,8 @@
 #include "app/controllers/QcNewWorldDraft.h"
 #include "app/controllers/QcWorldLibraryController.h"
 #include "app/controllers/QcWorldOptionsController.h"
+#include "common/content/dimensions/QcDimensionParser.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/content/worldgen/QcDimensionParser.h"
 #include "common/world/QcGeneratorVersion.h"
 #include "fixtures/QcTestUtil.h"
 

@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 #include "worldgen/terrain/QcTerrainColumn.h"
 
 #include <QHash>

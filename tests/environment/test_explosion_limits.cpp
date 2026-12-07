@@ -4,7 +4,7 @@
 #include "fixtures/QcMachineFixture.h"
 #include "server/explosions/QcBlastBlocks.h"
 #include "server/explosions/QcServerExplosions.h"
-#include "server/storage/QcEntityRecords.h"
+#include "server/records/QcEntityRecords.h"
 
 using namespace Qt::StringLiterals;
 

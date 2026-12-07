@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/content/items/QcEnchantmentDefinition.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/inventory/QcItemStack.h"
 #include "server/commands/QcCommandRegistry.h"
 
 #include <optional>

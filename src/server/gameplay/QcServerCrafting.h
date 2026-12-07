@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/core/QcBlockPos.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/inventory/QcItemStack.h"
 #include "common/protocol/QcMessages.h"
 
 #include <QList>

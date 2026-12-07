@@ -5,10 +5,10 @@
 
 #include "common/content/mobs/QcMobHitbox.h"
 #include "common/content/registry/QcContentLoot.h"
-#include "common/gameplay/QcCombatEnchanting.h"
+#include "common/enchanting/QcCombatEnchanting.h"
+#include "common/enchanting/QcEnchanting.h"
 #include "common/gameplay/QcDropRolls.h"
 #include "common/gameplay/QcEffectRules.h"
-#include "common/gameplay/QcEnchanting.h"
 #include "common/physics/QcPhysics.h"
 #include "common/protocol/QcChatText.h"
 #include "server/animals/QcPetOwners.h"

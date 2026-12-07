@@ -3,7 +3,7 @@
 
 #include "server/storage/QcItemDataCodec.h"
 
-#include "server/storage/QcComponentFrames.h"
+#include "server/records/QcComponentFrames.h"
 #include "server/storage/QcSaveFile.h"
 
 namespace QcItemDataCodec {

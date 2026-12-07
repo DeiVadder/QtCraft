@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/core/QcXzRect.h"
+#include "common/geometry/QcXzRect.h"
 #include "common/world/QcChunk.h"
 #include "common/world/QcGeneratorVersion.h"
 #include "common/world/QcWorldLabel.h"

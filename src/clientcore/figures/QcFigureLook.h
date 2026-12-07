@@ -5,8 +5,8 @@
 
 #include "clientcore/entitymeshes/QcEntityMesher.h"
 #include "common/content/mobs/QcAppearance.h"
-#include "common/gameplay/QcEquipment.h"
 #include "common/gameplay/QcStandPose.h"
+#include "common/inventory/QcEquipment.h"
 
 #include <functional>
 #include <memory>

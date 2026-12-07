@@ -2,11 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "fixtures/QcTestUtil.h"
-#include "worldgen/dungeons/QcDungeonGenerator.h"
 #include "worldgen/generators/QcFlatGenerator.h"
 #include "worldgen/mineshafts/QcMineshaftGenerator.h"
+#include "worldgen/structures/QcCoastalTowerGenerator.h"
+#include "worldgen/structures/QcDungeonGenerator.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
-#include "worldgen/towers/QcCoastalTowerGenerator.h"
 
 #include <QSet>
 #include <QTest>

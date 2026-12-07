@@ -8,8 +8,8 @@
 #include "server/mobbrains/QcMobSteering.h"
 #include "server/mobbrains/QcNeutralBrain.h"
 #include "server/projectiles/QcProjectileFlight.h"
-#include "server/storage/QcEntityCodec.h"
-#include "server/storage/QcEntityRecords.h"
+#include "server/records/QcEntityCodec.h"
+#include "server/records/QcEntityRecords.h"
 #include "server/weather/QcWeatherCycle.h"
 
 #include <QElapsedTimer>

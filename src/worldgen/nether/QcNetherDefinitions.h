@@ -4,13 +4,13 @@
 #pragma once
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/core/QcBlockBox.h"
+#include "common/geometry/QcBlockBox.h"
 #include "common/world/QcChunk.h"
 #include "common/world/QcVegetationTable.h"
 #include "worldgen/structures/QcStructure.h"
 #include "worldgen/terrain/QcNoise.h"
 #include "worldgen/terrain/QcTerrainDefinitions.h"
-#include "worldgen/terrain/QcTreeShape.h"
+#include "worldgen/vegetation/QcTreeShape.h"
 
 #include <QList>
 #include <QStringList>

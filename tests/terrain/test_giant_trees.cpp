@@ -7,7 +7,7 @@
 #include "fixtures/QcTestWorld.h"
 #include "server/plants/QcPlantManager.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
-#include "worldgen/terrain/QcTreeShape.h"
+#include "worldgen/vegetation/QcTreeShape.h"
 
 #include <QTest>
 

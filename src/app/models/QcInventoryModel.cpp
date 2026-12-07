@@ -7,7 +7,7 @@
 #include "app/models/QcItemIconUrls.h"
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcGlintRule.h"
+#include "common/enchanting/QcGlintRule.h"
 #include "common/maps/QcMapData.h"
 #include "common/protocol/QcMessages.h"
 

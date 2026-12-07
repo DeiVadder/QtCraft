@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/core/QcChunkPos.h"
+#include "common/geometry/QcChunkPos.h"
 #include "server/core/QcServerLimits.h"
 #include "server/mobs/QcMobManager.h"
 #include "server/villages/QcVillageGolems.h"

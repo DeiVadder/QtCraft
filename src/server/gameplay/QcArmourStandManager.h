@@ -3,9 +3,9 @@
 
 #pragma once
 
-#include "common/core/QcAabb.h"
-#include "common/gameplay/QcEquipment.h"
 #include "common/gameplay/QcStandPose.h"
+#include "common/geometry/QcAabb.h"
+#include "common/inventory/QcEquipment.h"
 #include "server/core/QcServerLimits.h"
 #include "server/entities/QcArmourStand.h"
 

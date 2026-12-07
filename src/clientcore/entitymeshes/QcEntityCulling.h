@@ -5,7 +5,7 @@
 
 #include "clientcore/camera/QcCamera.h"
 #include "clientcore/camera/QcFrustum.h"
-#include "common/core/QcAabb.h"
+#include "common/geometry/QcAabb.h"
 
 #include <optional>
 

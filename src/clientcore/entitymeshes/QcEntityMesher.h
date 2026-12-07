@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/core/QcAabb.h"
+#include "common/geometry/QcAabb.h"
 
 #include "clientcore/entitymeshes/QcEntityMesh.h"
 #include "clientcore/entitymeshes/QcSpriteShape.h"

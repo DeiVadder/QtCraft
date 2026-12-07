@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/gameplay/QcInventory.h"
-#include "common/gameplay/QcSlotList.h"
+#include "common/inventory/QcInventory.h"
+#include "common/inventory/QcSlotList.h"
 #include "common/protocol/QcProtocolCodec.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/items/QcItemEntityManager.h"
-#include "server/storage/QcEntityCodec.h"
+#include "server/records/QcEntityCodec.h"
 #include "server/storage/QcItemDataCodec.h"
 #include "server/storage/QcLoadWarnings.h"
 #include "server/storage/QcSaveFile.h"

@@ -5,7 +5,7 @@
 
 #include "clientcore/figures/QcAnimator.h"
 #include "clientcore/figures/QcEntityPose.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 
 /*! \brief The glide pose of a humanoid figure (decision E-1297): lying along its flight like the
     role model's fall flying with elytra, the head raised to look ahead, the arms back along the

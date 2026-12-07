@@ -3,7 +3,7 @@
 
 #include "worldgen/mineshafts/QcMineshaftDetails.h"
 
-#include "common/core/QcBlockBox.h"
+#include "common/geometry/QcBlockBox.h"
 
 #include <algorithm>
 #include <array>

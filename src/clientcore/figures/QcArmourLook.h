@@ -4,7 +4,7 @@
 #pragma once
 
 #include "clientcore/entitymeshes/QcEntityMesher.h"
-#include "common/gameplay/QcEquipment.h"
+#include "common/inventory/QcEquipment.h"
 
 #include <QList>
 

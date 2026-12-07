@@ -3,8 +3,8 @@
 
 #include "worlds/QcGeneratorUpgrade.h"
 
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/content/worldgen/QcDimensionDefinition.h"
 #include "server/backup/QcWorldBackup.h"
 #include "server/dimensions/QcDimensions.h"
 #include "server/storage/QcChunkStore.h"

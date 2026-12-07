@@ -5,7 +5,7 @@
 
 #include "app/admin/QcAdminSettingNames.h"
 #include "app/models/QcDurationText.h"
-#include "clientcore/admin/QcAdminCompletion.h"
+#include "clientcore/session/QcAdminCompletion.h"
 #include "common/auth/QcProfileValidation.h"
 #include "common/protocol/QcChatText.h"
 

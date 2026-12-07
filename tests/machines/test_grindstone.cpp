@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/gameplay/QcCrafting.h"
-#include "common/gameplay/QcGrindstone.h"
+#include "common/enchanting/QcGrindstone.h"
+#include "common/inventory/QcCrafting.h"
 #include "common/protocol/QcProtocol.h"
 #include "fixtures/QcTestProtocol.h"
 #include "fixtures/QcTestUtil.h"

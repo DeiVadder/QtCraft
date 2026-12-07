@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "clientcore/meshing/QcChunkMesher.h"
-#include "common/core/QcBlockFace.h"
+#include "common/geometry/QcBlockFace.h"
 #include "fixtures/QcMesherFixture.h"
 
 #include <QList>

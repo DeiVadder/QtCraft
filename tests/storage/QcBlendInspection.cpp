@@ -3,7 +3,7 @@
 
 #include "storage/QcBlendInspection.h"
 
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 #include "worldgen/generators/QcWorldGenerator.h"
 
 #include <QPainter>

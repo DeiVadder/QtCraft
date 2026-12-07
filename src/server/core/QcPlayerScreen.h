@@ -3,11 +3,11 @@
 
 #pragma once
 
-#include "common/core/QcBlockPos.h"
-#include "common/gameplay/QcEnchantingTable.h"
-#include "common/gameplay/QcGrindstone.h"
-#include "common/gameplay/QcInventory.h"
-#include "common/gameplay/QcSmithing.h"
+#include "common/enchanting/QcEnchantingTable.h"
+#include "common/enchanting/QcGrindstone.h"
+#include "common/enchanting/QcSmithing.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/inventory/QcInventory.h"
 #include "common/protocol/QcMessages.h"
 
 #include <QList>

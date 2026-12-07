@@ -3,7 +3,7 @@
 
 #include "server/storage/QcWorldStorage.h"
 
-#include "common/content/worldgen/QcDimensionDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/protocol/QcStreamLimits.h"
 #include "common/world/QcGeneratorVersion.h"
 #include "server/core/QcServerLogging.h"

@@ -7,7 +7,7 @@
 #include "clientcore/materials/QcMaterialSynthesizer.h"
 #include "clientcore/texturepacks/QcTexturePackLoader.h"
 #include "clientcore/textures/QcTextureAtlas.h"
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "fixtures/QcTestUtil.h"
 

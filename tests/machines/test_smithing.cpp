@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/gameplay/QcArmour.h"
-#include "common/gameplay/QcCrafting.h"
-#include "common/gameplay/QcSmithing.h"
+#include "common/enchanting/QcSmithing.h"
+#include "common/inventory/QcArmour.h"
+#include "common/inventory/QcCrafting.h"
 #include "fixtures/QcTestUtil.h"
 #include "machines/QcEnchantingFixture.h"
 #include "server/entities/QcHurtWindow.h"

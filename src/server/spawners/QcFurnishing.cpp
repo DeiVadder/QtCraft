@@ -10,7 +10,7 @@
 #include "server/core/QcServerLogging.h"
 #include "server/core/QcServerSetup.h"
 #include "server/core/QcServerState.h"
-#include "server/minecarts/QcMinecartMotion.h"
+#include "server/vehicles/QcMinecartMotion.h"
 
 
 namespace {

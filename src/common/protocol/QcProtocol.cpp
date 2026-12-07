@@ -4,8 +4,8 @@
 #include "common/protocol/QcProtocol.h"
 
 #include "common/protocol/QcAdminCodec.h"
-#include "common/protocol/QcBeaconCodec.h"
 #include "common/protocol/QcDimensionCodec.h"
+#include "common/screenprotocol/QcBeaconCodec.h"
 
 #include <QDataStream>
 #include <QIODevice>

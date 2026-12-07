@@ -3,7 +3,7 @@
 
 #include "worldgen/generators/QcDimensionMaps.h"
 
-#include "common/content/worldgen/QcDimensionDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/core/QcDowncast.h"
 #include "worldgen/end/QcEndGenerator.h"
 #include "worldgen/end/QcEndMap.h"

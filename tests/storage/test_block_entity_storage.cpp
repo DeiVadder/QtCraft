@@ -6,9 +6,9 @@
 #include "fixtures/QcTestUtil.h"
 #include "fixtures/QcTestWorldFiles.h"
 #include "server/blockentities/QcBlockEntityChecks.h"
+#include "server/records/QcBlockEntityRecords.h"
 #include "server/signal/QcCircuitState.h"
 #include "server/signal/QcHopperQueue.h"
-#include "server/storage/QcBlockEntityRecords.h"
 #include "worldgen/generators/QcWorldGenerators.h"
 
 #include <QDirIterator>

@@ -3,7 +3,7 @@
 
 #include "common/handbook/builder/QcHandbookBlockPages.h"
 
-#include "common/gameplay/QcAnvil.h"
+#include "common/enchanting/QcAnvil.h"
 #include "common/gameplay/QcMining.h"
 #include "common/handbook/builder/QcHandbookBlockTables.h"
 #include "common/handbook/builder/QcHandbookContext.h"

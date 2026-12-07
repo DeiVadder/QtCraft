@@ -3,10 +3,10 @@
 
 #pragma once
 
-#include "server/storage/QcBlockEntityCodec.h"
+#include "server/records/QcBlockEntityCodec.h"
+#include "server/records/QcEntityCodec.h"
 #include "server/storage/QcChunkCodec.h"
 #include "server/storage/QcChunkStore.h"
-#include "server/storage/QcEntityCodec.h"
 
 #include <QHash>
 #include <QSet>

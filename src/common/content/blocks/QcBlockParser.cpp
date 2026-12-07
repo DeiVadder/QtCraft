@@ -15,6 +15,7 @@
 #include "common/content/blocks/QcDropBonusParser.h"
 #include "common/content/blocks/QcGatewayDefinition.h"
 #include "common/content/blocks/QcShapeParser.h"
+#include "common/content/dimensions/QcAtmosphereParser.h"
 #include "common/content/items/QcHoldParser.h"
 #include "common/content/recipes/QcCookingParser.h"
 #include "common/content/recipes/QcFarmingParser.h"
@@ -22,7 +23,6 @@
 #include "common/content/registry/QcContentNames.h"
 #include "common/content/registry/QcJsonFieldReader.h"
 #include "common/content/registry/QcSoundKeys.h"
-#include "common/content/worldgen/QcAtmosphereParser.h"
 #include "common/gameplay/QcHiveBees.h"
 
 #include <QJsonArray>

@@ -7,7 +7,7 @@
 #include "common/flight/QcFlightTrackParser.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "common/gameplay/QcExperience.h"
-#include "common/gameplay/QcInventory.h"
+#include "common/inventory/QcInventory.h"
 #include "common/physics/QcGlideFlight.h"
 #include "common/protocol/QcProtocolCodec.h"
 

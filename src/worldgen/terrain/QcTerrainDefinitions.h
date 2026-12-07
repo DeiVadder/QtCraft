@@ -7,7 +7,7 @@
 #include "common/world/QcGeneratorVersion.h"
 #include "common/world/QcVegetationTable.h"
 #include "worldgen/terrain/QcNoise.h"
-#include "worldgen/terrain/QcTreeShape.h"
+#include "worldgen/vegetation/QcTreeShape.h"
 
 #include <QList>
 #include <QSet>

@@ -3,7 +3,7 @@
 
 #include "worldgen/mineshafts/QcMineshaftIncline.h"
 
-#include "common/core/QcBlockBox.h"
+#include "common/geometry/QcBlockBox.h"
 #include "worldgen/mineshafts/QcMineshaftSite.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 

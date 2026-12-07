@@ -7,7 +7,7 @@
 #include "common/world/QcBlockAccess.h"
 #include "server/blockentities/QcBlockEntities.h"
 #include "server/core/QcServerLimits.h"
-#include "worldgen/terrain/QcTreeShape.h"
+#include "worldgen/vegetation/QcTreeShape.h"
 
 #include <QHash>
 #include <QList>

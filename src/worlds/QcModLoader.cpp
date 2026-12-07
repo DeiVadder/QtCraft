@@ -3,7 +3,7 @@
 
 #include "worlds/QcModLoader.h"
 
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "common/protocol/QcProtocol.h"
 #include "common/protocol/QcStreamLimits.h"
 #include "server/core/QcServerLogging.h"

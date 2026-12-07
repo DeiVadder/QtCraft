@@ -3,8 +3,8 @@
 
 #include "common/content/items/QcProjectileParser.h"
 
-#include "common/content/items/QcEffectDefinition.h"
-#include "common/content/items/QcPotionParser.h"
+#include "common/content/effects/QcEffectDefinition.h"
+#include "common/content/effects/QcPotionParser.h"
 #include "common/content/registry/QcJsonFieldReader.h"
 
 #include <QJsonArray>

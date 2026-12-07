@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/content/worldgen/QcStructureDefinition.h"
-#include "common/core/QcXzRect.h"
+#include "common/content/structures/QcStructureDefinition.h"
+#include "common/geometry/QcXzRect.h"
 #include "worldgen/endcity/QcEndCityPiece.h"
 #include "worldgen/generators/QcChunkFurnishing.h"
 #include "worldgen/structures/QcStructurePlacement.h"

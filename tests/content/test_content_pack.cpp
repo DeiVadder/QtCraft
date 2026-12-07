@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "clientcore/effects/QcExplosionEffects.h"
 #include "clientcore/entitymeshes/QcEntityMesher.h"
-#include "clientcore/session/QcExplosionEffects.h"
 #include "clientcore/textures/QcTextureAtlas.h"
-#include "common/content/loader/QcBaseContent.h"
-#include "common/content/loader/QcContentPackLoader.h"
-#include "common/gameplay/QcCrafting.h"
+#include "common/content/registry/QcBaseContent.h"
+#include "common/content/registry/QcContentPackLoader.h"
+#include "common/inventory/QcCrafting.h"
 #include "fixtures/QcTestFiles.h"
 #include "fixtures/QcTestUtil.h"
 

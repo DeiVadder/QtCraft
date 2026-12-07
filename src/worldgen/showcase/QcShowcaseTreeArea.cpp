@@ -4,7 +4,7 @@
 #include "worldgen/showcase/QcShowcaseTreeArea.h"
 
 #include "common/content/registry/QcContentFields.h"
-#include "worldgen/terrain/QcTreeShape.h"
+#include "worldgen/vegetation/QcTreeShape.h"
 
 #include <algorithm>
 

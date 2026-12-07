@@ -3,8 +3,8 @@
 
 #include "server/versions/QcGeneratorSwitch.h"
 
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/content/worldgen/QcDimensionDefinition.h"
 #include "common/world/QcBlendWidth.h"
 #include "common/world/QcGeneratorVersionMap.h"
 #include "common/world/QcWorldInfo.h"

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "clientcore/camera/QcFlightCamera.h"
-#include "common/content/worldgen/QcDimensionDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/flight/QcFlightPath.h"
 #include "fixtures/QcTestUtil.h"
 #include "worldgen/benchmark/QcBenchmarkGenerator.h"

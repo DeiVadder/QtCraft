@@ -11,7 +11,7 @@
 #include "server/mobbrains/QcMobSteering.h"
 #include "server/plants/QcServerPlants.h"
 #include "server/projectiles/QcProjectileFlight.h"
-#include "server/storage/QcEntityRecords.h"
+#include "server/records/QcEntityRecords.h"
 #include "server/weather/QcWeatherCycle.h"
 
 #include <QJsonDocument>

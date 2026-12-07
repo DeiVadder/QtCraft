@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/content/blocks/QcShapeCondition.h"
-#include "common/core/QcAabb.h"
+#include "common/geometry/QcAabb.h"
 
 #include <QList>
 #include <QString>

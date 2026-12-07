@@ -8,9 +8,9 @@
 #include "common/core/QcWorkerPool.h"
 #include "common/light/QcLightEngine.h"
 #include "common/world/QcChunk.h"
-#include "server/storage/QcBlockEntityRecord.h"
+#include "server/records/QcBlockEntityRecord.h"
+#include "server/records/QcEntityRecord.h"
 #include "server/storage/QcChunkStore.h"
-#include "server/storage/QcEntityRecord.h"
 #include "server/storage/QcLoadWarnings.h"
 #include "server/storage/QcRegionFile.h"
 

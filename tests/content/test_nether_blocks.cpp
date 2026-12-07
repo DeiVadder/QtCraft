@@ -6,9 +6,9 @@
 // under soul fire, nether wart on soul sand, and the recipes, smelting and stonecutting that make
 // the families.
 
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcCrafting.h"
+#include "common/inventory/QcCrafting.h"
 
 #include <QTest>
 

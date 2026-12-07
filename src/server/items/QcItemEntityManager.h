@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/inventory/QcItemStack.h"
 #include "common/physics/QcEntityMotion.h"
 #include "server/core/QcServerLimits.h"
 #include "server/entities/QcEntityComponent.h"

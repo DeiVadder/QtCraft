@@ -5,10 +5,10 @@
 
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/world/QcChunk.h"
-#include "worldgen/terrain/QcAzaleaCrown.h"
 #include "worldgen/terrain/QcNoise.h"
 #include "worldgen/terrain/QcTerrainColumnGrid.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
+#include "worldgen/vegetation/QcAzaleaCrown.h"
 #include "worldgen/villages/QcVillagePlan.h"
 
 #include <algorithm>

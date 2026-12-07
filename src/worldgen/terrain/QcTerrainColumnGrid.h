@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/core/QcChunkPos.h"
 #include "common/core/QcWorldConstants.h"
+#include "common/geometry/QcChunkPos.h"
 #include "worldgen/terrain/QcTerrainColumn.h"
 
 #include <QList>

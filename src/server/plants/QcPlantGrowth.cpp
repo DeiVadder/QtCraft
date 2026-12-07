@@ -6,7 +6,7 @@
 #include "common/blockrules/QcBlockRules.h"
 #include "common/blockrules/QcBuddingRules.h"
 #include "common/blockrules/QcChorusRules.h"
-#include "common/core/QcBlockFace.h"
+#include "common/geometry/QcBlockFace.h"
 #include "server/core/QcServerWorld.h"
 
 #include <QList>

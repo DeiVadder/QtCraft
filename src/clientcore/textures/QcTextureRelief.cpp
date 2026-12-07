@@ -3,13 +3,13 @@
 
 #include "clientcore/textures/QcTextureRelief.h"
 
-#include "clientcore/textures/QcTextureEndPatterns.h"
-#include "clientcore/textures/QcTextureFinishPatterns.h"
-#include "clientcore/textures/QcTextureFungalPatterns.h"
-#include "clientcore/textures/QcTextureMasonryPatterns.h"
-#include "clientcore/textures/QcTextureMineralPatterns.h"
-#include "clientcore/textures/QcTextureRockPatterns.h"
-#include "clientcore/textures/QcTextureStonePatterns.h"
+#include "clientcore/texturepatterns/QcTextureEndPatterns.h"
+#include "clientcore/texturepatterns/QcTextureFinishPatterns.h"
+#include "clientcore/texturepatterns/QcTextureFungalPatterns.h"
+#include "clientcore/texturepatterns/QcTextureMasonryPatterns.h"
+#include "clientcore/texturepatterns/QcTextureMineralPatterns.h"
+#include "clientcore/texturepatterns/QcTextureRockPatterns.h"
+#include "clientcore/texturepatterns/QcTextureStonePatterns.h"
 
 #include <algorithm>
 #include <cmath>

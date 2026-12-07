@@ -5,7 +5,7 @@
 
 #include "common/content/items/QcExperienceDrop.h"
 #include "common/content/mobs/QcModelDefinition.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 
 #include <QJsonValue>
 #include <QString>

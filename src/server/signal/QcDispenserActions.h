@@ -4,9 +4,9 @@
 #pragma once
 
 #include "common/content/blocks/QcBlockDefinition.h"
-#include "common/core/QcBlockFace.h"
-#include "common/gameplay/QcEquipment.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/geometry/QcBlockFace.h"
+#include "common/inventory/QcEquipment.h"
+#include "common/inventory/QcItemStack.h"
 #include "server/machines/QcInventoryAccess.h"
 
 #include <QList>

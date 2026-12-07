@@ -3,7 +3,7 @@
 
 #include "clientcore/music/QcMusicDirector.h"
 
-#include "common/content/worldgen/QcDimensionDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/world/QcDayCycle.h"
 
 #include <algorithm>

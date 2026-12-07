@@ -5,7 +5,7 @@
 
 #include "clientcore/meshing/QcChunkMesher.h"
 #include "clientcore/session/QcClientWorld.h"
-#include "common/core/QcSectionKey.h"
+#include "common/geometry/QcSectionKey.h"
 #include "common/world/QcLightPassage.h"
 
 #include <QSet>

@@ -4,7 +4,7 @@
 #include "server/machines/QcServerGrindstone.h"
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcGrindstone.h"
+#include "common/enchanting/QcGrindstone.h"
 #include "server/core/QcServerLogging.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"

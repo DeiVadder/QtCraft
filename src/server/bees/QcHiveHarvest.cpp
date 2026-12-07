@@ -5,7 +5,7 @@
 
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/content/registry/QcSoundKeys.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/inventory/QcItemStack.h"
 #include "server/advancements/QcServerAdvancements.h"
 #include "server/bees/QcBeehives.h"
 #include "server/bees/QcBeeRules.h"

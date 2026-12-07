@@ -4,7 +4,7 @@
 // The enchanting table's runes (decision E-884): the glyphs, how the screen writes a clue with them
 // as the bookshelves grow, the pixel art the screens draw, and the book and runes in the world.
 #include "app/models/QcPixelArtProvider.h"
-#include "clientcore/session/QcEnchantingAura.h"
+#include "clientcore/effects/QcEnchantingAura.h"
 #include "clientcore/session/QcRuneScript.h"
 #include "clientcore/settings/QcUiPalette.h"
 #include "clientcore/textures/QcRuneGlyphs.h"

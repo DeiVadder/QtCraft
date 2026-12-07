@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "clientcore/session/QcClientSession.h"
-#include "common/content/worldgen/QcDimensionParser.h"
+#include "common/content/dimensions/QcDimensionParser.h"
 #include "fixtures/QcTestDimensions.h"
 #include "fixtures/QcTestFiles.h"
 #include "fixtures/QcTestUtil.h"

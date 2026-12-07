@@ -4,7 +4,7 @@
 #include "clientcore/textures/QcProceduralTexture.h"
 #include "clientcore/textures/QcTextureAtlas.h"
 #include "clientcore/textures/QcTextureSynthesizer.h"
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "fixtures/QcTestUtil.h"
 

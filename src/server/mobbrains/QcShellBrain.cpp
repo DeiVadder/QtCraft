@@ -4,7 +4,7 @@
 #include "server/mobbrains/QcShellBrain.h"
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcArmour.h"
+#include "common/inventory/QcArmour.h"
 #include "common/physics/QcPhysics.h"
 #include "server/core/QcServerWorld.h"
 #include "server/entities/QcCreature.h"

@@ -12,7 +12,7 @@
 #include "clientcore/sound/QcMusicComposer.h"
 #include "clientcore/weather/QcAtmosphereParticles.h"
 #include "clientcore/weather/QcClientAtmosphere.h"
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "common/physics/QcPhysics.h"
 #include "fixtures/QcTestWorld.h"
 

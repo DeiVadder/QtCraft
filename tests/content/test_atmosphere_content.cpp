@@ -4,9 +4,9 @@
 // The atmosphere of biomes and the particles of blocks (decisions E-1120, E-1121): parsing, the
 // wire format and the values of the nether biomes and blocks in the base content.
 
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/dimensions/QcAtmosphereParser.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "common/content/registry/QcJsonFieldReader.h"
-#include "common/content/worldgen/QcAtmosphereParser.h"
 #include "common/protocol/QcProtocol.h"
 
 #include <QJsonDocument>

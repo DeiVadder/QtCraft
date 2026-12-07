@@ -6,7 +6,7 @@
 // Protocol messages about dimensions (decision E-1002). Part of the QcMessage variant
 // (QcMessages.h).
 
-#include "common/content/worldgen/QcDimensionDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/world/QcAtmosphere.h"
 
 namespace QcMsg {

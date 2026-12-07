@@ -11,7 +11,7 @@
 #include "clientcore/preview/QcPreviewPose.h"
 #include "clientcore/preview/QcPreviewScene.h"
 #include "clientcore/session/QcClientEntities.h"
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "common/core/QcCrc32.h"
 #include "common/physics/QcPhysics.h"
 #include "fixtures/QcTestUtil.h"

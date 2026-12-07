@@ -7,7 +7,7 @@
 #include "clientcore/texturepacks/QcTexturePack.h"
 #include "clientcore/textures/QcAlphaCoverage.h"
 #include "clientcore/textures/QcTextureAtlas.h"
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "fixtures/QcTestImages.h"
 #include "fixtures/QcTestUtil.h"

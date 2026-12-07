@@ -3,9 +3,9 @@
 
 #pragma once
 
-#include "common/core/QcBlockBox.h"
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcXzRect.h"
+#include "common/geometry/QcBlockBox.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcXzRect.h"
 #include "worldgen/fortress/QcFortressPlan.h"
 
 #include <QList>

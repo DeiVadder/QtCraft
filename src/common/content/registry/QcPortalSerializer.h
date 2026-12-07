@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/content/worldgen/QcPortalDefinition.h"
+#include "common/content/dimensions/QcPortalDefinition.h"
 #include "common/core/QcResult.h"
 
 #include <QDataStream>

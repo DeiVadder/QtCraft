@@ -5,7 +5,7 @@
 
 #include "common/content/blockbehaviour/QcSpawnerDefinition.h"
 #include "common/core/QcCreatureKindId.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 #include "common/protocol/QcMessages.h"
 #include "server/spawners/QcSpawners.h"
 

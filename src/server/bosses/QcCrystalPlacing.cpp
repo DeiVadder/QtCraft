@@ -3,7 +3,7 @@
 
 #include "server/bosses/QcCrystalPlacing.h"
 
-#include "common/core/QcAabb.h"
+#include "common/geometry/QcAabb.h"
 #include "common/physics/QcPhysics.h"
 #include "server/core/QcServerState.h"
 #include "server/gameplay/QcLineOfSight.h"

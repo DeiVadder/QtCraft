@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "clientcore/session/QcClientTrading.h"
+#include "clientcore/screens/QcClientTrading.h"
 #include "common/content/villages/QcTradeParser.h"
 #include "common/protocol/QcProtocol.h"
 #include "common/world/QcDayCycle.h"
 #include "fixtures/QcTestUtil.h"
-#include "server/storage/QcVillagerCodec.h"
+#include "server/records/QcVillagerCodec.h"
 #include "server/villages/QcTradeBooks.h"
 #include "server/villages/QcVillagerTrades.h"
 

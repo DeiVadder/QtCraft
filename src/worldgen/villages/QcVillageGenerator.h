@@ -5,7 +5,7 @@
 
 #include "worldgen/generators/QcChunkFurnishing.h"
 #include "worldgen/generators/QcStructureSites.h"
-#include "worldgen/surface/QcSurfaceBlend.h"
+#include "worldgen/structures/QcSurfaceBlend.h"
 #include "worldgen/villages/QcVillagePlan.h"
 #include "worldgen/villages/QcVillagePlanCache.h"
 #include "worldgen/villages/QcVillagePlanner.h"

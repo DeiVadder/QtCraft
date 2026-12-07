@@ -4,7 +4,7 @@
 #include "common/world/QcMinecartBody.h"
 #include "fixtures/QcRailFixture.h"
 #include "fixtures/QcTestUtil.h"
-#include "server/minecarts/QcMinecartCollisions.h"
+#include "server/vehicles/QcMinecartCollisions.h"
 
 #include <algorithm>
 #include <cmath>

@@ -3,9 +3,9 @@
 
 #pragma once
 
-#include "common/gameplay/QcEquipment.h"
-#include "common/gameplay/QcInventory.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/inventory/QcEquipment.h"
+#include "common/inventory/QcInventory.h"
+#include "common/inventory/QcItemStack.h"
 #include "common/protocol/QcMessages.h"
 
 #include <QElapsedTimer>

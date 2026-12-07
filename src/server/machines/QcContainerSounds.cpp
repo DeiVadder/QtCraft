@@ -3,7 +3,7 @@
 
 #include "server/machines/QcContainerSounds.h"
 
-#include "common/gameplay/QcPortableContainers.h"
+#include "common/inventory/QcPortableContainers.h"
 #include "common/physics/QcPhysics.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"

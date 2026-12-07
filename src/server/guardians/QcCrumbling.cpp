@@ -3,7 +3,7 @@
 
 #include "server/guardians/QcCrumbling.h"
 
-#include "common/core/QcBlockFace.h"
+#include "common/geometry/QcBlockFace.h"
 #include "common/physics/QcPhysics.h"
 #include "server/blocks/QcLiquidFlow.h"
 #include "server/blocks/QcServerBlocks.h"

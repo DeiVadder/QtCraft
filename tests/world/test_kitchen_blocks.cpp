@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "common/blockrules/QcBlockRules.h"
-#include "common/gameplay/QcCrafting.h"
+#include "common/inventory/QcCrafting.h"
 #include "fixtures/QcCircuitFixture.h"
 #include "server/core/QcContactDamage.h"
 #include "server/machines/QcMachineRules.h"
+#include "server/records/QcBlockEntityCodec.h"
 #include "server/signal/QcComparatorReadings.h"
-#include "server/storage/QcBlockEntityCodec.h"
 #include "server/storage/QcLoadWarnings.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 

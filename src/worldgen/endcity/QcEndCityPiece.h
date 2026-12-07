@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/core/QcBlockBox.h"
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockBox.h"
+#include "common/geometry/QcBlockPos.h"
 
 #include <algorithm>
 #include <array>

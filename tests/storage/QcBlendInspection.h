@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcChunkPos.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcChunkPos.h"
 #include "common/world/QcChunk.h"
 #include "worldgen/blending/QcBlendField.h"
 #include "worldgen/blending/QcBlendGrid.h"

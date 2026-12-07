@@ -3,8 +3,8 @@
 
 #pragma once
 
+#include "common/content/effects/QcPotionDefinition.h"
 #include "common/content/items/QcHitEffect.h"
-#include "common/content/items/QcPotionDefinition.h"
 
 #include <QList>
 #include <QString>

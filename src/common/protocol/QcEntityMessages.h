@@ -9,13 +9,13 @@
 
 #include "common/content/blocks/QcBlockDefinition.h"
 #include "common/content/mobs/QcAppearance.h"
-#include "common/core/QcBlockPos.h"
 #include "common/core/QcCreatureKindId.h"
-#include "common/core/QcVec3.h"
-#include "common/gameplay/QcEquipment.h"
 #include "common/gameplay/QcHanging.h"
-#include "common/gameplay/QcItemStack.h"
 #include "common/gameplay/QcStandPose.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcVec3.h"
+#include "common/inventory/QcEquipment.h"
+#include "common/inventory/QcItemStack.h"
 #include "common/physics/QcPose.h"
 #include "common/world/QcEntityKind.h"
 

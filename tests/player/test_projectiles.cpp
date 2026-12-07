@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "clientcore/session/QcClientLauncher.h"
-#include "common/gameplay/QcArmour.h"
+#include "common/inventory/QcArmour.h"
 #include "fixtures/QcServerTestFixture.h"
 #include "fixtures/QcTestWorld.h"
 #include "server/projectiles/QcPlayerLaunchers.h"
-#include "server/storage/QcEntityCodec.h"
-#include "server/storage/QcEntityRecords.h"
+#include "server/records/QcEntityCodec.h"
+#include "server/records/QcEntityRecords.h"
 
 using namespace Qt::StringLiterals;
 

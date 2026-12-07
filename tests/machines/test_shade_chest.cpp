@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "common/content/registry/QcContentParser.h"
-#include "common/gameplay/QcPortableContainers.h"
+#include "common/inventory/QcPortableContainers.h"
 #include "fixtures/QcPlayerUseFixture.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/machines/QcContainerLids.h"

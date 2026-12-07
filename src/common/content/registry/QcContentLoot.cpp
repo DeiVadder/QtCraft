@@ -4,7 +4,7 @@
 #include "common/content/registry/QcContentLoot.h"
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcLootEnchanting.h"
+#include "common/enchanting/QcLootEnchanting.h"
 
 QcLootTables::ItemLookup QcContentLoot::itemsOf(const QcContentRegistry &content)
 {

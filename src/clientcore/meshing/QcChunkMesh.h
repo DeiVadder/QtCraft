@@ -5,7 +5,7 @@
 
 #include "clientcore/light/QcSectionLight.h"
 #include "clientcore/meshing/QcBlockVertex.h"
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 
 #include <QList>
 

@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/content/worldgen/QcStrongholdDefinition.h"
+#include "common/content/structures/QcStrongholdDefinition.h"
 #include "common/world/QcChunk.h"
 #include "worldgen/strongholds/QcStrongholdBlocks.h"
 #include "worldgen/strongholds/QcStrongholdPlan.h"

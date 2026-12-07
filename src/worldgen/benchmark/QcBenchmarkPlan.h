@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/content/blocks/QcPlacedBlock.h"
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 #include "worldgen/generators/QcWorldSetup.h"
 
 #include <QHash>

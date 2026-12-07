@@ -3,7 +3,7 @@
 
 #include "clientcore/icons/QcAppIcon.h"
 #include "clientcore/textures/QcTextureAtlas.h"
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "fixtures/QcTestUtil.h"
 
 #include <QBuffer>

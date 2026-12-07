@@ -4,7 +4,7 @@
 #include "server/entities/QcEntityChecks.h"
 
 #include "server/entities/QcEntities.h"
-#include "server/storage/QcEntityRecords.h"
+#include "server/records/QcEntityRecords.h"
 
 #include <QHash>
 #include <QSet>

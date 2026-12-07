@@ -7,8 +7,8 @@
 #include "creatures/QcPetFixture.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/mobbrains/QcTameBrain.h"
-#include "server/storage/QcEntityCodec.h"
-#include "server/storage/QcEntityRecords.h"
+#include "server/records/QcEntityCodec.h"
+#include "server/records/QcEntityRecords.h"
 
 #include <QJsonDocument>
 

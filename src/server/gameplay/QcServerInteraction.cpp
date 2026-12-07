@@ -5,10 +5,10 @@
 
 #include "common/blockrules/QcBlockRules.h"
 #include "common/content/registry/QcSoundKeys.h"
+#include "common/enchanting/QcArmourEnchanting.h"
+#include "common/enchanting/QcEnchanting.h"
 #include "common/gameplay/QcAirSupply.h"
-#include "common/gameplay/QcArmourEnchanting.h"
 #include "common/gameplay/QcEffectRules.h"
-#include "common/gameplay/QcEnchanting.h"
 #include "common/gameplay/QcMining.h"
 #include "common/gameplay/QcSwingSpeed.h"
 #include "common/physics/QcPhysics.h"
@@ -21,7 +21,6 @@
 #include "server/blocks/QcFireIgnition.h"
 #include "server/blocks/QcOpeners.h"
 #include "server/blocks/QcServerBlocks.h"
-#include "server/boats/QcServerBoats.h"
 #include "server/bosses/QcCrystalPlacing.h"
 #include "server/bosses/QcHydraSummoning.h"
 #include "server/core/QcServerSounds.h"
@@ -39,10 +38,11 @@
 #include "server/machines/QcBlockScreens.h"
 #include "server/machines/QcServerKitchen.h"
 #include "server/machines/QcServerWorkstations.h"
-#include "server/minecarts/QcServerMinecarts.h"
 #include "server/plants/QcServerPlants.h"
 #include "server/projectiles/QcCloudBottling.h"
 #include "server/signal/QcServerCircuits.h"
+#include "server/vehicles/QcServerBoats.h"
+#include "server/vehicles/QcServerMinecarts.h"
 
 #include <algorithm>
 #include <cmath>

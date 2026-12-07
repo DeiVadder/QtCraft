@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/blockrules/QcBlockRules.h"
-#include "common/core/QcAabb.h"
+#include "common/geometry/QcAabb.h"
 #include "common/protocol/QcMessages.h"
 
 #include <QList>

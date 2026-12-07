@@ -3,7 +3,7 @@
 
 #include "server/blockentities/QcBlockEntities.h"
 
-#include "common/gameplay/QcPortableContainers.h"
+#include "common/inventory/QcPortableContainers.h"
 
 #include <algorithm>
 #include <utility>

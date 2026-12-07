@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/content/worldgen/QcStructureDefinition.h"
-#include "common/core/QcBlockPos.h"
+#include "common/content/structures/QcStructureDefinition.h"
+#include "common/geometry/QcBlockPos.h"
 #include "worldgen/terrain/QcNoise.h"
 
 #include <QList>

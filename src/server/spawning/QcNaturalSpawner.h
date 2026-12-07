@@ -5,8 +5,8 @@
 
 #include "common/content/mobs/QcSpawnWeights.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/core/QcChunkPos.h"
 #include "common/core/QcCreatureKindId.h"
+#include "common/geometry/QcChunkPos.h"
 #include "common/physics/QcPhysics.h"
 #include "server/core/QcServerLimits.h"
 #include "server/mobs/QcMobManager.h"
