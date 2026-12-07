@@ -5,7 +5,9 @@
 
 #include "clientcore/textures/QcTexturePaint.h"
 
-/*! Returns the painter of \a pattern, a food pattern (decision E-1455): a cut of meat, a chop, a
-    drumstick, a fish, a tuber and an egg, item icons with a darker outline; nullptr for the
-    patterns other painters draw. */
-[[nodiscard]] QcTexturePaint::Painter qcFoodPatternPainter(QcTextureSpec::Pattern pattern);
+#include <span>
+
+/*! Returns the painters of its patterns by pattern (the first entry counts); each is a food
+    pattern (decision E-1455): a cut of meat, a chop, a drumstick, a fish, a tuber and an egg,
+    item icons with a darker outline. */
+[[nodiscard]] std::span<const QcTexturePaint::PatternPainter> qcFoodPatternPainters();

@@ -24,7 +24,7 @@ constexpr qint64 slowPhaseMs = 20;
 // Sorted, so the same world loads and unloads in the same order.
 QList<QcChunkPos> sorted(QList<QcChunkPos> chunks)
 {
-    std::ranges::sort(chunks, {}, [](QcChunkPos chunk) { return std::pair{chunk.x, chunk.z}; });
+    std::ranges::sort(chunks);
     return chunks;
 }
 

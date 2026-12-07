@@ -39,12 +39,9 @@ public:
     const QString &serverName() const { return m_serverName; }
     /*! Returns the server's message of the day sent with its challenge; empty before. */
     const QString &motd() const { return m_motd; }
-    /*! Returns whether the server asked for a password and the client had none. */
-    bool passwordMissing() const { return m_passwordMissing; }
 
 private:
     Credentials m_credentials;
     QString m_serverName;
     QString m_motd;
-    bool m_passwordMissing = false;
 };

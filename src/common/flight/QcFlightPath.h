@@ -56,8 +56,6 @@ public:
     /*! Returns the chunks within \a radius chunks of the track's point at \a seconds: the chunk
         that holds it first, then ring by ring outwards, each once. */
     [[nodiscard]] QList<QcChunkPos> chunksAround(double seconds, int radius) const;
-    /*! Returns the chunk that holds \a point. */
-    [[nodiscard]] static QcChunkPos chunkOf(const QcVec3 &point);
 
 private:
     // The values smoothed over time, one spline each.

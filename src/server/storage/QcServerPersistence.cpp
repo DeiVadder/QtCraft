@@ -423,6 +423,24 @@ void QcServerPersistence::noteWarnings(const QStringList &warnings)
     m_openWarnings.append(warnings);
 }
 
+std::unique_ptr<QLockFile> QcServerPersistence::worldLock(const QString &directory)
+{
+    auto lock = std::make_unique<QLockFile>(QDir(directory).filePath(lockFileName.toString()));
+    lock->setStaleLockTime(0);
+    return lock;
+}
+
+std::unique_ptr<QLockFile> QcServerPersistence::tryLockWorld(const QString &directory)
+{
+    std::unique_ptr<QLockFile> lock = worldLock(directory);
+    return lock->tryLock(0) ? std::move(lock) : nullptr;
+}
+
+QString QcServerPersistence::openRefusal(const QString &directory)
+{
+    return u"The world %1 is open in QtCraft or cannot be locked; it can only be switched while it is closed"_s.arg(directory);
+}
+
 QcStatus QcServerPersistence::lockWorld()
 {
     const QDir directory(m_state.config().worldDirectory);
@@ -430,9 +448,7 @@ QcStatus QcServerPersistence::lockWorld()
         return qcError(u"Cannot create %1"_s.arg(directory.path()));
     }
 
-    // A lock never goes stale by age, only when its process is gone (QLockFile checks the PID).
-    auto lock = std::make_unique<QLockFile>(directory.filePath(lockFileName.toString()));
-    lock->setStaleLockTime(0);
+    std::unique_ptr<QLockFile> lock = worldLock(directory.path());
     if (lock->tryLock(0)) {
         m_lock = std::move(lock);
         return {};

@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "clientcore/entitymeshes/QcBeamMesher.h"
 #include "clientcore/entitymeshes/QcEntityMesh.h"
 #include "common/core/QcVec3.h"
 
@@ -47,7 +48,7 @@ inline constexpr double segmentLength = 4.0;
 inline constexpr quint32 crystalColour = 0xF2B8FF;
 inline constexpr quint32 targetColour = 0x6A1E9C;
 /*! The texture of the beam (the beacon's bands). */
-inline constexpr auto texture = "qtcraft:beacon_beam";
+inline constexpr auto texture = QcBeamMesher::texture;
 
 /*! \brief One beam: from the middle of the crystal to the dragon or the beam target.
     \qcfields */

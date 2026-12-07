@@ -45,7 +45,12 @@ void QcPreviewCamera::drag(double pixels)
 
 void QcPreviewCamera::wheel(int angleDelta)
 {
-    setZoom(zoom() + zoomPerStep * static_cast<double>(angleDelta) / 120.0);
+    setZoom(wheelZoom(angleDelta));
+}
+
+double QcPreviewCamera::wheelZoom(int angleDelta) const
+{
+    return zoom() + zoomPerStep * static_cast<double>(angleDelta) / 120.0;
 }
 
 void QcPreviewCamera::show(Side side)

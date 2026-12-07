@@ -24,11 +24,6 @@ quint64 phaseOf(QcBlockPos pos)
     return static_cast<quint64>(static_cast<quint32>(pos.x * 73 + pos.y * 19 + pos.z * 41));
 }
 
-QcVec3 middleOf(QcBlockPos cell)
-{
-    return {cell.x + 0.5, cell.y + 0.5, cell.z + 0.5};
-}
-
 } // namespace
 
 QcServerPortals::QcServerPortals(QcServerState &state, QcServerBlocks &blocks, QcServerSounds &sounds, QcServerInventory &inventory)
@@ -78,7 +73,7 @@ bool QcServerPortals::use(QcServerClient &client, const QcMsg::UseItem &message)
 
     m_blocks.setAndBroadcast(message.target, content.withProperty(*clicked, portal->insertProperty, portal->insertValue));
     if (!portal->insertSound.isEmpty()) {
-        m_sounds.play(portal->insertSound, middleOf(message.target));
+        m_sounds.play(portal->insertSound, message.target.centre());
     }
     client.consumeHeldItem();
     m_inventory.send(client);
@@ -236,7 +231,7 @@ void QcServerPortals::carry(const Departure &departure)
         awaitHome(*player);
         return;
     }
-    const std::optional<QcPortalLinks::Destination> destination = home ? homeOf(*player) : m_links.destination(*departure.portal, middleOf(departure.cell));
+    const std::optional<QcPortalLinks::Destination> destination = home ? homeOf(*player) : m_links.destination(*departure.portal, departure.cell.centre());
     if (!destination) {
         if (player != nullptr) {
             tellRefusal(*player, departure);

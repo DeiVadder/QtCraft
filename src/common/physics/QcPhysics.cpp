@@ -22,6 +22,11 @@ QcBlockPos blockContaining(const QcVec3 &point)
     return {static_cast<int>(std::floor(point.x)), static_cast<int>(std::floor(point.y)), static_cast<int>(std::floor(point.z))};
 }
 
+QcChunkPos chunkContaining(const QcVec3 &point)
+{
+    return QcBlockPos{static_cast<int>(std::floor(point.x)), 0, static_cast<int>(std::floor(point.z))}.chunk();
+}
+
 namespace {
 
 QcAabb cellBox(QcBlockPos pos)

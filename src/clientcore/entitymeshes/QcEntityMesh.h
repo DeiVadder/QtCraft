@@ -4,9 +4,11 @@
 #pragma once
 
 #include "clientcore/entitymeshes/QcEntityVertex.h"
+#include "clientcore/light/QcEntityLight.h"
 #include "common/core/QcVec3.h"
 
 #include <QList>
+#include <QRectF>
 
 #include <array>
 #include <span>
@@ -48,6 +50,23 @@ struct QcEntityMesh
         vertex.y = static_cast<float>(world.y - origin.y);
         vertex.z = static_cast<float>(world.z - origin.z);
         return vertex;
+    }
+
+    /*! Returns the four \a corners (bottom left, bottom right, top right, top left) as vertices
+        relative to \c {origin}, not yet added: \a rect of the atlas spread over them, lit by
+        \a light; the rest at its defaults. */
+    [[nodiscard]] std::array<QcEntityVertex, 4> rectQuad(const std::array<QcVec3, 4> &corners, const QRectF &rect, QcEntityLight light) const
+    {
+        std::array<QcEntityVertex, 4> quad;
+        for (std::size_t corner = 0; corner < quad.size(); ++corner) {
+            QcEntityVertex vertex = vertexAt(corners[corner]);
+            vertex.u = static_cast<float>((corner == 0 || corner == 3) ? rect.left() : rect.right());
+            vertex.v = static_cast<float>(corner < 2 ? rect.bottom() : rect.top());
+            vertex.skyLight = light.sky;
+            vertex.blockLight = light.block;
+            quad[corner] = vertex;
+        }
+        return quad;
     }
 
     /*! Appends a quad: its four \a corners in order and the two triangles 0 1 2 and 0 2 3;

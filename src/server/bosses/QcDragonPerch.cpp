@@ -128,13 +128,12 @@ void QcDragonBrain::heal(QcCreature &mob, const QcMobDefinition &definition, con
     // The nearest crystal within reach of its body (the role model's box grown by 32).
     const double reach = definition.dragon->crystalReach; // NOLINT(bugprone-unchecked-optional-access): think() checked it
     const QcAabb box = QcPhysics::boxAt(mob.motion.position, definition.width, definition.height);
-    const QcAabb around{box.min - QcVec3{reach, reach, reach}, box.max + QcVec3{reach, reach, reach}};
+    const QcAabb around = box.grown(reach);
     double best = std::numeric_limits<double>::max();
     state.crystal = 0;
     for (const QcCreature &other : context.mobs) {
         const QcVec3 &at = other.motion.position;
-        const bool inside = at.x >= around.min.x && at.x <= around.max.x && at.y >= around.min.y && at.y <= around.max.y && at.z >= around.min.z
-                            && at.z <= around.max.z;
+        const bool inside = around.contains(at);
         if (kinds[other.type].crystal && inside && (at - mob.motion.position).length() < best) {
             best = (at - mob.motion.position).length();
             state.crystal = other.id;

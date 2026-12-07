@@ -12,6 +12,8 @@
 
 class QcServerInventory;
 class QcServerSounds;
+struct QcCreature;
+struct QcMobDefinition;
 struct QcServerClient;
 class QcServerState;
 
@@ -31,6 +33,13 @@ public:
     static constexpr double sprintKnockback = 2.0;
 
     QcServerCombat(QcServerState &state, QcServerSounds &sounds, QcServerInventory &inventory);
+
+    /*! Returns the centre of \a mob of the kind \a definition: half its height above its feet.
+        Players reach a creature from their eyes to there. */
+    [[nodiscard]] static QcVec3 creatureCentre(const QcCreature &mob, const QcMobDefinition &definition);
+    /*! Returns how far a player reaches from the eyes to the centre of a creature of the kind
+        \a definition: attackReach, its width and one block. */
+    [[nodiscard]] static double creatureReach(const QcMobDefinition &definition);
 
     /*! \brief A blow or a hit on a creature: from where, and the player who dealt it (only then
         it gives experience and provokes a neutral creature, decision E-460, and villages and

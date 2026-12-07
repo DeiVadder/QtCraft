@@ -126,8 +126,6 @@ public:
     Q_INVOKABLE void start();
     // Runs `asked` (also --benchmark); an error when no run can start now.
     [[nodiscard]] QcStatus start(const QcBenchmarkRequest &asked);
-    // The store the results go to.
-    void setStore(QcBenchmarkStore store) { m_store = std::move(store); }
 
 signals:
     void tracksChanged();

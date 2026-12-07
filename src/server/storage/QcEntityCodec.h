@@ -102,6 +102,11 @@ enum class Component : quint16 {
     Horns = 28,
 };
 
+/*! Returns whether \a feet, read from a save, can be the feet of an entity of the chunk \a chunk:
+    finite, within the world's horizontal bound, at most four world heights from y 0 and in that
+    chunk. */
+[[nodiscard]] bool isSavedFeetIn(const QcVec3 &feet, QcChunkPos chunk);
+
 /*! Returns the blob of \a record, names after \a content. */
 QByteArray encode(const QcEntityRecord &record, const QcContentRegistry &content);
 /*! Returns the record of \a chunk read from \a blob, names looked up in \a content. Unknown

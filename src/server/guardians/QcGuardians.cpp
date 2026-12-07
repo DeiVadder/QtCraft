@@ -94,7 +94,7 @@ bool QcGuardians::serve(const QcGuardSite &site, const QList<QcVec3> &players, i
 
 bool QcGuardians::playersAllow(const QcGuardSite &site, const QList<QcVec3> &players)
 {
-    const QcGuardPost zone{site.id, site.min, site.max};
+    const QcGuardPost zone{site.id, site.box};
     double nearest = std::numeric_limits<double>::max();
     for (const QcVec3 &player : players) {
         nearest = std::min(nearest, zone.distanceTo(player));
@@ -104,8 +104,8 @@ bool QcGuardians::playersAllow(const QcGuardSite &site, const QList<QcVec3> &pla
 
 bool QcGuardians::zoneLoaded(const QcGuardSite &site) const
 {
-    const QcChunkPos first = site.min.chunk();
-    const QcChunkPos last = site.max.chunk();
+    const QcChunkPos first = site.box.low.chunk();
+    const QcChunkPos last = site.box.high.chunk();
     for (int cz = first.z; cz <= last.z; ++cz) {
         for (int cx = first.x; cx <= last.x; ++cx) {
             if (!m_state.world().chunk({cx, cz})) {
@@ -122,15 +122,15 @@ bool QcGuardians::bringForth(const QcGuardSite &site, QcCreatureKindId type)
     light.maxLight = site.rule.maxLight;
     QRandomGenerator &random = m_state.random();
     for (int attempt = 0; attempt < attempts; ++attempt) {
-        const QcBlockPos feet{site.min.x + static_cast<int>(random.bounded(static_cast<quint32>(site.max.x - site.min.x + 1))),
-                              site.min.y + static_cast<int>(random.bounded(static_cast<quint32>(site.max.y - site.min.y + 1))),
-                              site.min.z + static_cast<int>(random.bounded(static_cast<quint32>(site.max.z - site.min.z + 1)))};
+        const QcBlockPos feet{site.box.low.x + static_cast<int>(random.bounded(static_cast<quint32>(site.box.high.x - site.box.low.x + 1))),
+                              site.box.low.y + static_cast<int>(random.bounded(static_cast<quint32>(site.box.high.y - site.box.low.y + 1))),
+                              site.box.low.z + static_cast<int>(random.bounded(static_cast<quint32>(site.box.high.z - site.box.low.z + 1)))};
         if (!m_cells.fits(feet, light, type)) {
             continue;
         }
         QcMobManager &mobs = m_state.entities().creatures();
         mobs.spawn(type, {feet.x + 0.5, static_cast<double>(feet.y), feet.z + 0.5}, m_state.entities().newId(), true, false);
-        mobs.editableMobs().last().guards = QcGuardPost{site.id, site.min, site.max};
+        mobs.editableMobs().last().guards = QcGuardPost{site.id, site.box};
         return true;
     }
     return false;

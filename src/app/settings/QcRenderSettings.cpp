@@ -5,6 +5,15 @@
 
 #include "app/debug/QcAppLogging.h"
 
+// RenderSettings.Mode and Quality are cast to QcRenderOptions' enums and must keep their values.
+static_assert(static_cast<int>(QcRenderSettings::Mode::Classic) == static_cast<int>(QcRenderOptions::Mode::Classic)
+                  && static_cast<int>(QcRenderSettings::Mode::Realistic) == static_cast<int>(QcRenderOptions::Mode::Realistic),
+              "RenderSettings.Mode follows QcRenderOptions::Mode");
+static_assert(static_cast<int>(QcRenderSettings::Quality::Low) == static_cast<int>(QcRenderOptions::Quality::Low)
+                  && static_cast<int>(QcRenderSettings::Quality::Medium) == static_cast<int>(QcRenderOptions::Quality::Medium)
+                  && static_cast<int>(QcRenderSettings::Quality::High) == static_cast<int>(QcRenderOptions::Quality::High),
+              "RenderSettings.Quality follows QcRenderOptions::Quality");
+
 QcRenderSettings::QcRenderSettings(QObject *parent)
     : QObject(parent)
 {

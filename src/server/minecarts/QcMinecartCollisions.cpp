@@ -23,11 +23,6 @@ constexpr int sharedRounds = 16;
 // Closer than this along their line counts as not closer (rounding).
 constexpr double closingTolerance = 1e-9;
 
-QcVec3 centreOf(const QcAabb &box)
-{
-    return (box.min + box.max) * 0.5;
-}
-
 // The horizontal direction from `from` to `to`; nothing when they are (almost) above each other.
 std::optional<QcVec3> horizontalDirection(const QcVec3 &from, const QcVec3 &to)
 {
@@ -141,7 +136,7 @@ QList<QcVec3> pushes(const QList<QcMinecart> &carts, const QList<Pair> &pairs, c
         }
         const QcAabb box = QcMinecartManager::bodyOf(cart);
         for (const QcAabb &body : bodies) {
-            const std::optional<QcVec3> away = box.intersects(body) ? horizontalDirection(centreOf(body), cart.motion.position) : std::nullopt;
+            const std::optional<QcVec3> away = box.intersects(body) ? horizontalDirection(body.centre(), cart.motion.position) : std::nullopt;
             if (away) {
                 change[i] = change[i] + *away * std::max(0.0, bodyPushSpeed - cart.motion.velocity.dot(*away));
             }

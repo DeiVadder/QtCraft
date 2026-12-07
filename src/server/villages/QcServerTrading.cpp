@@ -25,11 +25,6 @@ namespace {
 // The player walks a little beyond the reach that opened the screen before it closes.
 constexpr double keepSlack = 1.0;
 
-QcVec3 centreOf(const QcCreature &mob, const QcMobDefinition &definition)
-{
-    return mob.motion.position + QcVec3{0.0, definition.height * 0.5, 0.0};
-}
-
 // Whether the inventory holds all costs (two costs of the same item add up).
 bool canPay(const QcInventory &inventory, const QList<QcItemStack> &costs)
 {
@@ -61,7 +56,7 @@ bool QcServerTrading::inReach(const QcServerClient &client, const QcCreature &vi
 {
     const QcMobDefinition &definition = m_state.content().mobs()[villager.type];
     const QcVec3 eye = client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0};
-    return (centreOf(villager, definition) - eye).length() <= QcServerCombat::attackReach + definition.width + 1.0 + slack;
+    return (QcServerCombat::creatureCentre(villager, definition) - eye).length() <= QcServerCombat::creatureReach(definition) + slack;
 }
 
 bool QcServerTrading::open(QcServerClient &client, quint32 id)
@@ -86,7 +81,7 @@ bool QcServerTrading::open(QcServerClient &client, quint32 id)
             villager->yaw = QcMobSteering::yawTowards(client.motion.position - villager->motion.position);
         }
         if (!definition.ambientSound.isEmpty()) {
-            m_sounds.play(definition.ambientSound, centreOf(*villager, definition));
+            m_sounds.play(definition.ambientSound, QcServerCombat::creatureCentre(*villager, definition));
         }
         return true;
     }
@@ -142,9 +137,9 @@ void QcServerTrading::trade(QcServerClient &client, QcMsg::Trade message)
     const QcMobDefinition &definition = m_state.content().mobs()[villager->type];
     if (villager->villager->level > levelBefore) {
         trades(*villager).sync(*villager->villager);
-        m_sounds.play(QString::fromLatin1(QcSoundKeys::levelUp), centreOf(*villager, definition));
+        m_sounds.play(QString::fromLatin1(QcSoundKeys::levelUp), QcServerCombat::creatureCentre(*villager, definition));
     } else if (!definition.ambientSound.isEmpty()) {
-        m_sounds.play(definition.ambientSound, centreOf(*villager, definition));
+        m_sounds.play(definition.ambientSound, QcServerCombat::creatureCentre(*villager, definition));
     }
     m_inventory.send(client);
     send(client, *villager, true);

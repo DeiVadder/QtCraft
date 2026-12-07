@@ -39,11 +39,6 @@ using QcEntityCodec::maxTypeName;
 constexpr double maxBreedingSeconds = 86400.0;
 constexpr double maxSpeed = 60.0;
 
-bool isFinite(const QcVec3 &v)
-{
-    return std::isfinite(v.x) && std::isfinite(v.y) && std::isfinite(v.z);
-}
-
 QcVec3 clampedVelocity(const QcVec3 &velocity)
 {
     return {std::clamp(velocity.x, -maxSpeed, maxSpeed), std::clamp(velocity.y, -maxSpeed, maxSpeed), std::clamp(velocity.z, -maxSpeed, maxSpeed)};
@@ -146,7 +141,7 @@ private:
         header.position = readVec(m_stream);
         header.velocity = readVec(m_stream);
         m_stream >> header.yaw >> header.order >> header.uid;
-        if (m_stream.status() != QDataStream::Ok || !inChunk(header.position) || !isFinite(header.velocity) || !std::isfinite(header.yaw)) {
+        if (m_stream.status() != QDataStream::Ok || !inChunk(header.position) || !header.velocity.isFinite() || !std::isfinite(header.yaw)) {
             return std::nullopt;
         }
         return header;
@@ -155,8 +150,7 @@ private:
     // A finite place in this record's chunk, with room above and below the world.
     bool inChunk(const QcVec3 &feet) const
     {
-        return isFinite(feet) && std::abs(feet.x) <= QcWorld::maxChunkBlock + 1 && std::abs(feet.z) <= QcWorld::maxChunkBlock + 1
-               && std::abs(feet.y) <= 4.0 * QcWorld::worldHeight && QcPhysics::blockContaining(feet).chunk() == m_record.chunk;
+        return QcEntityCodec::isSavedFeetIn(feet, m_record.chunk);
     }
 
     // Reads the known components of an entry and returns the others to keep, those beyond
@@ -645,6 +639,12 @@ void writeProjectiles(QDataStream &stream, const QcEntityRecord &record, const Q
 } // namespace
 
 namespace QcEntityCodec {
+
+bool isSavedFeetIn(const QcVec3 &feet, QcChunkPos chunk)
+{
+    return feet.isFinite() && std::abs(feet.x) <= QcWorld::maxChunkBlock + 1 && std::abs(feet.z) <= QcWorld::maxChunkBlock + 1
+           && std::abs(feet.y) <= 4.0 * QcWorld::worldHeight && QcPhysics::blockContaining(feet).chunk() == chunk;
+}
 
 QByteArray encode(const QcEntityRecord &record, const QcContentRegistry &content)
 {

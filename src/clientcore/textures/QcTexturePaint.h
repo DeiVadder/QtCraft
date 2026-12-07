@@ -9,6 +9,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 /*! \brief Pixel helpers shared by the texture patterns of QcTextureSynthesizer. */
 namespace QcTexturePaint {
@@ -73,6 +74,8 @@ inline QColor glassPane(const QcTextureSpec &spec, int x, int y, int streakAlpha
 /*! Colour of the pixel (x, y) of a pattern; \c {color} is the varied primary colour every
     pattern starts from. */
 using Painter = QColor (*)(const QcTextureSpec &spec, int x, int y, QColor color);
+/*! A pattern and its painter, a row of the tables of the pattern files. */
+using PatternPainter = std::pair<QcTextureSpec::Pattern, Painter>;
 
 /*! Whether the pixel (x, y) belongs to the silhouette of an icon pattern under \c {spec}. */
 using Shape = bool (*)(const QcTextureSpec &spec, int x, int y);

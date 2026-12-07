@@ -234,15 +234,21 @@ QString pageName(int page)
 
 QImage page(int page, int tileSize)
 {
+    return glyphPage(page, tileSize, static_cast<int>(std::size(bitmaps)),
+                     [](int index) { return glyphImage(bitmaps[static_cast<std::size_t>(index)]); });
+}
+
+QImage glyphPage(int page, int tileSize, int glyphCount, const std::function<QImage(int)> &drawn)
+{
     QImage image(baseTile, baseTile, QImage::Format_RGBA8888);
     image.fill(Qt::transparent);
     {
         QPainter painter(&image);
         painter.setCompositionMode(QPainter::CompositionMode_Source);
         for (int cell = 0; cell < glyphsPerPage; ++cell) {
-            const std::size_t index = static_cast<std::size_t>(page) * glyphsPerPage + static_cast<std::size_t>(cell);
-            if (index < std::size(bitmaps)) {
-                painter.drawImage(QPoint((cell % cellsPerRow) * cellSize, (cell / cellsPerRow) * cellSize), glyphImage(bitmaps[index]));
+            const int index = page * glyphsPerPage + cell;
+            if (index >= 0 && index < glyphCount) {
+                painter.drawImage(QPoint((cell % cellsPerRow) * cellSize, (cell / cellsPerRow) * cellSize), drawn(index));
             }
         }
     }

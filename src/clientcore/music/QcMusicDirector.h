@@ -136,8 +136,6 @@ public:
     [[nodiscard]] State state() const { return m_state; }
     /*! Returns the seconds until the pause, piece or fade ends. */
     [[nodiscard]] double remaining() const { return m_remaining; }
-    /*! Returns the last track asked for (empty: none). */
-    [[nodiscard]] const QString &lastTrack() const { return m_lastTrack; }
 
 private:
     [[nodiscard]] double draw(Pause pause);

@@ -359,6 +359,6 @@ void QcCharacterPreview::wheelEvent(QWheelEvent *event)
         event->ignore();
         return;
     }
-    setZoom(m_camera.zoom() + QcPreviewCamera::zoomPerStep * static_cast<double>(event->angleDelta().y()) / 120.0);
+    setZoom(m_camera.wheelZoom(event->angleDelta().y()));
     event->accept();
 }

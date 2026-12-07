@@ -84,8 +84,8 @@ QcServerBarter::Giving QcServerBarter::give(QcServerClient &client, quint32 mobI
         return Giving::NotTheCurrency;
     }
     const QcMobDefinition &definition = m_state.content().mobs()[mob->type];
-    const QcVec3 centre = mob->motion.position + QcVec3{0.0, definition.height * 0.5, 0.0};
-    if (!mayTake(*mob) || (centre - eyesOf(client)).length() > QcServerCombat::attackReach + definition.width + 1.0
+    const QcVec3 centre = QcServerCombat::creatureCentre(*mob, definition);
+    if (!mayTake(*mob) || (centre - eyesOf(client)).length() > QcServerCombat::creatureReach(definition)
         || !QcLineOfSight::canSee(m_state.world(), client, QcServerAnimals::shownBox(definition, *mob))) {
         return Giving::Refused;
     }

@@ -13,6 +13,7 @@
 #include "server/gameplay/QcLineOfSight.h"
 #include "server/gameplay/QcServerCombat.h"
 #include "server/gameplay/QcServerInventory.h"
+#include "server/projectiles/QcProjectileFlight.h"
 
 #include <QtMath>
 
@@ -25,13 +26,6 @@ namespace {
 const QString placeSound = u"qtcraft:block.wood.place"_s;
 const QString hitSound = u"qtcraft:block.wood.hit"_s;
 const QString breakSound = u"qtcraft:block.wood.break"_s;
-
-QcVec3 viewDirection(const QcServerClient &client)
-{
-    const double yaw = qDegreesToRadians(static_cast<double>(client.yaw));
-    const double pitch = qDegreesToRadians(static_cast<double>(client.pitch));
-    return {std::sin(yaw) * std::cos(pitch), std::sin(pitch), -std::cos(yaw) * std::cos(pitch)};
-}
 
 } // namespace
 
@@ -154,7 +148,7 @@ bool QcServerStands::canReach(const QcServerClient &client, const QcArmourStand 
 std::optional<double> QcServerStands::aimedHeight(const QcServerClient &client, const QcArmourStand &stand) const
 {
     const QcVec3 eye = QcLineOfSight::eyeOf(client);
-    const QcVec3 direction = viewDirection(client);
+    const QcVec3 direction = QcProjectileFlight::direction(static_cast<double>(client.yaw), static_cast<double>(client.pitch));
     const std::optional<double> distance =
         QcRaycast::intersectBox(eye, direction, QcArmourStandManager::bodyOf(stand), QcServerCombat::attackReach + 2.0);
     if (!distance) {

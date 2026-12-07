@@ -7,6 +7,7 @@
 #include "common/protocol/QcLoginMessages.h"
 #include "common/protocol/QcLoginSettings.h"
 #include "common/world/QcGeneratorVersion.h"
+#include "common/world/QcWorldInfo.h"
 #include "server/core/QcServerLimits.h"
 
 #include <QJsonObject>
@@ -114,5 +115,20 @@ struct QcServerConfig
         password = login.password;
         maxPlayers = login.maxPlayers;
         contentPacks = login.contentPacks;
+    }
+
+    /*! Returns \a base for the world \a info saved in \a directory: its name, seed, generator with
+        its options and version, world options and directory. The rest stays as in \a base (the
+        start dimension and the other dimensions' generator versions too). */
+    [[nodiscard]] static QcServerConfig withWorld(QcServerConfig base, const QcWorldInfo &info, const QString &directory)
+    {
+        base.worldName = info.name;
+        base.seed = info.seed;
+        base.generator = info.generator;
+        base.generatorOptions = info.generatorOptions;
+        base.worldOptions = info.worldOptions;
+        base.generatorVersion = info.generatorVersion;
+        base.worldDirectory = directory;
+        return base;
     }
 };

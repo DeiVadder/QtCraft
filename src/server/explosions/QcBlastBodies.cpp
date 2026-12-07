@@ -17,12 +17,6 @@
 
 namespace {
 
-// The middle of a box: distances and pushes are taken from there.
-QcVec3 middleOf(const QcAabb &box)
-{
-    return (box.min + box.max) * 0.5;
-}
-
 // The impact of a blast of `power` at `centre` on a body and the part it strikes: the part with
 // the strongest impact of a creature with a hitbox of parts (decision E-1230), else its box.
 struct PartImpact
@@ -35,7 +29,7 @@ PartImpact strongest(QcBlastField &field, const QcVec3 &centre, double power, co
 {
     PartImpact best;
     for (qsizetype i = 0; i < boxes.size(); ++i) {
-        const double distance = (middleOf(boxes[i]) - centre).length();
+        const double distance = (boxes[i].centre() - centre).length();
         const double strength = QcBlastBodies::impact(distance, power, QcExplosionRays::exposure(field, centre, boxes[i]));
         if (strength > best.strength) {
             best = {strength, i};
@@ -88,7 +82,7 @@ int QcBlastBodies::hurtPlayers(QcBlastField &field, const QcVec3 &centre, double
             continue;
         }
 
-        const QcVec3 away = middleOf(*box) - centre;
+        const QcVec3 away = box->centre() - centre;
         const double distance = away.length();
         if (distance >= QcExplosionRays::reachFactor * power) {
             continue;

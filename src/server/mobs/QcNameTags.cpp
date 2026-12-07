@@ -21,8 +21,8 @@ bool use(QcServerState &state, QcServerClient &client, quint32 id)
     }
     const QcMobDefinition &definition = state.content().mobs()[mob->type];
     const QcVec3 eye = client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0};
-    const QcVec3 centre = mob->motion.position + QcVec3{0.0, definition.height * 0.5, 0.0};
-    if ((centre - eye).length() > QcServerCombat::attackReach + definition.width + 1.0) {
+    const QcVec3 centre = QcServerCombat::creatureCentre(*mob, definition);
+    if ((centre - eye).length() > QcServerCombat::creatureReach(definition)) {
         return false;
     }
     if (mob->name == held.name()) {

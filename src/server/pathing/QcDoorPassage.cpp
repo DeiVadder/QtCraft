@@ -12,15 +12,6 @@
 
 using namespace Qt::StringLiterals;
 
-namespace {
-
-QcVec3 centreOf(QcBlockPos cell)
-{
-    return {cell.x + 0.5, static_cast<double>(cell.y), cell.z + 0.5};
-}
-
-} // namespace
-
 QcDoorPassage::QcDoorPassage(const QcContentRegistry &content)
     : m_content(content)
 {
@@ -56,7 +47,7 @@ std::optional<QcPhysics::Steering> QcDoorPassage::waitAtDoor(QcCreature &mob, co
 {
     const std::optional<Door> ahead = doorAhead(mob, navigation, ground.world);
     const bool inside = ahead && ahead->inside;
-    const double distance = inside ? 0.0 : ahead ? qcHorizontalDistance(mob.motion.position, centreOf(ahead->pos)) : queue;
+    const double distance = inside ? 0.0 : ahead ? qcHorizontalDistance(mob.motion.position, ahead->pos.floorCentre()) : queue;
     if (!ahead || distance >= queue || mob.fleeTimer > 0.0) {
         return std::nullopt;
     }
@@ -77,7 +68,7 @@ std::optional<QcPhysics::Steering> QcDoorPassage::waitAtDoor(QcCreature &mob, co
     if (!going || going->id == mob.id || (inside && going->distance > 0.0)) {
         return std::nullopt;
     }
-    return stepAside(mob, centreOf(door), navigation.steering.speed, ground);
+    return stepAside(mob, door.floorCentre(), navigation.steering.speed, ground);
 }
 
 QcPhysics::Steering QcDoorPassage::stepAside(QcCreature &mob, const QcVec3 &doorCentre, double speed, const QcPathGround &ground)
@@ -109,13 +100,13 @@ QcDoorPassage::Moves QcDoorPassage::use(const QcCreature &mob, std::optional<QcB
     if (opened) {
         const QcBlockPos door = *opened;
         const bool inside = feet.x == door.x && feet.z == door.z;
-        if (!inside && qcHorizontalDistance(mob.motion.position, centreOf(door)) > passed) {
+        if (!inside && qcHorizontalDistance(mob.motion.position, door.floorCentre()) > passed) {
             moves.close = door;
             moves.opened.reset();
         }
     }
     // A closed door on the path is opened, also the one it opened itself and someone shut again.
-    if (navigation.door && qcHorizontalDistance(mob.motion.position, centreOf(*navigation.door)) < reach) {
+    if (navigation.door && qcHorizontalDistance(mob.motion.position, navigation.door->floorCentre()) < reach) {
         if (moves.opened && moves.opened != navigation.door) {
             moves.close = *moves.opened;
         }

@@ -198,6 +198,8 @@ struct SurfaceFactors
 SurfaceFactors surfaceUnder(const QcBlockAccess &world, const QcVec3 &feet);
 /*! Returns the block cell that holds \a point (each coordinate rounded down). */
 QcBlockPos blockContaining(const QcVec3 &point);
+/*! Returns the chunk that holds \a point (x and z rounded down; y does not count). */
+QcChunkPos chunkContaining(const QcVec3 &point);
 
 /*! Returns the move of \a box by \a delta, clipped against the solid blocks of \a world (Y first,
     then X, then Z). */

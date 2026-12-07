@@ -3,6 +3,7 @@
 
 #include "server/login/QcPlayerJoin.h"
 
+#include "common/physics/QcPhysics.h"
 #include "common/protocol/QcChatText.h"
 #include "common/protocol/QcProtocol.h"
 #include "server/chunks/QcChunkStreaming.h"
@@ -82,7 +83,7 @@ bool QcPlayerJoin::restore(QcServerClient &client)
 
     qCInfo(lcServer) << "Player" << client.name << "rejoined as entity" << client.id;
     sendWelcome(client, true);
-    m_state.world().loadChunk(QcChunkStreaming::chunkOf(client.motion.position));
+    m_state.world().loadChunk(QcPhysics::chunkContaining(client.motion.position));
     m_parts.streaming.stream(client);
 
     return true;

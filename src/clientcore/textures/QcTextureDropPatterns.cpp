@@ -177,12 +177,7 @@ constexpr std::array<std::pair<Pattern, Painter>, 5> painters = {{
 
 } // namespace
 
-QcTexturePaint::Painter qcDropPatternPainter(QcTextureSpec::Pattern pattern)
+std::span<const QcTexturePaint::PatternPainter> qcDropPatternPainters()
 {
-    for (const auto &[candidate, painter] : painters) {
-        if (candidate == pattern) {
-            return painter;
-        }
-    }
-    return nullptr;
+    return painters;
 }

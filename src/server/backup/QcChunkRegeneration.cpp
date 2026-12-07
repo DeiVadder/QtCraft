@@ -75,7 +75,7 @@ void QcChunkRegeneration::removeMinecarts(QcChunkPos chunk)
 {
     QList<quint32> gone;
     for (const QcMinecart &cart : m_state.entities().minecarts().all()) {
-        if (cart.rider == 0 && QcChunkStreaming::chunkOf(cart.motion.position) == chunk) {
+        if (cart.rider == 0 && QcPhysics::chunkContaining(cart.motion.position) == chunk) {
             gone.append(cart.id);
         }
     }
@@ -125,7 +125,7 @@ void QcChunkRegeneration::liftPlayers(const QList<QcChunkPos> &chunks)
 {
     const QSet<QcChunkPos> regenerated(chunks.begin(), chunks.end());
     for (const auto &client : m_state.clients()) {
-        if (client->state != QcServerClient::State::Playing || !regenerated.contains(QcChunkStreaming::chunkOf(client->motion.position))) {
+        if (client->state != QcServerClient::State::Playing || !regenerated.contains(QcPhysics::chunkContaining(client->motion.position))) {
             continue;
         }
 

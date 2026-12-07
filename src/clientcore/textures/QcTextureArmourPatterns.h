@@ -5,8 +5,10 @@
 
 #include "clientcore/textures/QcTexturePaint.h"
 
-/*! Returns the painter of \a pattern, an armour pattern (decision E-235): the item icons of helmet,
-    chestplate, leggings and boots, and the textures armour layers and parts are drawn with on a
-    body (plates, leather, a helmet front with an opening, a visor, trim); nullptr for other
-    patterns. */
-QcTexturePaint::Painter qcArmourPatternPainter(QcTextureSpec::Pattern pattern);
+#include <span>
+
+/*! Returns the painters of its patterns by pattern (the first entry counts); each is an armour
+    pattern (decision E-235): the item icons of helmet, chestplate, leggings and boots, and the
+    textures armour layers and parts are drawn with on a body (plates, leather, a helmet front
+    with an opening, a visor, trim). */
+[[nodiscard]] std::span<const QcTexturePaint::PatternPainter> qcArmourPatternPainters();

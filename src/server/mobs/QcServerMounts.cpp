@@ -43,8 +43,8 @@ bool QcServerMounts::use(QcServerClient &client, quint32 id)
     const QcMobDefinition &definition = m_state.content().mobs()[mob->type];
     const std::optional<QcAabb> body = m_state.entities().boxOf(*mob);
     const QcVec3 eye = client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0};
-    const QcVec3 centre = mob->motion.position + QcVec3{0.0, definition.height * 0.5, 0.0};
-    if ((centre - eye).length() > QcServerCombat::attackReach + definition.width + 1.0 || !body
+    const QcVec3 centre = QcServerCombat::creatureCentre(*mob, definition);
+    if ((centre - eye).length() > QcServerCombat::creatureReach(definition) || !body
         || !QcLineOfSight::canSee(m_state.world(), client, *body)) {
         return true;
     }
@@ -82,10 +82,7 @@ bool QcServerMounts::steer(QcServerClient &client, const QcPlayerInput &input)
     if (!m_state.entities().creatures().riddenBy(client.id)) {
         return false;
     }
-    client.yaw = input.yaw;
-    client.pitch = input.pitch;
-    client.sneaking = false;
-    client.sprinting = false;
+    client.takeRiderInput(input);
     if (input.sneak) {
         leave(client);
     }

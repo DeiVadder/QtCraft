@@ -223,8 +223,8 @@ private slots:
         const auto site = std::ranges::find_if(sites, [&](const QcGuardSite &s) { return s.contains(middle); });
         QVERIFY(site != sites.cend());
         QCOMPARE(site->rule.mob, u"qtcraft:sand_golem"_s);
-        QCOMPARE(site->min.y, middle.y);
-        QCOMPARE(std::max(site->max.x - site->min.x, site->max.z - site->min.z), 12);
+        QCOMPARE(site->box.low.y, middle.y);
+        QCOMPARE(std::max(site->box.high.x - site->box.low.x, site->box.high.z - site->box.low.z), 12);
         QVERIFY(m_content->lootTables().find(u"qtcraft:desert_temple_chest"_s));
     }
 

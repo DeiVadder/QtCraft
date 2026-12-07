@@ -22,11 +22,6 @@ namespace {
 // the same one below and one above, then on top of it (the reference's order, roughly).
 constexpr std::array<std::array<int, 2>, 8> around{{{-1, 0}, {1, 0}, {0, -1}, {0, 1}, {-1, -1}, {1, -1}, {-1, 1}, {1, 1}}};
 
-QcVec3 middleOf(QcBlockPos pos)
-{
-    return {pos.x + 0.5, static_cast<double>(pos.y), pos.z + 0.5};
-}
-
 } // namespace
 
 QcServerAnchors::QcServerAnchors(QcServerState &state, QcServerSounds &sounds, QcServerBlocks &blocks, QcServerInventory &inventory,
@@ -182,12 +177,12 @@ std::optional<QcVec3> QcServerAnchors::besideAnchor(QcServerState &state, QcBloc
             const QcBlockPos feet = pos.offset(dx, dy, dz);
             state.world().loadChunk(feet.chunk());
             if (QcSafeStand::roomAt(world, feet)) {
-                return middleOf(feet);
+                return feet.floorCentre();
             }
         }
     }
     const QcBlockPos top = pos.offset(0, 1, 0);
-    return QcSafeStand::roomAt(world, top) ? std::optional<QcVec3>(middleOf(top)) : std::nullopt;
+    return QcSafeStand::roomAt(world, top) ? std::optional<QcVec3>(top.floorCentre()) : std::nullopt;
 }
 
 void QcServerAnchors::forget(QcServerClient &client)

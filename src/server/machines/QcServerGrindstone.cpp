@@ -12,6 +12,7 @@
 #include "server/gameplay/QcServerInventory.h"
 #include "server/items/QcServerExperience.h"
 #include "server/machines/QcBlockScreens.h"
+#include "server/machines/QcWorkstationScreen.h"
 
 namespace {
 
@@ -57,18 +58,7 @@ bool QcServerGrindstone::open(QcServerClient &client, QcBlockPos pos)
 
 void QcServerGrindstone::close(QcServerClient &client, bool notify)
 {
-    if (!client.screen.grindstone) {
-        return;
-    }
-    m_inventory.returnScreenInputs(client);
-    client.screen.grindstone.reset();
-    if (client.state == QcServerClient::State::Closed) {
-        return;
-    }
-    if (notify) {
-        client.connection->send(QcMsg::CloseGrindstone{});
-    }
-    m_inventory.send(client);
+    QcWorkstationScreen::close<&QcPlayerScreen::grindstone, QcMsg::CloseGrindstone>(m_inventory, client, notify);
 }
 
 bool QcServerGrindstone::canStayOpen(const QcServerClient &client) const
@@ -79,11 +69,9 @@ bool QcServerGrindstone::canStayOpen(const QcServerClient &client) const
 
 void QcServerGrindstone::update()
 {
-    for (const auto &client : m_state.clients()) {
-        if (client->state == QcServerClient::State::Playing && client->screen.grindstone && !canStayOpen(*client)) {
-            close(*client, true);
-        }
-    }
+    QcWorkstationScreen::closeUnreachable<&QcPlayerScreen::grindstone>(
+        m_state.clients(), [this](const QcServerClient &client) { return canStayOpen(client); },
+        [this](QcServerClient &client, bool notify) { close(client, notify); });
 }
 
 QcMsg::GrindstoneState QcServerGrindstone::stateOf(const QcServerState &state, const QcServerClient &client)

@@ -54,7 +54,7 @@ QcStructureSites QcShowcaseGenerator::structureSitesNear(QcBlockPos from, int re
     };
     QcStructureSites sites;
     for (const QcGuardSite &site : m_plan.sites.guards) {
-        if (near(site.min, site.max)) {
+        if (near(site.box.low, site.box.high)) {
             sites.guards.append(site);
         }
     }

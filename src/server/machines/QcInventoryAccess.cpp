@@ -18,11 +18,6 @@ bool sameItem(const QcItemStack &a, const QcItemStack &b)
     return a.stacksWith(b);
 }
 
-bool before(QcBlockPos a, QcBlockPos b)
-{
-    return std::tuple{a.y, a.z, a.x} < std::tuple{b.y, b.z, b.x};
-}
-
 } // namespace
 
 QcInventoryAccess::QcInventoryAccess(QcServerState &state)
@@ -169,7 +164,7 @@ QList<std::pair<int, int>> QcInventoryAccess::fit(QcBlockPos pos, QList<QcItemSt
 
 QList<QcInventoryAccess::Insertion> QcInventoryAccess::resolve(QList<Insertion> insertions) const
 {
-    std::ranges::stable_sort(insertions, [](const Insertion &a, const Insertion &b) { return before(a.target, b.target); });
+    std::ranges::stable_sort(insertions, [](const Insertion &a, const Insertion &b) { return qcBeforeInLayers(a.target, b.target); });
 
     QList<Insertion> kept;
     for (qsizetype first = 0; first < insertions.size();) {
@@ -274,7 +269,7 @@ bool QcInventoryAccess::put(QcBlockPos pos, int slot, const QcItemStack &stack)
 void QcInventoryAccess::finish()
 {
     QList<QcBlockPos> changed(m_changed.begin(), m_changed.end());
-    std::ranges::sort(changed, before);
+    std::ranges::sort(changed, qcBeforeInLayers);
     for (const QcBlockPos &pos : std::as_const(changed)) {
         for (int slot = 0; QcItemStack *stack = slotPtr(pos, slot); ++slot) {
             if (stack->count <= 0) {

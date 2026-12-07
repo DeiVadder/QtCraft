@@ -4,6 +4,7 @@
 #include "server/dimensions/QcPortalIndex.h"
 
 #include "common/core/QcWorldConstants.h"
+#include "server/storage/QcVersionedJson.h"
 
 #include <QDir>
 #include <QFile>
@@ -155,12 +156,5 @@ QcResult<QList<QcPortalIndex::Entry>> QcPortalIndex::fromBytes(const QByteArray 
 
 QcResult<QList<QcPortalIndex::Entry>> QcPortalIndex::read(const QString &directory)
 {
-    QFile file(QDir(directory).filePath(QString::fromLatin1(fileName)));
-    if (!file.exists()) {
-        return QList<Entry>();
-    }
-    if (!file.open(QIODevice::ReadOnly)) {
-        return qcError(u"%1 cannot be read"_s.arg(file.fileName()));
-    }
-    return fromBytes(file.readAll());
+    return qcReadSideFile(directory, fileName, &fromBytes);
 }

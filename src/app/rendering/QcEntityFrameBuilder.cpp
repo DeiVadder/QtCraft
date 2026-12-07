@@ -34,17 +34,6 @@ namespace {
 // Server ticks a jaw takes to open (decision E-1237).
 constexpr double gapeTicks = 4.0;
 
-QcVec3 lerp(const QcVec3 &a, const QcVec3 &b, double t)
-{
-    return a + (b - a) * t;
-}
-
-double lerpYaw(float from, float to, double t)
-{
-    const float delta = std::fmod(to - from + 540.0f, 360.0f) - 180.0f;
-    return static_cast<double>(from + delta * static_cast<float>(t));
-}
-
 // Glowing creatures pulse slowly, each in its own rhythm (`phase`); at full glow they are drawn
 // brighter than any lit surface (the shader multiplies, so values above 1 shine).
 QcEntityLight glowingLight(QcEntityLight light, const QcMobDefinition &mob, double phase, double seconds)
@@ -160,9 +149,9 @@ double QcEntityFrameBuilder::capeFrameSeconds()
 void QcEntityFrameBuilder::appendCreature(QcEntityMesh &mesh, const QcClientEntity &entity, const EntityFrame &frame, double scale)
 {
     const QcMobDefinition *creature = entity.creature(frame.content);
-    const QcVec3 position = lerp(entity.previousPosition, entity.position, frame.alpha);
+    const QcVec3 position = qcLerp(entity.previousPosition, entity.position, frame.alpha);
     // Red while hurt and while dying, as in the reference (decision E-971).
-    QcEntityMesher::Placement placement{position, lerpYaw(entity.previousYaw, entity.yaw, frame.alpha), entityLight(frame.world, position),
+    QcEntityMesher::Placement placement{position, qcLerpYaw(entity.previousYaw, entity.yaw, frame.alpha), entityLight(frame.world, position),
                                         entity.hurtTicks > 0 || entity.deathTicks >= 0};
     placement.scale = scale;
     if ((entity.flags & QcMsg::Young) != 0) {
@@ -256,7 +245,7 @@ void QcEntityFrameBuilder::appendBoxCreature(QcEntityMesh &mesh, const QcClientE
 
 void QcEntityFrameBuilder::appendBlockEntity(QcEntityMesh &mesh, const QcClientEntity &entity, const EntityFrame &frame)
 {
-    const QcVec3 position = lerp(entity.previousPosition, entity.position, frame.alpha);
+    const QcVec3 position = qcLerp(entity.previousPosition, entity.position, frame.alpha);
     QcEntityMesher::BlockPlacement placement{position};
     QcEntityLight light = entityLight(frame.world, position);
     // A lit explosive flashes white every few ticks and swells in its last ticks (decision E-604).
@@ -431,7 +420,7 @@ void QcEntityFrameBuilder::appendLocalPlayer(QcEntityMesh &mesh, const EntityFra
     QcEntityPose pose = localPose(frame.alpha);
     const std::optional<QcEntityMesher::ItemLook> held = QcFigureLook::glinting(heldLook(selected.isEmpty() ? qcNoItem : selected.item, pose.drawProgress), selected);
     const QcFigureLook::Dressed dressed = QcFigureLook::armour(frame.content, session.inventoryMirror().equipment(), playerLook(m_settings.character()->appearance()));
-    QcVec3 feet = flight() ? flight()->feet : lerp(session.prediction().previousMotion().position, session.playerMotion().position, frame.alpha);
+    QcVec3 feet = flight() ? flight()->feet : qcLerp(session.prediction().previousMotion().position, session.playerMotion().position, frame.alpha);
     double yaw = flight() ? flight()->heading : static_cast<double>(session.intent().yaw);
     if (const std::optional<QcBoatRiders::Drawn> boat = ownBoat(session.prediction().riding().vehicle(), frame.alpha, frame.seconds)) {
         // Driving: on the seat of the boat as drawn, facing its way, the head following the view.
@@ -470,7 +459,7 @@ std::optional<QcBoatRiders::Drawn> QcEntityFrameBuilder::ownBoat(quint32 boatId,
     }
     const QcBoatState &now = *prediction.boat();
     const QcBoatState &before = *prediction.previousBoat();
-    QcBoatRiders::Drawn boat{lerp(before.motion.position, now.motion.position, alpha), lerpYaw(before.yaw, now.yaw, alpha), -1.0};
+    QcBoatRiders::Drawn boat{qcLerp(before.motion.position, now.motion.position, alpha), qcLerpYaw(before.yaw, now.yaw, alpha), -1.0};
     if (now.motion.inWater) {
         boat.position.y += QcBoatModel::bob(seconds, boatId);
     }
@@ -519,9 +508,9 @@ void QcEntityFrameBuilder::appendEntity(QcEntityMesh &mesh, const QcClientEntity
         // A burning shot (a bow with flame, an arrow off a perched dragon; decision E-1475) flies
         // in thin flames along its shaft and is lit by them, as burning bodies in the role model.
         const bool burning = (entity.flags & QcMsg::Burning) != 0;
-        const QcVec3 centre = lerp(entity.previousPosition, entity.position, alpha);
+        const QcVec3 centre = qcLerp(entity.previousPosition, entity.position, alpha);
         const QcEntityLight light = entityLight(frame.world, centre);
-        const QcProjectileMesher::Placement placement{centre, lerpYaw(entity.previousYaw, entity.yaw, alpha),
+        const QcProjectileMesher::Placement placement{centre, qcLerpYaw(entity.previousYaw, entity.yaw, alpha),
                                                       entity.previousPitch + (entity.pitch - entity.previousPitch) * alpha,
                                                       burning ? QcEntityLight{light.sky, 1.0f} : light};
         QcProjectileMesher::append(mesh, placement, uv(QcFigureLook::item(frame.content, entity.item.item).sprite));
@@ -531,9 +520,9 @@ void QcEntityFrameBuilder::appendEntity(QcEntityMesh &mesh, const QcClientEntity
             }
         }
     } else if (entity.isMinecart()) {
-        const QcVec3 position = lerp(entity.previousPosition, entity.position, alpha);
+        const QcVec3 position = qcLerp(entity.previousPosition, entity.position, alpha);
         QcEntityMesher::appendParts(mesh, QcEntityMesher::minecartParts(),
-                                    {position, lerpYaw(entity.previousYaw, entity.yaw, alpha), entityLight(frame.world, position), false}, uv);
+                                    {position, qcLerpYaw(entity.previousYaw, entity.yaw, alpha), entityLight(frame.world, position), false}, uv);
         appendCartLoad(mesh, entity, frame, position);
     } else if (entity.isBoat()) {
         appendBoat(mesh, entity, frame);

@@ -52,12 +52,7 @@ void QcServerSigns::announceChanges()
 {
     const QList<QcBlockPos> changes = m_state.world().signs().takeChanges();
     for (const QcBlockPos &pos : changes) {
-        const QcMsg::SignText text = textAt(pos);
-        for (const auto &client : m_state.clients()) {
-            if (client->state == QcServerClient::State::Playing && client->view.sentChunks.contains(pos.chunk())) {
-                client->connection->send(text);
-            }
-        }
+        m_state.sendToViewers(pos.chunk(), textAt(pos));
     }
 }
 

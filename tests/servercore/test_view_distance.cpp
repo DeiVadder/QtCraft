@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "common/physics/QcPhysics.h"
 #include "common/world/QcViewDistance.h"
 #include "fixtures/QcServerTestFixture.h"
 #include "server/chunks/QcChunkStreaming.h"
@@ -44,7 +45,7 @@ private slots:
         QCOMPARE(budget, 16);
 
         // Far more chunks around the player than the client has and one tick sends.
-        const QcChunkPos centre = QcChunkStreaming::chunkOf(m_client->motion.position);
+        const QcChunkPos centre = QcPhysics::chunkContaining(m_client->motion.position);
         const int around = 5;
         for (int dx = -around; dx <= around; ++dx) {
             for (int dz = -around; dz <= around; ++dz) {
@@ -76,7 +77,7 @@ private slots:
         const QSet<QcChunkPos> received(m_client->chunks.cbegin(), m_client->chunks.cend());
         QCOMPARE(m_client->chunks.size(), wanted);
         QCOMPARE(received.size(), wanted);
-        const QcChunkPos centre = QcChunkStreaming::chunkOf(m_client->motion.position);
+        const QcChunkPos centre = QcPhysics::chunkContaining(m_client->motion.position);
         QVERIFY(std::ranges::all_of(received, [&](QcChunkPos pos) { return qcChunkDistance(pos, centre) <= m_viewDistance; }));
     }
 };

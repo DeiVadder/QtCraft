@@ -39,11 +39,6 @@ Cell cellAt(const QcBlockAccess &world, QcBlockPos pos)
     return content.state(*block).fullCube ? Cell::Floor : Cell::Blocked;
 }
 
-QcVec3 middleOf(QcBlockPos feet)
-{
-    return {feet.x + 0.5, static_cast<double>(feet.y), feet.z + 0.5};
-}
-
 // The open cell a point arrived through: its own cell when open, else the first open cell back along
 // the flight (a pearl on a floor lies in the floor's top); none within QcSafeSpot::backtrack.
 std::optional<QcBlockPos> openCellBefore(const QcBlockAccess &world, const QcVec3 &point, const QcVec3 &along)
@@ -103,7 +98,7 @@ std::optional<QcVec3> randomAround(const QcBlockAccess &world, const QcVec3 &aro
             feet = feet.offset(0, -1, 0);
         }
         if (canStand(world, feet, search.cells)) {
-            return middleOf(feet);
+            return feet.floorCentre();
         }
     }
     return std::nullopt;
@@ -122,7 +117,7 @@ std::optional<QcVec3> nearest(const QcBlockAccess &world, const QcVec3 &point, c
         for (int down = 0; down < cells; ++down) {
             const QcBlockPos feet = entry->offset(dx, -down, dz);
             if (fits(world, feet, cells)) {
-                return middleOf(feet);
+                return feet.floorCentre();
             }
         }
     }

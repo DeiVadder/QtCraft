@@ -3,6 +3,8 @@
 
 #include "clientcore/materials/QcMaterialSynthesizer.h"
 
+#include "common/core/QcIntMath.h"
+
 #include <algorithm>
 #include <cmath>
 #include <vector>
@@ -56,8 +58,8 @@ struct Relief
 
     [[nodiscard]] const Texel &at(int x, int y) const
     {
-        const int wrappedX = ((x % size) + size) % size;
-        const int wrappedY = ((y % size) + size) % size;
+        const int wrappedX = qcFloorMod(x, size);
+        const int wrappedY = qcFloorMod(y, size);
         return texels[(static_cast<std::size_t>(wrappedY) * static_cast<std::size_t>(size)) + static_cast<std::size_t>(wrappedX)];
     }
 };

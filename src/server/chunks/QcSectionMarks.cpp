@@ -125,7 +125,7 @@ const QList<QcChunkPos> &QcSectionMarks::orderedChunks(QcBlockTrait trait) const
                 order.append(it.key());
             }
         }
-        std::ranges::sort(order, [](QcChunkPos a, QcChunkPos b) { return std::pair{a.x, a.z} < std::pair{b.x, b.z}; });
+        std::ranges::sort(order);
         m_orderStale[index] = false;
     }
     return m_order[index];

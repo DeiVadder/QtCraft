@@ -292,9 +292,4 @@ QcStandPose readStandPose(QDataStream &stream)
     return pose.normalized();
 }
 
-bool isFinite(const QcVec3 &value)
-{
-    return std::isfinite(value.x) && std::isfinite(value.y) && std::isfinite(value.z);
-}
-
 } // namespace QcProtocolCodec

@@ -35,8 +35,6 @@ public:
     void closed(const QString &address);
     /*! Returns the number of open connections in all. */
     int open() const { return m_open; }
-    /*! Returns the number of open connections from \a address. */
-    int openFrom(const QString &address) const { return m_openPerAddress.value(address); }
 
 private:
     struct Bucket

@@ -64,8 +64,6 @@ void writeStandPose(QDataStream &stream, const QcStandPose &pose);
 QcStandPose readStandPose(QDataStream &stream);
 /*! Returns the armour slots read from \a stream (QcEquipment::slotCount stacks). */
 QcEquipment readEquipment(QDataStream &stream);
-/*! Returns whether all three coordinates of \a value are finite. */
-bool isFinite(const QcVec3 &value);
 
 /*! The tag type that selects the decode() overload for the message type \a T. */
 template<typename T>

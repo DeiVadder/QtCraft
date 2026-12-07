@@ -489,14 +489,9 @@ constexpr std::array<std::pair<Pattern, Painter>, 28> painters = {{
 
 } // namespace
 
-QcTexturePaint::Painter qcCraftPatternPainter(QcTextureSpec::Pattern pattern)
+std::span<const QcTexturePaint::PatternPainter> qcCraftPatternPainters()
 {
-    for (const auto &[candidate, painter] : painters) {
-        if (candidate == pattern) {
-            return painter;
-        }
-    }
-    return nullptr;
+    return painters;
 }
 
 bool qcCraftPatternIsTranslucent(QcTextureSpec::Pattern pattern)

@@ -67,11 +67,7 @@ bool QcServerBlocks::setQuietly(QcBlockPos pos, QcBlockId block)
 
 void QcServerBlocks::sendBlock(QcBlockPos pos, QcBlockId block) const
 {
-    for (const auto &client : m_state.clients()) {
-        if (client->state == QcServerClient::State::Playing && client->view.sentChunks.contains(pos.chunk())) {
-            client->connection->send(QcMsg::BlockUpdate{pos, block});
-        }
-    }
+    m_state.sendToViewers(pos.chunk(), QcMsg::BlockUpdate{pos, block});
 }
 
 void QcServerBlocks::dropSpills()

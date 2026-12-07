@@ -28,11 +28,6 @@ double along(const QcVec3 &v, QcFaceOffset axis)
     return v.x * axis.dx + v.y * axis.dy + v.z * axis.dz;
 }
 
-QcVec3 centreOf(QcBlockPos pos)
-{
-    return {pos.x + 0.5, pos.y + 0.5, pos.z + 0.5};
-}
-
 } // namespace
 
 QcPistonMover::QcPistonMover(QcServerState &state, QcServerBlocks &blocks, QcServerSounds &sounds, const QcSignalTable &table)
@@ -98,7 +93,7 @@ void QcPistonMover::extend(const QcPistonPlan &plan)
         occupied.append(qcNeighbour(cell, plan.facing));
     }
     pushBodies(occupied, plan.facing);
-    m_sounds.play(QString::fromLatin1(QcSoundKeys::pistonOut), centreOf(plan.base));
+    m_sounds.play(QString::fromLatin1(QcSoundKeys::pistonOut), plan.base.centre());
 }
 
 void QcPistonMover::retract(const QcPistonPlan &plan)
@@ -125,7 +120,7 @@ void QcPistonMover::retract(const QcPistonPlan &plan)
     if (m_state.blockEntities().memory(plan.base)) {
         m_state.blockEntities().memoryAt(plan.base).extendingSince.reset();
     }
-    m_sounds.play(QString::fromLatin1(QcSoundKeys::pistonIn), centreOf(plan.base));
+    m_sounds.play(QString::fromLatin1(QcSoundKeys::pistonIn), plan.base.centre());
 }
 
 void QcPistonMover::pull(const QcPistonPlan &plan)

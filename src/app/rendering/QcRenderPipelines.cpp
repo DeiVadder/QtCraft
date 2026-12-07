@@ -62,6 +62,23 @@ std::unique_ptr<QRhiGraphicsPipeline> created(std::unique_ptr<QRhiGraphicsPipeli
     return pipeline;
 }
 
+std::unique_ptr<QRhiGraphicsPipeline> fullScreenPipeline(QRhi *rhi, const QString &fragmentShader, QRhiShaderResourceBindings *bindings,
+                                                         QRhiRenderPassDescriptor *pass, int sampleCount)
+{
+    std::unique_ptr<QRhiGraphicsPipeline> pipeline(rhi->newGraphicsPipeline());
+    pipeline->setShaderStages({{QRhiShaderStage::Vertex, loadShader(u":/shaders/post.vert.qsb"_s, lcRenderer())},
+                               {QRhiShaderStage::Fragment, loadShader(fragmentShader, lcRenderer())}});
+    // No vertex buffer: the shader makes the triangle from the vertex index.
+    pipeline->setVertexInputLayout({});
+    pipeline->setShaderResourceBindings(bindings);
+    pipeline->setRenderPassDescriptor(pass);
+    pipeline->setSampleCount(sampleCount);
+    if (!pipeline->create()) {
+        return nullptr;
+    }
+    return pipeline;
+}
+
 std::unique_ptr<QRhiGraphicsPipeline> alphaBlendedBase(QRhi *rhi, QRhiRenderTarget *target, QRhiShaderResourceBindings *bindings,
                                                        const QString &shader, const QRhiVertexInputLayout &inputLayout)
 {

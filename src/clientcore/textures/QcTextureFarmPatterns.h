@@ -5,7 +5,9 @@
 
 #include "clientcore/textures/QcTexturePaint.h"
 
-/*! Returns the painter of \a pattern, a farming pattern (decision E-289): crop plants, reeds
-    (decision E-850), stems, farmland, pumpkin and melon faces and the food icons; nullptr for
-    other patterns (the hoe is a tool of QcTextureSynthesizer). */
-QcTexturePaint::Painter qcFarmPatternPainter(QcTextureSpec::Pattern pattern);
+#include <span>
+
+/*! Returns the painters of its patterns by pattern (the first entry counts); each is a farming
+    pattern (decision E-289): crop plants, reeds (decision E-850), stems, farmland, pumpkin and
+    melon faces and the food icons. */
+[[nodiscard]] std::span<const QcTexturePaint::PatternPainter> qcFarmPatternPainters();

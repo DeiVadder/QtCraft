@@ -3,6 +3,8 @@
 
 #include "clientcore/textures/QcTexturePaintingPatterns.h"
 
+#include "clientcore/textures/QcTextureField.h"
+
 #include <QColor>
 
 #include <algorithm>
@@ -47,13 +49,6 @@ Canvas canvasOf(const QcTextureSpec &spec, int x, int y)
     canvas.u = (canvas.px + 0.5) / canvas.width;
     canvas.v = (canvas.py + 0.5) / canvas.height;
     return canvas;
-}
-
-QColor mix(const QColor &a, const QColor &b, double t)
-{
-    const double s = std::clamp(t, 0.0, 1.0);
-    const auto channel = [s](int from, int to) { return static_cast<int>(std::lround(from + (to - from) * s)); };
-    return QColor(channel(a.red(), b.red()), channel(a.green(), b.green()), channel(a.blue(), b.blue()));
 }
 
 // A seeded value in [0, 1) for `salt`, the same for every pixel of a painting.
@@ -106,7 +101,7 @@ QColor paintLandscape(const QcTextureSpec &spec, int x, int y, QColor)
     if (std::hypot((c.u - sunU) * aspect, c.v - 0.25) < 0.09) {
         return QColor(250, 222, 110);
     }
-    return brushed(spec, mix(spec.secondary, QColor(235, 240, 250), c.v * 1.6), c);
+    return brushed(spec, QcTextureField::mixed(spec.secondary, QColor(235, 240, 250), c.v * 1.6), c);
 }
 
 QColor paintSea(const QcTextureSpec &spec, int x, int y, QColor)
@@ -125,10 +120,10 @@ QColor paintSea(const QcTextureSpec &spec, int x, int y, QColor)
         return QColor(96, 60, 36);
     }
     if (c.v < 0.5) {
-        return brushed(spec, mix(spec.secondary, QColor(240, 244, 250), c.v * 2.0), c);
+        return brushed(spec, QcTextureField::mixed(spec.secondary, QColor(240, 244, 250), c.v * 2.0), c);
     }
     const bool crest = std::sin(c.v * 70.0 + std::sin(c.u * tau * 3.0 + seeded(spec, 2) * tau) * 2.0) > 0.85;
-    return brushed(spec, crest ? scaled(spec.primary, 1.35) : mix(spec.primary, scaled(spec.primary, 0.6), (c.v - 0.5) * 2.0), c);
+    return brushed(spec, crest ? scaled(spec.primary, 1.35) : QcTextureField::mixed(spec.primary, scaled(spec.primary, 0.6), (c.v - 0.5) * 2.0), c);
 }
 
 QColor paintAbstract(const QcTextureSpec &spec, int x, int y, QColor)
@@ -179,7 +174,7 @@ QColor paintNight(const QcTextureSpec &spec, int x, int y, QColor)
     if (hashPixel(spec.seed + 3, c.px, c.py) % 61 == 0) {
         return QColor(250, 250, 236);
     }
-    return brushed(spec, mix(scaled(spec.primary, 0.6), spec.primary, c.v * 1.5), c);
+    return brushed(spec, QcTextureField::mixed(scaled(spec.primary, 0.6), spec.primary, c.v * 1.5), c);
 }
 
 QColor paintSunset(const QcTextureSpec &spec, int x, int y, QColor)
@@ -195,11 +190,11 @@ QColor paintSunset(const QcTextureSpec &spec, int x, int y, QColor)
         return QColor(255, 214, 96);
     }
     if (c.v < horizon) {
-        return brushed(spec, mix(spec.secondary, spec.primary, c.v / horizon), c);
+        return brushed(spec, QcTextureField::mixed(spec.secondary, spec.primary, c.v / horizon), c);
     }
     // The water mirrors the sky in broken stripes, the sun's path brightest.
     const bool glint = std::abs(c.u - sunU) < 0.12 * (1.0 - (c.v - horizon)) && std::sin(c.v * 90.0) > 0.0;
-    const QColor water = mix(spec.primary, spec.secondary, (c.v - horizon) / (1.0 - horizon));
+    const QColor water = QcTextureField::mixed(spec.primary, spec.secondary, (c.v - horizon) / (1.0 - horizon));
     return brushed(spec, glint ? QColor(255, 220, 120) : scaled(water, 0.7), c);
 }
 
@@ -231,12 +226,7 @@ constexpr std::array<std::pair<Pattern, Painter>, 7> painters = {{
 
 } // namespace
 
-QcTexturePaint::Painter qcPaintingPatternPainter(QcTextureSpec::Pattern pattern)
+std::span<const QcTexturePaint::PatternPainter> qcPaintingPatternPainters()
 {
-    for (const auto &[candidate, painter] : painters) {
-        if (candidate == pattern) {
-            return painter;
-        }
-    }
-    return nullptr;
+    return painters;
 }

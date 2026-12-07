@@ -5,6 +5,8 @@
 
 #include "clientcore/textures/QcTexturePaint.h"
 
-/*! Returns the painter of \a pattern, a coat pattern of creatures (decision E-880): large
-    smooth-edged patches like a Holstein cow's; nullptr for the patterns other painters draw. */
-[[nodiscard]] QcTexturePaint::Painter qcCoatPatternPainter(QcTextureSpec::Pattern pattern);
+#include <span>
+
+/*! Returns the painters of its patterns by pattern (the first entry counts); each is a coat
+    pattern of creatures (decision E-880): large smooth-edged patches like a Holstein cow's. */
+[[nodiscard]] std::span<const QcTexturePaint::PatternPainter> qcCoatPatternPainters();

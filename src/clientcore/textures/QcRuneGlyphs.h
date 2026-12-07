@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "clientcore/textures/QcPixelFont.h"
+
 #include <QColor>
 #include <QImage>
 #include <QString>
@@ -24,9 +26,9 @@ inline constexpr int width = 7;
 /*! Height of a rune in pixels. */
 inline constexpr int height = 8;
 /*! Pixels of a rune cell in a page of 16 x 16 pixels, and cells per row and page. \qcshared */
-inline constexpr int cellSize = 8;
-inline constexpr int cellsPerRow = 2;
-inline constexpr int runesPerPage = 4;
+inline constexpr int cellSize = QcPixelFont::cellSize;
+inline constexpr int cellsPerRow = QcPixelFont::cellsPerRow;
+inline constexpr int runesPerPage = QcPixelFont::glyphsPerPage;
 
 /*! Returns whether pixel (\a column, \a row) of rune \a index is set; false outside the rune. */
 [[nodiscard]] bool isSet(int index, int column, int row);

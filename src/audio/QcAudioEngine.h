@@ -103,6 +103,8 @@ private:
     // The looped sound `key` at `level` on `voice` (0: none yet): starts it at its first audible
     // level, else sets its gain; returns its voice.
     [[nodiscard]] QcAudioMixer::VoiceId loopAt(const QString &key, float level, QcAudioMixer::VoiceId voice);
+    // The looped sound of `entry` at `level` on `voice`, as loopAt.
+    [[nodiscard]] QcAudioMixer::VoiceId loopEntry(const QcSoundBank::Entry &entry, float level, QcAudioMixer::VoiceId voice);
     void warnUnknown(const QString &key);
     // The sound bank built for the content, null until it is ready.
     const std::shared_ptr<const QcSoundBank> &bank() const { return m_bank; }

@@ -360,7 +360,7 @@ private slots:
         QCOMPARE(located.searched, 300);
         const QcStructureSites sites = farther->structureSitesNear(from, 512);
         QCOMPARE(sites.guards.size(), qsizetype{1});
-        QCOMPARE(sites.guards.front().min, (QcBlockPos{40, 64, 8}));
+        QCOMPARE(sites.guards.front().box.low, (QcBlockPos{40, 64, 8}));
         QCOMPARE(sites.spawnAreas.size(), qsizetype{1});
         QCOMPARE(farther->plannedStructureSitesNear(from, 512)->guards.size(), qsizetype{1});
         QVERIFY(farther->structuresTouching({0, 0}).isEmpty());

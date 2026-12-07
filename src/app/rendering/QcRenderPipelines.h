@@ -68,6 +68,13 @@ std::unique_ptr<QRhiGraphicsPipeline> created(std::unique_ptr<QRhiGraphicsPipeli
 std::unique_ptr<QRhiGraphicsPipeline> alphaBlendedBase(QRhi *rhi, QRhiRenderTarget *target, QRhiShaderResourceBindings *bindings,
                                                        const QString &shader, const QRhiVertexInputLayout &inputLayout);
 
+// A created pipeline that draws one triangle over the whole target (no vertex buffer: the vertex
+// shader post.vert makes it from the vertex index) with the baked fragment shader `fragmentShader`
+// (":/shaders/<name>.frag.qsb"), `bindings`, into `pass` with `sampleCount` samples; null when it
+// cannot be created (the caller reports it).
+std::unique_ptr<QRhiGraphicsPipeline> fullScreenPipeline(QRhi *rhi, const QString &fragmentShader, QRhiShaderResourceBindings *bindings,
+                                                         QRhiRenderPassDescriptor *pass, int sampleCount = 1);
+
 // The vertex input of section meshes (QcBlockVertex) and of entity meshes (QcEntityVertex), each
 // with the draw's origin per instance at binding 1 (QcDrawOrigins, decision E-883).
 QRhiVertexInputLayout blockLayout();

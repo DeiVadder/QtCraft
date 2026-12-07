@@ -79,7 +79,7 @@ QcVec3 clampedToWorld(const QcVec3 &goal)
         QcMsg::MobGoal goal;
         quint8 kind = 0;
         stream >> goal.entityId >> kind >> goal.goal;
-        if (kind >= QcMsg::MobGoal::kindCount || !QcProtocolCodec::isFinite(goal.goal)) {
+        if (kind >= QcMsg::MobGoal::kindCount || !goal.goal.isFinite()) {
             return std::nullopt;
         }
         goal.kind = static_cast<QcMsg::MobGoal::Kind>(kind);

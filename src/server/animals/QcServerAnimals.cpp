@@ -46,8 +46,8 @@ bool QcServerAnimals::milk(QcServerClient &client, quint32 mobId)
 
     // Calves give no milk; out of reach or hidden nothing happens either.
     const QcVec3 eye = client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0};
-    const QcVec3 centre = mob->motion.position + QcVec3{0.0, definition.height * 0.5, 0.0};
-    if (mob->isYoung() || (centre - eye).length() > QcServerCombat::attackReach + definition.width + 1.0
+    const QcVec3 centre = QcServerCombat::creatureCentre(*mob, definition);
+    if (mob->isYoung() || (centre - eye).length() > QcServerCombat::creatureReach(definition)
         || !QcLineOfSight::canSee(m_state.world(), client, shownBox(definition, *mob))) {
         return true;
     }
@@ -76,8 +76,8 @@ QcServerAnimals::Feeding QcServerAnimals::feed(QcServerClient &client, quint32 m
 
     const QcMobDefinition &definition = m_state.content().mobs()[mob->type];
     const QcVec3 eye = client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0};
-    const QcVec3 centre = mob->motion.position + QcVec3{0.0, definition.height * 0.5, 0.0};
-    if ((centre - eye).length() > QcServerCombat::attackReach + definition.width + 1.0 || !QcLineOfSight::canSee(m_state.world(), client, shownBox(definition, *mob))
+    const QcVec3 centre = QcServerCombat::creatureCentre(*mob, definition);
+    if ((centre - eye).length() > QcServerCombat::creatureReach(definition) || !QcLineOfSight::canSee(m_state.world(), client, shownBox(definition, *mob))
         || m_breeding.feed(*mob, held->name) == QcMobBreeding::Fed::No) {
         return Feeding::Refused;
     }

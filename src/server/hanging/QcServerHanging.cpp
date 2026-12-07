@@ -89,7 +89,7 @@ bool QcServerHanging::canReach(const QcServerClient &client, const QcHangingEnti
     // Measured to the nearest point of its box, so a large painting is in reach at its edge.
     const QcAabb body = hanging.hanging.box();
     const QcVec3 eye = client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0};
-    const QcVec3 nearest{std::clamp(eye.x, body.min.x, body.max.x), std::clamp(eye.y, body.min.y, body.max.y), std::clamp(eye.z, body.min.z, body.max.z)};
+    const QcVec3 nearest = body.nearestTo(eye);
     return !client.dead && (nearest - eye).length() <= QcServerCombat::attackReach + 1.0 && QcLineOfSight::canSee(m_state.world(), client, body);
 }
 

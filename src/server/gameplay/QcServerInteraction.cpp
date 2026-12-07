@@ -573,9 +573,9 @@ void QcServerInteraction::useEntity(QcServerClient &client, quint32 entityId)
 
     const QcMobDefinition &definition = m_state.content().mobs()[mob->type];
     const QcVec3 eye = client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0};
-    const QcVec3 centre = mob->motion.position + QcVec3{0.0, definition.height * 0.5, 0.0};
+    const QcVec3 centre = QcServerCombat::creatureCentre(*mob, definition);
     if (definition.catchWith != held->name || !m_state.content().itemId(definition.catchItem)
-        || (centre - eye).length() > QcServerCombat::attackReach + definition.width + 1.0
+        || (centre - eye).length() > QcServerCombat::creatureReach(definition)
         || !QcLineOfSight::canSee(m_state.world(), client, QcServerAnimals::shownBox(definition, *mob))) {
         // Food and armour aimed at a creature that does not take them are eaten or put on.
         m_parts.health.consume(client);

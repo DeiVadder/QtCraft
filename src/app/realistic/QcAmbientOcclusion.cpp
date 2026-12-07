@@ -9,7 +9,6 @@
 #include <algorithm>
 
 using namespace Qt::StringLiterals;
-using QcRenderPipelines::loadShader;
 
 namespace {
 
@@ -75,18 +74,8 @@ bool QcAmbientOcclusion::create(QRhi *rhi, QRhiTexture *depth)
         return false;
     }
 
-    m_pipeline.reset(rhi->newGraphicsPipeline());
-    m_pipeline->setShaderStages({{QRhiShaderStage::Vertex, loadShader(u":/shaders/post.vert.qsb"_s, lcRenderer())},
-                                 {QRhiShaderStage::Fragment, loadShader(u":/shaders/occlusion.frag.qsb"_s, lcRenderer())}});
-    // No vertex buffer: the shader makes the triangle from the vertex index.
-    m_pipeline->setVertexInputLayout({});
-    m_pipeline->setShaderResourceBindings(m_bindings.get());
-    m_pipeline->setRenderPassDescriptor(m_renderPass.get());
-    if (!m_pipeline->create()) {
-        m_pipeline.reset();
-        return false;
-    }
-    return true;
+    m_pipeline = QcRenderPipelines::fullScreenPipeline(rhi, u":/shaders/occlusion.frag.qsb"_s, m_bindings.get(), m_renderPass.get());
+    return m_pipeline != nullptr;
 }
 
 bool QcAmbientOcclusion::createTarget(QRhi *rhi, QSize size)

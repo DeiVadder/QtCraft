@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "common/auth/QcLoginCrypto.h"
+#include "common/physics/QcPhysics.h"
 #include "common/world/QcViewDistance.h"
 #include "fixtures/QcServerTestFixture.h"
 #include "fixtures/QcTestProtocol.h"
@@ -489,7 +490,7 @@ private slots:
         // Streamed chunks stay within the granted radius.
         const auto near = connect(Login{u"Near2"_s, key('m'), {}, {}, 1, true});
         ticks(20);
-        const QcChunkPos centre = QcChunkStreaming::chunkOf(near->motion.position);
+        const QcChunkPos centre = QcPhysics::chunkContaining(near->motion.position);
         QVERIFY(!near->chunks.isEmpty());
         for (const QcChunkPos &pos : std::as_const(near->chunks)) {
             QVERIFY(std::abs(pos.x - centre.x) <= 1 && std::abs(pos.z - centre.z) <= 1);

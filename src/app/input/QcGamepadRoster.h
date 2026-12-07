@@ -46,7 +46,6 @@ public:
 
     QVariantList list() const;
     QString family() const { return QcGamepadGlyphs::familyName(m_family); }
-    QcGamepadFamily familyValue() const { return m_family; }
     QString name() const;
     QString guid() const;
     QVariantMap texts() const;

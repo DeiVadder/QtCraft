@@ -31,7 +31,7 @@ namespace {
 // falling with the distance to its nearest point, 0 at the radius and beyond.
 double splashShare(const QcVec3 &at, double radius, const QcAabb &box)
 {
-    const QcVec3 nearest{std::clamp(at.x, box.min.x, box.max.x), std::clamp(at.y, box.min.y, box.max.y), std::clamp(at.z, box.min.z, box.max.z)};
+    const QcVec3 nearest = box.nearestTo(at);
     return 1.0 - (nearest - at).length() / radius;
 }
 

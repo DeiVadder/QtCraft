@@ -25,6 +25,23 @@ struct QcAabb
     }
     /*! Returns the box shifted by \a delta. */
     constexpr QcAabb moved(const QcVec3 &delta) const { return {min + delta, max + delta}; }
+    /*! Returns the box grown by \a distance on every side. */
+    constexpr QcAabb grown(double distance) const
+    {
+        return {min - QcVec3{distance, distance, distance}, max + QcVec3{distance, distance, distance}};
+    }
+    /*! Returns the middle of the box. */
+    constexpr QcVec3 centre() const { return (min + max) * 0.5; }
+    /*! Returns the point of the box nearest to \a point (\a point itself inside). */
+    constexpr QcVec3 nearestTo(const QcVec3 &point) const
+    {
+        return {std::clamp(point.x, min.x, max.x), std::clamp(point.y, min.y, max.y), std::clamp(point.z, min.z, max.z)};
+    }
+    /*! Returns whether \a point lies in the box (its faces count). */
+    constexpr bool contains(const QcVec3 &point) const
+    {
+        return point.x >= min.x && point.x <= max.x && point.y >= min.y && point.y <= max.y && point.z >= min.z && point.z <= max.z;
+    }
     /*! Returns the box grown on each axis in the direction of \a delta by its length: the space
         it sweeps through when moved by \a delta. */
     constexpr QcAabb expandedTowards(const QcVec3 &delta) const

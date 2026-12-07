@@ -12,6 +12,8 @@
 #include <QList>
 #include <QRectF>
 
+#include <array>
+
 /*! \brief The beam of a shining beacon (decision E-1143), after the reference game: a white core,
     a square column slowly turning, and around it a wider, faint glow that does not turn, both from
     the beacon up past the top of the world and tinted in each section's colour.
@@ -42,6 +44,10 @@ inline constexpr double scrollPerSecond = 1.0;
 inline constexpr double cameraClearance = 0.1;
 /*! The texture of the beam. */
 inline constexpr auto texture = "qtcraft:beacon_beam";
+
+/*! Returns the colour 0xRRGGBB \a colour as a vertex tint at \a strength (each channel times
+    \a strength, rounded; opaque). The crystal beams (QcCrystalBeams) are tinted the same way. */
+[[nodiscard]] std::array<quint8, 4> tintOf(quint32 colour, double strength);
 
 /*! Appends to \a mesh the core of \a beam, turned and scrolled as at \a seconds of the animations'
     time, in the atlas \a tile of the texture; nothing when \a camera is inside the core. */

@@ -84,8 +84,6 @@ public:
         return std::nullopt;
     }
 
-    /*! Returns whether the pack has an image or a procedural spec for \a key. */
-    bool provides(const QString &key) const { return images.contains(key) || specs.contains(key); }
     /*! Returns whether the pack holds material maps read from its files. */
     bool holdsMaps() const { return !normalMaps.isEmpty() || !specularMaps.isEmpty(); }
 };

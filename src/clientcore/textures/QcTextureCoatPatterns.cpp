@@ -3,8 +3,12 @@
 
 #include "clientcore/textures/QcTextureCoatPatterns.h"
 
+#include "common/core/QcIntMath.h"
+
 #include <algorithm>
+#include <array>
 #include <cmath>
+#include <utility>
 
 namespace {
 
@@ -22,17 +26,12 @@ constexpr double fineWeight = 0.35;
 constexpr double patchThreshold = 0.55;
 constexpr quint32 fineSalt = 11;
 
-int wrapped(int index, int cells)
-{
-    return ((index % cells) + cells) % cells;
-}
-
 // Value of a coarse lattice point in [0, 1]: its rank among the hashes of all points, so every face
 // has both low and high points and shows both colours.
 double coarseValue(quint32 seed, int i, int j)
 {
-    const int column = wrapped(i, coarseCells);
-    const int row = wrapped(j, coarseCells);
+    const int column = qcFloorMod(i, coarseCells);
+    const int row = qcFloorMod(j, coarseCells);
     const quint32 own = hashPixel(seed, column, row);
     const int ownIndex = row * coarseCells + column;
     int rank = 0;
@@ -50,7 +49,7 @@ double coarseValue(quint32 seed, int i, int j)
 
 double fineValue(quint32 seed, int i, int j)
 {
-    return (noise(seed + fineSalt, wrapped(i, fineCells), wrapped(j, fineCells)) + 1.0) / 2.0;
+    return (noise(seed + fineSalt, qcFloorMod(i, fineCells), qcFloorMod(j, fineCells)) + 1.0) / 2.0;
 }
 
 double smoothStep(double t)
@@ -109,12 +108,14 @@ QColor paintSkull(const QcTextureSpec &spec, int x, int y, QColor color)
     return y == 4 && side >= 2 && side <= 6 ? scaled(color, 1.3) : color;
 }
 
+constexpr std::array<std::pair<Pattern, Painter>, 2> painters = {{
+    {Pattern::Skull, paintSkull},
+    {Pattern::Patches, paintPatches},
+}};
+
 } // namespace
 
-QcTexturePaint::Painter qcCoatPatternPainter(QcTextureSpec::Pattern pattern)
+std::span<const QcTexturePaint::PatternPainter> qcCoatPatternPainters()
 {
-    if (pattern == Pattern::Skull) {
-        return paintSkull;
-    }
-    return pattern == Pattern::Patches ? paintPatches : nullptr;
+    return painters;
 }

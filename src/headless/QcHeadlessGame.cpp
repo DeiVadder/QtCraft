@@ -574,15 +574,7 @@ QcResult<QcHeadlessGame::WorldChoice> QcHeadlessGame::createdWorld(const QJsonOb
         return qcError(entry.error());
     }
 
-    QcServerConfig config = m_baseConfig;
-    config.worldName = entry->info.name;
-    config.seed = entry->info.seed;
-    config.generator = entry->info.generator;
-    config.generatorOptions = entry->info.generatorOptions;
-    config.worldOptions = entry->info.worldOptions;
-    config.generatorVersion = entry->info.generatorVersion;
-    config.worldDirectory = entry->directory;
-    return WorldChoice{std::move(config), entry->folder};
+    return WorldChoice{QcServerConfig::withWorld(m_baseConfig, entry->info, entry->directory), entry->folder};
 }
 
 QcResult<QcHeadlessGame::WorldChoice> QcHeadlessGame::listedWorld(const QJsonObject &request) const
@@ -597,15 +589,7 @@ QcResult<QcHeadlessGame::WorldChoice> QcHeadlessGame::listedWorld(const QJsonObj
         return qcError(it->error);
     }
 
-    QcServerConfig config = m_baseConfig;
-    config.worldName = it->info.name;
-    config.seed = it->info.seed;
-    config.generator = it->info.generator;
-    config.generatorOptions = it->info.generatorOptions;
-    config.worldOptions = it->info.worldOptions;
-    config.generatorVersion = it->info.generatorVersion;
-    config.worldDirectory = it->directory;
-    return WorldChoice{std::move(config), folder};
+    return WorldChoice{QcServerConfig::withWorld(m_baseConfig, it->info, it->directory), folder};
 }
 
 const QcHandbook &QcHeadlessGame::handbook(const QString &language)

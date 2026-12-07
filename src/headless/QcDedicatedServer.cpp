@@ -164,14 +164,7 @@ QcResult<QcServerConfig> QcDedicatedServer::worldConfig(const Options &options) 
         entry = *created;
     }
 
-    QcServerConfig config = settings.serverConfig();
-    config.worldName = entry.info.name;
-    config.seed = entry.info.seed;
-    config.generator = entry.info.generator;
-    config.generatorOptions = entry.info.generatorOptions;
-    config.worldOptions = entry.info.worldOptions;
-    config.generatorVersion = entry.info.generatorVersion;
-    config.worldDirectory = entry.directory;
+    QcServerConfig config = QcServerConfig::withWorld(settings.serverConfig(), entry.info, entry.directory);
     config.contentPacks = m_packs;
     return config;
 }

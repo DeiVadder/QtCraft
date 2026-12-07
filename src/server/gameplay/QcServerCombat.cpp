@@ -55,11 +55,10 @@ Aim aimAt(const QcServerClient &client, const QcCreature &mob, const QcMobDefini
 bool inReach(const Aim &aim, const QcCreature &mob, const QcMobDefinition &definition, const QcVec3 &eye)
 {
     if (aim.part < 0) {
-        const QcVec3 centre = mob.motion.position + QcVec3{0.0, definition.height * 0.5, 0.0};
-        return (centre - eye).length() <= QcServerCombat::attackReach + definition.width + 1.0;
+        const QcVec3 centre = QcServerCombat::creatureCentre(mob, definition);
+        return (centre - eye).length() <= QcServerCombat::creatureReach(definition);
     }
-    const QcAabb &box = aim.box;
-    const QcVec3 nearest{std::clamp(eye.x, box.min.x, box.max.x), std::clamp(eye.y, box.min.y, box.max.y), std::clamp(eye.z, box.min.z, box.max.z)};
+    const QcVec3 nearest = aim.box.nearestTo(eye);
     return (nearest - eye).length() <= QcServerCombat::attackReach + 1.0;
 }
 
@@ -97,6 +96,16 @@ void tellGuide(QcServerState &state, const QcServerCombat::Blow &blow, const QSt
 }
 
 } // namespace
+
+QcVec3 QcServerCombat::creatureCentre(const QcCreature &mob, const QcMobDefinition &definition)
+{
+    return mob.motion.position + QcVec3{0.0, definition.height * 0.5, 0.0};
+}
+
+double QcServerCombat::creatureReach(const QcMobDefinition &definition)
+{
+    return attackReach + definition.width + 1.0;
+}
 
 QcServerCombat::QcServerCombat(QcServerState &state, QcServerSounds &sounds, QcServerInventory &inventory)
     : m_state(state)

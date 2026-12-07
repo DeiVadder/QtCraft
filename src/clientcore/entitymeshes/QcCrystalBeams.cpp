@@ -47,12 +47,6 @@ std::pair<QcVec3, QcVec3> acrossOf(const QcVec3 &along)
     return {first, along.cross(first).normalized()};
 }
 
-std::array<quint8, 4> tintOf(quint32 colour, double strength)
-{
-    const auto channel = [strength](quint32 value) { return static_cast<quint8>(std::lround(static_cast<double>(value & 0xFF) * strength)); };
-    return {channel(colour >> 16), channel(colour >> 8), channel(colour), 255};
-}
-
 // How a tube is drawn: its turn, the texture's offset, its radius, the share of its colours and
 // its tile in the atlas.
 struct TubeLook
@@ -112,7 +106,7 @@ std::array<quint8, 4> tintAt(double share, double strength)
         const double target = (QcCrystalBeams::targetColour >> shift) & 0xFF;
         return static_cast<quint32>(std::lround(crystal + (target - crystal) * share));
     };
-    return tintOf(channel(16) << 16 | channel(8) << 8 | channel(0), strength);
+    return QcBeamMesher::tintOf(channel(16) << 16 | channel(8) << 8 | channel(0), strength);
 }
 
 // The face `face` of the tube (0 to sides, around it) along `piece`.

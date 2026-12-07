@@ -5,6 +5,7 @@
 #include "common/flight/QcFlightPath.h"
 #include "common/flight/QcFlightSpline.h"
 #include "common/flight/QcFlightTrackParser.h"
+#include "common/physics/QcPhysics.h"
 #include "common/world/QcGeneratorVersion.h"
 
 #include <QJsonArray>
@@ -248,7 +249,7 @@ private slots:
     {
         const QcFlightPath path(track(eastTrack()));
         QCOMPARE(path.preloadSeconds(), 6.0);
-        const QcChunkPos centre = QcFlightPath::chunkOf(path.at(4.0).eye);
+        const QcChunkPos centre = QcPhysics::chunkContaining(path.at(4.0).eye);
         QCOMPARE(path.chunksAround(4.0, 0), QList<QcChunkPos>{centre});
         // The square of the radius, each chunk once, the centre first and the rings outwards.
         const QList<QcChunkPos> around = path.chunksAround(4.0, 3);
@@ -261,7 +262,7 @@ private slots:
             QVERIFY(distance >= ring && distance <= 3);
             ring = distance;
         }
-        QCOMPARE(QcFlightPath::chunkOf({-0.5, 0.0, 16.0}), (QcChunkPos{-1, 1}));
+        QCOMPARE(QcPhysics::chunkContaining({-0.5, 0.0, 16.0}), (QcChunkPos{-1, 1}));
     }
 
     void baseContentHasTheOverworldTour()

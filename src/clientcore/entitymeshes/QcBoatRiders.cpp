@@ -11,19 +11,9 @@
 
 namespace QcBoatRiders {
 
-namespace {
-
-double lerpYaw(float from, float to, double t)
-{
-    const float delta = std::fmod(to - from + 540.0f, 360.0f) - 180.0f;
-    return static_cast<double>(from + delta * static_cast<float>(t));
-}
-
-} // namespace
-
 Drawn drawn(const QcClientEntity &entity, double alpha, double seconds)
 {
-    Drawn boat{entity.shownPosition(alpha), lerpYaw(entity.previousYaw, entity.yaw, alpha), -1.0};
+    Drawn boat{entity.shownPosition(alpha), qcLerpYaw(entity.previousYaw, entity.yaw, alpha), -1.0};
     if ((entity.flags & QcMsg::InWater) != 0) {
         boat.position.y += QcBoatModel::bob(seconds, entity.id);
     }

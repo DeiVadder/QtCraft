@@ -230,12 +230,5 @@ QcResult<QcDragonFight::State> QcDragonFight::fromBytes(const QByteArray &bytes)
 
 QcResult<QcDragonFight::State> QcDragonFight::read(const QString &directory)
 {
-    QFile file(QDir(directory).filePath(QString::fromLatin1(fileName)));
-    if (!file.exists()) {
-        return State{};
-    }
-    if (!file.open(QIODevice::ReadOnly)) {
-        return qcError(u"%1 cannot be read"_s.arg(file.fileName()));
-    }
-    return fromBytes(file.readAll());
+    return qcReadSideFile(directory, fileName, &fromBytes);
 }

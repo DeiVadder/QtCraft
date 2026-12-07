@@ -17,7 +17,16 @@
 
 #include <QString>
 
+#include <cmath>
 #include <optional>
+
+/*! Returns the yaw (degrees) the share \a t of the way from \a from to \a to, turning the shorter
+    way round (the step is wrapped to -180..180 in float). */
+inline double qcLerpYaw(float from, float to, double t)
+{
+    const float delta = std::fmod(to - from + 540.0f, 360.0f) - 180.0f;
+    return static_cast<double>(from + delta * static_cast<float>(t));
+}
 
 /*! \brief Client mirror of an entity the server reported (QcMsg::EntitySpawn). */
 struct QcClientEntity

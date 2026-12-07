@@ -78,10 +78,7 @@ qsizetype nearest(const QList<QcAabb> &boxes, const QcVec3 &point)
     qsizetype best = -1;
     double bestDistance = std::numeric_limits<double>::max();
     for (qsizetype i = 0; i < boxes.size(); ++i) {
-        const QcAabb &box = boxes[i];
-        const QcVec3 inside{std::clamp(point.x, box.min.x, box.max.x), std::clamp(point.y, box.min.y, box.max.y),
-                            std::clamp(point.z, box.min.z, box.max.z)};
-        const double distance = (inside - point).length();
+        const double distance = (boxes[i].nearestTo(point) - point).length();
         if (distance < bestDistance) {
             best = i;
             bestDistance = distance;

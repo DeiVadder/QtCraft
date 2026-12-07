@@ -145,7 +145,7 @@ public:
     }
 
     /*! Returns the chunk \a entity belongs to: the one holding its feet. */
-    static QcChunkPos chunkOf(const QcEntity &entity) { return QcPhysics::blockContaining(entity.motion.position).chunk(); }
+    static QcChunkPos chunkOf(const QcEntity &entity) { return QcPhysics::chunkContaining(entity.motion.position); }
     /*! Rests every entity whose chunk is not loaded (\a isLoaded) and wakes the others; runs at the
         start of every tick after the chunks loaded, so all kinds rest by the same rule. Players
         never rest, nor do sliding blocks (a piston moves them only within loaded chunks and they

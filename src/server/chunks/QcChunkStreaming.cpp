@@ -3,6 +3,7 @@
 
 #include "server/chunks/QcChunkStreaming.h"
 
+#include "common/physics/QcPhysics.h"
 #include "server/blockentities/QcServerSigns.h"
 #include "server/chunks/QcChunkLoading.h"
 #include "server/core/QcServerLogging.h"
@@ -31,11 +32,6 @@ QcChunkStreaming::QcChunkStreaming(QcServerState &state, QcChunkLoading &loading
 {
 }
 
-QcChunkPos QcChunkStreaming::chunkOf(const QcVec3 &position)
-{
-    return QcBlockPos{static_cast<int>(std::floor(position.x)), 0, static_cast<int>(std::floor(position.z))}.chunk();
-}
-
 int QcChunkStreaming::chunksPerTickFor(int base, int radius)
 {
     // Rounded down, so the usual views (up to 16 chunks plus the ring for meshing) keep the base:
@@ -50,7 +46,7 @@ int QcChunkStreaming::radiusOf(const QcServerClient &client) const
 
 QList<QcChunkPos> QcChunkStreaming::missingChunks(const QcServerClient &client) const
 {
-    const QcChunkPos centre = chunkOf(client.motion.position);
+    const QcChunkPos centre = QcPhysics::chunkContaining(client.motion.position);
     const int radius = radiusOf(client);
     QList<QcChunkPos> missing;
     for (int dx = -radius; dx <= radius; ++dx) {
@@ -68,7 +64,7 @@ QList<QcChunkPos> QcChunkStreaming::missingChunks(const QcServerClient &client) 
 
 bool QcChunkStreaming::viewComplete(const QcServerClient &client) const
 {
-    const QcChunkPos centre = chunkOf(client.motion.position);
+    const QcChunkPos centre = QcPhysics::chunkContaining(client.motion.position);
     const int radius = radiusOf(client);
     for (int dx = -radius; dx <= radius; ++dx) {
         for (int dz = -radius; dz <= radius; ++dz) {
@@ -83,7 +79,7 @@ bool QcChunkStreaming::viewComplete(const QcServerClient &client) const
 
 void QcChunkStreaming::stream(QcServerClient &client)
 {
-    const QcChunkPos centre = chunkOf(client.motion.position);
+    const QcChunkPos centre = QcPhysics::chunkContaining(client.motion.position);
     const int radius = radiusOf(client);
 
     // Unload with one chunk of hysteresis so walking along a border does not thrash.

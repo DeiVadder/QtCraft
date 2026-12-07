@@ -24,6 +24,7 @@
 #include "server/machines/QcServerEnchanting.h"
 #include "server/machines/QcServerGrindstone.h"
 #include "server/machines/QcServerSmithing.h"
+#include "server/projectiles/QcProjectileFlight.h"
 
 #include <QtMath>
 
@@ -518,9 +519,7 @@ void QcServerInventory::returnScreenInputs(QcServerClient &client)
 
 void QcServerInventory::throwFromPlayer(const QcServerClient &client, const QcItemStack &stack)
 {
-    const double yaw = qDegreesToRadians(static_cast<double>(client.yaw));
-    const double pitch = qDegreesToRadians(static_cast<double>(client.pitch));
-    const QcVec3 direction{std::sin(yaw) * std::cos(pitch), std::sin(pitch), -std::cos(yaw) * std::cos(pitch)};
+    const QcVec3 direction = QcProjectileFlight::direction(static_cast<double>(client.yaw), static_cast<double>(client.pitch));
 
     QcItemEntityManager::Drop drop;
     drop.stack = stack;

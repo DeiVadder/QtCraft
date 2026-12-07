@@ -53,16 +53,10 @@ struct Panel
 std::array<QcEntityVertex, 4> quad(const QcEntityMesh &mesh, const std::array<QcVec3, 4> &corners, const QRectF &rect, QcEntityLight light,
                                    float shade)
 {
-    std::array<QcEntityVertex, 4> vertices;
-    for (std::size_t corner = 0; corner < 4; ++corner) {
-        QcEntityVertex vertex = mesh.vertexAt(corners[corner]);
-        // Corners run bottom left, bottom right, top right, top left.
-        vertex.u = static_cast<float>((corner == 0 || corner == 3) ? rect.left() : rect.right());
-        vertex.v = static_cast<float>(corner < 2 ? rect.bottom() : rect.top());
+    // Corners run bottom left, bottom right, top right, top left.
+    std::array<QcEntityVertex, 4> vertices = mesh.rectQuad(corners, rect, light);
+    for (QcEntityVertex &vertex : vertices) {
         vertex.shade = shade;
-        vertex.skyLight = light.sky;
-        vertex.blockLight = light.block;
-        vertices[corner] = vertex;
     }
     return vertices;
 }

@@ -24,15 +24,6 @@
 
 #include <algorithm>
 
-namespace {
-
-QcVec3 lerp(const QcVec3 &a, const QcVec3 &b, double t)
-{
-    return a + (b - a) * t;
-}
-
-} // namespace
-
 QcFrameDriver::QcFrameDriver(QcSessionParts &parts, const Targets &targets, std::function<bool()> playing)
     : m_parts(parts)
     , m_targets(targets)
@@ -117,7 +108,7 @@ void QcFrameDriver::onFrame()
     m_targets.gamepad.applyFrame(*m_parts.session, frameSeconds, m_targets.input.worldFocused());
 
     const double alpha = std::clamp(static_cast<double>(m_sinceTick.elapsed()) / (QcPhysics::tickDuration * 1000.0), 0.0, 1.0);
-    QcVec3 feet = lerp(m_parts.session->prediction().previousMotion().position, m_parts.session->playerMotion().position, alpha);
+    QcVec3 feet = qcLerp(m_parts.session->prediction().previousMotion().position, m_parts.session->playerMotion().position, alpha);
     // A forced glide lowers the eyes as a real one does (decision E-1345).
     const double eyeHeight = m_targets.render.forcedPose().eyeHeight(m_parts.session->prediction().eyeHeight());
     QcVec3 eye = feet + QcVec3{0.0, m_eyeHeight.advance(eyeHeight, frameSeconds), 0.0};

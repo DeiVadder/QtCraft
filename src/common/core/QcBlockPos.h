@@ -5,11 +5,13 @@
 
 #include "common/core/QcChunkPos.h"
 #include "common/core/QcIntMath.h"
+#include "common/core/QcVec3.h"
 #include "common/core/QcWorldConstants.h"
 
 #include <QTypeInfo>
 
 #include <compare>
+#include <tuple>
 
 /*! \brief Integer position of a block in the world, in blocks (= metres). */
 struct QcBlockPos
@@ -33,7 +35,18 @@ struct QcBlockPos
     bool isInsideWorldHeight() const { return y >= 0 && y < QcWorld::worldHeight; }
     /*! Returns the position moved by \a dx, \a dy and \a dz. */
     QcBlockPos offset(int dx, int dy, int dz) const { return {x + dx, y + dy, z + dz}; }
+    /*! Returns the middle of the block cell. */
+    constexpr QcVec3 centre() const { return {x + 0.5, y + 0.5, z + 0.5}; }
+    /*! Returns the middle of the cell's floor: where feet stand in it. */
+    constexpr QcVec3 floorCentre() const { return {x + 0.5, static_cast<double>(y), z + 0.5}; }
 };
+
+/*! Returns whether \a a comes before \a b in layers: by y, then z, then x (a fixed order in which
+    blocks are set and sent the same in every run). */
+constexpr bool qcBeforeInLayers(QcBlockPos a, QcBlockPos b)
+{
+    return std::tuple{a.y, a.z, a.x} < std::tuple{b.y, b.z, b.x};
+}
 
 Q_DECLARE_TYPEINFO(QcBlockPos, Q_PRIMITIVE_TYPE);
 

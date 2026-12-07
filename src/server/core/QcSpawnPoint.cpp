@@ -5,11 +5,34 @@
 
 #include "common/blockrules/QcSafeStand.h"
 #include "server/core/QcServerClient.h"
+#include "server/core/QcServerState.h"
 #include "server/core/QcServerWorld.h"
 #include "server/dimensions/QcServerDimension.h"
 
 #include <algorithm>
+#include <array>
 #include <utility>
+
+namespace {
+
+// The first column on the square ring of `radius` for which `found(dx, dz)` gives a result, with
+// dx and dz from the ring's middle: each side of the ring is walked once (corners twice, which is
+// harmless), the sides in the order north, south, west, east at each step along them.
+template<typename Found>
+auto firstOnRing(int radius, const Found &found) -> decltype(found(0, 0))
+{
+    for (int i = -radius; i <= radius; ++i) {
+        const std::array<std::pair<int, int>, 4> sides{{{i, -radius}, {i, radius}, {-radius, i}, {radius, i}}};
+        for (const auto &[dx, dz] : sides) {
+            if (auto result = found(dx, dz)) {
+                return result;
+            }
+        }
+    }
+    return std::nullopt;
+}
+
+} // namespace
 
 QcSpawnPoint::QcSpawnPoint(QcServerWorld &world, const QcServerConfig &config, const Clients &clients)
     : m_world(&world)
@@ -95,11 +118,7 @@ bool QcSpawnPoint::placeGround(QcBlockPos pos)
         return false;
     }
 
-    for (const auto &client : clients()) {
-        if (client->state == QcServerClient::State::Playing && client->view.sentChunks.contains(pos.chunk())) {
-            client->connection->send(QcMsg::BlockUpdate{pos, *block});
-        }
-    }
+    QcServerState::sendToViewers(clients(), pos.chunk(), QcMsg::BlockUpdate{pos, *block});
     return true;
 }
 
@@ -115,16 +134,7 @@ std::optional<QcBlockPos> QcSpawnPoint::naturalGroundNear(QcBlockPos column)
 
 std::optional<QcBlockPos> QcSpawnPoint::naturalGroundOnRing(QcBlockPos column, int radius)
 {
-    // Each side of the square ring is walked once (corners twice, which is harmless).
-    for (int i = -radius; i <= radius; ++i) {
-        const std::pair<int, int> sides[] = {{i, -radius}, {i, radius}, {-radius, i}, {radius, i}};
-        for (const auto &[dx, dz] : sides) {
-            if (const std::optional<QcBlockPos> ground = naturalGroundAt(column.x + dx, column.z + dz)) {
-                return ground;
-            }
-        }
-    }
-    return std::nullopt;
+    return firstOnRing(radius, [this, column](int dx, int dz) { return naturalGroundAt(column.x + dx, column.z + dz); });
 }
 
 std::optional<QcBlockPos> QcSpawnPoint::naturalGroundAt(int x, int z)
@@ -157,15 +167,7 @@ std::optional<QcBlockPos> QcSpawnPoint::standUnderRoof(QcBlockPos spawn)
 
 std::optional<QcBlockPos> QcSpawnPoint::standOnRing(QcBlockPos spawn, int radius)
 {
-    for (int i = -radius; i <= radius; ++i) {
-        const std::pair<int, int> sides[] = {{i, -radius}, {i, radius}, {-radius, i}, {radius, i}};
-        for (const auto &[dx, dz] : sides) {
-            if (const std::optional<QcBlockPos> feet = standInColumn(spawn.x + dx, spawn.y, spawn.z + dz)) {
-                return feet;
-            }
-        }
-    }
-    return std::nullopt;
+    return firstOnRing(radius, [this, spawn](int dx, int dz) { return standInColumn(spawn.x + dx, spawn.y, spawn.z + dz); });
 }
 
 std::optional<QcBlockPos> QcSpawnPoint::standInColumn(int x, int y, int z)

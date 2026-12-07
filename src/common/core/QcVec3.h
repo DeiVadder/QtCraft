@@ -38,6 +38,8 @@ struct QcVec3
     }
     /*! Returns the length. */
     double length() const { return std::sqrt(dot(*this)); }
+    /*! Returns whether all three coordinates are finite. */
+    bool isFinite() const { return std::isfinite(x) && std::isfinite(y) && std::isfinite(z); }
     /*! Returns the vector scaled to length 1; the zero vector stays zero. */
     QcVec3 normalized() const
     {

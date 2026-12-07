@@ -42,6 +42,15 @@ public:
     /*! Name of the lock file in the world directory, held while the world is open (decision
         E-093). */
     static constexpr QStringView lockFileName = u"session.lock";
+    /*! Returns the lock file of the world in \a directory, not yet locked. A lock never goes
+        stale by age, only when its process is gone (QLockFile checks the PID). */
+    [[nodiscard]] static std::unique_ptr<QLockFile> worldLock(const QString &directory);
+    /*! Returns the lock of the world in \a directory, held until it is destroyed; null when the
+        world is open (its lock held by a running process) or cannot be locked. */
+    [[nodiscard]] static std::unique_ptr<QLockFile> tryLockWorld(const QString &directory);
+    /*! Returns the refusal to change the world in \a directory while it is open or cannot be
+        locked. */
+    [[nodiscard]] static QString openRefusal(const QString &directory);
 
     /*! Opens or creates the world directory given in the config (no-op without one); returns an
         error when it cannot. */

@@ -17,6 +17,17 @@
 
 using namespace Qt::StringLiterals;
 
+namespace {
+
+// Where a drop of `target` pops out through its face `face`: 0.7 beyond the middle of the block.
+QcVec3 poppedOut(QcBlockPos target, QcBlockFace face)
+{
+    const QcFaceOffset offset = qcFaceOffset(face);
+    return {target.x + 0.5 + offset.dx * 0.7, target.y + 0.5 + offset.dy * 0.7, target.z + 0.5 + offset.dz * 0.7};
+}
+
+} // namespace
+
 QcServerPlants::QcServerPlants(QcServerState &state, QcServerSounds &sounds, QcServerBlocks &blocks, QcServerInventory &inventory)
     : m_state(state)
     , m_sounds(sounds)
@@ -173,9 +184,7 @@ bool QcServerPlants::till(QcServerClient &client, QcBlockPos target, QcBlockFace
     // Rooted dirt drops its hanging roots (decision E-1498).
     const std::optional<QcItemId> drop = content.itemId(content.block(*clicked).cavePlant.tillDrop);
     if (drop) {
-        const QcFaceOffset offset = qcFaceOffset(face);
-        const QcVec3 out{target.x + 0.5 + offset.dx * 0.7, target.y + 0.5 + offset.dy * 0.7, target.z + 0.5 + offset.dz * 0.7};
-        m_state.entities().items().spawnScattered({*drop, 1, 0}, out, m_state.entities().newId());
+        m_state.entities().items().spawnScattered({*drop, 1, 0}, poppedOut(target, face), m_state.entities().newId());
     }
     m_inventory.wearHeld(client);
     return true;
@@ -218,15 +227,13 @@ bool QcServerPlants::carve(QcServerClient &client, QcBlockPos target, QcBlockFac
 
     // The face looks out of the clicked side; clicked on the top or bottom, towards the player.
     const bool vertical = face == QcBlockFace::Up || face == QcBlockFace::Down;
-    const QHash<QString, QString> towardsPlayer{{u"north"_s, u"south"_s}, {u"south"_s, u"north"_s}, {u"east"_s, u"west"_s}, {u"west"_s, u"east"_s}};
+    static const QHash<QString, QString> towardsPlayer{{u"north"_s, u"south"_s}, {u"south"_s, u"north"_s}, {u"east"_s, u"west"_s}, {u"west"_s, u"east"_s}};
     const QString facing = vertical ? towardsPlayer.value(QcBlockRules::lookDirection(client.yaw), u"north"_s) : QcBlockRules::faceName(face);
     m_blocks.setAndBroadcast(target, content.withProperty(*carved, u"facing"_s, facing));
     m_sounds.playBlock(content.block(*carved), QcBlockSoundAction::Place, target);
     const std::optional<QcItemId> drop = block.carveDrop.isEmpty() ? std::nullopt : content.itemId(block.carveDrop);
     if (drop && block.carveDropCount > 0) {
-        const QcFaceOffset offset = qcFaceOffset(face);
-        const QcVec3 out{target.x + 0.5 + offset.dx * 0.7, target.y + 0.5 + offset.dy * 0.7, target.z + 0.5 + offset.dz * 0.7};
-        m_state.entities().items().spawnScattered({*drop, block.carveDropCount, 0}, out, m_state.entities().newId());
+        m_state.entities().items().spawnScattered({*drop, block.carveDropCount, 0}, poppedOut(target, face), m_state.entities().newId());
     }
     m_inventory.wearHeld(client);
     return true;

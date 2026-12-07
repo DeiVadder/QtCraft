@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "common/flight/QcFlightTrackParser.h"
+#include "common/physics/QcPhysics.h"
 #include "common/protocol/QcInProcessTransport.h"
 #include "common/world/QcDayCycle.h"
 #include "common/world/QcGeneratorVersion.h"
@@ -444,8 +445,8 @@ private slots:
         const QList<QcChunkPos> tickets = m_server->chunkLoading().flightTickets().chunks();
         QVERIFY(!tickets.isEmpty());
         QCOMPARE(m_server->chunkLoading().tickets().count(), 0);
-        const QcChunkPos ahead = QcFlightPath::chunkOf(feetAt(4.0));
-        const QcChunkPos here = QcFlightPath::chunkOf(player().motion.position);
+        const QcChunkPos ahead = QcPhysics::chunkContaining(feetAt(4.0));
+        const QcChunkPos here = QcPhysics::chunkContaining(player().motion.position);
         QVERIFY(qcChunkDistance(ahead, here) > m_viewDistance + 1);
         bool loaded = false;
         for (int tick = 0; tick < 400 && !loaded; ++tick) {

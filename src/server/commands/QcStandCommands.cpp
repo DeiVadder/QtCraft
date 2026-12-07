@@ -12,6 +12,7 @@
 #include "server/gameplay/QcServerInventory.h"
 #include "server/gameplay/QcServerStands.h"
 #include "server/gameplay/QcStandProperties.h"
+#include "server/projectiles/QcProjectileFlight.h"
 
 #include <QtMath>
 
@@ -44,9 +45,7 @@ QcStandCommands::QcStandCommands(QcServerState &state, QcServerStands &stands, Q
 
 QcArmourStand *QcStandCommands::standInView(const QcServerClient &client)
 {
-    const double yaw = qDegreesToRadians(static_cast<double>(client.yaw));
-    const double pitch = qDegreesToRadians(static_cast<double>(client.pitch));
-    const QcVec3 direction{std::sin(yaw) * std::cos(pitch), std::sin(pitch), -std::cos(yaw) * std::cos(pitch)};
+    const QcVec3 direction = QcProjectileFlight::direction(static_cast<double>(client.yaw), static_cast<double>(client.pitch));
     const QcVec3 eye = client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0};
 
     QcArmourStand *best = nullptr;

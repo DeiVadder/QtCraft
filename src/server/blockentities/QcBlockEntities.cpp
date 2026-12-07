@@ -532,22 +532,6 @@ QList<QcBlockEntities::Sapling> QcBlockEntities::saplingsInOrder() const
     return saplings;
 }
 
-QList<quint64> QcBlockEntities::saplingOrders() const
-{
-    QList<quint64> orders;
-    orders.reserve(static_cast<qsizetype>(m_saplings.size()));
-    for (const auto &[order, sapling] : m_saplings) {
-        orders.append(order);
-    }
-    return orders;
-}
-
-QcBlockEntities::Sapling *QcBlockEntities::saplingByOrder(quint64 order)
-{
-    const auto it = m_saplings.find(order);
-    return it == m_saplings.end() ? nullptr : &it->second;
-}
-
 const QcBlockEntities::Memory *QcBlockEntities::memory(QcBlockPos pos) const
 {
     const auto it = m_memories.constFind(pos);

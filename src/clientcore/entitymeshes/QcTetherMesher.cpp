@@ -14,16 +14,7 @@ namespace {
 void appendRibbon(QcEntityMesh &mesh, const Thread &thread, const QcVec3 &side, const QRectF &uv, QcEntityLight light)
 {
     const std::array<QcVec3, 4> corners{thread.from - side, thread.to - side, thread.to + side, thread.from + side};
-    std::array<QcEntityVertex, 4> quad;
-    for (std::size_t i = 0; i < corners.size(); ++i) {
-        QcEntityVertex &vertex = quad[i];
-        vertex = mesh.vertexAt(corners[i]);
-        vertex.u = static_cast<float>(i == 0 || i == 3 ? uv.left() : uv.right());
-        vertex.v = static_cast<float>(i < 2 ? uv.bottom() : uv.top());
-        vertex.skyLight = light.sky;
-        vertex.blockLight = light.block;
-    }
-    mesh.addQuad(quad, true);
+    mesh.addQuad(mesh.rectQuad(corners, uv, light), true);
 }
 
 } // namespace

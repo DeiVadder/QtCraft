@@ -204,17 +204,7 @@ void QcAudioEngine::setAmbience(QcAmbience::Levels levels)
         if (!entry) {
             continue;
         }
-
-        const float gain = values[i] * static_cast<float>(entry->definition.volume);
-        QcAudioMixer::VoiceId &voice = m_ambienceVoices[i];
-        if (voice == 0) {
-            // Levels fade in from zero, so the loop starts quietly.
-            if (gain >= audibleGain) {
-                voice = startVoice(*entry, {gain, 0.0f, 1.0, entry->category, true});
-            }
-        } else {
-            m_output.withMixer([voice, gain](QcAudioMixer &mixer) { mixer.setGain(voice, gain); });
-        }
+        m_ambienceVoices[i] = loopEntry(*entry, values[i], m_ambienceVoices[i]);
     }
 }
 
@@ -249,10 +239,15 @@ QcAudioMixer::VoiceId QcAudioEngine::loopAt(const QString &key, float level, QcA
         warnUnknown(key);
         return voice;
     }
-    const float gain = level * static_cast<float>(entry->definition.volume);
+    return loopEntry(*entry, level, voice);
+}
+
+QcAudioMixer::VoiceId QcAudioEngine::loopEntry(const QcSoundBank::Entry &entry, float level, QcAudioMixer::VoiceId voice)
+{
+    const float gain = level * static_cast<float>(entry.definition.volume);
     if (voice == 0) {
         // Levels fade in from zero, so the loop starts quietly.
-        return gain >= audibleGain ? startVoice(*entry, {gain, 0.0f, 1.0, entry->category, true}) : 0;
+        return gain >= audibleGain ? startVoice(entry, {gain, 0.0f, 1.0, entry.category, true}) : 0;
     }
     m_output.withMixer([voice, gain](QcAudioMixer &mixer) { mixer.setGain(voice, gain); });
     return voice;

@@ -147,7 +147,7 @@ void encode(QDataStream &stream, QcMsg::UseEntity m)
     if (!std::isfinite(m.pitch)) {
         return qcError(u"Non-finite entity data"_s);
     }
-    if (!isFinite(m.position) || !std::isfinite(m.yaw) || !std::isfinite(m.health)) {
+    if (!m.position.isFinite() || !std::isfinite(m.yaw) || !std::isfinite(m.health)) {
         return qcError(u"Non-finite entity data"_s);
     }
     return m;
@@ -165,7 +165,7 @@ void encode(QDataStream &stream, QcMsg::UseEntity m)
     for (quint32 i = 0; i < *count; ++i) {
         QcMsg::EntityMove move;
         stream >> move.id >> move.position >> move.yaw >> move.health >> move.hurt >> move.struck >> move.pitch >> move.flags >> move.held >> move.heldGlints;
-        if (!isFinite(move.position) || !std::isfinite(move.yaw) || !std::isfinite(move.health) || !std::isfinite(move.pitch)) {
+        if (!move.position.isFinite() || !std::isfinite(move.yaw) || !std::isfinite(move.health) || !std::isfinite(move.pitch)) {
             return qcError(u"Non-finite entity data"_s);
         }
         m.moves.append(move);

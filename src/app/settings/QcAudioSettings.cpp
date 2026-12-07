@@ -29,6 +29,9 @@ constexpr std::array<std::pair<SoundCategory, QcSoundCategory>, qcSoundCategoryC
 }};
 static_assert(std::ranges::all_of(categoryPairs, [](const auto &pair) { return static_cast<int>(pair.first) == static_cast<int>(pair.second); }),
               "AudioSettings.SoundCategory follows QcSoundCategory");
+static_assert(static_cast<int>(QcAudioSettings::MusicSource::Tracks) == static_cast<int>(QcMusicSource::Tracks)
+                  && static_cast<int>(QcAudioSettings::MusicSource::Generated) == static_cast<int>(QcMusicSource::Generated),
+              "AudioSettings.MusicSource follows QcMusicSource");
 
 // The sound categories that fall silent while the world pauses (decision E-877).
 bool silentWhilePaused(QcSoundCategory category)

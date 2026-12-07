@@ -165,7 +165,7 @@ void encode(QDataStream &stream, QcMsg::DrawLauncher m)
     bool flying = false;
     double seconds = 0.0;
     stream >> m.flight.starts >> flying >> seconds;
-    if (!isFinite(m.motion.position) || !isFinite(m.motion.velocity)) {
+    if (!m.motion.position.isFinite() || !m.motion.velocity.isFinite()) {
         return qcError(u"Non-finite player state"_s);
     }
     if (!std::isfinite(seconds) || seconds < 0.0 || seconds > QcFlightTrackParser::maxDuration) {
@@ -175,7 +175,7 @@ void encode(QDataStream &stream, QcMsg::DrawLauncher m)
     if (driving) {
         QcBoatState boat;
         stream >> boat.motion.position >> boat.motion.velocity >> boat.motion.onGround >> boat.motion.inWater >> boat.yaw >> boat.spin;
-        if (!isFinite(boat.motion.position) || !isFinite(boat.motion.velocity) || !std::isfinite(boat.yaw) || !std::isfinite(boat.spin)) {
+        if (!boat.motion.position.isFinite() || !boat.motion.velocity.isFinite() || !std::isfinite(boat.yaw) || !std::isfinite(boat.spin)) {
             return qcError(u"Non-finite boat state"_s);
         }
         m.boat = boat;

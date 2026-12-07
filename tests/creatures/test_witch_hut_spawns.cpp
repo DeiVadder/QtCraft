@@ -521,7 +521,7 @@ private slots:
                     QCOMPARE(area->min.x, std::min(plan->origin().x, plan->toWorld(QcBlockPos{plan->structure().sizeX() - 1, 0, 0}).x));
                     QCOMPARE(area->monsters, (QList<QcStructureDefinition::SpawnArea::Monster>{{u"qtcraft:witch"_s, 1, std::nullopt}}));
                     for (const QcGuardSite &site : sites.guards) {
-                        QVERIFY(!area->containsColumn(site.min.x, site.min.z));
+                        QVERIFY(!area->containsColumn(site.box.low.x, site.box.low.z));
                     }
                 }
             }

@@ -15,6 +15,7 @@
 #include "common/gameplay/QcGameMode.h"
 #include "common/gameplay/QcInventory.h"
 #include "common/gameplay/QcStatusEffects.h"
+#include "common/physics/QcPlayerInput.h"
 #include "common/protocol/QcConnection.h"
 #include "common/protocol/QcMessages.h"
 #include "server/core/QcPlayerScreen.h"
@@ -248,6 +249,15 @@ struct QcServerClient : QcEntity
         E-730) and not waiting for his way home from the End (inCredits). Only such a body is seen
         by others, noticed by creatures, hit, pushed and pressing plates. */
     [[nodiscard]] bool hasBody() const { return state == State::Playing && !dead && rules().tangible && !inCredits; }
+    /*! Takes the look of \a riding, the input of a player who rides (a cart, a boat, a
+        creature): its yaw and pitch; a rider neither sneaks nor sprints. */
+    void takeRiderInput(const QcPlayerInput &riding)
+    {
+        yaw = riding.yaw;
+        pitch = riding.pitch;
+        sneaking = false;
+        sprinting = false;
+    }
 
     /*! The dimension the player is in (decision E-978), by name; saved in his file. */
     QString dimension = QString::fromLatin1(QcDimensionDefinition::overworldName);

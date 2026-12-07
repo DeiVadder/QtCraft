@@ -46,8 +46,6 @@ public:
     /*! Returns the sections of \a chunk whose palette holds a block of \a content giving off
         particles, bit \c i for section \c i. */
     [[nodiscard]] static quint32 particleSectionsIn(const QcChunk &chunk, const QcContentRegistry &content);
-    /*! Returns the content the world's blocks belong to, shared. */
-    std::shared_ptr<const QcContentRegistry> sharedContent() const { return m_content; }
 
     /*! Returns the chunk at \a pos; null when it is not loaded. */
     std::shared_ptr<const QcChunk> chunk(QcChunkPos pos) const { return m_chunks.value(pos); }

@@ -70,13 +70,6 @@ QList<Span> segmentsOf(double bottom, double top, double phase)
     return spans;
 }
 
-// The colour 0xRRGGBB as a tint, at `strength` (the glow adds only a part of it).
-std::array<quint8, 4> tintOf(quint32 colour, double strength)
-{
-    const auto channel = [strength](quint32 value) { return static_cast<quint8>(std::lround(static_cast<double>(value & 0xFF) * strength)); };
-    return {channel(colour >> 16), channel(colour >> 8), channel(colour), 255};
-}
-
 // The four faces of `ring` along `span`, looking out, glowing by themselves.
 void addRing(QcEntityMesh &mesh, const Ring &ring, const Span &span, std::array<quint8, 4> tint, const QRectF &tile)
 {
@@ -110,7 +103,7 @@ void appendColumn(QcEntityMesh &mesh, const QcMsg::BeaconBeam &beam, const Ring 
     for (qsizetype index = 0; index < beam.sections.size(); ++index) {
         const QcBeamSection &section = beam.sections.at(index);
         const double top = bottom + section.height + (index == beam.sections.size() - 1 ? QcBeamMesher::above : 0.0);
-        const std::array<quint8, 4> tint = tintOf(section.colour, look.strength);
+        const std::array<quint8, 4> tint = QcBeamMesher::tintOf(section.colour, look.strength);
         const QList<Span> spans = segmentsOf(bottom, top, phase);
         for (const Span &span : spans) {
             addRing(mesh, ring, span, tint, look.tile);
@@ -127,6 +120,12 @@ double phaseAt(double seconds)
 } // namespace
 
 namespace QcBeamMesher {
+
+std::array<quint8, 4> tintOf(quint32 colour, double strength)
+{
+    const auto channel = [strength](quint32 value) { return static_cast<quint8>(std::lround(static_cast<double>(value & 0xFF) * strength)); };
+    return {channel(colour >> 16), channel(colour >> 8), channel(colour), 255};
+}
 
 void appendCore(QcEntityMesh &mesh, const QcMsg::BeaconBeam &beam, const QcVec3 &camera, double seconds, const QRectF &tile)
 {

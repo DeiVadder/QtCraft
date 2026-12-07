@@ -52,6 +52,9 @@ public:
     void drag(double pixels);
     /*! Wheel turned by \a angleDelta (120 per notch, positive away from the user): zooms in. */
     void wheel(int angleDelta);
+    /*! Returns the zoom after the wheel turned by \a angleDelta (as wheel()), before setZoom()
+        clamps it. */
+    [[nodiscard]] double wheelZoom(int angleDelta) const;
     /*! Shows the figure straight from \a side (front or behind), keeping the zoom. */
     void show(Side side);
     /*! Returns the side of the figure that faces the camera (front while turned less than 90

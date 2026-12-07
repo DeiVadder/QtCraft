@@ -32,8 +32,6 @@ class QcChunkExtras
 public:
     /*! Returns the labels floating in each loaded chunk that has any. */
     const QHash<QcChunkPos, QList<QcWorldLabel>> &labels() const { return m_labels; }
-    /*! Returns a number that changes whenever a chunk's labels arrived or left. */
-    quint64 labelGeneration() const { return m_labelGeneration; }
     /*! Returns the kind (content index), delay and turn shown in each spawner of the loaded
         chunks. */
     const QHash<QcBlockPos, QcSpawnerActivity::Spawner> &spawners() const { return m_spawners.spawners(); }
@@ -44,7 +42,6 @@ public:
     void setLabels(const QcMsg::ChunkLabels &labels)
     {
         m_labels.insert(labels.pos, labels.labels);
-        ++m_labelGeneration;
     }
     /*! Shows the creature kind and delay of the spawner \a display names, or none when its kind
         is negative (QcSpawnerActivity::show). */
@@ -105,7 +102,7 @@ public:
     /*! The chunk at \a pos left: forgets its labels, spawners, campfires, beams and signs. */
     void removeChunk(QcChunkPos pos)
     {
-        m_labelGeneration += m_labels.remove(pos) ? 1 : 0;
+        m_labels.remove(pos);
         removeBlockDisplays(pos);
         removeSigns(pos);
     }
@@ -123,7 +120,6 @@ private:
     }
 
     QHash<QcChunkPos, QList<QcWorldLabel>> m_labels;
-    quint64 m_labelGeneration = 0;
     QcSpawnerActivity m_spawners; // NOLINT(qc-member-access): an object changed through its own methods
     QHash<QcBlockPos, QcSignText::Text> m_signs;
     quint64 m_signGeneration = 0;

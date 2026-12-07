@@ -3,6 +3,7 @@
 
 #include "server/storage/QcEntityRecords.h"
 
+#include "common/physics/QcPhysics.h"
 #include "server/entities/QcEntities.h"
 
 #include <algorithm>
@@ -12,11 +13,6 @@ using namespace Qt::StringLiterals;
 namespace QcEntityRecords {
 
 namespace {
-
-QcChunkPos chunkAt(const QcVec3 &feet)
-{
-    return QcPhysics::blockContaining(feet).chunk();
-}
 
 // The entries of one kind of a record in their saved order.
 template<typename Entry>
@@ -96,7 +92,7 @@ void RecordCollector::add(const QcEntities &entities, Wanted wanted)
     // Waiting drops follow the items; on the next start they wait again if there is no room.
     quint64 waiting = QcEntityRecord::waitingOrderBase;
     for (const QcItemEntityManager::Drop &drop : entities.items().queued()) {
-        if (const QcChunkPos chunk = chunkAt(drop.position); wanted(chunk)) {
+        if (const QcChunkPos chunk = QcPhysics::chunkContaining(drop.position); wanted(chunk)) {
             recordOf(chunk).items.append({drop, waiting});
         }
         ++waiting;
@@ -155,7 +151,7 @@ QHash<QcChunkPos, QcEntityRecord> take(QcEntities &entities, const QSet<QcChunkP
 
     const auto gone = [&in](const QcEntity &entity) { return in(QcEntities::chunkOf(entity)); };
     entities.items().editableItems().removeIf(gone);
-    entities.items().takeQueued([&in](const QcItemEntityManager::Drop &drop) { return in(chunkAt(drop.position)); });
+    entities.items().takeQueued([&in](const QcItemEntityManager::Drop &drop) { return in(QcPhysics::chunkContaining(drop.position)); });
     entities.fallingBlocks().editableAll().removeIf(gone);
     entities.explosives().editableAll().removeIf(gone);
     entities.creatures().unload(gone);

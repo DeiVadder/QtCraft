@@ -4,6 +4,7 @@
 #include "server/dimensions/QcPortalLinks.h"
 
 #include "common/core/QcWorldConstants.h"
+#include "common/physics/QcPhysics.h"
 #include "server/blocks/QcServerBlocks.h"
 #include "server/chunks/QcChunkStreaming.h"
 #include "server/core/QcServerLogging.h"
@@ -299,8 +300,8 @@ bool QcPortalLinks::light(const QcPortalDefinition &portal, const QcPortalFrame 
 
 void QcPortalLinks::loadAround(const QcVec3 &point, int radius)
 {
-    const QcChunkPos low = QcChunkStreaming::chunkOf(point - QcVec3{static_cast<double>(radius), 0.0, static_cast<double>(radius)});
-    const QcChunkPos high = QcChunkStreaming::chunkOf(point + QcVec3{static_cast<double>(radius), 0.0, static_cast<double>(radius)});
+    const QcChunkPos low = QcPhysics::chunkContaining(point - QcVec3{static_cast<double>(radius), 0.0, static_cast<double>(radius)});
+    const QcChunkPos high = QcPhysics::chunkContaining(point + QcVec3{static_cast<double>(radius), 0.0, static_cast<double>(radius)});
     for (int x = low.x; x <= high.x; ++x) {
         for (int z = low.z; z <= high.z; ++z) {
             m_state.world().loadChunk({x, z});

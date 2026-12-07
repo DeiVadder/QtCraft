@@ -9537,3 +9537,65 @@ Werte (Quelle überall: das Vorbild, Java 1.21, `VillagerTrades.LIBRARIAN`, aus 
 - **A9:** ohne Aufrufer gestrichen: `QcLightEngine::rebind`, `QcLightEngine::hasSky`, `QcSinking::sinksAt`, `QcMultifaceRules::faceCount`, `QcAdvancementParser::triggerName`, `QcDiagnosticsSession::crashReportPath`, `QcLightVolume::hasSources`, `QcDeepRock::veinBlockAt`, `QcBlendField::isOld`, `QcMineshaftAccess::roomKinds`.
 - **M4:** `QcBlockRules::opposite` ist gestrichen; die Blockregeln und zwei Tests nehmen `qcOppositeFace`.
 - **M13:** `abort`, `problem` und `ok` von `scripts/release.sh` und `scripts/release-linux.sh` stehen in `scripts/release-common.sh` (eingebunden mit `.`). `limited` bleibt je Skript (`perl alarm` gegen `timeout`), `pid_is_ancestor` bleibt.
+
+## E-1653 Gemeinsames Schließen der Werkbank-Bildschirme (Paket 96.6, Review B/C) — `QcWorkstationScreen::close`, `QcWorkstationScreen::closeUnreachable`
+
+- **B1:** alt sechs gleiche `close()` (Eingaben zurückgeben, zurücksetzen, `Closed` prüfen, Schließ-Nachricht, Inventar senden) in Schleifstein, Schmiedetisch, Steinsäge, Zaubertisch, Amboss und Leuchtfeuer und fünf gleiche Schleifen in `update()`; neu die Vorlagen in `server/machines/QcWorkstationScreen.h` (Member-Zeiger und Nachrichtentyp als Vorlagen-Argumente), gleiche Reihenfolge. Der Zaubertisch behält sein eigenes `update()` (anderer Rumpf), das Leuchtfeuer seinen Code nach der Schleife.
+
+## E-1654 Mitte und Reichweite eines Wesens (Paket 96.6, Review B/C) — `QcServerCombat::creatureCentre`, `QcServerCombat::creatureReach`
+
+- **B2:** alt zehnmal Wesensmitte (Füße plus halbe Höhe) und `attackReach + width + 1.0` von Hand (Pflege, Tiere zweimal, Tauschhandel, Golems, Namensschilder, Reittiere, Interaktion, Handel, Kampf); neu die beiden statischen Funktionen mit denselben Ausdrücken. Jede Stelle behält ihren Vergleich (`>` bzw. `<=`, wegen NaN), der Handel sein `+ slack`. Grund: eine Stelle für die Reichweiten-Regel. Das Namensschild ohne Sichtprüfung bleibt (Bericht an den Menschen).
+
+## E-1655 Aufrufe im Server-Thread mit Ergebnis (Paket 96.6, Review B/C) — `callInServerThread` in `QcLocalServerHost.cpp`
+
+- **B3:** alt vier Kopien von „Mutex anlegen, einmal sperren, `BlockingQueuedConnection`, Ergebnis unter Sperre lesen“ in `entityCounts`, `health`, `save` und `runConsoleCommand`; neu eine Vorlage im anonymen Namensraum, die `fn(server)` im Server-Thread ausführt und das Ergebnis unter `std::mutex` zurückgibt (E-010 unverändert). `listen` und `shutdown` bleiben (sie ändern Member des Hosts bzw. geben den Server frei).
+
+## E-1656 Blockmitte und Schichtenreihenfolge (Paket 96.6, Review B/C) — `QcBlockPos::centre`, `QcBlockPos::floorCentre`, `qcBeforeInLayers`
+
+- **B4:** alt eigene Helfer `x + 0.5, y + 0.5, z + 0.5` in Portalen, Behälter-Tönen, Leuchtfeuer, Werfer, Kolben und Schaltkreisen und `x + 0.5, y, z + 0.5` in Ankern, sicherem Platz, Türdurchgang und Dorfbewohnern; neu `centre()` und `floorCentre()` an `QcBlockPos` (exakt, ganze Zahl plus 0,5). Die Anker nehmen die Bodenform, weil ihr Helfer sie schon nahm.
+- **B18:** alt vier Vergleiche nach (y, z, x) (Inventarzugriff, Trichter, Schaltkreise, Schaltkreis-Zustand) und drei Lambdas nach (x, z) für Chunks; neu `qcBeforeInLayers` in `QcBlockPos.h` (Tupel-Vergleich), die Chunks sortieren mit dem vorgegebenen `<=>` von `QcChunkPos` (dieselbe Reihenfolge x, dann z).
+
+## E-1657 Kleine gemeinsame Server-Schritte (Paket 96.6, Review B/C) — `QcServerState::sendToViewers`, `QcProjectileFlight::direction`, `QcServerClient::takeRiderInput`
+
+- **B7:** alt sechs Schleifen „an alle Spieler senden, die den Chunk sehen“ (Schilder, Blöcke, Spawnpunkt, Küche, Spawner, Leuchtfeuer); neu `sendToViewers(chunk, message)` und eine statische Form mit eigener Spielerliste, gleiche Reihenfolge der Spieler.
+- **B5:** alt vier eingebaute Blickvektoren aus Gier und Neigung (Wesen- und Ständerbefehle, Werfen aus dem Inventar, Ständer); neu `QcProjectileFlight::direction`, derselbe Ausdruck in `double`.
+- **B19:** alt dieselben vier Zeilen Reiter-Eingabe in Loren, Booten und Reittieren; neu `takeRiderInput`, das Boot prüft seinen Sitz vorher.
+- **B20:** die Richtungstabelle beim Schnitzen ist `static const`, das Herausspringen einer Ernte beim Hacken und Schnitzen eine Funktion `poppedOut`.
+- **Ring:** die zwei Ringsuchen in `QcSpawnPoint` laufen über die Vorlage `firstOnRing` mit derselben Reihenfolge der Seiten.
+
+## E-1658 Welt in der Server-Konfiguration und Weltsperre (Paket 96.6, Review B/C) — `QcServerConfig::withWorld`, `QcServerPersistence::worldLock`, `QcServerPersistence::tryLockWorld`, `QcServerPersistence::openRefusal`
+
+- **B8:** alt die sechs Felder aus `QcWorldInfo` plus Verzeichnis von Hand in `QcLocalServerHost`, `QcDedicatedServer` und zweimal in `QcHeadlessGame`; neu `withWorld(base, info, directory)`. Startdimension und Generator-Versionen je Dimension setzt nur der lokale Host wie bisher (Bericht an den Menschen).
+- **B11:** alt drei Rezepte für die Sperrdatei (Speichern, Generatorwechsel, Generator-Upgrade) mit eigenem Text; neu `worldLock`, `tryLockWorld` (gesperrt oder null) und `openRefusal` mit demselben Text.
+
+## E-1659 Endliche Vektoren und Nebendateien (Paket 96.6, Review B/C) — `QcVec3::isFinite`, `isSavedFeetIn`, `qcReadSideFile`, `qcSideFileBytes`
+
+- **B9:** alt vier Prüfungen „alle drei Koordinaten endlich“ (Boot-Codec, Wesen-Codec, Spieler-Speicher, `QcProtocolCodec::isFinite`); neu das Member `QcVec3::isFinite`, und `isSavedFeetIn(feet, chunk)` für Boot- und Wesen-Codec. Die Grenzen 3e7 bleiben unverändert (Bericht an den Menschen).
+- **B10:** alt drei gleiche `read(directory)` (fehlt: leer, unlesbar: derselbe Fehlertext) in Portal-Index, Gateway-Verbindungen und Drachenkampf; neu `qcReadSideFile` in `QcVersionedJson.h`. Sonst nichts geteilt.
+
+## E-1660 Quader-Helfer, Chunk eines Punkts und Wachzonen als Quader (Paket 96.6, Review B/C) — `QcAabb::grown`, `QcAabb::centre`, `QcAabb::nearestTo`, `QcAabb::contains`, `QcPhysics::chunkContaining`
+
+- **B14:** alt nächster Punkt, Mitte, Enthalten und Vergrößern von Hand in Kampf, Aufgehängtem, Geschossen, Wesens-Trefferbox, Loren-Zusammenstößen, Explosionen und Drachen-Sitzplatz; neu `constexpr`-Member von `QcAabb` mit denselben Ausdrücken.
+- **B15:** alt vier Helfer „Chunk eines Punkts“ (`QcChunkStreaming::chunkOf`, `QcFlightPath::chunkOf`, `chunkAt` in `QcEntityRecords`, `QcEntities::chunkOf`); neu `QcPhysics::chunkContaining` (Höhe 0), alle Aufrufer in Quellen und Tests umgestellt.
+- **B16:** `QcGuardSite` und `QcGuardPost` halten einen `QcBlockBox` statt `min`/`max` (nicht gespeichert, die Kennung mischt weiter die untere Ecke). `QcVillage` bleibt.
+
+## E-1661 Gestrichener Code (Paket 96.6, Review B/C)
+
+- **B17:** ohne Aufrufer gestrichen: `QcChunkIo::hasDirectory`, `QcConnectionLimiter::openFrom`, `QcBlockEntities::saplingOrders`/`saplingByOrder`, `QcVillagerBehaviour::thoughtsLastTick`.
+- **C19:** gestrichen `QcChunkExtras::labelGeneration` samt nur geschriebenem Member (das Entfernen des Labels bleibt), `QcClientLogin::passwordMissing` samt Member, `QcClientWorld::sharedContent`, `QcMusicDirector::lastTrack`, `QcTexturePack::provides`, `QcGamepadRoster::familyValue`, `QcBenchmarkController::setStore`.
+
+## E-1662 Gemeinsame Textur- und Schrift-Helfer (Paket 96.6, Review B/C) — `QcTexturePaint::PatternPainter`, `QcPixelFont::glyphPage`
+
+- **C1:** alt elf Muster-Funktionen mit eigener Verzweigung und eine Leiter in `painterFor`; neu gibt jede Musterdatei ihre Tabelle als `std::span<const PatternPainter>` zurück, `painterFor` sucht in derselben Reihenfolge, danach Rauschen. Hash der Basistexturen gleich.
+- **C10:** alt zwei Seitenmaler für Glyphen (Pixelschrift, Runen); neu `QcPixelFont::glyphPage(page, tileSize, glyphCount, drawn)`, die Runen nehmen Zellgröße und Zeilenbreite der Pixelschrift.
+- **C13:** `mix` in den Gemälde-Mustern ist `QcTextureField::mixed`. **C14:** `((v % n) + n) % n` in Fell-Mustern, Texturfeld und Material-Synthese ist `qcFloorMod` (positive Teiler).
+
+## E-1663 Gemeinsame Helfer im Client (Paket 96.6, Review B/C) — `QcRenderPipelines::fullScreenPipeline`, `QcEntityMesh::rectQuad`, `QcBeamMesher::tintOf`, `qcLerpYaw`, `QcPreviewCamera::wheelZoom`, `QcAudioEngine::loopEntry`
+
+- **C2:** alt vier gleiche Vollbild-Pipelines (Umgebungsverdeckung, Bloom, Nachbearbeitung, Wasseroberfläche); neu `fullScreenPipeline` mit Probenzahl 1 als Vorgabe (nur die Nachbearbeitung gibt ihre an), gleiche Erzeugungsreihenfolge.
+- **C7:** `rectQuad` für die Seiten mit Rechteck-UV (Aufgehängtes, Leinen); Geschosse und Kristalle bleiben (andere UV-Reihenfolge). **C8:** `tintOf` und die Textur des Leuchtfeuer-Strahls teilen Strahl- und Kristallstrahlen.
+- **C11/C12:** `qcLerpYaw` in `QcClientEntity.h` für Boote und Bildaufbau der Wesen, `qcLerp` statt eigener `lerp` in Bildaufbau und Bildtreiber. **C20:** `wheelZoom` für Vorschau-Kamera und Charakter-Vorschau. **C23:** `loopAt` sucht und warnt, `loopEntry` spielt; die Umgebungstöne überspringen still wie bisher.
+
+## E-1664 Enum-Zuordnungen geprüft (Paket 96.6, Review B/C)
+
+- **C4:** `static_assert`, dass `Mode`/`Quality` von `QcRenderSettings` zu `QcRenderOptions` und `MusicSource` von `QcAudioSettings` zu `QcMusicSource` passen. **C24:** benannter Cast auf das Enum in `QcGamepadState`. **C21** (Seitenname in der Steuerschnittstelle) war schon mit Paket A erledigt.

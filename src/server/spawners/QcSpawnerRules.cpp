@@ -167,11 +167,7 @@ void QcSpawnerRules::announceChanges()
     for (const QcBlockPos &pos : std::as_const(changes)) {
         QcMsg::SpawnerDisplay display = displayOf(m_state.world(), pos);
         display.spawned = static_cast<quint8>(std::min(cycles.value(pos), QcMsg::SpawnerDisplay::maxSpawned));
-        for (const auto &client : m_state.clients()) {
-            if (client->state == QcServerClient::State::Playing && client->view.sentChunks.contains(pos.chunk())) {
-                client->connection->send(display);
-            }
-        }
+        m_state.sendToViewers(pos.chunk(), display);
     }
 }
 

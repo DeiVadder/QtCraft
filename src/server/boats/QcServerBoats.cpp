@@ -228,10 +228,7 @@ bool QcServerBoats::steer(QcServerClient &client, const QcPlayerInput &input)
         return false;
     }
 
-    client.yaw = input.yaw;
-    client.pitch = input.pitch;
-    client.sneaking = false;
-    client.sprinting = false;
+    client.takeRiderInput(input);
     if (input.sneak) {
         leave(client);
         return true;

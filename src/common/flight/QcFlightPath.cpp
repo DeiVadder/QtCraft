@@ -6,6 +6,7 @@
 #include "common/core/QcBlockPos.h"
 #include "common/flight/QcFlightSpline.h"
 #include "common/flight/QcFlightTrackParser.h"
+#include "common/physics/QcPhysics.h"
 
 #include <QtMath>
 
@@ -94,14 +95,9 @@ QcFlightSample QcFlightPath::at(double seconds) const
     return sample;
 }
 
-QcChunkPos QcFlightPath::chunkOf(const QcVec3 &point)
-{
-    return QcBlockPos{static_cast<int>(std::floor(point.x)), 0, static_cast<int>(std::floor(point.z))}.chunk();
-}
-
 QList<QcChunkPos> QcFlightPath::chunksAround(double seconds, int radius) const
 {
-    const QcChunkPos centre = chunkOf(at(seconds).eye);
+    const QcChunkPos centre = QcPhysics::chunkContaining(at(seconds).eye);
     QList<QcChunkPos> chunks{centre};
     for (int ring = 1; ring <= radius; ++ring) {
         for (int dx = -ring; dx <= ring; ++dx) {

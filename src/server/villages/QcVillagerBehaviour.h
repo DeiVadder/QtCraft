@@ -127,8 +127,6 @@ public:
     void leave(const QcCreature &mob) override;
     /*! Returns what the villagers did to the world since the last call. */
     QList<Action> takeActions() { return std::exchange(m_actions, {}); }
-    /*! Returns the villagers that decided in the last tick (tests, measurements). */
-    int thoughtsLastTick() const { return m_thoughts; }
 
 private:
     // Claims, danger, the activity and the goal.

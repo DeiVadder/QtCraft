@@ -19,8 +19,6 @@ class QcChunkStreaming
 public:
     QcChunkStreaming(QcServerState &state, QcChunkLoading &loading);
 
-    /*! Returns the chunk that holds \a position. */
-    static QcChunkPos chunkOf(const QcVec3 &position);
     /*! The view radius in chunks that QcServerConfig::chunksPerTick is meant for. */
     static constexpr int budgetRadius = 16;
     /*! Returns how many chunks a client with a view of \a radius chunks gets per tick at most:

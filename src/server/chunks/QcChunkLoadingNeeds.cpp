@@ -6,6 +6,7 @@
 
 #include "server/chunks/QcChunkLoading.h"
 
+#include "common/physics/QcPhysics.h"
 #include "server/bosses/QcServerDragonFight.h"
 #include "server/chunks/QcChunkStreaming.h"
 #include "server/core/QcServerState.h"
@@ -19,7 +20,7 @@ namespace {
 QList<QcChunkPos> sorted(const QSet<QcChunkPos> &chunks)
 {
     QList<QcChunkPos> list(chunks.cbegin(), chunks.cend());
-    std::ranges::sort(list, {}, [](QcChunkPos chunk) { return std::pair{chunk.x, chunk.z}; });
+    std::ranges::sort(list);
     return list;
 }
 
@@ -32,7 +33,7 @@ void QcChunkLoading::forPlayerChunks(Visit visit) const
         for (const QcChunkPos &chunk : std::as_const(client->view.sentChunks)) {
             visit(chunk);
         }
-        const QcChunkPos centre = QcChunkStreaming::chunkOf(client->motion.position);
+        const QcChunkPos centre = QcPhysics::chunkContaining(client->motion.position);
         const int radius = client->view.distance > 0 ? client->view.distance : m_state.config().viewDistance;
         for (int dx = -radius; dx <= radius; ++dx) {
             for (int dz = -radius; dz <= radius; ++dz) {
@@ -156,7 +157,7 @@ QcChunkLoading::NeededInputs QcChunkLoading::neededInputs() const
     inputs.links = m_state.world().links().changes();
     inputs.players.reserve(m_state.clients().size());
     for (const auto &client : m_state.clients()) {
-        inputs.players.push_back({client, QcChunkStreaming::chunkOf(client->motion.position), client->view.distance, client->view.sentChanges});
+        inputs.players.push_back({client, QcPhysics::chunkContaining(client->motion.position), client->view.distance, client->view.sentChanges});
     }
     if (m_state.current().isOverworld()) {
         inputs.forced = m_state.info().forcedChunks;

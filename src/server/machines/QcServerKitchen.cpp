@@ -290,12 +290,7 @@ void QcServerKitchen::announceChanges()
 {
     const QList<QcBlockPos> changes = m_state.world().campfires().takeChanges();
     for (const QcBlockPos &pos : changes) {
-        const QcMsg::CampfireDisplay display = displayOf(m_state.world(), pos);
-        for (const auto &client : m_state.clients()) {
-            if (client->state == QcServerClient::State::Playing && client->view.sentChunks.contains(pos.chunk())) {
-                client->connection->send(display);
-            }
-        }
+        m_state.sendToViewers(pos.chunk(), displayOf(m_state.world(), pos));
     }
 }
 

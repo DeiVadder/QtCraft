@@ -267,6 +267,7 @@ target_sources(qc_server PRIVATE
     machines/QcServerSmithing.h machines/QcServerSmithing.cpp
     machines/QcServerStonecutter.h machines/QcServerStonecutter.cpp
     machines/QcServerWorkstations.h
+    machines/QcWorkstationScreen.h
 )
 target_sources(qc_server PRIVATE
     maps/QcMapPending.h maps/QcMapPending.cpp

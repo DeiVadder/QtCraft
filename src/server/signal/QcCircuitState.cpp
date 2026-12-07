@@ -92,7 +92,7 @@ void QcCircuitState::takeReaders(const QcServerWorld &world)
 {
     QList<QcBlockPos> pending(readers.begin(), readers.end());
     readers.clear();
-    std::ranges::sort(pending, [](QcBlockPos a, QcBlockPos b) { return std::tuple{a.y, a.z, a.x} < std::tuple{b.y, b.z, b.x}; });
+    std::ranges::sort(pending, qcBeforeInLayers);
     for (const QcBlockPos &pos : std::as_const(pending)) {
         const QcBlockId block = world.blockAt(pos).value_or(qcAirBlockId);
         changes.append({pos, block, block, true});

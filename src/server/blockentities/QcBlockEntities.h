@@ -269,10 +269,6 @@ public:
     void removeSapling(QcBlockPos pos);
     /*! Returns all growing saplings in the order they were planted. */
     QList<Sapling> saplingsInOrder() const;
-    /*! Returns the orders of all growing saplings, in planting order. */
-    QList<quint64> saplingOrders() const;
-    /*! Returns the sapling with \a order (null once it is gone; valid until it is removed). */
-    Sapling *saplingByOrder(quint64 order);
     /*! Returns the number of growing saplings. */
     qsizetype saplingCount() const { return static_cast<qsizetype>(m_saplings.size()); }
     /*! Takes \a sapling from a save with its order (also beyond the limit). Returns \c false

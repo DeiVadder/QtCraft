@@ -455,7 +455,6 @@ QcPlayerStorage::Result QcPlayerStorage::parse(const QString &playerName, const 
 
 bool QcPlayerStorage::isPlausible(const QcPlayerData &player)
 {
-    const auto finite = [](const QcVec3 &v) { return std::isfinite(v.x) && std::isfinite(v.y) && std::isfinite(v.z); };
     const QcEntityMotion &m = player.motion;
     // Bodies stop at the centre of the outermost block column (QcWorld::lowestBody, highestBody;
     // decision E-883); the limit holds both with a margin.
@@ -464,7 +463,7 @@ bool QcPlayerStorage::isPlausible(const QcPlayerData &player)
     // A player saved while falling through the void may be far below it, down to where bodies stop
     // sinking (decision E-288).
     const auto inWorld = [&](const QcVec3 &p) {
-        return finite(p) && std::abs(p.x) <= horizontalLimit && std::abs(p.z) <= horizontalLimit && p.y >= QcWorld::voidFloorY - verticalMargin
+        return p.isFinite() && std::abs(p.x) <= horizontalLimit && std::abs(p.z) <= horizontalLimit && p.y >= QcWorld::voidFloorY - verticalMargin
                && p.y <= QcWorld::worldHeight + verticalMargin;
     };
     const auto directionOk = [](float yaw, float pitch) { return std::isfinite(yaw) && std::isfinite(pitch) && std::abs(pitch) <= 90.0f; };
@@ -475,7 +474,7 @@ bool QcPlayerStorage::isPlausible(const QcPlayerData &player)
     const bool anchorOk = !anchor || (nameOk(anchor->dimension) && anchor->pos.y >= 0 && anchor->pos.y < QcWorld::worldHeight && std::abs(anchor->pos.x) <= horizontalLimit
                                       && std::abs(anchor->pos.z) <= horizontalLimit);
     const bool dimensionOk = nameOk(player.dimension) && returnOk && anchorOk;
-    return inWorld(m.position) && finite(m.velocity) && directionOk(player.yaw, player.pitch) && dimensionOk && std::isfinite(player.health)
+    return inWorld(m.position) && m.velocity.isFinite() && directionOk(player.yaw, player.pitch) && dimensionOk && std::isfinite(player.health)
            && std::isfinite(player.exhaustion)
            && std::isfinite(player.absorption) && player.absorption >= 0.0;
 }

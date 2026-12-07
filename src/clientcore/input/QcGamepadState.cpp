@@ -44,7 +44,7 @@ template<typename Enum>
 std::optional<Enum> fromName(const QStringList &names, const QString &name)
 {
     const qsizetype index = names.indexOf(name);
-    return index < 0 ? std::nullopt : std::optional<Enum>(Enum(index));
+    return index < 0 ? std::nullopt : std::optional<Enum>(static_cast<Enum>(index));
 }
 
 } // namespace

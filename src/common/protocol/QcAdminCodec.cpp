@@ -173,7 +173,7 @@ QcMsg::AdminPlayers::Entry readPlayer(QDataStream &stream)
     stream >> p.pingMs >> p.position >> mode >> p.operatorRights >> p.local >> p.connectedMs;
     p.address = readText(stream);
     const std::optional<QcGameMode> gameMode = QcGameModes::fromValue(mode);
-    if (!gameMode || !QcProtocolCodec::isFinite(p.position) || p.pingMs < -1 || p.connectedMs < 0) {
+    if (!gameMode || !p.position.isFinite() || p.pingMs < -1 || p.connectedMs < 0) {
         stream.setStatus(QDataStream::ReadCorruptData);
     }
     p.gameMode = gameMode.value_or(QcGameMode::Survival);

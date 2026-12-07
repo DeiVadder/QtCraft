@@ -4,6 +4,7 @@
 #include "clientcore/textures/QcTextureField.h"
 
 #include "clientcore/textures/QcTexturePaint.h"
+#include "common/core/QcIntMath.h"
 
 #include <algorithm>
 #include <array>
@@ -23,12 +24,6 @@ constexpr int reach = 2;
 constexpr std::size_t searchedSide = 2 * reach + 1;
 constexpr std::size_t searched = searchedSide * searchedSide;
 
-// `value` wrapped into 0..period - 1, also for negative values.
-int wrapped(int value, int period)
-{
-    return ((value % period) + period) % period;
-}
-
 double dot(QPointF first, QPointF second)
 {
     return first.x() * second.x() + first.y() * second.y();
@@ -43,10 +38,10 @@ struct Site
 // The centre of cell (column, row), which may lie outside the grid: the cell repeats there.
 Site siteAt(quint32 seed, const Grid &grid, int column, int row)
 {
-    const quint32 id = hashPixel(seed, wrapped(column, grid.columns), wrapped(row, grid.rows));
+    const quint32 id = hashPixel(seed, qcFloorMod(column, grid.columns), qcFloorMod(row, grid.rows));
     const double width = static_cast<double>(size) / grid.columns;
     const double height = static_cast<double>(size) / grid.rows;
-    const double stagger = grid.staggered && wrapped(row, 2) == 1 ? 0.5 : 0.0;
+    const double stagger = grid.staggered && qcFloorMod(row, 2) == 1 ? 0.5 : 0.0;
     const double dx = grid.jitter * (unit(id) - 0.5);
     const double dy = grid.jitter * (unit(id >> 16) - 0.5);
     return {{(column + 0.5 + stagger + dx) * width, (row + 0.5 + dy) * height}, id};
@@ -123,7 +118,7 @@ double noise(quint32 seed, QPointF point, QSizeF pitch)
     const int top = static_cast<int>(std::floor(y));
     const double rightShare = smooth(0.0, 1.0, x - left);
     const double lowerShare = smooth(0.0, 1.0, y - top);
-    const auto corner = [&](int dx, int dy) { return QcTexturePaint::noise(seed, wrapped(left + dx, across), wrapped(top + dy, down)); };
+    const auto corner = [&](int dx, int dy) { return QcTexturePaint::noise(seed, qcFloorMod(left + dx, across), qcFloorMod(top + dy, down)); };
     const double upper = corner(0, 0) + (corner(1, 0) - corner(0, 0)) * rightShare;
     const double lower = corner(0, 1) + (corner(1, 1) - corner(0, 1)) * rightShare;
     return upper + (lower - upper) * lowerShare;

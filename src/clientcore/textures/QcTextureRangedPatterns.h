@@ -5,6 +5,8 @@
 
 #include "clientcore/textures/QcTexturePaint.h"
 
-/*! Returns the painter of \a pattern, a pattern of bows and arrows (decision E-425): the bow,
-    the arrow and the feather icons; nullptr for other patterns. */
-QcTexturePaint::Painter qcRangedPatternPainter(QcTextureSpec::Pattern pattern);
+#include <span>
+
+/*! Returns the painters of its patterns by pattern (the first entry counts); each is a pattern
+    of bows and arrows (decision E-425): the bow, the arrow and the feather icons. */
+[[nodiscard]] std::span<const QcTexturePaint::PatternPainter> qcRangedPatternPainters();

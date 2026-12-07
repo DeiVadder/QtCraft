@@ -34,11 +34,6 @@ QcVec3 savedVelocity(const QcVec3 &velocity)
     return speed > fastestBoat ? velocity * (fastestBoat / speed) : velocity;
 }
 
-bool isFinite(const QcVec3 &v)
-{
-    return std::isfinite(v.x) && std::isfinite(v.y) && std::isfinite(v.z);
-}
-
 // Reads the entries of one chunk.
 class Reader
 {
@@ -93,9 +88,7 @@ private:
     {
         const QcVec3 &feet = boat.motion.position;
         const QcVec3 &velocity = boat.motion.velocity;
-        return isFinite(feet) && isFinite(velocity) && std::isfinite(boat.yaw) && std::abs(feet.y) <= 4.0 * QcWorld::worldHeight
-               && std::abs(feet.x) <= QcWorld::maxChunkBlock + 1 && std::abs(feet.z) <= QcWorld::maxChunkBlock + 1
-               && QcPhysics::blockContaining(feet).chunk() == m_chunk && velocity.length() <= maxSavedSpeed;
+        return QcEntityCodec::isSavedFeetIn(feet, m_chunk) && velocity.isFinite() && std::isfinite(boat.yaw) && velocity.length() <= maxSavedSpeed;
     }
 
     QDataStream &m_stream;
