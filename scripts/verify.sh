@@ -84,6 +84,9 @@
 # within the budget) and gets QC_BUILD_JOBS and QC_TEST_JOBS from it (an own value only lowers them).
 # QC_SLOT_TIMEOUT bounds the wait (seconds, default none). Without a reachable broker it goes on with
 # the lock files as before.
+# QC_BUILD_LIMIT bounds each build step (seconds, default 3600: a near-full debug rebuild after a change
+# to a widely included header takes more than 20 min with 4 jobs under load). A step that runs out of
+# time ends with its whole process group (cmake and ninja), and the tests of that preset are skipped.
 # Usage: scripts/verify.sh [--quick|--full|--tsan-concurrent] [--changed] [--defer-timing] [--tests <regex>] [--sanitizers asan|tsan]
 #                          [--all-tsan] [--full-analysis] [--release] [--dry-run] [--seed-green <commit>] [screenshot.png]
 # The smoke screenshot defaults to $TMPDIR/qtcraft-smoke-<checkout>.png: one name per worktree, so runs
@@ -352,8 +355,35 @@ step() {
 $(printf '%-24s %6ss' "$step_name" "$seconds")"
 }
 
+# Runs a command for at most $1 seconds. The command runs in a process group of its own, and on
+# timeout or interruption the whole group ends (TERM, then KILL on timeout): a build must not leave ninja running while the
+# tests of the same tree start. Exit status as the command's, 142 on timeout.
 limited() {
-    perl -e 'alarm shift; exec @ARGV or die' "$@"
+    perl -e '
+        my $seconds = shift;
+        my $pid = fork() // die "fork: $!";
+        if ($pid == 0) {
+            setpgrp(0, 0);
+            exec @ARGV or die "exec: $!";
+        }
+        $SIG{ALRM} = sub {
+            print STDERR "limited: $ARGV[0] ran out of $seconds s, ending its process group\n";
+            kill "TERM", -$pid;
+            sleep 5;
+            kill "KILL", -$pid;
+            waitpid($pid, 0);
+            exit 142;
+        };
+        # An interrupted run (Ctrl-C, kill) ends the group too: it no longer gets the terminal signal.
+        $SIG{INT} = $SIG{TERM} = $SIG{HUP} = sub {
+            kill "TERM", -$pid;
+            waitpid($pid, 0);
+            exit 130;
+        };
+        alarm $seconds;
+        waitpid($pid, 0);
+        exit($? & 127 ? 128 + ($? & 127) : $? >> 8);
+    ' "$@"
 }
 
 # Prints the ctest regex of the tests to run with --changed (empty: none); fails when the selection
@@ -445,8 +475,17 @@ build_and_test() {
     quiet_pause "configure-$preset"
     step "configure-$preset" limited 300 cmake --preset "$preset"
     quiet_pause "build-$preset"
-    step "build-$preset" limited 1200 cmake --build --preset "$preset" $BUILD_JOBS_ARGS
-    step "test-$preset" run_tests "$preset"
+    step "build-$preset" limited "${QC_BUILD_LIMIT:-3600}" cmake --build --preset "$preset" $BUILD_JOBS_ARGS
+    case " $failures " in
+    *" build-$preset "*)
+        # Test binaries of a half-built tree may still be linked against the old shared libraries.
+        echo "== test-$preset: skipped, build-$preset failed"
+        failures="$failures test-$preset"
+        ;;
+    *)
+        step "test-$preset" run_tests "$preset"
+        ;;
+    esac
 }
 
 # Source files changed against the base branch, committed or not, that still exist.
@@ -514,7 +553,7 @@ else
         quiet_pause "configure-release"
         step "configure-release" limited 300 cmake --preset release
         quiet_pause "build-release"
-        step "build-release" limited 1200 cmake --build --preset release $BUILD_JOBS_ARGS
+        step "build-release" limited "${QC_BUILD_LIMIT:-3600}" cmake --build --preset release $BUILD_JOBS_ARGS
 
         quiet_pause "static-analysis"
         step "static-analysis" full_static_analysis
