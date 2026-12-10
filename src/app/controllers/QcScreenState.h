@@ -35,6 +35,9 @@ class QcScreenState : public QObject
     // Where closing the open sub-screen leads (GameController.screens.subScreenReturn): None (the
     // world) from the debug options, else the pause menu.
     Q_PROPERTY(QcScreenState::Overlay subScreenReturn READ subScreenReturn NOTIFY overlayChanged FINAL)
+    // A camera flight shows behind the main menu or the credits (GameController.screens.sceneryShown,
+    // decisions E-1668, E-1669): the world is drawn there and their background lets it through.
+    Q_PROPERTY(bool sceneryShown READ sceneryShown NOTIFY sceneryShownChanged FINAL)
 
 public:
     // What the window shows: the main menu, the loading screen, the world, the error screen (a
@@ -148,6 +151,8 @@ public:
     // The program is still starting: the start screen covers the menu (decision E-943).
     bool starting() const { return m_starting; }
     void setStarting(bool starting);
+    bool sceneryShown() const { return m_sceneryShown; }
+    void setSceneryShown(bool shown);
     // Input reaches the world (set with the phase; a benchmark or a test may set it on its own).
     bool inputEnabled() const { return m_inputEnabled; }
     void setInputEnabled(bool enabled);
@@ -208,6 +213,7 @@ signals:
     void phaseChanged();
     void statusChanged();
     void startingChanged();
+    void sceneryShownChanged();
     void inputEnabledChanged();
     void overlayChanged();
     // Held keys and the latches built on them are to be forgotten (sent before anything else of a
@@ -226,6 +232,7 @@ private:
     Phase m_phase = Phase::Menu;
     QString m_statusText;
     bool m_starting = true;
+    bool m_sceneryShown = false;
     bool m_inputEnabled = false;
     Overlay m_overlay = Overlay::None;
     // Where closeAdvancements() leads: set each time the advancements open.

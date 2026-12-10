@@ -112,8 +112,9 @@ void QcFrameDriver::onFrame()
     // A forced glide lowers the eyes as a real one does (decision E-1345).
     const double eyeHeight = m_targets.render.forcedPose().eyeHeight(m_parts.session->prediction().eyeHeight());
     QcVec3 eye = feet + QcVec3{0.0, m_eyeHeight.advance(eyeHeight, frameSeconds), 0.0};
-    // The control interface may switch the view too; the session holds the current mode.
-    const QcCameraMode mode = m_parts.session->isDead() ? QcCameraMode::FirstPerson : m_parts.session->cameraMode();
+    // The control interface may switch the view too; the session holds the current mode. The
+    // scenery of the menu and the credits shows the figure from behind (decision E-1668).
+    const QcCameraMode mode = m_targets.flight.camera(m_parts.session->isDead() ? QcCameraMode::FirstPerson : m_parts.session->cameraMode());
     // A camera flight carries camera and figure along its track (decision E-1294).
     const std::optional<QcFlightPlayback::View> flight = m_targets.flight.frame(m_parts.session->prediction().flight(), m_parts.session->tickCount(), alpha, mode);
     if (flight) {

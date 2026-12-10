@@ -29,6 +29,7 @@
 #include "app/session/QcAfterFrame.h"
 #include "app/session/QcFrameDriver.h"
 #include "app/session/QcLoadingProgress.h"
+#include "app/session/QcSceneryFlight.h"
 #include "app/session/QcSessionParts.h"
 #include "app/session/QcSessionWiring.h"
 #include "app/session/QcWorldAtlas.h"
@@ -39,7 +40,6 @@
 #include "common/core/QcResult.h"
 
 #include <QObject>
-#include <QString>
 #include <QTimer>
 #include <QVariantMap>
 #include <QtQmlIntegration/qqmlintegration.h>
@@ -181,6 +181,8 @@ public:
     QcStartupHooks *startup() const { return m_startup.get(); }
     // The camera flight of the run (--flight, decision E-1295).
     QcFlightRun *flight() { return &m_flight; }
+    // The camera flights behind the main menu and the credits (decisions E-1668, E-1669).
+    QcSceneryFlight *scenery() { return &m_scenery; }
     // Joining and hosting network games (decision E-251).
     QcMultiplayerController *multiplayer() const { return m_multiplayer.get(); }
     QcPhotoMode *photo() const { return m_photo.get(); }
@@ -322,6 +324,7 @@ private:
     QcRenderBridge m_render;
     QcWorldAtlas m_worldAtlas;
     QcSessionWiring m_wiring;
+    QcSceneryFlight m_scenery;
     QcFrameDriver m_frame;
     QString m_worldDirectory;
 };

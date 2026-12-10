@@ -56,12 +56,14 @@ ApplicationWindow {
         target: root
     }
 
+    // Also behind the main menu while its camera flight shows (decision E-1669).
     WorldView {
         id: worldView
 
         anchors.fill: parent
         visible: root.gameController.phase === GameController.Phase.Playing
                  || root.gameController.phase === GameController.Phase.Loading
+                 || root.gameController.screens.sceneryShown
     }
 
     // The photo mode's key hides it with the crosshair and every overlay (decision E-692); nothing

@@ -49,6 +49,9 @@ public:
 
     // Wires the new session (parts.session) and its mesh scheduler (parts.meshes).
     void connectSession();
+    // The next connectSession() wires a world behind the menu (decision E-1669): no sounds and no
+    // chat of it.
+    void setBackdrop(bool backdrop) { m_backdrop = backdrop; }
 
 signals:
     // The session is in the world (the server placed the player); the world becomes playable once
@@ -88,4 +91,5 @@ private:
     QcSessionParts &m_parts;
     Targets m_targets;
     QcSessionAudio m_audio;
+    bool m_backdrop = false;
 };

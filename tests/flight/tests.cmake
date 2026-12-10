@@ -18,3 +18,6 @@ qc_add_test(test_flight_playback SOURCES flight/test_flight_playback.cpp LIBRARI
 qc_add_test(test_flight_server SOURCES flight/test_flight_server.cpp fixtures/QcServerTestFixture.h fixtures/QcRawClient.h LIBRARIES qc_server TIMEOUT 180)
 qc_add_test(test_flight_track SOURCES flight/test_flight_track.cpp LIBRARIES qc_common qc_base_content)
 qc_add_test(test_flight_view SOURCES flight/test_flight_view.cpp LIBRARIES qc_server qc_app_core qc_worlds qc_base_content TIMEOUT 120)
+# The scenery flights behind the main menu and the credits (E-1666 to E-1669): track format, choice
+# of the track, when the menu's flight runs or pauses, its setting, the run's view and rounds.
+qc_add_test(test_scenery_flight SOURCES flight/test_scenery_flight.cpp LIBRARIES qc_app_core qc_base_content)

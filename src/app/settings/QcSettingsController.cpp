@@ -118,6 +118,7 @@ void QcSettingsController::loadSettings()
     setShowLabels(m_storedSettings.showLabels);
     setPhotoHidesHand(m_storedSettings.photoHidesHand);
     setPauseOnFocusLoss(m_storedSettings.pauseOnFocusLoss);
+    setMenuFlight(m_storedSettings.menuFlight);
     setCameraShake(m_storedSettings.cameraShake);
     m_languageSetting = m_storedSettings.language;
     m_cameraMode = m_storedSettings.cameraMode;
@@ -163,6 +164,7 @@ QcGameSettings QcSettingsController::currentSettings() const
     settings.showLabels = m_showLabels;
     settings.photoHidesHand = m_photoHidesHand;
     settings.pauseOnFocusLoss = m_pauseOnFocusLoss;
+    settings.menuFlight = m_menuFlight;
     settings.cameraShake = m_cameraShake;
     settings.language = m_languageSetting;
     settings.cameraMode = m_cameraMode;
@@ -279,6 +281,11 @@ void QcSettingsController::setPhotoHidesHand(bool hides)
 void QcSettingsController::setPauseOnFocusLoss(bool pause)
 {
     setValue(&QcSettingsController::m_pauseOnFocusLoss, pause);
+}
+
+void QcSettingsController::setMenuFlight(bool shown)
+{
+    setValue(&QcSettingsController::m_menuFlight, shown);
 }
 
 void QcSettingsController::setCameraShake(bool shake)

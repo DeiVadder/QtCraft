@@ -44,9 +44,22 @@ struct QcFlightWaypoint
     QcFlightLook orbit{0.0, 15.0};
 };
 
+/*! \brief Where the game shows a camera flight as scenery besides the benchmark (decision
+    E-1666): behind the main menu or behind the credits. */
+enum class QcFlightScenery : quint8 {
+    /*! Behind the main menu, in an unsaved world of its own (\c {"menu"}). */
+    Menu,
+    /*! Behind the credits, in the world the player waits in (\c {"credits"}). */
+    Credits,
+};
+
 /*! \brief The world a camera flight runs in (flights/<name>.json "world", decision E-1290). */
 struct QcFlightWorld
 {
+    /*! The flight runs in the world the player is in (\c {"current"}, decision E-1667): no world
+        is made for it, generator, version and seed are not used. The credits fly such a track
+        where the player waits; the benchmark and --flight refuse it. */
+    bool current = false;
     /*! The world generator (QcWorldGenerators: "terrain", "flat", "void", "showcase"). */
     QString generator = QStringLiteral("terrain");
     /*! The frozen generator version of the dimension's series (QcGeneratorVersion: overworld,
@@ -88,7 +101,22 @@ struct QcFlightTrack
     QList<QcFlightWaypoint> waypoints;
     /*! Seconds of the track ahead of the figure whose chunks the server loads (decision E-1293). */
     double preloadSeconds = 6.0;
+    /*! Where the game shows the track as scenery (\c {"scenery"}, decision E-1666); none for a
+        track of the benchmark only. */
+    QList<QcFlightScenery> scenery;
 
     /*! Returns the seconds of the whole flight: the time of the last waypoint. */
     [[nodiscard]] double duration() const { return waypoints.isEmpty() ? 0.0 : waypoints.last().time; }
 };
+
+/*! Returns the track of \a flights the game shows as \a scenery: the last one that names it, so
+    that a mod's track takes the place of the base game's (decision E-1666); null when none does. */
+[[nodiscard]] inline const QcFlightTrack *qcSceneryTrack(const QList<QcFlightTrack> &flights, QcFlightScenery scenery)
+{
+    for (auto it = flights.crbegin(); it != flights.crend(); ++it) {
+        if (it->scenery.contains(scenery)) {
+            return &*it;
+        }
+    }
+    return nullptr;
+}

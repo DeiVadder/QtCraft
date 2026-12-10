@@ -7,8 +7,9 @@ import QtQuick.Layouts
 import QtCraft
 
 // The credits after the first way home from the End (decision E-1265): our own short text rising
-// over a dark screen that hides the world. They end by themselves once the last line is gone, or with "Skip" (the
-// button or Esc); the world loads behind them.
+// over a dark screen that hides the world, or over the camera flight of the content's credits track
+// around the End's main island while it shows (decision E-1668). They end by themselves once the
+// last line is gone, or with "Skip" (the button or Esc); the world loads behind them.
 Rectangle {
     id: screen
 
@@ -37,10 +38,10 @@ Rectangle {
         { text: qsTr("Thank you for playing"), size: Ui.type.title, bold: true, accent: false }
     ]
 
-    // Opaque like the main menu: the world loads unseen behind it.
+    // Opaque like the main menu: the world loads unseen behind it; the flight shows through.
     gradient: Gradient {
-        GradientStop { position: 0.0; color: Theme.menuTop }
-        GradientStop { position: 1.0; color: Theme.menuBottom }
+        GradientStop { position: 0.0; color: screen.game.screens.sceneryShown ? Qt.alpha(Theme.menuTop, 0.2) : Theme.menuTop }
+        GradientStop { position: 1.0; color: screen.game.screens.sceneryShown ? Qt.alpha(Theme.menuBottom, 0.45) : Theme.menuBottom }
     }
     focus: visible
     onVisibleChanged: if (visible) forceActiveFocus()

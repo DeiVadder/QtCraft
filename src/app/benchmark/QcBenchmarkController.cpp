@@ -194,8 +194,9 @@ void QcBenchmarkController::refreshTracks()
 {
     QStringList names;
     for (const QcFlightTrack &track : m_parts.library.content().flights()) {
-        // Tracks of a prepared world this game does not have (a mod's) are left out.
-        if (track.world.prepared.isEmpty() || QcBenchmarkWorlds::isKnown(track.world.prepared)) {
+        // Tracks of a prepared world this game does not have (a mod's) are left out, and those of
+        // the world the player is in (the credits', decision E-1667).
+        if (!track.world.current && (track.world.prepared.isEmpty() || QcBenchmarkWorlds::isKnown(track.world.prepared))) {
             names.append(track.name);
         }
     }
@@ -246,7 +247,7 @@ QcStatus QcBenchmarkController::start(const QcBenchmarkRequest &asked)
     }
     const QString name = QcContentNames::qualify(asked.track, u"qtcraft"_s);
     const QcFlightTrack *track = m_parts.library.content().flight(name);
-    if (track == nullptr) {
+    if (track == nullptr || track->world.current) {
         return qcError(tr("There is no camera flight '%1'").arg(asked.track));
     }
     if (!track->world.prepared.isEmpty() && !QcBenchmarkWorlds::isKnown(track->world.prepared)) {

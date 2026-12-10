@@ -4,6 +4,7 @@
 #include "clientcore/camera/QcFlightCamera.h"
 #include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/flight/QcFlightPath.h"
+#include "common/world/QcGeneratorVersion.h"
 #include "fixtures/QcTestUtil.h"
 #include "worldgen/benchmark/QcBenchmarkGenerator.h"
 #include "worldgen/generators/QcWorldGenerators.h"
@@ -11,6 +12,7 @@
 #include <QHash>
 #include <QTest>
 
+#include <array>
 #include <cmath>
 #include <memory>
 
@@ -19,8 +21,10 @@ using namespace Qt::StringLiterals;
 // The camera flights of the base content fly through open air (decisions E-1290, E-1331): at every
 // quarter second the eye of the figure and the camera behind it are in a cell without a solid block
 // or a liquid of the world the track names, generated (fixed generator version and seed, so no
-// random seed: the tracks are the data under test) or prepared. The camera does not move closer at
-// walls (decision E-1294), so a track that grazes a hill shows its inside.
+// random seed: the tracks are the data under test) or prepared; a track of the world the player is in
+// (the credits', decision E-1667) in its dimension as the newest generator makes it for a few seeds.
+// The camera does not move closer at walls (decision E-1294), so a track that grazes a hill shows
+// its inside.
 class TestBenchmarkTracks : public QObject
 {
     Q_OBJECT
@@ -28,8 +32,24 @@ class TestBenchmarkTracks : public QObject
 private:
     std::shared_ptr<const QcContentRegistry> m_content = QcTestUtil::loadContent();
 
-    // The generator of the world of `track`; null for one the game cannot make.
-    std::unique_ptr<QcWorldGenerator> generatorOf(const QcFlightTrack &track) const
+    // The seeds of the worlds a track of the world the player is in is checked in.
+    static constexpr std::array<qint64, 3> currentSeeds{0, 1, 77};
+
+    // The version a track's world is generated with: its own, or for the world the player is in
+    // the newest of its dimension's series.
+    static int versionOf(const QcFlightWorld &world)
+    {
+        if (!world.current) {
+            return world.generatorVersion;
+        }
+        if (world.dimension == u"qtcraft:end"_s) {
+            return QcGeneratorVersion::end.current;
+        }
+        return world.dimension == u"qtcraft:nether"_s ? QcGeneratorVersion::nether.current : QcGeneratorVersion::current;
+    }
+
+    // The generator of the world of `track` with `seed`; null for one the game cannot make.
+    std::unique_ptr<QcWorldGenerator> generatorOf(const QcFlightTrack &track, qint64 seed) const
     {
         const QcFlightWorld &world = track.world;
         if (!world.prepared.isEmpty()) {
@@ -37,9 +57,9 @@ private:
         }
         const QcDimensionDefinition *dimension = m_content->worldgen().dimension(world.dimension);
         if (dimension != nullptr && !dimension->isOverworld()) {
-            return QcWorldGenerators::createDimension(*dimension, m_content, world.seed, world.generatorVersion);
+            return QcWorldGenerators::createDimension(*dimension, m_content, seed, versionOf(world));
         }
-        return QcWorldGenerators::create(world.generator, m_content, world.seed, {}, world.generatorVersion);
+        return QcWorldGenerators::create(world.generator, m_content, seed, {}, versionOf(world));
     }
 
     // The cells of one world, generated chunk by chunk as the track reaches them.
@@ -73,17 +93,25 @@ private slots:
     void theTracksFlyThroughOpenAir_data()
     {
         QTest::addColumn<QString>("name");
+        QTest::addColumn<qint64>("seed");
         for (const QcFlightTrack &track : m_content->flights()) {
-            QTest::addRow("%s", qPrintable(track.name)) << track.name;
+            if (!track.world.current) {
+                QTest::addRow("%s", qPrintable(track.name)) << track.name << track.world.seed;
+                continue;
+            }
+            for (const qint64 seed : currentSeeds) {
+                QTest::addRow("%s seed %lld", qPrintable(track.name), static_cast<long long>(seed)) << track.name << seed;
+            }
         }
     }
 
     void theTracksFlyThroughOpenAir()
     {
         QFETCH(QString, name);
+        QFETCH(qint64, seed);
         const QcFlightTrack *track = m_content->flight(name);
         QVERIFY(track);
-        const std::unique_ptr<QcWorldGenerator> generator = generatorOf(*track);
+        const std::unique_ptr<QcWorldGenerator> generator = generatorOf(*track, seed);
         QVERIFY2(generator, qPrintable(track->world.generator));
         QCOMPARE(generator->warnings(), QStringList());
 

@@ -2058,57 +2058,57 @@ Als Nächstes: %3</translation>
 <context>
     <name>CreditsScreen</name>
     <message>
-        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="24"/>
+        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="25"/>
         <source>The shade dragon has fallen.</source>
         <translation>Der Schattendrache ist gefallen.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="25"/>
+        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="26"/>
         <source>The way home is open, and the End lies open behind you.</source>
         <translation>Der Weg nach Hause ist frei, und das Ende liegt offen hinter dir.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="27"/>
+        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="28"/>
         <source>Made by</source>
         <translation>Gemacht von</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="28"/>
+        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="29"/>
         <source>The QtCraft authors</source>
         <translation>Den Autoren von QtCraft</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="30"/>
+        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="31"/>
         <source>Built with</source>
         <translation>Gebaut mit</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="31"/>
+        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="32"/>
         <source>Qt and C++</source>
         <translation>Qt und C++</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="32"/>
+        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="33"/>
         <source>Textures, sounds and music made by the game itself</source>
         <translation>Texturen, Klänge und Musik, die das Spiel selbst erzeugt</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="34"/>
+        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="35"/>
         <source>Inspired by</source>
         <translation>Inspiriert von</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="35"/>
+        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="36"/>
         <source>The block games that came before</source>
         <translation>Den Blockspielen, die vorher kamen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="37"/>
+        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="38"/>
         <source>Thank you for playing</source>
         <translation>Danke fürs Spielen</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="92"/>
+        <location filename="../src/app/qml/menus/CreditsScreen.qml" line="93"/>
         <source>Skip</source>
         <translation>Überspringen</translation>
     </message>
@@ -3588,6 +3588,16 @@ Als Nächstes: %3</translation>
         <translation>Wenn die Anzeige für ein Bild ausgeblendet ist</translation>
     </message>
     <message>
+        <location filename="../src/app/qml/settings/InterfacePage.qml" line="117"/>
+        <source>Camera flight in the main menu</source>
+        <translation>Kameraflug im Hauptmenü</translation>
+    </message>
+    <message>
+        <location filename="../src/app/qml/settings/InterfacePage.qml" line="118"/>
+        <source>Your figure glides through a world behind the menu, at the frame limit of the menus</source>
+        <translation>Deine Figur gleitet hinter dem Menü durch eine Welt, mit der Bildratengrenze der Menüs</translation>
+    </message>
+    <message>
         <source>Pause</source>
         <translation type="vanished">Pause</translation>
     </message>
@@ -4200,7 +4210,7 @@ Als Nächstes: %3</translation>
         <translation type="vanished">„%1“ endgültig löschen? Das lässt sich nicht rückgängig machen.</translation>
     </message>
     <message>
-        <location filename="../src/app/qml/menus/MainMenu.qml" line="313"/>
+        <location filename="../src/app/qml/menus/MainMenu.qml" line="314"/>
         <source>‹ Main menu</source>
         <translation>‹ Hauptmenü</translation>
     </message>
@@ -6072,12 +6082,12 @@ Als Nächstes: %3</translation>
         <translation>Kein Vergleich</translation>
     </message>
     <message>
-        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="245"/>
+        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="246"/>
         <source>A benchmark runs from the main menu only.</source>
         <translation>Ein Benchmark startet nur aus dem Hauptmenü.</translation>
     </message>
     <message>
-        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="250"/>
+        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="251"/>
         <source>There is no camera flight &apos;%1&apos;</source>
         <translation>Es gibt keinen Kameraflug „%1“</translation>
     </message>
@@ -6086,27 +6096,27 @@ Als Nächstes: %3</translation>
         <translation type="vanished">Der Kameraflug „%1“ braucht eine vorbereitete Welt, die dieses Spiel noch nicht bauen kann</translation>
     </message>
     <message>
-        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="253"/>
+        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="254"/>
         <source>The camera flight &apos;%1&apos; needs the prepared world &apos;%2&apos;, which this game does not have</source>
         <translation>Der Kameraflug „%1“ braucht die vorbereitete Welt „%2“, die dieses Spiel nicht hat</translation>
     </message>
     <message>
-        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="284"/>
+        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="285"/>
         <source>The benchmark drew no frames.</source>
         <translation>Der Benchmark hat keine Bilder gezeichnet.</translation>
     </message>
     <message>
-        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="330"/>
+        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="331"/>
         <source>The result could not be saved: %1</source>
         <translation>Das Ergebnis ließ sich nicht speichern: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="355"/>
+        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="356"/>
         <source>The benchmark was cancelled.</source>
         <translation>Der Benchmark wurde abgebrochen.</translation>
     </message>
     <message>
-        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="361"/>
+        <location filename="../src/app/benchmark/QcBenchmarkController.cpp" line="362"/>
         <source>The benchmark ended with its world.</source>
         <translation>Der Benchmark endete mit seiner Welt.</translation>
     </message>
@@ -6760,25 +6770,25 @@ Als Nächstes: %3</translation>
 <context>
     <name>QcGameController</name>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="390"/>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="451"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="391"/>
+        <location filename="../src/app/session/QcNewWorldSetup.cpp" line="65"/>
         <source>New World</source>
         <translation>Neue Welt</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="413"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="353"/>
         <source>Cannot create the world: unknown world type or game mode</source>
         <translation>Die Welt kann nicht erstellt werden: unbekannter Welttyp oder Spielmodus</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="423"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="363"/>
         <source>Cannot create the world: the game has no world generator version %1</source>
         <translation>Die Welt kann nicht erstellt werden: Das Spiel hat keine Weltgenerator-Version %1</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="436"/>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="446"/>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="456"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="376"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="386"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="396"/>
         <source>Cannot create the world: %1</source>
         <translation>Die Welt kann nicht erstellt werden: %1</translation>
     </message>
@@ -6787,12 +6797,12 @@ Als Nächstes: %3</translation>
         <translation type="vanished">Showcase</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="475"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="415"/>
         <source>World not found</source>
         <translation>Welt nicht gefunden</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="475"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="415"/>
         <source>Cannot load the world: %1</source>
         <translation>Die Welt kann nicht geladen werden: %1</translation>
     </message>
@@ -6849,7 +6859,7 @@ Als Nächstes: %3</translation>
         <translation type="vanished">Welt wird erzeugt …</translation>
     </message>
     <message>
-        <location filename="../src/app/controllers/QcGameController.cpp" line="701"/>
+        <location filename="../src/app/controllers/QcGameController.cpp" line="643"/>
         <source>The world could not be saved: %1</source>
         <translation>Die Welt konnte nicht gespeichert werden: %1</translation>
     </message>

@@ -13,6 +13,7 @@
 #include "app/inventory/QcSlotCursor.h"
 #include "app/multiplayer/QcPlayerList.h"
 #include "app/rendering/QcFramePlan.h"
+#include "app/session/QcNewWorldSetup.h"
 #include "audio/QcAudioEngine.h"
 #include "clientcore/input/QcGamepadSource.h"
 #include "clientcore/meshing/QcMeshScheduler.h"
@@ -26,62 +27,12 @@
 #include "worlds/QcWorldLibrary.h"
 
 #include <QCoreApplication>
-#include <QMetaEnum>
 #include <QQuickWindow>
 
 #include <algorithm>
 #include <cmath>
 
 using namespace Qt::StringLiterals;
-
-namespace {
-
-// The value of `key` in a new world's setup as a whole number, `missing` without the key; none for
-// anything else (a text, a fraction). QML may hand a whole number over as a double.
-std::optional<int> wholeNumberOf(const QVariantMap &setup, const QString &key, int missing)
-{
-    const QVariant given = setup.value(key, missing);
-    const bool integer = given.typeId() == QMetaType::Int || given.typeId() == QMetaType::LongLong;
-    const bool wholeDouble = given.typeId() == QMetaType::Double && given.toDouble() == std::trunc(given.toDouble());
-    return integer || wholeDouble ? std::optional<int>(given.toInt()) : std::nullopt;
-}
-
-// The "generatorVersion" of a new world's setup (decision E-922): a whole number the game has; none
-// for anything else. Without the key the current version.
-std::optional<int> generatorVersionOf(const QVariantMap &setup)
-{
-    const std::optional<int> version = wholeNumberOf(setup, u"generatorVersion"_s, QcGeneratorVersion::current);
-    return version && QcGeneratorVersion::isKnown(*version) ? version : std::nullopt;
-}
-
-// The generator of a new world's "worldType" (WorldLibrary.WorldType); none, with a warning, for
-// a value that is no world type. Without the key a terrain world.
-std::optional<QString> generatorOf(const QVariantMap &setup)
-{
-    using WorldType = QcWorldLibraryController::WorldType;
-    const std::optional<int> value = wholeNumberOf(setup, u"worldType"_s, static_cast<int>(WorldType::Terrain));
-    if (!value || !QMetaEnum::fromType<WorldType>().valueToKey(*value)) {
-        qCWarning(lcGame) << "createWorld: refused the world type" << setup.value(u"worldType"_s) << "(a WorldLibrary.WorldType is needed)";
-        return std::nullopt;
-    }
-    return QString(QcWorldLibraryController::generatorOf(static_cast<WorldType>(*value)));
-}
-
-// The game mode of a new world's "gameMode" (GameMode.Mode); none, with a warning, for a value
-// that is no game mode. Without the key survival.
-std::optional<QcGameMode> gameModeOf(const QVariantMap &setup)
-{
-    const std::optional<int> value = wholeNumberOf(setup, u"gameMode"_s, static_cast<int>(QcGameMode::Survival));
-    const std::optional<QcGameMode> mode = value && *value >= 0 && *value < QcGameModes::count
-                                               ? QcGameModes::fromValue(static_cast<quint8>(*value))
-                                               : std::nullopt;
-    if (!mode) {
-        qCWarning(lcGame) << "createWorld: refused the game mode" << setup.value(u"gameMode"_s) << "(a GameMode.Mode is needed)";
-    }
-    return mode;
-}
-
-} // namespace
 
 QcGameController::QcGameController(QObject *parent)
     : QObject(parent)
@@ -112,6 +63,8 @@ QcGameController::QcGameController(QObject *parent)
     , m_render(m_parts, *m_settings)
     , m_worldAtlas(m_parts, {*m_settings->texturePacks(), m_icons, *m_preview, m_render, *m_hud->heldMap()})
     , m_wiring(m_parts, {*m_audio, *m_hud, *m_player, *m_trade, m_workstations, *m_advancements, m_screens, *m_startup, m_worldAtlas})
+    , m_scenery({m_parts, m_worlds, m_flight, m_screens, *m_settings, *m_library, m_wiring, *m_player}, [this] { beginSession(); },
+                [this] { std::ignore = stopSession(); })
     , m_frame(m_parts, {*m_settings, *m_input, m_gamepad, *m_preview, m_render, *m_hud, *m_benchmark, *m_startup, m_flight}, [this] { return m_screens.playing(); })
 {
     connect(m_handbook.get(), &QcHandbookController::opening, this, [this] {
@@ -295,6 +248,7 @@ void QcGameController::attachWindow(QQuickWindow *window)
     m_parts.window = window;
     m_gamepadUi.setWindow(window);
     m_graphics->setWindow(window);
+    scenery()->setWindow(window);
     afterFrame().setWindow(window);
     if (m_parts.window) {
         connect(m_parts.window, &QQuickWindow::afterAnimating, this, [this] {
@@ -386,29 +340,15 @@ void QcGameController::setLanguage(const QString &language)
 
 void QcGameController::startSingleplayer(const QString &worldName, const QString &seedText, const QVariantMap &setup)
 {
-    QcWorldInfo world;
-    world.name = worldName.trimmed().isEmpty() ? tr("New World") : worldName.trimmed();
-    world.seed = QcWorldLibrary::seedFromText(seedText);
-    world.generator = setup.value(u"generator"_s, u"terrain"_s).toString();
-    world.generatorOptions = setup.value(u"options"_s).toString().trimmed();
-    world.defaultGameMode = QcGameModes::parse(setup.value(u"gameMode"_s).toString()).value_or(QcGameMode::Survival);
-    world.startDimension = setup.value(u"startDimension"_s).toString();
-    // A camera flight names the frozen version of its world (decisions E-1295, E-1335), for
-    // another dimension than the overworld in "dimensionVersions".
-    world.generatorVersion = generatorVersionOf(setup).value_or(QcGeneratorVersion::current);
-    const QVariantMap dimensions = setup.value(u"dimensionVersions"_s).toMap();
-    for (auto it = dimensions.cbegin(); it != dimensions.cend(); ++it) {
-        world.dimensionGeneratorVersions.insert(it.key(), it.value().toInt());
-    }
-    startWorld({}, world, QcLoadingProgress::Kind::NewWorld);
+    startWorld({}, QcNewWorldSetup::unsavedWorld(worldName, seedText, setup), QcLoadingProgress::Kind::NewWorld);
 }
 
 void QcGameController::createWorld(const QString &worldName, const QString &seedText, const QVariantMap &setup)
 {
     QcWorldLibrary::NewWorld world;
     world.keepInventory = setup.value(u"keepInventory"_s, true).toBool();
-    const std::optional<QString> generator = generatorOf(setup);
-    const std::optional<QcGameMode> gameMode = gameModeOf(setup);
+    const std::optional<QString> generator = QcNewWorldSetup::generatorOf(setup);
+    const std::optional<QcGameMode> gameMode = QcNewWorldSetup::gameModeOf(setup);
     if (!generator || !gameMode) {
         setPhase(Phase::Error, tr("Cannot create the world: unknown world type or game mode"));
         return;
@@ -416,7 +356,7 @@ void QcGameController::createWorld(const QString &worldName, const QString &seed
     world.generator = *generator;
     world.gameMode = *gameMode;
     // The menu offers no choice while the game has a single generator version (decision E-922).
-    const std::optional<int> version = generatorVersionOf(setup);
+    const std::optional<int> version = QcNewWorldSetup::generatorVersionOf(setup);
     if (!version) {
         qCWarning(lcGame) << "createWorld: refused the world generator version" << setup.value(u"generatorVersion"_s)
                           << "(a whole number the game has is needed)";
@@ -633,6 +573,7 @@ void QcGameController::connectPhotoMode()
     m_flight.setShowingChanged([this](bool showing) {
         m_photo->holdHudHidden(showing);
         m_benchmark->flightShown(showing);
+        scenery()->flightShown(showing);
     });
     // The notice and the log say where it went or why it failed.
     connect(m_input.get(), &QcGameInput::screenshotRequested, this, [this] { std::ignore = m_photo->takeScreenshot(); });
@@ -656,6 +597,7 @@ void QcGameController::onContentReset()
 QcStatus QcGameController::stopSession()
 {
     QcStatus saved;
+    scenery()->sessionStopped();
     // A draft of the look left open by a screen destroyed with the session is dropped, and a
     // change of the settings still waiting for its save is stored with the session's end.
     m_settings->character()->endDraft();

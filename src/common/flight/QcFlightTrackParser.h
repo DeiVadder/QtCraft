@@ -15,8 +15,10 @@
     QcFlightTrack::maxWaypoints waypoints, a waypoint without time or speed, times that do not
     increase from 0, a position, look or point that is not a list of numbers, values out of their
     range (the view distance up to what a player can set, QcViewDistance), a missing generator
-    version or one that is not frozen in the series of the track's dimension, an unknown
-    weather, a \c {speed} on the first waypoint. */
+    version or one that is not frozen in the series of the track's dimension (a \c {"current"}
+    world names none, decision E-1667), an unknown weather, a \c {speed} on the first waypoint, a
+    \c {"scenery"} other than \c {"menu"} for a world of its own or \c {"credits"} for a
+    \c {"current"} one (decision E-1666). */
 namespace QcFlightTrackParser {
 
 /*! The range of the field of view, in degrees. \qcshared */

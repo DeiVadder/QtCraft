@@ -56,9 +56,12 @@ void QcSessionWiring::connectWorld()
         m_parts.meshes->blockChanged(*m_parts.session->world(), pos, previous, QcMeshScheduler::Priority::Player);
     });
     connect(session, &QcClientSession::ticked, this, &QcSessionWiring::ticked);
-    // After the tick above: the sounds follow the player of this tick.
-    m_audio.connectSession(*session);
-    connect(session, &QcClientSession::chatReceived, &m_targets.hud, &QcHudState::addChatLine);
+    // After the tick above: the sounds follow the player of this tick. A world behind the menu is
+    // silent and keeps no chat (decision E-1669).
+    if (!m_backdrop) {
+        m_audio.connectSession(*session);
+        connect(session, &QcClientSession::chatReceived, &m_targets.hud, &QcHudState::addChatLine);
+    }
     // The boss bars follow what the server tells; a new session starts without the old ones.
     connect(&session->bossBars(), &QcClientBossBars::changed, &m_targets.hud, &QcHudState::updateBossBars);
     m_targets.hud.updateBossBars();

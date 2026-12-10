@@ -183,6 +183,8 @@ target_sources(qc_app_core PRIVATE
     session/QcAfterFrame.h session/QcAfterFrame.cpp
     session/QcFrameDriver.h session/QcFrameDriver.cpp
     session/QcLoadingProgress.h session/QcLoadingProgress.cpp
+    session/QcNewWorldSetup.h session/QcNewWorldSetup.cpp
+    session/QcSceneryFlight.h session/QcSceneryFlight.cpp
     session/QcSessionAudio.h session/QcSessionAudio.cpp
     session/QcSessionParts.h
     session/QcSessionWiring.h session/QcSessionWiring.cpp

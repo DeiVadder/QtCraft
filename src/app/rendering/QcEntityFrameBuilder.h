@@ -19,6 +19,7 @@
 #include "clientcore/figures/QcCapeTracker.h"
 #include "clientcore/maps/QcFramedMapAtlas.h"
 #include "common/geometry/QcBlockPos.h"
+#include "common/inventory/QcEquipment.h"
 #include "common/physics/QcPhysics.h"
 
 #include <QElapsedTimer>
@@ -159,6 +160,9 @@ private:
     void appendStand(QcEntityMesh &mesh, const QcClientEntity &entity, const QcEntityMesher::Placement &placement, const EntityFrame &frame) const;
     // How the local player moves for the cape: its velocity, or the forced pose's movement.
     QcCapeDrive localCapeDrive(const QcEntityPose &pose) const;
+    // What the local player wears, with the first wings of `content` on his back while a scenery
+    // flight asks for them (decision E-1668).
+    [[nodiscard]] QcEquipment localEquipment(const QcContentRegistry &content) const;
     // Seconds since the previous frame's capes (at most QcCapeSwing::maxAdvance).
     double capeFrameSeconds();
     // Share of sky light at a position (0.35 under a roof, 1 in the open); a cheap stand-in for

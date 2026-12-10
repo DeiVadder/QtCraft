@@ -137,19 +137,37 @@ int generatorVersion(QcJsonFieldReader &reader, const QString &dimension)
     return reader.integer(u"version"_s, series.lastFrozen, series.oldest, series.lastFrozen);
 }
 
-QcFlightWorld parseWorld(QcJsonFieldReader &reader)
+// The world `world` is made from: generator, prepared world, version and seed; none of them in the
+// world the player is in (decision E-1667).
+void parseMaking(QcJsonFieldReader &reader, QcFlightWorld &world)
 {
-    reader.warnUnknownKeys({u"generator", u"version", u"seed", u"prepared", u"dimension", u"timeOfDay", u"weather", u"viewDistance"});
-    QcFlightWorld world;
+    if (world.current) {
+        if (reader.json.contains(u"generator"_s) || reader.json.contains(u"prepared"_s) || reader.json.contains(u"version"_s)
+            || reader.json.contains(u"seed"_s)) {
+            reader.fail(u"a 'current' world has no 'generator', 'prepared', 'version' or 'seed'"_s);
+        }
+        return;
+    }
     world.generator = reader.string(u"generator"_s, world.generator);
     world.prepared = reader.string(u"prepared"_s);
-    world.dimension = reader.name(u"dimension"_s, u"qtcraft"_s, world.dimension);
     world.generatorVersion = generatorVersion(reader, world.dimension);
     const double seed = reader.number(u"seed"_s, 0.0, -maxSeed, maxSeed);
     if (seed != std::floor(seed)) {
         reader.fail(u"'seed' must be a whole number"_s);
     }
     world.seed = static_cast<qint64>(seed);
+    if (world.generator.isEmpty() && world.prepared.isEmpty()) {
+        reader.fail(u"needs a 'generator' or a 'prepared' world"_s);
+    }
+}
+
+QcFlightWorld parseWorld(QcJsonFieldReader &reader)
+{
+    reader.warnUnknownKeys({u"current", u"generator", u"version", u"seed", u"prepared", u"dimension", u"timeOfDay", u"weather", u"viewDistance"});
+    QcFlightWorld world;
+    world.current = reader.boolean(u"current"_s, false);
+    world.dimension = reader.name(u"dimension"_s, u"qtcraft"_s, world.dimension);
+    parseMaking(reader, world);
     world.timeOfDay = reader.number(u"timeOfDay"_s, world.timeOfDay, 0.0, 1.0);
     const std::optional<QcWeatherKind> weather = QcWeather::parse(reader.string(u"weather"_s, u"clear"_s));
     if (!weather) {
@@ -158,10 +176,33 @@ QcFlightWorld parseWorld(QcJsonFieldReader &reader)
     world.weather = weather.value_or(QcWeatherKind::Clear);
     // No more than a player can set: the flight shows what the game shows (decision E-1290).
     world.viewDistance = reader.integer(u"viewDistance"_s, world.viewDistance, QcViewDistance::shortest, QcViewDistance::longest);
-    if (world.generator.isEmpty() && world.prepared.isEmpty()) {
-        reader.fail(u"needs a 'generator' or a 'prepared' world"_s);
-    }
     return world;
+}
+
+// Where the game shows the track `json` as scenery (decision E-1666): the menu needs a world of its
+// own, the credits fly where the player waits (decision E-1667).
+QList<QcFlightScenery> parseScenery(const QJsonObject &json, const QcFlightWorld &world, QcJsonFieldReader &reader)
+{
+    QList<QcFlightScenery> scenery;
+    const QJsonValue value = json.value(u"scenery"_s);
+    if (value.isUndefined()) {
+        return scenery;
+    }
+    for (const QJsonValue &entry : value.toArray()) {
+        const QString name = entry.toString();
+        if (name == u"menu"_s && !world.current) {
+            scenery.append(QcFlightScenery::Menu);
+        } else if (name == u"credits"_s && world.current) {
+            scenery.append(QcFlightScenery::Credits);
+        } else {
+            reader.fail(u"'scenery' lists \"menu\" (a world of its own) and \"credits\" (a 'current' world)"_s);
+            break;
+        }
+    }
+    if (!value.isArray()) {
+        reader.fail(u"'scenery' must be a list"_s);
+    }
+    return scenery;
 }
 
 // The waypoints of the track `json`; the reader fails at the first broken one.
@@ -195,7 +236,7 @@ namespace QcFlightTrackParser {
 QcResult<QcFlightTrack> parseFlight(const QJsonObject &json, const QString &packNamespace)
 {
     QcJsonFieldReader reader{json, u"flight"_s, {}};
-    reader.warnUnknownKeys({u"name", u"world", u"preloadSeconds", u"waypoints"});
+    reader.warnUnknownKeys({u"name", u"world", u"preloadSeconds", u"scenery", u"waypoints"});
     QcFlightTrack track;
     track.name = reader.name(u"name"_s, packNamespace);
     if (track.name.isEmpty()) {
@@ -208,6 +249,9 @@ QcResult<QcFlightTrack> parseFlight(const QJsonObject &json, const QString &pack
     }
     reader.nestedObject(u"world"_s, [&track](const QJsonObject &, QcJsonFieldReader &nested) { track.world = parseWorld(nested); });
     track.preloadSeconds = reader.number(u"preloadSeconds"_s, track.preloadSeconds, 0.0, 60.0);
+    if (reader.ok()) {
+        track.scenery = parseScenery(json, track.world, reader);
+    }
     if (reader.ok()) {
         track.waypoints = parseWaypoints(json, reader);
     }

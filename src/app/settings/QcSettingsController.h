@@ -59,6 +59,8 @@ class QcSettingsController : public QObject
     Q_PROPERTY(bool photoHidesHand READ photoHidesHand WRITE setPhotoHidesHand NOTIFY settingsChanged FINAL)
     // A world hosted in the game pauses when the window loses the focus (decision E-877).
     Q_PROPERTY(bool pauseOnFocusLoss READ pauseOnFocusLoss WRITE setPauseOnFocusLoss NOTIFY settingsChanged FINAL)
+    // A camera flight shows behind the main menu (decision E-1669).
+    Q_PROPERTY(bool menuFlight READ menuFlight WRITE setMenuFlight NOTIFY settingsChanged FINAL)
     // Explosions near the player shake the camera (decision E-879).
     Q_PROPERTY(bool cameraShake READ cameraShake WRITE setCameraShake NOTIFY settingsChanged FINAL)
     // "" follows the system language; otherwise a locale name such as "de".
@@ -157,6 +159,8 @@ public:
     void setPhotoHidesHand(bool hides);
     bool pauseOnFocusLoss() const { return m_pauseOnFocusLoss; }
     void setPauseOnFocusLoss(bool pause);
+    bool menuFlight() const { return m_menuFlight; }
+    void setMenuFlight(bool shown);
     bool cameraShake() const { return m_cameraShake; }
     void setCameraShake(bool shake);
     QString language() const { return m_languageSetting; }
@@ -236,6 +240,7 @@ private:
     bool m_showLabels = true;
     bool m_photoHidesHand = true;
     bool m_pauseOnFocusLoss = false;
+    bool m_menuFlight = true;
     bool m_cameraShake = true;
     QString m_languageSetting;
     QcCameraMode m_cameraMode = QcCameraMode::FirstPerson;

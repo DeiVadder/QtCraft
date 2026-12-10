@@ -25,6 +25,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <iterator>
 #include <utility>
 
 using namespace Qt::StringLiterals;
@@ -135,6 +136,21 @@ QcCapeDrive QcEntityFrameBuilder::localCapeDrive(const QcEntityPose &pose) const
         return QcCapeDrive::from(flight() ? flight()->sample.velocity : session.playerMotion().velocity, yaw, pose);
     }
     return m_forcedPose.capeDrive(pose, yaw);
+}
+
+QcEquipment QcEntityFrameBuilder::localEquipment(const QcContentRegistry &content) const
+{
+    QcEquipment worn = m_parts.session->inventoryMirror().equipment();
+    if (!flight() || !flight()->wings) {
+        return worn;
+    }
+    const QList<QcItemDefinition> &items = content.items();
+    const auto wings = std::ranges::find_if(items, [](const QcItemDefinition &item) { return !item.glider.isEmpty(); });
+    if (wings != items.end()) {
+        // Ids count from 1 in the order of the definitions.
+        worn.at(QcEquipmentSlot::Chest) = QcItemStack{static_cast<QcItemId>(std::distance(items.begin(), wings) + 1), 1};
+    }
+    return worn;
 }
 
 double QcEntityFrameBuilder::capeFrameSeconds()
@@ -419,7 +435,7 @@ void QcEntityFrameBuilder::appendLocalPlayer(QcEntityMesh &mesh, const EntityFra
     const QcItemStack &selected = session.inventory().selectedStack();
     QcEntityPose pose = localPose(frame.alpha);
     const std::optional<QcEntityMesher::ItemLook> held = QcFigureLook::glinting(heldLook(selected.isEmpty() ? qcNoItem : selected.item, pose.drawProgress), selected);
-    const QcFigureLook::Dressed dressed = QcFigureLook::armour(frame.content, session.inventoryMirror().equipment(), playerLook(m_settings.character()->appearance()));
+    const QcFigureLook::Dressed dressed = QcFigureLook::armour(frame.content, localEquipment(frame.content), playerLook(m_settings.character()->appearance()));
     QcVec3 feet = flight() ? flight()->feet : qcLerp(session.prediction().previousMotion().position, session.playerMotion().position, frame.alpha);
     double yaw = flight() ? flight()->heading : static_cast<double>(session.intent().yaw);
     if (const std::optional<QcBoatRiders::Drawn> boat = ownBoat(session.prediction().riding().vehicle(), frame.alpha, frame.seconds)) {

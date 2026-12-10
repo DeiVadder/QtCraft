@@ -16,12 +16,62 @@ using namespace Qt::StringLiterals;
 
 void QcFlightRun::configure(const QcFlightTrack &track, std::optional<double> holdSeconds)
 {
+    setScenery(false);
     setTrack(track);
     setHoldSeconds(holdSeconds);
     setReachedEnd(false);
     // A run may fly again (the benchmark from the menu): the next world asks anew.
     ownPlayback().stop();
     setPhase(Phase::Idle);
+}
+
+void QcFlightRun::configureScenery(const QcFlightTrack &track)
+{
+    configure(track, std::nullopt);
+    setScenery(true);
+}
+
+void QcFlightRun::startCredits(const QcFlightTrack &track, quint64 tick)
+{
+    ownCredits().start(QcFlightPath(track), tick, std::nullopt);
+    creditsShowing(true);
+    qCInfo(lcStartup).noquote() << u"Flight %1 behind the credits from tick %2"_s.arg(track.name).arg(tick);
+}
+
+void QcFlightRun::stopCredits()
+{
+    if (!creditsShown()) {
+        return;
+    }
+    ownCredits().stop();
+    creditsShowing(false);
+}
+
+void QcFlightRun::creditsShowing(bool showing) const
+{
+    // The server's flight tells the game itself while it shows.
+    if (phase() != Phase::Flying && m_showingChanged) {
+        m_showingChanged(showing);
+    }
+}
+
+QcCameraMode QcFlightRun::camera(QcCameraMode own) const
+{
+    return scenery() || creditsShown() ? QcCameraMode::Behind : own;
+}
+
+std::optional<QcFlightPlayback::View> QcFlightRun::creditsFrame(quint64 tick, double alpha)
+{
+    std::optional<QcFlightPlayback::View> view = credits().viewAt(tick, alpha, QcCameraMode::Behind);
+    if (view && view->finished) {
+        // Round and round while the credits last.
+        ownCredits().start(*credits().path(), tick, std::nullopt);
+        view = credits().viewAt(tick, alpha, QcCameraMode::Behind);
+    }
+    if (view) {
+        view->wings = true;
+    }
+    return view;
 }
 
 void QcFlightRun::abandon()
@@ -34,6 +84,7 @@ void QcFlightRun::abandon()
 
 void QcFlightRun::clear()
 {
+    setScenery(false);
     ownPlayback().stop();
     setTrack(std::nullopt);
     setHoldSeconds(std::nullopt);
@@ -108,10 +159,13 @@ void QcFlightRun::follow(const QcFlightTrack &flown, const QcMsg::FlightStatus &
 {
     if (phase() == Phase::Asked && flight.starts != m_startsBefore) {
         if (!flight.seconds) {
-            // The server's reply in the chat says why; the run fails like a bad option.
+            // The server's reply in the chat says why; the run fails like a bad option, the menu's
+            // scenery only stays without its flight.
             qCWarning(lcStartup).noquote() << u"Flight %1 refused by the server"_s.arg(flown.name);
             setPhase(Phase::Over);
-            QMetaObject::invokeMethod(qApp, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
+            if (!scenery()) {
+                QMetaObject::invokeMethod(qApp, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
+            }
             return;
         }
         ownPlayback().start(QcFlightPath(flown), tick, holdSeconds());
@@ -124,9 +178,10 @@ void QcFlightRun::follow(const QcFlightTrack &flown, const QcMsg::FlightStatus &
         return;
     }
     if (!flight.seconds) {
-        // The server ended the flight (its end, /flight stop, death, another game mode).
+        // The server ended the flight (its end, /flight stop, death, another game mode); the
+        // menu's scenery starts its next round.
         ownPlayback().stop();
-        setPhase(Phase::Over);
+        setPhase(scenery() ? Phase::Idle : Phase::Over);
         qCInfo(lcStartup).noquote() << u"Flight %1 ended by the server"_s.arg(flown.name);
         return;
     }
@@ -135,6 +190,9 @@ void QcFlightRun::follow(const QcFlightTrack &flown, const QcMsg::FlightStatus &
 
 std::optional<QcFlightPlayback::View> QcFlightRun::frame(const QcMsg::FlightStatus &flight, quint64 tick, double alpha, QcCameraMode mode)
 {
+    if (creditsShown()) {
+        return creditsFrame(tick, alpha);
+    }
     const std::optional<QcFlightTrack> &run = track();
     if (!run) {
         // Without a track the playback never starts.
@@ -145,12 +203,16 @@ std::optional<QcFlightPlayback::View> QcFlightRun::frame(const QcMsg::FlightStat
     follow(flown, flight, tick);
     std::optional<QcFlightPlayback::View> view = ownPlayback().viewAt(tick, alpha, mode);
     if (view && view->finished) {
-        // At the end the camera is the player's again, where the track left him.
+        // At the end the camera is the player's again, where the track left him; the menu's scenery
+        // is idle again and starts anew.
         qCInfo(lcStartup).noquote() << u"Flight %1 finished after %2 s"_s.arg(flown.name).arg(view->sample.seconds);
         setReachedEnd(true);
         ownPlayback().stop();
-        setPhase(Phase::Over);
+        setPhase(scenery() ? Phase::Idle : Phase::Over);
         return std::nullopt;
+    }
+    if (view) {
+        view->wings = scenery();
     }
     return view;
 }

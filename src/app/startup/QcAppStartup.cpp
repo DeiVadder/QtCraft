@@ -200,6 +200,11 @@ void startFlight(QcGameController &game, const QString &asked, const QcAppOption
         refuseRun(u"The camera flight '%1' needs the prepared world '%2', which this game does not have"_s.arg(name, track->world.prepared));
         return;
     }
+    // A track of the world the player is in (decision E-1667) names no world to make.
+    if (track->world.current) {
+        refuseRun(u"The camera flight '%1' flies in the world the player is in and makes none"_s.arg(name));
+        return;
+    }
     std::optional<double> hold;
     if (options.flightAt) {
         bool ok = false;
@@ -248,8 +253,20 @@ void startBenchmark(QcGameController &game, const QString &track, const QcAppOpt
 }
 
 // Audio, the startup script, the benchmark and the world or handbook to open at once.
+// Whether the run shows the flight behind the main menu (decision E-1669): a run of the game, not a
+// scripted one or a test; QTCRAFT_MENU_FLIGHT=1 shows it there too (for pictures), 0 never.
+bool menuFlightAllowed(const QcAppOptions &options, const QcScreenshotHook *screenshot)
+{
+    if (const QString asked = qEnvironmentVariable("QTCRAFT_MENU_FLIGHT"); !asked.isEmpty()) {
+        return asked == u"1"_s;
+    }
+    const bool scripted = screenshot != nullptr || options.play || options.benchmark || options.join || !options.overlays.isEmpty();
+    return !scripted && !qEnvironmentVariableIsSet("QTCRAFT_BENCHMARK");
+}
+
 void startScriptedRun(QcGameController &game, const QcAppOptions &options, QcScreenshotHook *screenshot)
 {
+    game.scenery()->setAllowed(menuFlightAllowed(options, screenshot));
     // Screenshot runs (tests, verification) stay silent unless QTCRAFT_AUDIO=1 asks for sound;
     // QTCRAFT_AUDIO=0 or --no-audio silence any run.
     const QString audioSetting = qEnvironmentVariable("QTCRAFT_AUDIO");

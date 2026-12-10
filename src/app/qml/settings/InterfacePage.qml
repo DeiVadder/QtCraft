@@ -111,5 +111,13 @@ SettingsPage {
             checked: page.game.settings.pauseOnFocusLoss
             onToggled: page.game.settings.pauseOnFocusLoss = checked
         }
+
+        // The camera flight behind the main menu (decision E-1669).
+        SettingSwitch {
+            label: qsTr("Camera flight in the main menu")
+            help: qsTr("Your figure glides through a world behind the menu, at the frame limit of the menus")
+            checked: page.game.settings.menuFlight
+            onToggled: page.game.settings.menuFlight = checked
+        }
     }
 }

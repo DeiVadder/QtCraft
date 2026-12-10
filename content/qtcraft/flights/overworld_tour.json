@@ -2,6 +2,7 @@
     "name": "overworld_tour",
     "world": {"generator": "terrain", "version": 3, "seed": 1, "timeOfDay": 0.12, "weather": "clear", "viewDistance": 12},
     "preloadSeconds": 6,
+    "scenery": ["menu"],
     "waypoints": [
         {"time": 0, "position": [-60, 92, -420], "look": [180, -8], "distance": 5, "orbit": [0, 15]},
         {"time": 14, "position": [-60, 90, -205], "look": [185, -10]},

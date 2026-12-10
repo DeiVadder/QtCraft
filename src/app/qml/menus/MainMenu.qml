@@ -37,9 +37,10 @@ Rectangle {
     signal quitRequested
 
     objectName: "mainMenu"
+    // Lets the camera flight behind the menu through while it shows (decision E-1669).
     gradient: Gradient {
-        GradientStop { position: 0.0; color: Theme.menuTop }
-        GradientStop { position: 1.0; color: Theme.menuBottom }
+        GradientStop { position: 0.0; color: menu.game.screens.sceneryShown ? Qt.alpha(Theme.menuTop, 0.25) : Theme.menuTop }
+        GradientStop { position: 1.0; color: menu.game.screens.sceneryShown ? Qt.alpha(Theme.menuBottom, 0.55) : Theme.menuBottom }
     }
 
     focus: visible

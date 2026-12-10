@@ -1,0 +1,17 @@
+{
+    "name": "credits",
+    "world": {"current": true, "dimension": "qtcraft:end"},
+    "preloadSeconds": 0,
+    "scenery": ["credits"],
+    "waypoints": [
+        {"time": 0, "position": [0, 112, -72], "lookAt": [0, 66, 0], "fov": 70, "distance": 7, "orbit": [0, 18]},
+        {"time": 5, "position": [51, 114, -51], "lookAt": [0, 66, 0]},
+        {"time": 10, "position": [72, 111, 0], "lookAt": [0, 66, 0]},
+        {"time": 15, "position": [51, 115, 51], "lookAt": [0, 66, 0]},
+        {"time": 20, "position": [0, 112, 72], "lookAt": [0, 66, 0]},
+        {"time": 25, "position": [-51, 114, 51], "lookAt": [0, 66, 0]},
+        {"time": 30, "position": [-72, 110, 0], "lookAt": [0, 66, 0]},
+        {"time": 35, "position": [-51, 114, -51], "lookAt": [0, 66, 0]},
+        {"time": 40, "position": [0, 112, -72], "lookAt": [0, 66, 0]}
+    ]
+}

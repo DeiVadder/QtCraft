@@ -268,6 +268,15 @@ void QcScreenState::setStarting(bool starting)
     emit startingChanged();
 }
 
+void QcScreenState::setSceneryShown(bool shown)
+{
+    if (shown == m_sceneryShown) {
+        return;
+    }
+    m_sceneryShown = shown;
+    emit sceneryShownChanged();
+}
+
 void QcScreenState::setInputEnabled(bool enabled)
 {
     if (m_inputEnabled == enabled) {

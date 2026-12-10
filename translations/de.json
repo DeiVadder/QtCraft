@@ -46,6 +46,8 @@
     "Pause": "Pause",
     "Pause when the window loses focus": "Pausieren, wenn das Fenster den Fokus verliert",
     "Opens the pause menu of a single-player world": "Öffnet das Pausenmenü einer Einzelspielerwelt",
+    "Camera flight in the main menu": "Kameraflug im Hauptmenü",
+    "Your figure glides through a world behind the menu, at the frame limit of the menus": "Deine Figur gleitet hinter dem Menü durch eine Welt, mit der Bildratengrenze der Menüs",
     "Back to game": "Zurück zum Spiel",
     "Save world": "Welt speichern",
     "Save and quit to menu": "Speichern und zum Menü",

@@ -34,8 +34,10 @@ public:
 
     /*! \brief What a frame of the flight shows: the track's sample, the figure's feet below its
         eye, the yaw the figure faces along its motion (\c {heading}) and how it glides there
-        (decision E-1297), the camera of the view mode, whether the flight holds at one moment and
-        whether it has reached its end. \qcfields */
+        (decision E-1297), the camera of the view mode, whether the flight holds at one moment,
+        whether it has reached its end and whether the figure wears wings in place of its chest
+        piece (\c {wings}: the scenery of the menu and the credits, decision E-1668; the playback
+        leaves it false). \qcfields */
     struct View
     {
         QcFlightSample sample;
@@ -45,6 +47,7 @@ public:
         QcViewCamera::Placement camera;
         bool held = false;
         bool finished = false;
+        bool wings = false;
     };
 
     /*! Starts \a path at tick \a tick, running or, with \a holdSeconds, held at that moment
