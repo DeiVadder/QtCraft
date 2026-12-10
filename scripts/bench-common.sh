@@ -184,9 +184,7 @@
 . "${QC_SCRIPTS_DIR:-$PROJECT_DIR/scripts}/screen-guard.sh"
 keep_awake
 
-limited() {
-    perl -e 'alarm shift; exec @ARGV or die' "$@"
-}
+. "$PROJECT_DIR/scripts/qc-limited.sh"
 
 CROWD_ITEMS="coal diamond gold_ingot iron_ingot stick raw_porkchop rotten_flesh slimeball wooden_sword stone_sword
 iron_sword diamond_sword wooden_pickaxe stone_pickaxe iron_pickaxe diamond_pickaxe wooden_axe stone_axe iron_axe

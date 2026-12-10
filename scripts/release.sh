@@ -80,9 +80,7 @@ mkdir -p "$TMP_ROOT" || exit 2
 WORK=$(mktemp -d "$TMP_ROOT/qtcraft-release.XXXXXX") || exit 2
 failures=""
 
-limited() {
-    perl -e 'alarm shift; exec @ARGV or die' "$@"
-}
+. "$PROJECT_DIR/scripts/qc-limited.sh"
 
 . "$PROJECT_DIR/scripts/release-common.sh"
 
