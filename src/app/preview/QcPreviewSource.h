@@ -54,6 +54,8 @@ public:
     // null until it is ready, so the first frames of the menu do not wait for it.
     std::shared_ptr<const QcContentRegistry> content();
     std::shared_ptr<const QcTextureAtlas> atlas();
+    // Whether the previews draw from a world's content and atlas (useWorld()), not the menu's.
+    [[nodiscard]] bool inWorld() const { return m_inWorld; }
     // Changes whenever content() or atlas() may have changed.
     quint64 version() const { return m_version; }
 

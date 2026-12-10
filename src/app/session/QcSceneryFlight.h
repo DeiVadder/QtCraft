@@ -9,6 +9,7 @@
 
 #include <functional>
 
+class QcContentRegistry;
 class QcFlightRun;
 class QcPlayerController;
 class QcScreenState;
@@ -16,10 +17,11 @@ class QcSessionWiring;
 class QcSettingsController;
 class QcWorldLibraryController;
 class QcWorldStarter;
+enum class QcFlightScenery : quint8;
 struct QcFlightTrack;
 struct QcSessionParts;
 
-// The camera flights the game shows as scenery (decisions E-1666 to E-1670). Behind the main menu:
+// The camera flights the game shows as scenery (decisions E-1666 to E-1669). Behind the main menu:
 // an unsaved world of the content's menu track (QcFlightScenery::Menu), made from code and data
 // like any new world, in which the server flies the player's own figure on wings along the track,
 // round after round. It runs only in a run of the game that is not scripted (setAllowed()), while
@@ -65,8 +67,16 @@ public:
     // server (QcGameController::stopSession).
     QcSceneryFlight(const Parts &parts, std::function<void()> begin, std::function<void()> end, QObject *parent = nullptr);
 
+    // Whether a run shows the menu's flight: one of the game, not a `scripted` one or a test;
+    // QTCRAFT_MENU_FLIGHT=1 shows it there too (for pictures), 0 never.
+    [[nodiscard]] static bool allowedInRun(bool scripted);
     // What the menu's flight does under `conditions`.
     [[nodiscard]] static State stateFor(const Conditions &conditions);
+    // Whether the game can fly `track` of `content` as scenery (decision E-1666): its generator or
+    // prepared world, or for one in the player's world its dimension, is known.
+    [[nodiscard]] static bool usable(const QcFlightTrack &track, const QcContentRegistry &content);
+    // The track of `content` shown as `scenery`; null without a usable one.
+    [[nodiscard]] static const QcFlightTrack *trackFor(const QcContentRegistry &content, QcFlightScenery scenery);
 
     // Whether the run may show the menu's flight: not in tests and scripted runs (QcAppStartup).
     void setAllowed(bool allowed);
@@ -91,8 +101,12 @@ private:
     // Makes the menu's world of `track` with the session joining it.
     void start(const QcFlightTrack &track);
     // Every tick of a session: the menu's world asks for its flight once it plays, and again after
-    // each round.
+    // each round; a refused flight ends the menu's world.
     void ticked();
+    // The session plays: a pause wished before goes to the server now.
+    void sessionPlaying();
+    // Sends the wished pause to the server of the menu's world once it plays.
+    void sendPause();
     // The credits show or end: their flight plays or stops.
     void creditsChanged();
     // The world shows behind the menu or the credits (QcScreenState::sceneryShown).
@@ -105,6 +119,7 @@ private:
     void setShownOnce(bool shown) { m_shownOnce = shown; }
     [[nodiscard]] bool failed() const { return m_failed; }
     void setFailed(bool failed) { m_failed = failed; }
+    [[nodiscard]] QQuickWindow *window() const { return m_window; }
 
     Parts m_parts; // NOLINT(qc-member-access): references set in the constructor only
     std::function<void()> m_begin;

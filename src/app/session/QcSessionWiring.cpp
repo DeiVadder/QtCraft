@@ -58,7 +58,7 @@ void QcSessionWiring::connectWorld()
     connect(session, &QcClientSession::ticked, this, &QcSessionWiring::ticked);
     // After the tick above: the sounds follow the player of this tick. A world behind the menu is
     // silent and keeps no chat (decision E-1669).
-    if (!m_backdrop) {
+    if (!backdrop()) {
         m_audio.connectSession(*session);
         connect(session, &QcClientSession::chatReceived, &m_targets.hud, &QcHudState::addChatLine);
     }
@@ -245,7 +245,7 @@ void QcSessionWiring::onSessionState(QcClientSession::State state)
 
 void QcSessionWiring::onContentReady()
 {
-    m_targets.atlas.enterWorld();
+    m_targets.atlas.enterWorld(backdrop());
     m_targets.player.useContent();
     m_targets.audio.setContent(m_parts.session->content());
 }

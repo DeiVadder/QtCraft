@@ -49,9 +49,10 @@ public:
 
     // Wires the new session (parts.session) and its mesh scheduler (parts.meshes).
     void connectSession();
-    // The next connectSession() wires a world behind the menu (decision E-1669): no sounds and no
-    // chat of it.
+    // The session is a world behind the menu (decision E-1669), from before connectSession() until
+    // it ends: no sounds and no chat of it, its atlas leaves the menu's icons and previews.
     void setBackdrop(bool backdrop) { m_backdrop = backdrop; }
+    [[nodiscard]] bool backdrop() const { return m_backdrop; }
 
 signals:
     // The session is in the world (the server placed the player); the world becomes playable once

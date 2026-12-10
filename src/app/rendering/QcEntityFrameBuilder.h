@@ -162,7 +162,10 @@ private:
     QcCapeDrive localCapeDrive(const QcEntityPose &pose) const;
     // What the local player wears, with the first wings of `content` on his back while a scenery
     // flight asks for them (decision E-1668).
-    [[nodiscard]] QcEquipment localEquipment(const QcContentRegistry &content) const;
+    [[nodiscard]] QcEquipment localEquipment(const QcContentRegistry &content);
+    // The first wings (glider) of `content`, which a figure of a scenery flight wears (decision
+    // E-1668); none without such an item.
+    [[nodiscard]] std::optional<QcItemId> wingsItem(const QcContentRegistry &content);
     // Seconds since the previous frame's capes (at most QcCapeSwing::maxAdvance).
     double capeFrameSeconds();
     // Share of sky light at a position (0.35 under a roof, 1 in the open); a cheap stand-in for
@@ -208,6 +211,13 @@ private:
     // The map colours come from the atlas; true until worked out for the current one.
     bool m_mapColoursStale = true;
     QElapsedTimer m_capeClock;
+    // The wings item of the content it was looked up in (wingsItem()).
+    struct WingsItem
+    {
+        const QcContentRegistry *content = nullptr;
+        std::optional<QcItemId> item;
+    };
+    WingsItem m_wings; // NOLINT(qc-member-access): read and written only in wingsItem()
     // Vertex and index count of the last entity mesh.
     std::pair<qsizetype, qsizetype> m_entityMeshSize;
 };

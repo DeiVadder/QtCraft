@@ -5,6 +5,7 @@
 #include "app/session/QcSceneryFlight.h"
 #include "clientcore/settings/QcGameSettings.h"
 #include "common/content/registry/QcBaseContent.h"
+#include "common/content/registry/QcContentRegistry.h"
 #include "common/flight/QcFlightTrackParser.h"
 
 #include <QJsonDocument>
@@ -30,6 +31,13 @@ private:
         const QString text = uR"({"name": "scene", "world": %1, %2 "waypoints": [{"time": 0, "position": [0, 80, -60]},
                                {"time": 10, "position": [60, 80, 0]}]})"_s.arg(world, scenery);
         return QcFlightTrackParser::parseFlight(QJsonDocument::fromJson(text.toUtf8()).object(), u"test"_s);
+    }
+
+    // The error of a track that must be refused; empty when it is not.
+    static QString refusal(const QString &world, const QString &scenery)
+    {
+        const QcResult<QcFlightTrack> track = parsed(world, scenery);
+        return track ? QString() : track.error();
     }
 
     static QcFlightTrack named(const QString &name, QList<QcFlightScenery> scenery)
@@ -66,10 +74,13 @@ private slots:
     void theSceneryFitsTheWorld()
     {
         QVERIFY(parsed(uR"({"version": 1})"_s, uR"("scenery": ["menu"],)"_s));
-        QVERIFY(!parsed(uR"({"version": 1})"_s, uR"("scenery": ["credits"],)"_s));
-        QVERIFY(!parsed(uR"({"current": true})"_s, uR"("scenery": ["menu"],)"_s));
-        QVERIFY(!parsed(uR"({"version": 1})"_s, uR"("scenery": ["intro"],)"_s));
-        QVERIFY(!parsed(uR"({"version": 1})"_s, uR"("scenery": "menu",)"_s));
+        const QStringList refused{refusal(uR"({"version": 1})"_s, uR"("scenery": ["credits"],)"_s),
+                                  refusal(uR"({"current": true})"_s, uR"("scenery": ["menu"],)"_s),
+                                  refusal(uR"({"version": 1})"_s, uR"("scenery": ["intro"],)"_s),
+                                  refusal(uR"({"version": 1})"_s, uR"("scenery": "menu",)"_s)};
+        for (const QString &error : refused) {
+            QVERIFY2(error.contains(u"'scenery'"_s), qPrintable(error));
+        }
         const QcResult<QcFlightTrack> plain = parsed(uR"({"version": 1})"_s, {});
         QVERIFY(plain);
         QVERIFY(plain->scenery.isEmpty());
@@ -82,6 +93,54 @@ private slots:
         QCOMPARE(qcSceneryTrack(flights, QcFlightScenery::Menu)->name, u"mod:tour"_s);
         QCOMPARE(qcSceneryTrack(flights, QcFlightScenery::Credits)->name, u"base:end"_s);
         QCOMPARE(qcSceneryTrack(flights.mid(0, 2), QcFlightScenery::Credits), nullptr);
+    }
+
+    // A mod's track the game cannot fly is passed over (decision E-1666).
+    void aTrackTheGameCannotFlyIsPassedOver()
+    {
+        const QcResult<QcBaseContent::Loaded> loaded = QcBaseContent::load();
+        QVERIFY2(loaded.has_value(), qPrintable(loaded ? QString() : loaded.error()));
+        const QcContentRegistry &content = *loaded->registry;
+        const QcFlightTrack *menu = QcSceneryFlight::trackFor(content, QcFlightScenery::Menu);
+        QVERIFY(menu);
+        QVERIFY(QcSceneryFlight::usable(*menu, content));
+
+        QcFlightTrack prepared = *menu;
+        prepared.world.prepared = u"nowhere"_s;
+        QVERIFY(!QcSceneryFlight::usable(prepared, content));
+        prepared.world.prepared = u"horde"_s;
+        QVERIFY(QcSceneryFlight::usable(prepared, content));
+        QcFlightTrack generated = *menu;
+        generated.world.generator = u"nowhere"_s;
+        QVERIFY(!QcSceneryFlight::usable(generated, content));
+        QcFlightTrack current = *QcSceneryFlight::trackFor(content, QcFlightScenery::Credits);
+        QVERIFY(QcSceneryFlight::usable(current, content));
+        current.world.dimension = u"mod:nowhere"_s;
+        QVERIFY(!QcSceneryFlight::usable(current, content));
+
+        // The base game's track stands in for the mod's that cannot be flown.
+        prepared.world.prepared = u"nowhere"_s;
+        prepared.name = u"mod:tour"_s;
+        const QList<QcFlightTrack> flights{*menu, prepared};
+        const QcFlightTrack *shown = qcSceneryTrack(flights, QcFlightScenery::Menu, [&content](const QcFlightTrack &track) {
+            return QcSceneryFlight::usable(track, content);
+        });
+        QVERIFY(shown);
+        QCOMPARE(shown->name, menu->name);
+    }
+
+    // Only a run of the game shows the menu's flight; QTCRAFT_MENU_FLIGHT overrides that.
+    void theMenuFlightIsForRunsOfTheGame()
+    {
+        qunsetenv("QTCRAFT_MENU_FLIGHT");
+        QVERIFY(QcSceneryFlight::allowedInRun(false));
+        QVERIFY(!QcSceneryFlight::allowedInRun(true));
+        qputenv("QTCRAFT_MENU_FLIGHT", "1");
+        QVERIFY(QcSceneryFlight::allowedInRun(true));
+        QVERIFY(QcSceneryFlight::allowedInRun(false));
+        qputenv("QTCRAFT_MENU_FLIGHT", "0");
+        QVERIFY(!QcSceneryFlight::allowedInRun(false));
+        qunsetenv("QTCRAFT_MENU_FLIGHT");
     }
 
     void theBaseContentHasAMenuAndACreditsTrack()

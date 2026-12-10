@@ -137,16 +137,16 @@ int generatorVersion(QcJsonFieldReader &reader, const QString &dimension)
     return reader.integer(u"version"_s, series.lastFrozen, series.oldest, series.lastFrozen);
 }
 
-// The world `world` is made from: generator, prepared world, version and seed; none of them in the
-// world the player is in (decision E-1667).
-void parseMaking(QcJsonFieldReader &reader, QcFlightWorld &world)
+// `world` with what it is made from: generator, prepared world, version and seed; none of them in
+// the world the player is in (decision E-1667).
+QcFlightWorld parseMaking(QcJsonFieldReader &reader, QcFlightWorld world)
 {
     if (world.current) {
         if (reader.json.contains(u"generator"_s) || reader.json.contains(u"prepared"_s) || reader.json.contains(u"version"_s)
             || reader.json.contains(u"seed"_s)) {
             reader.fail(u"a 'current' world has no 'generator', 'prepared', 'version' or 'seed'"_s);
         }
-        return;
+        return world;
     }
     world.generator = reader.string(u"generator"_s, world.generator);
     world.prepared = reader.string(u"prepared"_s);
@@ -159,6 +159,7 @@ void parseMaking(QcJsonFieldReader &reader, QcFlightWorld &world)
     if (world.generator.isEmpty() && world.prepared.isEmpty()) {
         reader.fail(u"needs a 'generator' or a 'prepared' world"_s);
     }
+    return world;
 }
 
 QcFlightWorld parseWorld(QcJsonFieldReader &reader)
@@ -167,7 +168,7 @@ QcFlightWorld parseWorld(QcJsonFieldReader &reader)
     QcFlightWorld world;
     world.current = reader.boolean(u"current"_s, false);
     world.dimension = reader.name(u"dimension"_s, u"qtcraft"_s, world.dimension);
-    parseMaking(reader, world);
+    world = parseMaking(reader, world);
     world.timeOfDay = reader.number(u"timeOfDay"_s, world.timeOfDay, 0.0, 1.0);
     const std::optional<QcWeatherKind> weather = QcWeather::parse(reader.string(u"weather"_s, u"clear"_s));
     if (!weather) {

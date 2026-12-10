@@ -54,7 +54,7 @@ void QcPreviewSource::useMenu()
 
 void QcPreviewSource::ensureMenuAtlas()
 {
-    if (m_inWorld || m_menuGeneration == m_library.contentGeneration()) {
+    if (inWorld() || m_menuGeneration == m_library.contentGeneration()) {
         return;
     }
 
@@ -96,7 +96,7 @@ void QcPreviewSource::onMenuAtlasBuilt()
 
     // Built for content that is no longer shown (a world started, mods switched, a newer build
     // started): dropped.
-    if (!latest || m_inWorld || !m_pendingContent || m_menuGeneration != m_library.contentGeneration()) {
+    if (!latest || inWorld() || !m_pendingContent || m_menuGeneration != m_library.contentGeneration()) {
         return;
     }
 

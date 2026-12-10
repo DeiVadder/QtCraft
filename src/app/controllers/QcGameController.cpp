@@ -34,6 +34,17 @@
 
 using namespace Qt::StringLiterals;
 
+namespace {
+
+// Whether the player is in a world: the world behind the main menu (decision E-1669) is not one,
+// the menu's icons, previews and sounds stay the menu's then.
+bool inWorld(const QcSessionParts &parts, const QcSceneryFlight &scenery)
+{
+    return parts.session && !scenery.running();
+}
+
+} // namespace
+
 QcGameController::QcGameController(QObject *parent)
     : QObject(parent)
     , m_screens(m_parts)
@@ -104,7 +115,7 @@ QcGameController::QcGameController(QObject *parent)
                 m_worldAtlas.apply(atlas, materials);
             });
     connect(m_settings->texturePacks(), &QcTexturePackController::stackChanged, this, [this] {
-        if (!m_parts.session) {
+        if (!inWorld(m_parts, *scenery())) {
             m_icons.invalidate();
             m_preview->useMenu();
         }
@@ -293,7 +304,7 @@ void QcGameController::startAudio(bool enabled)
     m_audio->music().director().setSituation(QcMusicDirector::menu());
     // Without an output (audio off or no device) the music's timer stays off.
     m_audio->setMusicEnabled(m_audio->isActive());
-    if (m_audio->isActive() && !m_parts.session) {
+    if (m_audio->isActive() && !inWorld(m_parts, *scenery())) {
         // Menu clicks come from the content as well; the base game and mods are loaded once here.
         m_library->content();
         m_audio->setContent(m_library->loadedContent());
@@ -587,7 +598,7 @@ void QcGameController::connectPhotoMode()
 
 void QcGameController::onContentReset()
 {
-    if (!m_parts.session) {
+    if (!inWorld(m_parts, *scenery())) {
         m_icons.invalidate();
         m_preview->useMenu();
     }

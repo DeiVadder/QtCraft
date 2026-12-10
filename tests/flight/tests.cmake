@@ -21,3 +21,6 @@ qc_add_test(test_flight_view SOURCES flight/test_flight_view.cpp LIBRARIES qc_se
 # The scenery flights behind the main menu and the credits (E-1666 to E-1669): track format, choice
 # of the track, when the menu's flight runs or pauses, its setting, the run's view and rounds.
 qc_add_test(test_scenery_flight SOURCES flight/test_scenery_flight.cpp LIBRARIES qc_app_core qc_base_content)
+# The world behind the main menu in the game: it starts without the audio's content and leaves the
+# menu's previews their atlas, also when the texture packs change (E-1669).
+qc_add_test(test_scenery_menu SOURCES flight/test_scenery_menu.cpp LIBRARIES qc_app_qml qc_worlds qc_base_content TIMEOUT 180)

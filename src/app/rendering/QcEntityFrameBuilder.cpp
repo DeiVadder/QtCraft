@@ -25,7 +25,6 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
-#include <iterator>
 #include <utility>
 
 using namespace Qt::StringLiterals;
@@ -138,19 +137,27 @@ QcCapeDrive QcEntityFrameBuilder::localCapeDrive(const QcEntityPose &pose) const
     return m_forcedPose.capeDrive(pose, yaw);
 }
 
-QcEquipment QcEntityFrameBuilder::localEquipment(const QcContentRegistry &content) const
+QcEquipment QcEntityFrameBuilder::localEquipment(const QcContentRegistry &content)
 {
     QcEquipment worn = m_parts.session->inventoryMirror().equipment();
     if (!flight() || !flight()->wings) {
         return worn;
     }
-    const QList<QcItemDefinition> &items = content.items();
-    const auto wings = std::ranges::find_if(items, [](const QcItemDefinition &item) { return !item.glider.isEmpty(); });
-    if (wings != items.end()) {
-        // Ids count from 1 in the order of the definitions.
-        worn.at(QcEquipmentSlot::Chest) = QcItemStack{static_cast<QcItemId>(std::distance(items.begin(), wings) + 1), 1};
+    if (const std::optional<QcItemId> wings = wingsItem(content)) {
+        worn.at(QcEquipmentSlot::Chest) = QcItemStack{*wings, 1};
     }
     return worn;
+}
+
+std::optional<QcItemId> QcEntityFrameBuilder::wingsItem(const QcContentRegistry &content)
+{
+    // Looked up once per content, not in every frame.
+    if (m_wings.content != &content) {
+        const QList<QcItemDefinition> &items = content.items();
+        const auto wings = std::ranges::find_if(items, [](const QcItemDefinition &item) { return !item.glider.isEmpty(); });
+        m_wings = {.content = &content, .item = wings != items.end() ? content.itemId(wings->name) : std::nullopt};
+    }
+    return m_wings.item;
 }
 
 double QcEntityFrameBuilder::capeFrameSeconds()

@@ -137,6 +137,63 @@ private slots:
         // A later report of the server starts nothing again.
         QVERIFY(!frame(QcCameraMode::Behind));
     }
+
+    // The menu's scenery (decision E-1669): the figure flies on wings; when the server ends the
+    // flight the run is ready for the next round instead of over.
+    void theSceneryIsReadyAgainWhenTheServerEndsIt()
+    {
+        const QcFlightTrack *track = m_content->flight(u"qtcraft:overworld_tour"_s);
+        QVERIFY(track);
+        session().sendChat(u"/gamemode creative"_s);
+        QTRY_VERIFY_WITH_TIMEOUT(session().gameMode().rules().mayFly, timeoutMs);
+
+        m_run.configureScenery(*track);
+        m_run.worldPlaying(session());
+        std::optional<QcFlightPlayback::View> flight;
+        QVERIFY(QTest::qWaitFor([&] { return (flight = frame(QcCameraMode::FirstPerson)).has_value(); }, timeoutMs));
+        QVERIFY(flight->wings);
+        QCOMPARE(m_run.camera(QcCameraMode::FirstPerson), QcCameraMode::Behind);
+
+        session().sendChat(u"/flight stop"_s);
+        QVERIFY(QTest::qWaitFor([&] { return !frame(QcCameraMode::FirstPerson) && m_run.phase() == QcFlightRun::Phase::Idle; }, timeoutMs));
+        QVERIFY(m_run.scenery());
+    }
+
+    // At the end of its track the scenery's run is ready again too: a track of one second here,
+    // while the server flies the whole tour.
+    void theSceneryIsReadyAgainAtTheEndOfItsTrack()
+    {
+        const QcFlightTrack *tour = m_content->flight(u"qtcraft:overworld_tour"_s);
+        QVERIFY(tour);
+        QcFlightTrack shortTrack = *tour;
+        shortTrack.waypoints = tour->waypoints.mid(0, 2);
+        shortTrack.waypoints[1].time = 1.0;
+
+        m_run.configureScenery(shortTrack);
+        m_run.worldPlaying(session());
+        QVERIFY(QTest::qWaitFor([&] { return frame(QcCameraMode::FirstPerson).has_value(); }, timeoutMs));
+        QVERIFY(QTest::qWaitFor([&] { return !frame(QcCameraMode::FirstPerson) && m_run.phase() == QcFlightRun::Phase::Idle; }, timeoutMs));
+        QVERIFY(m_run.reachedEnd());
+        session().sendChat(u"/flight stop"_s);
+        QTRY_VERIFY_WITH_TIMEOUT(!session().prediction().flight().seconds, timeoutMs);
+    }
+
+    // A flight the server refuses (a game mode that does not fly) leaves the scenery's run over,
+    // which ends the menu's world (QcSceneryFlight); the game goes on.
+    void aRefusedSceneryIsOver()
+    {
+        const QcFlightTrack *track = m_content->flight(u"qtcraft:overworld_tour"_s);
+        QVERIFY(track);
+        session().sendChat(u"/gamemode survival"_s);
+        QTRY_VERIFY_WITH_TIMEOUT(!session().gameMode().rules().mayFly, timeoutMs);
+
+        m_run.configureScenery(*track);
+        m_run.worldPlaying(session());
+        QCOMPARE(m_run.phase(), QcFlightRun::Phase::Asked);
+        QVERIFY(QTest::qWaitFor([&] { return !frame(QcCameraMode::FirstPerson) && m_run.phase() == QcFlightRun::Phase::Over; }, timeoutMs));
+        QVERIFY(m_run.scenery());
+        QVERIFY(!m_run.reachedEnd());
+    }
 };
 
 QTEST_MAIN(TestFlightView)

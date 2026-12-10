@@ -41,8 +41,9 @@ public:
     Q_DISABLE_COPY_MOVE(QcWorldAtlas)
 
     // The content of the session arrived: builds the atlas of the active texture packs for it and
-    // draws the world with it.
-    void enterWorld();
+    // draws the world with it. A world behind the menu (`backdrop`, decision E-1669) leaves the
+    // item icons, character previews and maps to the menu.
+    void enterWorld(bool backdrop);
     // Draws the world, the item icons, the character previews and maps with `atlas`, the realistic
     // mode with its `materials` (null without them). Only the maps change for the atlas drawn
     // already; they are handed to the world view, not kept (decision E-912).
@@ -55,9 +56,12 @@ private:
     // The atlas the world is drawn with (null without a world).
     [[nodiscard]] const std::shared_ptr<const QcTextureAtlas> &atlas() const { return m_atlas; }
     void setAtlas(std::shared_ptr<const QcTextureAtlas> atlas) { m_atlas = std::move(atlas); }
+    [[nodiscard]] bool backdrop() const { return m_backdrop; }
+    void setBackdrop(bool backdrop) { m_backdrop = backdrop; }
 
     QcSessionParts &m_parts;
     Targets m_targets;
     std::shared_ptr<const QcTextureAtlas> m_atlas;
     std::shared_ptr<const QcBlockRenderTable> m_renderTable;
+    bool m_backdrop = false;
 };

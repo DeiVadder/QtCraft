@@ -27,8 +27,9 @@ QcWorldAtlas::QcWorldAtlas(QcSessionParts &parts, const Targets &targets)
 
 QcWorldAtlas::~QcWorldAtlas() = default;
 
-void QcWorldAtlas::enterWorld()
+void QcWorldAtlas::enterWorld(bool backdrop)
 {
+    setBackdrop(backdrop);
     const std::shared_ptr<const QcTextureAtlas> atlas = m_targets.texturePacks.enterWorld(m_parts.session->content());
     const QStringList problems = atlas->problems();
     for (const QString &problem : problems) {
@@ -64,10 +65,13 @@ void QcWorldAtlas::apply(const std::shared_ptr<const QcTextureAtlas> &atlas, std
     }
     setAtlas(atlas);
     m_targets.render.setAtlas(atlas, m_renderTable);
-    m_targets.preview.useWorld(m_parts.session->content(), atlas);
     const qint64 iconsStart = timer.nsecsElapsed();
-    m_targets.icons.draw(content, *atlas, m_renderTable.get());
-    m_targets.heldMap.useAtlas(content, *atlas);
+    // Behind the menu the menu's icons and previews stay (decision E-1669).
+    if (!backdrop()) {
+        m_targets.preview.useWorld(m_parts.session->content(), atlas);
+        m_targets.icons.draw(content, *atlas, m_renderTable.get());
+        m_targets.heldMap.useAtlas(content, *atlas);
+    }
     const qint64 iconsNs = timer.nsecsElapsed() - iconsStart;
     if (m_parts.view) {
         m_parts.view->setAtlas(atlas->levels(), atlas->animationMap(), atlas->animationCycleTicks());
@@ -82,6 +86,7 @@ void QcWorldAtlas::leaveWorld()
 {
     m_targets.texturePacks.leaveWorld();
     setAtlas(nullptr);
+    setBackdrop(false);
     m_renderTable.reset();
     m_targets.render.setAtlas(nullptr, nullptr);
 }

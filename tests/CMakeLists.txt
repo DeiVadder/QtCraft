@@ -59,7 +59,7 @@ set(qc_concurrency_tests
     app_offscreen_world_screenshot app_offscreen_view_hidden_keeps_sections test_chunk_store test_generated_chunks test_version_map test_generator_switch test_generator_upgrade test_generator_blend test_chunk_unloading test_chunk_tools
     test_explore_measure test_scenario_measure test_server_light test_session_tick test_session_thread test_section_snapshots
     test_block_prediction test_block_prediction_measure test_air_swing test_session_audio test_world_map_preview test_world_map_nether test_web_handbook
-    test_music_player test_flight_server test_flight_view app_offscreen_flight_screenshot app_offscreen_benchmark)
+    test_music_player test_flight_server test_flight_view test_scenery_menu app_offscreen_flight_screenshot app_offscreen_benchmark)
 set_tests_properties(${qc_concurrency_tests} PROPERTIES LABELS concurrency)
 
 # Parallel runs (`ctest -j`, decision E-380): every test has its own data directory, ports are

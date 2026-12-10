@@ -17,6 +17,8 @@
 #include "clientcore/session/QcClientSession.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/flight/QcFlightTrack.h"
+#include "worldgen/benchmark/QcBenchmarkWorlds.h"
+#include "worldgen/generators/QcWorldGenerators.h"
 #include "worlds/QcLocalServerHost.h"
 
 #include <QTimer>
@@ -43,7 +45,30 @@ QcSceneryFlight::QcSceneryFlight(const Parts &parts, std::function<void()> begin
         scheduleUpdate();
     });
     connect(&m_parts.wiring, &QcSessionWiring::ticked, this, &QcSceneryFlight::ticked);
+    connect(&m_parts.wiring, &QcSessionWiring::playing, this, &QcSceneryFlight::sessionPlaying);
     connect(&m_parts.player, &QcPlayerController::creditsChanged, this, &QcSceneryFlight::creditsChanged);
+}
+
+bool QcSceneryFlight::allowedInRun(bool scripted)
+{
+    if (const QString asked = qEnvironmentVariable("QTCRAFT_MENU_FLIGHT"); !asked.isEmpty()) {
+        return asked == u"1"_s;
+    }
+    return !scripted;
+}
+
+bool QcSceneryFlight::usable(const QcFlightTrack &track, const QcContentRegistry &content)
+{
+    const QcFlightWorld &world = track.world;
+    if (world.current) {
+        return content.worldgen().dimension(world.dimension) != nullptr;
+    }
+    return world.prepared.isEmpty() ? QcWorldGenerators::isKnown(world.generator) : QcBenchmarkWorlds::isKnown(world.prepared);
+}
+
+const QcFlightTrack *QcSceneryFlight::trackFor(const QcContentRegistry &content, QcFlightScenery scenery)
+{
+    return qcSceneryTrack(content.flights(), scenery, [&content](const QcFlightTrack &track) { return usable(track, content); });
 }
 
 QcSceneryFlight::State QcSceneryFlight::stateFor(const Conditions &conditions)
@@ -66,8 +91,8 @@ void QcSceneryFlight::setAllowed(bool allowed)
 
 void QcSceneryFlight::setWindow(QQuickWindow *window)
 {
-    if (m_window) {
-        disconnect(m_window, nullptr, this, nullptr);
+    if (this->window()) {
+        disconnect(this->window(), nullptr, this, nullptr);
     }
     m_window = window;
     if (window) {
@@ -78,21 +103,21 @@ void QcSceneryFlight::setWindow(QQuickWindow *window)
 
 QcSceneryFlight::Conditions QcSceneryFlight::conditions() const
 {
-    const QWindow::Visibility visibility = m_window ? m_window->visibility() : QWindow::Windowed;
-    return {.allowed = allowed(),
-            .enabled = m_parts.settings.menuFlight(),
-            .inMenu = m_parts.screens.phase() == QcScreenState::Phase::Menu && !m_parts.screens.starting(),
-            .hasTrack = menuTrack() != nullptr,
-            .windowVisible = visibility != QWindow::Minimized && visibility != QWindow::Hidden};
+    const QWindow::Visibility visibility = window() ? window()->visibility() : QWindow::Windowed;
+    Conditions now{.allowed = allowed(),
+                   .enabled = m_parts.settings.menuFlight(),
+                   .inMenu = m_parts.screens.phase() == QcScreenState::Phase::Menu && !m_parts.screens.starting(),
+                   .hasTrack = false,
+                   .windowVisible = visibility != QWindow::Minimized && visibility != QWindow::Hidden};
+    // Only then the content is asked for: it is loaded here if nothing loaded it yet (a run
+    // without audio).
+    now.hasTrack = now.allowed && now.enabled && now.inMenu && menuTrack() != nullptr;
+    return now;
 }
 
 const QcFlightTrack *QcSceneryFlight::menuTrack() const
 {
-    // Not before the game's start has loaded the content: asking would load it here.
-    if (!allowed() || !m_parts.library.loadedContent()) {
-        return nullptr;
-    }
-    return qcSceneryTrack(m_parts.library.loadedContent()->flights(), QcFlightScenery::Menu);
+    return trackFor(m_parts.library.content(), QcFlightScenery::Menu);
 }
 
 void QcSceneryFlight::scheduleUpdate()
@@ -110,17 +135,20 @@ void QcSceneryFlight::scheduleUpdate()
 void QcSceneryFlight::update()
 {
     const State state = stateFor(conditions());
-    if (state == State::Off) {
+    if (state == State::Off || failed()) {
         if (running()) {
             m_end();
         }
         return;
     }
-    // Only from a menu without a world: a server being joined keeps its session elsewhere.
-    if (!running() && !failed() && !m_parts.session.session) {
+    // Only from a menu without a world (a server being joined keeps its session elsewhere), and
+    // not while the window is hidden.
+    if (!running() && state == State::Running && !m_parts.session.session) {
         start(*menuTrack());
     }
-    setPaused(state == State::Paused);
+    if (running()) {
+        setPaused(state == State::Paused);
+    }
 }
 
 void QcSceneryFlight::start(const QcFlightTrack &track)
@@ -140,10 +168,9 @@ void QcSceneryFlight::start(const QcFlightTrack &track)
     parts.server = std::move(*server);
     parts.session = std::make_unique<QcClientSession>(parts.server->connectClient(), u"Player"_s);
     parts.session->setAppearance(m_parts.settings.character()->appearance());
-    // The menu's world is silent and keeps no chat (decision E-1669).
+    // The menu's world is silent, keeps no chat and leaves the menu's icons (decision E-1669).
     m_parts.wiring.setBackdrop(true);
     m_begin();
-    m_parts.wiring.setBackdrop(false);
     parts.session->start();
     setRunning(true);
     qCInfo(lcGame).noquote() << u"Menu flight %1 starts"_s.arg(track.name);
@@ -152,8 +179,32 @@ void QcSceneryFlight::start(const QcFlightTrack &track)
 void QcSceneryFlight::ticked()
 {
     const QcClientSession *session = m_parts.session.session.get();
-    if (running() && session && session->state() == QcClientSession::State::Playing && m_parts.flight.phase() == QcFlightRun::Phase::Idle) {
+    if (!running() || !session || session->state() != QcClientSession::State::Playing) {
+        return;
+    }
+    if (m_parts.flight.phase() == QcFlightRun::Phase::Idle) {
         m_parts.flight.worldPlaying(*m_parts.session.session);
+    } else if (m_parts.flight.phase() == QcFlightRun::Phase::Over && !failed()) {
+        // The server refused the flight: the world would only tick unseen. Ended outside the
+        // session's own signal; not tried again until the content changes.
+        qCWarning(lcGame).noquote() << u"Menu flight refused by the server; its world ends"_s;
+        setFailed(true);
+        scheduleUpdate();
+    }
+}
+
+void QcSceneryFlight::sessionPlaying()
+{
+    if (paused()) {
+        sendPause();
+    }
+}
+
+void QcSceneryFlight::sendPause()
+{
+    const QcClientSession *session = m_parts.session.session.get();
+    if (running() && session && session->state() == QcClientSession::State::Playing) {
+        m_parts.session.session->requestPause(paused());
     }
 }
 
@@ -166,7 +217,7 @@ void QcSceneryFlight::creditsChanged()
     }
     // The game's own tracks: a server sends none (decision E-1290). Only where the player waits.
     const std::shared_ptr<const QcContentRegistry> content = m_parts.library.loadedContent();
-    const QcFlightTrack *track = content ? qcSceneryTrack(content->flights(), QcFlightScenery::Credits) : nullptr;
+    const QcFlightTrack *track = content ? trackFor(*content, QcFlightScenery::Credits) : nullptr;
     if (track && track->world.dimension == session->worldMirror().dimension().name) {
         m_parts.flight.startCredits(*track, session->tickCount());
     }
@@ -182,9 +233,10 @@ void QcSceneryFlight::sessionStopped()
     if (m_parts.flight.scenery()) {
         m_parts.flight.clear();
     }
-    m_paused = false;
+    m_parts.wiring.setBackdrop(false);
     setShownOnce(false);
     setRunning(false);
+    setPaused(false);
 }
 
 void QcSceneryFlight::flightShown(bool showing)
@@ -209,9 +261,9 @@ void QcSceneryFlight::setRunning(bool running)
 void QcSceneryFlight::setPaused(bool paused)
 {
     // The same value again changes nothing.
-    if (paused == this->paused() || !m_parts.session.session) {
+    if (paused == this->paused()) {
         return;
     }
     m_paused = paused;
-    m_parts.session.session->requestPause(paused);
+    sendPause();
 }

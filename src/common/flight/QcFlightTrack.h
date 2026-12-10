@@ -9,6 +9,7 @@
 #include <QList>
 #include <QString>
 
+#include <functional>
 #include <optional>
 
 /*! \brief A view direction in degrees (decision E-1290): \c {yaw} about the vertical (0 looks
@@ -109,12 +110,14 @@ struct QcFlightTrack
     [[nodiscard]] double duration() const { return waypoints.isEmpty() ? 0.0 : waypoints.last().time; }
 };
 
-/*! Returns the track of \a flights the game shows as \a scenery: the last one that names it, so
-    that a mod's track takes the place of the base game's (decision E-1666); null when none does. */
-[[nodiscard]] inline const QcFlightTrack *qcSceneryTrack(const QList<QcFlightTrack> &flights, QcFlightScenery scenery)
+/*! Returns the track of \a flights the game shows as \a scenery: the last one that names it and
+    that \a usable accepts (all without it), so that a mod's track takes the place of the base
+    game's and one the game cannot fly is passed over (decision E-1666); null when none does. */
+[[nodiscard]] inline const QcFlightTrack *qcSceneryTrack(const QList<QcFlightTrack> &flights, QcFlightScenery scenery,
+                                                         const std::function<bool(const QcFlightTrack &)> &usable = {})
 {
     for (auto it = flights.crbegin(); it != flights.crend(); ++it) {
-        if (it->scenery.contains(scenery)) {
+        if (it->scenery.contains(scenery) && (!usable || usable(*it))) {
             return &*it;
         }
     }
