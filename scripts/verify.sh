@@ -87,6 +87,7 @@
 # QC_BUILD_LIMIT bounds each build step (seconds, default 3600: a near-full debug rebuild after a change
 # to a widely included header takes more than 20 min with 4 jobs under load). A step that runs out of
 # time ends with its whole process group (cmake and ninja), and the tests of that preset are skipped.
+# QC_TEST_LIMIT bounds each ctest phase (seconds, default 3600; three times that under ASan or TSan).
 # Usage: scripts/verify.sh [--quick|--full|--tsan-concurrent] [--changed] [--defer-timing] [--tests <regex>] [--sanitizers asan|tsan]
 #                          [--all-tsan] [--full-analysis] [--release] [--dry-run] [--seed-green <commit>] [screenshot.png]
 # The smoke screenshot defaults to $TMPDIR/qtcraft-smoke-<checkout>.png: one name per worktree, so runs

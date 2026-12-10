@@ -105,6 +105,16 @@ timing_tests() {
         python3 -c 'import json, sys; print(" ".join(t["name"] for t in json.load(sys.stdin).get("tests", [])))'
 }
 
+# Seconds one ctest phase of preset $1 may take: QC_TEST_LIMIT (default 3600) for debug and
+# release, three times that under a sanitizer (a TSan phase over all tests runs well past an hour).
+test_limit() {
+    limit=${QC_TEST_LIMIT:-3600}
+    case $1 in
+    asan | tsan) echo $((limit * 3)) ;;
+    *) echo "$limit" ;;
+    esac
+}
+
 # Phase 1: every selected test except the timing tests. Arguments: preset, JUnit report, filters.
 run_main_phase() {
     preset=$1
@@ -112,7 +122,7 @@ run_main_phase() {
     shift 2
     quiet_pause "test phase 1 of $preset"
     echo "-- test phase 1: all but timing tests, $TEST_JOBS jobs"
-    limited 3600 ctest --preset "$preset" --parallel "$TEST_JOBS" --no-tests=ignore "$@" \
+    limited "$(test_limit "$preset")" ctest --preset "$preset" --parallel "$TEST_JOBS" --no-tests=ignore "$@" \
         -LE "$TIMING_LABEL" --output-junit "$report"
 }
 
@@ -171,7 +181,7 @@ run_timing_phase() {
     fi
 
     machine_loud=0
-    limited 3600 ctest --preset "$preset" --parallel "$TIMING_JOBS" --no-tests=ignore "$@" \
+    limited "$(test_limit "$preset")" ctest --preset "$preset" --parallel "$TIMING_JOBS" --no-tests=ignore "$@" \
         -L "$TIMING_LABEL" --output-junit "$report"
     # Its own name: sh has no local variables, and run_tests keeps phase 1's result in `status`.
     timing_status=$?
