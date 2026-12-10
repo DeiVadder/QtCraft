@@ -3034,3 +3034,18 @@ Release-Builds ohne Fenster, `scripts/bench-headless.sh` mit 60 Spielsekunden, a
 
 - **Bewertung:** Spitzenspeicher in allen Szenarien 40–45 MB niedriger bei 1–4 % Streuung, also rund die Hälfte der +77 … +82 MB aus der Release-Prüfung 1.1.0: die Klangbank (−33 MB erwartet) und vermutlich ein Teil des gerenderten Musikstücks (nicht getrennt gemessen). GUI-CPU in stand −6 % und sprint −3 % (die Oberwelt fragt keine Partikel-Zellen mehr ab), in showcase und crowd gleich; der Rest der +7 … +13 % aus 1.1.0 kommt von anderswo (vermutet: Musik-Takt, `buildEntities`). p99 im Rauschen (Streuung über 25 % in beiden Ständen), GPU und Render-CPU gleich.
 - **Nicht gemessen:** GPU crowd +12 % (Punkt (c) von 79.96): kein Metal System Trace und kein `scripts/profile.sh`-Lauf in diesem Paket, Ursache weiter offen. Ein Nether-Szenario (Partikel mit Biom) gibt es in `scripts/bench-groups.sh` nicht; dort fragt `spawnTick` wie bisher jede Stichprobe ab (E-1192).
+
+## Etappe 96 (Aufräumen), Headless-A/B `@server` (2026-12-10)
+
+`scripts/bench-headless.sh`, `before96` = `ef8bd94` (vor 96.1) gegen `after96` = `7bd2147` (96.1–96.5, Review-Fixes A+B, 96.6b), Release-Bäume, 60 s Spielzeit, ruhige Maschine nachts (Last 5). Erste Reihe adaptiv mit 3 Runden; crowd und farm-seeds lagen dort über 3 % und wurden mit 8 Runden wiederholt. Median, Tick in ms:
+
+| Szenario | Tick Mittel | Tick p99 | Speicher (MB) |
+|---|---|---|---|
+| crowd (8 Runden) | 0,252 → 0,256 (+1,6 %; Wesen-Phase +2,3 %, Streuung 0,236–0,274) | 0,429 → 0,428 | 91,2 → 90,1 |
+| farm-seeds (8 Runden) | 0,026 → 0,027 (+1,9 %) | 0,076 → 0,074 | 78,8 → 79,0 |
+| explore | 0,368 → 0,360 (−2 %) | 1,231 → 1,221 | 112,1 → 114,0 |
+| gravel-collapse | 0,603 → 0,600 | 1,621 → 1,593 | 128,3 → 130,5 |
+| farm | 0,009 → 0,009 | 0,014 → 0,014 | 79,9 → 80,5 |
+| Signal-Stationen (3) | gleich | −4,5 … +0,5 % | ±0,3 % |
+
+- **Bewertung:** keine Verschlechterung über 3 % (Regel der Etappe 96). Die +8,6 % von crowd in der ersten Reihe mit 3 Runden waren Streuung (Runde 1 dort schneller als vorher).
