@@ -14,6 +14,7 @@
 
 #include <QElapsedTimer>
 #include <QEventLoop>
+#include <QSet>
 #include <QSignalSpy>
 #include <QTest>
 #include <QThread>
@@ -104,6 +105,30 @@ QcSessionEvent::Ticked lastTicked(const std::vector<QcSessionEvent> &events)
         }
     }
     return {};
+}
+
+// Whether the session holds every chunk within the host's view distance (1) of `feet`: a chunk
+// not yet arrived counts as solid (decision E-288), so a walk towards it would not move.
+bool heardViewAround(const std::vector<QcSessionEvent> &events, const QcVec3 &feet)
+{
+    QSet<QcChunkPos> arrived;
+    for (const QcSessionEvent &event : events) {
+        const auto *received = std::get_if<QcSessionEvent::Received>(&event.what);
+        const auto *chunk = received ? std::get_if<QcMsg::ChunkData>(&received->message) : nullptr;
+        if (chunk) {
+            arrived.insert(chunk->chunk->pos());
+        }
+    }
+
+    const QcChunkPos centre = QcPhysics::blockContaining(feet).chunk();
+    for (int dx = -1; dx <= 1; ++dx) {
+        for (int dz = -1; dz <= 1; ++dz) {
+            if (!arrived.contains(QcChunkPos{centre.x + dx, centre.z + dz})) {
+                return false;
+            }
+        }
+    }
+    return true;
 }
 
 // Where the player is drawn between two ticks (QcFrameDriver: previous motion to motion by `alpha`,
@@ -341,10 +366,13 @@ private slots:
         qint64 now = 0;
         core.setClock([&now] { return now; });
         core.apply({QcSessionCommand::Start{QcMsg::Hello{QcProtocol::version, u"Rest"_s, {}, {}}, true}});
+        const auto latest = [&events] { return lastTicked(events).after.prediction; };
+        // The server places the player before his chunks are generated (slower under sanitizers):
+        // the walk below waits, standing, until the world plays and every chunk around him arrived.
         QVERIFY(QTest::qWaitFor(
             [&] {
                 now += intervalNs;
-                return core.runDueTicks() == 1;
+                return core.runDueTicks() == 1 && heardViewAround(events, latest().motion().position);
             },
             timeoutMs));
 
@@ -361,7 +389,6 @@ private slots:
             now += intervalNs;
             QCOMPARE(core.runDueTicks(), 1);
         }
-        const auto latest = [&events] { return lastTicked(events).after.prediction; };
         const auto drawnAt = [&latest](double alpha) { return drawnPosition(latest(), alpha); };
         QVERIFY((drawnAt(1.0) - drawnAt(0.0)).length() > 0.01);
         const QcVec3 walked = drawnAt(1.0);
@@ -512,6 +539,9 @@ private slots:
         qunsetenv("QTCRAFT_SESSION_THREAD");
         QVERIFY(waitUntilPlaying(session));
 
+        // Joining holds up this thread too (under sanitizers for longer than maxCatchUp ticks, so
+        // ticks are dropped then); what counts is the sleep below.
+        session.tickTiming().reset();
         const quint64 before = session.tickCount();
         QThread::msleep(120);
         // Nothing ticks while this thread sleeps; afterwards the missed ticks run back to back.
