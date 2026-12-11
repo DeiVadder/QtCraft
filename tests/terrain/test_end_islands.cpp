@@ -549,7 +549,8 @@ private slots:
     void theVoidHoldsNoRock()
     {
         QFETCH(qint64, seed);
-        const QcEndDensity &density = generator(seed).islands().outer().density();
+        const QcEndGenerator end = generator(seed);
+        const QcEndDensity &density = end.islands().outer().density();
         QVERIFY(!QcEndDensity::mayHoldRock(QcEndIslandField::lowest));
         QVERIFY(!QcEndDensity::mayHoldRock(-97.7));
         QVERIFY(QcEndDensity::mayHoldRock(-97.5));
