@@ -9,6 +9,7 @@
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
 #include <QHash>
+#include <QList>
 #include <QTest>
 
 #include <array>
@@ -40,11 +41,16 @@ class TestLushCaves : public QObject
 private:
     std::shared_ptr<const QcContentRegistry> m_content = QcTestUtil::loadContent();
     const qint64 m_randomSeed = QcTestUtil::randomSeed();
-    static constexpr std::array<qint64, 5> fixedSeeds{7, 42, 20261017, 1560264463, 180603589};
+    static constexpr std::array<qint64, 6> fixedSeeds{7, 42, 20261017, 1560264463, 180603589, 614065014};
     static constexpr std::array<qint64, 2> dampSeeds{1560264463, 234133871};
     static constexpr int window = 4;
 
-    std::array<qint64, 4> seeds() const { return {fixedSeeds[0], fixedSeeds[1], fixedSeeds[2], m_randomSeed}; }
+    QList<qint64> seeds() const
+    {
+        QList<qint64> all(fixedSeeds.begin(), fixedSeeds.end());
+        all.append(m_randomSeed);
+        return all;
+    }
 
     // One data row per seed of seeds().
     void seedRows()
@@ -57,27 +63,38 @@ private:
 
     static QString local(const QString &name) { return name.section(u':', 1); }
 
-    // The chunk nearest to the origin (on a ring search) whose middle column is damp enough for
-    // the lush caves.
-    // The nearest chunk whose centre column is damp enough for a cave biome; with `onLand`, one
-    // whose surface lies above the sea (azalea trees stand only on dry land).
+    // The nearest chunk (on a ring search) whose centre column is damp enough for the lush caves
+    // and whose cave band is theirs: the dripstone caves take the damp columns far inland
+    // (continentalness 0.4 and more, decision E-1518). The large climate cells can keep the lush
+    // caves more than a kilometre from the origin (seed 614065014: 84 chunks), hence 256 rings.
+    // With `onLand`, one whose surface lies above the sea (azalea trees stand only on dry land).
     static std::optional<QcChunkPos> dampChunk(const QcTerrainGenerator &generator, bool onLand = false)
     {
-        for (int ring = 0; ring < 64; ++ring) {
+        for (int ring = 0; ring < 256; ++ring) {
             for (int cz = -ring; cz <= ring; ++cz) {
                 for (int cx = -ring; cx <= ring; ++cx) {
                     if (std::max(std::abs(cx), std::abs(cz)) != ring) {
                         continue;
                     }
-                    const QcTerrainColumn column = generator.column(cx * 16 + 8, cz * 16 + 8);
-                    const bool land = !onLand || column.height - 1 > generator.seaLevel();
-                    if (column.humidity >= 0.86 && generator.caveBiomes().band(column).top > 0 && land) {
+                    if (isDamp(generator, cx * 16 + 8, cz * 16 + 8, onLand)) {
                         return QcChunkPos{cx, cz};
                     }
                 }
             }
         }
         return std::nullopt;
+    }
+
+    // Whether the column at `x`, `z` lies over lush caves; with `onLand`, also whether its surface
+    // lies above the sea.
+    static bool isDamp(const QcTerrainGenerator &generator, int x, int z, bool onLand)
+    {
+        const QcTerrainColumn column = generator.column(x, z);
+        if (column.humidity < 0.86 || (onLand && column.height - 1 <= generator.seaLevel())) {
+            return false;
+        }
+        const QcCaveBiomes::Band band = generator.caveBiomes().band(column);
+        return band.top > 0 && generator.biomeAtBlock({x, (band.bottom + band.top) / 2, z}) == u"qtcraft:lush_caves"_s;
     }
 
     static Census census(const QcTerrainGenerator &generator, const QcContentRegistry &content, QcChunkPos centre)
@@ -176,7 +193,7 @@ private slots:
             }
         }
         const double share = static_cast<double>(damp) / all;
-        qInfo("seed %lld: %.3f of the columns lie over lush caves", static_cast<long long>(seed), share);
+        qInfo("seed %lld: %.3f of the columns lie over cave biomes (lush or dripstone)", static_cast<long long>(seed), share);
         QVERIFY2(share > 0.02 && share < 0.3, qPrintable(QString::number(share)));
     }
 

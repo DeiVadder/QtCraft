@@ -116,7 +116,7 @@ set_tests_properties(test_generator_blend PROPERTIES COST 220)
 set_tests_properties(test_climate_order PROPERTIES COST 110)
 set_tests_properties(test_flower_valley PROPERTIES COST 120)
 # Measured in a Debug build on the Mac: 20.5 s with 3 parallel jobs (2026-11-12).
-set_tests_properties(test_bee_nests PROPERTIES COST 20)
+set_tests_properties(test_bee_nests test_lush_caves PROPERTIES COST 20)
 set_tests_properties(test_cold_edges test_sand_golems PROPERTIES COST 80)
 set_tests_properties(test_minecarts test_building PROPERTIES COST 50)
 set_tests_properties(test_signal_showcase test_golem_measure test_village_plan_hash PROPERTIES COST 60)
