@@ -194,7 +194,8 @@ full_static_analysis() {
     all*)
         cpp_count=$(git ls-files 'src/*.cpp' 'tests/*.cpp' | grep -c .)
         selection_note "static analysis: every file, $cpp_count .cpp files for clang-tidy and clazy ($line)"
-        scripts/static-analysis.sh "$PROJECT_DIR/build/debug"
+        # Each tool over every file takes longer than the default 900 s limit of one tool run.
+        TIME_LIMIT=${QC_FULL_ANALYSIS_LIMIT:-3600} scripts/static-analysis.sh "$PROJECT_DIR/build/debug"
         ;;
     *)
         selection_note "static analysis: ${line#changed: }"
