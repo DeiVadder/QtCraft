@@ -53,9 +53,11 @@ jobs:
           cache: true
 
 
+      # Shared project libraries (E-890): the static Debug archive of qc_server grew past 4 GB, the
+      # limit of Apple's ar.
       - name: Build qtcraft-headless
         run: |
-          cmake --preset ci-debug -DQC_GAMEPAD=OFF -DQC_TLS=OFF -DQC_BUILD_TESTS=OFF
+          cmake --preset ci-debug -DQC_GAMEPAD=OFF -DQC_TLS=OFF -DQC_BUILD_TESTS=OFF -DQC_SHARED_LIBS=ON
           cmake --build --preset ci-debug --target qtcraft-headless
 
       - name: Export the handbook data
