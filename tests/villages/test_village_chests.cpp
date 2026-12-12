@@ -368,7 +368,7 @@ private slots:
         // A generator change for a frozen version would change its worlds. The entries of a version
         // that were there when a release froze it are counted here; the count of any later version
         // joins this list with that release, and no entry may come after.
-        const QHash<int, int> frozenEntries{{3, 25}};
+        const QHash<int, int> frozenEntries{{3, 25}, {4, 1}};
         QHash<int, int> entries;
         for (const QcStructureDefinition &structure : m_content->worldgen().structures()) {
             for (const QcStructureDefinition::VersionChange &change : structure.generatorChanges) {

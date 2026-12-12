@@ -243,7 +243,7 @@ private slots:
         QVERIFY(dynamic_cast<const QcEndGenerator *>(made.get()));
         QCOMPARE(made->version(), 1);
         QCOMPARE(QString::fromLatin1(QcWorldGenerators::versionSeries(end->generatorType).name), u"end"_s);
-        QCOMPARE(QcGeneratorVersion::end.lastFrozen, 0);
+        QCOMPARE(QcGeneratorVersion::end.lastFrozen, 1);
         QVERIFY(!QcWorldGenerators::create(end->generatorType, m_content, 5, {}, 2));
         QVERIFY(QcWorldGenerators::checkOptions(end->generatorType, {}, *m_content));
         QCOMPARE(made->biomeAt(500, 500), u"qtcraft:the_end"_s);

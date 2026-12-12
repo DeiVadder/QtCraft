@@ -29,8 +29,8 @@ inline constexpr int current = 4;
     its output is kept for good from then on. A newer one is open: it may still change (its
     checksums are recorded anew) until a release ships it (decision E-922). Set to \c {current}
     with each release; release 0.1.0 froze version 1, release 1.0.0 version 2, release 1.1.0
-    version 3; version 4 is open. */
-inline constexpr int lastFrozen = 3;
+    version 3, release 1.2.0 version 4. */
+inline constexpr int lastFrozen = 4;
 /*! Highest number world.json may name (a newer game's version) before it counts as damaged. */
 inline constexpr int maxStored = 1000;
 /*! The overworld version with smooth river rings, longer closed river pieces (decision E-976),
@@ -77,11 +77,11 @@ struct Series
 /*! The versions of the overworld's generators (terrain, flat, void, showcase). */
 inline constexpr Series overworld{oldest, current, lastFrozen};
 /*! The versions of the nether generator (decision E-1033): version 1 is frozen since release
-    1.1.0; version 2 (decision E-1420, clusters of basalt columns in the deltas) is open until a
-    release freezes it. */
-inline constexpr Series nether{1, 2, 1, "nether"};
-/*! The versions of the end's generator (decision E-1180): version 1 is open until release 1.2.0
-    freezes it. */
-inline constexpr Series end{1, 1, 0, "end"};
+    1.1.0, version 2 (decision E-1420, clusters of basalt columns in the deltas) since release
+    1.2.0. */
+inline constexpr Series nether{1, 2, 2, "nether"};
+/*! The versions of the end's generator (decision E-1180): version 1 is frozen since release
+    1.2.0. */
+inline constexpr Series end{1, 1, 1, "end"};
 
 } // namespace QcGeneratorVersion
