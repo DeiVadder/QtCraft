@@ -36,9 +36,9 @@ public:
 
     /*! Returns the power the block \a state sends straight into the neighbouring cell towards
         \a towards. */
-    static int directPower(QcSignalState state, QcBlockFace towards);
+    static int directPower(const QcSignalState &state, QcBlockFace towards);
     /*! Returns the strong power the block \a state puts into the conductor towards \a towards. */
-    static int strongPower(QcSignalState state, QcBlockFace towards);
+    static int strongPower(const QcSignalState &state, QcBlockFace towards);
 
     /*! Returns the strongest strong power a conductor at \a pos gets from its neighbours (0 for
         other blocks). */
@@ -62,7 +62,7 @@ public:
 
     /*! Returns the cells beyond its six neighbours that the block \a state at \a pos powers: its
         strong target and the blocks dust points at. Their neighbours notice when it changes. */
-    static Positions targets(QcBlockPos pos, QcSignalState state);
+    static Positions targets(QcBlockPos pos, const QcSignalState &state);
 
 private:
     const QcBlockAccess &m_world;

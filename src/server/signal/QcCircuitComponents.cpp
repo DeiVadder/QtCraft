@@ -175,7 +175,7 @@ void QcCircuitComponents::scheduled(QcBlockPos pos, QcCircuitPlan &plan)
     }
 }
 
-void QcCircuitComponents::scheduledMachine(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan) const
+void QcCircuitComponents::scheduledMachine(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan) const
 {
     switch (state.kind) {
     case QcSignalKind::Comparator:
@@ -206,7 +206,7 @@ void QcCircuitComponents::observed(QcBlockPos pos, QcCircuitPlan &plan) const
     observedChange(pos, plan);
 }
 
-bool QcCircuitComponents::torchShouldLight(QcBlockPos pos, QcSignalState state) const
+bool QcCircuitComponents::torchShouldLight(QcBlockPos pos, const QcSignalState &state) const
 {
     const QcBlockEntities::Memory *memory = m_context.entities.memory(pos);
     const bool burnt = memory && memory->burntOutUntil > m_context.now;
@@ -214,14 +214,14 @@ bool QcCircuitComponents::torchShouldLight(QcBlockPos pos, QcSignalState state) 
     return !burnt && !powered;
 }
 
-void QcCircuitComponents::reactTorch(QcBlockPos pos, QcSignalState state, QcCircuitPlan &plan) const
+void QcCircuitComponents::reactTorch(QcBlockPos pos, const QcSignalState &state, QcCircuitPlan &plan) const
 {
     if (torchShouldLight(pos, state) != state.on) {
         plan.schedule(pos, torchDelayTicks, Priority::Diode);
     }
 }
 
-void QcCircuitComponents::switchTorch(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan)
+void QcCircuitComponents::switchTorch(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan)
 {
     QcBlockEntities &entities = m_context.entities;
     if (const QcBlockEntities::Memory *ended = entities.memory(pos); ended && ended->burntOutUntil != 0 && ended->burntOutUntil <= m_context.now) {
@@ -250,7 +250,7 @@ void QcCircuitComponents::switchTorch(QcBlockPos pos, QcBlockId block, QcSignalS
     }
 }
 
-bool QcCircuitComponents::repeaterLocked(QcBlockPos pos, QcSignalState state) const
+bool QcCircuitComponents::repeaterLocked(QcBlockPos pos, const QcSignalState &state) const
 {
     if (!state.facing) {
         return false;
@@ -267,7 +267,7 @@ bool QcCircuitComponents::repeaterLocked(QcBlockPos pos, QcSignalState state) co
     return false;
 }
 
-void QcCircuitComponents::reactRepeater(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan) const
+void QcCircuitComponents::reactRepeater(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan) const
 {
     const bool locked = repeaterLocked(pos, state);
     if (locked != state.locked) {
@@ -283,7 +283,7 @@ void QcCircuitComponents::reactRepeater(QcBlockPos pos, QcBlockId block, QcSigna
     }
 }
 
-void QcCircuitComponents::switchRepeater(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan) const
+void QcCircuitComponents::switchRepeater(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan) const
 {
     if (state.locked || !state.facing) {
         return;
@@ -302,7 +302,7 @@ void QcCircuitComponents::switchRepeater(QcBlockPos pos, QcBlockId block, QcSign
     }
 }
 
-void QcCircuitComponents::reactLamp(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan) const
+void QcCircuitComponents::reactLamp(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan) const
 {
     const bool powered = m_context.power.input(pos) > 0;
     if (powered && !state.on) {
@@ -317,7 +317,7 @@ void QcCircuitComponents::reactLamp(QcBlockPos pos, QcBlockId block, QcSignalSta
     }
 }
 
-void QcCircuitComponents::reactNote(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan) const
+void QcCircuitComponents::reactNote(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan) const
 {
     // The state `powered` remembers the last power, so only a rise plays (as in the reference).
     const bool powered = m_context.power.input(pos) > 0;
@@ -330,7 +330,7 @@ void QcCircuitComponents::reactNote(QcBlockPos pos, QcBlockId block, QcSignalSta
     }
 }
 
-void QcCircuitComponents::reactOpener(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan)
+void QcCircuitComponents::reactOpener(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan)
 {
     const QcContentRegistry &content = table().content();
     const bool door = content.block(block).door;
@@ -347,7 +347,7 @@ void QcCircuitComponents::reactOpener(QcBlockPos pos, QcBlockId block, QcSignalS
     }
 }
 
-bool QcCircuitComponents::pistonPowered(QcBlockPos pos, QcSignalState state) const
+bool QcCircuitComponents::pistonPowered(QcBlockPos pos, const QcSignalState &state) const
 {
     // Not through its front, where the head goes.
     return poweredOrQuasi(pos, state.facing ? faceBit(*state.facing) : 0);
@@ -364,7 +364,7 @@ bool QcCircuitComponents::poweredOrQuasi(QcBlockPos pos, quint8 ignoredFaces) co
     return quasi && m_context.power.input(pos.offset(0, 1, 0), faceBit(QcBlockFace::Down)) > 0;
 }
 
-void QcCircuitComponents::reactPiston(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan) const
+void QcCircuitComponents::reactPiston(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan) const
 {
     if (!state.facing) {
         return;
@@ -400,7 +400,7 @@ void QcCircuitComponents::reactPiston(QcBlockPos pos, QcBlockId block, QcSignalS
     }
 }
 
-void QcCircuitComponents::reactHead(QcBlockPos pos, QcSignalState state, QcCircuitPlan &plan) const
+void QcCircuitComponents::reactHead(QcBlockPos pos, const QcSignalState &state, QcCircuitPlan &plan) const
 {
     if (!state.facing) {
         return;
@@ -415,7 +415,7 @@ void QcCircuitComponents::reactHead(QcBlockPos pos, QcSignalState state, QcCircu
     }
 }
 
-void QcCircuitComponents::releasePlate(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan) const
+void QcCircuitComponents::releasePlate(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan) const
 {
     if (m_context.plates.pressing(definition(block)).contains(pos)) {
         plan.schedule(pos, plateCheckTicks, Priority::Release);
@@ -464,7 +464,7 @@ int QcCircuitComponents::sideInput(QcBlockPos pos, QcBlockFace side) const
     }
 }
 
-int QcCircuitComponents::comparatorOutput(QcBlockPos pos, QcSignalState state) const
+int QcCircuitComponents::comparatorOutput(QcBlockPos pos, const QcSignalState &state) const
 {
     if (!state.facing) {
         return 0;
@@ -479,14 +479,14 @@ int QcCircuitComponents::comparatorOutput(QcBlockPos pos, QcSignalState state) c
     return back >= side ? back : 0;
 }
 
-void QcCircuitComponents::reactComparator(QcBlockPos pos, QcSignalState state, QcCircuitPlan &plan) const
+void QcCircuitComponents::reactComparator(QcBlockPos pos, const QcSignalState &state, QcCircuitPlan &plan) const
 {
     if (!std::cmp_equal(comparatorOutput(pos, state), state.power) && !m_context.entities.schedule().contains(pos)) {
         plan.schedule(pos, comparatorDelayTicks, Priority::Diode);
     }
 }
 
-void QcCircuitComponents::switchComparator(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan) const
+void QcCircuitComponents::switchComparator(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan) const
 {
     const int output = comparatorOutput(pos, state);
     if (std::cmp_equal(output, state.power)) {
@@ -498,7 +498,7 @@ void QcCircuitComponents::switchComparator(QcBlockPos pos, QcBlockId block, QcSi
     plan.write(pos, content.withProperty(powered, u"power"_s, QString::number(output)));
 }
 
-void QcCircuitComponents::reactObserver(QcBlockPos pos, QcSignalState state, QcCircuitPlan &plan) const
+void QcCircuitComponents::reactObserver(QcBlockPos pos, const QcSignalState &state, QcCircuitPlan &plan) const
 {
     // A pulse never stays on (a world loaded in the middle of one, a moved observer).
     if (state.on && !m_context.entities.schedule().contains(pos)) {
@@ -513,7 +513,7 @@ void QcCircuitComponents::observedChange(QcBlockPos pos, QcCircuitPlan &plan) co
     }
 }
 
-void QcCircuitComponents::switchObserver(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan) const
+void QcCircuitComponents::switchObserver(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan) const
 {
     plan.write(pos, table().withFlag(block, u"powered"_s, !state.on));
     if (!state.on) {
@@ -521,7 +521,7 @@ void QcCircuitComponents::switchObserver(QcBlockPos pos, QcBlockId block, QcSign
     }
 }
 
-void QcCircuitComponents::reactHopper(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan) const
+void QcCircuitComponents::reactHopper(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan) const
 {
     const bool powered = m_context.power.input(pos) > 0;
     if (powered != state.locked) {
@@ -529,7 +529,7 @@ void QcCircuitComponents::reactHopper(QcBlockPos pos, QcBlockId block, QcSignalS
     }
 }
 
-void QcCircuitComponents::reactDispenser(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan) const
+void QcCircuitComponents::reactDispenser(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan) const
 {
     const bool powered = poweredOrQuasi(pos, 0);
     if (powered && !state.on) {

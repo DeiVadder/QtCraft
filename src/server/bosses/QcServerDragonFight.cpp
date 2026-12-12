@@ -335,7 +335,8 @@ void QcServerDragonFight::openGateway(const QcBossArena &arena, const QcDragonDe
     }
     const QcBlockPos at = arena.gateways[fight.state().gateways];
     fight.openGateway();
-    for (const QcPlacedBlock &block : QcEndGateways::frame(at, *gateway, *frame)) {
+    const QList<QcPlacedBlock> blocks = QcEndGateways::frame(at, *gateway, *frame);
+    for (const QcPlacedBlock &block : blocks) {
         m_state.world().loadChunk(block.pos.chunk());
         m_blocks.setAndBroadcast(block.pos, block.block);
     }

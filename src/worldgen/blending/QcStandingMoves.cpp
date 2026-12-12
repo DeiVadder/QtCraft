@@ -94,13 +94,15 @@ bool QcStandingMoves::isSolidGround(int x, int z, int y) const
     // As QcBlendedChunk writes the ground: caves of a version, sealed beside the water.
     if (cell.whole) {
         const bool sealed = y >= cell.sealedFrom && y <= cell.sealedTo;
-        return sealed || *shapeOf(cell.newerSurface, x, z)->isFilled(y);
+        // Above the blocks the shape records it holds no ground.
+        return sealed || shapeOf(cell.newerSurface, x, z)->isFilled(y).value_or(false);
     }
     if (y > cell.height - QcBlendGrid::surfaceLayers || y >= cell.sealedFrom) {
         return true;
     }
     const QcColumnShape &under = *shapeOf(cell.share >= 0.5F, x, z);
-    return y > under.ground - QcBlendGrid::surfaceLayers || *under.isFilled(y);
+    // Below the ground the shape always knows; the default never applies.
+    return y > under.ground - QcBlendGrid::surfaceLayers || under.isFilled(y).value_or(true);
 }
 
 QcStandingMoves::Move QcStandingMoves::crownMove(bool newer, int x, int z) const
@@ -112,7 +114,7 @@ QcStandingMoves::Move QcStandingMoves::crownMove(bool newer, int x, int z) const
     const QcBlendGrid::Cell &own = *m_grid.cell(x, z);
     Move move{own.newerSurface == newer, own.height - shapeOf(newer, x, z)->ground};
     const std::optional<QcChunkShape::Root> root = QcBlendGrid::nearestRoot(m_sources, newer, x, z);
-    if (const QcBlendGrid::Cell *trunk = root ? m_grid.cell(root->x, root->z) : nullptr; trunk != nullptr) {
+    if (const QcBlendGrid::Cell *trunk = root ? m_grid.cell(root->x, root->z) : nullptr; root && trunk != nullptr) {
         // A tree of dry land does not stand in the water the blend put there.
         const bool chosen = trunk->newerSurface == newer || trunk->keepsTree(newer);
         move = {chosen && trunk->water < 0, trunk->height - root->ground};

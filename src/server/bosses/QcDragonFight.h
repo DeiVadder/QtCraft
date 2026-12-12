@@ -107,7 +107,7 @@ public:
     [[nodiscard]] quint64 changes() const { return m_changes; }
 
     /*! Replaces what the fight keeps with \a state (a dimension that opens). */
-    void restore(State state);
+    void restore(const State &state);
     /*! Returns the contents of fight.json. */
     [[nodiscard]] QByteArray bytes() const;
     /*! Returns the state in the fight.json \a bytes; an error for a file that is no JSON object of
@@ -118,7 +118,7 @@ public:
     [[nodiscard]] static QcResult<State> read(const QString &directory);
 
 private:
-    void setState(State state);
+    void setState(const State &state);
     // Ticks its dragon went unseen in a row.
     [[nodiscard]] int unseen() const { return m_unseen; }
     void setUnseen(int ticks) { m_unseen = ticks; }

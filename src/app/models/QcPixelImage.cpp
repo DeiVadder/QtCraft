@@ -5,7 +5,7 @@
 
 namespace QcPixelImage {
 
-QImage served(QImage image, QSize emptySize, QSize *size, const QSize &requestedSize)
+QImage served(QImage image, QSize emptySize, QSize *size, QSize requestedSize)
 {
     if (image.isNull()) {
         image = QImage(emptySize, QImage::Format_ARGB32);

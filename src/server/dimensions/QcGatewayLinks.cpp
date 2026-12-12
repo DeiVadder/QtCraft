@@ -30,7 +30,7 @@ std::optional<QcBlockPos> cellOf(const QJsonValue &value)
     if (!value.isArray() || array.size() != 3) {
         return std::nullopt;
     }
-    for (const QJsonValue &entry : array) {
+    for (const QJsonValueConstRef entry : array) {
         if (!entry.isDouble() || entry.toDouble() != std::floor(entry.toDouble()) || std::abs(entry.toDouble()) > 3.0e7) {
             return std::nullopt;
         }
@@ -89,7 +89,7 @@ QcResult<QHash<QcBlockPos, QcBlockPos>> QcGatewayLinks::fromBytes(const QByteArr
         return qcError(u"%1 is damaged: no list of at most %2 links"_s.arg(QString::fromLatin1(fileName)).arg(maxLinks));
     }
     QHash<QcBlockPos, QcBlockPos> links;
-    for (const QJsonValue &entry : entries) {
+    for (const QJsonValueConstRef entry : entries) {
         const std::optional<QcBlockPos> gateway = cellOf(entry.toObject().value(u"gateway"_s));
         const std::optional<QcBlockPos> exit = cellOf(entry.toObject().value(u"exit"_s));
         if (!gateway || !exit) {

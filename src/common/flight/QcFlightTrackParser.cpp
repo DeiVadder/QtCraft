@@ -189,7 +189,8 @@ QList<QcFlightScenery> parseScenery(const QJsonObject &json, const QcFlightWorld
     if (value.isUndefined()) {
         return scenery;
     }
-    for (const QJsonValue &entry : value.toArray()) {
+    const QJsonArray names = value.toArray();
+    for (const QJsonValueConstRef entry : names) {
         const QString name = entry.toString();
         if (name == u"menu"_s && !world.current) {
             scenery.append(QcFlightScenery::Menu);

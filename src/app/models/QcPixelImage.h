@@ -12,6 +12,6 @@ namespace QcPixelImage {
 // `image` as QQuickImageProvider::requestImage serves it: a transparent picture of `emptySize` in
 // place of a null one, its unscaled size in `*size` (when given, as Qt asks), and scaled to
 // `requestedSize` (when valid and not empty) without smoothing, so the pixels stay sharp.
-QImage served(QImage image, QSize emptySize, QSize *size, const QSize &requestedSize);
+QImage served(QImage image, QSize emptySize, QSize *size, QSize requestedSize);
 
 } // namespace QcPixelImage

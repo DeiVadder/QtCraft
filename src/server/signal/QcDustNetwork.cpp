@@ -13,7 +13,7 @@ namespace {
 
 // Sources, plates, torches and comparators (side inputs) take dust from every side, repeaters only
 // along their axis, observers only at their back, where their pulse leaves.
-bool connectsSideways(QcSignalState state, QcBlockFace towards)
+bool connectsSideways(const QcSignalState &state, QcBlockFace towards)
 {
     switch (state.kind) {
     case QcSignalKind::Lever:

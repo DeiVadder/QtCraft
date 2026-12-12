@@ -182,7 +182,7 @@ QList<QcPlacedBlock> QcEndPillars::rebuilt(int index, const QcEndBlocks &blocks)
         placed.append({cell.key(), cell.value()});
     }
     // In a fixed order, from the bottom up.
-    std::ranges::sort(placed, [](const QcPlacedBlock &a, const QcPlacedBlock &b) {
+    std::ranges::sort(placed, [](QcPlacedBlock a, QcPlacedBlock b) {
         return std::tie(a.pos.y, a.pos.x, a.pos.z) < std::tie(b.pos.y, b.pos.x, b.pos.z);
     });
     return placed;

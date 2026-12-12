@@ -50,7 +50,8 @@ std::optional<QList<quint64>> uidsOf(const QJsonValue &value)
         return std::nullopt;
     }
     QList<quint64> uids;
-    for (const QJsonValue &entry : value.toArray()) {
+    const QJsonArray entries = value.toArray();
+    for (const QJsonValueConstRef entry : entries) {
         bool read = entry.isString();
         const quint64 uid = read ? entry.toString().toULongLong(&read) : 0;
         if (!read) {
@@ -168,12 +169,12 @@ bool QcDragonFight::lookedFor(bool seen)
     return unseen() >= due && (unseen() - due) % unseenTicks == 0;
 }
 
-void QcDragonFight::restore(State state)
+void QcDragonFight::restore(const State &state)
 {
     setState(state);
 }
 
-void QcDragonFight::setState(State state)
+void QcDragonFight::setState(const State &state)
 {
     // The same state again is no change to save.
     if (state == m_state) {

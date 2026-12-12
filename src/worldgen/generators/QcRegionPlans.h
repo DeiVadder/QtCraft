@@ -62,7 +62,7 @@ public:
             return nullptr;
         }
         return m_plans.get(qcXzKey(regionX, regionZ), [&]() -> Pointer {
-            Pointer plan = m_planner(regionX, regionZ);
+            const Pointer plan = m_planner(regionX, regionZ);
             return plan && isBuilt(*plan) ? plan : nullptr;
         });
     }

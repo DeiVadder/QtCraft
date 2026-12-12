@@ -58,7 +58,7 @@ int lerped(int from, int to, float share)
 }
 
 // The column between `older` and `newer` at `share`, with the sea's surface at `seaTop`.
-QcBlendGrid::Cell blended(QcColumnShape older, QcColumnShape newer, float share, int seaTop)
+QcBlendGrid::Cell blended(const QcColumnShape &older, const QcColumnShape &newer, float share, int seaTop)
 {
     QcBlendGrid::Cell cell;
     cell.share = share;

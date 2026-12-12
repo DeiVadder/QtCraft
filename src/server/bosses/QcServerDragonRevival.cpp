@@ -29,6 +29,19 @@ QcAabb cellBox(QcBlockPos cell)
     return {{static_cast<double>(cell.x), static_cast<double>(cell.y), static_cast<double>(cell.z)}, {cell.x + 1.0, cell.y + 1.0, cell.z + 1.0}};
 }
 
+// The persistent ids of the crystals `crystal` (of `definition`) among `mobs` whose bodies touch
+// `box`.
+QList<quint64> crystalsTouching(const QList<QcCreature> &mobs, QcCreatureKindId crystal, const QcMobDefinition &definition, const QcAabb &box)
+{
+    QList<quint64> touching;
+    for (const QcCreature &mob : mobs) {
+        if (mob.type == crystal && mob.uid != 0 && bodyOf(mob, definition).intersects(box)) {
+            touching.append(mob.uid);
+        }
+    }
+    return touching;
+}
+
 // Sets the blocks of `blocks` that are air (`air`) or not and that the world does not hold yet.
 void setChanged(QcServerState &state, QcServerBlocks &setter, const QList<QcPlacedBlock> &blocks, bool air)
 {
@@ -59,11 +72,16 @@ void QcServerDragonRevival::tick()
     const QcDragonDefinition *dragon = this->dragon();
     // Only with players there and the arena loaded, its creatures with it (the role model's
     // fight ticks only with players near); a crystal placed before waits for that.
-    if (dragon == nullptr || !m_fight.arena() || !m_fight.arenaLoaded()) {
+    if (dragon == nullptr || !m_fight.arenaLoaded()) {
+        return;
+    }
+    // A loaded arena exists; the check only spells that out.
+    const std::optional<QcBossArena> &placed = m_fight.arena();
+    if (!placed) {
         return;
     }
     const bool asked = fight.takeRevivalAsk();
-    const QcBossArena &arena = *m_fight.arena();
+    const QcBossArena &arena = *placed;
     const std::optional<QcDragonFight::Revival> revival = fight.state().revival;
     if (!revival) {
         // The role model's tryRespawn: after a crystal was placed, in a fight that was won.
@@ -116,18 +134,14 @@ std::optional<QList<quint64>> QcServerDragonRevival::crystalsOnPortal(const QcBo
     const QcMobDefinition &kind = m_state.content().mobs()[*crystal];
     QList<quint64> found;
     for (const QcBlockPos &cell : arena.revivalCells) {
-        const QcAabb box = cellBox(cell);
-        bool touched = false;
-        for (const QcCreature &mob : m_state.entities().creatures().mobs()) {
-            if (mob.type == *crystal && mob.uid != 0 && bodyOf(mob, kind).intersects(box)) {
-                touched = true;
-                if (!found.contains(mob.uid)) {
-                    found.append(mob.uid);
-                }
-            }
-        }
-        if (!touched) {
+        const QList<quint64> touching = crystalsTouching(m_state.entities().creatures().mobs(), *crystal, kind, cellBox(cell));
+        if (touching.isEmpty()) {
             return std::nullopt;
+        }
+        for (const quint64 uid : touching) {
+            if (!found.contains(uid)) {
+                found.append(uid);
+            }
         }
     }
     return found;

@@ -21,10 +21,12 @@ bool QcBlockHopping::hops(QcBlockPos pos) const
 
 std::optional<QcBlockPos> QcBlockHopping::hop(QcBlockPos pos)
 {
-    if (!hops(pos)) {
+    // A block that hops is there; the check of the optional only spells that out.
+    const std::optional<QcBlockId> there = m_state.world().blockAt(pos);
+    if (!there || !hops(pos)) {
         return std::nullopt;
     }
-    const QcBlockId block = *m_state.world().blockAt(pos);
+    const QcBlockId block = *there;
     QRandomGenerator &random = m_state.random();
     // The role model's nextInt(16) - nextInt(16) and nextInt(8) - nextInt(8).
     const auto offset = [&random](int reach) { return random.bounded(reach + 1) - random.bounded(reach + 1); };

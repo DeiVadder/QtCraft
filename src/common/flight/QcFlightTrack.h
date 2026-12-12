@@ -11,6 +11,7 @@
 
 #include <functional>
 #include <optional>
+#include <ranges>
 
 /*! \brief A view direction in degrees (decision E-1290): \c {yaw} about the vertical (0 looks
     north along -z, 90 east) and \c {pitch} up (positive) or down. \qcfields */
@@ -116,9 +117,9 @@ struct QcFlightTrack
 [[nodiscard]] inline const QcFlightTrack *qcSceneryTrack(const QList<QcFlightTrack> &flights, QcFlightScenery scenery,
                                                          const std::function<bool(const QcFlightTrack &)> &usable = {})
 {
-    for (auto it = flights.crbegin(); it != flights.crend(); ++it) {
-        if (it->scenery.contains(scenery) && (!usable || usable(*it))) {
-            return &*it;
+    for (const QcFlightTrack &track : std::views::reverse(flights)) {
+        if (track.scenery.contains(scenery) && (!usable || usable(track))) {
+            return &track;
         }
     }
     return nullptr;

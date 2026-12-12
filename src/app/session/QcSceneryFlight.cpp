@@ -71,7 +71,7 @@ const QcFlightTrack *QcSceneryFlight::trackFor(const QcContentRegistry &content,
     return qcSceneryTrack(content.flights(), scenery, [&content](const QcFlightTrack &track) { return usable(track, content); });
 }
 
-QcSceneryFlight::State QcSceneryFlight::stateFor(const Conditions &conditions)
+QcSceneryFlight::State QcSceneryFlight::stateFor(Conditions conditions)
 {
     if (!conditions.allowed || !conditions.enabled || !conditions.inMenu || !conditions.hasTrack) {
         return State::Off;

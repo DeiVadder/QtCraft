@@ -621,7 +621,7 @@ QJsonObject QcHeadlessGame::handbookCommand(const QJsonObject &request)
 
     if (request.contains(u"entry"_s)) {
         // An entry id ("block:qtcraft:stone") or a content name ("stone", "qtcraft:zombie").
-        QString id = request.value(u"entry"_s).toString();
+        const QString id = request.value(u"entry"_s).toString();
         const QcHandbookEntry *entry = book.entry(id);
         const QString name = QcContentNames::withNamespace(id);
         for (const QString &prefix : {u"block:"_s, u"item:"_s, u"mob:"_s, u"biome:"_s, u"chapter:"_s, u"tag:"_s, u"feature:"_s, u"ore:"_s}) {

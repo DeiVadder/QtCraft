@@ -19,7 +19,7 @@ bool isSource(QcSignalKind kind)
 
 // Whether dust points at the horizontal side `towards`: a line or arm on that side, or a lone dot,
 // which points everywhere.
-bool dustPoints(QcSignalState state, QcBlockFace towards)
+bool dustPoints(const QcSignalState &state, QcBlockFace towards)
 {
     const int index = QcSignalTable::horizontalIndex(towards);
     if (index < 0) {
@@ -43,7 +43,7 @@ const QcSignalState &QcSignalPower::at(QcBlockPos pos) const
     return m_table.at(block.value_or(qcAirBlockId));
 }
 
-int QcSignalPower::directPower(QcSignalState state, QcBlockFace towards)
+int QcSignalPower::directPower(const QcSignalState &state, QcBlockFace towards)
 {
     switch (state.kind) {
     case QcSignalKind::Lever:
@@ -73,7 +73,7 @@ int QcSignalPower::directPower(QcSignalState state, QcBlockFace towards)
     }
 }
 
-int QcSignalPower::strongPower(QcSignalState state, QcBlockFace towards)
+int QcSignalPower::strongPower(const QcSignalState &state, QcBlockFace towards)
 {
     switch (state.kind) {
     case QcSignalKind::Lever:
@@ -172,7 +172,7 @@ std::optional<QcChunkPos> QcSignalPower::unloadedNear(QcBlockPos pos) const
     return std::nullopt;
 }
 
-QcSignalPower::Positions QcSignalPower::targets(QcBlockPos pos, QcSignalState state)
+QcSignalPower::Positions QcSignalPower::targets(QcBlockPos pos, const QcSignalState &state)
 {
     Positions cells;
     switch (state.kind) {

@@ -19,7 +19,7 @@ QcLootTables::ItemLookup QcContentLoot::itemsOf(const QcContentRegistry &content
 
 QcLootTables::Enchanter QcContentLoot::enchanterOf(const QcContentRegistry &content)
 {
-    return [&content](const QcItemStack &stack, QcLootTableDefinition::Enchant enchant, quint32 seed) {
+    return [&content](const QcItemStack &stack, const QcLootTableDefinition::Enchant &enchant, quint32 seed) {
         return QcLootEnchanting::enchant(content, stack, enchant, seed);
     };
 }

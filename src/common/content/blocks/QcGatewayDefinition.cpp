@@ -11,7 +11,7 @@ std::optional<QcGatewayDefinition> QcGatewayDefinition::parse(QcJsonFieldReader 
 {
     std::optional<QcGatewayDefinition> gateway;
     reader.nestedObject(u"gateway"_s, [&gateway, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
-        QcGatewayDefinition read{.frame = nested.name(u"frame"_s, packNamespace), .island = nested.name(u"island"_s, packNamespace)};
+        const QcGatewayDefinition read{.frame = nested.name(u"frame"_s, packNamespace), .island = nested.name(u"island"_s, packNamespace)};
         nested.warnUnknownKeys({u"frame", u"island"});
         if (read.frame.isEmpty() || read.island.isEmpty()) {
             nested.fail(u"a 'gateway' needs a 'frame' and an 'island'"_s);

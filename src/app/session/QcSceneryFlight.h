@@ -71,7 +71,7 @@ public:
     // QTCRAFT_MENU_FLIGHT=1 shows it there too (for pictures), 0 never.
     [[nodiscard]] static bool allowedInRun(bool scripted);
     // What the menu's flight does under `conditions`.
-    [[nodiscard]] static State stateFor(const Conditions &conditions);
+    [[nodiscard]] static State stateFor(Conditions conditions);
     // Whether the game can fly `track` of `content` as scenery (decision E-1666): its generator or
     // prepared world, or for one in the player's world its dimension, is known.
     [[nodiscard]] static bool usable(const QcFlightTrack &track, const QcContentRegistry &content);

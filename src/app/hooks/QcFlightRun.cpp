@@ -155,23 +155,28 @@ void QcFlightRun::worldPlaying(QcClientSession &session)
                                        .arg(hold ? u", held at %1 s"_s.arg(*hold) : QString());
 }
 
+void QcFlightRun::answered(const QcFlightTrack &flown, const QcMsg::FlightStatus &flight, quint64 tick)
+{
+    if (!flight.seconds) {
+        // The server's reply in the chat says why; the run fails like a bad option, the menu's
+        // scenery only stays without its flight.
+        qCWarning(lcStartup).noquote() << u"Flight %1 refused by the server"_s.arg(flown.name);
+        setPhase(Phase::Over);
+        if (!scenery()) {
+            QMetaObject::invokeMethod(qApp, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
+        }
+        return;
+    }
+    ownPlayback().start(QcFlightPath(flown), tick, holdSeconds());
+    ownPlayback().resync(*flight.seconds, tick);
+    setPhase(Phase::Flying);
+    qCInfo(lcStartup).noquote() << u"Flight %1 started at tick %2, %3 s into the track"_s.arg(flown.name).arg(tick).arg(*flight.seconds);
+}
+
 void QcFlightRun::follow(const QcFlightTrack &flown, const QcMsg::FlightStatus &flight, quint64 tick)
 {
     if (phase() == Phase::Asked && flight.starts != m_startsBefore) {
-        if (!flight.seconds) {
-            // The server's reply in the chat says why; the run fails like a bad option, the menu's
-            // scenery only stays without its flight.
-            qCWarning(lcStartup).noquote() << u"Flight %1 refused by the server"_s.arg(flown.name);
-            setPhase(Phase::Over);
-            if (!scenery()) {
-                QMetaObject::invokeMethod(qApp, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
-            }
-            return;
-        }
-        ownPlayback().start(QcFlightPath(flown), tick, holdSeconds());
-        ownPlayback().resync(*flight.seconds, tick);
-        setPhase(Phase::Flying);
-        qCInfo(lcStartup).noquote() << u"Flight %1 started at tick %2, %3 s into the track"_s.arg(flown.name).arg(tick).arg(*flight.seconds);
+        answered(flown, flight, tick);
         return;
     }
     if (phase() != Phase::Flying) {

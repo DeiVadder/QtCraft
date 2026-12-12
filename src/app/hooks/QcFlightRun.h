@@ -99,6 +99,9 @@ private:
     // Follows the server's report `flight` on the track `flown` at tick `tick`: starts, resyncs or
     // stops the playback.
     void follow(const QcFlightTrack &flown, const QcMsg::FlightStatus &flight, quint64 tick);
+    // Answers the server's first report `flight` after the start was asked for: starts the playback
+    // of `flown` at tick `tick`, or ends the run when the server refused it.
+    void answered(const QcFlightTrack &flown, const QcMsg::FlightStatus &flight, quint64 tick);
     void setPhase(Phase phase);
     void setTrack(const std::optional<QcFlightTrack> &track) { m_track = track; }
     void setReachedEnd(bool reached) { m_reachedEnd = reached; }

@@ -55,6 +55,21 @@ Cell cellOf(int dx, int dy, int dz)
     return dx == 0 || dz == 0 ? Cell::Bedrock : Cell::Air;
 }
 
+// One layer of an end island of radius `r` round `middle`: the cells with dx² + dz² ≤ (r + 1)².
+QList<QcPlacedBlock> islandLayer(QcBlockPos middle, double r, QcBlockId stone)
+{
+    QList<QcPlacedBlock> blocks;
+    const int reach = static_cast<int>(std::ceil(r));
+    for (int dx = -reach; dx <= reach; ++dx) {
+        for (int dz = -reach; dz <= reach; ++dz) {
+            if (dx * dx + dz * dz <= (r + 1.0) * (r + 1.0)) {
+                blocks.append({middle.offset(dx, 0, dz), stone});
+            }
+        }
+    }
+    return blocks;
+}
+
 } // namespace
 
 QcBlockPos QcEndGateways::spot(int index)
@@ -98,14 +113,7 @@ QList<QcPlacedBlock> QcEndGateways::island(QcBlockPos top, quint64 seed, QcBlock
     double r = 4.0 + random.bounded(3);
     QList<QcPlacedBlock> blocks;
     for (int dy = 0; r > 0.5; --dy) {
-        const int reach = static_cast<int>(std::ceil(r));
-        for (int dx = -reach; dx <= reach; ++dx) {
-            for (int dz = -reach; dz <= reach; ++dz) {
-                if (dx * dx + dz * dz <= (r + 1.0) * (r + 1.0)) {
-                    blocks.append({top.offset(dx, dy, dz), stone});
-                }
-            }
-        }
+        blocks.append(islandLayer(top.offset(0, dy, 0), r, stone));
         r -= random.bounded(2) + 0.5;
     }
     return blocks;

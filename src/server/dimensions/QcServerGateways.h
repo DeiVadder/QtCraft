@@ -77,6 +77,8 @@ private:
     // A gateway that a body `width` wide and `height` tall with its feet at `position` touches;
     // none for none.
     [[nodiscard]] std::optional<QcBlockPos> gatewayAt(const QcVec3 &position, double width, double height) const;
+    // The first gateway in the layer `y` of the box from `low` to `high`, x before z; none for none.
+    [[nodiscard]] std::optional<QcBlockPos> gatewayInLayer(int y, QcBlockPos low, QcBlockPos high) const;
     // The definition of the gateway at `cell`; null for none.
     [[nodiscard]] const QcGatewayDefinition *definitionAt(QcBlockPos cell) const;
     // Whether `id` may go through `gateway` now.
@@ -108,10 +110,18 @@ private:
     bool emptyAt(const QcVec3 &point);
     // The natural ground nearest to the origin in `chunk` with room above it; none for none.
     [[nodiscard]] std::optional<QcBlockPos> groundIn(const QcChunk &chunk) const;
+    // The natural ground with room above it nearest to the origin in the column `x`, `z` (inside
+    // the chunk) of `chunk`, the lowest of equals; none for none.
+    [[nodiscard]] std::optional<QcBlockPos> groundInColumn(const QcChunk &chunk, int x, int z) const;
+    // The squared distance of the middle of `cell` from the origin.
+    [[nodiscard]] static double originDistance(QcBlockPos cell);
     // The tallest full block that is not `skipped` within `reach` of `from`, from its height
     // down, the column of `from` left out; `from` itself for none (the role model's
     // findTallestBlock).
     [[nodiscard]] QcBlockPos tallest(QcBlockPos from, int reach, std::optional<QcBlockId> skipped) const;
+    // The highest full block that is not `skipped` in the column of `top`, from its height down to
+    // above `floor`; none for none.
+    [[nodiscard]] std::optional<QcBlockPos> fullBelow(QcBlockPos top, int floor, std::optional<QcBlockId> skipped) const;
     // Loads the chunks within `reach` of `centre` sideways.
     void loadAround(QcBlockPos centre, int reach);
     // Whether the cell holds a full block.

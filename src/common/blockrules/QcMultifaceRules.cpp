@@ -52,6 +52,22 @@ namespace {
     return std::nullopt;
 }
 
+// The side `face` of the block of faces `block` at `pos` grown one step towards `direction`: in
+// the same cell, in the same plane, around the outer corner (the role model's order); std::nullopt
+// when none of the three takes it.
+[[nodiscard]] std::optional<QcPlacedBlock> grownTowards(const QcBlockAccess &world, QcBlockId block, QcBlockPos pos, QcBlockFace face, QcBlockFace direction)
+{
+    const QcBlockPos beside = qcNeighbour(pos, direction);
+    const std::array<std::pair<QcBlockPos, QcBlockFace>, 3> candidates{
+        {{pos, direction}, {beside, face}, {qcNeighbour(beside, face), qcOppositeFace(direction)}}};
+    for (const auto &[cell, side] : candidates) {
+        if (const std::optional<QcPlacedBlock> grew = grown(world, block, cell, side)) {
+            return grew;
+        }
+    }
+    return std::nullopt;
+}
+
 } // namespace
 
 bool isMultiface(const QcBlockAccess &world, QcBlockId id)
@@ -129,14 +145,8 @@ std::optional<QcPlacedBlock> spread(const QcBlockAccess &world, QcBlockPos pos, 
             if (sameAxis(direction, face)) {
                 continue;
             }
-            // The same cell, the same plane, around the outer corner (the role model's order).
-            const QcBlockPos beside = qcNeighbour(pos, direction);
-            const std::array<std::pair<QcBlockPos, QcBlockFace>, 3> candidates{
-                {{pos, direction}, {beside, face}, {qcNeighbour(beside, face), qcOppositeFace(direction)}}};
-            for (const auto &[cell, side] : candidates) {
-                if (const std::optional<QcPlacedBlock> grew = grown(world, id, cell, side)) {
-                    return grew;
-                }
+            if (const std::optional<QcPlacedBlock> grew = grownTowards(world, id, pos, face, direction)) {
+                return grew;
             }
         }
     }
