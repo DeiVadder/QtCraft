@@ -4,17 +4,12 @@
 #include "worldgen/vegetation/QcTreeNests.h"
 
 #include "common/world/QcChunk.h"
-#include "common/world/QcGeneratorVersion.h"
 #include "worldgen/terrain/QcNoise.h"
 
 #include <QHash>
 
 #include <algorithm>
 #include <array>
-
-// Nests change what a version generates, so only an open version may bring them (decision E-922);
-// the release that freezes version 4 drops this check with the nests' last changes.
-static_assert(QcTreeNests::firstVersion > QcGeneratorVersion::lastFrozen);
 
 namespace QcTreeNests {
 

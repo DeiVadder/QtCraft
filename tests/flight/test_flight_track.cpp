@@ -146,9 +146,11 @@ private slots:
         QTest::newRow("wide view") << uR"([{"time": 0, "position": [0, 70, 0], "fov": 170}, {"time": 1, "position": [1, 70, 0]}])"_s << v1 << u"fov"_s;
         QTest::newRow("open version") << two << uR"({"version": %1})"_s.arg(QcGeneratorVersion::lastFrozen + 1) << u"version"_s;
         QTest::newRow("no version") << two << uR"({"seed": 3})"_s << u"'version'"_s;
-        // The versions count per dimension: the nether's series is at 1, the end's has none frozen.
-        QTest::newRow("nether version") << two << uR"({"version": 2, "dimension": "nether"})"_s << u"version"_s;
-        QTest::newRow("end") << two << uR"({"version": 1, "dimension": "end"})"_s << u"no frozen version"_s;
+        // The versions count per dimension: each series has its own newest frozen version.
+        QTest::newRow("nether version") << two << uR"({"version": %1, "dimension": "nether"})"_s.arg(QcGeneratorVersion::nether.lastFrozen + 1)
+                                        << u"version"_s;
+        QTest::newRow("end version") << two << uR"({"version": %1, "dimension": "end"})"_s.arg(QcGeneratorVersion::end.lastFrozen + 1)
+                                     << u"version"_s;
         QTest::newRow("weather") << two << uR"({"version": 1, "weather": "snow"})"_s << u"weather"_s;
         // No more than a player can set without the extreme view distance (decision E-1320).
         QTest::newRow("view distance") << two << uR"({"version": 1, "viewDistance": 33})"_s << u"viewDistance"_s;
@@ -176,8 +178,9 @@ private slots:
 
     void dimensionsHaveTheirSeries()
     {
-        const QcFlightTrack nether = track(parsed(R"({"name": "n", "world": {"version": 1, "dimension": "nether", "viewDistance": 32},
-            "waypoints": [{"time": 0, "position": [0, 70, 0]}, {"time": 1, "position": [1, 70, 0]}]})"));
+        const QString json = uR"({"name": "n", "world": {"version": %1, "dimension": "nether", "viewDistance": 32},
+            "waypoints": [{"time": 0, "position": [0, 70, 0]}, {"time": 1, "position": [1, 70, 0]}]})"_s;
+        const QcFlightTrack nether = track(parsed(json.arg(QcGeneratorVersion::nether.lastFrozen).toUtf8().constData()));
         QCOMPARE(nether.world.dimension, u"qtcraft:nether"_s);
         QCOMPARE(nether.world.generatorVersion, QcGeneratorVersion::nether.lastFrozen);
         QCOMPARE(nether.world.viewDistance, 32);
