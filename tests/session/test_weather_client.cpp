@@ -213,7 +213,7 @@ private slots:
         QcDropPool pool;
         const std::shared_ptr<const QList<QcPrecipitationDrop>> flakes = pool.fill(snow, 1.0f, QcAtmosphereParticles{}, QcVec3{});
         QCOMPARE(flakes->size(), snow.particles().size());
-        QVERIFY(std::ranges::all_of(*flakes, [](QcPrecipitationDrop drop) { return drop.snow != 0; }));
+        QVERIFY(std::ranges::all_of(*flakes, [](const QcPrecipitationDrop &drop) { return drop.snow != 0; }));
         const std::shared_ptr<const QList<QcPrecipitationDrop>> faint = pool.fill(snow, 0.1f, QcAtmosphereParticles{}, QcVec3{});
         QVERIFY(faint->constFirst().alpha < flakes->constFirst().alpha);
 

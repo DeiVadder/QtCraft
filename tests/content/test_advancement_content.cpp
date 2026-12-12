@@ -577,7 +577,8 @@ private slots:
         for (const char *text : progressBeforeTabs) {
             const QString entry = QString::fromLatin1(text);
             const QString name = u"qtcraft:"_s + entry.section(u':', 0, 0);
-            for (const QString &criterion : entry.section(u':', 1).split(u',')) {
+            const QStringList criteria = entry.section(u':', 1).split(u',');
+            for (const QString &criterion : criteria) {
                 QVERIFY(saved.grant(name, criterion));
             }
         }
@@ -586,7 +587,8 @@ private slots:
 
         const QcAdvancementCatalog &advancements = base->registry->advancements();
         QCOMPARE(advancements.items().size(), static_cast<qsizetype>(progressBeforeTabs.size()));
-        for (const QString &name : read->advancements()) {
+        const QStringList names = read->advancements();
+        for (const QString &name : names) {
             const QcAdvancementDefinition *advancement = advancements.find(name);
             QVERIFY2(advancement, qPrintable(name));
             QVERIFY2(read->isDone(*advancement), qPrintable(name));

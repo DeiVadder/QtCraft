@@ -413,7 +413,7 @@ private slots:
         chat(u"/tp %1 %2 %3"_s.arg(home.x).arg(home.y).arg(home.z));
         const auto loadedAround = [this, sensor] {
             static constexpr std::array<std::pair<int, int>, 4> corners{{{-2, -2}, {-2, 2}, {2, -2}, {2, 2}}};
-            return std::ranges::all_of(corners, [&](const std::pair<int, int> &corner) {
+            return std::ranges::all_of(corners, [&](std::pair<int, int> corner) {
                 return m_server->world().blockAt(sensor.offset(corner.first, 0, corner.second)).has_value();
             });
         };

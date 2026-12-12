@@ -61,7 +61,8 @@ private:
     {
         holdCrystals(4);
         const qsizetype standing = inEnd(crystalName).size();
-        for (const QcBlockPos &cell : arena().revivalCells.sliced(first)) {
+        const QList<QcBlockPos> cells = arena().revivalCells.sliced(first);
+        for (const QcBlockPos &cell : cells) {
             const QcBlockPos rim = rimBelow(cell);
             QCOMPARE(end().world().blockAt(rim), id("qtcraft:bedrock"));
             const qsizetype before = inEnd(crystalName).size();
@@ -82,7 +83,7 @@ private:
     // Whether the world holds each of `blocks`.
     bool holds(const QList<QcPlacedBlock> &blocks)
     {
-        return std::ranges::all_of(blocks, [this](const QcPlacedBlock &block) { return end().world().blockAt(block.pos) == block.block; });
+        return std::ranges::all_of(blocks, [this](QcPlacedBlock block) { return end().world().blockAt(block.pos) == block.block; });
     }
 
     // Whether each of the four crystals of the revival under way beams to `target`.
@@ -210,7 +211,8 @@ private slots:
         QVERIFY(!pillar.isEmpty());
         const QcBlockPos pillarTop = won.crystals.constFirst().offset(0, -1, 0);
         QVERIFY(end().world().setBlock(pillarTop, qcAirBlockId));
-        for (const QcCreature *mob : inEnd(crystalName)) {
+        const QList<const QcCreature *> crystals = inEnd(crystalName);
+        for (const QcCreature *mob : crystals) {
             if ((mob->motion.position - QcVec3{pillarTop.x + 0.5, pillarTop.y + 1.0, pillarTop.z + 0.5}).length() < 1.0) {
                 end().entities().creatures().remove(mob->id);
                 break;
@@ -270,7 +272,8 @@ private slots:
         join();
         winTheFight();
         const qsizetype before = inEnd(crystalName).size();
-        for (const QcBlockPos &cell : arena().revivalCells) {
+        const QList<QcBlockPos> cells = arena().revivalCells;
+        for (const QcBlockPos &cell : cells) {
             chat(u"/tp %1 %2 %3 in %4"_s.arg(cell.x + 0.5).arg(cell.y - 0.5).arg(cell.z + 3.5).arg(endName));
             chat(u"/summon shade_crystal"_s);
             ticks(1);
@@ -289,7 +292,8 @@ private slots:
         winTheFight();
         const QcBossArena won = arena();
         holdCrystals(3);
-        for (const QcBlockPos &cell : won.revivalCells.first(3)) {
+        const QList<QcBlockPos> cells = won.revivalCells.first(3);
+        for (const QcBlockPos &cell : cells) {
             send(QcMsg::UseItem{rimBelow(cell), QcBlockFace::Up});
             ticks(1);
         }

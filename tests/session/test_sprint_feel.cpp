@@ -19,7 +19,7 @@ private slots:
     // sprint, the same at 40 and at 160 frames per second.
     void fieldOfViewWidensSmoothly()
     {
-        const auto after = [](double seconds, double frameRate, QcFovEffect::Movement movement, QcFovEffect &effect) {
+        const auto after = [](double seconds, double frameRate, const QcFovEffect::Movement &movement, QcFovEffect &effect) {
             const int frames = static_cast<int>(std::lround(seconds * frameRate));
             for (int i = 0; i < frames; ++i) {
                 effect.advance(movement, 1.0 / frameRate);

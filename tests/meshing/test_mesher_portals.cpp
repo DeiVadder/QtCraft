@@ -47,7 +47,7 @@ int rimsOfFlatFace(const QList<QcBlockVertex> &vertices, int x, int z, float y)
         if (!flat || static_cast<int>(std::floor(sumX / 4.0f)) != x || static_cast<int>(std::floor(sumZ / 4.0f)) != z) {
             continue;
         }
-        const int rims = vertices[i].light[QcBlockVertex::shadeIndex];
+        const quint8 rims = vertices[i].light[QcBlockVertex::shadeIndex];
         for (qsizetype k = i + 1; k < i + 4; ++k) {
             if (vertices[k].light[QcBlockVertex::shadeIndex] != rims) {
                 return -2;
@@ -147,8 +147,7 @@ private slots:
         chunk->setBlock(8, 21, 8, id(u"qtcraft:bedrock"_s));
         const QcChunkMesh mesh = qcWorldMesh(input(chunk));
         QCOMPARE(mesh.portalIndices.size(), 4 * 6);
-        for (qsizetype i = 0; i < mesh.portalVertices.size(); ++i) {
-            const QcBlockVertex &vertex = mesh.portalVertices[i];
+        for (const QcBlockVertex &vertex : mesh.portalVertices) {
             const std::optional<QcBlockFace> face = vertex.normal();
             QVERIFY(face.has_value());
             const bool alongX = *face == QcBlockFace::North || *face == QcBlockFace::South;

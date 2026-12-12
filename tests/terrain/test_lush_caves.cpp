@@ -56,7 +56,8 @@ private:
     void seedRows()
     {
         QTest::addColumn<qint64>("seed");
-        for (const qint64 seed : seeds()) {
+        const QList<qint64> all = seeds();
+        for (const qint64 seed : all) {
             QTest::addRow("%lld", static_cast<long long>(seed)) << seed;
         }
     }

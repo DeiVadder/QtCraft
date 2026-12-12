@@ -44,7 +44,7 @@ private:
         int unheld = 0;
         int floors = 0;
 
-        Census &operator+=(const Census &other)
+        Census &operator+=(Census other)
         {
             cells += other.cells;
             sides += other.sides;
@@ -79,7 +79,8 @@ private:
     {
         Sample sample;
         for (int ring = 0; ring < 8 && sample.caveCells < sampledCaveCells; ++ring) {
-            for (const QcChunkPos pos : ringAround(ring)) {
+            const QList<QcChunkPos> ringChunks = ringAround(ring);
+            for (const QcChunkPos pos : ringChunks) {
                 const std::shared_ptr<QcChunk> chunk = generator.generate(pos);
                 sample.census += countChunk(*chunk);
                 sample.caveCells += caveCells(generator, *chunk);
@@ -136,21 +137,29 @@ private:
         for (int y = 1; y < QcWorld::worldHeight - 1; ++y) {
             for (int z = 0; z < QcWorld::chunkSize; ++z) {
                 for (int x = 0; x < QcWorld::chunkSize; ++x) {
-                    const QcBlockId id = chunk.block(x, y, z);
-                    if (!m_content->isSameBlock(id, lichen())) {
-                        continue;
-                    }
-                    ++census.cells;
-                    for (const QcBlockFace face : qcAllBlockFaces) {
-                        if (m_content->property(id, QcBlockRules::faceName(face)) != u"true"_s) {
-                            continue;
-                        }
-                        ++census.sides;
-                        census.unheld += held(chunk, x, y, z, face) ? 0 : 1;
-                        census.floors += face == QcBlockFace::Down ? 1 : 0;
-                    }
+                    census += countCell(chunk, x, y, z);
                 }
             }
+        }
+        return census;
+    }
+
+    // The census of the single cell (x, y, z) of `chunk`: empty unless it holds lichen.
+    Census countCell(const QcChunk &chunk, int x, int y, int z) const
+    {
+        Census census;
+        const QcBlockId id = chunk.block(x, y, z);
+        if (!m_content->isSameBlock(id, lichen())) {
+            return census;
+        }
+        ++census.cells;
+        for (const QcBlockFace face : qcAllBlockFaces) {
+            if (m_content->property(id, QcBlockRules::faceName(face)) != u"true"_s) {
+                continue;
+            }
+            ++census.sides;
+            census.unheld += held(chunk, x, y, z, face) ? 0 : 1;
+            census.floors += face == QcBlockFace::Down ? 1 : 0;
         }
         return census;
     }

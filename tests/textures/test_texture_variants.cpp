@@ -123,7 +123,8 @@ QStringList findingsOf(const QStringList &gaps, const QString &kind)
 {
     const QJsonObject list = variantList(kind);
     QSet<QString> allowed;
-    for (const QJsonValue &name : list.value(u"legacy"_s).toArray()) {
+    const QJsonArray legacy = list.value(u"legacy"_s).toArray();
+    for (const QJsonValueConstRef name : legacy) {
         allowed.insert(name.toString());
     }
     const QJsonObject exceptions = list.value(u"exceptions"_s).toObject();
@@ -173,7 +174,7 @@ QImage litPicture(const QImage &colour, const QcMaterialSynthesizer::Maps &maps)
             const bool metal = specular.green() >= 230;
             const float shine = std::pow(std::max(0.0f, QVector3D::dotProduct(n, half)), 2.0f / (rough * rough));
             const float highlight = shine * smoothness * (metal ? 1.0f : 0.35f);
-            const float shade = (0.3f + 0.85f * diffuse) * static_cast<float>(normal.blueF()) * (metal ? 0.65f : 1.0f) + 0.8f * specular.alphaF();
+            const float shade = (0.3f + 0.85f * diffuse) * normal.blueF() * (metal ? 0.65f : 1.0f) + 0.8f * specular.alphaF();
             const auto channel = [&](float value, float tint) { return std::clamp(value * shade + highlight * (metal ? value : tint), 0.0f, 1.0f); };
             lit.setPixelColor(x, y, QColor::fromRgbF(channel(albedo.redF(), 1.0f), channel(albedo.greenF(), 1.0f), channel(albedo.blueF(), 1.0f), albedo.alphaF()));
         }
@@ -210,7 +211,8 @@ QList<QImage> looksOf(const QcTextureDefinition &texture)
 void drawLabel(QImage &sheet, QPoint at, const QString &text, int scale)
 {
     int x = at.x();
-    for (const uint code : text.toUcs4()) {
+    const QList<uint> codes = text.toUcs4();
+    for (const uint code : codes) {
         const char32_t character = static_cast<char32_t>(code);
         const QcPixelFont::Glyph glyph = QcPixelFont::glyph(character);
         const QImage page = QcPixelFont::page(glyph.page, 16);

@@ -14,6 +14,7 @@
 #include <cmath>
 #include <limits>
 #include <optional>
+#include <utility>
 #include <vector>
 
 namespace {
@@ -49,7 +50,7 @@ QcBlockId blockAround(const QcBlendInspection::Chunks &chunks, QcChunkPos pos, s
 
 // The colour of a column seen from above, lit from the north-west: `slope` is how much higher
 // the ground lies than to the north-west.
-QRgb colourOf(QcColumnShape shape, int slope)
+QRgb colourOf(const QcColumnShape &shape, int slope)
 {
     if (shape.water >= 0) {
         const int depth = std::clamp(shape.water - shape.ground, 0, 20);
@@ -207,7 +208,7 @@ int QcBlendInspection::hardSeam() const
     int seam = 0;
     for (auto it = m_olderShapes.cbegin(); it != m_olderShapes.cend(); ++it) {
         const QcChunkShape &newer = *m_newerShapes.constFind(it.key());
-        for (int k = 0; k < static_cast<int>(QcBlendField::columnCount); ++k) {
+        for (int k = 0; std::cmp_less(k, QcBlendField::columnCount); ++k) {
             const int x = k % QcWorld::chunkSize;
             const int z = k / QcWorld::chunkSize;
             seam = std::max(seam, std::abs(it->column(x, z).ground - newer.column(x, z).ground));
@@ -253,7 +254,7 @@ void QcBlendInspection::countStrayWater()
     std::vector<Column> open;
     QSet<Column> dry;
     for (auto it = m_shapes.cbegin(); it != m_shapes.cend(); ++it) {
-        for (int k = 0; k < static_cast<int>(QcBlendField::columnCount); ++k) {
+        for (int k = 0; std::cmp_less(k, QcBlendField::columnCount); ++k) {
             const Column at = worldColumn(it.key(), k % QcWorld::chunkSize, k / QcWorld::chunkSize);
             if (!wet(m_shapes, at)) {
                 continue;

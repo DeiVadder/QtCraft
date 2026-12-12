@@ -352,7 +352,8 @@ private slots:
     {
         for (const WorldSample &sample : std::as_const(m_samples)) {
             const QcProgressionSolver solver = solverOf({sample});
-            for (const auto &[node, count] : endGoals()) {
+            const QList<std::pair<QString, qint64>> goals = endGoals();
+            for (const auto &[node, count] : goals) {
                 const bool met = solver.reached(node) && solver.supply(node) >= count;
                 const QString way = met ? solver.wayTo(node).join(u", "_s) : solver.gapTo(node).missing.join(u", "_s);
                 qInfo("seed %lld %s: %s", sample.seed, qPrintable(node), qPrintable(way));
@@ -365,7 +366,8 @@ private slots:
     void someEndCityHasAShip()
     {
         const auto fixedSamples = m_samples.first(std::ssize(fixedSeeds));
-        for (const QString &node : rareEndGoals()) {
+        const QStringList rareGoals = rareEndGoals();
+        for (const QString &node : rareGoals) {
             const bool met = std::ranges::any_of(fixedSamples, [this, &node](const WorldSample &sample) { return solverOf({sample}).reached(node); });
             QVERIFY2(met, qPrintable(node));
         }
