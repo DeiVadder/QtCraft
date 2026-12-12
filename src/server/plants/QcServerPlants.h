@@ -4,8 +4,9 @@
 #pragma once
 
 #include "common/content/items/QcItemDefinition.h"
-#include "common/core/QcBlockFace.h"
+#include "common/geometry/QcBlockFace.h"
 #include "server/items/QcItemEntityManager.h"
+#include "server/plants/QcCavePlants.h"
 #include "server/plants/QcVegetationSpread.h"
 
 #include <QHash>
@@ -73,6 +74,9 @@ public:
         each takes one item (not in creative mode). Returns \c false for other blocks (then other
         uses of the item may follow). */
     bool fertilize(QcServerClient &client, QcBlockPos target, const QcItemDefinition *held);
+    /*! \a client picks the block \a target that \c {picks} (glow berries, decision E-1498).
+        Returns whether it did. */
+    bool pick(QcServerClient &client, QcBlockPos target) { return m_cave.pick(client, target); }
     /*! Grows the crop at \a pos by up to \a stages stages (not beyond ripe). Returns \c false
         when it is no crop or ripe already. */
     bool growCrop(QcBlockPos pos, int stages);
@@ -85,12 +89,20 @@ private:
     // Where a resting seed item plants this check: its own cell or a free one around it (each
     // rolling the chance), none of the cells already `planned`.
     std::optional<QcBlockPos> seedTarget(const QcItemEntity &item, QcBlockId crop, const QSet<QcBlockPos> &planned);
+    // Bone meal on the block `clicked` (with the definition `block`) at `target`: false when
+    // nothing grows.
+    bool applyBoneMeal(QcBlockPos target, QcBlockId clicked, const QcBlockDefinition &block);
+    // Bone meal on the sapling `clicked` at `target`: false for a fungus off its own nylium.
+    bool fertilizeSapling(QcBlockPos target, QcBlockId clicked, const QcSaplingDefinition &sapling);
     // Bone meal on a block that grows vegetation: false without air above it.
     bool growVegetation(QcBlockPos target);
     // Bone meal on a block that is `overgrownBy` others: false with none of them around it.
     bool overgrow(QcBlockPos target, const QcBlockDefinition &block);
     // Bone meal on a plant that grows in a column: false when its tip cannot grow.
     bool growColumn(QcBlockPos target);
+    // Bone meal on a block with the state `amount` (pink petals, decision E-1492): one more, a
+    // full one drops one of its items.
+    bool growAmount(QcBlockPos target, QcBlockId block);
     // Soil at `ground` with air above where `crop` may stand.
     bool isFreeSoil(QcBlockPos ground, QcBlockId crop) const;
 
@@ -101,4 +113,5 @@ private:
     // Crop each self-planting seed item places.
     QHash<QcItemId, QcBlockId> m_seedCrops;
     QcVegetationSpread m_vegetation;
+    QcCavePlants m_cave;
 };

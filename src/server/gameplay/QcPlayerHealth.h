@@ -3,7 +3,8 @@
 
 #pragma once
 
-#include "common/core/QcVec3.h"
+#include "common/content/items/QcItemDefinition.h"
+#include "common/geometry/QcVec3.h"
 #include "common/protocol/QcSessionMessages.h"
 #include "server/dimensions/QcPortalLinks.h"
 #include "server/entities/QcHurtWindow.h"
@@ -11,7 +12,6 @@
 #include <QtGlobal>
 
 class QcServerInventory;
-struct QcItemDefinition;
 class QcServerSounds;
 struct QcServerClient;
 class QcServerState;
@@ -54,7 +54,18 @@ public:
         /*! A creature's shot; armoured. */
         Shot,
         /*! Drowning; unblockable, with its own death message. */
-        Drowning
+        Drowning,
+        /*! Hitting a wall while gliding (decision E-1343); unblockable, with its own death
+            message. */
+        Kinetic,
+        /*! Fire, lava, burning and hot blocks (decision E-1472); armoured, and fire protection
+            counts. */
+        Fire,
+        /*! An explosion (decision E-1472); armoured, and blast protection counts. */
+        Blast,
+        /*! Frost in powder snow (QcFreezing, decision E-1505); unblockable, with its own death
+            message. */
+        Freezing
     };
 
     QcPlayerHealth(QcServerState &state, QcServerSounds &sounds, QcServerInventory &inventory);
@@ -69,6 +80,10 @@ public:
         E-873). */
     QcHurtWindow::Take damage(QcServerClient &client, double amount, const QcVec3 &knockback, DamageKind kind = DamageKind::Unblockable,
                               quint32 creature = 0);
+    /*! Answers the blow of the creature \a creature on the player \a client with the thorns of his
+        armour (decision E-1472): each piece with thorns hurts it with its chance and wears by
+        QcArmourEnchanting::thornsWear more; the player counts as its attacker. */
+    void answerWithThorns(QcServerClient &client, quint32 creature);
     /*! Pushes the player \a client along \a direction with \a strength times a blow's push (a
         projectile's knockback, decision E-427, also without damage). */
     static void knock(QcServerClient &client, const QcVec3 &direction, double strength = 1.0);
@@ -87,6 +102,8 @@ public:
     /*! Drinks the drink \a held by \a client (milk clears the status effects, decision E-500)
         and leaves its container. */
     void drink(QcServerClient &client, const QcItemDefinition &held);
+    /*! Sounds the horn \a held by \a client unless it still rests (decision E-1506). */
+    void soundHorn(QcServerClient &client, const QcItemDefinition &held);
     /*! Sends \a client its health; with \a hurt as a fresh hit from the world yaw \a hurtFrom
         (none: without a direction), so the client tilts the view (decision E-971). */
     void sendHealth(QcServerClient &client, bool hurt = false, std::optional<float> hurtFrom = {});
@@ -94,7 +111,20 @@ public:
     void sendFood(QcServerClient &client);
 
 private:
+    // Ticks between two reports of a player sliding down a block (decision E-1304).
+    static constexpr quint64 slideReportTicks = 20;
+
     void tickPlayer(QcServerClient &client, double dt);
+    // Sends the eater of food that teleports (decision E-1361) to a random place near him and
+    // starts the cooldown of `item`.
+    void teleportEater(QcServerClient &client, const QcEatTeleport &teleport, QcItemId item);
+    // Applies the fall damage of `client` landing after a fall of `height` blocks.
+    void land(QcServerClient &client, double height);
+    // Reports a slide of `client` down a block to the advancements now and then.
+    void noteSlide(QcServerClient &client);
+    // Wears the boots of `client` after a step on soul sand or soul soil with soul speed (decision
+    // E-1474): with QcArmourEnchanting::soulSpeedWearChance by one.
+    void wearSoulSpeed(QcServerClient &client);
     void applyVoidDamage(QcServerClient &client);
     void die(QcServerClient &client, DamageKind kind, quint32 creature);
     // The chat line that tells the player of the death: with the creature that dealt the killing
@@ -103,8 +133,8 @@ private:
     // Projectiles in flight that would teleport the player (shade pearls, decision E-460) forget
     // their thrower: they bring a dead player nowhere, also not after the respawn.
     void forgetTeleports(const QcServerClient &client);
-    // The part of a hit the player's armour lets through; the armour wears down.
-    double throughArmour(QcServerClient &client, double amount);
+    // The part of a hit of `kind` the player's armour lets through; the armour wears down.
+    double throughArmour(QcServerClient &client, double amount, DamageKind kind);
     // The part of a hit that resistance and the extra health of absorption let through (decision
     // E-992); absorption wears down.
     double throughEffects(QcServerClient &client, double amount) const;

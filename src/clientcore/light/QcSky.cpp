@@ -3,7 +3,7 @@
 
 #include "clientcore/light/QcSky.h"
 
-#include "common/content/worldgen/QcDimensionDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/core/QcWorldConstants.h"
 #include "common/world/QcDayCycle.h"
 
@@ -26,8 +26,13 @@ const QVector3D dayClouds(0.97f, 0.97f, 0.98f);
 const QVector3D nightClouds(0.10f, 0.11f, 0.15f);
 // The nether's fog and the end's vault when the dimension names no fog colour (decision E-1003).
 const QVector3D netherFog(0.20f, 0.03f, 0.03f);
-const QVector3D endZenith(0.02f, 0.015f, 0.035f);
-const QVector3D endHorizon(0.07f, 0.055f, 0.10f);
+// The end's vault is one colour all around (its sky box has no gradient): the mean of its texels
+// and the colour of its fog, dark grey with a little purple as in the role model.
+const QVector3D endVault(0.072f, 0.061f, 0.090f);
+// Where the end's fog starts and where it hides everything, as shares of the view distance: closer
+// than over the overworld, so the far side of the main island fades into the vault.
+constexpr double endFogStart = 0.1;
+constexpr double endFogEnd = 0.7;
 // The factor on the fog's distances in the nether.
 constexpr double netherFogScale = 0.5;
 // The share of the ambient light (0..15) on the shaders' floor at full ambient light.
@@ -106,7 +111,10 @@ QcSkyState forDimension(const QcDimensionDefinition &dimension, double worldTime
         sky.fogScale = netherFogScale;
         break;
     case Sky::End:
-        sky = vault(endZenith, fog.value_or(endHorizon));
+        sky = vault(fog.value_or(endVault), fog.value_or(endVault));
+        sky.voidField = 1.0;
+        sky.fogStart = endFogStart;
+        sky.fogEnd = endFogEnd;
         break;
     }
 

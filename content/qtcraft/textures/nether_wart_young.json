@@ -1,8 +1,32 @@
 {
     "name": "nether_wart_young",
-    "pattern": "nether_wart",
-    "primary": "#6a1418",
-    "secondary": "#8a2026",
-    "variation": 0.1,
-    "seed": 8436
+    "pattern": "icon",
+    "primary": "#a82830",
+    "variation": 0.0,
+    "seed": 8436,
+    "palette": {
+        "D": "#4c0a0e",
+        "S": "#7a1a1e",
+        "K": "#6e1418",
+        "B": "#a82830",
+        "H": "#d24a50"
+    },
+    "bitmap": [
+        "                ",
+        "                ",
+        "                ",
+        "                ",
+        "                ",
+        "                ",
+        "   HB           ",
+        "  BBBK     HB   ",
+        "  KBBK    BBBK  ",
+        "   KK     KBBK  ",
+        "   S  HB   KK   ",
+        "   S BBBK  S    ",
+        "   S KBBK  S    ",
+        "    S KK  S     ",
+        "    D  S  D     ",
+        "    D  D  D     "
+    ]
 }

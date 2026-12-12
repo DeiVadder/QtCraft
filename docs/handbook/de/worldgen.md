@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Antiker Schrott-Vorkommen](#ore-qtcraft-ancient_debris_large) · [Antiker Schrott-Vorkommen](#ore-qtcraft-ancient_debris_small) · [Befallener Stein-Vorkommen](#ore-qtcraft-infested_stone) · [Birke](#feature-qtcraft-birch_tree) · [Braune Pilze](#feature-qtcraft-brown_mushroom) · [Diamanterz-Vorkommen](#ore-qtcraft-diamond) · [Dschungelbaum](#feature-qtcraft-jungle_tree) · [Dschungelbusch](#feature-qtcraft-jungle_bush) · [Eiche](#feature-qtcraft-oak_tree) · [Eichenbusch](#feature-qtcraft-oak_bush) · [Eisenerz-Vorkommen](#ore-qtcraft-iron) · [Erde-Vorkommen](#ore-qtcraft-dirt_pocket) · [Fichte](#feature-qtcraft-spruce_tree) · [Gelände](#world-terrain) · [Golderz-Vorkommen](#ore-qtcraft-gold) · [Großer karmesinpilz](#feature-qtcraft-huge_crimson_fungus) · [Großer wirrpilz](#feature-qtcraft-huge_warped_fungus) · [Kaktus](#feature-qtcraft-cactus) · [Kies-Vorkommen](#ore-qtcraft-gravel_pocket) · [Kupfererz-Vorkommen](#ore-qtcraft-copper) · [Kürbisse](#feature-qtcraft-pumpkin_patch) · [Lapislazulierz-Vorkommen](#ore-qtcraft-lapis) · [Lavabecken](#feature-qtcraft-lava_pool) · [Lavasee](#feature-qtcraft-lava_lake) · [Magmablock-Vorkommen](#ore-qtcraft-magma) · [Melonen](#feature-qtcraft-melon_patch) · [Nethergolderz-Vorkommen](#ore-qtcraft-nether_gold) · [Netherquarzerz-Vorkommen](#ore-qtcraft-nether_quartz) · [Reeds](#feature-qtcraft-reeds) · [Riesenfichte](#feature-qtcraft-giant_spruce_tree) · [Riesiger Dschungelbaum](#feature-qtcraft-giant_jungle_tree) · [Rote Pilze](#feature-qtcraft-red_mushroom) · [Schneedecke](#feature-qtcraft-snow_layer) · [Seerosen](#feature-qtcraft-lily_pad) · [Signalerz-Vorkommen](#ore-qtcraft-signal) · [Smaragderz-Vorkommen](#ore-qtcraft-emerald) · [Spinnennetz-Vorkommen](#ore-qtcraft-cobweb) · [Steinkohle-Vorkommen](#ore-qtcraft-coal) · [Ton-Vorkommen](#ore-qtcraft-clay_pocket) · [Tote Büsche](#feature-qtcraft-dead_bush) · [Trauerranken](#feature-qtcraft-weeping_vines) · [Trockenes Gestrüpp](#feature-qtcraft-dry_shrub) · [Wilde Karotten](#feature-qtcraft-wild_carrots) · [Wilde Kartoffeln](#feature-qtcraft-wild_potatoes) · [Zuckerrohr](#feature-qtcraft-sugar_cane) · [Zwirbelranken](#feature-qtcraft-twisting_vines)
+**QtCraft:** [Antiker Schrott-Vorkommen](#ore-qtcraft-ancient_debris_large) · [Antiker Schrott-Vorkommen](#ore-qtcraft-ancient_debris_small) · [Azaleenbaum](#feature-qtcraft-azalea_tree) · [Befallener Stein-Vorkommen](#ore-qtcraft-infested_stone_deep) · [Birke](#feature-qtcraft-birch_tree) · [Braune Pilze](#feature-qtcraft-brown_mushroom) · [Diamanterz-Vorkommen](#ore-qtcraft-diamond_buried) · [Diamanterz-Vorkommen](#ore-qtcraft-diamond_large) · [Diamanterz-Vorkommen](#ore-qtcraft-diamond_lower) · [Dschungelbaum](#feature-qtcraft-jungle_tree) · [Dschungelbusch](#feature-qtcraft-jungle_bush) · [Eiche](#feature-qtcraft-oak_tree) · [Eichenbusch](#feature-qtcraft-oak_bush) · [Eisenerz-Vorkommen](#ore-qtcraft-iron_middle) · [Eisenerz-Vorkommen](#ore-qtcraft-iron_small) · [Eisenerz-Vorkommen](#ore-qtcraft-iron_upper) · [Erde-Vorkommen](#ore-qtcraft-dirt_blob) · [Fichte](#feature-qtcraft-spruce_tree) · [Gelände](#world-terrain) · [Golderz-Vorkommen](#ore-qtcraft-gold_lower) · [Golderz-Vorkommen](#ore-qtcraft-gold_middle) · [Großer karmesinpilz](#feature-qtcraft-huge_crimson_fungus) · [Großer wirrpilz](#feature-qtcraft-huge_warped_fungus) · [Kaktus](#feature-qtcraft-cactus) · [Kies-Vorkommen](#ore-qtcraft-gravel_blob) · [Kirschbaum](#feature-qtcraft-cherry_tree) · [Kupfererz-Vorkommen](#ore-qtcraft-copper_middle) · [Kürbisse](#feature-qtcraft-pumpkin_patch) · [Lapislazulierz-Vorkommen](#ore-qtcraft-lapis_buried) · [Lapislazulierz-Vorkommen](#ore-qtcraft-lapis_middle) · [Lavabecken](#feature-qtcraft-lava_pool) · [Lavasee](#feature-qtcraft-lava_lake) · [Magmablock-Vorkommen](#ore-qtcraft-magma) · [Melonen](#feature-qtcraft-melon_patch) · [Nethergolderz-Vorkommen](#ore-qtcraft-nether_gold) · [Netherquarzerz-Vorkommen](#ore-qtcraft-nether_quartz) · [Reeds](#feature-qtcraft-reeds) · [Riesenfichte](#feature-qtcraft-giant_spruce_tree) · [Riesiger Dschungelbaum](#feature-qtcraft-giant_jungle_tree) · [Rote Pilze](#feature-qtcraft-red_mushroom) · [Schneedecke](#feature-qtcraft-snow_layer) · [Seerosen](#feature-qtcraft-lily_pad) · [Signalerz-Vorkommen](#ore-qtcraft-signal_lower) · [Signalerz-Vorkommen](#ore-qtcraft-signal_upper) · [Smaragderz-Vorkommen](#ore-qtcraft-emerald_upper) · [Steinkohle-Vorkommen](#ore-qtcraft-coal_lower) · [Steinkohle-Vorkommen](#ore-qtcraft-coal_upper) · [Ton-Vorkommen](#ore-qtcraft-clay_pocket) · [Tote Büsche](#feature-qtcraft-dead_bush) · [Trauerranken](#feature-qtcraft-weeping_vines) · [Trockenes Gestrüpp](#feature-qtcraft-dry_shrub) · [Tuffstein-Vorkommen](#ore-qtcraft-tuff) · [Wilde Karotten](#feature-qtcraft-wild_carrots) · [Wilde Kartoffeln](#feature-qtcraft-wild_potatoes) · [Zuckerrohr](#feature-qtcraft-sugar_cane) · [Zwirbelranken](#feature-qtcraft-twisting_vines)
 
 ## QtCraft
 
@@ -26,14 +26,26 @@
 | Höhen | y 8–119 |
 | Adern | 1 pro Chunk, je bis 2 Blöcke |
 
-### <a id="ore-qtcraft-infested_stone"></a>Befallener Stein-Vorkommen
+### <a id="feature-qtcraft-azalea_tree"></a>Azaleenbaum
 
 | | |
 |---|---|
-| ID | `qtcraft:infested_stone` |
+| ID | `qtcraft:azalea_tree` |
+| Art | Baum |
+| Blöcke | [Eichenstamm](blocks.md#block-qtcraft-oak_log), [Azaleenlaub](blocks.md#block-qtcraft-azalea_leaves) |
+| Größe | 4–6 Blöcke |
+| Wächst auf | [Grasblock](blocks.md#block-qtcraft-grass_block), [Erde](blocks.md#block-qtcraft-dirt), [Moosblock](blocks.md#block-qtcraft-moss_block), [Wurzelerde](blocks.md#block-qtcraft-rooted_dirt) |
+| Wächst aus | [Azalee](blocks.md#block-qtcraft-azalea) |
+| Wächst aus | [Blühende Azalee](blocks.md#block-qtcraft-flowering_azalea) |
+
+### <a id="ore-qtcraft-infested_stone_deep"></a>Befallener Stein-Vorkommen
+
+| | |
+|---|---|
+| ID | `qtcraft:infested_stone_deep` |
 | Block | [Befallener Stein](blocks.md#block-qtcraft-infested_stone) |
 | Ersetzt | [Stein](blocks.md#block-qtcraft-stone) |
-| Höhen | y 40–160 |
+| Höhen | y 1–62 |
 | Adern | 7 pro Chunk, je bis 9 Blöcke |
 
 ### <a id="feature-qtcraft-birch_tree"></a>Birke
@@ -49,7 +61,7 @@
 
 **In Biomen**
 
-[Birkenwald](biomes.md#biome-qtcraft-birch_forest) (2,8 % der Säulen), [Blumental](biomes.md#biome-qtcraft-flower_valley) (0,12 % der Säulen), [Flussdelta](biomes.md#biome-qtcraft-delta) (0,15 % der Säulen), [Wald](biomes.md#biome-qtcraft-forest) (0,8 % der Säulen)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow) (0,01 % der Säulen), [Birkenwald](biomes.md#biome-qtcraft-birch_forest) (2,8 % der Säulen), [Blumental](biomes.md#biome-qtcraft-flower_valley) (0,12 % der Säulen), [Flussdelta](biomes.md#biome-qtcraft-delta) (0,15 % der Säulen), [Wald](biomes.md#biome-qtcraft-forest) (0,8 % der Säulen)
 
 ### <a id="feature-qtcraft-brown_mushroom"></a>Braune Pilze
 
@@ -65,15 +77,41 @@
 
 [Sumpf](biomes.md#biome-qtcraft-swamp) (1,2 % der Säulen), [Taiga](biomes.md#biome-qtcraft-taiga) (0,4 % der Säulen), [Wald](biomes.md#biome-qtcraft-forest) (0,6 % der Säulen)
 
-### <a id="ore-qtcraft-diamond"></a>Diamanterz-Vorkommen
+### <a id="ore-qtcraft-diamond_buried"></a>Diamanterz-Vorkommen
 
 | | |
 |---|---|
-| ID | `qtcraft:diamond` |
+| ID | `qtcraft:diamond_buried` |
 | Block | [Diamanterz](blocks.md#block-qtcraft-diamond_ore) |
 | Ersetzt | [Stein](blocks.md#block-qtcraft-stone) |
-| Höhen | y 2–16 |
-| Adern | 1 pro Chunk, je bis 6 Blöcke |
+| Im Tiefenschiefer | [Tiefenschiefer-Diamanterz](blocks.md#block-qtcraft-deepslate_diamond_ore) |
+| Höhen | y 1–39 |
+| Am häufigsten bei | 1 |
+| Adern | 1 pro Chunk, je bis 8 Blöcke |
+
+### <a id="ore-qtcraft-diamond_large"></a>Diamanterz-Vorkommen
+
+| | |
+|---|---|
+| ID | `qtcraft:diamond_large` |
+| Block | [Diamanterz](blocks.md#block-qtcraft-diamond_ore) |
+| Ersetzt | [Stein](blocks.md#block-qtcraft-stone) |
+| Im Tiefenschiefer | [Tiefenschiefer-Diamanterz](blocks.md#block-qtcraft-deepslate_diamond_ore) |
+| Höhen | y 1–39 |
+| Am häufigsten bei | 1 |
+| Adern | 1 pro Chunk, je bis 12 Blöcke |
+
+### <a id="ore-qtcraft-diamond_lower"></a>Diamanterz-Vorkommen
+
+| | |
+|---|---|
+| ID | `qtcraft:diamond_lower` |
+| Block | [Diamanterz](blocks.md#block-qtcraft-diamond_ore) |
+| Ersetzt | [Stein](blocks.md#block-qtcraft-stone) |
+| Im Tiefenschiefer | [Tiefenschiefer-Diamanterz](blocks.md#block-qtcraft-deepslate_diamond_ore) |
+| Höhen | y 1–39 |
+| Am häufigsten bei | 1 |
+| Adern | 2 pro Chunk, je bis 4 Blöcke |
 
 ### <a id="feature-qtcraft-jungle_tree"></a>Dschungelbaum
 
@@ -117,7 +155,7 @@
 
 **In Biomen**
 
-[Blumental](biomes.md#biome-qtcraft-flower_valley) (0,08 % der Säulen), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge) (0,3 % der Säulen), [Ebene](biomes.md#biome-qtcraft-plains) (0,2 % der Säulen), [Flussdelta](biomes.md#biome-qtcraft-delta) (0,4 % der Säulen), [Sumpf](biomes.md#biome-qtcraft-swamp) (1,2 % der Säulen), [Wald](biomes.md#biome-qtcraft-forest) (3,2 % der Säulen), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe) (0,4 % der Säulen)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow) (0,01 % der Säulen), [Blumental](biomes.md#biome-qtcraft-flower_valley) (0,08 % der Säulen), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge) (0,3 % der Säulen), [Ebene](biomes.md#biome-qtcraft-plains) (0,2 % der Säulen), [Flussdelta](biomes.md#biome-qtcraft-delta) (0,4 % der Säulen), [Sumpf](biomes.md#biome-qtcraft-swamp) (1,2 % der Säulen), [Wald](biomes.md#biome-qtcraft-forest) (3,2 % der Säulen), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe) (0,4 % der Säulen), [Windige Hügel](biomes.md#biome-qtcraft-windy_hills) (0,02 % der Säulen), [Windige Kieshügel](biomes.md#biome-qtcraft-windy_gravel_hills) (0,02 % der Säulen), [Windige Waldhügel](biomes.md#biome-qtcraft-windy_wooded_hills) (0,4 % der Säulen)
 
 ### <a id="feature-qtcraft-oak_bush"></a>Eichenbusch
 
@@ -133,25 +171,51 @@
 
 [Flussdelta](biomes.md#biome-qtcraft-delta) (0,3 % der Säulen), [Üppiges Flussdelta](biomes.md#biome-qtcraft-lush_delta) (0,4 % der Säulen), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe) (0,8 % der Säulen)
 
-### <a id="ore-qtcraft-iron"></a>Eisenerz-Vorkommen
+### <a id="ore-qtcraft-iron_middle"></a>Eisenerz-Vorkommen
 
 | | |
 |---|---|
-| ID | `qtcraft:iron` |
+| ID | `qtcraft:iron_middle` |
 | Block | [Eisenerz](blocks.md#block-qtcraft-iron_ore) |
 | Ersetzt | [Stein](blocks.md#block-qtcraft-stone) |
-| Höhen | y 5–72 |
-| Adern | 12 pro Chunk, je bis 8 Blöcke |
+| Im Tiefenschiefer | [Tiefenschiefer-Eisenerz](blocks.md#block-qtcraft-deepslate_iron_ore) |
+| Höhen | y 20–59 |
+| Am häufigsten bei | 39 |
+| Adern | 5 pro Chunk, je bis 9 Blöcke |
 
-### <a id="ore-qtcraft-dirt_pocket"></a>Erde-Vorkommen
+### <a id="ore-qtcraft-iron_small"></a>Eisenerz-Vorkommen
 
 | | |
 |---|---|
-| ID | `qtcraft:dirt_pocket` |
+| ID | `qtcraft:iron_small` |
+| Block | [Eisenerz](blocks.md#block-qtcraft-iron_ore) |
+| Ersetzt | [Stein](blocks.md#block-qtcraft-stone) |
+| Im Tiefenschiefer | [Tiefenschiefer-Eisenerz](blocks.md#block-qtcraft-deepslate_iron_ore) |
+| Höhen | y 1–71 |
+| Adern | 5 pro Chunk, je bis 4 Blöcke |
+
+### <a id="ore-qtcraft-iron_upper"></a>Eisenerz-Vorkommen
+
+| | |
+|---|---|
+| ID | `qtcraft:iron_upper` |
+| Block | [Eisenerz](blocks.md#block-qtcraft-iron_ore) |
+| Ersetzt | [Stein](blocks.md#block-qtcraft-stone) |
+| Im Tiefenschiefer | [Tiefenschiefer-Eisenerz](blocks.md#block-qtcraft-deepslate_iron_ore) |
+| Höhen | y 79–255 |
+| Am häufigsten bei | 231 |
+| Adern | 58 pro Chunk, je bis 9 Blöcke |
+
+### <a id="ore-qtcraft-dirt_blob"></a>Erde-Vorkommen
+
+| | |
+|---|---|
+| ID | `qtcraft:dirt_blob` |
 | Block | [Erde](blocks.md#block-qtcraft-dirt) |
 | Ersetzt | [Stein](blocks.md#block-qtcraft-stone) |
-| Höhen | y 20–100 |
-| Adern | 5 pro Chunk, je bis 20 Blöcke |
+| Im Tiefenschiefer | [Erde](blocks.md#block-qtcraft-dirt) |
+| Höhen | y 31–159 |
+| Adern | 6 pro Chunk, je bis 33 Blöcke |
 
 ### <a id="feature-qtcraft-spruce_tree"></a>Fichte
 
@@ -166,7 +230,7 @@
 
 **In Biomen**
 
-[Gebirge](biomes.md#biome-qtcraft-mountains) (0,6 % der Säulen), [Taiga](biomes.md#biome-qtcraft-taiga) (2,2 % der Säulen), [Tundra](biomes.md#biome-qtcraft-tundra) (0,15 % der Säulen), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga) (1,4 % der Säulen)
+[Fichtenhain](biomes.md#biome-qtcraft-spruce_grove) (3,9 % der Säulen), [Gebirge](biomes.md#biome-qtcraft-mountains) (0,6 % der Säulen), [Taiga](biomes.md#biome-qtcraft-taiga) (2,2 % der Säulen), [Tundra](biomes.md#biome-qtcraft-tundra) (0,15 % der Säulen), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga) (1,4 % der Säulen), [Windige Hügel](biomes.md#biome-qtcraft-windy_hills) (0,03 % der Säulen), [Windige Kieshügel](biomes.md#biome-qtcraft-windy_gravel_hills) (0,03 % der Säulen), [Windige Waldhügel](biomes.md#biome-qtcraft-windy_wooded_hills) (0,8 % der Säulen)
 
 ### <a id="world-terrain"></a>Gelände
 
@@ -182,21 +246,34 @@ Jede Welt entsteht aus ihrem Seed: Hügel und Ebenen je nach Biom, darunter Höh
 
 **Erzadern**
 
-[Antiker Schrott-Vorkommen](#ore-qtcraft-ancient_debris_large) (y 8–24), [Antiker Schrott-Vorkommen](#ore-qtcraft-ancient_debris_small) (y 8–119), [Befallener Stein-Vorkommen](#ore-qtcraft-infested_stone) (y 40–160), [Diamanterz-Vorkommen](#ore-qtcraft-diamond) (y 2–16), [Eisenerz-Vorkommen](#ore-qtcraft-iron) (y 5–72), [Erde-Vorkommen](#ore-qtcraft-dirt_pocket) (y 20–100), [Golderz-Vorkommen](#ore-qtcraft-gold) (y 5–32), [Kies-Vorkommen](#ore-qtcraft-gravel_pocket) (y 5–100), [Kupfererz-Vorkommen](#ore-qtcraft-copper) (y 16–96), [Lapislazulierz-Vorkommen](#ore-qtcraft-lapis) (y 2–34), [Magmablock-Vorkommen](#ore-qtcraft-magma) (y 5–24), [Nethergolderz-Vorkommen](#ore-qtcraft-nether_gold) (y 10–117), [Netherquarzerz-Vorkommen](#ore-qtcraft-nether_quartz) (y 10–117), [Signalerz-Vorkommen](#ore-qtcraft-signal) (y 2–16), [Smaragderz-Vorkommen](#ore-qtcraft-emerald) (y 4–32), [Spinnennetz-Vorkommen](#ore-qtcraft-cobweb) (y 10–50), [Steinkohle-Vorkommen](#ore-qtcraft-coal) (y 5–110), [Ton-Vorkommen](#ore-qtcraft-clay_pocket) (y 40–70)
+[Antiker Schrott-Vorkommen](#ore-qtcraft-ancient_debris_large) (y 8–24), [Antiker Schrott-Vorkommen](#ore-qtcraft-ancient_debris_small) (y 8–119), [Befallener Stein-Vorkommen](#ore-qtcraft-infested_stone_deep) (y 1–62), [Diamanterz-Vorkommen](#ore-qtcraft-diamond_buried) (y 1–39), [Diamanterz-Vorkommen](#ore-qtcraft-diamond_large) (y 1–39), [Diamanterz-Vorkommen](#ore-qtcraft-diamond_lower) (y 1–39), [Eisenerz-Vorkommen](#ore-qtcraft-iron_middle) (y 20–59), [Eisenerz-Vorkommen](#ore-qtcraft-iron_small) (y 1–71), [Eisenerz-Vorkommen](#ore-qtcraft-iron_upper) (y 79–255), [Erde-Vorkommen](#ore-qtcraft-dirt_blob) (y 31–159), [Golderz-Vorkommen](#ore-qtcraft-gold_lower) (y 1–8), [Golderz-Vorkommen](#ore-qtcraft-gold_middle) (y 1–47), [Kies-Vorkommen](#ore-qtcraft-gravel_blob) (y 1–255), [Kupfererz-Vorkommen](#ore-qtcraft-copper_middle) (y 23–111), [Lapislazulierz-Vorkommen](#ore-qtcraft-lapis_buried) (y 1–63), [Lapislazulierz-Vorkommen](#ore-qtcraft-lapis_middle) (y 16–47), [Magmablock-Vorkommen](#ore-qtcraft-magma) (y 5–24), [Nethergolderz-Vorkommen](#ore-qtcraft-nether_gold) (y 10–117), [Netherquarzerz-Vorkommen](#ore-qtcraft-nether_quartz) (y 10–117), [Signalerz-Vorkommen](#ore-qtcraft-signal_lower) (y 1–16), [Signalerz-Vorkommen](#ore-qtcraft-signal_upper) (y 1–39), [Smaragderz-Vorkommen](#ore-qtcraft-emerald_upper) (y 23–255), [Steinkohle-Vorkommen](#ore-qtcraft-coal_lower) (y 31–191), [Steinkohle-Vorkommen](#ore-qtcraft-coal_upper) (y 135–255), [Ton-Vorkommen](#ore-qtcraft-clay_pocket) (y 40–70), [Tuffstein-Vorkommen](#ore-qtcraft-tuff) (y 1–31)
 
 **Biome**
 
-[Basaltdeltas](biomes.md#biome-qtcraft-basalt_deltas), [Birkenwald](biomes.md#biome-qtcraft-birch_forest), [Blumental](biomes.md#biome-qtcraft-flower_valley), [Dschungel](biomes.md#biome-qtcraft-jungle), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge), [Ebene](biomes.md#biome-qtcraft-plains), [Fluss](biomes.md#biome-qtcraft-river), [Flussdelta](biomes.md#biome-qtcraft-delta), [Gebirge](biomes.md#biome-qtcraft-mountains), [Gefrorenes Flussdelta](biomes.md#biome-qtcraft-frozen_delta), [Karmesinwald](biomes.md#biome-qtcraft-crimson_forest), [Netherwüste](biomes.md#biome-qtcraft-nether_wastes), [Seelensandtal](biomes.md#biome-qtcraft-soul_sand_valley), [Sumpf](biomes.md#biome-qtcraft-swamp), [Taiga](biomes.md#biome-qtcraft-taiga), [Tundra](biomes.md#biome-qtcraft-tundra), [Üppiges Flussdelta](biomes.md#biome-qtcraft-lush_delta), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Wald](biomes.md#biome-qtcraft-forest), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe), [Wirrwald](biomes.md#biome-qtcraft-warped_forest), [Wüste](biomes.md#biome-qtcraft-desert), [Zugefrorener Fluss](biomes.md#biome-qtcraft-frozen_river)
+[Basaltdeltas](biomes.md#biome-qtcraft-basalt_deltas), [Bergwiese](biomes.md#biome-qtcraft-mountain_meadow), [Birkenwald](biomes.md#biome-qtcraft-birch_forest), [Blumental](biomes.md#biome-qtcraft-flower_valley), [Das Ende](biomes.md#biome-qtcraft-the_end), [Dschungel](biomes.md#biome-qtcraft-jungle), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge), [Ebene](biomes.md#biome-qtcraft-plains), [Eisgipfel](biomes.md#biome-qtcraft-ice_summit), [Fichtenhain](biomes.md#biome-qtcraft-spruce_grove), [Fluss](biomes.md#biome-qtcraft-river), [Flussdelta](biomes.md#biome-qtcraft-delta), [Gebirge](biomes.md#biome-qtcraft-mountains), [Gefrorenes Flussdelta](biomes.md#biome-qtcraft-frozen_delta), [Hochland des Endes](biomes.md#biome-qtcraft-end_highlands), [Karmesinwald](biomes.md#biome-qtcraft-crimson_forest), [Kirschhain](biomes.md#biome-qtcraft-cherry_grove), [Kleine Inseln des Endes](biomes.md#biome-qtcraft-end_small_islands), [Mittelland des Endes](biomes.md#biome-qtcraft-end_midlands), [Netherwüste](biomes.md#biome-qtcraft-nether_wastes), [Ödland des Endes](biomes.md#biome-qtcraft-end_barrens), [Schneehang](biomes.md#biome-qtcraft-snow_slope), [Seelensandtal](biomes.md#biome-qtcraft-soul_sand_valley), [Steingipfel](biomes.md#biome-qtcraft-stone_summit), [Sumpf](biomes.md#biome-qtcraft-swamp), [Taiga](biomes.md#biome-qtcraft-taiga), [Tropfsteinhöhle](biomes.md#biome-qtcraft-dripstone_caves), [Tundra](biomes.md#biome-qtcraft-tundra), [Üppige Höhle](biomes.md#biome-qtcraft-lush_caves), [Üppiges Flussdelta](biomes.md#biome-qtcraft-lush_delta), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Wald](biomes.md#biome-qtcraft-forest), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe), [Windige Hügel](biomes.md#biome-qtcraft-windy_hills), [Windige Kieshügel](biomes.md#biome-qtcraft-windy_gravel_hills), [Windige Waldhügel](biomes.md#biome-qtcraft-windy_wooded_hills), [Wirrwald](biomes.md#biome-qtcraft-warped_forest), [Wüste](biomes.md#biome-qtcraft-desert), [Zackengipfel](biomes.md#biome-qtcraft-jagged_summit), [Zugefrorener Fluss](biomes.md#biome-qtcraft-frozen_river)
 
-### <a id="ore-qtcraft-gold"></a>Golderz-Vorkommen
+### <a id="ore-qtcraft-gold_lower"></a>Golderz-Vorkommen
 
 | | |
 |---|---|
-| ID | `qtcraft:gold` |
+| ID | `qtcraft:gold_lower` |
 | Block | [Golderz](blocks.md#block-qtcraft-gold_ore) |
 | Ersetzt | [Stein](blocks.md#block-qtcraft-stone) |
-| Höhen | y 5–32 |
-| Adern | 2 pro Chunk, je bis 7 Blöcke |
+| Im Tiefenschiefer | [Tiefenschiefer-Golderz](blocks.md#block-qtcraft-deepslate_gold_ore) |
+| Höhen | y 1–8 |
+| Adern | 1 pro Chunk, je bis 9 Blöcke |
+
+### <a id="ore-qtcraft-gold_middle"></a>Golderz-Vorkommen
+
+| | |
+|---|---|
+| ID | `qtcraft:gold_middle` |
+| Block | [Golderz](blocks.md#block-qtcraft-gold_ore) |
+| Ersetzt | [Stein](blocks.md#block-qtcraft-stone) |
+| Im Tiefenschiefer | [Tiefenschiefer-Golderz](blocks.md#block-qtcraft-deepslate_gold_ore) |
+| Höhen | y 1–47 |
+| Am häufigsten bei | 23 |
+| Adern | 2 pro Chunk, je bis 9 Blöcke |
 
 ### <a id="feature-qtcraft-huge_crimson_fungus"></a>Großer karmesinpilz
 
@@ -242,25 +319,43 @@ Jede Welt entsteht aus ihrem Seed: Hügel und Ebenen je nach Biom, darunter Höh
 
 [Wüste](biomes.md#biome-qtcraft-desert) (0,6 % der Säulen)
 
-### <a id="ore-qtcraft-gravel_pocket"></a>Kies-Vorkommen
+### <a id="ore-qtcraft-gravel_blob"></a>Kies-Vorkommen
 
 | | |
 |---|---|
-| ID | `qtcraft:gravel_pocket` |
+| ID | `qtcraft:gravel_blob` |
 | Block | [Kies](blocks.md#block-qtcraft-gravel) |
 | Ersetzt | [Stein](blocks.md#block-qtcraft-stone) |
-| Höhen | y 5–100 |
-| Adern | 5 pro Chunk, je bis 20 Blöcke |
+| Im Tiefenschiefer | [Kies](blocks.md#block-qtcraft-gravel) |
+| Höhen | y 1–255 |
+| Adern | 9 pro Chunk, je bis 33 Blöcke |
 
-### <a id="ore-qtcraft-copper"></a>Kupfererz-Vorkommen
+### <a id="feature-qtcraft-cherry_tree"></a>Kirschbaum
 
 | | |
 |---|---|
-| ID | `qtcraft:copper` |
+| ID | `qtcraft:cherry_tree` |
+| Art | Baum |
+| Blöcke | [Kirschstamm](blocks.md#block-qtcraft-cherry_log), [Kirschlaub](blocks.md#block-qtcraft-cherry_leaves) |
+| Größe | 7–8 Blöcke |
+| Wächst auf | [Grasblock](blocks.md#block-qtcraft-grass_block), [Erde](blocks.md#block-qtcraft-dirt) |
+| Wächst aus | [Kirschsetzling](blocks.md#block-qtcraft-cherry_sapling) |
+
+**In Biomen**
+
+[Kirschhain](biomes.md#biome-qtcraft-cherry_grove) (2,5 % der Säulen)
+
+### <a id="ore-qtcraft-copper_middle"></a>Kupfererz-Vorkommen
+
+| | |
+|---|---|
+| ID | `qtcraft:copper_middle` |
 | Block | [Kupfererz](blocks.md#block-qtcraft-copper_ore) |
 | Ersetzt | [Stein](blocks.md#block-qtcraft-stone) |
-| Höhen | y 16–96 |
-| Adern | 10 pro Chunk, je bis 9 Blöcke |
+| Im Tiefenschiefer | [Tiefenschiefer-Kupfererz](blocks.md#block-qtcraft-deepslate_copper_ore) |
+| Höhen | y 23–111 |
+| Am häufigsten bei | 55 |
+| Adern | 10 pro Chunk, je bis 10 Blöcke |
 
 ### <a id="feature-qtcraft-pumpkin_patch"></a>Kürbisse
 
@@ -276,15 +371,28 @@ Jede Welt entsteht aus ihrem Seed: Hügel und Ebenen je nach Biom, darunter Höh
 
 [Ebene](biomes.md#biome-qtcraft-plains) (0,15 % der Säulen), [Taiga](biomes.md#biome-qtcraft-taiga) (0,15 % der Säulen), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe) (0,1 % der Säulen)
 
-### <a id="ore-qtcraft-lapis"></a>Lapislazulierz-Vorkommen
+### <a id="ore-qtcraft-lapis_buried"></a>Lapislazulierz-Vorkommen
 
 | | |
 |---|---|
-| ID | `qtcraft:lapis` |
+| ID | `qtcraft:lapis_buried` |
 | Block | [Lapislazulierz](blocks.md#block-qtcraft-lapis_ore) |
 | Ersetzt | [Stein](blocks.md#block-qtcraft-stone) |
-| Höhen | y 2–34 |
+| Im Tiefenschiefer | [Tiefenschiefer-Lapislazulierz](blocks.md#block-qtcraft-deepslate_lapis_ore) |
+| Höhen | y 1–63 |
 | Adern | 2 pro Chunk, je bis 7 Blöcke |
+
+### <a id="ore-qtcraft-lapis_middle"></a>Lapislazulierz-Vorkommen
+
+| | |
+|---|---|
+| ID | `qtcraft:lapis_middle` |
+| Block | [Lapislazulierz](blocks.md#block-qtcraft-lapis_ore) |
+| Ersetzt | [Stein](blocks.md#block-qtcraft-stone) |
+| Im Tiefenschiefer | [Tiefenschiefer-Lapislazulierz](blocks.md#block-qtcraft-deepslate_lapis_ore) |
+| Höhen | y 16–47 |
+| Am häufigsten bei | 31 |
+| Adern | 1 pro Chunk, je bis 7 Blöcke |
 
 ### <a id="feature-qtcraft-lava_pool"></a>Lavabecken
 
@@ -315,7 +423,7 @@ Wird in jedem Chunk versucht, unabhängig vom Biom.
 
 Je Quadrat aus Chunks geplant, wo die Mittelspalte in einem dieser Biome liegt.
 
-[Ebene](biomes.md#biome-qtcraft-plains), [Gebirge](biomes.md#biome-qtcraft-mountains), [Taiga](biomes.md#biome-qtcraft-taiga), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe), [Wüste](biomes.md#biome-qtcraft-desert)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow), [Ebene](biomes.md#biome-qtcraft-plains), [Eisgipfel](biomes.md#biome-qtcraft-ice_summit), [Fichtenhain](biomes.md#biome-qtcraft-spruce_grove), [Gebirge](biomes.md#biome-qtcraft-mountains), [Kirschhain](biomes.md#biome-qtcraft-cherry_grove), [Schneehang](biomes.md#biome-qtcraft-snow_slope), [Steingipfel](biomes.md#biome-qtcraft-stone_summit), [Taiga](biomes.md#biome-qtcraft-taiga), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe), [Windige Hügel](biomes.md#biome-qtcraft-windy_hills), [Windige Kieshügel](biomes.md#biome-qtcraft-windy_gravel_hills), [Windige Waldhügel](biomes.md#biome-qtcraft-windy_wooded_hills), [Wüste](biomes.md#biome-qtcraft-desert), [Zackengipfel](biomes.md#biome-qtcraft-jagged_summit)
 
 ### <a id="ore-qtcraft-magma"></a>Magmablock-Vorkommen
 
@@ -430,7 +538,7 @@ Je Quadrat aus Chunks geplant, wo die Mittelspalte in einem dieser Biome liegt.
 
 **In Biomen**
 
-[Taiga](biomes.md#biome-qtcraft-taiga) (25 % der Säulen)
+[Fichtenhain](biomes.md#biome-qtcraft-spruce_grove) (100 % der Säulen), [Taiga](biomes.md#biome-qtcraft-taiga) (25 % der Säulen)
 
 ### <a id="feature-qtcraft-lily_pad"></a>Seerosen
 
@@ -447,45 +555,63 @@ Je Quadrat aus Chunks geplant, wo die Mittelspalte in einem dieser Biome liegt.
 
 [Blumental](biomes.md#biome-qtcraft-flower_valley) (5 % der Säulen), [Sumpf](biomes.md#biome-qtcraft-swamp) (8 % der Säulen), [Üppiges Flussdelta](biomes.md#biome-qtcraft-lush_delta) (8 % der Säulen)
 
-### <a id="ore-qtcraft-signal"></a>Signalerz-Vorkommen
+### <a id="ore-qtcraft-signal_lower"></a>Signalerz-Vorkommen
 
 | | |
 |---|---|
-| ID | `qtcraft:signal` |
+| ID | `qtcraft:signal_lower` |
 | Block | [Signalerz](blocks.md#block-qtcraft-signal_ore) |
 | Ersetzt | [Stein](blocks.md#block-qtcraft-stone) |
-| Höhen | y 2–16 |
-| Adern | 8 pro Chunk, je bis 7 Blöcke |
+| Im Tiefenschiefer | [Tiefenschiefer-Signalerz](blocks.md#block-qtcraft-deepslate_signal_ore) |
+| Höhen | y 1–16 |
+| Am häufigsten bei | 1 |
+| Adern | 2 pro Chunk, je bis 8 Blöcke |
 
-### <a id="ore-qtcraft-emerald"></a>Smaragderz-Vorkommen
+### <a id="ore-qtcraft-signal_upper"></a>Signalerz-Vorkommen
 
 | | |
 |---|---|
-| ID | `qtcraft:emerald` |
+| ID | `qtcraft:signal_upper` |
+| Block | [Signalerz](blocks.md#block-qtcraft-signal_ore) |
+| Ersetzt | [Stein](blocks.md#block-qtcraft-stone) |
+| Im Tiefenschiefer | [Tiefenschiefer-Signalerz](blocks.md#block-qtcraft-deepslate_signal_ore) |
+| Höhen | y 1–39 |
+| Adern | 2 pro Chunk, je bis 8 Blöcke |
+
+### <a id="ore-qtcraft-emerald_upper"></a>Smaragderz-Vorkommen
+
+| | |
+|---|---|
+| ID | `qtcraft:emerald_upper` |
 | Block | [Smaragderz](blocks.md#block-qtcraft-emerald_ore) |
 | Ersetzt | [Stein](blocks.md#block-qtcraft-stone) |
-| Höhen | y 4–32 |
-| Adern | 1 pro Chunk, je bis 2 Blöcke |
+| Im Tiefenschiefer | [Tiefenschiefer-Smaragderz](blocks.md#block-qtcraft-deepslate_emerald_ore) |
+| Höhen | y 23–255 |
+| Am häufigsten bei | 231 |
+| Adern | 57 pro Chunk, je bis 3 Blöcke |
 
-### <a id="ore-qtcraft-cobweb"></a>Spinnennetz-Vorkommen
-
-| | |
-|---|---|
-| ID | `qtcraft:cobweb` |
-| Block | [Spinnennetz](blocks.md#block-qtcraft-cobweb) |
-| Ersetzt | Höhlenluft |
-| Höhen | y 10–50 |
-| Adern | 10 pro Chunk, je bis 4 Blöcke |
-
-### <a id="ore-qtcraft-coal"></a>Steinkohle-Vorkommen
+### <a id="ore-qtcraft-coal_lower"></a>Steinkohle-Vorkommen
 
 | | |
 |---|---|
-| ID | `qtcraft:coal` |
+| ID | `qtcraft:coal_lower` |
 | Block | [Steinkohle](blocks.md#block-qtcraft-coal_ore) |
 | Ersetzt | [Stein](blocks.md#block-qtcraft-stone) |
-| Höhen | y 5–110 |
-| Adern | 20 pro Chunk, je bis 12 Blöcke |
+| Im Tiefenschiefer | [Tiefenschiefer-Steinkohle](blocks.md#block-qtcraft-deepslate_coal_ore) |
+| Höhen | y 31–191 |
+| Am häufigsten bei | 95 |
+| Adern | 18 pro Chunk, je bis 17 Blöcke |
+
+### <a id="ore-qtcraft-coal_upper"></a>Steinkohle-Vorkommen
+
+| | |
+|---|---|
+| ID | `qtcraft:coal_upper` |
+| Block | [Steinkohle](blocks.md#block-qtcraft-coal_ore) |
+| Ersetzt | [Stein](blocks.md#block-qtcraft-stone) |
+| Im Tiefenschiefer | [Tiefenschiefer-Steinkohle](blocks.md#block-qtcraft-deepslate_coal_ore) |
+| Höhen | y 135–255 |
+| Adern | 20 pro Chunk, je bis 17 Blöcke |
 
 ### <a id="ore-qtcraft-clay_pocket"></a>Ton-Vorkommen
 
@@ -537,6 +663,16 @@ Je Quadrat aus Chunks geplant, wo die Mittelspalte in einem dieser Biome liegt.
 **In Biomen**
 
 [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe) (0,6 % der Säulen)
+
+### <a id="ore-qtcraft-tuff"></a>Tuffstein-Vorkommen
+
+| | |
+|---|---|
+| ID | `qtcraft:tuff` |
+| Block | [Tuffstein](blocks.md#block-qtcraft-tuff) |
+| Ersetzt | [Tiefenschiefer](blocks.md#block-qtcraft-deepslate) |
+| Höhen | y 1–31 |
+| Adern | 1 pro Chunk, je bis 64 Blöcke |
 
 ### <a id="feature-qtcraft-wild_carrots"></a>Wilde Karotten
 

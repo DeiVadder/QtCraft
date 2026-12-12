@@ -1,0 +1,22 @@
+{
+    "name": "end",
+    "from": "overworld",
+    "to": "end",
+    "frame": {
+        "block": "end_portal_frame",
+        "insert": { "property": "eye", "value": "true" },
+        "facing": "inward"
+    },
+    "block": "end_portal",
+    "shape": { "type": "ring", "min": [5, 5], "max": [5, 5] },
+    "trigger": { "type": "item", "item": "shade_eye" },
+    "link": { "type": "fixed" },
+    "back": "respawn",
+    "credits": true,
+    "wait": { "survival": 0, "creative": 0 },
+    "cooldown": 15,
+    "sounds": {
+        "insert": "block.end_portal_frame.fill",
+        "lit": "block.end_portal.spawn"
+    }
+}

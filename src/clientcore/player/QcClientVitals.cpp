@@ -25,5 +25,9 @@ QcClientVitals::Change QcClientVitals::apply(const QcMessage &message)
         m_airKnown = true;
         return Change::Air;
     }
+    if (const auto *frost = std::get_if<QcMsg::PlayerFrost>(&message)) {
+        m_frost = *frost;
+        return Change::Frost;
+    }
     return Change::None;
 }

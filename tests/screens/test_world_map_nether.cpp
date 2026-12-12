@@ -6,9 +6,9 @@
 #include "app/preview/QcWorldMapPreview.h"
 #include "app/preview/QcWorldMapTexts.h"
 #include "app/preview/QcWorldMapWork.h"
+#include "common/content/dimensions/QcDimensionParser.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/content/worldgen/QcDimensionParser.h"
-#include "common/content/worldgen/QcStructureParser.h"
+#include "common/content/structures/QcStructureParser.h"
 #include "common/core/QcDowncast.h"
 #include "common/core/QcIntMath.h"
 #include "fixtures/QcTestUtil.h"
@@ -37,6 +37,7 @@ namespace {
 
 const QString overworldName = QString::fromLatin1(QcDimensionDefinition::overworldName);
 const QString netherName = u"qtcraft:nether"_s;
+const QString endName = u"qtcraft:end"_s;
 const QString fortressKind = u"qtcraft:fortress"_s;
 const QString bastionKind = u"qtcraft:bastion"_s;
 const QString evenRuin = u"test:even_ruin"_s;
@@ -147,8 +148,9 @@ private slots:
         QCOMPARE(preview.dimension(), overworldName);
         QVERIFY(preview.overworld());
         QCOMPARE(preview.coordinateScale(), 1.0);
-        QCOMPARE(valuesOf(preview.dimensions()), (QStringList{overworldName, netherName}));
+        QCOMPARE(valuesOf(preview.dimensions()), (QStringList{overworldName, netherName, endName}));
         QCOMPARE(preview.dimensions().at(1).toMap().value(u"text"_s).toString(), u"Nether"_s);
+        QCOMPARE(preview.dimensions().at(2).toMap().value(u"text"_s).toString(), u"Ende"_s);
         QCOMPARE(preview.dimensions().at(0).toMap().value(u"text"_s).toString(), u"Oberwelt"_s);
         preview.setSeedText(u"1"_s);
         preview.setActive(true);
@@ -316,10 +318,52 @@ private slots:
         const std::shared_ptr<QcContentRegistry> content = QcTestUtil::loadContent();
         content->worldgen().removeDimension(overworldName);
         content->worldgen().removeDimension(netherName);
+        content->worldgen().removeDimension(endName);
         QVERIFY(content->worldgen().dimensions().isEmpty());
         const QList<QcWorldMapResult> results = stepsOf(content, overworldName);
         QCOMPARE(passesOf(results), (QList{QcWorldMapResult::Pass::Coarse, QcWorldMapResult::Pass::Fine, QcWorldMapResult::Pass::Spawn}));
         QCOMPARE(results.at(2).spawn.kind, QcWorldMapSpawn::Kind::WorldSpawn);
+    }
+
+    // The end shows its islands from above (decision E-1185): the main island in the colour of its
+    // biome, the void around it without biome, no sites, and the marker at the fixed arrival point
+    // the end portal of the overworld leads to.
+    void theEndShowsItsIslandsFromAbove()
+    {
+        const std::shared_ptr<const QcContentRegistry> content = QcTestUtil::loadContent();
+        const QList<QcWorldMapResult> results = stepsOf(content, u"qtcraft:end"_s, {0, 0, 256, 4});
+        const auto fine = std::ranges::find(results, QcWorldMapResult::Pass::Fine, &QcWorldMapResult::pass);
+        QVERIFY(fine != results.end());
+        const int size = fine->area.cells();
+        QCOMPARE(fine->cells.at(0), QcWorldMapResult::voidCell);
+        const qint16 middle = fine->cells.at(static_cast<qsizetype>(size / 2) * size + size / 2);
+        const auto &biomes = content->worldgen().biomes();
+        QCOMPARE(biomes.at(middle).name, u"qtcraft:the_end"_s);
+        QVERIFY(fine->biomeCells.at(middle) > 0);
+        QCOMPARE(QcWorldMapTexts(content.get(), u"en"_s).cell(*fine, 0, 0), u"The void"_s);
+        QVERIFY(std::ranges::none_of(results, [](const QcWorldMapResult &result) { return !result.sites.isEmpty(); }));
+        const auto spawn = std::ranges::find(results, QcWorldMapResult::Pass::Spawn, &QcWorldMapResult::pass);
+        QVERIFY(spawn != results.end());
+        QCOMPARE(spawn->spawn.kind, QcWorldMapSpawn::Kind::FixedArrival);
+        const QcDimensionDefinition *end = content->worldgen().dimension(endName);
+        QVERIFY(end && end->arrival);
+        QCOMPARE(spawn->spawn.column, QPoint(end->arrival->position.x, end->arrival->position.z));
+    }
+
+    // Beyond the empty ring the map of the end shows the outer islands with their biomes in the
+    // legend (decision E-1353).
+    void theEndShowsItsOuterIslands()
+    {
+        const std::shared_ptr<const QcContentRegistry> content = QcTestUtil::loadContent();
+        const QList<QcWorldMapResult> results = stepsOf(content, u"qtcraft:end"_s, {1600, 0, 512, 4});
+        const auto fine = std::ranges::find(results, QcWorldMapResult::Pass::Fine, &QcWorldMapResult::pass);
+        QVERIFY(fine != results.end());
+        const auto &biomes = content->worldgen().biomes();
+        for (const QString &name : {u"qtcraft:end_highlands"_s, u"qtcraft:end_midlands"_s, u"qtcraft:end_barrens"_s}) {
+            const auto at = std::ranges::find(biomes, name, &QcBiomeDefinition::name);
+            QVERIFY2(at != biomes.end() && fine->biomeCells.at(at - biomes.begin()) > 0, qPrintable(name));
+        }
+        QVERIFY(fine->cells.contains(QcWorldMapResult::voidCell));
     }
 
     // The marker of a dimension says what a portal at the world spawn does, as the server's links
@@ -420,6 +464,34 @@ private slots:
         QVERIFY(turned > 0);
     }
 
+    // The switch lists the dimensions by their "order" (decision E-1216): the base game's
+    // overworld, nether, end; a mod's dimension with an order between them stands between them,
+    // one with the nether's order after it, and a nether replaced with a higher order moves back.
+    void theSwitchFollowsTheContentsOrder()
+    {
+        const std::shared_ptr<QcContentRegistry> content = QcTestUtil::loadContent();
+        QcWorldMapPreview preview([] { return u"en"_s; });
+        preview.setWorld(content, QcWorldOptions::defaults(*content));
+        QCOMPARE(valuesOf(preview.dimensions()), (QStringList{overworldName, netherName, endName}));
+
+        // Returns whether the dimension parsed and joined the content.
+        const auto add = [&content](const QString &name, int order) {
+            const QJsonObject json{{u"name"_s, name}, {u"generator"_s, QJsonObject{{u"type"_s, u"nether"_s}}}, {u"order"_s, order}};
+            QcResult<QcDimensionDefinition> dimension = QcDimensionParser::parseDimension(json, u"test"_s);
+            if (!dimension) {
+                qWarning("test dimension does not parse: %s", qPrintable(dimension.error()));
+                return false;
+            }
+            content->worldgen().registerDimension(std::move(*dimension));
+            return true;
+        };
+        QVERIFY(add(u"test:between"_s, 15));
+        QVERIFY(add(u"test:beside"_s, 10));
+        QCOMPARE(valuesOf(preview.dimensions()), (QStringList{overworldName, netherName, u"test:beside"_s, u"test:between"_s, endName}));
+        QVERIFY(add(netherName, 30));
+        QCOMPARE(valuesOf(preview.dimensions()), (QStringList{overworldName, u"test:beside"_s, u"test:between"_s, endName, netherName}));
+    }
+
     // A kind of site without a structure file is named by its key "structure.<pack>.<name>".
     void theFortressIsNamedByItsKey()
     {
@@ -442,8 +514,8 @@ private slots:
         QVERIFY(refused && !QcDimensionMaps::hasMap(*refused, *content));
         QcWorldMapPreview preview([] { return u"en"_s; });
         preview.setWorld(content, QcWorldOptions::defaults(*content));
-        QCOMPARE(valuesOf(preview.dimensions()), (QStringList{overworldName, netherName, u"test:deep"_s}));
-        QCOMPARE(preview.dimensions().at(2).toMap().value(u"text"_s).toString(), u"deep"_s);
+        QCOMPARE(valuesOf(preview.dimensions()), (QStringList{overworldName, netherName, endName, u"test:deep"_s}));
+        QCOMPARE(preview.dimensions().at(3).toMap().value(u"text"_s).toString(), u"deep"_s);
         QTest::ignoreMessage(QtWarningMsg, QRegularExpression(u"dimension test:flatland refused"_s));
         preview.setDimension(u"test:flatland"_s);
 
@@ -551,10 +623,11 @@ private:
     // The same with the base content.
     QcBlockPos spawnOfSeed(const QString &text) const { return spawnOfSeed(text, m_content); }
 
-    // The steps of a small map of `dimension` of `content` with the seed "1".
-    static QList<QcWorldMapResult> stepsOf(const std::shared_ptr<const QcContentRegistry> &content, const QString &dimension)
+    // The steps of a map of `dimension` of `content` with the seed "1", of `area` or a small one.
+    static QList<QcWorldMapResult> stepsOf(const std::shared_ptr<const QcContentRegistry> &content, const QString &dimension,
+                                           QcBiomeMap::Area area = {0, 0, 64, 1})
     {
-        QcWorldMapRequest asked{content, QcWorldOptions::defaults(*content), QcWorldLibrary::seedFromText(u"1"_s), {0, 0, 64, 1}, false};
+        QcWorldMapRequest asked{content, QcWorldOptions::defaults(*content), QcWorldLibrary::seedFromText(u"1"_s), area, false};
         asked.dimension = dimension;
         QcWorldMapWorker worker;
         QList<QcWorldMapResult> results;

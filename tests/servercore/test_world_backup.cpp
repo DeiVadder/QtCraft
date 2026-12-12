@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "fixtures/QcServerTestFixture.h"
+#include "fixtures/QcTestFiles.h"
 #include "server/backup/QcWorldBackup.h"
 
 #include <QDir>
@@ -52,12 +53,6 @@ private:
     bool m_entered = false;
     bool m_open = false;
 };
-
-QByteArray contents(const QString &path)
-{
-    QFile file(path);
-    return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
-}
 
 void replace(const QString &path, const QByteArray &bytes)
 {
@@ -111,14 +106,14 @@ private slots:
         const QcResult<QcWorldBackup::Summary> done = QcWorldBackup::complete(*snapshot);
         QVERIFY(done.has_value());
         QCOMPARE(done->files, 2);
-        QCOMPARE(contents(QDir(done->directory).filePath(u"regions/r.0.0.qcr"_s)), QByteArray("old region"));
-        QCOMPARE(contents(QDir(done->directory).filePath(u"world.json"_s)), QByteArray("old world"));
-        QCOMPARE(contents(QDir(world).filePath(u"world.json"_s)), QByteArray("new world"));
+        QCOMPARE(QcTestFiles::readFile(QDir(done->directory).filePath(u"regions/r.0.0.qcr"_s)), QByteArray("old region"));
+        QCOMPARE(QcTestFiles::readFile(QDir(done->directory).filePath(u"world.json"_s)), QByteArray("old world"));
+        QCOMPARE(QcTestFiles::readFile(QDir(world).filePath(u"world.json"_s)), QByteArray("new world"));
         QCOMPARE(QDir(root).entryList(QDir::Dirs | QDir::NoDotAndDotDot | QDir::Hidden), QStringList{QFileInfo(done->directory).fileName()});
 
         // The copy is a copy: changing it leaves the world alone.
         replace(QDir(done->directory).filePath(u"world.json"_s), "changed backup");
-        QCOMPARE(contents(QDir(world).filePath(u"world.json"_s)), QByteArray("new world"));
+        QCOMPARE(QcTestFiles::readFile(QDir(world).filePath(u"world.json"_s)), QByteArray("new world"));
     }
 
     void theTicksGoOnWhileTheBackupIsCopied()

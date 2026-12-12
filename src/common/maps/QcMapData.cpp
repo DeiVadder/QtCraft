@@ -3,17 +3,14 @@
 
 #include "common/maps/QcMapData.h"
 
+#include "common/core/QcIntMath.h"
+
 #include <algorithm>
 #include <cmath>
 
 namespace {
 
 // Rounds down for negative numbers too.
-int floorDiv(int value, int divisor)
-{
-    return value >= 0 ? value / divisor : -((-value + divisor - 1) / divisor);
-}
-
 } // namespace
 
 QcMapData QcMapData::around(int x, int z, int scale)
@@ -24,7 +21,7 @@ QcMapData QcMapData::around(int x, int z, int scale)
     // map of a world has the spawn in its middle.
     const int width = size << map.m_scale;
     const int half = size / 2;
-    map.m_centre = {floorDiv(x + half, width) * width + width / 2 - half, floorDiv(z + half, width) * width + width / 2 - half};
+    map.m_centre = {qcFloorDiv(x + half, width) * width + width / 2 - half, qcFloorDiv(z + half, width) * width + width / 2 - half};
     return map;
 }
 

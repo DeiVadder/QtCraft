@@ -4,6 +4,7 @@
 #include "common/core/QcWorldConstants.h"
 #include "common/protocol/QcChatText.h"
 #include "common/protocol/QcProtocol.h"
+#include "fixtures/QcTestProtocol.h"
 #include "fixtures/QcTestUtil.h"
 
 #include <QCoreApplication>
@@ -18,24 +19,6 @@
 using namespace Qt::StringLiterals;
 
 namespace {
-
-template<typename T>
-T roundTrip(const T &message)
-{
-    const QcMessage wrapped(message);
-    const QcProtocol::Peer sender =
-        QcProtocol::isSentBy(wrapped.index(), QcProtocol::Peer::Client) ? QcProtocol::Peer::Client : QcProtocol::Peer::Server;
-    const QcResult<QcMessage> decoded = QcProtocol::decode(QcProtocol::encode(wrapped), sender);
-    if (!decoded) {
-        QcTestUtil::failCase(QStringLiteral("decode failed: %1").arg(decoded.error()));
-        return T{};
-    }
-    if (!std::holds_alternative<T>(*decoded)) {
-        QcTestUtil::failCase(QStringLiteral("decoded wrong alternative"));
-        return T{};
-    }
-    return std::get<T>(*decoded);
-}
 
 QByteArray frameWithTag(quint16 tag, const QByteArray &payload)
 {
@@ -74,20 +57,20 @@ class TestProtocol : public QObject
 private slots:
     void simpleMessagesRoundTrip()
     {
-        const QcMsg::Hello hello = roundTrip(QcMsg::Hello{QcProtocol::version, u"Jö"_s, {}, {}});
+        const QcMsg::Hello hello = QcTestProtocol::roundTrip(QcMsg::Hello{QcProtocol::version, u"Jö"_s, {}, {}});
         QCOMPARE(hello.protocolVersion, QcProtocol::version);
         QCOMPARE(hello.playerName, u"Jö"_s);
 
-        const QcMsg::Welcome welcome = roundTrip(QcMsg::Welcome{1, 42, u"World"_s, -1234567890123});
+        const QcMsg::Welcome welcome = QcTestProtocol::roundTrip(QcMsg::Welcome{1, 42, u"World"_s, -1234567890123});
         QCOMPARE(welcome.playerEntityId, 42u);
         QCOMPARE(welcome.worldName, u"World"_s);
         QCOMPARE(welcome.seed, -1234567890123);
 
-        QCOMPARE(roundTrip(QcMsg::ChunkUnload{{-5, 9}}).pos, (QcChunkPos{-5, 9}));
-        const QcMsg::BlockUpdate update = roundTrip(QcMsg::BlockUpdate{{-1, 200, 33}, 17});
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::ChunkUnload{{-5, 9}}).pos, (QcChunkPos{-5, 9}));
+        const QcMsg::BlockUpdate update = QcTestProtocol::roundTrip(QcMsg::BlockUpdate{{-1, 200, 33}, 17});
         QCOMPARE(update.pos, (QcBlockPos{-1, 200, 33}));
         QCOMPARE(update.block, 17u);
-        const QcMsg::Disconnect bye = roundTrip(QcMsg::Disconnect{u"Kicked by Ann"_s, u"Kicked by %1"_s, {u"Ann"_s}});
+        const QcMsg::Disconnect bye = QcTestProtocol::roundTrip(QcMsg::Disconnect{u"Kicked by Ann"_s, u"Kicked by %1"_s, {u"Ann"_s}});
         QCOMPARE(bye.reason, u"Kicked by Ann"_s);
         QCOMPARE(bye.key, u"Kicked by %1"_s);
         QCOMPARE(bye.arguments, QStringList{u"Ann"_s});
@@ -105,7 +88,9 @@ private slots:
         input.yaw = 123.25f;
         input.pitch = -12.5f;
         input.usingItem = true;
-        QCOMPARE(roundTrip(QcMsg::PlayerInput{input}).input, input);
+        input.glide = true;
+        input.rocket = 2;
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::PlayerInput{input}).input, input);
 
         QcMsg::PlayerState state;
         state.lastInputSequence = 99;
@@ -113,8 +98,10 @@ private slots:
         state.motion.velocity = {0.1, -9.5, 0.0};
         state.motion.onGround = true;
         state.motion.flying = true;
+        state.motion.gliding = true;
+        state.motion.boostTicks = 17;
         state.usingItem = true;
-        const QcMsg::PlayerState copy = roundTrip(state);
+        const QcMsg::PlayerState copy = QcTestProtocol::roundTrip(state);
         QCOMPARE(copy.lastInputSequence, 99u);
         QCOMPARE(copy.motion, state.motion);
         QVERIFY(copy.usingItem);
@@ -132,7 +119,7 @@ private slots:
         }
         chunk->section(10).fill(5);
 
-        const QcMsg::ChunkData copy = roundTrip(QcMsg::ChunkData{chunk});
+        const QcMsg::ChunkData copy = QcTestProtocol::roundTrip(QcMsg::ChunkData{chunk});
         QCOMPARE(copy.chunk->pos(), (QcChunkPos{-7, 12}));
         for (int x = 0; x < 16; ++x) {
             for (int z = 0; z < 16; ++z) {
@@ -169,7 +156,7 @@ private slots:
         shapeless.resultItem = u"a:stone"_s;
         content->registerRecipe(shapeless);
 
-        const QcMsg::ContentSync copy = roundTrip(QcMsg::ContentSync{content});
+        const QcMsg::ContentSync copy = QcTestProtocol::roundTrip(QcMsg::ContentSync{content});
         QCOMPARE(copy.content->blockCount(), 2);
         QCOMPARE(copy.content->blockId(u"a:stone"_s), std::optional<QcBlockId>(1));
         QCOMPARE(copy.content->recipes().size(), 2);
@@ -182,7 +169,7 @@ private slots:
 
         content->addPack({u"qtcraft"_s, u"QtCraft"_s, u"0.1.0"_s});
         content->addPack({u"rubies"_s, u"Rubies"_s, u"1.0.0"_s});
-        QCOMPARE(roundTrip(QcMsg::ContentSync{content}).content->packs(), content->packs());
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::ContentSync{content}).content->packs(), content->packs());
 
         // A shapeless recipe without ingredients would match an empty grid on the client.
         shapeless.ingredients.clear();
@@ -192,14 +179,14 @@ private slots:
 
     void soundEventsRoundTripAndAreValidated()
     {
-        const QcMsg::SoundEvent event = roundTrip(QcMsg::SoundEvent{u"qtcraft:block.stone.break"_s, {10.5, 64.5, -3.5}, 0.75f, 1.25f});
+        const QcMsg::SoundEvent event = QcTestProtocol::roundTrip(QcMsg::SoundEvent{u"qtcraft:block.stone.break"_s, {10.5, 64.5, -3.5}, 0.75f, 1.25f});
         QCOMPARE(event.key, u"qtcraft:block.stone.break"_s);
         QCOMPARE(event.position, (QcVec3{10.5, 64.5, -3.5}));
         QCOMPARE(event.volume, 0.75f);
         QCOMPARE(event.pitch, 1.25f);
 
         // The limits themselves are accepted.
-        QCOMPARE(roundTrip(QcMsg::SoundEvent{u"a:b"_s, {}, QcMsg::SoundEvent::maxVolume, QcMsg::SoundEvent::minPitch}).volume, 4.0f);
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::SoundEvent{u"a:b"_s, {}, QcMsg::SoundEvent::maxVolume, QcMsg::SoundEvent::minPitch}).volume, 4.0f);
 
         const float nan = std::numeric_limits<float>::quiet_NaN();
         const QList<QcMsg::SoundEvent> bad = {
@@ -252,7 +239,7 @@ private slots:
         QVERIFY(buzz.problem().isEmpty());
         content->assets().registerSound(buzz);
 
-        const QcMsg::ContentSync copy = roundTrip(QcMsg::ContentSync{content});
+        const QcMsg::ContentSync copy = QcTestProtocol::roundTrip(QcMsg::ContentSync{content});
         const QcBlockDefinition &block = copy.content->block(*copy.content->blockId(u"a:furnace"_s));
         QCOMPARE(block.soundMaterial, u"a:metal"_s);
         QCOMPARE(block.soundKeys, furnace.soundKeys);
@@ -290,7 +277,7 @@ private slots:
     {
         const QcMsg::ChunkLabels labels{{-3, 7}, {{{-40.5, 66.8, 120.5}, u"block.qtcraft.oak_stairs"_s, u"facing=north, half=top"_s, false},
                                                  {{-33.0, 70.5, 115.5}, u"showcase.category.parts"_s, {}, true}}};
-        const QcMsg::ChunkLabels copy = roundTrip(labels);
+        const QcMsg::ChunkLabels copy = QcTestProtocol::roundTrip(labels);
         QCOMPARE(copy.pos, (QcChunkPos{-3, 7}));
         QCOMPARE(copy.labels, labels.labels);
         QVERIFY(!QcProtocol::isSentBy(QcMessage(labels).index(), QcProtocol::Peer::Client));
@@ -308,7 +295,7 @@ private slots:
 
     void debugMessagesRoundTripAndAreValidated()
     {
-        QCOMPARE(roundTrip(QcMsg::DebugSubscribe{QcMsg::DebugSubscribe::all}).flags, QcMsg::DebugSubscribe::all);
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::DebugSubscribe{QcMsg::DebugSubscribe::all}).flags, QcMsg::DebugSubscribe::all);
         QVERIFY(QcProtocol::isSentBy(QcMessage(QcMsg::DebugSubscribe{}).index(), QcProtocol::Peer::Client));
         // Unknown flags are refused.
         QVERIFY(!QcProtocol::decode(QcProtocol::encode(QcMsg::DebugSubscribe{0x80}), QcProtocol::Peer::Client));
@@ -333,7 +320,7 @@ private slots:
         debug.biome = u"qtcraft:swamp"_s;
         debug.worldType = u"showcase"_s;
         debug.goals = {{17, QcMsg::MobGoal::Kind::Chase, {1.5, 64.0, -2.5}}, {18, QcMsg::MobGoal::Kind::Flee, {-4.0, 70.0, 8.0}}};
-        QCOMPARE(roundTrip(debug), debug);
+        QCOMPARE(QcTestProtocol::roundTrip(debug), debug);
         QVERIFY(!QcProtocol::isSentBy(QcMessage(debug).index(), QcProtocol::Peer::Client));
         QVERIFY(!QcProtocol::decode(QcProtocol::encode(debug), QcProtocol::Peer::Client));
 
@@ -364,11 +351,11 @@ private slots:
         // Goals far outside the world arrive at its edge.
         QcMsg::ServerDebug far = debug;
         far.goals[0].goal = {1e12, -1e9, -2e9 - 5.0};
-        const QcVec3 clamped = roundTrip(far).goals[0].goal;
+        const QcVec3 clamped = QcTestProtocol::roundTrip(far).goals[0].goal;
         QCOMPARE(clamped.x, QcWorld::highestBody);
         QCOMPARE(clamped.y, -double(QcWorld::worldHeight));
         QCOMPARE(clamped.z, QcWorld::lowestBody);
-        QCOMPARE(roundTrip(far).goals[1], debug.goals[1]);
+        QCOMPARE(QcTestProtocol::roundTrip(far).goals[1], debug.goals[1]);
     }
 
     void longLabelTextsAreCutOnCharacterBoundaries()
@@ -390,18 +377,18 @@ private slots:
         // A limited label passes the client's checks.
         const QcWorldLabel label{{1.5, 64.0, 2.5}, plain, emoji, false};
         const QcMsg::ChunkLabels limited{{0, 0}, {label.limited()}};
-        QCOMPARE(roundTrip(limited).labels, limited.labels);
+        QCOMPARE(QcTestProtocol::roundTrip(limited).labels, limited.labels);
         QVERIFY(!QcProtocol::decode(QcProtocol::encode(QcMsg::ChunkLabels{{0, 0}, {label}}), QcProtocol::Peer::Server));
     }
 
     void chatMessagesCarryKeyAndArguments()
     {
-        const QcMsg::ChatMessage gave = roundTrip(QcChatText::message("Gave %1 x %2", {u"3"_s, u"qtcraft:stone"_s}));
+        const QcMsg::ChatMessage gave = QcTestProtocol::roundTrip(QcChatText::message("Gave %1 x %2", {u"3"_s, u"qtcraft:stone"_s}));
         QCOMPARE(gave.text, u"Gave 3 x qtcraft:stone"_s);
         QCOMPARE(gave.key, u"Gave %1 x %2"_s);
         QCOMPARE(gave.arguments, (QStringList{u"3"_s, u"qtcraft:stone"_s}));
 
-        const QcMsg::ChatMessage chat = roundTrip(QcChatText::plain(u"<Bob> hi %1"_s));
+        const QcMsg::ChatMessage chat = QcTestProtocol::roundTrip(QcChatText::plain(u"<Bob> hi %1"_s));
         QCOMPARE(chat.text, u"<Bob> hi %1"_s);
         QVERIFY(chat.key.isEmpty());
         QVERIFY(chat.arguments.isEmpty());
@@ -467,17 +454,17 @@ private slots:
 
     void craftingMessagesRoundTrip()
     {
-        const QcMsg::MoveInventoryItem move = roundTrip(QcMsg::MoveInventoryItem{3, 40, 7});
+        const QcMsg::MoveInventoryItem move = QcTestProtocol::roundTrip(QcMsg::MoveInventoryItem{3, 40, 7});
         QCOMPARE(move.from, 3);
         QCOMPARE(move.to, 40);
         QCOMPARE(move.count, 7);
-        const QcMsg::CraftRecipe craft = roundTrip(QcMsg::CraftRecipe{u"qtcraft:stick"_s, 5});
+        const QcMsg::CraftRecipe craft = QcTestProtocol::roundTrip(QcMsg::CraftRecipe{u"qtcraft:stick"_s, 5});
         QCOMPARE(craft.recipe, u"qtcraft:stick"_s);
         QCOMPARE(craft.count, 5);
-        QCOMPARE(roundTrip(QcMsg::OpenCrafting{3}).size, 3);
-        roundTrip(QcMsg::TakeCraftingResult{});
-        roundTrip(QcMsg::CloseCrafting{});
-        roundTrip(QcMsg::ConsumeItem{});
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::OpenCrafting{3}).size, 3);
+        QcTestProtocol::roundTrip(QcMsg::TakeCraftingResult{});
+        QcTestProtocol::roundTrip(QcMsg::CloseCrafting{});
+        QcTestProtocol::roundTrip(QcMsg::ConsumeItem{});
 
         QcMsg::InventoryState state;
         state.stacks = QList<QcItemStack>(36);
@@ -488,7 +475,7 @@ private slots:
         state.craftingSize = 3;
         state.craftingResult = {7, 4, 0};
         state.equipment.at(QcEquipmentSlot::Chest) = {9, 1, 17};
-        const QcMsg::InventoryState copy = roundTrip(state);
+        const QcMsg::InventoryState copy = QcTestProtocol::roundTrip(state);
         QCOMPARE(copy.stacks, state.stacks);
         QCOMPARE(copy.selected, 4);
         QCOMPARE(copy.craftingGrid, state.craftingGrid);
@@ -502,7 +489,7 @@ private slots:
 
     void machineAndFoodMessagesRoundTrip()
     {
-        const QcMsg::OpenMachine open = roundTrip(QcMsg::OpenMachine{{-7, 64, 12}, u"smelting"_s});
+        const QcMsg::OpenMachine open = QcTestProtocol::roundTrip(QcMsg::OpenMachine{{-7, 64, 12}, u"smelting"_s});
         QCOMPARE(open.pos, (QcBlockPos{-7, 64, 12}));
         QCOMPARE(open.category, u"smelting"_s);
 
@@ -511,18 +498,18 @@ private slots:
         state.stacks = {{4, 7, 0}, {9, 2, 0}, {11, 64, 0}};
         state.burn = 0.25f;
         state.progress = 0.75f;
-        const QcMsg::MachineState copy = roundTrip(state);
+        const QcMsg::MachineState copy = QcTestProtocol::roundTrip(state);
         QCOMPARE(copy.pos, state.pos);
         QCOMPARE(copy.stacks, state.stacks);
         QCOMPARE(copy.burn, 0.25f);
         QCOMPARE(copy.progress, 0.75f);
 
-        roundTrip(QcMsg::CloseMachine{});
-        const QcMsg::PlayerFood food = roundTrip(QcMsg::PlayerFood{13, 20});
+        QcTestProtocol::roundTrip(QcMsg::CloseMachine{});
+        const QcMsg::PlayerFood food = QcTestProtocol::roundTrip(QcMsg::PlayerFood{13, 20});
         QCOMPARE(food.food, 13);
         QCOMPARE(food.maxFood, 20);
 
-        const QcMsg::MoveInventoryItem move = roundTrip(QcMsg::MoveInventoryItem{QcMsg::MoveInventoryItem::machineOutputSlot, 0, 0});
+        const QcMsg::MoveInventoryItem move = QcTestProtocol::roundTrip(QcMsg::MoveInventoryItem{QcMsg::MoveInventoryItem::machineOutputSlot, 0, 0});
         QCOMPARE(move.from, 47);
     }
 
@@ -560,7 +547,7 @@ private slots:
         large.stacks = QList<QcItemStack>(3);
         large.progress = 7.0f;
         large.burn = -1.0f;
-        const QcMsg::MachineState clamped = roundTrip(large);
+        const QcMsg::MachineState clamped = QcTestProtocol::roundTrip(large);
         QCOMPARE(clamped.progress, 1.0f);
         QCOMPARE(clamped.burn, 0.0f);
         QVERIFY(!QcProtocol::decode(QcProtocol::encode(QcMsg::PlayerFood{21, 20}), QcProtocol::Peer::Server).has_value());
@@ -584,26 +571,26 @@ private slots:
         look.hair.clear();
         look.skinColor = 0x123456;
         look.pantsColor = 0xFFFFFFFF;
-        const QcMsg::Hello hello = roundTrip(QcMsg::Hello{QcProtocol::version, u"Ann"_s, look, {}});
+        const QcMsg::Hello hello = QcTestProtocol::roundTrip(QcMsg::Hello{QcProtocol::version, u"Ann"_s, look, {}});
         QCOMPARE(hello.appearance.outfit, u"mod:robe"_s);
         QVERIFY(hello.appearance.hair.isEmpty());
         QCOMPARE(hello.appearance.skinColor, 0x123456u);
 
         // Only the RGB bits survive.
         QCOMPARE(hello.appearance.pantsColor, 0xFFFFFFu);
-        QCOMPARE(roundTrip(QcMsg::SetAppearance{look}).appearance.outfit, u"mod:robe"_s);
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::SetAppearance{look}).appearance.outfit, u"mod:robe"_s);
         QcMsg::EntitySpawn spawn;
         spawn.appearance = look;
-        QCOMPARE(roundTrip(spawn).appearance.outfit, u"mod:robe"_s);
+        QCOMPARE(QcTestProtocol::roundTrip(spawn).appearance.outfit, u"mod:robe"_s);
 
         // The cape travels with the look (protocol 23, decision E-240); none stays none.
         look.cape = u"mod:red_cape"_s;
         look.pantsColor = 0xFFFFFF;
-        QCOMPARE(roundTrip(QcMsg::Hello{QcProtocol::version, u"Ann"_s, look, {}}).appearance, look);
-        QCOMPARE(roundTrip(QcMsg::SetAppearance{look}).appearance.cape, u"mod:red_cape"_s);
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::Hello{QcProtocol::version, u"Ann"_s, look, {}}).appearance, look);
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::SetAppearance{look}).appearance.cape, u"mod:red_cape"_s);
         spawn.appearance = look;
-        QCOMPARE(roundTrip(spawn).appearance.cape, u"mod:red_cape"_s);
-        QCOMPARE(roundTrip(QcMsg::SetAppearance{QcAppearance()}).appearance.cape, QString());
+        QCOMPARE(QcTestProtocol::roundTrip(spawn).appearance.cape, u"mod:red_cape"_s);
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::SetAppearance{QcAppearance()}).appearance.cape, QString());
         look.cape = QString(QcAppearance::maxNameLength + 1, u'x');
         QVERIFY(!QcProtocol::decode(QcProtocol::encode(QcMsg::SetAppearance{look}), QcProtocol::Peer::Client).has_value());
         look.cape.clear();
@@ -673,7 +660,7 @@ private slots:
     {
         QcMsg::EntitySpawn sent{42, QcEntityKind::Creature, u"Alex"_s, {1.5, 70.0, -2.25}, 90.0f, 17.5, {}, {}, 12.5f, QcMsg::Swing | QcMsg::OnGround, 5};
         sent.creatureType = QcCreatureKindId{3};
-        const QcMsg::EntitySpawn spawn = roundTrip(sent);
+        const QcMsg::EntitySpawn spawn = QcTestProtocol::roundTrip(sent);
         QCOMPARE(spawn.id, 42u);
         QCOMPARE(spawn.kind, QcEntityKind::Creature);
         QCOMPARE(spawn.creatureType, QcCreatureKindId{3});
@@ -685,7 +672,7 @@ private slots:
         QcMsg::EntityMoves moves;
         moves.moves = {{1, {0.0, 64.0, 0.0}, 10.0f, 5.0, true, true, -30.0f, QcMsg::InWater, 3}, {2, {3.0, 65.0, 4.0}, -45.0f, 9.0, false, false, 0.0f, 0, qcNoItem}};
         moves.timeMs = 123'456'789;
-        const QcMsg::EntityMoves copy = roundTrip(moves);
+        const QcMsg::EntityMoves copy = QcTestProtocol::roundTrip(moves);
         QCOMPARE(copy.timeMs, 123'456'789);
         QCOMPARE(copy.moves.size(), 2);
         QCOMPARE(copy.moves.at(0).hurt, true);
@@ -693,44 +680,44 @@ private slots:
         QCOMPARE(copy.moves.at(1).struck, false);
         QCOMPARE(copy.moves.at(1).position, (QcVec3{3.0, 65.0, 4.0}));
 
-        QCOMPARE(roundTrip(QcMsg::EntityRemove{77, false}).id, 77u);
-        const QcMsg::PlayerHealth health = roundTrip(QcMsg::PlayerHealth{3.0, 20.0, true});
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::EntityRemove{77, false}).id, 77u);
+        const QcMsg::PlayerHealth health = QcTestProtocol::roundTrip(QcMsg::PlayerHealth{3.0, 20.0, true});
         QCOMPARE(health.health, 3.0);
         QCOMPARE(health.dead, true);
-        QCOMPARE(roundTrip(QcMsg::WorldTime{1234.5, 600.0}).time, 1234.5);
-        QCOMPARE(roundTrip(QcMsg::WorldTime{1234.5, 600.0}).running, true);
-        QCOMPARE(roundTrip(QcMsg::WorldTime{150.0, 600.0, false}).running, false);
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::WorldTime{1234.5, 600.0}).time, 1234.5);
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::WorldTime{1234.5, 600.0}).running, true);
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::WorldTime{150.0, 600.0, false}).running, false);
         // The speed of the time of day follows the server's tick rate (decision E-249).
-        QCOMPARE(roundTrip(QcMsg::WorldTime{150.0, 600.0, true, 2.5}).speed, 2.5);
-        QCOMPARE(roundTrip(QcMsg::WorldTime{150.0, 600.0, true, 0.0}).speed, 0.0);
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::WorldTime{150.0, 600.0, true, 2.5}).speed, 2.5);
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::WorldTime{150.0, 600.0, true, 0.0}).speed, 0.0);
         // A sprint reports its own speed (protocol 25).
-        QCOMPARE(roundTrip(QcMsg::WorldTime{150.0, 600.0, true, 2400.0}).speed, 2400.0);
-        QCOMPARE(roundTrip(QcMsg::AttackEntity{9}).id, 9u);
-        roundTrip(QcMsg::Respawn{});
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::WorldTime{150.0, 600.0, true, 2400.0}).speed, 2400.0);
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::AttackEntity{9}).id, 9u);
+        QcTestProtocol::roundTrip(QcMsg::Respawn{});
 
-        const QcMsg::EntitySpawn item = roundTrip(
+        const QcMsg::EntitySpawn item = QcTestProtocol::roundTrip(
             QcMsg::EntitySpawn{7, QcEntityKind::Item, QString(), {0.5, 64.0, 0.5}, 0.0f, 0.0, {12, 33, 4}, {}, 0.0f, 0, qcNoItem});
         QCOMPARE(item.kind, QcEntityKind::Item);
         QCOMPARE(item.item, (QcItemStack{12, 33, 4}));
-        QCOMPARE(roundTrip(QcMsg::DropItem{true}).wholeStack, true);
-        QCOMPARE(roundTrip(QcMsg::DropItem{false}).wholeStack, false);
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::DropItem{true}).wholeStack, true);
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::DropItem{false}).wholeStack, false);
         QCOMPARE(spawn.pitch, 12.5f);
         QCOMPARE(spawn.flags, quint8(QcMsg::Swing | QcMsg::OnGround));
         QCOMPARE(spawn.held, 5u);
         QCOMPARE(copy.moves.at(0).pitch, -30.0f);
         QCOMPARE(copy.moves.at(0).flags, quint8(QcMsg::InWater));
         QCOMPARE(copy.moves.at(0).held, 3u);
-        QCOMPARE(roundTrip(QcMsg::EntityRemove{8, true}).died, true);
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::EntityRemove{8, true}).died, true);
 
         // Dropping is a client request; a server must not send it.
         QVERIFY(!QcProtocol::decode(QcProtocol::encode(QcMsg::DropItem{true}), QcProtocol::Peer::Server).has_value());
         // Using an item on a creature is a client request.
-        QCOMPARE(roundTrip(QcMsg::UseEntity{21}).id, 21u);
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::UseEntity{21}).id, 21u);
         QVERIFY(!QcProtocol::decode(QcProtocol::encode(QcMsg::UseEntity{21}), QcProtocol::Peer::Server).has_value());
 
         // Shift-click: the slot (or the crafting result) from the client only, within the slot space.
-        QCOMPARE(roundTrip(QcMsg::QuickMoveItem{47}).slot, 47);
-        QCOMPARE(roundTrip(QcMsg::QuickMoveItem{QcMsg::QuickMoveItem::craftingResultSlot}).slot, -1);
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::QuickMoveItem{47}).slot, 47);
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::QuickMoveItem{QcMsg::QuickMoveItem::craftingResultSlot}).slot, -1);
         const auto decodes = [](qint32 slot) {
             return QcProtocol::decode(QcProtocol::encode(QcMsg::QuickMoveItem{slot}), QcProtocol::Peer::Client).has_value();
         };
@@ -742,6 +729,25 @@ private slots:
         QVERIFY(decodes(QcMsg::MoveInventoryItem::equipmentSlot + 3));
         QVERIFY(!decodes(QcMsg::MoveInventoryItem::equipmentSlot + 4));
         QVERIFY(!QcProtocol::decode(QcProtocol::encode(QcMsg::QuickMoveItem{3}), QcProtocol::Peer::Server).has_value());
+    }
+
+    // The credits after the End, shown or answered at once, from the server only (decision E-1265).
+    void creditsRoundTrip()
+    {
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::Credits{.show = true}).show, true);
+        QCOMPARE(QcTestProtocol::roundTrip(QcMsg::Credits{.show = false}).show, false);
+        QVERIFY(!QcProtocol::decode(QcProtocol::encode(QcMsg::Credits{.show = true}), QcProtocol::Peer::Client).has_value());
+    }
+
+    // The swing into the air, from the client only (decision E-1449).
+    void swingArmRoundTrip()
+    {
+        const QByteArray swing = QcProtocol::encode(QcMsg::SwingArm{});
+        const QcResult<QcMessage> decoded = QcProtocol::decode(swing, QcProtocol::Peer::Client);
+        QVERIFY(decoded.has_value());
+        QVERIFY(std::holds_alternative<QcMsg::SwingArm>(*decoded));
+        QVERIFY(!QcProtocol::decode(swing, QcProtocol::Peer::Server).has_value());
+        QVERIFY(!QcProtocol::decode(swing + QByteArray(1, 'x'), QcProtocol::Peer::Client).has_value());
     }
 
     void contentSyncCarriesLiquidsBucketsAndCreatures()
@@ -778,7 +784,7 @@ private slots:
         firefly.parts = {{{-0.1, 0.0, -0.1}, {0.1, 0.2, 0.1}, u"a:glow"_s}};
         content->registerMob(firefly);
 
-        const QcMsg::ContentSync copy = roundTrip(QcMsg::ContentSync{content});
+        const QcMsg::ContentSync copy = QcTestProtocol::roundTrip(QcMsg::ContentSync{content});
         const QcBlockDefinition &block = copy.content->block(*copy.content->blockId(u"a:lava"_s));
         QCOMPARE(block.flow.distance, 3);
         QCOMPARE(block.flow.movementFactor, 0.45);

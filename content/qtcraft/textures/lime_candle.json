@@ -1,0 +1,11 @@
+{
+    "name": "lime_candle",
+    "pattern": "noise",
+    "primary": "#78c02a",
+    "secondary": "#52881a",
+    "variation": 0.05,
+    "seed": 15523,
+    "hd": {
+        "pattern": "wax"
+    }
+}

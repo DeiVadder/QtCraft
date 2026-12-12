@@ -4,9 +4,11 @@
 // Payloads of the player messages (QcPlayerMessages.h): input and state, inventory, crafting,
 // health, food and appearance.
 
+#include "common/flight/QcFlightTrackParser.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "common/gameplay/QcExperience.h"
-#include "common/gameplay/QcInventory.h"
+#include "common/inventory/QcInventory.h"
+#include "common/physics/QcGlideFlight.h"
 #include "common/protocol/QcProtocolCodec.h"
 
 #include <cmath>
@@ -21,13 +23,14 @@ namespace QcProtocolCodec {
 void encode(QDataStream &stream, const QcMsg::PlayerInput &m)
 {
     const QcPlayerInput &in = m.input;
-    stream << in.sequence << in.forward << in.strafe << in.jump << in.sneak << in.sprint << in.flying << in.flySpeed << in.yaw << in.pitch << in.usingItem << in.movementEpoch;
+    stream << in.sequence << in.forward << in.strafe << in.jump << in.sneak << in.sprint << in.flying << in.flySpeed << in.yaw << in.pitch << in.usingItem << in.movementEpoch << in.glide << in.rocket;
 }
 
 void encode(QDataStream &stream, const QcMsg::PlayerState &m)
 {
     stream << m.lastInputSequence << m.motion.position << m.motion.velocity << m.motion.onGround << m.motion.inWater << m.motion.flying
-           << m.vehicle << m.usingItem << m.boat.has_value();
+           << m.motion.gliding << m.motion.boostTicks << m.vehicle << m.usingItem << m.boat.has_value();
+    stream << m.flight.starts << m.flight.seconds.has_value() << m.flight.seconds.value_or(0.0);
     if (const std::optional<QcBoatState> &boat = m.boat) {
         stream << boat->motion.position << boat->motion.velocity << boat->motion.onGround << boat->motion.inWater << boat->yaw << boat->spin;
     }
@@ -105,6 +108,11 @@ void encode(QDataStream &stream, QcMsg::PlayerAir m)
     stream << m.air << m.maxAir << m.submerged;
 }
 
+void encode(QDataStream &stream, QcMsg::PlayerFrost m)
+{
+    stream << m.frost << m.fullFrost;
+}
+
 void encode(QDataStream &stream, QcMsg::PlayerExperience m)
 {
     stream << m.level << m.points << m.pointsForNext;
@@ -135,12 +143,15 @@ void encode(QDataStream &stream, QcMsg::DrawLauncher m)
 [[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::PlayerInput>, QDataStream &stream)
 {
     QcPlayerInput in;
-    stream >> in.sequence >> in.forward >> in.strafe >> in.jump >> in.sneak >> in.sprint >> in.flying >> in.flySpeed >> in.yaw >> in.pitch >> in.usingItem >> in.movementEpoch;
+    stream >> in.sequence >> in.forward >> in.strafe >> in.jump >> in.sneak >> in.sprint >> in.flying >> in.flySpeed >> in.yaw >> in.pitch >> in.usingItem >> in.movementEpoch >> in.glide >> in.rocket;
     if (!std::isfinite(in.forward) || !std::isfinite(in.strafe) || !std::isfinite(in.yaw) || !std::isfinite(in.pitch)) {
         return qcError(u"Non-finite player input"_s);
     }
     if (in.flySpeed < QcPlayerInput::minFlySpeed || in.flySpeed > QcPlayerInput::maxFlySpeed) {
         return qcError(u"Flight speed %1 out of range"_s.arg(in.flySpeed));
+    }
+    if (in.rocket > QcGlideFlight::maxRocketFlight) {
+        return qcError(u"Rocket flight %1 out of range"_s.arg(in.rocket));
     }
     return QcMsg::PlayerInput{in};
 }
@@ -150,14 +161,21 @@ void encode(QDataStream &stream, QcMsg::DrawLauncher m)
     QcMsg::PlayerState m;
     bool driving = false;
     stream >> m.lastInputSequence >> m.motion.position >> m.motion.velocity >> m.motion.onGround >> m.motion.inWater >> m.motion.flying
-        >> m.vehicle >> m.usingItem >> driving;
-    if (!isFinite(m.motion.position) || !isFinite(m.motion.velocity)) {
+        >> m.motion.gliding >> m.motion.boostTicks >> m.vehicle >> m.usingItem >> driving;
+    bool flying = false;
+    double seconds = 0.0;
+    stream >> m.flight.starts >> flying >> seconds;
+    if (!m.motion.position.isFinite() || !m.motion.velocity.isFinite()) {
         return qcError(u"Non-finite player state"_s);
     }
+    if (!std::isfinite(seconds) || seconds < 0.0 || seconds > QcFlightTrackParser::maxDuration) {
+        return qcError(u"Invalid flight in the player state"_s);
+    }
+    m.flight.seconds = flying ? std::optional<double>(seconds) : std::nullopt;
     if (driving) {
         QcBoatState boat;
         stream >> boat.motion.position >> boat.motion.velocity >> boat.motion.onGround >> boat.motion.inWater >> boat.yaw >> boat.spin;
-        if (!isFinite(boat.motion.position) || !isFinite(boat.motion.velocity) || !std::isfinite(boat.yaw) || !std::isfinite(boat.spin)) {
+        if (!boat.motion.position.isFinite() || !boat.motion.velocity.isFinite() || !std::isfinite(boat.yaw) || !std::isfinite(boat.spin)) {
             return qcError(u"Non-finite boat state"_s);
         }
         m.boat = boat;
@@ -308,6 +326,16 @@ void encode(QDataStream &stream, QcMsg::DrawLauncher m)
     stream >> m.air >> m.maxAir >> m.submerged;
     if (m.maxAir <= 0 || m.maxAir > 100000 || m.air < 0 || m.air > m.maxAir) {
         return qcError(u"Invalid air value"_s);
+    }
+    return m;
+}
+
+[[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::PlayerFrost>, QDataStream &stream)
+{
+    QcMsg::PlayerFrost m;
+    stream >> m.frost >> m.fullFrost;
+    if (m.fullFrost <= 0 || m.fullFrost > 100000 || m.frost < 0 || m.frost > m.fullFrost) {
+        return qcError(u"Invalid frost value"_s);
     }
     return m;
 }

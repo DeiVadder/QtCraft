@@ -1,0 +1,29 @@
+{
+    "name": "mob.shade_dragon.roar",
+    "volume": 1.0,
+    "variants": 1,
+    "pitchVariation": 0.08,
+    "range": 128,
+    "layers": [
+        {
+            "wave": "saw",
+            "duration": 2.0,
+            "frequency": 70,
+            "endFrequency": 110,
+            "attack": 0.2,
+            "curve": 0.7,
+            "tremoloRate": 9,
+            "tremoloDepth": 0.5,
+            "lowpass": 1000,
+            "gain": 0.55
+        },
+        {
+            "wave": "noise",
+            "duration": 1.8,
+            "attack": 0.2,
+            "curve": 0.8,
+            "bandpass": 600,
+            "gain": 0.35
+        }
+    ]
+}

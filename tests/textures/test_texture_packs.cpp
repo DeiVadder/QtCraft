@@ -6,6 +6,8 @@
 #include "clientcore/texturepacks/QcTextureSources.h"
 #include "clientcore/textures/QcTextureAtlas.h"
 #include "common/content/registry/QcContentRegistry.h"
+#include "fixtures/QcTestFiles.h"
+#include "fixtures/QcTestImages.h"
 
 #include <QBuffer>
 #include <QDir>
@@ -20,29 +22,6 @@
 using namespace Qt::StringLiterals;
 
 namespace {
-
-QByteArray png(const QImage &image)
-{
-    QByteArray bytes;
-    QBuffer buffer(&bytes);
-    buffer.open(QIODevice::WriteOnly);
-    image.save(&buffer, "PNG");
-    return bytes;
-}
-
-QImage filled(int width, int height, const QColor &colour)
-{
-    QImage image(width, height, QImage::Format_RGBA8888);
-    image.fill(colour);
-    return image;
-}
-
-bool writeFile(const QString &path, const QByteArray &bytes)
-{
-    QDir().mkpath(QFileInfo(path).path());
-    QFile file(path);
-    return file.open(QIODevice::WriteOnly) && file.write(bytes) == bytes.size();
-}
 
 QByteArray manifestBytes(int resolution, const QJsonObject &extra = {})
 {
@@ -231,7 +210,7 @@ private slots:
     void packWithoutManifestCannotLoad()
     {
         QTemporaryDir dir;
-        QVERIFY(writeFile(dir.filePath(u"textures/qtcraft/stone.png"_s), png(filled(16, 16, Qt::red))));
+        QcTestFiles::writeFile(dir.filePath(u"textures/qtcraft/stone.png"_s), QcTestImages::png(QcTestImages::filled(16, 16, Qt::red)));
         const auto pack = QcTexturePackLoader::load(dir.path(), u"user:x"_s, QcTexturePack::Origin::User);
         QVERIFY(!pack.has_value());
         QVERIFY(pack.error().englishText().contains(u"no manifest"_s));
@@ -240,9 +219,9 @@ private slots:
     void imagesAndSpecsGetTheirNamesFromThePath()
     {
         QTemporaryDir dir;
-        QVERIFY(writeFile(dir.filePath(u"texturepack.json"_s), manifestBytes(32)));
-        QVERIFY(writeFile(dir.filePath(u"textures/qtcraft/stone.png"_s), png(filled(32, 32, Qt::red))));
-        QVERIFY(writeFile(dir.filePath(u"textures/rubies/ruby.json"_s), QJsonDocument(procedural("gem", "#c01020")).toJson()));
+        QcTestFiles::writeFile(dir.filePath(u"texturepack.json"_s), manifestBytes(32));
+        QcTestFiles::writeFile(dir.filePath(u"textures/qtcraft/stone.png"_s), QcTestImages::png(QcTestImages::filled(32, 32, Qt::red)));
+        QcTestFiles::writeFile(dir.filePath(u"textures/rubies/ruby.json"_s), QJsonDocument(procedural("gem", "#c01020")).toJson());
 
         const QcTexturePack pack = loadOk(dir.path());
         QVERIFY2(pack.problems.isEmpty(), qPrintable(messages(pack.problems)));
@@ -257,20 +236,20 @@ private slots:
     void wrongSizeDamagedAndForeignFilesAreSkipped()
     {
         QTemporaryDir dir;
-        QVERIFY(writeFile(dir.filePath(u"texturepack.json"_s), manifestBytes(32)));
-        QVERIFY(writeFile(dir.filePath(u"textures/qtcraft/small.png"_s), png(filled(16, 16, Qt::red))));
-        QVERIFY(writeFile(dir.filePath(u"textures/qtcraft/wide.png"_s), png(filled(64, 32, Qt::red))));
-        QVERIFY(writeFile(dir.filePath(u"textures/qtcraft/text.png"_s), "hello, not an image"));
-        QByteArray truncated = png(filled(32, 32, Qt::green));
+        QcTestFiles::writeFile(dir.filePath(u"texturepack.json"_s), manifestBytes(32));
+        QcTestFiles::writeFile(dir.filePath(u"textures/qtcraft/small.png"_s), QcTestImages::png(QcTestImages::filled(16, 16, Qt::red)));
+        QcTestFiles::writeFile(dir.filePath(u"textures/qtcraft/wide.png"_s), QcTestImages::png(QcTestImages::filled(64, 32, Qt::red)));
+        QcTestFiles::writeFile(dir.filePath(u"textures/qtcraft/text.png"_s), "hello, not an image");
+        QByteArray truncated = QcTestImages::png(QcTestImages::filled(32, 32, Qt::green));
         truncated.chop(truncated.size() / 2);
-        QVERIFY(writeFile(dir.filePath(u"textures/qtcraft/truncated.png"_s), truncated));
-        QVERIFY(writeFile(dir.filePath(u"textures/qtcraft/Upper Case.png"_s), png(filled(32, 32, Qt::red))));
-        QVERIFY(writeFile(dir.filePath(u"textures/qtcraft/notes.txt"_s), "x"));
-        QVERIFY(writeFile(dir.filePath(u"textures/qtcraft/broken.json"_s), "{ broken"));
-        QVERIFY(writeFile(dir.filePath(u"textures/qtcraft/unknown.json"_s), QJsonDocument(procedural("spiral", "#ffffff")).toJson()));
-        QVERIFY(writeFile(dir.filePath(u"textures/qtcraft/good.png"_s), png(filled(32, 32, Qt::blue))));
-        QVERIFY(writeFile(dir.filePath(u"textures/qtcraft/.hidden.png"_s), png(filled(32, 32, Qt::red))));
-        QVERIFY(writeFile(dir.filePath(u"textures/loose.png"_s), png(filled(32, 32, Qt::red))));
+        QcTestFiles::writeFile(dir.filePath(u"textures/qtcraft/truncated.png"_s), truncated);
+        QcTestFiles::writeFile(dir.filePath(u"textures/qtcraft/Upper Case.png"_s), QcTestImages::png(QcTestImages::filled(32, 32, Qt::red)));
+        QcTestFiles::writeFile(dir.filePath(u"textures/qtcraft/notes.txt"_s), "x");
+        QcTestFiles::writeFile(dir.filePath(u"textures/qtcraft/broken.json"_s), "{ broken");
+        QcTestFiles::writeFile(dir.filePath(u"textures/qtcraft/unknown.json"_s), QJsonDocument(procedural("spiral", "#ffffff")).toJson());
+        QcTestFiles::writeFile(dir.filePath(u"textures/qtcraft/good.png"_s), QcTestImages::png(QcTestImages::filled(32, 32, Qt::blue)));
+        QcTestFiles::writeFile(dir.filePath(u"textures/qtcraft/.hidden.png"_s), QcTestImages::png(QcTestImages::filled(32, 32, Qt::red)));
+        QcTestFiles::writeFile(dir.filePath(u"textures/loose.png"_s), QcTestImages::png(QcTestImages::filled(32, 32, Qt::red)));
 
         const QcTexturePack pack = loadOk(dir.path());
         QCOMPARE(pack.images.keys(), QList<QString>{u"qtcraft:good"_s});
@@ -295,11 +274,11 @@ private slots:
         QSKIP("QFile::link makes a shortcut (.lnk) on Windows, not a symbolic link");
 #endif
         QTemporaryDir outside;
-        QVERIFY(writeFile(outside.filePath(u"secret.png"_s), png(filled(32, 32, Qt::red))));
-        QVERIFY(writeFile(outside.filePath(u"space/stone.png"_s), png(filled(32, 32, Qt::red))));
+        QcTestFiles::writeFile(outside.filePath(u"secret.png"_s), QcTestImages::png(QcTestImages::filled(32, 32, Qt::red)));
+        QcTestFiles::writeFile(outside.filePath(u"space/stone.png"_s), QcTestImages::png(QcTestImages::filled(32, 32, Qt::red)));
 
         QTemporaryDir dir;
-        QVERIFY(writeFile(dir.filePath(u"texturepack.json"_s), manifestBytes(32)));
+        QcTestFiles::writeFile(dir.filePath(u"texturepack.json"_s), manifestBytes(32));
         QVERIFY(QDir().mkpath(dir.filePath(u"textures/qtcraft"_s)));
         QVERIFY(QFile::link(outside.filePath(u"secret.png"_s), dir.filePath(u"textures/qtcraft/dirt.png"_s)));
         QVERIFY(QFile::link(outside.filePath(u"space"_s), dir.filePath(u"textures/linked"_s)));
@@ -311,7 +290,7 @@ private slots:
 
         // A linked manifest does not count either.
         QTemporaryDir linkedManifest;
-        QVERIFY(writeFile(outside.filePath(u"texturepack.json"_s), manifestBytes(32)));
+        QcTestFiles::writeFile(outside.filePath(u"texturepack.json"_s), manifestBytes(32));
         QVERIFY(QFile::link(outside.filePath(u"texturepack.json"_s), linkedManifest.filePath(u"texturepack.json"_s)));
         QVERIFY(!QcTexturePackLoader::load(linkedManifest.path(), u"user:x"_s, QcTexturePack::Origin::User).has_value());
     }
@@ -319,9 +298,9 @@ private slots:
     void limitsOfFilesSizeAndMemoryApply()
     {
         QTemporaryDir dir;
-        QVERIFY(writeFile(dir.filePath(u"texturepack.json"_s), manifestBytes(32)));
+        QcTestFiles::writeFile(dir.filePath(u"texturepack.json"_s), manifestBytes(32));
         for (const char *name : {"a", "b", "c", "d"}) {
-            QVERIFY(writeFile(dir.filePath(u"textures/qtcraft/%1.png"_s.arg(QLatin1StringView(name))), png(filled(32, 32, Qt::red))));
+            QcTestFiles::writeFile(dir.filePath(u"textures/qtcraft/%1.png"_s.arg(QLatin1StringView(name))), QcTestImages::png(QcTestImages::filled(32, 32, Qt::red)));
         }
 
         QcTexturePackLoader::Limits limits;
@@ -352,7 +331,7 @@ private slots:
                 strip.setPixelColor(x, y, Qt::yellow);
             }
         }
-        const auto image = QcTexturePackLoader::readImage(png(strip), 32);
+        const auto image = QcTexturePackLoader::readImage(QcTestImages::png(strip), 32);
         QVERIFY(image.has_value());
         QCOMPARE(image->frames, 3);
         QCOMPARE(image->image.size(), QSize(32, 32));
@@ -363,16 +342,16 @@ private slots:
 
         QcTexturePackLoader::Limits limits;
         limits.maxFrames = 2;
-        QVERIFY(!QcTexturePackLoader::readImage(png(strip), 32, limits).has_value());
+        QVERIFY(!QcTexturePackLoader::readImage(QcTestImages::png(strip), 32, limits).has_value());
         // Not a whole number of frames.
-        QVERIFY(!QcTexturePackLoader::readImage(png(filled(32, 40, Qt::red)), 32).has_value());
+        QVERIFY(!QcTexturePackLoader::readImage(QcTestImages::png(QcTestImages::filled(32, 40, Qt::red)), 32).has_value());
     }
 
     void largeImagesAreStoredAtTheLimit()
     {
         QcTexturePackLoader::Limits limits;
         limits.maxStoredResolution = 32;
-        const auto image = QcTexturePackLoader::readImage(png(filled(128, 128, QColor(10, 20, 30))), 128, limits);
+        const auto image = QcTexturePackLoader::readImage(QcTestImages::png(QcTestImages::filled(128, 128, QColor(10, 20, 30))), 128, limits);
         QVERIFY(image.has_value());
         QCOMPARE(image->image.size(), QSize(32, 32));
         QCOMPARE(image->image.pixelColor(16, 16), QColor(10, 20, 30));
@@ -381,13 +360,13 @@ private slots:
     void previewIsCheckedLikeTextures()
     {
         QTemporaryDir dir;
-        QVERIFY(writeFile(dir.filePath(u"texturepack.json"_s), manifestBytes(32, {{u"preview"_s, u"preview.png"_s}})));
+        QcTestFiles::writeFile(dir.filePath(u"texturepack.json"_s), manifestBytes(32, {{u"preview"_s, u"preview.png"_s}}));
         QCOMPARE(loadOk(dir.path()).problems.size(), 1);
 
-        QVERIFY(writeFile(dir.filePath(u"preview.png"_s), png(filled(1024, 16, Qt::red))));
+        QcTestFiles::writeFile(dir.filePath(u"preview.png"_s), QcTestImages::png(QcTestImages::filled(1024, 16, Qt::red)));
         QVERIFY(hasProblem(loadOk(dir.path()), u"preview.png"_s, u"at most 512"_s));
 
-        QVERIFY(writeFile(dir.filePath(u"preview.png"_s), png(filled(128, 64, Qt::red))));
+        QcTestFiles::writeFile(dir.filePath(u"preview.png"_s), QcTestImages::png(QcTestImages::filled(128, 64, Qt::red)));
         const QcTexturePack pack = loadOk(dir.path());
         QVERIFY(pack.problems.isEmpty());
         QCOMPARE(pack.preview.size(), QSize(128, 64));
@@ -396,9 +375,9 @@ private slots:
     void libraryListsPacksWithTheirIds()
     {
         QTemporaryDir mods;
-        QVERIFY(writeFile(mods.filePath(u"rubies/pack.json"_s), "{}"));
-        QVERIFY(writeFile(mods.filePath(u"rubies/texturepacks/shiny/texturepack.json"_s), manifestBytes(64)));
-        QVERIFY(writeFile(mods.filePath(u"rubies/texturepacks/broken/texturepack.json"_s), "{}"));
+        QcTestFiles::writeFile(mods.filePath(u"rubies/pack.json"_s), "{}");
+        QcTestFiles::writeFile(mods.filePath(u"rubies/texturepacks/shiny/texturepack.json"_s), manifestBytes(64));
+        QcTestFiles::writeFile(mods.filePath(u"rubies/texturepacks/broken/texturepack.json"_s), "{}");
 
         const QList<QcTexturePackLibrary::Entry> entries = QcTexturePackLibrary::scan(QcTexturePackLibrary::roots(mods.path()));
         const auto find = [&entries](const QString &id) { return std::ranges::find(entries, id, &QcTexturePackLibrary::Entry::id); };
@@ -427,12 +406,12 @@ private slots:
         QSKIP("QFile::link makes a shortcut (.lnk) on Windows, not a symbolic link");
 #endif
         QTemporaryDir outside;
-        QVERIFY(writeFile(outside.filePath(u"textures/qtcraft/stone.png"_s), png(filled(32, 32, Qt::red))));
-        QVERIFY(writeFile(outside.filePath(u"preview.png"_s), png(filled(64, 32, Qt::red))));
-        QVERIFY(writeFile(outside.filePath(u"pack/texturepack.json"_s), manifestBytes(32)));
+        QcTestFiles::writeFile(outside.filePath(u"textures/qtcraft/stone.png"_s), QcTestImages::png(QcTestImages::filled(32, 32, Qt::red)));
+        QcTestFiles::writeFile(outside.filePath(u"preview.png"_s), QcTestImages::png(QcTestImages::filled(64, 32, Qt::red)));
+        QcTestFiles::writeFile(outside.filePath(u"pack/texturepack.json"_s), manifestBytes(32));
 
         QTemporaryDir dir;
-        QVERIFY(writeFile(dir.filePath(u"texturepack.json"_s), manifestBytes(32, {{u"preview"_s, u"preview.png"_s}})));
+        QcTestFiles::writeFile(dir.filePath(u"texturepack.json"_s), manifestBytes(32, {{u"preview"_s, u"preview.png"_s}}));
         QVERIFY(QFile::link(outside.filePath(u"textures"_s), dir.filePath(u"textures"_s)));
         QVERIFY(QFile::link(outside.filePath(u"preview.png"_s), dir.filePath(u"preview.png"_s)));
         const QcTexturePack pack = loadOk(dir.path());
@@ -442,9 +421,9 @@ private slots:
         QVERIFY(hasProblem(pack, u"preview.png"_s, u"missing"_s));
 
         QTemporaryDir mods;
-        QVERIFY(writeFile(mods.filePath(u"one/pack.json"_s), "{}"));
+        QcTestFiles::writeFile(mods.filePath(u"one/pack.json"_s), "{}");
         QVERIFY(QFile::link(outside.path(), mods.filePath(u"one/texturepacks"_s)));
-        QVERIFY(writeFile(mods.filePath(u"two/pack.json"_s), "{}"));
+        QcTestFiles::writeFile(mods.filePath(u"two/pack.json"_s), "{}");
         QVERIFY(QDir().mkpath(mods.filePath(u"two/texturepacks"_s)));
         QVERIFY(QFile::link(outside.filePath(u"pack"_s), mods.filePath(u"two/texturepacks/linked"_s)));
         const QList<QcTexturePackLibrary::Entry> entries = QcTexturePackLibrary::scan(QcTexturePackLibrary::roots(mods.path()));
@@ -455,12 +434,12 @@ private slots:
     void endlessFoldersAndProblemsAreBounded()
     {
         QTemporaryDir dir;
-        QVERIFY(writeFile(dir.filePath(u"texturepack.json"_s), manifestBytes(16)));
+        QcTestFiles::writeFile(dir.filePath(u"texturepack.json"_s), manifestBytes(16));
         for (int i = 0; i < 40; ++i) {
-            QVERIFY(writeFile(dir.filePath(u"textures/qtcraft/bad%1.txt"_s.arg(i)), "x"));
+            QcTestFiles::writeFile(dir.filePath(u"textures/qtcraft/bad%1.txt"_s.arg(i)), "x");
         }
         for (int i = 0; i < 5; ++i) {
-            QVERIFY(writeFile(dir.filePath(u"textures/space%1/a.txt"_s.arg(i)), "x"));
+            QcTestFiles::writeFile(dir.filePath(u"textures/space%1/a.txt"_s.arg(i)), "x");
         }
 
         QcTexturePackLoader::Limits limits;
@@ -491,23 +470,23 @@ private slots:
         QVERIFY(timer.elapsed() < 1000);
 
         QTemporaryDir dir;
-        QVERIFY(writeFile(dir.filePath(u"texturepack.json"_s), manifestBytes(32, {{u"preview"_s, u"preview.png"_s}})));
-        QVERIFY(writeFile(dir.filePath(u"preview.png"_s), bomb));
+        QcTestFiles::writeFile(dir.filePath(u"texturepack.json"_s), manifestBytes(32, {{u"preview"_s, u"preview.png"_s}}));
+        QcTestFiles::writeFile(dir.filePath(u"preview.png"_s), bomb);
         QVERIFY(hasProblem(loadOk(dir.path()), u"preview.png"_s, u"at most 512"_s));
         // A preview in another format is refused, even if Qt could read it.
         QByteArray jpeg;
         QBuffer buffer(&jpeg);
         buffer.open(QIODevice::WriteOnly);
-        QVERIFY(filled(64, 32, Qt::red).save(&buffer, "BMP"));
-        QVERIFY(writeFile(dir.filePath(u"preview.png"_s), jpeg));
+        QVERIFY(QcTestImages::filled(64, 32, Qt::red).save(&buffer, "BMP"));
+        QcTestFiles::writeFile(dir.filePath(u"preview.png"_s), jpeg);
         QVERIFY(hasProblem(loadOk(dir.path()), u"preview.png"_s, u"must be a PNG"_s));
     }
 
     void upperCaseSuffixesAreRefused()
     {
         QTemporaryDir dir;
-        QVERIFY(writeFile(dir.filePath(u"texturepack.json"_s), manifestBytes(32)));
-        QVERIFY(writeFile(dir.filePath(u"textures/qtcraft/stone.PNG"_s), png(filled(32, 32, Qt::red))));
+        QcTestFiles::writeFile(dir.filePath(u"texturepack.json"_s), manifestBytes(32));
+        QcTestFiles::writeFile(dir.filePath(u"textures/qtcraft/stone.PNG"_s), QcTestImages::png(QcTestImages::filled(32, 32, Qt::red)));
         const QcTexturePack pack = loadOk(dir.path());
         QVERIFY(pack.images.isEmpty());
         QVERIFY(hasProblem(pack, u"textures/qtcraft/stone.PNG"_s, u"Not a texture file"_s));

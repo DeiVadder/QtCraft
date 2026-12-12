@@ -1,0 +1,16 @@
+{
+    "name": "grindstone",
+    "type": "shaped",
+    "pattern": [
+        "I-I",
+        "# #"
+    ],
+    "key": {
+        "I": "stick",
+        "-": "stone_slab",
+        "#": "#planks"
+    },
+    "result": {
+        "item": "grindstone"
+    }
+}

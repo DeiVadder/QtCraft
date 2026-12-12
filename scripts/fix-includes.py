@@ -83,7 +83,7 @@ def walk(root, suffixes):
         subdirectories.sort()
         for name in sorted(names):
             if name.endswith(suffixes):
-                found.append(os.path.relpath(os.path.join(directory, name), ROOT))
+                found.append(os.path.relpath(os.path.join(directory, name), ROOT).replace(os.sep, "/"))
     return found
 
 
@@ -171,7 +171,7 @@ def rewrite_cmake(path, text, by_name):
             return token
         if prefix == CMAKE_PREFIXES[0]:
             return prefix + target
-        return prefix + os.path.relpath(os.path.join(ROOT, target), folder)
+        return prefix + os.path.relpath(os.path.join(ROOT, target), folder).replace(os.sep, "/")
 
     parts = []
     position = 0
@@ -191,7 +191,7 @@ def rewrite_translation(text, by_name):
         target = by_name.get(os.path.basename(location))
         if os.path.exists(os.path.join(folder, location)) or target is None:
             return match.group(0)
-        return match.group(1) + os.path.relpath(os.path.join(ROOT, target), folder) + match.group(3)
+        return match.group(1) + os.path.relpath(os.path.join(ROOT, target), folder).replace(os.sep, "/") + match.group(3)
 
     return TS_LOCATION.sub(replace, text)
 
@@ -307,7 +307,7 @@ def self_test():
 
 def write_sample(root, relative, text):
     """Writes a sample file below root/src; its path relative to root."""
-    path = os.path.join("src", relative)
+    path = "src/" + relative
     os.makedirs(os.path.dirname(os.path.join(root, path)), exist_ok=True)
     with open(os.path.join(root, path), "w", encoding="utf-8") as file:
         file.write(text)

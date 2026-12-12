@@ -4,10 +4,10 @@
 #pragma once
 
 #include "clientcore/light/QcLightProbe.h"
-#include "common/core/QcBlockFace.h"
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcVec3.h"
 #include "common/diagnostics/QcRoundTripStats.h"
+#include "common/geometry/QcBlockFace.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcVec3.h"
 #include "common/protocol/QcDebugMessages.h"
 
 #include <QList>
@@ -70,7 +70,7 @@ struct QcDebugSnapshot
         int frameLimit = 0;
         /*! The duration of each frame phase, indexed by QcFramePhase. */
         std::array<Timing, QcFramePhases::count> phases{};
-        /*! GPU times need RHI timestamps (QSG_RHI_PROFILE=1). */
+        /*! Whether the backend reports GPU times (RHI timestamps, which the game asks for). */
         bool gpuTimed = false;
         /*! Draw calls of the latest frame. */
         int drawCalls = 0;

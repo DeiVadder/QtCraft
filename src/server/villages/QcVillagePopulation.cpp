@@ -125,16 +125,7 @@ bool QcVillagePopulation::claimHoldersLoaded(const QcServerWorld &world, const Q
 {
     // Villagers resting in a chunk not loaded yet still hold their claims: wait for all of them.
     const int around = QcVillage::reach + QcVillagerHomes::strayReach;
-    const QcChunkPos low = QcBlockPos{village.minX - around, 0, village.minZ - around}.chunk();
-    const QcChunkPos high = QcBlockPos{village.maxX + around, 0, village.maxZ + around}.chunk();
-    for (int x = low.x; x <= high.x; ++x) {
-        for (int z = low.z; z <= high.z; ++z) {
-            if (!world.chunk({x, z})) {
-                return false;
-            }
-        }
-    }
-    return true;
+    return world.chunksLoaded(village.columns().grown(around));
 }
 
 void QcVillagePopulation::reconcileClaims(QcServerWorld &world, QcVillage &village)

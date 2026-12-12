@@ -1,0 +1,36 @@
+{
+    "name": "brown_shell_box_top",
+    "pattern": "icon",
+    "primary": "#724728",
+    "variation": 0.0,
+    "seed": 9337,
+    "palette": {
+        "B": "#724728",
+        "L": "#95755d",
+        "D": "#462c18",
+        "S": "#2d1c10"
+    },
+    "bitmap": [
+        "DDDDDDDDDDDDDDDD",
+        "DLLLLLLLLLLLLLLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBDDDDDDDDBBLD",
+        "DLBBDBBBBBBDBBLD",
+        "DLBBDBLLLLBDBBLD",
+        "DLBBDBLBBLBDBBLD",
+        "DLBBDBLBBLBDBBLD",
+        "DLBBDBLLLLBDBBLD",
+        "DLBBDBBBBBBDBBLD",
+        "DLBBDDDDDDDDBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLLLLLLLLLLLLLLD",
+        "DDDDDDDDDDDDDDDD"
+    ],
+    "material": {
+        "smoothness": 0.55,
+        "bump": 0.5,
+        "porosity": 0.0
+    }
+}

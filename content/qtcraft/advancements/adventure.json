@@ -1,5 +1,6 @@
 {
     "name": "adventure",
+    "tab": "overworld",
     "icon": "oak_log",
     "frame": "task",
     "handbook": "chapter:advancements",

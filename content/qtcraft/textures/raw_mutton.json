@@ -1,8 +1,8 @@
 {
     "name": "raw_mutton",
-    "pattern": "lump",
+    "pattern": "drumstick",
     "primary": "#c0484a",
-    "secondary": "#f0d0c0",
+    "secondary": "#f0e4d4",
     "variation": 0.1,
     "seed": 1712
 }

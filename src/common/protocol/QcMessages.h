@@ -5,20 +5,21 @@
 
 #include "common/protocol/QcAdminMessages.h"
 #include "common/protocol/QcAdvancementMessages.h"
-#include "common/protocol/QcBeaconMessages.h"
 #include "common/protocol/QcBossBarMessages.h"
 #include "common/protocol/QcDebugMessages.h"
 #include "common/protocol/QcDimensionMessages.h"
 #include "common/protocol/QcEntityMessages.h"
 #include "common/protocol/QcLoginMessages.h"
-#include "common/protocol/QcMachineMessages.h"
 #include "common/protocol/QcMapMessages.h"
 #include "common/protocol/QcPlayerMessages.h"
 #include "common/protocol/QcSessionMessages.h"
-#include "common/protocol/QcSignMessages.h"
-#include "common/protocol/QcSmithingMessages.h"
-#include "common/protocol/QcTradeMessages.h"
 #include "common/protocol/QcWorldMessages.h"
+#include "common/screenprotocol/QcBeaconMessages.h"
+#include "common/screenprotocol/QcGrindstoneMessages.h"
+#include "common/screenprotocol/QcMachineMessages.h"
+#include "common/screenprotocol/QcSignMessages.h"
+#include "common/screenprotocol/QcSmithingMessages.h"
+#include "common/screenprotocol/QcTradeMessages.h"
 
 #include <variant>
 
@@ -52,4 +53,6 @@ using QcMessage = std::variant<QcMsg::Hello, QcMsg::Welcome, QcMsg::ContentSync,
                                QcMsg::AdvancementProgress, QcMsg::PlayerAir, QcMsg::DimensionChange,
                                QcMsg::OpenSmithing, QcMsg::SmithingState, QcMsg::ForgeSmithing, QcMsg::CloseSmithing,
                                QcMsg::Atmosphere, QcMsg::BossBar, QcMsg::OpenBeacon, QcMsg::BeaconState,
-                               QcMsg::ChooseBeaconEffects, QcMsg::CloseBeacon, QcMsg::BeaconBeam>;
+                               QcMsg::ChooseBeaconEffects, QcMsg::CloseBeacon, QcMsg::BeaconBeam,
+                               QcMsg::OpenGrindstone, QcMsg::GrindstoneState, QcMsg::GrindItem, QcMsg::CloseGrindstone,
+                               QcMsg::Credits, QcMsg::SwingArm, QcMsg::PlayerFrost>;

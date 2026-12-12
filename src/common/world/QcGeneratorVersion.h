@@ -24,15 +24,28 @@ inline constexpr int unversioned = 1;
 /*! The oldest version this game still generates. */
 inline constexpr int oldest = 1;
 /*! The newest version this game generates: the version of new worlds. */
-inline constexpr int current = 3;
+inline constexpr int current = 4;
 /*! The newest frozen version, 0 for none: a version freezes when a release build ships it, and
     its output is kept for good from then on. A newer one is open: it may still change (its
     checksums are recorded anew) until a release ships it (decision E-922). Set to \c {current}
     with each release; release 0.1.0 froze version 1, release 1.0.0 version 2, release 1.1.0
-    version 3. */
-inline constexpr int lastFrozen = 3;
+    version 3, release 1.2.0 version 4. */
+inline constexpr int lastFrozen = 4;
 /*! Highest number world.json may name (a newer game's version) before it counts as damaged. */
 inline constexpr int maxStored = 1000;
+/*! The overworld version with smooth river rings, longer closed river pieces (decision E-976),
+    the river freeze ramp (decision E-969) and mixed ground blocks. */
+inline constexpr int longRivers = 2;
+/*! The overworld version with deep rock, geodes, glow lichen, strongholds, nests, river valleys
+    and the wide delta search (decisions E-1170, E-1175, E-1282, E-1440, E-1481). */
+inline constexpr int deepWorld = 4;
+
+/*! Returns whether \a version lies from \a first to \a last, both included; a \a last of 0 or
+    less means no upper end. */
+[[nodiscard]] constexpr bool inRange(int version, int first, int last)
+{
+    return version >= first && (last <= 0 || version <= last);
+}
 
 /*! Returns whether this game generates \a version (oldest to current). */
 [[nodiscard]] constexpr bool isKnown(int version)
@@ -64,7 +77,11 @@ struct Series
 /*! The versions of the overworld's generators (terrain, flat, void, showcase). */
 inline constexpr Series overworld{oldest, current, lastFrozen};
 /*! The versions of the nether generator (decision E-1033): version 1 is frozen since release
-    1.1.0. */
-inline constexpr Series nether{1, 1, 1, "nether"};
+    1.1.0, version 2 (decision E-1420, clusters of basalt columns in the deltas) since release
+    1.2.0. */
+inline constexpr Series nether{1, 2, 2, "nether"};
+/*! The versions of the end's generator (decision E-1180): version 1 is frozen since release
+    1.2.0. */
+inline constexpr Series end{1, 1, 1, "end"};
 
 } // namespace QcGeneratorVersion

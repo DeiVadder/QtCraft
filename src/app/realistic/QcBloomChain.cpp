@@ -12,7 +12,6 @@
 #include <ranges>
 
 using namespace Qt::StringLiterals;
-using QcRenderPipelines::loadShader;
 
 namespace {
 
@@ -163,17 +162,7 @@ std::optional<QByteArray> QcBloomChain::bindPasses(QRhi *rhi, QRhiTexture *sourc
 std::unique_ptr<QRhiGraphicsPipeline> QcBloomChain::createPipeline(QRhi *rhi, const QString &fragmentShader, int textures) const
 {
     const Pass &layout = textures == 2 ? m_doublings.front() : m_halvings.front();
-    std::unique_ptr<QRhiGraphicsPipeline> pipeline(rhi->newGraphicsPipeline());
-    pipeline->setShaderStages({{QRhiShaderStage::Vertex, loadShader(u":/shaders/post.vert.qsb"_s, lcRenderer())},
-                               {QRhiShaderStage::Fragment, loadShader(fragmentShader, lcRenderer())}});
-    // No vertex buffer: the shader makes the triangle from the vertex index.
-    pipeline->setVertexInputLayout({});
-    pipeline->setShaderResourceBindings(layout.bindings.get());
-    pipeline->setRenderPassDescriptor(m_renderPass.get());
-    if (!pipeline->create()) {
-        return nullptr;
-    }
-    return pipeline;
+    return QcRenderPipelines::fullScreenPipeline(rhi, fragmentShader, layout.bindings.get(), m_renderPass.get());
 }
 
 bool QcBloomChain::createPipelines(QRhi *rhi)

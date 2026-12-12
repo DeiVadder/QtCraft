@@ -17,11 +17,6 @@
 
 namespace {
 
-double horizontal(const QcVec3 &a, const QcVec3 &b)
-{
-    return std::hypot(a.x - b.x, a.z - b.z);
-}
-
 void face(QcCreature &mob, const QcVec3 &point)
 {
     const QcVec3 towards{point.x - mob.motion.position.x, 0.0, point.z - mob.motion.position.z};
@@ -161,7 +156,7 @@ QcPhysics::Steering QcTameBrain::attack(QcCreature &mob, const QcMobDefinition &
 {
     const QcMobDefinition &kind = context.world.content().mobs()[target.type];
     const QcVec3 eye = mob.motion.position + QcVec3{0.0, definition.height * QcMobSteering::eyeShare, 0.0};
-    const bool close = horizontal(mob.motion.position, target.motion.position) <= definition.attackRange + kind.width * 0.5
+    const bool close = qcHorizontalDistance(mob.motion.position, target.motion.position) <= definition.attackRange + kind.width * 0.5
                        && std::abs(target.motion.position.y - mob.motion.position.y) < std::max(definition.height, kind.height) + 0.5;
     if (close && QcLineOfSight::reaches(context.world, eye, QcPhysics::boxAt(target.motion.position, kind.width, kind.height))) {
         face(mob, target.motion.position);

@@ -29,6 +29,16 @@ Item {
 
     objectName: "hud"
 
+    FrostOverlay {
+        anchors.fill: parent
+        frost: hud.game.player.frost
+    }
+
+    SpyglassOverlay {
+        anchors.fill: parent
+        visible: hud.game.player.scoping
+    }
+
     // On fire (decision E-393): flames rise from the bottom of the view and flicker until the
     // burning ends or water puts it out.
     Rectangle {
@@ -416,6 +426,7 @@ Item {
                 required property int count
                 required property real durability
                 required property bool empty
+                required property bool glint
 
                 unit: Ui.hudScale
                 baseColor: Theme.hudSlot
@@ -424,6 +435,7 @@ Item {
                 slotCount: count
                 slotDurability: durability
                 slotEmpty: empty
+                slotGlint: glint
                 selected: slot === hud.game.player.inventory.selectedSlot
                 // "Radial menu only" (decision E-614): only the slot in the hand stays, in its place.
                 opacity: hud.game.settings.gamepad.radialOnly && !selected ? 0 : 1

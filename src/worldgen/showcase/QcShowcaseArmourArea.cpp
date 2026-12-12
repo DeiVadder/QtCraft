@@ -35,7 +35,8 @@ QStringList sets(const QcContentRegistry &content)
     QHash<QString, int> points;
     QStringList order;
     for (const QcItemDefinition &item : content.items()) {
-        if (!item.armour) {
+        // Wings are worn in the chest slot but belong to no set (decision E-1341).
+        if (!item.armour || item.glides()) {
             continue;
         }
         if (!points.contains(item.armour->set)) {
@@ -67,6 +68,11 @@ QcShowcaseArea build(const QcShowcaseContext &context, QcBlockPos anchor)
         QStringList properties{u"equip "_s + set};
         if (!held.isEmpty()) {
             properties.append(u"equip "_s + held[i % held.size()]);
+        }
+        // The first stand with the sword holds it enchanted, so its glint shows beside a plain
+        // one (decision E-1275).
+        if (i < held.size() && held[i] == u"qtcraft:iron_sword"_s && content.enchantment(u"qtcraft:sharpness"_s)) {
+            properties.append(u"enchant qtcraft:sharpness 3"_s);
         }
         structure->stands.append({{x + 0.5, 2.0, z + 0.5}, 180.0f, properties});
         const QString key = u"armour_set."_s + QString(set).replace(u':', u'.');

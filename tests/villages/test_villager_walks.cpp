@@ -8,7 +8,7 @@
 #include "server/core/QcServerWorld.h"
 #include "server/mobs/QcMobManager.h"
 #include "server/pathing/QcPathPlanner.h"
-#include "server/storage/QcVillagerCodec.h"
+#include "server/records/QcVillagerCodec.h"
 #include "server/villages/QcVillagePopulation.h"
 #include "server/villages/QcVillagerLooks.h"
 #include "server/villages/QcVillages.h"
@@ -506,7 +506,8 @@ private slots:
             QDataStream out(&bytes, QIODevice::WriteOnly);
             QcVillagerCodec::write(out, record);
         }
-        bytes.chop(8);
+        // The time it slept (version 3) and the offer generation (version 4).
+        bytes.chop(8 + 4);
         QDataStream previous(bytes);
         const std::optional<QcVillagerRecord> before = QcVillagerCodec::read(previous, 2);
         QVERIFY(before.has_value());
@@ -559,8 +560,8 @@ private slots:
         first.offers.clear();
         QByteArray older = written(first);
         // The offers (a count of none), the restock time and count are the fields of version 2, the
-        // time it slept that of version 3.
-        older.chop(4 + 8 + 4 + 8);
+        // time it slept that of version 3, the offer generation that of version 4.
+        older.chop(4 + 8 + 4 + 8 + 4);
         QDataStream olderIn(older);
         QcVillagerRecord defaults = record;
         defaults.offers.clear();
@@ -612,14 +613,16 @@ private slots:
         const QcVillagerSettings &settings = m_content->villagerSettingsOf(villager);
         QCOMPARE(settings.name, u"qtcraft:villager"_s);
         QCOMPARE(settings.unemployed, u"qtcraft:unemployed"_s);
-        QCOMPARE(settings.professions.size(), 5);
+        QCOMPARE(settings.professions.size(), 6);
         QCOMPARE(settings.forWorkstation(u"qtcraft:fisher"_s)->name, u"qtcraft:fisher"_s);
         QVERIFY(settings.profession(u"qtcraft:farmer"_s)->tendsCrops);
         QCOMPARE(m_content->villageCatalog().settings().workstations.value(u"qtcraft:composter"_s), u"qtcraft:farmer"_s);
         QCOMPARE(m_content->villageCatalog().settings().workstations.value(u"qtcraft:furnace"_s), u"qtcraft:smith"_s);
         QCOMPARE(m_content->villageCatalog().settings().workstations.value(u"qtcraft:barrel"_s), u"qtcraft:fisher"_s);
+        QCOMPARE(m_content->villageCatalog().settings().workstations.value(u"qtcraft:lectern"_s), u"qtcraft:librarian"_s);
         QCOMPARE(m_content->villageCatalog().settings().workstations.value(u"qtcraft:brewing_stand"_s), u"qtcraft:cleric"_s);
-        QCOMPARE(m_content->villageCatalog().settings().workstations.size(), 4);
+        QCOMPARE(m_content->villageCatalog().settings().workstations.value(u"qtcraft:grindstone"_s), u"qtcraft:smith"_s);
+        QCOMPARE(m_content->villageCatalog().settings().workstations.size(), 6);
         QCOMPARE(m_content->villagerOfStyle(u"qtcraft:plains"_s), villager);
         QCOMPARE(m_content->villageCatalog().golemOfStyle(u"qtcraft:plains"_s).mob, u"qtcraft:iron_golem"_s);
         QCOMPARE(settings.activityAt(0.75), QcVillagerActivity::Sleep);

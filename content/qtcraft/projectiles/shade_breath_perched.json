@@ -1,0 +1,28 @@
+{
+    "name": "shade_breath_perched",
+    "item": "shade_breath",
+    "gravity": 0.0,
+    "drag": 0.0,
+    "waterDrag": 0.0,
+    "onHit": [
+        {
+            "type": "break"
+        }
+    ],
+    "linger": {
+        "radius": 5.0,
+        "growth": 0.0,
+        "height": 0.5,
+        "waitSeconds": 1.0,
+        "seconds": 8.5,
+        "reapplySeconds": 1.0,
+        "effect": "instant_damage",
+        "level": 1,
+        "strength": 0.5,
+        "sparesShooter": true,
+        "bottle": "shade_breath"
+    },
+    "size": 0.5,
+    "flightSeconds": 60.0,
+    "sticks": false
+}

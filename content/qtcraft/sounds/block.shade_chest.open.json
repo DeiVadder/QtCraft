@@ -1,0 +1,36 @@
+{
+    "name": "block.shade_chest.open",
+    "volume": 0.55,
+    "variants": 3,
+    "pitchVariation": 0.06,
+    "layers": [
+        {
+            "wave": "noise",
+            "duration": 0.3,
+            "attack": 0.04,
+            "curve": 2,
+            "bandpass": 520,
+            "resonance": 2,
+            "gain": 0.5
+        },
+        {
+            "wave": "sine",
+            "duration": 0.6,
+            "frequency": 330,
+            "endFrequency": 495,
+            "attack": 0.08,
+            "curve": 2,
+            "gain": 0.22
+        },
+        {
+            "wave": "sine",
+            "start": 0.05,
+            "duration": 0.55,
+            "frequency": 660,
+            "endFrequency": 990,
+            "attack": 0.1,
+            "curve": 2.5,
+            "gain": 0.08
+        }
+    ]
+}

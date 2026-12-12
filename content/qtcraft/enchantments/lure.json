@@ -1,0 +1,12 @@
+{
+    "name": "lure",
+    "effect": "lure",
+    "maxLevel": 3,
+    "weight": 2,
+    "items": [
+        "fishing_rod"
+    ],
+    "minPower": 15,
+    "powerPerLevel": 9,
+    "powerSpread": 50
+}

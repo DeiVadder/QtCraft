@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/gameplay/QcCrafting.h"
 #include "common/gameplay/QcMining.h"
+#include "common/inventory/QcCrafting.h"
 #include "common/physics/QcPhysics.h"
 #include "fixtures/QcCircuitFixture.h"
 

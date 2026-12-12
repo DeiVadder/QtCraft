@@ -6,6 +6,9 @@
     "render": "translucent",
     "opaque": false,
     "lightOpacity": 0,
+    "signal": {
+        "glue": "slime"
+    },
     "textures": {
         "all": "slime_block",
         "slots": {

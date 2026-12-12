@@ -5,10 +5,10 @@
 #include "common/content/registry/QcContentParser.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/content/registry/QcContentSerializer.h"
-#include "common/gameplay/QcArmour.h"
-#include "common/gameplay/QcQuickMove.h"
-#include "common/gameplay/QcRepair.h"
+#include "common/enchanting/QcRepair.h"
 #include "common/gameplay/QcStandPose.h"
+#include "common/inventory/QcArmour.h"
+#include "common/inventory/QcQuickMove.h"
 #include "common/protocol/QcMessages.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/gameplay/QcStandProperties.h"
@@ -20,15 +20,6 @@
 #include <limits>
 
 using namespace Qt::StringLiterals;
-
-namespace {
-
-QJsonObject json(const char *text)
-{
-    return QJsonDocument::fromJson(QByteArray(text)).object();
-}
-
-} // namespace
 
 // Armour as data and its rules without a server (decisions E-234 to E-236, E-238, E-239): the
 // "armour" object of items, its content sync, damage reduction, wear, repair, quick move targets,
@@ -44,7 +35,7 @@ class TestArmour : public QObject
 private slots:
     void armourIsParsedFromItems()
     {
-        const auto helmet = QcContentParser::parseItem(json(R"({"name":"helm","durability":100,"maxStack":16,"armour":{
+        const auto helmet = QcContentParser::parseItem(QcTestUtil::json(R"({"name":"helm","durability":100,"maxStack":16,"armour":{
             "slot":"head","points":3,
             "layers":[{"covers":["head"],"texture":"plate","front":"open","inflate":0.05,"fromY":1.0,"toY":2.0}],
             "parts":[{"bone":"head","from":[-0.1,1.8,-0.1],"to":[0.1,1.9,0.1],"texture":"crest"}]}})"),
@@ -67,9 +58,9 @@ private slots:
         // Armour is worn one at a time: it never stacks, whatever the data says.
         QCOMPARE(helmet->maxStack, 1);
 
-        const auto plain = QcContentParser::parseItem(json(R"({"name":"stick"})"), u"m"_s);
+        const auto plain = QcContentParser::parseItem(QcTestUtil::json(R"({"name":"stick"})"), u"m"_s);
         QVERIFY(plain.has_value() && !plain->armour && !plain->placesStand);
-        const auto stand = QcContentParser::parseItem(json(R"({"name":"stand","placesStand":true})"), u"m"_s);
+        const auto stand = QcContentParser::parseItem(QcTestUtil::json(R"({"name":"stand","placesStand":true})"), u"m"_s);
         QVERIFY(stand.has_value() && stand->placesStand);
     }
 
@@ -88,7 +79,7 @@ private slots:
         // A mod's content without any base items: its own pieces and stand.
         QcContentRegistry modded;
         const auto add = [&modded](const char *text) {
-            const auto parsed = QcContentParser::parseItem(json(text), u"m"_s);
+            const auto parsed = QcContentParser::parseItem(QcTestUtil::json(text), u"m"_s);
             QVERIFY2(parsed.has_value(), qcErrorText(parsed).constData());
             QVERIFY(modded.registerItem(*parsed).has_value());
         };
@@ -134,7 +125,8 @@ private slots:
     {
         QHash<QString, QList<QcEquipmentSlot>> sets;
         for (const QcItemDefinition &definition : m_content->items()) {
-            if (definition.armour) {
+            // Wings take the chest slot without a set or layers (decision E-1341).
+            if (definition.armour && !definition.glides()) {
                 sets[definition.armour->set].append(definition.armour->slot);
                 QVERIFY2(definition.durability > 0, qPrintable(definition.name));
                 QVERIFY2(!definition.armour->layers.isEmpty(), qPrintable(definition.name));

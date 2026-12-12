@@ -16,6 +16,16 @@ target_sources(qc_app_core PRIVATE
     admin/QcAdminViews.h admin/QcAdminViews.cpp
 )
 target_sources(qc_app_core PRIVATE
+    benchmark/QcBenchmarkComparison.h benchmark/QcBenchmarkComparison.cpp
+    benchmark/QcBenchmarkController.h benchmark/QcBenchmarkController.cpp
+    benchmark/QcBenchmarkMachineInfo.h benchmark/QcBenchmarkMachineInfo.cpp
+    benchmark/QcBenchmarkOverrides.h benchmark/QcBenchmarkOverrides.cpp
+    benchmark/QcBenchmarkResult.h benchmark/QcBenchmarkResult.cpp
+    benchmark/QcBenchmarkRows.h benchmark/QcBenchmarkRows.cpp
+    benchmark/QcBenchmarkStore.h benchmark/QcBenchmarkStore.cpp
+    benchmark/QcFrameTimeStats.h benchmark/QcFrameTimeStats.cpp
+)
+target_sources(qc_app_core PRIVATE
     controllers/QcAdvancementQueue.h controllers/QcAdvancementQueue.cpp
     controllers/QcChatFeed.h controllers/QcChatFeed.cpp
     controllers/QcChatInputHistory.h controllers/QcChatInputHistory.cpp
@@ -46,12 +56,14 @@ target_sources(qc_app_core PRIVATE
 target_sources(qc_app_core PRIVATE
     display/QcDisplaySettings.h display/QcDisplaySettings.cpp
     display/QcFrameLimiter.h display/QcFrameLimiter.cpp
+    display/QcGraphicsDevice.h display/QcGraphicsDevice.cpp
     display/QcGraphicsGuard.h display/QcGraphicsGuard.cpp
     display/QcWindowPlacement.h display/QcWindowPlacement.cpp
 )
 target_sources(qc_app_core PRIVATE
     hooks/QcAccessibilityCheck.h hooks/QcAccessibilityCheck.cpp
     hooks/QcBenchmarkRun.h hooks/QcBenchmarkRun.cpp
+    hooks/QcFlightRun.h hooks/QcFlightRun.cpp
     hooks/QcFrameMonitor.h hooks/QcFrameMonitor.cpp
     hooks/QcFrameProfile.h hooks/QcFrameProfile.cpp
     hooks/QcLayoutCheck.h hooks/QcLayoutCheck.cpp
@@ -80,6 +92,7 @@ target_sources(qc_app_core PRIVATE
     inventory/QcAnvilController.h inventory/QcAnvilController.cpp
     inventory/QcBeaconController.h inventory/QcBeaconController.cpp
     inventory/QcEnchantingController.h inventory/QcEnchantingController.cpp
+    inventory/QcGrindstoneController.h inventory/QcGrindstoneController.cpp
     inventory/QcSlotActions.h
     inventory/QcSlotCursor.h inventory/QcSlotCursor.cpp
     inventory/QcSmithingController.h inventory/QcSmithingController.cpp
@@ -103,6 +116,7 @@ target_sources(qc_app_core PRIVATE
     models/QcMapImageProvider.h models/QcMapImageProvider.cpp
     models/QcModStatusForeign.h
     models/QcPixelArtProvider.h models/QcPixelArtProvider.cpp
+    models/QcPixelImage.h models/QcPixelImage.cpp
     models/QcPointsRow.h models/QcPointsRow.cpp
     models/QcSlotRange.h models/QcSlotRange.cpp
     models/QcTexturePackForeign.h
@@ -145,6 +159,7 @@ target_sources(qc_app_core PRIVATE
     rendering/QcEntityFrameBeams.cpp
     rendering/QcEntityFrameBuilder.h rendering/QcEntityFrameBuilder.cpp
     rendering/QcEntityFramePuffs.cpp
+    rendering/QcEntityFrameSpawners.cpp
     rendering/QcForcedPose.h rendering/QcForcedPose.cpp
     rendering/QcFramedMapTexture.h rendering/QcFramedMapTexture.cpp
     rendering/QcFramePlan.h
@@ -168,6 +183,8 @@ target_sources(qc_app_core PRIVATE
     session/QcAfterFrame.h session/QcAfterFrame.cpp
     session/QcFrameDriver.h session/QcFrameDriver.cpp
     session/QcLoadingProgress.h session/QcLoadingProgress.cpp
+    session/QcNewWorldSetup.h session/QcNewWorldSetup.cpp
+    session/QcSceneryFlight.h session/QcSceneryFlight.cpp
     session/QcSessionAudio.h session/QcSessionAudio.cpp
     session/QcSessionParts.h
     session/QcSessionWiring.h session/QcSessionWiring.cpp
@@ -255,21 +272,26 @@ qt_add_qml_module(qc_app_core
         qml/character/CharacterScreen.qml
         qml/controls/Bevel.qml
         qml/controls/ControlSlot.qml
+        qml/controls/FieldLabel.qml
         qml/controls/FocusOutline.qml
         qml/controls/GameButton.qml
         qml/controls/GameLogo.qml
         qml/controls/GameSwitch.qml
         qml/controls/GameTextField.qml
+        qml/controls/HelpLine.qml
         qml/controls/Hint.qml
+        qml/controls/ItemGlint.qml
         qml/controls/ItemSlot.qml
         qml/controls/KeyBadge.qml
         qml/controls/KeyHintRow.qml
         qml/controls/LineChart.qml
         qml/controls/ListRow.qml
+        qml/controls/ScrollArea.qml
         qml/controls/Segments.qml
         qml/controls/ThemedComboBox.qml
         qml/controls/ThemedScrollBar.qml
         qml/controls/ThemedToolTip.qml
+        qml/controls/TitleLabel.qml
         qml/controls/Ui.qml
         qml/controls/WindowFont.qml
         qml/frames/KeepAlive.qml
@@ -301,6 +323,7 @@ qt_add_qml_module(qc_app_core
         qml/hud/ChatOverlay.qml
         qml/hud/DebugOverlay.qml
         qml/hud/DialDisplay.qml
+        qml/hud/FrostOverlay.qml
         qml/hud/HeartIcon.qml
         qml/hud/HeldItemName.qml
         qml/hud/Hud.qml
@@ -310,6 +333,7 @@ qt_add_qml_module(qc_app_core
         qml/hud/PlayerListOverlay.qml
         qml/hud/PointsIconRow.qml
         qml/hud/SignEditor.qml
+        qml/hud/SpyglassOverlay.qml
         qml/hud/WorldLabels.qml
         qml/inventory/AnvilScreen.qml
         qml/inventory/BeaconEffectButton.qml
@@ -321,6 +345,7 @@ qt_add_qml_module(qc_app_core
         qml/inventory/EnchantingScreen.qml
         qml/inventory/FuelFlame.qml
         qml/inventory/FurnaceScreen.qml
+        qml/inventory/GrindstoneScreen.qml
         qml/inventory/InventoryScreen.qml
         qml/inventory/InventorySlot.qml
         qml/inventory/LevelBadge.qml
@@ -335,11 +360,9 @@ qt_add_qml_module(qc_app_core
         qml/inventory/TradeScreen.qml
         qml/inventory/WorkbenchOutput.qml
         qml/menus/CharacterPage.qml
-        qml/menus/ContinueCard.qml
+        qml/menus/CreditsScreen.qml
         qml/menus/DeathScreen.qml
-        qml/menus/DeleteWorldDialog.qml
         qml/menus/DisconnectScreen.qml
-        qml/menus/GeneratorUpgradeDialog.qml
         qml/menus/HomePage.qml
         qml/menus/LanScreen.qml
         qml/menus/LeaveGameButton.qml
@@ -354,20 +377,18 @@ qt_add_qml_module(qc_app_core
         qml/menus/MessageScreen.qml
         qml/menus/ModsPage.qml
         qml/menus/MultiplayerPage.qml
-        qml/menus/NewWorldPage.qml
         qml/menus/PauseMenu.qml
         qml/menus/ProfileCard.qml
         qml/menus/RecentServerRow.qml
         qml/menus/StartScreen.qml
-        qml/menus/WorldCard.qml
-        qml/menus/WorldOptionsPage.qml
-        qml/menus/WorldRow.qml
-        qml/menus/WorldTile.qml
         qml/settings/AboutPage.qml
         qml/settings/AdvancedPage.qml
         qml/settings/AudioPage.qml
+        qml/settings/BenchmarkPage.qml
+        qml/settings/BenchmarkTable.qml
         qml/settings/ControlsPage.qml
         qml/settings/DiagnosticsSection.qml
+        qml/settings/FrameLimitDropdown.qml
         qml/settings/GamepadBindingRow.qml
         qml/settings/GamepadPage.qml
         qml/settings/GamepadValues.qml
@@ -384,6 +405,15 @@ qt_add_qml_module(qc_app_core
         qml/settings/SettingsScreen.qml
         qml/settings/TexturePackRow.qml
         qml/settings/TexturePacksPage.qml
+        qml/worlds/ContinueCard.qml
+        qml/worlds/DeleteWorldDialog.qml
+        qml/worlds/GeneratorUpgradeDialog.qml
+        qml/worlds/NewWorldFooter.qml
+        qml/worlds/NewWorldPage.qml
+        qml/worlds/WorldCard.qml
+        qml/worlds/WorldOptionsPage.qml
+        qml/worlds/WorldRow.qml
+        qml/worlds/WorldTile.qml
     # The logo's pixel font (Pixelify Sans, SIL Open Font License 1.1) with its licence.
     RESOURCES
         fonts/OFL.txt
@@ -495,6 +525,7 @@ qt_add_shaders(qtcraft "qtcraft_shaders"
         ${CMAKE_CURRENT_SOURCE_DIR}/shaders/precipitation.frag
         ${CMAKE_CURRENT_SOURCE_DIR}/shaders/entity.vert
         ${CMAKE_CURRENT_SOURCE_DIR}/shaders/entity.frag
+        ${CMAKE_CURRENT_SOURCE_DIR}/shaders/glint.frag
         ${CMAKE_CURRENT_SOURCE_DIR}/shaders/hand.vert
         ${CMAKE_CURRENT_SOURCE_DIR}/shaders/sky.vert
         ${CMAKE_CURRENT_SOURCE_DIR}/shaders/sky.frag
@@ -508,6 +539,18 @@ qt_add_shaders(qtcraft "qtcraft_shaders"
         ${CMAKE_CURRENT_SOURCE_DIR}/shaders/shadow.frag
         ${CMAKE_CURRENT_SOURCE_DIR}/shaders/water.frag
         ${CMAKE_CURRENT_SOURCE_DIR}/shaders/water_behind.frag
+        ${CMAKE_CURRENT_SOURCE_DIR}/shaders/portal.frag
+)
+# The faces of the End's portals (decision E-1545): the block vertex shader also hands on their
+# place in the world to portal.frag.
+qt_add_shaders(qtcraft "qtcraft_portal_shaders"
+    BASE ${CMAKE_CURRENT_SOURCE_DIR}
+    PREFIX "/"
+    DEFINES QC_PORTAL=1
+    FILES
+        ${CMAKE_CURRENT_SOURCE_DIR}/shaders/block.vert
+    OUTPUTS
+        shaders/block_portal.vert.qsb
 )
 # The first halving of the bloom reads the HDR scene and keeps what exceeds the threshold (decision E-899).
 qt_add_shaders(qtcraft "qtcraft_bloom_prefilter_shaders"
@@ -626,6 +669,18 @@ qt_add_shaders(qtcraft "qtcraft_glow_shadow_shaders"
         ${CMAKE_CURRENT_SOURCE_DIR}/shaders/entity.frag
     OUTPUTS
         shaders/entity_glow_shadow.frag.qsb
+)
+
+# The glint of enchanted items over the item icons of the screens (decision E-1270): the world's
+# glint shader built for a ShaderEffect, in the QML module that uses it (ItemGlint.qml).
+qt_add_shaders(qc_app_core "qc_app_core_glint_shaders"
+    BASE ${CMAKE_CURRENT_SOURCE_DIR}
+    PREFIX "/"
+    DEFINES QC_ICON=1
+    FILES
+        ${CMAKE_CURRENT_SOURCE_DIR}/shaders/glint.frag
+    OUTPUTS
+        shaders/item_glint.frag.qsb
 )
 
 qt_add_translations(qtcraft

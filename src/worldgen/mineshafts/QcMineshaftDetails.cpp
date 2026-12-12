@@ -3,6 +3,8 @@
 
 #include "worldgen/mineshafts/QcMineshaftDetails.h"
 
+#include "common/geometry/QcBlockBox.h"
+
 #include <algorithm>
 #include <array>
 #include <limits>
@@ -56,9 +58,9 @@ void QcMineshaftDetails::Work::place(QcBlockPos at, QcBlockId block)
     cells.insert(at);
 }
 
-QcMineshaftDetails::Furnishing QcMineshaftDetails::furnish(const QcMineshaftPlan &plan, const Random &random) const
+QcMineshaftDetails::Furnishing QcMineshaftDetails::furnish(const QcMineshaftPlan &plan, const Random &random, const Carved &carved) const
 {
-    Work work{plan, {}, {}};
+    Work work{plan, carved, {}, {}};
     placeSpawners(work, random);
     placeRails(work, random);
     placeSupports(work);
@@ -75,11 +77,9 @@ bool QcMineshaftDetails::isPlain(const QcMineshaftPlan &plan, const QcMineshaftP
 
 int QcMineshaftDetails::distanceToSpawners(const QList<QcMineshaftPlan::Spawner> &spawners, QcBlockPos pos)
 {
-    const auto axis = [](int value, int low, int high) { return value < low ? low - value : (value > high ? value - high : 0); };
     int nearest = std::numeric_limits<int>::max();
     for (const QcMineshaftPlan::Spawner &spawner : spawners) {
-        const int distance = axis(pos.x, spawner.areaLow.x, spawner.areaHigh.x) + axis(pos.y, spawner.areaLow.y, spawner.areaHigh.y)
-                             + axis(pos.z, spawner.areaLow.z, spawner.areaHigh.z);
+        const int distance = QcBlockBox{spawner.areaLow, spawner.areaHigh}.taxicabDistance(pos);
         nearest = std::min(nearest, distance);
     }
     return nearest;
@@ -90,7 +90,7 @@ void QcMineshaftDetails::placeSpawners(Work &work, const Random &random) const
     const QcMineshaftPlan &plan = work.plan;
     QList<int> candidates;
     for (qsizetype i = 0; i < plan.corridors.size(); ++i) {
-        if (isPlain(plan, plan.corridors[i])) {
+        if (isPlain(plan, plan.corridors[i]) && !spawnAreaInCave(work, plan.corridors[i])) {
             candidates.append(static_cast<int>(i));
         }
     }
@@ -104,6 +104,20 @@ void QcMineshaftDetails::placeSpawners(Work &work, const Random &random) const
         work.addSpawner({at, at.offset(-m_blocks.areaX, -m_blocks.areaY, -m_blocks.areaZ), at.offset(m_blocks.areaX, m_blocks.areaY, m_blocks.areaZ)});
         placeSpawnerWebs(work, corridor, random);
     }
+}
+
+bool QcMineshaftDetails::spawnAreaInCave(const Work &work, const QcMineshaftPlan::Corridor &corridor)
+{
+    // The cells of the spawner and its cobwebs: two cells along either side of the middle.
+    const int middle = corridor.length / 2;
+    for (int along = std::max(0, middle - 2); along <= std::min(corridor.length - 1, middle + 2); ++along) {
+        for (int i = 0; i < 9; ++i) {
+            if (work.caveAt(corridor.cell(along, i % 3 - 1).offset(0, i / 3, 0))) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 QcBlockPos QcMineshaftDetails::spawnerCell(const QcMineshaftPlan::Corridor &corridor)
@@ -127,7 +141,7 @@ void QcMineshaftDetails::placeSpawnerWebs(Work &work, const QcMineshaftPlan::Cor
         for (const auto &[lateral, height] : cells) {
             const QcBlockPos at = corridor.cell(along, lateral).offset(0, height, 0);
             const double chance = lateral == 0 ? spawnerLaneWebChance : spawnerWebChance;
-            if (!work.contains(at) && random(SpawnerWeb, randomIndex(index, along, lateral, height)) < chance) {
+            if (!work.contains(at) && random(SpawnerWeb, randomIndex(index, along, lateral, height)) < chance && !work.caveAt(at)) {
                 work.place(at, m_blocks.cobweb);
             }
         }
@@ -176,12 +190,20 @@ void QcMineshaftDetails::placeSupport(Work &work, const QcMineshaftPlan::Corrido
     if (work.contains(corridor.cell(along, -1)) || work.contains(corridor.cell(along, 1))) {
         return;
     }
+    // A beam holds the rock above it; under a cave it would hang in the air (decision E-1487). A
+    // bridge's floor keeps the pillars under it.
+    const bool held = std::ranges::none_of(std::array{-1, 0, 1}, [&](int lateral) { return work.caveAt(corridor.cell(along, lateral).offset(0, 3, 0)); });
     for (const int lateral : {-1, 1}) {
-        work.place(corridor.cell(along, lateral), m_blocks.post);
-        work.place(corridor.cell(along, lateral).offset(0, 1, 0), m_blocks.post);
+        if (held) {
+            work.place(corridor.cell(along, lateral), m_blocks.post);
+            work.place(corridor.cell(along, lateral).offset(0, 1, 0), m_blocks.post);
+        }
         if (corridor.bridge) {
             work.addPillar(corridor.cell(along, lateral).offset(0, -1, 0));
         }
+    }
+    if (!held) {
+        return;
     }
     for (int lateral = -1; lateral <= 1; ++lateral) {
         work.place(corridor.cell(along, lateral).offset(0, 2, 0), m_blocks.planks);
@@ -201,7 +223,7 @@ void QcMineshaftDetails::placeLights(Work &work, const Random &random) const
             // A support left out (in a room) has no beam.
             const bool hung = work.cells.contains(beam);
             if (at < 0 || !hung || work.contains(cell) || random(Light, static_cast<int>(i) * 64 + along) >= m_settings.lightChance
-                || distanceToSpawners(work.furnishing.spawners, cell) < m_settings.lightDistance) {
+                || distanceToSpawners(work.furnishing.spawners, cell) < m_settings.lightDistance || work.caveAt(cell)) {
                 continue;
             }
             work.place(cell, m_blocks.lights[QcMineshaftBlocks::slotOf(QcMineshaftBlocks::sideOf(beam.x - cell.x, beam.z - cell.z))]);
@@ -226,7 +248,7 @@ void QcMineshaftDetails::placeCobwebsIn(Work &work, int index, const Random &ran
             const QcBlockPos at = corridor.cell(along, lateral).offset(0, height, 0);
             const double chance = height == 2 ? m_settings.cobwebChance : m_settings.cobwebChance / 4;
             const int purpose = height == 2 ? UpperWeb : LowerWeb;
-            if (!work.contains(at) && random(purpose, randomIndex(index, along, lateral, height)) < chance) {
+            if (!work.contains(at) && random(purpose, randomIndex(index, along, lateral, height)) < chance && !work.caveAt(at)) {
                 work.place(at, m_blocks.cobweb);
             }
         }

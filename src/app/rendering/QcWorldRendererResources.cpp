@@ -243,11 +243,23 @@ void QcWorldPassResources::createAtlasPipelines(QRhi *rhi, QRhiRenderTarget *tar
     cutoutPipeline = blocks.build(shader(u"block_opaque"_s), false);
     translucentPipeline = blocks.build(fragmentShader, true);
     waterPipeline = blocks.build(fragmentShader, true);
+    // The stars of the End's portals (decision E-1545): block.vert built with QC_PORTAL hands on the
+    // faces' place in the world; one star shader for both modes, it reads neither the atlas nor
+    // the shadows.
+    BlockPipelines portals = blocks;
+    portals.vertexShader = loadShader(u":/shaders/block_portal.vert.qsb"_s, lcRenderer());
+    portalPipeline = portals.build(loadShader(u":/shaders/portal.frag.qsb"_s, lcRenderer()), false);
 
     const QShader entityFragment = shader(u"entity"_s);
-    entityPipeline = QcRenderPipelines::createEntityPipeline(rhi, target, atlasBindings, vertexShader(u"entity"_s), entityFragment);
-    handPipeline = QcRenderPipelines::createEntityPipeline(rhi, target, atlasBindings, vertexShader(u"hand"_s), entityFragment);
-    glowPipeline = QcRenderPipelines::createGlowPipeline(rhi, target, atlasBindings, vertexShader(u"entity"_s), shader(u"entity_glow"_s));
+    const QShader entityVertex = vertexShader(u"entity"_s);
+    const QShader handVertex = vertexShader(u"hand"_s);
+    entityPipeline = QcRenderPipelines::createEntityPipeline(rhi, target, atlasBindings, entityVertex, entityFragment);
+    handPipeline = QcRenderPipelines::createEntityPipeline(rhi, target, atlasBindings, handVertex, entityFragment);
+    glowPipeline = QcRenderPipelines::createGlowPipeline(rhi, target, atlasBindings, entityVertex, shader(u"entity_glow"_s));
+    // One glint shader for both modes: it reads neither the light nor the shadows.
+    const QShader glint = loadShader(u":/shaders/glint.frag.qsb"_s, lcRenderer());
+    glintPipeline = QcRenderPipelines::createGlintPipeline(rhi, target, atlasBindings, entityVertex, glint);
+    handGlintPipeline = QcRenderPipelines::createGlintPipeline(rhi, target, atlasBindings, handVertex, glint);
     renderPass.reset(target->renderPassDescriptor()->newCompatibleRenderPassDescriptor());
     sampleCount = target->sampleCount();
 }
@@ -255,32 +267,12 @@ void QcWorldPassResources::createAtlasPipelines(QRhi *rhi, QRhiRenderTarget *tar
 void QcWorldPassResources::createOutlinePipeline(QRhi *rhi, QRhiRenderTarget *target, QRhiShaderResourceBindings *outlineBindings)
 {
     outlinePipelineTried = true;
-    std::unique_ptr<QRhiGraphicsPipeline> pipeline(rhi->newGraphicsPipeline());
-    pipeline->setShaderStages({{QRhiShaderStage::Vertex, loadShader(u":/shaders/outline.vert.qsb"_s, lcRenderer())},
-                               {QRhiShaderStage::Fragment, loadShader(u":/shaders/outline.frag.qsb"_s, lcRenderer())}});
-
     QRhiVertexInputLayout inputLayout;
     inputLayout.setBindings({{3 * sizeof(float)}});
     inputLayout.setAttributes({{0, 0, QRhiVertexInputAttribute::Float3, 0}});
-    pipeline->setVertexInputLayout(inputLayout);
+    std::unique_ptr<QRhiGraphicsPipeline> pipeline = QcRenderPipelines::alphaBlendedBase(rhi, target, outlineBindings, u"outline"_s, inputLayout);
     pipeline->setTopology(QRhiGraphicsPipeline::Lines);
-    pipeline->setShaderResourceBindings(outlineBindings);
-    pipeline->setRenderPassDescriptor(target->renderPassDescriptor());
-    pipeline->setSampleCount(target->sampleCount());
-    pipeline->setDepthTest(true);
-    pipeline->setDepthWrite(false);
-
-    QRhiGraphicsPipeline::TargetBlend blend;
-    blend.enable = true;
-    blend.srcColor = QRhiGraphicsPipeline::SrcAlpha;
-    blend.dstColor = QRhiGraphicsPipeline::OneMinusSrcAlpha;
-    pipeline->setTargetBlends({blend});
-
-    if (pipeline->create()) {
-        outlinePipeline = std::move(pipeline);
-    } else {
-        qCCritical(lcRenderer) << "Cannot create outline pipeline";
-    }
+    outlinePipeline = QcRenderPipelines::created(std::move(pipeline), "outline");
 }
 
 void QcWorldPassResources::releaseAtlasPipelines()
@@ -289,8 +281,11 @@ void QcWorldPassResources::releaseAtlasPipelines()
     cutoutPipeline.reset();
     translucentPipeline.reset();
     waterPipeline.reset();
+    portalPipeline.reset();
     entityPipeline.reset();
     handPipeline.reset();
     glowPipeline.reset();
+    glintPipeline.reset();
+    handGlintPipeline.reset();
     atlasPipelinesTried = false;
 }

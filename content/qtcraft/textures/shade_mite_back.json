@@ -1,0 +1,8 @@
+{
+    "name": "shade_mite_back",
+    "pattern": "speckle",
+    "primary": "#241f2e",
+    "secondary": "#4a3f5e",
+    "variation": 0.08,
+    "seed": 9313
+}

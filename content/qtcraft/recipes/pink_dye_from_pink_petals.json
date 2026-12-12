@@ -1,0 +1,11 @@
+{
+    "name": "pink_dye_from_pink_petals",
+    "type": "shapeless",
+    "ingredients": [
+        "pink_petals"
+    ],
+    "result": {
+        "item": "pink_dye",
+        "count": 1
+    }
+}

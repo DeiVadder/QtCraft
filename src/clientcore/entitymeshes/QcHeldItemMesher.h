@@ -53,10 +53,14 @@ public:
 
     /*! \a look placed by \a placement around its grip; \a place maps the fist's frame (for the
         first person the camera's at rest, for a figure its arm's model space) to world space.
-        Sprites with a shape are extruded, without one flat; blocks are drawn from their boxes. */
+        Sprites with a shape are extruded, without one flat; blocks are drawn from their boxes.
+        An item with ItemLook::glint shimmers (decision E-1270). */
     void paint(const ItemLook &look, const HeldPlacement &placement, const PlaceFunction &place) const;
 
 private:
+    // The item's triangles as paint() describes them, without the glint.
+    void paintShape(const ItemLook &look, const HeldPlacement &placement, const PlaceFunction &place) const;
+
     QcEntityMesh &m_mesh;
     UvLookup m_uv;
     QcEntityLight m_light;

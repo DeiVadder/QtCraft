@@ -47,8 +47,13 @@ public:
     /*! Adds a source in the cell (\a x, \a y, \a z): it shines with \a level in its own cell,
         whatever that cell's opacity. */
     void addSource(int x, int y, int z, int level);
-    /*! Returns whether sources wait to be flooded. */
-    bool hasSources() const { return !m_queue.isEmpty(); }
+    /*! Sets the level of the cell (\a x, \a y, \a z) to \a level (clamped to 0..15) without
+        flooding from it: for lit cells that only spread light when spreadFrom() names them. Cells
+        outside are ignored. */
+    void setLevel(int x, int y, int z, int level);
+    /*! Floods from the cell (\a x, \a y, \a z) at its current level on the next propagate();
+        cells outside are ignored. */
+    void spreadFrom(int x, int y, int z);
     /*! Floods all sources added so far. */
     void propagate();
     /*! Returns the level of the cell (\a x, \a y, \a z); 0 outside. */

@@ -5,6 +5,8 @@
 
 #include "worldgen/generators/QcWorldGenerator.h"
 
+#include <algorithm>
+
 namespace {
 
 // The shape of the column `x`, `z` of `chunk`.
@@ -28,6 +30,15 @@ QcColumnShape shapeOf(const QcChunk &chunk, int x, int z, const QcWorldGenerator
         }
         ++shape.stack;
     }
+    const auto isOpen = [&](int y) { return chunk.block(x, y, z) == qcAirBlockId || generator.isWaterBlock(chunk.block(x, y, z)); };
+    const int top = std::min(chunk.highestNonAir(x, z), shape.ground + QcColumnShape::filledBits);
+    for (int y = shape.ground + 1; y <= top; ++y) {
+        shape.filledAbove |= isOpen(y) ? 0U : quint64{1} << (y - shape.ground - 1);
+    }
+    const int bottom = std::max(0, shape.ground - QcColumnShape::filledBits);
+    for (int y = shape.ground - 1; y >= bottom; --y) {
+        shape.openBelow |= isOpen(y) ? quint64{1} << (shape.ground - 1 - y) : 0U;
+    }
     return shape;
 }
 
@@ -40,7 +51,7 @@ QcChunkShape::QcChunkShape(const QcChunk &chunk, const QcWorldGenerator &generat
             const QcColumnShape shape = shapeOf(chunk, x, z, generator);
             m_columns[static_cast<std::size_t>(QcBlendField::columnIndex(x, z))] = shape;
             if (shape.isRoot()) {
-                m_roots.append({chunk.pos().x * QcWorld::chunkSize + x, chunk.pos().z * QcWorld::chunkSize + z, shape.ground});
+                m_roots.append({chunk.pos().blockX() + x, chunk.pos().blockZ() + z, shape.ground});
             }
         }
     }

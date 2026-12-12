@@ -1,0 +1,26 @@
+{
+    "name": "shellward_shell",
+    "pattern": "icon",
+    "primary": "#3a4a49",
+    "variation": 0.0,
+    "seed": 9301,
+    "palette": {
+        "D": "#3a4a49",
+        "B": "#5d7472",
+        "L": "#8aa3a0",
+        "W": "#d8dccf"
+    },
+    "bitmap": [
+        "",
+        "",
+        "     DDDDDD",
+        "   DDBBBBBBDD",
+        "  DBBLLLLLLBBD",
+        " DBLBBBBBBBBLBD",
+        " DBBBBBBBBBBBBD",
+        " DBLBBBBBBBBLBD",
+        " DDDDDDDDDDDDDD",
+        " DWWWWWWWWWWWWD",
+        "  DDDDDDDDDDDD"
+    ]
+}

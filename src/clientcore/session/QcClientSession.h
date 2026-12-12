@@ -4,10 +4,10 @@
 #pragma once
 
 // NOLINT(qc-file-length): the session is the client's facade (E-717); one line over with the
-// dimension signal (E-1002) and five over with the beacon's screen (E-1142); moving the screen
-// parts behind an owner of their own is noted as a follow-up of package 83.2.
+// dimension signal (E-1002), 16 over with the screens of the beacon (E-1142), the shade chest
+// and the grindstone (E-1244); moving the screen parts behind an owner of their own is noted as a
+// follow-up of package 83.2.
 
-#include "clientcore/admin/QcClientAdmin.h"
 #include "clientcore/camera/QcViewCamera.h"
 #include "clientcore/figures/QcEntityPose.h"
 #include "clientcore/player/QcBlockPrediction.h"
@@ -20,21 +20,24 @@
 #include "clientcore/player/QcLocalAnimation.h"
 #include "clientcore/player/QcPrediction.h"
 #include "clientcore/player/QcRefusalThrottle.h"
-#include "clientcore/session/QcClientAnvil.h"
-#include "clientcore/session/QcClientBeacon.h"
+#include "clientcore/screens/QcClientAnvil.h"
+#include "clientcore/screens/QcClientBeacon.h"
+#include "clientcore/screens/QcClientEnchanting.h"
+#include "clientcore/screens/QcClientGrindstone.h"
+#include "clientcore/screens/QcClientMachineScreen.h"
+#include "clientcore/screens/QcClientSignEditor.h"
+#include "clientcore/screens/QcClientSmithing.h"
+#include "clientcore/screens/QcClientStonecutter.h"
+#include "clientcore/screens/QcClientTrading.h"
+#include "clientcore/session/QcClientAdmin.h"
 #include "clientcore/session/QcClientBossBars.h"
 #include "clientcore/session/QcClientDebugSubscription.h"
-#include "clientcore/session/QcClientEnchanting.h"
 #include "clientcore/session/QcClientEntities.h"
 #include "clientcore/session/QcClientLogin.h"
-#include "clientcore/session/QcClientMachineScreen.h"
-#include "clientcore/session/QcClientSignEditor.h"
-#include "clientcore/session/QcClientSmithing.h"
 #include "clientcore/session/QcClientSounds.h"
-#include "clientcore/session/QcClientStonecutter.h"
-#include "clientcore/session/QcClientTrading.h"
 #include "clientcore/session/QcSessionState.h"
 #include "clientcore/session/QcWorldMirror.h"
+#include "clientcore/sound/QcMotionSounds.h"
 #include "clientcore/tick/QcSessionEvent.h"
 #include "clientcore/tick/QcSessionTickMode.h"
 #include "common/diagnostics/QcRoundTripStats.h"
@@ -218,6 +221,10 @@ public:
     QcClientSmithing &smithing() { return m_smithing; }
     /*! Returns the smithing table's screen the server opened, read-only. */
     const QcClientSmithing &smithing() const { return m_smithing; }
+    /*! Returns the grindstone's screen the server opened (decision E-1244). */
+    QcClientGrindstone &grindstone() { return m_grindstone; }
+    /*! Returns the grindstone's screen the server opened, read-only. */
+    const QcClientGrindstone &grindstone() const { return m_grindstone; }
     /*! Returns the beacon's screen the server opened (decision E-1142). */
     QcClientBeacon &beacon() { return m_beacon; }
     /*! Returns the beacon's screen the server opened, read-only. */
@@ -278,6 +285,11 @@ public:
     const QcClientVitals &vitals() const { return m_vitals; }
     /*! Returns whether the local player is dead (vitals()). */
     bool isDead() const { return m_vitals.isDead(); }
+    /*! Returns whether the credits show (QcMsg::Credits, decision E-1265) until closeCredits(). */
+    bool creditsShown() const { return m_creditsShown; }
+    /*! Ends the credits: they ran out or the player skipped them; the server then sends the
+        player home (QcMsg::Respawn). */
+    void closeCredits();
     /*! Returns the progress in the adventure guide as the server last reported it (decision
         E-923). */
     const QcClientAdvancements &advancements() const { return m_advancements; }
@@ -297,6 +309,9 @@ public:
     /*! Returns the recent sounds (server and own) and the ambience levels around the player,
         faded towards the surroundings every tick. */
     const QcClientSounds &sounds() const { return m_sounds; }
+    /*! Returns the sounds of how things move: wing beats, the rocket's blast, the glide wind
+        (decisions E-1394, E-1395). */
+    const QcMotionSounds &motionSounds() const { return m_motionSounds; }
     /*! Forgets the recent sounds (control interface). */
     void clearRecentSounds() { m_sounds.clearRecent(); }
 
@@ -332,6 +347,8 @@ signals:
     void experienceChanged();
     /*! The player's air under water changed (vitals()). */
     void airChanged();
+    /*! The player's frost in powder snow changed (vitals()). */
+    void frostChanged();
     /*! The progress in the adventure guide changed (advancements()). */
     void advancementsChanged();
     /*! The server announced that the local player reached \a advancement just now (the toast). */
@@ -352,6 +369,8 @@ signals:
     void gameModeChanged();
     /*! The server's ticks paused or resumed (serverPaused()). */
     void serverPauseChanged();
+    /*! The credits began or ended (creditsShown()). */
+    void creditsChanged();
     /*! The mode refused a mining or use of the player (adventure allow-lists); at most once
         every QcRefusalThrottle::reportTicks. */
     void actionRefused();
@@ -377,6 +396,7 @@ private:
     void closeWithError(const QString &reason, QcSessionEnding ending);
     void setEnding(QcSessionEnding ending);
     void setState(State state);
+    void setCreditsShown(bool shown);
     // One event of the tick core, in the core's order.
     void onEvent(const QcSessionEvent &event);
     // A tick of the core: the parts tick, the player as predicted; on foot (or flying) the stride,
@@ -410,6 +430,7 @@ private:
     QcClientLogin m_login;
     QList<QcMsg::PlayerList::Entry> m_players;
     bool m_serverPaused = false;
+    bool m_creditsShown = false;
     // The server's Welcome: world, seed, view distance and our entity (all zero before it came).
     QcMsg::Welcome m_welcome;
     QcWorldMirror m_worldMirror;
@@ -431,6 +452,7 @@ private:
     QcClientEnchanting m_enchanting;
     QcClientAnvil m_anvil;
     QcClientSmithing m_smithing;
+    QcClientGrindstone m_grindstone;
     QcClientBeacon m_beacon;
     QcClientBossBars m_bossBars;
     QcHandActions m_hand{{m_prediction, m_inventory, m_entities, m_vitals},
@@ -449,6 +471,7 @@ private:
     QcClientDebugSubscription m_debug;
     QcClientAdmin m_admin;
     QcClientSounds m_sounds;
+    QcMotionSounds m_motionSounds;
     // Calls back into the members above; the destructor stops it first.
     std::unique_ptr<QcSessionLink> m_link;
 };

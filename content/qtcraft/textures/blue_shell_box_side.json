@@ -1,0 +1,36 @@
+{
+    "name": "blue_shell_box_side",
+    "pattern": "icon",
+    "primary": "#3450b8",
+    "variation": 0.0,
+    "seed": 9334,
+    "palette": {
+        "B": "#3450b8",
+        "L": "#667bc9",
+        "D": "#203172",
+        "S": "#142049"
+    },
+    "bitmap": [
+        "DDDDDDDDDDDDDDDD",
+        "DLLLLLLLLLLLLLLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLLLLLLLLLLLLLLD",
+        "DDDDDDDDDDDDDDDD",
+        "SSSSSSSSSSSSSSSS",
+        "DBBBBBBBBBBBBBBD",
+        "DBBBBBBBBBBBBBBD",
+        "DBBBBBBBBBBBBBBD",
+        "DBBBBBBBBBBBBBBD",
+        "DBBBBBBBBBBBBBBD",
+        "DBBBBBBBBBBBBBBD",
+        "DDDDDDDDDDDDDDDD"
+    ],
+    "material": {
+        "smoothness": 0.55,
+        "bump": 0.5,
+        "porosity": 0.0
+    }
+}

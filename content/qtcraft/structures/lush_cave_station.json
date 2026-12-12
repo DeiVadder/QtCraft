@@ -1,0 +1,148 @@
+{
+    "name": "lush_cave_station",
+    "showcase": {
+        "order": 127
+    },
+    "palette": {
+        ".": "air",
+        "M": "moss_block",
+        "C": "clay",
+        "S": "stone",
+        "R": "rooted_dirt",
+        "W": "water",
+        "G": "glass",
+        "p": "moss_carpet",
+        "g": "tall_grass",
+        "a": "azalea",
+        "f": "flowering_azalea",
+        "h": "hanging_roots",
+        "v": "cave_vines",
+        "V": "cave_vines_lit",
+        "b": "spore_blossom",
+        "e": "big_dripleaf_stem[facing=south]",
+        "B": "big_dripleaf[facing=south,tilt=none]",
+        "l": "small_dripleaf[facing=south,half=bottom]",
+        "u": "small_dripleaf[facing=south,half=top]"
+    },
+    "layers": [
+        [
+            "MMMMMMCCCCCCC",
+            "MMMMMMCCCCCCC",
+            "MMMMMMCCCCCCC",
+            "MMMMMMCCCCCCC",
+            "MMMMMMCCCCCCC",
+            "MMMMMMCCCCCCC",
+            "MMMMMMCCCCCCC",
+            "MMMMMMCCCCCCC",
+            "MMMMMMCCCCCCC"
+        ],
+        [
+            ".......CCCCC.",
+            ".pp.g..CeWWC.",
+            ".......CWeWC.",
+            ".a.f...CWWlC.",
+            ".......CCCCC.",
+            "S....S.......",
+            "....V..GGGGG.",
+            ".......GWWWG.",
+            "S....S.GGGGG."
+        ],
+        [
+            ".............",
+            "........B....",
+            ".........e...",
+            "..........u..",
+            ".............",
+            "S....S.......",
+            "....v..GGGGG.",
+            "...V...GWWWG.",
+            "S....S.GGGGG."
+        ],
+        [
+            ".............",
+            ".............",
+            ".........B...",
+            ".............",
+            ".............",
+            "S....S.......",
+            ".h..V........",
+            ".hhvb........",
+            "S....S......."
+        ],
+        [
+            ".............",
+            ".............",
+            ".............",
+            ".............",
+            ".............",
+            "RRRMMM.......",
+            "RRRMMM.......",
+            "RRRMMM.......",
+            "RRRMMM......."
+        ],
+        [
+            ".............",
+            ".............",
+            ".............",
+            ".............",
+            ".............",
+            ".............",
+            ".............",
+            ".............",
+            "............."
+        ]
+    ],
+    "mobs": [
+        {
+            "mob": "axolotl",
+            "at": [
+                9.5,
+                1.0,
+                7.5
+            ],
+            "confined": true
+        }
+    ],
+    "labels": [
+        {
+            "at": [
+                3.0,
+                5.6,
+                0.6
+            ],
+            "text": "structure.qtcraft.lush_cave_station"
+        },
+        {
+            "at": [
+                2.5,
+                2.4,
+                2.0
+            ],
+            "text": "structure.qtcraft.lush_cave_station.moss"
+        },
+        {
+            "at": [
+                3.0,
+                2.2,
+                5.0
+            ],
+            "text": "structure.qtcraft.lush_cave_station.ceiling"
+        },
+        {
+            "at": [
+                9.5,
+                4.4,
+                0.6
+            ],
+            "text": "structure.qtcraft.lush_cave_station.pool"
+        },
+        {
+            "at": [
+                9.5,
+                3.4,
+                6.0
+            ],
+            "text": "mob.qtcraft.axolotl"
+        }
+    ]
+}

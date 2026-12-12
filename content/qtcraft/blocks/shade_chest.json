@@ -1,0 +1,46 @@
+{
+    "name": "shade_chest",
+    "sound": "stone",
+    "shape": "shade_chest",
+    "facing": "toward",
+    "lightOpacity": 0,
+    "light": 7,
+    "hardness": 22.5,
+    "blastResistance": 600.0,
+    "tool": "pickaxe",
+    "toolLevel": 1,
+    "container": {
+        "slots": 27,
+        "perPlayer": true,
+        "openSound": "block.shade_chest.open",
+        "closeSound": "block.shade_chest.close"
+    },
+    "states": {
+        "facing": [
+            "north",
+            "east",
+            "south",
+            "west"
+        ],
+        "lid": [
+            "closed",
+            "open"
+        ]
+    },
+    "textures": {
+        "side": "shade_chest_side",
+        "north": "shade_chest_front",
+        "top": "shade_chest_top",
+        "bottom": "shade_chest_top"
+    },
+    "drops": [
+        {
+            "item": "obsidian",
+            "count": 8
+        }
+    ],
+    "signal": {
+        "movable": "immovable"
+    },
+    "silkTouch": true
+}

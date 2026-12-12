@@ -40,22 +40,34 @@
     "drops": [
         {
             "item": "coal",
-            "chance": 0.3333
+            "chance": 0.3333333,
+            "looting": {
+                "rounded": 1
+            }
         },
         {
             "item": "bone",
             "count": 0,
-            "maxCount": 2
+            "maxCount": 2,
+            "looting": {
+                "rounded": 1
+            }
         },
         {
             "item": "charred_skull",
             "chance": 0.025,
-            "byPlayer": true
+            "byPlayer": true,
+            "looting": {
+                "chancePerLevel": 0.01
+            }
         },
         {
             "item": "stone_sword",
             "chance": 0.085,
-            "byPlayer": true
+            "byPlayer": true,
+            "looting": {
+                "chancePerLevel": 0.01
+            }
         }
     ],
     "experience": 5

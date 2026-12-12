@@ -3,9 +3,9 @@
 
 #pragma once
 
-#include "common/core/QcChunkPos.h"
 #include "common/core/QcWorldConstants.h"
-#include "common/core/QcXzRect.h"
+#include "common/geometry/QcChunkPos.h"
+#include "common/geometry/QcXzRect.h"
 #include "common/world/QcChunkSet.h"
 
 #include <QList>
@@ -47,8 +47,6 @@ public:
     [[nodiscard]] const QcChunkSet &ring() const { return m_ring; }
     /*! Returns the rectangles that count as old. */
     [[nodiscard]] const QList<QcXzRect> &held() const { return m_held; }
-    /*! Returns whether the chunk \a pos is old. */
-    [[nodiscard]] bool isOld(QcChunkPos pos) const { return m_old.contains(pos); }
     /*! Returns the width of the ring in columns. */
     [[nodiscard]] int width() const { return m_widthChunks * QcWorld::chunkSize; }
     /*! Returns how many columns the share takes to reach 1 beside a held rectangle. */

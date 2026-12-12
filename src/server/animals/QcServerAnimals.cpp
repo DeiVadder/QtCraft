@@ -3,6 +3,7 @@
 
 #include "server/animals/QcServerAnimals.h"
 
+#include "common/content/mobs/QcMobVariants.h"
 #include "common/content/registry/QcSoundKeys.h"
 #include "common/physics/QcPhysics.h"
 #include "server/animals/QcMobLaying.h"
@@ -13,13 +14,14 @@
 #include "server/gameplay/QcServerInventory.h"
 #include "server/items/QcServerExperience.h"
 
-QcServerAnimals::QcServerAnimals(QcServerState &state, QcServerSounds &sounds, QcServerInventory &inventory)
+QcServerAnimals::QcServerAnimals(QcServerState &state, QcServerSounds &sounds, QcServerInventory &inventory, QcServerBlocks &blocks)
     : m_state(state)
     , m_sounds(sounds)
     , m_inventory(inventory)
     , m_breeding(state.contentPointer())
     , m_pets(state, sounds, inventory)
     , m_barter(state, sounds, inventory)
+    , m_bees(state, sounds, blocks, inventory)
 {
 }
 
@@ -44,8 +46,8 @@ bool QcServerAnimals::milk(QcServerClient &client, quint32 mobId)
 
     // Calves give no milk; out of reach or hidden nothing happens either.
     const QcVec3 eye = client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0};
-    const QcVec3 centre = mob->motion.position + QcVec3{0.0, definition.height * 0.5, 0.0};
-    if (mob->isYoung() || (centre - eye).length() > QcServerCombat::attackReach + definition.width + 1.0
+    const QcVec3 centre = QcServerCombat::creatureCentre(*mob, definition);
+    if (mob->isYoung() || (centre - eye).length() > QcServerCombat::creatureReach(definition)
         || !QcLineOfSight::canSee(m_state.world(), client, shownBox(definition, *mob))) {
         return true;
     }
@@ -74,15 +76,13 @@ QcServerAnimals::Feeding QcServerAnimals::feed(QcServerClient &client, quint32 m
 
     const QcMobDefinition &definition = m_state.content().mobs()[mob->type];
     const QcVec3 eye = client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0};
-    const QcVec3 centre = mob->motion.position + QcVec3{0.0, definition.height * 0.5, 0.0};
-    if ((centre - eye).length() > QcServerCombat::attackReach + definition.width + 1.0 || !QcLineOfSight::canSee(m_state.world(), client, shownBox(definition, *mob))
+    const QcVec3 centre = QcServerCombat::creatureCentre(*mob, definition);
+    if ((centre - eye).length() > QcServerCombat::creatureReach(definition) || !QcLineOfSight::canSee(m_state.world(), client, shownBox(definition, *mob))
         || m_breeding.feed(*mob, held->name) == QcMobBreeding::Fed::No) {
         return Feeding::Refused;
     }
 
-    if (!client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-    }
+    client.consumeHeldItem();
     m_inventory.send(client);
     m_sounds.play(QString::fromLatin1(QcSoundKeys::playerEat), centre, 0.6f);
     // What a player fed stays with the world, also a wild one of a hostile kind (decision E-1082).
@@ -157,11 +157,14 @@ void QcServerAnimals::creditBreeding(const QcMobBreeding::Birth &birth)
 
 void QcServerAnimals::tick()
 {
+    m_bees.tick();
     m_breeding.setLimits(m_state.config().limits.breedingCrowd, m_state.config().limits.bredPerKind);
     const QList<QcMobBreeding::Birth> births = m_breeding.tick(m_state.world(), m_state.entities().creatures(), QcPhysics::tickDuration);
     for (const QcMobBreeding::Birth &birth : births) {
-        // Bred animals are always kept with the world.
-        const quint32 id = m_state.entities().creatures().spawn(birth.type, birth.position, m_state.entities().newId(), false, true);
+        // Bred animals are always kept with the world; a young one may come as a variant of its
+        // breed (decision E-1507).
+        const QcCreatureKindId kind = QcMobVariants::roll(m_state.content(), birth.type, m_state.random());
+        const quint32 id = m_state.entities().creatures().spawn(kind, birth.position, m_state.entities().newId(), false, true);
         if (QcCreature *young = m_state.entities().creatures().find(id)) {
             young->growUp = m_state.content().mobs()[birth.type].breeding.growUpSeconds;
             young->bred = true;

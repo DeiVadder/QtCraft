@@ -43,6 +43,8 @@ struct QcRawWorldRecord
             unloaded.append(unload->pos);
         } else if (const auto *dimension = std::get_if<QcMsg::DimensionChange>(&message)) {
             dimensions.append(dimension->dimension.name);
+        } else if (const auto *shown = std::get_if<QcMsg::Credits>(&message)) {
+            ++(shown->show ? credits : quietCredits);
         } else if (const auto *labels = std::get_if<QcMsg::ChunkLabels>(&message)) {
             chunkLabels.insert(labels->pos, labels->labels);
         } else if (const auto *time = std::get_if<QcMsg::WorldTime>(&message)) {
@@ -57,12 +59,22 @@ struct QcRawWorldRecord
             weather = *weatherState;
         } else if (const auto *ack = std::get_if<QcMsg::BlockAck>(&message)) {
             blockAcks.append({ack->sequence, items.size()});
-        } else if (const auto *atmosphere = std::get_if<QcMsg::Atmosphere>(&message)) {
+        } else {
+            receivedEvents(message);
+        }
+    }
+
+    // Atmosphere, lightning, boss bars, spawner displays and entity moves.
+    void receivedEvents(const QcMessage &message)
+    {
+        if (const auto *atmosphere = std::get_if<QcMsg::Atmosphere>(&message)) {
             atmospheres.append(*atmosphere);
         } else if (const auto *strike = std::get_if<QcMsg::Lightning>(&message)) {
             lightning.append(strike->position);
         } else if (const auto *bar = std::get_if<QcMsg::BossBar>(&message)) {
             bossBars.append(*bar);
+        } else if (const auto *spawner = std::get_if<QcMsg::SpawnerDisplay>(&message)) {
+            spawnerDisplays.append(*spawner);
         } else if (const auto *moves = std::get_if<QcMsg::EntityMoves>(&message)) {
             receivedMoves(*moves);
         }
@@ -75,6 +87,7 @@ struct QcRawWorldRecord
         for (const QcMsg::EntityMove &move : moves.moves) {
             flags[move.id] |= move.flags;
             held[move.id] = move.held;
+            heldGlints[move.id] = move.heldGlints;
             if (move.hurt) {
                 hurt.insert(move.id);
             }
@@ -95,8 +108,16 @@ struct QcRawWorldRecord
     QList<QcChunkPos> unloaded;
     // The dimensions the server put the player in (decision E-1002), oldest first.
     QStringList dimensions;
+    // How often the server showed the credits, and how often it sent them not to be shown
+    // (decision E-1265).
+    int credits = 0;
+    int quietCredits = 0;
+    // The camera flight of the latest PlayerState (decision E-1296; QcRawClient records it).
+    QcMsg::FlightStatus flight;
     // The boss bar messages (decision E-1127), oldest first.
     QList<QcMsg::BossBar> bossBars;
+    // The spawner displays (decisions E-520, E-1451), oldest first.
+    QList<QcMsg::SpawnerDisplay> spawnerDisplays;
     // The kind of each entity the client knows.
     QHash<quint32, QcEntityKind> entities;
     // Item entities the client was told about, with their latest stack.
@@ -112,8 +133,9 @@ struct QcRawWorldRecord
     QHash<quint32, QcMsg::EntitySpawn> spawns;
     QSet<quint32> died;
     QHash<quint32, quint16> flags;
-    // The latest held item per entity.
+    // The latest held item per entity and whether it glints (decision E-1275).
     QHash<quint32, QcItemId> held;
+    QHash<quint32, bool> heldGlints;
     // Entities reported hurt in any move.
     QSet<quint32> hurt;
     // Entities a move said were struck by a blow (EntityMove::struck, decision E-974).

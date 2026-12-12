@@ -4,10 +4,10 @@
 #pragma once
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/inventory/QcItemStack.h"
 #include "common/world/QcChunk.h"
+#include "server/blockentities/QcChunkFiled.h"
 
-#include <QHash>
 #include <QList>
 
 #include <array>
@@ -65,11 +65,11 @@ public:
     void noteBlock(QcBlockPos pos, QcBlockId after);
     /*! Forgets the entries of the chunk at \a pos without spilling (it left the world or was
         generated again). */
-    void forgetChunk(QcChunkPos pos);
+    void forgetChunk(QcChunkPos pos) { m_entries.forgetChunk(pos); }
     /*! Returns the entries of the chunk at \a pos in position order, to be saved. */
-    QList<Entry> savedOf(QcChunkPos pos) const;
+    QList<Entry> savedOf(QcChunkPos pos) const { return m_entries.savedValuesIn(pos); }
     /*! Returns the entries of the chunk at \a pos like savedOf() and forgets them. */
-    QList<Entry> takeChunk(QcChunkPos pos);
+    QList<Entry> takeChunk(QcChunkPos pos) { return m_entries.takeChunk(pos); }
     /*! Puts back the saved \a entries where \a chunk still has a campfire with that many slots. */
     void restore(const QList<Entry> &entries, const QcChunk &chunk);
 
@@ -82,14 +82,14 @@ public:
     /*! Replaces the entry at the position of \a entry with it (an empty one goes). */
     void set(const Entry &entry);
     /*! Returns the entry at \a pos, or null when there is none. */
-    const Entry *at(QcBlockPos pos) const;
+    const Entry *at(QcBlockPos pos) const { return m_entries.find(pos); }
     /*! Returns the number of entries. */
     qsizetype size() const { return m_entries.size(); }
     /*! Returns the positions of every entry in position order (the cooking steps go in this
         order). */
-    QList<QcBlockPos> positions() const;
+    QList<QcBlockPos> positions() const { return m_entries.positions(); }
     /*! Returns the positions of the entries in the chunk at \a pos. */
-    QList<QcBlockPos> positionsIn(QcChunkPos pos) const { return m_byChunk.value(pos); }
+    QList<QcBlockPos> positionsIn(QcChunkPos pos) const { return m_entries.positionsIn(pos); }
 
     /*! Returns the campfires whose items changed since the last call (clients are told; cooking
         time is no change). */
@@ -104,8 +104,7 @@ private:
 
     // Slots per block state id.
     std::vector<int> m_slots;
-    QHash<QcBlockPos, Entry> m_entries;
-    QHash<QcChunkPos, QList<QcBlockPos>> m_byChunk;
+    QcChunkFiled<Entry> m_entries;
     QList<QcBlockPos> m_changes;
     QList<Spill> m_spills;
 };

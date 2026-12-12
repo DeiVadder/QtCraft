@@ -30,19 +30,40 @@ struct QcBitesDefinition
     bool isEdible() const { return food > 0; }
 };
 
-/*! \brief A cauldron that holds water (decision E-1065): its state \c {level} goes from \c {"0"} up
-    to its last value. A glass bottle takes one level as \c {bottle}, that bottle puts one back, a
-    \c {bucket} of the liquid fills it and an empty bucket takes a full one. Server side only. */
+/*! \brief A cauldron that holds water (decision E-1065) or powder snow (decision E-1505): its
+    state \c {level} goes from its first value up to its last. A glass bottle takes one level as
+    \c {bottle}, that bottle puts one back, a \c {bucket} of what it holds fills it and an empty
+    bucket takes a full one.
+
+    An empty cauldron (level 0) of one with \c {snow} becomes that block full when a
+    \c {snowBucket} is poured in, and a level of it when it snows on it (QcSnowfall); a cauldron
+    with \c {empty} (the powder snow cauldron, without \c {bottle}) becomes that block when an
+    empty bucket takes its full content, and grows by a level when it snows on it. The same holds
+    for \c {lava} and \c {lavaBucket} (decision E-1517); a cauldron takes lava also from a
+    stalactite above it. Only
+    \c {bottle}, \c {bucket}, \c {snowBucket} and \c {lavaBucket} reach the client. */
 struct QcCauldronDefinition
 {
     /*! Qualified item a glass bottle becomes (\c {"bottle"} in \c {"cauldron"}); empty for a
-        block that is no cauldron. */
+        cauldron without bottles. */
     QString bottle;
-    /*! Qualified item of a filled bucket (\c {"bucket"} in \c {"cauldron"}). */
+    /*! Qualified item of a filled bucket (\c {"bucket"} in \c {"cauldron"}); empty for a block
+        that is no cauldron. */
     QString bucket;
+    /*! The block of the cauldron full of powder snow (\c {"snow"}) and its bucket
+        (\c {"snowBucket"}); empty for none. \qcshared */
+    QString snow;
+    QString snowBucket;
+    /*! The block of the cauldron full of lava (\c {"lava"}) and its bucket (\c {"lavaBucket"},
+        decision E-1517); empty for none. \qcshared */
+    QString lava;
+    QString lavaBucket;
+    /*! The block it becomes when it is emptied (\c {"empty"}); empty for one that keeps its block
+        at level 0. */
+    QString empty;
 
     /*! Returns whether the block is a cauldron. */
-    bool isCauldron() const { return !bottle.isEmpty(); }
+    bool isCauldron() const { return !bucket.isEmpty(); }
 };
 
 /*! \brief A campfire (decision E-772).

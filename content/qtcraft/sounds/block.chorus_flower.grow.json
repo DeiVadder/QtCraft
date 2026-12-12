@@ -1,0 +1,37 @@
+{
+    "name": "block.chorus_flower.grow",
+    "volume": 0.5,
+    "variants": 3,
+    "pitchVariation": 0.15,
+    "range": 16,
+    "layers": [
+        {
+            "wave": "sine",
+            "attack": 0.08,
+            "curve": 1.6,
+            "duration": 0.9,
+            "frequency": 660,
+            "endFrequency": 720,
+            "gain": 0.25
+        },
+        {
+            "wave": "sine",
+            "attack": 0.1,
+            "curve": 1.8,
+            "duration": 0.8,
+            "start": 0.05,
+            "frequency": 990,
+            "endFrequency": 1080,
+            "gain": 0.12
+        },
+        {
+            "wave": "noise",
+            "attack": 0.05,
+            "curve": 2.0,
+            "duration": 0.5,
+            "bandpass": 2400,
+            "resonance": 2.0,
+            "gain": 0.12
+        }
+    ]
+}

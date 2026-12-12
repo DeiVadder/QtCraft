@@ -1,9 +1,10 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "common/content/registry/QcContentParser.h"
 #include "common/core/QcProcessMemory.h"
+#include "fixtures/QcTestFiles.h"
 #include "fixtures/QcTestUtil.h"
 #include "worlds/QcModLoader.h"
 
@@ -71,10 +72,7 @@ private:
 
     static void writeJson(const QString &path, const QJsonObject &json)
     {
-        QDir().mkpath(QFileInfo(path).path());
-        QFile file(path);
-        QVERIFY(file.open(QIODevice::WriteOnly));
-        file.write(QJsonDocument(json).toJson(QJsonDocument::Compact));
+        QcTestFiles::writeFile(path, QJsonDocument(json).toJson(QJsonDocument::Compact));
     }
 
     // A language file with `count` entries "<i in base 36>": "" (written as text: QJsonObject::insert
@@ -86,10 +84,7 @@ private:
             text += (i == 0 ? "\"" : ",\"") + QByteArray::number(i, 36) + "\":\"\"";
         }
         text += '}';
-        QDir().mkpath(QFileInfo(path).path());
-        QFile file(path);
-        QVERIFY(file.open(QIODevice::WriteOnly));
-        file.write(text);
+        QcTestFiles::writeFile(path, text);
     }
 
     static void loadAndReport(const QString &modsDirectory)

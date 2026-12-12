@@ -1,0 +1,30 @@
+{
+    "name": "cherry_boat",
+    "pattern": "icon",
+    "primary": "#e4b6a8",
+    "variation": 0.0,
+    "seed": 15012,
+    "palette": {
+        "B": "#e4b6a8",
+        "D": "#c9938a",
+        "P": "#3d2129"
+    },
+    "bitmap": [
+        "",
+        "",
+        "",
+        "",
+        "  P          P",
+        "   P        P",
+        "    P      P",
+        "D    P    P    D",
+        "DD    P  P    DD",
+        "DBBBBBBBBBBBBBBD",
+        "DBBBBBBBBBBBBBBD",
+        " DBBBBBBBBBBBBD",
+        "  DDDDDDDDDDDD",
+        "   DDDDDDDDDD",
+        "",
+        ""
+    ]
+}

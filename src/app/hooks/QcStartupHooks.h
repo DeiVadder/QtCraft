@@ -59,8 +59,10 @@ public:
     // The player's view direction when a world starts.
     QcPlayerInput initialIntent() const;
     void setSpawnColumn(int x, int z) { m_spawnColumn = std::array<int, 2>{x, z}; }
+    // The next world spawns where it would without a hook (after a benchmark run, decision E-1314).
+    void clearSpawnColumn() { m_spawnColumn.reset(); }
     [[nodiscard]] std::optional<std::array<int, 2>> spawnColumn() const { return m_spawnColumn; }
-    // Freezes the local player's pose ("walk", "sprint", "swing", "swim", "jump", "fall", "sneak", "death", "hurt:<p>").
+    // Freezes the local player's pose ("walk", "sprint", "swing", "swim", "jump", "fall", "sneak", "death", "hurt:<p>", "glide:<pitch>").
     void setForcedPose(const QString &pose) { m_forcedPose = pose; }
     QString forcedPose() const { return m_forcedPose; }
     // Chat lines sent and overlays opened once the world is playable. Like chat lines, an overlay

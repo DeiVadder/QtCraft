@@ -14,5 +14,8 @@
     },
     "textures": {
         "all": "orange_tulip"
-    }
+    },
+    "tags": [
+        "flowers"
+    ]
 }

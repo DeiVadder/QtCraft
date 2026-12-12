@@ -1,0 +1,14 @@
+{
+    "name": "diamond_large",
+    "replaces": "stone",
+    "block": "diamond_ore",
+    "deepslateBlock": "deepslate_diamond_ore",
+    "minY": 1,
+    "maxY": 39,
+    "peakY": 1,
+    "veinsPerChunk": 1,
+    "veinSize": 12,
+    "discardOnAir": 0.7,
+    "rarity": 37,
+    "firstVersion": 4
+}

@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/gameplay/QcItemStack.h"
+#include "common/inventory/QcItemStack.h"
 
 #include <QObject>
 #include <QString>

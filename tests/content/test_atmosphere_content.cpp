@@ -4,9 +4,9 @@
 // The atmosphere of biomes and the particles of blocks (decisions E-1120, E-1121): parsing, the
 // wire format and the values of the nether biomes and blocks in the base content.
 
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/dimensions/QcAtmosphereParser.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "common/content/registry/QcJsonFieldReader.h"
-#include "common/content/worldgen/QcAtmosphereParser.h"
 #include "common/protocol/QcProtocol.h"
 
 #include <QJsonDocument>
@@ -138,7 +138,7 @@ private slots:
     {
         QTest::addColumn<QString>("json");
         QTest::addColumn<QString>("expected");
-        QTest::newRow("unknown particle") << QString::fromUtf8(R"({"particles": [{"kind": "smoke", "chance": 0.1}]})") << u"unknown particle"_s;
+        QTest::newRow("unknown particle") << QString::fromUtf8(R"({"particles": [{"kind": "sparkle", "chance": 0.1}]})") << u"unknown particle"_s;
         QTest::newRow("chance above 1") << QString::fromUtf8(R"({"particles": [{"kind": "ash", "chance": 1.5}]})") << u"chance"_s;
         QTest::newRow("five particles") << QString::fromUtf8(R"({"particles": [{"kind": "ash"}, {"kind": "ash"}, {"kind": "ash"},)"
                                                              R"({"kind": "ash"}, {"kind": "ash"}]})")

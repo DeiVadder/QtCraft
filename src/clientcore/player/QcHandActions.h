@@ -3,15 +3,17 @@
 
 #pragma once
 
+#include "clientcore/player/QcClientSpyglass.h"
 #include "clientcore/session/QcClientLauncher.h"
 #include "clientcore/sound/QcSoundCue.h"
-#include "common/core/QcAabb.h"
-#include "common/core/QcBlockPos.h"
 #include "common/gameplay/QcAdventureRules.h"
+#include "common/geometry/QcAabb.h"
+#include "common/geometry/QcBlockPos.h"
 #include "common/physics/QcRaycast.h"
 #include "common/protocol/QcMessages.h"
 
 #include <QList>
+#include <QString>
 
 #include <functional>
 #include <optional>
@@ -27,7 +29,7 @@ class QcPrediction;
 /*! \brief What the local player's hand does: the block and the entity under the crosshair, mining
     the targeted block (survival progress and hit sounds, instant breaking in creative mode), using
     the held item on a block, an entity or itself, drawing and releasing a launcher
-    (QcClientLauncher) and attacking.
+    (QcClientLauncher), raising and lowering a spyglass (QcClientSpyglass) and attacking.
 
     Sends its requests through the sender; the server decides and answers. The blocks a break or
     a placement is expected to set (QcBlockForecast) go to the predictor first, which shows them
@@ -70,6 +72,9 @@ public:
         /*! Nothing was done because the mode forbids it (adventure allow-lists, decision E-735);
             the HUD says so. */
         Refused,
+        /*! Use motion; the held firework rocket pushes the glide (decision E-1342): the session
+            fires it in its tick core's next input (QcSessionCommand::FireRocket). */
+        Rocket,
     };
 
     /*! \brief What the hand reads of the session: the predicted player, its items and the entity
@@ -93,6 +98,11 @@ public:
         the mining sounds go; \a predict: where predicted blocks go (all the session's, never
         empty). */
     QcHandActions(const View &view, QcClientGameMode &gameMode, Sender send, Cue cue, Predictor predict);
+
+    /*! Returns the name of the dimension the player is in (where portal frames take inserts). */
+    const QString &dimension() const { return m_dimension; }
+    /*! The player is in the dimension named \a name (the session sets it before aiming). */
+    void setDimension(const QString &name) { m_dimension = name; }
 
     /*! Returns the block the player looks at (within reach); nothing without one. */
     const std::optional<QcRaycastHit> &target() const { return m_target; }
@@ -135,6 +145,10 @@ public:
     /*! Returns the progress of the drawn launcher \a alpha into the tick, negative when none is
         drawn. */
     double drawProgress(double alpha) const { return m_launcher.progress(alpha); }
+    /*! Returns whether the player looks through a spyglass (decision E-1529). */
+    bool scoping() const { return spyglass().raised(); }
+    /*! Returns the factor of the spyglass on the field of view (1 without one). */
+    double zoom() const { return spyglass().zoom(); }
 
     /*! Uses the held item on the targeted entity, the block face or itself, in \a world with
         \a content. Returns None when nothing was used, Refused when the mode forbids the item to
@@ -150,11 +164,16 @@ public:
         where a repeat is wanted (repeatsUse). Returns the effect of the use; None otherwise. */
     HandEffect tickUse(const QcClientWorld &world, const QcContentRegistry &content);
     /*! The use button released or cancelled (\a action): the repeats stop and a drawn launcher
-        shoots or lets go (decision E-425); the server hears of it only while \a send (the
+        shoots or lets go (decision E-425); the server hears of it only while \a tell (the
         session plays). */
-    void endUse(QcMsg::DrawLauncher::Action action, bool send);
+    void endUse(QcMsg::DrawLauncher::Action action, bool tell);
     /*! Hits the targeted entity. Returns Swing, or None without one. */
     HandEffect attack();
+    /*! The mining button was just pressed with neither a block nor an entity in reach: the arm
+        swings into the air and the server hears of it (QcMsg::SwingArm, decision E-1449). Only
+        the press swings; holding the button adds no swings (decision E-1450). Returns Swing, or
+        None when something is targeted or the mode does not interact (a spectator). */
+    HandEffect swingIntoAir();
 
 private:
     // The block mining is aimed at, none when the mode forbids mining it (`refused` then).
@@ -188,8 +207,30 @@ private:
     // the placement of a block is forecast. Launchers, food (planting food too), buckets and bottles,
     // entities and the empty hand do not repeat.
     bool repeatsUse(const QcClientWorld &world, const QcContentRegistry &content) const;
+    // Whether `item` is a rocket fired into the running glide (decision E-1342), whatever is aimed at.
+    [[nodiscard]] bool firesRocket(const QcItemDefinition *item) const;
+    // Draws the launcher `item` or throws it (decisions E-425, E-427) and returns how the hand
+    // shows it.
+    HandEffect useLauncher(const QcItemDefinition &item, const QcContentRegistry &content);
+    // Raises the spyglass `item` while the use button is held (decision E-1529).
+    HandEffect raiseSpyglass(const QcItemDefinition &item);
+    // Uses the held `item` (none for an empty hand) with no block aimed at: a backpack opens, a
+    // glass bottle fills from a cloud, anything else does nothing.
+    HandEffect useInAir(const QcItemDefinition *item);
+    // Plays the spyglass sound `key` at the player's eyes (decision E-1529).
+    void cueSpyglass(const QString &key) const;
     // Uses the held item on the targeted entity; None when the entity does not take it.
     HandEffect useOnEntity(const QcContentRegistry &content, const QcItemDefinition *item);
+    // Whether `item` goes into the frame block aimed at within reach of `eye` (a shade eye into an
+    // end portal frame, decision E-1201) instead of being thrown.
+    [[nodiscard]] bool insertsIntoFrame(const QcClientWorld &world, const QcContentRegistry &content, const QcItemDefinition *item,
+                                        const QcVec3 &eye) const;
+
+    // How requests reach the server.
+    [[nodiscard]] const Sender &send() const { return m_send; }
+    // The spyglass raised in the hand (decision E-1529).
+    QcClientSpyglass &spyglass() { return m_spyglass; }
+    const QcClientSpyglass &spyglass() const { return m_spyglass; }
 
     View m_view;
     QcClientGameMode &m_gameMode;
@@ -203,6 +244,8 @@ private:
     double m_miningProgress = 0.0;
     int m_miningTicks = 0;
     QcClientLauncher m_launcher;
+    QcClientSpyglass m_spyglass;
     bool m_useHeld = false;
     int m_useTicks = 0;
+    QString m_dimension;
 };

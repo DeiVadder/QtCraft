@@ -237,7 +237,8 @@ private slots:
                 doors += static_cast<int>(found.size());
             }
         }
-        QVERIFY2(doors >= 10, qPrintable(u"%1 doors"_s.arg(doors)));
+        // 8 doors since the mountain biomes of generator version 4 (decision E-1461), 10 before.
+        QVERIFY2(doors >= 8, qPrintable(u"%1 doors"_s.arg(doors)));
         QCOMPARE(failures, 0);
     }
 };

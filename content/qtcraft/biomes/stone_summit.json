@@ -1,0 +1,42 @@
+{
+    "name": "stone_summit",
+    "icon": "calcite",
+    "mapColour": "#8c877f",
+    "firstVersion": 4,
+    "temperature": 0.7,
+    "humidity": 0.4,
+    "ruggedness": 1.0,
+    "baseHeight": 132,
+    "heightVariation": 40,
+    "ridges": 0.6,
+    "overhang": 4,
+    "surface": "stone",
+    "surfacePatches": [
+        {
+            "block": "stone",
+            "share": 0.42
+        },
+        {
+            "block": "calcite",
+            "share": 0.16
+        }
+    ],
+    "patchScale": 14,
+    "steep": "stone",
+    "subsurface": "stone",
+    "subsurfaceDepth": 1,
+    "underwater": "gravel",
+    "beach": "gravel",
+    "steepSlope": 2,
+    "vegetation": {
+        "grass": {
+            "density": 0.0,
+            "plants": [
+                {
+                    "block": "tall_grass",
+                    "weight": 1
+                }
+            ]
+        }
+    }
+}

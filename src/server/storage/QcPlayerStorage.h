@@ -3,18 +3,19 @@
 
 #pragma once
 
+#include "common/content/blocks/QcBlockDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/content/items/QcItemDefinition.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/content/worldgen/QcDimensionDefinition.h"
 #include "common/core/QcLoadFailure.h"
 #include "common/core/QcResult.h"
 #include "common/gameplay/QcAdvancementProgress.h"
 #include "common/gameplay/QcAirSupply.h"
-#include "common/gameplay/QcEquipment.h"
 #include "common/gameplay/QcExperience.h"
 #include "common/gameplay/QcGameMode.h"
-#include "common/gameplay/QcInventory.h"
 #include "common/gameplay/QcStatusEffects.h"
+#include "common/inventory/QcEquipment.h"
+#include "common/inventory/QcInventory.h"
 #include "common/physics/QcEntityMotion.h"
 #include "server/storage/QcPlayerReturn.h"
 
@@ -46,6 +47,9 @@ struct QcPlayerData
     double saturation = QcItemDefinition::spawnSaturation;
     /*! Armour slots (decision E-234). */
     QcEquipment equipment;
+    /*! The slots of his shade chests (decision E-1220), always
+        QcBlockDefinition::personalContainerSlots; empty slots in files before version 14. */
+    QList<QcItemStack> personalStorage = QList<QcItemStack>(QcBlockDefinition::personalContainerSlots);
     /*! The game mode, and the inventory and armour of the other inventory set, kept aside while
         the player is in a mode of the other set (decisions E-282, E-283). \qcshared */
     QcGameMode gameMode = QcGameMode::Survival;
@@ -75,6 +79,8 @@ struct QcPlayerData
     std::optional<QcPlayerReturn> returnTo;
     /*! The soul anchor he respawns at (decision E-1112); none in files before version 13. */
     std::optional<QcRespawnAnchor> anchor;
+    /*! Whether he saw the credits (decision E-1265); not in files before version 15. */
+    bool seenCredits = false;
 };
 
 /*! \brief The player files of a world directory (players/<name>-<hash>.qcp, decision E-093):

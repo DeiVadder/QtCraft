@@ -36,5 +36,6 @@
             "embers": "campfire_embers",
             "fire": "fire"
         }
-    }
+    },
+    "silkTouch": true
 }

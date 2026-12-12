@@ -55,8 +55,8 @@ private:
     static QList<QcChunkPos> chunksOf(const QcMineshaftPlan &plan)
     {
         QList<QcChunkPos> chunks;
-        for (int cx = QcBlockPos{plan.minX, 0, 0}.chunk().x; cx <= QcBlockPos{plan.maxX, 0, 0}.chunk().x; ++cx) {
-            for (int cz = QcBlockPos{0, 0, plan.minZ}.chunk().z; cz <= QcBlockPos{0, 0, plan.maxZ}.chunk().z; ++cz) {
+        for (int cx = QcBlockPos{plan.bounds.minX, 0, 0}.chunk().x; cx <= QcBlockPos{plan.bounds.maxX, 0, 0}.chunk().x; ++cx) {
+            for (int cz = QcBlockPos{0, 0, plan.bounds.minZ}.chunk().z; cz <= QcBlockPos{0, 0, plan.bounds.maxZ}.chunk().z; ++cz) {
                 chunks.append({cx, cz});
             }
         }
@@ -333,8 +333,8 @@ private slots:
             levels += plan->levels;
             nodes += static_cast<int>(plan->nodes.size());
             const int region = settings.regionSize;
-            QVERIFY(plan->minX >= plan->regionX * region && plan->maxX < (plan->regionX + 1) * region);
-            QVERIFY(plan->minZ >= plan->regionZ * region && plan->maxZ < (plan->regionZ + 1) * region);
+            QVERIFY(plan->bounds.minX >= plan->regionX * region && plan->bounds.maxX < (plan->regionX + 1) * region);
+            QVERIFY(plan->bounds.minZ >= plan->regionZ * region && plan->bounds.maxZ < (plan->regionZ + 1) * region);
             for (const QcMineshaftPlan::Node &node : plan->nodes) {
                 QVERIFY(node.centre.y >= settings.minY && node.centre.y <= settings.maxY);
             }
@@ -577,6 +577,29 @@ private slots:
                 QVERIFY(block(at(built.chunks, cart)).rail);
             }
         }
+    }
+
+    void furnishingStaysOutOfCaves()
+    {
+        // From version 4 no cobweb, spawner or light goes into cells a cave opened, and no
+        // support's beam has a cave above it (decision E-1487): nothing hangs in a cavern a
+        // corridor crosses. Rails and the posts under a held beam may stand there.
+        const QcMineshaftBlocks &blocks = m_terrain->mineshafts().planner().blocks();
+        int crossing = 0;
+        for (const auto &plan : std::as_const(m_plans)) {
+            for (const QcPlacedBlock &placed : plan->blocks) {
+                const QcBlockPos at = placed.pos.offset(0, placed.block == blocks.planks ? 1 : 0, 0);
+                const bool standing = block(placed.block).rail || placed.block == blocks.post;
+                QVERIFY2(standing || !m_terrain->isCave(at.x, at.y, at.z), qPrintable(u"%1 %2 %3"_s.arg(at.x).arg(at.y).arg(at.z)));
+            }
+            const auto crosses = [this](const QcMineshaftPlan::Corridor &corridor) {
+                const QcBlockPos middle = corridor.cell(corridor.length / 2).offset(0, 1, 0);
+                return m_terrain->isCave(middle.x, middle.y, middle.z);
+            };
+            crossing += std::ranges::any_of(plan->corridors, crosses) ? 1 : 0;
+        }
+        qInfo("%d of %lld mine shafts have a corridor crossing a cave", crossing, static_cast<long long>(m_plans.size()));
+        QVERIFY(crossing > 0);
     }
 
     void roomsFaceTheirCorridors()

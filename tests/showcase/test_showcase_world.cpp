@@ -1,13 +1,14 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/content/loader/QcBaseContent.h"
-#include "common/content/loader/QcContentPackLoader.h"
+#include "common/content/registry/QcBaseContent.h"
+#include "common/content/registry/QcContentPackLoader.h"
 #include "common/physics/QcPhysics.h"
 #include "common/protocol/QcInProcessTransport.h"
 #include "common/world/QcDayCycle.h"
 #include "fixtures/QcRawClient.h"
 #include "fixtures/QcStoredWorld.h"
+#include "fixtures/QcTestFiles.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/core/QcServer.h"
 #include "server/villages/QcVillagePopulation.h"
@@ -32,24 +33,6 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
-QJsonObject readJson(const QString &path)
-{
-    QFile file(path);
-    if (!file.open(QIODevice::ReadOnly)) {
-        return {};
-    }
-    return QJsonDocument::fromJson(file.readAll()).object();
-}
-
-void writeJson(const QString &path, const QJsonObject &json)
-{
-    QDir().mkpath(QFileInfo(path).path());
-    QFile file(path);
-    if (file.open(QIODevice::WriteOnly)) {
-        file.write(QJsonDocument(json).toJson());
-    }
-}
-
 // Base content and a mod with a block of four state properties, names and values 32 characters each:
 // its state descriptions are longer than a label may be on the wire.
 std::shared_ptr<const QcContentRegistry> loadContentWithLongStates(const QString &modDirectory)
@@ -58,8 +41,8 @@ std::shared_ptr<const QcContentRegistry> loadContentWithLongStates(const QString
     for (int i = 0; i < 4; ++i) {
         states.insert(QString(31, u'p') + QString::number(i), QJsonArray{QString(32, QChar(u'a' + i)), QString(32, u'z')});
     }
-    writeJson(QDir(modDirectory).filePath(u"pack.json"_s), {{u"id"_s, u"longstates"_s}, {u"version"_s, u"1"_s}});
-    writeJson(QDir(modDirectory).filePath(u"blocks/gizmo.json"_s),
+    QcTestFiles::writeJson(QDir(modDirectory).filePath(u"pack.json"_s), {{u"id"_s, u"longstates"_s}, {u"version"_s, u"1"_s}});
+    QcTestFiles::writeJson(QDir(modDirectory).filePath(u"blocks/gizmo.json"_s),
               {{u"name"_s, u"gizmo"_s}, {u"textures"_s, QJsonObject{{u"all"_s, u"qtcraft:stone"_s}}}, {u"states"_s, states}});
 
     auto content = std::make_shared<QcContentRegistry>();
@@ -181,7 +164,7 @@ private slots:
             QVERIFY(server->stop());
         }
 
-        const QJsonObject info = readJson(QDir(directory.path()).filePath(u"world.json"_s));
+        const QJsonObject info = QcTestFiles::readJson(QDir(directory.path()).filePath(u"world.json"_s));
         QCOMPARE(info.value(u"formatVersion"_s).toInt(), QcWorldInfo::formatVersion);
         QCOMPARE(info.value(u"generator"_s).toObject().value(u"type"_s).toString(), u"showcase"_s);
         QVERIFY(info.value(u"generator"_s).toObject().value(u"setupDone"_s).toBool());
@@ -219,7 +202,7 @@ private slots:
             QVERIFY(!server->stop());
         }
         QVERIFY(QDir(world.filePath(u"entities"_s)).entryList({u"r.*"_s}, QDir::Files).isEmpty());
-        QVERIFY(!readJson(world.filePath(u"world.json"_s)).value(u"generator"_s).toObject().value(u"setupDone"_s).toBool(true));
+        QVERIFY(!QcTestFiles::readJson(world.filePath(u"world.json"_s)).value(u"generator"_s).toObject().value(u"setupDone"_s).toBool(true));
         QVERIFY(QFile::remove(blocker));
 
         // Opened again, the setup runs once more: every creature once, the chests filled.
@@ -230,7 +213,7 @@ private slots:
             QVERIFY(storedItems(*again) >= m_content->itemCount());
             QVERIFY(again->stop());
         }
-        QVERIFY(readJson(world.filePath(u"world.json"_s)).value(u"generator"_s).toObject().value(u"setupDone"_s).toBool());
+        QVERIFY(QcTestFiles::readJson(world.filePath(u"world.json"_s)).value(u"generator"_s).toObject().value(u"setupDone"_s).toBool());
 
         // From then on everything comes from the files.
         std::unique_ptr<QcServer> third = makeServer(directory.path());
@@ -293,7 +276,7 @@ private slots:
             QTemporaryDir directory;
             const QString path = QDir(directory.path()).filePath(u"world.json"_s);
             const QJsonObject old{{u"formatVersion"_s, version}, {u"name"_s, u"Old"_s}, {u"seed"_s, u"42"_s}, {u"worldTime"_s, 1234.5}};
-            writeJson(path, old);
+            QcTestFiles::writeJson(path, old);
             QVERIFY(!QcWorldStorage(directory.path(), m_content).readInfo());
 
             QcServerConfig config;
@@ -304,12 +287,12 @@ private slots:
             QVERIFY(!opened.has_value());
             QVERIFY(server.worldTooOld());
             QVERIFY(opened.error().contains(u"older development version"_s));
-            QCOMPARE(readJson(path), old);
+            QCOMPARE(QcTestFiles::readJson(path), old);
         }
 
         // Later formats are refused too, but not as old ones.
         QTemporaryDir directory;
-        writeJson(QDir(directory.path()).filePath(u"world.json"_s), {{u"formatVersion"_s, QcWorldInfo::formatVersion + 1}, {u"name"_s, u"New"_s}, {u"seed"_s, u"1"_s}});
+        QcTestFiles::writeJson(QDir(directory.path()).filePath(u"world.json"_s), {{u"formatVersion"_s, QcWorldInfo::formatVersion + 1}, {u"name"_s, u"New"_s}, {u"seed"_s, u"1"_s}});
         QVERIFY(!QcWorldStorage(directory.path(), m_content).readInfo());
         QcServerConfig config;
         config.worldDirectory = directory.path();
@@ -339,10 +322,7 @@ private slots:
         QcRawClient client(std::move(clientEnd));
         client.hello(u"Viewer"_s);
         QcTestUtil::pump();
-        for (int i = 0; i < 30; ++i) {
-            server.tick();
-            QcTestUtil::pump();
-        }
+        QcTestUtil::ticks(server, 30);
 
         QVERIFY(!client.chunkLabels.isEmpty());
         for (auto it = client.chunkLabels.constBegin(); it != client.chunkLabels.constEnd(); ++it) {
@@ -401,10 +381,7 @@ private slots:
         QcRawClient client(std::move(clientEnd));
         client.hello(u"Viewer"_s);
         QcTestUtil::pump();
-        for (int i = 0; i < 30; ++i) {
-            server.tick();
-            QcTestUtil::pump();
-        }
+        QcTestUtil::ticks(server, 30);
 
         QVERIFY2(client.connection.isOpen(), qPrintable(client.connection.lastError()));
         const QcBlockPos column{static_cast<int>(std::floor(planned->position.x)), 0, static_cast<int>(std::floor(planned->position.z))};
@@ -523,8 +500,9 @@ private slots:
     }
 
     // The rows serve as the trading station (decision E-414): their villagers take the professions
-    // of the rows' workstations, and farmers, smiths, fishers and clerics (the brewing stands of the
-    // church and the temple, decision E-1108) there all have offers.
+    // of the rows' workstations, and farmers, smiths, fishers, clerics (the brewing stands of the
+    // church and the temple, decision E-1108) and librarians (the lectern of the large plains
+    // house, decision E-1467) there all have offers.
     void villageRowsTrade()
     {
         QTemporaryDir directory;
@@ -551,7 +529,7 @@ private slots:
                 trading.insert(mob.villager->profession);
             }
         }
-        QCOMPARE(trading, (QSet<QString>{u"qtcraft:farmer"_s, u"qtcraft:smith"_s, u"qtcraft:fisher"_s, u"qtcraft:cleric"_s}));
+        QCOMPARE(trading, (QSet<QString>{u"qtcraft:farmer"_s, u"qtcraft:smith"_s, u"qtcraft:fisher"_s, u"qtcraft:cleric"_s, u"qtcraft:librarian"_s}));
     }
 
     void thePetCornerHasItsPets()

@@ -69,8 +69,15 @@ public:
 
     /*! Handles the claim of \a client that it broke the block at \a pos. */
     void finishMining(QcServerClient &client, QcBlockPos pos);
+    /*! Returns the factor of the mining speed of \a client in \a state now: haste and mining
+        fatigue (decision E-992) and, with the eyes under water, the slowdown that aqua affinity
+        takes away (decision E-1473). */
+    [[nodiscard]] static double miningFactor(const QcServerState &state, const QcServerClient &client);
     /*! Handles a use of the held item of \a client (\a message). */
     void useItem(QcServerClient &client, const QcMsg::UseItem &message);
+    /*! \a client begins to mine \a target: a block that hops (the shade egg, decision E-1382)
+        hops away instead, except in creative mode. Returns whether it did. */
+    bool hitBlock(QcServerClient &client, QcBlockPos target);
     /*! Handles a use of \a client on the entity \a entityId. */
     void useEntity(QcServerClient &client, quint32 entityId);
     /*! While a player mines, the arm swings again every swing length (QcSwingSpeed of their status
@@ -101,6 +108,11 @@ private:
     // Opens a machine, chest or crafting table, toggles a door, switches a lever, button or repeater,
     // eats cake or cooks on a campfire at `target`; false when the click is not such a use.
     bool useClickedBlock(QcServerClient &client, QcBlockPos target);
+    // Opens the screen of the machine, storage, crafting table or workstation `clickedBlock` at
+    // `target`; false when it has none or `client` does not reach it.
+    bool openScreen(QcServerClient &client, QcBlockPos target, QcBlockId clickedBlock);
+    // Lets the block `target` hop away if it hops and `client` reaches it; returns whether it hops.
+    bool hop(const QcServerClient &client, QcBlockPos target);
     // Empties a liquid source into the held scooping item; false when nothing was taken.
     bool scoopLiquid(QcServerClient &client, QcBlockPos pos);
     // Fills a held glass bottle from the liquid at `pos`; the liquid stays.
@@ -114,6 +126,7 @@ private:
     void rejectPlacement(QcServerClient &client, QcBlockPos target);
 
     QcServerState &m_state;
+    // NOLINT(qc-member-access): references to the server's subsystems, which cannot be reassigned.
     Parts m_parts;
     QcServerAnchors m_anchors;
 };

@@ -5,6 +5,7 @@
 
 #include "common/handbook/builder/QcHandbookText.h"
 #include "common/handbook/QcHandbookLinks.h"
+#include "common/world/QcGeneratorVersion.h"
 
 #include <QSet>
 
@@ -120,7 +121,13 @@ void QcHandbookIndex::indexOccurrences(const QcHandbookText &text, const QcHandb
     }
 
     for (const QcOreDefinition &ore : m_content.worldgen().ores()) {
+        if (!ore.placedIn(QcGeneratorVersion::current)) {
+            continue;
+        }
         m_foundIn[ore.block].addUnique(links.oreLink(ore, text.heightRange(ore.minY, ore.maxY)));
+        if (!ore.deepslateBlock.isEmpty()) {
+            m_foundIn[ore.deepslateBlock].addUnique(links.oreLink(ore, text.heightRange(ore.minY, ore.maxY)));
+        }
     }
 
     for (const QcFeatureDefinition &feature : m_content.worldgen().features()) {

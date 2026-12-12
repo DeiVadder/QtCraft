@@ -12,7 +12,7 @@
                 { "item": "wheat", "weight": 20, "count": [1, 4] },
                 { "item": "bucket", "weight": 10 },
                 { "item": "apple", "weight": 15 },
-                { "item": "book", "weight": 10 },
+                { "item": "book", "weight": 10, "enchant": "random" },
                 { "item": "shade_pearl", "weight": 3 },
                 { "item": "diamond", "weight": 2 },
                 { "item": "iron_pickaxe", "weight": 4 },

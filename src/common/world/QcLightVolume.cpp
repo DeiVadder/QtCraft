@@ -4,7 +4,7 @@
 #include "common/world/QcLightVolume.h"
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/core/QcBlockFace.h"
+#include "common/geometry/QcBlockFace.h"
 #include "common/world/QcLightPassage.h"
 
 #include <algorithm>
@@ -15,7 +15,7 @@ namespace {
 // Whether a section from `first` to `last` of `chunk` holds a block that emits light.
 bool sectionsEmitLight(const QcContentRegistry &content, const QcChunk &chunk, int first, int last)
 {
-    const auto emits = [&content](QcBlockId id) { return content.isValidBlock(id) && content.block(id).lightLevel > 0; };
+    const auto emits = [&content](QcBlockId id) { return content.isValidBlock(id) && content.state(id).light > 0; };
     for (int section = first; section <= last; ++section) {
         if (std::ranges::any_of(chunk.section(section).palette(), emits)) {
             return true;
@@ -53,6 +53,20 @@ void QcLightVolume::addSource(int x, int y, int z, int level)
     quint8 &current = m_levels[index(x, y, z)];
     if (std::cmp_greater(level, current)) {
         current = static_cast<quint8>(std::min(level, maxLevel));
+        m_queue.append({x, y, z});
+    }
+}
+
+void QcLightVolume::setLevel(int x, int y, int z, int level)
+{
+    if (contains(x, y, z)) {
+        m_levels[index(x, y, z)] = static_cast<quint8>(std::clamp(level, 0, maxLevel));
+    }
+}
+
+void QcLightVolume::spreadFrom(int x, int y, int z)
+{
+    if (contains(x, y, z)) {
         m_queue.append({x, y, z});
     }
 }
@@ -123,7 +137,7 @@ void QcLightVolume::setCell(const QcBlockAccess &world, int x, int y, int z, QcB
 
     const QcBlockState &state = content.state(*block);
     setOpacity(x, y, z, state.lightOpacity, state.lightBlockedFaces);
-    addSource(x, y, z, content.block(*block).lightLevel);
+    addSource(x, y, z, state.light);
 }
 
 bool QcLightVolume::anySourceNear(const QcContentRegistry &content, QcBlockPos pos, int reach,

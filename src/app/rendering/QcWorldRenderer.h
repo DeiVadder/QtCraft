@@ -111,6 +111,10 @@ private:
     void drawPlan(QRhiCommandBuffer *commandBuffer, QRhiResourceUpdateBatch *updates, const FrameView &view, QSize outputSize);
     void drawPass(QRhiCommandBuffer *commandBuffer, QcRenderPass pass, const FrameView &view);
     void drawOpaque(QRhiCommandBuffer *commandBuffer, const FrameView &view);
+    // One list of every visible section with faces in it (cut-out, portal), with `pipeline`;
+    // nothing without the pipeline.
+    void drawSectionList(QRhiCommandBuffer *commandBuffer, const FrameView &view, QRhiGraphicsPipeline *pipeline,
+                         QcGpuList QcGpuMesh::*list);
     void drawEntities(QRhiCommandBuffer *commandBuffer);
     // The cores and glows of the beacon beams, after the entities (decision E-1143).
     void drawBeams(QRhiCommandBuffer *commandBuffer);
@@ -123,6 +127,9 @@ private:
     // E-906): those of the sections with water, all of them while the eye is under water.
     void drawTranslucentBehindWater(QRhiCommandBuffer *commandBuffer, const FrameView &view);
     void drawOutlineAndHand(QRhiCommandBuffer *commandBuffer);
+    // The glint of the enchanted items in `buffers` (QcGpuBuffers::glintCount, decision E-1270)
+    // with `pipeline`, placed by `origin`; nothing while none is drawn.
+    void drawGlint(QRhiCommandBuffer *commandBuffer, const QcGpuBuffers &buffers, QRhiGraphicsPipeline *pipeline, quint32 origin);
     // Sets the pipeline with its shader resources (the pipeline's own without `resources`) and
     // forgets the bound vertex input.
     void usePipeline(QRhiCommandBuffer *commandBuffer, QRhiGraphicsPipeline *pipeline, QRhiShaderResourceBindings *resources = nullptr);

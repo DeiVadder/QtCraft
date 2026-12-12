@@ -4,6 +4,8 @@
 #include "common/content/registry/QcContentParser.h"
 #include "common/world/QcVegetationTable.h"
 #include "fixtures/QcServerTestFixture.h"
+#include "fixtures/QcTestArena.h"
+#include "fixtures/QcTestUtil.h"
 #include "server/plants/QcVegetationSpread.h"
 #include "worldgen/terrain/QcTerrainColumnGrid.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
@@ -28,11 +30,6 @@ public:
 private:
     QString m_biome;
 };
-
-QJsonObject json(const char *text)
-{
-    return QJsonDocument::fromJson(QByteArray(text)).object();
-}
 
 } // namespace
 
@@ -63,14 +60,7 @@ class TestVegetation : public QcServerTestFixture
     // A flat grass floor around the player with air above it.
     void clearArena()
     {
-        for (int dx = -arena; dx <= arena; ++dx) {
-            for (int dz = -arena; dz <= arena; ++dz) {
-                m_server->world().setBlock(m_feet.offset(dx, -1, dz), id("qtcraft:grass_block"));
-                for (int dy = 0; dy <= 3; ++dy) {
-                    m_server->world().setBlock(m_feet.offset(dx, dy, dz), qcAirBlockId);
-                }
-            }
-        }
+        QcTestArena::lay(m_server->world(), m_feet, arena, id("qtcraft:grass_block"), 3);
     }
 
     // Uses bone meal `uses` times on the grass next to the player and counts the plants by name.
@@ -215,7 +205,7 @@ class TestVegetation : public QcServerTestFixture
 private slots:
     void parsesTheVegetationTables()
     {
-        const auto biome = QcContentParser::parseBiome(json(R"({"name":"meadow","surface":"grass","vegetation":{
+        const auto biome = QcContentParser::parseBiome(QcTestUtil::json(R"({"name":"meadow","surface":"grass","vegetation":{
             "grass":{"density":0.2,"plants":["short_grass",{"block":"q:fern","weight":3}]},
             "flowers":{"density":0.05,"patchSize":12,"plants":[{"block":"rose","weight":7}],"patches":{"chance":0.4,"tries":20,"radius":6}}}})"),
                                                        u"b"_s);
@@ -238,7 +228,7 @@ private slots:
                                    R"({"flowers":{"plants":["a"],"patches":{"radius":9}}})", R"({"flowers":{"plants":[3]}})",
                                    R"({"grass":{"plants":["a"],"density":2}})", R"({"grass":[]})"}) {
             const QByteArray text = R"({"name":"x","surface":"s","vegetation":)" + QByteArray(broken) + "}";
-            QVERIFY2(!QcContentParser::parseBiome(json(text.constData()), u"b"_s).has_value(), broken);
+            QVERIFY2(!QcContentParser::parseBiome(QcTestUtil::json(text.constData()), u"b"_s).has_value(), broken);
         }
     }
 
@@ -263,8 +253,8 @@ private slots:
         const QcTerrainGenerator generator(m_content, 1);
         QVERIFY2(generator.warnings().isEmpty(), qPrintable(generator.warnings().join(u'\n')));
         for (const QcBiomeDefinition &biome : m_content->worldgen().biomes()) {
-            // No grass blocks grow in another dimension.
-            if (!biome.dimension.isEmpty()) {
+            // No grass blocks grow in another dimension or in a cave biome (decision E-1495).
+            if (!biome.dimension.isEmpty() || biome.cave.cave) {
                 continue;
             }
             // Bone meal grows grass on a grass block in every biome.
@@ -306,15 +296,21 @@ private slots:
         QVERIFY(differing > 0);
     }
 
+    // Patches outside the flower valley: its carpet of every kind (density 0.3, decision E-821)
+    // stands on many cells a patch tries. Seed 7 has a flower valley near the origin from generator
+    // version 4 on (wider chains, decision E-1440).
     void flowerPatchesPlantMostlyTheirOwnKind()
     {
         const QcTerrainGenerator generator(m_content, 7);
+        const auto inValley = [&generator](const Patch &patch) {
+            return generator.biomeName(generator.column(patch.centreX, patch.centreZ).biome) == u"qtcraft:flower_valley"_s;
+        };
         QList<QcChunkPos> withPatches;
         for (int index = 0; index < 25 * 25 && withPatches.size() < 12; ++index) {
             const QList<Patch> near = generator.vegetationPatches().patchesNear({index % 25 - 12, index / 25 - 12});
             for (const Patch &patch : near) {
                 const QcChunkPos home = QcBlockPos{patch.centreX, 0, patch.centreZ}.chunk();
-                if (patch.layer == QcTerrainDefinitions::Flowers && !withPatches.contains(home)) {
+                if (patch.layer == QcTerrainDefinitions::Flowers && !inValley(patch) && !withPatches.contains(home)) {
                     withPatches.append(home);
                 }
             }
@@ -326,6 +322,9 @@ private slots:
             const std::shared_ptr<QcChunk> chunk = generator.generate(pos);
             const QList<Patch> patches = generator.vegetationPatches().patchesNear(pos);
             for (const Patch &patch : patches) {
+                if (inValley(patch)) {
+                    continue;
+                }
                 const std::pair<int, int> found = flowersOnTries(generator, *chunk, patch);
                 counts.first += found.first;
                 counts.second += found.second;

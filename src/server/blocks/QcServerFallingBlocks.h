@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/content/blocks/QcBlockDefinition.h"
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 #include "server/blocks/QcFallingBlockManager.h"
 #include "server/dimensions/QcPerDimension.h"
 
@@ -22,8 +22,9 @@ class QcServerState;
     again (concrete powder hardens in water) or breaks into items when the cell is taken or a body
     is in it.
 
-    A block with landing damage (an anvil, decision E-866) hurts the bodies in its cell and may
-    wear on landing. */
+    A block with landing damage (an anvil, decision E-866; a stalactite, decision E-1517) hurts the
+    bodies in its cell; an anvil may wear on landing. A block without a hold where it comes to rest
+    (a stalactite) drops as items. */
 class QcServerFallingBlocks
 {
 public:
@@ -43,7 +44,7 @@ private:
     // Puts a block that came to rest into its cell, or drops it as items.
     void land(const QcFallingBlockManager::Landing &landing);
     // The damage a block with landing damage deals after `fallen` blocks: landingDamage per block
-    // fallen beyond the first (rounded up), whole points, at most landingDamageLimit.
+    // fallen beyond the first (rounded up), whole points, at most its landingDamageMax.
     [[nodiscard]] static double landingDamage(const QcBlockDefinition &definition, double fallen);
     // The landing of a block with landing damage: hurts the players and creatures in the cell
     // (landingDamage).

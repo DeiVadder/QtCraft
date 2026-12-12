@@ -56,25 +56,37 @@ public:
         double damageFactor = 1.0;
         /*! QcProjectile::transient. */
         bool transient = false;
+        /*! QcProjectile::target, for a kind that seeks a structure. */
+        QcVec3 target{};
+        /*! QcProjectile::homingTarget. */
+        quint32 homingTarget = 0;
+        /*! QcProjectile::punch. */
+        int punch = 0;
+        /*! Ticks it flies burning (QcEntity::burnTicks; a bow with flame, decision E-1475). */
+        int burnTicks = 0;
     };
 
     /*! \brief A projectile that hit a body this tick.
 
         \qcfields The \c {projectile} with its \c {definition}, the entity id of the \c {body} it
-        hit and the \c {damage} it deals there (QcProjectileFlight::damageAt). */
+        hit, the \c {damage} it deals there (QcProjectileFlight::damageAt) and the \c {part} of the
+        body (QcProjectileFlight::Body::part). */
     struct Hit
     {
         const QcProjectile &projectile;
         const QcProjectileDefinition &definition;
         quint32 body = 0;
         double damage = 0.0;
+        qsizetype part = -1;
     };
 
     /*! \brief A projectile met a block (a target reads where, decision E-768).
 
         \qcfields The \c {block} and its \c {face} it met, the \c {point} of contact,
         \c {stuck} for one that sticks there (an arrow), else it breaks or goes, \c {kindles}
-        for a shot that lights fire (QcHitEffect::kindle) and its \c {shooter}. */
+        for a shot that lights fire (QcHitEffect::kindle), \c {burning} for one that burns (an
+        arrow of a bow with flame, decision E-1475: it lights a campfire or primes an explosive)
+        and its \c {shooter}. */
     struct BlockHit
     {
         QcBlockPos block;
@@ -82,6 +94,7 @@ public:
         QcVec3 point;
         bool stuck = false;
         bool kindles = false;
+        bool burning = false;
         quint32 shooter = 0;
     };
 
@@ -90,7 +103,8 @@ public:
         \qcfields \c {hit}: a hit (true when the body took it; otherwise the projectile bounces,
         unless it breaks); \c {pickup}: a stuck projectile a player touches (true when they took
         it); \c {stuck}: a projectile that stuck this tick; \c {broken}: one that broke at a hit
-        (decision E-427); \c {blockHit}: every block a projectile met (optional). */
+        (decision E-427); \c {blockHit}: every block a projectile met (optional); \c {sought}:
+        one that sought a structure ended its flight (decision E-1200; optional). */
     struct Handlers
     {
         std::function<bool(const Hit &)> hit;
@@ -98,6 +112,7 @@ public:
         std::function<void(const QcProjectile &, const QcProjectileDefinition &)> stuck;
         std::function<void(const QcProjectile &, const QcProjectileDefinition &)> broken;
         std::function<void(const BlockHit &)> blockHit;
+        std::function<void(const QcProjectile &, const QcProjectileDefinition &)> sought;
     };
 
     /*! \brief A player as the tick sees them for pickups.
@@ -161,6 +176,8 @@ private:
     // One projectile's tick; false when it goes.
     static bool update(QcProjectile &projectile, const QcProjectileDefinition &definition, const Pass &pass);
     static bool fly(QcProjectile &projectile, const QcProjectileDefinition &definition, const Pass &pass);
+    // The flight of a projectile that seeks a structure (decision E-1200); false when it ended.
+    static bool seek(QcProjectile &projectile, const QcProjectileDefinition &definition, const Pass &pass);
     static bool touches(const QcProjectile &projectile, const PlayerView &player);
     // Removes the oldest stuck projectiles of the chunks in `chunks` beyond the per-chunk bound.
     void thinChunks(const QList<QcChunkPos> &chunks);

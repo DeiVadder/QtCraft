@@ -1,8 +1,8 @@
 {
     "name": "rotten_flesh",
-    "pattern": "lump",
+    "pattern": "strip",
     "primary": "#8a5a3a",
-    "secondary": "#5a8a3a",
+    "secondary": "#6a8a3a",
     "variation": 0.15,
     "seed": 208
 }

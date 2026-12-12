@@ -91,6 +91,7 @@ QcGpuMesh QcGpuMeshStore::createMesh(QRhiResourceUpdateBatch *updates, const QcC
     gpuMesh.cutout = gpuList(*slot, packed.place(QcPackedMesh::List::Cutout));
     gpuMesh.translucent = gpuList(*slot, packed.place(QcPackedMesh::List::Translucent));
     gpuMesh.water = gpuList(*slot, packed.place(QcPackedMesh::List::Water));
+    gpuMesh.portal = gpuList(*slot, packed.place(QcPackedMesh::List::Portal));
     gpuMesh.underside = gpuList(*slot, packed.place(QcPackedMesh::List::Underside));
     return gpuMesh;
 }
@@ -137,7 +138,8 @@ quint64 QcGpuMeshStore::uploadQueued(QRhiResourceUpdateBatch *updates)
                       std::numeric_limits<float>::max());
         QVector3D high = -low;
         for (const QList<QcBlockVertex> *list :
-             {&mesh->opaqueVertices, &mesh->cutoutVertices, &mesh->translucentVertices, &mesh->waterVertices, &mesh->undersideVertices}) {
+             {&mesh->opaqueVertices, &mesh->cutoutVertices, &mesh->translucentVertices, &mesh->waterVertices, &mesh->portalVertices,
+              &mesh->undersideVertices}) {
             for (const QcBlockVertex &vertex : *list) {
                 low = QVector3D(std::min(low.x(), vertex.x), std::min(low.y(), vertex.y), std::min(low.z(), vertex.z));
                 high = QVector3D(std::max(high.x(), vertex.x), std::max(high.y(), vertex.y), std::max(high.z(), vertex.z));
@@ -180,13 +182,16 @@ void QcGpuMeshStore::uploadSectionLight(QRhiResourceUpdateBatch *updates, quint6
 quint32 QcGpuBuffers::uploadDynamic(QRhi *rhi, QRhiResourceUpdateBatch *updates, const QcEntityMesh *mesh)
 {
     indexCount = 0;
+    glintCount = 0;
     if (!mesh || mesh->indices.isEmpty()) {
         return 0;
     }
     origin = mesh->origin;
 
     const auto vertexBytes = static_cast<quint32>(mesh->vertices.size() * static_cast<qsizetype>(sizeof(QcEntityVertex)));
-    const auto indexBytes = static_cast<quint32>(mesh->indices.size() * static_cast<qsizetype>(sizeof(quint32)));
+    const auto ownBytes = static_cast<quint32>(mesh->indices.size() * static_cast<qsizetype>(sizeof(quint32)));
+    const auto glintBytes = static_cast<quint32>(mesh->glintIndices.size() * static_cast<qsizetype>(sizeof(quint32)));
+    const quint32 indexBytes = ownBytes + glintBytes;
     if (!vertices || vertices->size() < vertexBytes) {
         vertices.reset(rhi->newBuffer(QRhiBuffer::Dynamic, QRhiBuffer::VertexBuffer, vertexBytes * 2));
         vertices->create();
@@ -197,7 +202,11 @@ quint32 QcGpuBuffers::uploadDynamic(QRhi *rhi, QRhiResourceUpdateBatch *updates,
     }
 
     updates->updateDynamicBuffer(vertices.get(), 0, vertexBytes, mesh->vertices.constData());
-    updates->updateDynamicBuffer(indices.get(), 0, indexBytes, mesh->indices.constData());
+    updates->updateDynamicBuffer(indices.get(), 0, ownBytes, mesh->indices.constData());
+    if (glintBytes > 0) {
+        updates->updateDynamicBuffer(indices.get(), ownBytes, glintBytes, mesh->glintIndices.constData());
+    }
     indexCount = static_cast<quint32>(mesh->indices.size());
+    glintCount = static_cast<quint32>(mesh->glintIndices.size());
     return vertexBytes + indexBytes;
 }

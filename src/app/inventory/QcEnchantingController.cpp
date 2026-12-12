@@ -10,7 +10,7 @@
 #include "clientcore/session/QcClientSession.h"
 #include "clientcore/session/QcRuneScript.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcEnchantingTable.h"
+#include "common/enchanting/QcEnchantingTable.h"
 
 #include <utility>
 

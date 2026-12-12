@@ -1,0 +1,12 @@
+{
+    "name": "coal_lower",
+    "replaces": "stone",
+    "block": "coal_ore",
+    "deepslateBlock": "deepslate_coal_ore",
+    "minY": 31,
+    "maxY": 191,
+    "peakY": 95,
+    "veinsPerChunk": 18,
+    "veinSize": 17,
+    "firstVersion": 4
+}

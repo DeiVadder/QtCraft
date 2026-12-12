@@ -1,0 +1,40 @@
+{
+    "name": "small_dripleaf",
+    "rotate": "facing",
+    "parts": [
+        {
+            "when": {
+                "half": "bottom"
+            },
+            "crosses": [
+                [
+                    0.2,
+                    0,
+                    0.2,
+                    0.8,
+                    1,
+                    0.8
+                ]
+            ],
+            "texture": "lower",
+            "collision": []
+        },
+        {
+            "when": {
+                "half": "top"
+            },
+            "crosses": [
+                [
+                    0.15,
+                    0,
+                    0.15,
+                    0.85,
+                    0.8,
+                    0.85
+                ]
+            ],
+            "texture": "upper",
+            "collision": []
+        }
+    ]
+}

@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/core/QcBlockBox.h"
+#include "common/geometry/QcBlockBox.h"
 #include "common/world/QcChunk.h"
 
 /*! \brief Writes the cells of a planned structure that fall into one chunk (decision E-1070):

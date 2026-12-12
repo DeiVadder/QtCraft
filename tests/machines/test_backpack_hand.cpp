@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/gameplay/QcCrafting.h"
-#include "common/gameplay/QcInventory.h"
-#include "common/gameplay/QcPortableContainers.h"
-#include "common/gameplay/QcRepair.h"
+#include "common/enchanting/QcRepair.h"
+#include "common/inventory/QcCrafting.h"
+#include "common/inventory/QcInventory.h"
+#include "common/inventory/QcPortableContainers.h"
 #include "fixtures/QcServerTestFixture.h"
 #include "fixtures/QcTestUtil.h"
 

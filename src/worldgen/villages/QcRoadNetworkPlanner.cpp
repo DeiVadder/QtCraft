@@ -22,12 +22,6 @@ constexpr int exitMinimum = 10;
 // Tree arms try this many random directions, the first half keeping a right angle to the others.
 constexpr int treeAttempts = 48;
 
-int turnDistance(int a, int b)
-{
-    const int d = std::abs(a - b) % 8;
-    return std::min(d, 8 - d);
-}
-
 } // namespace
 
 QcRoadNetworkPlanner::QcRoadNetworkPlanner(const QcTerrainGenerator &terrain, const QcContentRegistry &content)
@@ -245,7 +239,7 @@ QList<int> QcRoadNetworkPlanner::treeDirections(QcVillageDraft &draft) const
     for (int attempt = 0; attempt < treeAttempts && chosen.size() < count; ++attempt) {
         const int direction = diagonals ? static_cast<int>(draft.random() * 8.0) : 2 * static_cast<int>(draft.random() * 4.0);
         const int apart = attempt < treeAttempts / 2 ? 2 : 1;
-        if (std::ranges::all_of(chosen, [&](int other) { return turnDistance(direction, other) >= apart; })) {
+        if (std::ranges::all_of(chosen, [&](int other) { return QcVillageDraft::turnDistance(direction, other) >= apart; })) {
             chosen.append(direction);
         }
     }

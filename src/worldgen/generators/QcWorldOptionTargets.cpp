@@ -126,34 +126,17 @@ void writeOneOre(QcContentRegistry &content, const QString &subject, double valu
     }
 }
 
-std::optional<double> readDungeonChance(const QcContentRegistry &content, const QString &)
+// The chance of the structure whose settings are the member `Settings` of the terrain settings.
+template <auto Settings>
+std::optional<double> readChance(const QcContentRegistry &content, const QString &)
 {
-    return content.worldgen().terrainSettings().dungeons.chance;
+    return (content.worldgen().terrainSettings().*Settings).chance;
 }
 
-void writeDungeonChance(QcContentRegistry &content, const QString &, double value)
+template <auto Settings>
+void writeChance(QcContentRegistry &content, const QString &, double value)
 {
-    changeTerrain(content, [value](QcTerrainSettings &terrain) { terrain.dungeons.chance = value; });
-}
-
-std::optional<double> readMineshaftChance(const QcContentRegistry &content, const QString &)
-{
-    return content.worldgen().terrainSettings().mineshafts.chance;
-}
-
-void writeMineshaftChance(QcContentRegistry &content, const QString &, double value)
-{
-    changeTerrain(content, [value](QcTerrainSettings &terrain) { terrain.mineshafts.chance = value; });
-}
-
-std::optional<double> readTowerChance(const QcContentRegistry &content, const QString &)
-{
-    return content.worldgen().terrainSettings().coastalTowers.chance;
-}
-
-void writeTowerChance(QcContentRegistry &content, const QString &, double value)
-{
-    changeTerrain(content, [value](QcTerrainSettings &terrain) { terrain.coastalTowers.chance = value; });
+    changeTerrain(content, [value](QcTerrainSettings &terrain) { (terrain.*Settings).chance = value; });
 }
 
 constexpr std::array targets{
@@ -165,9 +148,12 @@ constexpr std::array targets{
     Target{u"terrain.rivers", Kind::Switch, false, 0.0, 1.0, readRivers, writeRivers},
     Target{u"ores.amount", Kind::Number, false, 0.0, 8.0, readFactor, writeOreAmount},
     Target{u"ore.amount", Kind::Number, true, 0.0, 8.0, readOneOre, writeOneOre},
-    Target{u"dungeons.chance", Kind::Number, false, 0.0, 1.0, readDungeonChance, writeDungeonChance},
-    Target{u"mineshafts.chance", Kind::Number, false, 0.0, 1.0, readMineshaftChance, writeMineshaftChance},
-    Target{u"coastalTowers.chance", Kind::Number, false, 0.0, 1.0, readTowerChance, writeTowerChance},
+    Target{u"dungeons.chance", Kind::Number, false, 0.0, 1.0, readChance<&QcTerrainSettings::dungeons>,
+           writeChance<&QcTerrainSettings::dungeons>},
+    Target{u"mineshafts.chance", Kind::Number, false, 0.0, 1.0, readChance<&QcTerrainSettings::mineshafts>,
+           writeChance<&QcTerrainSettings::mineshafts>},
+    Target{u"coastalTowers.chance", Kind::Number, false, 0.0, 1.0, readChance<&QcTerrainSettings::coastalTowers>,
+           writeChance<&QcTerrainSettings::coastalTowers>},
 };
 
 } // namespace

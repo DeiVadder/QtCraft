@@ -1,0 +1,11 @@
+{
+    "name": "white_candle",
+    "pattern": "noise",
+    "primary": "#e8e4d8",
+    "secondary": "#b8b4a8",
+    "variation": 0.05,
+    "seed": 15555,
+    "hd": {
+        "pattern": "wax"
+    }
+}

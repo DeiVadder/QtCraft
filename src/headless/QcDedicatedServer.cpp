@@ -102,8 +102,10 @@ QcStatus QcDedicatedServer::start(const Options &options)
     m_signals = new QcSignalWatcher(this);
     connect(m_signals, &QcSignalWatcher::stopRequested, this, [this](const QString &name) { stop(name, 0); });
 
-    say(u"Server \"%1\" with world \"%2\" (%3), up to %4 players"_s.arg(config->serverName, config->worldName, QDir(config->worldDirectory).dirName())
-            .arg(config->maxPlayers));
+    say(u"Server \"%1\" with world \"%2\" (%3), up to %4 players, view distance %5"_s
+            .arg(config->serverName, config->worldName, QDir(config->worldDirectory).dirName())
+            .arg(config->maxPlayers)
+            .arg(config->viewDistance));
     if (network.tls.isNull()) {
         say(u"Connections are NOT encrypted: this build has no TLS (QC_TLS=OFF)"_s);
     } else {
@@ -162,14 +164,7 @@ QcResult<QcServerConfig> QcDedicatedServer::worldConfig(const Options &options) 
         entry = *created;
     }
 
-    QcServerConfig config = settings.serverConfig();
-    config.worldName = entry.info.name;
-    config.seed = entry.info.seed;
-    config.generator = entry.info.generator;
-    config.generatorOptions = entry.info.generatorOptions;
-    config.worldOptions = entry.info.worldOptions;
-    config.generatorVersion = entry.info.generatorVersion;
-    config.worldDirectory = entry.directory;
+    QcServerConfig config = QcServerConfig::withWorld(settings.serverConfig(), entry.info, entry.directory);
     config.contentPacks = m_packs;
     return config;
 }

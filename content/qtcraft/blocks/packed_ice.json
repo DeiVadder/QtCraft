@@ -8,5 +8,10 @@
     },
     "textures": {
         "all": "packed_ice"
-    }
+    },
+    "drops": [],
+    "silkTouch": true,
+    "tags": [
+        "snaps_goat_horn"
+    ]
 }

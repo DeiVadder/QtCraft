@@ -8,111 +8,28 @@
 #include "common/content/mobs/QcAppearanceDefinition.h"
 #include "common/content/mobs/QcBarterDefinition.h"
 #include "common/content/mobs/QcBossBarDefinition.h"
+#include "common/content/mobs/QcDragonDefinition.h"
+#include "common/content/mobs/QcGolemDefinition.h"
 #include "common/content/mobs/QcHydraDefinition.h"
+#include "common/content/mobs/QcMobAbilities.h"
 #include "common/content/mobs/QcMobDrinkDefinition.h"
+#include "common/content/mobs/QcMobHitbox.h"
+#include "common/content/mobs/QcMobJoint.h"
+#include "common/content/mobs/QcMobPart.h"
 #include "common/content/mobs/QcMobTraits.h"
+#include "common/content/mobs/QcRamDefinition.h"
+#include "common/content/mobs/QcShellDefinition.h"
 #include "common/core/QcCreatureKindId.h"
 #include "common/core/QcIdList.h"
-#include "common/core/QcVec3.h"
 #include "common/core/QcWorldConstants.h"
 #include "common/gameplay/QcStatusEffects.h"
+#include "common/geometry/QcVec3.h"
 
 #include <QList>
 #include <QString>
 
 #include <algorithm>
 #include <optional>
-
-/*! \brief One box of a mob's model, in metres relative to the mob's feet centre, facing north
-    (-Z). */
-struct QcMobPart
-{
-    /*! Lower corner of the box (\c {"from"}), below \c {to} on every axis. */
-    QcVec3 from;
-    /*! Upper corner of the box (\c {"to"}). */
-    QcVec3 to;
-    /*! Content name of the texture on the box (\c {"texture"}). */
-    QString texture;
-    /*! Tinted with a colour of the creature (QcTint::Collar: the collar of a tame one, decision
-        E-480); None for the texture as it is. */
-    QcTint tint = QcTint::None;
-    /*! Where the box moves while the creature sits (QcPose::Sitting): a sitting dog lowers its
-        back and folds its hind legs. */
-    QcVec3 sitOffset = {}; // NOLINT(readability-redundant-member-init): keeps aggregate initialisation warning-free
-    /*! A tentacle (decision E-974): it turns outwards about the middle of its top as a creature
-        that swims in pulses (QcPulseDefinition) glides, and back in as it pushes. */
-    bool tentacle = false;
-    /*! Shown only while the creature wears a saddle (\c {"saddled"}, QcMsg::Saddled, decision
-        E-1054). */
-    bool saddled = false;
-    /*! Shown only while the creature wears its armour (\c {"armour"}, QcMsg::Armoured, decision
-        E-1126; the charred hydra in its second phase and while it charges). */
-    bool armour = false;
-    /*! Degrees a second the box turns about the upright axis through the feet (\c {"spin"},
-        decision E-1056; negative: the other way), at most maxSpin either way. */
-    double spin = 0.0;
-    /*! The fastest \c {spin}. */
-    static constexpr double maxSpin = 720.0;
-};
-
-/*! \brief How a creature finds its way (decision E-423), from its data (\c {abilities}); the path
-    rules (QcPathRules::of) follow from it.
-
-    Server side only. */
-struct QcMobAbilities
-{
-    /*! How it climbs (\c {"climbs"}: none, ladders or walls). */
-    enum class Climbing : quint8 {
-        /*! Does not climb. */
-        None,
-        /*! Holds on to ladders and goes up and down along them. */
-        Ladders,
-        /*! Also up walls (spiders, stage 52); on paths like Ladders until then. */
-        Walls,
-    };
-
-    /*! Opens closed wooden doors and gates on its way (only the villager AI does so far). */
-    bool opensDoors = false;
-    /*! How it climbs. */
-    Climbing climbs = Climbing::None;
-    /*! Moves through water on its paths as freely as on land; a walker uses water only without a
-        dry way. */
-    bool swims = false;
-    /*! Drops deeper than the usual limit into deep water (QcPathRules::waterDrop). */
-    bool divesIntoWater = true;
-    /*! Stays under water (drowned, decision E-838): it sinks and walks on the bottom and swims
-        up only towards a target above it or at a wall, instead of keeping its head above the
-        surface. */
-    bool dives = false;
-
-    bool operator==(const QcMobAbilities &) const = default;
-};
-
-/*! \brief How a creature with the golem AI fights, is repaired and built (decision E-471), from its
-    data (\c {golem}).
-
-    Server side only. */
-struct QcGolemDefinition
-{
-    /*! Share of a blow's push it shrugs off (1: it stands firm). */
-    double knockbackResistance = 0.0;
-    /*! Its blows throw what they strike upwards this many times a blow's usual lift. */
-    double lift = 1.0;
-    /*! Played where a blow of it lands; empty for none. */
-    QString attackSound;
-    /*! Used on it (one of the held stack), \c {repairItem} heals \c {repairHealth} with
-        \c {repairSound}; an empty \c {repairItem}: it is not repaired. \qcshared */
-    QString repairItem;
-    double repairHealth = 25.0;
-    QString repairSound;
-    /*! Players build it from four blocks of \c {buildBody} in a T standing upright with
-        \c {buildHead} placed on the T's middle last (\c {"build": {"body", "head"}}); empty:
-        it is not built. \qcshared */
-    QString buildBody;
-    QString buildHead;
-
-    bool operator==(const QcGolemDefinition &) const = default;
-};
 
 /*! \brief Data definition of a creature: stats, behaviour, spawning, model and drops. */
 struct QcMobDefinition
@@ -157,7 +74,14 @@ struct QcMobDefinition
         guardians keep to the zone they guard and chase only players who come within
         \c {guardLeash} of it (only with \c {hostile}, decision E-594), the hydra flies with three
         heads and shoots skulls at whatever lives and is not undead (only with \c {hostile} and
-        \c {hydra}, decision E-1126). Server side only. */
+        \c {hydra}, decision E-1126), shells sit on a block, open and shoot at players they see
+        (only with \c {hostile}, \c {shell} and \c {archer}, decision E-1210), the dragon flies
+        through blocks in the phases of its fight (only with \c {hostile}, \c {flying} and
+        \c {dragon}, decision E-1231), crystals float where they are and heal it (only with
+        \c {flying} and \c {crystal}, decision E-1232), bees fly between flowers and their hive
+        and sting who angers them (only with \c {hover} and without \c {hostile}, decision
+        E-1280), rammers wander like passive ones, leap now and then and ram who comes near (only
+        with \c {ram} and without \c {hostile}, decision E-1506). Server side only. */
     enum class Ai : quint8 {
         Passive, // wanders and flees
         Hostile, // chases players
@@ -167,7 +91,12 @@ struct QcMobDefinition
         Golem, // guards villagers
         Guardian, // guards a zone
         Drifter, // drifts without paths; a hostile one shoots what it sees
-        Hydra // the three-headed boss: flies and shoots skulls
+        Hydra, // the three-headed boss: flies and shoots skulls
+        Shell, // sits in a shell, opens and shoots
+        Dragon, // the boss of the End: flies through blocks in phases
+        Crystal, // floats where it is and heals the dragon
+        Bee, // flies between flowers and its hive, stings when angry
+        Rammer // wanders, leaps and rams
     };
     /*! Its AI (\c {"ai"}); without the key: Villager for villagers, Hostile for hostile
         creatures, else Passive. */
@@ -200,6 +129,44 @@ struct QcMobDefinition
     std::optional<QcRideDefinition> ride;
     /*! The three-headed boss (\c {"hydra"}, Ai::Hydra, decision E-1125). */
     std::optional<QcHydraDefinition> hydra;
+    /*! How it rams (\c {"ram"}, Ai::Rammer) and leaps far (\c {"leap"}, decision E-1506).
+        Server side only. \qcshared */
+    std::optional<QcRamDefinition> ram;
+    std::optional<QcLeapDefinition> leap;
+    /*! The kind it is a variant of (\c {"variantOf"}, the screaming goat, decision E-1507). */
+    QcMobVariant variant;
+    /*! Damage it takes from frost (QcFrost, decision E-1505) at a time (\c {"frostDamage"},
+        0 to 20; 5 for creatures of fire, 0: it never freezes). Server side only. */
+    double frostDamage = 1.0;
+    /*! Treads on powder snow (\c {"treadsSnow"}, QcPhysics::Steering::treads, decision E-1505).
+        Server side only. */
+    bool treadsSnow = false;
+    /*! Its shell (\c {"shell"}, Ai::Shell, decision E-1210). Server side only. */
+    std::optional<QcShellDefinition> shell;
+    /*! The shade dragon's fight (\c {"dragon"}, Ai::Dragon, decision E-1231). Server side only. */
+    std::optional<QcDragonDefinition> dragon;
+    /*! A crystal that heals a dragon (\c {"crystal"}, Ai::Crystal, decision E-1232). Server side
+        only. */
+    std::optional<QcCrystalDefinition> crystal;
+    /*! The healing beam as the client draws it (decision E-1392): whether the kind heals dragons
+        (it has a \c {crystal}) and how far a dragon of the kind reaches for its crystals
+        (\c {dragon.crystalReach}; 0 for other kinds). Set with them, sent to the client.
+        \qcshared */
+    bool healsDragons = false;
+    double crystalReach = 0.0;
+    /*! The parts its hits land on (\c {"hitboxes"}, decision E-1230); empty: its box of
+        \c {width} and \c {height}, which stays its body for everything else. Sent to the
+        client for the crosshair. */
+    QList<QcMobHitbox> hitboxes;
+    /*! Kinds of creatures it hunts while no player angers it (\c {"hunts"}, a shadewalker's mites,
+        decision E-1213; only the neutral AI), and their kinds (QcContentRegistry::finish leaves
+        out unknown names with a warning). Server side only. \qcshared */
+    QStringList hunts;
+    QList<QcCreatureKindId> huntKinds;
+    /*! Seconds a creature of this kind lives unless it is kept (persistent or named;
+        \c {"lifeSeconds"}, the mite's 120 like the reference's 2400 ticks, decision E-1213); 0
+        for ever. Server side only. */
+    double lifeSeconds = 0.0;
     /*! Its boss bar (\c {"bossBar"}, decision E-1127); none for an ordinary creature. */
     std::optional<QcBossBarDefinition> bossBar;
     /*! What it falls apart into (\c {splits}, decision E-1055). Server side only. */
@@ -254,9 +221,17 @@ struct QcMobDefinition
     /*! Kinds of status effects that do nothing to it (spiders and the undead: poison; decision
         E-450). Server side only. */
     QStringList immuneTo;
+    /*! No status effect does anything to it (\c {"immuneToAllEffects"}, decision E-1236), those of
+        mods too, except the kinds named in \c {"effectExceptions"} (the shade dragon: invisibility
+        and the instant effects; its crystals none). Server side only. \qcshared */
+    bool immuneToAllEffects = false;
+    QStringList effectExceptions;
     /*! Instant health hurts it and instant damage heals it (\c {"undead"}, decision E-992;
         QcEffectDefinition::reversedOnUndead). Server side only. */
     bool undead = false;
+    /*! An arthropod (\c {"arthropod"}, decision E-1471): bane of arthropods hurts and slows it.
+        Server side only. */
+    bool arthropod = false;
     /*! Effects its blows give the player struck (a cave spider's poison), with their ticks.
         Server side only. */
     QList<QcStatusEffect> blowEffects;
@@ -314,6 +289,9 @@ struct QcMobDefinition
     QList<QcMobPart> parts;
     QString skeleton;
     QString outfit;
+    /*! The joints the boxes of \c {parts} turn with (\c {"joints"}, decision E-1237); a joint's
+        parent comes before it. */
+    QList<QcMobJoint> joints;
     /*! Skeleton mobs only: a cape on the back (an appearance of kind cape); empty for none. */
     QString cape;
     /*! Skeleton mobs that walk with their arms stretched forward (zombies). */
@@ -339,6 +317,10 @@ struct QcMobDefinition
     QString ambientSound;
     QString hurtSound;
     QString deathSound;
+    /*! The sound of each beat of its wings (\c {"flap"} in \c {"sounds"}, decision E-1394): the
+        client plays it as the beat of its jointed wings comes down, while it flies; empty for
+        none. Sent to the client. */
+    QString flapSound;
     /*! Flies (no gravity) and drifts a little above the ground. */
     bool flying = false;
     /*! Drawn at least this bright (0..15): glowing creatures. It lights nothing around them. */
@@ -352,6 +334,9 @@ struct QcMobDefinition
     QStringList spawnBiomes;
     /*! Only where its feet see the open sky (sky light 15: husks, strays; decision E-838). */
     bool spawnUnderSky = false;
+    /*! Only where no sky light reaches its feet (glow squids; decision E-1540). Server side
+        only. */
+    bool spawnWithoutSky = false;
     /*! In water instead of on dry ground: its feet in water above a solid block (drowned;
         decision E-838). Server side only. */
     bool spawnInWater = false;
@@ -385,6 +370,9 @@ struct QcMobDefinition
         bool darkness = false;
         /*! Only under the open sky (\c {"sky"}), as spawnUnderSky. */
         bool sky = false;
+        /*! Only where no sky light reaches the feet (\c {"noSky"}, decision E-1540), like the
+            original's test of the glow squid's raw brightness. */
+        bool noSky = false;
         /*! In water (\c {"water"}), as spawnInWater. */
         bool water = false;
         /*! On lava (\c {"lava"}), as spawnOnLava. */
@@ -396,7 +384,7 @@ struct QcMobDefinition
     QList<SpawnRule> spawnRules() const
     {
         QList<SpawnRule> rules{{spawnTime, spawnBlocks, spawnWeight, spawnsInCaves, maxSpawnLight, spawnChunkChance, spawnMaxY, spawnBiomes,
-                                 spawnInDarkness, spawnUnderSky, spawnInWater, spawnOnLava}};
+                                 spawnInDarkness, spawnUnderSky, spawnWithoutSky, spawnInWater, spawnOnLava}};
         rules.append(extraSpawns);
         return rules;
     }
@@ -411,6 +399,13 @@ struct QcMobDefinition
     /*! Returns whether creatures of the kind spawn as monsters (decision E-836): hostile ones
         that walk, hover or fly, not water or ambient creatures. */
     bool isMonster() const { return hostile && !aquatic && !ambient; }
+    /*! Returns whether the status effect \a effect (its full name) does nothing to it:
+        \c {immuneTo} names it, or \c {immuneToAllEffects} holds and \c {effectExceptions} does
+        not name it. */
+    [[nodiscard]] bool immuneToEffect(const QString &effect) const
+    {
+        return immuneTo.contains(effect) || (immuneToAllEffects && !effectExceptions.contains(effect));
+    }
     /*! Using \c {catchWith} on the creature turns one of those items into \c {catchItem} and
         removes it, with \c {catchSound} (\c {"catch": {"with", "item", "sound"}}; server side
         only). \qcshared */

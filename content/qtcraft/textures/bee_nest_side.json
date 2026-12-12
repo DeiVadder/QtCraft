@@ -1,0 +1,13 @@
+{
+    "name": "bee_nest_side",
+    "pattern": "hay_side",
+    "primary": "#d8a840",
+    "secondary": "#a07428",
+    "variation": 0.1,
+    "seed": 9806,
+    "material": {
+        "smoothness": 0.2,
+        "bump": 1.1,
+        "porosity": 0.6
+    }
+}

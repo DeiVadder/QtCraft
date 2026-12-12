@@ -4,7 +4,7 @@
 #include "common/blockrules/QcBlockRules.h"
 #include "fixtures/QcServerTestFixture.h"
 #include "server/entities/QcEntityChecks.h"
-#include "server/minecarts/QcMinecartMotion.h"
+#include "server/vehicles/QcMinecartMotion.h"
 
 #include <QElapsedTimer>
 

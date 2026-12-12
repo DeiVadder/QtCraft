@@ -1,0 +1,9 @@
+{
+    "name": "deepslate",
+    "input": "cobbled_deepslate",
+    "result": {
+        "item": "deepslate"
+    },
+    "seconds": 10,
+    "experience": 0.1
+}

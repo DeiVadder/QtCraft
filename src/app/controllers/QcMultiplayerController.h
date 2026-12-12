@@ -5,7 +5,7 @@
 
 #include "app/multiplayer/QcMultiplayerSettings.h"
 #include "app/multiplayer/QcPlayerList.h"
-#include "clientcore/network/QcNetworkClient.h"
+#include "clientcore/session/QcNetworkClient.h"
 #include "common/core/QcResult.h"
 #include "common/protocol/QcLoginMessages.h"
 

@@ -8,7 +8,8 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import QtCraft
 
-// The adventure guide as a tree (decision E-924), over the world: one tab per root, the
+// The adventure guide as a tree (decision E-924), over the world: the tabs of the content in a side
+// bar (decision E-1585; Ctrl+Tab and the pad's shoulders switch them), the
 // advancements from left to right with lines from parent to child (places from AdvancementTree), the
 // details of the one under the pointer or the focus beside the tree. The tree pans by dragging, the
 // wheel and the pad's right stick, and zooms with Ctrl and the wheel or + and -; the arrow keys and
@@ -121,13 +122,6 @@ Item {
         view.contentY = Math.max(0, Math.min(highestY, centreY * screen.zoom - view.height / 2));
     }
 
-    function switchTab(direction: int): bool {
-        if (!tree.stepTab(direction))
-            return false;
-        Qt.callLater(screen.focusNode, 0);
-        return true;
-    }
-
     // The pad: B closes, the shoulders switch the tab, the directions walk along the tree.
     function gamepadCommand(command: int): bool {
         switch (command) {
@@ -135,9 +129,8 @@ Item {
             closeRequested();
             return true;
         case GamepadMenuInput.Command.TabNext:
-            return switchTab(1);
         case GamepadMenuInput.Command.TabPrevious:
-            return switchTab(-1);
+            return tabList.takeCommand(command);
         case GamepadMenuInput.Command.Left:
             return step(-1, 0);
         case GamepadMenuInput.Command.Right:
@@ -206,13 +199,8 @@ Item {
                 Layout.fillWidth: true
                 spacing: Ui.space.m
 
-                Label {
+                TitleLabel {
                     text: qsTr("Advancements")
-                    color: Theme.text
-                    font.pixelSize: Ui.type.title
-                    font.bold: true
-                    Accessible.role: Accessible.Heading
-                    Accessible.name: text
                 }
                 Label {
                     Layout.fillWidth: true
@@ -231,19 +219,37 @@ Item {
                 }
             }
 
-            Segments {
-                Layout.fillWidth: true
-                visible: screen.tree.tabs.length > 1
-                label: qsTr("Tree")
-                model: screen.tree.tabs.map((tab, index) => ({ text: tab.title, value: index }))
-                currentValue: screen.tree.tab
-                onActivated: value => screen.switchTab(value - screen.tree.tab)
-            }
-
             RowLayout {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 spacing: Ui.space.m
+
+                // The tabs with the reached advancements of each; a click or the pad moves the
+                // list, the tree follows it.
+                NavList {
+                    id: tabList
+
+                    objectName: "advancementTabs"
+                    Layout.alignment: Qt.AlignTop
+                    // Its entries fill their width; the list itself keeps its own beside the tree.
+                    Layout.fillWidth: false
+                    Layout.preferredWidth: Ui.size.advancementTabs
+                    visible: screen.tree.tabs.length > 1
+                    entryName: "advancementTab"
+                    model: screen.tree.tabs.map(tab => tab.title)
+                    notes: screen.tree.tabs.map(tab => tab.note)
+                    icons: screen.tree.tabs.map(tab => ItemIcons.source(tab.icon, ItemIcons.generation))
+                    onCurrentIndexChanged: screen.tree.tab = currentIndex
+                    // Ctrl+Tab or the shoulders: the focus goes to the new tab's first root.
+                    onSwitched: Qt.callLater(screen.focusNode, 0)
+                }
+                // The list shows the chosen tab, also when it changes from elsewhere (a Binding:
+                // the list's own writes would break a plain binding).
+                Binding {
+                    target: tabList
+                    property: "currentIndex"
+                    value: screen.tree.tab
+                }
 
                 Rectangle {
                     Layout.fillWidth: true

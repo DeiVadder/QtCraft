@@ -14,8 +14,10 @@
         "shadewalkers",
         "cows_and_fish",
         "squids",
+        "glowsquids",
         "pets",
-        "limits"
+        "limits",
+        "goats"
     ],
     "related": [
         "zombie",
@@ -45,6 +47,9 @@
         "cod_bucket",
         "squid",
         "ink_sac",
+        "glow_squid",
+        "glow_ink_sac",
+        "glow_item_frame",
         "kjut",
         "kjut_child",
         "spark_gel",
@@ -66,6 +71,9 @@
         "ember_dust",
         "charred_skull",
         "saddle",
-        "fungus_on_a_stick"
+        "fungus_on_a_stick",
+        "goat",
+        "screaming_goat",
+        "goat_horn"
     ]
 }

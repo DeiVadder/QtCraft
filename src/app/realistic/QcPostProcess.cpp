@@ -14,7 +14,6 @@
 #include <utility>
 
 using namespace Qt::StringLiterals;
-using QcRenderPipelines::loadShader;
 
 namespace {
 
@@ -250,16 +249,9 @@ bool QcPostProcess::bindComposite(QRhi *rhi)
 
 bool QcPostProcess::createCompositePipeline(QRhi *rhi, QRhiRenderTarget *output)
 {
-    m_gpu.pipeline.reset(rhi->newGraphicsPipeline());
-    m_gpu.pipeline->setShaderStages({{QRhiShaderStage::Vertex, loadShader(u":/shaders/post.vert.qsb"_s, lcRenderer())},
-                                     {QRhiShaderStage::Fragment, loadShader(u":/shaders/composite.frag.qsb"_s, lcRenderer())}});
-    // No vertex buffer: the shader makes the triangle from the vertex index.
-    m_gpu.pipeline->setVertexInputLayout({});
-    m_gpu.pipeline->setShaderResourceBindings(m_gpu.bindings.get());
-    m_gpu.pipeline->setRenderPassDescriptor(output->renderPassDescriptor());
-    m_gpu.pipeline->setSampleCount(output->sampleCount());
-    if (!m_gpu.pipeline->create()) {
-        m_gpu.pipeline.reset();
+    m_gpu.pipeline = QcRenderPipelines::fullScreenPipeline(rhi, u":/shaders/composite.frag.qsb"_s, m_gpu.bindings.get(), output->renderPassDescriptor(),
+                                                           output->sampleCount());
+    if (!m_gpu.pipeline) {
         qCCritical(lcRenderer) << "Cannot create the composite pipeline";
         return false;
     }

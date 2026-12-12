@@ -10,6 +10,8 @@
 #include "server/gameplay/QcLineOfSight.h"
 #include "server/gameplay/QcServerInventory.h"
 
+using namespace Qt::StringLiterals;
+
 QcBlockDyeing::QcBlockDyeing(QcServerState &state, QcServerBlocks &blocks, QcServerSounds &sounds, QcServerInventory &inventory)
     : m_state(state)
     , m_blocks(blocks)
@@ -58,11 +60,26 @@ bool QcBlockDyeing::dyeSign(QcServerClient &client, QcBlockPos target, const QcI
     return true;
 }
 
+bool QcBlockDyeing::inkSign(QcServerClient &client, QcBlockPos target, const QcItemDefinition *held)
+{
+    QcSignTexts &signs = m_state.world().signs();
+    const QcSignTexts::Lines *lines = signs.at(target);
+    if (!held || held->signInk.isEmpty() || !lines || QcSignText::isEmpty(*lines) || !QcServerSigns(m_state).mayWrite(client, target)) {
+        return false;
+    }
+    const bool glowing = held->signInk == u"glow"_s;
+    if (signs.glowingAt(target) == glowing) {
+        return true;
+    }
+
+    signs.setGlowing(target, glowing);
+    useDye(client, target, m_state.content().block(m_state.world().blockAt(target).value_or(qcAirBlockId)));
+    return true;
+}
+
 void QcBlockDyeing::useDye(QcServerClient &client, QcBlockPos target, const QcBlockDefinition &block)
 {
     m_sounds.playBlock(block, QcBlockSoundAction::Place, target);
-    if (!client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-    }
+    client.consumeHeldItem();
     m_inventory.send(client);
 }

@@ -3,7 +3,8 @@
 
 #include "clientcore/music/QcMusicLibrary.h"
 
-#include "common/content/loader/QcContentPackLoader.h"
+#include "common/content/registry/QcContentNames.h"
+#include "common/content/registry/QcContentPackLoader.h"
 #include "common/content/registry/QcJsonFieldReader.h"
 
 #include <QDir>
@@ -35,12 +36,6 @@ QStringList jsonFilesIn(const QString &directory)
     return files;
 }
 
-// `name` with `packNamespace` when it has none of its own.
-QString qualified(const QString &name, const QString &packNamespace)
-{
-    return name.contains(u':') ? name : packNamespace + u':' + name;
-}
-
 } // namespace
 
 QcMusicLibrary QcMusicLibrary::load(const QStringList &packDirectories)
@@ -59,11 +54,11 @@ std::optional<QString> QcMusicLibrary::slotName(const QString &text, const QStri
             return text;
         }
     }
-    for (const char *prefix : {biomePrefix, dimensionPrefix}) {
+    for (const char *prefix : {biomePrefix, dimensionPrefix, bossPrefix}) {
         const QLatin1StringView start(prefix);
         const QString name = text.mid(start.size());
         if (text.startsWith(start) && !name.isEmpty() && !name.startsWith(u':') && !name.endsWith(u':')) {
-            return start + qualified(name, packNamespace);
+            return start + QcContentNames::withNamespace(name, packNamespace);
         }
     }
     return std::nullopt;
@@ -117,7 +112,7 @@ void QcMusicLibrary::readTrack(const QString &file, const QString &packNamespace
     QcJsonFieldReader reader{*json, u"music track %1"_s.arg(file), {}};
     reader.warnUnknownKeys({u"file", u"title", u"artist", u"licence", u"source", u"attribution", u"slots"});
     QcMusicTrack track;
-    track.id = qualified(info.completeBaseName(), packNamespace);
+    track.id = QcContentNames::withNamespace(info.completeBaseName(), packNamespace);
     track.path = info.dir().filePath(reader.string(u"file"_s, info.completeBaseName() + u".ogg"_s));
     track.title = reader.string(u"title"_s, info.completeBaseName());
     track.artist = reader.string(u"artist"_s);

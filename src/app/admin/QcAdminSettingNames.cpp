@@ -37,7 +37,7 @@ constexpr std::array<Name, 15> ruleNames{{
     {"explosionBlockDamage", QT_TRANSLATE_NOOP("QcAdminSettingNames", "Explosions damage blocks")},
 }};
 
-constexpr std::array<Name, 73> limitNames{{
+constexpr std::array<Name, 75> limitNames{{
     {"signalBudget", QT_TRANSLATE_NOOP("QcAdminSettingNames", "Signal work per tick")},
     {"signalScheduleReservePercent", QT_TRANSLATE_NOOP("QcAdminSettingNames", "Reserve for scheduled signal ticks")},
     {"signalWorkPerChange", QT_TRANSLATE_NOOP("QcAdminSettingNames", "Signal work per block change")},
@@ -100,6 +100,8 @@ constexpr std::array<Name, 73> limitNames{{
     {"forcedChunks", QT_TRANSLATE_NOOP("QcAdminSettingNames", "Force-loaded chunks")},
     {"chunkLoadersPerPlayer", QT_TRANSLATE_NOOP("QcAdminSettingNames", "Chunk loaders per player")},
     {"chunkLoaders", QT_TRANSLATE_NOOP("QcAdminSettingNames", "Chunk loaders")},
+    {"flightChunksPerTick", QT_TRANSLATE_NOOP("QcAdminSettingNames", "Chunks loaded for camera flights per tick")},
+    {"flightChunks", QT_TRANSLATE_NOOP("QcAdminSettingNames", "Chunks loaded for camera flights")},
     {"villages", QT_TRANSLATE_NOOP("QcAdminSettingNames", "Villages")},
     {"villageBeds", QT_TRANSLATE_NOOP("QcAdminSettingNames", "Beds per village")},
     {"villageWorkstations", QT_TRANSLATE_NOOP("QcAdminSettingNames", "Workstations per village")},

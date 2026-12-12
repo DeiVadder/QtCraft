@@ -1,0 +1,12 @@
+{
+    "name": "void_membrane",
+    "type": "shapeless",
+    "ingredients": [
+        "popped_chorus_fruit",
+        "void_dust"
+    ],
+    "result": {
+        "item": "void_membrane",
+        "count": 2
+    }
+}

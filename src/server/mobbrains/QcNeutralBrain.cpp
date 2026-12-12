@@ -71,6 +71,11 @@ QcPhysics::Steering QcNeutralBrain::think(QcCreature &mob, const QcMobDefinition
         target = QcBarterSight::foe(mob, definition, context, looks);
     }
     mob.chasing = target ? target->entityId : 0;
+    // Calm, it hunts the creatures of its kind's list (a shadewalker its mites, decision E-1213).
+    const QcCreature *hunted = target || definition.huntKinds.isEmpty() ? nullptr : prey(mob, definition, context, looks);
+    if (hunted) {
+        return strikeOrPursue(mob, definition, *hunted, context, mayPlan);
+    }
     if (!target) {
         carry(mob, definition, context, thinkTicks);
         const QcPhysics::Steering steering = wander(mob, definition, context, mayPlan);
@@ -91,6 +96,14 @@ QcPhysics::Steering QcNeutralBrain::think(QcCreature &mob, const QcMobDefinition
     const QcPhysics::Steering steering = chase(mob, definition, *target, context, mayPlan);
     mob.lastSpeed = steering.speed;
     return steering;
+}
+
+const QcCreature *QcNeutralBrain::prey(QcCreature &mob, const QcMobDefinition &definition, const Context &context, bool looks)
+{
+    return hunted(mob, definition, context, looks, [&](const QcCreature &other) {
+        return other.id != mob.id && !other.dormant && other.health > 0.0 && definition.huntKinds.contains(other.type)
+               && (other.motion.position - mob.motion.position).length() < definition.sightRange;
+    });
 }
 
 bool QcNeutralBrain::gazedAt(const QcMobManager::PlayerView &player, const QcVec3 &head, const QcGazeDefinition &gaze,

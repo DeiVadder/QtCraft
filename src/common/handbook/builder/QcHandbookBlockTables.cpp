@@ -87,6 +87,8 @@ QString signalNote(const QcHandbookContext &context, const QcSignalDefinition &s
         return ruleLabel(context, u"value.signal.tripwire"_s).arg(signal.pulseTicks);
     case QcSignalKind::Viewers:
         return ruleLabel(context, u"value.signal.viewers"_s).arg(QcSignalDefinition::maxPower);
+    case QcSignalKind::Rod:
+        return ruleLabel(context, u"value.signal.rod"_s).arg(power).arg(signal.pulseTicks);
     case QcSignalKind::None:
     case QcSignalKind::PistonHead:
         break;
@@ -109,6 +111,7 @@ int signalRole(QcSignalKind kind)
     case QcSignalKind::Hook:
     case QcSignalKind::Tripwire:
     case QcSignalKind::Viewers:
+    case QcSignalKind::Rod:
         return 0;
     case QcSignalKind::Dust:
     case QcSignalKind::Repeater:

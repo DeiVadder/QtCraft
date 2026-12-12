@@ -1,0 +1,23 @@
+{
+    "name": "mob.goat.ram_impact",
+    "volume": 0.9,
+    "variants": 2,
+    "pitchVariation": 0.1,
+    "layers": [
+        {
+            "wave": "noise",
+            "duration": 0.2,
+            "attack": 0.002,
+            "curve": 3.0,
+            "lowpass": 700
+        },
+        {
+            "wave": "sine",
+            "duration": 0.18,
+            "frequency": 110,
+            "endFrequency": 60,
+            "attack": 0.002,
+            "curve": 3.0
+        }
+    ]
+}

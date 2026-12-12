@@ -1,8 +1,8 @@
 {
     "name": "charcoal",
-    "pattern": "lump",
+    "pattern": "gem",
     "primary": "#3a302a",
-    "secondary": "#221c18",
+    "secondary": "#3a302a",
     "variation": 0.12,
     "seed": 404
 }

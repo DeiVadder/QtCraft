@@ -1,0 +1,15 @@
+{
+    "name": "lightning_rod",
+    "type": "shaped",
+    "pattern": [
+        "C",
+        "C",
+        "C"
+    ],
+    "key": {
+        "C": "copper_ingot"
+    },
+    "result": {
+        "item": "lightning_rod"
+    }
+}

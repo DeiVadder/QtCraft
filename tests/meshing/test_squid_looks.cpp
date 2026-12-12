@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "clientcore/effects/QcInkClouds.h"
 #include "clientcore/entitymeshes/QcEntityMesher.h"
 #include "clientcore/figures/QcSwimmerPose.h"
 #include "clientcore/session/QcClientEntity.h"
-#include "clientcore/session/QcInkClouds.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/content/registry/QcContentSerializer.h"
 #include "common/physics/QcPhysics.h"

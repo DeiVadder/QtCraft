@@ -57,7 +57,7 @@ void encode(QDataStream &stream, const QcMsg::EntitySpawn &m)
     }
     stream << m.name << m.position << m.yaw << m.health;
     writeStack(stream, m.item);
-    stream << m.appearance << m.pitch << m.flags << m.held << m.block;
+    stream << m.appearance << m.pitch << m.flags << m.held << m.heldGlints << m.block;
     writeEquipment(stream, m.equipment);
     if (m.kind == QcEntityKind::ArmourStand) {
         writeStandPose(stream, m.stand);
@@ -65,13 +65,19 @@ void encode(QDataStream &stream, const QcMsg::EntitySpawn &m)
     if (m.kind == QcEntityKind::Hanging) {
         writeHanging(stream, m.hanging);
     }
+    if (m.kind == QcEntityKind::Creature) {
+        stream << m.beamTarget.has_value();
+        if (m.beamTarget) {
+            writePos(stream, *m.beamTarget);
+        }
+    }
 }
 
 void encode(QDataStream &stream, const QcMsg::EntityMoves &m)
 {
     stream << m.timeMs << static_cast<quint32>(m.moves.size());
     for (const QcMsg::EntityMove &move : m.moves) {
-        stream << move.id << move.position << move.yaw << move.health << move.hurt << move.struck << move.pitch << move.flags << move.held;
+        stream << move.id << move.position << move.yaw << move.health << move.hurt << move.struck << move.pitch << move.flags << move.held << move.heldGlints;
     }
 }
 
@@ -84,6 +90,8 @@ void encode(QDataStream &stream, QcMsg::AttackEntity m)
 {
     stream << m.id;
 }
+
+void encode(QDataStream &, QcMsg::SwingArm) {}
 
 void encode(QDataStream &stream, QcMsg::UseEntity m)
 {
@@ -117,7 +125,7 @@ void encode(QDataStream &stream, QcMsg::UseEntity m)
     }
     m.appearance = std::move(*appearance);
 
-    stream >> m.pitch >> m.flags >> m.held >> m.block;
+    stream >> m.pitch >> m.flags >> m.held >> m.heldGlints >> m.block;
     m.equipment = readEquipment(stream);
     if (m.kind == QcEntityKind::ArmourStand) {
         m.stand = readStandPose(stream);
@@ -129,10 +137,17 @@ void encode(QDataStream &stream, QcMsg::UseEntity m)
         }
         m.hanging = *hanging;
     }
+    if (m.kind == QcEntityKind::Creature) {
+        bool beams = false;
+        stream >> beams;
+        if (beams) {
+            m.beamTarget = readPos(stream);
+        }
+    }
     if (!std::isfinite(m.pitch)) {
         return qcError(u"Non-finite entity data"_s);
     }
-    if (!isFinite(m.position) || !std::isfinite(m.yaw) || !std::isfinite(m.health)) {
+    if (!m.position.isFinite() || !std::isfinite(m.yaw) || !std::isfinite(m.health)) {
         return qcError(u"Non-finite entity data"_s);
     }
     return m;
@@ -149,8 +164,8 @@ void encode(QDataStream &stream, QcMsg::UseEntity m)
 
     for (quint32 i = 0; i < *count; ++i) {
         QcMsg::EntityMove move;
-        stream >> move.id >> move.position >> move.yaw >> move.health >> move.hurt >> move.struck >> move.pitch >> move.flags >> move.held;
-        if (!isFinite(move.position) || !std::isfinite(move.yaw) || !std::isfinite(move.health) || !std::isfinite(move.pitch)) {
+        stream >> move.id >> move.position >> move.yaw >> move.health >> move.hurt >> move.struck >> move.pitch >> move.flags >> move.held >> move.heldGlints;
+        if (!move.position.isFinite() || !std::isfinite(move.yaw) || !std::isfinite(move.health) || !std::isfinite(move.pitch)) {
             return qcError(u"Non-finite entity data"_s);
         }
         m.moves.append(move);
@@ -170,6 +185,11 @@ void encode(QDataStream &stream, QcMsg::UseEntity m)
     QcMsg::AttackEntity m;
     stream >> m.id;
     return m;
+}
+
+[[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::SwingArm>, QDataStream &)
+{
+    return QcMsg::SwingArm{};
 }
 
 [[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::UseEntity>, QDataStream &stream)

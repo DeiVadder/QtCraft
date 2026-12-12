@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/gameplay/QcInventory.h"
-#include "common/gameplay/QcSlotList.h"
+#include "common/inventory/QcInventory.h"
+#include "common/inventory/QcSlotList.h"
 #include "common/protocol/QcProtocolCodec.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/items/QcItemEntityManager.h"
-#include "server/storage/QcEntityCodec.h"
+#include "server/records/QcEntityCodec.h"
 #include "server/storage/QcItemDataCodec.h"
 #include "server/storage/QcLoadWarnings.h"
 #include "server/storage/QcSaveFile.h"
@@ -29,6 +29,15 @@ class TestItemData : public QObject
     QcItemId item(const char *name) const { return m_content->itemId(QString::fromLatin1(name)).value_or(qcNoItem); }
 
     QcItemStack named(const char *name, int count, const QString &text) const { return QcItemStack{item(name), count, 0}.withName(text); }
+
+    // A beehive taken with silk touch: honey and two bees, one with pollen and a name (decision
+    // E-1283).
+    QcItemStack hive() const
+    {
+        const QcHiveData data{.honeyLevel = 4,
+                              .bees = {{.pollen = true, .health = 7.5, .growUp = 30.0, .ticksInHive = 120, .minTicks = 2400, .name = u"Maja"_s}, {}}};
+        return QcItemStack{item("qtcraft:beehive"), 1, 0}.withHive(data);
+    }
 
     // A backpack-like stack: one stick holding `contents`.
     QcItemStack holding(QList<QcItemStack> contents) const { return QcItemStack{item("qtcraft:stick"), 1, 0}.withContents(std::move(contents)); }
@@ -201,7 +210,7 @@ private slots:
     {
         const QcItemStack map = QcItemStack{item("qtcraft:filled_map"), 2, 0}.withMapId(9);
         const QcItemStack full = holding({named("qtcraft:dirt", 3, u"Soil"_s), {}, map});
-        for (const QcItemStack &stack : {map, full, named("qtcraft:stone", 1, u"Ä name"_s), nested(QcItemData::maxDepth)}) {
+        for (const QcItemStack &stack : {map, full, named("qtcraft:stone", 1, u"Ä name"_s), nested(QcItemData::maxDepth), hive()}) {
             const std::optional<QcItemStack> read = fromWire(wire(stack));
             QVERIFY(read);
             QCOMPARE(*read, stack);
@@ -241,7 +250,7 @@ private slots:
     {
         const QcItemStack map = QcItemStack{item("qtcraft:filled_map"), 2, 0}.withMapId(9);
         const QcItemStack full = holding({named("qtcraft:dirt", 3, u"Soil"_s), {}, map});
-        for (const QcItemStack &stack : {map, full, named("qtcraft:stone", 1, u"Stein"_s), QcItemStack{item("qtcraft:dirt"), 4, 0}}) {
+        for (const QcItemStack &stack : {map, full, named("qtcraft:stone", 1, u"Stein"_s), QcItemStack{item("qtcraft:dirt"), 4, 0}, hive()}) {
             const std::optional<QcItemStack> read = fromSave(saved(stack));
             QVERIFY(read);
             QCOMPARE(*read, stack);

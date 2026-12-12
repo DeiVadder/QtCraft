@@ -1,0 +1,11 @@
+{
+    "name": "shade_dragon_tooth",
+    "pattern": "speckle",
+    "primary": "#d2ccd6",
+    "secondary": "#b3adb8",
+    "variation": 0.05,
+    "seed": 9119,
+    "hd": {
+        "pattern": "flow_bands"
+    }
+}

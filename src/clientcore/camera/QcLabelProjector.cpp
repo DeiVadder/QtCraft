@@ -4,7 +4,8 @@
 #include "clientcore/camera/QcLabelProjector.h"
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/physics/QcPhysics.h"
 
 #include <QMatrix4x4>
 #include <QVector4D>
@@ -61,7 +62,7 @@ private:
 [[nodiscard]] QList<Candidate> candidatesNear(const QHash<QcChunkPos, QList<QcWorldLabel>> &labels, const QcVec3 &eye)
 {
     Candidates candidates;
-    const QcChunkPos centre = QcBlockPos{static_cast<int>(std::floor(eye.x)), 0, static_cast<int>(std::floor(eye.z))}.chunk();
+    const QcChunkPos centre = QcPhysics::blockContaining(eye).chunk();
     const int radius = static_cast<int>(std::ceil(QcLabelProjector::headingReach / QcWorld::chunkSize)) + 1;
     for (int dx = -radius; dx <= radius; ++dx) {
         for (int dz = -radius; dz <= radius; ++dz) {
@@ -146,7 +147,7 @@ bool QcLabelProjector::isHidden(const QcBlockAccess &world, const QcVec3 &eye, c
     // hide it, glass, panes and leaves on the way do not, whatever lies behind them.
     const QcVec3 direction = toPoint * (1.0 / distance);
     const double end = distance - 0.3;
-    QcBlockPos cell{static_cast<int>(std::floor(eye.x)), static_cast<int>(std::floor(eye.y)), static_cast<int>(std::floor(eye.z))};
+    QcBlockPos cell = QcPhysics::blockContaining(eye);
     std::array<AxisWalk, 3> walks{axisWalk(eye.x, direction.x, cell.x), axisWalk(eye.y, direction.y, cell.y),
                                   axisWalk(eye.z, direction.z, cell.z)};
     for (double travelled = 0.0; travelled <= end;) {

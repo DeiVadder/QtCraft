@@ -5,13 +5,11 @@
 
 #include "common/world/QcChunk.h"
 #include "worldgen/generators/QcChunkFurnishing.h"
+#include "worldgen/generators/QcPlanCache.h"
 #include "worldgen/mineshafts/QcMineshaftBuilder.h"
 #include "worldgen/mineshafts/QcMineshaftPlanner.h"
 
-#include <QHash>
-
 #include <memory>
-#include <mutex>
 
 /*! \brief Builds the mine shafts of the terrain generator into its chunks (decision E-570): each
     chunk writes its own cells of the mine shaft of every region it overlaps (a mine shaft stays
@@ -52,15 +50,12 @@ public:
 private:
     // The loot seed of a chest or cart at a cell.
     quint64 lootSeed(QcBlockPos at) const;
-    // The chests, spawners and carts of a room from a structure in the chunk.
-    [[nodiscard]] static QcChunkFurnishing roomFurnishing(QcChunkPos pos, const QcMineshaftPlan::Room &room, quint64 seed);
 
     const QcTerrainGenerator &m_terrain;
     QcMineshaftPlanner m_planner;
     QcMineshaftBuilder m_builder;
     quint64 m_seed = 0;
-    // Every thread that generates or plans with this generator (the server's generation pool,
-    // headless tools) hands the plans to the others under this mutex.
-    mutable std::mutex m_mutex;
-    mutable QHash<qint64, std::shared_ptr<const QcMineshaftPlan>> m_plans;
+    // Regions whose plans are kept at most; beyond, the cache starts over.
+    static constexpr qsizetype cacheCapacity = 1024;
+    QcPlanCache<qint64, std::shared_ptr<const QcMineshaftPlan>> m_plans{cacheCapacity};
 };

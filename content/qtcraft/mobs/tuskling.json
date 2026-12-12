@@ -91,7 +91,11 @@
     "drops": [
         {
             "item": "golden_sword",
-            "chance": 0.085
+            "chance": 0.085,
+            "byPlayer": true,
+            "looting": {
+                "chancePerLevel": 0.01
+            }
         }
     ],
     "experience": 5

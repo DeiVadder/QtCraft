@@ -5,7 +5,7 @@
 #include "common/core/QcWorkerPool.h"
 #include "fixtures/QcTestUtil.h"
 #include "terrain/QcTerrainTestUtil.h"
-#include "worldgen/surface/QcSurfaceStructures.h"
+#include "worldgen/structures/QcSurfaceStructures.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
 #include <QJsonObject>
@@ -188,8 +188,23 @@ class TestTerrainGenerator : public QObject
 private:
     std::shared_ptr<const QcContentRegistry> m_base = QcTestUtil::loadContent();
 
+    // Whether a geode around the chunk `pos` holds the cell `at` (its hollow may lie deep down,
+    // decision E-1525).
+    static bool inGeode(const QcTerrainGenerator &generator, QcChunkPos pos, QcBlockPos at)
+    {
+        for (int dz = -1; dz <= 1; ++dz) {
+            for (int dx = -1; dx <= 1; ++dx) {
+                const std::optional<QcGeodes::Cells> cells = generator.geodes().geodeOf({pos.x + dx, pos.z + dz});
+                if (cells && cells->at(at) != QcGeodes::Cells::untouched) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     // Adds the counts of the generated chunk `pos`; returns the first air cell below the cave liquid
-    // level.
+    // level outside the geodes.
     QString countCaveFloor(const QcTerrainGenerator &generator, QcChunkPos pos, CaveFloorCounts &counts) const
     {
         const QcTerrainSettings &terrain = m_base->worldgen().terrainSettings();
@@ -214,7 +229,7 @@ private:
                 // Below the liquid level, caves hold lava and never air.
                 for (int y = 1; y <= terrain.caveLiquidLevel; ++y) {
                     const QcBlockId block = chunk->block(x, y, z);
-                    if (block == qcAirBlockId) {
+                    if (block == qcAirBlockId && !inGeode(generator, pos, {wx, y, wz})) {
                         return u"air at %1 %2 %3"_s.arg(wx).arg(y).arg(wz);
                     }
                     counts.deepLava += block == lava;
@@ -233,8 +248,11 @@ private:
         const QcBlockId lava = *m_base->blockId(u"qtcraft:lava"_s);
         const int liquidLevel = m_base->worldgen().terrainSettings().caveLiquidLevel;
         const QcBlockId bedrock = *m_base->blockId(u"qtcraft:bedrock"_s);
-        // Cobwebs grow into carved air like ores into stone.
+        // Cobwebs and glow lichen (decision E-1536) grow into carved air like ores into stone.
         const QcBlockId cobweb = *m_base->blockId(u"qtcraft:cobweb"_s);
+        const QcBlockId lichen = *m_base->blockId(u"qtcraft:glow_lichen"_s);
+        // From overworld version 4 on aquifers fill carved cells with water (decision E-1484).
+        const QcBlockId water = *m_base->blockId(u"qtcraft:water"_s);
         const int wx = chunk.pos().x * 16 + x;
         const int wz = chunk.pos().z * 16 + z;
         const QcTerrainGenerator::Column column = generator.column(wx, wz);
@@ -259,7 +277,7 @@ private:
             if (block == bedrock) {
                 continue;
             }
-            const bool carved = y <= liquidLevel ? block == lava : block == qcAirBlockId || block == cobweb;
+            const bool carved = y <= liquidLevel ? block == lava : block == qcAirBlockId || block == cobweb || block == water || m_base->isSameBlock(block, lichen);
             if (carved != generator.isCave(wx, y, wz)) {
                 return u"carved %1, isCave %2 at %3 %4 %5"_s.arg(static_cast<int>(carved)).arg(static_cast<int>(!carved)).arg(wx).arg(y).arg(wz);
             }
@@ -524,9 +542,11 @@ private slots:
         }
 
         // A small share of the ground opens into caves (about caveEntrances of the land at most).
+        // Since the mountain biomes of version 4 (decision E-1461) the land around the origin of
+        // seed 42 lies higher, above most caves: 0.0003 of the ground opens.
         const double share = static_cast<double>(counts.open) / counts.dry;
         qInfo("open ground %.4f, deep lava %d", share, counts.deepLava);
-        QVERIFY2(share > 0.0005 && share < terrain.caveEntrances / 4.0, qPrintable(QString::number(share)));
+        QVERIFY2(share > 0.0001 && share < terrain.caveEntrances / 4.0, qPrintable(QString::number(share)));
         QVERIFY(counts.deepLava > 1000 && counts.deepLava <= counts.deepCave);
 
         // Bedrock: solid at the bottom, thinning out to nothing above bedrockLayers.

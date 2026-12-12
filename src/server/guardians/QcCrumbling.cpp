@@ -3,6 +3,7 @@
 
 #include "server/guardians/QcCrumbling.h"
 
+#include "common/geometry/QcBlockFace.h"
 #include "common/physics/QcPhysics.h"
 #include "server/blocks/QcLiquidFlow.h"
 #include "server/blocks/QcServerBlocks.h"
@@ -152,7 +153,7 @@ void QcCrumbling::drop(QcBlockPos cell, QcBlockId block)
 
 QcBlockId QcCrumbling::headFacing(QcBlockId head, double yaw) const
 {
-    static const std::array<QString, 4> facings{u"north"_s, u"east"_s, u"south"_s, u"west"_s};
+    const std::array<QString, 4> &facings = qcHorizontalFaceNameStrings();
     const QcContentRegistry &content = m_state.content();
     if (content.property(head, u"facing"_s).isEmpty()) {
         return head;

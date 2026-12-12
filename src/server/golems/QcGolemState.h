@@ -14,8 +14,6 @@ struct QcGolemState
 {
     /*! Built by a player from blocks (QcGolemBuilding): it never attacks players. */
     bool playerBuilt = false;
-    /*! The creature it chases (entity id), 0 for none. */
-    quint32 prey = 0;
     /*! The player that hurt it (entity id). */
     quint32 angryAt = 0;
     /*! The world time its anger ends (QcGolemGrudges). */

@@ -3,13 +3,13 @@
 
 #include "common/handbook/builder/QcHandbookOverviewPages.h"
 
-#include "common/gameplay/QcArmour.h"
 #include "common/handbook/builder/QcHandbookContext.h"
 #include "common/handbook/builder/QcHandbookRecipes.h"
 #include "common/handbook/builder/QcHandbookText.h"
 #include "common/handbook/QcHandbook.h"
 #include "common/handbook/QcHandbookLinks.h"
 #include "common/handbook/QcLinkList.h"
+#include "common/inventory/QcArmour.h"
 
 #include <QHash>
 

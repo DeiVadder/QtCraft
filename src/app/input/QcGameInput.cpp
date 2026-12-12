@@ -316,7 +316,9 @@ double QcGameInput::flySpeed() const
 void QcGameInput::turn(QPointF delta)
 {
     if (!m_radial.isOpen()) {
-        m_parts.session->setIntent(QcMouseLook::apply(m_parts.session->intent(), delta, m_settings.mouseSensitivity(), m_settings.invertMouse()));
+        // Through a spyglass the look turns slower (decision E-1529).
+        const double scoped = m_parts.session->hand().scoping() ? QcClientSpyglass::lookFactor : 1.0;
+        m_parts.session->setIntent(QcMouseLook::apply(m_parts.session->intent(), delta, m_settings.mouseSensitivity() * scoped, m_settings.invertMouse()));
     } else if (m_radial.move(delta)) {
         emit radialChanged();
     }
@@ -356,10 +358,10 @@ bool QcGameInput::handleMouseMove(const QMouseEvent &mouse)
 
 bool QcGameInput::worldInput() const
 {
-    // Overlays (inventory, pause menu, chat), the handbook and the death screen are QML items that
-    // take keyboard and mouse themselves.
+    // Overlays (inventory, pause menu, chat), the handbook, the death screen and the credits are QML
+    // items that take keyboard and mouse themselves.
     return m_parts.session && m_screens.state.playing() && m_screens.state.inputEnabled() && m_screens.state.overlay() == QcScreenState::Overlay::None
-           && !m_screens.handbook.isOpen() && !m_parts.session->isDead();
+           && !m_screens.handbook.isOpen() && !m_parts.session->isDead() && !m_parts.session->creditsShown();
 }
 
 bool QcGameInput::worldFocused() const

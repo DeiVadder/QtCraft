@@ -1,0 +1,20 @@
+{
+    "name": "bane_of_arthropods",
+    "effect": "bane_of_arthropods",
+    "maxLevel": 5,
+    "weight": 5,
+    "items": [
+        "weapon",
+        "axe"
+    ],
+    "tableItems": [
+        "weapon"
+    ],
+    "conflicts": [
+        "sharpness",
+        "smite"
+    ],
+    "minPower": 5,
+    "powerPerLevel": 8,
+    "powerSpread": 20
+}

@@ -1,0 +1,12 @@
+{
+    "name": "yellow_shell_box_from_dye",
+    "type": "shapeless",
+    "ingredients": [
+        "#shell_boxes",
+        "yellow_dye"
+    ],
+    "keepsContents": true,
+    "result": {
+        "item": "yellow_shell_box"
+    }
+}

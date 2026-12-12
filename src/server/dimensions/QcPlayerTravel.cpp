@@ -3,6 +3,7 @@
 
 #include "server/dimensions/QcPlayerTravel.h"
 
+#include "common/physics/QcPhysics.h"
 #include "server/advancements/QcServerAdvancements.h"
 #include "server/chunks/QcChunkStreaming.h"
 #include "server/core/QcServerState.h"
@@ -33,7 +34,7 @@ void move(QcServerState &state, QcServerClient &player, QcServerDimension &dimen
         // The same block in another dimension is another place for the location criteria.
         player.advancements.checkedAt.reset();
     }
-    dimension.world().loadChunk(QcChunkStreaming::chunkOf(position));
+    dimension.world().loadChunk(QcPhysics::chunkContaining(position));
     player.motion.position = position;
     player.motion.velocity = {};
     player.previousPosition.reset();

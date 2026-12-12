@@ -4,8 +4,9 @@
 #include "common/content/registry/QcContentParser.h"
 #include "common/world/QcChunk.h"
 #include "fixtures/QcTestUtil.h"
+#include "terrain/QcRiverChainSurvey.h"
 #include "terrain/QcWaterTestUtil.h"
-#include "worldgen/terrain/QcRiverPieces.h"
+#include "worldgen/rivers/QcRiverPieces.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 #include "worldgen/villages/QcVillagePlan.h"
 
@@ -14,7 +15,6 @@
 #include <QJsonObject>
 #include <QMap>
 #include <QPoint>
-#include <QRandomGenerator>
 #include <QScopeGuard>
 #include <QSet>
 #include <QTest>
@@ -269,16 +269,7 @@ class TestRivers : public QObject
 private:
     std::shared_ptr<const QcContentRegistry> m_content = QcTestUtil::loadContent();
     // The random seed of this run besides the fixed ones (decision E-846): QC_TEST_SEED if set.
-    const qint64 m_randomSeed = randomSeed();
-
-    static qint64 randomSeed()
-    {
-        bool ok = false;
-        const qint64 fixed = qEnvironmentVariable("QC_TEST_SEED").toLongLong(&ok);
-        const qint64 seed = ok ? fixed : static_cast<qint64>(QRandomGenerator::global()->generate() & 0x7fffffff);
-        qInfo("random seed %lld (set QC_TEST_SEED to repeat)", seed);
-        return seed;
-    }
+    const qint64 m_randomSeed = QcTestUtil::randomSeed();
 
     [[nodiscard]] QcBlockId id(const QString &name) const { return m_content->blockId(name).value_or(qcAirBlockId); }
 
@@ -484,8 +475,9 @@ private slots:
         compareRivers(first, again, 6);
     }
 
-    // The river field tells where the water is (for later stages such as deltas): river columns lie
-    // inside the channel's width, and their water stands at the sea level over a solid bed.
+    // The river field tells where the water is (for later stages such as deltas): river columns on
+    // land a block over the sea level lie inside the channel's width, and their water stands at the
+    // sea level over a solid bed.
     void riverColumnsHoldWaterAtTheSeaLevel()
     {
         const QcTerrainGenerator &generator = generatorFor(7);
@@ -494,8 +486,13 @@ private slots:
         for (const auto &[x, z] : rivers) {
             const QcTerrainColumn column = generator.column(x, z);
             const QcRiverField::Sample river = generator.riverAt(x, z);
-            QVERIFY2(river.distance < river.halfWidth + 1.0,
-                     qPrintable(u"%1 %2: %3 of %4"_s.arg(x).arg(z).arg(river.distance).arg(river.halfWidth)));
+            // Land less than a block over the sea level before the river, such as a low valley floor
+            // (decision E-1440): the bank's smooth blend with the land (E-840) lowers it by up to
+            // half a block and puts water up to three blocks beside the channel.
+            if (generator.landHeightAt(x, z) >= generator.seaLevel() + 1.0) {
+                QVERIFY2(river.distance < river.halfWidth + 1.0,
+                         qPrintable(u"%1 %2: %3 of %4"_s.arg(x).arg(z).arg(river.distance).arg(river.halfWidth)));
+            }
             QVERIFY(column.height < generator.seaLevel());
 
             const QcBlockPos bed{x, column.height - 1, z};
@@ -687,6 +684,33 @@ private slots:
         const double humid = static_cast<double>(climates.humidRiver) / static_cast<double>(std::max<qint64>(1, climates.humidLand));
         qInfo("all seeds: dry %.4f of %lld, humid %.4f of %lld", dry, climates.dryLand, humid, climates.humidLand);
         QVERIFY2(dry < 0.5 * humid, qPrintable(u"dry %1, humid %2"_s.arg(dry).arg(humid)));
+    }
+
+    // Mountain chains give way to rivers along them, crossings keep their gorge (decision E-1440):
+    // little of the river line runs along a chain inside the mountain biome, and only in short
+    // stretches; crossings stay, cut deep into the chain; the valleys are not dry and lie low.
+    // Measured on 6144 x 6144 blocks round the origin (11 seeds, version 3 on 14; decision E-1440): along 1.1-3.0 %
+    // of the line (version 3: 6.2-12.4 %), longest stretch along 68-268 blocks (296-1056), across
+    // 5.4-9.0 %, gorge 25.6-29.3, dry valley land 2.2-4.3 %, valley at 96 blocks +6.6 to +9.7
+    // (version 3: -7.8 to -0.3).
+    void riversAvoidChainAxes()
+    {
+        for (const qint64 seed : {qint64{7}, qint64{42}, qint64{1234}, qint64{1034578912}, m_randomSeed}) {
+            const auto release = releaseOneOff(seed);
+            const QcRiverChainSurvey survey(generatorFor(seed), QcRiverField(static_cast<quint64>(seed)), 3072, 4);
+            const QcRiverChainNumbers numbers = survey.numbers();
+            qInfo("seed %lld: line %lld, in mountains %lld; lengthwise %.4f, crossing %.4f, longest lengthwise %.0f, gorge %.1f, "
+                  "dry valley %.4f, valley at 96 %.1f",
+                  seed, numbers.line, numbers.inMountains, numbers.lengthwise, numbers.crossing, numbers.longestLengthwise, numbers.gorge,
+                  numbers.dryValley, numbers.valley96);
+            const QString where = u"seed %1"_s.arg(seed);
+            QVERIFY2(numbers.lengthwise < 0.04, qPrintable(where));
+            QVERIFY2(numbers.longestLengthwise < 500.0, qPrintable(where));
+            QVERIFY2(numbers.crossing > 0.03, qPrintable(where));
+            QVERIFY2(numbers.gorge > 20.0, qPrintable(where));
+            QVERIFY2(numbers.dryValley < 0.06, qPrintable(where));
+            QVERIFY2(numbers.valley96 > 3.0, qPrintable(where));
+        }
     }
 
     // Generator version 1 builds pieces longer than 2400 blocks, version 2 closes those up to 4800

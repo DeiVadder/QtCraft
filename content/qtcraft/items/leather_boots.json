@@ -21,5 +21,9 @@
             }
         ]
     },
-    "dispense": "equip"
+    "dispense": "equip",
+    "tags": [
+        "wards_off_frost",
+        "treads_powder_snow"
+    ]
 }

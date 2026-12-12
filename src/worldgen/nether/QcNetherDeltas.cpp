@@ -32,6 +32,7 @@ int squareOf(int value, int width)
 QcNetherDeltas::QcNetherDeltas(const QcNetherDefinitions &definitions, const QcNetherTerrain &terrain)
     : m_definitions(definitions)
     , m_terrain(terrain)
+    , m_columns(definitions, terrain)
 {
 }
 
@@ -40,13 +41,14 @@ bool QcNetherDeltas::holdsLiquid(const QcChunk &chunk, QcBlockPos local) const
     if (local.x >= 0 && local.x < QcWorld::chunkSize && local.z >= 0 && local.z < QcWorld::chunkSize) {
         return chunk.block(local.x, local.y, local.z) != qcAirBlockId;
     }
-    return m_terrain.isSolid(chunk.pos().x * QcWorld::chunkSize + local.x, local.y, chunk.pos().z * QcWorld::chunkSize + local.z);
+    const QcBlockPos world = chunk.worldCell(local);
+    return m_terrain.isSolid(world.x, world.y, world.z);
 }
 
 void QcNetherDeltas::rockColumn(QcChunk &chunk, const QcNetherDefinitions::Biome &biome, int localX, int localZ) const
 {
-    const int worldX = chunk.pos().x * QcWorld::chunkSize + localX;
-    const int worldZ = chunk.pos().z * QcWorld::chunkSize + localZ;
+    const int worldX = chunk.pos().blockX() + localX;
+    const int worldZ = chunk.pos().blockZ() + localZ;
     const int wave = static_cast<int>(bandWave * (1.0 + m_definitions.bandNoise.fractal2(worldX / bandScale, worldZ / bandScale, 2)));
     for (int y = 1; y < m_definitions.settings.roof; ++y) {
         if (chunk.block(localX, y, localZ) == m_definitions.filler) {
@@ -58,8 +60,8 @@ void QcNetherDeltas::rockColumn(QcChunk &chunk, const QcNetherDefinitions::Biome
 
 void QcNetherDeltas::poolColumn(QcChunk &chunk, const QcNetherDefinitions::Pool &pool, int localX, int localZ) const
 {
-    const int worldX = chunk.pos().x * QcWorld::chunkSize + localX;
-    const int worldZ = chunk.pos().z * QcWorld::chunkSize + localZ;
+    const int worldX = chunk.pos().blockX() + localX;
+    const int worldZ = chunk.pos().blockZ() + localZ;
     const double value = pool.noise.fractal2(worldX / pool.scale, worldZ / pool.scale, 2);
     if (value <= pool.threshold - pool.rimBand) {
         return;
@@ -80,8 +82,8 @@ void QcNetherDeltas::poolColumn(QcChunk &chunk, const QcNetherDefinitions::Pool 
 
 void QcNetherDeltas::pillarColumn(QcChunk &chunk, const QcNetherDefinitions::Pillar &pillar, int localX, int localZ) const
 {
-    const int worldX = chunk.pos().x * QcWorld::chunkSize + localX;
-    const int worldZ = chunk.pos().z * QcWorld::chunkSize + localZ;
+    const int worldX = chunk.pos().blockX() + localX;
+    const int worldZ = chunk.pos().blockZ() + localZ;
     const double strength = pillar.noise.fractal2(worldX / pillar.scale, worldZ / pillar.scale, 2) - pillar.threshold;
     if (strength <= 0.0) {
         return;
@@ -115,10 +117,10 @@ void QcNetherDeltas::pillarColumn(QcChunk &chunk, const QcNetherDefinitions::Pil
     }
 }
 
-void QcNetherDeltas::shapeColumn(QcChunk &chunk, int localX, int localZ) const
+void QcNetherDeltas::shapeColumn(QcChunk &chunk, int localX, int localZ, int version) const
 {
-    const int worldX = chunk.pos().x * QcWorld::chunkSize + localX;
-    const int worldZ = chunk.pos().z * QcWorld::chunkSize + localZ;
+    const int worldX = chunk.pos().blockX() + localX;
+    const int worldZ = chunk.pos().blockZ() + localZ;
     const QcNetherDefinitions::Biome &biome = m_definitions.biomes[m_terrain.biomeAt(worldX, worldZ)];
     if (biome.rock != qcAirBlockId) {
         rockColumn(chunk, biome, localX, localZ);
@@ -129,17 +131,25 @@ void QcNetherDeltas::shapeColumn(QcChunk &chunk, int localX, int localZ) const
         }
     }
     for (const QcNetherDefinitions::Pillar &pillar : m_definitions.pillars) {
-        if (pillar.biomes.contains(biome.name)) {
+        const bool built = pillar.lastVersion == 0 || version <= pillar.lastVersion;
+        if (built && pillar.biomes.contains(biome.name)) {
             pillarColumn(chunk, pillar, localX, localZ);
         }
     }
 }
 
-void QcNetherDeltas::shape(QcChunk &chunk) const
+void QcNetherDeltas::shape(QcChunk &chunk, int version) const
 {
     for (int z = 0; z < QcWorld::chunkSize; ++z) {
         for (int x = 0; x < QcWorld::chunkSize; ++x) {
-            shapeColumn(chunk, x, z);
+            shapeColumn(chunk, x, z, version);
         }
+    }
+}
+
+void QcNetherDeltas::buildColumns(QcChunk &chunk, int version) const
+{
+    if (version >= QcNetherColumns::firstVersion) {
+        m_columns.build(chunk);
     }
 }

@@ -6,6 +6,7 @@
 #include "clientcore/control/QcControlArguments.h"
 #include "clientcore/session/QcClientSession.h"
 #include "clientcore/sound/QcSoundSpatial.h"
+#include "common/blockrules/QcBlockRules.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/physics/QcPhysics.h"
 #include "common/world/QcDayCycle.h"
@@ -130,7 +131,7 @@ std::optional<QJsonObject> QcControlReports::targetJson() const
     return QJsonObject{{u"x"_s, target->block.x},
                        {u"y"_s, target->block.y},
                        {u"z"_s, target->block.z},
-                       {u"face"_s, QcControlArguments::faceName(target->face)},
+                       {u"face"_s, QcBlockRules::faceName(target->face)},
                        {u"block"_s, block ? m_session.content()->block(*block).name : QString()}};
 }
 

@@ -1,0 +1,9 @@
+{
+    "name": "popped_chorus_fruit",
+    "input": "chorus_fruit",
+    "result": {
+        "item": "popped_chorus_fruit"
+    },
+    "seconds": 10,
+    "experience": 0.1
+}

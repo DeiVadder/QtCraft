@@ -5,12 +5,14 @@
 
 #include "common/content/blocks/QcBlockDefinition.h"
 #include "common/content/items/QcItemDefinition.h"
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcChunkPos.h"
 #include "common/core/QcCreatureKindId.h"
-#include "common/core/QcVec3.h"
 #include "common/gameplay/QcStatusEffects.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcChunkPos.h"
+#include "common/geometry/QcVec3.h"
 #include "server/animals/QcBarterState.h"
+#include "server/bees/QcBeeState.h"
+#include "server/bosses/QcDragonState.h"
 #include "server/entities/QcEntityComponent.h"
 #include "server/mobbrains/QcTameState.h"
 #include "server/villages/QcVillager.h"
@@ -61,6 +63,12 @@ struct Stored
     /*! The ticks a summoned charred hydra still charges (QcHydraState::chargeTicks, decision
         E-1126); 0 for none. */
     qint32 hydraCharge = 0;
+    /*! Horns a goat lost (QcCreature::hornsLost, decision E-1506), 0 to 2. */
+    quint8 hornsLost = 0;
+    /*! The phase of a shade dragon and the ticks in it (QcDragonState, decision E-1262): a dragon
+        saved while it dies dies on; the other phases start afresh. \qcshared */
+    QcDragonPhase dragonPhase = QcDragonPhase::Circling;
+    qint32 dragonTicks = 0;
     /*! The block it carries, whether it is kept only for that block and whether it stays in its
         enclosure (decision E-460). \qcshared */
     QcBlockId carried = qcAirBlockId;
@@ -82,6 +90,9 @@ struct Stored
     /*! What it holds and looks at when it barters (QcCreature::barter, decision E-1081); none
         when it holds nothing. */
     std::optional<QcBarterState> barter = {}; // NOLINT(readability-redundant-member-init): keeps aggregate initialisation warning-free
+    /*! A bee's hive, pollen and sting (QcCreature::bee, decision E-1281); none for other
+        creatures. */
+    std::optional<QcBeeRecord> bee = {}; // NOLINT(readability-redundant-member-init): keeps aggregate initialisation warning-free
 
     bool operator==(const Stored &) const = default;
 };
@@ -176,6 +187,8 @@ struct PlayerHit
     /*! Entity id of the creature that struck (0: unknown); the player's pets turn on it
         (decision E-480). */
     quint32 mob = 0;
+    /*! Times a blow's usual push (a goat's ram, decision E-1506). */
+    double push = 1.0;
 };
 
 /*! \brief A blow of one creature at another (a golem at a hostile creature, decision E-471; a pet
@@ -192,6 +205,8 @@ struct CreatureHit
     QcVec3 from;
     /*! Times a blow's usual lift (PlayerHit::lift). */
     double lift = 1.0;
+    /*! Times a blow's usual push (PlayerHit::push). */
+    double knockback = 1.0;
 };
 
 } // namespace QcMobExchange

@@ -7,18 +7,20 @@
 // Part of the QcMessage variant (QcMessages.h).
 
 #include "common/content/mobs/QcAppearance.h"
-#include "common/core/QcBlockPos.h"
 #include "common/gameplay/QcAdventureRules.h"
-#include "common/gameplay/QcEquipment.h"
 #include "common/gameplay/QcGameMode.h"
-#include "common/gameplay/QcItemStack.h"
 #include "common/gameplay/QcStatusEffects.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/inventory/QcEquipment.h"
+#include "common/inventory/QcItemStack.h"
 #include "common/physics/QcBoatMotion.h"
 #include "common/physics/QcEntityMotion.h"
 #include "common/physics/QcPlayerInput.h"
 
 #include <QList>
 #include <QString>
+
+#include <optional>
 
 namespace QcMsg {
 
@@ -27,6 +29,18 @@ struct PlayerInput
 {
     /*! The input of the tick, with its sequence number. */
     QcPlayerInput input;
+};
+
+/*! \brief The camera flight of the player in PlayerState (decisions E-1292, E-1296): how many of
+    his /flight starts the server handled, accepted or refused (a client that asked for one sees
+    the count grow and whether a flight came of it), and the track's seconds at this state while
+    a flight moves him (none otherwise); the client plays its track by them. \qcfields */
+struct FlightStatus
+{
+    quint32 starts = 0;
+    std::optional<double> seconds;
+
+    bool operator==(const FlightStatus &) const = default;
 };
 
 /*! \brief Server -> client: authoritative state of the receiving player.
@@ -50,6 +64,8 @@ struct PlayerState
     /*! The server knows the player to draw a launcher (decision E-986). False after an input the
         client sent as drawing: the server refused the draw or ended it, the client lets go. */
     bool usingItem = false;
+    /*! The camera flight that moves the player (see the struct). */
+    FlightStatus flight = {}; // NOLINT(readability-redundant-member-init): keeps aggregate initialisation warning-free
 };
 
 /*! \brief Client -> server: the player selected another hotbar slot. */
@@ -188,7 +204,8 @@ struct PlayerHealth
     quint16 movementEpoch = 0;
 };
 
-/*! \brief Client -> server: leave the death screen. */
+/*! \brief Client -> server: leave the death screen, or, after QcMsg::Credits, the credits
+    (decision E-1265; the role model's \c {PERFORM_RESPAWN} serves both). */
 struct Respawn
 {
 };
@@ -225,6 +242,15 @@ struct PlayerAir
     qint32 maxAir = 0;
     /*! Whether the player's eyes are under water. */
     bool submerged = false;
+};
+
+/*! \brief Server -> client: how frozen the receiving player is (decision E-1505), in game ticks
+    (QcFrost), sent only when it changes; the HUD shows a rim of ice. */
+struct PlayerFrost
+{
+    /*! The frost and the frost of a full freeze, in game ticks. \qcshared */
+    qint32 frost = 0;
+    qint32 fullFrost = 0;
 };
 
 /*! \brief Server -> client: the receiving player's experience (decision E-398): his level and

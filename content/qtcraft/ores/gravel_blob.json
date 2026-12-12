@@ -1,0 +1,11 @@
+{
+    "name": "gravel_blob",
+    "replaces": "stone",
+    "block": "gravel",
+    "deepslateBlock": "gravel",
+    "minY": 1,
+    "maxY": 255,
+    "veinsPerChunk": 9,
+    "veinSize": 33,
+    "firstVersion": 4
+}

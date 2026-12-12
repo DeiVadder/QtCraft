@@ -3,9 +3,9 @@
 
 #pragma once
 
-#include "common/core/QcBlockPos.h"
 #include "common/core/QcCreatureKindId.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcVec3.h"
 #include "server/explosions/QcBlastBlocks.h"
 #include "server/explosions/QcBlastBodies.h"
 #include "server/explosions/QcBlastTable.h"
@@ -81,6 +81,10 @@ public:
         \c false when the cell holds no explosive, its chunk is not loaded or the table of lit
         explosives is full. */
     bool light(QcBlockPos pos, std::optional<int> fuse = std::nullopt);
+    /*! Shows the flash and smoke of an explosion of \a power at \a centre to the playing clients
+        of the current dimension of \a state within viewDistance, without sound or effect (also
+        the shade dragon's bursts and broken walls, decisions E-1262, E-1263). */
+    static void show(const QcServerState &state, const QcVec3 &centre, float power);
     /*! Sets off \a blast now (tests, commands and later creatures; lit explosives go through
         tick()). */
     void explode(const Blast &blast);

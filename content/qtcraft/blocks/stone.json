@@ -12,5 +12,9 @@
     ],
     "textures": {
         "all": "stone"
-    }
+    },
+    "silkTouch": true,
+    "tags": [
+        "snaps_goat_horn"
+    ]
 }

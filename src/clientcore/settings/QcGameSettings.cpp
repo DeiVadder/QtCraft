@@ -81,9 +81,9 @@ QcKeyBindings loadKeys(const QSettings &file)
 
 } // namespace
 
-int QcGameSettings::clampViewDistance(int chunks)
+int QcGameSettings::clampViewDistance(int chunks, bool extreme)
 {
-    return std::clamp(chunks, minViewDistance, maxViewDistance);
+    return std::clamp(chunks, minViewDistance, QcViewDistance::longestFor(extreme));
 }
 
 double QcGameSettings::clampFieldOfView(double degrees)
@@ -134,8 +134,9 @@ QcGameSettings QcGameSettings::load(const QString &path)
 
     QSettings file(path, QSettings::IniFormat);
     bool ok = false;
+    settings.extremeViewDistance = file.value(u"extremeViewDistance"_s, false).toBool();
     const int view = file.value(u"viewDistance"_s).toInt(&ok);
-    settings.viewDistance = ok ? clampViewDistance(view) : defaultViewDistance;
+    settings.viewDistance = ok ? clampViewDistance(view, settings.extremeViewDistance) : defaultViewDistance;
     const double fov = file.value(u"fieldOfView"_s).toDouble(&ok);
     settings.fieldOfView = ok ? clampFieldOfView(fov) : defaultFieldOfView;
     const double fovEffects = file.value(u"fovEffects"_s).toDouble(&ok);
@@ -147,6 +148,7 @@ QcGameSettings QcGameSettings::load(const QString &path)
     settings.showLabels = file.value(u"showLabels"_s, true).toBool();
     settings.photoHidesHand = file.value(u"photoHidesHand"_s, true).toBool();
     settings.pauseOnFocusLoss = file.value(u"pauseOnFocusLoss"_s, false).toBool();
+    settings.menuFlight = file.value(u"menuFlight"_s, true).toBool();
     settings.cameraShake = file.value(u"cameraShake"_s, true).toBool();
     settings.language = cleanLanguage(file.value(u"language"_s).toString());
     settings.cameraMode = QcViewCamera::fromName(file.value(u"cameraMode"_s).toString()).value_or(QcCameraMode::FirstPerson);
@@ -173,6 +175,7 @@ QcStatus QcGameSettings::save(const QString &path) const
 
     QSettings file(path, QSettings::IniFormat);
     file.setValue(u"viewDistance"_s, viewDistance);
+    file.setValue(u"extremeViewDistance"_s, extremeViewDistance);
     file.setValue(u"fieldOfView"_s, fieldOfView);
     file.setValue(u"fovEffects"_s, fovEffects);
     file.setValue(u"mouseSensitivity"_s, mouseSensitivity);
@@ -181,6 +184,7 @@ QcStatus QcGameSettings::save(const QString &path) const
     file.setValue(u"showLabels"_s, showLabels);
     file.setValue(u"photoHidesHand"_s, photoHidesHand);
     file.setValue(u"pauseOnFocusLoss"_s, pauseOnFocusLoss);
+    file.setValue(u"menuFlight"_s, menuFlight);
     file.setValue(u"cameraShake"_s, cameraShake);
     file.setValue(u"language"_s, language);
     file.setValue(u"cameraMode"_s, QString::fromLatin1(QcViewCamera::name(cameraMode)));

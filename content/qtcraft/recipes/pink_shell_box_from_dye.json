@@ -1,0 +1,12 @@
+{
+    "name": "pink_shell_box_from_dye",
+    "type": "shapeless",
+    "ingredients": [
+        "#shell_boxes",
+        "pink_dye"
+    ],
+    "keepsContents": true,
+    "result": {
+        "item": "pink_shell_box"
+    }
+}

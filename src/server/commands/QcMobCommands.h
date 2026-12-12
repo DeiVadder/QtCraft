@@ -14,7 +14,9 @@ class QcServerState;
 
     `noai <on|off>` takes its mind away or gives it back (QcCreature::noAi); a creature without a
     mind is kept with the world (QcMobManager::keep) so it stays as it was left, and stays kept
-    when its mind comes back. */
+    when its mind comes back. A creature's kind (\c {shade_dragon}) names the nearest one of it
+    at any distance. `kill` kills it with a blow of the player, without loot; a shade dragon dies
+    as in its fight (decision E-1262). */
 class QcMobCommands
 {
 public:
@@ -31,6 +33,7 @@ public:
 
 private:
     void mob(const QcCommandContext &context);
+    void kill(const QcCommandContext &context, const QcCreature &creature);
     QcCreature *target(const QcServerClient &client, const QString &word) const;
     QcCreature *inView(const QcServerClient &client) const;
 

@@ -1,10 +1,11 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "common/content/registry/QcContentParser.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/protocol/QcStreamLimits.h"
+#include "fixtures/QcTestFiles.h"
 #include "fixtures/QcTestUtil.h"
 #include "worlds/QcModLoader.h"
 
@@ -23,19 +24,6 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
-void writeText(const QString &path, const QByteArray &text)
-{
-    QDir().mkpath(QFileInfo(path).path());
-    QFile file(path);
-    QVERIFY(file.open(QIODevice::WriteOnly));
-    file.write(text);
-}
-
-void writeJson(const QString &path, const QJsonObject &object)
-{
-    writeText(path, QJsonDocument(object).toJson());
-}
-
 // A language file with `count` entries "<prefix><i>": "x" (written as text: QJsonObject::insert is
 // linear in the size).
 void writeEntries(const QString &path, const QByteArray &prefix, qsizetype count)
@@ -45,12 +33,12 @@ void writeEntries(const QString &path, const QByteArray &prefix, qsizetype count
         text += (i == 0 ? "\"" : ",\"") + prefix + QByteArray::number(i) + "\":\"x\"";
     }
     text += '}';
-    writeText(path, text);
+    QcTestFiles::writeFile(path, text);
 }
 
 void writeManifest(const QString &directory, const QString &id)
 {
-    writeJson(directory + u"/pack.json"_s, {{u"id"_s, id}, {u"version"_s, u"1"_s}});
+    QcTestFiles::writeJson(directory + u"/pack.json"_s, {{u"id"_s, id}, {u"version"_s, u"1"_s}});
 }
 
 const QcModStatus *find(const QList<QcModStatus> &mods, const QString &id)
@@ -155,7 +143,7 @@ private slots:
             writeEntries(mod + u"/lang/l%1.json"_s.arg(file), "k", perFile);
         }
         // Overriding keys that exist adds nothing and always fits.
-        writeJson(mod + u"/lang/en.json"_s, {{u"block.qtcraft.stone"_s, u"Rock"_s}});
+        QcTestFiles::writeJson(mod + u"/lang/en.json"_s, {{u"block.qtcraft.stone"_s, u"Rock"_s}});
 
         const QcModLoader::Loaded loaded = QcModLoader::load(dir.path());
         QVERIFY(loaded.has_value());
@@ -182,7 +170,7 @@ private slots:
         QTemporaryDir dir;
         const QString mod = dir.filePath(u"pillars"_s);
         writeManifest(mod, u"pillars"_s);
-        writeJson(mod + u"/parts/pillar.json"_s,
+        QcTestFiles::writeJson(mod + u"/parts/pillar.json"_s,
                   {{u"name"_s, u"pillar"_s},
                    {u"kinds"_s, QJsonArray{u"stone"_s}},
                    {u"block"_s, QJsonObject{{u"shape"_s, u"slab"_s}}},

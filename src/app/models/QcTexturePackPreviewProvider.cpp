@@ -3,6 +3,8 @@
 
 #include "app/models/QcTexturePackPreviewProvider.h"
 
+#include "app/models/QcPixelImage.h"
+
 #include <QUrl>
 
 #include <mutex>
@@ -26,18 +28,5 @@ QImage QcTexturePackPreviewProvider::requestImage(const QString &id, QSize *size
         // The id may carry "?<generation>" so QML reloads a changed preview.
         preview = m_previews.value(QUrl::fromPercentEncoding(id.section(u'?', 0, 0).toUtf8()));
     }
-
-    if (preview.isNull()) {
-        preview = QImage(2, 1, QImage::Format_RGBA8888);
-        preview.fill(Qt::transparent);
-    }
-    if (size) {
-        *size = preview.size();
-    }
-
-    // Pixel art: scale without smoothing.
-    if (requestedSize.isValid() && !requestedSize.isEmpty()) {
-        return preview.scaled(requestedSize, Qt::KeepAspectRatio, Qt::FastTransformation);
-    }
-    return preview;
+    return QcPixelImage::served(preview, QSize(2, 1), size, requestedSize);
 }

@@ -16,5 +16,6 @@
         "side": "dirt_path_side"
     },
     "tillsInto": "farmland",
-    "coveredInto": "dirt"
+    "coveredInto": "dirt",
+    "silkTouch": true
 }

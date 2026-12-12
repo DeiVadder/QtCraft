@@ -3,7 +3,7 @@
 
 #include "common/content/blocks/QcBlockDefinition.h"
 #include "common/content/items/QcItemDefinition.h"
-#include "common/content/worldgen/QcStructureParser.h"
+#include "common/content/structures/QcStructureParser.h"
 #include "common/gameplay/QcAdventureRules.h"
 
 #include <QBuffer>

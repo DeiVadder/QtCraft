@@ -1,0 +1,17 @@
+{
+    "name": "pointed_dripstone_merge",
+    "pattern": "dripstone_merge",
+    "primary": "#8a6650",
+    "secondary": "#634635",
+    "variation": 0.08,
+    "seed": 10133,
+    "tiles": [
+        1,
+        2
+    ],
+    "material": {
+        "smoothness": 0.22,
+        "bump": 1.1,
+        "porosity": 0.2
+    }
+}

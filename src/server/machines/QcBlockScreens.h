@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 #include "common/protocol/QcMessages.h"
 #include "server/blockentities/QcBlockEntities.h"
 #include "server/dimensions/QcPerDimension.h"
@@ -21,7 +21,7 @@ class QcServerState;
 
 /*! The block screens with slots of their own that QcServerWorkstations runs: the stonecutter
     (decision E-785), the enchanting table (E-864), the anvil (E-866), the smithing table
-    (E-1115) and the beacon (E-1142). */
+    (E-1115), the beacon (E-1142) and the grindstone (E-1244). */
 enum class QcWorkstation : quint8 {
     /*! The stonecutter. */
     Stonecutter,
@@ -33,7 +33,12 @@ enum class QcWorkstation : quint8 {
     Smithing,
     /*! The beacon (decision E-1142). */
     Beacon,
+    /*! The grindstone (decision E-1244). */
+    Grindstone,
 };
+
+/*! The number of QcWorkstation values (the last one plus one). */
+inline constexpr std::size_t qcWorkstationCount = static_cast<std::size_t>(QcWorkstation::Grindstone) + 1;
 
 /*! \brief The screens of containers and machines the players have open (chests, hoppers,
     dispensers, furnaces, container minecarts): opening, closing, sending their state.
@@ -49,7 +54,8 @@ public:
 
         A portable container (a backpack, placed or held) holds nothing with contents
         (QcPortableContainers). \c {stacks} points to its slots, \c {portable} marks a portable
-        container. \qcfields */
+        container, \c {personal} a personal one (a shade chest at \c {pos}, decision E-1220),
+        whose slots are the player's own: only he sees them change. \qcfields */
     struct OpenContainer
     {
         QList<QcItemStack> *stacks = nullptr;
@@ -57,6 +63,7 @@ public:
         quint32 cart = 0;
         bool portable = false;
         int heldSlot = QcMsg::OpenMachine::noHeldSlot;
+        bool personal = false;
     };
 
     QcBlockScreens(QcServerState &state, QcServerBlocks &blocks, QcServerSounds &sounds);
@@ -124,13 +131,17 @@ private:
     // A block's or cart's screen opening closes the player's trading screen and stonecutter (one
     // screen at a time).
     void closeOtherScreens(QcServerClient &client);
-    // Sets the viewer counts of the containers that count them (QcSignalKind::Viewers).
+    // Sets the viewer counts of the containers that count them (QcSignalKind::Viewers) and opens
+    // the lids of those with a `lid` state while anyone looks in (decision E-1221).
     void updateViewers();
+    // Shows `client` the screen of the block that `open` names: his other screens close, the
+    // client is told, and the state follows.
+    void show(QcServerClient &client, const QcMsg::OpenMachine &open);
 
     QcServerState &m_state;
     QcServerBlocks &m_blocks;
     QcContainerSounds m_containerSounds;
-    std::array<std::function<void(QcServerClient &)>, 5> m_workstationClosers;
+    std::array<std::function<void(QcServerClient &)>, qcWorkstationCount> m_workstationClosers;
     // Who looks into the blocks of a dimension.
     struct Viewers
     {

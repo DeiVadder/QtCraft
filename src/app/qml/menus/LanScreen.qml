@@ -40,21 +40,6 @@ Popup {
         maxPlayers.value = screen.game.multiplayer.settings.hostMaxPlayers;
     }
 
-    // A field's label above it, and a help line below it.
-    component FieldLabel: Label {
-        Layout.fillWidth: true
-        Layout.topMargin: Ui.space.s
-        font.pixelSize: Ui.type.body
-        color: Theme.text
-        wrapMode: Text.Wrap
-    }
-    component HelpLine: Label {
-        Layout.fillWidth: true
-        font.pixelSize: Ui.type.help
-        color: Theme.textMuted
-        wrapMode: Text.Wrap
-    }
-
     ColumnLayout {
         anchors.fill: parent
         focus: true
@@ -63,13 +48,8 @@ Popup {
                                                   && event.key !== Qt.Key_Backtab
         spacing: Ui.space.m
 
-        Label {
+        TitleLabel {
             text: qsTr("Open to LAN")
-            font.pixelSize: Ui.type.title
-            font.bold: true
-            color: Theme.text
-            Accessible.role: Accessible.Heading
-            Accessible.name: text
         }
 
         // Before opening: the settings of the listener.

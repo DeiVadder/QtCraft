@@ -17,6 +17,8 @@ AbstractButton {
     property string keyHint: ""
     // A short muted text at the right (a count); empty for none.
     property string note: ""
+    // An icon at the left (an item's picture); empty for none.
+    property url iconSource
     // A category of pages (read as a tab) rather than an action.
     property bool page: false
     // A back entry (docs/UI-Leitfaden.md 10, decision E-925): the pad's focus never starts here and
@@ -58,6 +60,15 @@ AbstractButton {
     contentItem: RowLayout {
         spacing: Ui.space.s
 
+        Image {
+            visible: entry.iconSource.toString().length > 0
+            Layout.preferredWidth: Ui.size.icon
+            Layout.preferredHeight: Ui.size.icon
+            source: entry.iconSource
+            sourceSize: Qt.size(32, 32)
+            smooth: false
+            Accessible.ignored: true
+        }
         Label {
             Layout.fillWidth: true
             text: entry.text

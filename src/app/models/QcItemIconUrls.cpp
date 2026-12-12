@@ -3,6 +3,7 @@
 
 #include "app/models/QcItemIconUrls.h"
 
+#include <QAbstractListModel>
 #include <QQmlEngine>
 
 using namespace Qt::StringLiterals;
@@ -28,6 +29,16 @@ QString QcItemIconUrls::url(const QString &itemName)
     return instance()->source(itemName, instance()->generation());
 }
 
+void QcItemIconUrls::followIcons(QAbstractListModel *model, int iconRole)
+{
+    onNewIcons(model, [model, iconRole] {
+        const int rows = model->rowCount();
+        if (rows > 0) {
+            emit model->dataChanged(model->index(0), model->index(rows - 1), {iconRole});
+        }
+    });
+}
+
 QString QcItemIconUrls::source(const QString &itemName, int generation) const
 {
     if (itemName.isEmpty()) {
@@ -40,4 +51,14 @@ void QcItemIconUrls::advance()
 {
     ++m_generation;
     emit generationChanged();
+}
+
+void QcItemIconUrls::setGlintSeconds(float seconds)
+{
+    // The same time (a held animation tick, a paused world): no change to tell.
+    if (seconds == m_glintSeconds) {
+        return;
+    }
+    m_glintSeconds = seconds;
+    emit glintSecondsChanged();
 }

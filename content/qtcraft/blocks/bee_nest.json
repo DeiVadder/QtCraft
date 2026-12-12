@@ -1,0 +1,49 @@
+{
+    "name": "bee_nest",
+    "sound": "grass",
+    "shape": "hive",
+    "facing": "toward",
+    "hardness": 0.3,
+    "tool": "axe",
+    "states": {
+        "facing": [
+            "north",
+            "east",
+            "south",
+            "west"
+        ],
+        "honey_level": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+        ]
+    },
+    "hive": {
+        "bees": 3
+    },
+    "drops": [],
+    "silkTouch": true,
+    "flammable": {
+        "ignite": 5,
+        "burn": 20
+    },
+    "textures": {
+        "top": "bee_nest_top",
+        "bottom": "bee_nest_top",
+        "side": "bee_nest_side",
+        "north": "bee_nest_front",
+        "slots": {
+            "full": "bee_nest_front_honey"
+        }
+    },
+    "signal": {
+        "comparator": {
+            "property": "honey_level",
+            "scaled": false
+        },
+        "movable": "immovable"
+    }
+}

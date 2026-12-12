@@ -15,8 +15,9 @@ class QcContentRegistry;
     change (decision E-239), each checked here: "pose <part> <x> <y> <z>" (angles finite,
     normalised), "rotation <degrees>", "arms|plate|small|showname <true|false>", "name [text]"
     (cleaned, at most QcArmourStandManager::maxNameLength code points), "equip <set|item>"
-    (armour into its slot, anything else into the hand), "cape <cape|none>" (an appearance of the
-    kind cape), "clear" (takes everything off, the cape too) and "reset" (pose and flags). */
+    (armour into its slot, anything else into the hand), "enchant <enchantment> <level>" (on the
+    held item, which must take it; decision E-1275), "cape <cape|none>" (an appearance of the kind
+    cape), "clear" (takes everything off, the cape too) and "reset" (pose and flags). */
 namespace QcStandProperties {
 
 /*! Applies one property (\c {args[0]}, then its values in \a args) to \a stand, items read

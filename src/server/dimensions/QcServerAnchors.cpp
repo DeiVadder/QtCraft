@@ -22,11 +22,6 @@ namespace {
 // the same one below and one above, then on top of it (the reference's order, roughly).
 constexpr std::array<std::array<int, 2>, 8> around{{{-1, 0}, {1, 0}, {0, -1}, {0, 1}, {-1, -1}, {1, -1}, {-1, 1}, {1, 1}}};
 
-QcVec3 middleOf(QcBlockPos pos)
-{
-    return {pos.x + 0.5, static_cast<double>(pos.y), pos.z + 0.5};
-}
-
 } // namespace
 
 QcServerAnchors::QcServerAnchors(QcServerState &state, QcServerSounds &sounds, QcServerBlocks &blocks, QcServerInventory &inventory,
@@ -79,9 +74,7 @@ void QcServerAnchors::charge(QcServerClient &client, QcBlockPos pos, const QcBlo
         return;
     }
     m_blocks.setAndBroadcast(pos, *charged);
-    if (!client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-    }
+    client.consumeHeldItem();
     m_inventory.send(client);
     const QcBlockDefinition &now = m_state.content().block(*charged);
     m_sounds.playBlock(now, QcBlockSoundAction::Place, pos);
@@ -132,49 +125,64 @@ std::optional<QcServerAnchors::Respawn> QcServerAnchors::respawnAt(QcServerClien
     if (!opened) {
         return std::nullopt;
     }
-
-    const QcServerState::Scope scope(m_state, **opened);
     const QcBlockPos pos = client.anchor->pos;
-    m_state.world().loadChunk(pos.chunk());
-    const std::optional<QcBlockId> anchor = chargedAnchor(pos);
-    const std::optional<QcVec3> feet = anchor ? besideAnchor(pos) : std::nullopt;
-    if (!feet) {
+    const std::optional<Respawn> place = placeAt(m_state, **opened, pos);
+    if (!place) {
         forget(client);
         return std::nullopt;
     }
 
     // The respawn takes one charge.
-    if (const std::optional<QcBlockId> spent = m_state.content().blockId(m_state.content().block(*anchor).anchor.spent)) {
+    const QcServerState::Scope scope(m_state, **opened);
+    const std::optional<QcBlockId> anchor = chargedAnchor(m_state, pos);
+    if (const std::optional<QcBlockId> spent = anchor ? m_state.content().blockId(m_state.content().block(*anchor).anchor.spent) : std::nullopt) {
         m_blocks.setAndBroadcast(pos, *spent);
     }
-    return Respawn{*opened, *feet};
+    return place;
 }
 
-std::optional<QcBlockId> QcServerAnchors::chargedAnchor(QcBlockPos pos) const
+std::optional<QcServerAnchors::Respawn> QcServerAnchors::anchorPlace(QcServerState &state, const QcServerClient &client)
 {
-    const std::optional<QcBlockId> block = m_state.world().blockAt(pos);
-    if (!block || !m_state.content().isValidBlock(*block)) {
+    if (!client.anchor) {
         return std::nullopt;
     }
-    const QcAnchorDefinition &anchor = m_state.content().block(*block).anchor;
+    const QcResult<QcServerDimension *> opened = state.openDimension(client.anchor->dimension);
+    return opened ? placeAt(state, **opened, client.anchor->pos) : std::nullopt;
+}
+
+std::optional<QcServerAnchors::Respawn> QcServerAnchors::placeAt(QcServerState &state, QcServerDimension &dimension, QcBlockPos pos)
+{
+    const QcServerState::Scope scope(state, dimension);
+    state.world().loadChunk(pos.chunk());
+    const std::optional<QcVec3> feet = chargedAnchor(state, pos) ? besideAnchor(state, pos) : std::nullopt;
+    return feet ? std::optional<Respawn>(Respawn{&dimension, *feet}) : std::nullopt;
+}
+
+std::optional<QcBlockId> QcServerAnchors::chargedAnchor(const QcServerState &state, QcBlockPos pos)
+{
+    const std::optional<QcBlockId> block = state.world().blockAt(pos);
+    if (!block || !state.content().isValidBlock(*block)) {
+        return std::nullopt;
+    }
+    const QcAnchorDefinition &anchor = state.content().block(*block).anchor;
     return anchor.isAnchor() && anchor.charge > 0 ? block : std::nullopt;
 }
 
-std::optional<QcVec3> QcServerAnchors::besideAnchor(QcBlockPos pos) const
+std::optional<QcVec3> QcServerAnchors::besideAnchor(QcServerState &state, QcBlockPos pos)
 {
-    const QcServerWorld &world = m_state.world();
+    const QcServerWorld &world = state.world();
     for (const int dy : {0, -1, 1}) {
         for (const auto &[dx, dz] : around) {
             // The chunks beside the anchor's may not be loaded yet.
             const QcBlockPos feet = pos.offset(dx, dy, dz);
-            m_state.world().loadChunk(feet.chunk());
+            state.world().loadChunk(feet.chunk());
             if (QcSafeStand::roomAt(world, feet)) {
-                return middleOf(feet);
+                return feet.floorCentre();
             }
         }
     }
     const QcBlockPos top = pos.offset(0, 1, 0);
-    return QcSafeStand::roomAt(world, top) ? std::optional<QcVec3>(middleOf(top)) : std::nullopt;
+    return QcSafeStand::roomAt(world, top) ? std::optional<QcVec3>(top.floorCentre()) : std::nullopt;
 }
 
 void QcServerAnchors::forget(QcServerClient &client)

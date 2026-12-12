@@ -5,6 +5,7 @@
 
 #include "common/core/QcConsole.h"
 #include "common/core/QcDataRoot.h"
+#include "common/world/QcViewDistance.h"
 #include "worldgen/generators/QcWorldGenerators.h"
 #include "worldgen/generators/QcWorldOptions.h"
 
@@ -39,7 +40,7 @@ std::optional<RunConfig> readConfig(const QCommandLineParser &parser, const Opti
     config.generatorOptions = parser.value(options.generatorOptions);
     config.startDimension = parser.value(options.startDimension);
     bool viewOk = false;
-    config.viewDistance = std::clamp(parser.value(options.view).toInt(&viewOk), 1, 32);
+    config.viewDistance = std::clamp(parser.value(options.view).toInt(&viewOk), 1, QcViewDistance::extreme);
     bool timeOk = false;
     run.timeLimit = parser.value(options.time).toInt(&timeOk);
 

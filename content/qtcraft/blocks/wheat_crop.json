@@ -56,20 +56,10 @@
             "item": "wheat_seeds",
             "when": {
                 "age": "7"
-            }
-        },
-        {
-            "item": "wheat_seeds",
-            "chance": 0.5,
-            "when": {
-                "age": "7"
-            }
-        },
-        {
-            "item": "wheat_seeds",
-            "chance": 0.5,
-            "when": {
-                "age": "7"
+            },
+            "fortune": {
+                "binomial": 3,
+                "probability": 0.5714286
             }
         }
     ],

@@ -5,8 +5,9 @@
 #include "clientcore/light/QcSky.h"
 #include "clientcore/player/QcDials.h"
 #include "clientcore/session/QcClientSession.h"
-#include "common/content/worldgen/QcDimensionParser.h"
+#include "common/content/dimensions/QcDimensionParser.h"
 #include "common/protocol/QcProtocol.h"
+#include "fixtures/QcTestDimensions.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/core/QcServerConfig.h"
 #include "worldgen/generators/QcTestTerrainGenerator.h"
@@ -30,19 +31,10 @@ constexpr auto emptyName = "test:empty";
 constexpr auto netherName = "test:nether";
 constexpr auto overworld = QcDimensionDefinition::overworldName;
 
-QcDimensionDefinition parsed(const QJsonObject &json)
-{
-    QcResult<QcDimensionDefinition> dimension = QcDimensionParser::parseDimension(json, u"test"_s);
-    if (!dimension) {
-        qFatal("test dimension does not parse: %s", qPrintable(dimension.error()));
-    }
-    return std::move(*dimension);
-}
-
 // A dimension like the nether without its generator: fog, no sky light, no day, no weather.
 QcDimensionDefinition netherLike()
 {
-    return parsed({{u"name"_s, QString::fromLatin1(netherName)},
+    return QcTestUtil::parsedDimension({{u"name"_s, QString::fromLatin1(netherName)},
                    {u"generator"_s, QJsonObject{{u"type"_s, u"void"_s}, {u"options"_s, u"platform=qtcraft:stone,radius=1,y=1"_s}}},
                    {u"ceiling"_s, 127},
                    {u"coordinateScale"_s, 8.0},
@@ -61,7 +53,7 @@ std::shared_ptr<QcContentRegistry> contentWithDimensions()
 {
     std::shared_ptr<QcContentRegistry> content = QcTestUtil::loadContent();
     content->worldgen().registerDimension(
-        parsed({{u"name"_s, QString::fromLatin1(emptyName)},
+        QcTestUtil::parsedDimension({{u"name"_s, QString::fromLatin1(emptyName)},
                 {u"generator"_s, QJsonObject{{u"type"_s, u"void"_s}, {u"options"_s, u"platform=qtcraft:stone,radius=1,y=1"_s}}},
                 {u"weather"_s, false}}));
     content->worldgen().registerDimension(netherLike());
@@ -187,13 +179,41 @@ private slots:
         const QVector3D red = QcSky::forDimension(unfogged, night).fogColor();
         QVERIFY(red.x() > 2.0f * red.y() && red.x() > 2.0f * red.z());
 
-        // The end: a dark vault, darker above than at the horizon.
+        // The end: a dark vault of one colour all around, dark grey with a little purple, which is
+        // its fog's colour too; the fog stands closer than over the overworld.
         QcDimensionDefinition end = unfogged;
         end.sky = QcDimensionDefinition::Sky::End;
         const QcSkyState vault = QcSky::forDimension(end, night);
         QVERIFY(!vault.celestial);
-        QVERIFY(vault.zenith.length() < vault.horizon.length());
+        QCOMPARE(vault.zenith, vault.horizon);
         QVERIFY(vault.horizon.length() < 0.2f);
+        QVERIFY(vault.horizon.z() > vault.horizon.x() && vault.horizon.x() > vault.horizon.y());
+        // A biome without an atmosphere of its own (the_end) keeps the end's fog at 0.1 and 0.7 of
+        // the view distance; the renderer's fog start and end (QcWorldRenderer, params[0] and [1])
+        // are these shares times fogScale and times (0.5 + 0.5 fogScale), here both unscaled.
+        const QcSkyState atmosphered = QcSky::withAtmosphere(vault, QcAtmosphereFog{});
+        QCOMPARE(atmosphered.fogStart, 0.1);
+        QCOMPARE(atmosphered.fogEnd, 0.7);
+        QCOMPARE(atmosphered.fogScale, 1.0);
+        QCOMPARE(atmosphered.fogStart * atmosphered.fogScale, 0.1);
+        QCOMPARE(atmosphered.fogEnd * (0.5 + 0.5 * atmosphered.fogScale), 0.7);
+        QCOMPARE(atmosphered.horizon, vault.horizon);
+        const QcSkyState overworldNight = QcSky::forDimension(QcDimensionDefinition::defaultOverworld(), night);
+        QVERIFY(vault.fogStart < overworldNight.fogStart);
+        QVERIFY(vault.fogEnd < overworldNight.fogEnd);
+        // Its tiled field shows only on the end's vault (decision E-1186).
+        QCOMPARE(vault.voidField, 1.0);
+        QCOMPARE(nether.voidField, 0.0);
+        QCOMPARE(QcSky::forDimension(QcDimensionDefinition::defaultOverworld(), night).voidField, 0.0);
+
+        // The end of the base game: no sky light, a raised floor of ambient light, no shadows.
+        const std::shared_ptr<const QcContentRegistry> base = QcTestUtil::loadContent();
+        const QcDimensionDefinition *baseEnd = base->worldgen().dimension(u"qtcraft:end"_s);
+        QVERIFY(baseEnd);
+        const QcSkyState baseVault = QcSky::forDimension(*baseEnd, night);
+        QCOMPARE(baseVault.daylight, 0.0);
+        QVERIFY(!baseVault.skyLight && baseVault.flashLight > 0.3);
+        QCOMPARE(QcShadowCascades::light(baseVault).strength, 0.0f);
     }
 
     void onlyASunCastsShadows()

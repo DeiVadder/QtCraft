@@ -1,8 +1,8 @@
 {
     "name": "snowball",
-    "pattern": "lump",
+    "pattern": "orb",
     "primary": "#f4f8fa",
-    "secondary": "#c8d6de",
+    "secondary": "#d8e4ea",
     "variation": 0.04,
     "seed": 5203
 }

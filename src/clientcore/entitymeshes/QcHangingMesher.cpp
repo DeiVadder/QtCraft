@@ -16,11 +16,6 @@ QcVec3 vectorOf(QcFaceOffset offset)
     return {static_cast<double>(offset.dx), static_cast<double>(offset.dy), static_cast<double>(offset.dz)};
 }
 
-QcVec3 cross(const QcVec3 &a, const QcVec3 &b)
-{
-    return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x};
-}
-
 // The wall's own axes: `right` and `up` as seen from the front, `out` away from the wall, and
 // `origin`, the lower left corner of the hanging's first cell on the wall.
 struct Axes
@@ -34,7 +29,7 @@ struct Axes
         : right(vectorOf(QcHanging::rightOf(hanging.face)))
         , out(vectorOf(qcFaceOffset(hanging.face)))
     {
-        up = cross(out, right);
+        up = out.cross(right);
         const QcVec3 centre{hanging.cell.x + 0.5, hanging.cell.y + 0.5, hanging.cell.z + 0.5};
         origin = centre - out * 0.5 - right * 0.5 - up * 0.5;
     }
@@ -58,16 +53,10 @@ struct Panel
 std::array<QcEntityVertex, 4> quad(const QcEntityMesh &mesh, const std::array<QcVec3, 4> &corners, const QRectF &rect, QcEntityLight light,
                                    float shade)
 {
-    std::array<QcEntityVertex, 4> vertices;
-    for (std::size_t corner = 0; corner < 4; ++corner) {
-        QcEntityVertex vertex = mesh.vertexAt(corners[corner]);
-        // Corners run bottom left, bottom right, top right, top left.
-        vertex.u = static_cast<float>((corner == 0 || corner == 3) ? rect.left() : rect.right());
-        vertex.v = static_cast<float>(corner < 2 ? rect.bottom() : rect.top());
+    // Corners run bottom left, bottom right, top right, top left.
+    std::array<QcEntityVertex, 4> vertices = mesh.rectQuad(corners, rect, light);
+    for (QcEntityVertex &vertex : vertices) {
         vertex.shade = shade;
-        vertex.skyLight = light.sky;
-        vertex.blockLight = light.block;
-        vertices[corner] = vertex;
     }
     return vertices;
 }
@@ -110,7 +99,7 @@ void appendFrame(QcEntityMesh &mesh, const QcClientEntity &entity, const QcConte
     }
 
     // The item lies on the frame, turned an eighth per step clockwise as seen from the front.
-    const QcEntityMesher::ItemLook look = QcFigureLook::item(content, entity.item.item);
+    const QcEntityMesher::ItemLook look = QcFigureLook::glinting(QcFigureLook::item(content, entity.item.item), entity.item);
     const double angle = -qDegreesToRadians(45.0 * entity.hanging.rotation);
     const QcVec3 itemRight = axes.right * std::cos(angle) + axes.up * std::sin(angle);
     const QcVec3 itemUp = axes.up * std::cos(angle) - axes.right * std::sin(angle);
@@ -120,7 +109,11 @@ void appendFrame(QcEntityMesh &mesh, const QcClientEntity &entity, const QcConte
     const QcEntityMesher::PlaceFunction place = [&](const QcVec3 &local) {
         return centre + itemRight * local.x + itemUp * (local.y - drop) + axes.out * local.z;
     };
+    const qsizetype first = mesh.indices.size();
     QcEntityMesher::appendPlacedItem(mesh, look, place, light, uv);
+    if (look.glint) {
+        mesh.addGlint(first);
+    }
 }
 
 void appendPainting(QcEntityMesh &mesh, const QcClientEntity &entity, const QcHangingDefinition &definition, QcEntityLight light,
@@ -183,11 +176,21 @@ void append(QcEntityMesh &mesh, const QcClientEntity &entity, const QcContentReg
     if (!hangs) {
         return;
     }
+    const QcEntityLight shown = lightOf(entity, content, light);
     if (entity.hanging.type == QcHangingType::ItemFrame) {
-        appendFrame(mesh, entity, content, light, uv);
+        appendFrame(mesh, entity, content, shown, uv);
     } else if (entity.hanging.motif < hangs->motifs.size()) {
-        appendPainting(mesh, entity, *hangs, light, uv);
+        appendPainting(mesh, entity, *hangs, shown, uv);
     }
+}
+
+QcEntityLight lightOf(const QcClientEntity &entity, const QcContentRegistry &content, QcEntityLight light)
+{
+    if (!entity.isHanging() || !content.isValidItem(entity.held)) {
+        return light;
+    }
+    const std::optional<QcHangingDefinition> &hangs = content.item(entity.held).hangs;
+    return hangs && hangs->glow ? QcEntityLight{light.sky, 1.0f} : light;
 }
 
 } // namespace QcHangingMesher

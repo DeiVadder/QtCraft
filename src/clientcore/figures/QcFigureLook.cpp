@@ -8,7 +8,8 @@
 #include "clientcore/figures/QcCapeSwing.h"
 #include "clientcore/textures/QcTextureAtlas.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcArmour.h"
+#include "common/enchanting/QcGlintRule.h"
+#include "common/inventory/QcArmour.h"
 #include "common/world/QcLightVolume.h"
 
 #include <algorithm>
@@ -34,6 +35,30 @@ QcEntityMesher::ModelLook player(const QcContentRegistry &content, const QcAppea
     return look;
 }
 
+namespace {
+
+// `attachments` with their wings in the textures of `cape` (decision E-1344, as the role model
+// draws the cape on the elytra): its outside all round and its inside on the face towards the
+// back; unchanged for a cape without an outside.
+[[nodiscard]] QList<QcEntityMesher::Attachment> wingsInCape(QList<QcEntityMesher::Attachment> attachments, const QcAppearanceDefinition &cape)
+{
+    const QcAppearanceLayer *outside = cape.layer(u"outside"_s);
+    if (!outside) {
+        return attachments;
+    }
+
+    const QcAppearanceLayer *inside = cape.layer(u"inside"_s);
+    for (QcEntityMesher::Attachment &attachment : attachments) {
+        if (attachment.wing != 0) {
+            attachment.texture = outside->texture;
+            attachment.front = inside ? inside->texture : outside->texture;
+        }
+    }
+    return attachments;
+}
+
+} // namespace
+
 Dressed armour(const QcContentRegistry &content, const QcEquipment &equipment, QcEntityMesher::ModelLook look)
 {
     const QcItemStack &head = equipment.at(QcEquipmentSlot::Head);
@@ -41,6 +66,13 @@ Dressed armour(const QcContentRegistry &content, const QcEquipment &equipment, Q
         look.hair = nullptr;
     }
     QList<QcEntityMesher::Attachment> attachments = QcArmourLook::attachments(content, equipment);
+    if (const QcItemStack &chest = equipment.at(QcEquipmentSlot::Chest); !chest.isEmpty() && content.isValidItem(chest.item) && content.item(chest.item).glides()) {
+        // The wings take the cape's place and its look.
+        if (look.cape) {
+            attachments = wingsInCape(std::move(attachments), *look.cape);
+        }
+        look.cape = nullptr;
+    }
     look.capeClearance = look.model ? QcArmourLook::capeClearance(*look.model, attachments) : 0.0;
     return {std::move(look), std::move(attachments)};
 }
@@ -177,9 +209,11 @@ QcEntityMesher::ItemLook item(const QcContentRegistry &content, QcItemId item)
     const QcItemDefinition &definition = content.item(item);
     look.sprite = definition.texture;
     look.launcher = definition.launcher.has_value();
+    // An item that always glints (decision E-1273), also in the hands of others.
+    look.glint = definition.glint;
     const std::optional<QcBlockId> block = content.blockId(definition.placesBlock);
     if (block) {
-        look.glow = static_cast<float>(content.block(*block).lightLevel) / static_cast<float>(QcLightVolume::maxLevel);
+        look.glow = static_cast<float>(content.state(*block).light) / static_cast<float>(QcLightVolume::maxLevel);
     }
     if (block && content.block(*block).itemTexture.isEmpty() && !content.state(*block).boxes.isEmpty()
         && content.block(*block).renderLayer != QcRenderLayer::Invisible) {
@@ -250,6 +284,21 @@ std::optional<QcEntityMesher::ItemLook> heldAtDraw(const QcContentRegistry &cont
     return look;
 }
 
+QcEntityMesher::ItemLook glinting(QcEntityMesher::ItemLook look, const QcItemStack &stack)
+{
+    // An item that always glints keeps it (QcFigureLook::item); an enchanted stack adds it.
+    look.glint = look.glint || QcGlintRule::enchanted(stack);
+    return look;
+}
+
+std::optional<QcEntityMesher::ItemLook> glinting(std::optional<QcEntityMesher::ItemLook> look, const QcItemStack &stack)
+{
+    if (!look) {
+        return look;
+    }
+    return glinting(*std::move(look), stack);
+}
+
 QcEntityMesher::ItemLook dropped(const QcContentRegistry &content, QcItemId item, QcSpriteShapes &shapes, const std::shared_ptr<const QcTextureAtlas> &atlas)
 {
     QcEntityMesher::ItemLook look = QcFigureLook::item(content, item);
@@ -283,6 +332,15 @@ std::optional<QcEntityMesher::ItemLook> flames(const QcContentRegistry &content,
                   {{low, 0.0, low}, {low + thickness, 1.0, high}},
                   {{high - thickness, 0.0, low}, {high, 1.0, high}}};
     return look;
+}
+
+std::optional<QString> fireTexture(const QcContentRegistry &content)
+{
+    const std::optional<QcBlockId> fire = content.defaultFire();
+    if (!fire) {
+        return std::nullopt;
+    }
+    return content.block(*fire).texture(QcBlockFace::North);
 }
 
 } // namespace QcFigureLook

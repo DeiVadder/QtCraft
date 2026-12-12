@@ -102,7 +102,7 @@ private:
         const std::shared_ptr<const QList<QcGuardSite>> sites = m_sites->snapshot();
         QList<QcGuardSite> near;
         for (const QcGuardSite &site : *sites) {
-            if (std::abs(site.min.x - from.x) <= reach + 16 && std::abs(site.min.z - from.z) <= reach + 16) {
+            if (std::abs(site.box.low.x - from.x) <= reach + 16 && std::abs(site.box.low.z - from.z) <= reach + 16) {
                 near.append(site);
             }
         }
@@ -169,8 +169,7 @@ private:
     {
         QcGuardSite site;
         site.id = qHashMulti(7u, min.x, min.y, min.z);
-        site.min = min;
-        site.max = max;
+        site.box = {min, max};
         site.rule.mob = u"qtcraft:sand_golem"_s;
         site.rule.cooldownSeconds = cooldown;
         return site;
@@ -545,7 +544,7 @@ private slots:
         const QcBlockPos zone = m_feet.offset(16, 0, 0);
         m_sites->append(site(zone.offset(-1, 0, -1), zone.offset(1, 0, 1)));
         const quint32 id = golemAt(zone.offset(9, 0, 0));
-        m_server->mobs().find(id)->guards = QcGuardPost{m_sites->front().id, m_sites->front().min, m_sites->front().max};
+        m_server->mobs().find(id)->guards = QcGuardPost{m_sites->front().id, m_sites->front().box};
 
         // Outside its zone, it walks back into it (the player 15 blocks from the zone: no target).
         bool home = false;

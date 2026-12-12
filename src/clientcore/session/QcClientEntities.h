@@ -96,7 +96,7 @@ private:
     void advancePose(QcClientEntity &entity, std::optional<double> shown);
     // Starts the flash of a waiting hurt of `entity` once the `shown` moment reached it.
     static void startHurtFlash(QcClientEntity &entity, std::optional<double> shown);
-    // Counts the draw of `entity` on by `serverTicks`, or ends it with its flag.
+    // Counts the draw and the glide of `entity` on by `serverTicks`, or ends them with their flags.
     static void advanceDraw(QcClientEntity &entity, double serverTicks);
 
     QHash<quint32, QcClientEntity> m_entities;

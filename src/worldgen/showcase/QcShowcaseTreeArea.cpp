@@ -3,7 +3,8 @@
 
 #include "worldgen/showcase/QcShowcaseTreeArea.h"
 
-#include "worldgen/terrain/QcTreeShape.h"
+#include "common/content/registry/QcContentFields.h"
+#include "worldgen/vegetation/QcTreeShape.h"
 
 #include <algorithm>
 
@@ -11,8 +12,8 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
-// Each tree has a plot at least this wide, wider for giant trees (decision E-822); its saplings
-// stand this far south of the trunk, beyond the widest crown.
+// Each tree has a plot at least this wide, wider for giant and wide trees (decisions E-822,
+// E-1490); its saplings stand this far south of the trunk, beyond the widest crown.
 constexpr int plotWidth = 8;
 constexpr int treeZ = 6;
 constexpr int saplingDistance = 8;
@@ -54,7 +55,7 @@ void growTree(QcStructure &structure, const QcShowcaseContext &context, const Qc
 
     const QString trunk = context.content.blockId(feature.trunkBlock) ? context.content.block(params.trunk).translationKey : feature.name;
     const int top = QcTreeShape::height(params, 0.5) + 2;
-    structure.addLabel({{x + 0.5, top + 1.5, treeZ + 0.5}, trunk, feature.name.mid(feature.name.indexOf(u':') + 1), false});
+    structure.addLabel({{x + 0.5, top + 1.5, treeZ + 0.5}, trunk, QcContentFields::localPart(feature.name), false});
 }
 
 // The saplings that grow into `feature`, side by side south of the tree: one each, or four in a
@@ -94,10 +95,14 @@ struct Plot
 Plot plotOf(const QcShowcaseContext &context, const QcFeatureDefinition &feature)
 {
     const QcTreeShape::Params params = QcTreeShape::paramsOf(context.content, feature);
+    const int reach = QcTreeShape::reach(params);
+    // A wide tree (decision E-1490) gets its reach on both sides of its single trunk.
+    if (params.wide()) {
+        return {2 * reach + 1, reach};
+    }
     if (!params.giant()) {
         return {};
     }
-    const int reach = QcTreeShape::reach(params);
     return {2 * reach + 3, reach};
 }
 

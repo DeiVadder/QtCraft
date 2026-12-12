@@ -1,0 +1,12 @@
+{
+    "name": "knockback",
+    "effect": "knockback",
+    "maxLevel": 2,
+    "weight": 5,
+    "items": [
+        "weapon"
+    ],
+    "minPower": 5,
+    "powerPerLevel": 20,
+    "powerSpread": 50
+}

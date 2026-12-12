@@ -108,4 +108,24 @@ QcBitesDefinition parseBites(const QcBlockDefinition &block, QcJsonFieldReader &
     return bites;
 }
 
+QcCauldronDefinition parseCauldron(QcJsonFieldReader &reader, const QString &packNamespace)
+{
+    QcCauldronDefinition cauldron;
+    cauldron.bottle = reader.name(u"bottle"_s, packNamespace);
+    cauldron.bucket = reader.name(u"bucket"_s, packNamespace);
+    cauldron.snow = reader.name(u"snow"_s, packNamespace);
+    cauldron.snowBucket = reader.name(u"snowBucket"_s, packNamespace);
+    cauldron.lava = reader.name(u"lava"_s, packNamespace);
+    cauldron.lavaBucket = reader.name(u"lavaBucket"_s, packNamespace);
+    cauldron.empty = reader.name(u"empty"_s, packNamespace);
+    if (reader.ok() && (cauldron.bucket.isEmpty() || (cauldron.bottle.isEmpty() == cauldron.empty.isEmpty()))) {
+        reader.fail(u"a cauldron needs 'bucket' and either 'bottle' or 'empty'"_s);
+    } else if (reader.ok() && cauldron.snow.isEmpty() != cauldron.snowBucket.isEmpty()) {
+        reader.fail(u"a cauldron needs 'snow' and 'snowBucket' together"_s);
+    } else if (reader.ok() && cauldron.lava.isEmpty() != cauldron.lavaBucket.isEmpty()) {
+        reader.fail(u"a cauldron needs 'lava' and 'lavaBucket' together"_s);
+    }
+    return cauldron;
+}
+
 } // namespace QcCookingParser

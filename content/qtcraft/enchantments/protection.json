@@ -6,6 +6,11 @@
     "items": [
         "armour"
     ],
+    "conflicts": [
+        "fire_protection",
+        "blast_protection",
+        "projectile_protection"
+    ],
     "minPower": 1,
     "powerPerLevel": 11,
     "powerSpread": 11

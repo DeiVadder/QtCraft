@@ -4,6 +4,8 @@
 #include "app/rendering/QcForcedPose.h"
 
 #include "clientcore/figures/QcAnimator.h"
+#include "clientcore/figures/QcGlidePose.h"
+#include "common/physics/QcGlideFlight.h"
 #include "common/physics/QcPhysics.h"
 
 #include <algorithm>
@@ -43,6 +45,24 @@ std::optional<double> QcForcedPose::draw() const
     bool ok = false;
     const double power = m_pose.section(u':', 1).toDouble(&ok);
     return ok ? std::optional(std::clamp(power, 0.0, 1.0)) : std::nullopt;
+}
+
+std::optional<double> QcForcedPose::glide() const
+{
+    if (m_pose == u"glide"_s) {
+        return defaultGlidePitch;
+    }
+    if (!m_pose.startsWith(u"glide:"_s)) {
+        return std::nullopt;
+    }
+    bool ok = false;
+    const double pitch = m_pose.section(u':', 1).toDouble(&ok);
+    return ok ? std::optional(std::clamp(pitch, -90.0, 90.0)) : std::nullopt;
+}
+
+double QcForcedPose::eyeHeight(double real) const
+{
+    return glide() ? QcGlideFlight::eyeHeight : real;
 }
 
 QcEntityPose QcForcedPose::creature(QcEntityPose pose) const
@@ -99,6 +119,10 @@ QcEntityPose QcForcedPose::local(QcEntityPose pose) const
         pose.hurtProgress = forced->progress;
     } else if (const std::optional<double> power = draw()) {
         pose.drawProgress = *power;
+    } else if (const std::optional<double> pitch = glide()) {
+        // Fully in the glide, level, the wings spread by its pitch (decisions E-1297, E-1344).
+        pose.onGround = false;
+        pose.glide = QcGlide{.pitch = *pitch, .roll = 0.0, .centre = QcGlidePose::bodyMiddle, .amount = 1.0};
     }
     return pose;
 }

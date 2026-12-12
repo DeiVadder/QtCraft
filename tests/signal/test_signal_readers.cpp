@@ -121,6 +121,19 @@ private slots:
         QCOMPARE(power(5, 0, 5), 15);
     }
 
+    void readsTheHoneyLevelOfHives()
+    {
+        // As the role model, a nest or hive gives its honey level as it is (0 to 5), unscaled.
+        buildArea();
+        put(4, 0, 5, u"beehive[facing=west,honey_level=3]"_s);
+        put(5, 0, 5, u"signal_comparator[facing=east]"_s);
+        ticks(4);
+        QCOMPARE(power(5, 0, 5), 3);
+        put(4, 0, 5, u"bee_nest[facing=west,honey_level=5]"_s);
+        ticks(4);
+        QCOMPARE(power(5, 0, 5), 5);
+    }
+
     void compareAndSubtract()
     {
         buildArea();

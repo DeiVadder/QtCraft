@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "common/geometry/QcBlockPos.h"
+
 #include <QString>
 
 #include <QtGlobal>
@@ -42,3 +44,20 @@ quint64 qcMixSeed(quint64 seed, quint64 salt);
 quint64 qcNameSalt(const QString &name);
 /*! Returns a uniform value in [0, 1) for the integer position \a x, \a y, \a z and \a seed. */
 double qcPositionRandom(quint64 seed, int x, int y, int z);
+/*! Returns qcPositionRandom() of region (\a regionX, \a regionZ) and draw \a index with
+    \a seed mixed with \a purpose: the draws of a structure planned per region. */
+inline double qcRegionRandom(quint64 seed, int purpose, int regionX, int regionZ, int index)
+{
+    return qcPositionRandom(qcMixSeed(seed, static_cast<quint64>(purpose)), regionX, index, regionZ);
+}
+/*! Returns the seed of the dimension \a name ("qtcraft:nether") of a world with \a seed. */
+inline quint64 qcDimensionSeed(qint64 seed, const QString &name)
+{
+    return qcMixSeed(static_cast<quint64>(seed), qcNameSalt(name));
+}
+/*! Returns qcPositionRandom() of the cell \a pos with \a seed plus \a salt: draws of one cell
+    with different salts are independent. */
+inline double qcCellRandom(quint64 seed, QcBlockPos pos, quint64 salt = 0)
+{
+    return qcPositionRandom(seed + salt, pos.x, pos.y, pos.z);
+}

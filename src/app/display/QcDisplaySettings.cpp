@@ -64,13 +64,7 @@ QcDisplaySettings::~QcDisplaySettings() = default;
 
 void QcDisplaySettings::showWindow(QQuickWindow &window)
 {
-    // Read once when the window is made: the swap chain asks for no VSync with swap interval 0
-    // (QRhiSwapChain::NoVSync: Metal's displaySync, the present flags of D3D, Vulkan's present mode).
-    QSurfaceFormat format = window.requestedFormat();
-    format.setSwapInterval(m_options.vsync ? 1 : 0);
-    window.setFormat(format);
-    m_vsyncInEffect = m_options.vsync;
-
+    applyVsync(window);
     m_window = &window;
     window.installEventFilter(this);
     m_placement.setWindow(&window);
@@ -84,6 +78,30 @@ void QcDisplaySettings::showWindow(QQuickWindow &window)
     updateLimit();
     emit controlsWindowChanged();
     emit changed();
+}
+
+void QcDisplaySettings::applyVsync(QQuickWindow &window)
+{
+    // Read once when the window is made: the swap chain asks for no VSync with swap interval 0
+    // (QRhiSwapChain::NoVSync: Metal's displaySync, the present flags of D3D, Vulkan's present mode).
+    // A swap chain made with VSync keeps it: D3D's tearing flag cannot be added to a made one.
+    const bool vsync = m_options.vsync && !m_vsyncHeldOff;
+    QSurfaceFormat format = window.requestedFormat();
+    format.setSwapInterval(vsync ? 1 : 0);
+    window.setFormat(format);
+    m_vsyncInEffect = vsync;
+}
+
+void QcDisplaySettings::holdUncapped(bool held)
+{
+    // Held again or let go twice: nothing changes.
+    if (held == m_uncappedHeld) {
+        return;
+    }
+    m_uncappedHeld = held;
+    qCInfo(lcDisplay) << (held ? "Frame limit lifted for a benchmark run" : "Frame limit back after a benchmark run");
+    updateLimit();
+    emit uncappedHeldChanged();
 }
 
 int QcDisplaySettings::screen() const
@@ -220,7 +238,8 @@ void QcDisplaySettings::setForeground(bool foreground)
 void QcDisplaySettings::updateLimit()
 {
     // Scripted runs (no window handed over) draw every frame, as measurements and screenshots expect.
-    const int limit = m_window ? m_options.activeFrameLimit(m_foreground) : 0;
+    // A benchmark run draws without a limit too (holdUncapped()).
+    const int limit = m_window && !uncappedHeld() ? m_options.activeFrameLimit(m_foreground) : 0;
     if (limit != m_frames.limit()) {
         m_frames.setLimit(limit);
         emit activeFrameLimitChanged();

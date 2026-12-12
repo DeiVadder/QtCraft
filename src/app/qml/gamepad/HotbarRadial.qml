@@ -46,6 +46,7 @@ Item {
             required property real durability
             required property bool empty
             required property string label
+            required property bool glint
             readonly property real angle: 2 * Math.PI * slot / 9
             readonly property bool current: slot === radial.highlighted
 
@@ -62,6 +63,7 @@ Item {
             slotCount: count
             slotDurability: durability
             slotEmpty: empty
+            slotGlint: glint
             selected: current
             infoEnabled: false
 

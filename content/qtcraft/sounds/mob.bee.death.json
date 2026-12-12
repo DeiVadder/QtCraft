@@ -1,0 +1,19 @@
+{
+    "name": "mob.bee.death",
+    "volume": 0.5,
+    "variants": 2,
+    "pitchVariation": 0.1,
+    "layers": [
+        {
+            "wave": "saw",
+            "duration": 0.6,
+            "frequency": 280,
+            "endFrequency": 120,
+            "attack": 0.03,
+            "curve": 1,
+            "tremoloRate": 24,
+            "tremoloDepth": 0.5,
+            "gain": 0.7
+        }
+    ]
+}

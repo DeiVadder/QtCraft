@@ -17,12 +17,24 @@
 
 using namespace Qt::StringLiterals;
 
+namespace {
+
+// Where a drop of `target` pops out through its face `face`: 0.7 beyond the middle of the block.
+QcVec3 poppedOut(QcBlockPos target, QcBlockFace face)
+{
+    const QcFaceOffset offset = qcFaceOffset(face);
+    return {target.x + 0.5 + offset.dx * 0.7, target.y + 0.5 + offset.dy * 0.7, target.z + 0.5 + offset.dz * 0.7};
+}
+
+} // namespace
+
 QcServerPlants::QcServerPlants(QcServerState &state, QcServerSounds &sounds, QcServerBlocks &blocks, QcServerInventory &inventory)
     : m_state(state)
     , m_sounds(sounds)
     , m_blocks(blocks)
     , m_inventory(inventory)
     , m_vegetation(state.content())
+    , m_cave(state, blocks, sounds)
 {
     // Items that plant themselves: they place a crop with a plantChance (decision E-294).
     const QcContentRegistry &content = m_state.content();
@@ -123,6 +135,12 @@ void QcServerPlants::tick()
     if (m_state.info().randomTicks) {
         m_state.growth().tick(m_state.world(), setBlock);
     }
+    m_cave.tick();
+    // Chorus flowers that grew or died (decision E-1393).
+    const QList<QcPlantGrowth::Sound> grown = m_state.growth().takeSounds();
+    for (const QcPlantGrowth::Sound &sound : grown) {
+        m_sounds.play(sound.key, sound.position);
+    }
 }
 
 void QcServerPlants::tryPlant(const QcItemEntity &item)
@@ -163,6 +181,11 @@ bool QcServerPlants::till(QcServerClient &client, QcBlockPos target, QcBlockFace
     // Wet at once next to water, so a fresh field does not wait for its first random tick.
     m_blocks.setAndBroadcast(target, m_state.growth().crops().freshSoil(m_state.world(), target, *soil));
     m_sounds.playBlock(content.block(*soil), QcBlockSoundAction::Place, target);
+    // Rooted dirt drops its hanging roots (decision E-1498).
+    const std::optional<QcItemId> drop = content.itemId(content.block(*clicked).cavePlant.tillDrop);
+    if (drop) {
+        m_state.entities().items().spawnScattered({*drop, 1, 0}, poppedOut(target, face), m_state.entities().newId());
+    }
     m_inventory.wearHeld(client);
     return true;
 }
@@ -204,15 +227,13 @@ bool QcServerPlants::carve(QcServerClient &client, QcBlockPos target, QcBlockFac
 
     // The face looks out of the clicked side; clicked on the top or bottom, towards the player.
     const bool vertical = face == QcBlockFace::Up || face == QcBlockFace::Down;
-    const QHash<QString, QString> towardsPlayer{{u"north"_s, u"south"_s}, {u"south"_s, u"north"_s}, {u"east"_s, u"west"_s}, {u"west"_s, u"east"_s}};
+    static const QHash<QString, QString> towardsPlayer{{u"north"_s, u"south"_s}, {u"south"_s, u"north"_s}, {u"east"_s, u"west"_s}, {u"west"_s, u"east"_s}};
     const QString facing = vertical ? towardsPlayer.value(QcBlockRules::lookDirection(client.yaw), u"north"_s) : QcBlockRules::faceName(face);
     m_blocks.setAndBroadcast(target, content.withProperty(*carved, u"facing"_s, facing));
     m_sounds.playBlock(content.block(*carved), QcBlockSoundAction::Place, target);
     const std::optional<QcItemId> drop = block.carveDrop.isEmpty() ? std::nullopt : content.itemId(block.carveDrop);
     if (drop && block.carveDropCount > 0) {
-        const QcFaceOffset offset = qcFaceOffset(face);
-        const QcVec3 out{target.x + 0.5 + offset.dx * 0.7, target.y + 0.5 + offset.dy * 0.7, target.z + 0.5 + offset.dz * 0.7};
-        m_state.entities().items().spawnScattered({*drop, block.carveDropCount, 0}, out, m_state.entities().newId());
+        m_state.entities().items().spawnScattered({*drop, block.carveDropCount, 0}, poppedOut(target, face), m_state.entities().newId());
     }
     m_inventory.wearHeld(client);
     return true;
@@ -255,41 +276,54 @@ bool QcServerPlants::fertilize(QcServerClient &client, QcBlockPos target, const 
     }
 
     const QcBlockDefinition &block = content.block(*clicked);
-    QRandomGenerator &random = m_state.random();
-    if (block.sapling.isSapling()) {
-        // A fungus off its own nylium never grows, so the bone meal stays in the hand.
-        if (block.sapling.boneMealOnly && !m_state.plants().canPlant(*clicked, m_state.world().blockAt(target.offset(0, -1, 0)))) {
-            return false;
-        }
-
-        // A sapling without its timer (set by a command) gets one first.
-        if (!m_state.blockEntities().sapling(target)) {
-            m_state.plants().saplingPlaced(m_state.blockEntities(), target, *clicked);
-        }
-        if (m_state.blockEntities().sapling(target) && random.generateDouble() < QcItemDefinition::fertilizeSaplingChance) {
-            m_state.blockEntities().setSaplingRemaining(target, 0.0);
-        }
-    } else if (block.growsVegetation) {
-        if (!growVegetation(target)) {
-            return false;
-        }
-    } else if (!block.overgrownBy.isEmpty()) {
-        if (!overgrow(target, block)) {
-            return false;
-        }
-    } else if (block.growth.boneMeal) {
-        if (!growColumn(target)) {
-            return false;
-        }
-    } else if (!growCrop(target, random.bounded(fertilizeStagesMin, fertilizeStagesMax + 1))) {
+    if (!applyBoneMeal(target, *clicked, block)) {
         return false;
     }
 
     m_sounds.playBlock(block, QcBlockSoundAction::Place, target);
-    if (!client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-    }
+    client.consumeHeldItem();
     m_inventory.send(client);
+    return true;
+}
+
+bool QcServerPlants::applyBoneMeal(QcBlockPos target, QcBlockId clicked, const QcBlockDefinition &block)
+{
+    if (block.cavePlant.boneMeal.rule != QcBoneMealDefinition::Rule::None) {
+        // The plants of the lush caves (decision E-1498).
+        return m_cave.fertilize(target, block);
+    }
+    if (block.sapling.isSapling()) {
+        return fertilizeSapling(target, clicked, block.sapling);
+    }
+    if (block.growsVegetation) {
+        return growVegetation(target);
+    }
+    if (!block.overgrownBy.isEmpty()) {
+        return overgrow(target, block);
+    }
+    if (block.growth.boneMeal) {
+        return growColumn(target);
+    }
+    if (block.property(u"amount"_s)) {
+        return growAmount(target, clicked);
+    }
+    return growCrop(target, m_state.random().bounded(fertilizeStagesMin, fertilizeStagesMax + 1));
+}
+
+bool QcServerPlants::fertilizeSapling(QcBlockPos target, QcBlockId clicked, const QcSaplingDefinition &sapling)
+{
+    // A fungus off its own nylium never grows, so the bone meal stays in the hand.
+    if (sapling.boneMealOnly && !m_state.plants().canPlant(clicked, m_state.world().blockAt(target.offset(0, -1, 0)))) {
+        return false;
+    }
+
+    // A sapling without its timer (set by a command) gets one first.
+    if (!m_state.blockEntities().sapling(target)) {
+        m_state.plants().saplingPlaced(m_state.blockEntities(), target, clicked);
+    }
+    if (m_state.blockEntities().sapling(target) && m_state.random().generateDouble() < QcItemDefinition::fertilizeSaplingChance) {
+        m_state.blockEntities().setSaplingRemaining(target, 0.0);
+    }
     return true;
 }
 
@@ -324,6 +358,26 @@ bool QcServerPlants::overgrow(QcBlockPos target, const QcBlockDefinition &block)
         return false;
     }
     m_blocks.setAndBroadcast(target, neighbours[m_state.random().bounded(neighbours.size())]);
+    return true;
+}
+
+bool QcServerPlants::growAmount(QcBlockPos target, QcBlockId block)
+{
+    const QcContentRegistry &content = m_state.content();
+    const QStringList &amounts = content.block(block).property(u"amount"_s)->values;
+    const qsizetype index = amounts.indexOf(content.property(block, u"amount"_s));
+    if (index >= 0 && index + 1 < amounts.size()) {
+        m_blocks.setAndBroadcast(target, content.withProperty(block, u"amount"_s, amounts[index + 1]));
+        return true;
+    }
+
+    // Full: one of its items pops out, as in the role model.
+    const std::optional<QcItemId> item = content.itemId(content.block(block).name);
+    if (!item) {
+        return false;
+    }
+    const QcVec3 centre{target.x + 0.5, target.y + 0.25, target.z + 0.5};
+    m_state.entities().items().spawnScattered({*item, 1, 0}, centre, m_state.entities().newId());
     return true;
 }
 

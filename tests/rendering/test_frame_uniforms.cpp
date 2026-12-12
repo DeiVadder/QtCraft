@@ -73,7 +73,8 @@ private slots:
     {
         QTest::addColumn<QString>("shader");
         for (const QString &name : {u"block.vert.qsb"_s, u"block.frag.qsb"_s, u"block_opaque.frag.qsb"_s, u"block_solid.frag.qsb"_s,
-                                    u"entity.vert.qsb"_s, u"entity.frag.qsb"_s, u"hand.vert.qsb"_s}) {
+                                    u"entity.vert.qsb"_s, u"entity.frag.qsb"_s, u"hand.vert.qsb"_s, u"glint.frag.qsb"_s,
+                                    u"block_portal.vert.qsb"_s, u"portal.frag.qsb"_s}) {
             QTest::newRow(qPrintable(name)) << name;
         }
     }
@@ -107,6 +108,13 @@ private slots:
         QTest::newRow("block solid") << u"block.vert.qsb"_s << u"block_solid.frag.qsb"_s;
         QTest::newRow("entity") << u"entity.vert.qsb"_s << u"entity.frag.qsb"_s;
         QTest::newRow("hand") << u"hand.vert.qsb"_s << u"entity.frag.qsb"_s;
+        // The glint of enchanted items over entities and the hand, in both modes (decision E-1270).
+        QTest::newRow("entity glint") << u"entity.vert.qsb"_s << u"glint.frag.qsb"_s;
+        QTest::newRow("hand glint") << u"hand.vert.qsb"_s << u"glint.frag.qsb"_s;
+        QTest::newRow("entity glint shadows") << u"entity_shadow.vert.qsb"_s << u"glint.frag.qsb"_s;
+        QTest::newRow("hand glint shadows") << u"hand_shadow.vert.qsb"_s << u"glint.frag.qsb"_s;
+        // The stars of the End's portals, the same pair in both modes (decision E-1545).
+        QTest::newRow("portal") << u"block_portal.vert.qsb"_s << u"portal.frag.qsb"_s;
     }
 
     void stagesOfAPipelineDeclareTheSameBlock()

@@ -1,8 +1,32 @@
 {
     "name": "nether_wart_growing",
-    "pattern": "nether_wart",
-    "primary": "#7a161a",
-    "secondary": "#a0262c",
-    "variation": 0.1,
-    "seed": 8437
+    "pattern": "icon",
+    "primary": "#a82830",
+    "variation": 0.0,
+    "seed": 8437,
+    "palette": {
+        "D": "#4c0a0e",
+        "S": "#7a1a1e",
+        "K": "#6e1418",
+        "B": "#a82830",
+        "H": "#d24a50"
+    },
+    "bitmap": [
+        "                ",
+        "                ",
+        "                ",
+        "   HB           ",
+        "  BBBK    HB    ",
+        "  KBBK   BBBK   ",
+        "   KK    KBBK HB",
+        "   S  HB  KK BBB",
+        "   S BBBK  S KBK",
+        "   S KBBK  S  S ",
+        "    S KK   S  S ",
+        "    S  S   S S  ",
+        " HB S  S  S  S  ",
+        "BBBKS  S  S  S  ",
+        "KBK D  D  D  D  ",
+        " D  D  D  D D   "
+    ]
 }

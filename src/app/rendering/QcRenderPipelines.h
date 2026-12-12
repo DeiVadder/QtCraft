@@ -35,7 +35,8 @@ struct FrameUniforms
     // Animated textures (decision E-878): x: the time in ticks, wrapped where every animation of
     // the atlas starts over (QcTextureAtlas::animationCycleTicks); y: the gain of light sources and
     // lava in block.vert (1 in the classic mode, glowGain in the realistic one, decision E-899);
-    // z: the number of moving lights in `lights` (0 in the classic mode, decision E-902); w unused.
+    // z: the number of moving lights in `lights` (0 in the classic mode, decision E-902); w: the
+    // time of the enchanted items' glint in seconds (QcGlint::seconds, decision E-1270).
     float animation[4];
     // xyz: the camera's offset from the render anchor (QcDrawOrigins::follow, decision E-883), which
     // the block and entity shaders subtract from their draws' origins; w unused.
@@ -58,6 +59,22 @@ inline constexpr float skyLightFloor = 0.16f;
 // (the renderer that needs it) when missing.
 QShader loadShader(const QString &path, const QLoggingCategory &category);
 
+// `pipeline` once created; null, with a message naming `what`, when that fails.
+std::unique_ptr<QRhiGraphicsPipeline> created(std::unique_ptr<QRhiGraphicsPipeline> pipeline, const char *what);
+
+// A pipeline, not yet created, for translucent overlays over the scene (debug lines, precipitation,
+// the block outline): the baked shaders ":/shaders/<shader>.vert/.frag", `inputLayout`, depth test
+// without depth write, the colour blended by the fragment's alpha. The caller sets the topology.
+std::unique_ptr<QRhiGraphicsPipeline> alphaBlendedBase(QRhi *rhi, QRhiRenderTarget *target, QRhiShaderResourceBindings *bindings,
+                                                       const QString &shader, const QRhiVertexInputLayout &inputLayout);
+
+// A created pipeline that draws one triangle over the whole target (no vertex buffer: the vertex
+// shader post.vert makes it from the vertex index) with the baked fragment shader `fragmentShader`
+// (":/shaders/<name>.frag.qsb"), `bindings`, into `pass` with `sampleCount` samples; null when it
+// cannot be created (the caller reports it).
+std::unique_ptr<QRhiGraphicsPipeline> fullScreenPipeline(QRhi *rhi, const QString &fragmentShader, QRhiShaderResourceBindings *bindings,
+                                                         QRhiRenderPassDescriptor *pass, int sampleCount = 1);
+
 // The vertex input of section meshes (QcBlockVertex) and of entity meshes (QcEntityVertex), each
 // with the draw's origin per instance at binding 1 (QcDrawOrigins, decision E-883).
 QRhiVertexInputLayout blockLayout();
@@ -74,5 +91,11 @@ std::unique_ptr<QRhiGraphicsPipeline> createEntityPipeline(QRhi *rhi, QRhiRender
 // no depth, so glows overlap without hiding each other.
 std::unique_ptr<QRhiGraphicsPipeline> createGlowPipeline(QRhi *rhi, QRhiRenderTarget *target, QRhiShaderResourceBindings *bindings,
                                                          const QShader &vertexShader, const QShader &fragmentShader);
+
+// The glint of enchanted items (decision E-1270): like createGlowPipeline, but blended
+// premultiplied over the colour below (the shader's alpha covers it), drawn over the triangles of
+// the same mesh drawn just before (depth test less or equal), so it shows only where they do.
+std::unique_ptr<QRhiGraphicsPipeline> createGlintPipeline(QRhi *rhi, QRhiRenderTarget *target, QRhiShaderResourceBindings *bindings,
+                                                          const QShader &vertexShader, const QShader &fragmentShader);
 
 } // namespace QcRenderPipelines

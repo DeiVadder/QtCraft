@@ -17,16 +17,58 @@ target_sources(qc_worldgen PRIVATE
     bastion/QcBastionSketch.h bastion/QcBastionSketch.cpp
 )
 target_sources(qc_worldgen PRIVATE
+    benchmark/QcBenchmarkGenerator.h benchmark/QcBenchmarkGenerator.cpp
+    benchmark/QcBenchmarkPlan.h benchmark/QcBenchmarkPlan.cpp
+    benchmark/QcBenchmarkWorlds.h benchmark/QcBenchmarkWorlds.cpp
+    benchmark/QcFlyingMachine.h benchmark/QcFlyingMachine.cpp
+    benchmark/QcHordeArena.h benchmark/QcHordeArena.cpp
+    benchmark/QcMachineField.h benchmark/QcMachineField.cpp
+)
+target_sources(qc_worldgen PRIVATE
     blending/QcBlendedChunk.h blending/QcBlendedChunk.cpp
     blending/QcBlendField.h blending/QcBlendField.cpp
     blending/QcBlendGrid.h blending/QcBlendGrid.cpp
     blending/QcChunkShape.h blending/QcChunkShape.cpp
     blending/QcRingBlender.h blending/QcRingBlender.cpp
+    blending/QcStandingMoves.h blending/QcStandingMoves.cpp
 )
 target_sources(qc_worldgen PRIVATE
-    dungeons/QcDungeonGenerator.h dungeons/QcDungeonGenerator.cpp
-    dungeons/QcDungeonPlan.h
-    dungeons/QcDungeonPlanner.h dungeons/QcDungeonPlanner.cpp
+    caves/QcAzaleaRoots.h caves/QcAzaleaRoots.cpp
+    caves/QcCaveBiomes.h caves/QcCaveBiomes.cpp
+    caves/QcCaveCarver.h caves/QcCaveCarver.cpp
+    caves/QcCaveDecorator.h caves/QcCaveDecorator.cpp
+    caves/QcDripstoneCanvas.h caves/QcDripstoneCanvas.cpp
+    caves/QcDripstoneCaves.h caves/QcDripstoneCaves.cpp
+    caves/QcDripstoneCluster.h caves/QcDripstoneCluster.cpp
+    caves/QcDripstonePatch.h caves/QcDripstonePatch.cpp
+    caves/QcFeatureRandom.h
+    caves/QcGeodes.h caves/QcGeodes.cpp
+    caves/QcGlowLichen.h caves/QcGlowLichen.cpp
+    caves/QcLargeDripstone.h caves/QcLargeDripstone.cpp
+)
+target_sources(qc_worldgen PRIVATE
+    end/QcEndBlocks.h end/QcEndBlocks.cpp
+    end/QcEndChorus.h end/QcEndChorus.cpp
+    end/QcEndDensity.h end/QcEndDensity.cpp
+    end/QcEndFieldCache.h end/QcEndFieldCache.cpp
+    end/QcEndGateways.h end/QcEndGateways.cpp
+    end/QcEndGenerator.h end/QcEndGenerator.cpp
+    end/QcEndIslandField.h end/QcEndIslandField.cpp
+    end/QcEndIslands.h end/QcEndIslands.cpp
+    end/QcEndMap.h end/QcEndMap.cpp
+    end/QcEndOuterIslands.h end/QcEndOuterIslands.cpp
+    end/QcEndPillars.h end/QcEndPillars.cpp
+    end/QcEndPodium.h end/QcEndPodium.cpp
+    end/QcEndRockGrid.h end/QcEndRockGrid.cpp
+    end/QcEndSmallIslands.h end/QcEndSmallIslands.cpp
+    end/QcEndStation.h end/QcEndStation.cpp
+)
+target_sources(qc_worldgen PRIVATE
+    endcity/QcEndCities.h endcity/QcEndCities.cpp
+    endcity/QcEndCityPiece.h
+    endcity/QcEndCityPlan.h
+    endcity/QcEndCityPlanner.h endcity/QcEndCityPlanner.cpp
+    endcity/QcEndCityTemplates.h endcity/QcEndCityTemplates.cpp
 )
 target_sources(qc_worldgen PRIVATE
     fortress/QcFortressBlocks.h fortress/QcFortressBlocks.cpp
@@ -40,12 +82,14 @@ target_sources(qc_worldgen PRIVATE
 )
 target_sources(qc_worldgen PRIVATE
     generators/QcBiomeMap.h generators/QcBiomeMap.cpp
+    generators/QcBossArena.h
     generators/QcChunkCanvas.h generators/QcChunkCanvas.cpp
     generators/QcChunkFurnishing.h
     generators/QcDimensionMaps.h generators/QcDimensionMaps.cpp
     generators/QcFlatGenerator.h generators/QcFlatGenerator.cpp
     generators/QcGuardSite.h
     generators/QcLocatedPlace.h
+    generators/QcPlanCache.h
     generators/QcRegionPlans.h
     generators/QcStateResolver.h generators/QcStateResolver.cpp
     generators/QcStructureClosure.h generators/QcStructureClosure.cpp
@@ -74,6 +118,7 @@ target_sources(qc_worldgen PRIVATE
     mineshafts/QcMineshaftSite.h mineshafts/QcMineshaftSite.cpp
 )
 target_sources(qc_worldgen PRIVATE
+    nether/QcNetherColumns.h nether/QcNetherColumns.cpp
     nether/QcNetherComplexes.h nether/QcNetherComplexes.cpp
     nether/QcNetherDecorator.h nether/QcNetherDecorator.cpp
     nether/QcNetherDefinitions.h nether/QcNetherDefinitions.cpp
@@ -84,6 +129,16 @@ target_sources(qc_worldgen PRIVATE
     nether/QcNetherSpawn.h nether/QcNetherSpawn.cpp
     nether/QcNetherStructures.h nether/QcNetherStructures.cpp
     nether/QcNetherTerrain.h nether/QcNetherTerrain.cpp
+)
+target_sources(qc_worldgen PRIVATE
+    rivers/QcDeltaArms.h rivers/QcDeltaArms.cpp
+    rivers/QcDeltaSites.h rivers/QcDeltaSites.cpp
+    rivers/QcPoolPlacer.h rivers/QcPoolPlacer.cpp
+    rivers/QcRiverDelta.h rivers/QcRiverDelta.cpp
+    rivers/QcRiverField.h rivers/QcRiverField.cpp
+    rivers/QcRiverPieces.h rivers/QcRiverPieces.cpp
+    rivers/QcRiverValleys.h rivers/QcRiverValleys.cpp
+    rivers/QcSurfaceLakes.h rivers/QcSurfaceLakes.cpp
 )
 target_sources(qc_worldgen PRIVATE
     showcase/QcShowcaseArea.h
@@ -100,33 +155,41 @@ target_sources(qc_worldgen PRIVATE
     showcase/QcShowcaseVillageArea.h showcase/QcShowcaseVillageArea.cpp
 )
 target_sources(qc_worldgen PRIVATE
+    strongholds/QcStrongholdBlocks.h strongholds/QcStrongholdBlocks.cpp
+    strongholds/QcStrongholdBuilder.h strongholds/QcStrongholdBuilder.cpp
+    strongholds/QcStrongholdCanvas.h strongholds/QcStrongholdCanvas.cpp
+    strongholds/QcStrongholdGenerator.h strongholds/QcStrongholdGenerator.cpp
+    strongholds/QcStrongholdPlan.h strongholds/QcStrongholdPlan.cpp
+    strongholds/QcStrongholdPlanner.h strongholds/QcStrongholdPlanner.cpp
+    strongholds/QcStrongholdRings.h strongholds/QcStrongholdRings.cpp
+    strongholds/QcStrongholdRooms.h strongholds/QcStrongholdRooms.cpp
+)
+target_sources(qc_worldgen PRIVATE
+    structures/QcCoastalTowerGenerator.h structures/QcCoastalTowerGenerator.cpp
+    structures/QcCoastalTowerPlan.h
+    structures/QcCoastalTowerPlanner.h structures/QcCoastalTowerPlanner.cpp
+    structures/QcDungeonGenerator.h structures/QcDungeonGenerator.cpp
+    structures/QcDungeonPlan.h
+    structures/QcDungeonPlanner.h structures/QcDungeonPlanner.cpp
     structures/QcStateRotation.h structures/QcStateRotation.cpp
     structures/QcStructure.h structures/QcStructure.cpp
     structures/QcStructurePlacement.h structures/QcStructurePlacement.cpp
+    structures/QcSurfaceBlend.h structures/QcSurfaceBlend.cpp
+    structures/QcSurfacePlanner.h structures/QcSurfacePlanner.cpp
+    structures/QcSurfaceStructures.h structures/QcSurfaceStructures.cpp
 )
 target_sources(qc_worldgen PRIVATE
-    surface/QcSurfaceBlend.h surface/QcSurfaceBlend.cpp
-    surface/QcSurfacePlanner.h surface/QcSurfacePlanner.cpp
-    surface/QcSurfaceStructures.h surface/QcSurfaceStructures.cpp
-)
-target_sources(qc_worldgen PRIVATE
-    terrain/QcCaveCarver.h terrain/QcCaveCarver.cpp
+    terrain/QcAquifers.h terrain/QcAquifers.cpp
     terrain/QcClimateBiomes.h terrain/QcClimateBiomes.cpp
     terrain/QcColdEdges.h terrain/QcColdEdges.cpp
-    terrain/QcDeltaArms.h terrain/QcDeltaArms.cpp
-    terrain/QcDeltaSites.h terrain/QcDeltaSites.cpp
-    terrain/QcFungusCrown.h terrain/QcFungusCrown.cpp
-    terrain/QcGiantTreePlacer.h terrain/QcGiantTreePlacer.cpp
+    terrain/QcDeepRock.h terrain/QcDeepRock.cpp
     terrain/QcNoise.h terrain/QcNoise.cpp
     terrain/QcOreVeins.h terrain/QcOreVeins.cpp
-    terrain/QcPoolPlacer.h terrain/QcPoolPlacer.cpp
-    terrain/QcRiverDelta.h terrain/QcRiverDelta.cpp
-    terrain/QcRiverField.h terrain/QcRiverField.cpp
-    terrain/QcRiverPieces.h terrain/QcRiverPieces.cpp
-    terrain/QcSurfaceLakes.h terrain/QcSurfaceLakes.cpp
+    terrain/QcSimplexNoise.h terrain/QcSimplexNoise.cpp
     terrain/QcTerrainClimate.h terrain/QcTerrainClimate.cpp
     terrain/QcTerrainColumn.h
     terrain/QcTerrainColumnGrid.h terrain/QcTerrainColumnGrid.cpp
+    terrain/QcTerrainColumnMemo.h terrain/QcTerrainColumnMemo.cpp
     terrain/QcTerrainDefinitions.h terrain/QcTerrainDefinitions.cpp
     terrain/QcTerrainGenerator.h terrain/QcTerrainGenerator.cpp
     terrain/QcTerrainGround.cpp
@@ -135,14 +198,16 @@ target_sources(qc_worldgen PRIVATE
     terrain/QcTerrainRivers.cpp
     terrain/QcTerrainSpawn.cpp
     terrain/QcTerrainSurface.h terrain/QcTerrainSurface.cpp
-    terrain/QcTreeLayout.h terrain/QcTreeLayout.cpp
-    terrain/QcTreeShape.h terrain/QcTreeShape.cpp
-    terrain/QcVegetationPatchPlacer.h terrain/QcVegetationPatchPlacer.cpp
 )
 target_sources(qc_worldgen PRIVATE
-    towers/QcCoastalTowerGenerator.h towers/QcCoastalTowerGenerator.cpp
-    towers/QcCoastalTowerPlan.h
-    towers/QcCoastalTowerPlanner.h towers/QcCoastalTowerPlanner.cpp
+    vegetation/QcAzaleaCrown.h vegetation/QcAzaleaCrown.cpp
+    vegetation/QcCherryCrown.h vegetation/QcCherryCrown.cpp
+    vegetation/QcFungusCrown.h vegetation/QcFungusCrown.cpp
+    vegetation/QcGiantTreePlacer.h vegetation/QcGiantTreePlacer.cpp
+    vegetation/QcTreeLayout.h vegetation/QcTreeLayout.cpp
+    vegetation/QcTreeNests.h vegetation/QcTreeNests.cpp
+    vegetation/QcTreeShape.h vegetation/QcTreeShape.cpp
+    vegetation/QcVegetationPatchPlacer.h vegetation/QcVegetationPatchPlacer.cpp
 )
 target_sources(qc_worldgen PRIVATE
     villages/QcBoardwalkPlanner.h villages/QcBoardwalkPlanner.cpp
@@ -165,13 +230,18 @@ target_sources(qc_worldgen PRIVATE
     villages/QcWetlandShaper.h villages/QcWetlandShaper.cpp
 )
 qc_configure_target(qc_worldgen)
-# Identical terrain on every compiler and CPU: no fused multiply-add contraction in noise maths.
+# Identical terrain on every compiler and CPU: no fused multiply-add contraction in noise maths, nor
+# in any other source of the generators that computes with floating point (decision E-1559).
 set(qc_worldgen_fp_sources
-    nether/QcNetherDecorator.cpp nether/QcNetherDeltas.cpp nether/QcNetherGrowth.cpp nether/QcNetherStructures.cpp nether/QcNetherTerrain.cpp
-    terrain/QcCaveCarver.cpp terrain/QcClimateBiomes.cpp terrain/QcColdEdges.cpp terrain/QcDeltaArms.cpp terrain/QcDeltaSites.cpp terrain/QcFungusCrown.cpp terrain/QcGiantTreePlacer.cpp terrain/QcNoise.cpp terrain/QcOreVeins.cpp terrain/QcPoolPlacer.cpp
-    terrain/QcRiverDelta.cpp terrain/QcRiverField.cpp terrain/QcRiverPieces.cpp terrain/QcSurfaceLakes.cpp terrain/QcTerrainClimate.cpp terrain/QcTerrainColumnGrid.cpp terrain/QcTerrainDefinitions.cpp
-    terrain/QcTerrainGenerator.cpp terrain/QcTerrainGround.cpp terrain/QcTerrainRivers.cpp terrain/QcTerrainSurface.cpp terrain/QcTreeLayout.cpp terrain/QcTreeShape.cpp
-    terrain/QcVegetationPatchPlacer.cpp villages/QcBoardwalkPlanner.cpp villages/QcJettyPlanner.cpp villages/QcPiecePlacer.cpp villages/QcRoadLayer.cpp
+    caves/QcAzaleaRoots.cpp caves/QcCaveBiomes.cpp caves/QcCaveDecorator.cpp caves/QcDripstoneCaves.cpp caves/QcDripstoneCluster.cpp caves/QcDripstonePatch.cpp caves/QcLargeDripstone.cpp
+    end/QcEndDensity.cpp end/QcEndIslandField.cpp end/QcEndIslands.cpp end/QcEndOuterIslands.cpp end/QcEndRockGrid.cpp end/QcEndSmallIslands.cpp
+    caves/QcGeodes.cpp
+    nether/QcNetherColumns.cpp nether/QcNetherDecorator.cpp nether/QcNetherDeltas.cpp nether/QcNetherGrowth.cpp nether/QcNetherStructures.cpp nether/QcNetherTerrain.cpp
+    strongholds/QcStrongholdCanvas.cpp strongholds/QcStrongholdPlanner.cpp strongholds/QcStrongholdRings.cpp strongholds/QcStrongholdRooms.cpp
+    terrain/QcAquifers.cpp vegetation/QcAzaleaCrown.cpp caves/QcCaveCarver.cpp vegetation/QcCherryCrown.cpp terrain/QcClimateBiomes.cpp terrain/QcColdEdges.cpp terrain/QcDeepRock.cpp rivers/QcDeltaArms.cpp rivers/QcDeltaSites.cpp vegetation/QcFungusCrown.cpp vegetation/QcGiantTreePlacer.cpp terrain/QcNoise.cpp terrain/QcOreVeins.cpp rivers/QcPoolPlacer.cpp
+    rivers/QcRiverDelta.cpp rivers/QcRiverField.cpp rivers/QcRiverPieces.cpp rivers/QcRiverValleys.cpp terrain/QcSimplexNoise.cpp rivers/QcSurfaceLakes.cpp terrain/QcTerrainClimate.cpp terrain/QcTerrainColumnGrid.cpp terrain/QcTerrainDefinitions.cpp
+    terrain/QcTerrainGenerator.cpp terrain/QcTerrainGround.cpp terrain/QcTerrainRivers.cpp terrain/QcTerrainSurface.cpp vegetation/QcTreeLayout.cpp vegetation/QcTreeNests.cpp vegetation/QcTreeShape.cpp
+    vegetation/QcVegetationPatchPlacer.cpp villages/QcBoardwalkPlanner.cpp villages/QcJettyPlanner.cpp villages/QcPiecePlacer.cpp villages/QcRoadLayer.cpp
     villages/QcRoadNetworkPlanner.cpp villages/QcVillageDraft.cpp villages/QcVillageForecourt.cpp villages/QcVillagePlanner.cpp
     villages/QcWetlandPattern.cpp villages/QcWetlandShaper.cpp)
 if(MSVC)

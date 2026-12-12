@@ -3,10 +3,12 @@
 
 #pragma once
 
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 #include "common/world/QcEntityKind.h"
 
+class QcContentRegistry;
 class QcServerDimension;
+struct QcCreature;
 
 /*! \brief Moving a creature, an item or a minecart from one dimension to another (decision
     E-1024), the way a portal carries them.
@@ -30,5 +32,11 @@ struct Journey
 /*! Moves the entity of \a journey; returns false when it is no creature, item or minecart of
     \c {from}, or \c {to} has no room for it (a minecart beyond the limit stays). */
 bool move(const Journey &journey);
+
+/*! Returns whether \a mob stays where it is at a portal or an end gateway (decision E-1558):
+    one that rides, a boss (QcCreature::dragon, QcCreature::hydra) or a crystal of \a content's
+    kinds (the role model's canUsePortal of the dragon, the wither and the end crystal, and its
+    passengers, which go only with their vehicle). */
+[[nodiscard]] bool staysBehind(const QcContentRegistry &content, const QcCreature &mob);
 
 } // namespace QcEntityTravel

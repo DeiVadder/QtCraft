@@ -4,6 +4,7 @@
 #pragma once
 
 #include "app/admin/QcAdminController.h"
+#include "app/benchmark/QcBenchmarkController.h"
 #include "app/controllers/QcHandbookController.h"
 #include "app/controllers/QcHudState.h"
 #include "app/controllers/QcMultiplayerController.h"
@@ -15,6 +16,7 @@
 #include "app/controllers/QcWorldOptionsController.h"
 #include "app/controllers/QcWorldPause.h"
 #include "app/display/QcGraphicsGuard.h"
+#include "app/hooks/QcFlightRun.h"
 #include "app/hooks/QcStartupHooks.h"
 #include "app/input/QcGameInput.h"
 #include "app/input/QcGamepadUi.h"
@@ -27,6 +29,7 @@
 #include "app/session/QcAfterFrame.h"
 #include "app/session/QcFrameDriver.h"
 #include "app/session/QcLoadingProgress.h"
+#include "app/session/QcSceneryFlight.h"
 #include "app/session/QcSessionParts.h"
 #include "app/session/QcSessionWiring.h"
 #include "app/session/QcWorldAtlas.h"
@@ -37,7 +40,6 @@
 #include "common/core/QcResult.h"
 
 #include <QObject>
-#include <QString>
 #include <QTimer>
 #include <QVariantMap>
 #include <QtQmlIntegration/qqmlintegration.h>
@@ -106,16 +108,9 @@ class QcGameController : public QObject
     Q_PROPERTY(QcTradeController *trade READ trade CONSTANT FINAL)
     // The editor of a sign (decision E-766).
     Q_PROPERTY(QcSignController *sign READ sign CONSTANT FINAL)
-    // The stonecutter's screen (decision E-785).
-    Q_PROPERTY(QcStonecutterController *stonecutter READ stonecutter CONSTANT FINAL)
-    // The enchanting table's screen (decision E-864).
-    Q_PROPERTY(QcEnchantingController *enchanting READ enchanting CONSTANT FINAL)
-    // The anvil's screen (decision E-866).
-    Q_PROPERTY(QcAnvilController *anvil READ anvil CONSTANT FINAL)
-    // The smithing table's screen (decision E-1115).
-    Q_PROPERTY(QcSmithingController *smithing READ smithing CONSTANT FINAL)
-    // The beacon's screen (decision E-1142).
-    Q_PROPERTY(QcBeaconController *beacon READ beacon CONSTANT FINAL)
+    // The screens of the stonecutter, enchanting table, anvil, smithing table, beacon and
+    // grindstone (decision E-1245).
+    Q_PROPERTY(QcWorkstationControllers *workstations READ workstations CONSTANT FINAL)
     // The tree of the adventure guide (decision E-924).
     Q_PROPERTY(QcAdvancementTreeModel *advancements READ advancements CONSTANT FINAL)
     Q_PROPERTY(QcHudState *hud READ hud CONSTANT FINAL)
@@ -132,6 +127,8 @@ class QcGameController : public QObject
     Q_PROPERTY(QcAdminController *admin READ admin CONSTANT FINAL)
     // The pause of a world hosted here (decision E-877).
     Q_PROPERTY(QcWorldPause *pause READ pause CONSTANT FINAL)
+    // The game's benchmark: tracks, runs and results (decision E-1314).
+    Q_PROPERTY(QcBenchmarkController *benchmark READ benchmark CONSTANT FINAL)
 
 public:
     // What the window shows (QcScreenState::Phase); QML compares against GameController.Phase.Playing etc.
@@ -173,12 +170,7 @@ public:
     QcPlayerController *player() const { return m_player.get(); }
     QcTradeController *trade() const { return m_trade.get(); }
     QcSignController *sign() const { return m_sign.get(); }
-    const QcWorkstationControllers &workstations() const { return m_workstations; }
-    QcStonecutterController *stonecutter() const { return workstations().stonecutter.get(); }
-    QcEnchantingController *enchanting() const { return workstations().enchanting.get(); }
-    QcAnvilController *anvil() const { return workstations().anvil.get(); }
-    QcSmithingController *smithing() const { return workstations().smithing.get(); }
-    QcBeaconController *beacon() const { return workstations().beacon.get(); }
+    QcWorkstationControllers *workstations() { return &m_workstations; }
     QcAdvancementTreeModel *advancements() const { return m_advancements.get(); }
     QcHudState *hud() const { return m_hud.get(); }
     QcHandbookController *handbook() const { return m_handbook.get(); }
@@ -187,11 +179,16 @@ public:
     QcPreviewSource *preview() const { return m_preview.get(); }
     // Command line test hooks and the benchmark.
     QcStartupHooks *startup() const { return m_startup.get(); }
+    // The camera flight of the run (--flight, decision E-1295).
+    QcFlightRun *flight() { return &m_flight; }
+    // The camera flights behind the main menu and the credits (decisions E-1668, E-1669).
+    QcSceneryFlight *scenery() { return &m_scenery; }
     // Joining and hosting network games (decision E-251).
     QcMultiplayerController *multiplayer() const { return m_multiplayer.get(); }
     QcPhotoMode *photo() const { return m_photo.get(); }
     QcWorldPause *pause() const { return m_pause.get(); }
     QcAdminController *admin() const { return m_admin.get(); }
+    QcBenchmarkController *benchmark() const { return m_benchmarkUi.get(); }
     // Plays the world of a network server: takes over a logged-in session (QcNetworkClient).
     void startRemoteSession(std::unique_ptr<QcClientSession> session);
     // The mods that went into the content of the running world.
@@ -199,7 +196,8 @@ public:
 
     // A world that is not saved (test hooks --play and --showcase). `setup` holds "generator" (the
     // generator type, QcWorldGenerators; terrain without it), its "options", "gameMode" of the
-    // player ("survival", "creative") and "startDimension" (decision E-1110; empty: the overworld).
+    // player ("survival", "creative"), "startDimension" (decision E-1110; empty: the overworld),
+    // "generatorVersion" and "dimensionVersions" (dimension name -> version, decision E-1335).
     Q_INVOKABLE void startSingleplayer(const QString &worldName, const QString &seedText, const QVariantMap &setup = {});
     // Creates a saved world in the library and starts it. `setup` holds "worldType" (a
     // WorldLibrary.WorldType; E-221, E-223), "layers" of a flat world (empty: the default),
@@ -313,7 +311,9 @@ private:
     std::unique_ptr<QcGameInput> m_input;
     std::unique_ptr<QcPreviewSource> m_preview;
     std::unique_ptr<QcBenchmarkRun> m_benchmark;
+    QcFlightRun m_flight;
     std::unique_ptr<QcStartupHooks> m_startup;
+    std::unique_ptr<QcBenchmarkController> m_benchmarkUi;
     std::unique_ptr<QcMultiplayerController> m_multiplayer;
     std::unique_ptr<QcAdminController> m_admin;
     std::unique_ptr<QcWorldPause> m_pause;
@@ -324,6 +324,7 @@ private:
     QcRenderBridge m_render;
     QcWorldAtlas m_worldAtlas;
     QcSessionWiring m_wiring;
+    QcSceneryFlight m_scenery;
     QcFrameDriver m_frame;
     QString m_worldDirectory;
 };

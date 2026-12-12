@@ -12,7 +12,9 @@ using namespace Qt::StringLiterals;
 
 // The tree view of the adventure guide without the GUI (decision E-924): the tidy layout (one column
 // per depth, never two nodes in one cell, parents between their children, the same tree gives the
-// same places, wide and deep trees), the rule for hidden advancements and the state of each node.
+// same places, wide and deep trees), the rule for hidden advancements and the state of each node,
+// and the tabs (decision E-1585): another tab than the parent's roots a tree, the base content's
+// tabs.
 class TestAdvancementTree : public QObject
 {
     Q_OBJECT
@@ -73,6 +75,12 @@ private:
             parents.append(node - 1 - static_cast<qsizetype>(random.bounded(static_cast<int>(span))));
         }
         return parents;
+    }
+
+    static QcAdvancementDefinition inTab(QcAdvancementDefinition definition, const QString &tab)
+    {
+        definition.tab = tab;
+        return definition;
     }
 
     static QcAdvancementDefinition advancement(const QString &name, const QString &parent, bool hidden = false, int groups = 1)
@@ -289,16 +297,67 @@ private slots:
         QCOMPARE(open.constFirst().nodes.constLast().state, QcAdvancementTree::State::Open);
     }
 
-    void theBaseTreeIsOneTidyTree()
+    // An advancement in another tab than its parent roots a tree there; whether it shows still
+    // follows the whole tree (a hidden one waits until it or one below it is reached).
+    void anotherTabRootsATree()
+    {
+        const QList<QcAdvancementDefinition> advancements{inTab(advancement(u"t:r"_s, {}), u"t:a"_s),
+                                                          inTab(advancement(u"t:open"_s, u"t:r"_s), u"t:b"_s),
+                                                          inTab(advancement(u"t:secret"_s, u"t:r"_s, true), u"t:b"_s),
+                                                          inTab(advancement(u"t:below"_s, u"t:secret"_s), u"t:b"_s)};
+        const QList<QcAdvancementTab> tabs{{u"t:b"_s, u"qtcraft:stick"_s, u"b"_s, 0}, {u"t:a"_s, u"qtcraft:stick"_s, u"a"_s, 1}};
+        QcAdvancementProgress progress;
+        QList<QcAdvancementTree::Page> pages = QcAdvancementTree::pages(advancements, tabs, progress);
+        QCOMPARE(pages.size(), qsizetype{2});
+        QCOMPARE(pages[0].tab, u"t:b"_s);
+        QCOMPARE(pages[0].nodes.size(), qsizetype{1});
+        QCOMPARE(pages[0].nodes[0].parent, qsizetype{-1});
+        QCOMPARE(pages[1].tab, u"t:a"_s);
+        QCOMPARE(pages[1].nodes.size(), qsizetype{1});
+
+        progress.grant(u"t:below"_s, u"c0"_s);
+        pages = QcAdvancementTree::pages(advancements, tabs, progress);
+        QCOMPARE(pages[0].nodes.size(), qsizetype{3});
+        // The second tree of the page starts below the first, with the gap between them.
+        QCOMPARE(pages[0].nodes[1].advancement, qsizetype{2});
+        QCOMPARE(pages[0].nodes[1].parent, qsizetype{-1});
+        QCOMPARE(pages[0].nodes[1].row, 1.0 + QcAdvancementTree::Page::treeGap);
+        QCOMPARE(pages[0].nodes[2].parent, qsizetype{1});
+        QCOMPARE(pages[0].columns, 2);
+        QCOMPARE(QcAdvancementTree::trees(advancements, progress).size(), qsizetype{3});
+    }
+
+    // The base content's tabs in their order, one tree each but two in the adventure tab, every
+    // advancement on one page; each tree tidy.
+    void theBaseTabsAreTidyTrees()
     {
         const std::shared_ptr<const QcContentRegistry> content = QcTestUtil::loadContent();
         const QList<QcAdvancementDefinition> &advancements = content->advancements().items();
+        const QList<QcAdvancementTree::Page> pages = QcAdvancementTree::pages(advancements, content->advancements().tabs(), {});
+        QStringList names;
+        qsizetype nodes = 0;
+        for (const QcAdvancementTree::Page &page : pages) {
+            names.append(page.tab);
+            nodes += page.nodes.size();
+            qInfo("tab %s: %lld advancements, %d columns, %.1f rows", qPrintable(page.tab), static_cast<long long>(page.nodes.size()), page.columns,
+                  page.rows);
+        }
+        QCOMPARE(names, (QStringList{u"qtcraft:overworld"_s, u"qtcraft:nether"_s, u"qtcraft:end"_s, u"qtcraft:adventure"_s, u"qtcraft:husbandry"_s}));
+        QCOMPARE(nodes, advancements.size());
+
         const QList<QcAdvancementTree::Tree> trees = QcAdvancementTree::trees(advancements, {});
-        QCOMPARE(trees.size(), qsizetype{1});
+        QCOMPARE(trees.size(), qsizetype{6});
         QCOMPARE(advancements[trees[0].root].name, u"qtcraft:adventure"_s);
-        QCOMPARE(trees[0].nodes.size(), advancements.size());
-        checkLayout(QcAdvancementTree::parentIndices(advancements), trees[0].root);
-        qInfo("base tree: %d columns, %.1f rows", trees[0].columns, trees[0].rows);
+        // The layout of each tree as trees() cuts them.
+        QList<qsizetype> parents = QcAdvancementTree::parentIndices(advancements);
+        for (qsizetype index = 0; index < parents.size(); ++index) {
+            if (parents[index] >= 0 && advancements[index].tab != advancements[parents[index]].tab) {
+                parents[index] = -1;
+            }
+        }
+        for (const QcAdvancementTree::Tree &tree : trees) {
+            checkLayout(parents, tree.root);
+        }
     }
 };
 

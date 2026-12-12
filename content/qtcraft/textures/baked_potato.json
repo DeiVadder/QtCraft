@@ -1,8 +1,8 @@
 {
     "name": "baked_potato",
-    "pattern": "lump",
-    "primary": "#d8a848",
-    "secondary": "#8a5a2a",
+    "pattern": "tuber",
+    "primary": "#d8a040",
+    "secondary": "#8a5222",
     "variation": 0.1,
     "seed": 1706
 }

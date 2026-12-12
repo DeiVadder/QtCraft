@@ -1,8 +1,8 @@
 {
     "name": "flint",
-    "pattern": "lump",
+    "pattern": "shard",
     "primary": "#3c3c42",
-    "secondary": "#5c5c66",
+    "secondary": "#6a6a74",
     "variation": 0.12,
     "seed": 7401
 }

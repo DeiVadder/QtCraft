@@ -1,0 +1,35 @@
+{
+    "name": "cave_vines",
+    "pattern": "icon",
+    "primary": "#4e7a28",
+    "variation": 0.0,
+    "seed": 10131,
+    "palette": {
+        "A": "#4e7a28",
+        "B": "#3c621e",
+        "L": "#6a9a34"
+    },
+    "bitmap": [
+        "      A",
+        "     AB",
+        "      A L",
+        "     BAL",
+        "      A",
+        "    LAB",
+        "     LA",
+        "      AB",
+        "      A",
+        "     BA L",
+        "      ALL",
+        "      A",
+        "    L AB",
+        "     LA",
+        "      A",
+        "     BA"
+    ],
+    "material": {
+        "smoothness": 0.32,
+        "bump": 0.6,
+        "porosity": 0.0
+    }
+}

@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/core/QcXzRect.h"
+#include "common/geometry/QcXzRect.h"
 #include "worldgen/villages/QcVillagePlan.h"
 #include "worldgen/villages/QcVillageStyles.h"
 
@@ -33,6 +33,12 @@ struct QcVillageDraft
     /*! The eight directions of roads, clockwise from east (x up, z down the screen); even ones
         are the axes. */
     static constexpr std::array<std::pair<int, int>, 8> directions{{{1, 0}, {1, 1}, {0, 1}, {-1, 1}, {-1, 0}, {-1, -1}, {0, -1}, {1, -1}}};
+    /*! Returns how far the directions \a a and \a b lie apart, in eighths of a turn (0 to 4). */
+    static constexpr int turnDistance(int a, int b)
+    {
+        const int d = (a > b ? a - b : b - a) % 8;
+        return d < 8 - d ? d : 8 - d;
+    }
 
     /*! \brief One straight run of a road (QcVillagePlan::Run) as the pieces and lamps are placed
         along it. */
@@ -120,8 +126,6 @@ struct QcVillageDraft
     {
     }
 
-    /*! Returns the key of the column \a x, \a z in roadCells. */
-    static qint64 cellKey(int x, int z) { return (static_cast<qint64>(x) << 32) | static_cast<quint32>(z); }
     /*! Returns the quarter turns clockwise after which the door of a piece (the south side of
         its first layer) faces (\a fx, \a fz), an axis direction. */
     static int turnsFacing(int fx, int fz);
@@ -231,7 +235,7 @@ struct QcVillageDraft
     QList<QcXzRect> roads;
     /*! Over water: the stairs down to land (also in \c {roads}). */
     QList<QcXzRect> stairs;
-    /*! Columns of roads, boardwalks, jetties and stairs (cellKey): pieces and lamps keep off
+    /*! Columns of roads, boardwalks, jetties and stairs (qcXzKey): pieces and lamps keep off
         them. */
     QSet<qint64> roadCells;
     /*! Pieces placed of each kind of the style. */

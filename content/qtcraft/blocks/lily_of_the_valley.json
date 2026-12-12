@@ -15,5 +15,8 @@
     },
     "textures": {
         "all": "lily_of_the_valley"
-    }
+    },
+    "tags": [
+        "flowers"
+    ]
 }

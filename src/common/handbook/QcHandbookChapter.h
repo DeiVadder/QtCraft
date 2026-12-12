@@ -17,6 +17,8 @@ struct QcHandbookChapter
     static constexpr int maxSections = 32;
     /*! The most related names of a chapter. */
     static constexpr int maxRelated = 64;
+    /*! The most tables of a chapter. */
+    static constexpr int maxTables = 4;
 
     /*! The chapter's content name. */
     QString name;
@@ -31,4 +33,7 @@ struct QcHandbookChapter
     QStringList sections;
     /*! Content names (blocks, items, creatures, biomes) the chapter links to. */
     QStringList related;
+    /*! Tables built from the content that follow the sections (\c {"tables"}, decision E-1476):
+        \c {"enchantments"} (QcHandbookEnchantmentTable); at most maxTables. */
+    QStringList tables;
 };

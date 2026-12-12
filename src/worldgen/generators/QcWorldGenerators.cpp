@@ -3,8 +3,11 @@
 
 #include "worldgen/generators/QcWorldGenerators.h"
 
-#include "common/content/worldgen/QcDimensionDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/content/worldgen/QcWorldTypeParser.h"
+#include "worldgen/benchmark/QcBenchmarkGenerator.h"
+#include "worldgen/benchmark/QcBenchmarkWorlds.h"
+#include "worldgen/end/QcEndGenerator.h"
 #include "worldgen/generators/QcFlatGenerator.h"
 #include "worldgen/generators/QcVoidGenerator.h"
 #include "worldgen/nether/QcNetherGenerator.h"
@@ -58,6 +61,12 @@ std::unique_ptr<QcWorldGenerator> makeGenerator(const QString &type, std::shared
         const std::optional<QcBlockPos> station = options == QLatin1StringView(netherStation) ? stationOf(content) : std::nullopt;
         return std::make_unique<QcNetherGenerator>(std::move(content), seed, station);
     }
+    if (type == QLatin1StringView(end)) {
+        return std::make_unique<QcEndGenerator>(content, seed, options == QLatin1StringView(netherStation));
+    }
+    if (type == QLatin1StringView(benchmark)) {
+        return std::make_unique<QcBenchmarkGenerator>(*content, options);
+    }
     return nullptr;
 }
 
@@ -77,7 +86,13 @@ bool isKnown(const QString &type)
 
 [[nodiscard]] QcStatus checkOptions(const QString &type, const QString &options, const QcContentRegistry &content)
 {
-    if (!isKnown(type) && type != QLatin1StringView(nether)) {
+    if (type == QLatin1StringView(benchmark)) {
+        if (!QcBenchmarkWorlds::isKnown(options)) {
+            return qcError(u"No prepared world '%1' (%2)"_s.arg(options, QcBenchmarkWorlds::names().join(u", "_s)));
+        }
+        return {};
+    }
+    if (!isKnown(type) && type != QLatin1StringView(nether) && type != QLatin1StringView(end)) {
         return qcError(u"Unknown world type '%1' (%2)"_s.arg(type, types().join(u", "_s)));
     }
     if (options.size() > maxOptionsLength) {
@@ -99,7 +114,7 @@ bool isKnown(const QString &type)
         }
         return {};
     }
-    if (type == QLatin1StringView(nether) && options == QLatin1StringView(netherStation)) {
+    if ((type == QLatin1StringView(nether) || type == QLatin1StringView(end)) && options == QLatin1StringView(netherStation)) {
         return {};
     }
     return qcError(u"The world type '%1' takes no options"_s.arg(type));
@@ -123,6 +138,9 @@ bool isKnown(const QString &type)
 QcGeneratorVersion::Series versionSeries(const QString &type)
 {
     // Terrain, flat, void and showcase share the overworld's numbers.
+    if (type == QLatin1StringView(end)) {
+        return QcGeneratorVersion::end;
+    }
     return type == QLatin1StringView(nether) ? QcGeneratorVersion::nether : QcGeneratorVersion::overworld;
 }
 
@@ -134,7 +152,9 @@ std::unique_ptr<QcWorldGenerator> create(const QString &type, std::shared_ptr<co
     }
     std::unique_ptr<QcWorldGenerator> generator = makeGenerator(type, std::move(content), seed, options);
     // Every version so far generates with the same code (decision E-922): a version that changes
-    // the output branches on version() where it does. The showcase is always the current one.
+    // the output branches on version() where it does. The showcase and the prepared benchmark
+    // worlds always build with the current code; a benchmark world keeps the version it was asked
+    // for, which only its other dimensions use.
     if (generator) {
         generator->setVersion(type == QLatin1StringView(showcase) ? QcGeneratorVersion::current : version);
     }
@@ -149,7 +169,7 @@ int versionForNewWorld(const QcDimensionDefinition &dimension)
 std::unique_ptr<QcWorldGenerator> createDimension(const QcDimensionDefinition &dimension, std::shared_ptr<const QcContentRegistry> content, qint64 seed,
                                                   int version, bool demonstration)
 {
-    const bool station = demonstration && dimension.generatorType == QLatin1StringView(nether);
+    const bool station = demonstration && (dimension.generatorType == QLatin1StringView(nether) || dimension.generatorType == QLatin1StringView(end));
     const QString options = station ? QString::fromLatin1(netherStation) : dimension.generatorOptions;
     return create(dimension.generatorType, std::move(content), seed, options, version);
 }

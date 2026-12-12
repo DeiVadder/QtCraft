@@ -41,7 +41,6 @@ void QcControlMachineCommands::machine(const QJsonObject &request)
 void QcControlMachineCommands::openMachine(const QJsonObject &request)
 {
     // Looks at the block and uses it like a player; answers once the server opened the screen.
-    const quint64 startTick = session().tickCount();
     if (!request.contains(u"x"_s)) {
         m_context.fail(request, u"'x', 'y' and 'z' are required"_s);
         return;
@@ -49,40 +48,12 @@ void QcControlMachineCommands::openMachine(const QJsonObject &request)
 
     const QcBlockPos pos = QcControlArguments::block(request);
     QcControlAim::lookAt(session(), pos, std::nullopt);
-    QcPlayerInput intent = session().intent();
-    intent.sneak = false;
-    session().setIntent(intent);
-
-    bool used = false;
-    constexpr int openTicks = 10;
-
-    m_context.begin({request, QcControlActiveCommand::timeoutPolls(openTicks),
-                     [this, startTick, used, pos]() mutable {
-                         // A backpack open in the hand is no block, wherever its screen says it is.
-                         if (session().machine().pos() == pos && session().machine().heldSlot() < 0) {
-                             return true;
-                         }
-
-                         if (!used) {
-                             if (session().tickCount() <= startTick) {
-                                 return false;
-                             }
-                             if (!session().hand().target() || session().hand().target()->block != pos || !session().useItem()) {
-                                 m_context.setActiveError(u"The block is not in reach or not in sight"_s);
-                                 return true;
-                             }
-                             used = true;
-                             return false;
-                         }
-
-                         if (session().tickCount() >= startTick + openTicks) {
-                             m_context.setActiveError(u"The block did not open a machine"_s);
-                             return true;
-                         }
-
-                         return false;
-                     },
-                     [this] { return m_context.reports().machineJson(); }});
+    // A backpack open in the hand is no block, wherever its screen says it is.
+    m_context.openByUse(request,
+                        {[this, pos] { return session().machine().pos() == pos && session().machine().heldSlot() < 0; },
+                         [this, pos] { return session().hand().target() && session().hand().target()->block == pos; },
+                         u"The block is not in reach or not in sight"_s, u"The block did not open a machine"_s},
+                        [this] { return m_context.reports().machineJson(); });
 }
 
 void QcControlMachineCommands::fillMachine(const QJsonObject &request)

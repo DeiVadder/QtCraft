@@ -1,0 +1,17 @@
+{
+    "name": "tinted_glass",
+    "type": "shaped",
+    "pattern": [
+        " # ",
+        "#G#",
+        " # "
+    ],
+    "key": {
+        "#": "amethyst_shard",
+        "G": "glass"
+    },
+    "result": {
+        "item": "tinted_glass",
+        "count": 2
+    }
+}

@@ -4,48 +4,18 @@
 #include "server/signal/QcPistonPlanner.h"
 
 #include "common/blockrules/QcBlockRules.h"
+#include "server/signal/QcPistonStructure.h"
 
 #include <QHash>
 #include <QSet>
 
 #include <algorithm>
-
-namespace {
-
-enum class Cell : quint8 { Empty, Moves, Breaks, Blocks };
-
-// What a piston finds in a cell: room, a block it pushes, one that breaks, or one that stops it
-// (immovable, extended pistons, unloaded chunks, outside the world).
-Cell cellAt(QcSignalPower power, QcBlockPos pos)
-{
-    const std::optional<QcBlockId> block = power.blockAt(pos);
-    if (!block || !pos.isInsideWorldHeight()) {
-        return Cell::Blocks;
-    }
-    if (*block == qcAirBlockId) {
-        return Cell::Empty;
-    }
-
-    const QcSignalState &state = power.table().at(*block);
-    if (state.kind == QcSignalKind::Piston && state.on) {
-        return Cell::Blocks;
-    }
-    switch (state.mobility) {
-    case QcPistonMobility::Immovable:
-        return Cell::Blocks;
-    case QcPistonMobility::Breaks:
-        return Cell::Breaks;
-    default:
-        return Cell::Moves;
-    }
-}
-
-} // namespace
+#include <utility>
 
 QList<QcBlockPos> QcPistonPlan::touched() const
 {
     QList<QcBlockPos> cells{base, head()};
-    const QcBlockFace towards = extend ? facing : QcBlockRules::opposite(facing);
+    const QcBlockFace towards = extend ? facing : qcOppositeFace(facing);
     for (const QcBlockPos &pos : moved) {
         cells.append(pos);
         cells.append(qcNeighbour(pos, towards));
@@ -56,33 +26,22 @@ QList<QcBlockPos> QcPistonPlan::touched() const
 
 namespace QcPistonPlanner {
 
-[[nodiscard]] std::optional<QcPistonPlan> extension(QcSignalPower power, QcBlockPos base, QcSignalState piston,
+[[nodiscard]] std::optional<QcPistonPlan> extension(QcSignalPower power, QcBlockPos base, const QcSignalState &piston,
                                       const QcSignalDefinition &definition)
 {
     if (!piston.facing) {
         return std::nullopt;
     }
 
-    QcPistonPlan plan{base, *piston.facing, true, definition.sticky, {}, {}};
-    QcBlockPos cell = plan.head();
-    for (;;) {
-        const Cell found = cellAt(power, cell);
-        if (found == Cell::Empty) {
-            return plan;
-        }
-        if (found == Cell::Breaks) {
-            plan.broken.append(cell);
-            return plan;
-        }
-        if (found == Cell::Blocks || plan.moved.size() >= definition.pushLimit) {
-            return std::nullopt;
-        }
-        plan.moved.append(cell);
-        cell = qcNeighbour(cell, plan.facing);
+    // The line in front of it and every block stuck to slime or honey on it (decision E-1303).
+    std::optional<QcPistonStructure::Blocks> blocks = QcPistonStructure::resolve(power, base, *piston.facing, true, definition.pushLimit);
+    if (!blocks) {
+        return std::nullopt;
     }
+    return QcPistonPlan{base, *piston.facing, true, definition.sticky, std::move(blocks->moved), std::move(blocks->broken)};
 }
 
-QcPistonPlan retraction(QcSignalPower power, QcBlockPos base, QcSignalState piston, const QcSignalDefinition &definition,
+QcPistonPlan retraction(QcSignalPower power, QcBlockPos base, const QcSignalState &piston, const QcSignalDefinition &definition,
                         bool letGo)
 {
     QcPistonPlan plan{base, piston.facing.value_or(QcBlockFace::North), false, definition.sticky, {}, {}};
@@ -90,9 +49,11 @@ QcPistonPlan retraction(QcSignalPower power, QcBlockPos base, QcSignalState pist
         return plan;
     }
 
-    const QcBlockPos pulled = qcNeighbour(plan.head(), plan.facing);
-    if (cellAt(power, pulled) == Cell::Moves) {
-        plan.moved.append(pulled);
+    // The block in front of the head comes back, with every block stuck to it (decision E-1303);
+    // a block that cannot move, or a group that cannot, stays.
+    if (std::optional<QcPistonStructure::Blocks> blocks = QcPistonStructure::resolve(power, base, plan.facing, false, definition.pushLimit)) {
+        plan.moved = std::move(blocks->moved);
+        plan.broken = std::move(blocks->broken);
     }
     return plan;
 }

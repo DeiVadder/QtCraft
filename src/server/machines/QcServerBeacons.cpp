@@ -13,6 +13,7 @@
 #include "server/gameplay/QcServerEffects.h"
 #include "server/gameplay/QcServerInventory.h"
 #include "server/machines/QcBlockScreens.h"
+#include "server/machines/QcWorkstationScreen.h"
 
 #include <cmath>
 
@@ -25,12 +26,6 @@ constexpr QLatin1StringView activateSound("block.beacon.activate");
 constexpr QLatin1StringView deactivateSound("block.beacon.deactivate");
 constexpr QLatin1StringView ambientSound("block.beacon.ambient");
 constexpr QLatin1StringView powerSelectSound("block.beacon.power_select");
-
-// The middle of the beacon's cell, where its sounds come from.
-QcVec3 middleOf(QcBlockPos pos)
-{
-    return {pos.x + 0.5, pos.y + 0.5, pos.z + 0.5};
-}
 
 } // namespace
 
@@ -66,18 +61,7 @@ bool QcServerBeacons::open(QcServerClient &client, QcBlockPos pos)
 
 void QcServerBeacons::close(QcServerClient &client, bool notify)
 {
-    if (!client.screen.beacon) {
-        return;
-    }
-    m_inventory.returnScreenInputs(client);
-    client.screen.beacon.reset();
-    if (client.state == QcServerClient::State::Closed) {
-        return;
-    }
-    if (notify) {
-        client.connection->send(QcMsg::CloseBeacon{});
-    }
-    m_inventory.send(client);
+    QcWorkstationScreen::close<&QcPlayerScreen::beacon, QcMsg::CloseBeacon>(m_inventory, client, notify);
 }
 
 bool QcServerBeacons::canStayOpen(const QcServerClient &client) const
@@ -147,17 +131,15 @@ void QcServerBeacons::choose(QcServerClient &client, const QcMsg::ChooseBeaconEf
     entry->primary = choice.primary;
     entry->secondary = choice.secondary;
     payment = payment.count > 1 ? payment.withCount(payment.count - 1) : QcItemStack();
-    m_sounds.play(QString(powerSelectSound), middleOf(entry->pos));
+    m_sounds.play(QString(powerSelectSound), entry->pos.centre());
     m_inventory.send(client);
 }
 
 void QcServerBeacons::update()
 {
-    for (const auto &client : m_state.clients()) {
-        if (client->state == QcServerClient::State::Playing && client->screen.beacon && !canStayOpen(*client)) {
-            close(*client, true);
-        }
-    }
+    QcWorkstationScreen::closeUnreachable<&QcPlayerScreen::beacon>(
+        m_state.clients(), [this](const QcServerClient &client) { return canStayOpen(client); },
+        [this](QcServerClient &client, bool notify) { close(client, notify); });
     // A beacon that is gone takes its beam with it at once.
     const QList<QcBlockPos> darkened = m_state.world().beacons().takeDarkened();
     for (const QcBlockPos &pos : darkened) {
@@ -186,13 +168,13 @@ void QcServerBeacons::react(const QcBeacons::Entry &entry, QcBeacons::Entry::Cha
     const int levelBefore = change.levelBefore;
     if (entry.isActive()) {
         giveEffects(entry);
-        m_sounds.play(QString(ambientSound), middleOf(entry.pos));
+        m_sounds.play(QString(ambientSound), entry.pos.centre());
         if (!wasActive || entry.level > levelBefore) {
             noteConstructed(entry);
         }
     }
     if (entry.isActive() != wasActive) {
-        m_sounds.play(QString(entry.isActive() ? activateSound : deactivateSound), middleOf(entry.pos));
+        m_sounds.play(QString(entry.isActive() ? activateSound : deactivateSound), entry.pos.centre());
     }
     if (change.beamChanged || entry.isActive() != wasActive) {
         announce(beamOf(m_state.world().beacons(), entry.pos));
@@ -248,9 +230,5 @@ void QcServerBeacons::noteConstructed(const QcBeacons::Entry &entry)
 
 void QcServerBeacons::announce(const QcMsg::BeaconBeam &beam)
 {
-    for (const auto &client : m_state.clients()) {
-        if (client->state == QcServerClient::State::Playing && client->view.sentChunks.contains(beam.pos.chunk())) {
-            client->connection->send(beam);
-        }
-    }
+    m_state.sendToViewers(beam.pos.chunk(), beam);
 }

@@ -1,0 +1,13 @@
+{
+    "name": "cherry_door_lower",
+    "pattern": "door_lower",
+    "primary": "#e4b6a8",
+    "secondary": "#c9938a",
+    "variation": 0.08,
+    "seed": 15008,
+    "material": {
+        "smoothness": 0.28,
+        "bump": 0.9,
+        "porosity": 0.6
+    }
+}

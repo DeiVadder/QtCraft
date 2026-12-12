@@ -3,8 +3,9 @@
 
 #pragma once
 
-#include "common/content/worldgen/QcStructureDefinition.h"
-#include "common/core/QcBlockPos.h"
+#include "common/content/structures/QcStructureDefinition.h"
+#include "common/geometry/QcBlockBox.h"
+#include "common/geometry/QcBlockPos.h"
 #include "worldgen/structures/QcStructurePlacement.h"
 #include "worldgen/terrain/QcNoise.h"
 
@@ -22,17 +23,13 @@ struct QcGuardSite
 {
     /*! The same for the same zone in every session: from its corner and its creature's name. */
     quint64 id = 0;
-    /*! The lowest and the highest corner of the zone in world cells, both inside. \qcshared */
-    QcBlockPos min;
-    QcBlockPos max;
+    /*! The zone in world cells, both corners inside. */
+    QcBlockBox box;
     /*! The structure's rule with \c {from} and \c {to} as written (local). */
     QcStructureDefinition::Guardian rule;
 
     /*! Returns whether \a pos lies in the zone. */
-    bool contains(QcBlockPos pos) const
-    {
-        return pos.x >= min.x && pos.y >= min.y && pos.z >= min.z && pos.x <= max.x && pos.y <= max.y && pos.z <= max.z;
-    }
+    bool contains(QcBlockPos pos) const { return box.contains(pos); }
 
     /*! Returns the guardian zones of \a placement, a placed copy of a structure. */
     static QList<QcGuardSite> of(const QcStructurePlacement &placement)
@@ -42,10 +39,10 @@ struct QcGuardSite
             const QcBlockPos a = placement.toWorld(rule.from);
             const QcBlockPos b = placement.toWorld(rule.to);
             QcGuardSite site;
-            site.min = {std::min(a.x, b.x), std::min(a.y, b.y), std::min(a.z, b.z)};
-            site.max = {std::max(a.x, b.x), std::max(a.y, b.y), std::max(a.z, b.z)};
-            site.id = qcMixSeed(qcMixSeed(qcMixSeed(qcNameSalt(rule.mob), static_cast<quint32>(site.min.x)),
-                static_cast<quint32>(site.min.y)), static_cast<quint32>(site.min.z));
+            site.box.low = {std::min(a.x, b.x), std::min(a.y, b.y), std::min(a.z, b.z)};
+            site.box.high = {std::max(a.x, b.x), std::max(a.y, b.y), std::max(a.z, b.z)};
+            site.id = qcMixSeed(qcMixSeed(qcMixSeed(qcNameSalt(rule.mob), static_cast<quint32>(site.box.low.x)),
+                static_cast<quint32>(site.box.low.y)), static_cast<quint32>(site.box.low.z));
             site.rule = rule;
             sites.append(site);
         }

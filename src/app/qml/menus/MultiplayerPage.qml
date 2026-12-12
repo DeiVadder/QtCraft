@@ -61,21 +61,6 @@ ColumnLayout {
         }
     }
 
-    // A field's label above it, with an optional help line below.
-    component FieldLabel: Label {
-        Layout.fillWidth: true
-        Layout.topMargin: Ui.space.s
-        font.pixelSize: Ui.type.body
-        color: Theme.text
-        wrapMode: Text.Wrap
-    }
-    component HelpLine: Label {
-        Layout.fillWidth: true
-        font.pixelSize: Ui.type.help
-        color: Theme.textMuted
-        wrapMode: Text.Wrap
-    }
-
     ColumnLayout {
         Layout.fillWidth: true
         Layout.fillHeight: true
@@ -84,13 +69,8 @@ ColumnLayout {
                                                   && event.key !== Qt.Key_Backtab
         spacing: Ui.space.l
 
-        Label {
+        TitleLabel {
             text: qsTr("Multiplayer")
-            font.pixelSize: Ui.type.title
-            font.bold: true
-            color: Theme.text
-            Accessible.role: Accessible.Heading
-            Accessible.name: text
         }
 
         RowLayout {

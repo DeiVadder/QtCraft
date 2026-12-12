@@ -5,6 +5,7 @@
 #include "common/gameplay/QcExperience.h"
 #include "common/world/QcDayCycle.h"
 #include "fixtures/QcServerTestFixture.h"
+#include "fixtures/QcTestArena.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/gameplay/QcEnvironmentDamage.h"
 #include "server/items/QcExperienceOrbManager.h"
@@ -52,7 +53,8 @@ private:
 // Trading with villagers on a server (decision E-414): opening the screen, paying and getting the
 // result, uses and restocking at the workstation, levels unlocking offers, experience for the
 // player, the screen closing on danger and distance, one trader per villager; children do not
-// trade (decision E-415). An awake villager with its head in a wall suffocates.
+// trade (decision E-415); one that never traded draws new offers from a new workstation (decision
+// E-1469). An awake villager with its head in a wall suffocates.
 class TestTrading : public QcServerTestFixture
 {
     Q_OBJECT
@@ -75,14 +77,7 @@ private:
         chat(u"/gamerule mobSpawning false"_s);
         chat(u"/gamerule weatherCycle false"_s);
         loadAround(m_feet, 2);
-        for (int dx = -8; dx <= 8; ++dx) {
-            for (int dz = -8; dz <= 8; ++dz) {
-                m_server->world().setBlock(m_feet.offset(dx, -1, dz), id("qtcraft:stone"));
-                for (int dy = 0; dy <= 3; ++dy) {
-                    m_server->world().setBlock(m_feet.offset(dx, dy, dz), qcAirBlockId);
-                }
-            }
-        }
+        QcTestArena::lay(m_server->world(), m_feet, 8, id("qtcraft:stone"), 3);
         setPhase(phase);
 
         const QcBlockPos foot = m_feet.offset(4, 0, 2);
@@ -169,11 +164,82 @@ private:
         return farmer;
     }
 
+    // What `record` offers: each drawn offer's id with the enchantments of its result (the books).
+    QStringList offersOf(const QcVillagerRecord &record) const
+    {
+        QStringList offers;
+        const auto drawnOffers = trades().offersOf(record);
+        for (const QcVillagerTrades::Offer *offer : drawnOffers) {
+            QString line = offer->definition.id;
+            for (const QcEnchantment &stored : trades().offerFor(*offer, record).result.enchantments()) {
+                line += u" %1 %2"_s.arg(stored.name).arg(stored.level);
+            }
+            offers.append(line);
+        }
+        return offers;
+    }
+
 private slots:
     void cleanup()
     {
         m_client.reset();
         m_server.reset();
+    }
+
+    void anUntradedVillagerDrawsNewOffersFromANewWorkstation()
+    {
+        // As in the role model (decision E-1469): a villager that never traded loses its
+        // profession and offers with its workstation, and the next one draws new offers; one that
+        // traded keeps profession and offers.
+        const quint32 entity = startWithFarmer(workPhase);
+        const auto record = [this, entity]() -> QcVillager & { return *villager(entity)->villager; };
+        const QcBlockPos station = m_feet.offset(2, 0, 2);
+        QCOMPARE(record().profession, u"qtcraft:farmer"_s);
+        QCOMPARE(record().offerGeneration, 0u);
+        trades().sync(record());
+        QVERIFY(!record().offers.isEmpty());
+
+        m_server->world().setBlock(station, qcAirBlockId);
+        ticks(25);
+        QCOMPARE(record().profession, u"qtcraft:unemployed"_s);
+        QCOMPARE(record().offerGeneration, 1u);
+        QVERIFY(record().offers.isEmpty());
+
+        // A look whose librarian offers (books included) differ between generations 1 and 2.
+        QcVillagerRecord probe = static_cast<const QcVillagerRecord &>(record());
+        probe.profession = u"qtcraft:librarian"_s;
+        bool differ = false;
+        for (quint32 look = 0; look < 64 && !differ; ++look) {
+            probe.look = look;
+            probe.offerGeneration = 1;
+            const QStringList earlier = offersOf(probe);
+            probe.offerGeneration = 2;
+            differ = offersOf(probe) != earlier;
+        }
+        QVERIFY(differ);
+        record().look = probe.look;
+
+        m_server->world().setBlock(station, id("qtcraft:lectern"));
+        ticks(30);
+        QCOMPARE(record().profession, u"qtcraft:librarian"_s);
+        const QStringList first = offersOf(record());
+        m_server->world().setBlock(station, qcAirBlockId);
+        ticks(25);
+        QCOMPARE(record().offerGeneration, 2u);
+        m_server->world().setBlock(station, id("qtcraft:lectern"));
+        ticks(30);
+        QCOMPARE(record().profession, u"qtcraft:librarian"_s);
+        const QStringList second = offersOf(record());
+        QVERIFY2(second != first, qPrintable(second.join(u", "_s)));
+
+        // After a trade (experience) the workstation may go: profession and offers stay.
+        record().experience = 1;
+        m_server->world().setBlock(station, qcAirBlockId);
+        ticks(25);
+        QVERIFY(!record().work);
+        QCOMPARE(record().profession, u"qtcraft:librarian"_s);
+        QCOMPARE(record().offerGeneration, 2u);
+        QCOMPARE(offersOf(record()), second);
     }
 
     void aFarmerOpensItsScreenWithItsOffers()
@@ -371,6 +437,44 @@ private slots:
         const QString id = trades().offersOf(*villager(farmer)->villager).constFirst()->definition.id;
         QCOMPARE(villager(farmer)->villager->offers[0].id, id);
         QCOMPARE(villager(farmer)->villager->offers[0].uses, 1);
+    }
+
+    void aLibrarianSellsTheEnchantedBookItShows()
+    {
+        // The librarian's book (decision E-1465): the screen shows the stored enchantment and its
+        // price, and the trade takes the emeralds and a book and gives exactly that book.
+        const quint32 librarian = startWithFarmer(meetPhase);
+        chat(u"/profession librarian 1"_s);
+        ticks(1);
+        QCOMPARE(villager(librarian)->villager->profession, u"qtcraft:librarian"_s);
+        for (quint32 look = 0; look < 64; ++look) {
+            villager(librarian)->villager->look = look;
+            const QList<const QcVillagerTrades::Offer *> offers = trades().offersOf(*villager(librarian)->villager);
+            if (std::ranges::any_of(offers, [](const auto *offer) { return offer->definition.enchant; })) {
+                break;
+            }
+        }
+        trades().sync(*villager(librarian)->villager);
+        holdNear(librarian);
+        send(QcMsg::UseEntity{librarian});
+        ticks(1);
+        const int index = offerIndex("qtcraft:emerald", "qtcraft:enchanted_book");
+        QVERIFY(index >= 0);
+        const QcMsg::TradeOffer shown = m_client->trade->offers[index];
+        QCOMPARE(shown.result.enchantments().size(), 1);
+        QCOMPARE(shown.costs[1].item, item("qtcraft:book"));
+
+        chat(u"/give emerald %1"_s.arg(shown.costs[0].count + 3));
+        chat(u"/give book 1"_s);
+        ticks(1);
+        send(QcMsg::Trade{librarian, index, false});
+        ticks(1);
+        QCOMPARE(countOf("qtcraft:emerald"), 3);
+        QCOMPARE(countOf("qtcraft:book"), 0);
+        const auto bought = std::ranges::find(std::as_const(m_client->stacks), item("qtcraft:enchanted_book"), &QcItemStack::item);
+        QVERIFY(bought != m_client->stacks.cend());
+        QCOMPARE(bought->enchantments(), shown.result.enchantments());
+        QCOMPARE(m_client->trade->offers[index].uses, 1);
     }
 
     void bedtimeEndsTheTradeAndNoneStartsAtNight()

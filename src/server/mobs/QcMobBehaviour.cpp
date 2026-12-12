@@ -3,6 +3,8 @@
 
 #include "server/mobs/QcMobBehaviour.h"
 
+#include "common/gameplay/QcEffectRules.h"
+
 #include "server/core/QcServerWorld.h"
 #include "server/mobbrains/QcMobHover.h"
 #include "server/mobbrains/QcMobSteering.h"
@@ -25,6 +27,20 @@ void limitFall(QcCreature &mob, const QcMobDefinition &definition)
     }
 }
 
+// The height the brain of `mob` gives its feet: a drifter that rises to its target (decision
+// E-1056), a hydra with a target (decision E-1126), a bee flying to where it goes (decision E-1280);
+// none keeps the hover height of its kind.
+std::optional<double> brainFeetY(const QcCreature &mob)
+{
+    if (mob.drifter) {
+        return mob.drifter->feetY;
+    }
+    if (mob.hydra) {
+        return mob.hydra->feetY;
+    }
+    return mob.bee ? mob.bee->feetY : std::nullopt;
+}
+
 } // namespace
 
 QcMobBehaviour::QcMobBehaviour(std::shared_ptr<const QcContentRegistry> content, QRandomGenerator &random)
@@ -36,12 +52,16 @@ QcMobBehaviour::QcMobBehaviour(std::shared_ptr<const QcContentRegistry> content,
     , m_hostile(m_random, m_paths)
     , m_archers(*m_content, m_random, m_paths)
     , m_golems(m_random, m_paths)
+    , m_rammers(m_random, m_paths)
     , m_neutral(m_random, m_paths)
     , m_guardians(m_random, m_paths)
     , m_tamePassive(m_random, m_paths, m_passive)
     , m_tameNeutral(m_random, m_paths, m_neutral)
     , m_drifters(m_random)
     , m_hydras(m_random)
+    , m_shells(m_random)
+    , m_dragons(m_random)
+    , m_bees(*m_content, m_random, [this](QcBlockPos pos) { return m_villagers.rainsAt(pos); })
     , m_fish(m_random)
 {
     for (const QcMobDefinition &definition : m_content->mobs()) {
@@ -74,6 +94,19 @@ QcMobBehaviour::QcMobBehaviour(std::shared_ptr<const QcContentRegistry> content,
         case QcMobDefinition::Ai::Hydra:
             m_brains.push_back(&m_hydras);
             break;
+        case QcMobDefinition::Ai::Shell:
+            m_brains.push_back(&m_shells);
+            break;
+        case QcMobDefinition::Ai::Dragon:
+        case QcMobDefinition::Ai::Crystal:
+            m_brains.push_back(&m_dragons);
+            break;
+        case QcMobDefinition::Ai::Bee:
+            m_brains.push_back(&m_bees);
+            break;
+        case QcMobDefinition::Ai::Rammer:
+            m_brains.push_back(&m_rammers);
+            break;
         }
         // A tameable kind (passive or neutral, QcMobReader) thinks tame or wild (decision E-480).
         if (definition.tameable) {
@@ -94,6 +127,7 @@ QList<QcMobManager::PlayerHit> QcMobBehaviour::tick(std::span<QcCreature> mobs, 
     m_paths.serve(world, mobs, [this](const QcCreature &mob) { return m_rules[static_cast<std::size_t>(mob.type.index())]; });
     m_crowd.build(mobs, m_content->mobs());
     m_hoverers.build(mobs, m_content->mobs());
+    m_hoverTiers.build(mobs, m_content->mobs());
     m_pushers.clear();
     for (const QcMobManager::PlayerView &player : players) {
         if (player.alive && !player.seated) {
@@ -161,8 +195,7 @@ void QcMobBehaviour::update(qsizetype index, QcCreature &mob, const QcMobBrain::
         return;
     }
     if (definition.flying) {
-        ++m_tiers.full;
-        fly(mob, definition, context.world, context.dt);
+        airborne(brain, mob, definition, context);
         return;
     }
 
@@ -173,14 +206,16 @@ void QcMobBehaviour::update(qsizetype index, QcCreature &mob, const QcMobBrain::
     // Throttled creatures think in turns, staggered by their ids.
     const float yawBefore = mob.yaw;
     QcPhysics::Steering steering;
-    switch (m_crowd.tierAt(index)) {
+    // Hoverers think by the number of hoverers in their cell, walkers by the walkers in theirs.
+    const QcMobCrowd &crowd = definition.hover ? m_hoverTiers : m_crowd;
+    switch (crowd.tierAt(index)) {
     case QcMobCrowd::Tier::Full:
         ++m_tiers.full;
         steering = brain.think(mob, definition, context, 1);
         break;
     case QcMobCrowd::Tier::Throttled: {
         ++m_tiers.throttled;
-        const int interval = m_crowd.thinkInterval(index);
+        const int interval = crowd.thinkInterval(index);
         steering = (m_tick + mob.id) % static_cast<quint64>(interval) == 0 ? brain.think(mob, definition, context, interval)
                                                               : withoutThinking(mob, definition, context, true);
         break;
@@ -201,7 +236,19 @@ void QcMobBehaviour::update(qsizetype index, QcCreature &mob, const QcMobBrain::
         hover(mob, definition, context, apart(index, mob, steering), yawBefore);
         return;
     }
-    walk(mob, definition, context.world, withCrowd(index, mob, context.world, steering));
+    // A shell sits where it is: no crowd and no player pushes it (decision E-1210).
+    walk(mob, definition, context.world, definition.shell ? steering : withCrowd(index, mob, context.world, steering));
+}
+
+void QcMobBehaviour::airborne(QcMobBrain &brain, QcCreature &mob, const QcMobDefinition &definition, const QcMobBrain::Context &context)
+{
+    ++m_tiers.full;
+    // The shade dragon flies itself, its crystals float where they are (decision E-1231).
+    if (definition.dragon || definition.crystal) {
+        brain.think(mob, definition, context, 1);
+        return;
+    }
+    fly(mob, definition, context.world, context.dt);
 }
 
 QcPhysics::Steering QcMobBehaviour::adjusted(const QcCreature &mob, const QcMobDefinition &definition, const QcMobBrain::Context &context,
@@ -209,9 +256,13 @@ QcPhysics::Steering QcMobBehaviour::adjusted(const QcCreature &mob, const QcMobD
 {
     if (mob.effects) {
         steering.speed *= mob.effects->speedFactor(*m_content);
+        // Levitation lifts creatures too (decision E-1212).
+        steering.rise = static_cast<double>(QcEffectRules::movement(*m_content, mob.effects->all()).rise);
     }
     // Slimes move by hops (decision E-1055).
     steering.jump = steering.jump || (definition.hops && steering.wish.length() > 0.0);
+    // Small creatures tread on powder snow (decision E-1505).
+    steering.treads = steering.treads || definition.treadsSnow;
 
     // A diver swims up only towards the player it chases when he is above it (decision E-838).
     if (definition.abilities.dives && mob.motion.inWater && mob.chasing != 0 && context.players) {
@@ -349,9 +400,7 @@ void QcMobBehaviour::hover(QcCreature &mob, const QcMobDefinition &definition, c
         return;
     }
     const double seconds = static_cast<double>(m_tick) * QcPhysics::tickDuration;
-    // A drifter that rises to its target keeps the height its brain gave (decision E-1056).
-    // So does a hydra with a target (decision E-1126).
-    QcMobHover::Course course{steering, mob.drifter ? mob.drifter->feetY : mob.hydra ? mob.hydra->feetY : std::nullopt};
+    QcMobHover::Course course{steering, brainFeetY(mob)};
     // Only a child that chases nobody looks for its parent among the creatures.
     if (mob.parent != 0 && mob.chasing == 0) {
         const auto parent = std::ranges::find(context.mobs, mob.parent, &QcCreature::id);

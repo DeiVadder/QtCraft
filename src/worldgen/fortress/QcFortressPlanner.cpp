@@ -84,12 +84,7 @@ QList<QcBlockPos> passagePiers(const Plan::Passage &passage)
 QcXzRect boundsOf(const QList<Room> &rooms, const QList<Plan::Passage> &passages)
 {
     QcXzRect bounds{std::numeric_limits<int>::max(), std::numeric_limits<int>::max(), std::numeric_limits<int>::min(), std::numeric_limits<int>::min()};
-    const auto grow = [&bounds](const QcBlockBox &box) {
-        bounds.minX = std::min(bounds.minX, box.low.x);
-        bounds.minZ = std::min(bounds.minZ, box.low.z);
-        bounds.maxX = std::max(bounds.maxX, box.high.x);
-        bounds.maxZ = std::max(bounds.maxZ, box.high.z);
-    };
+    const auto grow = [&bounds](const QcBlockBox &box) { bounds = bounds.united(box.columns()); };
     for (const Room &room : rooms) {
         grow(room.shell());
     }

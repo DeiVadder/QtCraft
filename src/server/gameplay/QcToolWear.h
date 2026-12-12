@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/gameplay/QcItemStack.h"
+#include "common/inventory/QcItemStack.h"
 
 class QcServerState;
 
@@ -17,8 +17,15 @@ namespace QcToolWear {
 /*! Returns \a tool after one use: one more damage, empty when that breaks it; unchanged for
     items without durability or when unbreaking keeps it (dice from \a state). */
 [[nodiscard]] QcItemStack worn(QcServerState &state, const QcItemStack &tool);
+/*! Returns whether unbreaking keeps \a stack from wearing by one use with the tools' chance
+    (also wings gliding, decision E-1341; dice from \a state). */
+[[nodiscard]] bool toolKeeps(QcServerState &state, const QcItemStack &stack);
 /*! Returns whether unbreaking keeps a worn armour piece \a stack from wearing by a hit (dice
     from \a state). */
 [[nodiscard]] bool armourKeeps(QcServerState &state, const QcItemStack &stack);
+/*! Returns the worn armour piece \a piece after \a uses that wear it apart from hits (thorns,
+    soul speed; decision E-1472): one more damage each unless armourKeeps, empty when that breaks
+    it (dice from \a state); unchanged for items without durability. */
+[[nodiscard]] QcItemStack wornArmour(QcServerState &state, const QcItemStack &piece, int uses);
 
 } // namespace QcToolWear

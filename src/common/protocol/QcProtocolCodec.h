@@ -64,8 +64,6 @@ void writeStandPose(QDataStream &stream, const QcStandPose &pose);
 QcStandPose readStandPose(QDataStream &stream);
 /*! Returns the armour slots read from \a stream (QcEquipment::slotCount stacks). */
 QcEquipment readEquipment(QDataStream &stream);
-/*! Returns whether all three coordinates of \a value are finite. */
-bool isFinite(const QcVec3 &value);
 
 /*! The tag type that selects the decode() overload for the message type \a T. */
 template<typename T>
@@ -151,7 +149,7 @@ void encode(QDataStream &stream, QcMsg::Weather m);
 /*! Writes the payload of \a m (QcMsg::Lightning) to \a stream. */
 void encode(QDataStream &stream, const QcMsg::Lightning &m);
 /*! Writes the payload of \a m (QcMsg::SpawnerDisplay) to \a stream. */
-void encode(QDataStream &stream, QcMsg::SpawnerDisplay m);
+void encode(QDataStream &stream, const QcMsg::SpawnerDisplay &m);
 /*! Writes the payload of \a m (QcMsg::BlockBatch) to \a stream. */
 void encode(QDataStream &stream, const QcMsg::BlockBatch &m);
 /*! Writes the payload of \a m (QcMsg::Explosion) to \a stream. */
@@ -244,6 +242,8 @@ void encode(QDataStream &stream, QcMsg::DropItem m);
 void encode(QDataStream &stream, QcMsg::PlayerFood m);
 /*! Writes the payload of \a m (QcMsg::PlayerAir) to \a stream. */
 void encode(QDataStream &stream, QcMsg::PlayerAir m);
+/*! Writes the payload of \a m (QcMsg::PlayerFrost) to \a stream. */
+void encode(QDataStream &stream, QcMsg::PlayerFrost m);
 /*! Writes the payload of \a m (QcMsg::PlayerExperience) to \a stream. */
 void encode(QDataStream &stream, QcMsg::PlayerExperience m);
 /*! Writes the payload of \a m (QcMsg::GameMode) to \a stream. */
@@ -290,6 +290,8 @@ void encode(QDataStream &stream, QcMsg::ThrowItem m);
 [[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::PlayerFood>, QDataStream &stream);
 /*! Returns the QcMsg::PlayerAir read from \a stream, or why it is invalid. */
 [[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::PlayerAir>, QDataStream &stream);
+/*! Returns the QcMsg::PlayerFrost read from \a stream, or why it is invalid. */
+[[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::PlayerFrost>, QDataStream &stream);
 /*! Returns the QcMsg::PlayerExperience read from \a stream, or why it is invalid. */
 [[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::PlayerExperience>, QDataStream &stream);
 /*! Returns the QcMsg::GameMode read from \a stream, or why it is invalid. */
@@ -328,6 +330,8 @@ void encode(QDataStream &stream, const QcMsg::EntityMoves &m);
 void encode(QDataStream &stream, QcMsg::EntityRemove m);
 /*! Writes the payload of \a m (QcMsg::AttackEntity) to \a stream. */
 void encode(QDataStream &stream, QcMsg::AttackEntity m);
+/*! Writes the (empty) payload of QcMsg::SwingArm. */
+void encode(QDataStream &stream, QcMsg::SwingArm m);
 /*! Writes the payload of \a m (QcMsg::UseEntity) to \a stream. */
 void encode(QDataStream &stream, QcMsg::UseEntity m);
 /*! Returns the QcMsg::EntitySpawn read from \a stream, or why it is invalid. */
@@ -338,6 +342,8 @@ void encode(QDataStream &stream, QcMsg::UseEntity m);
 [[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::EntityRemove>, QDataStream &stream);
 /*! Returns the QcMsg::AttackEntity read from \a stream, or why it is invalid. */
 [[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::AttackEntity>, QDataStream &stream);
+/*! Returns the QcMsg::SwingArm read from \a stream. */
+[[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::SwingArm>, QDataStream &stream);
 /*! Returns the QcMsg::UseEntity read from \a stream, or why it is invalid. */
 [[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::UseEntity>, QDataStream &stream);
 
@@ -448,17 +454,6 @@ void encode(QDataStream &stream, const QcMsg::MapUpdate &m);
 /*! Returns the QcMsg::MapUpdate read from \a stream, or why it is invalid. */
 [[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::MapUpdate>, QDataStream &stream);
 
-// Dimensions (QcDimensionCodec.cpp)
-
-/*! Writes the payload of \a m (QcMsg::DimensionChange) to \a stream. */
-void encode(QDataStream &stream, const QcMsg::DimensionChange &m);
-/*! Returns the QcMsg::DimensionChange read from \a stream, or why it is invalid. */
-[[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::DimensionChange>, QDataStream &stream);
-/*! Writes the payload of \a m (QcMsg::Atmosphere) to \a stream. */
-void encode(QDataStream &stream, const QcMsg::Atmosphere &m);
-/*! Returns the QcMsg::Atmosphere read from \a stream, or why it is invalid. */
-[[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::Atmosphere>, QDataStream &stream);
-
 // The smithing table (QcSmithingCodec.cpp)
 
 /*! Writes the payload of \a m (QcMsg::OpenSmithing) to \a stream. */
@@ -477,6 +472,25 @@ void encode(QDataStream &stream, QcMsg::CloseSmithing m);
 [[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::ForgeSmithing>, QDataStream &stream);
 /*! Returns the QcMsg::CloseSmithing read from \a stream, or why it is invalid. */
 [[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::CloseSmithing>, QDataStream &stream);
+
+// The grindstone (QcGrindstoneCodec.cpp)
+
+/*! Writes the payload of \a m (QcMsg::OpenGrindstone) to \a stream. */
+void encode(QDataStream &stream, QcMsg::OpenGrindstone m);
+/*! Writes the payload of \a m (QcMsg::GrindstoneState) to \a stream. */
+void encode(QDataStream &stream, const QcMsg::GrindstoneState &m);
+/*! Writes the payload of \a m (QcMsg::GrindItem) to \a stream. */
+void encode(QDataStream &stream, const QcMsg::GrindItem &m);
+/*! Writes the payload of \a m (QcMsg::CloseGrindstone) to \a stream. */
+void encode(QDataStream &stream, QcMsg::CloseGrindstone m);
+/*! Returns the QcMsg::OpenGrindstone read from \a stream, or why it is invalid. */
+[[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::OpenGrindstone>, QDataStream &stream);
+/*! Returns the QcMsg::GrindstoneState read from \a stream, or why it is invalid. */
+[[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::GrindstoneState>, QDataStream &stream);
+/*! Returns the QcMsg::GrindItem read from \a stream, or why it is invalid. */
+[[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::GrindItem>, QDataStream &stream);
+/*! Returns the QcMsg::CloseGrindstone read from \a stream, or why it is invalid. */
+[[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::CloseGrindstone>, QDataStream &stream);
 
 // The boss bars (QcBossBarCodec.cpp)
 

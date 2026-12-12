@@ -3,6 +3,7 @@
 
 #include "server/chunks/QcChunkStreaming.h"
 
+#include "common/physics/QcPhysics.h"
 #include "server/blockentities/QcServerSigns.h"
 #include "server/chunks/QcChunkLoading.h"
 #include "server/core/QcServerLogging.h"
@@ -31,9 +32,11 @@ QcChunkStreaming::QcChunkStreaming(QcServerState &state, QcChunkLoading &loading
 {
 }
 
-QcChunkPos QcChunkStreaming::chunkOf(const QcVec3 &position)
+int QcChunkStreaming::chunksPerTickFor(int base, int radius)
 {
-    return QcBlockPos{static_cast<int>(std::floor(position.x)), 0, static_cast<int>(std::floor(position.z))}.chunk();
+    // Rounded down, so the usual views (up to 16 chunks plus the ring for meshing) keep the base:
+    // 33 chunks get twice, 65 four times the budget.
+    return base * std::max(1, radius / budgetRadius);
 }
 
 int QcChunkStreaming::radiusOf(const QcServerClient &client) const
@@ -43,7 +46,7 @@ int QcChunkStreaming::radiusOf(const QcServerClient &client) const
 
 QList<QcChunkPos> QcChunkStreaming::missingChunks(const QcServerClient &client) const
 {
-    const QcChunkPos centre = chunkOf(client.motion.position);
+    const QcChunkPos centre = QcPhysics::chunkContaining(client.motion.position);
     const int radius = radiusOf(client);
     QList<QcChunkPos> missing;
     for (int dx = -radius; dx <= radius; ++dx) {
@@ -61,7 +64,7 @@ QList<QcChunkPos> QcChunkStreaming::missingChunks(const QcServerClient &client) 
 
 bool QcChunkStreaming::viewComplete(const QcServerClient &client) const
 {
-    const QcChunkPos centre = chunkOf(client.motion.position);
+    const QcChunkPos centre = QcPhysics::chunkContaining(client.motion.position);
     const int radius = radiusOf(client);
     for (int dx = -radius; dx <= radius; ++dx) {
         for (int dz = -radius; dz <= radius; ++dz) {
@@ -76,7 +79,7 @@ bool QcChunkStreaming::viewComplete(const QcServerClient &client) const
 
 void QcChunkStreaming::stream(QcServerClient &client)
 {
-    const QcChunkPos centre = chunkOf(client.motion.position);
+    const QcChunkPos centre = QcPhysics::chunkContaining(client.motion.position);
     const int radius = radiusOf(client);
 
     // Unload with one chunk of hysteresis so walking along a border does not thrash.
@@ -100,10 +103,11 @@ void QcChunkStreaming::stream(QcServerClient &client)
 
     // A slow network client gets new chunks only once most of the sent ones have left (E-251).
     int sent = 0;
+    const int budget = chunksPerTickFor(m_state.config().chunksPerTick, radius);
     const bool backlog = client.connection->pendingBytes() > maxPendingChunkBytes;
     for (const QcChunkPos &pos : std::as_const(missing)) {
         if (const std::shared_ptr<const QcChunk> chunk = m_state.world().chunk(pos)) {
-            if (sent < m_state.config().chunksPerTick && !backlog) {
+            if (sent < budget && !backlog) {
                 client.connection->send(QcMsg::ChunkData{chunk});
                 sendLabels(client, pos);
                 sendSpawners(client, pos);

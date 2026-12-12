@@ -1,0 +1,32 @@
+{
+    "name": "firework_rocket",
+    "pattern": "icon",
+    "primary": "#c8443a",
+    "variation": 0.0,
+    "seed": 9331,
+    "palette": {
+        "P": "#e8e0cc",
+        "S": "#b8ae96",
+        "R": "#c8443a",
+        "K": "#7a2a24",
+        "F": "#5a4632"
+    },
+    "bitmap": [
+        "",
+        "         K",
+        "        KRK",
+        "       KRRRK",
+        "       KPPSK",
+        "       KPPSK",
+        "       KRRSK",
+        "       KPPSK",
+        "       KPPSK",
+        "       KPPSK",
+        "       KPPSK",
+        "       KPPSK",
+        "        FF",
+        "        FF",
+        "         F",
+        "         F"
+    ]
+}

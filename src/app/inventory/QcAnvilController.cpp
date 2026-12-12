@@ -6,7 +6,7 @@
 #include "app/debug/QcAppLogging.h"
 #include "app/session/QcSessionParts.h"
 #include "clientcore/session/QcClientSession.h"
-#include "common/gameplay/QcAnvil.h"
+#include "common/enchanting/QcAnvil.h"
 
 QcAnvilController::QcAnvilController(const QcSessionParts &parts, QObject *parent)
     : QObject(parent)

@@ -8,16 +8,20 @@
 #include "server/commands/QcCommandArguments.h"
 #include "server/core/QcServerClient.h"
 #include "server/core/QcServerState.h"
+#include "server/projectiles/QcProjectileFlight.h"
 
 #include <QtMath>
 
 #include <cmath>
+#include <limits>
 
 using namespace Qt::StringLiterals;
 
 namespace {
 
-constexpr const char *usage = QT_TRANSLATE_NOOP("QcServerMessages", "Usage: /mob <nearest|looking|id> noai <on|off>");
+constexpr const char *usage = QT_TRANSLATE_NOOP("QcServerMessages", "Usage: /mob <nearest|looking|id|creature> noai <on|off> or /mob <nearest|looking|id|creature> kill");
+// A blow that kills any creature (its parts taking a share of it included).
+constexpr double deadlyBlow = 1.0e6;
 
 } // namespace
 
@@ -30,9 +34,9 @@ void QcMobCommands::addTo(QcCommandRegistry &registry)
 {
     registry.addBuiltIn({.name = u"mob"_s, .category = QcCommandCategory::Creatures,
                          .needsPlayer = true,
-                         .minArguments = 3,
+                         .minArguments = 2,
                          .usage = usage,
-                         .description = QT_TRANSLATE_NOOP("QcServerMessages", "Takes a creature's mind away or gives it back."),
+                         .description = QT_TRANSLATE_NOOP("QcServerMessages", "Takes a creature's mind away or gives it back, or kills it."),
                          .run = [this](const QcCommandContext &context) { mob(context); }});
 }
 
@@ -49,8 +53,9 @@ void QcMobCommands::setNoAi(QcServerState &state, QcCreature &mob, bool noAi)
 
 void QcMobCommands::mob(const QcCommandContext &context)
 {
+    const bool kills = context.args.size() == 2 && context.args[1] == u"kill"_s;
     const std::optional<bool> on = context.args.size() == 3 ? QcCommandArguments::toggle(context.args[2]) : std::nullopt;
-    if (context.args[1] != u"noai"_s || !on) {
+    if (!kills && (context.args[1] != u"noai"_s || !on)) {
         context.reply(usage);
         return;
     }
@@ -60,12 +65,36 @@ void QcMobCommands::mob(const QcCommandContext &context)
         context.reply(QT_TRANSLATE_NOOP("QcServerMessages", "No creature found: %1"), {context.args[0]});
         return;
     }
+    if (kills) {
+        kill(context, *creature);
+        return;
+    }
     setNoAi(m_state, *creature, *on);
     const QString name = m_state.content().mobs()[creature->type].name;
     if (*on) {
         context.reply(QT_TRANSLATE_NOOP("QcServerMessages", "%1 %2 has no mind now"), {name, QString::number(creature->id)});
     } else {
         context.reply(QT_TRANSLATE_NOOP("QcServerMessages", "%1 %2 has its mind back"), {name, QString::number(creature->id)});
+    }
+}
+
+void QcMobCommands::kill(const QcCommandContext &context, const QcCreature &creature)
+{
+    // A blow of the player without loot: a shade dragon dies as it does in a fight (decision E-1262).
+    const QString name = m_state.content().mobs()[creature.type].name;
+    const QString id = QString::number(creature.id);
+    const QcServerClient &player = context.player();
+    const quint32 victim = creature.id;
+    if (m_state.entities().creatures().damage({.creature = victim, .damage = deadlyBlow, .from = player.motion.position, .attacker = player.id, .knockback = 0.0})) {
+        m_state.entities().noteDeath(victim);
+        context.reply(QT_TRANSLATE_NOOP("QcServerMessages", "%1 %2 was killed"), {name, id});
+        return;
+    }
+    const QcCreature *after = m_state.entities().creatures().find(victim);
+    if (after && after->dragon && after->dragon->dying()) {
+        context.reply(QT_TRANSLATE_NOOP("QcServerMessages", "%1 %2 is dying"), {name, id});
+    } else {
+        context.reply(QT_TRANSLATE_NOOP("QcServerMessages", "%1 %2 took no harm"), {name, id});
     }
 }
 
@@ -80,14 +109,16 @@ QcCreature *QcMobCommands::target(const QcServerClient &client, const QString &w
     if (isId) {
         return m_state.entities().creatures().find(id);
     }
-    if (word != u"nearest"_s) {
+    // A kind of creature names the nearest one of it at any distance (a dragon far over the island).
+    const std::optional<QcCreatureKindId> kind = word == u"nearest"_s ? std::nullopt : m_state.content().mobKind(QcCommandArguments::qualified(word));
+    if (word != u"nearest"_s && !kind) {
         return nullptr;
     }
     const QcCreature *best = nullptr;
-    double nearest = targetRange;
+    double nearest = kind ? std::numeric_limits<double>::max() : targetRange;
     for (const QcCreature &mob : m_state.entities().creatures().mobs()) {
         const double distance = (mob.motion.position - client.motion.position).length();
-        if (!mob.dormant && distance <= nearest) {
+        if (!mob.dormant && distance <= nearest && (!kind || mob.type == *kind)) {
             nearest = distance;
             best = &mob;
         }
@@ -97,9 +128,7 @@ QcCreature *QcMobCommands::target(const QcServerClient &client, const QString &w
 
 QcCreature *QcMobCommands::inView(const QcServerClient &client) const
 {
-    const double yaw = qDegreesToRadians(static_cast<double>(client.yaw));
-    const double pitch = qDegreesToRadians(static_cast<double>(client.pitch));
-    const QcVec3 direction{std::sin(yaw) * std::cos(pitch), std::sin(pitch), -std::cos(yaw) * std::cos(pitch)};
+    const QcVec3 direction = QcProjectileFlight::direction(static_cast<double>(client.yaw), static_cast<double>(client.pitch));
     const QcVec3 eye = client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0};
 
     const QcCreature *best = nullptr;

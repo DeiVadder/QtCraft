@@ -1,0 +1,22 @@
+{
+    "name": "cave_explorer",
+    "parent": "deep_down",
+    "icon": "glow_berries",
+    "frame": "goal",
+    "handbook": "chapter:lush_caves",
+    "criteria": {
+        "lush_caves": {
+            "trigger": "location",
+            "conditions": {
+                "biome": "lush_caves"
+            }
+        },
+        "dripstone_caves": {
+            "trigger": "location",
+            "conditions": {
+                "biome": "dripstone_caves"
+            }
+        }
+    },
+    "requirements": "all"
+}

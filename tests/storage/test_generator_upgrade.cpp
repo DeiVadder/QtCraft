@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/content/worldgen/QcDimensionDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/core/QcWorldConstants.h"
 #include "common/world/QcChunkSet.h"
 #include "common/world/QcGeneratorVersion.h"
@@ -16,8 +16,8 @@
 #include "worldgen/generators/QcVersionedGenerator.h"
 #include "worldgen/generators/QcWorldGenerators.h"
 #include "worldgen/mineshafts/QcMineshaftGenerator.h"
+#include "worldgen/structures/QcCoastalTowerGenerator.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
-#include "worldgen/towers/QcCoastalTowerGenerator.h"
 #include "worldgen/villages/QcVillageGenerator.h"
 #include "worlds/QcGeneratorUpgrade.h"
 
@@ -36,6 +36,9 @@ namespace {
 
 // The newest frozen version older than the current one: a world of it has an upgrade on offer.
 constexpr int olderFrozen = std::min(QcGeneratorVersion::lastFrozen, QcGeneratorVersion::current - 1);
+// The newest frozen version without loot in village chests (it came with version 3, decision
+// E-1015): the chests of its explored chunks stay empty after a switch.
+constexpr int withoutVillageLoot = 2;
 
 // The seed of the generator tests (test_generator_switch, "terrain 7" in
 // tests/data/generator-versions.json): versions 1 and 2 are frozen and differ there.
@@ -78,7 +81,7 @@ QList<QcXzRect> plannedAround(const QcTerrainGenerator &terrain, QcXzRect area)
     for (const QcChunkPos chunk : chunks) {
         const auto mineshafts = terrain.mineshafts().plansTouching(chunk);
         for (const auto &plan : mineshafts) {
-            plans.append(plan->bounds());
+            plans.append(plan->bounds);
         }
         const auto towers = terrain.coastalTowers().plansTouching(chunk);
         for (const auto &plan : towers) {
@@ -139,8 +142,10 @@ private:
         return *chunk;
     }
 
-    // A chest of the first and of the last village with loot in the regions around the origin.
-    static QList<QcBlockPos> villageChests(const QcTerrainGenerator &generator)
+    // A chest of the first and of the last village with loot in the regions around the origin; with
+    // `alsoIn`, only of houses that generator places in the same place and turn (the frozen version
+    // plans its houses without loot, but with their chests).
+    static QList<QcBlockPos> villageChests(const QcTerrainGenerator &generator, const QcTerrainGenerator *alsoIn = nullptr)
     {
         QList<QcBlockPos> chests;
         constexpr int rings = 6;
@@ -150,8 +155,15 @@ private:
                 if (!plan || generator.villageFor(QcBlockPos{plan->centre.x, 0, plan->centre.z}.chunk()) != plan) {
                     continue;
                 }
-                const auto house = std::ranges::find_if(plan->pieces, [](const QcStructurePlacement &piece) {
-                    return !piece.structure().loot.isEmpty() && piece.structure().loot.front().table.startsWith(u"qtcraft:village_"_s);
+                const std::shared_ptr<const QcVillagePlan> other = alsoIn ? alsoIn->villages().regionPlan(rx, rz) : plan;
+                if (!other || other->centre != plan->centre) {
+                    continue;
+                }
+                const auto house = std::ranges::find_if(plan->pieces, [&other](const QcStructurePlacement &piece) {
+                    const bool same = std::ranges::any_of(other->pieces, [&piece](const QcStructurePlacement &twin) {
+                        return twin.origin() == piece.origin() && twin.turns() == piece.turns();
+                    });
+                    return same && !piece.structure().loot.isEmpty() && piece.structure().loot.front().table.startsWith(u"qtcraft:village_"_s);
                 });
                 if (house != plan->pieces.end()) {
                     chests.resize(std::min(chests.size(), qsizetype{1}));
@@ -174,9 +186,18 @@ private:
         QcBlockPos chest;
     };
 
+    // Whether `plan` holds `house`: the same structure at the same place, turned the same way.
+    static bool holdsHouse(const QcVillagePlan &plan, const QcStructurePlacement &house)
+    {
+        return std::ranges::any_of(plan.pieces, [&house](const QcStructurePlacement &piece) {
+            return piece.origin() == house.origin() && piece.turns() == house.turns() && piece.structure().name() == house.structure().name();
+        });
+    }
+
     // The narrowest village with a house chest near the origin, if one fits a ring of the widest
-    // kind from a chunk three chunks east of it.
-    static std::optional<RingVillage> smallVillage(const QcTerrainGenerator &generator)
+    // kind from a chunk three chunks east of it; `old` (a version without village loot) plans and
+    // builds it in the same bounds with the same house.
+    static std::optional<RingVillage> smallVillage(const QcTerrainGenerator &generator, const QcTerrainGenerator &old)
     {
         std::optional<RingVillage> best;
         constexpr int rings = 6;
@@ -184,7 +205,9 @@ private:
         for (int rz = -rings; rz <= rings; ++rz) {
             for (int rx = -rings; rx <= rings; ++rx) {
                 const std::shared_ptr<const QcVillagePlan> plan = generator.villages().regionPlan(rx, rz);
-                if (!plan || generator.villageFor(QcBlockPos{plan->centre.x, 0, plan->centre.z}.chunk()) != plan) {
+                const std::shared_ptr<const QcVillagePlan> oldPlan = old.villages().regionPlan(rx, rz);
+                if (!plan || !oldPlan || generator.villageFor(QcBlockPos{plan->centre.x, 0, plan->centre.z}.chunk()) != plan
+                    || old.villageFor(QcBlockPos{oldPlan->centre.x, 0, oldPlan->centre.z}.chunk()) != oldPlan) {
                     continue;
                 }
                 const QcXzRect bounds = plan->bounds();
@@ -192,7 +215,10 @@ private:
                 const auto house = std::ranges::find_if(plan->pieces, [](const QcStructurePlacement &piece) {
                     return !piece.structure().loot.isEmpty() && piece.structure().loot.front().table.startsWith(u"qtcraft:village_"_s);
                 });
-                if (size <= limit && house != plan->pieces.end() && (!best || size < best->bounds.maxX - best->bounds.minX)) {
+                if (house == plan->pieces.end() || oldPlan->bounds() != bounds || !holdsHouse(*oldPlan, *house)) {
+                    continue;
+                }
+                if (size <= limit && (!best || size < best->bounds.maxX - best->bounds.minX)) {
                     best = RingVillage{bounds, house->toWorld(house->structure().loot.front().at)};
                 }
             }
@@ -264,16 +290,21 @@ private slots:
         QVERIFY(QcGeneratorUpgrade::outdatedIn(info, *m_content).isEmpty());
     }
 
-    // A world of the newest frozen version takes the same way to the current one, hard and with a
-    // ring: the explored chunk stays as it was and its chests stay empty, a village beyond the old
-    // area and the ring has its loot (decision E-1015).
+    // A world of a frozen version takes the same way to the current one, hard and with a ring: the
+    // explored chunk stays as it was and its chests stay empty, a village beyond the old area and
+    // the ring has its loot (decision E-1015).
     void aWorldOfTheFrozenVersionSwitches()
     {
-        constexpr int frozen = olderFrozen;
+        constexpr int frozen = withoutVillageLoot;
+        // The explored chunk holds a chest of a village both versions plan in the same place: since
+        // version 4 (decision E-1461) the first village around the origin differs between them.
+        const std::unique_ptr<QcWorldGenerator> old = terrain(frozen);
         const std::unique_ptr<QcWorldGenerator> current = terrain(QcGeneratorVersion::current);
-        const QList<QcBlockPos> chests = villageChests(dynamic_cast<const QcTerrainGenerator &>(*current));
-        QVERIFY(chests.size() >= 2);
-        const QcChunkPos explored = chests.front().chunk();
+        const auto &currentTerrain = dynamic_cast<const QcTerrainGenerator &>(*current);
+        const QList<QcBlockPos> oldChests = villageChests(currentTerrain, &dynamic_cast<const QcTerrainGenerator &>(*old));
+        const QList<QcBlockPos> chests = villageChests(currentTerrain);
+        QVERIFY2(!oldChests.isEmpty() && chests.size() >= 2, qPrintable(u"%1 shared chests, %2 new"_s.arg(oldChests.size()).arg(chests.size())));
+        const QcChunkPos explored = oldChests.front().chunk();
         const QcChunkPos beyond = chests.back().chunk();
         QVERIFY(std::abs(explored.x - beyond.x) + std::abs(explored.z - beyond.z) > 16);
 
@@ -308,7 +339,7 @@ private slots:
             auto world = open(dir.path(), QcGeneratorVersion::current);
             QVERIFY(QcTestUtil::sameBlocks(*world->world().loadChunk(explored), before));
             const QcWorldGenerator &generator = world->world().generator();
-            QVERIFY(isChest(before, chests.front()));
+            QVERIFY(isChest(before, oldChests.front()));
             QVERIFY(generator.villageFor(explored));
             const auto isVillageTable = [](const QcChunkFurnishing::Chest &chest) { return chest.lootTable.startsWith(u"qtcraft:village_"_s); };
             QVERIFY(std::ranges::none_of(generator.furnishingIn(explored).chests, isVillageTable));
@@ -322,9 +353,13 @@ private slots:
     // furnished by the old version (decision E-1040): its chest stands, without loot.
     void aVillageInTheRingKeepsItsVersion()
     {
-        constexpr int frozen = olderFrozen;
+        constexpr int frozen = withoutVillageLoot;
+        // A village both versions plan alike: their terrain differs (river valleys from version 4
+        // on, decision E-1440), and with it many villages.
         const std::unique_ptr<QcWorldGenerator> current = terrain(QcGeneratorVersion::current);
-        const std::optional<RingVillage> village = smallVillage(dynamic_cast<const QcTerrainGenerator &>(*current));
+        const std::unique_ptr<QcWorldGenerator> old = terrain(frozen);
+        const std::optional<RingVillage> village =
+            smallVillage(dynamic_cast<const QcTerrainGenerator &>(*current), dynamic_cast<const QcTerrainGenerator &>(*old));
         QVERIFY(village.has_value());
         const QcChunkPos beside = QcBlockPos{village->bounds.maxX + 3 * QcWorld::chunkSize, 0, (village->bounds.minZ + village->bounds.maxZ) / 2}.chunk();
 

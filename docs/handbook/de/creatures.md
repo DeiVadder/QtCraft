@@ -2,9 +2,56 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Borstenkeiler](#mob-qtcraft-bristleboar) · [Dorfbewohner](#mob-qtcraft-villager) · [Eisengolem](#mob-qtcraft-iron_golem) · [Eiswanderer](#mob-qtcraft-stray) · [Ertrunkener](#mob-qtcraft-drowned) · [Gliederpuppe](#mob-qtcraft-mannequin) · [Gliederpuppe mit Umhang](#mob-qtcraft-caped_mannequin) · [Glühwürmchen](#mob-qtcraft-firefly) · [Glutgeist](#mob-qtcraft-ember_wraith) · [Hauerling](#mob-qtcraft-tuskling) · [Hauerling-Recke](#mob-qtcraft-tuskling_bruiser) · [Hexe](#mob-qtcraft-witch) · [Höhlenspinne](#mob-qtcraft-cave_spider) · [Huhn](#mob-qtcraft-chicken) · [Hund](#mob-qtcraft-dog) · [Kabeljau](#mob-qtcraft-cod) · [Katze](#mob-qtcraft-cat) · [Kjut](#mob-qtcraft-kjut) · [Klagegeist](#mob-qtcraft-wailer) · [Kleiner Kjut](#mob-qtcraft-kjut_child) · [Kleiner Magmaschleim](#mob-qtcraft-magma_slime_small) · [Kuh](#mob-qtcraft-cow) · [Lachs](#mob-qtcraft-salmon) · [Lavastelze](#mob-qtcraft-lava_wader) · [Magmaschleim](#mob-qtcraft-magma_slime) · [Moderhauer](#mob-qtcraft-rottusk) · [Ozelot](#mob-qtcraft-ocelot) · [Sandgolem](#mob-qtcraft-sand_golem) · [Schaf](#mob-qtcraft-sheep) · [Schattenwandler](#mob-qtcraft-shadewalker) · [Schleim](#mob-qtcraft-slime) · [Schwein](#mob-qtcraft-pig) · [Silberfischchen](#mob-qtcraft-silverfish) · [Skelett](#mob-qtcraft-skeleton) · [Spinne](#mob-qtcraft-spider) · [Tintenfisch](#mob-qtcraft-squid) · [Verkohlte Hydra](#mob-qtcraft-charred_hydra) · [Verkohltes Skelett](#mob-qtcraft-charred_skeleton) · [Wolf](#mob-qtcraft-wolf) · [Wüstenzombie](#mob-qtcraft-husk) · [Zombie](#mob-qtcraft-zombie)
+**QtCraft:** [Axolotl](#mob-qtcraft-axolotl) · [Biene](#mob-qtcraft-bee) · [Borstenkeiler](#mob-qtcraft-bristleboar) · [Dorfbewohner](#mob-qtcraft-villager) · [Eisengolem](#mob-qtcraft-iron_golem) · [Eiswanderer](#mob-qtcraft-stray) · [Ertrunkener](#mob-qtcraft-drowned) · [Gliederpuppe](#mob-qtcraft-mannequin) · [Gliederpuppe mit Umhang](#mob-qtcraft-caped_mannequin) · [Glühwürmchen](#mob-qtcraft-firefly) · [Glutgeist](#mob-qtcraft-ember_wraith) · [Hauerling](#mob-qtcraft-tuskling) · [Hauerling-Recke](#mob-qtcraft-tuskling_bruiser) · [Hexe](#mob-qtcraft-witch) · [Höhlenspinne](#mob-qtcraft-cave_spider) · [Huhn](#mob-qtcraft-chicken) · [Hund](#mob-qtcraft-dog) · [Kabeljau](#mob-qtcraft-cod) · [Katze](#mob-qtcraft-cat) · [Kjut](#mob-qtcraft-kjut) · [Klagegeist](#mob-qtcraft-wailer) · [Kleiner Kjut](#mob-qtcraft-kjut_child) · [Kleiner Magmaschleim](#mob-qtcraft-magma_slime_small) · [Kuh](#mob-qtcraft-cow) · [Lachs](#mob-qtcraft-salmon) · [Lavastelze](#mob-qtcraft-lava_wader) · [Leuchttintenfisch](#mob-qtcraft-glow_squid) · [Magmaschleim](#mob-qtcraft-magma_slime) · [Moderhauer](#mob-qtcraft-rottusk) · [Ozelot](#mob-qtcraft-ocelot) · [Sandgolem](#mob-qtcraft-sand_golem) · [Schaf](#mob-qtcraft-sheep) · [Schalenwacht](#mob-qtcraft-shellward) · [Schattendrache](#mob-qtcraft-shade_dragon) · [Schattenkristall](#mob-qtcraft-shade_crystal) · [Schattenmilbe](#mob-qtcraft-shade_mite) · [Schattenwandler](#mob-qtcraft-shadewalker) · [Schleim](#mob-qtcraft-slime) · [Schreiende Ziege](#mob-qtcraft-screaming_goat) · [Schwein](#mob-qtcraft-pig) · [Silberfischchen](#mob-qtcraft-silverfish) · [Skelett](#mob-qtcraft-skeleton) · [Spinne](#mob-qtcraft-spider) · [Tintenfisch](#mob-qtcraft-squid) · [Verkohlte Hydra](#mob-qtcraft-charred_hydra) · [Verkohltes Skelett](#mob-qtcraft-charred_skeleton) · [Wolf](#mob-qtcraft-wolf) · [Wüstenzombie](#mob-qtcraft-husk) · [Ziege](#mob-qtcraft-goat) · [Zombie](#mob-qtcraft-zombie)
 
 ## QtCraft
+
+### <a id="mob-qtcraft-axolotl"></a>Axolotl
+
+Ein rosa Lurch im Wasser üppiger Höhlen. An Land trocknet er nach fünf Minuten aus. Fang ihn mit einem Wassereimer; ein Kabeljau- oder Lachseimer lässt zwei sich verlieben.
+
+| | |
+|---|---|
+| ID | `qtcraft:axolotl` |
+| Verhalten | friedlich: wandert, flieht bei Treffern |
+| Gesundheit | 14 Lebenspunkte |
+| Größe | 0,75 m breit, 0,42 m hoch |
+| Geschwindigkeit | 1 m/s beim Gehen, 2 m/s auf der Flucht |
+| Erscheint | Tag und Nacht |
+| Höhlen | auch in Höhlen zu jeder Zeit |
+| Bleibt | verschwindet nie und wird mit der Welt gespeichert |
+| Gruppengröße | bis 4 |
+| Erscheinungsgewicht | 10 |
+| Obergrenze | alle friedlichen Wesen zusammen: 6 pro Spieler |
+| Fangbar | [Wassereimer](items.md#item-qtcraft-water_bucket), [Axolotleimer](items.md#item-qtcraft-axolotl_bucket) |
+| Vermehrt sich mit | [Kabeljaueimer](items.md#item-qtcraft-cod_bucket), [Lachseimer](items.md#item-qtcraft-salmon_bucket) |
+| Nachwuchs | wieder nach 5 min, Junge wachsen in 20 min heran |
+| Beute | nichts |
+
+**Erscheint auf**
+
+[Wasser](liquids.md#block-qtcraft-water)
+
+**Erscheint in Biomen**
+
+[Üppige Höhle](biomes.md#biome-qtcraft-lush_caves)
+
+### <a id="mob-qtcraft-bee"></a>Biene
+
+Ein kleines gestreiftes Insekt, das in Nestern und Stöcken lebt, Blumen bestäubt und Honig macht. Es ist friedlich, bis du es schlägst oder seinen Stock ohne Rauch beraubst; dann sticht es einmal, vergiftet dich und stirbt bald darauf.
+
+| | |
+|---|---|
+| ID | `qtcraft:bee` |
+| Verhalten | neutral: lässt Spieler in Ruhe, bis einer es verletzt, dann verfolgt und greift es ihn an |
+| Gesundheit | 10 Lebenspunkte |
+| Größe | 0,7 m breit, 0,6 m hoch |
+| Geschwindigkeit | 2 m/s beim Gehen, 3 m/s auf der Flucht |
+| Erscheint | nie von selbst (/summon, Showcase-Welt) |
+| Vermehrt sich mit | [Löwenzahn](blocks.md#block-qtcraft-dandelion), [Mohn](blocks.md#block-qtcraft-poppy), [Blaue Orchidee](blocks.md#block-qtcraft-blue_orchid), [Zierlauch](blocks.md#block-qtcraft-allium), [Orange Tulpe](blocks.md#block-qtcraft-orange_tulip), [Rosa Tulpe](blocks.md#block-qtcraft-pink_tulip), [Margerite](blocks.md#block-qtcraft-oxeye_daisy), [Kornblume](blocks.md#block-qtcraft-cornflower), [Maiglöckchen](blocks.md#block-qtcraft-lily_of_the_valley) |
+| Nachwuchs | wieder nach 5 min, Junge wachsen in 20 min heran |
+| Beute | nichts |
+| Rudel | schlägst du einen, jagen dich auch die anderen im Umkreis von 48 m |
 
 ### <a id="mob-qtcraft-bristleboar"></a>Borstenkeiler
 
@@ -25,7 +72,7 @@ Ein schweres Hauertier der Karmesinwälder mit einem hellen Kamm aus Borsten. Es
 | Obergrenze | alle Monster zusammen: 70 je 289 geladene Chunks um die Spieler |
 | Vermehrt sich mit | [Karmesinpilz](blocks.md#block-qtcraft-crimson_fungus) |
 | Nachwuchs | wieder nach 5 min, Junge wachsen in 20 min heran |
-| Beute | [Rohes Schweinefleisch](food.md#item-qtcraft-raw_porkchop) (2–4×), [Leder](items.md#item-qtcraft-leather) (50 %) |
+| Beute | [Rohes Schweinefleisch](food.md#item-qtcraft-raw_porkchop) (2–4×), [Leder](items.md#item-qtcraft-leather) (0–1×) |
 
 **Erscheint auf**
 
@@ -85,7 +132,7 @@ Das Skelett der verschneiten Ebenen (Tundra): Es kommt nachts unter offenem Himm
 | Gruppengröße | bis 2 |
 | Erscheinungsgewicht | 80 |
 | Obergrenze | alle Monster zusammen: 70 je 289 geladene Chunks um die Spieler |
-| Beute | [Knochen](items.md#item-qtcraft-bone), [Knochen](items.md#item-qtcraft-bone) (50 %), [Pfeil](items.md#item-qtcraft-arrow), [Pfeil](items.md#item-qtcraft-arrow) (50 %) |
+| Beute | [Knochen](items.md#item-qtcraft-bone) (0–2×), [Pfeil](items.md#item-qtcraft-arrow) (0–2×) |
 
 **Erscheint auf**
 
@@ -117,7 +164,7 @@ Ein Zombie, der unter Wasser lebt. Er erscheint im dunklen Wasser von Flüssen u
 | Gruppengröße | bis 1 |
 | Erscheinungsgewicht | 5 |
 | Obergrenze | alle Monster zusammen: 70 je 289 geladene Chunks um die Spieler |
-| Beute | [Verrottetes Fleisch](food.md#item-qtcraft-rotten_flesh), [Kupferbarren](items.md#item-qtcraft-copper_ingot) (11 %) |
+| Beute | [Verrottetes Fleisch](food.md#item-qtcraft-rotten_flesh) (0–2×), [Kupferbarren](items.md#item-qtcraft-copper_ingot) (11 %, nur wenn ein Spieler tötet) |
 
 **Erscheint auf**
 
@@ -195,7 +242,7 @@ Jeder feste Block, auch Glas und Laub, oder eine Flüssigkeitsoberfläche.
 
 ### <a id="mob-qtcraft-ember_wraith"></a>Glutgeist
 
-Ein Stapel glühender Kohle hinter einer Maske, umringt von Platten, die sich von selbst drehen. Er ruht auf dem Boden einer Festung und steigt auf, sobald er jemanden sieht. Erst flammt er auf, dann feuert er drei kleine Feuerkugeln kurz nacheinander und wartet; aus der Nähe schlägt er mit seinem brennenden Körper zu. Wasser schadet ihm, Schneebälle auch. Nur wer ihn selbst besiegt, bekommt eine Glutrute.
+Ein Stapel glühender Kohle hinter einer Maske, umringt von Platten, die sich von selbst drehen. Er ruht auf dem Boden einer Netherfestung und steigt auf, sobald er jemanden sieht. Erst flammt er auf, dann feuert er drei kleine Feuerkugeln kurz nacheinander und wartet; aus der Nähe schlägt er mit seinem brennenden Körper zu. Wasser schadet ihm, Schneebälle auch. Nur wer ihn selbst besiegt, bekommt eine Glutrute.
 
 | | |
 |---|---|
@@ -208,7 +255,7 @@ Ein Stapel glühender Kohle hinter einer Maske, umringt von Platten, die sich vo
 | Sieht Spieler bis | 48 m |
 | Erscheint | nie von selbst (/summon, Showcase-Welt) |
 | Leuchtet | 15 von 15 |
-| Beute | [Glutrute](items.md#item-qtcraft-ember_rod) (50 %, nur wenn ein Spieler tötet) |
+| Beute | [Glutrute](items.md#item-qtcraft-ember_rod) (0–1×, nur wenn ein Spieler tötet) |
 
 ### <a id="mob-qtcraft-tuskling"></a>Hauerling
 
@@ -227,7 +274,7 @@ Das lebende Keilervolk der Wüsten und Karmesinwälder, mit breitem Rüssel, nac
 | Gruppengröße | bis 4 |
 | Erscheinungsgewicht | 15 |
 | Obergrenze | alle Monster zusammen: 70 je 289 geladene Chunks um die Spieler |
-| Beute | [Goldschwert](tools.md#item-qtcraft-golden_sword) (8,5 %) |
+| Beute | [Goldschwert](tools.md#item-qtcraft-golden_sword) (8,5 %, nur wenn ein Spieler tötet) |
 | Rudel | schlägst du einen, jagen dich auch die anderen im Umkreis von 16 m |
 
 **Erscheint auf**
@@ -258,7 +305,7 @@ Der Veteran der Hauerlinge, in dunkler Rüstung und schwerem Gold, mit einer gol
 | Angriff | 7 Schaden bis 1,6 m, alle 1 s |
 | Sieht Spieler bis | 16 m |
 | Erscheint | nie von selbst (/summon, Showcase-Welt) |
-| Beute | [Goldaxt](tools.md#item-qtcraft-golden_axe) (8,5 %) |
+| Beute | [Goldaxt](tools.md#item-qtcraft-golden_axe) (8,5 %, nur wenn ein Spieler tötet) |
 
 ### <a id="mob-qtcraft-witch"></a>Hexe
 
@@ -303,7 +350,7 @@ Eine kleine, blaue Spinne der Höhlen und Minenschächte, wo Spawner sie hervorb
 | Angriff | 2 Schaden bis 1,2 m, alle 1 s |
 | Sieht Spieler bis | 16 m |
 | Erscheint | nie von selbst (/summon, Showcase-Welt) |
-| Beute | [Faden](items.md#item-qtcraft-string), [Spinnenauge](items.md#item-qtcraft-spider_eye) (33 %) |
+| Beute | [Faden](items.md#item-qtcraft-string) (0–2×), [Spinnenauge](items.md#item-qtcraft-spider_eye) (33,33 %, nur wenn ein Spieler tötet) |
 
 ### <a id="mob-qtcraft-chicken"></a>Huhn
 
@@ -324,7 +371,7 @@ Ein kleiner Vogel der Wiesen. Statt zu fallen, flattert es sanft hinab, und alle
 | Vermehrt sich mit | [Weizenkörner](items.md#item-qtcraft-wheat_seeds), [Melonenkerne](items.md#item-qtcraft-melon_seeds), [Kürbiskerne](items.md#item-qtcraft-pumpkin_seeds) |
 | Nachwuchs | wieder nach 5 min, Junge wachsen in 20 min heran |
 | Legt | alle 5–10 min: [Ei](items.md#item-qtcraft-egg) |
-| Beute | [Feder](items.md#item-qtcraft-feather) (50 %), [Feder](items.md#item-qtcraft-feather) (50 %), [Rohes Hühnchen](food.md#item-qtcraft-raw_chicken) |
+| Beute | [Feder](items.md#item-qtcraft-feather) (0–2×), [Rohes Hühnchen](food.md#item-qtcraft-raw_chicken) |
 
 **Erscheint auf**
 
@@ -391,7 +438,7 @@ Eine Katze der Dörfer, einige in jedem Dorf. Füttere sie mit rohem Kabeljau: J
 | Größe | 0,6 m breit, 0,7 m hoch |
 | Geschwindigkeit | 1,4 m/s beim Gehen, 4 m/s auf der Flucht |
 | Erscheint | nie von selbst, lebt aber in Dörfern (auch /summon, Showcase-Welt) |
-| Beute | [Faden](items.md#item-qtcraft-string) (50 %) |
+| Beute | [Faden](items.md#item-qtcraft-string) (0–2×) |
 | Gezähmt mit | 33,33 % je Stück: [Roher Kabeljau](food.md#item-qtcraft-raw_cod) |
 | Als Haustier | folgt seinem Besitzer, setzt sich, wenn der Besitzer es benutzt, und teleportiert sich aus der Ferne zum Besitzer |
 | Geheilt durch | [Roher Kabeljau](food.md#item-qtcraft-raw_cod), [Gebratener Kabeljau](food.md#item-qtcraft-cooked_cod) |
@@ -400,7 +447,7 @@ Eine Katze der Dörfer, einige in jedem Dorf. Füttere sie mit rohem Kabeljau: J
 
 Und in Dörfern von Biomen ohne eigenen Dorfstil.
 
-[Ebene](biomes.md#biome-qtcraft-plains), [Sumpf](biomes.md#biome-qtcraft-swamp), [Taiga](biomes.md#biome-qtcraft-taiga), [Tundra](biomes.md#biome-qtcraft-tundra), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe), [Wüste](biomes.md#biome-qtcraft-desert)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow), [Ebene](biomes.md#biome-qtcraft-plains), [Sumpf](biomes.md#biome-qtcraft-swamp), [Taiga](biomes.md#biome-qtcraft-taiga), [Tundra](biomes.md#biome-qtcraft-tundra), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe), [Wüste](biomes.md#biome-qtcraft-desert)
 
 ### <a id="mob-qtcraft-kjut"></a>Kjut
 
@@ -452,7 +499,7 @@ Ein riesiges leeres Leichentuch hinter einer bleichen Maske, das hoch über der 
 | Erscheinungsgewicht | 50 |
 | Obergrenze | alle Monster zusammen: 70 je 289 geladene Chunks um die Spieler |
 | Leuchtet | 4 von 15 |
-| Beute | [Klageträne](items.md#item-qtcraft-wailer_tear) (50 %), [Schwarzpulver](items.md#item-qtcraft-gunpowder) (65 %), [Schwarzpulver](items.md#item-qtcraft-gunpowder) (30 %) |
+| Beute | [Klageträne](items.md#item-qtcraft-wailer_tear) (0–1×), [Schwarzpulver](items.md#item-qtcraft-gunpowder) (0–2×) |
 
 **Erscheint auf**
 
@@ -520,7 +567,7 @@ Ein ruhiges Weidetier der Wiesen. Ein leerer Eimer an einer ausgewachsenen Kuh m
 | Obergrenze | alle friedlichen Wesen zusammen: 6 pro Spieler |
 | Vermehrt sich mit | [Weizen](items.md#item-qtcraft-wheat) |
 | Nachwuchs | wieder nach 5 min, Junge wachsen in 20 min heran |
-| Beute | [Leder](items.md#item-qtcraft-leather), [Leder](items.md#item-qtcraft-leather) (50 %), [Rohes Rindfleisch](food.md#item-qtcraft-raw_beef), [Rohes Rindfleisch](food.md#item-qtcraft-raw_beef), [Rohes Rindfleisch](food.md#item-qtcraft-raw_beef) (50 %) |
+| Beute | [Leder](items.md#item-qtcraft-leather) (0–2×), [Rohes Rindfleisch](food.md#item-qtcraft-raw_beef) (1–3×) |
 
 **Erscheint auf**
 
@@ -555,7 +602,7 @@ Ein Fisch der kalten Gewässer in Taiga, Tundra und Bergen. Er schwimmt im Schwa
 
 **Erscheint in Biomen**
 
-[Fluss](biomes.md#biome-qtcraft-river), [Flussdelta](biomes.md#biome-qtcraft-delta), [Gebirge](biomes.md#biome-qtcraft-mountains), [Gefrorenes Flussdelta](biomes.md#biome-qtcraft-frozen_delta), [Taiga](biomes.md#biome-qtcraft-taiga), [Tundra](biomes.md#biome-qtcraft-tundra), [Üppiges Flussdelta](biomes.md#biome-qtcraft-lush_delta), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Zugefrorener Fluss](biomes.md#biome-qtcraft-frozen_river)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow), [Eisgipfel](biomes.md#biome-qtcraft-ice_summit), [Fichtenhain](biomes.md#biome-qtcraft-spruce_grove), [Fluss](biomes.md#biome-qtcraft-river), [Flussdelta](biomes.md#biome-qtcraft-delta), [Gebirge](biomes.md#biome-qtcraft-mountains), [Gefrorenes Flussdelta](biomes.md#biome-qtcraft-frozen_delta), [Kirschhain](biomes.md#biome-qtcraft-cherry_grove), [Schneehang](biomes.md#biome-qtcraft-snow_slope), [Steingipfel](biomes.md#biome-qtcraft-stone_summit), [Taiga](biomes.md#biome-qtcraft-taiga), [Tundra](biomes.md#biome-qtcraft-tundra), [Üppiges Flussdelta](biomes.md#biome-qtcraft-lush_delta), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Windige Hügel](biomes.md#biome-qtcraft-windy_hills), [Windige Kieshügel](biomes.md#biome-qtcraft-windy_gravel_hills), [Windige Waldhügel](biomes.md#biome-qtcraft-windy_wooded_hills), [Zackengipfel](biomes.md#biome-qtcraft-jagged_summit), [Zugefrorener Fluss](biomes.md#biome-qtcraft-frozen_river)
 
 ### <a id="mob-qtcraft-lava_wader"></a>Lavastelze
 
@@ -573,7 +620,7 @@ Ein langbeiniger Vogel der Lavameere, der auf der Schmelze wie auf einem Boden s
 | Gruppengröße | bis 2 |
 | Erscheinungsgewicht | 0 |
 | Obergrenze | alle friedlichen Wesen zusammen: 6 pro Spieler |
-| Beute | [Faden](items.md#item-qtcraft-string) (2×), [Faden](items.md#item-qtcraft-string) (50 %), [Faden](items.md#item-qtcraft-string) (50 %) |
+| Beute | [Faden](items.md#item-qtcraft-string) (2–5×) |
 
 **Erscheint auf**
 
@@ -588,6 +635,37 @@ Alle Biome.
 Tag und Nacht
 
 [Basaltdeltas](biomes.md#biome-qtcraft-basalt_deltas), [Karmesinwald](biomes.md#biome-qtcraft-crimson_forest), [Netherwüste](biomes.md#biome-qtcraft-nether_wastes), [Seelensandtal](biomes.md#biome-qtcraft-soul_sand_valley), [Wirrwald](biomes.md#biome-qtcraft-warped_forest)
+
+### <a id="mob-qtcraft-glow_squid"></a>Leuchttintenfisch
+
+Ein Tintenfisch mit leuchtender Haut, der in dunklem Wasser tief unter dem Meeresspiegel lebt, in Höhlen und tiefen Seen, wo kein Licht hinfällt. Er schwimmt und flieht wie ein Tintenfisch und lässt ein bis drei Leuchttintenbeutel fallen.
+
+| | |
+|---|---|
+| ID | `qtcraft:glow_squid` |
+| Verhalten | friedlich: wandert, flieht bei Treffern |
+| Gesundheit | 10 Lebenspunkte |
+| Größe | 0,8 m breit, 0,8 m hoch |
+| Geschwindigkeit | 1 m/s beim Gehen, 3 m/s auf der Flucht |
+| Erscheint | Tag und Nacht |
+| Höhlen | auch in Höhlen zu jeder Zeit |
+| Kein Himmel | nur wo kein Himmelslicht seine Füße erreicht |
+| Licht beim Erscheinen | Blocklicht bis 0 |
+| Spawnhöhe | bis y 46 |
+| Bleibt | verschwindet nie und wird mit der Welt gespeichert |
+| Gruppengröße | bis 4 |
+| Erscheinungsgewicht | 10 |
+| Obergrenze | alle friedlichen Wesen zusammen: 6 pro Spieler |
+| Leuchtet | 15 von 15 |
+| Beute | [Leuchttintenbeutel](items.md#item-qtcraft-glow_ink_sac) (1–3×) |
+
+**Erscheint auf**
+
+[Wasser](liquids.md#block-qtcraft-water)
+
+**Erscheint in Biomen**
+
+Alle Biome.
 
 ### <a id="mob-qtcraft-magma_slime"></a>Magmaschleim
 
@@ -640,7 +718,7 @@ Ein gebeugtes, längst gestorbenes Keilervolk mit blanken Hauern, Knochenkragen 
 | Gruppengröße | bis 4 |
 | Erscheinungsgewicht | 100 |
 | Obergrenze | alle Monster zusammen: 70 je 289 geladene Chunks um die Spieler |
-| Beute | [Verrottetes Fleisch](food.md#item-qtcraft-rotten_flesh), [Goldnugget](items.md#item-qtcraft-gold_nugget) (60 %), [Goldnugget](items.md#item-qtcraft-gold_nugget) (30 %), [Goldbarren](items.md#item-qtcraft-gold_ingot) (2,5 %), [Goldschwert](tools.md#item-qtcraft-golden_sword) (4 %) |
+| Beute | [Verrottetes Fleisch](food.md#item-qtcraft-rotten_flesh) (0–1×), [Goldnugget](items.md#item-qtcraft-gold_nugget) (0–1×), [Goldbarren](items.md#item-qtcraft-gold_ingot) (2,5 %, nur wenn ein Spieler tötet), [Goldschwert](tools.md#item-qtcraft-golden_sword) (8,5 %, nur wenn ein Spieler tötet) |
 | Rudel | schlägst du einen, jagen dich auch die anderen im Umkreis von 24 m |
 
 **Erscheint auf**
@@ -720,7 +798,7 @@ Friedliches Tier des Graslands; lässt Wolle fallen.
 | Obergrenze | alle friedlichen Wesen zusammen: 6 pro Spieler |
 | Vermehrt sich mit | [Weizen](items.md#item-qtcraft-wheat) |
 | Nachwuchs | wieder nach 5 min, Junge wachsen in 20 min heran |
-| Beute | [Weiße Wolle](blocks.md#block-qtcraft-white_wool), [Weiße Wolle](blocks.md#block-qtcraft-white_wool) (50 %), [Rohes Hammelfleisch](food.md#item-qtcraft-raw_mutton), [Rohes Hammelfleisch](food.md#item-qtcraft-raw_mutton) (50 %) |
+| Beute | [Weiße Wolle](blocks.md#block-qtcraft-white_wool), [Rohes Hammelfleisch](food.md#item-qtcraft-raw_mutton) (1–2×) |
 
 **Erscheint auf**
 
@@ -729,6 +807,69 @@ Friedliches Tier des Graslands; lässt Wolle fallen.
 **Erscheint in Biomen**
 
 Alle Biome.
+
+### <a id="mob-qtcraft-shellward"></a>Schalenwacht
+
+Ein Wesen des Endes, das in einer Schale aus schiefergrünen Platten auf einem Block sitzt und nie läuft. Geschlossen nimmt die Schale den Großteil eines Schlags auf, und Pfeile prallen ab. Ab und zu hebt es den Deckel ein wenig und späht hinaus; sieht es dich auf 16 Blöcke, öffnet es ganz und schießt Funken, die dir folgen. Ein Funke verletzt und hebt dich zehn Sekunden lang empor. Unter halber Gesundheit teleportiert es sich manchmal fort, und immer, wenn der Block unter ihm fehlt. Lässt in der Hälfte der Fälle seine Schale fallen.
+
+| | |
+|---|---|
+| ID | `qtcraft:shellward` |
+| Verhalten | feindlich: verfolgt und greift Spieler an |
+| Gesundheit | 30 Lebenspunkte |
+| Größe | 1 m breit, 1 m hoch |
+| Geschwindigkeit | 0 m/s |
+| Sieht Spieler bis | 16 m |
+| Erscheint | nie von selbst (/summon, Showcase-Welt) |
+| Beute | [Schalenwacht-Schale](items.md#item-qtcraft-shellward_shell) (50 %) |
+
+### <a id="mob-qtcraft-shade_dragon"></a>Schattendrache
+
+Der Endgegner des Endes: ein Drache aus dunklen Schuppen, der die Hauptinsel umkreist. Er kommt mit dem ersten Spieler, der das Ende betritt, und mit ihm ein Schattenkristall auf jeder Säule. Ab und zu stößt er auf einen Spieler herab und spuckt eine violette Flamme, die eine Wolke schädlichen Atems auf dem Boden hinterlässt. Landet er auf dem Brunnen in der Mitte, sieht er sich um, brüllt und atmet auf den Boden vor sich. Sein Kopf nimmt vollen Schaden, der übrige Körper nur ein Viertel. Die Schattenkristalle auf den Säulen heilen ihn; zerstöre sie zuerst. Kopf, Hals und Körper zerbrechen jeden Block, durch den sie fliegen (Flügel und Schwanz keinen), außer Endstein, Obsidian, Grundgestein, Eisengittern und den Blöcken der Portale (nicht mit der Spielregel mobGriefing false). Nach dem letzten Schlag fliegt er erst über das Ausgangsportal, wo ihm nichts mehr schadet; dann steigt er zehn Sekunden lang mit offenem Maul auf, blitzt und zerplatzt und lässt beim ersten Mal 12000 Erfahrung fallen, danach 500; dann öffnet sich das Ausgangsportal.
+
+| | |
+|---|---|
+| ID | `qtcraft:shade_dragon` |
+| Verhalten | Endgegner: kreist um seine Insel, stößt auf Spieler herab und landet, um zu speien |
+| Gesundheit | 200 Lebenspunkte |
+| Größe | 16 m breit, 8 m hoch |
+| Geschwindigkeit | 0 m/s |
+| Sieht Spieler bis | 64 m |
+| Erscheint | nie von selbst (/summon, Showcase-Welt) |
+| Fliegt | ja |
+| Beute | nichts |
+
+### <a id="mob-qtcraft-shade_crystal"></a>Schattenkristall
+
+Ein leuchtender Kristall, der über einer Säule des Endes schwebt und den Schattendrachen in seiner Nähe heilt. Ein Treffer zerbricht ihn, und er birst mit einer starken Explosion; der Drache, den er heilte, wird verletzt.
+
+| | |
+|---|---|
+| ID | `qtcraft:shade_crystal` |
+| Verhalten | ruhend: schwebt an seinem Platz und heilt den Endgegner in seiner Nähe |
+| Gesundheit | 1 Lebenspunkt |
+| Größe | 2 m breit, 2 m hoch |
+| Geschwindigkeit | 0 m/s |
+| Erscheint | nie von selbst (/summon, Showcase-Welt) |
+| Fliegt | ja |
+| Leuchtet | 15 von 15 |
+| Beute | nichts |
+
+### <a id="mob-qtcraft-shade_mite"></a>Schattenmilbe
+
+Ein winziger Schädling des Endes. Wo eine geworfene Schattenperle landet, kriecht ab und zu einer heraus, einer von zwanzig. Er beißt, lebt nur zwei Minuten und zerfällt dann, es sei denn, er trägt einen Namen. Schattenwandler hassen Milben und jagen sie. Von einem Spieler getötet, hinterlässt er Leerstaub.
+
+| | |
+|---|---|
+| ID | `qtcraft:shade_mite` |
+| Verhalten | feindlich: verfolgt und greift Spieler an |
+| Gesundheit | 8 Lebenspunkte |
+| Größe | 0,4 m breit, 0,3 m hoch |
+| Geschwindigkeit | 1,2 m/s beim Gehen, 3,5 m/s beim Verfolgen |
+| Angriff | 2 Schaden bis 1 m, alle 1 s |
+| Sieht Spieler bis | 16 m |
+| Erscheint | nie von selbst (/summon, Showcase-Welt) |
+| Beute | [Leerstaub](items.md#item-qtcraft-void_dust) (nur wenn ein Spieler tötet) |
 
 ### <a id="mob-qtcraft-shadewalker"></a>Schattenwandler
 
@@ -749,7 +890,7 @@ Ein großer, dunkler Wanderer der Nacht. Er lässt dich in Ruhe, bis du ihm dire
 | Gruppengröße | bis 1 |
 | Erscheinungsgewicht | 10 |
 | Obergrenze | alle Monster zusammen: 70 je 289 geladene Chunks um die Spieler |
-| Beute | [Schattenperle](items.md#item-qtcraft-shade_pearl) (50 %) |
+| Beute | [Schattenperle](items.md#item-qtcraft-shade_pearl) (0–1×) |
 
 **Erscheint auf**
 
@@ -764,6 +905,12 @@ Alle Biome.
 Tag und Nacht
 
 [Netherwüste](biomes.md#biome-qtcraft-nether_wastes), [Seelensandtal](biomes.md#biome-qtcraft-soul_sand_valley), [Wirrwald](biomes.md#biome-qtcraft-warped_forest)
+
+**Erscheint auch**
+
+Tag und Nacht; Blocklicht bis 0
+
+[Ödland des Endes](biomes.md#biome-qtcraft-end_barrens), [Hochland des Endes](biomes.md#biome-qtcraft-end_highlands), [Mittelland des Endes](biomes.md#biome-qtcraft-end_midlands), [Kleine Inseln des Endes](biomes.md#biome-qtcraft-end_small_islands), [Das Ende](biomes.md#biome-qtcraft-the_end)
 
 ### <a id="mob-qtcraft-slime"></a>Schleim
 
@@ -785,7 +932,7 @@ Ein hüpfender Klumpen, schwach, aber hartnäckig. Unter der Erde lebt er tief u
 | Gruppengröße | bis 2 |
 | Erscheinungsgewicht | 100 |
 | Obergrenze | alle Monster zusammen: 70 je 289 geladene Chunks um die Spieler |
-| Beute | [Schleimball](items.md#item-qtcraft-slimeball) |
+| Beute | [Schleimball](items.md#item-qtcraft-slimeball) (0–2×) |
 
 **Erscheint auf**
 
@@ -800,6 +947,22 @@ Alle Biome.
 nachts; nur im Dunkeln: kein Blocklicht und ein dunkler Himmel (nachts, unter Dächern, in Höhlen); bis y 70; Blocklicht bis 0
 
 [Sumpf](biomes.md#biome-qtcraft-swamp)
+
+### <a id="mob-qtcraft-screaming_goat"></a>Schreiende Ziege
+
+Jede fünfzigste Ziege schreit statt zu meckern und rammt viel öfter. Sie paart sich mit gewöhnlichen Ziegen wie eine von ihnen.
+
+| | |
+|---|---|
+| ID | `qtcraft:screaming_goat` |
+| Verhalten | friedlich: wandert, flieht bei Treffern |
+| Gesundheit | 10 Lebenspunkte |
+| Größe | 0,9 m breit, 1,3 m hoch |
+| Geschwindigkeit | 1 m/s beim Gehen, 2,5 m/s auf der Flucht |
+| Erscheint | nie von selbst (/summon, Showcase-Welt) |
+| Vermehrt sich mit | [Weizen](items.md#item-qtcraft-wheat) |
+| Nachwuchs | wieder nach 5 min, Junge wachsen in 20 min heran |
+| Beute | nichts |
 
 ### <a id="mob-qtcraft-pig"></a>Schwein
 
@@ -819,7 +982,7 @@ Friedliches Tier des Graslands; lässt Schweinefleisch fallen.
 | Obergrenze | alle friedlichen Wesen zusammen: 6 pro Spieler |
 | Vermehrt sich mit | [Karotte](food.md#item-qtcraft-carrot), [Kartoffel](food.md#item-qtcraft-potato) |
 | Nachwuchs | wieder nach 5 min, Junge wachsen in 20 min heran |
-| Beute | [Rohes Schweinefleisch](food.md#item-qtcraft-raw_porkchop) (2×) |
+| Beute | [Rohes Schweinefleisch](food.md#item-qtcraft-raw_porkchop) (1–3×) |
 
 **Erscheint auf**
 
@@ -833,7 +996,7 @@ Alle Biome.
 
 Und in Dörfern von Biomen ohne eigenen Dorfstil.
 
-[Ebene](biomes.md#biome-qtcraft-plains), [Taiga](biomes.md#biome-qtcraft-taiga), [Tundra](biomes.md#biome-qtcraft-tundra), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe), [Wüste](biomes.md#biome-qtcraft-desert)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow), [Ebene](biomes.md#biome-qtcraft-plains), [Taiga](biomes.md#biome-qtcraft-taiga), [Tundra](biomes.md#biome-qtcraft-tundra), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe), [Wüste](biomes.md#biome-qtcraft-desert)
 
 ### <a id="mob-qtcraft-silverfish"></a>Silberfischchen
 
@@ -871,7 +1034,7 @@ Kommt nachts heraus und lebt in Höhlen. Hält Abstand, umkreist dich und schie�
 | Gruppengröße | bis 2 |
 | Erscheinungsgewicht | 100 |
 | Obergrenze | alle Monster zusammen: 70 je 289 geladene Chunks um die Spieler |
-| Beute | [Knochen](items.md#item-qtcraft-bone), [Knochen](items.md#item-qtcraft-bone) (50 %), [Pfeil](items.md#item-qtcraft-arrow), [Pfeil](items.md#item-qtcraft-arrow) (50 %) |
+| Beute | [Knochen](items.md#item-qtcraft-bone) (0–2×), [Pfeil](items.md#item-qtcraft-arrow) (0–2×) |
 
 **Erscheint auf**
 
@@ -911,7 +1074,7 @@ Klettert senkrecht Wände hinauf und wieder hinunter und springt seine Beute an.
 | Gruppengröße | bis 1 |
 | Erscheinungsgewicht | 100 |
 | Obergrenze | alle Monster zusammen: 70 je 289 geladene Chunks um die Spieler |
-| Beute | [Faden](items.md#item-qtcraft-string), [Faden](items.md#item-qtcraft-string) (50 %), [Spinnenauge](items.md#item-qtcraft-spider_eye) (33 %) |
+| Beute | [Faden](items.md#item-qtcraft-string) (0–2×), [Spinnenauge](items.md#item-qtcraft-spider_eye) (33,33 %, nur wenn ein Spieler tötet) |
 
 **Erscheint auf**
 
@@ -1031,7 +1194,7 @@ Der Zombie der Wüste: Er kommt nachts unter offenem Himmel in Wüsten heraus un
 | Gruppengröße | bis 3 |
 | Erscheinungsgewicht | 80 |
 | Obergrenze | alle Monster zusammen: 70 je 289 geladene Chunks um die Spieler |
-| Beute | [Verrottetes Fleisch](food.md#item-qtcraft-rotten_flesh), [Karotte](food.md#item-qtcraft-carrot) (2,5 %), [Kartoffel](food.md#item-qtcraft-potato) (2,5 %) |
+| Beute | [Verrottetes Fleisch](food.md#item-qtcraft-rotten_flesh) (0–2×), [Eisenbarren](items.md#item-qtcraft-iron_ingot) (2,5 %, nur wenn ein Spieler tötet), [Karotte](food.md#item-qtcraft-carrot) (2,5 %, nur wenn ein Spieler tötet), [Kartoffel](food.md#item-qtcraft-potato) (2,5 %, nur wenn ein Spieler tötet) |
 
 **Erscheint auf**
 
@@ -1040,6 +1203,34 @@ Jeder feste, undurchsichtige Block mit voller Oberseite (kein Glas, Laub, Eis un
 **Erscheint in Biomen**
 
 [Wüste](biomes.md#biome-qtcraft-desert)
+
+### <a id="mob-qtcraft-goat"></a>Ziege
+
+Eine flinke Kletterin der verschneiten Hänge und Gipfel. Ab und zu springt sie weit den Berg hinauf oder hinab, und sie rammt Spieler und andere Wesen, die ein paar Blöcke entfernt stehen. Mit einem Eimer melkt man sie; Weizen macht sie verliebt.
+
+| | |
+|---|---|
+| ID | `qtcraft:goat` |
+| Verhalten | friedlich: wandert, flieht bei Treffern |
+| Gesundheit | 10 Lebenspunkte |
+| Größe | 0,9 m breit, 1,3 m hoch |
+| Geschwindigkeit | 1 m/s beim Gehen, 2,5 m/s auf der Flucht |
+| Erscheint | bei Tag |
+| Bleibt | verschwindet nie und wird mit der Welt gespeichert |
+| Gruppengröße | bis 3 |
+| Erscheinungsgewicht | 2 |
+| Obergrenze | alle friedlichen Wesen zusammen: 6 pro Spieler |
+| Vermehrt sich mit | [Weizen](items.md#item-qtcraft-wheat) |
+| Nachwuchs | wieder nach 5 min, Junge wachsen in 20 min heran |
+| Beute | nichts |
+
+**Erscheint auf**
+
+[Kies](blocks.md#block-qtcraft-gravel), [Packeis](blocks.md#block-qtcraft-packed_ice), [Schneeblock](blocks.md#block-qtcraft-snow_block), [Stein](blocks.md#block-qtcraft-stone)
+
+**Erscheint in Biomen**
+
+[Eisgipfel](biomes.md#biome-qtcraft-ice_summit), [Schneehang](biomes.md#biome-qtcraft-snow_slope), [Zackengipfel](biomes.md#biome-qtcraft-jagged_summit)
 
 ### <a id="mob-qtcraft-zombie"></a>Zombie
 
@@ -1061,7 +1252,7 @@ Kommt nachts heraus und lebt in Höhlen. Verfolgt Spieler, die er sieht, und sch
 | Gruppengröße | bis 3 |
 | Erscheinungsgewicht | 100 |
 | Obergrenze | alle Monster zusammen: 70 je 289 geladene Chunks um die Spieler |
-| Beute | [Verrottetes Fleisch](food.md#item-qtcraft-rotten_flesh), [Karotte](food.md#item-qtcraft-carrot) (2,5 %), [Kartoffel](food.md#item-qtcraft-potato) (2,5 %) |
+| Beute | [Verrottetes Fleisch](food.md#item-qtcraft-rotten_flesh) (0–2×), [Eisenbarren](items.md#item-qtcraft-iron_ingot) (2,5 %, nur wenn ein Spieler tötet), [Karotte](food.md#item-qtcraft-carrot) (2,5 %, nur wenn ein Spieler tötet), [Kartoffel](food.md#item-qtcraft-potato) (2,5 %, nur wenn ein Spieler tötet) |
 
 **Erscheint auf**
 

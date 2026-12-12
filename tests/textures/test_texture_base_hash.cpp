@@ -29,8 +29,9 @@ using namespace Qt::StringLiterals;
 namespace {
 
 // The recorded hash (SHA-1, hex) of the 16 x 16 textures per platform.
-constexpr std::array<std::pair<const char *, const char *>, 1> recorded = {{
-    {"darwin-arm64", "0a8df2721607cc161418d16644727d72d62f5c6d"},
+constexpr std::array<std::pair<const char *, const char *>, 2> recorded = {{
+    {"darwin-arm64", "e1840006b4af27df9f66e3c54bf6972c7a6bd9f0"},
+    {"winnt-x86_64", "e1840006b4af27df9f66e3c54bf6972c7a6bd9f0"},
 }};
 
 QString platform()

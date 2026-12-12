@@ -118,12 +118,24 @@ std::optional<QcBlockPos> QcNetherSpawn::inChunk(int chunkX, int chunkZ, bool pr
     for (const auto &[localX, localZ] : columns) {
         for (int y = settings.liquidLevel + 1; y + 2 < settings.roof; ++y) {
             const QcBlockPos feet{baseX + localX, y, baseZ + localZ};
-            if (QcSafeStand::fits(blocks, feet)) {
+            if (standsAt(blocks, feet)) {
                 return feet;
             }
         }
     }
     return std::nullopt;
+}
+
+bool QcNetherSpawn::standsAt(const QcBlockAccess &blocks, QcBlockPos feet) const
+{
+    if (!QcSafeStand::fits(blocks, feet)) {
+        return false;
+    }
+    if (m_generator.version() < groundVersion) {
+        return true;
+    }
+    const std::optional<QcBlockId> ground = blocks.blockAt(feet.offset(0, -1, 0));
+    return ground && m_generator.isNaturalGround(*ground);
 }
 
 bool QcNetherSpawn::preferredAt(int x, int z) const

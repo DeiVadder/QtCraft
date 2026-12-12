@@ -34,8 +34,14 @@ class QcPlayerController : public QObject, public QcSlotActions
     Q_PROPERTY(double health READ health NOTIFY healthChanged FINAL)
     Q_PROPERTY(double maxHealth READ maxHealth NOTIFY healthChanged FINAL)
     Q_PROPERTY(bool dead READ dead NOTIFY healthChanged FINAL)
+    // The credits after the End show (decision E-1265) until they end or the player skips them.
+    Q_PROPERTY(bool creditsShown READ creditsShown NOTIFY creditsChanged FINAL)
     // On fire (decision E-393): the HUD shows flames at the bottom of the view.
     Q_PROPERTY(bool burning READ burning NOTIFY healthChanged FINAL)
+    // How frozen the player is in powder snow, 0..1 (decision E-1505): the HUD's rim of ice.
+    Q_PROPERTY(double frost READ frost NOTIFY frostChanged FINAL)
+    // Looking through a spyglass in the first-person view (decision E-1529): the HUD's lens.
+    Q_PROPERTY(bool scoping READ scoping NOTIFY scopingChanged FINAL)
     // Status effects (decision E-450): {name, label, icon, colour, seconds, level, levelName, text}
     // each, `text` the line of the HUD (the name, the level in Roman numerals from II on and the
     // time left as m:ss); the hearts take the colour of the first effect that tints them ("" for
@@ -103,6 +109,8 @@ public:
     double maxHealth() const;
     bool dead() const;
     bool burning() const;
+    double frost() const;
+    bool scoping() const { return m_scoping; }
     QVariantList effects() const;
     QString heartColour() const;
     double absorption() const;
@@ -147,6 +155,12 @@ public:
     Q_INVOKABLE void selectHotbarSlot(int slot) const;
     Q_INVOKABLE void craftRecipe(const QString &recipe) const;
     Q_INVOKABLE void respawn() const;
+    // Ends the credits (they ran out, or the player skipped them).
+    Q_INVOKABLE void closeCredits() const;
+    bool creditsShown() const;
+    // The session began or ended (QcGameController, QcSessionWiring): the credits of an ended one
+    // close with it, a new one starts without them.
+    void sessionChanged();
     // The game mode refused a mining or use (QcClientSession::actionRefused): tells the HUD why.
     void reportRefusal();
 
@@ -171,6 +185,8 @@ public:
     void updateInventory();
     // Names the machine that just opened, from the block at its position.
     void nameOpenMachine();
+    // Whether the player looks through a spyglass now; once per tick.
+    void updateScoping();
     void updateMachine();
 
 signals:
@@ -179,9 +195,12 @@ signals:
     void foodChanged();
     void experienceChanged();
     void airChanged();
+    void frostChanged();
+    void scopingChanged();
     void machineChanged();
     void craftingChanged();
     void gameModeChanged();
+    void creditsChanged();
     // The game mode refused a mining or use (adventure allow-lists, decision E-735), at most once
     // every QcRefusalThrottle::reportTicks; the HUD shows `text` (translated) as a notice.
     void actionRefused(const QString &text);
@@ -209,4 +228,5 @@ private:
     QString m_machineBlock;
     int m_containerColumns = 9;
     QVariantList m_craftableRecipes;
+    bool m_scoping = false;
 };

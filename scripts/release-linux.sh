@@ -102,22 +102,7 @@ limited() {
     timeout --kill-after=10 "$@"
 }
 
-# Stops the pipeline at once (build and packaging steps).
-abort() {
-    echo "RELEASE FAILED: $* (logs: $WORK)"
-    exit 1
-}
-
-# Records a failed check; the pipeline goes on so every problem is reported.
-problem() {
-    echo "FAIL $*"
-    failures="$failures
-$*"
-}
-
-ok() {
-    echo "ok   $*"
-}
+. "$PROJECT_DIR/scripts/release-common.sh"
 
 # Downloads tool $1 from $2 into TOOLS_DIR unless it is there with SHA-256 $3.
 fetch_tool() {

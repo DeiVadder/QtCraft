@@ -48,6 +48,7 @@ void QcClientSession::connectParts()
     m_enchanting.setSender(send);
     m_anvil.setSender(send);
     m_smithing.setSender(send);
+    m_grindstone.setSender(send);
     m_beacon.setSender(send);
     m_admin.setSender(send);
 }
@@ -157,10 +158,20 @@ void QcClientSession::handleMessage(const QcMessage &message)
     if (!m_bossBars.handle(message) && !handleConnectionMessage(message) && !handleWorldMessage(message) && !handlePlayerMessage(message)
         && !handleEntityMessage(message) && !handleMachineMessage(message) && !m_trading.handle(message)
         && !m_signEditor.handle(message) && !m_stonecutter.handle(message) && !m_enchanting.handle(message) && !m_anvil.handle(message) && !m_smithing.handle(message)
-        && !m_beacon.handle(message)
+        && !m_beacon.handle(message) && !m_grindstone.handle(message)
         && !m_admin.receive(message)) {
         qCWarning(lcSession) << "Ignoring unexpected message type" << message.index();
     }
+}
+
+void QcClientSession::setCreditsShown(bool shown)
+{
+    // The same again (credits sent twice, closed twice) changes nothing.
+    if (shown == m_creditsShown) {
+        return;
+    }
+    m_creditsShown = shown;
+    emit creditsChanged();
 }
 
 void QcClientSession::setEnding(QcSessionEnding ending)
@@ -193,6 +204,13 @@ bool QcClientSession::handleConnectionMessage(const QcMessage &message)
             m_entities.restartClock();
         }
         emit serverPauseChanged();
+    } else if (const auto *credits = std::get_if<QcMsg::Credits>(&message)) {
+        // Credits seen before end at once: the server waits for the answer to send him home.
+        if (credits->show) {
+            setCreditsShown(true);
+        } else {
+            sendToServer(QcMsg::Respawn{});
+        }
     } else {
         return false;
     }
@@ -270,6 +288,9 @@ void QcClientSession::onVitalsChanged(QcClientVitals::Change change)
                  QcSoundCue::Origin::Local, m_tickCount});
         }
         emit airChanged();
+        break;
+    case QcClientVitals::Change::Frost:
+        emit frostChanged();
         break;
     case QcClientVitals::Change::None:
         break;
@@ -394,6 +415,9 @@ void QcClientSession::onTicked(const QcSessionEvent::Ticked &event)
 
     ++m_tickCount;
     m_worldMirror.tick(m_tickCount);
+    // Spectators and the dead wake no spawner, as on the server (decision E-730).
+    const bool awake = !isDead() && gameMode().mode() != QcGameMode::Spectator;
+    m_worldMirror.tickSpawners(awake ? std::optional{playerMotion().position} : std::nullopt);
     m_entities.tickBy(serverSpeed());
 
     // A hotbar selection the server dropped is sent again (decision E-582).
@@ -460,6 +484,11 @@ void QcClientSession::updateSounds()
     const double rain = m_worldMirror.weather().rainAt(static_cast<int>(std::floor(eye.y)));
     m_sounds.updateAmbience(*m_worldMirror.world(), eye, rain, m_tickCount, [this](const QcSoundCue &sound) { cue(sound); });
     m_sounds.updateBiomeAmbience(m_worldMirror.atmosphere().current(), eye, m_tickCount, [this](const QcSoundCue &sound) { cue(sound); });
+    // Wing beats, the rocket's blast and the glide wind (decisions E-1394, E-1395).
+    const QList<QcSoundCue> moved = m_motionSounds.update(playerMotion(), entities(), *m_worldMirror.content(), m_tickCount);
+    for (const QcSoundCue &sound : moved) {
+        cue(sound);
+    }
     const QList<QcSoundCue> thunder = m_worldMirror.weather().tick(m_tickCount);
     for (const QcSoundCue &sound : thunder) {
         cue(sound);
@@ -468,6 +497,7 @@ void QcClientSession::updateSounds()
 
 void QcClientSession::refreshTarget()
 {
+    m_hand.setDimension(m_worldMirror.dimension().name);
     if (m_worldMirror.world()) {
         m_hand.refreshTarget(*m_worldMirror.world(), *m_worldMirror.content());
     } else {
@@ -510,9 +540,15 @@ void QcClientSession::setMining(bool mining)
 {
     const bool pressed = mining && !m_hand.miningRequested();
     m_hand.setMining(mining);
-    if (pressed && m_blockPrediction.isOn() && m_state == State::Playing && !m_vitals.isDead()) {
+    if (!pressed || m_state != State::Playing || m_vitals.isDead()) {
+        return;
+    }
+
+    if (m_blockPrediction.isOn()) {
         apply(m_hand.strike(*m_worldMirror.world(), *m_worldMirror.content()));
     }
+    // A press that reaches nothing swings into the air (decision E-1449).
+    apply(m_hand.swingIntoAir());
 }
 
 quint32 QcClientSession::predictBlocks(const QList<QcMsg::BlockUpdate> &blocks)
@@ -556,6 +592,13 @@ bool QcClientSession::apply(QcHandActions::HandEffect effect)
     case HandEffect::Use:
         m_animation.use();
         break;
+    case HandEffect::Rocket:
+        // The rocket goes with the next input (decision E-1342).
+        if (const QcItemDefinition *held = m_inventory.heldDefinition(*m_worldMirror.content())) {
+            m_link->command({QcSessionCommand::FireRocket{static_cast<quint8>(held->rocketFlight)}});
+        }
+        m_animation.use();
+        break;
     case HandEffect::Refused:
         if (m_refusals.report(m_tickCount)) {
             emit actionRefused();
@@ -583,6 +626,16 @@ bool QcClientSession::dropItem(bool wholeStack)
     }
     sendToServer(QcMsg::DropItem{wholeStack});
     return true;
+}
+
+void QcClientSession::closeCredits()
+{
+    // Closed twice (the animation ended as the player skipped) answers once.
+    if (!m_creditsShown) {
+        return;
+    }
+    setCreditsShown(false);
+    sendToServer(QcMsg::Respawn{});
 }
 
 void QcClientSession::respawn()

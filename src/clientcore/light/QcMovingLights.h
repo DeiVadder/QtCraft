@@ -5,9 +5,9 @@
 
 #include "clientcore/settings/QcRenderOptions.h"
 #include "common/content/items/QcItemDefinition.h"
-#include "common/core/QcVec3.h"
 #include "common/gameplay/QcGameMode.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/geometry/QcVec3.h"
+#include "common/inventory/QcItemStack.h"
 
 #include <QHash>
 #include <QList>

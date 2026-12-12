@@ -3,20 +3,12 @@
 
 #include "worldgen/villages/QcVillagePlanCache.h"
 
+#include "common/core/QcIntMath.h"
 #include "worldgen/villages/QcVillagePlan.h"
 
 #include <algorithm>
 #include <iterator>
 #include <mutex>
-
-namespace {
-
-qint64 regionKey(int regionX, int regionZ)
-{
-    return (static_cast<qint64>(regionX) << 32) | static_cast<quint32>(regionZ);
-}
-
-} // namespace
 
 QcVillagePlanCache::QcVillagePlanCache(qsizetype capacity)
     : m_capacity(std::max<qsizetype>(1, capacity))
@@ -31,7 +23,7 @@ qsizetype QcVillagePlanCache::size() const
 
 std::shared_ptr<const QcVillagePlan> QcVillagePlanCache::plan(int regionX, int regionZ, const Planner &planner) const
 {
-    const qint64 key = regionKey(regionX, regionZ);
+    const qint64 key = qcXzKey(regionX, regionZ);
     {
         const std::scoped_lock locker(m_mutex);
         if (std::optional<std::shared_ptr<const QcVillagePlan>> found = findLocked(key)) {
@@ -53,7 +45,7 @@ std::shared_ptr<const QcVillagePlan> QcVillagePlanCache::plan(int regionX, int r
 std::optional<std::shared_ptr<const QcVillagePlan>> QcVillagePlanCache::planned(int regionX, int regionZ) const
 {
     const std::scoped_lock locker(m_mutex);
-    return findLocked(regionKey(regionX, regionZ));
+    return findLocked(qcXzKey(regionX, regionZ));
 }
 
 std::optional<std::shared_ptr<const QcVillagePlan>> QcVillagePlanCache::findLocked(qint64 key) const

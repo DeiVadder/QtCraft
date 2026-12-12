@@ -1,0 +1,17 @@
+{
+    "name": "pointed_dripstone",
+    "pattern": "dripstone_spike",
+    "primary": "#8a6650",
+    "secondary": "#634635",
+    "variation": 0.08,
+    "seed": 10132,
+    "tiles": [
+        4,
+        2
+    ],
+    "material": {
+        "smoothness": 0.22,
+        "bump": 1.1,
+        "porosity": 0.2
+    }
+}

@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/gameplay/QcItemStack.h"
+#include "common/inventory/QcItemStack.h"
 #include "server/mobs/QcDimensionDepartures.h"
 
 #include <QList>

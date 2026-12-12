@@ -3,16 +3,16 @@
 
 #pragma once
 
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcVec3.h"
 #include "common/world/QcBlockAccess.h"
 
 #include <QRandomGenerator>
 
 #include <optional>
 
-/*! \brief Safe places for bodies that teleport (decision E-460): a shadewalker's jump and the
-    thrower of a shade pearl.
+/*! \brief Safe places for bodies that teleport (decision E-460): a shadewalker's jump, the
+    thrower of a shade pearl and the eater of chorus fruit (decision E-1361).
 
     Only blocks of loaded chunks count (a cell of a chunk that is not loaded is never safe), so a
     teleport crosses a chunk border only into a loaded chunk. */

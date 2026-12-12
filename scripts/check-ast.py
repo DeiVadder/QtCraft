@@ -60,7 +60,6 @@ import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE_BRANCH = os.environ.get("QC_BASE_BRANCH", "dev")
 CLANG_QUERY = os.environ.get("CLANG_QUERY", "/opt/homebrew/opt/llvm/bin/clang-query")
 RULES = ("std-string", "delete", "lock-type", "mutex-handover", "int-kind")
 # Highest count per rule before the run fails (exit code 1): 0 for every rule since package 50b (E-948);
@@ -119,16 +118,9 @@ MESSAGES = {
 }
 
 
-def load_code_lines():
-    import importlib.util
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "qc_code_lines.py")
-    spec = importlib.util.spec_from_file_location("qc_code_lines", path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-QC_CODE_LINES = load_code_lines()
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import qc_code_lines as QC_CODE_LINES  # noqa: E402
+import qc_git_files  # noqa: E402
 
 
 def line_of(text, offset):
@@ -201,15 +193,10 @@ def apply_markers(path, text, findings):
     return kept
 
 
-def git_files(*arguments):
-    output = subprocess.run(["git", *arguments], cwd=ROOT, capture_output=True, text=True, check=False).stdout
-    return [line for line in output.split("\n") if line]
-
-
 def read_sources():
     """path below src/ or tests/ -> text, for every C++ source of the tree (tracked or new)."""
     texts = {}
-    for path in git_files("ls-files", "--cached", "--others", "--exclude-standard", "src/", "tests/"):
+    for path in qc_git_files.tree_files("src/", "tests/"):
         full = os.path.join(ROOT, path)
         if SOURCE.search(path) and os.path.isfile(full):
             with open(full, encoding="utf-8", errors="replace") as file:
@@ -219,10 +206,7 @@ def read_sources():
 
 def changed_files():
     """C++ sources below src/ and tests/ changed against the base branch: committed, staged, unstaged, new."""
-    files = set(git_files("diff", "--name-only", f"{BASE_BRANCH}...HEAD"))
-    files |= set(git_files("diff", "--name-only", "HEAD"))
-    files |= set(git_files("ls-files", "--others", "--exclude-standard"))
-    return {path for path in files if path.startswith(("src/", "tests/")) and SOURCE.search(path)
+    return {path for path in qc_git_files.changed_files(("src/", "tests/")) if SOURCE.search(path)
             and os.path.isfile(os.path.join(ROOT, path))}
 
 
@@ -380,7 +364,7 @@ def options_of(arguments):
         build_dir = os.path.abspath(arguments[arguments.index("--build-dir") + 1])
     values = {arguments[index + 1] for index, argument in enumerate(arguments[:-1])
               if argument in ("--jobs", "--build-dir")}
-    files = {os.path.relpath(os.path.abspath(path), ROOT) for path in arguments
+    files = {os.path.relpath(os.path.abspath(path), ROOT).replace(os.sep, "/") for path in arguments
              if not path.startswith("--") and path not in values}
     return {"jobs": jobs, "build_dir": build_dir, "no_cache": "--no-cache" in arguments, "files": files}
 

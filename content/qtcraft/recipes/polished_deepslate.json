@@ -1,0 +1,15 @@
+{
+    "name": "polished_deepslate",
+    "type": "shaped",
+    "pattern": [
+        "##",
+        "##"
+    ],
+    "key": {
+        "#": "cobbled_deepslate"
+    },
+    "result": {
+        "item": "polished_deepslate",
+        "count": 4
+    }
+}

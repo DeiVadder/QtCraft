@@ -3,7 +3,7 @@
 
 #include "worldgen/showcase/QcShowcasePlanner.h"
 
-#include "common/gameplay/QcHanging.h"
+#include "common/content/registry/QcContentFields.h"
 #include "worldgen/showcase/QcShowcaseArmourArea.h"
 #include "worldgen/showcase/QcShowcaseBlockArea.h"
 #include "worldgen/showcase/QcShowcaseCategories.h"
@@ -94,8 +94,8 @@ QcShowcaseContext QcShowcasePlanner::context() const
     const QcShowcaseDefinition &settings = m_content.worldgen().showcase();
     return {m_content,
             settings,
-            static_cast<int>(m_groundColumn.size()) - 1,
-            m_groundColumn.constLast(),
+            static_cast<int>(groundColumn().size()) - 1,
+            groundColumn().constLast(),
             resolved(m_content, settings.podium, u"qtcraft:stone"_s),
             resolved(m_content, settings.enclosure, u"qtcraft:glass"_s),
             resolved(m_content, settings.container, u"qtcraft:chest"_s)};
@@ -116,14 +116,14 @@ QList<QcShowcaseAreaBuilder> QcShowcasePlanner::demoBuilders()
     QList<QcShowcaseAreaBuilder> builders;
     for (const QcStructureDefinition *definition : std::as_const(demos)) {
         QcStructure::Loaded structure = QcStructure::fromDefinition(*definition, m_content);
-        m_warnings.append(QcStructure::warningsOf(structure));
+        warn(QcStructure::warningsOf(structure));
         if (!structure) {
-            m_warnings.append(structure.error().error);
+            warn(structure.error().error);
             continue;
         }
 
         auto shared = std::make_shared<const QcStructure>(std::move(*structure));
-        const QString name = u"demo-"_s + definition->name.mid(definition->name.indexOf(u':') + 1);
+        const QString name = u"demo-"_s + QcContentFields::localPart(definition->name);
         const QString title = definition->translationKey;
         const bool fromFront = definition->showcaseFromFront;
         builders.append([shared, name, title, fromFront](QcBlockPos anchor) {
@@ -168,10 +168,10 @@ QList<QcShowcaseAreaBuilder> QcShowcasePlanner::builders(const QcShowcaseContext
 QcShowcasePlanner::Placed QcShowcasePlanner::placeNext(const QcShowcaseAreaBuilder &builder, Cursor cursor) const
 {
     const int rowEnd = firstAreaX + m_content.worldgen().showcase().rowWidth;
-    QcShowcaseArea area = builder({cursor.x, static_cast<int>(m_groundColumn.size()) - 1, cursor.front});
+    QcShowcaseArea area = builder({cursor.x, static_cast<int>(groundColumn().size()) - 1, cursor.front});
     if (cursor.x > firstAreaX && cursor.x + area.structure->sizeX() > rowEnd) {
         cursor = {firstAreaX, cursor.north - rowGap, cursor.north - rowGap};
-        area = builder({cursor.x, static_cast<int>(m_groundColumn.size()) - 1, cursor.front});
+        area = builder({cursor.x, static_cast<int>(groundColumn().size()) - 1, cursor.front});
     }
 
     cursor.x += area.structure->sizeX() + areaGap;
@@ -182,7 +182,7 @@ QcShowcasePlanner::Placed QcShowcasePlanner::placeNext(const QcShowcaseAreaBuild
 QcShowcasePlan QcShowcasePlanner::build()
 {
     m_plan = {};
-    m_plan.groundColumn = m_groundColumn;
+    m_plan.groundColumn = groundColumn();
     const QcShowcaseContext areaContext = context();
     m_plan.spawn = {0, areaContext.groundTop + 1, 0};
     m_plan.setup.timeOfDay = m_content.worldgen().showcase().timeOfDay;
@@ -231,7 +231,7 @@ void QcShowcasePlanner::addLookout(const QcShowcaseArea &area, int front)
 {
     const QcStructure &structure = *area.structure;
     const QcVec3 centre{area.origin.x + structure.sizeX() / 2.0, static_cast<double>(area.origin.y + 1), area.origin.z + structure.sizeZ() / 2.0};
-    if (!m_lookout) {
+    if (!lookout()) {
         const QcBlockPos column{area.origin.x - 3, 0, front + 5};
         m_plan.tour.append(stopLookingAt(area.name, column, area.origin.y + 1 + eyeHeight, centre));
         return;
@@ -239,11 +239,11 @@ void QcShowcasePlanner::addLookout(const QcShowcaseArea &area, int front)
 
     // The lookout stands in front of the area's south west corner; the stop is the north east corner
     // of its top, so the platform stays out of the view.
-    const QcBlockPos origin{area.origin.x - m_lookout->sizeX() - 1, area.origin.y, front + 2};
-    addPlacement(QcStructurePlacement(m_lookout, origin, 0, m_content));
-    const QcBlockPos column{origin.x + m_lookout->sizeX() - 1, 0, origin.z};
+    const QcBlockPos origin{area.origin.x - lookout()->sizeX() - 1, area.origin.y, front + 2};
+    addPlacement(QcStructurePlacement(lookout(), origin, 0, m_content));
+    const QcBlockPos column{origin.x + lookout()->sizeX() - 1, 0, origin.z};
     if (!area.fromFront) {
-        m_plan.tour.append(stopLookingAt(area.name, column, area.origin.y + m_lookout->sizeY() + eyeHeight, centre));
+        m_plan.tour.append(stopLookingAt(area.name, column, area.origin.y + lookout()->sizeY() + eyeHeight, centre));
         return;
     }
 
@@ -281,23 +281,10 @@ void QcShowcasePlanner::addPlacement(QcStructurePlacement placement)
         m_plan.setup.growing.append(placement.toWorld(pos));
     }
     for (const QcStructureDefinition::Sign &sign : structure.signs) {
-        m_plan.setup.signs.append({placement.toWorld(sign.at), sign.lines, sign.color});
+        m_plan.setup.signs.append({placement.toWorld(sign.at), sign.lines, sign.color, sign.glowing});
     }
-    for (QcStructureDefinition::Hanging hanging : structure.hangings) {
-        // Turned with the structure like the stands' yaw: north, east, south, west per quarter turn.
-        for (int turn = 0; turn < placement.turns() && QcHanging::isWallFace(hanging.face); ++turn) {
-            static constexpr std::array<QcBlockFace, 4> clockwise = {QcBlockFace::North, QcBlockFace::East, QcBlockFace::South, QcBlockFace::West};
-            hanging.face = clockwise[(std::ranges::find(clockwise, hanging.face) - clockwise.begin() + 1) % 4];
-        }
-        // A frame on a floor or ceiling turns its item instead: two eighths per quarter turn,
-        // clockwise as seen from above, which is the other way round as seen from below. A map
-        // keeps north where it is (decision E-811).
-        if (!QcHanging::isWallFace(hanging.face) && !hanging.map) {
-            const int eighths = 2 * placement.turns() * (hanging.face == QcBlockFace::Up ? 1 : -1);
-            hanging.rotation = ((hanging.rotation + eighths) % QcHanging::rotations + QcHanging::rotations) % QcHanging::rotations;
-        }
-        hanging.at = placement.toWorld(hanging.at);
-        m_plan.setup.hangings.append(hanging);
+    for (const QcStructureDefinition::Hanging &hanging : structure.hangings) {
+        m_plan.setup.hangings.append(placement.toWorld(hanging));
     }
     m_plan.setup.adventure.merge(structure.adventure);
     for (const QcStructureDefinition::Spawner &spawner : structure.spawners) {

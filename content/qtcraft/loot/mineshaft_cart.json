@@ -11,6 +11,7 @@
                 { "item": "raw_copper", "weight": 8, "count": [2, 6] },
                 { "item": "diamond", "weight": 3, "count": [1, 2] },
                 { "item": "lapis_lazuli", "weight": 5, "count": [4, 9] },
+                { "item": "book", "weight": 10, "enchant": "random" },
                 { "item": "iron_pickaxe", "weight": 2 },
                 { "item": "bread", "weight": 15, "count": [1, 3] },
                 { "item": "coal", "weight": 10, "count": [3, 8] }

@@ -62,9 +62,7 @@ bool QcServerMaps::useHeld(QcServerClient &client)
         return true;
     }
     // Creative players keep the empty map, like the items they place.
-    if (!client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-    }
+    client.consumeHeldItem();
     const QcItemStack map = QcItemStack{*filled, 1, 0}.withMapId(*id);
     if (client.inventory.selectedStack().isEmpty()) {
         client.inventory.setSlot(client.inventory.selectedHotbarSlot(), map);

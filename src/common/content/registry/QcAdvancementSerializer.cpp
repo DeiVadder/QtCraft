@@ -7,6 +7,7 @@
 #include "common/protocol/QcStreamLimits.h"
 
 #include <algorithm>
+#include <cstdlib>
 
 using namespace Qt::StringLiterals;
 
@@ -23,7 +24,37 @@ bool plausible(const QcAdvancementDefinition &advancement, quint8 frame)
                             && advancement.icon.size() <= QcAdvancementDefinition::maxNameLength
                             && advancement.handbook.size() <= maxKeyLength && advancement.titleKey.size() <= maxKeyLength
                             && advancement.descriptionKey.size() <= maxKeyLength;
-    return shortNames && frame <= static_cast<quint8>(QcAdvancementFrame::Challenge);
+    return shortNames && advancement.tab.size() <= QcAdvancementTab::maxNameLength && frame <= static_cast<quint8>(QcAdvancementFrame::Challenge);
+}
+
+void writeTabs(QDataStream &stream, const QList<QcAdvancementTab> &tabs)
+{
+    stream << static_cast<quint32>(tabs.size());
+    for (const QcAdvancementTab &tab : tabs) {
+        stream << tab.name << tab.icon << tab.titleKey << static_cast<qint32>(tab.order);
+    }
+}
+
+// The tabs of the tree view in their order; false when the table is corrupt.
+bool readTabs(QDataStream &stream, QcAdvancementCatalog &catalog)
+{
+    const std::optional<quint32> count = QcStreamLimits::readCount(stream, QcAdvancementCatalog::maxTabs);
+    if (!count) {
+        return false;
+    }
+    for (quint32 i = 0; i < *count; ++i) {
+        QcAdvancementTab tab;
+        qint32 order = 0;
+        stream >> tab.name >> tab.icon >> tab.titleKey >> order;
+        const bool shortNames = !tab.name.isEmpty() && tab.name.size() <= QcAdvancementTab::maxNameLength
+                                && tab.icon.size() <= QcAdvancementTab::maxNameLength && tab.titleKey.size() <= maxKeyLength;
+        if (stream.status() != QDataStream::Ok || !shortNames || std::abs(order) > QcAdvancementTab::maxOrder) {
+            return false;
+        }
+        tab.order = order;
+        catalog.addTab(std::move(tab));
+    }
+    return true;
 }
 
 // The requirement groups, each a list of criterion names; std::nullopt beyond the bounds.
@@ -58,6 +89,7 @@ namespace QcAdvancementSerializer {
 
 void write(QDataStream &stream, const QcAdvancementCatalog &advancements)
 {
+    writeTabs(stream, advancements.tabs());
     stream << static_cast<quint32>(advancements.items().size());
     for (const QcAdvancementDefinition &advancement : advancements.items()) {
         QStringList criteria;
@@ -65,7 +97,7 @@ void write(QDataStream &stream, const QcAdvancementCatalog &advancements)
             criteria.append(criterion.name);
         }
         stream << advancement.name << advancement.parent << advancement.icon << advancement.titleKey << advancement.descriptionKey
-               << advancement.handbook << static_cast<quint8>(advancement.frame) << advancement.hidden << criteria
+               << advancement.handbook << static_cast<quint8>(advancement.frame) << advancement.hidden << advancement.tab << criteria
                << static_cast<quint32>(advancement.requirements.size());
         for (const QStringList &group : advancement.requirements) {
             stream << group;
@@ -75,6 +107,9 @@ void write(QDataStream &stream, const QcAdvancementCatalog &advancements)
 
 QcStatus read(QDataStream &stream, QcContentRegistry &registry)
 {
+    if (!readTabs(stream, registry.advancements())) {
+        return qcError(u"Corrupt content: advancement tabs"_s);
+    }
     const std::optional<quint32> count = QcStreamLimits::readCount(stream, QcAdvancementCatalog::maxAdvancements);
     if (!count) {
         return qcError(u"Corrupt content: advancement table"_s);
@@ -83,7 +118,7 @@ QcStatus read(QDataStream &stream, QcContentRegistry &registry)
         QcAdvancementDefinition advancement;
         quint8 frame = 0;
         stream >> advancement.name >> advancement.parent >> advancement.icon >> advancement.titleKey >> advancement.descriptionKey
-            >> advancement.handbook >> frame >> advancement.hidden;
+            >> advancement.handbook >> frame >> advancement.hidden >> advancement.tab;
         const std::optional<QStringList> criteria = QcStreamLimits::readBoundedStrings(stream, QcAdvancementDefinition::maxCriteria, maxCriterionLength);
         std::optional<QList<QStringList>> requirements = criteria ? readRequirements(stream) : std::nullopt;
         if (stream.status() != QDataStream::Ok || !requirements || !groupsNameCriteria(*requirements, *criteria) || !plausible(advancement, frame)) {

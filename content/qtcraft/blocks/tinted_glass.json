@@ -1,0 +1,11 @@
+{
+    "name": "tinted_glass",
+    "sound": "glass",
+    "render": "translucent",
+    "opaque": false,
+    "lightOpacity": 15,
+    "hardness": 0.3,
+    "textures": {
+        "all": "tinted_glass"
+    }
+}

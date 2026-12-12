@@ -16,6 +16,8 @@ constexpr quint32 shallowWater = 0x4f8fd6;
 constexpr quint32 deepWater = 0x1b3a73;
 // Still water whose top layer is ice; a frozen river keeps its river biome's colour.
 constexpr quint32 ice = 0xb9dff0;
+// The void between the islands of the end (decision E-1185).
+constexpr quint32 voidColour = 0x0d0a14;
 // Water this deep or deeper has the deep colour.
 constexpr double fullDepth = 24.0;
 
@@ -45,6 +47,9 @@ double hillShade(const QcBiomeMap &map, int x, int z)
 QColor cellColour(const QcBiomeMap &map, int x, int z, const QList<quint32> &colours, std::optional<int> sea)
 {
     const QcBiomeMap::Cell &cell = map.cell(x, z);
+    if (cell.water == QcBiomeMap::Water::Void) {
+        return QColor::fromRgb(voidColour);
+    }
     const QColor biome = cell.biome >= 0 && cell.biome < colours.size() ? QColor::fromRgb(colours.at(cell.biome)) : QColor(Qt::magenta);
     if (!sea) {
         return biome;
@@ -59,6 +64,7 @@ QColor cellColour(const QcBiomeMap &map, int x, int z, const QList<quint32> &col
     case QcBiomeMap::Water::River:
         return scaled(biome, 1.15);
     case QcBiomeMap::Water::Land:
+    case QcBiomeMap::Water::Void:
         break;
     }
     const double height = std::clamp(0.9 + (cell.height - seaLevel) * 0.003, 0.85, 1.2);

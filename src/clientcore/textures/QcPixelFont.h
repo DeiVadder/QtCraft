@@ -6,6 +6,8 @@
 #include <QImage>
 #include <QString>
 
+#include <functional>
+
 /*! \brief The 5 x 7 pixel font of the text on signs (decision E-766), drawn by the game itself like
     its textures: printable ASCII, the German umlauts and ß, a few accented letters, € and °; any
     other character shows as '?'.
@@ -51,5 +53,10 @@ QString pageName(int page);
 /*! Returns page \a page as a tile of \a tileSize pixels (a multiple of 16), scaled without
     smoothing. */
 QImage page(int page, int tileSize);
+/*! Returns page \a page of \a glyphCount glyphs as a tile of \a tileSize pixels (a multiple of
+    16), scaled without smoothing: glyphsPerPage cells of cellSize pixels, cellsPerRow in a row,
+    each glyph drawn by \a drawn (called with its index) from the top left of its cell. The font
+    and the runes (QcRuneGlyphs) lay out their pages so. */
+QImage glyphPage(int page, int tileSize, int glyphCount, const std::function<QImage(int)> &drawn);
 
 } // namespace QcPixelFont

@@ -3,8 +3,8 @@
 
 #include "worlds/QcGeneratorUpgrade.h"
 
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/content/worldgen/QcDimensionDefinition.h"
 #include "server/backup/QcWorldBackup.h"
 #include "server/dimensions/QcDimensions.h"
 #include "server/storage/QcChunkStore.h"
@@ -36,22 +36,6 @@ std::optional<Change> changeOf(const QString &name, const QString &type, int ver
         return std::nullopt;
     }
     return Change{name, version, series.current};
-}
-
-// The lock of the world in `directory` (the server's, QcServerPersistence::lockWorld), held by the
-// caller from the check before the backup to the end of the switch, so that no server opens the
-// world in between; null when the world is open (its lock held by a running process).
-std::unique_ptr<QLockFile> lockWorld(const QString &directory)
-{
-    auto lock = std::make_unique<QLockFile>(QDir(directory).filePath(QcServerPersistence::lockFileName.toString()));
-    lock->setStaleLockTime(0);
-    return lock->tryLock(0) ? std::move(lock) : nullptr;
-}
-
-// The refusal of an open world.
-QString openRefusal(const QString &directory)
-{
-    return u"The world %1 is open in QtCraft or cannot be locked; it can only be switched while it is closed"_s.arg(directory);
 }
 
 // Removes the backup a stopped conversion made: it would only be a copy of the unchanged world.
@@ -108,9 +92,9 @@ QcResult<Converted> convertLocked(const QcGeneratorUpgrade::Request &request, co
 // or an error for an open world or files that cannot be read or written.
 QcResult<int> setKeptVersion(const QString &directory, const std::shared_ptr<const QcContentRegistry> &content, int version)
 {
-    const std::unique_ptr<QLockFile> lock = lockWorld(directory);
+    const std::unique_ptr<QLockFile> lock = QcServerPersistence::tryLockWorld(directory);
     if (!lock) {
-        return qcError(openRefusal(directory));
+        return qcError(QcServerPersistence::openRefusal(directory));
     }
     const QcWorldStorage storage(directory, content);
     QcResult<QcWorldInfo> info = storage.readInfo();
@@ -169,9 +153,9 @@ QcResult<Converted> convert(const Request &request, const std::shared_ptr<const 
     if (request.changes.isEmpty()) {
         return qcError(u"Nothing to switch"_s);
     }
-    const std::unique_ptr<QLockFile> lock = lockWorld(request.worldDirectory);
+    const std::unique_ptr<QLockFile> lock = QcServerPersistence::tryLockWorld(request.worldDirectory);
     if (!lock) {
-        return qcError(openRefusal(request.worldDirectory));
+        return qcError(QcServerPersistence::openRefusal(request.worldDirectory));
     }
     QList<QcGeneratorSwitch::Target> targets;
     for (const Change &change : request.changes) {
@@ -195,7 +179,7 @@ QcWorldInfo settledInfo(const QString &worldDirectory, const QcWorldInfo &info, 
     if (!QFile::exists(QDir(worldDirectory).filePath(QcChunkStore::journalName.toString()))) {
         return info;
     }
-    const std::unique_ptr<QLockFile> lock = lockWorld(worldDirectory);
+    const std::unique_ptr<QLockFile> lock = QcServerPersistence::tryLockWorld(worldDirectory);
     if (!lock) {
         return info;
     }

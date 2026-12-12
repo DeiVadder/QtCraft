@@ -32,4 +32,7 @@ struct QcAdvancementEvent
     QString projectile = {}; // NOLINT(readability-redundant-member-init): designated initializers may leave it out
     /*! The experience level reached, or the level of the beacon (decision E-1144). */
     int level = 0;
+    /*! The distance across (blocks, height left out) from the player to the creature killed
+        (decision E-1477). */
+    double distance = 0.0;
 };

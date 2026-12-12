@@ -1,0 +1,14 @@
+{
+    "name": "chiseled_deepslate",
+    "type": "shaped",
+    "pattern": [
+        "#",
+        "#"
+    ],
+    "key": {
+        "#": "cobbled_deepslate_slab"
+    },
+    "result": {
+        "item": "chiseled_deepslate"
+    }
+}

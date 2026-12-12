@@ -1,0 +1,8 @@
+{
+    "name": "bee_eye",
+    "pattern": "noise",
+    "primary": "#1a1420",
+    "secondary": "#3a3050",
+    "variation": 0.1,
+    "seed": 9803
+}

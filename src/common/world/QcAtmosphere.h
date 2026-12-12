@@ -12,7 +12,9 @@
 #include <optional>
 
 /*! \brief A kind of ambient particle the client shows (decision E-1120): the biomes' ash and
-    spores, souls over soul sand and drops that hang under a block and fall. */
+    spores, souls over soul sand, drops that hang under a block and fall, the sparks and smoke
+    of the End (decision E-1392), the specks of a potion's cloud (decision E-1406) and the petals
+    of cherry leaves (decision E-1492). */
 enum class QcParticleKind : quint8 {
     Ash, // Dark grey flakes that sink slowly ("ash").
     WhiteAsh, // Pale flakes that tumble and sink ("white_ash").
@@ -21,11 +23,19 @@ enum class QcParticleKind : quint8 {
     Soul, // A glowing blue soul that rises from the ground and fades ("soul").
     DrippingLava, // A glowing drop of lava that hangs, then falls ("dripping_lava").
     DrippingTear, // A glowing purple tear that hangs, then falls ("dripping_tear").
+    DragonBreath, // A glowing violet wisp of a lingering cloud that rises ("dragon_breath", E-1233).
+    EndRod, // A white spark that floats slowly away from an end rod ("end_rod", E-1392).
+    Smoke, // A dark puff that rises from an end portal ("smoke", E-1392).
+    FireworkSpark, // A glowing yellow spark of a firework rocket that falls and fades ("firework_spark", E-1392).
+    EntityEffect, // A speck of a potion's lingering cloud that rises, in the potion's colour ("entity_effect", E-1406).
+    Flame, // A glowing orange flame of a working monster spawner that hangs and goes out ("flame", E-1452).
+    CherryLeaves, // A pink petal that sways down from cherry leaves and settles on the ground ("cherry_leaves", E-1492).
+    SporeBlossom, // A green speck that drifts down from a spore blossom ("spore_blossom", E-1499).
 };
 
 /*! The number of QcParticleKind values. */
-inline constexpr int qcParticleKindCount = 7;
-static_assert(static_cast<int>(QcParticleKind::DrippingTear) + 1 == qcParticleKindCount);
+inline constexpr int qcParticleKindCount = 15;
+static_assert(static_cast<int>(QcParticleKind::SporeBlossom) + 1 == qcParticleKindCount);
 
 /*! \brief A particle kind with its chance per sampled cell (decision E-1120). \qcfields */
 struct QcParticleChance
@@ -50,6 +60,9 @@ struct QcParticleEmitter
         /*! A liquid soaking through the full block under it: under that block, if the cell below
             it is free ("through"). */
         Through,
+        /*! In the block's own cell, about its middle: a thin block such as an end rod or a
+            portal that does not fill its cell ("inside", decision E-1392). */
+        Inside,
     };
 
     /*! The most emitters of a block (content and wire). */

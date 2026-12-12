@@ -5,8 +5,8 @@
 
 #include "clientcore/entitymeshes/QcSignTextMesher.h"
 #include "clientcore/light/QcEntityLight.h"
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcChunkPos.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcChunkPos.h"
 #include "common/world/QcSignText.h"
 
 #include <QHash>

@@ -1,0 +1,33 @@
+{
+    "name": "lime_candle_item",
+    "pattern": "icon",
+    "primary": "#78c02a",
+    "variation": 0.0,
+    "seed": 15546,
+    "palette": {
+        "P": "#78c02a",
+        "L": "#a0e852",
+        "K": "#52881a",
+        "W": "#3a3028",
+        "F": "#f0a030",
+        "Y": "#fff0a0"
+    },
+    "bitmap": [
+        "",
+        "",
+        "",
+        "       F",
+        "      FYF",
+        "       F",
+        "       W",
+        "      KPPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PPPK",
+        "      KKKK",
+        ""
+    ]
+}

@@ -4,7 +4,6 @@
 #include "server/golems/QcGolemBrain.h"
 
 #include "server/core/QcServerWorld.h"
-#include "server/gameplay/QcLineOfSight.h"
 #include "server/mobbrains/QcMobSteering.h"
 #include "server/villages/QcVillage.h"
 
@@ -13,21 +12,11 @@
 
 namespace {
 
-double horizontalDistance(const QcVec3 &a, const QcVec3 &b)
-{
-    return std::hypot(a.x - b.x, a.z - b.z);
-}
-
-QcVec3 eyeOf(const QcCreature &mob, const QcMobDefinition &definition)
-{
-    return mob.motion.position + QcVec3{0.0, definition.height * QcMobSteering::eyeShare, 0.0};
-}
-
 // Whether `other` is prey for a golem: an awake hostile creature within its sight range.
 bool isPrey(const QcCreature &mob, const QcMobDefinition &definition, const QcCreature &other, const QcContentRegistry &content)
 {
     return other.id != mob.id && !other.dormant && other.health > 0.0 && content.mobs()[other.type].hostile
-           && horizontalDistance(other.motion.position, mob.motion.position) < definition.sightRange
+           && qcHorizontalDistance(other.motion.position, mob.motion.position) < definition.sightRange
            && std::abs(other.motion.position.y - mob.motion.position.y) <= QcGolemBrain::verticalSight;
 }
 
@@ -54,15 +43,7 @@ QcPhysics::Steering QcGolemBrain::think(QcCreature &mob, const QcMobDefinition &
     }
 
     if (const QcCreature *hunted = prey(mob, definition, context, looks)) {
-        const QcMobDefinition &kind = context.world.content().mobs()[hunted->type];
-        if (inReach(mob, definition, hunted->motion.position, {kind.width, kind.height}, context.world)) {
-            if (readyToStrike(mob, definition, hunted->motion.position) && context.creatureHits) {
-                context.creatureHits->append(
-                    {.attacker = mob.id, .target = hunted->id, .damage = definition.attackDamage, .from = mob.motion.position, .lift = definition.golem.lift});
-            }
-            return {{}, definition.chaseSpeed};
-        }
-        return pursue(mob, definition, hunted->motion.position, context, mayPlan);
+        return strikeOrPursue(mob, definition, *hunted, context, mayPlan);
     }
 
     keepToVillage(mob, context, definition.walkSpeed);
@@ -131,70 +112,6 @@ const QcCreature *QcGolemBrain::prey(QcCreature &mob, const QcMobDefinition &def
     if (!mob.golem) {
         return nullptr;
     }
-
     const QcContentRegistry &content = context.world.content();
-    const auto current = std::ranges::find(context.mobs, mob.golem->prey, &QcCreature::id);
-    if (mob.golem->prey != 0 && current != context.mobs.end() && isPrey(mob, definition, *current, content)) {
-        return &*current;
-    }
-    mob.golem->prey = 0;
-    if (!looks) {
-        return nullptr;
-    }
-
-    // The nearest it sees from its eyes (one ray to the middle of the other's body).
-    const QcCreature *nearest = nullptr;
-    double nearestDistance = definition.sightRange;
-    for (const QcCreature &other : context.mobs) {
-        const double distance = (other.motion.position - mob.motion.position).length();
-        if (distance >= nearestDistance || !isPrey(mob, definition, other, content)) {
-            continue;
-        }
-        const QcVec3 middle = other.motion.position + QcVec3{0.0, content.mobs()[other.type].height * 0.5, 0.0};
-        if (QcLineOfSight::seesPoint(context.world, eyeOf(mob, definition), middle)) {
-            nearest = &other;
-            nearestDistance = distance;
-        }
-    }
-    mob.golem->prey = nearest ? nearest->id : 0;
-    return nearest;
-}
-
-QcPhysics::Steering QcGolemBrain::pursue(QcCreature &mob, const QcMobDefinition &definition, const QcVec3 &target, const Context &context,
-                                        bool mayPlan)
-{
-    QcMobNavigator::setGoal(mob, QcMobPath::Purpose::Chase, target, 1);
-    const QcPhysics::Steering steering = navigate(mob, definition.chaseSpeed, context, mayPlan).steering;
-    const QcVec3 towards{target.x - mob.motion.position.x, 0.0, target.z - mob.motion.position.z};
-    const QcVec3 facing = steering.wish.length() > 0.0 ? steering.wish : towards;
-    if (facing.length() > 0.0) {
-        mob.yaw = QcMobSteering::yawTowards(facing);
-    }
-    mob.lastSpeed = steering.speed;
-    return steering;
-}
-
-bool QcGolemBrain::inReach(const QcCreature &mob, const QcMobDefinition &definition, const QcVec3 &position, QcPhysics::BodySize body,
-                           const QcBlockAccess &world)
-{
-    if (horizontalDistance(position, mob.motion.position) > definition.attackRange + body.width * 0.5
-        || std::abs(position.y - mob.motion.position.y) > QcMobSteering::verticalReach) {
-        return false;
-    }
-    return QcLineOfSight::reaches(world, eyeOf(mob, definition), QcPhysics::boxAt(position, body.width, body.height));
-}
-
-bool QcGolemBrain::readyToStrike(QcCreature &mob, const QcMobDefinition &definition, const QcVec3 &target)
-{
-    const QcVec3 towards{target.x - mob.motion.position.x, 0.0, target.z - mob.motion.position.z};
-    if (towards.length() > 0.0) {
-        mob.yaw = QcMobSteering::yawTowards(towards);
-    }
-    mob.path.clear();
-    if (mob.attackCooldown > 0.0) {
-        return false;
-    }
-    mob.attackCooldown = definition.attackCooldown;
-    mob.attackedThisTick = true;
-    return true;
+    return hunted(mob, definition, context, looks, [&](const QcCreature &other) { return isPrey(mob, definition, other, content); });
 }

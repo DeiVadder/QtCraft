@@ -1,0 +1,16 @@
+{
+    "name": "end_rod",
+    "type": "shaped",
+    "pattern": [
+        "|",
+        "o"
+    ],
+    "key": {
+        "|": "ember_rod",
+        "o": "popped_chorus_fruit"
+    },
+    "result": {
+        "item": "end_rod",
+        "count": 4
+    }
+}

@@ -3,8 +3,10 @@
 
 #include "server/spawning/QcChunkSpawns.h"
 
+#include "common/content/mobs/QcMobVariants.h"
 #include "common/core/QcWeightedChoice.h"
 #include "common/core/QcWorldConstants.h"
+#include "common/physics/QcPhysics.h"
 #include "server/core/QcServerWorld.h"
 #include "server/mobs/QcMobManager.h"
 #include "worldgen/terrain/QcNoise.h"
@@ -109,7 +111,8 @@ void QcChunkSpawns::spawnChunkAnimals(const QcServerWorld &world, QcChunkPos pos
             || (!definition.spawnBlocks.isEmpty() && !definition.spawnBlocks.contains(content.block(chunk.block(x, y, z)).name))) {
             continue;
         }
-        m_mobs.spawn(chosen, {pos.x * QcWorld::chunkSize + x + 0.5, static_cast<double>(y + 1), pos.z * QcWorld::chunkSize + z + 0.5}, nextEntityId(),
+        // A member may come as a variant of its kind (decision E-1507).
+        m_mobs.spawn(QcMobVariants::roll(content, chosen, random(5 + i)), {pos.x * QcWorld::chunkSize + x + 0.5, static_cast<double>(y + 1), pos.z * QcWorld::chunkSize + z + 0.5}, nextEntityId(),
               false, true);
     }
 }
@@ -122,7 +125,7 @@ void QcChunkSpawns::spawnVillageMobs(const QcServerWorld &world, QcChunkPos pos,
     }
     for (const QcVillagePlan::Mob &mob : village->mobs) {
         const std::optional<QcCreatureKindId> type = m_content->mobKind(mob.mob);
-        const QcBlockPos cell{static_cast<int>(std::floor(mob.at.x)), static_cast<int>(std::floor(mob.at.y)), static_cast<int>(std::floor(mob.at.z))};
+        const QcBlockPos cell = QcPhysics::blockContaining(mob.at);
         if (type && cell.chunk() == pos) {
             const quint32 id = m_mobs.spawn(*type, mob.at, nextEntityId(), false, true);
             QcCreature &creature = *m_mobs.find(id);
@@ -152,7 +155,7 @@ QList<QcCreatureKindId> QcChunkSpawns::animalCandidates(const QcServerWorld &wor
         }
         if (!definition.spawnBiomes.isEmpty()) {
             if (biome.isEmpty()) {
-                biome = world.generator().biomeAt(pos.x * QcWorld::chunkSize + floor.x, pos.z * QcWorld::chunkSize + floor.z);
+                biome = world.generator().biomeAtBlock({pos.x * QcWorld::chunkSize + floor.x, floor.y + 1, pos.z * QcWorld::chunkSize + floor.z});
             }
             if (!definition.spawnBiomes.contains(biome)) {
                 continue;
@@ -178,11 +181,7 @@ bool QcChunkSpawns::spawnsInChunk(QcCreatureKindId type, QcChunkPos pos, double 
     }
     // Each kind has its own set of chunks, the same for every start of the world (FNV-1a of the
     // name: stable across Qt versions, unlike qHash).
-    quint64 kind = 14695981039346656037ULL;
-    const QByteArray utf8 = definition.name.toUtf8();
-    for (const char byte : utf8) {
-        kind = (kind ^ static_cast<quint8>(byte)) * 1099511628211ULL;
-    }
+    const quint64 kind = qcNameSalt(definition.name);
     // Extra rules (index above 0) get their own set of chunks.
     return qcPositionRandom(qcMixSeed(m_seed, 5000 + kind + static_cast<quint64>(rule) * 7919), pos.x, 0, pos.z) < chance;
 }

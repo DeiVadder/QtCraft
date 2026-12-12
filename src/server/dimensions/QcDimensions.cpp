@@ -3,6 +3,7 @@
 
 #include "server/dimensions/QcDimensions.h"
 
+#include "common/core/QcRandomBits.h"
 #include "worldgen/generators/QcWorldGenerators.h"
 
 #include <utility>
@@ -18,11 +19,7 @@ quint64 seedOf(const QString &name, quint64 seed)
     if (name == QLatin1StringView(QcDimensionDefinition::overworldName)) {
         return seed;
     }
-    quint64 hash = 0xCBF29CE484222325ull;
-    for (const QChar character : name) {
-        hash = (hash ^ character.unicode()) * 0x100000001B3ull;
-    }
-    return seed ^ hash;
+    return seed ^ qcFnv1aUtf16(name);
 }
 
 // What is wrong with the generator of `dimension`.

@@ -144,12 +144,14 @@ jobs:
       # links run at once: the runner has 16 GB, and parallel links of the test programs with debug
       # information exhausted it (the runner was shut down). Linux also builds the project libraries
       # as shared libraries like the local Debug preset (E-890): with ~400 statically linked test
-      # programs and their debug information the runner's disk ran full.
+      # programs and their debug information the runner's disk ran full. macOS does the same: the
+      # static Debug archive of qc_server grew past 4 GB, the limit of Apple's ar.
       - name: Configure
         run: >-
           cmake --preset ci-debug
           ${{ runner.os != 'macOS' && '-DQC_WARNINGS_AS_ERRORS=OFF' || '' }}
-          ${{ runner.os == 'Linux' && '-DCMAKE_JOB_POOLS=link=2 -DCMAKE_JOB_POOL_LINK=link -DQC_SHARED_LIBS=ON' || '' }}
+          ${{ runner.os == 'Linux' && '-DCMAKE_JOB_POOLS=link=2 -DCMAKE_JOB_POOL_LINK=link' || '' }}
+          ${{ runner.os != 'Windows' && '-DQC_SHARED_LIBS=ON' || '' }}
           -DQC_BUILD_TESTS=${{ (github.event_name == 'workflow_dispatch' && inputs.tests) && 'ON' || 'OFF' }}
 
       # Experimental jobs keep going after a failed file (-k 0), so one run shows every error.

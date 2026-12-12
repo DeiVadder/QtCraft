@@ -134,5 +134,6 @@
             "chance": 0.1
         }
     ],
-    "experience": 1
+    "experience": 1,
+    "frostDamage": 5.0
 }

@@ -3019,3 +3019,33 @@ Release-Builds ohne Fenster, `scripts/bench-headless.sh` mit 60 Spielsekunden, a
 
 - **Headless `@server` (60 Spielsekunden, adaptiv 3–6 Runden, Last 2,2–3,3, 2 von 84 Läufen `loaded=1`; v100 → dev, Tick Ø / p99 in ms, Spitze MB):** crowd 0,205 → 0,206 / 0,336 → 0,332, 66,8 → 77,6 (+16 %); gravel-collapse 0,515 → 0,516 / 1,48 → 1,49, 104,8 → 112,1 (+7 %); farm 0,0085 → 0,0090 / 0,016 → 0,017, 57,9 → 66,4 (+15 %); farm-seeds 0,019 → 0,020 / 0,066 → 0,068, 56,8 → 65,7 (+16 %); explore 0,287 → 0,290 / 1,33 → 1,35, 82,7 → 94,0 (+14 %); Signal-Stationen components 0,102 → 0,101 / 0,203 → 0,182, machines 0,097 → 0,094 / 0,190 → 0,185, farm 0,107 → 0,111 / 0,195 → 0,211 (+8 %), Speicher je 66,2–66,4 → 73,1–73,3 (+10 … +11 %).
 - **Bewertung:** Bildzeit (Ø und p99) und Server-Tick ohne Rückschritt. Über der 10-%-Schwelle, alle wiederholbar und nicht Rauschen: (1) **Spitzenspeicher im Fenster +77 … +82 MB** (+16 … +23 %) in allen Szenarien bei 1–3 % Streuung. Rund 7–11 MB davon zeigt auch der Server headless (Inhalt von 83–88: Nether-Blöcke, Wesen und Modelle, Strukturen, Tränke, Rezepte, Generator-Tabellen; die Kette 84.6b–84.8 allein brachte 0,3–3,5 MB); der Rest gehört zum Client und passt zur Musik aus 88.1 (rund 60 MB Ogg Vorbis als unkomprimierte Ressourcen im Programm, `__TEXT` 15 → 79 MB; ein Stück liegt beim Abspielen ganz im Speicher, E-1135). Ob die Seiten nur gelesen (sauber, vom System freigebbar) oder kopiert sind, ist nicht gemessen; offen als Nachprüfung mit `vmmap` (resident sauber/schmutzig) im Stand-Szenario, ohne Musik (`musicSource` erzeugt oder Lautstärke 0) gegen mit Musik. (2) **GUI-CPU +7 … +13 %** (+0,02 … +0,11 ms je Bild) in sechs von sieben Szenarien, in stand, sprint, showcase und crowd in allen 6 Runden höher; vermutete Ursache der Musik-Takt und das Nachfüllen des Vorbis-Fensters unter der Mixer-Sperre (E-1135, Hinweise), nicht eingegrenzt; Bildzeit unberührt. (3) **GPU crowd +12 % und flat-crowd +13 %** (+0,13 … +0,31 ms), in crowd 6 von 6 Runden höher, Draw-Calls gleich; vermutlich mehr Dreiecke oder Anbauteile der Wesen-Modelle, nicht eingegrenzt; GPU bleibt unter 3 ms je Bild. Headless-Speicher +7 … +16 % (siehe (1)). Keine dieser Kosten bedroht das Bildbudget; Nachprüfung von (1) und (2) vor dem Tag empfohlen.
+
+## Paket 79.96: Klangbank in 16 Bit, Partikel-Abschnitte, Fenster-A/B `@core` (2026-11-10)
+
+- **Stände:** `dev` = `8d48d9d`, `branch` = `feature/79.96-memory` (16-Bit-`QcSampleBuffer` für Klänge und Musik, E-1190; Partikel nur in Abschnitten mit Partikel-Block, E-1192), beide Release statisch (`RelWithDebInfo`). `scripts/bench-ab.sh`, `SCENARIOS=@core`, 10 s je Lauf, adaptiv (alle 4 Szenarien 6 Runden; Gründe p99-Streuung, GUI-CPU und Spitzenspeicher nahe der Schwelle), Sicht 8. 3 von 48 Läufen `loaded=1`, Lastmittel 3,9–6,3 (andere Pakete warteten im Slot-Broker).
+- **Fenster (Mittel aus 6 Runden, dev → branch):**
+
+| Szenario | p99 ms | GPU ms | Render-CPU ms | GUI-CPU ms | Spitze MB |
+|---|---|---|---|---|---|
+| stand | 14,63 → 14,32 (−2 %) | 1,36 → 1,33 | 1,34 → 1,31 | 0,534 → 0,500 (−6 %) | 544,7 → 503,5 (−41 MB, −8 %) |
+| sprint | 12,32 → 13,22 (+7 %, Streuung 39–46 %) | 1,72 → 1,71 | 1,27 → 1,28 | 0,426 → 0,413 (−3 %) | 566,0 → 525,9 (−40 MB, −7 %) |
+| showcase | 13,85 → 14,52 (+5 %, Streuung 44–52 %) | 0,63 → 0,64 | 0,92 → 0,95 (+4 %) | 0,326 → 0,324 | 449,1 → 404,1 (−45 MB, −10 %) |
+| crowd | 11,18 → 11,58 (+4 %, Streuung 29–52 %) | 1,98 → 2,02 (+2 %) | 1,35 → 1,36 | 1,336 → 1,316 (−2 %) | 557,8 → 512,5 (−45 MB, −8 %) |
+
+- **Bewertung:** Spitzenspeicher in allen Szenarien 40–45 MB niedriger bei 1–4 % Streuung, also rund die Hälfte der +77 … +82 MB aus der Release-Prüfung 1.1.0: die Klangbank (−33 MB erwartet) und vermutlich ein Teil des gerenderten Musikstücks (nicht getrennt gemessen). GUI-CPU in stand −6 % und sprint −3 % (die Oberwelt fragt keine Partikel-Zellen mehr ab), in showcase und crowd gleich; der Rest der +7 … +13 % aus 1.1.0 kommt von anderswo (vermutet: Musik-Takt, `buildEntities`). p99 im Rauschen (Streuung über 25 % in beiden Ständen), GPU und Render-CPU gleich.
+- **Nicht gemessen:** GPU crowd +12 % (Punkt (c) von 79.96): kein Metal System Trace und kein `scripts/profile.sh`-Lauf in diesem Paket, Ursache weiter offen. Ein Nether-Szenario (Partikel mit Biom) gibt es in `scripts/bench-groups.sh` nicht; dort fragt `spawnTick` wie bisher jede Stichprobe ab (E-1192).
+
+## Etappe 96 (Aufräumen), Headless-A/B `@server` (2026-12-10)
+
+`scripts/bench-headless.sh`, `before96` = `ef8bd94` (vor 96.1) gegen `after96` = `7bd2147` (96.1–96.5, Review-Fixes A+B, 96.6b), Release-Bäume, 60 s Spielzeit, ruhige Maschine nachts (Last 5). Erste Reihe adaptiv mit 3 Runden; crowd und farm-seeds lagen dort über 3 % und wurden mit 8 Runden wiederholt. Median, Tick in ms:
+
+| Szenario | Tick Mittel | Tick p99 | Speicher (MB) |
+|---|---|---|---|
+| crowd (8 Runden) | 0,252 → 0,256 (+1,6 %; Wesen-Phase +2,3 %, Streuung 0,236–0,274) | 0,429 → 0,428 | 91,2 → 90,1 |
+| farm-seeds (8 Runden) | 0,026 → 0,027 (+1,9 %) | 0,076 → 0,074 | 78,8 → 79,0 |
+| explore | 0,368 → 0,360 (−2 %) | 1,231 → 1,221 | 112,1 → 114,0 |
+| gravel-collapse | 0,603 → 0,600 | 1,621 → 1,593 | 128,3 → 130,5 |
+| farm | 0,009 → 0,009 | 0,014 → 0,014 | 79,9 → 80,5 |
+| Signal-Stationen (3) | gleich | −4,5 … +0,5 % | ±0,3 % |
+
+- **Bewertung:** keine Verschlechterung über 3 % (Regel der Etappe 96). Die +8,6 % von crowd in der ersten Reihe mit 3 Runden waren Streuung (Runde 1 dort schneller als vorher).

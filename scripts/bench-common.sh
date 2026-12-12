@@ -149,6 +149,20 @@
 #              (powered rails start a standing cart away from a block at the end of its track),
 #              it pushes its row along, and 1.5 s in the stones become rails and close the loops.
 #              Minecart motion, cart collisions and entity meshing of moving carts. Always flat
+#   track-<name> - the game's own benchmark on a flight track of content/qtcraft/flights (stage
+#              97.2, decision E-1314), e.g. track-overworld_tour: started with --benchmark <name>
+#              and --benchmark-seconds <seconds>, the view distance the track's own unless VIEW is
+#              set, third person unless TRACK_CAMERA=first|behind|front|side. The run's BENCH line
+#              is the same as the other scenarios'; the game also keeps the result as JSON in the
+#              run's data directory. Window only (no headless form)
+#   prepared-horde - the server side of the prepared horde world of track-horde_arena (stage 97.3,
+#              decision E-1336): 1000 zombies at midnight in a walled arena of 64 x 64 m that
+#              neither burn nor despawn, the player in creative mode in the middle. Headless only
+#              (the window form is track-horde_arena)
+#   prepared-machines - the server side of the prepared machines world of track-machines_race: eight
+#              slime flying machines start at /time set day and fly east, one block every 6 ticks
+#              (pistons, observers, sticky blocks). Headless only (the window form is
+#              track-machines_race)
 #
 # TEXTURE_PACKS=<ids> runs with these texture packs (QTCRAFT_TEXTURE_PACKS, stage 28, decision E-304),
 # highest priority first, e.g. builtin:qtcraft_hd_32, builtin:qtcraft_hd_64, builtin:qtcraft_hd_128,
@@ -170,9 +184,7 @@
 . "${QC_SCRIPTS_DIR:-$PROJECT_DIR/scripts}/screen-guard.sh"
 keep_awake
 
-limited() {
-    perl -e 'alarm shift; exec @ARGV or die' "$@"
-}
+. "$PROJECT_DIR/scripts/qc-limited.sh"
 
 CROWD_ITEMS="coal diamond gold_ingot iron_ingot stick raw_porkchop rotten_flesh slimeball wooden_sword stone_sword
 iron_sword diamond_sword wooden_pickaxe stone_pickaxe iron_pickaxe diamond_pickaxe wooden_axe stone_axe iron_axe
@@ -529,9 +541,13 @@ stress_clock() {
     echo "/setblock ~$x ~ ~$((z + 1)) signal_repeater[facing=north,delay=4]"
 }
 
-# The qtcraft-headless of the build of app $1 (the qtcraft executable of a build directory).
+# The qtcraft-headless of the build of app $1 (the qtcraft executable of a build directory): beside
+# qtcraft.exe on Windows, in src/headless next to the app bundle on macOS.
 headless_of() {
-    echo "${1%/app/qtcraft.app/Contents/MacOS/qtcraft}/headless/qtcraft-headless"
+    case "$1" in
+        *.exe) echo "${1%/*}/qtcraft-headless.exe" ;;
+        *) echo "${1%/app/qtcraft.app/Contents/MacOS/qtcraft}/headless/qtcraft-headless" ;;
+    esac
 }
 
 # The camera stop "demo-<demo>" of the showcase tour as "x z yaw pitch", from qtcraft-headless $1
@@ -633,11 +649,11 @@ light_ring_chat() {
 
 # Sets the scene of a scenario: what the game (run_game) and the headless measurement
 # (scripts/bench-headless.sh) start. Usage: scene_of <qtcraft-headless> <scenario> <seconds> <chat file>
-# Sets SCENE_WORLD (terrain, flat, void or showcase), SCENE_LAYERS (layers of a flat world or empty),
+# Sets SCENE_WORLD (terrain, flat, void, showcase or benchmark), SCENE_LAYERS (layers of a flat world or empty),
 # SCENE_SPAWN ("x,z" or empty), SCENE_LOOK ("yaw,pitch"), SCENE_WALK (movement of the game's
 # benchmark: stand, walk, sprint, light, liquids), SCENE_ARMOUR (crowd, walk or empty) and
-# SCENE_WINDOW (options only the game knows: overlay, handbook page, camera), and writes the chat
-# lines to the chat file. Returns 1 (with a note on stderr) when the build has no such showcase demo.
+# SCENE_WINDOW (options only the game knows: overlay, handbook page, camera), SCENE_TRACK (the flight
+# track of a track scenario or empty), and writes the chat lines to the chat file. Returns 1 (with a note on stderr) when the build has no such showcase demo.
 scene_of() {
     scenario=$2
     requested=$2
@@ -648,7 +664,26 @@ scene_of() {
     SCENE_WALK=stand
     SCENE_ARMOUR=
     SCENE_WINDOW=
+    SCENE_TRACK=
     case "$scenario" in
+    track-*)
+        # The game picks world, spawn and camera from the track; the window option keeps the
+        # headless measurement out.
+        SCENE_TRACK=${scenario#track-}
+        SCENE_WINDOW="--camera ${TRACK_CAMERA:-behind}"
+        : >"$4"
+        return 0
+        ;;
+    prepared-*)
+        # The prepared worlds of the benchmark tracks (generator benchmark, E-1331): built from code
+        # at the start, the player in creative mode so the horde does not end the run.
+        SCENE_WORLD=benchmark
+        SCENE_LAYERS=${scenario#prepared-}
+        SCENE_LOOK=0,-20
+        printf '%s\n' "/gamemode creative" >"$4"
+        [ "$SCENE_LAYERS" = machines ] && printf '%s\n' "/time set day" >>"$4"
+        return 0
+        ;;
     flat-* | void-*)
         SCENE_WORLD=${scenario%%-*}
         scenario=${scenario#*-}
@@ -740,9 +775,16 @@ run_game() {
     log=$6
     chat="$log.chat"
     scene_of "$(headless_of "$app")" "$2" "$seconds" "$chat" || return 0
+    if [ "$SCENE_WORLD" = benchmark ]; then
+        echo "Scenario $2 is headless only; the window form is the matching track-<name>" >&2
+        return 0
+    fi
     shift 6
     wrapper="$*"
-    if [ "$SCENE_WORLD" = showcase ]; then
+    if [ -n "$SCENE_TRACK" ]; then
+        set -- --benchmark "$SCENE_TRACK" --benchmark-seconds "$seconds"
+        [ -z "${VIEW:-}" ] || set -- "$@" --view-distance "$VIEW"
+    elif [ "$SCENE_WORLD" = showcase ]; then
         set -- --showcase --view-distance "$view" --spawn "$SCENE_SPAWN" --look "$SCENE_LOOK"
     else
         set -- --play --seed 42 --view-distance "$view" --look "$SCENE_LOOK"
@@ -755,8 +797,8 @@ run_game() {
     done <"$chat"
     # shellcheck disable=SC2086
     set -- "$@" $SCENE_WINDOW
-    # Sound is mixed as in a normal game but muted, so runs stay quiet. GPU timestamps
-    # (QSG_RHI_PROFILE) give the GPU time per frame. The window opens on the built-in display
+    # Sound is mixed as in a normal game but muted, so runs stay quiet. The game asks for GPU
+    # timestamps itself (decision E-1315), the GPU time per frame. The window opens on the built-in display
     # (QTCRAFT_SCREEN overrides it) and stays in the background: no focus, no captured mouse.
     mkdir -p "$data"
     printf '[audio]\nmuted=true\n' >"$data/settings.ini"
@@ -786,7 +828,7 @@ run_game() {
     while :; do
         wait_for_screen || return 1
         # shellcheck disable=SC2086
-        env QTCRAFT_OFFSCREEN=0 QTCRAFT_TEXTURE_PACKS="${TEXTURE_PACKS:-none}" QTCRAFT_BENCHMARK_PACK_SWITCH="${PACK_SWITCH:-}" QTCRAFT_PREVIEW_ACTIVE="${PREVIEW_ACTIVE:-0}" QTCRAFT_STATS="${STATS:-}" QSG_RHI_PROFILE=1 QTCRAFT_SCREEN="${QTCRAFT_SCREEN:-builtin}" QTCRAFT_BACKGROUND=1 QTCRAFT_DATA_DIR="$data" QTCRAFT_BENCHMARK="$seconds" QTCRAFT_BENCHMARK_SCENARIO="$SCENE_WALK" \
+        env QTCRAFT_OFFSCREEN=0 QTCRAFT_TEXTURE_PACKS="${TEXTURE_PACKS:-none}" QTCRAFT_BENCHMARK_PACK_SWITCH="${PACK_SWITCH:-}" QTCRAFT_PREVIEW_ACTIVE="${PREVIEW_ACTIVE:-0}" QTCRAFT_STATS="${STATS:-}" QTCRAFT_SCREEN="${QTCRAFT_SCREEN:-builtin}" QTCRAFT_BACKGROUND=1 QTCRAFT_DATA_DIR="$data" QTCRAFT_BENCHMARK="$seconds" QTCRAFT_BENCHMARK_SCENARIO="$SCENE_WALK" \
             perl -e 'alarm shift; exec @ARGV or die' "${RUN_LIMIT:-$((seconds + 120))}" $wrapper "$app" "$@" >"$log" 2>&1
         if ! screen_locked || [ "$attempt" -ge 3 ]; then
             break

@@ -7,13 +7,18 @@
     "ground": [
         "grass_block",
         "dirt",
-        "mud"
+        "mud",
+        "moss_block",
+        "rooted_dirt"
     ],
     "replaceable": true,
     "drops": [
         {
             "item": "wheat_seeds",
-            "chance": 0.125
+            "chance": 0.125,
+            "fortune": {
+                "uniform": 2
+            }
         }
     ],
     "flammable": {

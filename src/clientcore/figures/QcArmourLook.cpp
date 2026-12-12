@@ -4,7 +4,8 @@
 #include "clientcore/figures/QcArmourLook.h"
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcArmour.h"
+#include "common/enchanting/QcGlintRule.h"
+#include "common/inventory/QcArmour.h"
 
 #include <algorithm>
 #include <utility>
@@ -68,6 +69,38 @@ QList<QcEntityMesher::Attachment> layers(const QcArmourDefinition &armour, const
     return result.take();
 }
 
+QList<QcEntityMesher::Attachment> wings(const QString &texture, const QcModelDefinition &reference)
+{
+    const QcModelBone *body = nullptr;
+    for (const QcModelBone &bone : reference.bones) {
+        body = bone.role == QcBoneRole::Body && !bone.boxes.isEmpty() ? &bone : body;
+    }
+    if (!body) {
+        return {};
+    }
+
+    // Hinged at the outer top corners of the back, each reaching in past the spine.
+    double left = body->boxes.front().from.x;
+    double right = body->boxes.front().to.x;
+    double top = body->boxes.front().to.y;
+    double back = body->boxes.front().to.z;
+    for (const QcModelBox &box : body->boxes) {
+        left = std::min(left, box.from.x);
+        right = std::max(right, box.to.x);
+        top = std::max(top, box.to.y);
+        back = std::max(back, box.to.z);
+    }
+    QList<QcEntityMesher::Attachment> result;
+    for (const int side : {1, -1}) {
+        const double edge = (side > 0 ? right : left) + side * wingClearance;
+        const QcVec3 hinge{edge, top, back + wingClearance};
+        const double inner = edge - side * wingWidth;
+        const QcAabb box{{std::min(edge, inner), top - wingLength, hinge.z}, {std::max(edge, inner), top, hinge.z + wingThickness}};
+        result.append({.bone = QcBoneRole::Body, .box = box, .texture = texture, .wing = side, .hinge = hinge});
+    }
+    return result;
+}
+
 QList<QcEntityMesher::Attachment> attachments(const QcContentRegistry &content, const QcEquipment &equipment)
 {
     QList<QcEntityMesher::Attachment> result;
@@ -79,11 +112,20 @@ QList<QcEntityMesher::Attachment> attachments(const QcContentRegistry &content, 
             continue;
         }
 
+        // An enchanted piece shimmers with all its boxes (decision E-1270).
+        const bool glint = QcGlintRule::shows(content, stack);
+        const qsizetype first = result.size();
         if (reference) {
             result.append(layers(*armour, *reference));
         }
         for (const QcArmourPart &part : armour->parts) {
             result.append({part.bone, {part.from, part.to}, part.texture, part.front});
+        }
+        if (const QString &glider = content.item(stack.item).glider; reference && !glider.isEmpty()) {
+            result.append(wings(glider, *reference));
+        }
+        for (qsizetype index = first; index < result.size(); ++index) {
+            result[index].glint = glint;
         }
     }
     return result;

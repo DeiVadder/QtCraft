@@ -3,15 +3,10 @@
 
 #include "worldgen/mineshafts/QcMineshaftBlocks.h"
 
+#include "common/geometry/QcBlockFace.h"
 #include "worldgen/generators/QcStateResolver.h"
 
 using namespace Qt::StringLiterals;
-
-namespace {
-
-constexpr std::array<const char *, 4> sideNames{"north", "east", "south", "west"};
-
-} // namespace
 
 QcMineshaftBlocks::Side QcMineshaftBlocks::sideOf(int dx, int dz)
 {
@@ -37,8 +32,8 @@ QcMineshaftBlocks::Resolved QcMineshaftBlocks::resolve(const QcMineshaftSettings
     blocks.cobweb = state(settings.cobweb);
     blocks.seal = state(settings.seal);
     blocks.spawner = state(settings.spawner);
-    for (std::size_t side = 0; side < sideNames.size(); ++side) {
-        const QString name = QString::fromLatin1(sideNames[side]);
+    for (std::size_t side = 0; side < qcHorizontalFaceNames.size(); ++side) {
+        const QString &name = qcHorizontalFaceNameStrings()[side];
         blocks.lights[side] = state(settings.light + u"[attach="_s + name + u']');
         blocks.ladders[side] = state(settings.ladder + u"[attach="_s + name + u']');
         blocks.railsUp[side] = state(settings.rail + u"[facing="_s + name + u",shape=ascending]"_s);

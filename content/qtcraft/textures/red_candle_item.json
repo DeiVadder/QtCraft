@@ -1,0 +1,33 @@
+{
+    "name": "red_candle_item",
+    "pattern": "icon",
+    "primary": "#a02822",
+    "variation": 0.0,
+    "seed": 15535,
+    "palette": {
+        "P": "#a02822",
+        "L": "#c8504a",
+        "K": "#701a16",
+        "W": "#3a3028",
+        "F": "#f0a030",
+        "Y": "#fff0a0"
+    },
+    "bitmap": [
+        "",
+        "",
+        "",
+        "       F",
+        "      FYF",
+        "       F",
+        "       W",
+        "      KPPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PPPK",
+        "      KKKK",
+        ""
+    ]
+}

@@ -141,6 +141,12 @@ public:
     const QcServerDimension::Clients &clients() const { return current().clients(); }
     /*! Returns the clients of every dimension. */
     const std::vector<std::unique_ptr<QcServerClient>> &allClients() const { return m_clients; }
+    /*! Sends \a message to every playing client of the current dimension who was sent the chunk
+        \a chunk, in the order of clients(). */
+    void sendToViewers(QcChunkPos chunk, const QcMessage &message) const { sendToViewers(clients(), chunk, message); }
+    /*! Sends \a message to every playing client of \a clients who was sent the chunk \a chunk,
+        in their order. */
+    static void sendToViewers(const QcServerDimension::Clients &clients, QcChunkPos chunk, const QcMessage &message);
     /*! Moves \a client from his dimension to \a dimension: its parts see him from now on, and a
         client who joined is told the new dimension (QcMsg::DimensionChange), so it forgets the
         chunks, creatures and weather it was sent. QcPlayerTravel moves a player who plays. */

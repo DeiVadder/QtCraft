@@ -1,0 +1,11 @@
+{
+    "name": "deepslate_gold_ore",
+    "pattern": "ore",
+    "primary": "#505056",
+    "secondary": "#f2d040",
+    "variation": 0.08,
+    "seed": 10114,
+    "hd": {
+        "pattern": "embedded_ore"
+    }
+}

@@ -1,8 +1,8 @@
 {
     "name": "egg",
-    "pattern": "lump",
+    "pattern": "egg",
     "primary": "#efe2c8",
-    "secondary": "#d8c4a0",
+    "secondary": "#b8a078",
     "variation": 0.04,
     "seed": 5505
 }

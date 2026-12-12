@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "common/content/effects/QcPotionDefinition.h"
 #include "common/content/items/QcHitEffect.h"
 
 #include <QList>
@@ -11,6 +12,81 @@
 
 #include <algorithm>
 #include <cmath>
+#include <optional>
+
+/*! \brief How a projectile that seeks a structure flies (\c {"seek"} of a projectile, decision
+    E-1200; a shade eye, the role model's eye of ender).
+
+    Thrown, it aims at the nearest structure of its kind, or at a point \c {reach} blocks towards
+    it and \c {rise} blocks above its start when the structure is further; it flies there through
+    blocks and bodies alike (QcSeekFlight) until its flightSeconds end, then plays \c {sound} and
+    drops as its item with \c {keepChance}, else breaks with \c {breakSound}. A throw that finds
+    no such structure (another dimension) does not leave the hand. */
+struct QcSeekDefinition
+{
+    /*! The word /locate takes for the structure (\c {"structure"}, required). */
+    QString structure;
+    /*! Horizontal blocks it aims ahead at most (\c {"reach"}, 1 to 64). */
+    double reach = 12.0;
+    /*! Blocks above its start it aims at when the structure is beyond reach (\c {"rise"}, 0 to
+        32). */
+    double rise = 8.0;
+    /*! The chance it drops as its item at the end of its flight (\c {"keepChance"}, 0 to 1). */
+    double keepChance = 0.8;
+    /*! Sound keys at the end of the flight, and when it breaks (\c {"sound"},
+        \c {"breakSound"}); empty for none. \qcshared */
+    QString sound;
+    QString breakSound;
+
+    bool operator==(const QcSeekDefinition &) const = default;
+};
+
+/*! \brief How a projectile lingers as a cloud where it rests (\c {"linger"} of a projectile,
+    decisions E-1233, E-1401; the shade dragon's breath and the lingering potions, the role
+    model's area effect cloud).
+
+    It does not move or hit. For \c {waitSeconds} it only shows; then for \c {seconds} its
+    radius changes from \c {radius} by \c {growth} metres a second, and every living body (but
+    its shooter when it \c {sparesShooter}) whose feet lie within the radius sideways and whose
+    box reaches into the \c {height} above its centre gets its \c {effects}, each body at most
+    every \c {reapplySeconds}: a lasting effect for its \c {seconds} (at least one tick), an
+    instant one at \c {strength}. A look that reached a body changes the radius by
+    \c {radiusOnUse}. A glass bottle used near a cloud with a \c {bottle} item becomes that item
+    and takes bottleShrink off the radius. Below minRadius the cloud goes. \qcfields */
+struct QcLingerDefinition
+{
+    double radius = 3.0;
+    double growth = 0.0;
+    double height = 0.5;
+    double waitSeconds = 1.0;
+    double seconds = 30.0;
+    double reapplySeconds = 1.0;
+    QList<QcPotionEffect> effects;
+    double strength = 1.0;
+    double radiusOnUse = 0.0;
+    bool sparesShooter = false;
+    QString bottle;
+
+    /*! Seconds between two looks for bodies (the role model's 5 ticks). */
+    static constexpr double checkSeconds = 0.25;
+    /*! The smallest radius a cloud keeps; below it, it goes (the role model's 0.5). */
+    static constexpr double minRadius = 0.5;
+    /*! Metres of radius a glass bottle takes from a cloud (the role model's 0.5). */
+    static constexpr double bottleShrink = 0.5;
+    /*! Metres a player's box grows by to reach a cloud with a glass bottle (the role model's 2). */
+    static constexpr double bottleReach = 2.0;
+
+    /*! Returns its radius when it is \a age seconds old and lost \a shrunk metres to bodies and
+        bottles (QcProjectile::shrunk). */
+    [[nodiscard]] double radiusAt(double age, double shrunk = 0.0) const
+    {
+        return std::max(0.0, radius + growth * std::max(0.0, age - waitSeconds) - shrunk);
+    }
+    /*! Returns whether a cloud \a age seconds old that lost \a shrunk metres is still there. */
+    [[nodiscard]] bool lasts(double age, double shrunk) const { return age < waitSeconds + seconds && radiusAt(age, shrunk) >= minRadius; }
+
+    bool operator==(const QcLingerDefinition &) const = default;
+};
 
 /*! \brief A kind of projectile (decision E-425), from projectiles/<name>.json; server side only.
 
@@ -68,6 +144,18 @@ struct QcProjectileDefinition
         (\c {"blastResistanceLimit"}, 0 to 100; below 0, the default, no limit): a charged skull
         breaks obsidian (decision E-1128). */
     double blastResistanceLimit = -1.0;
+    /*! How it seeks a structure instead of flying ballistically (\c {"seek"}); none for a
+        ballistic flight. */
+    std::optional<QcSeekDefinition> seek;
+    /*! The share of the gap between its velocity and one of the same speed towards the middle of
+        its target that it closes per 1/20 s (\c {"homing"}, 0 to 1; the shellward's spark: 0.2
+        like the reference's bullet, decision E-1212); 0 flies on without a target. */
+    double homing = 0.0;
+    /*! How it lingers as a cloud (\c {"linger"}, decision E-1233); none for a flying one. */
+    std::optional<QcLingerDefinition> linger;
+    /*! The lingering projectile it leaves where it breaks (\c {"leaves"}, decision E-1233; the
+        dragon's fireball leaves its breath); empty for none. */
+    QString leaves;
 
     /*! Returns the first effect of \a type in onHit, if any. */
     const QcHitEffect *effect(const char *type) const
@@ -77,11 +165,11 @@ struct QcProjectileDefinition
     }
     /*! Returns whether it goes at a hit instead of bouncing off a body or sticking in a block;
         one that teleports its thrower (decision E-460) or splashes (decision E-624) always goes
-        where it lands. */
+        where it lands, and so does one that leaves a cloud (decision E-1233). */
     bool breaks() const
     {
         return effect(QcHitEffect::breaks) != nullptr || effect(QcHitEffect::teleport) != nullptr
-            || effect(QcHitEffect::splash) != nullptr || effect(QcHitEffect::explode) != nullptr;
+            || effect(QcHitEffect::splash) != nullptr || effect(QcHitEffect::explode) != nullptr || !leaves.isEmpty();
     }
 };
 
@@ -150,15 +238,24 @@ struct QcThrowableDefinition
 };
 
 /*! \brief One entry of a fishing rod's loot table (decision E-503): \c {count} of \c {item},
-    drawn with \c {weight} against the weights of the other entries.
+    or one draw of the loot table \c {table} (decision E-1255), drawn with \c {weight} against the
+    weights of the other entries.
 
-    Read from the keys of the same names: \c {"item"} (qualified, required), \c {"weight"} (1 to
-    10000) and \c {"count"} (1 to 64). \qcfields */
+    Read from the keys of the same names: \c {"item"} or \c {"table"} (qualified, one of them
+    required), \c {"weight"} (1 to 10000), \c {"count"} (1 to 64, items only) and
+    \c {"quality"} (-100 to 100): as in the reference, the catch's luck (luck of the sea) changes
+    the weight to weight + quality × luck, at least 0, so treasure gains and junk loses.
+    \qcfields */
 struct QcFishingLoot
 {
     QString item;
     int weight = 1;
     int count = 1;
+    QString table;
+    int quality = 0;
+
+    /*! Returns the weight at \a luck: weight + quality × luck, at least 0. */
+    int weightAt(int luck) const { return std::max(0, weight + quality * luck); }
 
     bool operator==(const QcFishingLoot &) const = default;
 };

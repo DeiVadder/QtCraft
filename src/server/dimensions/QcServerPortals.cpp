@@ -10,6 +10,7 @@
 #include "server/core/QcServerState.h"
 #include "server/dimensions/QcEntityTravel.h"
 #include "server/dimensions/QcPlayerTravel.h"
+#include "server/dimensions/QcServerAnchors.h"
 #include "server/gameplay/QcLineOfSight.h"
 #include "server/gameplay/QcServerInventory.h"
 
@@ -17,20 +18,10 @@
 
 namespace {
 
-int ticksOf(double seconds)
-{
-    return static_cast<int>(std::ceil(seconds / QcPhysics::tickDuration));
-}
-
 // A number from the position of a portal, so that portals do not hum in step.
 quint64 phaseOf(QcBlockPos pos)
 {
     return static_cast<quint64>(static_cast<quint32>(pos.x * 73 + pos.y * 19 + pos.z * 41));
-}
-
-QcVec3 middleOf(QcBlockPos cell)
-{
-    return {cell.x + 0.5, cell.y + 0.5, cell.z + 0.5};
 }
 
 } // namespace
@@ -41,6 +32,7 @@ QcServerPortals::QcServerPortals(QcServerState &state, QcServerBlocks &blocks, Q
     , m_sounds(sounds)
     , m_inventory(inventory)
     , m_links(state, blocks)
+    , m_gateways(state, blocks)
 {
 }
 
@@ -71,34 +63,33 @@ bool QcServerPortals::use(QcServerClient &client, const QcMsg::UseItem &message)
     }
 
     const QcContentRegistry &content = m_state.content();
-    for (const QcPortalDefinition &portal : content.worldgen().portals()) {
-        const bool empty = QcPortalShapes::isFrame(content, portal, *clicked, false) && !QcPortalShapes::isFrame(content, portal, *clicked, true);
-        if (portal.trigger != QcPortalDefinition::Trigger::Item || portal.triggerItem != held->name || !empty) {
-            continue;
-        }
-        if (!portal.lightsIn(m_state.current().name()) || !QcLineOfSight::isWithinReach(client, message.target)) {
-            return true;
-        }
-        m_blocks.setAndBroadcast(message.target, content.withProperty(*clicked, portal.insertProperty, portal.insertValue));
-        if (!client.rules().infiniteItems) {
-            client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-        }
-        m_inventory.send(client);
-        if (const std::optional<QcPortalFrame> ring = QcPortalShapes::ringBeside(m_state.world(), portal, message.target)) {
-            m_links.light(portal, *ring);
-            if (!portal.litSound.isEmpty()) {
-                m_sounds.play(portal.litSound, ring->centre());
-            }
-        }
+    const QcPortalDefinition *portal = QcPortalShapes::takesInsert(content, held->name, *clicked, m_state.current().name());
+    if (portal == nullptr) {
+        return false;
+    }
+    if (!QcLineOfSight::isWithinReach(client, message.target)) {
         return true;
     }
-    return false;
+
+    m_blocks.setAndBroadcast(message.target, content.withProperty(*clicked, portal->insertProperty, portal->insertValue));
+    if (!portal->insertSound.isEmpty()) {
+        m_sounds.play(portal->insertSound, message.target.centre());
+    }
+    client.consumeHeldItem();
+    m_inventory.send(client);
+
+    const std::optional<QcPortalFrame> ring = QcPortalShapes::ringBeside(m_state.world(), *portal, message.target);
+    if (ring && m_links.light(*portal, *ring) && !portal->litSound.isEmpty()) {
+        m_sounds.play(portal->litSound, ring->centre());
+    }
+    return true;
 }
 
 void QcServerPortals::tick()
 {
     notePlayers();
     noteEntities();
+    m_gateways.tick();
     hum();
     forgetGone();
 }
@@ -125,7 +116,7 @@ void QcServerPortals::notePlayers()
             continue;
         }
         const double wait = client->gameMode == QcGameMode::Creative ? portal->creativeWait : portal->survivalWait;
-        if (m_travellers.stand(client->id, ticksOf(wait))) {
+        if (m_travellers.stand(client->id, QcPhysics::ceiledTicks(wait))) {
             m_due.append({QcEntityKind::Player, client->id, &m_state.current(), portal, cell});
         }
     }
@@ -139,7 +130,9 @@ void QcServerPortals::noteEntities()
             continue;
         }
         for (const QcCreature &mob : m_state.entities().creatures().mobs()) {
-            noteEntity(QcEntityKind::Creature, mob.id, mob.motion.position, entry);
+            if (!QcEntityTravel::staysBehind(m_state.content(), mob)) {
+                noteEntity(QcEntityKind::Creature, mob.id, mob.motion.position, entry);
+            }
         }
         for (const QcItemEntity &item : m_state.entities().items().items()) {
             noteEntity(QcEntityKind::Item, item.id, item.motion.position, entry);
@@ -232,7 +225,13 @@ void QcServerPortals::carry(const Departure &departure)
     if (const std::optional<QcPortalFrame> frame = QcPortalShapes::find(m_state.world(), *departure.portal, departure.cell, QcPortalShapes::Inside::Lit)) {
         m_state.current().portals().add({departure.portal->name, *frame});
     }
-    const std::optional<QcPortalLinks::Destination> destination = m_links.destination(*departure.portal, middleOf(departure.cell));
+    const bool home = player != nullptr && goesHome(*departure.portal);
+    // Through the exit portal of the End he waits for his way home until the credits end.
+    if (home && departure.portal->credits) {
+        awaitHome(*player);
+        return;
+    }
+    const std::optional<QcPortalLinks::Destination> destination = home ? homeOf(*player) : m_links.destination(*departure.portal, departure.cell.centre());
     if (!destination) {
         if (player != nullptr) {
             tellRefusal(*player, departure);
@@ -244,7 +243,7 @@ void QcServerPortals::carry(const Departure &departure)
         QcPlayerTravel::move(m_state, *player, *destination->dimension, destination->position);
         m_travellers.playerArrived(departure.id);
     } else if (QcEntityTravel::move({departure.kind, departure.id, departure.from, destination->dimension, destination->position})) {
-        const quint64 rested = m_state.clock().tick() + static_cast<quint64>(ticksOf(departure.portal->cooldown));
+        const quint64 rested = m_state.clock().tick() + static_cast<quint64>(QcPhysics::ceiledTicks(departure.portal->cooldown));
         m_travellers.entityArrived(departure.id, rested);
     } else {
         return;
@@ -253,6 +252,45 @@ void QcServerPortals::carry(const Departure &departure)
         const QcServerState::Scope there(m_state, *destination->dimension);
         m_sounds.play(departure.portal->travelSound, destination->position);
     }
+}
+
+void QcServerPortals::awaitHome(QcServerClient &player)
+{
+    // As in the role model he leaves the End now, shown the credits the first time, and the place
+    // he goes home to is worked out when they end (decision E-1265).
+    player.inCredits = true;
+    m_state.closeScreens(player);
+    m_travellers.playerArrived(player.id);
+    player.connection->send(QcMsg::Credits{.show = !player.seenCredits});
+    player.seenCredits = true;
+}
+
+bool QcServerPortals::goHome(QcServerClient &player)
+{
+    if (!player.inCredits) {
+        return false;
+    }
+    player.inCredits = false;
+    const QcPortalLinks::Destination home = homeOf(player);
+    QcPlayerTravel::move(m_state, player, *home.dimension, home.position);
+    m_travellers.playerArrived(player.id);
+    return true;
+}
+
+bool QcServerPortals::goesHome(const QcPortalDefinition &portal) const
+{
+    return portal.back == QcPortalDefinition::Back::Respawn && m_state.current().name() == portal.to;
+}
+
+QcPortalLinks::Destination QcServerPortals::homeOf(const QcServerClient &player)
+{
+    // His soul anchor keeps its charge: he does not respawn, he goes home (decision E-1264).
+    if (const std::optional<QcServerAnchors::Respawn> anchor = QcServerAnchors::anchorPlace(m_state, player)) {
+        return *anchor;
+    }
+    QcServerDimension &spawn = m_state.spawnDimension();
+    const QcServerState::Scope scope(m_state, spawn);
+    return {&spawn, m_state.spawnPoint().position()};
 }
 
 QcServerClient *QcServerPortals::playerOf(const Departure &departure)

@@ -1,0 +1,10 @@
+{
+    "name": "tuff",
+    "replaces": "deepslate",
+    "block": "tuff",
+    "minY": 1,
+    "maxY": 31,
+    "veinsPerChunk": 1,
+    "veinSize": 64,
+    "firstVersion": 4
+}

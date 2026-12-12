@@ -6,7 +6,7 @@
 #include "fixtures/QcTestWorld.h"
 #include "server/items/QcItemEntityManager.h"
 #include "server/plants/QcPlantManager.h"
-#include "worldgen/terrain/QcTreeShape.h"
+#include "worldgen/vegetation/QcTreeShape.h"
 
 #include <QTest>
 
@@ -17,11 +17,6 @@ using namespace Qt::StringLiterals;
 namespace {
 
 constexpr double dt = QcPhysics::tickDuration;
-
-int ticksFor(double seconds)
-{
-    return static_cast<int>(std::ceil(seconds / dt));
-}
 
 } // namespace
 
@@ -168,7 +163,7 @@ private slots:
             return stack.count - taken;
         };
 
-        runWithPlayers(items, world, ticksFor(0.5) - 2, players, give);
+        runWithPlayers(items, world, QcTestUtil::ticksFor(0.5) - 2, players, give);
         QCOMPARE(given, 0);
         runWithPlayers(items, world, 3, players, give);
         QCOMPARE(given, 4);
@@ -249,10 +244,10 @@ private slots:
         QcItemEntityManager::Drop old = dropAt({item("qtcraft:dirt"), 1, 0}, {0.5, 64.0, 0.5});
         old.age = QcItemEntityManager::despawnSeconds - 1.0;
         items.spawn(old, 1);
-        QVERIFY(run(items, world, ticksFor(5.0), false).isEmpty());
+        QVERIFY(run(items, world, QcTestUtil::ticksFor(5.0), false).isEmpty());
         QCOMPARE(items.items().size(), 1);
         QCOMPARE(items.items().first().age, QcItemEntityManager::despawnSeconds - 1.0);
-        const QList<QcItemEntity> despawned = run(items, world, ticksFor(1.0) + 1);
+        const QList<QcItemEntity> despawned = run(items, world, QcTestUtil::ticksFor(1.0) + 1);
         QCOMPARE(despawned.size(), 1);
         QCOMPARE(despawned.first().stack.item, item("qtcraft:dirt"));
         QVERIFY(items.items().isEmpty());
@@ -540,7 +535,7 @@ private slots:
         world.set({0, 64, 0}, qcAirBlockId);
         plants.blockRemoved({0, 64, 0}, block("qtcraft:oak_log"), world);
         QVERIFY(plants.pendingCheckCount() > 0);
-        for (int i = 0; i < ticksFor(QcPlantManager::maxDecayDelay) + 2; ++i) {
+        for (int i = 0; i < QcTestUtil::ticksFor(QcPlantManager::maxDecayDelay) + 2; ++i) {
             plants.tick(world, entities, dt, {loaded, setBlock, breakBlock});
         }
         QVERIFY(broken.isEmpty());
@@ -553,7 +548,7 @@ private slots:
 
         plants.tick(world, entities, dt, {loaded, setBlock, breakBlock});
         QVERIFY(broken.size() <= QcPlantManager::maxDecaysPerTick);
-        for (int i = 0; i < ticksFor(30.0); ++i) {
+        for (int i = 0; i < QcTestUtil::ticksFor(30.0); ++i) {
             plants.tick(world, entities, dt, {loaded, setBlock, breakBlock});
         }
 
@@ -591,7 +586,7 @@ private slots:
         };
         const auto loaded = [](QcBlockPos) { return true; };
         const auto run = [&](double seconds) {
-            for (int i = 0; i < ticksFor(seconds); ++i) {
+            for (int i = 0; i < QcTestUtil::ticksFor(seconds); ++i) {
                 plants.tick(world, entities, dt, {loaded, setBlock, breakBlock});
             }
         };
@@ -641,7 +636,7 @@ private slots:
         };
         const auto breakBlock = [&world](QcBlockPos pos) { world.set(pos, qcAirBlockId); };
 
-        for (int i = 0; i < ticksFor(QcPlantManager::maxDecayDelay) + 2; ++i) {
+        for (int i = 0; i < QcTestUtil::ticksFor(QcPlantManager::maxDecayDelay) + 2; ++i) {
             plants.tick(world, entities, dt, {[](QcBlockPos) { return true; }, setBlock, breakBlock});
         }
         QVERIFY(plants.pendingCheckCount() > 0);
@@ -649,7 +644,7 @@ private slots:
 
         // Once loaded, the checks run again and the crown decays.
         world.loadedRadius = 1000;
-        for (int i = 0; i < ticksFor(QcPlantManager::recheckSeconds + 10.0); ++i) {
+        for (int i = 0; i < QcTestUtil::ticksFor(QcPlantManager::recheckSeconds + 10.0); ++i) {
             plants.tick(world, entities, dt, {[](QcBlockPos) { return true; }, setBlock, breakBlock});
         }
         QCOMPARE(plants.pendingCheckCount(), 0);
@@ -681,12 +676,12 @@ private slots:
 
         const double maxSeconds = m_content->block(sapling).sapling.maxSeconds;
         // Nothing grows while the chunk is unloaded.
-        for (int i = 0; i < ticksFor(maxSeconds + 1.0); ++i) {
+        for (int i = 0; i < QcTestUtil::ticksFor(maxSeconds + 1.0); ++i) {
             plants.tick(world, entities, dt, {[](QcBlockPos) { return false; }, setBlock, breakBlock});
         }
         QCOMPARE(world.blockAt({0, 64, 0}), std::optional<QcBlockId>(sapling));
 
-        for (int i = 0; i < ticksFor(maxSeconds + 1.0); ++i) {
+        for (int i = 0; i < QcTestUtil::ticksFor(maxSeconds + 1.0); ++i) {
             plants.tick(world, entities, dt, {[](QcBlockPos) { return true; }, setBlock, breakBlock});
         }
         QCOMPARE(world.blockAt({0, 64, 0}), std::optional<QcBlockId>(block("qtcraft:oak_log")));
@@ -741,7 +736,7 @@ private slots:
         QVERIFY(plants.canPlant(saplingId, content->blockId(u"test:ground"_s)));
         plants.saplingPlaced(entities, {0, 64, 0}, saplingId);
 
-        for (int i = 0; i < ticksFor(3.0); ++i) {
+        for (int i = 0; i < QcTestUtil::ticksFor(3.0); ++i) {
             plants.tick(
                 world, entities, dt, {[](QcBlockPos) { return true; }, [](QcBlockPos, QcBlockId) { return true; }, [](QcBlockPos) {}});
         }

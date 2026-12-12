@@ -5,7 +5,7 @@
 
 #include "common/content/blocks/QcBlockDefinition.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/content/worldgen/QcMineshaftDefinition.h"
+#include "common/content/structures/QcMineshaftDefinition.h"
 
 #include <QStringList>
 

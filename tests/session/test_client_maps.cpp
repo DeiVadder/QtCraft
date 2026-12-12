@@ -7,6 +7,7 @@
 #include "clientcore/textures/QcTextureAtlas.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/maps/QcMapPixel.h"
+#include "fixtures/QcTestImages.h"
 
 #include <QBuffer>
 #include <QTest>
@@ -26,22 +27,6 @@ QcMsg::MapUpdate update(quint32 id, int scale, QPoint centre, QRect area, quint1
     made.area = area;
     made.pixels = QList<quint16>(static_cast<qsizetype>(area.width()) * area.height(), value);
     return made;
-}
-
-QImage filled(int size, const QColor &colour)
-{
-    QImage image(size, size, QImage::Format_RGBA8888);
-    image.fill(colour);
-    return image;
-}
-
-QByteArray png(const QImage &image)
-{
-    QByteArray bytes;
-    QBuffer buffer(&bytes);
-    buffer.open(QIODevice::WriteOnly);
-    image.save(&buffer, "PNG");
-    return bytes;
 }
 
 QcBlockDefinition block(const QString &name, const QString &top, const QString &sides)
@@ -166,16 +151,16 @@ private slots:
         half.setPixel(0, 0, qRgba(200, 0, 0, 255));
         half.setPixel(1, 0, qRgba(0, 0, 200, 0));
         QCOMPARE(QcMapColors::average(half), qRgb(200, 0, 0));
-        QCOMPARE(QcMapColors::average(filled(4, QColor(10, 20, 30))), qRgb(10, 20, 30));
-        QCOMPARE(QcMapColors::average(filled(4, Qt::transparent)), QcMapColors::unknown);
+        QCOMPARE(QcMapColors::average(QcTestImages::filled(4, QColor(10, 20, 30))), qRgb(10, 20, 30));
+        QCOMPARE(QcMapColors::average(QcTestImages::filled(4, Qt::transparent)), QcMapColors::unknown);
         QCOMPARE(QcMapColors::average(QImage()), QcMapColors::unknown);
     }
 
     void coloursFollowTheTopTextureAndThePacks()
     {
         QcContentRegistry content;
-        content.assets().registerTexture({u"t:grass_top"_s, {}, png(filled(16, QColor(200, 0, 0)))});
-        content.assets().registerTexture({u"t:grass_side"_s, {}, png(filled(16, QColor(0, 0, 200)))});
+        content.assets().registerTexture({u"t:grass_top"_s, {}, QcTestImages::png(QcTestImages::filled(16, QColor(200, 0, 0)))});
+        content.assets().registerTexture({u"t:grass_side"_s, {}, QcTestImages::png(QcTestImages::filled(16, QColor(0, 0, 200)))});
         QVERIFY(content.registerBlock(block(u"t:grass"_s, u"t:grass_top"_s, u"t:grass_side"_s)));
         QVERIFY(content.registerBlock(block(u"t:odd"_s, u"t:absent"_s, u"t:absent"_s)));
         const quint32 grass = indexOf(content, u"t:grass"_s);
@@ -192,7 +177,7 @@ private slots:
         pack->id = u"user:green"_s;
         pack->manifest.name = u"green"_s;
         pack->manifest.resolution = 16;
-        pack->images.insert(u"t:grass_top"_s, filled(16, QColor(0, 180, 0)));
+        pack->images.insert(u"t:grass_top"_s, QcTestImages::filled(16, QColor(0, 180, 0)));
         const QList<QRgb> packed = QcMapColors::ofAtlas(content, QcTextureAtlas::build(content, {pack}));
         QCOMPARE(packed.value(grass), qRgb(0, 180, 0));
     }

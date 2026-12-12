@@ -1,0 +1,8 @@
+{
+    "name": "end_stone_bricks_from_end_stone",
+    "input": "end_stone",
+    "result": {
+        "item": "end_stone_bricks",
+        "count": 1
+    }
+}

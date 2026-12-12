@@ -1,0 +1,11 @@
+{
+    "name": "calcite",
+    "pattern": "speckle",
+    "primary": "#dcddd7",
+    "secondary": "#b7b9b3",
+    "variation": 0.05,
+    "seed": 14621,
+    "hd": {
+        "pattern": "crystalline_stone"
+    }
+}

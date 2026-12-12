@@ -1,0 +1,15 @@
+{
+    "name": "cherry_trapdoor",
+    "type": "shaped",
+    "pattern": [
+        "###",
+        "###"
+    ],
+    "key": {
+        "#": "cherry_planks"
+    },
+    "result": {
+        "item": "cherry_trapdoor",
+        "count": 2
+    }
+}

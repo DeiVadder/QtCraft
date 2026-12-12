@@ -9,8 +9,8 @@
 // variant (QcMessages.h).
 
 #include "common/core/QcTickPhase.h"
-#include "common/core/QcVec3.h"
 #include "common/gameplay/QcGameMode.h"
+#include "common/geometry/QcVec3.h"
 #include "common/protocol/QcSessionMessages.h"
 #include "common/world/QcEntityKind.h"
 

@@ -17,7 +17,7 @@ namespace QcShapeParser {
     error. */
 [[nodiscard]] QcResult<QcShapeDefinition> parseShape(const QJsonObject &json, const QString &packNamespace);
 /*! Returns the shape body of \a json, shared by shape files and inline block shapes: "parts", or
-    "boxes"/"crosses"/"collision" directly for a shape of one part, plus "rotate", "flip",
+    "boxes"/"crosses"/"planes"/"collision" directly for a shape of one part, plus "rotate", "flip",
     "spin" and "lockTextures"; failures go to \a reader. */
 [[nodiscard]] QcShapeDefinition parseShapeBody(const QJsonObject &json, QcJsonFieldReader &reader);
 /*! Returns the conditions at "when" of \a json ({"property": value or [values]}), as shape parts

@@ -13,7 +13,6 @@ import QtCraft
 ModalDialog {
     id: dialog
 
-    property string heading
     property string message
     property string actionText
     // The dialog takes a reason the player reads.
@@ -21,6 +20,8 @@ ModalDialog {
     // The longest reason the server takes (AdminController.reasonLength).
     property int reasonLength
     property var proceed: null
+
+    titleElide: Text.ElideRight
 
     // Takes the operator rights of `name`; the player's own only after asking (managing ends then).
     function takeRights(admin: AdminController, name: string) {
@@ -33,8 +34,21 @@ ModalDialog {
             qsTr("Take rights"), false, () => admin.deop(name));
     }
 
-    function ask(title: string, text: string, action: string, reason: bool, next: var) {
-        heading = title;
+    // Kicks `name` after asking for a reason; the player may join again.
+    function kick(admin: AdminController, name: string) {
+        ask(qsTr("Kick %1").arg(name), qsTr("%1 leaves the server now and may join again.").arg(name),
+            qsTr("Kick"), true, reason => admin.kick(name, reason));
+    }
+
+    // Bans `name` after asking for a reason, until unbanned on the Lists page.
+    function ban(admin: AdminController, name: string) {
+        ask(qsTr("Ban %1").arg(name),
+            qsTr("%1 leaves the server now and may not join again until unbanned on the Lists page.").arg(name),
+            qsTr("Ban"), true, reason => admin.ban(name, reason));
+    }
+
+    function ask(heading: string, text: string, action: string, reason: bool, next: var) {
+        title = heading;
         message = text;
         actionText = action;
         withReason = reason;
@@ -51,19 +65,6 @@ ModalDialog {
             next(reasonField.text);
     }
     onRejected: proceed = null
-
-    header: Label {
-        leftPadding: Ui.space.xl
-        rightPadding: Ui.space.xl
-        topPadding: Ui.space.xl
-        text: dialog.heading
-        font.pixelSize: Ui.type.title
-        font.bold: true
-        color: Theme.text
-        elide: Text.ElideRight
-        Accessible.role: Accessible.Heading
-        Accessible.name: text
-    }
 
     ColumnLayout {
         width: dialog.availableWidth

@@ -9,6 +9,7 @@
 #include "clientcore/control/QcControlContext.h"
 #include "clientcore/debug/QcClientLogging.h"
 #include "clientcore/session/QcClientSession.h"
+#include "common/physics/QcPhysics.h"
 
 #include <algorithm>
 #include <cmath>
@@ -152,7 +153,7 @@ bool QcControlMovementCommands::isReady() const
     }
 
     const QcVec3 p = session().playerMotion().position;
-    const QcChunkPos centre = QcBlockPos{static_cast<int>(std::floor(p.x)), 0, static_cast<int>(std::floor(p.z))}.chunk();
+    const QcChunkPos centre = QcPhysics::blockContaining(p).chunk();
 
     for (int dx = -1; dx <= 1; ++dx) {
         for (int dz = -1; dz <= 1; ++dz) {

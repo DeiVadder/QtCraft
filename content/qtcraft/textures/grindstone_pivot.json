@@ -1,0 +1,8 @@
+{
+    "name": "grindstone_pivot",
+    "pattern": "planks",
+    "primary": "#3e2c1a",
+    "secondary": "#22180e",
+    "variation": 0.08,
+    "seed": 9503
+}

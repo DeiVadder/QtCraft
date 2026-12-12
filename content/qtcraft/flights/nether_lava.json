@@ -1,0 +1,14 @@
+{
+    "name": "nether_lava",
+    "world": {"generator": "terrain", "version": 1, "seed": 1, "dimension": "qtcraft:nether", "viewDistance": 10},
+    "preloadSeconds": 6,
+    "waypoints": [
+        {"time": 0, "position": [-310, 52, -138], "lookAt": [-290, 34, -136], "distance": 5, "orbit": [0, 15], "fov": 75},
+        {"time": 8, "position": [-270, 54, -135], "lookAt": [-250, 33, -140]},
+        {"time": 12, "position": [-250, 68, -136], "lookAt": [-230, 33, -138]},
+        {"time": 16, "position": [-230, 64, -137], "lookAt": [-210, 33, -136]},
+        {"time": 20, "position": [-210, 54, -140], "lookAt": [-190, 33, -132]},
+        {"time": 30, "position": [-160, 50, -136], "lookAt": [-140, 34, -140], "distance": 6, "orbit": [20, 18]},
+        {"time": 40, "position": [-110, 52, -134], "lookAt": [-95, 36, -136]}
+    ]
+}

@@ -4,6 +4,7 @@
 #include "clientcore/sound/QcAmbience.h"
 
 #include "common/content/registry/QcContentRegistry.h"
+#include "common/physics/QcPhysics.h"
 
 #include <algorithm>
 #include <cmath>
@@ -27,11 +28,6 @@ struct NearestGlowingLiquid
         }
     }
 };
-
-QcBlockPos blockOf(const QcVec3 &eye)
-{
-    return {static_cast<int>(std::floor(eye.x)), static_cast<int>(std::floor(eye.y)), static_cast<int>(std::floor(eye.z))};
-}
 
 // The even coordinate at or below `value`: the sampled cells lie on a grid fixed in the world, so
 // that walking one block does not swap the whole sample.
@@ -90,7 +86,7 @@ double waterWeight(const QcBlockAccess &world, QcBlockPos pos, const QcVec3 &eye
 // Water heard around `head`: the sampled water cells, nearer ones counting more, up to 1.
 float waterLevel(const QcBlockAccess &world, const QcVec3 &eye)
 {
-    const QcBlockPos head = blockOf(eye);
+    const QcBlockPos head = QcPhysics::blockContaining(eye);
     const QcBlockPos corner{evenFloor(head.x - QcAmbience::waterRadius), evenFloor(head.y - 4), evenFloor(head.z - QcAmbience::waterRadius)};
     double water = 0.0;
     for (int x = corner.x; x <= head.x + QcAmbience::waterRadius; x += 2) {
@@ -107,7 +103,7 @@ float waterLevel(const QcBlockAccess &world, const QcVec3 &eye)
 
 QcAmbience::Levels QcAmbience::targets(const QcBlockAccess &world, const QcVec3 &eye, double rain)
 {
-    const QcBlockPos head = blockOf(eye);
+    const QcBlockPos head = QcPhysics::blockContaining(eye);
     const double height = std::clamp((eye.y - calmHeight) / (stormHeight - calmHeight), 0.0, 1.0);
     const double openWind = std::min(1.0, calmWind + (1.0 - calmWind) * height + rainWind * std::clamp(rain, 0.0, 1.0));
 
@@ -132,7 +128,7 @@ QcAmbience::Levels QcAmbience::targets(const QcBlockAccess &world, const QcVec3 
 
 std::optional<QcBlockPos> QcAmbience::nearestGlowingLiquid(const QcBlockAccess &world, const QcVec3 &eye)
 {
-    const QcBlockPos head = blockOf(eye);
+    const QcBlockPos head = QcPhysics::blockContaining(eye);
     NearestGlowingLiquid nearest{world.content(), std::nullopt, 0};
     for (int dx = -waterRadius; dx <= waterRadius; dx += 2) {
         for (int dy = -4; dy <= 4; dy += 2) {

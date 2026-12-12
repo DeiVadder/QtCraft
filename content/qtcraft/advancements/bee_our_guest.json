@@ -1,0 +1,15 @@
+{
+    "name": "bee_our_guest",
+    "parent": "farming",
+    "icon": "honey_bottle",
+    "frame": "task",
+    "handbook": "chapter:bees",
+    "criteria": {
+        "harvested": {
+            "trigger": "safely_harvest_honey",
+            "conditions": {
+                "item": "glass_bottle"
+            }
+        }
+    }
+}

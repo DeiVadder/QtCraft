@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/content/worldgen/QcDimensionDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/world/QcGeneratorVersion.h"
 #include "worldgen/generators/QcBiomeMap.h"
 
@@ -81,6 +81,8 @@ struct QcWorldMapResult
     static constexpr qint16 iceCell = -2;
     // A biome the content does not have (named by no legend).
     static constexpr qint16 unknownCell = -3;
+    // No ground at all: the void between the islands of the end (decision E-1185).
+    static constexpr qint16 voidCell = -4;
     QList<qint16> cells;
     // Cells per biome (Coarse and Fine), cells of open sea and lakes and of frozen ones.
     QList<int> biomeCells;

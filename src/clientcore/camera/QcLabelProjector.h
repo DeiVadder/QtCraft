@@ -4,7 +4,7 @@
 #pragma once
 
 #include "clientcore/camera/QcCamera.h"
-#include "common/core/QcChunkPos.h"
+#include "common/geometry/QcChunkPos.h"
 #include "common/world/QcBlockAccess.h"
 #include "common/world/QcWorldLabel.h"
 

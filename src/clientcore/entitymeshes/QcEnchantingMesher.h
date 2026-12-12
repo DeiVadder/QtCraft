@@ -3,10 +3,10 @@
 
 #pragma once
 
+#include "clientcore/effects/QcEnchantingAura.h"
 #include "clientcore/entitymeshes/QcEntityMesh.h"
 #include "clientcore/entitymeshes/QcEntityMesher.h"
 #include "clientcore/light/QcEntityLight.h"
-#include "clientcore/session/QcEnchantingAura.h"
 
 #include <array>
 

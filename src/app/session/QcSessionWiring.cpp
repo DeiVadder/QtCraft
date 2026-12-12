@@ -56,9 +56,12 @@ void QcSessionWiring::connectWorld()
         m_parts.meshes->blockChanged(*m_parts.session->world(), pos, previous, QcMeshScheduler::Priority::Player);
     });
     connect(session, &QcClientSession::ticked, this, &QcSessionWiring::ticked);
-    // After the tick above: the sounds follow the player of this tick.
-    m_audio.connectSession(*session);
-    connect(session, &QcClientSession::chatReceived, &m_targets.hud, &QcHudState::addChatLine);
+    // After the tick above: the sounds follow the player of this tick. A world behind the menu is
+    // silent and keeps no chat (decision E-1669).
+    if (!backdrop()) {
+        m_audio.connectSession(*session);
+        connect(session, &QcClientSession::chatReceived, &m_targets.hud, &QcHudState::addChatLine);
+    }
     // The boss bars follow what the server tells; a new session starts without the old ones.
     connect(&session->bossBars(), &QcClientBossBars::changed, &m_targets.hud, &QcHudState::updateBossBars);
     m_targets.hud.updateBossBars();
@@ -98,8 +101,13 @@ void QcSessionWiring::connectPlayer()
     connect(session, &QcClientSession::foodChanged, player, &QcPlayerController::foodChanged);
     connect(session, &QcClientSession::experienceChanged, player, &QcPlayerController::experienceChanged);
     connect(session, &QcClientSession::airChanged, player, &QcPlayerController::airChanged);
+    connect(session, &QcClientSession::frostChanged, player, &QcPlayerController::frostChanged);
+    connect(session, &QcClientSession::ticked, player, &QcPlayerController::updateScoping);
     connect(session, &QcClientSession::gameModeChanged, player, &QcPlayerController::gameModeChanged);
     connect(session, &QcClientSession::actionRefused, player, &QcPlayerController::reportRefusal);
+    connect(session, &QcClientSession::creditsChanged, player, &QcPlayerController::creditsChanged);
+    connect(session, &QcClientSession::creditsChanged, this, [this, session] { m_targets.screens.creditsChanged(session->creditsShown()); });
+    m_targets.player.sessionChanged();
     connect(session, &QcClientSession::advancementReached, &m_targets.player, &QcPlayerController::announceAdvancement);
     connect(session, &QcClientSession::advancementsChanged, &m_targets.advancements, &QcAdvancementTreeModel::update);
     connect(session, &QcClientSession::gameModeChanged, this, [this, session] { m_targets.screens.gameModeChanged(session->gameMode().rules()); });
@@ -115,6 +123,7 @@ void QcSessionWiring::connectPlayer()
     connectEnchanting();
     connectAnvil();
     connectSmithing();
+    connectGrindstone();
     connectBeacon();
     // On death the screens close before the health properties notify QML.
     connect(session, &QcClientSession::healthChanged, this, [this] { m_targets.screens.healthChanged(m_parts.session->isDead()); });
@@ -124,7 +133,7 @@ void QcSessionWiring::connectPlayer()
 void QcSessionWiring::connectStonecutter()
 {
     const QcClientSession *session = m_parts.session.get();
-    const QcStonecutterController *stonecutter = m_targets.workstations.stonecutter.get();
+    const QcStonecutterController *stonecutter = m_targets.workstations.stonecutter();
     connectScreen(&session->stonecutter(), m_targets.screens, QcScreenState::Overlay::Stonecutter);
     connect(&session->stonecutter(), &QcClientStonecutter::opened, stonecutter, &QcStonecutterController::update);
     connect(&session->stonecutter(), &QcClientStonecutter::closed, stonecutter, &QcStonecutterController::update);
@@ -140,7 +149,7 @@ void QcSessionWiring::connectAnvil()
 {
     const QcClientSession *session = m_parts.session.get();
     const QcClientAnvil *anvil = &session->anvil();
-    const QcAnvilController *controller = m_targets.workstations.anvil.get();
+    const QcAnvilController *controller = m_targets.workstations.anvil();
     connectScreen(anvil, m_targets.screens, QcScreenState::Overlay::Anvil);
     connect(anvil, &QcClientAnvil::opened, controller, &QcAnvilController::update);
     connect(anvil, &QcClientAnvil::closed, controller, &QcAnvilController::update);
@@ -158,7 +167,7 @@ void QcSessionWiring::connectAnvil()
 void QcSessionWiring::connectSmithing()
 {
     const QcClientSmithing *smithing = &m_parts.session->smithing();
-    const QcSmithingController *controller = m_targets.workstations.smithing.get();
+    const QcSmithingController *controller = m_targets.workstations.smithing();
     connectScreen(smithing, m_targets.screens, QcScreenState::Overlay::Smithing);
     connect(smithing, &QcClientSmithing::opened, controller, &QcSmithingController::update);
     connect(smithing, &QcClientSmithing::closed, controller, &QcSmithingController::update);
@@ -172,10 +181,27 @@ void QcSessionWiring::connectSmithing()
     connect(smithing, &QcClientSmithing::opened, &m_targets.startup, &QcStartupHooks::machineOpened);
 }
 
+void QcSessionWiring::connectGrindstone()
+{
+    const QcClientGrindstone *grindstone = &m_parts.session->grindstone();
+    const QcGrindstoneController *controller = m_targets.workstations.grindstone();
+    connectScreen(grindstone, m_targets.screens, QcScreenState::Overlay::Grindstone);
+    connect(grindstone, &QcClientGrindstone::opened, controller, &QcGrindstoneController::update);
+    connect(grindstone, &QcClientGrindstone::closed, controller, &QcGrindstoneController::update);
+    connect(grindstone, &QcClientGrindstone::changed, controller, &QcGrindstoneController::update);
+    // The top, bottom and output slots live in the inventory model's machine rows.
+    const QcPlayerController *player = &m_targets.player;
+    connect(grindstone, &QcClientGrindstone::opened, player, &QcPlayerController::updateInventory);
+    connect(grindstone, &QcClientGrindstone::changed, player, &QcPlayerController::updateInventory);
+    connect(grindstone, &QcClientGrindstone::closed, player, &QcPlayerController::updateInventory);
+    // `--overlay grindstone` fills the two slots from the hotbar.
+    connect(grindstone, &QcClientGrindstone::opened, &m_targets.startup, &QcStartupHooks::machineOpened);
+}
+
 void QcSessionWiring::connectBeacon()
 {
     const QcClientBeacon *beacon = &m_parts.session->beacon();
-    const QcBeaconController *controller = m_targets.workstations.beacon.get();
+    const QcBeaconController *controller = m_targets.workstations.beacon();
     connectScreen(beacon, m_targets.screens, QcScreenState::Overlay::Beacon);
     connect(beacon, &QcClientBeacon::opened, controller, &QcBeaconController::opened);
     connect(beacon, &QcClientBeacon::closed, controller, &QcBeaconController::update);
@@ -193,7 +219,7 @@ void QcSessionWiring::connectEnchanting()
 {
     const QcClientSession *session = m_parts.session.get();
     const QcClientEnchanting *table = &session->enchanting();
-    const QcEnchantingController *enchanting = m_targets.workstations.enchanting.get();
+    const QcEnchantingController *enchanting = m_targets.workstations.enchanting();
     connectScreen(table, m_targets.screens, QcScreenState::Overlay::Enchanting);
     connect(table, &QcClientEnchanting::opened, enchanting, &QcEnchantingController::update);
     connect(table, &QcClientEnchanting::closed, enchanting, &QcEnchantingController::update);
@@ -219,7 +245,7 @@ void QcSessionWiring::onSessionState(QcClientSession::State state)
 
 void QcSessionWiring::onContentReady()
 {
-    m_targets.atlas.enterWorld();
+    m_targets.atlas.enterWorld(backdrop());
     m_targets.player.useContent();
     m_targets.audio.setContent(m_parts.session->content());
 }

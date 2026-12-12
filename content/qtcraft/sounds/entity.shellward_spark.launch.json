@@ -1,0 +1,19 @@
+{
+    "name": "entity.shellward_spark.launch",
+    "volume": 0.5,
+    "variants": 2,
+    "pitchVariation": 0.12,
+    "layers": [
+        {
+            "wave": "sine",
+            "duration": 0.3,
+            "frequency": 700,
+            "endFrequency": 1400,
+            "attack": 0.01,
+            "curve": 2,
+            "tremoloRate": 30,
+            "tremoloDepth": 0.5,
+            "gain": 0.4
+        }
+    ]
+}

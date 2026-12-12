@@ -1,0 +1,34 @@
+{
+    "name": "big_dripleaf_stem",
+    "pattern": "icon",
+    "primary": "#5a8a2a",
+    "variation": 0.0,
+    "seed": 10135,
+    "palette": {
+        "S": "#5a8a2a",
+        "T": "#4a7424"
+    },
+    "bitmap": [
+        "       ST",
+        "       ST",
+        "       ST",
+        "       ST",
+        "       ST",
+        "       ST",
+        "       ST",
+        "       ST",
+        "       ST",
+        "       ST",
+        "       ST",
+        "       ST",
+        "       ST",
+        "       ST",
+        "       ST",
+        "       ST"
+    ],
+    "material": {
+        "smoothness": 0.32,
+        "bump": 0.6,
+        "porosity": 0.0
+    }
+}

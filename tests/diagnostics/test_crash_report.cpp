@@ -3,6 +3,7 @@
 
 #include "common/diagnostics/QcCrashHandler.h"
 #include "common/diagnostics/QcLogFiles.h"
+#include "fixtures/QcTestFiles.h"
 
 #include <QDir>
 #include <QFile>
@@ -18,12 +19,6 @@ using namespace Qt::StringLiterals;
 namespace {
 
 constexpr int timeoutMs = 60'000;
-
-QString readAll(const QString &path)
-{
-    QFile file(path);
-    return file.open(QIODevice::ReadOnly) ? QString::fromUtf8(file.readAll()) : QString();
-}
 
 } // namespace
 
@@ -130,7 +125,7 @@ private slots:
 
         const QString path = report();
         QVERIFY2(!path.isEmpty(), qPrintable(output + logs().entryList().join(u' ')));
-        const QString text = readAll(path);
+        const QString text = QcTestFiles::readText(path);
         QVERIFY2(text.startsWith(u"QtCraft crash report\nqtcraft-headless "_s), qPrintable(text));
         QVERIFY2(text.contains(cause), qPrintable(text));
         QVERIFY2(reason.isEmpty() || text.contains(reason), qPrintable(text));
@@ -148,7 +143,7 @@ private slots:
         QVERIFY(QFileInfo(path.chopped(QStringLiteral(".crash.txt").size()) + u".dmp"_s).size() > 0);
 #else
         // The log ends with the crash and where its report is.
-        const QString logText = readAll(log);
+        const QString logText = QcTestFiles::readText(log);
         QVERIFY2(logText.contains(u"Crashing on purpose (--crash-test %1)"_s.arg(kind)), qPrintable(logText));
         QVERIFY2(logText.contains(u"*** CRASH: "_s) && logText.contains(QDir::toNativeSeparators(path)), qPrintable(logText));
 #endif
@@ -179,11 +174,11 @@ private slots:
         QVERIFY2(crashed.ended, qPrintable(crashed.output));
         const QString path = report();
         QVERIFY2(!path.isEmpty(), qPrintable(crashed.output + logs().entryList().join(u' ')));
-        const QString text = readAll(path);
+        const QString text = QcTestFiles::readText(path);
         QVERIFY2(std::ranges::any_of(causes, [&text](const QString &cause) { return text.contains(cause); }), qPrintable(text));
 
         // The report names the crashed thread the way the log does, not the main thread.
-        const QString logText = readAll(log);
+        const QString logText = QcTestFiles::readText(log);
         static const QRegularExpression crashedThread(u"\\[crash test (\\d+)\\] Crashing on purpose on this thread"_s);
         static const QRegularExpression mainThread(u"\\[[^\\]]*?(\\d+)\\] Crashing on purpose \\(--crash-test"_s);
         static const QRegularExpression reported(u"^thread: (\\d+)$"_s, QRegularExpression::MultilineOption);
@@ -199,7 +194,7 @@ private slots:
         run({u"--crash-test"_s, u"fatal"_s});
         const QString path = report();
         QVERIFY(!path.isEmpty());
-        QVERIFY2(readAll(path).contains(u"reason: crash test"_s), qPrintable(readAll(path)));
+        QVERIFY2(QcTestFiles::readText(path).contains(u"reason: crash test"_s), qPrintable(QcTestFiles::readText(path)));
 
         const QString output = run({u"--write-diagnostics"_s}).output;
         const QString seen = report();

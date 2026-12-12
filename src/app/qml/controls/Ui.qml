@@ -114,11 +114,13 @@ QtObject {
         property real offerWidth
         property real offerHeight
         // The advancement tree (decision E-924): a node's square, the steps from one column and one
-        // row to the next (the room for the lines between them), and the details beside the tree.
+        // row to the next (the room for the lines between them), the details beside the tree and
+        // the side bar of its tabs (decision E-1585).
         property real advancementNode
         property real advancementColumn
         property real advancementRow
         property real advancementDetails
+        property real advancementTabs
         // The wooden frame of the sign's board (SignEditor).
         property real signBorder
         // The slot screens (stage 76.2-e): the gap between slots and a slot with its gap, the character beside the
@@ -231,6 +233,7 @@ QtObject {
         advancementColumn: ui.px(80)
         advancementRow: ui.px(56)
         advancementDetails: ui.px(270)
+        advancementTabs: ui.px(200)
         signBorder: ui.px(4)
         slotGap: ui.px(2)
         slotCell: ui.px(54)

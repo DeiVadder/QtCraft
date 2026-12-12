@@ -3,6 +3,7 @@
 
 #include "worldgen/structures/QcStateRotation.h"
 
+#include "common/geometry/QcBlockFace.h"
 #include "worldgen/generators/QcWorldgenLogging.h"
 
 #include <QHash>
@@ -19,8 +20,7 @@ namespace {
 // Clockwise order seen from above.
 const std::array<QString, 4> &directions()
 {
-    static const std::array<QString, 4> names{u"north"_s, u"east"_s, u"south"_s, u"west"_s};
-    return names;
+    return qcHorizontalFaceNameStrings();
 }
 
 int directionIndex(const QString &name)

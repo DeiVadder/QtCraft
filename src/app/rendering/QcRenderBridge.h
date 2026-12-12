@@ -4,16 +4,19 @@
 #pragma once
 
 #include "app/rendering/QcEntityFrameBuilder.h"
+#include "clientcore/camera/QcFlightPlayback.h"
 #include "clientcore/camera/QcFovEffect.h"
 #include "clientcore/camera/QcViewCamera.h"
 #include "clientcore/textures/QcAnimationClock.h"
 #include "clientcore/weather/QcDropPool.h"
+#include "clientcore/weather/QcFlightTrails.h"
 #include "clientcore/weather/QcPrecipitationField.h"
 
 #include <QString>
 
 #include <array>
 #include <memory>
+#include <optional>
 #include <utility>
 
 class QcSettingsController;
@@ -34,10 +37,22 @@ public:
         m_entities.setAtlas(std::move(atlas), std::move(renderTable));
     }
     // Test hook: freezes the local player's pose ("walk", "sprint", "swing" or "swing:<progress>", "swim", "jump",
-    // "fall", "sneak", "death", "hurt:<progress>[:<degrees>]" also tilting the view) for screenshots; the
-    // cape then rests on its target for that movement.
+    // "fall", "sneak", "death", "hurt:<progress>[:<degrees>]" also tilting the view, "glide" or
+    // "glide:<degrees>" also lowering the eyes) for screenshots; the cape then rests on its target
+    // for that movement.
     void setForcedPose(const QString &pose) { m_entities.setForcedPose(pose); }
+    // The pose the screenshot hook forces (QcForcedPose; none set: the real one).
+    const QcForcedPose &forcedPose() const { return m_entities.forcedPose(); }
 
+    // The camera flight of this frame (decision E-1294): its camera and field of view replace the
+    // player's, its figure the local player's, and the first-person hand hides; none without one.
+    void setFlight(const std::optional<QcFlightPlayback::View> &flight)
+    {
+        m_flight = flight;
+        m_entities.setFlight(flight);
+    }
+    // The camera flight of this frame; none without one.
+    const std::optional<QcFlightPlayback::View> &flight() const { return m_flight; }
     // The camera at the eye, with the field of view widened while sprinting (decision E-280) and
     // shaken by explosions nearby and tilted by a hurt when the settings allow (decisions E-879,
     // E-971); `frameSeconds` advances
@@ -61,11 +76,13 @@ public:
     // Rain and snow (decision E-395) and the ambient particles (decision E-1120) around the eye,
     // advanced by `frameSeconds`.
     void updateWeather(const QcVec3 &eye, double frameSeconds);
-    // A new session: the ambient particles of the last one go.
+    // A new session: the ambient particles of the last one go, and its rocket bursts no more.
     void forgetParticles()
     {
-        m_atmosphere.clear();
-        m_particleDimension.clear();
+        atmosphere().clear();
+        setParticleDimension({});
+        m_trails = {};
+        setSpawnerSerial(0);
     }
     void updateSelection();
     // Photo mode (decision E-692): the outline of the targeted block hides with the HUD, the hand
@@ -77,6 +94,14 @@ public:
     }
 
 private:
+    QcAtmosphereParticles &atmosphere() { return m_atmosphere; }
+    const QString &particleDimension() const { return m_particleDimension; }
+    void setParticleDimension(const QString &dimension) { m_particleDimension = dimension; }
+    quint64 spawnerSerial() const { return m_spawnerSerial; }
+    void setSpawnerSerial(quint64 serial) { m_spawnerSerial = serial; }
+    // The smoke and flames the spawners gave off since the last frame (decision E-1452).
+    void placeSpawnerParticles();
+
     const QcSessionParts &m_parts;
     const QcSettingsController &m_settings;
     // Builds the entity and hand meshes this bridge hands to the view.
@@ -84,10 +109,14 @@ private:
     QcFovEffect m_fov;
     QcPrecipitationField m_precipitation{QcPrecipitationField::selectedBudget()};
     QcAtmosphereParticles m_atmosphere;
+    QcFlightTrails m_trails;
     // The dimension the particles belong to; another one forgets them.
     QString m_particleDimension;
+    // The last spawner emission (QcSpawnerActivity::Emission::serial) put into the particles.
+    quint64 m_spawnerSerial = 0;
     QcDropPool m_drops;
     QcAnimationClock m_animationClock;
     bool m_outlineHidden = false;
     bool m_handHidden = false;
+    std::optional<QcFlightPlayback::View> m_flight;
 };

@@ -18,7 +18,8 @@ bool QcClientLauncher::consumes(const QcItemDefinition &item, bool aimsAtBlock)
 {
     const bool eats = item.food > 0 && (item.placesBlock.isEmpty() || !aimsAtBlock);
     // An empty map is filled where the player stands, whatever he aims at (decision E-804).
-    return eats || item.armour || item.drink || item.map == QcMapItem::Empty;
+    // A horn sounds wherever the player aims (decision E-1506).
+    return eats || item.armour || item.drink || item.horn || item.map == QcMapItem::Empty;
 }
 
 bool QcClientLauncher::press(const QcItemDefinition &held, const QcInventory &inventory, const QcContentRegistry &content, bool creative)

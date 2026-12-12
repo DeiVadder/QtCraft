@@ -23,16 +23,6 @@ constexpr double fleeSeconds = 3.0;
 // Share of strolling decisions that stand still instead.
 constexpr double standChance = 0.4;
 
-QcVec3 centreOf(QcBlockPos cell)
-{
-    return {cell.x + 0.5, static_cast<double>(cell.y), cell.z + 0.5};
-}
-
-double horizontalDistance(const QcVec3 &a, const QcVec3 &b)
-{
-    return std::hypot(a.x - b.x, a.z - b.z);
-}
-
 // Legs along the roads of a villager's village (QcMobLegs); none without one. The plan is looked up
 // only when a leg is asked for.
 class VillageRoutes : public QcMobLegs::Routes
@@ -206,7 +196,7 @@ void QcVillagerBehaviour::decide(QcCreature &mob, const Context &context)
         }
         // Children have no profession until they grow up (decision E-415).
         if (!villager.work && !mob.isYoung()) {
-            QcVillagerHomes::claimWorkstation(*village, villager, mob.uid, settings, villager.home ? centreOf(*villager.home) : mob.motion.position);
+            QcVillagerHomes::claimWorkstation(*village, villager, mob.uid, settings, villager.home ? villager.home->floorCentre() : mob.motion.position);
         }
         if (before != std::pair(villager.home, villager.work)) {
             context.world.villages().noteChanged();
@@ -344,7 +334,7 @@ std::optional<QcVillagerBehaviour::Goal> QcVillagerBehaviour::strollGoal(const Q
     }
     const QcVillager &villager = *mob.villager;
     const QcVillage *village = villager.village != 0 ? context.world.villages().find(villager.village) : nullptr;
-    const QcVec3 around = villager.home ? centreOf(*villager.home) : village ? centreOf(village->centre) : mob.motion.position;
+    const QcVec3 around = villager.home ? villager.home->floorCentre() : village ? village->centre.floorCentre() : mob.motion.position;
     const double angle = m_random.bounded(2.0 * std::numbers::pi);
     const double distance = 2.0 + m_random.bounded(strollDistance - 2.0);
     const QcVec3 spot = around + QcVec3{std::sin(angle) * distance, 0.0, -std::cos(angle) * distance};
@@ -392,9 +382,9 @@ QcPhysics::Steering QcVillagerBehaviour::walk(QcCreature &mob, const QcMobDefini
     if (mob.fleeTimer > 0.0) {
         // Home when it has one and is not there yet, otherwise away from the danger.
         speed = definition.chaseSpeed;
-        if (villager.home && horizontalDistance(mob.motion.position, centreOf(*villager.home)) > reach) {
+        if (villager.home && qcHorizontalDistance(mob.motion.position, villager.home->floorCentre()) > reach) {
             const QcBlockPos cell = legTowards(mob, *villager.home, context);
-            QcMobNavigator::setGoal(mob, QcMobPath::Purpose::Flee, centreOf(cell), 1);
+            QcMobNavigator::setGoal(mob, QcMobPath::Purpose::Flee, cell.floorCentre(), 1);
         } else if (!villager.home) {
             const QcVec3 away = villager.threat ? mob.motion.position - *villager.threat : mob.wanderDirection;
             const QcVec3 flat{away.x, 0.0, away.z};
@@ -409,7 +399,7 @@ QcPhysics::Steering QcVillagerBehaviour::walk(QcCreature &mob, const QcMobDefini
     } else {
         const QcBlockPos cell = legTowards(mob, *villager.target, context);
         const QcMobPath::Purpose purpose = villager.strolling ? QcMobPath::Purpose::Wander : QcMobPath::Purpose::Errand;
-        QcMobNavigator::setGoal(mob, purpose, centreOf(cell), cell == *villager.target ? villager.closeEnough : 1);
+        QcMobNavigator::setGoal(mob, purpose, cell.floorCentre(), cell == *villager.target ? villager.closeEnough : 1);
     }
 
     const QcMobNavigator::Navigation navigation = QcMobNavigator::steer(mob, speed, m_planner, context.world, context.rules);
@@ -447,7 +437,7 @@ void QcVillagerBehaviour::arrive(QcCreature &mob, const Context &context)
         return;
     }
     const QcBlockPos target = *villager.target;
-    const double distance = horizontalDistance(mob.motion.position, centreOf(target));
+    const double distance = qcHorizontalDistance(mob.motion.position, target.floorCentre());
     const bool level = std::abs(mob.motion.position.y - target.y) <= 1.5;
     const bool there = distance <= reach && level;
     if (villager.strolling) {
@@ -478,7 +468,7 @@ void QcVillagerBehaviour::arrive(QcCreature &mob, const Context &context)
         }
     } else if (target == villager.work) {
         // At work: facing the workstation, restocking its offers when due.
-        const QcVec3 towards = centreOf(target) - mob.motion.position;
+        const QcVec3 towards = target.floorCentre() - mob.motion.position;
         if (QcVec3{towards.x, 0.0, towards.z}.length() > 0.1) {
             mob.yaw = QcMobSteering::yawTowards({towards.x, 0.0, towards.z});
         }

@@ -1,0 +1,11 @@
+{
+    "name": "shade_eye",
+    "type": "shapeless",
+    "ingredients": [
+        "shade_pearl",
+        "ember_dust"
+    ],
+    "result": {
+        "item": "shade_eye"
+    }
+}

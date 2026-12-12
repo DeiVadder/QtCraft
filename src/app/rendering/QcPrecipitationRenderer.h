@@ -12,7 +12,7 @@
 
 // Draws the rain and snow (QcPrecipitationField, decisions E-395, E-397) in one instanced draw call,
 // depth-tested against the world but not writing depth, after the translucent faces: six static
-// corners of a quad, one 16-byte instance per particle (QcPrecipitationDrop) uploaded as it comes
+// corners of a quad, one 20-byte instance per particle (QcPrecipitationDrop) uploaded as it comes
 // from the field. precipitation.vert makes a raindrop a thin streak and a snowflake a round dot
 // facing the camera; both take the sky's light and the fog. Render thread only; costs nothing
 // while no particle falls.

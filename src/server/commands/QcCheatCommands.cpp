@@ -7,7 +7,6 @@
 #include "common/physics/QcPhysics.h"
 #include "common/protocol/QcChatText.h"
 #include "common/world/QcDayCycle.h"
-#include "server/boats/QcServerBoats.h"
 #include "server/commands/QcCommandArguments.h"
 #include "server/commands/QcGameRules.h"
 #include "server/commands/QcMobCommands.h"
@@ -15,7 +14,8 @@
 #include "server/gameplay/QcPlayerHealth.h"
 #include "server/gameplay/QcServerGameModes.h"
 #include "server/gameplay/QcServerInventory.h"
-#include "server/minecarts/QcServerMinecarts.h"
+#include "server/vehicles/QcServerBoats.h"
+#include "server/vehicles/QcServerMinecarts.h"
 
 #include <QtMath>
 
@@ -260,51 +260,21 @@ void QcCheatCommands::summon(const QcCommandContext &context)
             QcMobCommands::setNoAi(m_state, creature, true);
         }
     }
+    // Summoned crystals may call the dragon back like placed ones (decision E-1380; the role
+    // model looks only when a crystal is placed by hand).
+    if (definition.crystal && !m_state.current().definition().boss.isEmpty()) {
+        m_state.current().fight().askRevival();
+    }
 
     context.reply(QT_TRANSLATE_NOOP("QcServerMessages", "Summoned %1 x %2"), {QString::number(*count), name});
 }
 
-bool QcCheatCommands::summonCarts(const QcCommandContext &context)
+template<typename Places, typename Summon>
+bool QcCheatCommands::summonRow(const QcCommandContext &context, Places places, double spacing, Summon summon)
 {
     const QString name = qualified(context.args[0]);
     const std::optional<QcItemId> item = m_state.content().itemId(name);
-    if (!item || !m_state.content().item(*item).placesCart) {
-        return false;
-    }
-
-    const std::optional<int> count = QcCommandArguments::count(context.args, 1, 1, 1, 16);
-    if (!count) {
-        context.reply(QT_TRANSLATE_NOOP("QcServerMessages", "Unknown mob or invalid count: %1"), {context.text});
-        return true;
-    }
-
-    // Three metres in front of the player, one behind the other along the view (a row on a rail
-    // laid there); each stands on a rail in its cell or the one below, else falls.
-    const QcServerClient &player = context.player();
-    const double yaw = qDegreesToRadians(static_cast<double>(player.yaw));
-    const QcVec3 along{std::sin(yaw), 0.0, -std::cos(yaw)};
-    int summoned = 0;
-    for (int i = 0; i < *count; ++i) {
-        const QcVec3 wanted = player.motion.position + along * (3.0 + i) + QcVec3{0.0, 0.1, 0.0};
-        if (!m_parts.minecarts.summon(name, wanted, player.yaw)) {
-            context.reply(QT_TRANSLATE_NOOP("QcServerMessages", "Too many minecarts in the world (at most %1)"),
-                          {QString::number(m_state.entities().minecarts().limit())});
-            break;
-        }
-        ++summoned;
-    }
-
-    if (summoned > 0) {
-        context.reply(QT_TRANSLATE_NOOP("QcServerMessages", "Summoned %1 x %2"), {QString::number(summoned), name});
-    }
-    return true;
-}
-
-bool QcCheatCommands::summonBoats(const QcCommandContext &context)
-{
-    const QString name = qualified(context.args[0]);
-    const std::optional<QcItemId> item = m_state.content().itemId(name);
-    if (!item || !m_state.content().item(*item).placesBoat()) {
+    if (!item || !places(m_state.content().item(*item))) {
         return false;
     }
 
@@ -315,16 +285,14 @@ bool QcCheatCommands::summonBoats(const QcCommandContext &context)
     }
 
     // Three metres in front of the player, one behind the other along the view, pointing where he
-    // looks; each floats where there is water and falls otherwise.
+    // looks.
     const QcServerClient &player = context.player();
     const double yaw = qDegreesToRadians(static_cast<double>(player.yaw));
     const QcVec3 along{std::sin(yaw), 0.0, -std::cos(yaw)};
     int summoned = 0;
     for (int i = 0; i < *count; ++i) {
-        const QcVec3 wanted = player.motion.position + along * (3.0 + 1.5 * i) + QcVec3{0.0, 0.1, 0.0};
-        if (!m_parts.boats.summon(name, wanted, player.yaw)) {
-            context.reply(QT_TRANSLATE_NOOP("QcServerMessages", "Too many boats in the world (at most %1)"),
-                          {QString::number(m_state.entities().boats().limit())});
+        const QcVec3 wanted = player.motion.position + along * (3.0 + spacing * i) + QcVec3{0.0, 0.1, 0.0};
+        if (!summon(name, wanted, player.yaw)) {
             break;
         }
         ++summoned;
@@ -334,6 +302,34 @@ bool QcCheatCommands::summonBoats(const QcCommandContext &context)
         context.reply(QT_TRANSLATE_NOOP("QcServerMessages", "Summoned %1 x %2"), {QString::number(summoned), name});
     }
     return true;
+}
+
+bool QcCheatCommands::summonCarts(const QcCommandContext &context)
+{
+    // A row on a rail laid there; each stands on a rail in its cell or the one below, else falls.
+    const auto placesCart = [](const QcItemDefinition &item) { return item.placesCart; };
+    return summonRow(context, placesCart, 1.0, [this, &context](const QString &name, const QcVec3 &at, float yaw) {
+        if (m_parts.minecarts.summon(name, at, yaw)) {
+            return true;
+        }
+        context.reply(QT_TRANSLATE_NOOP("QcServerMessages", "Too many minecarts in the world (at most %1)"),
+                      {QString::number(m_state.entities().minecarts().limit())});
+        return false;
+    });
+}
+
+bool QcCheatCommands::summonBoats(const QcCommandContext &context)
+{
+    // Each floats where there is water and falls otherwise.
+    const auto placesBoat = [](const QcItemDefinition &item) { return item.placesBoat(); };
+    return summonRow(context, placesBoat, 1.5, [this, &context](const QString &name, const QcVec3 &at, float yaw) {
+        if (m_parts.boats.summon(name, at, yaw)) {
+            return true;
+        }
+        context.reply(QT_TRANSLATE_NOOP("QcServerMessages", "Too many boats in the world (at most %1)"),
+                      {QString::number(m_state.entities().boats().limit())});
+        return false;
+    });
 }
 
 QcVec3 QcCheatCommands::summonPlace(const QcServerClient &player, const QcMobDefinition &definition, const QcVec3 &wanted) const

@@ -1,0 +1,36 @@
+{
+    "name": "orange_shell_box_top",
+    "pattern": "icon",
+    "primary": "#e07a24",
+    "variation": 0.0,
+    "seed": 9315,
+    "palette": {
+        "B": "#e07a24",
+        "L": "#e79b5a",
+        "D": "#8a4b16",
+        "S": "#59300e"
+    },
+    "bitmap": [
+        "DDDDDDDDDDDDDDDD",
+        "DLLLLLLLLLLLLLLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBDDDDDDDDBBLD",
+        "DLBBDBBBBBBDBBLD",
+        "DLBBDBLLLLBDBBLD",
+        "DLBBDBLBBLBDBBLD",
+        "DLBBDBLBBLBDBBLD",
+        "DLBBDBLLLLBDBBLD",
+        "DLBBDBBBBBBDBBLD",
+        "DLBBDDDDDDDDBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLLLLLLLLLLLLLLD",
+        "DDDDDDDDDDDDDDDD"
+    ],
+    "material": {
+        "smoothness": 0.55,
+        "bump": 0.5,
+        "porosity": 0.0
+    }
+}

@@ -1,4 +1,16 @@
 {
+    "end": {
+        "1": {
+            "darwin-arm64": {
+                "end 42": "a920365801787b1c2ccd74240b547bd2152fd0b09daa8ad56ca76a94b7e3f508",
+                "end 7": "ba4719da14c97d039cc3a562f6500cfe5b58782d16eeb6ecab244792ccc9bf7b"
+            },
+            "winnt-x86_64": {
+                "end 42": "a920365801787b1c2ccd74240b547bd2152fd0b09daa8ad56ca76a94b7e3f508",
+                "end 7": "ba4719da14c97d039cc3a562f6500cfe5b58782d16eeb6ecab244792ccc9bf7b"
+            }
+        }
+    },
     "nether": {
         "1": {
             "darwin-arm64": {
@@ -13,14 +25,34 @@
                 "nether 42": "a53be06435c9c9226aa1adad4298111e292ed2ccc1d993275e3d25f27fc5b2e6",
                 "nether 7": "309a71c7ad88034de7e299e9f06c6675cbdeee8331b1ea32d9312db6746525ef"
             }
+        },
+        "2": {
+            "darwin-arm64": {
+                "nether 42": "bfdd0bc5a169e6eac4093f3c3386539732c0cd1d16f7a615b22a02d58176bff9",
+                "nether 42 deltas": "489cd0054b9a5f4226bacb4c3acc06d956f3f639483ba213d82c3156e66f4a6d",
+                "nether 7": "309a71c7ad88034de7e299e9f06c6675cbdeee8331b1ea32d9312db6746525ef"
+            },
+            "winnt-x86_64": {
+                "nether 42": "bfdd0bc5a169e6eac4093f3c3386539732c0cd1d16f7a615b22a02d58176bff9",
+                "nether 42 deltas": "489cd0054b9a5f4226bacb4c3acc06d956f3f639483ba213d82c3156e66f4a6d",
+                "nether 7": "309a71c7ad88034de7e299e9f06c6675cbdeee8331b1ea32d9312db6746525ef"
+            }
         }
     },
-    "note": "Checksums of test_generator_versions per generator version and platform (decision E-922). Version 1 is frozen since release 0.1.0, version 2 since release 1.0.0 and version 3 and nether version 1 since release 1.1.0 (QcGeneratorVersion::lastFrozen): their recorded values never change. A platform listed in 'unrecorded' skips (also in CI) and prints its values until they are recorded; a new platform may record values of a frozen version once (QC_RECORD_GENERATOR_REFERENCE=<version>, or copied from the CI log) and is then removed from 'unrecorded' (Linux: from the CI log; Windows: from the CI log, or in the VM with MSVC 2022, winnt-arm64 native, winnt-x86_64 cross-built and run under emulation). The Windows values were dropped when the river checksums were added (decision E-935); until then they equalled darwin-arm64, and winnt-x86_64 (MSVC) and linux-arm64 (GCC 16) equal it again since they were recorded for 1.0.0.",
+    "note": "Checksums of test_generator_versions per generator version and platform (decision E-922). Version 1 is frozen since release 0.1.0, version 2 since release 1.0.0, version 3 and nether version 1 since release 1.1.0, and version 4, nether version 2 and end version 1 since release 1.2.0 (QcGeneratorVersion::lastFrozen): their recorded values never change. A platform listed in 'unrecorded' skips (also in CI) and prints its values until they are recorded; 'unrecordedBySeries' lists such platforms for one series only (the end: version 1 was recorded anew on darwin-arm64 with the 3D density of the outer islands, decision E-1353; winnt-x86_64 and linux-arm64 record their values next, decision E-1180; likewise nether version 2, decision E-1420); a new platform may record values of a frozen version once (QC_RECORD_GENERATOR_REFERENCE=<version>, or copied from the CI log) and is then removed from 'unrecorded' (Linux: from the CI log; Windows: from the CI log, or in the VM with MSVC 2022, winnt-arm64 native, winnt-x86_64 cross-built and run under emulation). The Windows values were dropped when the river checksums were added (decision E-935); until then they equalled darwin-arm64, and winnt-x86_64 (MSVC) and linux-arm64 (GCC 16) equal it again since they were recorded for 1.0.0.",
     "unrecorded": [
         "darwin-x86_64",
         "linux-x86_64",
         "winnt-arm64"
     ],
+    "unrecordedBySeries": {
+        "end": [
+            "linux-arm64"
+        ],
+        "nether": [
+            "linux-arm64"
+        ]
+    },
     "versions": {
         "1": {
             "darwin-arm64": {
@@ -142,6 +174,36 @@
                 "terrain 7": "2c539731958a3f05539d58d307a66810431e470d7783cdaa33e71093d49d47a4",
                 "terrain 7 rivers": "bf4b710ca7c26eda427b975c061e28458b095ded45b606621961838d45cc97ae",
                 "terrain 7 wilderness": "9fe32a812868232652f69c68622a466321659f08aa2d10d9bdfdc966842f320f",
+                "void default": "d404acce2c3a6ccb86fd1a4c622f22acbd0ffc481c42fbc56e8310f507c3bece"
+            }
+        },
+        "4": {
+            "darwin-arm64": {
+                "flat default": "fb1a8b4460722c1f581a813643d8fcbd5a6d34803131ad2ea092a6c8fb081fe2",
+                "flat layers": "441ea296180b3a61f53f8bba2d6cf95f2a031a503ed86aefcf4ebad10fc57b77",
+                "terrain 1234 nest": "f7f48bc34e8f7b90ea6370fd22ecf3bba9cbe9c20fbe8b6f0e894bdb4578f025",
+                "terrain 20261017": "9b60b762f1bab0ee23200c3e35bac7b361fefde180742f7e21436e46aec09383",
+                "terrain 20261017 rivers": "5c4438dd7630ac657e9d13bcdcd24dd73d4cd1c7d4c23a40511ccf40e00eaf1c",
+                "terrain 42": "48276ec57522cc100f5aaf21c5b7f671ace188a5ec17354a3ce54134522a6d38",
+                "terrain 42 changed options": "328304bee14615408edfcf461ff1b70eb425629dae5d333e80c0495b891c4546",
+                "terrain 42 rivers": "9691bf2850e2dda05d4a82e8f31fb40fd10b21267336042b0f44a0ef870cd5e9",
+                "terrain 7": "d5495b92db9e42777ffa33436af1f2d36d5a10dea4f3c8039257faea21bee3a3",
+                "terrain 7 rivers": "b8c4b9c550d13379b26dc1050e482c0b0a678ef7b1ac561629b2ff101d4e7da8",
+                "terrain 7 wilderness": "49cc64a98f9c2bfe060694f749c04eb8df45e893954f12f39dd985f9ad5b59fe",
+                "void default": "d404acce2c3a6ccb86fd1a4c622f22acbd0ffc481c42fbc56e8310f507c3bece"
+            },
+            "winnt-x86_64": {
+                "flat default": "fb1a8b4460722c1f581a813643d8fcbd5a6d34803131ad2ea092a6c8fb081fe2",
+                "flat layers": "441ea296180b3a61f53f8bba2d6cf95f2a031a503ed86aefcf4ebad10fc57b77",
+                "terrain 1234 nest": "f7f48bc34e8f7b90ea6370fd22ecf3bba9cbe9c20fbe8b6f0e894bdb4578f025",
+                "terrain 20261017": "9b60b762f1bab0ee23200c3e35bac7b361fefde180742f7e21436e46aec09383",
+                "terrain 20261017 rivers": "5c4438dd7630ac657e9d13bcdcd24dd73d4cd1c7d4c23a40511ccf40e00eaf1c",
+                "terrain 42": "48276ec57522cc100f5aaf21c5b7f671ace188a5ec17354a3ce54134522a6d38",
+                "terrain 42 changed options": "328304bee14615408edfcf461ff1b70eb425629dae5d333e80c0495b891c4546",
+                "terrain 42 rivers": "9691bf2850e2dda05d4a82e8f31fb40fd10b21267336042b0f44a0ef870cd5e9",
+                "terrain 7": "d5495b92db9e42777ffa33436af1f2d36d5a10dea4f3c8039257faea21bee3a3",
+                "terrain 7 rivers": "b8c4b9c550d13379b26dc1050e482c0b0a678ef7b1ac561629b2ff101d4e7da8",
+                "terrain 7 wilderness": "49cc64a98f9c2bfe060694f749c04eb8df45e893954f12f39dd985f9ad5b59fe",
                 "void default": "d404acce2c3a6ccb86fd1a4c622f22acbd0ffc481c42fbc56e8310f507c3bece"
             }
         }

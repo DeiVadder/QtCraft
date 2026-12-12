@@ -56,6 +56,8 @@ class QcUiTheme : public QObject
     Q_PROPERTY(QColor air MEMBER m_air CONSTANT FINAL)
     Q_PROPERTY(QColor flame MEMBER m_flame CONSTANT FINAL)
     Q_PROPERTY(QColor flameCore MEMBER m_flameCore CONSTANT FINAL)
+    Q_PROPERTY(QColor frost MEMBER m_frost CONSTANT FINAL)
+    Q_PROPERTY(QColor lens MEMBER m_lens CONSTANT FINAL)
     Q_PROPERTY(QColor durabilityGood MEMBER m_durabilityGood CONSTANT FINAL)
     Q_PROPERTY(QColor durabilityLow MEMBER m_durabilityLow CONSTANT FINAL)
     Q_PROPERTY(QColor durabilityBad MEMBER m_durabilityBad CONSTANT FINAL)
@@ -159,6 +161,8 @@ private:
     QColor m_air = QcUiPalette::color(QcUiPalette::Role::Air);
     QColor m_flame = QcUiPalette::color(QcUiPalette::Role::Flame);
     QColor m_flameCore = QcUiPalette::color(QcUiPalette::Role::FlameCore);
+    QColor m_frost = QcUiPalette::color(QcUiPalette::Role::Frost);
+    QColor m_lens = QcUiPalette::color(QcUiPalette::Role::Lens);
     QColor m_durabilityGood = QcUiPalette::color(QcUiPalette::Role::DurabilityGood);
     QColor m_durabilityLow = QcUiPalette::color(QcUiPalette::Role::DurabilityLow);
     QColor m_durabilityBad = QcUiPalette::color(QcUiPalette::Role::DurabilityBad);

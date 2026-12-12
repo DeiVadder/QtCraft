@@ -218,7 +218,10 @@
     "drops": [
         {
             "item": "ink_sac",
-            "maxCount": 3
+            "maxCount": 3,
+            "looting": {
+                "rounded": 1
+            }
         }
     ],
     "experience": [

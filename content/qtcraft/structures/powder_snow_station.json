@@ -1,0 +1,146 @@
+{
+    "name": "powder_snow_station",
+    "showcase": {
+        "order": 128
+    },
+    "palette": {
+        "S": "snow_block",
+        "P": "powder_snow",
+        ".": "air",
+        "F": "oak_fence",
+        "R": "stone",
+        "K": "powder_snow_cauldron[level=3]",
+        "C": "cauldron[level=0]",
+        "H": "chest[facing=north]"
+    },
+    "layers": [
+        [
+            "SSSSSSSSSSSSSSS",
+            "SPPPPPSSSSSSSSS",
+            "SPPPPPSSSSSSSSS",
+            "SPPPPPSSSSSSSSS",
+            "SPPPPPSSSSSSSSS",
+            "SPPPPPSSSSSSSSS",
+            "SSSSSSSSSSSSSSS",
+            "SSSSSSSSSSSSSSS",
+            "SSSSSSSSSSSSSSS",
+            "SSSSSSSSSSSSSSS",
+            "SSSSSSSSSSSSSSS"
+        ],
+        [
+            "SSSSSSS........",
+            "SPPPPPS..K.C...",
+            "SPPPPPS........",
+            "SPPPPPS........",
+            "SPPPPPS.FFFFFFF",
+            "SPPPPPS.F.....F",
+            "SSSSSSS.F.....F",
+            "........F.....F",
+            "........F.....F",
+            "........F..R..F",
+            ".......HFFFFFFF"
+        ],
+        [
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "..............."
+        ]
+    ],
+    "mobs": [
+        {
+            "mob": "goat",
+            "at": [
+                10.5,
+                1.0,
+                7.5
+            ],
+            "confined": true
+        },
+        {
+            "mob": "screaming_goat",
+            "at": [
+                12.5,
+                1.0,
+                7.5
+            ],
+            "confined": true
+        }
+    ],
+    "contents": [
+        {
+            "at": [
+                7,
+                1,
+                10
+            ],
+            "items": [
+                {
+                    "item": "leather_boots",
+                    "count": 1
+                },
+                {
+                    "item": "leather_helmet",
+                    "count": 1
+                },
+                {
+                    "item": "bucket",
+                    "count": 4
+                },
+                {
+                    "item": "powder_snow_bucket",
+                    "count": 1
+                },
+                {
+                    "item": "goat_horn",
+                    "count": 1
+                },
+                {
+                    "item": "wheat",
+                    "count": 16
+                }
+            ]
+        }
+    ],
+    "labels": [
+        {
+            "at": [
+                3.5,
+                3.6,
+                3.5
+            ],
+            "text": "structure.qtcraft.powder_snow_station"
+        },
+        {
+            "at": [
+                3.5,
+                2.8,
+                3.5
+            ],
+            "text": "structure.qtcraft.powder_snow_station.pit"
+        },
+        {
+            "at": [
+                10.5,
+                2.8,
+                1.5
+            ],
+            "text": "structure.qtcraft.powder_snow_station.cauldrons"
+        },
+        {
+            "at": [
+                11.5,
+                3.2,
+                7.5
+            ],
+            "text": "structure.qtcraft.powder_snow_station.goats"
+        }
+    ]
+}

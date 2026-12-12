@@ -3,8 +3,8 @@
 
 #include "worlds/QcContentFingerprint.h"
 
-#include "common/content/loader/QcBaseContent.h"
-#include "common/content/loader/QcContentPackLoader.h"
+#include "common/content/registry/QcBaseContent.h"
+#include "common/content/registry/QcContentPackLoader.h"
 #include "server/core/QcServerLogging.h"
 
 #include <QCryptographicHash>

@@ -3,10 +3,10 @@
 
 #include "clientcore/entitymeshes/QcSignTextCache.h"
 #include "clientcore/session/QcChunkExtras.h"
-#include "common/content/worldgen/QcStructureParser.h"
+#include "common/content/structures/QcStructureParser.h"
 #include "common/protocol/QcProtocol.h"
 #include "fixtures/QcPlayerUseFixture.h"
-#include "server/storage/QcBlockEntityCodec.h"
+#include "server/records/QcBlockEntityCodec.h"
 #include "server/storage/QcSaveFile.h"
 
 #include <QJsonDocument>
@@ -233,18 +233,19 @@ private slots:
         QCOMPARE(old->signs[0].lines[1], u"Sign"_s);
         QCOMPARE(old->signs[0].color, QString());
 
-        // Version 3: the colour is read, what follows it is kept and written back unchanged.
+        // Version 4: colour and glow are read, what follows them is kept and written back unchanged.
         QByteArray rest;
         QDataStream out(&rest, QIODevice::WriteOnly);
         out.setVersion(QcSaveFile::streamVersion);
-        out << u"cyan"_s;
+        out << u"cyan"_s << true;
         rest += "zz";
-        const QByteArray blob = signBlob(3, rest);
+        const QByteArray blob = signBlob(4, rest);
         const QcResult<QcBlockEntityRecord> newer = QcBlockEntityCodec::decode(blob, {0, 0}, *m_content, warnings);
         QVERIFY2(newer.has_value(), qPrintable(newer ? QString() : newer.error()));
         QCOMPARE(newer->signs.size(), 1);
         QCOMPARE(newer->signs[0].color, u"cyan"_s);
-        const QcEntityComponents tail{{static_cast<quint16>(QcBlockEntityRecord::Table::Signs), 3, true, "zz"}};
+        QVERIFY(newer->signs[0].glowing);
+        const QcEntityComponents tail{{static_cast<quint16>(QcBlockEntityRecord::Table::Signs), 4, true, "zz"}};
         QCOMPARE(newer->kept.entries.value({3, 20, 5}), tail);
         QCOMPARE(QcBlockEntityCodec::encode(*newer, *m_content), blob);
     }

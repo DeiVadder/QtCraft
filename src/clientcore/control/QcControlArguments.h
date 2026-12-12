@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/core/QcBlockFace.h"
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockFace.h"
+#include "common/geometry/QcBlockPos.h"
 
 #include <QJsonObject>
 #include <QString>
@@ -32,6 +32,4 @@ public:
     /*! Returns the parameter \c {face} of \a request, \c {up} when omitted; nullopt for an
         unknown name. */
     [[nodiscard]] static std::optional<QcBlockFace> face(const QJsonObject &request);
-    /*! Returns the name of \a face in requests ("up", "north", ...). */
-    static QString faceName(QcBlockFace face);
 };

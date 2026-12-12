@@ -52,6 +52,14 @@ public:
         have): the picture of its model, which the icon sets draw for every creature (decision
         E-944). */
     static QString mobIcon(const QString &mob) { return QStringLiteral("mob:") + mob; }
+    /*! Returns the icon name of the block \a block that has no item ("block:" and its name, a
+        name no item can have): the picture of its model, which the icon sets draw for the blocks
+        of drawsBlockIcon() (decision E-1552). */
+    static QString blockIcon(const QString &block) { return QStringLiteral("block:") + block; }
+    /*! Returns whether the state \a block of \a content gets the picture of its model under
+        blockIcon(): its block has no item and no flat item texture, is no liquid (a liquid shows
+        its bucket), is not invisible and has boxes. */
+    static bool drawsBlockIcon(const QcContentRegistry &content, QcBlockId block);
     /*! Returns the icon of a handbook chapter that names \a name: the item of that name, else the
         creature of that name (mobIcon()), else empty. */
     QString itemOrMobIcon(const QString &name) const;
@@ -67,7 +75,8 @@ public:
     /*! Returns the title of \a ore in \a language, made from its block's name. */
     QString oreTitle(const QcOreDefinition &ore, const QString &language) const;
 
-    /*! Returns the link to the entry of \a item with \a note; a liquid shows its bucket. */
+    /*! Returns the link to the entry of \a item with \a note; a liquid shows its bucket, another
+        block without an item the picture of its model (blockIcon()). */
     Link itemLink(const QString &item, const QString &note = {}) const;
     /*! Returns the link to the entry of \a block with \a note (as itemLink()). */
     Link blockLink(const QString &block, const QString &note = {}) const { return itemLink(block, note); }

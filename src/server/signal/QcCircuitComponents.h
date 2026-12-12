@@ -108,7 +108,7 @@ public:
     /*! The scheduled tick of the component at \a pos came: its decisions go into \a plan. */
     void scheduled(QcBlockPos pos, QcCircuitPlan &plan);
     /*! Returns whether the piston at \a pos in \a state is powered now. */
-    bool pistonPowered(QcBlockPos pos, QcSignalState state) const;
+    bool pistonPowered(QcBlockPos pos, const QcSignalState &state) const;
     /*! Returns whether the block at \a pos is powered through any face but those in
         \a ignoredFaces, or (with quasi-connectivity, the world's rule and the block's) through what
         would power the block above it. */
@@ -120,34 +120,36 @@ public:
     void replaced(QcBlockPos pos, QcBlockId before, QcBlockId after, QcCircuitPlan &plan) const;
 
 private:
-    void reactTorch(QcBlockPos pos, QcSignalState state, QcCircuitPlan &plan) const;
-    void switchTorch(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan);
-    bool torchShouldLight(QcBlockPos pos, QcSignalState state) const;
-    void reactRepeater(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan) const;
-    void switchRepeater(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan) const;
-    bool repeaterLocked(QcBlockPos pos, QcSignalState state) const;
-    void reactLamp(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan) const;
-    void reactNote(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan) const;
-    void reactOpener(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan);
-    void reactPiston(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan) const;
-    void reactHead(QcBlockPos pos, QcSignalState state, QcCircuitPlan &plan) const;
-    void releasePlate(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan) const;
+    // The block at `pos`, counted as work of `plan`; nothing where none is loaded.
+    std::optional<QcBlockId> visit(QcBlockPos pos, QcCircuitPlan &plan) const;
+    void reactTorch(QcBlockPos pos, const QcSignalState &state, QcCircuitPlan &plan) const;
+    void switchTorch(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan);
+    bool torchShouldLight(QcBlockPos pos, const QcSignalState &state) const;
+    void reactRepeater(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan) const;
+    void switchRepeater(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan) const;
+    bool repeaterLocked(QcBlockPos pos, const QcSignalState &state) const;
+    void reactLamp(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan) const;
+    void reactNote(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan) const;
+    void reactOpener(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan);
+    void reactPiston(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan) const;
+    void reactHead(QcBlockPos pos, const QcSignalState &state, QcCircuitPlan &plan) const;
+    void releasePlate(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan) const;
     // Scheduled ticks of comparators, observers and dispensers.
-    void scheduledMachine(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan) const;
-    void reactComparator(QcBlockPos pos, QcSignalState state, QcCircuitPlan &plan) const;
-    void switchComparator(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan) const;
+    void scheduledMachine(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan) const;
+    void reactComparator(QcBlockPos pos, const QcSignalState &state, QcCircuitPlan &plan) const;
+    void switchComparator(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan) const;
     // The strength the comparator at `pos` would put out now.
-    int comparatorOutput(QcBlockPos pos, QcSignalState state) const;
+    int comparatorOutput(QcBlockPos pos, const QcSignalState &state) const;
     // The back input: power from behind, replaced by the reading of a readable block behind it or,
     // when a conductor that gets less than 15 is behind it, two behind it.
     int backInput(QcBlockPos pos, QcBlockFace back) const;
     // A side input: dust's strength, a diode pointing in, or a source's strong power towards it.
     int sideInput(QcBlockPos pos, QcBlockFace side) const;
-    void reactObserver(QcBlockPos pos, QcSignalState state, QcCircuitPlan &plan) const;
+    void reactObserver(QcBlockPos pos, const QcSignalState &state, QcCircuitPlan &plan) const;
     void observedChange(QcBlockPos pos, QcCircuitPlan &plan) const;
-    void switchObserver(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan) const;
-    void reactHopper(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan) const;
-    void reactDispenser(QcBlockPos pos, QcBlockId block, QcSignalState state, QcCircuitPlan &plan) const;
+    void switchObserver(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan) const;
+    void reactHopper(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan) const;
+    void reactDispenser(QcBlockPos pos, QcBlockId block, const QcSignalState &state, QcCircuitPlan &plan) const;
     // Decides every rail of the line within reach of the rail at `pos`.
     void reactRail(QcBlockPos pos, QcBlockId block, QcCircuitPlan &plan) const;
 

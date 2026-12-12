@@ -21,4 +21,13 @@ namespace QcMaterialRules {
     with a light level uses it. */
 [[nodiscard]] QcMaterialParams forTexture(const QString &name, const QJsonObject &definition, bool emitsLight);
 
+/*! Returns the pattern whose surface the material of \a definition follows: the pattern of its
+    "hd" object (decision E-1575), which describes the stuff more closely, else its own. */
+[[nodiscard]] QString surfacePattern(const QJsonObject &definition);
+
+/*! Returns whether a rule of this file gives textures of \a pattern a surface of their own
+    (stone, wood, glass, a metal, an ore …); the others get the default material unless their
+    definition has a "material" object (test_texture_variants, decision E-1576). */
+[[nodiscard]] bool knowsPattern(const QString &pattern);
+
 } // namespace QcMaterialRules

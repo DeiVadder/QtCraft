@@ -39,18 +39,14 @@ void QcBeacons::noteBlock(QcBlockPos pos, QcBlockId block)
 
 void QcBeacons::forgetChunk(QcChunkPos pos)
 {
-    const QList<QcBlockPos> positions = m_byChunk.take(pos);
-    for (const QcBlockPos &beacon : positions) {
-        m_entries.remove(beacon);
-    }
+    m_entries.forgetChunk(pos);
 }
 
 QList<QcBeacons::Saved> QcBeacons::savedOf(QcChunkPos pos) const
 {
-    QList<QcBlockPos> positions = m_byChunk.value(pos);
-    std::ranges::sort(positions);
+    const QList<QcBlockPos> positions = m_entries.savedPositionsIn(pos);
     QList<Saved> saved;
-    for (const QcBlockPos &beacon : std::as_const(positions)) {
+    for (const QcBlockPos &beacon : positions) {
         const Entry *entry = at(beacon);
         if (entry && (!entry->primary.isEmpty() || !entry->secondary.isEmpty())) {
             saved.append({entry->pos, entry->primary, entry->secondary});
@@ -69,49 +65,20 @@ void QcBeacons::restore(const QList<Saved> &beacons)
     }
 }
 
-QcBeacons::Entry *QcBeacons::at(QcBlockPos pos)
-{
-    const auto it = m_entries.find(pos);
-    return it == m_entries.end() ? nullptr : &*it;
-}
-
-const QcBeacons::Entry *QcBeacons::at(QcBlockPos pos) const
-{
-    const auto it = m_entries.constFind(pos);
-    return it == m_entries.constEnd() ? nullptr : &*it;
-}
-
-QList<QcBlockPos> QcBeacons::positions() const
-{
-    QList<QcBlockPos> positions = m_entries.keys();
-    std::ranges::sort(positions);
-    return positions;
-}
-
 void QcBeacons::add(QcBlockPos pos)
 {
-    if (m_entries.contains(pos)) {
-        return;
+    if (!m_entries.contains(pos)) {
+        m_entries.insert(pos, Entry{pos, {}, {}, 0, {}});
     }
-    m_entries.insert(pos, Entry{pos, {}, {}, 0, {}});
-    m_byChunk[pos.chunk()].append(pos);
 }
 
 void QcBeacons::remove(QcBlockPos pos)
 {
-    const auto entry = m_entries.constFind(pos);
-    if (entry == m_entries.constEnd()) {
-        return;
-    }
-    if (entry->isActive()) {
+    const Entry *entry = m_entries.find(pos);
+    if (entry && entry->isActive()) {
         m_darkened.append(pos);
     }
-    m_entries.erase(entry);
-    const auto chunk = m_byChunk.find(pos.chunk());
-    chunk->removeOne(pos);
-    if (chunk->isEmpty()) {
-        m_byChunk.erase(chunk);
-    }
+    m_entries.remove(pos);
 }
 
 QcBeacons::Entry::Change QcBeacons::Entry::look(const QcContentRegistry &content, const QcBeacon::BlockAt &blockAt)

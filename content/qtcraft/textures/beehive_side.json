@@ -1,0 +1,8 @@
+{
+    "name": "beehive_side",
+    "pattern": "planks",
+    "primary": "#c8a060",
+    "secondary": "#9a7840",
+    "variation": 0.08,
+    "seed": 9809
+}

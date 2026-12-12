@@ -1,0 +1,30 @@
+{
+    "name": "bee_wing",
+    "pattern": "icon",
+    "primary": "#eef6fa",
+    "variation": 0.0,
+    "seed": 9804,
+    "palette": {
+        "R": "#f4fafd",
+        "V": "#dce8f0",
+        "M": "#e6f2f8"
+    },
+    "bitmap": [
+        "RRRRRRRRRRRRRRRR",
+        "RV M M MVM M M R",
+        "R V M M V M M MR",
+        "RM V M MVM M M R",
+        "R M V M V M M MR",
+        "RM M V MVM M M R",
+        "R M M V V M M MR",
+        "RM M M VVM M M R",
+        "R M M M V M M MR",
+        "RM M M MVV M M R",
+        "R M M M V V M MR",
+        "RM M M MVM V M R",
+        "R M M M V M V MR",
+        "RM M M MVM M V R",
+        "R M M M V M M VR",
+        "RRRRRRRRRRRRRRRR"
+    ]
+}

@@ -7,8 +7,8 @@
 // Part of the QcMessage variant (QcMessages.h).
 
 #include "common/content/blocks/QcBlockDefinition.h"
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcVec3.h"
 #include "common/world/QcChunk.h"
 #include "common/world/QcWeather.h"
 #include "common/world/QcWorldLabel.h"
@@ -44,15 +44,31 @@ struct ChunkLabels
     QList<QcWorldLabel> labels;
 };
 
-/*! \brief Server -> client: the creature kind shown spinning in the monster spawner at \c {pos}
-    (decision E-520), sent after the ChunkData of its chunk and whenever it changes; \c {mob} is
-    the kind's index in the content, -1 for none (an empty cage, or the spawner is gone). */
+/*! \brief Server -> client: the creature kind shown in the monster spawner at \c {pos} (decision
+    E-520) and how it works (decision E-1451), sent after the ChunkData of its chunk, whenever its
+    kind changes and after each of its cycles; \c {mob} is the kind's index in the content, -1 for
+    none (an empty cage, or the spawner is gone).
+
+    The client counts \c {delay} down itself while its player is within \c {range} and spins the
+    creature the faster the nearer the next cycle is. */
 struct SpawnerDisplay
 {
+    /*! Most creatures of one cycle a message tells of; the decoder refuses more. */
+    static constexpr int maxSpawned = 64;
+    /*! Largest \c {range} the decoder accepts, in blocks. */
+    static constexpr double maxRange = 128.0;
+
     /*! The spawner's block. */
     QcBlockPos pos;
     /*! The creature kind shown (see the struct). */
     qint32 mob = -1;
+    /*! Game ticks until its next cycle. */
+    quint32 delay = 0;
+    /*! A player must be within this many blocks of the block's centre for it to work. */
+    double range = 16.0;
+    /*! Creatures the cycle that just ran brought forth, each with a puff of smoke and flames
+        (decision E-1453); 0 in any other message. */
+    quint8 spawned = 0;
 };
 
 /*! \brief Server -> client: the items lying on the campfire at \c {pos} (decision E-772), sent

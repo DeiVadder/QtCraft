@@ -5,7 +5,9 @@
     "sections": [
         "breaking",
         "tools",
-        "ores"
+        "ores",
+        "dripstone",
+        "geodes"
     ],
     "related": [
         "wooden_pickaxe",
@@ -16,6 +18,14 @@
         "diamond_ore",
         "copper_ore",
         "raw_iron",
-        "raw_copper"
+        "raw_copper",
+        "dripstone_block",
+        "pointed_dripstone",
+        "lava_cauldron",
+        "amethyst_shard",
+        "amethyst_cluster",
+        "budding_amethyst",
+        "tinted_glass",
+        "spyglass"
     ]
 }

@@ -3,7 +3,7 @@
 
 #include "server/chunks/QcBlockIndex.h"
 
-#include "common/core/QcBlockFace.h"
+#include "common/geometry/QcBlockFace.h"
 
 #include <algorithm>
 

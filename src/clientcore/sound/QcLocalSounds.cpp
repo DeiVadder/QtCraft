@@ -5,6 +5,7 @@
 
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/content/registry/QcSoundKeys.h"
+#include "common/physics/QcPhysics.h"
 
 #include <algorithm>
 #include <cmath>
@@ -12,8 +13,7 @@
 std::optional<QcBlockId> QcLocalSounds::groundBelow(const QcVec3 &feet, const QcBlockAccess &world)
 {
     // A little below the feet: standing entities rest exactly on the block's top face.
-    const QcBlockPos pos{static_cast<int>(std::floor(feet.x)), static_cast<int>(std::floor(feet.y - 0.05)), static_cast<int>(std::floor(feet.z))};
-    return world.blockAt(pos);
+    return world.blockAt(QcPhysics::blockContaining(feet - QcVec3{0.0, 0.05, 0.0}));
 }
 
 QString QcLocalSounds::stepSound(const QcVec3 &feet, const QcBlockAccess &world)

@@ -1,0 +1,14 @@
+{
+    "name": "horde_arena",
+    "world": {"prepared": "horde", "version": 3, "seed": 1, "timeOfDay": 0.75, "weather": "clear", "viewDistance": 8},
+    "preloadSeconds": 6,
+    "waypoints": [
+        {"time": 0, "position": [-62, 24, -62], "lookAt": [0, 5, 0], "distance": 5, "orbit": [0, 15]},
+        {"time": 8, "position": [0, 28, -70], "lookAt": [0, 5, 0]},
+        {"time": 16, "position": [62, 24, -40], "lookAt": [0, 5, 0], "fov": 75},
+        {"time": 24, "position": [44, 14, 0], "lookAt": [-10, 5, 0], "distance": 6, "orbit": [20, 18]},
+        {"time": 32, "position": [-20, 12, 8], "look": [270, -20]},
+        {"time": 40, "position": [-66, 22, 30], "lookAt": [0, 5, 0], "fov": 70, "distance": 5, "orbit": [0, 15]},
+        {"time": 48, "position": [-30, 34, 66], "lookAt": [0, 5, 0]}
+    ]
+}

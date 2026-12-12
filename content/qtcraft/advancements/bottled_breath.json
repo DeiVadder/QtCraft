@@ -1,0 +1,15 @@
+{
+    "name": "bottled_breath",
+    "parent": "kill_dragon",
+    "icon": "shade_breath",
+    "frame": "task",
+    "handbook": "chapter:brewing",
+    "criteria": {
+        "breath": {
+            "trigger": "item_obtained",
+            "conditions": {
+                "item": "shade_breath"
+            }
+        }
+    }
+}

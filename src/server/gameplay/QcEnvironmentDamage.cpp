@@ -4,6 +4,7 @@
 #include "server/gameplay/QcEnvironmentDamage.h"
 
 #include "common/content/registry/QcContentRegistry.h"
+#include "common/enchanting/QcEnchanting.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "common/physics/QcPhysics.h"
 #include "common/physics/QcPose.h"
@@ -34,11 +35,12 @@ double damageFromBelow(const QcServerState &state, const QcVec3 &feet, bool fire
     return fireProof && block.contactFire ? 0.0 : block.contactDamage;
 }
 
-// Damage from what a body is inside of or stands on; a `fireProof` one feels no heat (decision E-992).
-double contactDamageOf(const QcServerState &state, const QcVec3 &feet, QcPhysics::BodySize body, bool fireProof)
+// Damage from what a body is inside of or stands on; a `fireProof` one feels no heat (decision E-992),
+// one with `coldFeet` (frost walker, decision E-1474) none from the hot block it stands on.
+double contactDamageOf(const QcServerState &state, const QcVec3 &feet, QcPhysics::BodySize body, bool fireProof, bool coldFeet = false)
 {
     const QcContactDamage::Touch touch = state.contactDamage().touching(state.world(), QcPhysics::boxAt(feet, body.width, body.height));
-    return std::max(fireProof ? touch.coldDamage : touch.damage, damageFromBelow(state, feet, fireProof));
+    return std::max(fireProof ? touch.coldDamage : touch.damage, damageFromBelow(state, feet, fireProof || coldFeet));
 }
 
 } // namespace
@@ -55,9 +57,14 @@ void QcEnvironmentDamage::applyContactDamage()
         }
 
         const bool fireProof = QcEffectRules::fireProof(m_state.content(), client->effects.all());
-        const double damage = contactDamageOf(m_state, client->motion.position, {QcPhysics::playerWidth, QcPhysics::playerHeight}, fireProof);
+        const QcItemStack &boots = client->equipment.at(QcEquipmentSlot::Feet);
+        const bool coldFeet = QcEnchanting::levelOf(m_state.content(), boots, QcEnchantmentEffect::FrostWalker) > 0;
+        const QcPhysics::BodySize body{QcPhysics::playerWidth, QcPhysics::playerHeight};
+        const double damage = contactDamageOf(m_state, client->motion.position, body, fireProof, coldFeet);
+        // Heat when a fire-proof body would feel less: fire protection counts (decision E-1472).
+        const bool heat = damage > contactDamageOf(m_state, client->motion.position, body, true, coldFeet);
         if (damage > 0.0) {
-            m_health.damage(*client, damage, {}, QcPlayerHealth::DamageKind::Armoured);
+            m_health.damage(*client, damage, {}, heat ? QcPlayerHealth::DamageKind::Fire : QcPlayerHealth::DamageKind::Armoured);
         }
     }
 

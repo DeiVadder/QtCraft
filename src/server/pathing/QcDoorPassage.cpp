@@ -6,29 +6,11 @@
 #include "common/content/registry/QcContentRegistry.h"
 #include "server/entities/QcCreature.h"
 #include "server/mobbrains/QcMobSteering.h"
+#include "server/pathing/QcMobLegs.h"
 
 #include <cmath>
 
 using namespace Qt::StringLiterals;
-
-namespace {
-
-QcVec3 centreOf(QcBlockPos cell)
-{
-    return {cell.x + 0.5, static_cast<double>(cell.y), cell.z + 0.5};
-}
-
-double horizontalDistance(const QcVec3 &a, const QcVec3 &b)
-{
-    return std::hypot(a.x - b.x, a.z - b.z);
-}
-
-QcBlockPos feetOf(const QcCreature &mob)
-{
-    return QcPhysics::blockContaining(mob.motion.position + QcVec3{0.0, 0.1, 0.0});
-}
-
-} // namespace
 
 QcDoorPassage::QcDoorPassage(const QcContentRegistry &content)
     : m_content(content)
@@ -48,7 +30,7 @@ std::optional<QcDoorPassage::Door> QcDoorPassage::doorAhead(const QcCreature &mo
         const QcBlockDefinition *definition = block ? &m_content.block(*block) : nullptr;
         return definition && definition->toggles && definition->property(u"open"_s);
     };
-    const QcBlockPos feet = feetOf(mob);
+    const QcBlockPos feet = QcMobLegs::feetOf(mob);
     if (isDoor(feet)) {
         return Door{feet, true};
     }
@@ -65,7 +47,7 @@ std::optional<QcPhysics::Steering> QcDoorPassage::waitAtDoor(QcCreature &mob, co
 {
     const std::optional<Door> ahead = doorAhead(mob, navigation, ground.world);
     const bool inside = ahead && ahead->inside;
-    const double distance = inside ? 0.0 : ahead ? horizontalDistance(mob.motion.position, centreOf(ahead->pos)) : queue;
+    const double distance = inside ? 0.0 : ahead ? qcHorizontalDistance(mob.motion.position, ahead->pos.floorCentre()) : queue;
     if (!ahead || distance >= queue || mob.fleeTimer > 0.0) {
         return std::nullopt;
     }
@@ -86,7 +68,7 @@ std::optional<QcPhysics::Steering> QcDoorPassage::waitAtDoor(QcCreature &mob, co
     if (!going || going->id == mob.id || (inside && going->distance > 0.0)) {
         return std::nullopt;
     }
-    return stepAside(mob, centreOf(door), navigation.steering.speed, ground);
+    return stepAside(mob, door.floorCentre(), navigation.steering.speed, ground);
 }
 
 QcPhysics::Steering QcDoorPassage::stepAside(QcCreature &mob, const QcVec3 &doorCentre, double speed, const QcPathGround &ground)
@@ -114,17 +96,17 @@ QcPhysics::Steering QcDoorPassage::stepAside(QcCreature &mob, const QcVec3 &door
 QcDoorPassage::Moves QcDoorPassage::use(const QcCreature &mob, std::optional<QcBlockPos> opened, const QcMobNavigator::Navigation &navigation)
 {
     Moves moves{std::nullopt, std::nullopt, opened};
-    const QcBlockPos feet = feetOf(mob);
+    const QcBlockPos feet = QcMobLegs::feetOf(mob);
     if (opened) {
         const QcBlockPos door = *opened;
         const bool inside = feet.x == door.x && feet.z == door.z;
-        if (!inside && horizontalDistance(mob.motion.position, centreOf(door)) > passed) {
+        if (!inside && qcHorizontalDistance(mob.motion.position, door.floorCentre()) > passed) {
             moves.close = door;
             moves.opened.reset();
         }
     }
     // A closed door on the path is opened, also the one it opened itself and someone shut again.
-    if (navigation.door && horizontalDistance(mob.motion.position, centreOf(*navigation.door)) < reach) {
+    if (navigation.door && qcHorizontalDistance(mob.motion.position, navigation.door->floorCentre()) < reach) {
         if (moves.opened && moves.opened != navigation.door) {
             moves.close = *moves.opened;
         }

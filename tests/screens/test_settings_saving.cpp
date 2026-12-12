@@ -15,6 +15,7 @@
 #include <QCoreApplication>
 #include <QFile>
 #include <QRegularExpression>
+#include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -201,6 +202,44 @@ private slots:
         written = stored();
         QCOMPARE(written.cameraMode, QcCameraMode::Behind);
         QCOMPARE(written.debug, QcDebugOptions());
+    }
+
+    // The slider's range comes from the settings (decision E-1320): the extreme switch widens it,
+    // switched off it brings a longer view distance back; the command line may go beyond it
+    // without the switch and without storing it.
+    void extremeViewDistanceWidensTheRange()
+    {
+        Fixture fixture;
+        QcSettingsController &settings = fixture.settings;
+        QCOMPARE(settings.minViewDistance(), QcGameSettings::minViewDistance);
+        QCOMPARE(settings.longestUsualViewDistance(), QcGameSettings::maxViewDistance);
+        QCOMPARE(settings.maxViewDistance(), QcGameSettings::maxViewDistance);
+        settings.setViewDistance(48);
+        QCOMPARE(settings.viewDistance(), QcGameSettings::maxViewDistance);
+
+        QSignalSpy limits(&settings, &QcSettingsController::viewDistanceLimitChanged);
+        settings.setExtremeViewDistance(true);
+        QCOMPARE(limits.count(), 1);
+        QCOMPARE(settings.maxViewDistance(), QcGameSettings::extremeMaxViewDistance);
+        settings.setViewDistance(48);
+        QCOMPARE(settings.viewDistance(), 48);
+        settings.flushPendingSave();
+        QCOMPARE(stored().viewDistance, 48);
+        QVERIFY(stored().extremeViewDistance);
+
+        settings.setExtremeViewDistance(false);
+        QCOMPARE(settings.viewDistance(), QcGameSettings::maxViewDistance);
+        settings.flushPendingSave();
+        QCOMPARE(stored().viewDistance, QcGameSettings::maxViewDistance);
+        QVERIFY(!stored().extremeViewDistance);
+
+        settings.overrideViewDistance(48);
+        QCOMPARE(settings.viewDistance(), 48);
+        settings.overrideViewDistance(99);
+        QCOMPARE(settings.viewDistance(), QcGameSettings::extremeMaxViewDistance);
+        settings.setInvertMouse(!settings.invertMouse());
+        settings.flushPendingSave();
+        QCOMPARE(stored().viewDistance, QcGameSettings::maxViewDistance);
     }
 
     // The player picks a scene option's value himself after changing it (79.76): his choice is

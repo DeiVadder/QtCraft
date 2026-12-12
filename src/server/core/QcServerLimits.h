@@ -155,6 +155,12 @@ struct QcServerLimits
     qint64 forcedChunks = 256;
     qint64 chunkLoadersPerPlayer = 4;
     qint64 chunkLoaders = 64;
+    /*! Chunks loaded ahead of camera flights (decision E-1296): new per tick and at once in the
+        world (their groups counted whole); each lasts the track's preload time plus a margin
+        (QcFlightPilot::ticketTicks). Apart from the tickets of circuits, so a flight does not
+        starve them. \qcshared */
+    qint64 flightChunksPerTick = 8;
+    qint64 flightChunks = 1024;
     /*! Villages (decision E-403): villages the world keeps, beds and workstations listed per
         village. \qcshared */
     qint64 villages = 4096;

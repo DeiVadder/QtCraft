@@ -34,7 +34,7 @@ struct Options
 {
     QCommandLineOption seed{u"seed"_s, u"World seed."_s, u"number"_s, u"0"_s};
     QCommandLineOption world{u"world"_s, u"World name."_s, u"name"_s, u"Headless"_s};
-    QCommandLineOption view{u"view-distance"_s, u"Chunk radius streamed to the client."_s, u"chunks"_s, u"4"_s};
+    QCommandLineOption view{u"view-distance"_s, u"Chunk radius streamed to the client, 1 to 64 (with --server: the limit of the clients)."_s, u"chunks"_s, u"4"_s};
     QCommandLineOption script{u"script"_s, u"Run JSON-lines commands from a file, then exit."_s, u"file"_s};
     QCommandLineOption time{u"time-limit"_s, u"Exit with failure after this many seconds."_s, u"seconds"_s,
                             QString::number(defaultTimeLimitSeconds)};

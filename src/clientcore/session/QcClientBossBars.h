@@ -26,6 +26,9 @@ public:
 
     /*! Returns the bars shown, at most maxShown. */
     [[nodiscard]] QList<QcMsg::BossBar> bars() const { return m_bars.first(std::min(m_bars.size(), maxShown)); }
+    /*! Returns the creature kind of the first bar whose fight plays the boss music
+        (QcMsg::BossBar::music, decision E-1390), shown or not; empty for none. */
+    [[nodiscard]] QString musicBoss() const;
 
 signals:
     /*! The bars changed. */

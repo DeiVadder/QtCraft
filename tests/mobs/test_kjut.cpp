@@ -1,15 +1,15 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/gameplay/QcCrafting.h"
+#include "common/inventory/QcCrafting.h"
 #include "common/world/QcDayCycle.h"
 #include "fixtures/QcServerTestFixture.h"
 #include "server/animals/QcMobFamilies.h"
 #include "server/core/QcServerWorld.h"
 #include "server/mobbrains/QcMobHover.h"
+#include "server/records/QcEntityCodec.h"
+#include "server/records/QcEntityRecords.h"
 #include "server/spawning/QcNaturalSpawner.h"
-#include "server/storage/QcEntityCodec.h"
-#include "server/storage/QcEntityRecords.h"
 
 #include <QSet>
 

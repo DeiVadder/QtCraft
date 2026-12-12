@@ -1,0 +1,52 @@
+{
+    "name": "cherry_grove",
+    "icon": "cherry_sapling",
+    "mapColour": "#eaa9c8",
+    "firstVersion": 4,
+    "temperature": 0.62,
+    "humidity": 0.28,
+    "ruggedness": 0.82,
+    "baseHeight": 102,
+    "heightVariation": 10,
+    "surface": "grass_block",
+    "subsurface": "dirt",
+    "underwater": "gravel",
+    "beach": "gravel",
+    "steep": "stone",
+    "steepSlope": 4,
+    "beeNests": 0.05,
+    "features": [
+        {
+            "feature": "cherry_tree",
+            "density": 0.025
+        }
+    ],
+    "vegetation": {
+        "grass": {
+            "density": 0.3,
+            "patchSize": 28,
+            "plants": [
+                {
+                    "block": "tall_grass",
+                    "weight": 1
+                }
+            ]
+        },
+        "flowers": {
+            "density": 0.15,
+            "patchSize": 0,
+            "plants": [
+                {
+                    "block": "pink_petals",
+                    "weight": 1,
+                    "randomState": true
+                }
+            ],
+            "patches": {
+                "chance": 0.9,
+                "tries": 96,
+                "radius": 7
+            }
+        }
+    }
+}

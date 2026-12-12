@@ -1,0 +1,30 @@
+{
+    "name": "cherry_sign_item",
+    "pattern": "icon",
+    "primary": "#e4b6a8",
+    "variation": 0.0,
+    "seed": 15013,
+    "palette": {
+        "B": "#e4b6a8",
+        "D": "#c9938a",
+        "T": "#7a4a52"
+    },
+    "bitmap": [
+        "",
+        "",
+        " DDDDDDDDDDDDDD",
+        " DBBBBBBBBBBBBD",
+        " DBTTBTTTBTTBBD",
+        " DBBBBBBBBBBBBD",
+        " DBTTTBTTBTTTBD",
+        " DBBBBBBBBBBBBD",
+        " DBTTBTTTTBTBBD",
+        " DBBBBBBBBBBBBD",
+        " DDDDDDDDDDDDDD",
+        "       DD",
+        "       DD",
+        "       DD",
+        "       DD",
+        "       DD"
+    ]
+}

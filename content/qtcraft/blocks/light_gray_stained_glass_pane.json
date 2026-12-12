@@ -31,5 +31,6 @@
     "itemTexture": "light_gray_stained_glass",
     "textures": {
         "all": "light_gray_stained_glass"
-    }
+    },
+    "silkTouch": true
 }

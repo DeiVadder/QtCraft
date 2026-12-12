@@ -6,12 +6,13 @@
 #include "common/physics/QcPhysics.h"
 #include "common/protocol/QcProtocol.h"
 #include "fixtures/QcServerTestFixture.h"
+#include "fixtures/QcTestArena.h"
+#include "server/records/QcBlockEntityCodec.h"
 #include "server/spawners/QcSpawnerRules.h"
-#include "server/storage/QcBlockEntityCodec.h"
 #include "server/storage/QcSaveFile.h"
-#include "worldgen/dungeons/QcDungeonGenerator.h"
 #include "worldgen/generators/QcTestTerrainGenerator.h"
 #include "worldgen/mineshafts/QcMineshaftGenerator.h"
+#include "worldgen/structures/QcDungeonGenerator.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
 #include <QElapsedTimer>
@@ -102,14 +103,7 @@ private:
         chat(u"/gamerule daylightCycle false"_s);
         chat(u"/time set 18000"_s);
         loadAround(m_feet, 2);
-        for (int dx = -arena; dx <= arena; ++dx) {
-            for (int dz = -arena; dz <= arena; ++dz) {
-                m_server->world().setBlock(m_feet.offset(dx, -1, dz), id("qtcraft:stone"));
-                for (int dy = 0; dy <= 6; ++dy) {
-                    m_server->world().setBlock(m_feet.offset(dx, dy, dz), qcAirBlockId);
-                }
-            }
-        }
+        QcTestArena::lay(m_server->world(), m_feet, arena, id("qtcraft:stone"), 6);
         m_server->mobs().removeAll();
     }
 
@@ -450,29 +444,59 @@ private slots:
     }
 
     // The client shows a spawner's kind while its chunk is loaded: -1 removes it, ChunkUnload and a
-    // new ChunkData of the chunk drop it; the message keeps its fields through the codec.
+    // new ChunkData of the chunk drop it; the message keeps its fields through the codec and the
+    // decoder refuses a kind below -1, a range out of bounds and too many creatures (E-1451).
     void clientShowsTheKindsOfItsChunks()
     {
-        const QcMsg::SpawnerDisplay display{{17, 30, -5}, 3};
+        const QcMsg::SpawnerDisplay display{{17, 30, -5}, 3, 417, 24.5, 4};
         const QcResult<QcMessage> decoded = QcProtocol::decode(QcProtocol::encode(QcMessage(display)), QcProtocol::Peer::Server);
         QVERIFY(decoded && std::holds_alternative<QcMsg::SpawnerDisplay>(*decoded));
-        QCOMPARE(std::get<QcMsg::SpawnerDisplay>(*decoded).pos, display.pos);
-        QCOMPARE(std::get<QcMsg::SpawnerDisplay>(*decoded).mob, 3);
-        const QcResult<QcMessage> none = QcProtocol::decode(QcProtocol::encode(QcMessage(QcMsg::SpawnerDisplay{{1, 2, 3}, -1})), QcProtocol::Peer::Server);
+        const QcMsg::SpawnerDisplay &back = std::get<QcMsg::SpawnerDisplay>(*decoded);
+        QCOMPARE(back.pos, display.pos);
+        QCOMPARE(back.mob, 3);
+        QCOMPARE(back.delay, 417u);
+        QCOMPARE(back.range, 24.5);
+        QCOMPARE(back.spawned, quint8{4});
+        const auto encoded = [](qint32 mob, double range, int spawned) {
+            return QcProtocol::encode(QcMessage(QcMsg::SpawnerDisplay{{1, 2, 3}, mob, 0, range, static_cast<quint8>(spawned)}));
+        };
+        const QcResult<QcMessage> none = QcProtocol::decode(encoded(-1, 16.0, 0), QcProtocol::Peer::Server);
         QVERIFY(none && std::get<QcMsg::SpawnerDisplay>(*none).mob == -1);
-        QVERIFY(!QcProtocol::decode(QcProtocol::encode(QcMessage(QcMsg::SpawnerDisplay{{1, 2, 3}, -2})), QcProtocol::Peer::Server));
+        QVERIFY(!QcProtocol::decode(encoded(-2, 16.0, 0), QcProtocol::Peer::Server));
+        QVERIFY(!QcProtocol::decode(encoded(1, 0.0, 0), QcProtocol::Peer::Server));
+        QVERIFY(!QcProtocol::decode(encoded(1, QcMsg::SpawnerDisplay::maxRange + 1.0, 0), QcProtocol::Peer::Server));
+        QVERIFY(!QcProtocol::decode(encoded(1, 16.0, QcMsg::SpawnerDisplay::maxSpawned + 1), QcProtocol::Peer::Server));
 
         QcChunkExtras extras;
         extras.setSpawner(display);
-        extras.setSpawner({{18, 30, -5}, 4});
-        extras.setSpawner({{40, 30, 40}, 5});
+        extras.setSpawner({{18, 30, -5}, 4, 0, 16.0, 0});
+        extras.setSpawner({{40, 30, 40}, 5, 0, 16.0, 0});
         QCOMPARE(extras.spawners().size(), 3);
-        extras.setSpawner({{18, 30, -5}, -1});
+        extras.setSpawner({{18, 30, -5}, -1, 0, 16.0, 0});
         QCOMPARE(extras.spawners().size(), 2);
         extras.removeChunk(display.pos.chunk());
         QCOMPARE(extras.spawners().keys(), QList<QcBlockPos>{QcBlockPos(40, 30, 40)});
         extras.chunkArrived(QcBlockPos{40, 30, 40}.chunk());
         QVERIFY(extras.spawners().isEmpty());
+    }
+
+    // After a cycle the clients hear the spawner's new delay, its block's range and the creatures
+    // the cycle brought forth (decision E-1451); a display sent with the chunk names none.
+    void cycleTellsTheDelayAndTheCreatures()
+    {
+        joinArena();
+        placeSpawner();
+        QVERIFY(ticksUntilSpawned(200) > 0);
+        QcTestUtil::pump();
+        QVERIFY(!m_client->spawnerDisplays.isEmpty());
+        const QcMsg::SpawnerDisplay last = m_client->spawnerDisplays.constLast();
+        QCOMPARE(last.pos, spawnerPos());
+        QCOMPARE(last.mob, static_cast<qint32>(zombieType().index()));
+        QCOMPARE(static_cast<qsizetype>(last.spawned), spawned().size());
+        QCOMPARE(last.delay, spawner()->delay);
+        QVERIFY2(last.delay >= 200 && last.delay <= 800, qPrintable(QString::number(last.delay)));
+        QCOMPARE(last.range, 16.0);
+        QCOMPARE(QcSpawnerRules::displayOf(m_server->world(), spawnerPos()).spawned, quint8{0});
     }
 
     // /regenerate gives a dungeon's spawner its kind and the chests their loot again; a spawner set

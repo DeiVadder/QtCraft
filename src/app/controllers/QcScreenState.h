@@ -35,6 +35,9 @@ class QcScreenState : public QObject
     // Where closing the open sub-screen leads (GameController.screens.subScreenReturn): None (the
     // world) from the debug options, else the pause menu.
     Q_PROPERTY(QcScreenState::Overlay subScreenReturn READ subScreenReturn NOTIFY overlayChanged FINAL)
+    // A camera flight shows behind the main menu or the credits (GameController.screens.sceneryShown,
+    // decisions E-1668, E-1669): the world is drawn there and their background lets it through.
+    Q_PROPERTY(bool sceneryShown READ sceneryShown NOTIFY sceneryShownChanged FINAL)
 
 public:
     // What the window shows: the main menu, the loading screen, the world, the error screen (a
@@ -78,6 +81,7 @@ public:
         Brewing,
         Smithing,
         Beacon,
+        Grindstone,
     };
     Q_ENUM(Overlay)
     // How much of the HUD shows behind the screens (GameController.HudShown in QML, decision
@@ -94,8 +98,9 @@ public:
     Q_ENUM(SubScreen)
     // The pages of the settings in the order of their side bar (GameController.SettingsPage in QML,
     // decision E-845): graphics (with the display options), audio, controls (the key table),
-    // controller, interface, texture packs and advanced (with the debug options).
-    enum class SettingsPage { Graphics, Audio, Controls, Controller, Interface, TexturePacks, Advanced, About };
+    // controller, interface, texture packs, advanced (with the debug options), the benchmark
+    // (decision E-1310) and about.
+    enum class SettingsPage { Graphics, Audio, Controls, Controller, Interface, TexturePacks, Advanced, Benchmark, About };
     Q_ENUM(SettingsPage)
 
     explicit QcScreenState(const QcSessionParts &parts, QObject *parent = nullptr);
@@ -103,8 +108,8 @@ public:
     // The name of an overlay on the command line (--overlay): "" for none, else "inventory",
     // "creative", "furnace", "chest", "trade", "pause", "settings", "controls", "gamepad", "debug",
     // "texturepacks", "character", "lan", "chat", "sign", "stonecutter", "display", "audio",
-    // "interface", "admin", "enchanting", "anvil", "advancements", "brewing", "smithing" or
-    // "beacon".
+    // "interface", "admin", "enchanting", "anvil", "advancements", "brewing", "smithing",
+    // "beacon" or "grindstone".
     static QString overlayName(Overlay overlay);
     // The pause menu and the screens it opens (settings, character, LAN, manage server) and the
     // advancements (decision E-924): the world waits behind them, and the window draws at the
@@ -146,6 +151,8 @@ public:
     // The program is still starting: the start screen covers the menu (decision E-943).
     bool starting() const { return m_starting; }
     void setStarting(bool starting);
+    bool sceneryShown() const { return m_sceneryShown; }
+    void setSceneryShown(bool shown);
     // Input reaches the world (set with the phase; a benchmark or a test may set it on its own).
     bool inputEnabled() const { return m_inputEnabled; }
     void setInputEnabled(bool enabled);
@@ -195,6 +202,9 @@ public:
     // The player died (screens close, held keys and buttons are forgotten, the mouse is freed for
     // the death screen) or respawned (the world takes the mouse back).
     void healthChanged(bool dead);
+    // The credits began or ended (decision E-1265): like a death and a respawn for the screens,
+    // but credits that end while the player is dead leave the mouse to the death screen.
+    void creditsChanged(bool shown);
     // The session ended with `reason` (translated, E-094): the disconnect screen, unless the menu
     // is shown already.
     void sessionDisconnected(const QString &reason);
@@ -203,6 +213,7 @@ signals:
     void phaseChanged();
     void statusChanged();
     void startingChanged();
+    void sceneryShownChanged();
     void inputEnabledChanged();
     void overlayChanged();
     // Held keys and the latches built on them are to be forgotten (sent before anything else of a
@@ -221,6 +232,7 @@ private:
     Phase m_phase = Phase::Menu;
     QString m_statusText;
     bool m_starting = true;
+    bool m_sceneryShown = false;
     bool m_inputEnabled = false;
     Overlay m_overlay = Overlay::None;
     // Where closeAdvancements() leads: set each time the advancements open.

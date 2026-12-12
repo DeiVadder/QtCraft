@@ -7,10 +7,15 @@
         {
             "item": "glowstone_dust",
             "count": 2,
-            "maxCount": 4
+            "maxCount": 4,
+            "fortune": {
+                "uniform": 1,
+                "limit": 4
+            }
         }
     ],
     "textures": {
         "all": "glowstone"
-    }
+    },
+    "silkTouch": true
 }

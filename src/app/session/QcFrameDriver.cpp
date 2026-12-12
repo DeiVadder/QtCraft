@@ -6,6 +6,7 @@
 #include "app/controllers/QcHudState.h"
 #include "app/display/QcFrameLimiter.h"
 #include "app/hooks/QcBenchmarkRun.h"
+#include "app/hooks/QcFlightRun.h"
 #include "app/hooks/QcStartupHooks.h"
 #include "app/input/QcGameInput.h"
 #include "app/preview/QcPreviewSource.h"
@@ -22,15 +23,6 @@
 #include "common/physics/QcPhysics.h"
 
 #include <algorithm>
-
-namespace {
-
-QcVec3 lerp(const QcVec3 &a, const QcVec3 &b, double t)
-{
-    return a + (b - a) * t;
-}
-
-} // namespace
 
 QcFrameDriver::QcFrameDriver(QcSessionParts &parts, const Targets &targets, std::function<bool()> playing)
     : m_parts(parts)
@@ -116,10 +108,20 @@ void QcFrameDriver::onFrame()
     m_targets.gamepad.applyFrame(*m_parts.session, frameSeconds, m_targets.input.worldFocused());
 
     const double alpha = std::clamp(static_cast<double>(m_sinceTick.elapsed()) / (QcPhysics::tickDuration * 1000.0), 0.0, 1.0);
-    const QcVec3 feet = lerp(m_parts.session->prediction().previousMotion().position, m_parts.session->playerMotion().position, alpha);
-    const QcVec3 eye = feet + QcVec3{0.0, m_eyeHeight.advance(m_parts.session->prediction().eyeHeight(), frameSeconds), 0.0};
-    // The control interface may switch the view too; the session holds the current mode.
-    const QcCameraMode mode = m_parts.session->isDead() ? QcCameraMode::FirstPerson : m_parts.session->cameraMode();
+    QcVec3 feet = qcLerp(m_parts.session->prediction().previousMotion().position, m_parts.session->playerMotion().position, alpha);
+    // A forced glide lowers the eyes as a real one does (decision E-1345).
+    const double eyeHeight = m_targets.render.forcedPose().eyeHeight(m_parts.session->prediction().eyeHeight());
+    QcVec3 eye = feet + QcVec3{0.0, m_eyeHeight.advance(eyeHeight, frameSeconds), 0.0};
+    // The control interface may switch the view too; the session holds the current mode. The
+    // scenery of the menu and the credits shows the figure from behind (decision E-1668).
+    const QcCameraMode mode = m_targets.flight.camera(m_parts.session->isDead() ? QcCameraMode::FirstPerson : m_parts.session->cameraMode());
+    // A camera flight carries camera and figure along its track (decision E-1294).
+    const std::optional<QcFlightPlayback::View> flight = m_targets.flight.frame(m_parts.session->prediction().flight(), m_parts.session->tickCount(), alpha, mode);
+    if (flight) {
+        feet = flight->feet;
+        eye = flight->sample.eye;
+    }
+    m_targets.render.setFlight(flight);
     m_targets.render.placeCamera(eye, mode, frameSeconds, alpha);
 
     // The animation time first: the entities pick the frames of their animated textures at it.

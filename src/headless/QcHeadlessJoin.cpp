@@ -3,9 +3,9 @@
 
 #include "headless/QcHeadlessJoin.h"
 
-#include "clientcore/network/QcKnownServers.h"
-#include "clientcore/network/QcNetworkClient.h"
 #include "clientcore/session/QcClientSession.h"
+#include "clientcore/session/QcKnownServers.h"
+#include "clientcore/session/QcNetworkClient.h"
 #include "common/auth/QcPlayerKey.h"
 #include "network/QcServerAddress.h"
 #include "worlds/QcContentFingerprint.h"

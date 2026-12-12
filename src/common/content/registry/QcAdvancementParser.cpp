@@ -25,18 +25,18 @@ struct TriggerEntry
     std::initializer_list<QLatin1StringView> conditions;
 };
 
-const std::array<TriggerEntry, 22> &triggerTable()
+const std::array<TriggerEntry, 26> &triggerTable()
 {
     using T = QcAdvancementTrigger;
     using L = QLatin1StringView;
-    static const std::array<TriggerEntry, 22> table{{
+    static const std::array<TriggerEntry, 26> table{{
         {L("impossible"), T::Impossible, {}},
         {L("item_obtained"), T::ItemObtained, {L("item"), L("count")}},
         {L("block_placed"), T::BlockPlaced, {L("block")}},
         {L("block_broken"), T::BlockBroken, {L("block")}},
         {L("item_crafted"), T::ItemCrafted, {L("item")}},
         {L("item_smelted"), T::ItemSmelted, {L("item")}},
-        {L("entity_killed"), T::EntityKilled, {L("entity"), L("projectile")}},
+        {L("entity_killed"), T::EntityKilled, {L("entity"), L("projectile"), L("minDistance")}},
         {L("entity_bred"), T::EntityBred, {L("entity")}},
         {L("entity_tamed"), T::EntityTamed, {L("entity")}},
         {L("location"), T::Location, {L("dimension"), L("biome"), L("structure"), L("minY"), L("maxY")}},
@@ -52,15 +52,19 @@ const std::array<TriggerEntry, 22> &triggerTable()
         {L("beacon_constructed"), T::BeaconConstructed, {L("level")}},
         {L("changed_dimension"), T::ChangedDimension, {L("dimension")}},
         {L("bartered"), T::Bartered, {L("entity"), L("item")}},
+        {L("slide_down_block"), T::SlideDownBlock, {L("block")}},
+        {L("safely_harvest_honey"), T::SafelyHarvestHoney, {L("item"), L("block")}},
+        {L("entered_block"), T::EnteredBlock, {L("block")}},
+        {L("player_hurt_entity"), T::PlayerHurtEntity, {L("entity"), L("projectile")}},
     }};
     return table;
 }
 
 // The structures a location criterion may ask for (decision E-1160): the village's area and the
-// words /locate takes for the great structures of the nether.
+// words /locate takes for the great structures of the nether and the stronghold (decision E-1173).
 const QStringList &structureWords()
 {
-    static const QStringList words{u"village"_s, u"fortress"_s, u"bastion"_s};
+    static const QStringList words{u"village"_s, u"fortress"_s, u"bastion"_s, u"stronghold"_s, u"end_city"_s};
     return words;
 }
 
@@ -106,6 +110,7 @@ QcAdvancementConditions parseConditions(const QJsonObject &json, const TriggerEn
     }
     conditions.count = reader.integer(u"count"_s, 1, 1, 64 * 36);
     conditions.level = reader.integer(u"level"_s, 0, 0, 10000);
+    conditions.minDistance = reader.integer(u"minDistance"_s, 0, 0, 10000);
     return conditions;
 }
 
@@ -239,11 +244,6 @@ std::optional<QcAdvancementTrigger> triggerOf(const QString &text)
     return std::nullopt;
 }
 
-QString triggerName(QcAdvancementTrigger trigger)
-{
-    return entryOf(trigger).name.toString();
-}
-
 QString frameName(QcAdvancementFrame frame)
 {
     switch (frame) {
@@ -276,6 +276,7 @@ QcResult<QcAdvancementDefinition> parseAdvancement(const QJsonObject &json, cons
 
     advancement.parent = reader.name(u"parent"_s, packNamespace);
     advancement.icon = reader.name(u"icon"_s, packNamespace);
+    advancement.tab = reader.name(u"tab"_s, packNamespace);
     advancement.titleKey = reader.string(u"title"_s, QcContentFields::translationKey(u"advancement"_s, advancement.name));
     advancement.descriptionKey = reader.string(u"description"_s, advancement.titleKey + u".description"_s);
     advancement.handbook = parseHandbookLink(packNamespace, reader);
@@ -296,6 +297,30 @@ QcResult<QcAdvancementDefinition> parseAdvancement(const QJsonObject &json, cons
         return qcError(reader.error);
     }
     return advancement;
+}
+
+QcResult<QcAdvancementTab> parseTab(const QJsonObject &json, const QString &packNamespace)
+{
+    QcJsonFieldReader reader{json, u"advancement tab"_s, {}};
+    QcAdvancementTab tab;
+    tab.name = reader.name(u"name"_s, packNamespace);
+    if (tab.name.isEmpty()) {
+        return qcError(reader.ok() ? u"advancement tab: 'name' is required"_s : reader.error);
+    }
+    reader.context = u"advancement tab '%1'"_s.arg(tab.name);
+    tab.icon = reader.name(u"icon"_s, packNamespace);
+    tab.titleKey = reader.string(u"title"_s, QcContentFields::translationKey(u"advancement_tab"_s, tab.name));
+    tab.order = reader.integer(u"order"_s, 0, -QcAdvancementTab::maxOrder, QcAdvancementTab::maxOrder);
+    if (tab.icon.isEmpty()) {
+        reader.fail(u"'icon' is required"_s);
+    }
+    if (tab.name.size() > QcAdvancementTab::maxNameLength || tab.icon.size() > QcAdvancementTab::maxNameLength) {
+        reader.fail(u"names are limited to %1 characters"_s.arg(QcAdvancementTab::maxNameLength));
+    }
+    if (!reader.ok()) {
+        return qcError(reader.error);
+    }
+    return tab;
 }
 
 } // namespace QcAdvancementParser

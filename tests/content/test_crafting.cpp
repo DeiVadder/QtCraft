@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "common/content/registry/QcContentParser.h"
-#include "common/gameplay/QcCrafting.h"
-#include "common/gameplay/QcInventory.h"
-#include "common/gameplay/QcSlotList.h"
+#include "common/inventory/QcCrafting.h"
+#include "common/inventory/QcInventory.h"
+#include "common/inventory/QcSlotList.h"
 #include "fixtures/QcTestUtil.h"
 
 #include <QJsonDocument>
@@ -14,14 +14,9 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
-QJsonObject json(const char *text)
-{
-    return QJsonDocument::fromJson(QByteArray(text)).object();
-}
-
 QcRecipeDefinition recipe(const char *text)
 {
-    const auto parsed = QcContentParser::parseRecipe(json(text), u"t"_s);
+    const auto parsed = QcContentParser::parseRecipe(QcTestUtil::json(text), u"t"_s);
     if (!parsed) {
         QcTestUtil::failCase(QStringLiteral("recipe: %1").arg(parsed.error()));
         return {};

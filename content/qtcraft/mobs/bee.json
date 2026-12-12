@@ -1,0 +1,267 @@
+{
+    "name": "bee",
+    "arthropod": true,
+    "sounds": {
+        "ambient": "mob.bee.ambient",
+        "hurt": "mob.bee.hurt",
+        "death": "mob.bee.death"
+    },
+    "health": 10,
+    "width": 0.7,
+    "height": 0.6,
+    "walkSpeed": 2.0,
+    "chaseSpeed": 3.0,
+    "hostile": false,
+    "ai": "bee",
+    "attackDamage": 2,
+    "attackRange": 1.0,
+    "attackCooldown": 1.0,
+    "sightRange": 16,
+    "packRange": 48,
+    "blowEffects": [
+        {
+            "effect": "poison",
+            "seconds": 10,
+            "level": 1
+        }
+    ],
+    "hover": {
+        "height": 1.2,
+        "bob": 0.1,
+        "maxHeight": 8.0,
+        "turnSpeed": 360,
+        "climbSpeed": 2.0
+    },
+    "breeding": {
+        "food": [
+            "dandelion",
+            "poppy",
+            "blue_orchid",
+            "allium",
+            "orange_tulip",
+            "pink_tulip",
+            "oxeye_daisy",
+            "cornflower",
+            "lily_of_the_valley"
+        ]
+    },
+    "spawn": {
+        "weight": 0
+    },
+    "experience": [
+        1,
+        3
+    ],
+    "model": [
+        {
+            "from": [
+                -0.22,
+                0.1,
+                -0.31
+            ],
+            "to": [
+                0.22,
+                0.54,
+                0.31
+            ],
+            "texture": "bee_body"
+        },
+        {
+            "from": [
+                -0.225,
+                0.095,
+                -0.08
+            ],
+            "to": [
+                0.225,
+                0.545,
+                0.0
+            ],
+            "texture": "bee_stripe"
+        },
+        {
+            "from": [
+                -0.225,
+                0.095,
+                0.1
+            ],
+            "to": [
+                0.225,
+                0.545,
+                0.18
+            ],
+            "texture": "bee_stripe"
+        },
+        {
+            "from": [
+                -0.17,
+                0.36,
+                -0.316
+            ],
+            "to": [
+                -0.06,
+                0.48,
+                -0.31
+            ],
+            "texture": "bee_eye"
+        },
+        {
+            "from": [
+                0.06,
+                0.36,
+                -0.316
+            ],
+            "to": [
+                0.17,
+                0.48,
+                -0.31
+            ],
+            "texture": "bee_eye"
+        },
+        {
+            "from": [
+                -0.12,
+                0.48,
+                -0.42
+            ],
+            "to": [
+                -0.1,
+                0.5,
+                -0.31
+            ],
+            "texture": "bee_stripe"
+        },
+        {
+            "from": [
+                0.1,
+                0.48,
+                -0.42
+            ],
+            "to": [
+                0.12,
+                0.5,
+                -0.31
+            ],
+            "texture": "bee_stripe"
+        },
+        {
+            "from": [
+                -0.02,
+                0.24,
+                0.31
+            ],
+            "to": [
+                0.02,
+                0.28,
+                0.38
+            ],
+            "texture": "bee_stripe"
+        },
+        {
+            "from": [
+                -0.36,
+                0.54,
+                -0.12
+            ],
+            "to": [
+                -0.04,
+                0.55,
+                0.08
+            ],
+            "texture": "bee_wing"
+        },
+        {
+            "from": [
+                0.04,
+                0.54,
+                -0.12
+            ],
+            "to": [
+                0.36,
+                0.55,
+                0.08
+            ],
+            "texture": "bee_wing"
+        },
+        {
+            "from": [
+                -0.18,
+                0.04,
+                -0.18
+            ],
+            "to": [
+                -0.14,
+                0.1,
+                -0.14
+            ],
+            "texture": "bee_stripe"
+        },
+        {
+            "from": [
+                0.14,
+                0.04,
+                -0.18
+            ],
+            "to": [
+                0.18,
+                0.1,
+                -0.14
+            ],
+            "texture": "bee_stripe"
+        },
+        {
+            "from": [
+                -0.18,
+                0.04,
+                0.06
+            ],
+            "to": [
+                -0.14,
+                0.1,
+                0.1
+            ],
+            "texture": "bee_stripe"
+        },
+        {
+            "from": [
+                0.14,
+                0.04,
+                0.06
+            ],
+            "to": [
+                0.18,
+                0.1,
+                0.1
+            ],
+            "texture": "bee_stripe"
+        },
+        {
+            "from": [
+                -0.16,
+                0.02,
+                -0.2
+            ],
+            "to": [
+                0.16,
+                0.1,
+                0.12
+            ],
+            "texture": "bee_pollen",
+            "saddled": true
+        },
+        {
+            "from": [
+                -0.232,
+                0.088,
+                -0.313
+            ],
+            "to": [
+                0.232,
+                0.548,
+                0.313
+            ],
+            "texture": "bee_pollen",
+            "saddled": true
+        }
+    ]
+}

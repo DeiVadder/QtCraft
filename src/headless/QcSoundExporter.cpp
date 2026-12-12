@@ -39,8 +39,8 @@ namespace {
            << quint16{16};
     stream.writeRawData("data", 4);
     stream << dataBytes;
-    for (const float sample : buffer.samples) {
-        stream << static_cast<qint16>(std::lround(std::clamp(sample, -1.0f, 1.0f) * 32767.0f));
+    for (const qint16 sample : buffer.samples) {
+        stream << sample;
     }
 
     if (!file.commit()) {
@@ -52,8 +52,8 @@ namespace {
 QString describe(const QString &name, const QcSampleBuffer &buffer)
 {
     float peak = 0.0f;
-    for (const float sample : buffer.samples) {
-        peak = std::max(peak, std::abs(sample));
+    for (const float level : buffer.levels()) {
+        peak = std::max(peak, std::abs(level));
     }
     return u"%1 %2 s peak %3"_s.arg(name).arg(buffer.seconds(), 0, 'f', 3).arg(peak, 0, 'f', 3);
 }

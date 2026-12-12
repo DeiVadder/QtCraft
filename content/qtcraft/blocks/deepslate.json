@@ -1,0 +1,19 @@
+{
+    "name": "deepslate",
+    "sound": "deepslate",
+    "hardness": 3.0,
+    "blastResistance": 6.0,
+    "tool": "pickaxe",
+    "toolLevel": 1,
+    "drops": [
+        {
+            "item": "cobbled_deepslate"
+        }
+    ],
+    "textures": {
+        "side": "deepslate",
+        "top": "deepslate_top",
+        "bottom": "deepslate_top"
+    },
+    "silkTouch": true
+}

@@ -10,9 +10,10 @@
 #include "common/content/items/QcHoldParser.h"
 #include "common/content/items/QcHoldSerializer.h"
 #include "common/content/items/QcItemParser.h"
-#include "common/content/loader/QcBaseContent.h"
-#include "common/content/loader/QcContentPackLoader.h"
+#include "common/content/registry/QcBaseContent.h"
+#include "common/content/registry/QcContentPackLoader.h"
 #include "common/content/registry/QcContentRegistry.h"
+#include "fixtures/QcTestFiles.h"
 
 #include <QBuffer>
 #include <QDir>
@@ -27,14 +28,6 @@
 using namespace Qt::StringLiterals;
 
 namespace {
-
-void writeFile(const QString &path, const QByteArray &content)
-{
-    QDir().mkpath(QFileInfo(path).path());
-    QFile file(path);
-    QVERIFY(file.open(QIODevice::WriteOnly));
-    file.write(content);
-}
 
 QcResult<QcItemDefinition> parseItem(const QByteArray &json)
 {
@@ -240,10 +233,10 @@ private slots:
     {
         QTemporaryDir root;
         const QString pack = QDir(root.path()).filePath(u"holdmod"_s);
-        writeFile(QDir(pack).filePath(u"pack.json"_s), R"({"id": "holdmod", "version": "1.0.0"})");
+        QcTestFiles::writeFile(QDir(pack).filePath(u"pack.json"_s), R"({"id": "holdmod", "version": "1.0.0"})");
         // The tool category gets a smaller first-person size; everything else stays.
-        writeFile(QDir(pack).filePath(u"held.json"_s), R"({"categories": {"tool": {"firstPerson": {"scale": 0.3}}}})");
-        writeFile(QDir(pack).filePath(u"items/wand.json"_s), R"({"name": "wand", "hold": {"category": "tool", "firstPerson": {"rotate": [0, 0, 10]}}})");
+        QcTestFiles::writeFile(QDir(pack).filePath(u"held.json"_s), R"({"categories": {"tool": {"firstPerson": {"scale": 0.3}}}})");
+        QcTestFiles::writeFile(QDir(pack).filePath(u"items/wand.json"_s), R"({"name": "wand", "hold": {"category": "tool", "firstPerson": {"rotate": [0, 0, 10]}}})");
 
         QcContentRegistry content;
         QVERIFY(QcBaseContent::loadInto(content));

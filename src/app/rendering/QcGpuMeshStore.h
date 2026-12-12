@@ -8,8 +8,8 @@
 #include "app/rendering/QcSectionLightPool.h"
 #include "clientcore/entitymeshes/QcEntityMesh.h"
 #include "clientcore/meshing/QcChunkMesh.h"
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcVec3.h"
 
 #include <QList>
 #include <QVector3D>
@@ -42,14 +42,17 @@ struct QcGpuBuffers
     std::unique_ptr<QRhiBuffer> vertices;
     std::unique_ptr<QRhiBuffer> indices;
     quint32 indexCount = 0;
+    // The mesh's glint (QcEntityMesh::glintIndices, decision E-1270): that many indices after the
+    // first indexCount in the same index buffer; 0 for none.
+    quint32 glintCount = 0;
     QRhiCommandBuffer::IndexFormat indexFormat = QRhiCommandBuffer::IndexUInt32;
     // The uploaded mesh's origin (QcEntityMesh::origin), the vertices being relative to it.
     QcVec3 origin;
     quint64 bytes() const { return (vertices ? vertices->size() : 0) + (indices ? indices->size() : 0); }
     QcGpuList list() const { return {vertices.get(), indices.get(), 0, 0, indexCount, indexFormat}; }
 
-    // Uploads an entity mesh into dynamic buffers that grow on demand and are reused every frame;
-    // nothing to draw without a mesh. The bytes uploaded.
+    // Uploads an entity mesh into dynamic buffers that grow on demand and are reused every frame,
+    // its glint indices after its own ones; nothing to draw without a mesh. The bytes uploaded.
     [[nodiscard]] quint32 uploadDynamic(QRhi *rhi, QRhiResourceUpdateBatch *updates, const QcEntityMesh *mesh);
 };
 
@@ -63,6 +66,8 @@ struct QcGpuMesh
     QcGpuList cutout;
     QcGpuList translucent;
     QcGpuList water;
+    // Faces of the End's portals, drawn opaque with the star shader (decision E-1545).
+    QcGpuList portal;
     // Faces towards the void below the world, drawn only from below y = 0 (QcChunkMesh).
     QcGpuList underside;
     // Water and other translucent faces in the mesher's order (QcChunkMesh::translucentRuns).
@@ -83,7 +88,7 @@ struct QcGpuMesh
     bool isDrawable(bool belowWorld) const
     {
         return opaque.indexCount > 0 || cutout.indexCount > 0 || translucent.indexCount > 0 || water.indexCount > 0
-               || (belowWorld && underside.indexCount > 0);
+               || portal.indexCount > 0 || (belowWorld && underside.indexCount > 0);
     }
 };
 

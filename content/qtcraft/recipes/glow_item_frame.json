@@ -1,0 +1,11 @@
+{
+    "name": "glow_item_frame",
+    "type": "shapeless",
+    "ingredients": [
+        "item_frame",
+        "glow_ink_sac"
+    ],
+    "result": {
+        "item": "glow_item_frame"
+    }
+}

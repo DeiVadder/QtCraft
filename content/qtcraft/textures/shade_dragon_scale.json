@@ -1,0 +1,34 @@
+{
+    "name": "shade_dragon_scale",
+    "pattern": "emblem",
+    "primary": "#34333b",
+    "variation": 0.1,
+    "seed": 9111,
+    "palette": {
+        "d": "#1f1e24",
+        "h": "#4a4952"
+    },
+    "bitmap": [
+        ".h...h...h...h..",
+        "................",
+        "d..dd..dd..dd..d",
+        ".dd..dd..dd..dd.",
+        "...h...h...h...h",
+        "................",
+        ".dd..dd..dd..dd.",
+        "d..dd..dd..dd..d",
+        ".h...h...h...h..",
+        "................",
+        "d..dd..dd..dd..d",
+        ".dd..dd..dd..dd.",
+        "...h...h...h...h",
+        "................",
+        ".dd..dd..dd..dd.",
+        "d..dd..dd..dd..d"
+    ],
+    "material": {
+        "smoothness": 0.45,
+        "bump": 1.2,
+        "porosity": 0.1
+    }
+}

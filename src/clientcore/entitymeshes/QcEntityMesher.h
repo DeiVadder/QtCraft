@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/core/QcAabb.h"
+#include "common/geometry/QcAabb.h"
 
 #include "clientcore/entitymeshes/QcEntityMesh.h"
 #include "clientcore/entitymeshes/QcSpriteShape.h"
@@ -93,6 +93,11 @@ struct ItemLook
     /*! The shape the grip is taken from, if not \c {shape}: a draw stage is held where the resting
         sprite is, so the bow does not shift in the hand from stage to stage. */
     std::shared_ptr<const QcSpriteShape> gripShape;
+    /*! It shimmers like an enchanted item (decision E-1270): its triangles also go to
+        QcEntityMesh::glintIndices. QcFigureLook::item sets it for an item that always glints
+        (QcItemDefinition::glint); for an enchanted one the caller sets it from the stack it draws
+        (QcFigureLook::glinting). */
+    bool glint = false;
 };
 
 /*! \brief What a skeleton model looks like: the model, an outfit, an optional hair style and
@@ -126,13 +131,19 @@ struct ModelLook
     Armour layers and parts are attachments (QcArmourLook, decision E-235); anything else worn on
     the body can use them too. \c {front}, when set, textures the face looking forward (-Z)
     instead of \c {texture}. Attachments on a bone the model lacks follow the whole body.
-    \qcfields */
+    \c {glint} lets the box shimmer like an enchanted item (decision E-1270): the piece of armour
+    it belongs to is enchanted. A wing (decision E-1344, \c {wing} 1 on the +X side of the back, -1
+    on the other, 0 for any other box) turns about \c {hinge} by BodyPose::wings, mirrored on the
+    -X side. \qcfields */
 struct Attachment
 {
     QcBoneRole bone = QcBoneRole::Body;
     QcAabb box;
     QString texture;
-    QString front;
+    QString front = {}; // NOLINT(readability-redundant-member-init): keeps aggregate initialisation warning-free
+    bool glint = false;
+    int wing = 0;
+    QcVec3 hinge = {}; // NOLINT(readability-redundant-member-init): keeps aggregate initialisation warning-free
 };
 
 /*! Returns the bit of bone \a role in Figure::hiddenBones. */
@@ -228,8 +239,13 @@ struct HandView
     creature that swims in pulses (decision E-974, QcSwimmerPose) opens its tentacles
     (QcMobPart::tentacle) by \c {spread} degrees and tilts by \c {tilt} degrees (its top
     forwards along its yaw) about the point \c {tiltHeight} metres above its feet. Parts with a
-    QcMobPart::spin stand where the animation clock \c {seconds} turned them (decision E-1056);
-    QcMobPart::armour parts are drawn only while \c {armoured} (decision E-1126).
+    QcMobPart::spin stand where the animation clock \c {seconds} turned them (decision E-1056),
+    parts on a joint (QcMobPart::joint) where \c {joints} (the creature's QcMobDefinition::joints,
+    not owned; null for none) carry them, moved by that clock, how far the creature has settled
+    on its perch (\c {perched}, 0..1) and how far its jaw is open (\c {gape}, 0..1; decision
+    E-1237);
+    QcMobPart::armour parts are drawn only while \c {armoured} (decision E-1126); QcMobPart::lift
+    parts rise by their lift times \c {opened}, how far the shell is open (0..1, decision E-1211).
     \qcfields */
 struct PartLook
 {
@@ -244,6 +260,10 @@ struct PartLook
     double spread = 0.0;
     double seconds = 0.0;
     bool armoured = false;
+    double opened = 0.0;
+    const QList<QcMobJoint> *joints = nullptr;
+    double perched = 0.0;
+    double gape = 0.0;
 };
 
 /*! Appends to \a mesh the static boxes \a parts of a mob definition at \a placement, facing

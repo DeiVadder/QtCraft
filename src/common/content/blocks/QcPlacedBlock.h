@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/content/blocks/QcBlockDefinition.h"
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 
 /*! \brief A block state at a cell: one block a plan, a rule or a server system places or changes
     (decision E-975). Protocol messages keep their own types. */

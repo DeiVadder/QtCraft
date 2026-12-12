@@ -4,6 +4,7 @@
 #include "server/spawners/QcSpawners.h"
 
 #include <algorithm>
+#include <utility>
 
 QcSpawners::QcSpawners(const QcContentRegistry &content)
 {
@@ -51,32 +52,6 @@ void QcSpawners::noteChunk(QcChunkPos pos, const QcChunk &chunk, quint32 section
     }
 }
 
-void QcSpawners::forgetChunk(QcChunkPos pos)
-{
-    const QList<QcBlockPos> positions = m_byChunk.take(pos);
-    for (const QcBlockPos &at : positions) {
-        m_entries.remove(at);
-    }
-}
-
-QList<QcSpawners::Entry> QcSpawners::savedOf(QcChunkPos pos) const
-{
-    QList<QcBlockPos> positions = m_byChunk.value(pos);
-    std::ranges::sort(positions);
-    QList<Entry> entries;
-    entries.reserve(positions.size());
-    for (const QcBlockPos &at : std::as_const(positions)) {
-        entries.append(m_entries.value(at));
-    }
-    return entries;
-}
-
-QList<QcSpawners::Entry> QcSpawners::takeChunk(QcChunkPos pos)
-{
-    QList<Entry> entries = savedOf(pos);
-    forgetChunk(pos);
-    return entries;
-}
 
 void QcSpawners::restore(const QList<Entry> &entries, const QcChunk &chunk)
 {
@@ -89,8 +64,8 @@ void QcSpawners::restore(const QList<Entry> &entries, const QcChunk &chunk)
 
 bool QcSpawners::set(const Entry &entry)
 {
-    const auto it = m_entries.find(entry.pos);
-    if (it == m_entries.end()) {
+    Entry *it = m_entries.find(entry.pos);
+    if (!it) {
         return false;
     }
     // Clients see only the kind.
@@ -102,60 +77,26 @@ bool QcSpawners::set(const Entry &entry)
     return true;
 }
 
-const QcSpawners::Entry *QcSpawners::at(QcBlockPos pos) const
-{
-    const auto it = m_entries.constFind(pos);
-    return it != m_entries.cend() ? &*it : nullptr;
-}
-
-QcSpawners::Entry *QcSpawners::at(QcBlockPos pos)
-{
-    const auto it = m_entries.find(pos);
-    return it != m_entries.end() ? &*it : nullptr;
-}
-
-QList<QcBlockPos> QcSpawners::positions() const
-{
-    QList<QcBlockPos> positions = m_entries.keys();
-    std::ranges::sort(positions);
-    return positions;
-}
-
 QList<QcBlockPos> QcSpawners::takeChanges()
 {
-    QList<QcBlockPos> changes = std::move(m_changes);
-    m_changes.clear();
-    std::ranges::sort(changes);
-    const auto [first, last] = std::ranges::unique(changes);
-    changes.erase(first, last);
-    return changes;
+    return qcSortedUnique(std::exchange(m_changes, {}));
 }
 
 void QcSpawners::clear()
 {
     m_entries.clear();
-    m_byChunk.clear();
     m_changes.clear();
 }
 
 void QcSpawners::add(const Entry &entry)
 {
     m_entries.insert(entry.pos, entry);
-    m_byChunk[entry.pos.chunk()].append(entry.pos);
     m_changes.append(entry.pos);
 }
 
 void QcSpawners::remove(QcBlockPos pos)
 {
-    if (!m_entries.remove(pos)) {
-        return;
+    if (m_entries.remove(pos)) {
+        m_changes.append(pos);
     }
-    const auto chunk = m_byChunk.find(pos.chunk());
-    if (chunk != m_byChunk.end()) {
-        chunk->removeOne(pos);
-        if (chunk->isEmpty()) {
-            m_byChunk.erase(chunk);
-        }
-    }
-    m_changes.append(pos);
 }

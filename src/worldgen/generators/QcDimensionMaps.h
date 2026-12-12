@@ -17,7 +17,8 @@ struct QcDimensionDefinition;
 
 /*! \brief Which map a dimension gets in the map preview of a new world (decision E-1078): a small
     table from the type of a dimension's generator to its kind of map, the overworld's map for
-    terrain and the map under a roof for the nether's generator. A mod's dimension of one of these
+    terrain, the map under a roof for the nether's generator and the islands seen from above for
+    the end's (decision E-1185). A mod's dimension of one of these
     types has its map; one of another type (flat, void) or with options the server refuses has
     none and stays out of the switch. */
 namespace QcDimensionMaps {

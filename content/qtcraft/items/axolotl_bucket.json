@@ -1,0 +1,8 @@
+{
+    "name": "axolotl_bucket",
+    "maxStack": 1,
+    "places": "water",
+    "emptiesTo": "bucket",
+    "releases": "axolotl",
+    "dispense": "place_liquid"
+}

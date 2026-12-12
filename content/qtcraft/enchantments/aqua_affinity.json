@@ -1,0 +1,12 @@
+{
+    "name": "aqua_affinity",
+    "effect": "aqua_affinity",
+    "maxLevel": 1,
+    "weight": 2,
+    "items": [
+        "armour_head"
+    ],
+    "minPower": 1,
+    "powerPerLevel": 0,
+    "powerSpread": 40
+}

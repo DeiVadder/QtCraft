@@ -1,0 +1,8 @@
+{
+    "name": "shellward_eye",
+    "pattern": "speckle",
+    "primary": "#4fe0d0",
+    "secondary": "#1f8a80",
+    "variation": 0.05,
+    "seed": 9307
+}

@@ -1,0 +1,4621 @@
+{
+    "name": "shade_dragon",
+    "sounds": {
+        "ambient": "mob.shade_dragon.ambient",
+        "hurt": "mob.shade_dragon.hurt",
+        "death": "mob.shade_dragon.death",
+        "flap": "mob.shade_dragon.flap"
+    },
+    "health": 200,
+    "width": 16.0,
+    "height": 8.0,
+    "walkSpeed": 0.0,
+    "chaseSpeed": 0.0,
+    "hostile": true,
+    "flying": true,
+    "ai": "dragon",
+    "fireImmune": true,
+    "breathesUnderWater": true,
+    "immuneToAllEffects": true,
+    "effectExceptions": [
+        "invisibility",
+        "instant_damage",
+        "instant_health"
+    ],
+    "attackDamage": 0,
+    "attackRange": 0.5,
+    "attackCooldown": 1.0,
+    "sightRange": 64,
+    "dragon": {
+        "fireball": "shade_flame",
+        "fireballSpeed": 20,
+        "fireballRange": 64,
+        "breath": "shade_breath_perched",
+        "flames": 4,
+        "crystalReach": 32,
+        "crystalHeal": 2,
+        "crystalHurt": 10,
+        "partShare": 0.25,
+        "perchedShare": 0.25,
+        "headDamage": 10,
+        "wingDamage": 5,
+        "wingPush": 20,
+        "roarSound": "mob.shade_dragon.roar",
+        "crystals": "shade_crystal",
+        "experience": 12000,
+        "laterExperience": 500,
+        "deathSeconds": 10,
+        "deathRise": 2.0,
+        "exitPortal": "end_portal",
+        "egg": "shade_egg",
+        "gateway": "end_gateway",
+        "spares": ["bedrock", "end_stone", "obsidian", "crying_obsidian", "iron_bars", "end_portal", "end_portal_frame",
+                   "soul_anchor", "fire", "soul_fire"]
+    },
+    "hitboxes": [
+        {
+            "at": [
+                0.0,
+                2.4,
+                -7.0
+            ],
+            "width": 1.0,
+            "height": 1.0,
+            "breaks": true,
+            "weak": true,
+            "touch": "bite"
+        },
+        {
+            "at": [
+                0.0,
+                1.6,
+                -5.0
+            ],
+            "width": 3.0,
+            "height": 3.0,
+            "breaks": true,
+            "touch": "bite"
+        },
+        {
+            "at": [
+                0.0,
+                0.0,
+                0.5
+            ],
+            "width": 5.0,
+            "height": 3.0,
+            "breaks": true
+        },
+        {
+            "at": [
+                -4.5,
+                2.0,
+                0.5
+            ],
+            "width": 4.0,
+            "height": 2.0,
+            "touch": "buffet"
+        },
+        {
+            "at": [
+                4.5,
+                2.0,
+                0.5
+            ],
+            "width": 4.0,
+            "height": 2.0,
+            "touch": "buffet"
+        },
+        {
+            "at": [
+                0.0,
+                1.5,
+                3.5
+            ],
+            "width": 2.0,
+            "height": 2.0
+        },
+        {
+            "at": [
+                0.0,
+                1.5,
+                5.5
+            ],
+            "width": 2.0,
+            "height": 2.0
+        },
+        {
+            "at": [
+                0.0,
+                1.5,
+                7.5
+            ],
+            "width": 2.0,
+            "height": 2.0
+        }
+    ],
+    "bossBar": {
+        "colour": "pink",
+        "range": 192,
+        "music": true,
+        "around": [
+            0,
+            128,
+            0
+        ]
+    },
+    "spawn": {
+        "weight": 0
+    },
+    "joints": [
+        {
+            "name": "waist",
+            "pivot": [
+                0.0,
+                2.4,
+                -0.5
+            ],
+            "perched": [
+                4.0,
+                0.0,
+                0.0
+            ],
+            "wave": [
+                0.0,
+                1.0,
+                0.0
+            ],
+            "phase": 0.05,
+            "perchedWave": 0.4
+        },
+        {
+            "name": "hips",
+            "parent": "waist",
+            "pivot": [
+                0.0,
+                2.45,
+                1.1
+            ],
+            "perched": [
+                4.0,
+                0.0,
+                0.0
+            ],
+            "wave": [
+                0.0,
+                1.5,
+                0.0
+            ],
+            "phase": 0.1,
+            "perchedWave": 0.4
+        },
+        {
+            "name": "neck1",
+            "pivot": [
+                0.0,
+                2.85,
+                -2.45
+            ],
+            "flight": [
+                16.0,
+                0.0,
+                0.0
+            ],
+            "perched": [
+                22.0,
+                0.0,
+                0.0
+            ],
+            "wave": [
+                2.5,
+                2.5,
+                0.0
+            ],
+            "perchedWave": 0.6
+        },
+        {
+            "name": "neck2",
+            "parent": "neck1",
+            "pivot": [
+                0.0,
+                2.85,
+                -3.17
+            ],
+            "flight": [
+                8.0,
+                0.0,
+                0.0
+            ],
+            "perched": [
+                8.0,
+                0.0,
+                0.0
+            ],
+            "wave": [
+                2.5,
+                2.5,
+                0.0
+            ],
+            "phase": 0.06,
+            "perchedWave": 0.6
+        },
+        {
+            "name": "neck3",
+            "parent": "neck2",
+            "pivot": [
+                0.0,
+                2.85,
+                -3.89
+            ],
+            "perched": [
+                -6.0,
+                0.0,
+                0.0
+            ],
+            "wave": [
+                2.5,
+                2.5,
+                0.0
+            ],
+            "phase": 0.12,
+            "perchedWave": 0.6
+        },
+        {
+            "name": "neck4",
+            "parent": "neck3",
+            "pivot": [
+                0.0,
+                2.85,
+                -4.61
+            ],
+            "flight": [
+                -8.0,
+                0.0,
+                0.0
+            ],
+            "perched": [
+                -14.0,
+                0.0,
+                0.0
+            ],
+            "wave": [
+                2.5,
+                2.5,
+                0.0
+            ],
+            "phase": 0.18,
+            "perchedWave": 0.6
+        },
+        {
+            "name": "neck5",
+            "parent": "neck4",
+            "pivot": [
+                0.0,
+                2.85,
+                -5.33
+            ],
+            "flight": [
+                -10.0,
+                0.0,
+                0.0
+            ],
+            "perched": [
+                -18.0,
+                0.0,
+                0.0
+            ],
+            "wave": [
+                2.5,
+                2.5,
+                0.0
+            ],
+            "phase": 0.24,
+            "perchedWave": 0.6
+        },
+        {
+            "name": "head",
+            "parent": "neck5",
+            "pivot": [
+                0.0,
+                2.85,
+                -6.05
+            ],
+            "flight": [
+                -6.0,
+                0.0,
+                0.0
+            ],
+            "perched": [
+                -12.0,
+                0.0,
+                0.0
+            ],
+            "gape": [
+                8.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "name": "hornR",
+            "parent": "head",
+            "pivot": [
+                0.36,
+                3.3,
+                -6.15
+            ],
+            "rest": [
+                -24.0,
+                -14.0,
+                0.0
+            ]
+        },
+        {
+            "name": "hornL",
+            "parent": "head",
+            "pivot": [
+                -0.36,
+                3.3,
+                -6.15
+            ],
+            "rest": [
+                -24.0,
+                14.0,
+                0.0
+            ]
+        },
+        {
+            "name": "jaw",
+            "parent": "head",
+            "pivot": [
+                0.0,
+                2.56,
+                -6.25
+            ],
+            "gape": [
+                -30.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "name": "tail1",
+            "parent": "hips",
+            "pivot": [
+                0.0,
+                2.5,
+                2.55
+            ],
+            "flight": [
+                10.0,
+                0.0,
+                0.0
+            ],
+            "perched": [
+                22.0,
+                0.0,
+                0.0
+            ],
+            "wave": [
+                1.2,
+                4.5,
+                0.0
+            ],
+            "phase": 0.15,
+            "perchedWave": 0.5
+        },
+        {
+            "name": "tail2",
+            "parent": "tail1",
+            "pivot": [
+                0.0,
+                2.5,
+                2.98
+            ],
+            "flight": [
+                -1.5,
+                0.0,
+                0.0
+            ],
+            "perched": [
+                14.0,
+                0.0,
+                0.0
+            ],
+            "wave": [
+                1.2,
+                4.5,
+                0.0
+            ],
+            "phase": 0.22,
+            "perchedWave": 0.5
+        },
+        {
+            "name": "tail3",
+            "parent": "tail2",
+            "pivot": [
+                0.0,
+                2.5,
+                3.41
+            ],
+            "flight": [
+                -1.5,
+                0.0,
+                0.0
+            ],
+            "perched": [
+                8.0,
+                0.0,
+                0.0
+            ],
+            "wave": [
+                1.2,
+                4.5,
+                0.0
+            ],
+            "phase": 0.29,
+            "perchedWave": 0.5
+        },
+        {
+            "name": "tail4",
+            "parent": "tail3",
+            "pivot": [
+                0.0,
+                2.5,
+                3.84
+            ],
+            "flight": [
+                -1.5,
+                0.0,
+                0.0
+            ],
+            "wave": [
+                1.2,
+                4.5,
+                0.0
+            ],
+            "phase": 0.36,
+            "perchedWave": 0.5
+        },
+        {
+            "name": "tail5",
+            "parent": "tail4",
+            "pivot": [
+                0.0,
+                2.5,
+                4.27
+            ],
+            "flight": [
+                -1.5,
+                0.0,
+                0.0
+            ],
+            "perched": [
+                -12.0,
+                0.0,
+                0.0
+            ],
+            "wave": [
+                1.2,
+                4.5,
+                0.0
+            ],
+            "phase": 0.43,
+            "perchedWave": 0.5
+        },
+        {
+            "name": "tail6",
+            "parent": "tail5",
+            "pivot": [
+                0.0,
+                2.5,
+                4.7
+            ],
+            "flight": [
+                -1.5,
+                0.0,
+                0.0
+            ],
+            "perched": [
+                -12.0,
+                0.0,
+                0.0
+            ],
+            "wave": [
+                1.2,
+                4.5,
+                0.0
+            ],
+            "phase": 0.5,
+            "perchedWave": 0.5
+        },
+        {
+            "name": "tail7",
+            "parent": "tail6",
+            "pivot": [
+                0.0,
+                2.5,
+                5.13
+            ],
+            "flight": [
+                1.0,
+                0.0,
+                0.0
+            ],
+            "perched": [
+                -12.0,
+                0.0,
+                0.0
+            ],
+            "wave": [
+                1.2,
+                4.5,
+                0.0
+            ],
+            "phase": 0.57,
+            "perchedWave": 0.5
+        },
+        {
+            "name": "tail8",
+            "parent": "tail7",
+            "pivot": [
+                0.0,
+                2.5,
+                5.56
+            ],
+            "flight": [
+                1.0,
+                0.0,
+                0.0
+            ],
+            "perched": [
+                -6.0,
+                0.0,
+                0.0
+            ],
+            "wave": [
+                1.2,
+                4.5,
+                0.0
+            ],
+            "phase": 0.64,
+            "perchedWave": 0.5
+        },
+        {
+            "name": "tail9",
+            "parent": "tail8",
+            "pivot": [
+                0.0,
+                2.5,
+                5.99
+            ],
+            "flight": [
+                1.0,
+                0.0,
+                0.0
+            ],
+            "wave": [
+                1.2,
+                4.5,
+                0.0
+            ],
+            "phase": 0.71,
+            "perchedWave": 0.5
+        },
+        {
+            "name": "tail10",
+            "parent": "tail9",
+            "pivot": [
+                0.0,
+                2.5,
+                6.42
+            ],
+            "flight": [
+                1.0,
+                0.0,
+                0.0
+            ],
+            "perched": [
+                -4.0,
+                0.0,
+                0.0
+            ],
+            "wave": [
+                1.2,
+                4.5,
+                0.0
+            ],
+            "phase": 0.78,
+            "perchedWave": 0.5
+        },
+        {
+            "name": "tail11",
+            "parent": "tail10",
+            "pivot": [
+                0.0,
+                2.5,
+                6.85
+            ],
+            "flight": [
+                1.0,
+                0.0,
+                0.0
+            ],
+            "perched": [
+                -6.0,
+                0.0,
+                0.0
+            ],
+            "wave": [
+                1.2,
+                4.5,
+                0.0
+            ],
+            "phase": 0.85,
+            "perchedWave": 0.5
+        },
+        {
+            "name": "tail12",
+            "parent": "tail11",
+            "pivot": [
+                0.0,
+                2.5,
+                7.28
+            ],
+            "flight": [
+                1.0,
+                0.0,
+                0.0
+            ],
+            "perched": [
+                -6.0,
+                0.0,
+                0.0
+            ],
+            "wave": [
+                1.2,
+                4.5,
+                0.0
+            ],
+            "phase": 0.92,
+            "perchedWave": 0.5
+        },
+        {
+            "name": "frontR",
+            "pivot": [
+                1.0,
+                2.05,
+                -1.8
+            ],
+            "rest": [
+                14.0,
+                0.0,
+                0.0
+            ],
+            "flight": [
+                -50.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "name": "frontRKnee",
+            "parent": "frontR",
+            "pivot": [
+                1.0,
+                0.89,
+                -1.8
+            ],
+            "rest": [
+                -38.0,
+                0.0,
+                0.0
+            ],
+            "flight": [
+                85.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "name": "frontRFoot",
+            "parent": "frontRKnee",
+            "pivot": [
+                1.0,
+                0.17,
+                -1.8
+            ],
+            "rest": [
+                24.0,
+                0.0,
+                0.0
+            ],
+            "flight": [
+                30.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "name": "hindR",
+            "parent": "hips",
+            "pivot": [
+                1.02,
+                2.53,
+                1.85
+            ],
+            "rest": [
+                22.0,
+                0.0,
+                0.0
+            ],
+            "flight": [
+                -62.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "name": "hindRKnee",
+            "parent": "hindR",
+            "pivot": [
+                1.02,
+                1.375,
+                1.85
+            ],
+            "rest": [
+                -50.0,
+                0.0,
+                0.0
+            ],
+            "flight": [
+                70.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "name": "hindRFoot",
+            "parent": "hindRKnee",
+            "pivot": [
+                1.02,
+                0.385,
+                1.85
+            ],
+            "rest": [
+                28.0,
+                0.0,
+                0.0
+            ],
+            "flight": [
+                30.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "name": "frontL",
+            "pivot": [
+                -1.0,
+                2.05,
+                -1.8
+            ],
+            "rest": [
+                14.0,
+                0.0,
+                0.0
+            ],
+            "flight": [
+                -50.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "name": "frontLKnee",
+            "parent": "frontL",
+            "pivot": [
+                -1.0,
+                0.89,
+                -1.8
+            ],
+            "rest": [
+                -38.0,
+                0.0,
+                0.0
+            ],
+            "flight": [
+                85.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "name": "frontLFoot",
+            "parent": "frontLKnee",
+            "pivot": [
+                -1.0,
+                0.17,
+                -1.8
+            ],
+            "rest": [
+                24.0,
+                0.0,
+                0.0
+            ],
+            "flight": [
+                30.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "name": "hindL",
+            "parent": "hips",
+            "pivot": [
+                -1.02,
+                2.53,
+                1.85
+            ],
+            "rest": [
+                22.0,
+                0.0,
+                0.0
+            ],
+            "flight": [
+                -62.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "name": "hindLKnee",
+            "parent": "hindL",
+            "pivot": [
+                -1.02,
+                1.375,
+                1.85
+            ],
+            "rest": [
+                -50.0,
+                0.0,
+                0.0
+            ],
+            "flight": [
+                70.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "name": "hindLFoot",
+            "parent": "hindLKnee",
+            "pivot": [
+                -1.02,
+                0.385,
+                1.85
+            ],
+            "rest": [
+                28.0,
+                0.0,
+                0.0
+            ],
+            "flight": [
+                30.0,
+                0.0,
+                0.0
+            ]
+        },
+        {
+            "name": "wingR",
+            "pivot": [
+                1.15,
+                3.3,
+                -1.7
+            ],
+            "rest": [
+                0.0,
+                -6.0,
+                10.0
+            ],
+            "perched": [
+                0.0,
+                20.0,
+                62.0
+            ],
+            "wave": [
+                0.0,
+                0.0,
+                36.0
+            ],
+            "perchedWave": 0.0
+        },
+        {
+            "name": "elbowR",
+            "parent": "wingR",
+            "pivot": [
+                2.85,
+                3.3,
+                -1.7
+            ],
+            "rest": [
+                0.0,
+                4.0,
+                -6.0
+            ],
+            "perched": [
+                0.0,
+                95.0,
+                -10.0
+            ],
+            "wave": [
+                0.0,
+                0.0,
+                22.0
+            ],
+            "phase": 0.1,
+            "perchedWave": 0.0
+        },
+        {
+            "name": "finger1R",
+            "parent": "elbowR",
+            "pivot": [
+                4.95,
+                3.3,
+                -1.7
+            ],
+            "rest": [
+                0.0,
+                -78.0,
+                0.0
+            ]
+        },
+        {
+            "name": "finger2R",
+            "parent": "elbowR",
+            "pivot": [
+                4.95,
+                3.3,
+                -1.7
+            ],
+            "rest": [
+                0.0,
+                -52.0,
+                0.0
+            ],
+            "perched": [
+                0.0,
+                -18.2,
+                0.0
+            ]
+        },
+        {
+            "name": "finger3R",
+            "parent": "elbowR",
+            "pivot": [
+                4.95,
+                3.3,
+                -1.7
+            ],
+            "rest": [
+                0.0,
+                -26.0,
+                0.0
+            ],
+            "perched": [
+                0.0,
+                -36.4,
+                0.0
+            ]
+        },
+        {
+            "name": "finger4R",
+            "parent": "elbowR",
+            "pivot": [
+                4.95,
+                3.3,
+                -1.7
+            ],
+            "perched": [
+                0.0,
+                -54.6,
+                0.0
+            ]
+        },
+        {
+            "name": "fan1R",
+            "parent": "elbowR",
+            "pivot": [
+                4.95,
+                3.3,
+                -1.7
+            ],
+            "rest": [
+                0.0,
+                -65.0,
+                0.0
+            ],
+            "perched": [
+                0.0,
+                -9.1,
+                0.0
+            ]
+        },
+        {
+            "name": "fan2R",
+            "parent": "elbowR",
+            "pivot": [
+                4.95,
+                3.3,
+                -1.7
+            ],
+            "rest": [
+                0.0,
+                -39.0,
+                0.0
+            ],
+            "perched": [
+                0.0,
+                -27.3,
+                0.0
+            ]
+        },
+        {
+            "name": "fan3R",
+            "parent": "elbowR",
+            "pivot": [
+                4.95,
+                3.3,
+                -1.7
+            ],
+            "rest": [
+                0.0,
+                -13.0,
+                0.0
+            ],
+            "perched": [
+                0.0,
+                -45.5,
+                0.0
+            ]
+        },
+        {
+            "name": "wingL",
+            "pivot": [
+                -1.15,
+                3.3,
+                -1.7
+            ],
+            "rest": [
+                0.0,
+                6.0,
+                -10.0
+            ],
+            "perched": [
+                0.0,
+                -20.0,
+                -62.0
+            ],
+            "wave": [
+                0.0,
+                0.0,
+                -36.0
+            ],
+            "perchedWave": 0.0
+        },
+        {
+            "name": "elbowL",
+            "parent": "wingL",
+            "pivot": [
+                -2.85,
+                3.3,
+                -1.7
+            ],
+            "rest": [
+                0.0,
+                -4.0,
+                6.0
+            ],
+            "perched": [
+                0.0,
+                -95.0,
+                10.0
+            ],
+            "wave": [
+                0.0,
+                0.0,
+                -22.0
+            ],
+            "phase": 0.1,
+            "perchedWave": 0.0
+        },
+        {
+            "name": "finger1L",
+            "parent": "elbowL",
+            "pivot": [
+                -4.95,
+                3.3,
+                -1.7
+            ],
+            "rest": [
+                0.0,
+                78.0,
+                0.0
+            ]
+        },
+        {
+            "name": "finger2L",
+            "parent": "elbowL",
+            "pivot": [
+                -4.95,
+                3.3,
+                -1.7
+            ],
+            "rest": [
+                0.0,
+                52.0,
+                0.0
+            ],
+            "perched": [
+                0.0,
+                18.2,
+                0.0
+            ]
+        },
+        {
+            "name": "finger3L",
+            "parent": "elbowL",
+            "pivot": [
+                -4.95,
+                3.3,
+                -1.7
+            ],
+            "rest": [
+                0.0,
+                26.0,
+                0.0
+            ],
+            "perched": [
+                0.0,
+                36.4,
+                0.0
+            ]
+        },
+        {
+            "name": "finger4L",
+            "parent": "elbowL",
+            "pivot": [
+                -4.95,
+                3.3,
+                -1.7
+            ],
+            "perched": [
+                0.0,
+                54.6,
+                0.0
+            ]
+        },
+        {
+            "name": "fan1L",
+            "parent": "elbowL",
+            "pivot": [
+                -4.95,
+                3.3,
+                -1.7
+            ],
+            "rest": [
+                0.0,
+                65.0,
+                0.0
+            ],
+            "perched": [
+                0.0,
+                9.1,
+                0.0
+            ]
+        },
+        {
+            "name": "fan2L",
+            "parent": "elbowL",
+            "pivot": [
+                -4.95,
+                3.3,
+                -1.7
+            ],
+            "rest": [
+                0.0,
+                39.0,
+                0.0
+            ],
+            "perched": [
+                0.0,
+                27.3,
+                0.0
+            ]
+        },
+        {
+            "name": "fan3L",
+            "parent": "elbowL",
+            "pivot": [
+                -4.95,
+                3.3,
+                -1.7
+            ],
+            "rest": [
+                0.0,
+                13.0,
+                0.0
+            ],
+            "perched": [
+                0.0,
+                45.5,
+                0.0
+            ]
+        }
+    ],
+    "model": [
+        {
+            "from": [
+                -1.3,
+                1.3,
+                -2.55
+            ],
+            "to": [
+                1.3,
+                3.35,
+                -0.45
+            ],
+            "texture": "shade_dragon_scale"
+        },
+        {
+            "from": [
+                -1.0,
+                3.35,
+                -2.35
+            ],
+            "to": [
+                1.0,
+                3.6,
+                -0.65
+            ],
+            "texture": "shade_dragon_scale"
+        },
+        {
+            "from": [
+                -0.95,
+                1.45,
+                -2.8
+            ],
+            "to": [
+                0.95,
+                3.05,
+                -2.5
+            ],
+            "texture": "shade_dragon_scale"
+        },
+        {
+            "from": [
+                -1.05,
+                1.05,
+                -2.45
+            ],
+            "to": [
+                1.05,
+                1.3,
+                -0.6
+            ],
+            "texture": "shade_dragon_scale"
+        },
+        {
+            "from": [
+                -0.85,
+                0.93,
+                -2.4
+            ],
+            "to": [
+                0.85,
+                1.1,
+                -1.75
+            ],
+            "texture": "shade_dragon_belly"
+        },
+        {
+            "from": [
+                -0.85,
+                0.93,
+                -1.7
+            ],
+            "to": [
+                0.85,
+                1.1,
+                -1.1
+            ],
+            "texture": "shade_dragon_belly"
+        },
+        {
+            "from": [
+                -0.85,
+                0.93,
+                -1.05
+            ],
+            "to": [
+                0.85,
+                1.1,
+                -0.55
+            ],
+            "texture": "shade_dragon_belly"
+        },
+        {
+            "from": [
+                -0.16,
+                3.5,
+                -2.16
+            ],
+            "to": [
+                0.16,
+                3.837,
+                -1.84
+            ],
+            "texture": "shade_dragon_horn"
+        },
+        {
+            "from": [
+                -0.099,
+                3.837,
+                -2.049
+            ],
+            "to": [
+                0.099,
+                4.085,
+                -1.851
+            ],
+            "texture": "shade_dragon_horn"
+        },
+        {
+            "from": [
+                -0.048,
+                4.085,
+                -1.948
+            ],
+            "to": [
+                0.048,
+                4.25,
+                -1.852
+            ],
+            "texture": "shade_dragon_horn"
+        },
+        {
+            "from": [
+                -0.16,
+                3.5,
+                -1.16
+            ],
+            "to": [
+                0.16,
+                3.837,
+                -0.84
+            ],
+            "texture": "shade_dragon_horn"
+        },
+        {
+            "from": [
+                -0.099,
+                3.837,
+                -1.049
+            ],
+            "to": [
+                0.099,
+                4.085,
+                -0.851
+            ],
+            "texture": "shade_dragon_horn"
+        },
+        {
+            "from": [
+                -0.048,
+                4.085,
+                -0.948
+            ],
+            "to": [
+                0.048,
+                4.25,
+                -0.852
+            ],
+            "texture": "shade_dragon_horn"
+        },
+        {
+            "from": [
+                -1.0,
+                1.7,
+                -0.6
+            ],
+            "to": [
+                1.0,
+                3.25,
+                1.15
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "waist"
+        },
+        {
+            "from": [
+                -0.7,
+                1.56,
+                -0.5
+            ],
+            "to": [
+                0.7,
+                1.72,
+                0.3
+            ],
+            "texture": "shade_dragon_belly",
+            "joint": "waist"
+        },
+        {
+            "from": [
+                -0.7,
+                1.56,
+                0.35
+            ],
+            "to": [
+                0.7,
+                1.72,
+                1.1
+            ],
+            "texture": "shade_dragon_belly",
+            "joint": "waist"
+        },
+        {
+            "from": [
+                -0.14,
+                3.2,
+                0.16
+            ],
+            "to": [
+                0.14,
+                3.493,
+                0.44
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "waist"
+        },
+        {
+            "from": [
+                -0.087,
+                3.493,
+                0.263
+            ],
+            "to": [
+                0.087,
+                3.707,
+                0.437
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "waist"
+        },
+        {
+            "from": [
+                -0.042,
+                3.707,
+                0.358
+            ],
+            "to": [
+                0.042,
+                3.85,
+                0.442
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "waist"
+        },
+        {
+            "from": [
+                -0.82,
+                1.95,
+                1.0
+            ],
+            "to": [
+                0.82,
+                3.08,
+                2.65
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "hips"
+        },
+        {
+            "from": [
+                -0.55,
+                1.82,
+                1.15
+            ],
+            "to": [
+                0.55,
+                1.97,
+                1.85
+            ],
+            "texture": "shade_dragon_belly",
+            "joint": "hips"
+        },
+        {
+            "from": [
+                -0.55,
+                1.82,
+                1.9
+            ],
+            "to": [
+                0.55,
+                1.97,
+                2.55
+            ],
+            "texture": "shade_dragon_belly",
+            "joint": "hips"
+        },
+        {
+            "from": [
+                -0.13,
+                3.05,
+                1.32
+            ],
+            "to": [
+                0.13,
+                3.32,
+                1.58
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "hips"
+        },
+        {
+            "from": [
+                -0.081,
+                3.32,
+                1.419
+            ],
+            "to": [
+                0.081,
+                3.518,
+                1.581
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "hips"
+        },
+        {
+            "from": [
+                -0.039,
+                3.518,
+                1.511
+            ],
+            "to": [
+                0.039,
+                3.65,
+                1.589
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "hips"
+        },
+        {
+            "from": [
+                -0.12,
+                3.05,
+                2.13
+            ],
+            "to": [
+                0.12,
+                3.275,
+                2.37
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "hips"
+        },
+        {
+            "from": [
+                -0.074,
+                3.275,
+                2.226
+            ],
+            "to": [
+                0.074,
+                3.44,
+                2.374
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "hips"
+        },
+        {
+            "from": [
+                -0.036,
+                3.44,
+                2.314
+            ],
+            "to": [
+                0.036,
+                3.55,
+                2.386
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "hips"
+        },
+        {
+            "from": [
+                -0.5,
+                2.29,
+                -3.23
+            ],
+            "to": [
+                0.5,
+                3.41,
+                -2.39
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "neck1"
+        },
+        {
+            "from": [
+                -0.33,
+                2.21,
+                -3.11
+            ],
+            "to": [
+                0.33,
+                2.34,
+                -2.51
+            ],
+            "texture": "shade_dragon_belly",
+            "joint": "neck1"
+        },
+        {
+            "from": [
+                -0.11,
+                3.36,
+                -2.92
+            ],
+            "to": [
+                0.11,
+                3.591,
+                -2.7
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "neck1"
+        },
+        {
+            "from": [
+                -0.05,
+                3.591,
+                -2.83
+            ],
+            "to": [
+                0.05,
+                3.78,
+                -2.731
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "neck1"
+        },
+        {
+            "from": [
+                -0.465,
+                2.33,
+                -3.95
+            ],
+            "to": [
+                0.465,
+                3.37,
+                -3.11
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "neck2"
+        },
+        {
+            "from": [
+                -0.295,
+                2.25,
+                -3.83
+            ],
+            "to": [
+                0.295,
+                2.38,
+                -3.23
+            ],
+            "texture": "shade_dragon_belly",
+            "joint": "neck2"
+        },
+        {
+            "from": [
+                -0.11,
+                3.32,
+                -3.64
+            ],
+            "to": [
+                0.11,
+                3.535,
+                -3.42
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "neck2"
+        },
+        {
+            "from": [
+                -0.05,
+                3.535,
+                -3.55
+            ],
+            "to": [
+                0.05,
+                3.71,
+                -3.45
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "neck2"
+        },
+        {
+            "from": [
+                -0.43,
+                2.37,
+                -4.67
+            ],
+            "to": [
+                0.43,
+                3.33,
+                -3.83
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "neck3"
+        },
+        {
+            "from": [
+                -0.26,
+                2.29,
+                -4.55
+            ],
+            "to": [
+                0.26,
+                2.42,
+                -3.95
+            ],
+            "texture": "shade_dragon_belly",
+            "joint": "neck3"
+        },
+        {
+            "from": [
+                -0.11,
+                3.28,
+                -4.36
+            ],
+            "to": [
+                0.11,
+                3.478,
+                -4.14
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "neck3"
+        },
+        {
+            "from": [
+                -0.05,
+                3.478,
+                -4.269
+            ],
+            "to": [
+                0.05,
+                3.64,
+                -4.17
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "neck3"
+        },
+        {
+            "from": [
+                -0.395,
+                2.41,
+                -5.39
+            ],
+            "to": [
+                0.395,
+                3.29,
+                -4.55
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "neck4"
+        },
+        {
+            "from": [
+                -0.225,
+                2.33,
+                -5.27
+            ],
+            "to": [
+                0.225,
+                2.46,
+                -4.67
+            ],
+            "texture": "shade_dragon_belly",
+            "joint": "neck4"
+        },
+        {
+            "from": [
+                -0.11,
+                3.24,
+                -5.08
+            ],
+            "to": [
+                0.11,
+                3.421,
+                -4.86
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "neck4"
+        },
+        {
+            "from": [
+                -0.05,
+                3.421,
+                -4.99
+            ],
+            "to": [
+                0.05,
+                3.57,
+                -4.891
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "neck4"
+        },
+        {
+            "from": [
+                -0.36,
+                2.45,
+                -6.11
+            ],
+            "to": [
+                0.36,
+                3.25,
+                -5.27
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "neck5"
+        },
+        {
+            "from": [
+                -0.19,
+                2.37,
+                -5.99
+            ],
+            "to": [
+                0.19,
+                2.5,
+                -5.39
+            ],
+            "texture": "shade_dragon_belly",
+            "joint": "neck5"
+        },
+        {
+            "from": [
+                -0.11,
+                3.2,
+                -5.8
+            ],
+            "to": [
+                0.11,
+                3.365,
+                -5.58
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "neck5"
+        },
+        {
+            "from": [
+                -0.05,
+                3.365,
+                -5.71
+            ],
+            "to": [
+                0.05,
+                3.5,
+                -5.611
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "neck5"
+        },
+        {
+            "from": [
+                -0.58,
+                2.55,
+                -6.95
+            ],
+            "to": [
+                0.58,
+                3.35,
+                -5.9
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "head"
+        },
+        {
+            "from": [
+                -0.64,
+                2.42,
+                -6.6
+            ],
+            "to": [
+                0.64,
+                2.95,
+                -5.95
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "head"
+        },
+        {
+            "from": [
+                -0.44,
+                2.62,
+                -7.6
+            ],
+            "to": [
+                0.44,
+                3.2,
+                -6.9
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "head"
+        },
+        {
+            "from": [
+                -0.32,
+                2.64,
+                -8.0
+            ],
+            "to": [
+                0.32,
+                3.02,
+                -7.55
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "head"
+        },
+        {
+            "from": [
+                -0.2,
+                3.2,
+                -7.4
+            ],
+            "to": [
+                0.2,
+                3.28,
+                -6.9
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "head"
+        },
+        {
+            "from": [
+                0.3,
+                3.3,
+                -7.08
+            ],
+            "to": [
+                0.66,
+                3.46,
+                -6.55
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "head"
+        },
+        {
+            "from": [
+                -0.66,
+                3.3,
+                -7.08
+            ],
+            "to": [
+                -0.3,
+                3.46,
+                -6.55
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "head"
+        },
+        {
+            "from": [
+                0.58,
+                2.98,
+                -6.95
+            ],
+            "to": [
+                0.61,
+                3.22,
+                -6.62
+            ],
+            "texture": "shade_dragon_eye",
+            "joint": "head",
+            "glow": true
+        },
+        {
+            "from": [
+                -0.61,
+                2.98,
+                -6.95
+            ],
+            "to": [
+                -0.58,
+                3.22,
+                -6.62
+            ],
+            "texture": "shade_dragon_eye",
+            "joint": "head",
+            "glow": true
+        },
+        {
+            "from": [
+                0.12,
+                3.02,
+                -7.98
+            ],
+            "to": [
+                0.24,
+                3.04,
+                -7.82
+            ],
+            "texture": "shade_dragon_mouth",
+            "joint": "head"
+        },
+        {
+            "from": [
+                -0.24,
+                3.02,
+                -7.98
+            ],
+            "to": [
+                -0.12,
+                3.04,
+                -7.82
+            ],
+            "texture": "shade_dragon_mouth",
+            "joint": "head"
+        },
+        {
+            "from": [
+                -0.4,
+                2.57,
+                -7.92
+            ],
+            "to": [
+                0.4,
+                2.63,
+                -6.5
+            ],
+            "texture": "shade_dragon_mouth",
+            "joint": "head"
+        },
+        {
+            "from": [
+                -0.34,
+                2.4,
+                -6.62
+            ],
+            "to": [
+                0.34,
+                2.62,
+                -6.1
+            ],
+            "texture": "shade_dragon_mouth",
+            "joint": "head"
+        },
+        {
+            "from": [
+                0.205,
+                2.416,
+                -7.905
+            ],
+            "to": [
+                0.295,
+                2.62,
+                -7.815
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "head"
+        },
+        {
+            "from": [
+                0.228,
+                2.28,
+                -7.883
+            ],
+            "to": [
+                0.273,
+                2.416,
+                -7.838
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "head"
+        },
+        {
+            "from": [
+                -0.295,
+                2.416,
+                -7.905
+            ],
+            "to": [
+                -0.205,
+                2.62,
+                -7.815
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "head"
+        },
+        {
+            "from": [
+                -0.273,
+                2.28,
+                -7.883
+            ],
+            "to": [
+                -0.228,
+                2.416,
+                -7.838
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "head"
+        },
+        {
+            "from": [
+                0.335,
+                2.524,
+                -7.455
+            ],
+            "to": [
+                0.405,
+                2.62,
+                -7.385
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "head"
+        },
+        {
+            "from": [
+                0.352,
+                2.46,
+                -7.438
+            ],
+            "to": [
+                0.388,
+                2.524,
+                -7.402
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "head"
+        },
+        {
+            "from": [
+                -0.405,
+                2.524,
+                -7.455
+            ],
+            "to": [
+                -0.335,
+                2.62,
+                -7.385
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "head"
+        },
+        {
+            "from": [
+                -0.388,
+                2.46,
+                -7.438
+            ],
+            "to": [
+                -0.352,
+                2.524,
+                -7.402
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "head"
+        },
+        {
+            "from": [
+                0.335,
+                2.476,
+                -7.165
+            ],
+            "to": [
+                0.425,
+                2.62,
+                -7.075
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "head"
+        },
+        {
+            "from": [
+                0.357,
+                2.38,
+                -7.143
+            ],
+            "to": [
+                0.403,
+                2.476,
+                -7.098
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "head"
+        },
+        {
+            "from": [
+                -0.425,
+                2.476,
+                -7.165
+            ],
+            "to": [
+                -0.335,
+                2.62,
+                -7.075
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "head"
+        },
+        {
+            "from": [
+                -0.403,
+                2.38,
+                -7.143
+            ],
+            "to": [
+                -0.357,
+                2.476,
+                -7.098
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "head"
+        },
+        {
+            "from": [
+                0.345,
+                2.542,
+                -6.855
+            ],
+            "to": [
+                0.415,
+                2.62,
+                -6.785
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "head"
+        },
+        {
+            "from": [
+                0.362,
+                2.49,
+                -6.838
+            ],
+            "to": [
+                0.398,
+                2.542,
+                -6.803
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "head"
+        },
+        {
+            "from": [
+                -0.415,
+                2.542,
+                -6.855
+            ],
+            "to": [
+                -0.345,
+                2.62,
+                -6.785
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "head"
+        },
+        {
+            "from": [
+                -0.398,
+                2.49,
+                -6.838
+            ],
+            "to": [
+                -0.362,
+                2.542,
+                -6.803
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "head"
+        },
+        {
+            "from": [
+                0.23,
+                3.18,
+                -6.25
+            ],
+            "to": [
+                0.49,
+                3.46,
+                -5.6
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "hornR"
+        },
+        {
+            "from": [
+                0.27,
+                3.23,
+                -5.6
+            ],
+            "to": [
+                0.45,
+                3.41,
+                -5.0
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "hornR"
+        },
+        {
+            "from": [
+                0.31,
+                3.27,
+                -5.0
+            ],
+            "to": [
+                0.41,
+                3.37,
+                -4.5
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "hornR"
+        },
+        {
+            "from": [
+                0.54,
+                2.75,
+                -6.0
+            ],
+            "to": [
+                0.66,
+                2.87,
+                -5.55
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "hornR"
+        },
+        {
+            "from": [
+                -0.49,
+                3.18,
+                -6.25
+            ],
+            "to": [
+                -0.23,
+                3.46,
+                -5.6
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "hornL"
+        },
+        {
+            "from": [
+                -0.45,
+                3.23,
+                -5.6
+            ],
+            "to": [
+                -0.27,
+                3.41,
+                -5.0
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "hornL"
+        },
+        {
+            "from": [
+                -0.41,
+                3.27,
+                -5.0
+            ],
+            "to": [
+                -0.31,
+                3.37,
+                -4.5
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "hornL"
+        },
+        {
+            "from": [
+                -0.66,
+                2.75,
+                -6.0
+            ],
+            "to": [
+                -0.54,
+                2.87,
+                -5.55
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "hornL"
+        },
+        {
+            "from": [
+                -0.2,
+                2.38,
+                -7.9
+            ],
+            "to": [
+                0.2,
+                2.56,
+                -7.5
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "jaw"
+        },
+        {
+            "from": [
+                -0.14,
+                2.56,
+                -7.9
+            ],
+            "to": [
+                0.14,
+                2.575,
+                -7.5
+            ],
+            "texture": "shade_dragon_mouth",
+            "joint": "jaw"
+        },
+        {
+            "from": [
+                -0.12,
+                2.34,
+                -7.85
+            ],
+            "to": [
+                0.12,
+                2.39,
+                -7.55
+            ],
+            "texture": "shade_dragon_belly",
+            "joint": "jaw"
+        },
+        {
+            "from": [
+                -0.28,
+                2.32,
+                -7.5
+            ],
+            "to": [
+                0.28,
+                2.56,
+                -6.95
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "jaw"
+        },
+        {
+            "from": [
+                -0.22,
+                2.56,
+                -7.5
+            ],
+            "to": [
+                0.22,
+                2.575,
+                -6.95
+            ],
+            "texture": "shade_dragon_mouth",
+            "joint": "jaw"
+        },
+        {
+            "from": [
+                -0.2,
+                2.28,
+                -7.45
+            ],
+            "to": [
+                0.2,
+                2.33,
+                -7.0
+            ],
+            "texture": "shade_dragon_belly",
+            "joint": "jaw"
+        },
+        {
+            "from": [
+                -0.36,
+                2.26,
+                -6.95
+            ],
+            "to": [
+                0.36,
+                2.56,
+                -6.2
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "jaw"
+        },
+        {
+            "from": [
+                -0.3,
+                2.56,
+                -6.95
+            ],
+            "to": [
+                0.3,
+                2.575,
+                -6.2
+            ],
+            "texture": "shade_dragon_mouth",
+            "joint": "jaw"
+        },
+        {
+            "from": [
+                -0.28,
+                2.22,
+                -6.9
+            ],
+            "to": [
+                0.28,
+                2.27,
+                -6.25
+            ],
+            "texture": "shade_dragon_belly",
+            "joint": "jaw"
+        },
+        {
+            "from": [
+                -0.1,
+                2.575,
+                -7.55
+            ],
+            "to": [
+                0.1,
+                2.63,
+                -6.4
+            ],
+            "texture": "shade_dragon_tongue",
+            "joint": "jaw"
+        },
+        {
+            "from": [
+                0.02,
+                2.575,
+                -7.72
+            ],
+            "to": [
+                0.08,
+                2.61,
+                -7.55
+            ],
+            "texture": "shade_dragon_tongue",
+            "joint": "jaw"
+        },
+        {
+            "from": [
+                -0.08,
+                2.575,
+                -7.72
+            ],
+            "to": [
+                -0.02,
+                2.61,
+                -7.55
+            ],
+            "texture": "shade_dragon_tongue",
+            "joint": "jaw"
+        },
+        {
+            "from": [
+                0.105,
+                2.56,
+                -7.805
+            ],
+            "to": [
+                0.195,
+                2.716,
+                -7.715
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "jaw"
+        },
+        {
+            "from": [
+                0.128,
+                2.716,
+                -7.782
+            ],
+            "to": [
+                0.172,
+                2.82,
+                -7.737
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "jaw"
+        },
+        {
+            "from": [
+                -0.195,
+                2.56,
+                -7.805
+            ],
+            "to": [
+                -0.105,
+                2.716,
+                -7.715
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "jaw"
+        },
+        {
+            "from": [
+                -0.172,
+                2.716,
+                -7.782
+            ],
+            "to": [
+                -0.128,
+                2.82,
+                -7.737
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "jaw"
+        },
+        {
+            "from": [
+                0.195,
+                2.56,
+                -7.335
+            ],
+            "to": [
+                0.265,
+                2.644,
+                -7.265
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "jaw"
+        },
+        {
+            "from": [
+                0.213,
+                2.644,
+                -7.317
+            ],
+            "to": [
+                0.247,
+                2.7,
+                -7.282
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "jaw"
+        },
+        {
+            "from": [
+                -0.265,
+                2.56,
+                -7.335
+            ],
+            "to": [
+                -0.195,
+                2.644,
+                -7.265
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "jaw"
+        },
+        {
+            "from": [
+                -0.247,
+                2.644,
+                -7.317
+            ],
+            "to": [
+                -0.213,
+                2.7,
+                -7.282
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "jaw"
+        },
+        {
+            "from": [
+                0.265,
+                2.56,
+                -7.015
+            ],
+            "to": [
+                0.335,
+                2.662,
+                -6.945
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "jaw"
+        },
+        {
+            "from": [
+                0.282,
+                2.662,
+                -6.998
+            ],
+            "to": [
+                0.318,
+                2.73,
+                -6.963
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "jaw"
+        },
+        {
+            "from": [
+                -0.335,
+                2.56,
+                -7.015
+            ],
+            "to": [
+                -0.265,
+                2.662,
+                -6.945
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "jaw"
+        },
+        {
+            "from": [
+                -0.318,
+                2.662,
+                -6.998
+            ],
+            "to": [
+                -0.282,
+                2.73,
+                -6.963
+            ],
+            "texture": "shade_dragon_tooth",
+            "joint": "jaw"
+        },
+        {
+            "from": [
+                -0.42,
+                2.05,
+                2.51
+            ],
+            "to": [
+                0.42,
+                2.95,
+                3.0
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "tail1"
+        },
+        {
+            "from": [
+                -0.34,
+                1.98,
+                2.57
+            ],
+            "to": [
+                0.34,
+                2.08,
+                2.95
+            ],
+            "texture": "shade_dragon_belly",
+            "joint": "tail1"
+        },
+        {
+            "from": [
+                -0.11,
+                2.91,
+                2.655
+            ],
+            "to": [
+                0.11,
+                3.163,
+                2.875
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "tail1"
+        },
+        {
+            "from": [
+                -0.05,
+                3.163,
+                2.745
+            ],
+            "to": [
+                0.05,
+                3.37,
+                2.844
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "tail1"
+        },
+        {
+            "from": [
+                -0.392,
+                2.081,
+                2.94
+            ],
+            "to": [
+                0.392,
+                2.919,
+                3.43
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "tail2"
+        },
+        {
+            "from": [
+                -0.312,
+                2.011,
+                3.0
+            ],
+            "to": [
+                0.312,
+                2.111,
+                3.38
+            ],
+            "texture": "shade_dragon_belly",
+            "joint": "tail2"
+        },
+        {
+            "from": [
+                -0.364,
+                2.112,
+                3.37
+            ],
+            "to": [
+                0.364,
+                2.888,
+                3.86
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "tail3"
+        },
+        {
+            "from": [
+                -0.284,
+                2.042,
+                3.43
+            ],
+            "to": [
+                0.284,
+                2.142,
+                3.81
+            ],
+            "texture": "shade_dragon_belly",
+            "joint": "tail3"
+        },
+        {
+            "from": [
+                -0.098,
+                2.848,
+                3.527
+            ],
+            "to": [
+                0.098,
+                3.068,
+                3.723
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "tail3"
+        },
+        {
+            "from": [
+                -0.044,
+                3.068,
+                3.611
+            ],
+            "to": [
+                0.044,
+                3.248,
+                3.699
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "tail3"
+        },
+        {
+            "from": [
+                -0.336,
+                2.143,
+                3.8
+            ],
+            "to": [
+                0.336,
+                2.857,
+                4.29
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "tail4"
+        },
+        {
+            "from": [
+                -0.256,
+                2.073,
+                3.86
+            ],
+            "to": [
+                0.256,
+                2.173,
+                4.24
+            ],
+            "texture": "shade_dragon_belly",
+            "joint": "tail4"
+        },
+        {
+            "from": [
+                -0.308,
+                2.174,
+                4.23
+            ],
+            "to": [
+                0.308,
+                2.826,
+                4.72
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "tail5"
+        },
+        {
+            "from": [
+                -0.228,
+                2.104,
+                4.29
+            ],
+            "to": [
+                0.228,
+                2.204,
+                4.67
+            ],
+            "texture": "shade_dragon_belly",
+            "joint": "tail5"
+        },
+        {
+            "from": [
+                -0.086,
+                2.786,
+                4.399
+            ],
+            "to": [
+                0.086,
+                2.973,
+                4.571
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "tail5"
+        },
+        {
+            "from": [
+                -0.039,
+                2.973,
+                4.476
+            ],
+            "to": [
+                0.039,
+                3.126,
+                4.554
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "tail5"
+        },
+        {
+            "from": [
+                -0.28,
+                2.205,
+                4.66
+            ],
+            "to": [
+                0.28,
+                2.795,
+                5.15
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "tail6"
+        },
+        {
+            "from": [
+                -0.2,
+                2.135,
+                4.72
+            ],
+            "to": [
+                0.2,
+                2.235,
+                5.1
+            ],
+            "texture": "shade_dragon_belly",
+            "joint": "tail6"
+        },
+        {
+            "from": [
+                -0.252,
+                2.236,
+                5.09
+            ],
+            "to": [
+                0.252,
+                2.764,
+                5.58
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "tail7"
+        },
+        {
+            "from": [
+                -0.172,
+                2.166,
+                5.15
+            ],
+            "to": [
+                0.172,
+                2.266,
+                5.53
+            ],
+            "texture": "shade_dragon_belly",
+            "joint": "tail7"
+        },
+        {
+            "from": [
+                -0.074,
+                2.724,
+                5.271
+            ],
+            "to": [
+                0.074,
+                2.878,
+                5.419
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "tail7"
+        },
+        {
+            "from": [
+                -0.033,
+                2.878,
+                5.342
+            ],
+            "to": [
+                0.033,
+                3.004,
+                5.408
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "tail7"
+        },
+        {
+            "from": [
+                -0.224,
+                2.267,
+                5.52
+            ],
+            "to": [
+                0.224,
+                2.733,
+                6.01
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "tail8"
+        },
+        {
+            "from": [
+                -0.196,
+                2.298,
+                5.95
+            ],
+            "to": [
+                0.196,
+                2.702,
+                6.44
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "tail9"
+        },
+        {
+            "from": [
+                -0.062,
+                2.662,
+                6.143
+            ],
+            "to": [
+                0.062,
+                2.783,
+                6.267
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "tail9"
+        },
+        {
+            "from": [
+                -0.028,
+                2.783,
+                6.207
+            ],
+            "to": [
+                0.028,
+                2.882,
+                6.263
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "tail9"
+        },
+        {
+            "from": [
+                -0.168,
+                2.329,
+                6.38
+            ],
+            "to": [
+                0.168,
+                2.671,
+                6.87
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "tail10"
+        },
+        {
+            "from": [
+                -0.14,
+                2.36,
+                6.81
+            ],
+            "to": [
+                0.14,
+                2.64,
+                7.3
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "tail11"
+        },
+        {
+            "from": [
+                -0.112,
+                2.391,
+                7.24
+            ],
+            "to": [
+                0.112,
+                2.609,
+                7.73
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "tail12"
+        },
+        {
+            "from": [
+                -0.34,
+                2.47,
+                7.35
+            ],
+            "to": [
+                0.34,
+                2.53,
+                7.62
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "tail12"
+        },
+        {
+            "from": [
+                -0.22,
+                2.47,
+                7.62
+            ],
+            "to": [
+                0.22,
+                2.53,
+                7.82
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "tail12"
+        },
+        {
+            "from": [
+                -0.1,
+                2.47,
+                7.82
+            ],
+            "to": [
+                0.1,
+                2.53,
+                7.98
+            ],
+            "texture": "shade_dragon_horn",
+            "joint": "tail12"
+        },
+        {
+            "from": [
+                0.672,
+                0.84,
+                -2.177
+            ],
+            "to": [
+                1.328,
+                2.3,
+                -1.439
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "frontR"
+        },
+        {
+            "from": [
+                0.794,
+                0.15,
+                -2.006
+            ],
+            "to": [
+                1.206,
+                0.97,
+                -1.594
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "frontRKnee"
+        },
+        {
+            "from": [
+                0.754,
+                -0.07,
+                -2.296
+            ],
+            "to": [
+                1.246,
+                0.22,
+                -1.624
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "frontRFoot"
+        },
+        {
+            "from": [
+                0.799,
+                -0.07,
+                -2.424
+            ],
+            "to": [
+                0.895,
+                0.034,
+                -2.296
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "frontRFoot"
+        },
+        {
+            "from": [
+                0.823,
+                -0.07,
+                -2.536
+            ],
+            "to": [
+                0.871,
+                -0.014,
+                -2.424
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "frontRFoot"
+        },
+        {
+            "from": [
+                0.952,
+                -0.07,
+                -2.424
+            ],
+            "to": [
+                1.048,
+                0.034,
+                -2.296
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "frontRFoot"
+        },
+        {
+            "from": [
+                0.976,
+                -0.07,
+                -2.536
+            ],
+            "to": [
+                1.024,
+                -0.014,
+                -2.424
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "frontRFoot"
+        },
+        {
+            "from": [
+                1.105,
+                -0.07,
+                -2.424
+            ],
+            "to": [
+                1.201,
+                0.034,
+                -2.296
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "frontRFoot"
+        },
+        {
+            "from": [
+                1.129,
+                -0.07,
+                -2.536
+            ],
+            "to": [
+                1.177,
+                -0.014,
+                -2.424
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "frontRFoot"
+        },
+        {
+            "from": [
+                0.96,
+                -0.07,
+                -1.624
+            ],
+            "to": [
+                1.04,
+                0.03,
+                -1.512
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "frontRFoot"
+        },
+        {
+            "from": [
+                0.584,
+                1.325,
+                1.349
+            ],
+            "to": [
+                1.456,
+                2.78,
+                2.33
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "hindR"
+        },
+        {
+            "from": [
+                0.748,
+                0.365,
+                1.578
+            ],
+            "to": [
+                1.292,
+                1.455,
+                2.122
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "hindRKnee"
+        },
+        {
+            "from": [
+                0.693,
+                0.055,
+                1.168
+            ],
+            "to": [
+                1.347,
+                0.435,
+                2.092
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "hindRFoot"
+        },
+        {
+            "from": [
+                0.751,
+                0.055,
+                0.992
+            ],
+            "to": [
+                0.883,
+                0.198,
+                1.168
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "hindRFoot"
+        },
+        {
+            "from": [
+                0.784,
+                0.055,
+                0.838
+            ],
+            "to": [
+                0.85,
+                0.132,
+                0.992
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "hindRFoot"
+        },
+        {
+            "from": [
+                0.954,
+                0.055,
+                0.992
+            ],
+            "to": [
+                1.086,
+                0.198,
+                1.168
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "hindRFoot"
+        },
+        {
+            "from": [
+                0.987,
+                0.055,
+                0.838
+            ],
+            "to": [
+                1.053,
+                0.132,
+                0.992
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "hindRFoot"
+        },
+        {
+            "from": [
+                1.157,
+                0.055,
+                0.992
+            ],
+            "to": [
+                1.289,
+                0.198,
+                1.168
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "hindRFoot"
+        },
+        {
+            "from": [
+                1.19,
+                0.055,
+                0.838
+            ],
+            "to": [
+                1.256,
+                0.132,
+                0.992
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "hindRFoot"
+        },
+        {
+            "from": [
+                0.98,
+                0.055,
+                2.092
+            ],
+            "to": [
+                1.06,
+                0.155,
+                2.246
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "hindRFoot"
+        },
+        {
+            "from": [
+                -1.328,
+                0.84,
+                -2.177
+            ],
+            "to": [
+                -0.672,
+                2.3,
+                -1.439
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "frontL"
+        },
+        {
+            "from": [
+                -1.206,
+                0.15,
+                -2.006
+            ],
+            "to": [
+                -0.794,
+                0.97,
+                -1.594
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "frontLKnee"
+        },
+        {
+            "from": [
+                -1.246,
+                -0.07,
+                -2.296
+            ],
+            "to": [
+                -0.754,
+                0.22,
+                -1.624
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "frontLFoot"
+        },
+        {
+            "from": [
+                -1.201,
+                -0.07,
+                -2.424
+            ],
+            "to": [
+                -1.105,
+                0.034,
+                -2.296
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "frontLFoot"
+        },
+        {
+            "from": [
+                -1.177,
+                -0.07,
+                -2.536
+            ],
+            "to": [
+                -1.129,
+                -0.014,
+                -2.424
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "frontLFoot"
+        },
+        {
+            "from": [
+                -1.048,
+                -0.07,
+                -2.424
+            ],
+            "to": [
+                -0.952,
+                0.034,
+                -2.296
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "frontLFoot"
+        },
+        {
+            "from": [
+                -1.024,
+                -0.07,
+                -2.536
+            ],
+            "to": [
+                -0.976,
+                -0.014,
+                -2.424
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "frontLFoot"
+        },
+        {
+            "from": [
+                -0.895,
+                -0.07,
+                -2.424
+            ],
+            "to": [
+                -0.799,
+                0.034,
+                -2.296
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "frontLFoot"
+        },
+        {
+            "from": [
+                -0.871,
+                -0.07,
+                -2.536
+            ],
+            "to": [
+                -0.823,
+                -0.014,
+                -2.424
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "frontLFoot"
+        },
+        {
+            "from": [
+                -1.04,
+                -0.07,
+                -1.624
+            ],
+            "to": [
+                -0.96,
+                0.03,
+                -1.512
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "frontLFoot"
+        },
+        {
+            "from": [
+                -1.456,
+                1.325,
+                1.349
+            ],
+            "to": [
+                -0.584,
+                2.78,
+                2.33
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "hindL"
+        },
+        {
+            "from": [
+                -1.292,
+                0.365,
+                1.578
+            ],
+            "to": [
+                -0.748,
+                1.455,
+                2.122
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "hindLKnee"
+        },
+        {
+            "from": [
+                -1.347,
+                0.055,
+                1.168
+            ],
+            "to": [
+                -0.693,
+                0.435,
+                2.092
+            ],
+            "texture": "shade_dragon_scale",
+            "joint": "hindLFoot"
+        },
+        {
+            "from": [
+                -1.289,
+                0.055,
+                0.992
+            ],
+            "to": [
+                -1.157,
+                0.198,
+                1.168
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "hindLFoot"
+        },
+        {
+            "from": [
+                -1.256,
+                0.055,
+                0.838
+            ],
+            "to": [
+                -1.19,
+                0.132,
+                0.992
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "hindLFoot"
+        },
+        {
+            "from": [
+                -1.086,
+                0.055,
+                0.992
+            ],
+            "to": [
+                -0.954,
+                0.198,
+                1.168
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "hindLFoot"
+        },
+        {
+            "from": [
+                -1.053,
+                0.055,
+                0.838
+            ],
+            "to": [
+                -0.987,
+                0.132,
+                0.992
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "hindLFoot"
+        },
+        {
+            "from": [
+                -0.883,
+                0.055,
+                0.992
+            ],
+            "to": [
+                -0.751,
+                0.198,
+                1.168
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "hindLFoot"
+        },
+        {
+            "from": [
+                -0.85,
+                0.055,
+                0.838
+            ],
+            "to": [
+                -0.784,
+                0.132,
+                0.992
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "hindLFoot"
+        },
+        {
+            "from": [
+                -1.06,
+                0.055,
+                2.092
+            ],
+            "to": [
+                -0.98,
+                0.155,
+                2.246
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "hindLFoot"
+        },
+        {
+            "from": [
+                1.0,
+                3.12,
+                -1.92
+            ],
+            "to": [
+                2.9,
+                3.5,
+                -1.5
+            ],
+            "texture": "shade_dragon_bone",
+            "joint": "wingR"
+        },
+        {
+            "from": [
+                2.8,
+                3.15,
+                -1.88
+            ],
+            "to": [
+                4.95,
+                3.45,
+                -1.53
+            ],
+            "texture": "shade_dragon_bone",
+            "joint": "elbowR"
+        },
+        {
+            "from": [
+                4.75,
+                3.08,
+                -1.94
+            ],
+            "to": [
+                5.1,
+                3.52,
+                -1.48
+            ],
+            "texture": "shade_dragon_bone",
+            "joint": "elbowR"
+        },
+        {
+            "from": [
+                4.83,
+                3.22,
+                -2.25
+            ],
+            "to": [
+                4.97,
+                3.36,
+                -1.94
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "elbowR"
+        },
+        {
+            "from": [
+                0.9,
+                3.27,
+                -1.55
+            ],
+            "to": [
+                1.55,
+                3.33,
+                1.996
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "wingR"
+        },
+        {
+            "from": [
+                1.55,
+                3.27,
+                -1.55
+            ],
+            "to": [
+                2.2,
+                3.33,
+                1.551
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "wingR"
+        },
+        {
+            "from": [
+                2.2,
+                3.27,
+                -1.55
+            ],
+            "to": [
+                2.85,
+                3.33,
+                1.277
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "wingR"
+        },
+        {
+            "from": [
+                2.85,
+                3.27,
+                -1.55
+            ],
+            "to": [
+                3.55,
+                3.33,
+                1.243
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "elbowR"
+        },
+        {
+            "from": [
+                3.55,
+                3.27,
+                -1.55
+            ],
+            "to": [
+                4.25,
+                3.33,
+                1.484
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "elbowR"
+        },
+        {
+            "from": [
+                4.25,
+                3.27,
+                -1.55
+            ],
+            "to": [
+                5.05,
+                3.33,
+                1.971
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "elbowR"
+        },
+        {
+            "from": [
+                4.86,
+                3.24,
+                -1.7
+            ],
+            "to": [
+                5.04,
+                3.38,
+                0.665
+            ],
+            "texture": "shade_dragon_bone",
+            "joint": "finger1R"
+        },
+        {
+            "from": [
+                4.895,
+                3.26,
+                0.665
+            ],
+            "to": [
+                5.005,
+                3.36,
+                2.6
+            ],
+            "texture": "shade_dragon_bone",
+            "joint": "finger1R"
+        },
+        {
+            "from": [
+                4.86,
+                3.24,
+                -1.7
+            ],
+            "to": [
+                5.04,
+                3.38,
+                0.72
+            ],
+            "texture": "shade_dragon_bone",
+            "joint": "finger2R"
+        },
+        {
+            "from": [
+                4.895,
+                3.26,
+                0.72
+            ],
+            "to": [
+                5.005,
+                3.36,
+                2.7
+            ],
+            "texture": "shade_dragon_bone",
+            "joint": "finger2R"
+        },
+        {
+            "from": [
+                4.86,
+                3.24,
+                -1.7
+            ],
+            "to": [
+                5.04,
+                3.38,
+                0.61
+            ],
+            "texture": "shade_dragon_bone",
+            "joint": "finger3R"
+        },
+        {
+            "from": [
+                4.895,
+                3.26,
+                0.61
+            ],
+            "to": [
+                5.005,
+                3.36,
+                2.5
+            ],
+            "texture": "shade_dragon_bone",
+            "joint": "finger3R"
+        },
+        {
+            "from": [
+                4.86,
+                3.24,
+                -1.7
+            ],
+            "to": [
+                5.04,
+                3.38,
+                0.445
+            ],
+            "texture": "shade_dragon_bone",
+            "joint": "finger4R"
+        },
+        {
+            "from": [
+                4.895,
+                3.26,
+                0.445
+            ],
+            "to": [
+                5.005,
+                3.36,
+                2.2
+            ],
+            "texture": "shade_dragon_bone",
+            "joint": "finger4R"
+        },
+        {
+            "from": [
+                3.971,
+                3.27,
+                0.319
+            ],
+            "to": [
+                4.461,
+                3.33,
+                2.189
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "fan1R"
+        },
+        {
+            "from": [
+                4.461,
+                3.27,
+                -1.7
+            ],
+            "to": [
+                4.95,
+                3.33,
+                1.789
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "fan1R"
+        },
+        {
+            "from": [
+                4.95,
+                3.27,
+                -1.7
+            ],
+            "to": [
+                5.439,
+                3.33,
+                1.789
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "fan1R"
+        },
+        {
+            "from": [
+                5.439,
+                3.27,
+                0.319
+            ],
+            "to": [
+                5.929,
+                3.33,
+                2.189
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "fan1R"
+        },
+        {
+            "from": [
+                3.983,
+                3.27,
+                0.295
+            ],
+            "to": [
+                4.466,
+                3.33,
+                2.14
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "fan2R"
+        },
+        {
+            "from": [
+                4.466,
+                3.27,
+                -1.7
+            ],
+            "to": [
+                4.95,
+                3.33,
+                1.74
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "fan2R"
+        },
+        {
+            "from": [
+                4.95,
+                3.27,
+                -1.7
+            ],
+            "to": [
+                5.434,
+                3.33,
+                1.74
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "fan2R"
+        },
+        {
+            "from": [
+                5.434,
+                3.27,
+                0.295
+            ],
+            "to": [
+                5.917,
+                3.33,
+                2.14
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "fan2R"
+        },
+        {
+            "from": [
+                4.039,
+                3.27,
+                0.173
+            ],
+            "to": [
+                4.494,
+                3.33,
+                1.896
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "fan3R"
+        },
+        {
+            "from": [
+                4.494,
+                3.27,
+                -1.7
+            ],
+            "to": [
+                4.95,
+                3.33,
+                1.496
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "fan3R"
+        },
+        {
+            "from": [
+                4.95,
+                3.27,
+                -1.7
+            ],
+            "to": [
+                5.406,
+                3.33,
+                1.496
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "fan3R"
+        },
+        {
+            "from": [
+                5.406,
+                3.27,
+                0.173
+            ],
+            "to": [
+                5.861,
+                3.33,
+                1.896
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "fan3R"
+        },
+        {
+            "from": [
+                -2.9,
+                3.12,
+                -1.92
+            ],
+            "to": [
+                -1.0,
+                3.5,
+                -1.5
+            ],
+            "texture": "shade_dragon_bone",
+            "joint": "wingL"
+        },
+        {
+            "from": [
+                -4.95,
+                3.15,
+                -1.88
+            ],
+            "to": [
+                -2.8,
+                3.45,
+                -1.53
+            ],
+            "texture": "shade_dragon_bone",
+            "joint": "elbowL"
+        },
+        {
+            "from": [
+                -5.1,
+                3.08,
+                -1.94
+            ],
+            "to": [
+                -4.75,
+                3.52,
+                -1.48
+            ],
+            "texture": "shade_dragon_bone",
+            "joint": "elbowL"
+        },
+        {
+            "from": [
+                -4.97,
+                3.22,
+                -2.25
+            ],
+            "to": [
+                -4.83,
+                3.36,
+                -1.94
+            ],
+            "texture": "shade_dragon_claw",
+            "joint": "elbowL"
+        },
+        {
+            "from": [
+                -1.55,
+                3.27,
+                -1.55
+            ],
+            "to": [
+                -0.9,
+                3.33,
+                1.996
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "wingL"
+        },
+        {
+            "from": [
+                -2.2,
+                3.27,
+                -1.55
+            ],
+            "to": [
+                -1.55,
+                3.33,
+                1.551
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "wingL"
+        },
+        {
+            "from": [
+                -2.85,
+                3.27,
+                -1.55
+            ],
+            "to": [
+                -2.2,
+                3.33,
+                1.277
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "wingL"
+        },
+        {
+            "from": [
+                -3.55,
+                3.27,
+                -1.55
+            ],
+            "to": [
+                -2.85,
+                3.33,
+                1.243
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "elbowL"
+        },
+        {
+            "from": [
+                -4.25,
+                3.27,
+                -1.55
+            ],
+            "to": [
+                -3.55,
+                3.33,
+                1.484
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "elbowL"
+        },
+        {
+            "from": [
+                -5.05,
+                3.27,
+                -1.55
+            ],
+            "to": [
+                -4.25,
+                3.33,
+                1.971
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "elbowL"
+        },
+        {
+            "from": [
+                -5.04,
+                3.24,
+                -1.7
+            ],
+            "to": [
+                -4.86,
+                3.38,
+                0.665
+            ],
+            "texture": "shade_dragon_bone",
+            "joint": "finger1L"
+        },
+        {
+            "from": [
+                -5.005,
+                3.26,
+                0.665
+            ],
+            "to": [
+                -4.895,
+                3.36,
+                2.6
+            ],
+            "texture": "shade_dragon_bone",
+            "joint": "finger1L"
+        },
+        {
+            "from": [
+                -5.04,
+                3.24,
+                -1.7
+            ],
+            "to": [
+                -4.86,
+                3.38,
+                0.72
+            ],
+            "texture": "shade_dragon_bone",
+            "joint": "finger2L"
+        },
+        {
+            "from": [
+                -5.005,
+                3.26,
+                0.72
+            ],
+            "to": [
+                -4.895,
+                3.36,
+                2.7
+            ],
+            "texture": "shade_dragon_bone",
+            "joint": "finger2L"
+        },
+        {
+            "from": [
+                -5.04,
+                3.24,
+                -1.7
+            ],
+            "to": [
+                -4.86,
+                3.38,
+                0.61
+            ],
+            "texture": "shade_dragon_bone",
+            "joint": "finger3L"
+        },
+        {
+            "from": [
+                -5.005,
+                3.26,
+                0.61
+            ],
+            "to": [
+                -4.895,
+                3.36,
+                2.5
+            ],
+            "texture": "shade_dragon_bone",
+            "joint": "finger3L"
+        },
+        {
+            "from": [
+                -5.04,
+                3.24,
+                -1.7
+            ],
+            "to": [
+                -4.86,
+                3.38,
+                0.445
+            ],
+            "texture": "shade_dragon_bone",
+            "joint": "finger4L"
+        },
+        {
+            "from": [
+                -5.005,
+                3.26,
+                0.445
+            ],
+            "to": [
+                -4.895,
+                3.36,
+                2.2
+            ],
+            "texture": "shade_dragon_bone",
+            "joint": "finger4L"
+        },
+        {
+            "from": [
+                -4.461,
+                3.27,
+                0.319
+            ],
+            "to": [
+                -3.971,
+                3.33,
+                2.189
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "fan1L"
+        },
+        {
+            "from": [
+                -4.95,
+                3.27,
+                -1.7
+            ],
+            "to": [
+                -4.461,
+                3.33,
+                1.789
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "fan1L"
+        },
+        {
+            "from": [
+                -5.439,
+                3.27,
+                -1.7
+            ],
+            "to": [
+                -4.95,
+                3.33,
+                1.789
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "fan1L"
+        },
+        {
+            "from": [
+                -5.929,
+                3.27,
+                0.319
+            ],
+            "to": [
+                -5.439,
+                3.33,
+                2.189
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "fan1L"
+        },
+        {
+            "from": [
+                -4.466,
+                3.27,
+                0.295
+            ],
+            "to": [
+                -3.983,
+                3.33,
+                2.14
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "fan2L"
+        },
+        {
+            "from": [
+                -4.95,
+                3.27,
+                -1.7
+            ],
+            "to": [
+                -4.466,
+                3.33,
+                1.74
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "fan2L"
+        },
+        {
+            "from": [
+                -5.434,
+                3.27,
+                -1.7
+            ],
+            "to": [
+                -4.95,
+                3.33,
+                1.74
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "fan2L"
+        },
+        {
+            "from": [
+                -5.917,
+                3.27,
+                0.295
+            ],
+            "to": [
+                -5.434,
+                3.33,
+                2.14
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "fan2L"
+        },
+        {
+            "from": [
+                -4.494,
+                3.27,
+                0.173
+            ],
+            "to": [
+                -4.039,
+                3.33,
+                1.896
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "fan3L"
+        },
+        {
+            "from": [
+                -4.95,
+                3.27,
+                -1.7
+            ],
+            "to": [
+                -4.494,
+                3.33,
+                1.496
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "fan3L"
+        },
+        {
+            "from": [
+                -5.406,
+                3.27,
+                -1.7
+            ],
+            "to": [
+                -4.95,
+                3.33,
+                1.496
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "fan3L"
+        },
+        {
+            "from": [
+                -5.861,
+                3.27,
+                0.173
+            ],
+            "to": [
+                -5.406,
+                3.33,
+                1.896
+            ],
+            "texture": "shade_dragon_wing",
+            "joint": "fan3L"
+        }
+    ]
+}

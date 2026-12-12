@@ -312,10 +312,10 @@ void QcCharacterPreview::buildFrame()
     }
 
     const bool mining = m_animation == QcPreviewPose::Animation::Mine;
-    QcPreviewScene::Figure figure{m_source->appearance(), m_source->heldItem(mining), QcPreviewPose::pose(m_animation, m_seconds, m_gaze),
+    QcPreviewScene::Figure figure{m_source->appearance(), m_source->heldStack(mining), QcPreviewPose::pose(m_animation, m_seconds, m_gaze),
                                   m_camera.modelYaw(), m_seconds, m_source->equipment(), m_cape.angles(), nullptr};
-    if (content->isValidItem(figure.held)) {
-        figure.heldShape = m_spriteShapes.shape(atlas, content->item(figure.held).texture);
+    if (!figure.held.isEmpty() && content->isValidItem(figure.held.item)) {
+        figure.heldShape = m_spriteShapes.shape(atlas, content->item(figure.held.item).texture);
     }
     m_mesh = std::make_shared<const QcEntityMesh>(QcPreviewScene::build(*content, figure, [&atlas](const QString &texture) { return atlas->uv(texture); }));
     m_viewCamera = m_camera.camera();
@@ -359,6 +359,6 @@ void QcCharacterPreview::wheelEvent(QWheelEvent *event)
         event->ignore();
         return;
     }
-    setZoom(m_camera.zoom() + QcPreviewCamera::zoomPerStep * static_cast<double>(event->angleDelta().y()) / 120.0);
+    setZoom(m_camera.wheelZoom(event->angleDelta().y()));
     event->accept();
 }

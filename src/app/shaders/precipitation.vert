@@ -17,6 +17,9 @@ layout(location = 1) in vec3 dropPosition;
 // entry (QcPrecipitationDrop::palette) over 255; w: how much larger than a flake a dot is, in
 // quarters of a flake, over 255 (QcPrecipitationDrop::grow)
 layout(location = 2) in vec4 kind;
+// rgb: a colour of the particle's own (QcPrecipitationDrop::red, green, blue) that takes the place
+// of its palette entry's colour when a is above 0 (QcPrecipitationDrop::tinted, decision E-1407)
+layout(location = 3) in vec4 tint;
 
 layout(location = 0) out vec4 vColor;
 // Where in the dot this corner lies (-1..1 on both axes), for the round shape; 0 for rain.
@@ -46,7 +49,7 @@ layout(std140, binding = 1) uniform Shape {
     vec4 origin;
     // The ambient particles (decision E-1120): rgb their colour, a the least light they show in;
     // entry 0 is unused (rain and snow take their own colours).
-    vec4 palette[8];
+    vec4 palette[16];
 } shape;
 
 const float nearW = 0.01;
@@ -120,8 +123,8 @@ void main()
     int entry = int(kind.z * 255.0 + 0.5);
     vec3 colour = kind.x > 0.0 ? shape.snowColor.rgb : shape.rainColor.rgb;
     if (entry > 0) {
-        vec4 look = shape.palette[min(entry, 7)];
-        colour = look.rgb;
+        vec4 look = shape.palette[min(entry, 15)];
+        colour = tint.a > 0.0 ? tint.rgb : look.rgb;
         light = max(light, look.a);
     }
     vColor = vec4(colour * light, kind.y);

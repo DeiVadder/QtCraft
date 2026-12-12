@@ -1,0 +1,12 @@
+{
+    "name": "looting",
+    "effect": "looting",
+    "maxLevel": 3,
+    "weight": 2,
+    "items": [
+        "weapon"
+    ],
+    "minPower": 15,
+    "powerPerLevel": 9,
+    "powerSpread": 50
+}

@@ -3,13 +3,18 @@
 
 #include "common/content/worldgen/QcWorldgenParser.h"
 
+#include "common/content/dimensions/QcAtmosphereParser.h"
 #include "common/content/registry/QcContentFields.h"
 #include "common/content/registry/QcContentNames.h"
 #include "common/content/registry/QcJsonFieldReader.h"
-#include "common/content/worldgen/QcAtmosphereParser.h"
-#include "common/content/worldgen/QcCoastalTowerParser.h"
+#include "common/content/structures/QcCoastalTowerParser.h"
+#include "common/content/structures/QcStrongholdParser.h"
+#include "common/content/worldgen/QcCaveBiomeParser.h"
+#include "common/content/worldgen/QcGeodeParser.h"
+#include "common/content/worldgen/QcLichenParser.h"
 #include "common/content/worldgen/QcVegetationParser.h"
 #include "common/core/QcWorldConstants.h"
+#include "common/world/QcGeneratorVersion.h"
 
 #include <QJsonArray>
 
@@ -38,6 +43,8 @@ public:
 
 private:
     void readPool();
+    // The kind of feature ("type"); trees without one.
+    void readType();
 
     const QJsonObject &m_json;
     const QString &m_namespace;
@@ -76,14 +83,8 @@ void FeatureReader::readPool()
     }
 }
 
-QcResult<QcFeatureDefinition> FeatureReader::read()
+void FeatureReader::readType()
 {
-    m_feature.name = m_reader.name(u"name"_s, m_namespace);
-    if (m_feature.name.isEmpty()) {
-        return qcError(m_reader.ok() ? u"feature: 'name' is required"_s : m_reader.error);
-    }
-
-    m_reader.context = u"feature '%1'"_s.arg(m_feature.name);
     const QString type = m_reader.string(u"type"_s, u"tree"_s);
     if (type == u"tree"_s) {
         m_feature.type = QcFeatureDefinition::Type::Tree;
@@ -96,6 +97,17 @@ QcResult<QcFeatureDefinition> FeatureReader::read()
     } else {
         m_reader.fail(u"'type' must be tree, column, plant or pool"_s);
     }
+}
+
+QcResult<QcFeatureDefinition> FeatureReader::read()
+{
+    m_feature.name = m_reader.name(u"name"_s, m_namespace);
+    if (m_feature.name.isEmpty()) {
+        return qcError(m_reader.ok() ? u"feature: 'name' is required"_s : m_reader.error);
+    }
+
+    m_reader.context = u"feature '%1'"_s.arg(m_feature.name);
+    readType();
 
     const bool singleBlock = m_feature.type == QcFeatureDefinition::Type::Plant || m_feature.type == QcFeatureDefinition::Type::Pool;
     m_feature.trunkBlock = m_reader.name(singleBlock ? u"block"_s : u"trunk"_s, m_namespace);
@@ -106,6 +118,9 @@ QcResult<QcFeatureDefinition> FeatureReader::read()
 
     m_feature.glowBlock = m_reader.name(u"glow"_s, m_namespace);
     m_feature.hangingBlock = m_reader.name(u"hanging"_s, m_namespace);
+    m_feature.nestBlock = m_reader.name(u"nest"_s, m_namespace);
+    m_feature.floweringLeavesBlock = m_reader.name(u"flowering"_s, m_namespace);
+    m_feature.soilBlock = m_reader.name(u"soil"_s, m_namespace);
     m_feature.fromRoof = m_reader.boolean(u"fromRoof"_s, false);
     m_feature.nearWater = m_reader.boolean(u"nearWater"_s, false);
     m_feature.onWater = m_reader.boolean(u"onWater"_s, false);
@@ -118,9 +133,9 @@ QcResult<QcFeatureDefinition> FeatureReader::read()
     m_feature.maxHeight = m_reader.integer(u"maxHeight"_s, m_feature.minHeight, m_feature.minHeight, 32);
 
     m_feature.shape = m_reader.string(u"shape"_s, u"round"_s);
-    static const QStringList shapes{u"round"_s, u"cone"_s, u"bush"_s, u"giant_cone"_s, u"giant_round"_s, u"fungus_dome"_s, u"fungus_canopy"_s};
+    static const QStringList shapes{u"round"_s, u"cone"_s, u"bush"_s, u"giant_cone"_s, u"giant_round"_s, u"fungus_dome"_s, u"fungus_canopy"_s, u"cherry"_s, u"azalea"_s};
     if (!shapes.contains(m_feature.shape)) {
-        m_reader.fail(u"'shape' must be round, cone, bush, giant_cone, giant_round, fungus_dome or fungus_canopy"_s);
+        m_reader.fail(u"'shape' must be round, cone, bush, giant_cone, giant_round, fungus_dome, fungus_canopy, cherry or azalea"_s);
     }
     m_feature.vinesBlock = m_reader.name(u"vines"_s, m_namespace);
     if (m_feature.trunkBlock.isEmpty()) {
@@ -244,6 +259,17 @@ QcResult<QcFeatureDefinition> FeatureReader::read()
     return biome;
 }
 
+// The generator versions that know the biome (decision E-1460).
+[[nodiscard]] QcBiomeDefinition withVersions(QcBiomeDefinition biome, QcJsonFieldReader &reader)
+{
+    biome.firstVersion = reader.integer(u"firstVersion"_s, 1, 1, 1000);
+    biome.lastVersion = reader.integer(u"lastVersion"_s, 0, 0, 1000);
+    if (biome.lastVersion > 0 && biome.lastVersion < biome.firstVersion) {
+        reader.fail(u"'lastVersion' lies before 'firstVersion'"_s);
+    }
+    return biome;
+}
+
 // The biome's nested objects: what grows on its floors and its atmosphere (decision E-1120).
 QcBiomeDefinition withNestedParts(QcBiomeDefinition biome, QcJsonFieldReader &reader, const QString &packNamespace)
 {
@@ -252,6 +278,10 @@ QcBiomeDefinition withNestedParts(QcBiomeDefinition biome, QcJsonFieldReader &re
     });
     reader.nestedObject(u"atmosphere"_s, [&biome, &packNamespace](const QJsonObject &object, QcJsonFieldReader &nested) {
         biome.atmosphere = QcAtmosphereParser::parseAtmosphere(object, nested, packNamespace);
+    });
+    biome.beeNests = reader.number(u"beeNests"_s, 0.0, 0.0, 1.0);
+    reader.nestedObject(u"cave"_s, [&biome, &packNamespace](const QJsonObject &object, QcJsonFieldReader &nested) {
+        biome.cave = QcCaveBiomeParser::parse(object, nested, packNamespace);
     });
     return biome;
 }
@@ -271,7 +301,7 @@ namespace QcWorldgenParser {
 
     reader.context = u"biome '%1'"_s.arg(biome.name);
     biome.translationKey = reader.string(
-        u"translation"_s, u"biome.%1.%2"_s.arg(biome.name.left(biome.name.indexOf(u':')), QcContentFields::localPart(biome.name)));
+        u"translation"_s, u"biome.%1.%2"_s.arg(QcContentFields::namespaceOf(biome.name), QcContentFields::localPart(biome.name)));
     biome.descriptionKey = reader.string(u"description"_s, biome.translationKey + u".description"_s);
     biome.mapColour = reader.colour(u"mapColour"_s);
 
@@ -281,6 +311,7 @@ namespace QcWorldgenParser {
     biome.ruggedness = reader.number(u"ruggedness"_s, biome.ruggedness, 0.0, 1.0);
     biome.rarity = reader.number(u"rarity"_s, biome.rarity, 0.0, 1.0);
     biome.spread = reader.number(u"spread"_s, biome.spread, 0.0, 0.1);
+    biome = withVersions(std::move(biome), reader);
     biome = withLandShape(std::move(biome), reader);
 
     biome.steepBlock = reader.name(u"steep"_s, packNamespace);
@@ -304,6 +335,7 @@ namespace QcWorldgenParser {
     biome.rockBlock = reader.name(u"rock"_s, packNamespace);
     biome.rockBandBlock = reader.name(u"rockBand"_s, packNamespace);
     biome.patchScale = reader.number(u"patchScale"_s, 0.0, 0.0, 256.0);
+    biome.patchDepth = reader.integer(u"patchDepth"_s, 1, 1, 8);
     biome.delta = reader.boolean(u"delta"_s, false);
     biome.deltaBiome = reader.name(u"deltaBiome"_s, packNamespace);
     if (biome.river && biome.delta) {
@@ -349,11 +381,20 @@ namespace QcWorldgenParser {
     ore.veinsPerChunk = reader.integer(u"veinsPerChunk"_s, 8, 0, 256);
     ore.veinSize = reader.integer(u"veinSize"_s, 6, 1, 64);
     ore.hidden = reader.boolean(u"hidden"_s, false);
+    ore.discardOnAir = reader.number(u"discardOnAir"_s, 0.0, 0.0, 1.0);
+    ore.rarity = reader.integer(u"rarity"_s, 1, 1, 1000);
     ore.dimension = reader.name(u"dimension"_s, packNamespace);
     ore.biomes = QcContentFields::parseNames(u"biomes"_s, packNamespace, reader);
+    ore.deepslateBlock = reader.name(u"deepslateBlock"_s, packNamespace);
+    ore.peakY = reader.integer(u"peakY"_s, -1, -1, QcWorld::worldHeight - 1);
+    ore.firstVersion = reader.integer(u"firstVersion"_s, 0, 0, QcGeneratorVersion::maxStored);
+    ore.lastVersion = reader.integer(u"lastVersion"_s, 0, 0, QcGeneratorVersion::maxStored);
 
     if (ore.block.isEmpty()) {
         reader.fail(u"'block' is required"_s);
+    }
+    if (ore.peakY >= 0 && (ore.peakY < ore.minY || ore.peakY > ore.maxY)) {
+        reader.fail(u"'peakY' lies outside 'minY' to 'maxY'"_s);
     }
 
     if (!reader.ok()) {
@@ -524,6 +565,73 @@ QcMineshaftSettings MineshaftReader::read()
     return m_shafts;
 }
 
+// The deep rock layer (decision E-1480): its block and the two heights, the full layer below the
+// fading one.
+QcDeepslateSettings parseDeepslate(QcJsonFieldReader &reader, const QString &packNamespace)
+{
+    QcDeepslateSettings deepslate;
+    deepslate.block = reader.name(u"block"_s, packNamespace);
+    deepslate.top = reader.integer(u"top"_s, 0, 0, QcWorld::worldHeight - 1);
+    deepslate.full = reader.integer(u"full"_s, 0, 0, deepslate.top);
+    if (reader.ok() && deepslate.block.isEmpty()) {
+        reader.fail(u"'block' is required"_s);
+    }
+    return deepslate;
+}
+
+// One kind of large ore vein (decision E-1485).
+QcOreVeinSettings parseOreVein(QcJsonFieldReader &reader, const QString &packNamespace)
+{
+    QcOreVeinSettings vein;
+    vein.ore = reader.name(u"ore"_s, packNamespace);
+    vein.deepslateOre = reader.name(u"deepslateOre"_s, packNamespace);
+    vein.raw = reader.name(u"raw"_s, packNamespace);
+    vein.filler = reader.name(u"filler"_s, packNamespace);
+    vein.minY = reader.integer(u"minY"_s, 0, 0, QcWorld::worldHeight - 1);
+    vein.maxY = reader.integer(u"maxY"_s, vein.minY, vein.minY, QcWorld::worldHeight - 1);
+    if (reader.ok() && (vein.ore.isEmpty() || vein.filler.isEmpty())) {
+        reader.fail(u"'ore' and 'filler' are required"_s);
+    }
+    return vein;
+}
+
+// The object "freezing": frozen edges of cold water.
+QcColdEdgeSettings parseFreezing(QcJsonFieldReader &reader, const QString &packNamespace)
+{
+    QcColdEdgeSettings edges;
+    edges.iceBlock = reader.name(u"block"_s, packNamespace);
+    edges.temperature = reader.number(u"temperature"_s, edges.temperature, 0.0, 1.0);
+    edges.riverTemperature = reader.number(u"riverTemperature"_s, edges.riverTemperature, 0.0, 1.0);
+    edges.ragged = reader.number(u"ragged"_s, edges.ragged, 0.0, 0.5);
+    if (reader.ok() && edges.iceBlock.isEmpty()) {
+        reader.fail(u"'block' is required"_s);
+    }
+    return edges;
+}
+
+// The rock, ore veins, lichen and geodes of the caves (overworld version 4) added to `settings`.
+[[nodiscard]] QcTerrainSettings withCaveFeatures(QcJsonFieldReader &reader, const QString &packNamespace, QcTerrainSettings settings)
+{
+    reader.nestedObject(u"deepslate"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
+        settings.deepslate = parseDeepslate(nested, packNamespace);
+    });
+    reader.nestedObject(u"oreVeins"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &veins) {
+        veins.nestedObject(u"positive"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
+            settings.positiveVeins = parseOreVein(nested, packNamespace);
+        });
+        veins.nestedObject(u"negative"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
+            settings.negativeVeins = parseOreVein(nested, packNamespace);
+        });
+    });
+    reader.nestedObject(u"lichen"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
+        settings.lichen = QcLichenParser::parseLichen(nested, packNamespace);
+    });
+    reader.nestedObject(u"geodes"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
+        settings.geodes = QcGeodeParser::parseGeodes(nested, packNamespace);
+    });
+    return settings;
+}
+
 } // namespace
 
 [[nodiscard]] QcResult<QcTerrainSettings> parseTerrainSettings(const QJsonObject &json, const QString &packNamespace)
@@ -557,19 +665,16 @@ QcMineshaftSettings MineshaftReader::read()
         settings.mineshafts = MineshaftReader(object, nested, packNamespace).read();
     });
     reader.nestedObject(u"freezing"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
-        QcColdEdgeSettings &edges = settings.coldEdges;
-        edges.iceBlock = nested.name(u"block"_s, packNamespace);
-        edges.temperature = nested.number(u"temperature"_s, edges.temperature, 0.0, 1.0);
-        edges.riverTemperature = nested.number(u"riverTemperature"_s, edges.riverTemperature, 0.0, 1.0);
-        edges.ragged = nested.number(u"ragged"_s, edges.ragged, 0.0, 0.5);
-        if (nested.ok() && edges.iceBlock.isEmpty()) {
-            nested.fail(u"'block' is required"_s);
-        }
+        settings.coldEdges = parseFreezing(nested, packNamespace);
     });
     settings.coldEdges.groundBlend = reader.integer(u"groundBlend"_s, 0, 0, QcColdEdgeSettings::maxGroundBlend);
     reader.nestedObject(u"coastalTowers"_s, [&settings, &packNamespace](const QJsonObject &object, QcJsonFieldReader &nested) {
         settings.coastalTowers = QcCoastalTowerParser::parseCoastalTowers(object, nested, packNamespace);
     });
+    reader.nestedObject(u"strongholds"_s, [&settings, &packNamespace](const QJsonObject &, QcJsonFieldReader &nested) {
+        settings.strongholds = QcStrongholdParser::parseStrongholds(nested, packNamespace);
+    });
+    settings = withCaveFeatures(reader, packNamespace, settings);
 
     if (settings.stoneBlock.isEmpty() || settings.waterBlock.isEmpty()) {
         reader.fail(u"'stone' and 'water' are required"_s);

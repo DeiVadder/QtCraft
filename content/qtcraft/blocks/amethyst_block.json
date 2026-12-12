@@ -1,0 +1,12 @@
+{
+    "name": "amethyst_block",
+    "sound": "amethyst",
+    "projectileSound": "block.amethyst.chime",
+    "hardness": 1.5,
+    "blastResistance": 1.5,
+    "tool": "pickaxe",
+    "toolLevel": 1,
+    "textures": {
+        "all": "amethyst_block"
+    }
+}

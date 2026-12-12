@@ -3,8 +3,9 @@
 
 #include "server/plants/QcPlantManager.h"
 
+#include "server/bees/QcBeeRules.h"
 #include "server/core/QcServerLogging.h"
-
+#include "worldgen/vegetation/QcTreeNests.h"
 
 #include <algorithm>
 
@@ -24,47 +25,57 @@ QcPlantManager::QcPlantManager(std::shared_ptr<const QcContentRegistry> content,
 
         features.insert(feature.name, params);
         if (feature.type == QcFeatureDefinition::Type::Tree && params.leaves != qcAirBlockId && !params.fungus()) {
-            // The trunk keeps its leaves also lying or stripped (decisions E-751, E-753).
-            addTrunk(params.trunk);
-            if (const std::optional<QcBlockId> stripped = m_content->blockId(m_content->block(params.trunk).strippedInto)) {
-                addTrunk(*stripped);
-            }
-            m_leaves.insert(params.leaves);
+            addTreeBlocks(params);
         }
     }
 
     const QList<QcBlockDefinition> &blocks = m_content->blocks();
     for (qsizetype i = 0; i < blocks.size(); ++i) {
-        const QcSaplingDefinition &sapling = blocks[i].sapling;
-        if (!sapling.isSapling()) {
-            continue;
+        if (blocks[i].sapling.isSapling()) {
+            addSapling(blocks[i], m_content->stateTable().firstState(static_cast<quint32>(i)), features);
         }
+    }
+}
 
-        const QcBlockId block = m_content->stateTable().firstState(static_cast<quint32>(i));
-        QSet<QcBlockId> ground;
-        for (const QString &name : sapling.plantOn) {
-            if (const std::optional<QcBlockId> id = m_content->blockId(name)) {
-                ground.insert(*id);
-            }
-        }
+void QcPlantManager::addTreeBlocks(const QcTreeShape::Params &params)
+{
+    // The trunk keeps its leaves also lying or stripped (decisions E-751, E-753).
+    addTrunk(params.trunk);
+    if (const std::optional<QcBlockId> stripped = m_content->blockId(m_content->block(params.trunk).strippedInto)) {
+        addTrunk(*stripped);
+    }
+    m_leaves.insert(params.leaves);
+    if (params.flowering != qcAirBlockId) {
+        m_leaves.insert(params.flowering);
+    }
+}
 
-        m_plantOn.insert(block, ground);
+void QcPlantManager::addSapling(const QcBlockDefinition &definition, QcBlockId block, const QHash<QString, QcTreeShape::Params> &features)
+{
+    const QcSaplingDefinition &sapling = definition.sapling;
+    QSet<QcBlockId> ground;
+    for (const QString &name : sapling.plantOn) {
+        if (const std::optional<QcBlockId> id = m_content->blockId(name)) {
+            ground.insert(*id);
+        }
+    }
 
-        const auto feature = features.constFind(sapling.feature);
-        if (feature == features.constEnd()) {
-            qCWarning(lcPlants) << "Sapling" << blocks[i].name << "names the unknown feature" << sapling.feature << "and never grows";
-            continue;
-        }
+    m_plantOn.insert(block, ground);
 
-        m_trees.insert(block, *feature);
-        if (sapling.giantFeature.isEmpty()) {
-            continue;
-        }
-        if (const auto giant = features.constFind(sapling.giantFeature); giant != features.constEnd()) {
-            m_giantTrees.insert(block, *giant);
-        } else {
-            qCWarning(lcPlants) << "Sapling" << blocks[i].name << "names the unknown giant feature" << sapling.giantFeature;
-        }
+    const auto feature = features.constFind(sapling.feature);
+    if (feature == features.constEnd()) {
+        qCWarning(lcPlants) << "Sapling" << definition.name << "names the unknown feature" << sapling.feature << "and never grows";
+        return;
+    }
+
+    m_trees.insert(block, *feature);
+    if (sapling.giantFeature.isEmpty()) {
+        return;
+    }
+    if (const auto giant = features.constFind(sapling.giantFeature); giant != features.constEnd()) {
+        m_giantTrees.insert(block, *giant);
+    } else {
+        qCWarning(lcPlants) << "Sapling" << definition.name << "names the unknown giant feature" << sapling.giantFeature;
     }
 }
 
@@ -252,7 +263,33 @@ bool QcPlantManager::growTree(const QcTreeShape::Params &tree, QcBlockPos base, 
     for (const Placement &placement : std::as_const(placements)) {
         setBlock(placement.pos, placement.block);
     }
+    // An azalea leaves rooted dirt under its trunk (decision E-1496).
+    if (tree.soil != qcAirBlockId) {
+        setBlock(base.offset(0, -1, 0), tree.soil);
+    }
+    hangNest(tree, base, random, world, setBlock);
     return true;
+}
+
+void QcPlantManager::hangNest(const QcTreeShape::Params &tree, QcBlockPos base, double random, const QcBlockAccess &world,
+                              const SetBlock &setBlock)
+{
+    if (tree.nest == qcAirBlockId || !flowerNear(base, world) || m_random.generateDouble() >= QcTreeNests::saplingChance) {
+        return;
+    }
+    const std::optional<QcBlockPos> nest = QcTreeNests::spot(tree, base, random, m_seed);
+    if (nest && world.blockAt(*nest) == qcAirBlockId && setBlock(*nest, tree.nest)) {
+        m_grownNests.append(*nest);
+    }
+}
+
+bool QcPlantManager::flowerNear(QcBlockPos base, const QcBlockAccess &world) const
+{
+    static const QList<QcBlockPos> offsets = QcBeeRules::offsetsWithin(2, 1);
+    return std::ranges::any_of(offsets, [&](QcBlockPos offset) {
+        const std::optional<QcBlockId> block = world.blockAt(base.offset(offset.x, offset.y, offset.z));
+        return block && m_content->block(*block).itemTags.contains(QcBeeRules::flowerTag);
+    });
 }
 
 void QcPlantManager::tick(const QcBlockAccess &world, QcBlockEntities &entities, double dt, const Actions &actions)

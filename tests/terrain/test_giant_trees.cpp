@@ -7,7 +7,7 @@
 #include "fixtures/QcTestWorld.h"
 #include "server/plants/QcPlantManager.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
-#include "worldgen/terrain/QcTreeShape.h"
+#include "worldgen/vegetation/QcTreeShape.h"
 
 #include <QTest>
 
@@ -19,17 +19,6 @@ namespace {
 
 constexpr double dt = QcPhysics::tickDuration;
 constexpr int groundY = 63;
-
-int ticksFor(double seconds)
-{
-    return static_cast<int>(std::ceil(seconds / dt));
-}
-
-QcChunkPos chunkOf(QcBlockPos pos)
-{
-    return {static_cast<int>(std::floor(pos.x / static_cast<double>(QcWorld::chunkSize))),
-        static_cast<int>(std::floor(pos.z / static_cast<double>(QcWorld::chunkSize)))};
-}
 
 } // namespace
 
@@ -68,7 +57,7 @@ private:
             return true;
         };
         const auto breakBlock = [&world](QcBlockPos pos) { world.set(pos, qcAirBlockId); };
-        for (int i = 0; i < ticksFor(m_content->block(id).sapling.maxSeconds + 1.0); ++i) {
+        for (int i = 0; i < QcTestUtil::ticksFor(m_content->block(id).sapling.maxSeconds + 1.0); ++i) {
             plants.tick(world, entities, dt, {[](QcBlockPos) { return true; }, setBlock, breakBlock});
         }
     }
@@ -133,7 +122,7 @@ private:
             return {};
         }
 
-        const QcChunkPos centre = chunkOf(jungle->base);
+        const QcChunkPos centre = jungle->base.chunk();
         QHash<QcChunkPos, std::shared_ptr<QcChunk>> chunks;
         for (int dz = -3; dz <= 3; ++dz) {
             for (int dx = -3; dx <= 3; ++dx) {
@@ -141,7 +130,7 @@ private:
             }
         }
         const auto blockAt = [&chunks](QcBlockPos pos) {
-            const QcChunkPos chunk = chunkOf(pos);
+            const QcChunkPos chunk = pos.chunk();
             return chunks.value(chunk)->block(pos.x - chunk.x * QcWorld::chunkSize, pos.y, pos.z - chunk.z * QcWorld::chunkSize);
         };
 
@@ -277,7 +266,7 @@ private slots:
             const QcTerrainGenerator other(m_content, 42);
             const QList<QcBlockPos> trunks = square(giant.base);
             for (const QcBlockPos &trunk : trunks) {
-                const QcChunkPos pos = chunkOf(trunk);
+                const QcChunkPos pos = trunk.chunk();
                 const std::shared_ptr<QcChunk> first = terrain.generate(pos);
                 const std::shared_ptr<QcChunk> second = other.generate(pos);
                 const int lx = trunk.x - pos.x * QcWorld::chunkSize;

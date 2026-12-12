@@ -6,11 +6,16 @@
 #include "common/content/blocks/QcBlockDefinition.h"
 #include "common/content/items/QcItemDefinition.h"
 #include "common/core/QcCreatureKindId.h"
-#include "common/core/QcVec3.h"
 #include "common/gameplay/QcAirSupply.h"
+#include "common/gameplay/QcFrost.h"
 #include "common/gameplay/QcStatusEffects.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcVec3.h"
 #include "common/physics/QcPose.h"
 #include "server/animals/QcBarterState.h"
+#include "server/animals/QcRamState.h"
+#include "server/bees/QcBeeState.h"
+#include "server/bosses/QcDragonState.h"
 #include "server/bosses/QcHydraState.h"
 #include "server/entities/QcComponent.h"
 #include "server/entities/QcEntity.h"
@@ -19,6 +24,7 @@
 #include "server/guardians/QcGuardPost.h"
 #include "server/mobbrains/QcArcherState.h"
 #include "server/mobbrains/QcDrifterState.h"
+#include "server/mobbrains/QcShellState.h"
 #include "server/mobbrains/QcTameState.h"
 #include "server/pathing/QcMobPath.h"
 #include "server/villages/QcVillager.h"
@@ -53,6 +59,13 @@ struct QcCreature : QcEntity
     /*! Air under water (QcDrowning, decision E-955); not saved, a creature loaded again has a
         full breath. */
     QcAirSupply air;
+    /*! Frost in powder snow (QcFreezing, decision E-1505); not saved. */
+    QcFrost frost;
+    /*! Horns a rammer broke off (QcMobDefinition::ram, decision E-1506: a goat has two); saved
+        with it (QcEntityCodec::Component::Horns). */
+    quint8 hornsLost = 0;
+    /*! The pauses, aim and charge of a rammer (QcMobDefinition::Ai::Rammer, decision E-1506). */
+    QcComponent<QcRamState> ram;
     /*! Seconds it goes on with its wandering (walking or standing) before it chooses anew. */
     double wanderTimer = 0.0;
     /*! The direction it wanders or flees in; zero while it stands. */
@@ -119,6 +132,13 @@ struct QcCreature : QcEntity
         leaves it (decision E-411). Its box (QcEntities::boxOf), its eyes and its animation
         follow from it; not saved, a loaded creature stands. */
     QcPose pose = QcPose::Standing;
+    /*! Takes no hurt at all: a crystal of a pillar rebuilt by the dragon's revival (decision
+        E-1380), set again by the revival every tick; not saved. */
+    bool invulnerable = false;
+    /*! Where a crystal's beam points (the role model's EndCrystal.setBeamTarget): set by the
+        dragon's revival every tick (decision E-1380), sent to the clients with the spawn
+        (QcMsg::EntitySpawn::beamTarget); none for no beam; not saved. */
+    std::optional<QcBlockPos> beamTarget;
     /*! Came by /summon (counted against QcServerLimits::summonLimit); not saved. */
     bool summoned = false;
     /*! The monster spawner it came from (decision E-520): counted against that spawner's
@@ -160,9 +180,21 @@ struct QcCreature : QcEntity
     quint32 vehicle = 0;
     /*! The heading and charge of a drifter (QcMobDefinition::Ai::Drifter, decision E-1053). */
     QcComponent<QcDrifterState> drifter;
+    /*! The lid, peeks and shots of a creature in a shell (QcMobDefinition::Ai::Shell, decision
+        E-1210). */
+    QcComponent<QcShellState> shell;
+    /*! The creature it hunts (QcMobDefinition::hunts, a shadewalker's mite, decision E-1213);
+        0 for none. Not saved. */
+    quint32 prey = 0;
+    /*! Seconds it has lived since it came (QcMobDefinition::lifeSeconds, decision E-1213). Not
+        saved: only kept creatures (persistent or named) are saved, and those never reach their
+        end, as the role model's endermite ages only while it is not kept. */
+    double lived = 0.0;
     /*! The charge, heads and targets of a charred hydra (QcMobDefinition::Ai::Hydra, decision
         E-1126). */
     QcComponent<QcHydraState> hydra;
+    /*! The phase and flight of a shade dragon (QcMobDefinition::Ai::Dragon, decision E-1231). */
+    QcComponent<QcDragonState> dragon;
     /*! What a creature that barters holds and looks at (QcMobDefinition::barter, decision
         E-1081): a component only creatures of such a kind have. */
     QcComponent<QcBarterState> barter;
@@ -190,7 +222,7 @@ struct QcCreature : QcEntity
     /*! Owner, sitting and collar of a creature of a tameable kind (QcMobDefinition::tameable,
         decision E-480): a component only tamed creatures have. Saved with it. */
     QcComponent<QcTameState> tame;
-    /*! Whether a player built it, its prey and its anger (QcMobDefinition::Ai::Golem, decision
+    /*! Whether a player built it and its anger (QcMobDefinition::Ai::Golem, decision
         E-471): a component only creatures with the golem AI have. */
     QcComponent<QcGolemState> golem;
     /*! Status effects (decision E-450): a component only creatures that have any carry
@@ -227,6 +259,9 @@ struct QcCreature : QcEntity
     /*! Game ticks a hovering creature (QcMobDefinition::hover) still rises after a wall stopped
         it (QcMobHover); not saved. */
     int climbTicks = 0;
+    /*! The hive, pollen, flower and sting of a bee (QcMobDefinition::Ai::Bee, decision E-1280): a
+        component only bees have; its QcBeeRecord is saved with it. */
+    QcComponent<QcBeeState> bee;
 
     /*! Returns whether it is young (still growing up). */
     bool isYoung() const { return growUp > 0.0; }
@@ -244,10 +279,55 @@ struct QcCreature : QcEntity
         change nothing. */
     bool mayGrief(bool rule) const { return rule && !confined && !noAi; }
     /*! Returns how a hit of \a amount would take now (QcHurtWindow::wouldTake); a charging hydra
-        takes none (decision E-1126). */
+        takes none (decision E-1126), nor does a dragon a hit that deals nothing (decision
+        E-1234: an arrow on a perched one, a blow of a creature) or any hit while it dies
+        (decision E-1262), nor an invulnerable creature. */
     [[nodiscard]] QcHurtWindow::Take wouldTake(double amount) const
     {
-        return hydra && hydra->charging() ? QcHurtWindow::Take::Ignored : hurt.wouldTake(amount);
+        const bool shielded = invulnerable || (hydra && hydra->charging()) || (dragon && (amount <= 0.0 || dragon->dying()));
+        return shielded ? QcHurtWindow::Take::Ignored : hurt.wouldTake(amount);
+    }
+    /*! Returns whether it stays in the world at no health to die slowly: a shade dragon begins
+        its death (QcDragonPhase::Dying, decision E-1262). Like the role model's it first flies
+        over the exit portal held at 1 health (QcDragonBrain), unless it is perched, confined or
+        without a mind: then its death runs at once where it is (deathRuns(); QcServerDragonFight
+        ends it). */
+    [[nodiscard]] bool beginDeath()
+    {
+        if (!dragon) {
+            return false;
+        }
+        if (!dragon->dying()) {
+            const bool inPlace = dragon->perched() || confined || noAi;
+            dragon->enter(QcDragonPhase::Dying);
+            health = inPlace ? 0.0 : 1.0;
+        }
+        return true;
+    }
+    /*! Returns whether the death of a shade dragon runs: dying at no health it rises and dies,
+        breaks nothing and touches nobody (decision E-1262). */
+    [[nodiscard]] bool deathRuns() const { return dragon && dragon->dying() && health <= 0.0; }
+    /*! A shade dragon saved while it died dies on: its death had run for \a ticks (decision
+        E-1262). */
+    void resumeDeath(qint32 ticks)
+    {
+        if (dragon) {
+            dragon->enter(QcDragonPhase::Dying);
+            dragon->phaseTicks = std::max(0, ticks);
+        }
+    }
+    /*! Takes \a amount from its health; a creature in a shell counts the hurt
+        (QcShellState::hurts, decision E-1210), a perched dragon the damage towards its takeoff
+        (QcDragonState::perchedDamage, decision E-1231). */
+    void loseHealth(double amount)
+    {
+        health -= amount;
+        if (shell && amount > 0.0) {
+            ++shell->hurts;
+        }
+        if (dragon && dragon->perched()) {
+            dragon->perchedDamage += std::max(0.0, amount);
+        }
     }
     /*! A fresh hurt took: it shows (hurtThisTick, hurtUnsent), and a hydra notes it
         (QcHydraState::noteHurt). */
@@ -260,6 +340,11 @@ struct QcCreature : QcEntity
         }
     }
     /*! Gives it the state the brain of the kind \a definition keeps (archers, drifters, hydras,
-        golems). */
+        dragons, golems, shells, bees, rammers); a shade dragon, its crystals and bees become
+        persistent. */
     void addBrainState(const QcMobDefinition &definition);
+    /*! Gives it the state of the brain of its kind \a definition (addBrainState) with what a save
+        kept of it: whether a player built a golem (\a playerBuilt), the ticks a summoned hydra
+        still charges (\a hydraCharge) and a bee's \a record; its other state starts afresh. */
+    void restoreBrainState(const QcMobDefinition &definition, bool playerBuilt, qint32 hydraCharge, const std::optional<QcBeeRecord> &record);
 };

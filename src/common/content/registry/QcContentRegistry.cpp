@@ -11,12 +11,14 @@
 
 #include "common/content/blockbehaviour/QcSignalLinks.h"
 #include "common/content/blocks/QcPartGenerator.h"
+#include "common/content/effects/QcPotionGenerator.h"
 #include "common/content/items/QcAnvilSwaps.h"
-#include "common/content/items/QcPotionGenerator.h"
 #include "common/content/recipes/QcStonecutting.h"
 #include "common/content/registry/QcContentNames.h"
 #include "common/content/registry/QcContentSerializer.h"
 #include "common/content/worldgen/QcProgressionGoalParser.h"
+#include "common/enchanting/QcEnchanting.h"
+#include "common/enchanting/QcLootEnchanting.h"
 
 #include <algorithm>
 
@@ -256,6 +258,7 @@ void QcContentRegistry::createBlockItems()
         item.tags = block.itemTags;
         // A portable container's item carries its contents and so holds one (decision E-832).
         item.portableContainer = block.portableContainer;
+        item.opensFromHand = block.portableContainer && block.portableFromHand;
         if (block.portableContainer) {
             item.maxStack = 1;
         }
@@ -304,9 +307,10 @@ struct ResolvedFishing
         return result;
     }
     result.fishing->loot.removeIf([&](const QcFishingLoot &loot) {
-        const bool known = content.itemId(loot.item).has_value();
+        // An entry may draw a loot table instead (decision E-1255).
+        const bool known = loot.table.isEmpty() ? content.itemId(loot.item).has_value() : content.lootTables().find(loot.table) != nullptr;
         if (!known) {
-            result.warnings.append(u"item '%1': fishing loot names no item '%2'; left out"_s.arg(item.name, loot.item));
+            result.warnings.append(u"item '%1': fishing loot names no item or table '%2'; left out"_s.arg(item.name, loot.table.isEmpty() ? loot.item : loot.table));
         }
         return !known;
     });
@@ -384,6 +388,15 @@ QStringList checkEnchantedForms(const QcContentRegistry &content)
             warnings.append(u"item '%1': 'enchantsInto' names no item '%2'; it enchants as itself"_s.arg(item.name, item.enchantsInto));
         }
     }
+    return warnings;
+}
+
+// Enchanted forms, enchantments and enchanted loot that cannot work as written.
+QStringList checkEnchantments(const QcContentRegistry &content)
+{
+    QStringList warnings = checkEnchantedForms(content);
+    warnings.append(QcEnchanting::unknownTags(content));
+    warnings.append(QcLootEnchanting::problems(content));
     return warnings;
 }
 
@@ -480,6 +493,8 @@ QStringList QcContentRegistry::finish()
         mob.drinks = std::move(traits.drinks);
         mob.carries = std::move(traits.carries);
         mob.family = std::move(traits.family);
+        mob.huntKinds = std::move(traits.huntKinds);
+        mob.variant = std::move(traits.variant);
         warnings.append(traits.warnings);
         if (mob.ride && !linkRide(*this, *mob.ride)) {
             warnings.append(u"creature '%1': unknown item in 'ride'"_s.arg(mob.name));
@@ -491,7 +506,7 @@ QStringList QcContentRegistry::finish()
     });
     warnings.append(QcMobTraitsContent::checkStructurePets(*this));
     warnings.append(checkStructureAdventure(*this));
-    warnings.append(checkEnchantedForms(*this));
+    warnings.append(checkEnchantments(*this));
     warnings.append(QcSpawnerContent::resolve(*this));
     warnings.append(QcSpawnWeights::problems(*this));
     warnings.append(resolveProjectiles());

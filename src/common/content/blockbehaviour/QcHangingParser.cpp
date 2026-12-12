@@ -54,7 +54,11 @@ QcHangingDefinition parseHanging(const QJsonObject &json, const QString &packNam
         if (!motifs.isEmpty() || json.contains(u"back"_s)) {
             reader.fail(u"only a painting has 'motifs' and a 'back'"_s);
         }
+        hanging.glow = reader.boolean(u"glow"_s, false);
         return hanging;
+    }
+    if (json.contains(u"glow"_s)) {
+        reader.fail(u"only an item frame has 'glow'"_s);
     }
 
     if (motifs.isEmpty() || motifs.size() > QcHangingDefinition::maxMotifs) {

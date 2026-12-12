@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/core/QcChunkPos.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcChunkPos.h"
+#include "common/geometry/QcVec3.h"
 
 #include <QList>
 
@@ -19,8 +19,12 @@ class QcChunkStreaming
 public:
     QcChunkStreaming(QcServerState &state, QcChunkLoading &loading);
 
-    /*! Returns the chunk that holds \a position. */
-    static QcChunkPos chunkOf(const QcVec3 &position);
+    /*! The view radius in chunks that QcServerConfig::chunksPerTick is meant for. */
+    static constexpr int budgetRadius = 16;
+    /*! Returns how many chunks a client with a view of \a radius chunks gets per tick at most:
+        \a base below twice budgetRadius, then growing with the radius (decision E-1321), so the
+        time to fill a view grows with its radius, not with its area. */
+    [[nodiscard]] static int chunksPerTickFor(int base, int radius);
 
     /*! One tick for \a client: unloads the chunks it got that are now beyond its view (plus one
         chunk), sends the loaded chunks of its view it has not got yet, nearest first and a few

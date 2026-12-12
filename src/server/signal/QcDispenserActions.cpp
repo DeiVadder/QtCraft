@@ -5,7 +5,7 @@
 
 #include "common/blockrules/QcBlockRules.h"
 #include "common/content/registry/QcSoundKeys.h"
-#include "common/gameplay/QcArmour.h"
+#include "common/inventory/QcArmour.h"
 #include "common/physics/QcPhysics.h"
 #include "server/animals/QcServerAnimals.h"
 #include "server/blocks/QcLiquidFlow.h"
@@ -22,11 +22,6 @@
 #include <numeric>
 
 namespace {
-
-QcVec3 centreOf(QcBlockPos pos)
-{
-    return {pos.x + 0.5, pos.y + 0.5, pos.z + 0.5};
-}
 
 QcAabb cellBox(QcBlockPos pos)
 {
@@ -88,7 +83,7 @@ qsizetype QcDispenserActions::fire(const QList<QcBlockPos> &positions)
         if (std::optional<Shot> shot = aim(pos)) {
             shots.append(*shot);
         } else if (m_table.at(m_state.world().blockAt(pos).value_or(qcAirBlockId)).kind == QcSignalKind::Dispenser) {
-            m_sounds.play(QString::fromLatin1(QcSoundKeys::dispenserFail), centreOf(pos));
+            m_sounds.play(QString::fromLatin1(QcSoundKeys::dispenserFail), pos.centre());
         }
     }
 
@@ -111,7 +106,7 @@ QList<QcDispenserActions::Shot> QcDispenserActions::insertDropped(const QList<Sh
         const QcBlockPos front = qcNeighbour(shots[i].dispenser, shots[i].facing);
         const bool dropper = !m_state.content().block(m_state.world().blockAt(shots[i].dispenser).value_or(qcAirBlockId)).signal.usesItems;
         if (dropper && access.hasInventory(front) && access.ensure(front)) {
-            insertions.append({front, QcBlockRules::opposite(shots[i].facing), shots[i].unit, static_cast<int>(i), -1});
+            insertions.append({front, qcOppositeFace(shots[i].facing), shots[i].unit, static_cast<int>(i), -1});
         } else {
             others.append(shots[i]);
         }
@@ -123,13 +118,13 @@ QList<QcDispenserActions::Shot> QcDispenserActions::insertDropped(const QList<Sh
         const Shot &shot = shots[insertion.giver];
         if (access.put(insertion.target, insertion.slot, insertion.stack) && access.take(shot.dispenser, shot.slot, 1)) {
             done.insert(insertion.giver);
-            m_sounds.play(QString::fromLatin1(QcSoundKeys::dispenserDispense), centreOf(shot.dispenser));
+            m_sounds.play(QString::fromLatin1(QcSoundKeys::dispenserDispense), shot.dispenser.centre());
         }
     }
     // A full container (or a conflict): nothing happens, as for a dropper in the reference.
     for (const QcInventoryAccess::Insertion &insertion : std::as_const(insertions)) {
         if (!done.contains(insertion.giver)) {
-            m_sounds.play(QString::fromLatin1(QcSoundKeys::dispenserFail), centreOf(shots[insertion.giver].dispenser));
+            m_sounds.play(QString::fromLatin1(QcSoundKeys::dispenserFail), shots[insertion.giver].dispenser.centre());
         }
     }
     return others;
@@ -142,8 +137,10 @@ QList<QcDispenserActions::Shot> QcDispenserActions::use(const QList<Shot> &shots
     QHash<QcBlockPos, int> actionsOn;
     for (const Shot &shot : shots) {
         const bool uses = content.block(m_state.world().blockAt(shot.dispenser).value_or(qcAirBlockId)).signal.usesItems;
-        const QcDispenseAction action = content.item(shot.unit.item).dispense;
-        acts.append(uses && action != QcDispenseAction::Throw);
+        const QcItemDefinition &item = content.item(shot.unit.item);
+        const QcDispenseAction action = item.dispense;
+        // Shears and bottles try a hive in front first (harvestHive), else they are thrown.
+        acts.append(uses && (action != QcDispenseAction::Throw || item.carves || item.bottles));
         // A shot needs no cell of its own: arrows of two dispensers may fly through the same one.
         if (acts.constLast() && action != QcDispenseAction::Shoot) {
             ++actionsOn[qcNeighbour(shot.dispenser, shot.facing)];
@@ -156,7 +153,7 @@ QList<QcDispenserActions::Shot> QcDispenserActions::use(const QList<Shot> &shots
         // Two actions on the same cell in one step: neither happens (no order decides).
         if (acts[i] && content.item(shot.unit.item).dispense != QcDispenseAction::Shoot
             && actionsOn.value(qcNeighbour(shot.dispenser, shot.facing)) > 1) {
-            m_sounds.play(QString::fromLatin1(QcSoundKeys::dispenserFail), centreOf(shot.dispenser));
+            m_sounds.play(QString::fromLatin1(QcSoundKeys::dispenserFail), shot.dispenser.centre());
             continue;
         }
         if (!acts[i]) {
@@ -164,7 +161,7 @@ QList<QcDispenserActions::Shot> QcDispenserActions::use(const QList<Shot> &shots
         } else if (!useOne(shot, access)) {
             // Flint and steel that lights nothing stays in the dispenser, as in the reference.
             if (content.item(shot.unit.item).dispense == QcDispenseAction::Ignite) {
-                m_sounds.play(QString::fromLatin1(QcSoundKeys::dispenserFail), centreOf(shot.dispenser));
+                m_sounds.play(QString::fromLatin1(QcSoundKeys::dispenserFail), shot.dispenser.centre());
             } else {
                 thrown.append(shot);
             }
@@ -175,6 +172,9 @@ QList<QcDispenserActions::Shot> QcDispenserActions::use(const QList<Shot> &shots
 
 bool QcDispenserActions::useOne(const Shot &shot, QcInventoryAccess &access)
 {
+    if (harvestHive(shot, access)) {
+        return true;
+    }
     switch (m_state.content().item(shot.unit.item).dispense) {
     case QcDispenseAction::PlaceLiquid:
         return placeLiquid(shot, access);
@@ -217,7 +217,7 @@ bool QcDispenserActions::placeLiquid(const Shot &shot, QcInventoryAccess &access
     m_blocks.sendBlock(front, *liquid);
     // It lets its fish out where it pours, kept with the world as from a player's hand.
     QcServerAnimals::release(m_state, item, QcServerAnimals::releasePoint(front));
-    m_sounds.play(QString::fromLatin1(QcSoundKeys::bucketEmpty), centreOf(front));
+    m_sounds.play(QString::fromLatin1(QcSoundKeys::bucketEmpty), front.centre());
     exchange(shot, item.emptiesTo, access);
     return true;
 }
@@ -236,7 +236,7 @@ bool QcDispenserActions::scoopLiquid(const Shot &shot, QcInventoryAccess &access
         return false;
     }
     m_blocks.sendBlock(front, qcAirBlockId);
-    m_sounds.play(QString::fromLatin1(QcSoundKeys::bucketFill), centreOf(front));
+    m_sounds.play(QString::fromLatin1(QcSoundKeys::bucketFill), front.centre());
     exchange(shot, bucket, access);
     return true;
 }
@@ -298,29 +298,55 @@ bool QcDispenserActions::equip(const Shot &shot, QcInventoryAccess &access)
         equipment.at(armour->slot) = shot.unit;
         m_equipPlayer(*player, equipment);
     }
-    m_sounds.play(QString::fromLatin1(QcSoundKeys::armourEquip), centreOf(shot.dispenser));
+    m_sounds.play(QString::fromLatin1(QcSoundKeys::armourEquip), shot.dispenser.centre());
     return true;
 }
 
 bool QcDispenserActions::ignite(const Shot &shot, QcInventoryAccess &access)
 {
-    const QcItemDefinition &item = m_state.content().item(shot.unit.item);
     if (!m_ignite || !m_ignite(qcNeighbour(shot.dispenser, shot.facing))) {
         return false;
     }
 
+    wear(shot, access);
+    return true;
+}
+
+void QcDispenserActions::wear(const Shot &shot, QcInventoryAccess &access)
+{
     // The shot's slot is the one aim() found filled, so taking from it cannot fail; the worn tool
     // goes back into it (a stack of one, so the slot is empty now).
     [[maybe_unused]] const bool taken = access.take(shot.dispenser, shot.slot, 1);
+    const QcItemDefinition &item = m_state.content().item(shot.unit.item);
     QcItemStack worn = shot.unit;
     if (item.durability > 0 && ++worn.damage >= item.durability) {
-        return true;
+        return;
     }
     if (!access.put(shot.dispenser, shot.slot, worn)) {
         Shot rest = shot;
         rest.unit = worn;
         rest.slot = -1;
         throwItem(rest, access);
+    }
+}
+
+bool QcDispenserActions::harvestHive(const Shot &shot, QcInventoryAccess &access)
+{
+    const QcItemDefinition &item = m_state.content().item(shot.unit.item);
+    if (!m_harvestHive || (!item.carves && !item.bottles)) {
+        return false;
+    }
+    const QcBlockPos front = qcNeighbour(shot.dispenser, shot.facing);
+    const QList<QcItemStack> taken = m_harvestHive(front, shot.unit);
+    if (taken.isEmpty()) {
+        return false;
+    }
+
+    if (item.bottles) {
+        exchange(shot, m_state.content().item(taken.first().item).name, access);
+    } else {
+        wear(shot, access);
+        m_blocks.dropStacks(taken, front);
     }
     return true;
 }
@@ -332,7 +358,7 @@ bool QcDispenserActions::shoot(const Shot &shot, QcInventoryAccess &access)
     const QcVec3 along{static_cast<double>(offset.dx), static_cast<double>(offset.dy), static_cast<double>(offset.dz)};
     QcProjectileManager::Launch launch;
     launch.type = m_state.content().item(shot.unit.item).projectile;
-    launch.position = centreOf(shot.dispenser) + along * shotOffset;
+    launch.position = shot.dispenser.centre() + along * shotOffset;
     launch.velocity = along * shotSpeed;
     if (!m_state.entities().projectiles().launch(launch, m_state.entities().newId())) {
         return false;
@@ -340,7 +366,7 @@ bool QcDispenserActions::shoot(const Shot &shot, QcInventoryAccess &access)
 
     // The shot's slot is the one aim() found filled, so taking from it cannot fail.
     [[maybe_unused]] const bool taken = access.take(shot.dispenser, shot.slot, 1);
-    m_sounds.play(QString::fromLatin1(QcSoundKeys::dispenserDispense), centreOf(shot.dispenser));
+    m_sounds.play(QString::fromLatin1(QcSoundKeys::dispenserDispense), shot.dispenser.centre());
     return true;
 }
 
@@ -386,8 +412,8 @@ void QcDispenserActions::throwItem(const Shot &shot, QcInventoryAccess &access)
     QcItemEntityManager::Drop drop;
     drop.stack = shot.unit;
     // At the front face, just outside it (also in front of a block, as in the reference).
-    drop.position = centreOf(shot.dispenser) + along * 0.6 - QcVec3{0.0, QcItemEntityManager::itemSize * 0.5, 0.0};
+    drop.position = shot.dispenser.centre() + along * 0.6 - QcVec3{0.0, QcItemEntityManager::itemSize * 0.5, 0.0};
     drop.velocity = along * throwSpeed + QcVec3{0.0, offset.dy == 0 ? throwLift : 0.0, 0.0};
     m_state.entities().items().spawn(drop, m_state.entities().newId());
-    m_sounds.play(QString::fromLatin1(QcSoundKeys::dispenserDispense), centreOf(shot.dispenser));
+    m_sounds.play(QString::fromLatin1(QcSoundKeys::dispenserDispense), shot.dispenser.centre());
 }

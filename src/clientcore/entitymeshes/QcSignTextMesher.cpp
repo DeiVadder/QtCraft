@@ -150,7 +150,9 @@ std::optional<Face> faceOf(const QcContentRegistry &content, QcBlockId block, Qc
 
 std::vector<Quad> textQuads(const Face &face, const QcSignText::Text &text, QcEntityLight light, const QcEntityMesher::UvLookup &uv)
 {
-    Pen pen(face, light, uv, QcSignText::inkOf(text.color));
+    // Glowing text (decision E-1541) shines at full block light in its glowing ink.
+    const QcEntityLight lit = text.glowing ? QcEntityLight{light.sky, 1.0f} : light;
+    Pen pen(face, lit, uv, text.glowing ? QcSignText::glowInkOf(text.color) : QcSignText::inkOf(text.color));
     const QcSignText::Lines &lines = text.lines;
     const double pixel = 1.0 / pixelsPerMetre;
     const double blockHeight = (QcSignText::maxLines * lineStep - (lineStep - QcPixelFont::glyphHeight)) * pixel;

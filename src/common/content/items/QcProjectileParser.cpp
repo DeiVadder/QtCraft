@@ -3,7 +3,8 @@
 
 #include "common/content/items/QcProjectileParser.h"
 
-#include "common/content/items/QcEffectDefinition.h"
+#include "common/content/effects/QcEffectDefinition.h"
+#include "common/content/effects/QcPotionParser.h"
 #include "common/content/registry/QcJsonFieldReader.h"
 
 #include <QJsonArray>
@@ -75,6 +76,65 @@ QList<QcHitEffect> parseOnHit(const QString &packNamespace, double damage, QcJso
     return effects;
 }
 
+// "seek": {"structure", "reach", "rise", "keepChance", "sound", "breakSound"} (decision E-1200).
+std::optional<QcSeekDefinition> parseSeek(const QString &packNamespace, QcJsonFieldReader &reader)
+{
+    std::optional<QcSeekDefinition> found;
+    reader.nestedObject(u"seek"_s, [&](const QJsonObject &, QcJsonFieldReader &nested) {
+        QcSeekDefinition seek;
+        seek.structure = nested.string(u"structure"_s);
+        if (seek.structure.isEmpty()) {
+            nested.fail(u"'structure' is required"_s);
+        }
+        seek.reach = nested.number(u"reach"_s, seek.reach, 1.0, 64.0);
+        seek.rise = nested.number(u"rise"_s, seek.rise, 0.0, 32.0);
+        seek.keepChance = nested.number(u"keepChance"_s, seek.keepChance, 0.0, 1.0);
+        seek.sound = nested.name(u"sound"_s, packNamespace);
+        seek.breakSound = nested.name(u"breakSound"_s, packNamespace);
+        found = seek;
+    });
+    return found;
+}
+
+// The effects of a cloud: "effects" like a potion's, or one "effect" at "level" for a moment.
+QList<QcPotionEffect> parseLingerEffects(const QJsonObject &json, const QString &packNamespace, QcJsonFieldReader &reader)
+{
+    if (json.contains(u"effects"_s)) {
+        return QcPotionParser::parseEffects(json, reader, packNamespace);
+    }
+    QcPotionEffect effect;
+    effect.effect = reader.name(u"effect"_s, packNamespace);
+    effect.level = static_cast<int>(reader.number(u"level"_s, effect.level, 1.0, 10.0));
+    if (effect.effect.isEmpty()) {
+        reader.fail(u"'effect' or 'effects' is required"_s);
+    }
+    return {effect};
+}
+
+// "linger": {"radius", "growth", "height", "waitSeconds", "seconds", "reapplySeconds", "effect",
+// "level" or "effects", "strength", "radiusOnUse", "sparesShooter", "bottle"} (decisions E-1233,
+// E-1401, E-1402).
+std::optional<QcLingerDefinition> parseLinger(const QString &packNamespace, QcJsonFieldReader &reader)
+{
+    std::optional<QcLingerDefinition> found;
+    reader.nestedObject(u"linger"_s, [&](const QJsonObject &json, QcJsonFieldReader &nested) {
+        QcLingerDefinition linger;
+        linger.radius = nested.number(u"radius"_s, linger.radius, 0.1, 32.0);
+        linger.growth = nested.number(u"growth"_s, linger.growth, -8.0, 8.0);
+        linger.height = nested.number(u"height"_s, linger.height, 0.1, 8.0);
+        linger.waitSeconds = nested.number(u"waitSeconds"_s, linger.waitSeconds, 0.0, 60.0);
+        linger.seconds = nested.number(u"seconds"_s, linger.seconds, 0.05, 3600.0);
+        linger.reapplySeconds = nested.number(u"reapplySeconds"_s, linger.reapplySeconds, 0.05, 60.0);
+        linger.effects = parseLingerEffects(json, packNamespace, nested);
+        linger.strength = nested.number(u"strength"_s, linger.strength, 0.0, 1.0);
+        linger.radiusOnUse = nested.number(u"radiusOnUse"_s, linger.radiusOnUse, -8.0, 0.0);
+        linger.sparesShooter = nested.boolean(u"sparesShooter"_s, linger.sparesShooter);
+        linger.bottle = nested.name(u"bottle"_s, packNamespace);
+        found = linger;
+    });
+    return found;
+}
+
 } // namespace
 
 namespace QcProjectileParser {
@@ -105,11 +165,18 @@ namespace QcProjectileParser {
     projectile.deflectable = reader.boolean(u"deflectable"_s, projectile.deflectable);
     projectile.launchSound = reader.name(u"launchSound"_s, packNamespace);
     projectile.blastResistanceLimit = reader.number(u"blastResistanceLimit"_s, projectile.blastResistanceLimit, 0.0, 100.0);
+    projectile.homing = reader.number(u"homing"_s, projectile.homing, 0.0, 1.0);
     projectile.onHit = parseOnHit(packNamespace, projectile.damage, reader);
     // The damage of the hit is that of the damage effects.
     projectile.damage = 0.0;
     for (const QcHitEffect &effect : std::as_const(projectile.onHit)) {
         projectile.damage += effect.is(QcHitEffect::damage) ? effect.number : 0.0;
+    }
+    projectile.seek = parseSeek(packNamespace, reader);
+    projectile.linger = parseLinger(packNamespace, reader);
+    projectile.leaves = reader.name(u"leaves"_s, packNamespace);
+    if (reader.ok() && projectile.linger && (projectile.seek || !projectile.leaves.isEmpty())) {
+        reader.fail(u"a lingering projectile neither seeks nor leaves another"_s);
     }
     projectile.hitSound = reader.name(u"hitSound"_s, packNamespace);
     projectile.stickSound = reader.name(u"stickSound"_s, packNamespace);

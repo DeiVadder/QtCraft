@@ -3,7 +3,7 @@
 
 #include "server/storage/QcItemDataCodec.h"
 
-#include "server/storage/QcComponentFrames.h"
+#include "server/records/QcComponentFrames.h"
 #include "server/storage/QcSaveFile.h"
 
 namespace QcItemDataCodec {
@@ -36,6 +36,9 @@ void write(QDataStream &stream, const QcItemData &data, const QcContentRegistry 
     if (data.priorWork != 0) {
         components.add(static_cast<quint16>(QcItemData::Component::PriorWork), version,
                        [&data](QDataStream &out) { out << static_cast<quint16>(data.priorWork); });
+    }
+    if (!data.hive.isEmpty()) {
+        components.add(static_cast<quint16>(QcItemData::Component::Hive), version, [&data](QDataStream &out) { data.hive.write(out); });
     }
     components.finish();
 }

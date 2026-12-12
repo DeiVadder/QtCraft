@@ -3,16 +3,19 @@
 
 #pragma once
 
+#include "common/content/blocks/QcBlockDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/content/mobs/QcAppearance.h"
-#include "common/content/worldgen/QcDimensionDefinition.h"
+#include "common/enchanting/QcEnchantingTable.h"
 #include "common/gameplay/QcAdvancementProgress.h"
 #include "common/gameplay/QcAirSupply.h"
-#include "common/gameplay/QcEnchantingTable.h"
-#include "common/gameplay/QcEquipment.h"
 #include "common/gameplay/QcExperience.h"
+#include "common/gameplay/QcFrost.h"
 #include "common/gameplay/QcGameMode.h"
-#include "common/gameplay/QcInventory.h"
 #include "common/gameplay/QcStatusEffects.h"
+#include "common/inventory/QcEquipment.h"
+#include "common/inventory/QcInventory.h"
+#include "common/physics/QcPlayerInput.h"
 #include "common/protocol/QcConnection.h"
 #include "common/protocol/QcMessages.h"
 #include "server/core/QcPlayerScreen.h"
@@ -21,6 +24,7 @@
 #include "server/entities/QcHurtWindow.h"
 #include "server/gameplay/QcHunger.h"
 #include "server/gameplay/QcMovementEpochs.h"
+#include "server/gameplay/QcServerFlight.h"
 #include "server/storage/QcPlayerReturn.h"
 
 #include <QElapsedTimer>
@@ -140,6 +144,8 @@ struct QcServerClient : QcEntity
     using Anvil = QcOpenAnvil;
     /*! The open smithing table (QcOpenSmithing). */
     using Smithing = QcOpenSmithing;
+    /*! The open grindstone (QcOpenGrindstone). */
+    using Grindstone = QcOpenGrindstone;
     /*! The open beacon (QcOpenBeacon). */
     using Beacon = QcOpenBeacon;
     /*! A portable container opened from the hand (QcHeldContainer). */
@@ -212,7 +218,8 @@ struct QcServerClient : QcEntity
     quint64 drawStart = 0;
     int drawSlot = -1;
     /*! The tick from which each thrown item may be thrown again (decision E-427,
-        QcPlayerThrows). */
+        QcPlayerThrows) and each item that teleports its eater may be eaten again (decision
+        E-1361). */
     QHash<QcItemId, quint64> throwReady;
     /*! The player's look: skin, cape and the rest others see. */
     QcAppearance appearance;
@@ -220,6 +227,9 @@ struct QcServerClient : QcEntity
     QcInventory inventory;
     /*! Armour slots; sent to the player and to everyone who sees them. */
     QcEquipment equipment;
+    /*! The slots every shade chest of the world opens onto for this player (a personal container,
+        decision E-1220), in every dimension and whatever his game mode; saved with him. */
+    QList<QcItemStack> personalStorage = QList<QcItemStack>(QcBlockDefinition::personalContainerSlots);
     /*! Game mode (decision E-282) and the inventory and armour of the other inventory set, kept
         aside until the player changes back (decision E-283). \qcshared */
     QcGameMode gameMode = QcGameMode::Survival;
@@ -227,10 +237,27 @@ struct QcServerClient : QcEntity
     QcEquipment keptEquipment;
     /*! Returns the rules of the player's game mode. */
     QcGameModes::Rules rules() const { return QcGameModes::rules(gameMode); }
-    /*! Returns whether the player's body is in the world: playing, alive and no spectator
-        (decision E-730). Only such a body is seen by others, noticed by creatures, hit, pushed
-        and pressing plates. */
-    [[nodiscard]] bool hasBody() const { return state == State::Playing && !dead && rules().tangible; }
+    /*! Uses up one item of the selected hotbar slot, unless the game mode gives endless items
+        (QcGameModes::Rules::infiniteItems). */
+    void consumeHeldItem()
+    {
+        if (!rules().infiniteItems) {
+            inventory.removeFromSlot(inventory.selectedHotbarSlot(), 1);
+        }
+    }
+    /*! Returns whether the player's body is in the world: playing, alive, no spectator (decision
+        E-730) and not waiting for his way home from the End (inCredits). Only such a body is seen
+        by others, noticed by creatures, hit, pushed and pressing plates. */
+    [[nodiscard]] bool hasBody() const { return state == State::Playing && !dead && rules().tangible && !inCredits; }
+    /*! Takes the look of \a riding, the input of a player who rides (a cart, a boat, a
+        creature): its yaw and pitch; a rider neither sneaks nor sprints. */
+    void takeRiderInput(const QcPlayerInput &riding)
+    {
+        yaw = riding.yaw;
+        pitch = riding.pitch;
+        sneaking = false;
+        sprinting = false;
+    }
 
     /*! The dimension the player is in (decision E-978), by name; saved in his file. */
     QString dimension = QString::fromLatin1(QcDimensionDefinition::overworldName);
@@ -238,12 +265,24 @@ struct QcServerClient : QcEntity
     std::optional<QcPlayerReturn> returnTo;
     /*! The soul anchor he respawns at (decision E-1112); saved in his file. */
     std::optional<QcRespawnAnchor> anchor;
+    /*! Whether he saw the credits after going home from the End (decision E-1265); saved in his
+        file. */
+    bool seenCredits = false;
+    /*! Whether he went through the exit portal of the End and waits for his way home until his
+        client answers the credits (QcMsg::Credits, decision E-1265; the role model's player
+        removed from his level): no body in the world, no hurt, no hunger. Not saved: a player who
+        leaves meanwhile is saved at home. */
+    bool inCredits = false;
 
     /*! Health points and whether the player is dead (QcPlayerHealth). \qcshared */
     double health = maxHealth;
     bool dead = false;
     /*! Highest point of the current fall, for fall damage. */
     double fallPeak = 0.0;
+    /*! The camera flight that moves the player (/flight, decision E-1292); none otherwise. */
+    std::optional<QcServerFlight> flight;
+    /*! The /flight starts of the player the server handled, accepted or refused (PlayerState). */
+    quint32 flightStarts = 0;
     /*! Food, saturation and exhaustion (QcPlayerHealth). */
     QcHunger hunger;
     /*! Food points last sent to the client; -1 before the first message. */
@@ -257,8 +296,15 @@ struct QcServerClient : QcEntity
         none before the first message. \qcshared */
     QcAirSupply air;
     std::optional<QcMsg::PlayerAir> sentAir;
+    /*! Frost in powder snow (QcFreezing, decision E-1505; not saved) and what the client last
+        heard of it; none before the first message. \qcshared */
+    QcFrost frost;
+    std::optional<QcMsg::PlayerFrost> sentFrost;
     /*! Ticks spent below the void limit in a row (QcPlayerHealth::applyVoidDamage). */
     int voidTicks = 0;
+    /*! Ticks glided in a row (QcServerGliding, decision E-1341): the wings wear every
+        QcGlideFlight::wearTicks of them. */
+    int glideTicks = 0;
     /*! Set when damage was taken; reported to other clients in this tick's sync. */
     bool hurtThisTick = false;
     /*! The weather last sent to the client (QcServerWeather); none before the first message. */

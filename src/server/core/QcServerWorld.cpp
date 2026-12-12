@@ -22,6 +22,7 @@ QcServerWorld::QcServerWorld(std::shared_ptr<const QcContentRegistry> content, s
     , m_campfires(*m_content)
     , m_signs(*m_content)
     , m_beacons(*m_content)
+    , m_beehives(*m_content)
     , m_light(std::make_shared<const QcLightTable>(*m_content), {})
     // Leave cores for the GUI, render, server and meshing threads.
     , m_generationPool(std::max(1, QThread::idealThreadCount() / 3))
@@ -30,6 +31,7 @@ QcServerWorld::QcServerWorld(std::shared_ptr<const QcContentRegistry> content, s
     std::vector<QcSectionMarks::Traits> traits(stateCount);
     std::vector<bool> hoppers(stateCount);
     std::vector<bool> daylightSensors(stateCount);
+    std::vector<bool> lightningRods(stateCount);
     std::vector<bool> fires(stateCount);
     std::vector<bool> eternalGround(stateCount);
     for (std::size_t id = 0; id < stateCount; ++id) {
@@ -37,6 +39,7 @@ QcServerWorld::QcServerWorld(std::shared_ptr<const QcContentRegistry> content, s
         traits[id] = QcSectionMarks::traitsOf(block);
         hoppers[id] = block.signal.kind == QcSignalKind::Hopper;
         daylightSensors[id] = block.signal.kind == QcSignalKind::Daylight;
+        lightningRods[id] = block.signal.kind == QcSignalKind::Rod;
         fires[id] = block.fire.isFire;
         eternalGround[id] = block.fire.eternal;
     }
@@ -44,8 +47,9 @@ QcServerWorld::QcServerWorld(std::shared_ptr<const QcContentRegistry> content, s
     m_marks = QcSectionMarks(std::move(traits));
     m_hoppers = QcBlockIndex(std::move(hoppers));
     m_daylightSensors = QcBlockIndex(std::move(daylightSensors), QcBlockIndex::Touching::Ignored);
+    m_lightningRods = QcBlockIndex(std::move(lightningRods), QcBlockIndex::Touching::Ignored);
     m_fires = QcFireQueue(std::move(fires), std::move(eternalGround));
-    m_villages->setLoadedQuery([this](QcChunkPos pos) { return m_chunks.contains(pos); });
+    m_villages->setLoadedQuery([this](QcChunkPos pos) { return m_chunks.value(pos) != nullptr; });
 }
 
 void QcServerWorld::setStorage(QcChunkIo *io, QHash<QcChunkPos, Stored> catalog)
@@ -189,6 +193,7 @@ void QcServerWorld::noteSections(QcChunkPos pos, const QcChunk &chunk)
     m_marks.noteChunk(pos, chunk);
     m_hoppers.noteChunk(pos, chunk);
     m_daylightSensors.noteChunk(pos, chunk);
+    m_lightningRods.noteChunk(pos, chunk);
     m_links.noteChunk(chunk);
     m_loaders.noteChunk(chunk);
     m_villages->noteChunk(chunk);
@@ -202,6 +207,7 @@ void QcServerWorld::noteSections(QcChunkPos pos, const QcChunk &chunk)
     m_fires.noteChunk(pos, chunk, m_marks.sectionsOf(pos, QcBlockTrait::Fire));
     m_spawners.noteChunk(pos, chunk, m_marks.sectionsOf(pos, QcBlockTrait::Spawner));
     beacons().noteChunk(pos, chunk);
+    beehives().noteChunk(pos, chunk);
 }
 
 void QcServerWorld::noteChange(QcChunkPos pos)
@@ -215,12 +221,14 @@ void QcServerWorld::forgetSections(QcChunkPos pos)
     m_marks.forgetChunk(pos);
     m_hoppers.forgetChunk(pos);
     m_daylightSensors.forgetChunk(pos);
+    m_lightningRods.forgetChunk(pos);
     m_links.forgetChunk(pos);
     m_fires.forgetChunk(pos);
     m_spawners.forgetChunk(pos);
     m_campfires.forgetChunk(pos);
     m_signs.forgetChunk(pos);
     beacons().forgetChunk(pos);
+    beehives().forgetChunk(pos);
     m_blockEntityExtras.forgetChunk(pos);
     m_villages->forgetChunk(pos);
 }
@@ -228,6 +236,11 @@ void QcServerWorld::forgetSections(QcChunkPos pos)
 std::shared_ptr<const QcChunk> QcServerWorld::chunk(QcChunkPos pos) const
 {
     return m_chunks.value(pos);
+}
+
+bool QcServerWorld::chunksLoaded(QcXzRect area) const
+{
+    return std::ranges::all_of(area.chunks(), [this](QcChunkPos pos) { return m_chunks.value(pos) != nullptr; });
 }
 
 QcServerWorld::Arrival QcServerWorld::produceNow(QcChunkPos pos)
@@ -343,6 +356,7 @@ bool QcServerWorld::setBlock(QcBlockPos pos, QcBlockId block)
     m_marks.noteBlock(pos, block);
     m_hoppers.noteBlock(pos, block);
     m_daylightSensors.noteBlock(pos, block);
+    m_lightningRods.noteBlock(pos, block);
     m_links.noteBlock(pos, before, block);
     m_loaders.noteBlock(pos, before, block);
     m_villages->noteBlock(pos, before, block);
@@ -352,6 +366,7 @@ bool QcServerWorld::setBlock(QcBlockPos pos, QcBlockId block)
     m_campfires.noteBlock(pos, block);
     m_signs.noteBlock(pos, block);
     beacons().noteBlock(pos, block);
+    beehives().noteBlock(pos, block);
     if (m_blockEntityExtras.hasKeptParts()) [[unlikely]] {
         m_blockEntityExtras.dropOrphanTails(pos, {m_blockEntities, m_fires, m_spawners, m_signs, m_campfires, m_beacons});
     }

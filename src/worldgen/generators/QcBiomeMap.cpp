@@ -4,11 +4,11 @@
 #include "worldgen/generators/QcBiomeMap.h"
 
 #include "common/core/QcIntMath.h"
-#include "common/core/QcXzRect.h"
-#include "worldgen/surface/QcSurfaceStructures.h"
+#include "common/geometry/QcXzRect.h"
+#include "worldgen/structures/QcCoastalTowerGenerator.h"
+#include "worldgen/structures/QcCoastalTowerPlan.h"
+#include "worldgen/structures/QcSurfaceStructures.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
-#include "worldgen/towers/QcCoastalTowerGenerator.h"
-#include "worldgen/towers/QcCoastalTowerPlan.h"
 #include "worldgen/villages/QcVillageGenerator.h"
 #include "worldgen/villages/QcVillagePlan.h"
 

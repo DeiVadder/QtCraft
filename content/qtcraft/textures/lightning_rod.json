@@ -1,0 +1,16 @@
+{
+    "name": "lightning_rod",
+    "pattern": "noise",
+    "primary": "#c87850",
+    "secondary": "#e09a70",
+    "variation": 0.08,
+    "seed": 15395,
+    "hd": {
+        "pattern": "brushed_metal",
+        "secondary": "#a86040"
+    },
+    "material": {
+        "metal": "copper",
+        "smoothness": 0.6
+    }
+}

@@ -12,6 +12,7 @@
 #include "common/diagnostics/QcLogWriter.h"
 #include "common/diagnostics/QcRoundTripStats.h"
 #include "common/protocol/QcProtocol.h"
+#include "fixtures/QcTestFiles.h"
 #include "fixtures/QcTestProtocol.h"
 #include "server/tick/QcLagReport.h"
 
@@ -32,12 +33,6 @@ void touch(const QDir &dir, const QString &name, const QByteArray &content = "x"
     QFile file(dir.filePath(name));
     QVERIFY(file.open(QIODevice::WriteOnly));
     file.write(content);
-}
-
-QString readAll(const QString &path)
-{
-    QFile file(path);
-    return file.open(QIODevice::ReadOnly) ? QString::fromUtf8(file.readAll()) : QString();
 }
 
 // The phases of one tick in milliseconds, all others 0.
@@ -134,8 +129,8 @@ private slots:
             QVERIFY2(QFileInfo(file).size() > 0 && QFileInfo(file).size() <= cap, qPrintable(file));
         }
         QVERIFY(!QFile::exists(QcLogFiles::rotatedPath(path, 3)));
-        QVERIFY(readAll(path).startsWith(u"(continued from "_s + part1));
-        const QString joined = readAll(part2) + readAll(part1) + readAll(path);
+        QVERIFY(QcTestFiles::readText(path).startsWith(u"(continued from "_s + part1));
+        const QString joined = QcTestFiles::readText(part2) + QcTestFiles::readText(part1) + QcTestFiles::readText(path);
         QVERIFY(joined.endsWith(u"line 29 "_s + QString(30, u'a') + u'\n'));
         QVERIFY(joined.indexOf(u"line 27"_s) < joined.indexOf(u"line 28"_s));
         QVERIFY(!joined.contains(u"line 00"_s));
@@ -460,9 +455,9 @@ private slots:
                               u"qtcraft-headless-20261020-090000.log"_s, u"server.json"_s, u"settings.ini"_s}));
         const QStringList files = bundle.entryList(QDir::Files);
         for (const QString &name : files) {
-            QVERIFY2(!readAll(bundle.filePath(name)).contains(u"geheim"_s), qPrintable(name));
+            QVERIFY2(!QcTestFiles::readText(bundle.filePath(name)).contains(u"geheim"_s), qPrintable(name));
         }
-        const QString info = readAll(bundle.filePath(u"info.txt"_s));
+        const QString info = QcTestFiles::readText(bundle.filePath(u"info.txt"_s));
         QVERIFY(info.contains(u"Mods ("_s) && info.contains(u"fancy"_s));
         QVERIFY(info.contains(u"Island"_s));
         QVERIFY(info.contains(QcBuildInfo::describe(u"qtcraft"_s)));

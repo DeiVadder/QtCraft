@@ -1,0 +1,36 @@
+{
+    "name": "magenta_candle_cake",
+    "sound": "snow",
+    "shape": "candle_cake",
+    "render": "cutout",
+    "opaque": false,
+    "lightOpacity": 0,
+    "light": 3,
+    "hardness": 0.5,
+    "support": "below",
+    "item": false,
+    "drops": [
+        {
+            "item": "magenta_candle"
+        }
+    ],
+    "states": {
+        "lit": [
+            false,
+            true
+        ]
+    },
+    "flame": {
+        "eatsInto": "cake"
+    },
+    "textures": {
+        "top": "cake_top",
+        "bottom": "cake_bottom",
+        "side": "cake_side",
+        "slots": {
+            "candle": "magenta_candle",
+            "wick": "candle_wick",
+            "flame": "candle_flame"
+        }
+    }
+}

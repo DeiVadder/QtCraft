@@ -19,6 +19,10 @@ ItemSlot {
     required property string itemName
     required property string tooltip
     required property string customName
+    // The tooltip's lines that name a curse, shown in red (decision E-1246).
+    required property list<int> curseLines
+    // The stack is enchanted and shimmers (decision E-1270).
+    required property bool glint
 
     // Clicks on slots sound like buttons (QcGameInput).
     property bool clickSound: true
@@ -35,6 +39,7 @@ ItemSlot {
     slotCount: count
     slotDurability: durability
     slotEmpty: empty
+    slotGlint: glint
     selected: slot === owner.cursor.pickedSlot
     picked: slot === owner.cursor.pickedSlot
     onPickedChanged: {
@@ -47,6 +52,7 @@ ItemSlot {
         shown: hover.hovered && !slotItem.empty && slotItem.owner.cursor.pickedSlot < 0
         text: slotItem.tooltip
         italicTitle: slotItem.customName !== ""
+        redLines: slotItem.curseLines
     }
 
     HoverHandler {

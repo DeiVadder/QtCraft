@@ -277,15 +277,19 @@
     "drops": [
         {
             "item": "wailer_tear",
-            "chance": 0.5
+            "count": 0,
+            "maxCount": 1,
+            "looting": {
+                "rounded": 1
+            }
         },
         {
             "item": "gunpowder",
-            "chance": 0.65
-        },
-        {
-            "item": "gunpowder",
-            "chance": 0.3
+            "count": 0,
+            "maxCount": 2,
+            "looting": {
+                "rounded": 1
+            }
         }
     ],
     "experience": 5

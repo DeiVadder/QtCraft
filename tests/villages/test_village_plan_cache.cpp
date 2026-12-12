@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "common/core/QcIntMath.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/villages/QcVillages.h"
 #include "villages/QcVillageTestUtil.h"
@@ -43,6 +44,14 @@ private:
         for (int i = 0; i < count; ++i) {
             (void)generator.villages().regionPlan(1000 + i, 1000 + row);
         }
+    }
+
+    // The chunk east of `chunk`, or west of it where east lies in the next village region.
+    static QcChunkPos neighbourInRegion(const QcTerrainGenerator &generator, QcChunkPos chunk)
+    {
+        const int spacing = generator.villages().spacing();
+        const bool eastLeaves = qcFloorDiv((chunk.x + 1) * QcWorld::chunkSize, spacing) != qcFloorDiv(chunk.x * QcWorld::chunkSize, spacing);
+        return {eastLeaves ? chunk.x - 1 : chunk.x + 1, chunk.z};
     }
 
 private slots:
@@ -125,6 +134,8 @@ private slots:
         const QcBlockPos centre = plans.front()->centre;
         const qsizetype pieces = plans.front()->pieces.size();
         plans.clear();
+        // A second chunk of the village in the same region (the next region's plan is evicted too).
+        const QcChunkPos next = neighbourInRegion(generator, centre.chunk());
 
         QcVillages villages(*m_content, generator);
         villages.noteChunk(*generator.generate(centre.chunk()));
@@ -139,13 +150,18 @@ private slots:
         const quint64 planned = cache.planned();
         QCOMPARE(villages.planOf(id).get(), held);
         QCOMPARE(generator.villageFor(centre.chunk()).get(), held);
-        villages.noteChunk(*generator.generate({centre.chunk().x + 1, centre.chunk().z}));
+        QCOMPARE(generator.villageFor(next).get(), held);
         QCOMPARE(cache.planned(), planned);
+        // Generating the chunk may plan the regions of other structures' sites near it, never the
+        // village's own region.
+        villages.noteChunk(*generator.generate(next));
+        QCOMPARE(generator.villageFor(next).get(), held);
+        QCOMPARE(villages.planOf(id).get(), held);
 
         // Its chunks leave: the plan is let go, evicted by the next regions, planned again the same.
         villages.forgetChunk(centre.chunk());
         QCOMPARE(villages.heldPlans(), 1);
-        villages.forgetChunk({centre.chunk().x + 1, centre.chunk().z});
+        villages.forgetChunk(next);
         QCOMPARE(villages.heldPlans(), 0);
         fill(generator, static_cast<int>(cache.capacity()) + 64, 1);
         const quint64 refilled = cache.planned();

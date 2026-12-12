@@ -10,6 +10,7 @@
 #include "server/gameplay/QcLineOfSight.h"
 #include "server/gameplay/QcServerInventory.h"
 #include "server/machines/QcBlockScreens.h"
+#include "server/machines/QcWorkstationScreen.h"
 
 #include <utility>
 
@@ -52,18 +53,7 @@ bool QcServerEnchanting::open(QcServerClient &client, QcBlockPos pos)
 
 void QcServerEnchanting::close(QcServerClient &client, bool notify)
 {
-    if (!client.screen.enchanting) {
-        return;
-    }
-    m_inventory.returnScreenInputs(client);
-    client.screen.enchanting.reset();
-    if (client.state == QcServerClient::State::Closed) {
-        return;
-    }
-    if (notify) {
-        client.connection->send(QcMsg::CloseEnchanting{});
-    }
-    m_inventory.send(client);
+    QcWorkstationScreen::close<&QcPlayerScreen::enchanting, QcMsg::CloseEnchanting>(m_inventory, client, notify);
 }
 
 bool QcServerEnchanting::canStayOpen(const QcServerClient &client) const

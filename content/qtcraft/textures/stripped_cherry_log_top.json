@@ -1,0 +1,8 @@
+{
+    "name": "stripped_cherry_log_top",
+    "pattern": "log_top",
+    "primary": "#e3b1ab",
+    "secondary": "#d99c9d",
+    "variation": 0.06,
+    "seed": 15004
+}

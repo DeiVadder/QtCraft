@@ -4,12 +4,18 @@
 #include "common/content/blocks/QcBlockParser.h"
 
 #include "common/content/blockbehaviour/QcBlastParser.h"
+#include "common/content/blockbehaviour/QcCavePlantParser.h"
+#include "common/content/blockbehaviour/QcFlameParser.h"
 #include "common/content/blockbehaviour/QcLiquidParser.h"
 #include "common/content/blockbehaviour/QcRailParser.h"
 #include "common/content/blockbehaviour/QcSignalParser.h"
+#include "common/content/blockbehaviour/QcSpawnerParser.h"
 #include "common/content/blocks/QcBlockStateTable.h"
 #include "common/content/blocks/QcBlockTextureParser.h"
+#include "common/content/blocks/QcDropBonusParser.h"
+#include "common/content/blocks/QcGatewayDefinition.h"
 #include "common/content/blocks/QcShapeParser.h"
+#include "common/content/dimensions/QcAtmosphereParser.h"
 #include "common/content/items/QcHoldParser.h"
 #include "common/content/recipes/QcCookingParser.h"
 #include "common/content/recipes/QcFarmingParser.h"
@@ -17,12 +23,14 @@
 #include "common/content/registry/QcContentNames.h"
 #include "common/content/registry/QcJsonFieldReader.h"
 #include "common/content/registry/QcSoundKeys.h"
-#include "common/content/worldgen/QcAtmosphereParser.h"
+#include "common/gameplay/QcHiveBees.h"
 
 #include <QJsonArray>
 
 #include <algorithm>
 #include <array>
+#include <optional>
+#include <utility>
 
 using namespace Qt::StringLiterals;
 
@@ -51,6 +59,14 @@ bool isCross(const QcBlockDefinition &block)
 }
 
 
+// The value `name` stands for in `table`; none when it names none.
+template<typename Value, std::size_t count>
+[[nodiscard]] std::optional<Value> named(const std::array<std::pair<QStringView, Value>, count> &table, const QString &name)
+{
+    const auto found = std::ranges::find_if(table, [&name](const auto &entry) { return entry.first == name; });
+    return found != table.end() ? std::optional<Value>(found->second) : std::nullopt;
+}
+
 // Whether the block has the state property `name` with all of `values`.
 bool hasValues(const QcBlockDefinition &block, const QString &name, const QStringList &values)
 {
@@ -66,7 +82,7 @@ public:
     BlockReader(const QJsonObject &json, const QString &packNamespace)
         : m_json(json)
         , m_namespace(packNamespace)
-        , m_reader{json, u"block"_s, {}}
+        , m_reader(json, u"block"_s, {})
     {
     }
 
@@ -83,14 +99,13 @@ private:
     void readMiningFields();
     void readInfested(QcJsonFieldReader &infestedReader);
     void readAnvilSwap(QcJsonFieldReader &swapReader);
-    void readSpawner(QcJsonFieldReader &spawnerReader);
     void readMachine(const QJsonObject &machineJson, QcJsonFieldReader &machineReader);
     void readDrops();
-    void readSapling(const QJsonObject &saplingJson, QcJsonFieldReader &saplingReader);
     void readFlow();
     void readBehaviourFields();
     void readFireFields();
     void readMovementFields();
+    void readSinking(QcJsonFieldReader &sinkReader);
     void readGround();
     void readGrowth(QcJsonFieldReader &growthReader);
     void readFarming();
@@ -99,8 +114,8 @@ private:
 
     const QJsonObject &m_json;
     const QString &m_namespace;
-    QcJsonFieldReader m_reader;
-    QcBlockDefinition m_block;
+    QcJsonFieldReader m_reader; // NOLINT(qc-member-access): the field reader of this parse; every read step goes through it
+    QcBlockDefinition m_block; // NOLINT(qc-member-access): the definition this parse fills field by field and returns
 };
 
 // "cube" and "cross" always name the base shapes; other names resolve in the pack's namespace.
@@ -182,6 +197,8 @@ void BlockReader::readPlacementFields()
     m_block.lightLevel = m_reader.integer(u"light"_s, 0, 0, QcBlockDefinition::maxLightLevel);
     m_block.climbable = m_reader.boolean(u"climbable"_s, false);
     m_block.toggles = m_reader.boolean(u"toggles"_s, false);
+    m_block.hops = m_reader.boolean(u"hops"_s, false);
+    m_block.gateway = QcGatewayDefinition::parse(m_reader, m_namespace);
     m_block.door = m_reader.boolean(u"door"_s, false);
     m_block.bed = m_reader.boolean(u"bed"_s, false);
     // A bed is placed as two halves along its facing: without both it could never be placed.
@@ -190,15 +207,12 @@ void BlockReader::readPlacementFields()
         m_reader.fail(u"a bed needs the states 'part' (foot, head) and 'facing' (north, east, south, west)"_s);
     }
 
-    const QString facing = m_reader.string(u"facing"_s, u"away"_s);
-    if (facing == u"toward"_s) {
-        m_block.facingRule = QcFacingRule::Toward;
-    } else if (facing == u"into"_s) {
-        m_block.facingRule = QcFacingRule::Into;
-    } else if (facing == u"against"_s) {
-        m_block.facingRule = QcFacingRule::Against;
-    } else if (facing != u"away"_s) {
-        m_reader.fail(u"'facing' must be away, toward, into or against"_s);
+    static constexpr std::array<std::pair<QStringView, QcFacingRule>, 5> facings{
+        {{u"away", QcFacingRule::Away}, {u"toward", QcFacingRule::Toward}, {u"into", QcFacingRule::Into}, {u"against", QcFacingRule::Against}, {u"out", QcFacingRule::Out}}};
+    const std::optional<QcFacingRule> facing = named(facings, m_reader.string(u"facing"_s, u"away"_s));
+    m_block.facingRule = facing.value_or(QcFacingRule::Away);
+    if (!facing) {
+        m_reader.fail(u"'facing' must be away, toward, into, against or out"_s);
     }
 
     static constexpr std::array<QStringView, 5> stairShapes{u"straight", u"inner_left", u"inner_right", u"outer_left", u"outer_right"};
@@ -206,17 +220,13 @@ void BlockReader::readPlacementFields()
     m_block.stairs = stairShape && hasValues(m_block, u"half"_s, {u"bottom"_s, u"top"_s})
                      && hasValues(m_block, u"facing"_s, {u"north"_s, u"east"_s, u"south"_s, u"west"_s});
 
-    const QString support = m_reader.string(u"support"_s, isCross(m_block) ? u"below"_s : u"none"_s);
-    if (support == u"below"_s) {
-        m_block.support = QcBlockSupport::Below;
-    } else if (support == u"above"_s) {
-        m_block.support = QcBlockSupport::Above;
-    } else if (support == u"attached"_s) {
-        m_block.support = QcBlockSupport::Attached;
-    } else if (support == u"portal"_s) {
-        m_block.support = QcBlockSupport::Portal;
-    } else if (support != u"none"_s) {
-        m_reader.fail(u"'support' must be none, below, above, attached or portal"_s);
+    static constexpr std::array<std::pair<QStringView, QcBlockSupport>, 6> supports{
+        {{u"none", QcBlockSupport::None}, {u"below", QcBlockSupport::Below}, {u"above", QcBlockSupport::Above},
+         {u"attached", QcBlockSupport::Attached}, {u"portal", QcBlockSupport::Portal}, {u"faces", QcBlockSupport::Faces}}};
+    const std::optional<QcBlockSupport> support = named(supports, m_reader.string(u"support"_s, isCross(m_block) ? u"below"_s : u"none"_s));
+    m_block.support = support.value_or(QcBlockSupport::None);
+    if (!support) {
+        m_reader.fail(u"'support' must be none, below, above, attached, portal or faces"_s);
     }
 }
 
@@ -249,8 +259,20 @@ void BlockReader::readContainer(QcJsonFieldReader &containerReader)
     m_block.containerSlots = containerReader.integer(u"slots"_s, 27, 1, QcBlockDefinition::maxContainerSlots);
     m_block.containerColumns = containerReader.integer(u"columns"_s, 9, 1, 9);
     m_block.portableContainer = containerReader.boolean(u"portable"_s, false);
+    m_block.portableFromHand = containerReader.boolean(u"fromHand"_s, true);
     m_block.containerOpenSound = containerReader.name(u"openSound"_s, m_namespace);
     m_block.containerCloseSound = containerReader.name(u"closeSound"_s, m_namespace);
+    m_block.personalContainer = containerReader.boolean(u"perPlayer"_s, false);
+    if (containerReader.ok() && m_block.personalContainer
+        && (m_block.portableContainer || m_block.containerSlots != QcBlockDefinition::personalContainerSlots)) {
+        containerReader.fail(u"a container with 'perPlayer' has %1 slots and is not portable"_s.arg(QcBlockDefinition::personalContainerSlots));
+    }
+    // Hoppers, droppers and dispensers move items in and out of their own slots, which a personal
+    // container does not have (decision E-1220).
+    const QString signalType = m_json.value(u"signal"_s).toObject().value(u"type"_s).toString();
+    if (containerReader.ok() && m_block.personalContainer && (signalType == u"hopper"_s || signalType == u"dispenser"_s)) {
+        containerReader.fail(u"a hopper, dropper or dispenser cannot have 'perPlayer'"_s);
+    }
     if (containerReader.ok() && (m_block.opensCrafting || m_json.contains(u"machine"_s))) {
         containerReader.fail(u"a block cannot store items and also be a crafting table or machine"_s);
     }
@@ -267,6 +289,7 @@ void BlockReader::readMiningFields()
     m_block.opensEnchanting = m_reader.boolean(u"enchanting"_s, false);
     m_block.opensAnvil = m_reader.boolean(u"anvil"_s, false);
     m_block.opensSmithing = m_reader.boolean(u"smithing"_s, false);
+    m_block.opensGrindstone = m_reader.boolean(u"grindstone"_s, false);
     m_block.opensBeacon = m_reader.boolean(u"beacon"_s, false);
     m_block.beamColour = m_reader.colour(u"beamColour"_s);
     m_block.wearsInto = m_reader.name(u"wearsInto"_s, m_namespace);
@@ -294,29 +317,6 @@ void BlockReader::readAnvilSwap(QcJsonFieldReader &swapReader)
     m_block.anvilSwap = std::move(swap);
 }
 
-// A monster spawner (decision E-520): its rules; the area's sizes are odd so it centres on the block.
-void BlockReader::readSpawner(QcJsonFieldReader &spawnerReader)
-{
-    using Spawner = QcSpawnerDefinition;
-    Spawner spawner;
-    spawner.isSpawner = true;
-    spawner.mob = spawnerReader.name(u"mob"_s, m_namespace);
-    spawner.range = spawnerReader.number(u"range"_s, spawner.range, 1.0, Spawner::maxRange);
-    spawner.maxNearby = spawnerReader.integer(u"maxNearby"_s, spawner.maxNearby, 1, Spawner::maxNearbyLimit);
-    spawner.nearbyRange = spawnerReader.integer(u"nearbyRange"_s, spawner.nearbyRange, 0, Spawner::maxArea);
-    spawner.count = spawnerReader.integer(u"count"_s, spawner.count, 1, Spawner::maxCount);
-    spawner.minDelay = spawnerReader.number(u"minDelay"_s, spawner.minDelay, 0.05, Spawner::maxDelaySeconds);
-    spawner.maxDelay = spawnerReader.number(u"maxDelay"_s, spawner.maxDelay, spawner.minDelay, Spawner::maxDelaySeconds);
-    spawner.areaX = spawnerReader.integer(u"areaX"_s, spawner.areaX, 1, Spawner::maxArea);
-    spawner.areaY = spawnerReader.integer(u"areaY"_s, spawner.areaY, 1, Spawner::maxArea);
-    spawner.areaZ = spawnerReader.integer(u"areaZ"_s, spawner.areaZ, 1, Spawner::maxArea);
-    spawner.maxLight = spawnerReader.integer(u"maxLight"_s, spawner.maxLight, 0, QcBlockDefinition::maxLightLevel);
-    if (spawnerReader.ok() && (spawner.areaX % 2 == 0 || spawner.areaY % 2 == 0 || spawner.areaZ % 2 == 0)) {
-        spawnerReader.fail(u"the spawn area's sizes must be odd"_s);
-    }
-    m_block.spawner = std::move(spawner);
-}
-
 void BlockReader::readMachine(const QJsonObject &machineJson, QcJsonFieldReader &machineReader)
 {
     m_block.machine = QcCookingParser::parseMachine(machineJson, machineReader, m_namespace);
@@ -327,6 +327,7 @@ void BlockReader::readMachine(const QJsonObject &machineJson, QcJsonFieldReader 
 
 void BlockReader::readDrops()
 {
+    m_block.silkTouchDrop = QcDropBonusParser::silkTouchDrop(m_reader, m_block.name, m_namespace);
     const QJsonValue drops = m_json.value(u"drops"_s);
     if (drops.isUndefined()) {
         m_block.drops = {{m_block.name, 1}};
@@ -346,9 +347,7 @@ void BlockReader::readDrops()
         }
         const QJsonObject dropJson = entry.toObject();
         QcJsonFieldReader dropReader{dropJson, m_reader.context, {}};
-        const QcItemDrop drop{dropReader.name(u"item"_s, m_namespace), dropReader.integer(u"count"_s, 1, 1, 64),
-                              dropReader.number(u"chance"_s, 1.0, 0.0, 1.0), QcShapeParser::parseConditions(dropJson, dropReader),
-                              dropReader.integer(u"maxCount"_s, 0, 0, 64)};
+        const QcItemDrop drop = QcDropBonusParser::blockDrop(dropReader, m_namespace);
         if (!dropReader.ok() || drop.item.isEmpty()) {
             // A problem inside the entry comes first; it names the place itself.
             m_reader.adopt(dropReader);
@@ -356,7 +355,7 @@ void BlockReader::readDrops()
             break;
         }
         // Conditions name states of the block itself (decision E-289).
-        for (const QcShapeCondition &condition : drop.when) {
+        for (const QcShapeCondition &condition : std::as_const(drop.when)) {
             const QcBlockProperty *property = m_block.property(condition.property);
             const bool known = property && std::ranges::all_of(condition.values, [property](const QString &value) {
                                    return property->values.contains(value);
@@ -367,40 +366,6 @@ void BlockReader::readDrops()
         }
         m_block.drops.append(drop);
     }
-}
-
-void BlockReader::readSapling(const QJsonObject &saplingJson, QcJsonFieldReader &saplingReader)
-{
-    QcSaplingDefinition sapling;
-    sapling.feature = saplingReader.name(u"feature"_s, m_namespace);
-    sapling.giantFeature = saplingReader.name(u"giantFeature"_s, m_namespace);
-    sapling.boneMealOnly = saplingReader.boolean(u"boneMealOnly"_s, false);
-    sapling.minSeconds = saplingReader.number(u"minSeconds"_s, 120.0, 1.0, 86400.0);
-    sapling.maxSeconds = saplingReader.number(u"maxSeconds"_s, std::max(300.0, sapling.minSeconds), sapling.minSeconds, 86400.0);
-    sapling.plantChance = saplingReader.number(u"plantChance"_s, 0.0, 0.0, 1.0);
-
-    const QJsonValue plantOn = saplingJson.value(u"plantOn"_s);
-    if (!plantOn.isUndefined() && (!plantOn.isArray() || plantOn.toArray().size() > 64)) {
-        saplingReader.fail(u"'plantOn' must be an array of at most 64 block names"_s);
-    }
-
-    const QJsonArray plantOnList = plantOn.toArray();
-    for (const auto &entry : plantOnList) {
-        const QString name = entry.isString() ? QcContentNames::qualify(entry.toString(), m_namespace) : QString();
-        if (name.isEmpty()) {
-            saplingReader.fail(u"invalid 'plantOn' entry"_s);
-            break;
-        }
-        sapling.plantOn.append(name);
-    }
-
-    if (saplingReader.ok() && sapling.feature.isEmpty()) {
-        saplingReader.fail(u"'feature' is required"_s);
-    }
-    if (saplingReader.ok() && m_block.solid) {
-        saplingReader.fail(u"saplings must not be solid"_s);
-    }
-    m_block.sapling = std::move(sapling);
 }
 
 void BlockReader::readFlow()
@@ -430,6 +395,8 @@ void BlockReader::readBehaviourFields()
     m_block.washable = m_reader.boolean(u"washable"_s, isCross(m_block));
     m_block.falls = m_reader.boolean(u"falls"_s, false);
     m_block.landingDamage = m_reader.number(u"landingDamage"_s, 0.0, 0.0, QcBlockDefinition::landingDamageLimit);
+    m_block.landingDamageMax = m_reader.number(u"landingDamageMax"_s, QcBlockDefinition::landingDamageLimit, 0.0,
+                                               QcBlockDefinition::landingDamageLimit);
     if (m_block.falls && (m_block.liquid || !m_block.solid)) {
         m_reader.fail(u"only solid blocks can fall"_s);
     }
@@ -469,8 +436,10 @@ void BlockReader::readFireFields()
     if (m_block.liquid && fire.isFlammable()) {
         m_reader.fail(u"a liquid cannot be flammable"_s);
     }
-    if (fire.setsAlightSeconds > 0 && m_block.solid) {
-        m_reader.fail(u"'setsAlight' needs a block bodies can stand in (not solid)"_s);
+    // A solid block with a shape of its own (a cauldron) has room inside for a body; a full cube does not.
+    const bool fullCube = m_block.shapeName.isEmpty() && m_block.shape.isEmpty();
+    if (fire.setsAlightSeconds > 0 && m_block.solid && fullCube) {
+        m_reader.fail(u"'setsAlight' needs a block bodies can stand in (not a solid full cube)"_s);
     }
 }
 
@@ -483,11 +452,14 @@ void BlockReader::readMovementFields()
         m_reader.fail(u"only blocks that are neither solid nor liquid can slow bodies inside"_s);
     }
 
+    m_reader.nestedObject(u"sinks"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) { readSinking(nested); });
     m_reader.nestedObject(u"surface"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
         m_block.surfaceSpeed = nested.number(u"speed"_s, 1.0, 0.1, 2.0);
         m_block.surfaceJump = nested.number(u"jump"_s, 1.0, 0.1, 2.0);
         m_block.slipperiness = nested.number(u"slipperiness"_s, QcBlockDefinition::grippingSlipperiness,
                                              QcBlockDefinition::grippingSlipperiness, QcBlockDefinition::maxSlipperiness);
+        m_block.slidesDown = nested.boolean(u"slide"_s, false);
+        m_block.fallDamage = nested.number(u"fall"_s, 1.0, 0.0, 1.0);
     });
     m_reader.nestedObject(u"hardens"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
         m_block.hardensWith = nested.name(u"with"_s, m_namespace);
@@ -499,6 +471,20 @@ void BlockReader::readMovementFields()
             nested.fail(u"a block cannot harden into or next to itself"_s);
         }
     });
+}
+
+// A block bodies sink into (powder snow, decision E-1505).
+void BlockReader::readSinking(QcJsonFieldReader &sinkReader)
+{
+    QcSinkingDefinition &sinking = m_block.sinking;
+    sinking.speed = sinkReader.number(u"speed"_s, 1.0, 0.05, 1.0);
+    sinking.sinkSpeed = sinkReader.number(u"sink"_s, 2.0, 0.1, QcSinkingDefinition::maxSinkSpeed);
+    sinking.climbSpeed = sinkReader.number(u"climb"_s, 0.0, 0.0, QcSinkingDefinition::maxClimbSpeed);
+    sinking.freezes = sinkReader.boolean(u"freezes"_s, false);
+    sinking.bucket = sinkReader.name(u"bucket"_s, m_namespace);
+    if (sinkReader.ok() && (m_block.solid || m_block.liquid || m_block.slowsInside < 1.0)) {
+        sinkReader.fail(u"only a block that is neither solid nor liquid nor slows bodies like a cobweb lets them sink"_s);
+    }
 }
 
 void BlockReader::readGround()
@@ -519,8 +505,11 @@ void BlockReader::readGround()
     }
 
     m_block.groundLiquid = m_reader.name(u"groundLiquid"_s, m_namespace);
-    if ((!m_block.groundBlocks.isEmpty() || !m_block.groundLiquid.isEmpty()) && m_block.support != QcBlockSupport::Below) {
-        m_reader.fail(u"'ground' and 'groundLiquid' need 'support': \"below\""_s);
+    // A hanging plant (decision E-1498) names the blocks it also hangs from in "ground".
+    const bool hangs = m_block.support == QcBlockSupport::Above && m_block.groundLiquid.isEmpty();
+    if ((!m_block.groundBlocks.isEmpty() || !m_block.groundLiquid.isEmpty()) && m_block.support != QcBlockSupport::Below && !hangs
+        && !m_block.chorus.isChorus()) {
+        m_reader.fail(u"'ground' and 'groundLiquid' need 'support': \"below\" or 'chorus', 'ground' also \"above\""_s);
     }
 }
 
@@ -529,6 +518,9 @@ void BlockReader::readGrowth(QcJsonFieldReader &growthReader)
     m_block.growth.maxHeight = growthReader.integer(u"maxHeight"_s, 3, 2, 64);
     m_block.growth.averageSeconds = growthReader.number(u"averageSeconds"_s, 600.0, 1.0, 86400.0);
     m_block.growth.boneMeal = growthReader.boolean(u"boneMeal"_s, false);
+    m_block.growth.tip = growthReader.name(u"tip"_s, m_namespace);
+    m_block.growth.tipVariant = growthReader.name(u"tipVariant"_s, m_namespace);
+    m_block.growth.tipVariantChance = growthReader.number(u"tipVariantChance"_s, 0.0, 0.0, 1.0);
     if (growthReader.ok() && m_block.support != QcBlockSupport::Below && m_block.support != QcBlockSupport::Above) {
         growthReader.fail(u"growing blocks need 'support': \"below\" or \"above\""_s);
     }
@@ -592,11 +584,14 @@ void BlockReader::readNamedObjects()
     m_block.experience = QcContentFields::parseExperience(u"experience"_s, m_reader);
     m_reader.nestedObject(u"infested"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) { readInfested(nested); });
     m_reader.nestedObject(u"cauldron"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
-        m_block.cauldron.bottle = nested.name(u"bottle"_s, m_namespace);
-        m_block.cauldron.bucket = nested.name(u"bucket"_s, m_namespace);
-        if (nested.ok() && (m_block.cauldron.bottle.isEmpty() || m_block.cauldron.bucket.isEmpty())) {
-            nested.fail(u"a cauldron needs 'bottle' and 'bucket'"_s);
-        }
+        m_block.cauldron = QcCookingParser::parseCauldron(nested, m_namespace);
+    });
+    m_reader.nestedObject(u"dripstone"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
+        m_block.dripstone = {.block = nested.name(u"block"_s, m_namespace),
+                             .water = nested.name(u"water"_s, m_namespace),
+                             .lava = nested.name(u"lava"_s, m_namespace),
+                             .mud = nested.name(u"mud"_s, m_namespace),
+                             .clay = nested.name(u"clay"_s, m_namespace)};
     });
     m_reader.nestedObject(u"anchor"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
         m_block.anchor.charge = nested.integer(u"charge"_s, 0, 0, QcAnchorDefinition::maxCharge);
@@ -604,12 +599,28 @@ void BlockReader::readNamedObjects()
         m_block.anchor.spent = nested.name(u"spent"_s, m_namespace);
         m_block.anchor.fuel = nested.name(u"fuel"_s, m_namespace);
     });
+    m_reader.nestedObject(u"hive"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
+        m_block.hiveBees = nested.integer(u"bees"_s, 3, 1, QcHiveData::maxBees);
+    });
     m_reader.nestedObject(u"campfire"_s, [this](const QJsonObject &json, QcJsonFieldReader &nested) {
         m_block.campfire = QcCookingParser::parseCampfire(json, nested, m_namespace);
     });
     m_reader.nestedObject(u"bites"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) { m_block.bites = QcCookingParser::parseBites(m_block, nested); });
-    m_reader.nestedObject(u"spawner"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) { readSpawner(nested); });
-    m_reader.nestedObject(u"sapling"_s, [this](const QJsonObject &object, QcJsonFieldReader &nested) { readSapling(object, nested); });
+    m_reader.nestedObject(u"spawner"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
+        m_block.spawner = QcSpawnerParser::parseSpawner(nested, m_namespace);
+    });
+    m_reader.nestedObject(u"sapling"_s, [this](const QJsonObject &object, QcJsonFieldReader &nested) { m_block.sapling = QcFarmingParser::parseSapling(m_block, object, nested, m_namespace); });
+    m_reader.nestedObject(u"chorus"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
+        m_block.chorus.flower = nested.boolean(u"flower"_s, false);
+        m_block.chorus.plant = nested.name(u"plant"_s, m_namespace, m_block.name);
+        m_block.chorus.growSound = nested.name(u"growSound"_s, m_namespace);
+        m_block.chorus.deathSound = nested.name(u"deathSound"_s, m_namespace);
+    });
+    // Budding amethyst and its chime (decisions E-1526, E-1527).
+    m_reader.nestedObject(u"budding"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
+        m_block.budding = {.stages = QcContentFields::parseNames(u"stages"_s, m_namespace, nested), .chance = nested.number(u"chance"_s, 0.2, 0.0, 1.0)};
+    });
+    m_block.projectileSound = m_reader.name(u"projectileSound"_s, m_namespace);
     m_reader.nestedObject(u"anvilSwap"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) { readAnvilSwap(nested); });
     m_reader.nestedObject(u"sign"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
         m_block.sign.lines = nested.integer(u"lines"_s, QcSignDefinition::maxLines, 1, QcSignDefinition::maxLines);
@@ -645,6 +656,8 @@ QcResult<QcBlockDefinition> BlockReader::read()
     m_block.blast = QcBlastParser::parseBlast(m_block, m_reader);
     readGround();
     m_reader.nestedObject(u"growth"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) { readGrowth(nested); });
+    m_block.cavePlant = QcCavePlantParser::parse(m_reader, m_namespace);
+    m_block.flame = QcFlameParser::parse(m_block, m_reader, m_namespace);
     readFarming();
     m_reader.nestedObject(u"signal"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
         m_block.signal = QcSignalParser::parseSignal(m_block, nested, m_namespace);

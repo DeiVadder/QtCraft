@@ -3,7 +3,7 @@
 
 #include "server/versions/QcExploredArea.h"
 
-#include "common/content/worldgen/QcDimensionDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/maps/QcMapData.h"
 #include "common/maps/QcMapPixel.h"
 #include "server/maps/QcMapSaveCodec.h"

@@ -1,0 +1,11 @@
+{
+    "name": "amethyst_cluster",
+    "pattern": "noise",
+    "primary": "#d0aaf6",
+    "secondary": "#9a6ade",
+    "variation": 0.06,
+    "seed": 15255,
+    "hd": {
+        "pattern": "crystal_facets"
+    }
+}

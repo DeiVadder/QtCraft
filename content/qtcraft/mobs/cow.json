@@ -205,21 +205,20 @@
     ],
     "drops": [
         {
-            "item": "leather"
-        },
-        {
             "item": "leather",
-            "chance": 0.5
-        },
-        {
-            "item": "raw_beef"
-        },
-        {
-            "item": "raw_beef"
+            "count": 0,
+            "maxCount": 2,
+            "looting": {
+                "rounded": 1
+            }
         },
         {
             "item": "raw_beef",
-            "chance": 0.5
+            "count": 1,
+            "maxCount": 3,
+            "looting": {
+                "rounded": 1
+            }
         }
     ],
     "experience": [

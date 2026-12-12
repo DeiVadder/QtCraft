@@ -2,8 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "common/blockrules/QcBlockRules.h"
-#include "common/blockrules/QcPortalShapes.h"
 
+#include "common/blockrules/QcChorusRules.h"
+#include "common/blockrules/QcDripstoneRules.h"
+#include "common/blockrules/QcMultifaceRules.h"
+#include "common/blockrules/QcPortalShapes.h"
 #include "common/blockrules/QcRails.h"
 #include "common/blockrules/QcSlabRules.h"
 #include "common/blockrules/QcStairShapes.h"
@@ -17,8 +20,6 @@ using namespace Qt::StringLiterals;
 namespace QcBlockRules {
 
 namespace {
-
-constexpr std::array<QcBlockFace, 4> horizontal = {QcBlockFace::North, QcBlockFace::East, QcBlockFace::South, QcBlockFace::West};
 
 bool hasProperty(const QcContentRegistry &content, QcBlockId id, const QString &property)
 {
@@ -62,6 +63,7 @@ bool isSignalAttachment(const QcContentRegistry &content, QcBlockId attached)
     switch (definition.signal.kind) {
     case QcSignalKind::Lever:
     case QcSignalKind::Button:
+    case QcSignalKind::Rod:
     case QcSignalKind::Torch:
     case QcSignalKind::Dust:
         return true;
@@ -158,14 +160,14 @@ bool connectsTo(const QcBlockAccess &world, const QcBlockDefinition &self, QcBlo
 
 QcBlockFace rightOf(QcBlockFace face)
 {
-    const auto it = std::ranges::find(horizontal, face);
-    return it == horizontal.end() ? face : horizontal[static_cast<std::size_t>((it - horizontal.begin() + 1) % std::ssize(horizontal))];
+    const auto it = std::ranges::find(qcHorizontalFaces, face);
+    return it == qcHorizontalFaces.end() ? face : qcHorizontalFaces[static_cast<std::size_t>((it - qcHorizontalFaces.begin() + 1) % std::ssize(qcHorizontalFaces))];
 }
 
 QString lookDirection(float yaw)
 {
     const int quarter = static_cast<int>(std::lround(static_cast<double>(yaw) / 90.0)) % 4;
-    return faceName(horizontal[static_cast<std::size_t>((quarter + 4) % 4)]);
+    return faceName(qcHorizontalFaces[static_cast<std::size_t>((quarter + 4) % 4)]);
 }
 
 QString faceName(QcBlockFace face)
@@ -187,25 +189,6 @@ QString faceName(QcBlockFace face)
     return {};
 }
 
-QcBlockFace opposite(QcBlockFace face)
-{
-    switch (face) {
-    case QcBlockFace::East:
-        return QcBlockFace::West;
-    case QcBlockFace::West:
-        return QcBlockFace::East;
-    case QcBlockFace::Up:
-        return QcBlockFace::Down;
-    case QcBlockFace::Down:
-        return QcBlockFace::Up;
-    case QcBlockFace::South:
-        return QcBlockFace::North;
-    case QcBlockFace::North:
-        return QcBlockFace::South;
-    }
-    return face;
-}
-
 namespace {
 
 // The facing value a block placed while looking along `yaw` and `pitch` against the clicked `face`
@@ -216,11 +199,14 @@ QString facingFor(const QcBlockDefinition &definition, float yaw, float pitch, Q
     if (definition.facingRule == QcFacingRule::Against) {
         // Against the clicked block on a side face, else where the player looks (decision E-755).
         const bool side = face != QcBlockFace::Up && face != QcBlockFace::Down;
-        return side ? faceName(opposite(face)) : lookDirection(yaw);
+        return side ? faceName(qcOppositeFace(face)) : lookDirection(yaw);
+    }
+    if (definition.facingRule == QcFacingRule::Out) {
+        return faceName(face);
     }
     if (definition.facingRule == QcFacingRule::Into) {
         // Into the clicked block; where that is not allowed (a hopper under a ceiling), down.
-        const QString into = faceName(opposite(face));
+        const QString into = faceName(qcOppositeFace(face));
         return facing && facing->values.contains(into) ? into : u"down"_s;
     }
 
@@ -232,7 +218,7 @@ QString facingFor(const QcBlockDefinition &definition, float yaw, float pitch, Q
 
     const QString look = lookDirection(yaw);
     const QcBlockFace lookFace = faceFromName(look).value_or(QcBlockFace::North);
-    return definition.facingRule == QcFacingRule::Toward ? faceName(opposite(lookFace)) : look;
+    return definition.facingRule == QcFacingRule::Toward ? faceName(qcOppositeFace(lookFace)) : look;
 }
 
 // What placing a slab or a vertical slab does before the other rules: it doubles one up, a slab of
@@ -266,6 +252,29 @@ SlabOutcome slabOutcome(const QcBlockAccess &world, QcBlockId state, const Aim &
     return {std::nullopt, existing && content.isSameBlock(*existing, state)};
 }
 
+// A block with the state `amount` (pink petals, decision E-1492) placed onto one of its kind that is
+// not full adds one to it, as in the role model: aimed at it or at the cell it lies in. A full one
+// is in the way like any block.
+std::optional<QcPlacedBlock> addedAmount(const QcBlockAccess &world, QcBlockId state, QcBlockPos clicked, QcBlockFace face)
+{
+    const QcContentRegistry &content = world.content();
+    const QcBlockProperty *amount = content.block(state).property(u"amount"_s);
+    if (!amount) {
+        return std::nullopt;
+    }
+    for (const QcBlockPos pos : {clicked, qcNeighbour(clicked, face)}) {
+        const std::optional<QcBlockId> existing = world.blockAt(pos);
+        if (!existing || !content.isValidBlock(*existing) || !content.isSameBlock(*existing, state)) {
+            continue;
+        }
+        const qsizetype index = amount->values.indexOf(content.property(*existing, u"amount"_s));
+        if (index >= 0 && index + 1 < amount->values.size()) {
+            return QcPlacedBlock{pos, content.withProperty(*existing, u"amount"_s, amount->values[index + 1])};
+        }
+    }
+    return std::nullopt;
+}
+
 // `state` with facing, slab type, half and attach set from the view and the clicked face;
 // std::nullopt when one of the values is not allowed.
 [[nodiscard]] std::optional<QcBlockId> orientedState(const QcContentRegistry &content, QcBlockId state, const QString &facing,
@@ -285,7 +294,7 @@ SlabOutcome slabOutcome(const QcBlockAccess &world, QcBlockId state, const Aim &
 
     if (oriented && hasProperty(content, *oriented, u"attach"_s)) {
         // Towards the block the new one hangs on: the clicked block.
-        const QcBlockFace towards = opposite(face);
+        const QcBlockFace towards = qcOppositeFace(face);
         const QString attach = towards == QcBlockFace::Down ? u"floor"_s : (towards == QcBlockFace::Up ? u"ceiling"_s : faceName(towards));
         oriented = assigned(content, *oriented, u"attach"_s, attach);
     }
@@ -333,6 +342,41 @@ SlabOutcome slabOutcome(const QcBlockAccess &world, QcBlockId state, const Aim &
     return assigned(world.content(), state, u"part"_s, u"foot"_s);
 }
 
+// A block standing on the block below it: on any top face that holds it, or on its ground blocks,
+// with the liquid it needs beside them.
+bool belowSupported(const QcBlockAccess &world, QcBlockPos pos, QcBlockId id)
+{
+    const QcContentRegistry &content = world.content();
+    const QcBlockDefinition &definition = content.block(id);
+
+    // Unloaded neighbours never break anything.
+    const QcBlockPos below = pos.offset(0, -1, 0);
+    const std::optional<QcBlockId> ground = world.blockAt(below);
+    if (!ground) {
+        return true;
+    }
+
+    if (definition.groundBlocks.isEmpty() && definition.groundLiquid.isEmpty()) {
+        return holdsOnFace(world, below, QcBlockFace::Up, id) || (content.isValidBlock(*ground) && content.block(*ground).supportsAbove);
+    }
+
+    if (!content.isValidBlock(*ground)) {
+        return false;
+    }
+
+    const bool groundOk = definition.groundBlocks.isEmpty() ? hasSolidFace(world, below, QcBlockFace::Up)
+                                                            : definition.groundBlocks.contains(content.block(*ground).name);
+    if (!groundOk || definition.groundLiquid.isEmpty() || content.isSameBlock(*ground, id)) {
+        return groundOk;
+    }
+
+    // The liquid has to touch the ground block from a side (water next to the sand of a cane).
+    return std::ranges::any_of(qcHorizontalFaces, [&](QcBlockFace face) {
+        const std::optional<QcBlockId> side = world.blockAt(qcNeighbour(below, face));
+        return !side || (content.isValidBlock(*side) && content.block(*side).name == definition.groundLiquid);
+    });
+}
+
 // A door half needs its partner and the lower one a floor; a bed half only its partner (the floor
 // is checked when it is placed).
 bool pairSupported(const QcBlockAccess &world, QcBlockPos pos, QcBlockId id)
@@ -371,6 +415,13 @@ bool pairSupported(const QcBlockAccess &world, QcBlockPos pos, QcBlockId id)
     // Upper or lower half from the clicked face, or from the height of the hit on a side face.
     const bool upper = face == QcBlockFace::Down || (face != QcBlockFace::Up && aim.hit.y > 0.5);
 
+    // Glow lichen adds the clicked side to the cell in front (decision E-1535).
+    if (definition.support == QcBlockSupport::Faces) {
+        return QcMultifaceRules::placed(world, state, clicked, face);
+    }
+    if (const std::optional<QcPlacedBlock> added = addedAmount(world, state, clicked, face)) {
+        return added;
+    }
     const SlabOutcome slab = slabOutcome(world, state, {clicked, face, aim.hit, aim.yaw, aim.pitch});
     if (slab.doubled || slab.blocked) {
         return slab.doubled;
@@ -380,8 +431,16 @@ bool pairSupported(const QcBlockAccess &world, QcBlockPos pos, QcBlockId id)
     if (!replaceableAt(world, target)) {
         return std::nullopt;
     }
+    if (definition.dripstone.isSpike()) {
+        return QcDripstoneRules::placement(world, state, target, aim.pitch);
+    }
 
-    const QString facing = facingFor(definition, aim.yaw, aim.pitch, face);
+    QString facing = facingFor(definition, aim.yaw, aim.pitch, face);
+    // An end rod clicked on the end of one facing the same way points back at it (decision E-1363).
+    if (definition.facingRule == QcFacingRule::Out && !intoClicked && clickedBlock && content.isValidBlock(*clickedBlock)
+        && content.isSameBlock(*clickedBlock, block) && content.property(*clickedBlock, u"facing"_s) == facing) {
+        facing = faceName(qcOppositeFace(face));
+    }
     std::optional<QcBlockId> oriented = orientedState(content, state, facing, face, upper);
     if (oriented) {
         oriented = rotatedState(content, *oriented, aim.yaw);
@@ -424,15 +483,24 @@ QcBlockId connectedState(const QcBlockAccess &world, QcBlockPos pos, QcBlockId i
     if (definition.stairs) {
         return QcStairShapes::shapedState(world, pos, id);
     }
+    if (definition.chorus.isStem()) {
+        return QcChorusRules::connectedState(world, pos, id);
+    }
+    if (definition.dripstone.isSpike()) {
+        return QcDripstoneRules::connectedState(world, pos, id);
+    }
+    if (definition.support == QcBlockSupport::Faces) {
+        return QcMultifaceRules::heldState(world, pos, id);
+    }
     if (definition.connectsTo.isEmpty()) {
         return id;
     }
 
     QcBlockId state = id;
     std::array<bool, 4> connected{};
-    for (std::size_t i = 0; i < horizontal.size(); ++i) {
-        const QcBlockPos neighbour = qcNeighbour(pos, horizontal[i]);
-        const QString side = faceName(horizontal[i]);
+    for (std::size_t i = 0; i < qcHorizontalFaces.size(); ++i) {
+        const QcBlockPos neighbour = qcNeighbour(pos, qcHorizontalFaces[i]);
+        const QString side = faceName(qcHorizontalFaces[i]);
         // Towards an unloaded chunk the side stays as it is; loading the chunk updates it.
         connected[i] = world.blockAt(neighbour) ? connectsTo(world, definition, neighbour) : content.property(id, side) == u"true"_s;
         state = assigned(content, state, side, connected[i] ? u"true"_s : u"false"_s).value_or(state);
@@ -455,54 +523,44 @@ bool isSupported(const QcBlockAccess &world, QcBlockPos pos, QcBlockId id)
     if (definition.door || definition.bed) {
         return pairSupported(world, pos, id);
     }
+    if (definition.chorus.isChorus()) {
+        return QcChorusRules::isHeld(world, pos, id);
+    }
+    if (definition.dripstone.isSpike()) {
+        return QcDripstoneRules::isHeld(world, pos, id);
+    }
 
     switch (definition.support) {
     case QcBlockSupport::None:
         return true;
-    case QcBlockSupport::Below: {
-        // Unloaded neighbours never break anything.
-        const QcBlockPos below = pos.offset(0, -1, 0);
-        const std::optional<QcBlockId> ground = world.blockAt(below);
-        if (!ground) {
-            return true;
-        }
-
-        if (definition.groundBlocks.isEmpty() && definition.groundLiquid.isEmpty()) {
-            return holdsOnFace(world, below, QcBlockFace::Up, id) || (content.isValidBlock(*ground) && content.block(*ground).supportsAbove);
-        }
-
-        if (!content.isValidBlock(*ground)) {
-            return false;
-        }
-
-        const bool groundOk = definition.groundBlocks.isEmpty() ? hasSolidFace(world, below, QcBlockFace::Up)
-                                                                : definition.groundBlocks.contains(content.block(*ground).name);
-        if (!groundOk || definition.groundLiquid.isEmpty() || content.isSameBlock(*ground, id)) {
-            return groundOk;
-        }
-
-        // The liquid has to touch the ground block from a side (water next to the sand of a cane).
-        return std::ranges::any_of(horizontal, [&](QcBlockFace face) {
-            const std::optional<QcBlockId> side = world.blockAt(qcNeighbour(below, face));
-            return !side || (content.isValidBlock(*side) && content.block(*side).name == definition.groundLiquid);
-        });
-    }
+    case QcBlockSupport::Below:
+        return belowSupported(world, pos, id);
     case QcBlockSupport::Above: {
         const QcBlockPos above = pos.offset(0, 1, 0);
         const std::optional<QcBlockId> holder = world.blockAt(above);
-        return !holder || (content.isValidBlock(*holder) && content.isSameBlock(*holder, id)) || holdsOnFace(world, above, QcBlockFace::Down, id);
+        // A hanging plant also hangs from its kin (cave vines with and without berries, decision
+        // E-1498).
+        const bool kin = holder && content.isValidBlock(*holder)
+                         && (content.isSameBlock(*holder, id) || definition.groundBlocks.contains(content.block(*holder).name));
+        return !holder || kin || holdsOnFace(world, above, QcBlockFace::Down, id);
     }
     case QcBlockSupport::Attached: {
-        const std::optional<QcBlockFace> towards = faceFromName(content.property(id, u"attach"_s));
+        // A block without `attach` hangs on the block behind its `facing` (amethyst buds, decision
+        // E-1526).
+        const std::optional<QcBlockFace> facing = faceFromName(content.property(id, u"facing"_s));
+        const bool attaches = hasProperty(content, id, u"attach"_s);
+        const std::optional<QcBlockFace> towards = attaches || !facing ? faceFromName(content.property(id, u"attach"_s)) : qcOppositeFace(*facing);
         if (!towards) {
             return true;
         }
 
         const QcBlockPos holder = qcNeighbour(pos, *towards);
-        return !world.blockAt(holder) || holdsAttached(world, holder, opposite(*towards), id);
+        return !world.blockAt(holder) || holdsAttached(world, holder, qcOppositeFace(*towards), id);
     }
     case QcBlockSupport::Portal:
         return QcPortalShapes::isHeld(world, pos, id);
+    case QcBlockSupport::Faces:
+        return QcMultifaceRules::isHeld(world, pos, id);
     }
     return true;
 }

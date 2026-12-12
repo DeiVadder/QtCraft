@@ -3,24 +3,29 @@
 
 #include "clientcore/textures/QcTextureSynthesizer.h"
 
-#include "clientcore/textures/QcTextureArmourPatterns.h"
-#include "clientcore/textures/QcTextureBuildingPatterns.h"
-#include "clientcore/textures/QcTextureCoatPatterns.h"
-#include "clientcore/textures/QcTextureCraftPatterns.h"
+#include "clientcore/texturepatterns/QcTextureArmourPatterns.h"
+#include "clientcore/texturepatterns/QcTextureBuildingPatterns.h"
+#include "clientcore/texturepatterns/QcTextureCavePatterns.h"
+#include "clientcore/texturepatterns/QcTextureCoatPatterns.h"
+#include "clientcore/texturepatterns/QcTextureCraftPatterns.h"
+#include "clientcore/texturepatterns/QcTextureDropPatterns.h"
+#include "clientcore/texturepatterns/QcTextureFarmPatterns.h"
+#include "clientcore/texturepatterns/QcTextureFoodPatterns.h"
+#include "clientcore/texturepatterns/QcTextureKitchenPatterns.h"
+#include "clientcore/texturepatterns/QcTexturePaintingPatterns.h"
+#include "clientcore/texturepatterns/QcTextureRangedPatterns.h"
+#include "clientcore/texturepatterns/QcTextureSignalPatterns.h"
+#include "clientcore/texturepatterns/QcTextureToolPatterns.h"
 #include "clientcore/textures/QcTextureEmblem.h"
-#include "clientcore/textures/QcTextureFarmPatterns.h"
-#include "clientcore/textures/QcTextureKitchenPatterns.h"
 #include "clientcore/textures/QcTexturePaint.h"
-#include "clientcore/textures/QcTexturePaintingPatterns.h"
-#include "clientcore/textures/QcTextureRangedPatterns.h"
 #include "clientcore/textures/QcTextureRelief.h"
-#include "clientcore/textures/QcTextureSignalPatterns.h"
-#include "clientcore/textures/QcTextureToolPatterns.h"
 
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <initializer_list>
 #include <numbers>
+#include <span>
 #include <utility>
 
 namespace {
@@ -84,15 +89,7 @@ QColor paintLeaves(const QcTextureSpec &spec, int x, int y, QColor color)
 
 QColor paintGlass(const QcTextureSpec &spec, int x, int y, QColor)
 {
-    const bool frame = x == 0 || y == 0 || x == size - 1 || y == size - 1;
-    const bool streak = (x - y == 3 || x - y == 4) && x > 2 && x < 10;
-    if (frame) {
-        return varied(spec, spec.secondary, x, y, 5);
-    }
-    if (streak) {
-        return QColor(255, 255, 255, 140);
-    }
-    return QColor(spec.primary.red(), spec.primary.green(), spec.primary.blue(), 40);
+    return glassPane(spec, x, y, 140, 40);
 }
 
 QColor paintGrassSide(const QcTextureSpec &spec, int x, int y, QColor color)
@@ -599,32 +596,17 @@ Painter painterFor(Pattern pattern)
     if (it != painters.end()) {
         return it->second;
     }
-    if (const Painter craft = qcCraftPatternPainter(pattern)) {
-        return craft;
+    // The pattern files in a fixed order; the first that has the pattern paints it.
+    for (const std::span<const PatternPainter> table :
+         {qcCraftPatternPainters(), qcFarmPatternPainters(), qcSignalPatternPainters(), qcRangedPatternPainters(),
+          qcBuildingPatternPainters(), qcKitchenPatternPainters(), qcPaintingPatternPainters(), qcCoatPatternPainters(),
+          qcFoodPatternPainters(), qcDropPatternPainters(), qcCavePatternPainters(), qcArmourPatternPainters()}) {
+        const auto found = std::ranges::find(table, pattern, &PatternPainter::first);
+        if (found != table.end()) {
+            return found->second;
+        }
     }
-    if (const Painter farm = qcFarmPatternPainter(pattern)) {
-        return farm;
-    }
-    if (const Painter signal = qcSignalPatternPainter(pattern)) {
-        return signal;
-    }
-    if (const Painter ranged = qcRangedPatternPainter(pattern)) {
-        return ranged;
-    }
-    if (const Painter building = qcBuildingPatternPainter(pattern)) {
-        return building;
-    }
-    if (const Painter kitchen = qcKitchenPatternPainter(pattern)) {
-        return kitchen;
-    }
-    if (const Painter painting = qcPaintingPatternPainter(pattern)) {
-        return painting;
-    }
-    if (const Painter coat = qcCoatPatternPainter(pattern)) {
-        return coat;
-    }
-    const Painter armour = qcArmourPatternPainter(pattern);
-    return armour ? armour : paintNoise;
+    return paintNoise;
 }
 
 void paint(QImage &image, const QcTextureSpec &spec)

@@ -1,0 +1,16 @@
+{
+    "name": "honey_block",
+    "pattern": "slime",
+    "primary": "#f4b030a8",
+    "secondary": "#e89a18c8",
+    "variation": 0.05,
+    "seed": 9821,
+    "material": {
+        "smoothness": 0.85,
+        "bump": 0.3,
+        "porosity": 0.0
+    },
+    "hd": {
+        "pattern": "amber_bubbles"
+    }
+}

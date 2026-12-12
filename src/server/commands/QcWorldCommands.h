@@ -4,8 +4,8 @@
 #pragma once
 
 #include "common/core/QcCreatureKindId.h"
-#include "common/core/QcVec3.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/geometry/QcVec3.h"
+#include "common/inventory/QcItemStack.h"
 #include "server/backup/QcBackupRunner.h"
 #include "server/commands/QcCommandRegistry.h"
 

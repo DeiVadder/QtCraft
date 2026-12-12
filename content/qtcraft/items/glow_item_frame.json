@@ -1,0 +1,8 @@
+{
+    "name": "glow_item_frame",
+    "texture": "glow_item_frame",
+    "hangs": {
+        "type": "item_frame",
+        "glow": true
+    }
+}

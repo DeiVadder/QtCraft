@@ -73,15 +73,19 @@ public:
     /*! Returns whether another young one of \a type may be born at \a position among \a mobs. */
     bool roomFor(const QList<QcCreature> &mobs, QcCreatureKindId type, const QcVec3 &position) const;
 
-private:
-    // Animals in love look for a partner within partnerDistance times this ...
+    /*! Animals in love look for a partner within QcBreedingDefinition::partnerDistance times
+        this (bees too, QcBeeBrain). */
     static constexpr double seekFactor = 2.0;
-    // ... and stop walking towards it this close.
+
+private:
+    // Animals in love stop walking towards their partner this close.
     static constexpr double closeEnough = 1.5;
 
     void approachPartners(QList<QcCreature> &mobs) const;
     // In love for at least courtshipSeconds and awake.
     bool courting(const QcCreature &mob) const;
+    // Whether both are of one breed (QcMobVariants::breedOf, decision E-1507).
+    bool sameBreed(const QcCreature &one, const QcCreature &other) const;
     // The partner index for mob `index` in love, -1 for none.
     qsizetype partnerOf(const QcBlockAccess &world, const QList<QcCreature> &mobs, qsizetype index) const;
 

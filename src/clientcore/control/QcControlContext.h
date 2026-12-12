@@ -44,6 +44,10 @@ public:
     /*! Completes \a request \a ticks client ticks after \a startTick with \a result (the player
         status when unset). */
     void waitTicks(const QJsonObject &request, quint64 startTick, int ticks, std::function<QJsonObject()> result = {});
+    /*! Uses what the player looks at like a player (not sneaking) on the next tick and completes
+        \a request with \a result once \a open's screen is open; fails with its errors when the
+        player does not look at it or the screen stays shut. */
+    void openByUse(const QJsonObject &request, QcControlOpenByUse open, std::function<QJsonObject()> result);
     /*! Returns the command that runs on the following ticks; nothing while none runs. */
     std::optional<QcControlActiveCommand> &active() { return m_active; }
     /*! Returns whether a command runs on the following ticks. */

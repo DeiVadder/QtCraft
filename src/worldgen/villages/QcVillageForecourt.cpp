@@ -3,6 +3,7 @@
 
 #include "worldgen/villages/QcVillageForecourt.h"
 
+#include "common/core/QcIntMath.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
 #include <algorithm>
@@ -40,7 +41,7 @@ std::optional<QList<std::pair<int, int>>> forecourtColumn(const QcTerrainGenerat
     QList<std::pair<int, int>> column;
     for (int j = 1; j <= maxForecourt; ++j) {
         const auto [x, z] = cellAt(j);
-        if (draft.roadCells.contains(QcVillageDraft::cellKey(x, z))) {
+        if (draft.roadCells.contains(qcXzKey(x, z))) {
             return column;
         }
         const bool onPiece = std::ranges::any_of(draft.pieces, [&](QcXzRect piece) { return piece.intersects({x, z, x, z}, 0); });

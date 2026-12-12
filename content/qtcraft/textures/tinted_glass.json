@@ -1,0 +1,8 @@
+{
+    "name": "tinted_glass",
+    "pattern": "stained_glass",
+    "primary": "#2c2434",
+    "secondary": "#3a3044",
+    "variation": 0.05,
+    "seed": 15257
+}

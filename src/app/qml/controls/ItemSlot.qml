@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Controls
 import QtCraft
@@ -22,6 +24,9 @@ Rectangle {
     property int slotCount
     property real slotDurability: -1
     property bool slotEmpty: true
+    // The stack glints (enchanted, or an item that always glints): the icon shimmers (ItemGlint,
+    // decisions E-1272, E-1273).
+    property bool slotGlint
     property bool selected
     property bool highlighted
     property bool picked
@@ -70,6 +75,8 @@ Rectangle {
     }
 
     Image {
+        id: icon
+
         anchors.fill: parent
         anchors.margins: slot.px(slot.carried ? 4 : 8)
         visible: !slot.slotEmpty
@@ -77,6 +84,16 @@ Rectangle {
         source: slot.slotIcon
         smooth: false
         sourceSize: Qt.size(32, 32)
+    }
+
+    // Created only for an enchanted stack: other slots cost nothing.
+    Loader {
+        anchors.fill: icon
+        active: slot.slotGlint && icon.visible
+        sourceComponent: ItemGlint {
+            source: icon
+            opacity: icon.opacity
+        }
     }
 
     Label {

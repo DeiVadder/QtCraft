@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "fixtures/QcBotProcess.h"
+#include "fixtures/QcServerProcess.h"
 
 #include <QJsonArray>
-#include <QRegularExpression>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -17,16 +17,8 @@ namespace {
 constexpr int timeoutMs = 60'000;
 const QString headless = QStringLiteral(QTCRAFT_HEADLESS_PATH);
 
-QJsonObject command(const QString &name, QJsonObject arguments = {})
-{
-    arguments.insert(u"cmd"_s, name);
-    return arguments;
-}
-
-QString describe(const QJsonObject &response)
-{
-    return QString::fromUtf8(QJsonDocument(response).toJson(QJsonDocument::Compact));
-}
+using QcBotRequests::command;
+using QcBotRequests::describe;
 
 int countOf(const QJsonObject &inventory, const QString &item)
 {
@@ -53,30 +45,9 @@ class TestCreativeBots : public QObject
 
 private:
     QTemporaryDir m_root;
-    QProcess m_server;
-    QString m_serverOutput;
-    quint16 m_port = 0;
+    QcServerProcess m_server;
     QcBotProcess m_alice{u"Alice"_s, m_root.filePath(u"bots/Alice"_s)};
     QcBotProcess m_bob{u"Bob"_s, m_root.filePath(u"bots/Bob"_s)};
-
-    void readServer() { m_serverOutput += QString::fromUtf8(m_server.readAll()); }
-
-    bool console(const QString &line, const QString &expected)
-    {
-        m_server.write(line.toUtf8() + '\n');
-        const qsizetype from = m_serverOutput.size();
-        return QTest::qWaitFor([&] {
-            readServer();
-            return m_serverOutput.indexOf(expected, from) >= 0;
-        }, timeoutMs);
-    }
-
-    void joinAndWait(QcBotProcess &joining) const
-    {
-        QVERIFY(joining.start(headless, m_port));
-        const QJsonObject ready = joining.request(command(u"waitUntilReady"_s), timeoutMs);
-        QVERIFY2(ready[u"ok"_s].toBool(), qPrintable(describe(ready) + joining.errorOutput()));
-    }
 
     QJsonObject status(QcBotProcess &bot) { return bot.request(command(u"status"_s)); }
 
@@ -84,25 +55,13 @@ private slots:
     void initTestCase()
     {
         QVERIFY(m_root.isValid());
-        m_server.setProgram(headless);
-        m_server.setArguments({u"--server"_s, u"--console"_s, u"--data-dir"_s, m_root.filePath(u"server"_s), u"--bind"_s, u"127.0.0.1"_s,
-                               u"--port"_s, u"0"_s, u"--no-mods"_s, u"--generator"_s, u"flat"_s, u"--seed"_s, u"7"_s,
-                               u"--view-distance"_s, u"2"_s, u"--time-limit"_s, u"600"_s});
-        m_server.setProcessChannelMode(QProcess::MergedChannels);
-        m_server.start();
-        QVERIFY(m_server.waitForStarted(timeoutMs));
+        QVERIFY2(m_server.start(headless, m_root.filePath(u"server"_s), {u"--seed"_s, u"7"_s, u"--view-distance"_s, u"2"_s, u"--time-limit"_s, u"600"_s}),
+                 qPrintable(m_server.output()));
+        QVERIFY(m_server.console(u"gamerule mobSpawning false"_s, u"mobSpawning"_s));
 
-        static const QRegularExpression listening(u"Listening on port (\\d+)"_s);
-        QVERIFY2(QTest::qWaitFor([&] {
-            readServer();
-            m_port = static_cast<quint16>(listening.match(m_serverOutput).captured(1).toUInt());
-            return m_port != 0 || m_server.state() == QProcess::NotRunning;
-        }, timeoutMs), qPrintable(m_serverOutput));
-        QVERIFY(console(u"gamerule mobSpawning false"_s, u"mobSpawning"_s));
-
-        joinAndWait(m_alice);
-        joinAndWait(m_bob);
-        QVERIFY(console(u"op Alice"_s, u"Alice is an operator"_s));
+        m_alice.joinAndWait(headless, m_server.port());
+        m_bob.joinAndWait(headless, m_server.port());
+        QVERIFY(m_server.console(u"op Alice"_s, u"Alice is an operator"_s));
     }
 
     void cleanupTestCase()
@@ -112,10 +71,8 @@ private slots:
                 QCOMPARE(bot->quit(), 0);
             }
         }
-        if (m_server.state() != QProcess::NotRunning) {
-            m_server.write("stop\n");
-            QVERIFY(m_server.waitForFinished(timeoutMs));
-            QCOMPARE(m_server.exitCode(), 0);
+        if (m_server.isRunning()) {
+            QCOMPARE(m_server.stop(), 0);
         }
     }
 
@@ -203,7 +160,7 @@ private slots:
         // within 41 ticks (five hits of 4, decision E-288), then respawns at the spawn.
         const QJsonArray position = status(m_bob).value(u"position"_s).toArray();
         const QString destination = u"%1 -70 %2"_s.arg(position.at(0).toDouble()).arg(position.at(2).toDouble());
-        QVERIFY(console(u"tp Bob "_s + destination, u"Teleported Bob"_s));
+        QVERIFY(m_server.console(u"tp Bob "_s + destination, u"Teleported Bob"_s));
 
         const QJsonObject fallen = m_bob.poll(command(u"status"_s), [](const QJsonObject &answer) { return answer.value(u"dead"_s).toBool(); },
                                               timeoutMs);

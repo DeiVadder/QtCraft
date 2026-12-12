@@ -1,0 +1,12 @@
+{
+    "name": "end_stone_bricks",
+    "pattern": "bricks",
+    "primary": "#e2e3aa",
+    "secondary": "#acad7c",
+    "variation": 0.05,
+    "seed": 9330,
+    "hd": {
+        "pattern": "ashlar",
+        "secondary": "#8d8c60"
+    }
+}

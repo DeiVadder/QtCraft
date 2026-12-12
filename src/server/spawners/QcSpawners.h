@@ -5,8 +5,8 @@
 
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/world/QcChunk.h"
+#include "server/blockentities/QcChunkFiled.h"
 
-#include <QHash>
 #include <QList>
 #include <QString>
 
@@ -56,12 +56,12 @@ public:
         sections marked in \a sections. */
     void noteChunk(QcChunkPos pos, const QcChunk &chunk, quint32 sections);
     /*! Forgets the entries of the chunk at \a pos (it left the world or was generated again). */
-    void forgetChunk(QcChunkPos pos);
+    void forgetChunk(QcChunkPos pos) { m_entries.forgetChunk(pos); }
     /*! Returns the entries of the chunk at \a pos in position order, to be saved; takeChunk()
         also forgets them. */
-    QList<Entry> savedOf(QcChunkPos pos) const;
+    QList<Entry> savedOf(QcChunkPos pos) const { return m_entries.savedValuesIn(pos); }
     /*! Returns the entries of the chunk at \a pos in position order and forgets them. */
-    QList<Entry> takeChunk(QcChunkPos pos);
+    QList<Entry> takeChunk(QcChunkPos pos) { return m_entries.takeChunk(pos); }
     /*! Puts back the saved \a entries where \a chunk still has a spawner block (others are
         dropped). */
     void restore(const QList<Entry> &entries, const QcChunk &chunk);
@@ -70,17 +70,17 @@ public:
     bool set(const Entry &entry);
 
     /*! Returns the entry of the spawner at \a pos, or null. */
-    const Entry *at(QcBlockPos pos) const;
+    const Entry *at(QcBlockPos pos) const { return m_entries.find(pos); }
     /*! Returns the entry of the spawner at \a pos for changes, or null. */
-    Entry *at(QcBlockPos pos);
+    Entry *at(QcBlockPos pos) { return m_entries.find(pos); }
     /*! Returns whether a spawner is at \a pos. */
     bool contains(QcBlockPos pos) const { return m_entries.contains(pos); }
     /*! Returns the number of spawners. */
     qsizetype size() const { return m_entries.size(); }
     /*! Returns every entry in position order (a stable order for the rules' random draws). */
-    QList<QcBlockPos> positions() const;
+    QList<QcBlockPos> positions() const { return m_entries.positions(); }
     /*! Returns the positions of the spawners in the chunk at \a pos. */
-    QList<QcBlockPos> positionsIn(QcChunkPos pos) const { return m_byChunk.value(pos); }
+    QList<QcBlockPos> positionsIn(QcChunkPos pos) const { return m_entries.positionsIn(pos); }
     /*! Returns the spawners whose kind changed, appeared or went since the last call (clients
         are told; a new delay or \c {confined} alone is no change). */
     QList<QcBlockPos> takeChanges();
@@ -94,7 +94,6 @@ private:
     // Per block state: whether it is a spawner, and the kind its block starts with.
     std::vector<bool> m_spawner;
     std::vector<QString> m_defaultMob;
-    QHash<QcBlockPos, Entry> m_entries;
-    QHash<QcChunkPos, QList<QcBlockPos>> m_byChunk;
+    QcChunkFiled<Entry> m_entries;
     QList<QcBlockPos> m_changes;
 };

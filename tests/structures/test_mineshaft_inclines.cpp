@@ -4,7 +4,9 @@
 #include "common/content/registry/QcContentParser.h"
 #include "common/diagnostics/QcThreadCpuClock.h"
 #include "fixtures/QcTestUtil.h"
+#include "worldgen/mineshafts/QcMineshaftBuilder.h"
 #include "worldgen/mineshafts/QcMineshaftGenerator.h"
+#include "worldgen/mineshafts/QcMineshaftPlanner.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
 #include <QJsonDocument>
@@ -243,6 +245,43 @@ private slots:
         for (const QcBlockPos &cell : plan.entrance->shaft) {
             QCOMPARE(at(backward, cell), at(forward, cell));
             QCOMPARE(at(backward, cell.offset(0, -1, 0)), at(forward, cell.offset(0, -1, 0)));
+        }
+    }
+
+    // The plant over an incline's opened cells goes only from generator version 4 on (decisions
+    // E-1464, E-1557): the plans of version 3 keep it, those of version 4 take it, and the builder
+    // follows the plan.
+    void onlyVersion4ClearsThePlantAboveTheShaft()
+    {
+        for (const int version : {3, 4}) {
+            QcTerrainGenerator terrain(m_content, 382);
+            terrain.setVersion(version);
+            const QList<std::shared_ptr<const QcMineshaftPlan>> inclines = plansWith(terrain, QcMineshaftPlan::Entrance::Kind::Incline);
+            QVERIFY(!inclines.isEmpty());
+            for (const std::shared_ptr<const QcMineshaftPlan> &plan : inclines) {
+                QCOMPARE(plan->entrance->clearsPlantAbove, version >= 4);
+            }
+        }
+
+        const QcTerrainGenerator terrain(m_content, 382);
+        const QcMineshaftBuilder builder(terrain.mineshafts().planner().blocks(), 20);
+        const QcBlockId stone = *m_content->blockId(u"qtcraft:stone"_s);
+        const QcBlockId flower = *m_content->blockId(u"qtcraft:dandelion"_s);
+        for (const bool clears : {false, true}) {
+            QcChunk chunk({0, 0});
+            for (int y = 0; y <= 10; ++y) {
+                chunk.setBlock(3, y, 3, stone);
+            }
+            chunk.setBlock(3, 11, 3, flower);
+            QcMineshaftPlan::Entrance entrance;
+            entrance.kind = QcMineshaftPlan::Entrance::Kind::Incline;
+            // The cleared box over the top lies away from the shaft.
+            entrance.top = {12, 2, 12};
+            entrance.shaft = {{3, 10, 3}};
+            entrance.clearsPlantAbove = clears;
+            builder.buildEntrance(chunk, entrance);
+            QCOMPARE(chunk.block(3, 10, 3), qcAirBlockId);
+            QCOMPARE(chunk.block(3, 11, 3), clears ? qcAirBlockId : flower);
         }
     }
 

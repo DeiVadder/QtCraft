@@ -3,7 +3,8 @@
 
 #pragma once
 
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcXzRect.h"
 #include "worldgen/villages/QcVillagePlan.h"
 
 #include <QHash>
@@ -133,6 +134,8 @@ struct QcVillage
     /*! Returns whether this village is a settlement. */
     bool settlement() const { return isSettlement(id); }
 
+    /*! Returns the columns of its box (without \c {reach}). */
+    QcXzRect columns() const { return {minX, minZ, maxX, maxZ}; }
     /*! Returns whether \a pos lies in its box grown by \c {reach}. */
     bool contains(QcBlockPos pos) const
     {

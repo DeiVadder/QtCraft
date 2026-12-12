@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcSectionKey.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcSectionKey.h"
 #include "common/light/QcLightNibbles.h"
 #include "common/light/QcLightTable.h"
 #include "common/light/QcSkyLight.h"
@@ -82,7 +82,7 @@ public:
     /*! The engine keeps a snapshot of the chunk. */
     void addChunk(std::shared_ptr<const QcChunk> chunk);
     /*! The caller keeps \a chunk alive and in place until it hands over another copy
-        (changeBlock, rebind) or removes it. */
+        (changeBlock) or removes it. */
     void addChunk(const QcChunk &chunk);
     /*! As above with the light prepare() computed for the same blocks (null or another chunk's:
         computed here). */
@@ -95,15 +95,11 @@ public:
     /*! The block at \a pos was \a before and \a chunk (changed in place or a new copy) holds the
         new one. */
     void changeBlock(QcBlockPos pos, QcBlockId before, const QcChunk &chunk);
-    /*! The blocks of \a chunk moved to another, equal copy (copy on write); its light stays. */
-    void rebind(const QcChunk &chunk);
 
     /*! Returns the table of the blocks' light properties. */
     const QcLightTable &table() const { return *m_table; }
     /*! Returns the shared table. */
     const std::shared_ptr<const QcLightTable> &sharedTable() const { return m_table; }
-    /*! Returns whether the engine keeps sky light (Options::sky). */
-    bool hasSky() const { return m_options.sky; }
     /*! Returns whether the chunk at \a pos is held. */
     bool hasChunk(QcChunkPos pos) const { return m_columns.contains(pos); }
     /*! Returns the current level of \a channel at \a pos; 0 in unloaded chunks and without the

@@ -5,6 +5,9 @@
 
 #include "common/core/QcCreatureKindId.h"
 #include "common/physics/QcBodyPush.h"
+#include "server/animals/QcRammerBrain.h"
+#include "server/bees/QcBeeBrain.h"
+#include "server/bosses/QcDragonBrain.h"
 #include "server/bosses/QcHydraBrain.h"
 #include "server/golems/QcGolemBrain.h"
 #include "server/guardians/QcGuardianBrain.h"
@@ -13,6 +16,7 @@
 #include "server/mobbrains/QcDrifterBrain.h"
 #include "server/mobbrains/QcFishSwimming.h"
 #include "server/mobbrains/QcNeutralBrain.h"
+#include "server/mobbrains/QcShellBrain.h"
 #include "server/mobbrains/QcTameBrain.h"
 #include "server/mobs/QcMobCrowd.h"
 #include "server/mobs/QcMobManager.h"
@@ -28,8 +32,9 @@
 
 /*! \brief What the awake creatures of QcMobManager do each tick (decision E-400): each thinks with
     the brain of its AI (QcMobDefinition::ai, decision E-423: QcPassiveBrain, QcHostileBrain, the
-    villagers' QcVillagerBehaviour, QcArcherBrain, QcNeutralBrain, QcGolemBrain, QcGuardianBrain);
-    flyers drift above the ground, hoverers (QcMobHover) float after their brain's wish.
+    villagers' QcVillagerBehaviour, QcArcherBrain, QcNeutralBrain, QcGolemBrain, QcRammerBrain,
+    QcGuardianBrain); flyers drift above the ground, hoverers (QcMobHover) float after their brain's
+    wish.
 
     Walkers follow their paths (QcMobNavigator) with the shared physics and are pushed apart by
     their crowd (QcMobCrowd), whose density also decides how much they think (QcMobCrowd::Tier);
@@ -46,7 +51,11 @@ public:
     const QcPathPlanner &paths() const { return m_paths; }
     /*! Sets the thresholds of the AI tiers to \a throttled and \a idle (QcServerLimits
         crowdThrottled, crowdIdle). */
-    void setCrowdLimits(qint64 throttled, qint64 idle) { m_crowd.setThresholds(throttled, idle); }
+    void setCrowdLimits(qint64 throttled, qint64 idle)
+    {
+        m_crowd.setThresholds(throttled, idle);
+        m_hoverTiers.setThresholds(throttled, idle);
+    }
     /*! Returns the crowds as the last tick counted them. */
     const QcMobCrowd &crowd() const { return m_crowd; }
     /*! \brief Creatures that thought fully, throttled and not at all in the last tick (tests,
@@ -130,6 +139,8 @@ private:
     // faces now at its turn speed.
     void hover(QcCreature &mob, const QcMobDefinition &definition, const QcMobBrain::Context &context, const QcPhysics::Steering &steering,
                float yawBefore) const;
+    // A flying creature's tick: the shade dragon and its crystals by their brain, any other by fly().
+    void airborne(QcMobBrain &brain, QcCreature &mob, const QcMobDefinition &definition, const QcMobBrain::Context &context);
     // Drifting flight without gravity at a few metres above the ground.
     void fly(QcCreature &mob, const QcMobDefinition &definition, QcServerWorld &world, double dt);
 
@@ -142,6 +153,8 @@ private:
     QcHostileBrain m_hostile;
     QcArcherBrain m_archers;
     QcGolemBrain m_golems;
+    // Goats (decision E-1506).
+    QcRammerBrain m_rammers;
     QcNeutralBrain m_neutral;
     QcGuardianBrain m_guardians;
     // Tameable kinds think with these (decision E-480); wild ones through the brain of their AI.
@@ -149,12 +162,18 @@ private:
     QcTameBrain m_tameNeutral;
     QcDrifterBrain m_drifters;
     QcHydraBrain m_hydras;
+    QcShellBrain m_shells;
+    QcDragonBrain m_dragons;
+    // Bees (decision E-1280); they ask the villagers' weather whether it rains on them.
+    QcBeeBrain m_bees;
     // The brain and the path rules of every kind, indexed by type.
     std::vector<QcMobBrain *> m_brains;
     std::vector<QcPathRules> m_rules;
     QcMobCrowd m_crowd;
     // Hoverers push apart among themselves (decision E-839).
     QcMobCrowd m_hoverers{QcMobCrowd::Members::Hoverers};
+    // The AI tiers of hoverers, by the number of hoverers in their cell (decision E-1280).
+    QcMobCrowd m_hoverTiers{QcMobCrowd::Members::HoverTiers};
     // Water creatures (decision E-502).
     QcFishSwimming m_fish;
     // The bodies of the players that push walkers in this tick (decision E-882): alive, not in a

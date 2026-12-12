@@ -1,0 +1,17 @@
+{
+    "name": "cherry_sign",
+    "type": "shaped",
+    "pattern": [
+        "###",
+        "###",
+        " | "
+    ],
+    "key": {
+        "#": "cherry_planks",
+        "|": "stick"
+    },
+    "result": {
+        "item": "cherry_sign",
+        "count": 3
+    }
+}

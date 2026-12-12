@@ -1,0 +1,15 @@
+{
+    "name": "take_aim",
+    "parent": "archery",
+    "icon": "arrow",
+    "frame": "task",
+    "handbook": "chapter:archery",
+    "criteria": {
+        "shot": {
+            "trigger": "player_hurt_entity",
+            "conditions": {
+                "projectile": "arrow"
+            }
+        }
+    }
+}

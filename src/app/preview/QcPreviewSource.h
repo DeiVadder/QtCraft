@@ -7,7 +7,8 @@
 #include "common/content/items/QcItemDefinition.h"
 #include "common/content/mobs/QcAppearance.h"
 #include "common/core/QcMailbox.h"
-#include "common/gameplay/QcEquipment.h"
+#include "common/inventory/QcEquipment.h"
+#include "common/inventory/QcItemStack.h"
 
 #include <QElapsedTimer>
 #include <QObject>
@@ -53,13 +54,15 @@ public:
     // null until it is ready, so the first frames of the menu do not wait for it.
     std::shared_ptr<const QcContentRegistry> content();
     std::shared_ptr<const QcTextureAtlas> atlas();
+    // Whether the previews draw from a world's content and atlas (useWorld()), not the menu's.
+    [[nodiscard]] bool inWorld() const { return m_inWorld; }
     // Changes whenever content() or atlas() may have changed.
     quint64 version() const { return m_version; }
 
     const QcAppearance &appearance() const;
-    // The item in the player's hand: the selected hotbar stack in a world; in the menu a pickaxe
-    // while mining, so the swing reads as mining.
-    QcItemId heldItem(bool mining);
+    // The stack in the player's hand: the selected hotbar stack in a world; in the menu a pickaxe
+    // while mining, so the swing reads as mining; empty for none.
+    QcItemStack heldStack(bool mining);
     // What the player wears in a world; nothing in the menu.
     QcEquipment equipment() const;
 

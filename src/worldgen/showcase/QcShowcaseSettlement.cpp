@@ -3,16 +3,12 @@
 
 #include "worldgen/showcase/QcShowcaseSettlement.h"
 
+#include "common/core/QcIntMath.h"
 #include "worldgen/villages/QcVillagePlan.h"
 
 using namespace Qt::StringLiterals;
 
 namespace {
-
-int floorMod(int value, int modulus)
-{
-    return ((value % modulus) + modulus) % modulus;
-}
 
 // Places `block` (a state name) at the local cell when the content has it; whether it did.
 bool place(const QcShowcaseContext &context, QcStructure &area, QcBlockPos cell, const QString &block)
@@ -65,7 +61,7 @@ namespace QcShowcaseSettlement {
 int settlementX(int rowsWidth, int west)
 {
     const int x = rowsWidth + gap;
-    return x + floorMod(-(west + x), QcWorld::chunkSize);
+    return x + qcFloorMod(-(west + x), QcWorld::chunkSize);
 }
 
 int areaWidth(int x)
@@ -76,7 +72,7 @@ int areaWidth(int x)
 std::optional<int> settlementZ(int depth, int north, int frontGap)
 {
     int z = depth - frontGap - QcWorld::chunkSize;
-    z -= floorMod(north + z, QcWorld::chunkSize);
+    z -= qcFloorMod(north + z, QcWorld::chunkSize);
     return z >= 0 ? std::optional(z) : std::nullopt;
 }
 

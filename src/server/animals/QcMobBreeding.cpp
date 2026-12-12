@@ -3,6 +3,7 @@
 
 #include "server/animals/QcMobBreeding.h"
 
+#include "common/content/mobs/QcMobVariants.h"
 #include "common/physics/QcPhysics.h"
 #include "server/gameplay/QcLineOfSight.h"
 #include "server/pathing/QcMobNavigator.h"
@@ -75,8 +76,10 @@ QList<QcMobBreeding::Birth> QcMobBreeding::tick(const QcBlockAccess &world, QcMo
         first.breedCooldown = breeding.cooldownSeconds;
         second.breedCooldown = breeding.cooldownSeconds;
         // At the feet of a parent: a place where an animal of its size stands.
-        if (roomFor(all, first.type, first.motion.position)) {
-            births.append({first.type, first.motion.position});
+        // Variants of one breed have young ones of the breed (decision E-1507).
+        const QcCreatureKindId breed = QcMobVariants::breedOf(*m_content, first.type);
+        if (roomFor(all, breed, first.motion.position)) {
+            births.append({breed, first.motion.position});
         }
     }
     return births;
@@ -96,7 +99,7 @@ void QcMobBreeding::approachPartners(QList<QcCreature> &mobs) const
         double best = m_content->mobs()[mob.type].breeding.partnerDistance * seekFactor;
         for (const QcCreature &other : std::as_const(mobs)) {
             const double distance = (other.motion.position - mob.motion.position).length();
-            if (&other != &mob && other.type == mob.type && other.love > 0.0 && !other.dormant && distance < best) {
+            if (&other != &mob && sameBreed(other, mob) && other.love > 0.0 && !other.dormant && distance < best) {
                 nearest = &other;
                 best = distance;
             }
@@ -120,6 +123,11 @@ bool QcMobBreeding::courting(const QcCreature &mob) const
     return !mob.dormant && mob.love > 0.0 && mob.love <= loveSeconds - courtshipSeconds;
 }
 
+bool QcMobBreeding::sameBreed(const QcCreature &one, const QcCreature &other) const
+{
+    return QcMobVariants::breedOf(*m_content, one.type) == QcMobVariants::breedOf(*m_content, other.type);
+}
+
 qsizetype QcMobBreeding::partnerOf(const QcBlockAccess &world, const QList<QcCreature> &mobs, qsizetype index) const
 {
     const QcCreature &mob = mobs[index];
@@ -127,7 +135,7 @@ qsizetype QcMobBreeding::partnerOf(const QcBlockAccess &world, const QList<QcCre
     const QcVec3 eye = mob.motion.position + QcVec3{0.0, definition.height * 0.85, 0.0};
     for (qsizetype other = index + 1; other < mobs.size(); ++other) {
         const QcCreature &candidate = mobs[other];
-        if (candidate.type != mob.type || !courting(candidate)
+        if (!sameBreed(candidate, mob) || !courting(candidate)
             || (candidate.motion.position - mob.motion.position).length() > definition.breeding.partnerDistance) {
             continue;
         }

@@ -1,0 +1,46 @@
+{
+    "name": "hive",
+    "rotate": "facing",
+    "parts": [
+        {
+            "when": {
+                "honey_level": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                ]
+            },
+            "boxes": [
+                [
+                    0,
+                    0,
+                    0,
+                    1,
+                    1,
+                    1
+                ]
+            ]
+        },
+        {
+            "when": {
+                "honey_level": "5"
+            },
+            "boxes": [
+                [
+                    0,
+                    0,
+                    0,
+                    1,
+                    1,
+                    1
+                ]
+            ],
+            "texture": "full",
+            "faces": [
+                "north"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,39 @@
+{
+    "name": "block.moss.place",
+    "volume": 0.6,
+    "variants": 3,
+    "pitchVariation": 0.08,
+    "volumeVariation": 0.15,
+    "layers": [
+        {
+            "wave": "noise",
+            "duration": 0.12,
+            "attack": 0.004,
+            "curve": 3,
+            "bandpass": 1760,
+            "resonance": 0.9,
+            "lowpass": 5280,
+            "gain": 0.425
+        },
+        {
+            "wave": "crackle",
+            "duration": 0.12,
+            "attack": 0.002,
+            "curve": 2,
+            "lowpass": 3850,
+            "highpass": 1100,
+            "density": 600,
+            "gain": 0.383
+        },
+        {
+            "wave": "noise",
+            "duration": 0.06,
+            "attack": 0.002,
+            "curve": 4,
+            "bandpass": 94,
+            "resonance": 1.2,
+            "lowpass": 280,
+            "gain": 0.68
+        }
+    ]
+}

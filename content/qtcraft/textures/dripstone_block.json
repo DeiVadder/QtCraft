@@ -1,0 +1,8 @@
+{
+    "name": "dripstone_block",
+    "pattern": "flow_bands",
+    "primary": "#86634e",
+    "secondary": "#6a4c3b",
+    "variation": 0.08,
+    "seed": 10131
+}

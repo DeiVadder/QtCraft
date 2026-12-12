@@ -4,22 +4,25 @@
 #pragma once
 
 #include "common/content/registry/QcContentRegistry.h"
+#include "worldgen/caves/QcCaveCarver.h"
+#include "worldgen/caves/QcGeodes.h"
 #include "worldgen/generators/QcWorldGenerator.h"
-#include "worldgen/surface/QcSurfacePlanner.h"
-#include "worldgen/terrain/QcCaveCarver.h"
+#include "worldgen/rivers/QcPoolPlacer.h"
+#include "worldgen/rivers/QcRiverDelta.h"
+#include "worldgen/rivers/QcRiverField.h"
+#include "worldgen/rivers/QcRiverPieces.h"
+#include "worldgen/rivers/QcRiverValleys.h"
+#include "worldgen/rivers/QcSurfaceLakes.h"
+#include "worldgen/structures/QcSurfacePlanner.h"
 #include "worldgen/terrain/QcColdEdges.h"
-#include "worldgen/terrain/QcGiantTreePlacer.h"
+#include "worldgen/terrain/QcDeepRock.h"
 #include "worldgen/terrain/QcNoise.h"
-#include "worldgen/terrain/QcPoolPlacer.h"
-#include "worldgen/terrain/QcRiverDelta.h"
-#include "worldgen/terrain/QcRiverField.h"
-#include "worldgen/terrain/QcRiverPieces.h"
-#include "worldgen/terrain/QcSurfaceLakes.h"
 #include "worldgen/terrain/QcTerrainClimate.h"
 #include "worldgen/terrain/QcTerrainColumn.h"
 #include "worldgen/terrain/QcTerrainDefinitions.h"
 #include "worldgen/terrain/QcTerrainSurface.h"
-#include "worldgen/terrain/QcVegetationPatchPlacer.h"
+#include "worldgen/vegetation/QcGiantTreePlacer.h"
+#include "worldgen/vegetation/QcVegetationPatchPlacer.h"
 
 #include <QList>
 
@@ -27,9 +30,14 @@
 #include <memory>
 #include <optional>
 
+class QcAzaleaRoots;
+class QcCaveBiomes;
+class QcCaveDecorator;
+class QcDripstoneCaves;
 class QcCoastalTowerGenerator;
 class QcDungeonGenerator;
 class QcMineshaftGenerator;
+class QcStrongholdGenerator;
 class QcSurfaceStructures;
 class QcTerrainColumnGrid;
 class QcVillageGenerator;
@@ -57,12 +65,15 @@ public:
 
     /*! Sets the world generator version to \a version, also for the rivers (version 2 on fades
         small rings smoothly, QcRiverField::smoothRings(), decision E-969, and closes pieces up
-        to QcRiverPieces::longestVersion2 blocks long, decision E-976). */
+        to QcRiverPieces::longestVersion2 blocks long, decision E-976) and the chains (version 4
+        on widens them and lets them give way to rivers along them, QcRiverValleys, decision
+        E-1440) and the biomes (only those the version knows, decision E-1460). */
     void setVersion(int version) override;
 
     std::shared_ptr<QcChunk> generate(QcChunkPos pos) const override;
     QcBlockPos spawnPoint() const override;
     QString biomeAt(int x, int z) const override { return biomeName(column(x, z).biome); }
+    QString biomeAtBlock(QcBlockPos pos) const override;
     bool isNaturalGround(QcBlockId block) const override { return m_definitions.naturalGround.contains(block); }
     /*! Returns the block the sea and lakes are filled with. */
     [[nodiscard]] QcBlockId waterBlock() const override { return m_definitions.water; }
@@ -79,6 +90,11 @@ public:
     const QcDungeonGenerator &dungeons() const { return *m_dungeons; }
     /*! Returns the mine shafts (decision E-570). */
     const QcMineshaftGenerator &mineshafts() const { return *m_mineshafts; }
+    /*! Returns the strongholds (decision E-1170); the terrain builds them from version 4 on
+        (hasStrongholds()). */
+    const QcStrongholdGenerator &strongholds() const { return *m_strongholds; }
+    /*! Returns whether its version builds strongholds. */
+    [[nodiscard]] bool hasStrongholds() const;
     /*! Returns the structures it places by itself (decision E-590): the desert temple. */
     const QcSurfaceStructures &surfaceStructures() const { return *m_surface; }
     /*! Returns the coastal towers (decision E-605): their chests' loot, and the plans for tools
@@ -88,6 +104,12 @@ public:
     const QcVegetationPatchPlacer &vegetationPatches() const { return *m_vegetationPatches; }
     /*! Returns the giant trees on a 2×2 trunk (decision E-822). */
     const QcGiantTreePlacer &giantTrees() const { return *m_giantTrees; }
+    /*! Returns the wide trees placed per cell, the cherry trees (decision E-1490). */
+    const QcGiantTreePlacer &wideTrees() const { return *m_wideTrees; }
+    /*! Returns where the cave biomes lie (decision E-1495). */
+    const QcCaveBiomes &caveBiomes() const { return *m_caveBiomes; }
+    /*! Returns the trees that grow from the ceilings of the cave biomes (decision E-1496). */
+    const QcAzaleaRoots &azaleaRoots() const { return *m_azaleaRoots; }
     /*! Returns the footprints of surface structures, coastal towers and surface lakes within
         \a margin columns of the chunk at \a pos: no trees grow there. With \a plantsOnBlend the
         blended ground of kinds with \c {blendVegetation} is left out but for the ring beside
@@ -105,13 +127,17 @@ public:
     QcStructureSites structureSitesNear(QcBlockPos from, int reach) const override;
     [[nodiscard]] std::optional<QcStructureSites> plannedStructureSitesNear(QcBlockPos from, int reach) const override;
     [[nodiscard]] std::optional<QcStructurePlacement> nearestStructure(const QString &name, QcBlockPos from, int reach) const override;
-    /*! Returns the villages, mine shafts, dungeons, coastal towers and the surface structures
-        (decision E-911). */
+    /*! Returns the villages, mine shafts, dungeons, coastal towers, strongholds and the surface
+        structures (decision E-911). */
     QStringList locatableNames() const override;
-    /*! Returns the mine shaft, dungeon or coastal tower of \a kind nearest to \a from within
-        about \a reach blocks (as QcWorldGenerator::locate(); no place for other kinds): mine
-        shafts by their central room and entrance, dungeons by their room's middle, coastal
-        towers by their doorstep (QcTerrainLocate.cpp). */
+    /*! Returns "stronghold" where the plan of a built stronghold holds \a at (decision E-1173),
+        never planning; empty elsewhere, none while one near is not planned yet. */
+    [[nodiscard]] std::optional<QString> structureAt(QcBlockPos at) const override;
+    /*! Returns the mine shaft, dungeon, coastal tower or stronghold of \a kind nearest to \a from
+        within about \a reach blocks (as QcWorldGenerator::locate(); no place for other kinds):
+        mine shafts by their central room and entrance, dungeons by their room's middle, coastal
+        towers by their doorstep, strongholds by the foot of their staircase, however far
+        (QcTerrainLocate.cpp). */
     [[nodiscard]] QcLocateResult locate(QStringView kind, QcBlockPos from, int reach) const override;
     /*! Returns the reach of every built dungeon, mine shaft, coastal tower, surface structure and
         village in the chunk \a pos (decision E-1013, QcTerrainLocate.cpp). */
@@ -138,12 +164,20 @@ public:
     /*! Returns the climate point of the column \a x, \a z (decisions E-014, E-821, E-824), for
         tests and tools. */
     [[nodiscard]] QcTerrainClimate::Point climateAt(int x, int z) const;
+    /*! Returns the climate point of the column \a x, \a z before the river valleys lower its
+        ruggedness (decision E-1440): what the river pieces and deltas read, and for tests. The
+        same as climateAt() up to generator version 3. */
+    [[nodiscard]] QcTerrainClimate::Point baseClimateAt(int x, int z) const;
+    /*! Returns the height of the land at the column \a x, \a z before rivers and deltas cut it
+        (unrounded; the river valleys included), for tests and tools. */
+    [[nodiscard]] double landHeightAt(int x, int z) const;
     /*! Returns the continent value of the column \a x, \a z (below about -0.15 the sea; river
         deltas read it, decision E-850). */
     [[nodiscard]] double continentAt(int x, int z) const;
     /*! Returns the climate at the column \a x, \a z if its ground lies above the sea level
         before rivers cut it, or at most a block under it (the river pieces, decisions E-851 and
-        E-907); std::nullopt in the sea and lakes at least two blocks deep. */
+        E-907); std::nullopt in the sea and lakes at least two blocks deep. Climate and ground are
+        those before the river valleys (baseClimateAt(), decision E-1440). */
     [[nodiscard]] std::optional<QcTerrainClimate::Point> dryClimateAt(int x, int z) const;
     /*! Returns the biome the point \a climate belongs to (the heaviest after the rarity gate),
         as the terrain picks it; tests check the layout of the biomes in climate space with it
@@ -196,6 +230,14 @@ public:
     /*! Returns the sea level: the sea is filled with water up to the block below it (the water
         surface, \c {seaLevel() - 1}), the first air above the sea. */
     int seaLevel() const { return m_definitions.seaLevel; }
+    /*! Returns the caves (decisions E-1483, E-1484), for measurements. */
+    const QcCaveCarver &caves() const { return m_caves; }
+    /*! Returns the deep rock (decisions E-1481, E-1485), for measurements. */
+    const QcDeepRock &deepRock() const { return m_deepRock; }
+    /*! Returns the dripstone caves (decision E-1518). */
+    const QcDripstoneCaves &dripstoneCaves() const { return *m_dripstoneCaves; }
+    /*! Returns the amethyst geodes (decision E-1525), for tests. */
+    const QcGeodes &geodes() const { return m_geodes; }
 
 private:
     // The top block of a column with the terrain data `base` (its height possibly moved).
@@ -229,6 +271,19 @@ private:
         double height = 0.0;
     };
     [[nodiscard]] Ground groundAt(int x, int z) const;
+    // The same before the river valleys lower the ruggedness (decision E-1440).
+    [[nodiscard]] Ground baseGroundAt(int x, int z) const;
+    // The ground of the column with the climate point `climate`, `warped` the column bent by the
+    // large-scale warp.
+    [[nodiscard]] Ground groundOf(int x, int z, QcRiverField::Point warped, const QcTerrainClimate::Point &climate) const;
+    // The climate maps, the river valleys and the river field of the terrain.
+    [[nodiscard]] const QcTerrainClimate &climateMaps() const { return m_climate; }
+    [[nodiscard]] const QcRiverValleys &valleys() const { return m_valleys; }
+    [[nodiscard]] const QcRiverField &riverField() const { return m_rivers; }
+    // The column bent by the large-scale warp (biome borders and coasts meander).
+    [[nodiscard]] QcRiverField::Point warpedAt(int x, int z) const;
+    // `climate` (without valleys) with the ruggedness the river valley at the column leaves.
+    [[nodiscard]] QcTerrainClimate::Point withValley(int x, int z, QcRiverField::Point warped, QcTerrainClimate::Point climate) const;
     // A column of land height `height` and biome `biome` carved by the river near it (decision
     // E-840): the new height, the river biome where the river put water, and whether it is a bank.
     struct RiverCut
@@ -270,7 +325,6 @@ private:
     void fillColumn(QcChunk &chunk, int localX, int localZ, const Column &column) const;
     // Per column of the chunk (z * chunkSize + x), whether caves removed its top block.
     QList<bool> carvedColumns(const QcChunk &chunk, const QcTerrainColumnGrid &columns) const;
-    void placeOres(QcChunk &chunk, const QcTerrainColumnGrid &columns) const;
     // `carved`: per column of the chunk (z * chunkSize + x), whether caves removed its top block.
     // Columns under and around `village` (may be null) and the footprints of surface structures
     // (`structures`) get none.
@@ -284,7 +338,9 @@ private:
     enum class Spot : quint8 { Land, Shore, Water };
     // The first feature of the column's biome that grows there by density, patches and spot.
     [[nodiscard]] std::optional<int> chosenFeature(const Column &column, int x, int z, Spot spot) const;
-    void placeFeature(QcChunk &chunk, const Feature &feature, QcBlockPos base, double random) const;
+    // Builds the feature on `base`; a tree gets its bee nest with the chance `nests` (from version 4
+    // on, decision E-1282).
+    void placeFeature(QcChunk &chunk, const Feature &feature, QcBlockPos base, double random, double nests) const;
     // The search for the spawn point (defined in the source), which keeps the last chunk it generated.
     class SpawnSearch;
 
@@ -292,10 +348,13 @@ private:
     quint64 m_seed = 0;
     QcTerrainDefinitions m_definitions;
     QcCaveCarver m_caves;
+    QcDeepRock m_deepRock;
+    QcGeodes m_geodes;
     QcPoolPlacer m_pools;
     QcTerrainClimate m_climate;
     QcRiverField m_rivers;
     QcRiverPieces m_riverPieces;
+    QcRiverValleys m_valleys;
     QcRiverDelta m_deltas;
     QcColdEdges m_coldEdges;
     // The ground blocks of the columns; after the definitions and rivers it reads.
@@ -305,6 +364,8 @@ private:
     std::unique_ptr<QcDungeonGenerator> m_dungeons;
     // Created after the dungeons: its plans keep clear of them.
     std::unique_ptr<QcMineshaftGenerator> m_mineshafts;
+    // Strongholds from version 4 on (decision E-1170); read the terrain columns.
+    std::unique_ptr<QcStrongholdGenerator> m_strongholds;
     // Created after the villages: its plans keep clear of them.
     std::unique_ptr<QcSurfaceStructures> m_surface;
     // Created after the mine shafts and the surface structures: its plans keep clear of their
@@ -314,8 +375,15 @@ private:
     std::unique_ptr<QcVegetationPatchPlacer> m_vegetationPatches;
     // Giant trees on a 2×2 trunk (decision E-822); reads the terrain columns.
     std::unique_ptr<QcGiantTreePlacer> m_giantTrees;
+    // Wide trees placed per cell (decision E-1490); reads the terrain columns.
+    std::unique_ptr<QcGiantTreePlacer> m_wideTrees;
     // Lakes on the surface (decision E-856); reads the terrain columns.
     std::unique_ptr<QcSurfaceLakes> m_lakes;
+    // The cave biomes, their decoration and the trees above them (decisions E-1495, E-1496).
+    std::unique_ptr<QcCaveBiomes> m_caveBiomes;
+    std::unique_ptr<QcCaveDecorator> m_caveDecorator;
+    std::unique_ptr<QcDripstoneCaves> m_dripstoneCaves;
+    std::unique_ptr<QcAzaleaRoots> m_azaleaRoots;
 
     QcNoise m_continentNoise;
     QcNoise m_detailNoise;

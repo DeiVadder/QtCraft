@@ -1,0 +1,11 @@
+{
+    "name": "granite",
+    "pattern": "speckle",
+    "primary": "#9a6b58",
+    "secondary": "#c2917c",
+    "variation": 0.12,
+    "seed": 10109,
+    "hd": {
+        "pattern": "granular_stone"
+    }
+}

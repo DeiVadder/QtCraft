@@ -1,0 +1,14 @@
+{
+    "name": "honey_block",
+    "type": "shaped",
+    "pattern": [
+        "##",
+        "##"
+    ],
+    "key": {
+        "#": "honey_bottle"
+    },
+    "result": {
+        "item": "honey_block"
+    }
+}

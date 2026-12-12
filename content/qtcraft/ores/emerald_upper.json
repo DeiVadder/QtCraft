@@ -1,0 +1,15 @@
+{
+    "name": "emerald_upper",
+    "replaces": "stone",
+    "block": "emerald_ore",
+    "deepslateBlock": "deepslate_emerald_ore",
+    "minY": 23,
+    "maxY": 255,
+    "peakY": 231,
+    "veinsPerChunk": 57,
+    "veinSize": 3,
+    "biomes": [
+        "mountains"
+    ],
+    "firstVersion": 4
+}

@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "mobs/QcShadewalkerFixture.h"
-#include "server/storage/QcEntityCodec.h"
-#include "server/storage/QcEntityRecords.h"
+#include "server/records/QcEntityCodec.h"
+#include "server/records/QcEntityRecords.h"
 
 using namespace Qt::StringLiterals;
 

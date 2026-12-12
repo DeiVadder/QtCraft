@@ -3,11 +3,11 @@
 
 #include "fixtures/QcServerTestFixture.h"
 #include "fixtures/QcStoredWorld.h"
+#include "server/records/QcBlockEntityRecords.h"
+#include "server/records/QcComponentFrames.h"
 #include "server/signal/QcCircuitState.h"
 #include "server/signal/QcHopperQueue.h"
-#include "server/storage/QcBlockEntityRecords.h"
 #include "server/storage/QcChunkIo.h"
-#include "server/storage/QcComponentFrames.h"
 #include "server/storage/QcPlayerStorage.h"
 #include "server/storage/QcSaveFile.h"
 

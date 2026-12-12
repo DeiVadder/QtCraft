@@ -112,7 +112,7 @@ QcLightProbe::Cell QcLightProbe::cellAt(const QcChunk *chunk, QcBlockPos pos, co
         return {};
     }
     const QcBlockState &state = content.state(id);
-    return {state.lightOpacity, state.lightBlockedFaces, content.block(id).lightLevel};
+    return {state.lightOpacity, state.lightBlockedFaces, state.light};
 }
 
 int QcLightProbe::columnTop(const QcChunk *chunk, int lx, int lz, const QcContentRegistry &content)

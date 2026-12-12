@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "clientcore/network/QcNetworkClient.h"
+#include "clientcore/session/QcNetworkClient.h"
 
 #include <QtQmlIntegration/qqmlintegration.h>
 

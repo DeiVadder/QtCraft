@@ -29,11 +29,13 @@ namespace {
 // one byte array, so a later format of it is skipped as a whole), version 10 the air under water
 // (decision E-955), version 11 the dimension and the return location (decisions E-978, E-989),
 // version 12 the extra health of absorption and the saturation (decisions E-992, E-1001), version 13
-// the soul anchor (decision E-1112). Version 5
-// is read without effects, 5 and 6 without seeds, 7 without rune seed, 5 to 9 with a full breath,
-// 5 to 10 in the overworld, 5 to 11 without extra health and with the saturation of a new player;
-// files of older development versions are refused (decision E-356).
-constexpr quint16 playerVersion = 13;
+// the soul anchor (decision E-1112), version 14 the slots of the shade chests (decision E-1222),
+// version 15 whether the player saw the credits (decision E-1265).
+// Version 5 is read without effects, 5 and 6 without seeds, 7 without rune seed, 5 to 9 with a
+// full breath, 5 to 10 in the overworld, 5 to 11 without extra health and with the saturation of a
+// new player, 5 to 13 with empty shade chests; files of older development versions are refused
+// (decision E-356).
+constexpr quint16 playerVersion = 15;
 constexpr quint16 oldestReadVersion = 5;
 constexpr QByteArrayView playerMagic("QCPL");
 
@@ -142,6 +144,12 @@ public:
         if (version >= 13) {
             player.anchor = readAnchor();
         }
+        if (version >= 14) {
+            player.personalStorage = readPersonalStorage();
+        }
+        if (version >= 15) {
+            m_stream >> player.seenCredits;
+        }
         return player;
     }
 
@@ -176,6 +184,29 @@ private:
         m_stream >> anchor.dimension >> x >> y >> z;
         anchor.pos = {x, y, z};
         return anchor;
+    }
+
+    // The slots of the shade chests (decision E-1222): always personalContainerSlots, empty ones
+    // added when the file has fewer. A damaged count leaves the stream failed (readCount), which
+    // refuses the file. What a slot held beyond its item's limit goes into empty slots (decision
+    // E-1066); what finds none is dropped with a warning.
+    [[nodiscard]] QList<QcItemStack> readPersonalStorage()
+    {
+        auto stacks = QList<QcItemStack>(QcBlockDefinition::personalContainerSlots);
+        const std::optional<quint32> count = QcStreamLimits::readCount(m_stream, QcBlockDefinition::personalContainerSlots);
+        if (!count) {
+            return stacks;
+        }
+        for (quint32 i = 0; i < *count; ++i) {
+            stacks[static_cast<qsizetype>(i)] = m_stacks.read(m_stream);
+        }
+
+        QcStackReader::Filled filled = m_stacks.fillWithOverflow(std::move(stacks));
+        for (const QcItemStack &stack : std::as_const(filled.rest)) {
+            const QString name = m_content.item(stack.item).name;
+            m_warnings.add(u"%1: no room for %2 of '%3' beyond the stack limit; dropped"_s.arg(m_path).arg(stack.count).arg(name));
+        }
+        return std::move(filled.stacks);
     }
 
     // The armour slots and the inventory with the pieces that no longer fit their slot.
@@ -353,6 +384,11 @@ QByteArray QcPlayerStorage::bytes(const QcPlayerData &player) const
         stream << player.anchor->dimension << static_cast<qint32>(player.anchor->pos.x) << static_cast<qint32>(player.anchor->pos.y)
                << static_cast<qint32>(player.anchor->pos.z);
     }
+    stream << static_cast<quint32>(player.personalStorage.size());
+    for (const QcItemStack &stack : player.personalStorage) {
+        QcSaveFile::writeStack(stream, stack, *m_content);
+    }
+    stream << player.seenCredits;
     return QcSaveFile::bytes(playerMagic, payload, playerVersion);
 }
 
@@ -419,7 +455,6 @@ QcPlayerStorage::Result QcPlayerStorage::parse(const QString &playerName, const 
 
 bool QcPlayerStorage::isPlausible(const QcPlayerData &player)
 {
-    const auto finite = [](const QcVec3 &v) { return std::isfinite(v.x) && std::isfinite(v.y) && std::isfinite(v.z); };
     const QcEntityMotion &m = player.motion;
     // Bodies stop at the centre of the outermost block column (QcWorld::lowestBody, highestBody;
     // decision E-883); the limit holds both with a margin.
@@ -428,7 +463,7 @@ bool QcPlayerStorage::isPlausible(const QcPlayerData &player)
     // A player saved while falling through the void may be far below it, down to where bodies stop
     // sinking (decision E-288).
     const auto inWorld = [&](const QcVec3 &p) {
-        return finite(p) && std::abs(p.x) <= horizontalLimit && std::abs(p.z) <= horizontalLimit && p.y >= QcWorld::voidFloorY - verticalMargin
+        return p.isFinite() && std::abs(p.x) <= horizontalLimit && std::abs(p.z) <= horizontalLimit && p.y >= QcWorld::voidFloorY - verticalMargin
                && p.y <= QcWorld::worldHeight + verticalMargin;
     };
     const auto directionOk = [](float yaw, float pitch) { return std::isfinite(yaw) && std::isfinite(pitch) && std::abs(pitch) <= 90.0f; };
@@ -439,7 +474,7 @@ bool QcPlayerStorage::isPlausible(const QcPlayerData &player)
     const bool anchorOk = !anchor || (nameOk(anchor->dimension) && anchor->pos.y >= 0 && anchor->pos.y < QcWorld::worldHeight && std::abs(anchor->pos.x) <= horizontalLimit
                                       && std::abs(anchor->pos.z) <= horizontalLimit);
     const bool dimensionOk = nameOk(player.dimension) && returnOk && anchorOk;
-    return inWorld(m.position) && finite(m.velocity) && directionOk(player.yaw, player.pitch) && dimensionOk && std::isfinite(player.health)
+    return inWorld(m.position) && m.velocity.isFinite() && directionOk(player.yaw, player.pitch) && dimensionOk && std::isfinite(player.health)
            && std::isfinite(player.exhaustion)
            && std::isfinite(player.absorption) && player.absorption >= 0.0;
 }

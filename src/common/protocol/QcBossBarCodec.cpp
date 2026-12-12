@@ -21,13 +21,13 @@ constexpr qsizetype maxBossBarText = 256;
 
 void encode(QDataStream &stream, const QcMsg::BossBar &m)
 {
-    stream << m.entity << m.kind << m.name << m.progress << m.colour << m.shown;
+    stream << m.entity << m.kind << m.name << m.progress << m.colour << m.shown << m.music;
 }
 
 [[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::BossBar>, QDataStream &stream)
 {
     QcMsg::BossBar m;
-    stream >> m.entity >> m.kind >> m.name >> m.progress >> m.colour >> m.shown;
+    stream >> m.entity >> m.kind >> m.name >> m.progress >> m.colour >> m.shown >> m.music;
     if (m.entity == 0 || m.kind.size() > maxBossBarText || m.name.size() > maxBossBarText || !std::isfinite(m.progress)
         || m.progress < 0.0f || m.progress > 1.0f || m.colour >= qcBossBarColours) {
         return qcError(u"Invalid boss bar"_s);

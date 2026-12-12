@@ -7,7 +7,7 @@
 // QcMessage variant (QcMessages.h).
 
 #include "common/core/QcTickPhase.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 
 #include <QList>
 #include <QString>

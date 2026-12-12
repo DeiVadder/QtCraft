@@ -6,7 +6,7 @@
 #include "clientcore/camera/QcMouseLook.h"
 #include "clientcore/input/QcGamepadSource.h"
 #include "clientcore/session/QcClientSession.h"
-#include "common/gameplay/QcInventory.h"
+#include "common/inventory/QcInventory.h"
 
 #include <algorithm>
 

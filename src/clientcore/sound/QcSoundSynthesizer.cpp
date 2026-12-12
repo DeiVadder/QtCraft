@@ -98,16 +98,16 @@ private:
 
 // A rendering normalised to `peak`, softly saturated (decision E-879): tanh lifts the quieter parts
 // towards the peak, and the result is scaled back so that the peak stays where it was.
-QcSampleBuffer saturated(QcSampleBuffer buffer, double drive, float peak)
+std::vector<float> saturated(std::vector<float> samples, double drive, float peak)
 {
     if (drive <= 0.0) {
-        return buffer;
+        return samples;
     }
     const double scale = static_cast<double>(peak) / std::tanh(drive);
-    for (float &sample : buffer.samples) {
+    for (float &sample : samples) {
         sample = static_cast<float>(scale * std::tanh(drive * static_cast<double>(sample) / peak));
     }
-    return buffer;
+    return samples;
 }
 
 // One layer while its samples are generated: oscillator or noise source, filters and envelope.
@@ -282,23 +282,25 @@ quint32 QcSoundSynthesizer::seedOf(const QString &name, int variant)
 
 QcSampleBuffer QcSoundSynthesizer::render(const QcSoundDefinition &sound, int variant, int sampleRate)
 {
-    return saturated(renderLayers(sound.layers, seedOf(sound.name, variant), sound.loop, sampleRate), sound.drive, peak);
+    const std::vector<float> levels = saturated(layerLevels(sound.layers, seedOf(sound.name, variant), sound.loop, sampleRate), sound.drive, peak);
+    return QcSampleBuffer::quantised(levels, sampleRate, sound.loop);
 }
 
 QcSampleBuffer QcSoundSynthesizer::renderLayers(const QList<QcSoundLayer> &layers, quint32 seed, bool loop, int sampleRate)
 {
-    QcSampleBuffer buffer;
-    buffer.sampleRate = sampleRate;
-    buffer.loop = loop;
+    return QcSampleBuffer::quantised(layerLevels(layers, seed, loop, sampleRate), sampleRate, loop);
+}
+
+std::vector<float> QcSoundSynthesizer::layerLevels(const QList<QcSoundLayer> &layers, quint32 seed, bool loop, int sampleRate)
+{
     const double seconds = layersSeconds(layers);
     if (sampleRate <= 0 || seconds <= 0.0) {
-        return buffer;
+        return {};
     }
 
     Mix mix{std::vector<float>(static_cast<std::size_t>(std::llround(seconds * sampleRate)), 0.0f)};
     std::ignore = mix.addLayers(layers, seed, loop, sampleRate, nullptr);
-    buffer.samples = std::move(mix.samples);
-    std::vector<float> &out = buffer.samples;
+    std::vector<float> out = std::move(mix.samples);
 
     if (loop) {
         // Blend the tail into the head and cut the tail off: the last sample then leads straight
@@ -314,8 +316,7 @@ QcSampleBuffer QcSoundSynthesizer::renderLayers(const QList<QcSoundLayer> &layer
         }
     }
 
-    buffer.samples = normalised(std::move(buffer.samples));
-    return buffer;
+    return normalised(std::move(out));
 }
 
 std::vector<float> QcSoundSynthesizer::mixLayers(const QList<QcSoundLayer> &layers, quint32 seed, int sampleRate, double seconds,

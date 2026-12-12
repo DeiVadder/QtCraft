@@ -77,6 +77,15 @@
             ],
             "item": "jungle_boat",
             "yaw": 0
+        },
+        {
+            "at": [
+                8.5,
+                0.82,
+                3.0
+            ],
+            "item": "cherry_boat",
+            "yaw": 0
         }
     ],
     "mobs": [
@@ -109,6 +118,9 @@
                 },
                 {
                     "item": "jungle_boat"
+                },
+                {
+                    "item": "cherry_boat"
                 },
                 {
                     "item": "oak_planks",

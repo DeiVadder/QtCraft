@@ -25,7 +25,8 @@ QcSectionMarks::Traits QcSectionMarks::traitsOf(const QcBlockDefinition &block)
     if (block.signal.kind == QcSignalKind::Plate || block.signal.kind == QcSignalKind::Tripwire) {
         traits |= bit(QcBlockTrait::Plate);
     }
-    if (block.containerSlots > 0 || block.machine.isMachine()) {
+    // A personal container keeps its slots with the players (decision E-1220).
+    if ((block.containerSlots > 0 && !block.personalContainer) || block.machine.isMachine()) {
         traits |= bit(QcBlockTrait::BlockEntity);
     }
     if (block.fire.isFire) {
@@ -124,7 +125,7 @@ const QList<QcChunkPos> &QcSectionMarks::orderedChunks(QcBlockTrait trait) const
                 order.append(it.key());
             }
         }
-        std::ranges::sort(order, [](QcChunkPos a, QcChunkPos b) { return std::pair{a.x, a.z} < std::pair{b.x, b.z}; });
+        std::ranges::sort(order);
         m_orderStale[index] = false;
     }
     return m_order[index];

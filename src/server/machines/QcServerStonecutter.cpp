@@ -10,6 +10,7 @@
 #include "server/gameplay/QcLineOfSight.h"
 #include "server/gameplay/QcServerInventory.h"
 #include "server/machines/QcBlockScreens.h"
+#include "server/machines/QcWorkstationScreen.h"
 
 
 QcServerStonecutter::QcServerStonecutter(QcServerState &state, QcServerSounds &sounds, QcServerInventory &inventory, QcBlockScreens &screens)
@@ -47,18 +48,7 @@ bool QcServerStonecutter::open(QcServerClient &client, QcBlockPos pos)
 
 void QcServerStonecutter::close(QcServerClient &client, bool notify)
 {
-    if (!client.screen.stonecutter) {
-        return;
-    }
-    m_inventory.returnScreenInputs(client);
-    client.screen.stonecutter.reset();
-    if (client.state == QcServerClient::State::Closed) {
-        return;
-    }
-    if (notify) {
-        client.connection->send(QcMsg::CloseStonecutter{});
-    }
-    m_inventory.send(client);
+    QcWorkstationScreen::close<&QcPlayerScreen::stonecutter, QcMsg::CloseStonecutter>(m_inventory, client, notify);
 }
 
 bool QcServerStonecutter::canStayOpen(const QcServerClient &client) const
@@ -74,11 +64,9 @@ bool QcServerStonecutter::canStayOpen(const QcServerClient &client) const
 
 void QcServerStonecutter::update()
 {
-    for (const auto &client : m_state.clients()) {
-        if (client->state == QcServerClient::State::Playing && client->screen.stonecutter && !canStayOpen(*client)) {
-            close(*client, true);
-        }
-    }
+    QcWorkstationScreen::closeUnreachable<&QcPlayerScreen::stonecutter>(
+        m_state.clients(), [this](const QcServerClient &client) { return canStayOpen(client); },
+        [this](QcServerClient &client, bool notify) { close(client, notify); });
 }
 
 void QcServerStonecutter::select(QcServerClient &client, const QcMsg::SelectStonecutterRecipe &request)

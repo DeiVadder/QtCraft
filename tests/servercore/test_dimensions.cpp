@@ -2,7 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "clientcore/session/QcClientSession.h"
-#include "common/content/worldgen/QcDimensionParser.h"
+#include "common/content/dimensions/QcDimensionParser.h"
+#include "fixtures/QcTestDimensions.h"
+#include "fixtures/QcTestFiles.h"
 #include "fixtures/QcTestUtil.h"
 #include "fixtures/QcTestWorldFiles.h"
 #include "server/core/QcServer.h"
@@ -17,6 +19,7 @@
 #include <QFile>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QRegularExpression>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -51,21 +54,12 @@ const QJsonObject endLikeDimension{{u"name"_s, u"test:end_like"_s},
                                    {u"voidDamage"_s, 4},
                                    {u"arrival"_s, QJsonObject{{u"x"_s, 100}, {u"y"_s, 48}, {u"z"_s, 0}, {u"platform"_s, u"stone"_s}, {u"platformRadius"_s, 2}}}};
 
-QcDimensionDefinition parsed(const QJsonObject &json)
-{
-    QcResult<QcDimensionDefinition> dimension = QcDimensionParser::parseDimension(json, u"test"_s);
-    if (!dimension) {
-        qFatal("test dimension does not parse: %s", qPrintable(dimension.error()));
-    }
-    return std::move(*dimension);
-}
-
 // The base content with the two test dimensions.
 std::shared_ptr<QcContentRegistry> contentWithTestDimensions()
 {
     std::shared_ptr<QcContentRegistry> content = QcTestUtil::loadContent();
-    content->worldgen().registerDimension(parsed(emptyDimension));
-    content->worldgen().registerDimension(parsed(endLikeDimension));
+    content->worldgen().registerDimension(QcTestUtil::parsedDimension(emptyDimension));
+    content->worldgen().registerDimension(QcTestUtil::parsedDimension(endLikeDimension));
     return content;
 }
 
@@ -79,24 +73,10 @@ QcServerConfig configIn(const QString &directory)
     return config;
 }
 
-QJsonObject readJson(const QString &path)
-{
-    QFile file(path);
-    return file.open(QIODevice::ReadOnly) ? QJsonDocument::fromJson(file.readAll()).object() : QJsonObject();
-}
-
-void writeJson(const QString &path, const QJsonObject &json)
-{
-    QFile file(path);
-    if (!file.open(QIODevice::WriteOnly) || file.write(QJsonDocument(json).toJson()) < 0) {
-        qFatal("cannot write %s", qPrintable(path));
-    }
-}
-
 // The versions world.json at `directory` keeps of the other dimensions.
 QJsonObject storedVersions(const QString &directory)
 {
-    return readJson(QDir(directory).filePath(u"world.json"_s)).value(u"generator"_s).toObject().value(u"dimensions"_s).toObject();
+    return QcTestFiles::readJson(QDir(directory).filePath(u"world.json"_s)).value(u"generator"_s).toObject().value(u"dimensions"_s).toObject();
 }
 
 // The stored version of the dimension `name` in world.json at `directory`, 0 for none.
@@ -153,8 +133,10 @@ class TestDimensions : public QObject
 private slots:
     void theFieldsOfADimensionParse()
     {
-        const QcDimensionDefinition empty = parsed(emptyDimension);
+        const QcDimensionDefinition empty = QcTestUtil::parsedDimension(emptyDimension);
         QCOMPARE(empty.name, u"test:empty"_s);
+        // Without "order" a mod's dimension comes after the base game's (decision E-1216).
+        QCOMPARE(empty.order, QcDimensionDefinition::defaultOrder);
         QCOMPARE(empty.translationKey, u"dimension.test.empty"_s);
         QCOMPARE(empty.generatorType, u"void"_s);
         QCOMPARE(empty.ceiling, 127);
@@ -171,7 +153,7 @@ private slots:
         QCOMPARE(empty.floor, QcDimensionDefinition::Floor::Bedrock);
         QVERIFY(!empty.arrival);
 
-        const QcDimensionDefinition endLike = parsed(endLikeDimension);
+        const QcDimensionDefinition endLike = QcTestUtil::parsedDimension(endLikeDimension);
         QCOMPARE(endLike.sky, QcDimensionDefinition::Sky::End);
         QCOMPARE(endLike.floor, QcDimensionDefinition::Floor::Void);
         QCOMPARE(endLike.voidDamage, 4.0);
@@ -183,7 +165,7 @@ private slots:
 
     void aDimensionWithoutFieldsIsLikeTheOverworld()
     {
-        const QcDimensionDefinition plain = parsed({{u"name"_s, u"qtcraft:overworld"_s}});
+        const QcDimensionDefinition plain = QcTestUtil::parsedDimension({{u"name"_s, u"qtcraft:overworld"_s}});
         const QcDimensionDefinition defaults = QcDimensionDefinition::defaultOverworld();
         QCOMPARE(plain.name, defaults.name);
         QCOMPARE(plain.translationKey, defaults.translationKey);
@@ -192,6 +174,8 @@ private slots:
         QCOMPARE(plain.coordinateScale, defaults.coordinateScale);
         QCOMPARE(plain.skyLight, defaults.skyLight);
         QCOMPARE(plain.floor, defaults.floor);
+        QCOMPARE(plain.order, defaults.order);
+        QCOMPARE(plain.order, 0);
         QVERIFY(!plain.fogColour && !plain.arrival && plain.liquidFlows.isEmpty());
     }
 
@@ -207,6 +191,10 @@ private slots:
         QTest::newRow("floor") << QJsonObject{{u"name"_s, u"x"_s}, {u"floor"_s, u"lava"_s}} << u"'floor'"_s;
         QTest::newRow("scale") << QJsonObject{{u"name"_s, u"x"_s}, {u"coordinateScale"_s, 0}} << u"coordinateScale"_s;
         QTest::newRow("ceiling") << QJsonObject{{u"name"_s, u"x"_s}, {u"ceiling"_s, 300}} << u"ceiling"_s;
+        QTest::newRow("order") << QJsonObject{{u"name"_s, u"x"_s}, {u"order"_s, QcDimensionDefinition::maxOrder + 1}} << u"'order'"_s;
+        QTest::newRow("order too low") << QJsonObject{{u"name"_s, u"x"_s}, {u"order"_s, -QcDimensionDefinition::maxOrder - 1}} << u"'order'"_s;
+        QTest::newRow("order not whole") << QJsonObject{{u"name"_s, u"x"_s}, {u"order"_s, 1.5}} << u"'order' must be an integer"_s;
+        QTest::newRow("order not a number") << QJsonObject{{u"name"_s, u"x"_s}, {u"order"_s, u"x"_s}} << u"'order'"_s;
         QTest::newRow("world type elsewhere") << QJsonObject{{u"name"_s, u"x"_s}, {u"generator"_s, QJsonObject{{u"type"_s, u"world"_s}}}}
                                               << u"world's own type"_s;
         QTest::newRow("no generator elsewhere") << QJsonObject{{u"name"_s, u"x"_s}} << u"world's own type"_s;
@@ -235,14 +223,14 @@ private slots:
     {
         const QString prefix = u"test:"_s;
         const QString name = prefix + QString(QcDimensionDefinition::maxNameLength - prefix.size(), u'x');
-        const QcDimensionDefinition longest = parsed({{u"name"_s, name}, {u"generator"_s, QJsonObject{{u"type"_s, u"void"_s}}}});
+        const QcDimensionDefinition longest = QcTestUtil::parsedDimension({{u"name"_s, name}, {u"generator"_s, QJsonObject{{u"type"_s, u"void"_s}}}});
         QCOMPARE(longest.name, name);
         const QString overLimit = parseError({{u"name"_s, QString(name + u'x')}, {u"generator"_s, QJsonObject{{u"type"_s, u"void"_s}}}});
         QVERIFY2(overLimit.contains(u"too long"_s), qPrintable(overLimit));
 
         // The longest translation key loads (the protocol takes the same limit).
         const QString key(QcDimensionDefinition::maxTranslationKey, u'k');
-        QCOMPARE(parsed({{u"name"_s, u"x"_s}, {u"translation"_s, key}, {u"generator"_s, QJsonObject{{u"type"_s, u"void"_s}}}}).translationKey, key);
+        QCOMPARE(QcTestUtil::parsedDimension({{u"name"_s, u"x"_s}, {u"translation"_s, key}, {u"generator"_s, QJsonObject{{u"type"_s, u"void"_s}}}}).translationKey, key);
 
         QTemporaryDir dir;
         const QcTestWorldFiles storage(dir.path(), contentWithTestDimensions());
@@ -269,12 +257,21 @@ private slots:
         QCOMPARE(&content->worldgen().overworld(), overworld);
         QCOMPARE(overworld->generatorType, QString::fromLatin1(QcDimensionDefinition::worldGenerator));
         QCOMPARE(overworld->sky, QcDimensionDefinition::Sky::Overworld);
-        // The base game of 1.1.0 brings the nether with stage 83.3 (until 84.2 a floor of netherrack).
-        QCOMPARE(content->worldgen().dimensions().size(), 2);
+        // The base game brings the nether with stage 83.3 and the end with stage 90.3.
+        QCOMPARE(content->worldgen().dimensions().size(), 3);
+        QVERIFY(content->worldgen().dimension(u"qtcraft:end"_s) != nullptr);
         const QcDimensionDefinition *nether = content->worldgen().dimension(u"qtcraft:nether"_s);
         QVERIFY(nether != nullptr);
         QCOMPARE(nether->coordinateScale, 8.0);
         QCOMPARE(nether->sky, QcDimensionDefinition::Sky::Nether);
+
+        // Menus list them as the content orders them: overworld, nether, end (decision E-1216).
+        QStringList listed;
+        const QList<QcDimensionDefinition> dimensions = content->worldgen().dimensionsInOrder();
+        for (const QcDimensionDefinition &dimension : dimensions) {
+            listed.append(dimension.name);
+        }
+        QCOMPARE(listed, (QStringList{overworld->name, nether->name, u"qtcraft:end"_s}));
     }
 
     void contentWithoutDimensionsPlaysTheDefaultOverworld()
@@ -358,11 +355,11 @@ private slots:
         // than lastFrozen shows that the entry is read back.
         const int stored = QcGeneratorVersion::lastFrozen == 1 ? 2 : 1;
         const QString worldJson = QDir(dir.path()).filePath(u"world.json"_s);
-        QJsonObject json = readJson(worldJson);
+        QJsonObject json = QcTestFiles::readJson(worldJson);
         QJsonObject generator = json.value(u"generator"_s).toObject();
         generator.insert(u"dimensions"_s, QJsonObject{{name, QJsonObject{{u"version"_s, stored}}}});
         json.insert(u"generator"_s, generator);
-        writeJson(worldJson, json);
+        QcTestFiles::writeJson(worldJson, json);
         {
             QcServer server(configIn(dir.path()), content, std::make_unique<QcTestTerrainGenerator>(content));
             QVERIFY(server.openWorld().has_value());
@@ -406,7 +403,7 @@ private slots:
     void dimensionsThatCannotOpenAreRefused()
     {
         const std::shared_ptr<QcContentRegistry> content = contentWithTestDimensions();
-        QcDimensionDefinition broken = parsed({{u"name"_s, u"broken"_s}, {u"generator"_s, QJsonObject{{u"type"_s, u"nether-of-a-mod"_s}}}});
+        QcDimensionDefinition broken = QcTestUtil::parsedDimension({{u"name"_s, u"broken"_s}, {u"generator"_s, QJsonObject{{u"type"_s, u"nether-of-a-mod"_s}}}});
         content->worldgen().registerDimension(broken);
         QcServerState state(configIn({}), content, std::make_unique<QcTestTerrainGenerator>(content));
 
@@ -426,7 +423,7 @@ private slots:
 
     void theVersionOfADimensionComesFromTheWorld()
     {
-        const QcDimensionDefinition empty = parsed(emptyDimension);
+        const QcDimensionDefinition empty = QcTestUtil::parsedDimension(emptyDimension);
         QcWorldInfo info;
         info.generator = QString::fromLatin1(QcWorldGenerators::terrain);
         info.generatorVersion = 1;
@@ -446,14 +443,39 @@ private slots:
         QCOMPARE(frozen.forLateDimension(), 2);
     }
 
+    // The dimension versions a camera flight asks for reach a new world (decision E-1335); one its
+    // dimension's series does not have, or of a dimension the content lacks, is left out with a
+    // warning, and that dimension gets the current version.
+    void aNewWorldTakesTheAskedDimensionVersions()
+    {
+        QTemporaryDir dir;
+        const std::shared_ptr<const QcContentRegistry> content = contentWithTestDimensions();
+        QcServerConfig config = configIn(dir.path());
+        config.dimensionGeneratorVersions = {{u"qtcraft:nether"_s, 1}, {u"test:empty"_s, 1}, {u"test:end_like"_s, 99}, {u"test:missing"_s, 1}};
+        QTest::ignoreMessage(QtWarningMsg, QRegularExpression(u"no generator version 99 for the dimension \"test:end_like\""_s));
+        QTest::ignoreMessage(QtWarningMsg, QRegularExpression(u"no generator version 1 for the dimension \"test:missing\""_s));
+        {
+            QcServer server(config, content, std::make_unique<QcTestTerrainGenerator>(content));
+            QVERIFY(server.openWorld().has_value());
+            QVERIFY(server.save().has_value());
+        }
+        const QcResult<QcWorldInfo> read = QcTestWorldFiles(dir.path(), content).readInfo();
+        QVERIFY2(read, qPrintable(read ? QString() : read.error()));
+        QCOMPARE(read->dimensionGeneratorVersions.value(u"qtcraft:nether"_s), 1);
+        QCOMPARE(read->dimensionGeneratorVersions.value(u"test:empty"_s), 1);
+        QCOMPARE(read->dimensionGeneratorVersions.value(u"test:end_like"_s), QcGeneratorVersion::current);
+        QVERIFY(!read->dimensionGeneratorVersions.contains(u"test:missing"_s));
+    }
+
     void newWorldsGiveEveryDimensionTheCurrentVersion()
     {
         const std::shared_ptr<const QcContentRegistry> content = contentWithTestDimensions();
         QcWorldInfo info;
         info.generator = QString::fromLatin1(QcWorldGenerators::terrain);
         const QMap<QString, int> versions = QcDimensions::withVersionsForNewWorld(*content, info).dimensionGeneratorVersions;
-        // The two test dimensions and the nether of the base game.
-        QCOMPARE(versions.size(), 3);
+        // The two test dimensions and the nether and the end of the base game.
+        QCOMPARE(versions.size(), 4);
+        QCOMPARE(versions.value(u"qtcraft:end"_s), QcGeneratorVersion::end.current);
         QCOMPARE(versions.value(u"test:empty"_s), QcGeneratorVersion::current);
         info.generator = QString::fromLatin1(QcWorldGenerators::showcase);
         QVERIFY(QcDimensions::withVersionsForNewWorld(*content, info).dimensionGeneratorVersions.isEmpty());
@@ -464,7 +486,7 @@ private slots:
         // More dimensions than world.json holds: a new world records as many as it can read back.
         const std::shared_ptr<QcContentRegistry> content = contentWithTestDimensions();
         for (qsizetype i = 0; i < QcWorldInfo::maxDimensionVersions + 10; ++i) {
-            content->worldgen().registerDimension(parsed({{u"name"_s, u"many_%1"_s.arg(i)}, {u"generator"_s, QJsonObject{{u"type"_s, u"void"_s}}}}));
+            content->worldgen().registerDimension(QcTestUtil::parsedDimension({{u"name"_s, u"many_%1"_s.arg(i)}, {u"generator"_s, QJsonObject{{u"type"_s, u"void"_s}}}}));
         }
         QcWorldInfo info;
         info.name = u"Crowded"_s;
@@ -535,7 +557,7 @@ private slots:
         info.dimensionGeneratorVersions = {{u"test:empty"_s, 2}, {u"mod:gone"_s, 7}};
         QVERIFY(storage.writeInfo(info).has_value());
 
-        const QJsonObject json = readJson(QDir(dir.path()).filePath(u"world.json"_s));
+        const QJsonObject json = QcTestFiles::readJson(QDir(dir.path()).filePath(u"world.json"_s));
         QCOMPARE(json.value(u"formatVersion"_s).toInt(), QcWorldInfo::formatVersion);
         const QJsonObject generator = json.value(u"generator"_s).toObject();
         QCOMPARE(generator.value(u"version"_s).toInt(), 1);
@@ -569,11 +591,11 @@ private slots:
         info.name = u"Damaged"_s;
         QVERIFY(storage.writeInfo(info).has_value());
         const QString path = QDir(dir.path()).filePath(u"world.json"_s);
-        QJsonObject json = readJson(path);
+        QJsonObject json = QcTestFiles::readJson(path);
         QJsonObject generator = json.value(u"generator"_s).toObject();
         generator.insert(u"dimensions"_s, dimensions);
         json.insert(u"generator"_s, generator);
-        writeJson(path, json);
+        QcTestFiles::writeJson(path, json);
 
         const QcResult<QcWorldInfo> read = storage.readInfo();
         QVERIFY(!read);
@@ -601,12 +623,13 @@ private slots:
         player.dimension = u"test:empty"_s;
         // A file of version 10 is the same payload without the dimension, the flag of its return and
         // the extra health and the saturation (version 12) and the flag of the soul anchor (version
-        // 13) at its end.
+        // 13), the shade chests (version 14) and the credits (version 15) at its end.
         const QByteArray file = storage.playerBytes(player);
         const QByteArrayView magic = QByteArrayView(file).first(4);
-        const QcResult<QcSaveFile::Payload> payload = QcSaveFile::parse(file, u"player"_s, magic, 13);
-        QVERIFY(payload && payload->version == 13);
-        const qsizetype dimensionBytes = 4 + 2 * player.dimension.size() + 1 + static_cast<qsizetype>(2 * sizeof(double)) + 1;
+        const QcResult<QcSaveFile::Payload> payload = QcSaveFile::parse(file, u"player"_s, magic, 15);
+        QVERIFY(payload && payload->version == 15);
+        const qsizetype dimensionBytes = 4 + 2 * player.dimension.size() + 1 + static_cast<qsizetype>(2 * sizeof(double)) + 1
+                                       + QcTestUtil::playerFileTailBytes;
         const QByteArray older = QcSaveFile::bytes(magic, payload->bytes.chopped(dimensionBytes), 10);
 
         const QcPlayerStorage::Result read = storage.parsePlayer(u"Old"_s, older);
@@ -629,7 +652,7 @@ private slots:
         QcPlayerData player;
         player.dimension = dimension;
         const QByteArray file = storage.playerBytes(player);
-        QCOMPARE(QcSaveFile::parse(file, u"player"_s, QByteArrayView(file).first(4), 13)->version, 13);
+        QCOMPARE(QcSaveFile::parse(file, u"player"_s, QByteArrayView(file).first(4), 15)->version, 15);
 
         const QcPlayerStorage::Result read = storage.parsePlayer(u"Lost"_s, file);
         QVERIFY(!read);
@@ -652,7 +675,7 @@ private slots:
             QVERIFY2(host.startError().isEmpty(), qPrintable(host.startError()));
             QVERIFY(host.shutdown().has_value());
         }
-        QCOMPARE(storedVersions(entry->directory).keys(), (QStringList{u"qtcraft:nether"_s, u"test:empty"_s, u"test:end_like"_s}));
+        QCOMPARE(storedVersions(entry->directory).keys(), (QStringList{u"qtcraft:end"_s, u"qtcraft:nether"_s, u"test:empty"_s, u"test:end_like"_s}));
         QCOMPARE(storedVersion(entry->directory, u"test:empty"_s), QcGeneratorVersion::current);
     }
 
@@ -667,13 +690,13 @@ private slots:
             QVERIFY2(host.startError().isEmpty(), qPrintable(host.startError()));
             QVERIFY(host.shutdown().has_value());
         }
-        QJsonObject json = readJson(worldJson);
+        QJsonObject json = QcTestFiles::readJson(worldJson);
         // 1.0.0 had no nether and wrote no versions of other dimensions.
         QJsonObject generator = json.value(u"generator"_s).toObject();
         generator.remove(u"dimensions"_s);
         json.insert(u"generator"_s, generator);
         json.insert(u"formatVersion"_s, 19);
-        writeJson(worldJson, json);
+        QcTestFiles::writeJson(worldJson, json);
         const int overworldVersion = json.value(u"generator"_s).toObject().value(u"version"_s).toInt();
 
         // Opened by a game with more dimensions: nothing is converted, the overworld keeps its version
@@ -684,7 +707,7 @@ private slots:
             QVERIFY2(host.startError().isEmpty(), qPrintable(host.startError()));
             QVERIFY(host.shutdown().has_value());
         }
-        json = readJson(worldJson);
+        json = QcTestFiles::readJson(worldJson);
         QCOMPARE(json.value(u"formatVersion"_s).toInt(), QcWorldInfo::formatVersion);
         QCOMPARE(json.value(u"generator"_s).toObject().value(u"version"_s).toInt(), overworldVersion);
         QVERIFY(!json.value(u"generator"_s).toObject().contains(u"dimensions"_s));
@@ -698,8 +721,8 @@ private slots:
             QVERIFY2(host.startError().isEmpty(), qPrintable(host.startError()));
             QVERIFY(host.shutdown().has_value());
         }
-        const QJsonObject versions = readJson(QDir(fresh.path()).filePath(u"world.json"_s)).value(u"generator"_s).toObject().value(u"dimensions"_s).toObject();
-        QCOMPARE(versions.keys(), (QStringList{u"qtcraft:nether"_s, u"test:empty"_s, u"test:end_like"_s}));
+        const QJsonObject versions = QcTestFiles::readJson(QDir(fresh.path()).filePath(u"world.json"_s)).value(u"generator"_s).toObject().value(u"dimensions"_s).toObject();
+        QCOMPARE(versions.keys(), (QStringList{u"qtcraft:end"_s, u"qtcraft:nether"_s, u"test:empty"_s, u"test:end_like"_s}));
         QCOMPARE(versions.value(u"test:empty"_s).toObject().value(u"version"_s).toInt(), QcGeneratorVersion::current);
     }
 };

@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "clientcore/effects/QcExplosionEffects.h"
 #include "clientcore/light/QcSky.h"
-#include "clientcore/session/QcExplosionEffects.h"
 #include "common/core/QcWorldConstants.h"
 #include "common/world/QcDayCycle.h"
 

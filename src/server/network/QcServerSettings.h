@@ -4,6 +4,7 @@
 #pragma once
 
 #include "common/core/QcResult.h"
+#include "common/world/QcViewDistance.h"
 #include "server/core/QcServerConfig.h"
 #include "server/network/QcNetworkServer.h"
 
@@ -25,8 +26,9 @@ struct QcServerSettings
     static constexpr QStringView fileName = u"server.json";
     /*! The format written into the file ("format"). */
     static constexpr int formatVersion = 1;
-    /*! The highest view distance limit in chunks. */
-    static constexpr int maxViewDistance = 32;
+    /*! The highest view distance limit in chunks: the extreme view distance (decision E-1320);
+        the admin's limit is viewDistance. */
+    static constexpr int maxViewDistance = QcViewDistance::extreme;
     /*! The highest player limit. */
     static constexpr int maxPlayersLimit = 1000;
     /*! The longest pause when empty (one day). */

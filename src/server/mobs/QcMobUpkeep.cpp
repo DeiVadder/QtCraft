@@ -58,6 +58,10 @@ Upkeep upkeepOf(const QcCreature &mob, const QcMobDefinition &definition, const 
     if (QcWorld::isInVoid(mob.motion.position.y)) {
         return {Fate::Despawns, idle};
     }
+    // A creature of a short life (a mite, decision E-1213) goes at its end unless it is kept.
+    if (definition.lifeSeconds > 0.0 && mob.lived >= definition.lifeSeconds && !mob.persistent && mob.name.isEmpty()) {
+        return {Fate::Despawns, idle};
+    }
     return {fateAt(mob, definition, nearest, night, idle), idle};
 }
 

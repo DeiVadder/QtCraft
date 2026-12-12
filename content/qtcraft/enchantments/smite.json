@@ -1,0 +1,20 @@
+{
+    "name": "smite",
+    "effect": "smite",
+    "maxLevel": 5,
+    "weight": 5,
+    "items": [
+        "weapon",
+        "axe"
+    ],
+    "tableItems": [
+        "weapon"
+    ],
+    "conflicts": [
+        "sharpness",
+        "bane_of_arthropods"
+    ],
+    "minPower": 5,
+    "powerPerLevel": 8,
+    "powerSpread": 20
+}

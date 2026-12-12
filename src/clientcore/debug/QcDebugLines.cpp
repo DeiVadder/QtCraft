@@ -5,8 +5,9 @@
 
 #include "clientcore/session/QcClientSession.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/core/QcSectionKey.h"
 #include "common/core/QcWorldConstants.h"
+#include "common/geometry/QcSectionKey.h"
+#include "common/physics/QcPhysics.h"
 #include "common/physics/QcPose.h"
 #include "common/world/QcBoatBody.h"
 #include "common/world/QcMinecartBody.h"
@@ -16,11 +17,6 @@
 #include <numbers>
 
 namespace {
-
-QcVec3 lerp(const QcVec3 &a, const QcVec3 &b, double t)
-{
-    return a + (b - a) * t;
-}
 
 // Width and height of what an entity's hitbox covers.
 std::pair<double, double> bodySize(const QcClientEntity &entity, const QcContentRegistry &content)
@@ -78,7 +74,7 @@ void QcDebugLines::addChunkBorders(const QcVec3 &feet)
 {
     constexpr double size = QcWorld::chunkSize;
     constexpr double top = QcWorld::worldHeight;
-    const QcChunkPos chunk = QcBlockPos{static_cast<int>(std::floor(feet.x)), 0, static_cast<int>(std::floor(feet.z))}.chunk();
+    const QcChunkPos chunk = QcPhysics::blockContaining(feet).chunk();
 
     for (int dx = -chunkCornerRadius; dx <= chunkCornerRadius + 1; ++dx) {
         for (int dz = -chunkCornerRadius; dz <= chunkCornerRadius + 1; ++dz) {
@@ -119,7 +115,7 @@ void QcDebugLines::addHitboxes(const QcClientSession &session, double alpha)
     }
 
     for (const QcClientEntity &entity : session.entities()) {
-        const QcVec3 at = lerp(entity.previousPosition, entity.position, alpha);
+        const QcVec3 at = entity.shownPosition(alpha);
         const auto [width, height] = bodySize(entity, *content);
         addBox(QcPoses::boxAt(QcMsg::poseOf(entity.flags), at, entity.yaw, width, height), hitboxColor);
 
@@ -140,7 +136,7 @@ void QcDebugLines::addMobGoals(const QcClientSession &session, const QList<QcMsg
             continue;
         }
 
-        const QcVec3 from = lerp(found->previousPosition, found->position, alpha) + QcVec3{0.0, 0.5, 0.0};
+        const QcVec3 from = found->shownPosition(alpha) + QcVec3{0.0, 0.5, 0.0};
         const QRgb color = goal.kind == QcMsg::MobGoal::Kind::Chase  ? chaseColor
                            : goal.kind == QcMsg::MobGoal::Kind::Flee ? fleeColor
                                                                      : wanderColor;

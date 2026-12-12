@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/core/QcChunkPos.h"
+#include "common/geometry/QcChunkPos.h"
 
 #include <QElapsedTimer>
 #include <QObject>

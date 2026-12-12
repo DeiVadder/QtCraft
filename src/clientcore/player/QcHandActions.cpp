@@ -10,9 +10,13 @@
 #include "clientcore/player/QcPrediction.h"
 #include "clientcore/session/QcClientEntities.h"
 #include "clientcore/session/QcClientWorld.h"
+#include "common/blockrules/QcPortalShapes.h"
+#include "common/content/mobs/QcMobHitbox.h"
 #include "common/content/registry/QcSoundKeys.h"
+#include "common/enchanting/QcArmourEnchanting.h"
+#include "common/enchanting/QcEnchanting.h"
+#include "common/gameplay/QcAirSupply.h"
 #include "common/gameplay/QcEffectRules.h"
-#include "common/gameplay/QcEnchanting.h"
 #include "common/gameplay/QcMining.h"
 #include "common/physics/QcPhysics.h"
 #include "common/world/QcBoatBody.h"
@@ -54,6 +58,20 @@ QcAabb targetBoxOf(const QcContentRegistry &content, const QcClientEntity &entit
     return QcPoses::boxAt(QcMsg::poseOf(entity.flags), entity.position, entity.yaw, width * scale, height * scale);
 }
 
+// How far along `direction` from `eye` the crosshair meets the entity within `reach`: a creature
+// with a hitbox of parts in one of them (decision E-1230), any other in its box.
+std::optional<double> crosshairDistance(const QcContentRegistry &content, const QcClientEntity &entity, const QcVec3 &eye,
+                                        const QcVec3 &direction, double reach)
+{
+    const QcMobDefinition *creature = entity.creature(content);
+    if (creature && !creature->hitboxes.isEmpty()) {
+        const QList<QcAabb> boxes = QcMobHitboxes::boxes(creature->hitboxes, entity.position, entity.yaw);
+        const std::optional<QcMobHitboxes::Hit> hit = QcMobHitboxes::along(boxes, eye, direction, reach);
+        return hit ? std::optional(hit->distance) : std::nullopt;
+    }
+    return QcRaycast::intersectBox(eye, direction, targetBoxOf(content, entity), reach);
+}
+
 // Whether using `item` on the entity is a use of the creature (UseEntity): food, armour, its
 // catching item, its milking item (decision E-500) or its breeding food (decision E-293).
 bool usesOnCreature(const QcContentRegistry &content, const QcClientEntity &entity, const QcItemDefinition &item)
@@ -73,18 +91,25 @@ bool takesEveryUse(const QcContentRegistry &content, const QcClientEntity &entit
 }
 
 // Whether using `block` (none: no block aimed at) reacts instead of acting on it: machines, chests,
-// doors, levers, buttons, repeaters, crafting tables and signs, unless the player sneaks.
+// doors, levers, buttons, repeaters, crafting tables, signs and blocks that hop away (the shade egg),
+// unless the player sneaks.
 bool reactsToUse(const QcBlockDefinition *block, bool sneaking)
 {
     return block && !sneaking
-           && (block->opensCrafting || block->opensStonecutter || block->opensEnchanting || block->opensAnvil || block->opensSmithing || block->opensBeacon || block->machine.isMachine() || block->containerSlots > 0 || block->toggles
-               || block->signal.isUsable() || block->sign.isSign());
+           && (block->opensCrafting || block->opensStonecutter || block->opensEnchanting || block->opensAnvil || block->opensSmithing || block->opensGrindstone || block->opensBeacon || block->machine.isMachine() || block->containerSlots > 0 || block->toggles
+               || block->hops || block->signal.isUsable() || block->sign.isSign());
 }
 
-// Whether the cauldron `cauldron` acts on `item`: bottles and buckets, full or empty (decision E-1065).
+// Whether the cauldron `cauldron` acts on `item`: bottles and buckets, full or empty (decisions E-1065,
+// E-1505, E-1517).
 bool fillsCauldron(const QcCauldronDefinition &cauldron, const QcItemDefinition *item)
 {
-    return cauldron.isCauldron() && item && (item->name == cauldron.bottle || item->name == cauldron.bucket || item->bottles || item->scoops);
+    if (!cauldron.isCauldron() || !item) {
+        return false;
+    }
+    const bool snow = !cauldron.snowBucket.isEmpty() && item->name == cauldron.snowBucket;
+    const bool lava = !cauldron.lavaBucket.isEmpty() && item->name == cauldron.lavaBucket;
+    return item->name == cauldron.bottle || item->name == cauldron.bucket || snow || lava || (item->bottles && !cauldron.bottle.isEmpty()) || item->scoops;
 }
 
 // Whether `block` (none: no block aimed at) takes `item` used on it instead of the item being eaten,
@@ -146,8 +171,7 @@ void QcHandActions::refreshTarget(const QcClientWorld &world, const QcContentReg
             continue;
         }
 
-        const std::optional<double> distance =
-            QcRaycast::intersectBox(eye, direction, targetBoxOf(content, entity), std::min(nearest, attackReach));
+        const std::optional<double> distance = crosshairDistance(content, entity, eye, direction, std::min(nearest, attackReach));
 
         if (distance && *distance < nearest) {
             nearest = *distance;
@@ -171,7 +195,7 @@ QcHandActions::HandEffect QcHandActions::breakInstantly(const QcClientWorld &wor
         return HandEffect::None;
     }
 
-    m_send(QcMsg::StartMining{*broken});
+    send()(QcMsg::StartMining{*broken});
     finishMining(world, *broken);
     return HandEffect::Swing;
 }
@@ -180,7 +204,7 @@ void QcHandActions::finishMining(const QcClientWorld &world, QcBlockPos pos)
 {
     // The block goes at once (decision E-853); the server confirms or puts it back.
     const quint32 sequence = m_predict(QcBlockForecast::breaking(world, pos));
-    m_send(QcMsg::FinishMining{pos, sequence});
+    send()(QcMsg::FinishMining{pos, sequence});
 }
 
 void QcHandActions::setMining(bool mining)
@@ -216,13 +240,13 @@ QcHandActions::HandEffect QcHandActions::updateMining(const QcClientWorld &world
     const std::optional<QcBlockPos> wanted = instant ? std::nullopt : aimed.block;
     if (wanted != m_miningPos) {
         if (m_miningPos) {
-            m_send(QcMsg::CancelMining{});
+            send()(QcMsg::CancelMining{});
         }
         m_miningPos = wanted;
         m_miningProgress = 0.0;
         m_miningTicks = 0;
         if (m_miningPos) {
-            m_send(QcMsg::StartMining{*m_miningPos});
+            send()(QcMsg::StartMining{*m_miningPos});
         }
     }
 
@@ -239,9 +263,12 @@ QcHandActions::HandEffect QcHandActions::updateMining(const QcClientWorld &world
     const QcBlockDefinition &definition = content.block(*block);
     // Efficiency speeds a matching tool up (decision E-864), as the server counts it.
     const int efficiency = QcEnchanting::levelOf(content, m_view.inventory.inventory().selectedStack(), QcEnchantmentEffect::Efficiency);
-    // Haste shortens it (decision E-992), as the server counts it.
+    // Haste shortens it (decision E-992), water lengthens it without aqua affinity (decision
+    // E-1473), as the server counts it.
+    const QcVec3 eyes = m_view.prediction.motion().position + QcVec3{0.0, m_view.prediction.eyeHeight(), 0.0};
+    const double underWater = QcArmourEnchanting::miningFactor(content, m_view.inventory.equipment(), QcAirSupply::submergedAt(world, eyes));
     const double seconds = QcMining::breakSeconds(definition, m_view.inventory.heldDefinition(content), QcEnchanting::speedBonus(efficiency))
-                           / QcEffectRules::miningFactor(content, m_view.vitals.effects());
+                           / (QcEffectRules::miningFactor(content, m_view.vitals.effects()) * underWater);
     if (seconds <= 0.0) {
         return effect;
     }
@@ -266,14 +293,28 @@ void QcHandActions::tickLauncher(const QcContentRegistry &content, double server
     const bool wasDrawing = m_launcher.drawing();
     m_launcher.tick(m_view.inventory.heldDefinition(content), m_view.inventory.inventory().selectedHotbarSlot(), serverTicks);
     if (wasDrawing && !m_launcher.drawing()) {
-        m_send(QcMsg::DrawLauncher{QcMsg::DrawLauncher::Action::Cancel});
+        send()(QcMsg::DrawLauncher{QcMsg::DrawLauncher::Action::Cancel});
+    }
+    if (const std::optional<QcSpyglassDefinition> lowered = spyglass().tick(m_view.inventory.heldDefinition(content), m_view.inventory.inventory().selectedHotbarSlot())) {
+        cueSpyglass(lowered->stopSound);
     }
 }
 
 void QcHandActions::dropDraw()
 {
     if (m_launcher.release()) {
-        m_send(QcMsg::DrawLauncher{QcMsg::DrawLauncher::Action::Cancel});
+        send()(QcMsg::DrawLauncher{QcMsg::DrawLauncher::Action::Cancel});
+    }
+    if (const std::optional<QcSpyglassDefinition> lowered = spyglass().lower()) {
+        cueSpyglass(lowered->stopSound);
+    }
+}
+
+void QcHandActions::cueSpyglass(const QString &key) const
+{
+    if (!key.isEmpty()) {
+        const QcVec3 eye = m_view.prediction.motion().position + QcVec3{0.0, m_view.prediction.eyeHeight(), 0.0};
+        m_cue({key, eye, 1.0f, 1.0f, QcSoundCue::Origin::Local, 0});
     }
 }
 
@@ -298,7 +339,7 @@ QcHandActions::HandEffect QcHandActions::useOnEntity(const QcContentRegistry &co
     // player in or opens its screen; a villager opens its trading screen (decision E-414).
     const QcClientEntity targeted = m_view.entities.all().value(*m_targetEntity);
     if (takesEveryUse(content, targeted, m_view.prediction.intent().sneak)) {
-        m_send(QcMsg::UseEntity{*m_targetEntity});
+        send()(QcMsg::UseEntity{*m_targetEntity});
         return HandEffect::UsedEntity;
     }
 
@@ -307,8 +348,62 @@ QcHandActions::HandEffect QcHandActions::useOnEntity(const QcContentRegistry &co
     // (decisions E-057, E-293); other items act on the block behind it.
     const auto creature = m_view.entities.all().constFind(*m_targetEntity);
     if (item && creature != m_view.entities.all().constEnd() && usesOnCreature(content, *creature, *item)) {
-        m_send(QcMsg::UseEntity{creature.key()});
+        send()(QcMsg::UseEntity{creature.key()});
         return HandEffect::Use;
+    }
+    return HandEffect::None;
+}
+
+bool QcHandActions::insertsIntoFrame(const QcClientWorld &world, const QcContentRegistry &content, const QcItemDefinition *item,
+                                     const QcVec3 &eye) const
+{
+    if (!item || !target()) {
+        return false;
+    }
+    const QcBlockPos block = target()->block;
+    const std::optional<QcBlockId> state = world.blockAt(block);
+    return state && QcPortalShapes::takesInsert(content, item->name, *state, dimension()) != nullptr && QcRaycast::isWithinReach(eye, block);
+}
+
+bool QcHandActions::firesRocket(const QcItemDefinition *item) const
+{
+    // A rocket fired while gliding pushes the glide, whatever is aimed at.
+    return item && item->rocketFlight > 0 && m_view.prediction.motion().gliding;
+}
+
+QcHandActions::HandEffect QcHandActions::useLauncher(const QcItemDefinition &item, const QcContentRegistry &content)
+{
+    const QcInventory &inventory = m_view.inventory.inventory();
+    const std::optional<QcMessage> message = m_launcher.use(m_view.inventory.heldItem(), item, inventory, content, m_gameMode.rules().infiniteItems);
+    if (message) {
+        send()(*message);
+    }
+    // A throw swings the arm from the start (swingAfter gives 0), a draw leaves the swing as it is.
+    constexpr int unchanged = -1;
+    return QcClientLauncher::swingAfter(message, unchanged) == 0 ? HandEffect::Swing : HandEffect::Handled;
+}
+
+QcHandActions::HandEffect QcHandActions::raiseSpyglass(const QcItemDefinition &item)
+{
+    if (item.spyglass && spyglass().raise(item, m_view.inventory.inventory().selectedHotbarSlot())) {
+        cueSpyglass(item.spyglass->useSound);
+    }
+    return HandEffect::Handled;
+}
+
+QcHandActions::HandEffect QcHandActions::useInAir(const QcItemDefinition *item)
+{
+    // A backpack used in the air opens in the hand (decision E-833); the server answers with its
+    // screen, so it shows like a block's.
+    if (item && item->opensFromHand) {
+        send()(QcMsg::ConsumeItem{});
+        return HandEffect::UsedBlock;
+    }
+    // A glass bottle fills from a nearby cloud with a bottle item, wherever it is aimed
+    // (decision E-1402); the server knows the clouds, so the arm waits for it.
+    if (item && item->bottles) {
+        send()(QcMsg::ConsumeItem{});
+        return HandEffect::Handled;
     }
     return HandEffect::None;
 }
@@ -328,22 +423,23 @@ QcHandActions::HandEffect QcHandActions::use(const QcClientWorld &world, const Q
     // Out of the server's reach (QcRaycast::isWithinReach) a block does not react, as on the server.
     const QcVec3 eye = m_view.prediction.motion().position + QcVec3{0.0, m_view.prediction.eyeHeight(), 0.0};
     const bool opensScreen = m_target && reactsToUse(targetDefinition, m_view.prediction.intent().sneak) && QcRaycast::isWithinReach(eye, m_target->block);
+    if (firesRocket(item)) {
+        return HandEffect::Rocket;
+    }
     if (const HandEffect onEntity = useOnEntity(content, item); onEntity != HandEffect::None) {
         return onEntity;
     }
 
     // A launcher draws while the button is held (decision E-425), releaseUse shoots; a throwable
-    // item is thrown at once (decision E-427).
-    if (item && !opensScreen && QcClientLauncher::uses(*item)) {
-        const QcInventory &inventory = m_view.inventory.inventory();
-        const std::optional<QcMessage> message =
-            m_launcher.use(m_view.inventory.heldItem(), *item, inventory, content, m_gameMode.rules().infiniteItems);
-        if (message) {
-            m_send(*message);
-        }
-        // A throw swings the arm from the start (swingAfter gives 0), a draw leaves the swing as it is.
-        constexpr int unchanged = -1;
-        return QcClientLauncher::swingAfter(message, unchanged) == 0 ? HandEffect::Swing : HandEffect::Handled;
+    // item is thrown at once (decision E-427), unless it goes into the frame block aimed at (a shade
+    // eye into an end portal frame, decision E-1201).
+    const bool inserts = insertsIntoFrame(world, content, item, eye);
+    if (item && !opensScreen && !inserts && QcClientLauncher::uses(*item)) {
+        return useLauncher(*item, content);
+    }
+    // A spyglass is raised while the button is held (decision E-1529).
+    if (item && item->spyglass && !opensScreen) {
+        return raiseSpyglass(*item);
     }
 
     // Food is eaten, drinks drunk (decision E-500) and armour put on (all sent as ConsumeItem) unless
@@ -352,18 +448,12 @@ QcHandActions::HandEffect QcHandActions::use(const QcClientWorld &world, const Q
     // eats the food (decision E-292) or drinks the bottle.
     const bool fed = m_target && takesHeld(targetDefinition, item, m_view.prediction.intent().sneak) && QcRaycast::isWithinReach(eye, m_target->block);
     if (item && QcClientLauncher::consumes(*item, m_target.has_value()) && !opensScreen && !fed) {
-        m_send(QcMsg::ConsumeItem{});
+        send()(QcMsg::ConsumeItem{});
         return HandEffect::Use;
     }
 
     if (!m_target) {
-        // A backpack used in the air opens in the hand (decision E-833); the server answers with its
-        // screen, so it shows like a block's.
-        if (item && item->portableContainer) {
-            m_send(QcMsg::ConsumeItem{});
-            return HandEffect::UsedBlock;
-        }
-        return HandEffect::None;
+        return useInAir(item);
     }
     const QcRaycastHit target = *m_target;
 
@@ -373,7 +463,7 @@ QcHandActions::HandEffect QcHandActions::use(const QcClientWorld &world, const Q
     // anyway: no request and no notice.
     if (!opensScreen && !fed && !permitted(world, content, QcAdventureRules::Action::PlaceOn, target.block)) {
         if (item && item->food > 0) {
-            m_send(QcMsg::ConsumeItem{});
+            send()(QcMsg::ConsumeItem{});
             return HandEffect::Use;
         }
         return item ? HandEffect::Refused : HandEffect::None;
@@ -382,7 +472,7 @@ QcHandActions::HandEffect QcHandActions::use(const QcClientWorld &world, const Q
     const QcVec3 hit = hitInside(target);
     const QcPlayerInput &intent = m_view.prediction.intent();
     const quint32 sequence = predictPlacement(world, content, target, hit);
-    m_send(QcMsg::UseItem{target.block, target.face, hit, sequence, QcMsg::UseItem::View{intent.yaw, intent.pitch}});
+    send()(QcMsg::UseItem{target.block, target.face, hit, sequence, QcMsg::UseItem::View{intent.yaw, intent.pitch}});
     return HandEffect::UsedBlock;
 }
 
@@ -420,7 +510,10 @@ QList<QcAabb> QcHandActions::livingBodies(const QcContentRegistry &content) cons
 {
     QList<QcAabb> bodies{QcPhysics::boxAt(m_view.prediction.motion().position, QcPhysics::playerWidth, QcPhysics::playerHeight)};
     for (const QcClientEntity &entity : m_view.entities.all()) {
-        if (entity.isPlayer() || entity.creature(content)) {
+        const QcMobDefinition *creature = entity.creature(content);
+        if (creature && !creature->hitboxes.isEmpty()) {
+            bodies.append(QcMobHitboxes::boxes(creature->hitboxes, entity.position, entity.yaw));
+        } else if (entity.isPlayer() || creature) {
             bodies.append(targetBoxOf(content, entity));
         }
     }
@@ -471,11 +564,14 @@ bool QcHandActions::repeatsUse(const QcClientWorld &world, const QcContentRegist
     return !placementForecast(world, content, *m_target, hitInside(*m_target)).isEmpty();
 }
 
-void QcHandActions::endUse(QcMsg::DrawLauncher::Action action, bool send)
+void QcHandActions::endUse(QcMsg::DrawLauncher::Action action, bool tell)
 {
     m_useHeld = false;
-    if (m_launcher.release() && send) {
-        m_send(QcMsg::DrawLauncher{action});
+    if (m_launcher.release() && tell) {
+        send()(QcMsg::DrawLauncher{action});
+    }
+    if (const std::optional<QcSpyglassDefinition> lowered = spyglass().lower()) {
+        cueSpyglass(lowered->stopSound);
     }
 }
 
@@ -485,6 +581,16 @@ QcHandActions::HandEffect QcHandActions::attack()
         return HandEffect::None;
     }
 
-    m_send(QcMsg::AttackEntity{*m_targetEntity});
+    send()(QcMsg::AttackEntity{*m_targetEntity});
+    return HandEffect::Swing;
+}
+
+QcHandActions::HandEffect QcHandActions::swingIntoAir()
+{
+    if (m_target || m_targetEntity || !m_gameMode.rules().interacts) {
+        return HandEffect::None;
+    }
+
+    m_send(QcMsg::SwingArm{});
     return HandEffect::Swing;
 }

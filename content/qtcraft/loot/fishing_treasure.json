@@ -1,0 +1,37 @@
+{
+    "name": "fishing_treasure",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "item": "bow",
+                    "enchant": {
+                        "levels": 30,
+                        "treasure": true
+                    }
+                },
+                {
+                    "item": "book",
+                    "enchant": {
+                        "levels": 30,
+                        "treasure": true
+                    }
+                },
+                {
+                    "item": "fishing_rod",
+                    "enchant": {
+                        "levels": 30,
+                        "treasure": true
+                    }
+                },
+                {
+                    "item": "name_tag"
+                },
+                {
+                    "item": "saddle"
+                }
+            ]
+        }
+    ]
+}

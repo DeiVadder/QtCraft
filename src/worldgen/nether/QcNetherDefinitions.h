@@ -4,13 +4,13 @@
 #pragma once
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/core/QcBlockBox.h"
+#include "common/geometry/QcBlockBox.h"
 #include "common/world/QcChunk.h"
 #include "common/world/QcVegetationTable.h"
 #include "worldgen/structures/QcStructure.h"
 #include "worldgen/terrain/QcNoise.h"
 #include "worldgen/terrain/QcTerrainDefinitions.h"
-#include "worldgen/terrain/QcTreeShape.h"
+#include "worldgen/vegetation/QcTreeShape.h"
 
 #include <QList>
 #include <QStringList>
@@ -125,7 +125,23 @@ struct QcNetherDefinitions
         double scale = 18.0;
         double threshold = 0.1;
         int height = 12;
+        int lastVersion = 0;
         /*! The seed of the height of each post. */
+        quint64 seed = 0;
+    };
+
+    /*! \brief Clusters of columns with their block and seed (QcNetherSettings::Columns). */
+    struct Columns
+    {
+        /*! The settings. \qcshared */
+        QcBlockId block = qcAirBlockId;
+        QStringList biomes;
+        int count = 0;
+        int minReach = 1;
+        int maxReach = 1;
+        int minHeight = 1;
+        int maxHeight = 1;
+        /*! The seed of their places. */
         quint64 seed = 0;
     };
 
@@ -209,6 +225,8 @@ struct QcNetherDefinitions
     QList<Fire> fires;
     /*! The stone posts. */
     QList<Pillar> pillars;
+    /*! The clusters of columns. */
+    QList<Columns> columns;
     /*! The still pools. */
     QList<Pool> pools;
     /*! The structures. */

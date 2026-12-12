@@ -16,5 +16,8 @@ bool isValidQualified(const QString &name);
 /*! Returns \a name with \a defaultNamespace added when it has none, or an empty string when the
     result is not a valid qualified name. */
 QString qualify(const QString &name, const QString &defaultNamespace);
+/*! Returns \a name with \a defaultNamespace and ':' put in front when it has no ':' of its own;
+    unlike qualify() without checking the result. */
+QString withNamespace(const QString &name, const QString &defaultNamespace = QStringLiteral("qtcraft"));
 
 } // namespace QcContentNames

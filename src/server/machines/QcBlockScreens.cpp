@@ -3,13 +3,14 @@
 
 #include "server/machines/QcBlockScreens.h"
 
-#include "common/gameplay/QcPortableContainers.h"
+#include "common/inventory/QcPortableContainers.h"
 #include "common/physics/QcPhysics.h"
 #include "common/protocol/QcChatText.h"
 #include "server/blocks/QcServerBlocks.h"
 #include "server/core/QcServerLogging.h"
 #include "server/core/QcServerState.h"
 #include "server/gameplay/QcLineOfSight.h"
+#include "server/machines/QcContainerLids.h"
 
 using namespace Qt::StringLiterals;
 
@@ -19,6 +20,12 @@ namespace {
 bool countsViewers(const QcServerState &state, QcBlockId block)
 {
     return state.content().isValidBlock(block) && state.content().block(block).signal.kind == QcSignalKind::Viewers;
+}
+
+// Whether the viewers of `block` change its state: their count or its lid (decision E-1221).
+bool isWatched(const QcServerState &state, QcBlockId block)
+{
+    return countsViewers(state, block) || QcContainerLids::hasLid(state.content(), block);
 }
 
 } // namespace
@@ -62,6 +69,9 @@ std::optional<QcBlockScreens::OpenContainer> QcBlockScreens::openContainerOf(QcS
     }
 
     const std::optional<QcBlockId> block = m_state.world().blockAt(*client.screen.open);
+    if (block && m_state.blockEntities().isPersonal(*block)) {
+        return OpenContainer{&client.personalStorage, *client.screen.open, 0, false, QcMsg::OpenMachine::noHeldSlot, true};
+    }
     QcBlockEntities::Container *container = block && m_state.blockEntities().containerSlots(*block) > 0
                                                 ? m_state.blockEntities().container(*client.screen.open)
                                                 : nullptr;
@@ -96,7 +106,8 @@ std::optional<QList<QcItemStack>> QcBlockScreens::openHeld(QcServerClient &clien
 {
     const int slot = client.inventory.selectedHotbarSlot();
     const QcItemStack stack = client.inventory.slot(slot);
-    if (client.dead || !QcPortableContainers::isPortable(m_state.content(), stack.item)) {
+    // A shell box opens only where it stands (decision E-1215).
+    if (client.dead || !QcPortableContainers::isPortable(m_state.content(), stack.item) || !m_state.content().item(stack.item).opensFromHand) {
         return std::nullopt;
     }
 
@@ -151,7 +162,8 @@ void QcBlockScreens::openCart(QcServerClient &client, const QcMinecart &cart)
 
 void QcBlockScreens::containerChanged(QcServerClient &client, const OpenContainer &container, bool changed)
 {
-    if (container.heldSlot >= 0) {
+    // A held backpack has no place in the world, a personal container's slots are the player's.
+    if (container.heldSlot >= 0 || container.personal) {
         send(client, true);
         return;
     }
@@ -187,6 +199,11 @@ void QcBlockScreens::open(QcServerClient &client, QcBlockPos pos)
         return;
     }
     QcBlockEntities &entities = m_state.blockEntities();
+    if (entities.isPersonal(*block)) {
+        // The slots are the player's own, kept with him in every dimension; the block holds nothing.
+        show(client, QcMsg::OpenMachine{.pos = pos, .category = {}, .name = {}});
+        return;
+    }
     if (entities.containerSlots(*block) > 0) {
         // The block's container exists unless the table was full when it was placed.
         if (!entities.ensure(pos, *block)) {
@@ -195,12 +212,7 @@ void QcBlockScreens::open(QcServerClient &client, QcBlockPos pos)
             return;
         }
 
-        closeOtherScreens(client);
-        client.screen.held.reset();
-        client.screen.open = pos;
-        client.screen.sent.reset();
-        client.connection->send(QcMsg::OpenMachine{.pos = pos, .category = {}, .name = entities.nameAt(pos)});
-        send(client, true);
+        show(client, QcMsg::OpenMachine{.pos = pos, .category = {}, .name = entities.nameAt(pos)});
         return;
     }
 
@@ -215,11 +227,17 @@ void QcBlockScreens::open(QcServerClient &client, QcBlockPos pos)
         return;
     }
 
+    show(client, QcMsg::OpenMachine{.pos = pos, .category = definition->category, .name = entities.nameAt(pos)});
+}
+
+void QcBlockScreens::show(QcServerClient &client, const QcMsg::OpenMachine &open)
+{
     closeOtherScreens(client);
     client.screen.held.reset();
-    client.screen.open = pos;
+    client.screen.cart = 0;
+    client.screen.open = open.pos;
     client.screen.sent.reset();
-    client.connection->send(QcMsg::OpenMachine{.pos = pos, .category = definition->category, .name = entities.nameAt(pos)});
+    client.connection->send(open);
     send(client, true);
 }
 
@@ -361,7 +379,7 @@ void QcBlockScreens::updateViewers()
         if (!open || client->state != QcServerClient::State::Playing || client->dead) {
             continue;
         }
-        if (countsViewers(m_state, m_state.world().blockAt(*open).value_or(qcAirBlockId))) {
+        if (isWatched(m_state, m_state.world().blockAt(*open).value_or(qcAirBlockId))) {
             ++viewers[*open];
         }
     }
@@ -369,11 +387,27 @@ void QcBlockScreens::updateViewers()
     // Those looked into now and those nobody looks into any more.
     QHash<QcBlockPos, int> changed = here().viewers;
     changed.insert(viewers);
+    const QcContentRegistry &content = m_state.content();
     for (auto it = changed.cbegin(); it != changed.cend(); ++it) {
         const std::optional<QcBlockId> block = m_state.world().blockAt(it.key());
-        const QString power = QString::number(std::min(viewers.value(it.key()), QcSignalDefinition::maxPower));
-        if (block && countsViewers(m_state, *block) && m_state.content().property(*block, u"power"_s) != power) {
-            m_blocks.setAndBroadcast(it.key(), m_state.content().withProperty(*block, u"power"_s, power));
+        if (!block || !isWatched(m_state, *block)) {
+            continue;
+        }
+        const int count = viewers.value(it.key());
+        const QcBlockId lidded = QcContainerLids::withLid(content, *block, count > 0);
+        QcBlockId next = lidded;
+        if (countsViewers(m_state, next)) {
+            next = content.withProperty(next, u"power"_s, QString::number(std::min(count, QcSignalDefinition::maxPower)));
+        }
+        if (next == *block) {
+            continue;
+        }
+        if (next == lidded) {
+            // Only the lid moved: no neighbour, observer or circuit hears of it (decision E-1221).
+            m_state.world().setBlock(it.key(), next);
+            m_blocks.sendBlock(it.key(), next);
+        } else {
+            m_blocks.setAndBroadcast(it.key(), next);
         }
     }
     here().viewers = std::move(viewers);
@@ -381,6 +415,8 @@ void QcBlockScreens::updateViewers()
 
 void QcBlockScreens::releaseViewers(QcServerState &state, QcChunkPos chunk)
 {
+    // Personal containers keep no block entity; their lids are found by the chunk's palettes.
+    QcContainerLids::closeAll(state.world(), state.content(), chunk);
     const QcBlockEntities::ChunkIndex *index = state.blockEntities().chunkIndex(chunk);
     if (!index) {
         return;

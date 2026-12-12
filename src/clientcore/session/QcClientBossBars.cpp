@@ -18,6 +18,12 @@ bool QcClientBossBars::handle(const QcMessage &message)
     return false;
 }
 
+QString QcClientBossBars::musicBoss() const
+{
+    const auto it = std::ranges::find(m_bars, true, &QcMsg::BossBar::music);
+    return it == m_bars.end() ? QString() : it->kind;
+}
+
 void QcClientBossBars::apply(const QcMsg::BossBar &bar)
 {
     const auto it = std::ranges::find(m_bars, bar.entity, &QcMsg::BossBar::entity);

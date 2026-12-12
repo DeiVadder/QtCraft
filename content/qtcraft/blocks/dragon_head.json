@@ -1,0 +1,46 @@
+{
+    "name": "dragon_head",
+    "sound": "stone",
+    "shape": "dragon_head",
+    "render": "cutout",
+    "solid": false,
+    "opaque": false,
+    "lightOpacity": 0,
+    "hardness": 1.0,
+    "states": {
+        "attach": [
+            "floor",
+            "north",
+            "east",
+            "south",
+            "west"
+        ],
+        "rotation": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+        ]
+    },
+    "textures": {
+        "all": "shade_dragon_scale",
+        "slots": {
+            "mouth": "shade_dragon_mouth",
+            "eye": "shade_dragon_eye",
+            "horn": "shade_dragon_horn",
+            "tooth": "shade_dragon_tooth"
+        }
+    }
+}

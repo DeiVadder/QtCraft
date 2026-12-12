@@ -4,6 +4,7 @@
 #include "common/gameplay/QcMining.h"
 #include "common/physics/QcPhysics.h"
 #include "fixtures/QcServerTestFixture.h"
+#include "fixtures/QcTestArena.h"
 #include "server/mobs/QcInfestation.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
@@ -35,14 +36,7 @@ private:
         join();
         chat(u"/gamemode "_s + mode);
         loadAround(m_feet, 1);
-        for (int dx = -arena; dx <= arena; ++dx) {
-            for (int dz = -arena; dz <= arena; ++dz) {
-                m_server->world().setBlock(m_feet.offset(dx, -1, dz), id("qtcraft:stone"));
-                for (int dy = 0; dy <= 6; ++dy) {
-                    m_server->world().setBlock(m_feet.offset(dx, dy, dz), qcAirBlockId);
-                }
-            }
-        }
+        QcTestArena::lay(m_server->world(), m_feet, arena, id("qtcraft:stone"), 6);
         m_server->mobs().removeAll();
     }
 
@@ -60,13 +54,24 @@ private:
         ticks(1);
     }
 
+    // The mountain biomes of the current generator version, where the veins lie (the biomes of the
+    // ore; decisions E-1461 and E-1493).
+    static const QStringList &mountainBiomes()
+    {
+        static const QStringList biomes{u"qtcraft:mountains"_s,       u"qtcraft:windy_hills"_s,     u"qtcraft:windy_gravel_hills"_s,
+                                        u"qtcraft:windy_wooded_hills"_s, u"qtcraft:mountain_meadow"_s, u"qtcraft:cherry_grove"_s,
+                                        u"qtcraft:spruce_grove"_s,      u"qtcraft:snow_slope"_s,      u"qtcraft:jagged_summit"_s,
+                                        u"qtcraft:ice_summit"_s,        u"qtcraft:stone_summit"_s};
+        return biomes;
+    }
+
     // Whether all columns of a chunk (every third) lie in the mountains, or none does.
     static bool wholly(const QcTerrainGenerator &generator, QcChunkPos pos, bool mountains)
     {
         for (int x = 0; x < QcWorld::chunkSize; x += 3) {
             for (int z = 0; z < QcWorld::chunkSize; z += 3) {
                 const QString biome = generator.biomeAt(pos.x * QcWorld::chunkSize + x, pos.z * QcWorld::chunkSize + z);
-                if ((biome == u"qtcraft:mountains"_s) != mountains) {
+                if (mountainBiomes().contains(biome) != mountains) {
                     return false;
                 }
             }
@@ -109,7 +114,7 @@ private slots:
         }
         const auto ore = std::ranges::find(m_content->worldgen().ores(), u"qtcraft:infested_stone"_s, &QcOreDefinition::name);
         QVERIFY(ore != m_content->worldgen().ores().end());
-        QCOMPARE(ore->biomes, (QList<QString>{u"qtcraft:mountains"_s}));
+        QCOMPARE(ore->biomes, mountainBiomes());
     }
 
     void breakingAnInfestedBlockLetsASilverfishOut()

@@ -8,10 +8,11 @@
 #include "clientcore/textures/QcTextureAtlas.h"
 #include "clientcore/textures/QcTextureEmblem.h"
 #include "clientcore/textures/QcTextureSynthesizer.h"
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "common/content/registry/QcContentParser.h"
 #include "common/content/registry/QcContentSerializer.h"
 #include "common/physics/QcPhysics.h"
+#include "fixtures/QcTestUtil.h"
 
 #include <QBuffer>
 #include <QJsonDocument>
@@ -24,11 +25,6 @@
 using namespace Qt::StringLiterals;
 
 namespace {
-
-QJsonObject json(const char *text)
-{
-    return QJsonDocument::fromJson(QByteArray(text)).object();
-}
 
 // Texture rectangles that tell the textures apart: texture n of `names` gets x = n.
 struct NamedUv
@@ -101,7 +97,7 @@ private slots:
 
     void capesAreParsedFromAppearances()
     {
-        const auto cape = QcContentParser::parseAppearance(json(R"({"name":"red","kind":"cape","shape":{"width":0.5,"length":1.2,"offset":0.1},)"
+        const auto cape = QcContentParser::parseAppearance(QcTestUtil::json(R"({"name":"red","kind":"cape","shape":{"width":0.5,"length":1.2,"offset":0.1},)"
             R"("layers":{"outside":{"texture":"red_cloth","tint":"shirt"},"emblem":{"texture":"red_emblem"}}})"),
                                                             u"m"_s);
         QVERIFY2(cape, qPrintable(cape ? QString() : cape.error()));
@@ -116,23 +112,23 @@ private slots:
         QCOMPARE(cape->layer(u"emblem"_s)->texture, u"m:red_emblem"_s);
 
         // Without a shape the default one; an outside layer is required; sizes are bounded.
-        const auto plain = QcContentParser::parseAppearance(json(R"({"name":"p","kind":"cape","layers":{"outside":{"texture":"c"}}})"), u"m"_s);
+        const auto plain = QcContentParser::parseAppearance(QcTestUtil::json(R"({"name":"p","kind":"cape","layers":{"outside":{"texture":"c"}}})"), u"m"_s);
         QVERIFY(plain);
         QCOMPARE(plain->cape, QcCapeShape());
-        QVERIFY(!QcContentParser::parseAppearance(json(R"({"name":"p","kind":"cape","layers":{"inside":{"texture":"c"}}})"), u"m"_s));
+        QVERIFY(!QcContentParser::parseAppearance(QcTestUtil::json(R"({"name":"p","kind":"cape","layers":{"inside":{"texture":"c"}}})"), u"m"_s));
         QVERIFY(!QcContentParser::parseAppearance(
-            json(R"({"name":"p","kind":"cape","shape":{"width":5},"layers":{"outside":{"texture":"c"}}})"), u"m"_s));
+            QcTestUtil::json(R"({"name":"p","kind":"cape","shape":{"width":5},"layers":{"outside":{"texture":"c"}}})"), u"m"_s));
         QVERIFY(!QcContentParser::parseAppearance(
-            json(R"({"name":"p","kind":"cape","shape":{"offset":-0.1},"layers":{"outside":{"texture":"c"}}})"), u"m"_s));
-        QVERIFY(!QcContentParser::parseAppearance(json(R"({"name":"p","kind":"cloak","layers":{"outside":{"texture":"c"}}})"), u"m"_s));
+            QcTestUtil::json(R"({"name":"p","kind":"cape","shape":{"offset":-0.1},"layers":{"outside":{"texture":"c"}}})"), u"m"_s));
+        QVERIFY(!QcContentParser::parseAppearance(QcTestUtil::json(R"({"name":"p","kind":"cloak","layers":{"outside":{"texture":"c"}}})"), u"m"_s));
 
         // Creatures wear capes only on a skeleton.
-        const auto mob = QcContentParser::parseMob(json(R"({"name":"x","health":5,"width":0.6,"height":1.8,"skeleton":"humanoid",)"
+        const auto mob = QcContentParser::parseMob(QcTestUtil::json(R"({"name":"x","health":5,"width":0.6,"height":1.8,"skeleton":"humanoid",)"
             R"("outfit":"tunic","cape":"red","spawn":{"weight":0}})"),
                                                    u"m"_s);
         QVERIFY2(mob, qPrintable(mob ? QString() : mob.error()));
         QCOMPARE(mob->cape, u"m:red"_s);
-        QVERIFY(!QcContentParser::parseMob(json(R"({"name":"x","health":5,"width":0.6,"height":1.8,"cape":"red",)"
+        QVERIFY(!QcContentParser::parseMob(QcTestUtil::json(R"({"name":"x","health":5,"width":0.6,"height":1.8,"cape":"red",)"
             R"("model":[{"from":[0,0,0],"to":[1,1,1],"texture":"t"}],"spawn":{"weight":0}})"),
                                            u"m"_s));
     }
@@ -202,7 +198,7 @@ private slots:
         spec.primary = QColor(0x41, 0xcd, 0x52);
         spec.variation = 0.0;
         const QcResult<QcTextureSpec> read =
-            QcTextureEmblem::read(json("{\"bitmap\":[\"x.y\",\"\",\"..x\"],\"palette\":{\"x\":\"#ff0000\",\"y\":\"#0000ff\"}}"), spec);
+            QcTextureEmblem::read(QcTestUtil::json("{\"bitmap\":[\"x.y\",\"\",\"..x\"],\"palette\":{\"x\":\"#ff0000\",\"y\":\"#0000ff\"}}"), spec);
         QVERIFY(read);
         const QImage image = QcTextureSynthesizer::synthesize(*read);
         QCOMPARE(image.pixelColor(0, 0), QColor(255, 0, 0));
@@ -216,13 +212,13 @@ private slots:
 
         // Malformed bitmaps and palettes are refused.
         QcTextureSpec bad;
-        QVERIFY(!QcTextureEmblem::read(json("{\"bitmap\":[\"xxxxxxxxxxxxxxxxx\"]}"), bad));
-        QVERIFY(!QcTextureEmblem::read(json("{\"palette\":{\"xy\":\"#ff0000\"}}"), bad));
-        QVERIFY(!QcTextureEmblem::read(json("{\"palette\":{\"x\":\"red\"}}"), bad));
+        QVERIFY(!QcTextureEmblem::read(QcTestUtil::json("{\"bitmap\":[\"xxxxxxxxxxxxxxxxx\"]}"), bad));
+        QVERIFY(!QcTextureEmblem::read(QcTestUtil::json("{\"palette\":{\"xy\":\"#ff0000\"}}"), bad));
+        QVERIFY(!QcTextureEmblem::read(QcTestUtil::json("{\"palette\":{\"x\":\"red\"}}"), bad));
         QVERIFY(!QcContentParser::parseProceduralTexture(
-            json("{\"name\":\"e\",\"pattern\":\"emblem\",\"bitmap\":[\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"]}"), u"m"_s));
-        QVERIFY(!QcContentParser::parseProceduralTexture(json("{\"name\":\"e\",\"pattern\":\"emblem\",\"palette\":{\"x\":5}}"), u"m"_s));
-        const auto kept = QcContentParser::parseProceduralTexture(json("{\"name\":\"e\",\"pattern\":\"emblem\",\"bitmap\":[\"x\"],\"palette\":{\"x\":\"#ffffff\"}}"),
+            QcTestUtil::json("{\"name\":\"e\",\"pattern\":\"emblem\",\"bitmap\":[\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"]}"), u"m"_s));
+        QVERIFY(!QcContentParser::parseProceduralTexture(QcTestUtil::json("{\"name\":\"e\",\"pattern\":\"emblem\",\"palette\":{\"x\":5}}"), u"m"_s));
+        const auto kept = QcContentParser::parseProceduralTexture(QcTestUtil::json("{\"name\":\"e\",\"pattern\":\"emblem\",\"bitmap\":[\"x\"],\"palette\":{\"x\":\"#ffffff\"}}"),
                                                                   u"m"_s);
         QVERIFY(kept);
         QVERIFY(kept->procedural.contains(u"bitmap"_s) && kept->procedural.contains(u"palette"_s));

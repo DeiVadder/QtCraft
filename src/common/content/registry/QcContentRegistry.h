@@ -7,11 +7,12 @@
 #include "common/content/blocks/QcBlockStateTable.h"
 #include "common/content/blocks/QcMaterialDefinition.h"
 #include "common/content/blocks/QcPartFamily.h"
-#include "common/content/items/QcEffectDefinition.h"
+#include "common/content/dimensions/QcWeatherDefinition.h"
+#include "common/content/effects/QcEffectDefinition.h"
+#include "common/content/effects/QcPotionCatalog.h"
 #include "common/content/items/QcEnchantmentDefinition.h"
 #include "common/content/items/QcHoldDisplay.h"
 #include "common/content/items/QcItemDefinition.h"
-#include "common/content/items/QcPotionCatalog.h"
 #include "common/content/mobs/QcMobDefinition.h"
 #include "common/content/recipes/QcLootTables.h"
 #include "common/content/recipes/QcRecipeDefinition.h"
@@ -24,9 +25,9 @@
 #include "common/content/registry/QcPackReference.h"
 #include "common/content/registry/QcTranslations.h"
 #include "common/content/villages/QcVillageCatalog.h"
-#include "common/content/worldgen/QcWeatherDefinition.h"
 #include "common/content/worldgen/QcWorldgenCatalog.h"
 #include "common/core/QcResult.h"
+#include "common/flight/QcFlightTrack.h"
 #include "common/handbook/QcHandbookChapter.h"
 
 #include <QDataStream>
@@ -258,6 +259,13 @@ public:
     const QList<QcEnchantmentDefinition> &enchantments() const { return m_enchantments.items(); }
     /*! Returns the enchantment named \a name, or null if there is none. */
     const QcEnchantmentDefinition *enchantment(const QString &name) const { return m_enchantments.find(name); }
+    /*! Registers the camera flight \a track (decision E-1290), replacing one of the same name; the
+        game reads the tracks of its own content, they are not synchronised. */
+    void registerFlight(QcFlightTrack track) { m_flights.set(std::move(track)); }
+    /*! Returns the camera flights in registration order. */
+    const QList<QcFlightTrack> &flights() const { return m_flights.items(); }
+    /*! Returns the camera flight named \a name, or null if there is none. */
+    const QcFlightTrack *flight(const QString &name) const { return m_flights.find(name); }
     /*! Returns the advancements of the adventure guide (decision E-923), replaced or switched off
         by name; they reach the client without the triggers of their criteria. */
     QcAdvancementCatalog &advancements() { return m_advancements; }
@@ -278,6 +286,11 @@ public:
     QcTranslations &translations() { return m_translations; }
     /*! Returns the texts of the content by language (QcTranslations). */
     const QcTranslations &translations() const { return m_translations; }
+    /*! Returns the name of the item \a id in \a language. Precondition: isValidItem(id). */
+    QString itemLabel(QcItemId id, const QString &language) const { return translations().translate(item(id).translationKey, language); }
+    /*! Returns the name of the block of state \a id in \a language. Precondition:
+        isValidBlock(id). */
+    QString blockLabel(QcBlockId id, const QString &language) const { return translations().translate(block(id).translationKey, language); }
 
     /*! Writes the content to \a stream in the wire format of the content sync message
         (QcContentSerializer::write()). */
@@ -323,6 +336,7 @@ private:
     QcNamedList<QcProjectileDefinition> m_projectiles;
     QcNamedList<QcEffectDefinition> m_effects;
     QcNamedList<QcEnchantmentDefinition> m_enchantments;
+    QcNamedList<QcFlightTrack> m_flights;
     QcLootTables m_lootTables;
     QcAdvancementCatalog m_advancements;
     QcNamedList<QcHandbookChapter> m_handbookChapters;

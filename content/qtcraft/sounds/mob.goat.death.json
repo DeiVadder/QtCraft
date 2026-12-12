@@ -1,0 +1,19 @@
+{
+    "name": "mob.goat.death",
+    "volume": 0.7,
+    "variants": 1,
+    "pitchVariation": 0.1,
+    "layers": [
+        {
+            "wave": "saw",
+            "duration": 0.9,
+            "frequency": 460,
+            "endFrequency": 260,
+            "attack": 0.02,
+            "curve": 1.3,
+            "lowpass": 1600,
+            "tremoloRate": 22,
+            "tremoloDepth": 0.45
+        }
+    ]
+}

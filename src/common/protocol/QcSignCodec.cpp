@@ -3,7 +3,7 @@
 
 // Payloads of the sign messages (QcSignMessages.h, decision E-766): a position and four lines, each
 // at most QcSignText::maxLineUnits UTF-16 units on the wire; SignText adds the colour of the text
-// (decision E-830), at most QcSignText::maxColorUnits.
+// (decision E-830), at most QcSignText::maxColorUnits, and whether it glows (decision E-1541).
 
 #include "common/protocol/QcProtocolCodec.h"
 
@@ -44,7 +44,7 @@ struct ReadSign
 void encode(QDataStream &stream, const QcMsg::SignText &m)
 {
     writeSign(stream, m.pos, m.lines);
-    stream << m.color;
+    stream << m.color << m.glowing;
 }
 
 void encode(QDataStream &stream, const QcMsg::OpenSignEditor &m)
@@ -64,11 +64,12 @@ void encode(QDataStream &stream, const QcMsg::EditSign &m)
         return qcError(sign.error());
     }
     QString color;
-    stream >> color;
+    bool glowing = false;
+    stream >> color >> glowing;
     if (color.size() > QcSignText::maxColorUnits) {
         return qcError(u"Sign colour too long"_s);
     }
-    return QcResult<QcMessage>(QcMsg::SignText{sign->pos, sign->lines, color});
+    return QcResult<QcMessage>(QcMsg::SignText{sign->pos, sign->lines, color, glowing});
 }
 
 [[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::OpenSignEditor>, QDataStream &stream)

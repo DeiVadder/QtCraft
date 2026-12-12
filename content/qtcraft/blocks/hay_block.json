@@ -3,6 +3,9 @@
     "sound": "grass",
     "hardness": 0.5,
     "tool": "hoe",
+    "surface": {
+        "fall": 0.2
+    },
     "flammable": {
         "ignite": 60,
         "burn": 20

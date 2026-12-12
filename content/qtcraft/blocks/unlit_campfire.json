@@ -26,5 +26,6 @@
         "slots": {
             "embers": "campfire_ash"
         }
-    }
+    },
+    "silkTouch": "campfire"
 }

@@ -19,7 +19,8 @@ struct QcGazeDefinition;
     away; one that \c {carries} blocks takes one now and then while calm and puts it down again
     elsewhere (actions in QcMobBrain::Context::blockActions, only when it may change the world,
     QcCreature::mayGrief: the game rule mobGriefing on, not confined, decision E-510; otherwise a
-    carried block is dropped as an item instead of put down). */
+    carried block is dropped as an item instead of put down). While no player angers it, it hunts
+    the creatures its kind \c {hunts} (a shadewalker its mites, decision E-1213). */
 class QcNeutralBrain : public QcPassiveBrain
 {
 public:
@@ -45,6 +46,8 @@ private:
                                              bool looks) const;
     // Its target while angry, nullptr when it calmed down or the target is gone.
     static const QcMobManager::PlayerView *angryAt(QcCreature &mob, const Context &context);
+    // The creature of its kind's QcMobDefinition::hunts it goes after (decision E-1213).
+    static const QcCreature *prey(QcCreature &mob, const QcMobDefinition &definition, const Context &context, bool looks);
     // Takes a block now and then while it carries none, puts it down (drops it without the game rule
     // mobGriefing) now and then while it does.
     void carry(QcCreature &mob, const QcMobDefinition &definition, const Context &context, int thinkTicks);

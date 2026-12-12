@@ -149,10 +149,7 @@ void keepClaims(QcVillage &village, QcVillager &villager, quint64 holder, const 
     }
     if (villager.work && !holds(village.workstations, villager.work, holder)) {
         villager.work.reset();
-        if (villager.experience == 0 && villager.profession != settings.unemployed) {
-            villager.profession = settings.unemployed;
-            villager.lookChanged = true;
-        }
+        villager.dropUntradedProfession(settings.unemployed);
     }
 }
 
@@ -211,10 +208,7 @@ void moveOut(QcVillages &villages, QcVillager &villager, quint64 holder, const Q
     villager.work.reset();
     villager.target.reset();
     villager.crop.reset();
-    if (villager.experience == 0 && villager.profession != settings.unemployed) {
-        villager.profession = settings.unemployed;
-        villager.lookChanged = true;
-    }
+    villager.dropUntradedProfession(settings.unemployed);
 }
 
 void moveIn(QcVillage &village, QcVillager &villager, quint64 holder, const QcVec3 &near)

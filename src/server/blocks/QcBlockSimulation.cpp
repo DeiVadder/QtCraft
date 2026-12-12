@@ -4,6 +4,7 @@
 #include "server/blocks/QcBlockSimulation.h"
 
 #include "common/blockrules/QcBlockRules.h"
+#include "common/blockrules/QcDripstoneRules.h"
 #include "common/content/registry/QcSoundKeys.h"
 #include "server/blocks/QcBlockUpdateQueue.h"
 #include "server/blocks/QcFireIgnition.h"
@@ -11,6 +12,17 @@
 #include "server/blocks/QcServerFallingBlocks.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"
+
+namespace {
+
+// Whether a hanging pointed dripstone lost its hold and falls (decision E-1517); the blocks below
+// it follow.
+bool stalactiteFalls(const QcContentRegistry &content, const QcBlockAccess &world, QcBlockPos pos, QcBlockId block)
+{
+    return QcDripstoneRules::direction(content, block) == QcBlockFace::Down && !QcBlockRules::isSupported(world, pos, block);
+}
+
+} // namespace
 
 QcBlockSimulation::QcBlockSimulation(QcServerState &state, QcServerSounds &sounds, QcBlockUpdateQueue &updates,
                                      QcServerBlocks &blocks, QcServerFallingBlocks &falling)
@@ -60,7 +72,7 @@ void QcBlockSimulation::processUpdate(QcBlockPos pos, QcBlockId block)
     } else if (const std::optional<QcBlockId> pressed = QcBlockRules::covered(m_state.world(), pos, block)) {
         // A path under a solid block becomes plain dirt (decision E-406).
         m_blocks.setAndBroadcast(pos, *pressed);
-    } else if (QcFallingBlockManager::shouldFall(m_state.world(), pos)) {
+    } else if (QcFallingBlockManager::shouldFall(m_state.world(), pos) || stalactiteFalls(content, m_state.world(), pos, block)) {
         m_falling.start(pos, block);
     } else if (QcLiquidFlow::flows(content, block)) {
         // Lava meeting water hardens at once; flowing waits for the liquid's next step.

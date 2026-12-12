@@ -2,13 +2,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "fixtures/QcTestUtil.h"
-#include "worldgen/dungeons/QcDungeonGenerator.h"
+#include "worldgen/structures/QcDungeonGenerator.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
 #include <QElapsedTimer>
 #include <QSet>
 #include <QTest>
 
+#include <algorithm>
 #include <map>
 
 using namespace Qt::StringLiterals;
@@ -50,8 +51,8 @@ private:
     static QList<QcChunkPos> chunksOf(const QcDungeonPlan &plan)
     {
         QList<QcChunkPos> chunks;
-        for (int cx = QcBlockPos{plan.minX, 0, 0}.chunk().x; cx <= QcBlockPos{plan.maxX, 0, 0}.chunk().x; ++cx) {
-            for (int cz = QcBlockPos{0, 0, plan.minZ}.chunk().z; cz <= QcBlockPos{0, 0, plan.maxZ}.chunk().z; ++cz) {
+        for (int cx = QcBlockPos{plan.bounds.minX, 0, 0}.chunk().x; cx <= QcBlockPos{plan.bounds.maxX, 0, 0}.chunk().x; ++cx) {
+            for (int cz = QcBlockPos{0, 0, plan.bounds.minZ}.chunk().z; cz <= QcBlockPos{0, 0, plan.bounds.maxZ}.chunk().z; ++cz) {
                 chunks.append({cx, cz});
             }
         }
@@ -170,7 +171,9 @@ private slots:
             for (const QcDungeonPlan::Corridor &corridor : plan->corridors) {
                 for (const QcBlockPos &feet : corridor.path) {
                     QVERIFY(!m_content->block(at(chunks, feet)).solid);
-                    QVERIFY(!m_content->block(at(chunks, feet.offset(0, 1, 0))).solid);
+                    // A cave biome may grow a big dripleaf into a corridor (decision E-1497).
+                    const QcBlockDefinition &head = m_content->block(at(chunks, feet.offset(0, 1, 0)));
+                    QVERIFY2(!head.solid || head.name == u"qtcraft:big_dripleaf"_s, qPrintable(head.name));
                 }
             }
             for (const QcPlacedBlock &placed : plan->lights) {
@@ -212,7 +215,7 @@ private slots:
                     if (carved.contains(next) || plan->inRoom(next)) {
                         continue;
                     }
-                    QVERIFY(plan->touches(next.x, next.z, next.x, next.z));
+                    QVERIFY(plan->touches({next.x, next.z, next.x, next.z}));
                     QVERIFY(chunks.contains(next.chunk()));
                     QVERIFY2(!m_content->block(at(chunks, next)).liquid, qPrintable(u"%1 %2 %3"_s.arg(next.x).arg(next.y).arg(next.z)));
                     if (next.chunk() != cell.chunk()) {
@@ -320,6 +323,12 @@ private slots:
             const int seen = counts[entry.item];
             QVERIFY2(std::abs(seen - expected) < 4.0 * std::sqrt(expected) + 5.0, qPrintable(u"%1: %2 of %3"_s.arg(entry.item).arg(seen).arg(expected)));
         }
+        // The only book is the enchanted one, at the reference's weight (decision E-1241).
+        const auto book = std::ranges::find(table->pools.constFirst().entries, u"qtcraft:book"_s, &QcLootTableDefinition::Entry::item);
+        QVERIFY(book != table->pools.constFirst().entries.cend());
+        QCOMPARE(book->weight, 10);
+        QVERIFY(book->enchant.has_value());
+        QCOMPARE(std::ranges::count(table->pools.constFirst().entries, u"qtcraft:book"_s, &QcLootTableDefinition::Entry::item), 1);
     }
 
     // Debug-relative cost of the dungeons: chunks per second with and without them (stage 38.1,

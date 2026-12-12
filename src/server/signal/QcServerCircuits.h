@@ -56,6 +56,10 @@ public:
         \a stuck for projectiles that stick (arrows), which hold it longer. A new hit replaces
         the strength and starts the time again. Returns \c false when it is no target. */
     bool hitTarget(QcBlockPos pos, int power, bool stuck);
+    /*! Lightning struck the rod at \a pos (decision E-1543): it is powered for its
+        \c {pulseTicks}, a new strike starts the time again. Returns \c false when it is no
+        rod. */
+    bool strikeRod(QcBlockPos pos);
     /*! Returns the strength of a hit at \a point (world space) on the face \a face of the block
         at \a pos: 15 in the middle, falling evenly to 1 at the edges (the larger distance along
         the face's two axes, as in the reference). */
@@ -77,6 +81,8 @@ public:
     void setEquipPlayer(QcDispenserActions::EquipPlayer equip) { m_dispensers.setEquipPlayer(std::move(equip)); }
     /*! Sets \a ignite, how a dispenser lights fire with flint and steel. */
     void setIgnite(QcDispenserActions::Ignite ignite) { m_dispensers.setIgnite(std::move(ignite)); }
+    /*! Sets \a harvest, how a dispenser harvests a hive (QcHiveHarvest::dispense). */
+    void setHarvestHive(QcDispenserActions::HarvestHive harvest) { m_dispensers.setHarvestHive(std::move(harvest)); }
     /*! Sets \a light, how a powered igniter lights its explosive (QcServerExplosions::light,
         decision E-601). */
     void setLight(QcDispenserActions::Ignite light) { m_light = std::move(light); }

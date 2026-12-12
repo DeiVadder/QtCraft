@@ -3,6 +3,8 @@
 
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
+#include "common/world/QcGeneratorVersion.h"
+
 #include <QList>
 
 #include <algorithm>
@@ -29,7 +31,8 @@ QList<int> probeLine(int from, int to)
     return line;
 }
 
-// The terrain's maps as the river pieces and deltas read them (decisions E-850, E-851).
+// The terrain's maps as the river pieces and deltas read them (decisions E-850, E-851): without the
+// river valleys, which read the pieces (decision E-1440).
 class TerrainLand final : public QcRiverField::Land
 {
 public:
@@ -39,7 +42,7 @@ public:
     }
 
     [[nodiscard]] double continentAt(int x, int z) const override { return m_terrain.continentAt(x, z); }
-    [[nodiscard]] QcTerrainClimate::Point climateAt(int x, int z) const override { return m_terrain.climateAt(x, z); }
+    [[nodiscard]] QcTerrainClimate::Point climateAt(int x, int z) const override { return m_terrain.baseClimateAt(x, z); }
     [[nodiscard]] std::optional<QcTerrainClimate::Point> dryClimateAt(int x, int z) const override
     {
         return m_terrain.dryClimateAt(x, z);
@@ -57,13 +60,41 @@ QcRiverField::Sample QcTerrainGenerator::riverAt(int x, int z) const
     if (!m_definitions.rivers || column(x, z).riverDistance >= QcRiverField::far) {
         return {};
     }
-    return m_rivers.at(x, z, climateAt(x, z));
+    return riverField().at(x, z, climateAt(x, z));
+}
+
+QcTerrainClimate::Point QcTerrainGenerator::climateAt(int x, int z) const
+{
+    const QcRiverField::Point warped = warpedAt(x, z);
+    return withValley(x, z, warped, climateMaps().at(x, z, warped.x, warped.z));
+}
+
+QcTerrainClimate::Point QcTerrainGenerator::baseClimateAt(int x, int z) const
+{
+    const QcRiverField::Point warped = warpedAt(x, z);
+    return climateMaps().at(x, z, warped.x, warped.z);
+}
+
+QcTerrainClimate::Point QcTerrainGenerator::withValley(int x, int z, QcRiverField::Point warped, QcTerrainClimate::Point climate) const
+{
+    // Up to version 3 (no valleys) the climate stays exactly as it is.
+    if (!valleys().enabled()) {
+        return climate;
+    }
+    climate.ruggedness *= 1.0 - valleys().shareAt(x, z, warped, climate, TerrainLand(*this));
+    return climate;
+}
+
+double QcTerrainGenerator::landHeightAt(int x, int z) const
+{
+    return groundAt(x, z).height;
 }
 
 std::optional<QcTerrainClimate::Point> QcTerrainGenerator::dryClimateAt(int x, int z) const
 {
     // A puddle one block deep is no outlet: a river crossing it ends on land beside it (decision E-907).
-    const Ground ground = groundAt(x, z);
+    // The land before the valleys: they read the pieces that read this (decision E-1440).
+    const Ground ground = baseGroundAt(x, z);
     return ground.height >= seaLevel() - 1 ? std::optional(ground.climate) : std::nullopt;
 }
 
@@ -75,11 +106,11 @@ bool QcTerrainGenerator::isRiverBiome(int biome) const
 QcTerrainGenerator::RiverCut QcTerrainGenerator::riverCut(int x, int z, const QcTerrainClimate::Point &climate, double height,
                                                           int biome) const
 {
-    const QcRiverField::Cut cut = m_rivers.cut(x, z, climate, height, seaLevel());
+    const QcRiverField::Cut cut = riverField().cut(x, z, climate, height, seaLevel());
     // A closed piece of a river (ending on land at both ends, decision E-851) is not built. From
     // generator version 2 on also where only the near distance lies within reach: the freezing
     // ramp reads the river there (decision E-969); the column's blocks are the same either way.
-    const bool near = cut.river.distance < QcRiverField::reach || (version() >= 2 && cut.river.nearDistance < QcRiverField::reach);
+    const bool near = cut.river.distance < QcRiverField::reach || (version() >= QcGeneratorVersion::longRivers && cut.river.nearDistance < QcRiverField::reach);
     if (near && cut.river.strength > 0.0 && !m_riverPieces.leadsOn(cut.river, TerrainLand(*this))) {
         return {height, biome, biome, false, {.value = cut.river.value}};
     }

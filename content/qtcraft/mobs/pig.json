@@ -154,7 +154,11 @@
     "drops": [
         {
             "item": "raw_porkchop",
-            "count": 2
+            "count": 1,
+            "maxCount": 3,
+            "looting": {
+                "rounded": 1
+            }
         }
     ],
     "experience": [

@@ -68,6 +68,28 @@ private slots:
         QCOMPARE(solid.description().uniformBlocks().size(), plain.description().uniformBlocks().size());
         QCOMPARE(solid.description().combinedImageSamplers().size(), plain.description().combinedImageSamplers().size());
     }
+
+    // The star shader of the End's portals and its vertex shader (block.vert with QC_PORTAL,
+    // decision E-1545) are baked for every backend the block shaders are baked for; the vertex
+    // shader hands on one output more than the plain one, at the location portal.frag reads it.
+    void portalShadersExistForEveryBackend()
+    {
+        const QShader plainVertex = baked(u"block.vert.qsb"_s);
+        const QShader vertex = baked(u"block_portal.vert.qsb"_s);
+        const QShader fragment = baked(u"portal.frag.qsb"_s);
+        QVERIFY(vertex.isValid());
+        QVERIFY(fragment.isValid());
+        QCOMPARE(vertex.stage(), QShader::VertexStage);
+        QCOMPARE(fragment.stage(), QShader::FragmentStage);
+        QCOMPARE(vertex.availableShaders(), plainVertex.availableShaders());
+        QCOMPARE(fragment.availableShaders(), baked(u"block.frag.qsb"_s).availableShaders());
+        for (const QShader::Source source : {QShader::SpirvShader, QShader::GlslShader, QShader::HlslShader, QShader::MslShader}) {
+            QVERIFY2(hasSource(vertex, source), qPrintable(QString::number(static_cast<int>(source))));
+            QVERIFY2(hasSource(fragment, source), qPrintable(QString::number(static_cast<int>(source))));
+        }
+        QCOMPARE(vertex.description().outputVariables().size(), plainVertex.description().outputVariables().size() + 1);
+        QCOMPARE(fragment.description().inputVariables().size(), vertex.description().outputVariables().size());
+    }
 };
 
 QTEST_GUILESS_MAIN(TestShaderVariants)

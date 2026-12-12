@@ -80,26 +80,9 @@ mkdir -p "$TMP_ROOT" || exit 2
 WORK=$(mktemp -d "$TMP_ROOT/qtcraft-release.XXXXXX") || exit 2
 failures=""
 
-limited() {
-    perl -e 'alarm shift; exec @ARGV or die' "$@"
-}
+. "$PROJECT_DIR/scripts/qc-limited.sh"
 
-# Stops the pipeline at once (build and packaging steps).
-abort() {
-    echo "RELEASE FAILED: $* (logs: $WORK)"
-    exit 1
-}
-
-# Records a failed check; the pipeline goes on so every problem is reported.
-problem() {
-    echo "FAIL $*"
-    failures="$failures
-$*"
-}
-
-ok() {
-    echo "ok   $*"
-}
+. "$PROJECT_DIR/scripts/release-common.sh"
 
 # Mach-O files of a bundle (executables, dylibs, framework binaries), one per line.
 macho_files() {

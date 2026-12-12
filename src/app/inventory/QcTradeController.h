@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/gameplay/QcItemStack.h"
+#include "common/inventory/QcItemStack.h"
 
 #include <QObject>
 #include <QString>
@@ -28,8 +28,8 @@ class QcTradeController : public QObject
     Q_PROPERTY(int level READ level NOTIFY changed FINAL)
     // The share of the way to the next level (0..1); 1 at the highest level.
     Q_PROPERTY(double levelProgress READ levelProgress NOTIFY changed FINAL)
-    // One map per offer: costs (a list of {icon, count, label}), result ({icon, count, label}),
-    // uses, maxUses, soldOut, affordable.
+    // One map per offer: costs (a list of {icon, count, label, tooltip, enchantments, curseLines,
+    // glint}), result (the same), uses, maxUses, soldOut, affordable.
     Q_PROPERTY(QVariantList offers READ offers NOTIFY changed FINAL)
     Q_PROPERTY(int selected READ selected WRITE select NOTIFY changed FINAL)
     // The handbook page of the villager (the screen's handbook button).
@@ -64,6 +64,8 @@ signals:
 
 private:
     QVariantMap stackMap(const QcItemStack &stack) const;
+    // Selects the offer at `index`, kept within the offers; whether the selection changed.
+    bool setSelected(int index);
 
     const QcSessionParts &m_parts;
     const QcSettingsController &m_settings;

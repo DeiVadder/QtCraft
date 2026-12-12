@@ -1,0 +1,17 @@
+{
+    "name": "fire_protection",
+    "effect": "fire_protection",
+    "maxLevel": 4,
+    "weight": 5,
+    "items": [
+        "armour"
+    ],
+    "conflicts": [
+        "protection",
+        "blast_protection",
+        "projectile_protection"
+    ],
+    "minPower": 10,
+    "powerPerLevel": 8,
+    "powerSpread": 8
+}

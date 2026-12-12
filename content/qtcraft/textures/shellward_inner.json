@@ -1,0 +1,8 @@
+{
+    "name": "shellward_inner",
+    "pattern": "speckle",
+    "primary": "#d6cfb4",
+    "secondary": "#b8ad8c",
+    "variation": 0.06,
+    "seed": 9306
+}

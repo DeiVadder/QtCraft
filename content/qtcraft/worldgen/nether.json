@@ -198,7 +198,32 @@
             ],
             "scale": 17,
             "threshold": 0.3,
-            "height": 16
+            "height": 16,
+            "lastVersion": 1
+        }
+    ],
+    "columns": [
+        {
+            "block": "basalt",
+            "biomes": [
+                "basalt_deltas"
+            ],
+            "count": 4,
+            "minReach": 1,
+            "maxReach": 1,
+            "minHeight": 1,
+            "maxHeight": 4
+        },
+        {
+            "block": "basalt",
+            "biomes": [
+                "basalt_deltas"
+            ],
+            "count": 2,
+            "minReach": 2,
+            "maxReach": 3,
+            "minHeight": 5,
+            "maxHeight": 10
         }
     ],
     "pools": [

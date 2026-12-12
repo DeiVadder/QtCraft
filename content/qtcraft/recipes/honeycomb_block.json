@@ -1,0 +1,14 @@
+{
+    "name": "honeycomb_block",
+    "type": "shaped",
+    "pattern": [
+        "##",
+        "##"
+    ],
+    "key": {
+        "#": "honeycomb"
+    },
+    "result": {
+        "item": "honeycomb_block"
+    }
+}

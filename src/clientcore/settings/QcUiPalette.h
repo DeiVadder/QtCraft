@@ -76,6 +76,10 @@ enum class Role {
     Air,
     Flame, // the flame of a burning furnace
     FlameCore, // the core of that flame
+    /*! The rim of ice around the view of a player freezing in powder snow (decision E-1505). */
+    Frost,
+    /*! The dark around the lens of a spyglass looked through (decision E-1529). */
+    Lens,
     DurabilityGood, // durability bar of a tool in good shape
     DurabilityLow, // durability bar of a worn tool
     DurabilityBad, // durability bar of a tool about to break

@@ -5,7 +5,7 @@
 
 #include "server/blockentities/QcBlockEntities.h"
 #include "server/hanging/QcHangingManager.h"
-#include "server/minecarts/QcMinecartManager.h"
+#include "server/vehicles/QcMinecartManager.h"
 
 #include <cmath>
 

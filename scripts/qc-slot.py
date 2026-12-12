@@ -7,7 +7,11 @@
 A small daemon hands out slots per kind of work and blocks the caller until its slot is granted, so
 nobody polls lock files. The first client starts the daemon when none runs (one instance per slot
 directory; Unix socket, log and pid file in ~/.cache/qtcraft, QC_SLOT_DIR overrides; it ends by
-itself after QC_SLOT_IDLE seconds without work, default 900).
+itself after QC_SLOT_IDLE seconds without work, default 900). It also runs natively on Windows
+(E-1206): loopback TCP with the port in qc-slot.port, an emulated load average, a process group for
+the command; everything that differs lives in scripts/qc_slot_platform.py. There the command after
+-- starts as subprocess starts it (CreateProcess: an .exe on PATH or a full path); a .cmd/.bat
+script runs as `-- cmd /c build.cmd <args>`, a shell script as `-- sh -c '...'` (Git Bash).
 
 Usage:
   scripts/qc-slot.py run --kind <kind> --who <label> [--jobs n] [--min-jobs n] [--timeout s] -- <command> ...
@@ -86,7 +90,6 @@ Exit codes: the command's (run), 0 granted, 1 timeout, 2 usage, 211 broker unava
 """
 
 import argparse
-import fcntl
 import json
 import math
 import os
@@ -100,6 +103,9 @@ import sys
 import threading
 import time
 from collections import deque
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import qc_slot_platform as slot_platform  # noqa: E402 - lies next to this script
 
 HEAVY = ("tsan", "asan", "verify")
 COUNTED = HEAVY + ("build", "test")
@@ -117,12 +123,14 @@ LONG_MIN = 4
 # Outside the range of signal deaths (128 + n) and unused by verify.sh and bench-ab.sh, so the shell
 # wrappers never mistake an exit code of the script they ran under the broker for "no broker".
 EXIT_UNAVAILABLE = 211
-SOCKET_PATH_MAX = 103
+SOCKET_PATH_MAX = slot_platform.SOCKET_PATH_MAX
 BENCH_HOLD_MAX = 1800
 # Seconds between two kernel updates of the load average.
-LOADAVG_PERIOD = 5.0
+LOADAVG_PERIOD = slot_platform.LOADAVG_PERIOD
 # Seconds between two load samples; must stay well below LOADAVG_PERIOD.
 LOAD_SAMPLE_SECONDS = 1.0
+# Seconds a Windows client has to introduce itself with the token (Server.introduced).
+HELLO_SECONDS = 5.0
 VERSION = 4
 # Kinds that may backfill while a benchmark waits (E-847); light never waits for a waiting bench.
 BACKFILL_KINDS = ("build", "test")
@@ -137,7 +145,7 @@ HISTORY_LOG_TAIL = 2_000_000
 
 
 def slot_dir():
-    return os.environ.get("QC_SLOT_DIR") or os.path.join(os.path.expanduser("~"), ".cache", "qtcraft")
+    return os.environ.get("QC_SLOT_DIR") or os.path.join(slot_platform.home(), ".cache", "qtcraft")
 
 
 def number(name, default):
@@ -161,13 +169,7 @@ def default_wish(kind, cores):
 
 
 def pid_alive(pid):
-    try:
-        os.kill(pid, 0)
-    except ProcessLookupError:
-        return False
-    except PermissionError:
-        return True
-    return True
+    return slot_platform.pid_alive(pid)
 
 
 def fake_load():
@@ -185,14 +187,15 @@ def fake_load():
 def machine_load():
     """The 1-min load average (or the fake load of the tests)."""
     fake = fake_load()
-    return fake if fake is not None else os.getloadavg()[0]
+    return fake if fake is not None else slot_platform.getloadavg()[0]
 
 
 def runnable_estimate(previous, current, elapsed):
     """Runnable threads the kernel counted, from two 1-min load averages seen `elapsed` seconds apart.
 
-    macOS and Linux update the average every 5 s as L = L * e + n * (1 - e) with e = exp(-5/60);
-    solving for n gives the number of runnable threads now, without the minute of lag of the average.
+    macOS and Linux update the average every 5 s as L = L * e + n * (1 - e) with e = exp(-5/60) (the
+    Windows emulation of qc_slot_platform.py the same way); solving for n gives the number of runnable
+    threads now, without the minute of lag of the average.
     """
     steps = max(1, round(elapsed / LOADAVG_PERIOD))
     decay = math.exp(-steps * LOADAVG_PERIOD / 60)
@@ -210,7 +213,7 @@ class LoadMonitor:
     (QC_SLOT_FAKE_LOAD of the tests) the source is the short-term load itself.
     """
 
-    def __init__(self, window, source=os.getloadavg, clock=time.monotonic, direct=False):
+    def __init__(self, window, source=slot_platform.getloadavg, clock=time.monotonic, direct=False):
         self.window = window
         self.source = source
         self.clock = clock
@@ -1078,24 +1081,24 @@ def peer_closed(sock):
 
 
 def lock_within(handle, seconds):
-    """Takes the exclusive flock of the pid file, waiting a little for a broker that is ending."""
+    """Takes the exclusive lock of the pid file, waiting a little for a broker that is ending."""
     deadline = time.time() + seconds
     while True:
-        try:
-            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if slot_platform.try_lock(handle):
             return True
-        except OSError:
-            if time.time() >= deadline:
-                return False
-            time.sleep(0.1)
+        if time.time() >= deadline:
+            return False
+        time.sleep(0.1)
 
 
 class Server:
-    """Accepts clients on the Unix socket, one thread per connection."""
+    """Accepts clients on the Unix socket (Windows: loopback TCP), one thread per connection."""
 
     def __init__(self, directory):
         self.dir = directory
-        self.socket_path = os.path.join(directory, "qc-slot.sock")
+        self.socket_path = os.path.join(directory, slot_platform.ENDPOINT_NAME)
+        # Token a Windows client sends first (qc_slot_platform.connect); None on POSIX.
+        self.token = None
         self.log_lock = threading.Lock()
         self.log_path = os.path.join(directory, "qc-slot.log")
         self.broker = Broker(directory, self.log)
@@ -1109,7 +1112,7 @@ class Server:
     def rotate_log(self):
         try:
             if os.path.getsize(self.log_path) > 1_000_000:
-                os.replace(self.log_path, self.log_path + ".1")
+                slot_platform.replace_log(self.log_path, self.log_path + ".1")
         except OSError:
             pass
 
@@ -1123,6 +1126,9 @@ class Server:
         pid_file.write(f"{os.getpid()}\n")
         pid_file.flush()
         self.rotate_log()
+        # The first reading of the load measures for a while on Windows: here, not in schedule() under
+        # the broker's lock.
+        machine_load()
         listener = self.listen()
         if listener is None:
             message = f"socket path longer than {SOCKET_PATH_MAX} bytes: {self.socket_path}; set QC_SLOT_DIR to a shorter folder"
@@ -1130,31 +1136,30 @@ class Server:
             print("qc-slot: " + message, file=sys.stderr)
             return 2
         self.log(f"broker pid {os.getpid()} started: cores={self.broker.cores} budget={self.broker.budget} "
-                 f"bench_load={self.broker.bench_load:g} load_limit={self.broker.load_limit:g}")
+                 f"bench_load={self.broker.bench_load:g} load_limit={self.broker.load_limit:g}"
+                 + slot_platform.start_note())
         threading.Thread(target=self.ticker, daemon=True).start()
         threading.Thread(target=self.sampler, daemon=True).start()
         listener.settimeout(0.25)
         while not self.broker.stopping:
             try:
-                conn, _ = listener.accept()
+                conn, address = listener.accept()
             except socket.timeout:
+                continue
+            if not slot_platform.local_peer(address):
+                conn.close()
                 continue
             conn.settimeout(None)
             threading.Thread(target=self.handle, args=(conn,), daemon=True).start()
         listener.close()
-        os.unlink(self.socket_path)
+        slot_platform.remove_endpoint(self.socket_path)
         self.log("broker ended")
         return 0
 
     def listen(self):
-        if len(self.socket_path.encode()) > SOCKET_PATH_MAX:
+        if slot_platform.path_too_long(self.socket_path):
             return None
-        if os.path.exists(self.socket_path):
-            os.unlink(self.socket_path)
-        listener = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-        listener.bind(self.socket_path)
-        os.chmod(self.socket_path, 0o600)
-        listener.listen(64)
+        listener, self.token = slot_platform.listen(self.socket_path)
         return listener
 
     def ticker(self):
@@ -1174,6 +1179,9 @@ class Server:
             time.sleep(min(LOAD_SAMPLE_SECONDS, self.broker.tick_seconds))
             try:
                 self.broker.monitor.sample()
+                problem = slot_platform.load_problem()
+                if problem:
+                    self.log(problem)
             except Exception as error:  # noqa: BLE001 - sampling must survive any single failure
                 try:
                     self.log(f"load sample failed: {error!r}")
@@ -1185,12 +1193,26 @@ class Server:
             self.broker.connections += 1
         try:
             with conn:
-                self.dispatch(conn, LineReader(conn))
+                reader = LineReader(conn)
+                if self.introduced(conn, reader):
+                    self.dispatch(conn, reader)
         except OSError:
             pass
         finally:
             with self.broker.cond:
                 self.broker.connections -= 1
+
+    def introduced(self, conn, reader):
+        """Whether the connection may talk to the broker: always on POSIX; on Windows once its first
+        line carries the token, read within HELLO_SECONDS (a silent connection must not hold a thread
+        and keep the broker from ending when idle)."""
+        if self.token is None:
+            return True
+        conn.settimeout(HELLO_SECONDS)
+        if not slot_platform.introduced(reader.read(), self.token):
+            return False
+        conn.settimeout(None)
+        return True
 
     def dispatch(self, conn, reader):
         request = reader.read() or {}
@@ -1296,33 +1318,35 @@ class Server:
 # ---- client ----
 
 def socket_path():
-    return os.path.join(slot_dir(), "qc-slot.sock")
+    """The broker's endpoint: its Unix socket, on Windows its port file."""
+    return os.path.join(slot_dir(), slot_platform.ENDPOINT_NAME)
 
 
 def try_connect():
-    sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-    try:
-        sock.connect(socket_path())
-        return sock
-    except OSError:
-        sock.close()
-        return None
+    return slot_platform.connect(socket_path())
 
 
 def start_daemon():
     directory = slot_dir()
     os.makedirs(directory, exist_ok=True)
+    options = slot_platform.daemon_options()
     with open(os.path.join(directory, "qc-slot.log"), "a", encoding="utf-8") as log:
-        subprocess.Popen([sys.executable, os.path.abspath(__file__), "serve"], cwd=directory,
-                         stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True,
-                         close_fds=True)
+        for index, extra in enumerate(options):
+            try:
+                subprocess.Popen([sys.executable, os.path.abspath(__file__), "serve"], cwd=directory,
+                                 stdin=subprocess.DEVNULL, stdout=log, stderr=log, close_fds=True, **extra)
+                return
+            except OSError:
+                # Windows: the caller's job object may forbid the breakaway; the next options do without.
+                if index == len(options) - 1:
+                    raise
 
 
 def connect(autostart=True):
     """A connection to the broker, starting it when needed; None when disabled or unreachable."""
     if os.environ.get("QC_SLOT", "1") == "0":
         return None
-    if len(socket_path().encode()) > SOCKET_PATH_MAX:
+    if slot_platform.path_too_long(socket_path()):
         print(f"qc-slot: socket path longer than {SOCKET_PATH_MAX} bytes ({socket_path()}); "
               "set QC_SLOT_DIR to a shorter folder", file=sys.stderr)
         return None
@@ -1459,10 +1483,12 @@ def take_fallback_bench_lock(who):
 
 def drop_fallback_bench_lock(path, owner):
     try:
+        # Closed before it goes: Windows does not delete an open file.
         with open(os.path.join(path, "owner"), encoding="utf-8") as handle:
-            if handle.read().strip() == owner:
-                os.remove(os.path.join(path, "owner"))
-                os.rmdir(path)
+            ours = handle.read().strip() == owner
+        if ours:
+            os.remove(os.path.join(path, "owner"))
+            os.rmdir(path)
     except OSError:
         pass
 
@@ -1490,7 +1516,7 @@ def fresh_log_path(who):
     """A log path no other run uses: <QC_LOG_DIR or $TMPDIR/qtcraft-logs>/<checkout>/<who>-<time>-<pid>.log
     (folder created). The checkout folder keeps worktrees apart, time and pid keep runs apart. None
     (with a message) when the folder cannot be created."""
-    root = os.environ.get("QC_LOG_DIR") or os.path.join(os.environ.get("TMPDIR") or "/tmp", "qtcraft-logs")
+    root = os.environ.get("QC_LOG_DIR") or os.path.join(os.environ.get("TMPDIR") or slot_platform.temp_root(), "qtcraft-logs")
     folder = os.path.join(root, checkout_name())
     try:
         os.makedirs(folder, exist_ok=True)
@@ -1518,53 +1544,76 @@ def run_child(command, env, started=None, log=None):
     The handlers are in place before the command starts; a signal that arrives before it exists is
     passed on right after the start, so no signal leaves the command behind as an orphan. started(pid)
     is called once the command runs. With a log (binary file) the command's stdout and stderr go
-    through a pipe to our stdout and to the log.
+    through a pipe to our stdout and to the log (copied by a thread, so the signal handlers run while
+    the main thread waits). On Windows the command gets its own process group, and INT and BREAK
+    (Ctrl+C, Ctrl+Break) reach it as Ctrl+Break; a second one ends its whole process tree
+    (qc_slot_platform.Forwarder).
     """
     child = None
     pending = []
+    forwarder = slot_platform.Forwarder()
 
     def forward(signum, _frame):
         if child is None:
             pending.append(signum)
         else:
-            child.send_signal(signum)
+            forwarder.forward(child, signum)
 
-    for signum in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+    for signum in slot_platform.forwarded_signals():
         signal.signal(signum, forward)
     output = {"stdout": subprocess.PIPE, "stderr": subprocess.STDOUT} if log else {}
     try:
-        child = subprocess.Popen(command, env=env, **output)
+        child = subprocess.Popen(command, env=env, **output, **slot_platform.child_options())
     except OSError as error:
         print(f"qc-slot: cannot run {command[0]}: {error}", file=sys.stderr)
         return 127
     for signum in pending:
-        child.send_signal(signum)
+        forwarder.forward(child, signum)
     if started:
         started(child.pid)
-    if log:
-        copy_output(child.stdout, log)
-    code = child.wait()
+    copier = threading.Thread(target=copy_output, args=(child.stdout, log), daemon=True) if log else None
+    if copier:
+        copier.start()
+    code = slot_platform.wait(child)
+    if copier:
+        copier.join()
     return code if code >= 0 else 128 - code
 
 
 def copy_output(pipe, log):
     """Copies the pipe to our stdout and the log until it closes; interrupted reads (a forwarded
-    signal) go on."""
-    while True:
-        try:
-            chunk = os.read(pipe.fileno(), 65536)
-        except InterruptedError:
-            continue
-        if not chunk:
-            break
+    signal) go on. A log that cannot be written (disk full, drive gone) is dropped with one warning,
+    and the pipe is still drained to stdout, so the command never blocks on it."""
+    try:
+        while True:
+            try:
+                chunk = os.read(pipe.fileno(), 65536)
+            except InterruptedError:
+                continue
+            if not chunk:
+                break
+            log = write_log(log, chunk)
+            try:
+                sys.stdout.buffer.write(chunk)
+                sys.stdout.buffer.flush()
+            except (BrokenPipeError, ValueError):
+                pass
+    finally:
+        pipe.close()
+
+
+def write_log(log, chunk):
+    """Writes the chunk to the log; returns the log, or None from the first failure on (warned once)."""
+    if log is None:
+        return None
+    try:
         log.write(chunk)
         log.flush()
-        try:
-            sys.stdout.buffer.write(chunk)
-            sys.stdout.buffer.flush()
-        except (BrokenPipeError, ValueError):
-            pass
-    pipe.close()
+        return log
+    except OSError as error:
+        print(f"qc-slot: WARNING: cannot write the log any more ({error}); the output goes on to stdout only",
+              file=sys.stderr)
+        return None
 
 
 class RunLease:
@@ -1920,6 +1969,7 @@ def parse(argv):
 
 
 def main(argv):
+    slot_platform.utf8_output()
     args = parse(argv)
     if args.op == "serve":
         return Server(slot_dir()).run()

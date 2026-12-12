@@ -1,0 +1,23 @@
+{
+    "name": "end_gateway",
+    "sound": "glass",
+    "render": "translucent",
+    "opaque": false,
+    "solid": false,
+    "lightOpacity": 0,
+    "light": 15,
+    "hardness": -1,
+    "blastResistance": 3600000.0,
+    "drops": [],
+    "item": false,
+    "gateway": {
+        "frame": "bedrock",
+        "island": "end_stone"
+    },
+    "signal": {
+        "movable": "immovable"
+    },
+    "textures": {
+        "all": "end_portal"
+    }
+}

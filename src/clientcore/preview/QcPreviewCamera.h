@@ -4,7 +4,7 @@
 #pragma once
 
 #include "clientcore/camera/QcCamera.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 
 /*! \brief View of the character preview: the figure stands at the origin and turns on the spot
     (dragging turns it), the camera looks at it from +Z along -Z and zooms from the whole body to
@@ -52,6 +52,9 @@ public:
     void drag(double pixels);
     /*! Wheel turned by \a angleDelta (120 per notch, positive away from the user): zooms in. */
     void wheel(int angleDelta);
+    /*! Returns the zoom after the wheel turned by \a angleDelta (as wheel()), before setZoom()
+        clamps it. */
+    [[nodiscard]] double wheelZoom(int angleDelta) const;
     /*! Shows the figure straight from \a side (front or behind), keeping the zoom. */
     void show(Side side);
     /*! Returns the side of the figure that faces the camera (front while turned less than 90

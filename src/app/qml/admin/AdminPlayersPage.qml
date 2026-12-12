@@ -88,18 +88,14 @@ SettingsPage {
                             visible: !row.own
                             kind: GameButton.Destructive
                             text: qsTr("Kick …")
-                            onClicked: page.dialog.ask(qsTr("Kick %1").arg(row.modelData.name),
-                                                    qsTr("%1 leaves the server now and may join again.").arg(row.modelData.name),
-                                                    qsTr("Kick"), true, reason => page.admin.kick(row.modelData.name, reason))
+                            onClicked: page.dialog.kick(page.admin, row.modelData.name)
                         }
                         GameButton {
                             objectName: "adminBan" + row.index
                             visible: !row.own
                             kind: GameButton.Destructive
                             text: qsTr("Ban …")
-                            onClicked: page.dialog.ask(qsTr("Ban %1").arg(row.modelData.name),
-                                                    qsTr("%1 leaves the server now and may not join again until unbanned on the Lists page.").arg(row.modelData.name),
-                                                    qsTr("Ban"), true, reason => page.admin.ban(row.modelData.name, reason))
+                            onClicked: page.dialog.ban(page.admin, row.modelData.name)
                         }
                     }
                 ]

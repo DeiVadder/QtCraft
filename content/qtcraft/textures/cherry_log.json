@@ -1,0 +1,8 @@
+{
+    "name": "cherry_log",
+    "pattern": "log_side",
+    "primary": "#3d2129",
+    "secondary": "#2a161d",
+    "variation": 0.1,
+    "seed": 15001
+}

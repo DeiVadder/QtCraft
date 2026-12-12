@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "server/storage/QcEntityRecords.h"
+#include "server/records/QcEntityRecords.h"
 #include "vehicles/QcBoatFixture.h"
 
 #include <QTemporaryDir>

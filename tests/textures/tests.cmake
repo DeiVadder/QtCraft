@@ -8,17 +8,23 @@
 qc_add_test(test_texture_synthesizer SOURCES textures/test_texture_synthesizer.cpp LIBRARIES qc_clientcore)
 # Creature textures (decision E-880): the cow's patches, opaque body textures of every creature.
 qc_add_test(test_mob_textures SOURCES textures/test_mob_textures.cpp LIBRARIES qc_base_content qc_clientcore)
-qc_add_test(test_texture_packs SOURCES textures/test_texture_packs.cpp LIBRARIES qc_clientcore)
-qc_add_test(test_texture_atlas SOURCES textures/test_texture_atlas.cpp LIBRARIES qc_base_content qc_clientcore Qt::Concurrent)
+qc_add_test(test_texture_packs SOURCES textures/test_texture_packs.cpp fixtures/QcTestImages.h LIBRARIES qc_clientcore)
+qc_add_test(test_texture_atlas SOURCES textures/test_texture_atlas.cpp fixtures/QcTestImages.h LIBRARIES qc_base_content qc_clientcore Qt::Concurrent)
 # Outlines of enlarged cut-out textures (decision E-1000): straight blades, the sword's guard.
 qc_add_test(test_texture_outline SOURCES textures/test_texture_outline.cpp LIBRARIES qc_clientcore)
 # The relief patterns (decision E-1043): tiling fields, painting at each resolution, Nether materials.
 qc_add_test(test_texture_relief SOURCES textures/test_texture_relief.cpp LIBRARIES qc_base_content qc_clientcore TIMEOUT 150)
+# Own icons instead of the lump (decisions E-1455 to E-1457): outlined shapes, no lump in the base content.
+qc_add_test(test_item_icon_patterns SOURCES textures/test_item_icon_patterns.cpp LIBRARIES qc_base_content qc_clientcore)
 # The base content's 16 x 16 textures stay byte for byte (decision E-1000): one hash per platform.
 qc_add_test(test_texture_base_hash SOURCES textures/test_texture_base_hash.cpp LIBRARIES qc_base_content qc_clientcore)
+# HD looks and materials of every block and item texture (decisions E-1575 to E-1578), with the list
+# of old gaps and exceptions; QC_TEXTURE_SHEETS=<dir> writes contact sheets for sign-off.
+qc_add_test(test_texture_variants SOURCES textures/test_texture_variants.cpp LIBRARIES qc_base_content qc_clientcore)
+target_compile_definitions(test_texture_variants PRIVATE QTCRAFT_TEXTURE_VARIANTS="${CMAKE_CURRENT_SOURCE_DIR}/data/texture-variants.json")
 # Animated textures (decision E-878): frames by time, definitions, pack strips, frames in the atlas.
-qc_add_test(test_texture_animation SOURCES textures/test_texture_animation.cpp LIBRARIES qc_base_content qc_clientcore)
-qc_add_test(test_atlas_fill SOURCES textures/test_atlas_fill.cpp LIBRARIES qc_base_content qc_clientcore)
+qc_add_test(test_texture_animation SOURCES textures/test_texture_animation.cpp fixtures/QcTestImages.h LIBRARIES qc_base_content qc_clientcore)
+qc_add_test(test_atlas_fill SOURCES textures/test_atlas_fill.cpp fixtures/QcTestImages.h LIBRARIES qc_base_content qc_clientcore)
 # Icons of blocks of several cells (decision E-885): the bed with both halves.
 qc_add_test(test_block_icons SOURCES textures/test_block_icons.cpp LIBRARIES qc_base_content qc_clientcore)
 # The settings' texture pack controller at model level (decision E-301), from the app's library.

@@ -1,0 +1,16 @@
+{
+    "name": "mending",
+    "effect": "mending",
+    "maxLevel": 1,
+    "weight": 2,
+    "items": [
+        "durable"
+    ],
+    "treasure": true,
+    "conflicts": [
+        "infinity"
+    ],
+    "minPower": 25,
+    "powerPerLevel": 25,
+    "powerSpread": 50
+}

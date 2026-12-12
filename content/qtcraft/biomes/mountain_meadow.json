@@ -1,0 +1,72 @@
+{
+    "name": "mountain_meadow",
+    "icon": "oxeye_daisy",
+    "mapColour": "#8fd16f",
+    "firstVersion": 4,
+    "temperature": 0.55,
+    "humidity": 0.5,
+    "ruggedness": 0.82,
+    "baseHeight": 104,
+    "heightVariation": 8,
+    "surface": "grass_block",
+    "villages": true,
+    "subsurface": "dirt",
+    "underwater": "gravel",
+    "beach": "gravel",
+    "steep": "stone",
+    "steepSlope": 4,
+    "beeNests": 1.0,
+    "features": [
+        {
+            "feature": "oak_tree",
+            "density": 5e-05
+        },
+        {
+            "feature": "birch_tree",
+            "density": 5e-05
+        }
+    ],
+    "vegetation": {
+        "grass": {
+            "density": 0.6,
+            "patchSize": 24,
+            "plants": [
+                {
+                    "block": "tall_grass",
+                    "weight": 1
+                }
+            ]
+        },
+        "flowers": {
+            "density": 0.12,
+            "patchSize": 10,
+            "plants": [
+                {
+                    "block": "dandelion",
+                    "weight": 1
+                },
+                {
+                    "block": "poppy",
+                    "weight": 1
+                },
+                {
+                    "block": "allium",
+                    "weight": 1
+                },
+                {
+                    "block": "cornflower",
+                    "weight": 1
+                },
+                {
+                    "block": "oxeye_daisy",
+                    "weight": 1
+                }
+            ],
+            "patches": {
+                "chance": 0.4,
+                "tries": 64,
+                "radius": 6
+            }
+        }
+    }
+}

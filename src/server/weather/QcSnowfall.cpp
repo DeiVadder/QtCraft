@@ -11,6 +11,8 @@
 
 #include <cmath>
 
+using namespace Qt::StringLiterals;
+
 QcSnowfall::QcSnowfall(QcServerState &state, QcServerBlocks &blocks, const QcServerWeather &weather)
     : m_state(state)
     , m_blocks(blocks)
@@ -57,6 +59,9 @@ bool QcSnowfall::settle(int x, int z, QcBlockId layer)
     const QcServerWorld &world = m_state.world();
     const std::optional<QcBlockId> ground = world.blockAt({x, top, z});
     const QcContentRegistry &content = m_state.content();
+    if (ground && content.isValidBlock(*ground) && fillCauldron({x, top, z}, *ground)) {
+        return false;
+    }
     if (world.blockAt(pos) != qcAirBlockId || !ground || !content.isValidBlock(*ground) || !content.state(*ground).opaque
         || !QcBlockRules::isSupported(world, pos, layer)) {
         return false;
@@ -64,4 +69,28 @@ bool QcSnowfall::settle(int x, int z, QcBlockId layer)
 
     m_blocks.setAndBroadcast(pos, layer);
     return world.blockAt(pos) == layer;
+}
+
+bool QcSnowfall::fillCauldron(QcBlockPos pos, QcBlockId block)
+{
+    const QcContentRegistry &content = m_state.content();
+    const QcBlockDefinition &definition = content.block(block);
+    const QcCauldronDefinition &cauldron = definition.cauldron;
+    const QcBlockProperty *levels = definition.property(u"level"_s);
+    if (!levels || (cauldron.snow.isEmpty() && cauldron.empty.isEmpty())) {
+        return false;
+    }
+
+    // An empty cauldron becomes one of powder snow at its first level, one of powder snow grows.
+    const qsizetype level = levels->values.indexOf(content.property(block, u"level"_s));
+    std::optional<QcBlockId> next;
+    if (!cauldron.empty.isEmpty() && level >= 0 && level + 1 < levels->values.size()) {
+        next = content.withProperty(block, u"level"_s, levels->values[level + 1]);
+    } else if (!cauldron.snow.isEmpty() && level == 0) {
+        next = content.blockId(cauldron.snow);
+    }
+    if (next && m_state.random().generateDouble() < cauldronChance) {
+        m_blocks.setAndBroadcast(pos, *next);
+    }
+    return true;
 }

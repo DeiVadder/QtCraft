@@ -1,0 +1,25 @@
+{
+    "name": "enchanting",
+    "order": 92,
+    "icon": "enchanted_book",
+    "sections": [
+        "table",
+        "tools",
+        "combat",
+        "bow",
+        "armour",
+        "curses",
+        "grindstone"
+    ],
+    "tables": [
+        "enchantments"
+    ],
+    "related": [
+        "enchanting_table",
+        "bookshelf",
+        "lapis_lazuli",
+        "enchanted_book",
+        "anvil",
+        "grindstone"
+    ]
+}

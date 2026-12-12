@@ -1,0 +1,11 @@
+{
+    "name": "shade_dragon_horn",
+    "pattern": "speckle",
+    "primary": "#5b5a63",
+    "secondary": "#42414a",
+    "variation": 0.1,
+    "seed": 9115,
+    "hd": {
+        "pattern": "peeled_fibre"
+    }
+}

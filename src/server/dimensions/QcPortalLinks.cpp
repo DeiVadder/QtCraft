@@ -4,6 +4,7 @@
 #include "server/dimensions/QcPortalLinks.h"
 
 #include "common/core/QcWorldConstants.h"
+#include "common/physics/QcPhysics.h"
 #include "server/blocks/QcServerBlocks.h"
 #include "server/chunks/QcChunkStreaming.h"
 #include "server/core/QcServerLogging.h"
@@ -169,7 +170,9 @@ std::optional<QcPortalLinks::Destination> QcPortalLinks::destination(const QcPor
     if (!outward && here != portal.to) {
         return std::nullopt;
     }
-    if (!outward && portal.back == QcPortalDefinition::Back::Spawn) {
+    // A player going to where he respawns is QcServerPortals' (decision E-1264); anything else goes
+    // to the world spawn.
+    if (!outward && portal.back != QcPortalDefinition::Back::Linked) {
         QcServerDimension &home = m_state.spawnDimension();
         const QcServerState::Scope scope(m_state, home);
         return Destination{&home, m_state.spawnPoint().position()};
@@ -297,8 +300,8 @@ bool QcPortalLinks::light(const QcPortalDefinition &portal, const QcPortalFrame 
 
 void QcPortalLinks::loadAround(const QcVec3 &point, int radius)
 {
-    const QcChunkPos low = QcChunkStreaming::chunkOf(point - QcVec3{static_cast<double>(radius), 0.0, static_cast<double>(radius)});
-    const QcChunkPos high = QcChunkStreaming::chunkOf(point + QcVec3{static_cast<double>(radius), 0.0, static_cast<double>(radius)});
+    const QcChunkPos low = QcPhysics::chunkContaining(point - QcVec3{static_cast<double>(radius), 0.0, static_cast<double>(radius)});
+    const QcChunkPos high = QcPhysics::chunkContaining(point + QcVec3{static_cast<double>(radius), 0.0, static_cast<double>(radius)});
     for (int x = low.x; x <= high.x; ++x) {
         for (int z = low.z; z <= high.z; ++z) {
             m_state.world().loadChunk({x, z});

@@ -1,0 +1,15 @@
+{
+    "name": "deepslate_tiles",
+    "type": "shaped",
+    "pattern": [
+        "##",
+        "##"
+    ],
+    "key": {
+        "#": "deepslate_bricks"
+    },
+    "result": {
+        "item": "deepslate_tiles",
+        "count": 4
+    }
+}

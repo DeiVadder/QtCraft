@@ -9,15 +9,18 @@
 #include "server/core/QcServerState.h"
 #include "server/gameplay/QcPlayerHealth.h"
 #include "server/gameplay/QcServerCombat.h"
+#include "server/signal/QcServerCircuits.h"
 
 #include <algorithm>
 #include <cmath>
 
-QcLightningStrike::QcLightningStrike(QcServerState &state, QcServerSounds &sounds, QcPlayerHealth &health, QcFireIgnition &ignition)
+QcLightningStrike::QcLightningStrike(QcServerState &state, QcServerSounds &sounds, QcPlayerHealth &health, QcFireIgnition &ignition,
+                                     QcServerCircuits &circuits)
     : m_state(state)
     , m_sounds(sounds)
     , m_health(health)
     , m_ignition(ignition)
+    , m_circuits(circuits)
 {
 }
 
@@ -26,6 +29,9 @@ void QcLightningStrike::strike(QcBlockPos pos)
     ++m_numbers.strikes;
     hitPlayers(pos);
     hitCreatures(pos);
+    if (m_circuits.strikeRod(pos.offset(0, -1, 0))) {
+        ++m_numbers.rodsStruck;
+    }
     m_numbers.fires += static_cast<quint64>(m_ignition.lightning(pos, m_state.content().weather().lightning.sparks));
 }
 

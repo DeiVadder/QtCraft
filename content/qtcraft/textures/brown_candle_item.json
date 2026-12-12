@@ -1,0 +1,33 @@
+{
+    "name": "brown_candle_item",
+    "pattern": "icon",
+    "primary": "#74482a",
+    "variation": 0.0,
+    "seed": 15481,
+    "palette": {
+        "P": "#74482a",
+        "L": "#9c7052",
+        "K": "#4e301a",
+        "W": "#3a3028",
+        "F": "#f0a030",
+        "Y": "#fff0a0"
+    },
+    "bitmap": [
+        "",
+        "",
+        "",
+        "       F",
+        "      FYF",
+        "       F",
+        "       W",
+        "      KPPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PPPK",
+        "      KKKK",
+        ""
+    ]
+}

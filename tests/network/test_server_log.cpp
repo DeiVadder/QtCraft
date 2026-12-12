@@ -3,6 +3,7 @@
 
 #include "common/diagnostics/QcLogFiles.h"
 #include "fixtures/QcRawClient.h"
+#include "fixtures/QcTestFiles.h"
 #include "network/QcTcpConnector.h"
 
 #include <QDir>
@@ -18,12 +19,6 @@ using namespace Qt::StringLiterals;
 namespace {
 
 constexpr int timeoutMs = 30'000;
-
-QString readAll(const QString &path)
-{
-    QFile file(path);
-    return file.open(QIODevice::ReadOnly) ? QString::fromUtf8(file.readAll()) : QString();
-}
 
 } // namespace
 
@@ -67,7 +62,7 @@ private:
     {
         const QDir logs(QDir(m_data.path()).filePath(QString::fromLatin1(QcLogFiles::folderName)));
         const QStringList files = logs.entryList({u"qtcraft-headless-*.log"_s}, QDir::Files);
-        return files.size() == 1 ? readAll(logs.filePath(files.first())) : QString();
+        return files.size() == 1 ? QcTestFiles::readText(logs.filePath(files.first())) : QString();
     }
 
     bool logContains(const QString &text) const
@@ -128,9 +123,9 @@ private slots:
         const QRegularExpressionMatch match = written.match(m_output);
         QVERIFY2(match.hasMatch(), qPrintable(m_output));
         const QDir bundle(match.captured(1));
-        const QString server = readAll(bundle.filePath(u"server.json"_s));
+        const QString server = QcTestFiles::readText(bundle.filePath(u"server.json"_s));
         QVERIFY2(server.contains(u"<hidden>"_s) && !server.contains(u"geheim"_s), qPrintable(server));
-        QVERIFY(readAll(bundle.filePath(u"info.txt"_s)).contains(u"World: World"_s));
+        QVERIFY(QcTestFiles::readText(bundle.filePath(u"info.txt"_s)).contains(u"World: World"_s));
         QVERIFY(!bundle.entryList({u"qtcraft-headless-*.log"_s}, QDir::Files).isEmpty());
         QVERIFY(logContains(u"Session ended"_s));
     }

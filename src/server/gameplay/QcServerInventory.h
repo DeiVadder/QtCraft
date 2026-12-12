@@ -3,9 +3,9 @@
 
 #pragma once
 
-#include "common/core/QcBlockPos.h"
-#include "common/gameplay/QcItemStack.h"
-#include "common/gameplay/QcSlotList.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/inventory/QcItemStack.h"
+#include "common/inventory/QcSlotList.h"
 #include "common/protocol/QcMessages.h"
 #include "server/blockentities/QcBlockEntities.h"
 #include "server/core/QcServerClient.h"
@@ -20,6 +20,10 @@
 class QcBlockScreens;
 class QcServerSounds;
 class QcServerState;
+
+namespace QcQuickMove {
+struct Situation;
+} // namespace QcQuickMove
 
 /*! \brief Inventories of the players: moving items between the inventory, the crafting grid, armour
     slots and an open machine or chest or the input slot of the open stonecutter (decision E-785),
@@ -96,11 +100,12 @@ private:
         QcServerClient::Anvil *anvil = nullptr;
         QcServerClient::Smithing *smithing = nullptr;
         QcServerClient::Beacon *beacon = nullptr;
+        QcServerClient::Grindstone *grindstone = nullptr;
         int blockSlots = 0;
         QcSlotList combined;
 
         // Writes the block slots of the list back into the open stonecutter, enchanting table, anvil,
-        // smithing table or beacon.
+        // smithing table, beacon or grindstone.
         void storeWorkstationSlots() const;
     };
 
@@ -109,9 +114,18 @@ private:
     // changes and the client gets its unchanged slots again.
     void applyOpenSlots(QcServerClient &client, const OpenSlots &open);
     // Whether the armour slots of the slot list hold only armour made for them.
-    bool armourFits(const QList<QcItemStack> &combined) const;
+    bool armourFits(const QcServerClient &client, const QList<QcItemStack> &combined) const;
+    // Whether the piece in `slot` carries the curse of binding and may not come off (decision E-1242).
+    bool isBound(const QcServerClient &client, QcEquipmentSlot slot) const;
     // The armour slot a shift-clicked stack goes to, or -1.
     int freeArmourSlotFor(const QcServerClient &client, const QcItemStack &stack) const;
+    // Where the shift-clicked stack in `slot` of `client`'s open slots may go (QcQuickMove).
+    QcQuickMove::Situation quickMoveSituation(const QcServerClient &client, const OpenSlots &open, int slot) const;
+    // `base` with what the open workstation (stonecutter, enchanting table, anvil, smithing
+    // table, grindstone) takes of `stack`.
+    QcQuickMove::Situation withWorkstation(const QcQuickMove::Situation &base, const OpenSlots &open, const QcItemStack &stack) const;
+    // `base` with what the open `machine` (a furnace or a brewing stand) takes of `item`.
+    QcQuickMove::Situation withMachine(const QcQuickMove::Situation &base, const QcBlockEntities::Machine &machine, QcItemId item) const;
 
     // Whether the open container takes its new slots: a backpack nothing with contents, a held one
     // its slots as the data of its item (decisions E-832, E-833).

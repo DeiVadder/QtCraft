@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/content/blocks/QcBlockDefinition.h"
-#include "common/core/QcBlockFace.h"
+#include "common/geometry/QcBlockFace.h"
 
 #include <QHash>
 
@@ -59,6 +59,9 @@ struct QcSignalState
     bool conductor = false;
     /*! How a piston moves the block. */
     QcPistonMobility mobility = QcPistonMobility::Push;
+    /*! The glue of the block for pistons (QcSignalDefinition::glue) as a number of the table, 0
+        for none (decision E-1303). */
+    quint8 glue = 0;
 };
 
 /*! \brief The QcSignalState of every block state of a content, indexed by block state id, and
@@ -67,8 +70,7 @@ class QcSignalTable
 {
 public:
     /*! North, east, south and west, the order of QcSignalState::sides. */
-    static constexpr std::array<QcBlockFace, 4> horizontal{QcBlockFace::North, QcBlockFace::East, QcBlockFace::South,
-                                                          QcBlockFace::West};
+    static constexpr std::array<QcBlockFace, 4> horizontal = qcHorizontalFaces;
     /*! Returns the index of \a face in horizontal, or -1 for up and down. */
     static int horizontalIndex(QcBlockFace face);
 
@@ -106,7 +108,9 @@ private:
     };
 
     static QcSignalState decode(const QcContentRegistry &content, QcBlockId id);
-    [[nodiscard]] static std::optional<DustLayout> dustLayout(const QcContentRegistry &content, quint32 type);
+    // The layout of the dust `block`, whose first state is `first`; none unless it has the strength
+    // and all four sides.
+    [[nodiscard]] static std::optional<DustLayout> dustLayout(const QcBlockDefinition &block, QcBlockId first);
 
     const QcContentRegistry &m_content;
     std::vector<QcSignalState> m_states;

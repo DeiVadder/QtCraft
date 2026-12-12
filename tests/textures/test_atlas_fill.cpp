@@ -7,8 +7,9 @@
 #include "clientcore/texturepacks/QcTexturePack.h"
 #include "clientcore/textures/QcAlphaCoverage.h"
 #include "clientcore/textures/QcTextureAtlas.h"
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "common/content/registry/QcContentRegistry.h"
+#include "fixtures/QcTestImages.h"
 #include "fixtures/QcTestUtil.h"
 
 #include <QBuffer>
@@ -22,15 +23,6 @@
 using namespace Qt::StringLiterals;
 
 namespace {
-
-QByteArray png(const QImage &image)
-{
-    QByteArray bytes;
-    QBuffer buffer(&bytes);
-    buffer.open(QIODevice::WriteOnly);
-    image.save(&buffer, "PNG");
-    return bytes;
-}
 
 // A procedural texture of one flat colour.
 QJsonObject flat(const char *primary)
@@ -177,7 +169,7 @@ private slots:
         picture.setPixelColor(5, 5, QColor(10, 20, 30, 128));
         QcContentRegistry content;
         content.assets().registerTexture({u"t:red"_s, flat("#c00000"), {}});
-        content.assets().registerTexture({u"t:picture"_s, {}, png(picture)});
+        content.assets().registerTexture({u"t:picture"_s, {}, QcTestImages::png(picture)});
         QImage packed = cutOutTile();
         packed.setPixelColor(3, 3, QColor(200, 100, 50, 128));
         const QcTexturePackRef images = pack(u"images"_s, 16, {{u"t:red"_s, packed}});

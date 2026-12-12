@@ -4,7 +4,12 @@
 #pragma once
 
 #include "app/rendering/QcForcedPose.h"
+#include "clientcore/camera/QcFlightPlayback.h"
 #include "clientcore/camera/QcViewCamera.h"
+#include "clientcore/effects/QcCampfireSmoke.h"
+#include "clientcore/effects/QcEffectPuff.h"
+#include "clientcore/effects/QcEnchantingAura.h"
+#include "clientcore/effects/QcPortalSparkles.h"
 #include "clientcore/entitymeshes/QcBoatRiders.h"
 #include "clientcore/entitymeshes/QcEntityCulling.h"
 #include "clientcore/entitymeshes/QcEntityMesher.h"
@@ -13,11 +18,8 @@
 #include "clientcore/entitymeshes/QcTethers.h"
 #include "clientcore/figures/QcCapeTracker.h"
 #include "clientcore/maps/QcFramedMapAtlas.h"
-#include "clientcore/session/QcCampfireSmoke.h"
-#include "clientcore/session/QcEffectPuff.h"
-#include "clientcore/session/QcEnchantingAura.h"
-#include "clientcore/session/QcPortalSparkles.h"
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/inventory/QcEquipment.h"
 #include "common/physics/QcPhysics.h"
 
 #include <QElapsedTimer>
@@ -57,6 +59,10 @@ public:
     // Test hook: freezes the local player's pose for screenshots (QcForcedPose); the cape then rests
     // on its target for that movement.
     void setForcedPose(const QString &pose) { m_forcedPose.set(pose); }
+    // The camera flight of this frame (decision E-1294): the local figure flies its track.
+    void setFlight(const std::optional<QcFlightPlayback::View> &flight) { m_flight = flight; }
+    // The camera flight of this frame; none without one.
+    const std::optional<QcFlightPlayback::View> &flight() const { return m_flight; }
 
     // The local player's pose at `alpha` between the last two ticks, or the forced pose.
     QcEntityPose localPose(double alpha) const;
@@ -111,7 +117,8 @@ private:
     // of a pulsing swimmer (decision E-974); the plain player figure for a look that did not load.
     void appendBoxCreature(QcEntityMesh &mesh, const QcClientEntity &entity, const QcEntityMesher::Placement &placement, const EntityFrame &frame,
                            const QcEntityPose &pose);
-    // The small creature spinning in each monster spawner near the player (decision E-520).
+    // QcEntityFrameSpawners.cpp: the small creature in each monster spawner near the player,
+    // turning while the spawner works (decisions E-520, E-1451).
     void appendSpawners(QcEntityMesh &mesh, const EntityFrame &frame);
     // The text on the signs near the player (decision E-766).
     void appendSigns(QcEntityMesh &mesh, const EntityFrame &frame);
@@ -153,6 +160,12 @@ private:
     void appendStand(QcEntityMesh &mesh, const QcClientEntity &entity, const QcEntityMesher::Placement &placement, const EntityFrame &frame) const;
     // How the local player moves for the cape: its velocity, or the forced pose's movement.
     QcCapeDrive localCapeDrive(const QcEntityPose &pose) const;
+    // What the local player wears, with the first wings of `content` on his back while a scenery
+    // flight asks for them (decision E-1668).
+    [[nodiscard]] QcEquipment localEquipment(const QcContentRegistry &content);
+    // The first wings (glider) of `content`, which a figure of a scenery flight wears (decision
+    // E-1668); none without such an item.
+    [[nodiscard]] std::optional<QcItemId> wingsItem(const QcContentRegistry &content);
     // Seconds since the previous frame's capes (at most QcCapeSwing::maxAdvance).
     double capeFrameSeconds();
     // Share of sky light at a position (0.35 under a roof, 1 in the open); a cheap stand-in for
@@ -165,6 +178,9 @@ private:
     QcEntityMesher::ModelLook playerLook(const QcAppearance &appearance) const;
     // What a hand holds: a sprite with its shape (decision E-831).
     [[nodiscard]] std::optional<QcEntityMesher::ItemLook> heldLook(QcItemId item, double drawProgress = -1.0) const;
+    // What another player, a creature or a stand holds: heldLook() glinting as the server tells
+    // (QcClientEntity::heldGlints, decision E-1275).
+    [[nodiscard]] std::optional<QcEntityMesher::ItemLook> heldBy(const QcClientEntity &entity, double drawProgress = -1.0) const;
 
     const QcSessionParts &m_parts;
     const QcSettingsController &m_settings;
@@ -174,6 +190,7 @@ private:
     // thread only: frames are built there, and the cache is not locked.
     mutable QcSpriteShapes m_spriteShapes;
     QcForcedPose m_forcedPose;
+    std::optional<QcFlightPlayback::View> m_flight;
     // Cape swings of the drawn figures and the clock that advances them (decision E-240).
     QcCapeTracker m_capes;
     // The other players on boats' driver seats this frame, by player id (QcBoatRiders::seats).
@@ -194,6 +211,13 @@ private:
     // The map colours come from the atlas; true until worked out for the current one.
     bool m_mapColoursStale = true;
     QElapsedTimer m_capeClock;
+    // The wings item of the content it was looked up in (wingsItem()).
+    struct WingsItem
+    {
+        const QcContentRegistry *content = nullptr;
+        std::optional<QcItemId> item;
+    };
+    WingsItem m_wings; // NOLINT(qc-member-access): read and written only in wingsItem()
     // Vertex and index count of the last entity mesh.
     std::pair<qsizetype, qsizetype> m_entityMeshSize;
 };

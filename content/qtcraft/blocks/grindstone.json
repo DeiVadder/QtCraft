@@ -1,0 +1,40 @@
+{
+    "name": "grindstone",
+    "sound": "stone",
+    "shape": "grindstone",
+    "facing": "against",
+    "render": "cutout",
+    "solid": true,
+    "opaque": false,
+    "lightOpacity": 0,
+    "hardness": 2.0,
+    "blastResistance": 6.0,
+    "tool": "pickaxe",
+    "toolLevel": 1,
+    "states": {
+        "attach": [
+            "floor",
+            "ceiling",
+            "north",
+            "east",
+            "south",
+            "west"
+        ],
+        "facing": [
+            "north",
+            "east",
+            "south",
+            "west"
+        ]
+    },
+    "grindstone": true,
+    "textures": {
+        "all": "grindstone_round",
+        "east": "grindstone_side",
+        "west": "grindstone_side",
+        "slots": {
+            "legs": "spruce_log",
+            "pivot": "grindstone_pivot"
+        }
+    }
+}

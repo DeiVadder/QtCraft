@@ -7,16 +7,26 @@
 #include "common/content/mobs/QcAppearance.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/core/QcCreatureKindId.h"
-#include "common/core/QcVec3.h"
-#include "common/gameplay/QcEquipment.h"
 #include "common/gameplay/QcHanging.h"
-#include "common/gameplay/QcItemStack.h"
 #include "common/gameplay/QcStandPose.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcVec3.h"
+#include "common/inventory/QcEquipment.h"
+#include "common/inventory/QcItemStack.h"
 #include "common/world/QcEntityKind.h"
 
 #include <QString>
 
+#include <cmath>
 #include <optional>
+
+/*! Returns the yaw (degrees) the share \a t of the way from \a from to \a to, turning the shorter
+    way round (the step is wrapped to -180..180 in float). */
+inline double qcLerpYaw(float from, float to, double t)
+{
+    const float delta = std::fmod(to - from + 540.0f, 360.0f) - 180.0f;
+    return static_cast<double>(from + delta * static_cast<float>(t));
+}
 
 /*! \brief Client mirror of an entity the server reported (QcMsg::EntitySpawn). */
 struct QcClientEntity
@@ -43,7 +53,8 @@ struct QcClientEntity
     /*! Where the entity faced at the start of the current client tick. */
     float previousYaw = 0.0f;
     /*! Players and creatures: their health; experience orbs: their value (decision E-398); lit
-        explosives: the ticks left of their fuse. */
+        explosives: the ticks left of their fuse; projectiles: the radius of a lingering cloud
+        (decision E-1233), 0 for any other. */
     double health = 0.0;
     /*! Client ticks left for the hurt flash. */
     int hurtTicks = 0;
@@ -62,6 +73,8 @@ struct QcClientEntity
     quint16 flags = 0;
     /*! The held item; \c {qcNoItem} for none. */
     QcItemId held = qcNoItem;
+    /*! The held item glints (QcMsg::EntitySpawn::heldGlints, decision E-1275). */
+    bool heldGlints = false;
     /*! Players and armour stands: their armour slots. */
     QcEquipment equipment;
     /*! Armour stands: pose and what they show. */
@@ -86,7 +99,16 @@ struct QcClientEntity
         does not draw. \qcshared */
     double drawTicks = -1.0;
     double drawStep = 1.0;
+    /*! Creatures: where a crystal's beam points (QcMsg::EntitySpawn::beamTarget, decision
+        E-1380); none for no beam. */
+    std::optional<QcBlockPos> beamTarget;
+    /*! Players: server ticks glided in a row (QcMsg::Gliding, decision E-1344); the figure comes
+        into the glide over the first of them. */
+    double glideTicks = 0.0;
 
+    /*! Returns where the entity is shown the share \a alpha of the way from its previous to its
+        current position (0 previous, 1 current). */
+    QcVec3 shownPosition(double alpha) const { return qcLerp(previousPosition, position, alpha); }
     /*! Returns whether the entity is a dropped item. */
     bool isItem() const { return kind == QcEntityKind::Item; }
     /*! Returns whether the entity is a player. */

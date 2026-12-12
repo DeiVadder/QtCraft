@@ -3,6 +3,7 @@
 
 #include "common/content/mobs/QcMobSerializer.h"
 #include "fixtures/QcServerTestFixture.h"
+#include "fixtures/QcTestArena.h"
 #include "server/core/QcServerWorld.h"
 #include "server/gameplay/QcServerEffects.h"
 #include "server/mobbrains/QcMobSteering.h"
@@ -40,14 +41,7 @@ private:
     // A floor of stone `size` blocks to every side, with air above it up to `height`.
     void clearStage(int size, int height)
     {
-        for (int dx = -size; dx <= size; ++dx) {
-            for (int dz = -size; dz <= size; ++dz) {
-                m_server->world().setBlock(m_feet.offset(dx, -1, dz), id("qtcraft:stone"));
-                for (int dy = 0; dy <= height; ++dy) {
-                    m_server->world().setBlock(m_feet.offset(dx, dy, dz), qcAirBlockId);
-                }
-            }
-        }
+        QcTestArena::lay(m_server->world(), m_feet, size, id("qtcraft:stone"), height);
     }
 
     void hold(const char *name, int count = 1)

@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 #include "server/advancements/QcAdvancementEvent.h"
 #include "server/advancements/QcAdvancementMatch.h"
 
@@ -68,7 +68,7 @@ private:
         qsizetype advancement = 0;
         qsizetype criterion = 0;
     };
-    static constexpr std::size_t triggerCount = static_cast<std::size_t>(QcAdvancementTrigger::Bartered) + 1;
+    static constexpr std::size_t triggerCount = static_cast<std::size_t>(QcAdvancementTrigger::PlayerHurtEntity) + 1;
 
     // The advancement `ref` points to; refs come from the trigger index built over the same
     // catalog (see the constructor), so it exists.

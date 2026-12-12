@@ -3,6 +3,7 @@
 
 #include "common/world/QcDayCycle.h"
 #include "fixtures/QcServerTestFixture.h"
+#include "fixtures/QcTestArena.h"
 
 #include <QElapsedTimer>
 
@@ -122,14 +123,7 @@ private slots:
         join();
         m_server->setWorldTime(QcDayCycle::dayLength * 10.75);
         loadAround(m_feet, 2);
-        for (int dx = -14; dx <= 14; ++dx) {
-            for (int dz = -14; dz <= 14; ++dz) {
-                m_server->world().setBlock(m_feet.offset(dx, -1, dz), id("qtcraft:grass_block"));
-                for (int dy = 0; dy <= 6; ++dy) {
-                    m_server->world().setBlock(m_feet.offset(dx, dy, dz), qcAirBlockId);
-                }
-            }
-        }
+        QcTestArena::lay(m_server->world(), m_feet, 14, id("qtcraft:grass_block"), 6);
         const QcCreatureKindId skeleton = *m_content->mobKind(u"qtcraft:skeleton"_s);
         for (int i = 0; i < skeletons; ++i) {
             const double angle = 2.0 * std::numbers::pi * i / skeletons;

@@ -1,0 +1,8 @@
+{
+    "name": "chiseled_deepslate",
+    "pattern": "carved_ashlar",
+    "primary": "#46464c",
+    "secondary": "#26262b",
+    "variation": 0.05,
+    "seed": 10107
+}

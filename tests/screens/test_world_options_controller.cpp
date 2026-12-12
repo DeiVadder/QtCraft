@@ -4,9 +4,12 @@
 #include "app/controllers/QcNewWorldDraft.h"
 #include "app/controllers/QcWorldLibraryController.h"
 #include "app/controllers/QcWorldOptionsController.h"
+#include "common/content/dimensions/QcDimensionParser.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/world/QcGeneratorVersion.h"
+#include "fixtures/QcTestUtil.h"
 
+#include <QJsonObject>
 #include <QRegularExpression>
 #include <QSignalSpy>
 #include <QTemporaryDir>
@@ -272,7 +275,42 @@ private slots:
         QCOMPARE(fixture.options.preview()->generatorVersion(), QcGeneratorVersion::current);
     }
 
+    // "Start in" lists the startable dimensions by their "order" (decision E-1216): the base
+    // game's overworld, then the nether (the end is not startable); a mod's dimension with a lower
+    // order comes first. The chosen start stays the overworld.
+    void theStartDimensionsFollowTheContentsOrder()
+    {
+        const QString overworld = QString::fromLatin1(QcDimensionDefinition::overworldName);
+        Fixture fixture;
+        QcWorldOptionsController &options = fixture.options;
+        options.reset();
+        QCOMPARE(startNames(options), (QStringList{overworld, u"qtcraft:nether"_s}));
+        QCOMPARE(options.draft()->startDimension(), overworld);
+
+        const std::shared_ptr<QcContentRegistry> content = QcTestUtil::loadContent();
+        const QJsonObject early{
+            {u"name"_s, u"test:early"_s}, {u"generator"_s, QJsonObject{{u"type"_s, u"nether"_s}}}, {u"startable"_s, true}, {u"order"_s, -5}};
+        QcResult<QcDimensionDefinition> dimension = QcDimensionParser::parseDimension(early, u"test"_s);
+        QVERIFY2(dimension, qPrintable(dimension ? QString() : dimension.error()));
+        content->worldgen().registerDimension(std::move(*dimension));
+        fixture.library.useContent(content);
+        options.reset();
+        QCOMPARE(startNames(options), (QStringList{u"test:early"_s, overworld, u"qtcraft:nether"_s}));
+        QCOMPARE(options.draft()->startDimension(), overworld);
+    }
+
 private:
+    // The names of the start dimensions the menu offers, in its order.
+    static QStringList startNames(const QcWorldOptionsController &options)
+    {
+        QStringList names;
+        const QVariantList starts = options.startDimensions();
+        for (const QVariant &start : starts) {
+            names.append(start.toMap().value(u"value"_s).toString());
+        }
+        return names;
+    }
+
     struct Fixture
     {
         Fixture() { library.setModsDirectory({}); }

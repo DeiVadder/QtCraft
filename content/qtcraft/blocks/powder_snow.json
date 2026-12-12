@@ -1,0 +1,19 @@
+{
+    "name": "powder_snow",
+    "sound": "snow",
+    "hardness": 0.25,
+    "tool": "shovel",
+    "solid": false,
+    "drops": [],
+    "item": false,
+    "textures": {
+        "all": "powder_snow"
+    },
+    "sinks": {
+        "speed": 0.4,
+        "sink": 2.35,
+        "climb": 6.0,
+        "freezes": true,
+        "bucket": "powder_snow_bucket"
+    }
+}

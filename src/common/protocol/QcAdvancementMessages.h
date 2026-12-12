@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "common/content/registry/QcAdvancementNames.h"
+
 #include <QList>
 #include <QString>
 #include <QStringList>
@@ -25,7 +27,7 @@ struct AdvancementProgress
     static constexpr qsizetype maxCriteria = 32;
     /*! The longest advancement or criterion name (UTF-16 units); the decoder refuses longer
         ones. */
-    static constexpr qsizetype maxNameLength = 128;
+    static constexpr qsizetype maxNameLength = qcAdvancementNameLength;
 
     /*! \brief One advancement's progress. */
     struct Entry

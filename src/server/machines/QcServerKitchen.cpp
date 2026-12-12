@@ -20,6 +20,7 @@ QcServerKitchen::QcServerKitchen(QcServerState &state, QcServerSounds &sounds, Q
     , m_blocks(blocks)
     , m_inventory(inventory)
     , m_health(health)
+    , m_candles(state, sounds, blocks, inventory)
 {
 }
 
@@ -31,6 +32,12 @@ bool QcServerKitchen::use(QcServerClient &client, QcBlockPos pos)
     }
 
     const QcBlockDefinition &definition = m_state.content().block(*block);
+    if (m_candles.use(client, pos, *block)) {
+        return true;
+    }
+    if (!definition.flame.eatsInto.isEmpty()) {
+        return eatCandleCake(client, pos, *block);
+    }
     if (definition.bites.isEdible()) {
         return eatBite(client, pos, *block);
     }
@@ -58,9 +65,12 @@ bool QcServerKitchen::useCauldron(QcServerClient &client, QcBlockPos pos, QcBloc
     }
 
     const QStringList &levels = property->values;
+    if (const std::optional<bool> snow = useSnow(client, pos, block, levels)) {
+        return *snow;
+    }
     const qsizetype level = levels.indexOf(content.property(block, u"level"_s));
     const qsizetype top = levels.size() - 1;
-    if (held->bottles && level > 0) {
+    if (held->bottles && level > 0 && !cauldron.bottle.isEmpty()) {
         changeCauldron(client, pos, levels[level - 1], cauldron.bottle);
     } else if (held->name == cauldron.bottle && level >= 0 && level < top) {
         changeCauldron(client, pos, levels[level + 1], held->emptiesTo);
@@ -79,10 +89,47 @@ bool QcServerKitchen::useCauldron(QcServerClient &client, QcBlockPos pos, QcBloc
     return true;
 }
 
+std::optional<bool> QcServerKitchen::useSnow(QcServerClient &client, QcBlockPos pos, QcBlockId block, const QStringList &levels)
+{
+    const QcContentRegistry &content = m_state.content();
+    const QcItemDefinition *held = m_state.heldItem(client);
+    if (!held) {
+        return std::nullopt;
+    }
+    const QcCauldronDefinition &cauldron = content.block(block).cauldron;
+    const qsizetype level = levels.indexOf(content.property(block, u"level"_s));
+
+    // An empty bucket takes a full cauldron of powder snow, which becomes an empty cauldron.
+    if (!cauldron.empty.isEmpty()) {
+        const std::optional<QcBlockId> empty = content.blockId(cauldron.empty);
+        if (held->scoops && level == levels.size() - 1 && empty) {
+            setCauldron(client, pos, *empty, cauldron.bucket);
+            return true;
+        }
+        return false;
+    }
+
+    // A bucket of powder snow or of lava fills an empty cauldron (decisions E-1505, E-1517).
+    const QString filler = held->name == cauldron.snowBucket ? cauldron.snow : held->name == cauldron.lavaBucket ? cauldron.lava : QString();
+    const std::optional<QcBlockId> filled = filler.isEmpty() ? std::nullopt : content.blockId(filler);
+    if (!filled || level != 0) {
+        return std::nullopt;
+    }
+    const QcBlockProperty *filledLevels = content.block(*filled).property(u"level"_s);
+    const QcBlockId full = filledLevels ? content.withProperty(*filled, u"level"_s, filledLevels->values.last()) : *filled;
+    setCauldron(client, pos, full, held->emptiesTo);
+    return true;
+}
+
 void QcServerKitchen::changeCauldron(QcServerClient &client, QcBlockPos pos, const QString &level, const QString &item)
 {
     const std::optional<QcBlockId> block = m_state.world().blockAt(pos);
-    m_blocks.setAndBroadcast(pos, m_state.content().withProperty(block.value_or(qcAirBlockId), u"level"_s, level));
+    setCauldron(client, pos, m_state.content().withProperty(block.value_or(qcAirBlockId), u"level"_s, level), item);
+}
+
+void QcServerKitchen::setCauldron(QcServerClient &client, QcBlockPos pos, QcBlockId block, const QString &item)
+{
+    m_blocks.setAndBroadcast(pos, block);
     m_sounds.play(QString::fromLatin1(QcSoundKeys::bucketFill), {pos.x + 0.5, pos.y + 0.5, pos.z + 0.5});
     // Creative players keep what they hold, like the items they place.
     if (!client.rules().infiniteItems) {
@@ -95,9 +142,30 @@ bool QcServerKitchen::eatBite(QcServerClient &client, QcBlockPos pos, QcBlockId 
 {
     // Full players and players whose hunger stands still (creative mode) leave the cake as it is; the
     // use is still the cake's, so nothing is placed against it.
+    bite(client, pos, block);
+    return true;
+}
+
+bool QcServerKitchen::eatCandleCake(QcServerClient &client, QcBlockPos pos, QcBlockId block)
+{
+    // A lighter lights the candle instead (QcFireIgnition calls light()).
+    const QcItemDefinition *held = m_state.heldItem(client);
+    if (held && held->ignites) {
+        return false;
+    }
+    // The use is the candle cake's even when nobody eats, so nothing is placed against it.
+    const std::optional<QcBlockId> cake = m_state.content().blockId(m_state.content().block(block).flame.eatsInto);
+    if (cake && bite(client, pos, *cake)) {
+        m_blocks.dropBlockItems(block, pos);
+    }
+    return true;
+}
+
+bool QcServerKitchen::bite(QcServerClient &client, QcBlockPos pos, QcBlockId block)
+{
     const QcBlockDefinition &definition = m_state.content().block(block);
     if (client.hunger.frozen() || !client.hunger.eat(definition.bites.food, definition.bites.saturation)) {
-        return true;
+        return false;
     }
 
     const QcBlockProperty *bites = definition.property(u"bites"_s);
@@ -118,8 +186,8 @@ bool QcServerKitchen::putOnCampfire(QcServerClient &client, QcBlockPos pos, QcBl
     }
 
     // A full campfire takes nothing more; the use is still the campfire's (the food is not eaten).
-    if (m_state.world().campfires().put(pos, campfire.slotCount, held.item) && !client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
+    if (m_state.world().campfires().put(pos, campfire.slotCount, held.item)) {
+        client.consumeHeldItem();
     }
     m_sounds.playBlock(m_state.content().block(block), QcBlockSoundAction::Place, pos);
     m_inventory.send(client);
@@ -162,6 +230,9 @@ bool QcServerKitchen::putsOut(const QcItemDefinition &held) const
 
 bool QcServerKitchen::light(QcBlockPos pos)
 {
+    if (m_candles.light(pos)) {
+        return true;
+    }
     const std::optional<QcBlockId> block = m_state.world().blockAt(pos);
     const std::optional<QcBlockId> lit = block ? m_state.content().blockId(m_state.content().block(*block).campfire.lightsInto) : std::nullopt;
     if (!lit) {
@@ -219,12 +290,7 @@ void QcServerKitchen::announceChanges()
 {
     const QList<QcBlockPos> changes = m_state.world().campfires().takeChanges();
     for (const QcBlockPos &pos : changes) {
-        const QcMsg::CampfireDisplay display = displayOf(m_state.world(), pos);
-        for (const auto &client : m_state.clients()) {
-            if (client->state == QcServerClient::State::Playing && client->view.sentChunks.contains(pos.chunk())) {
-                client->connection->send(display);
-            }
-        }
+        m_state.sendToViewers(pos.chunk(), displayOf(m_state.world(), pos));
     }
 }
 

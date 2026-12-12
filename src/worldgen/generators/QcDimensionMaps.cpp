@@ -3,8 +3,10 @@
 
 #include "worldgen/generators/QcDimensionMaps.h"
 
-#include "common/content/worldgen/QcDimensionDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/core/QcDowncast.h"
+#include "worldgen/end/QcEndGenerator.h"
+#include "worldgen/end/QcEndMap.h"
 #include "worldgen/generators/QcWorldGenerators.h"
 #include "worldgen/nether/QcNetherGenerator.h"
 #include "worldgen/nether/QcNetherMap.h"
@@ -12,6 +14,8 @@
 
 #include <algorithm>
 #include <array>
+
+using namespace Qt::StringLiterals;
 
 namespace {
 
@@ -38,13 +42,33 @@ Sampler mapUnderARoof(const QcWorldGenerator &generator, const QcContentRegistry
             kinds, std::nullopt};
 }
 
+// A view from above on the islands of the end (decision E-1185) with its cities as sites
+// (decision E-1374).
+Sampler islandMap(const QcWorldGenerator &generator, const QcContentRegistry &content)
+{
+    const QcEndGenerator &end = *qcDowncast<const QcEndGenerator>(&generator);
+    const QString kind = u"qtcraft:end_city"_s;
+    const auto placeOf = [&end, kind](int regionX, int regionZ) -> std::optional<QcBiomeMap::Site> {
+        const std::shared_ptr<const QcEndCityPlan> plan = end.cities().planOf(regionX, regionZ);
+        if (!plan) {
+            return std::nullopt;
+        }
+        return QcBiomeMap::Site{QcBiomeMap::Site::Kind::Structure, plan->middle().x, plan->middle().z, kind};
+    };
+    const QList<QcBiomeMap::SiteRule> rules{{kind, QcEndCities::regionSize, placeOf}};
+    return {[&end, &content](QcBiomeMap::Area area, const QcBiomeMap::Cancelled &cancelled) { return QcEndMap::sample(end, content, area, cancelled); },
+            [rules](QcBiomeMap::Area area, const QcBiomeMap::Cancelled &cancelled) { return QcBiomeMap::sitesOf(rules, area, cancelled); },
+            {kind}, QcEndMap::reliefBase};
+}
+
 struct MapKind
 {
     const char *generatorType;
     Sampler (*make)(const QcWorldGenerator &, const QcContentRegistry &);
 };
 
-constexpr std::array mapKinds{MapKind{QcWorldGenerators::terrain, overworldMap}, MapKind{QcWorldGenerators::nether, mapUnderARoof}};
+constexpr std::array mapKinds{MapKind{QcWorldGenerators::terrain, overworldMap}, MapKind{QcWorldGenerators::nether, mapUnderARoof},
+                              MapKind{QcWorldGenerators::end, islandMap}};
 
 const MapKind *kindOf(const QcDimensionDefinition &dimension)
 {

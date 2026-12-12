@@ -165,7 +165,7 @@ std::shared_ptr<const QcVillagePlan> QcVersionedGenerator::nearestVillage(QcBloc
 QcStructureSites QcVersionedGenerator::ownSites(const QcWorldGenerator &generator, const QcStructureSites &sites) const
 {
     QcStructureSites own;
-    std::ranges::copy_if(sites.guards, std::back_inserter(own.guards), [&](const QcGuardSite &site) { return generates(generator, site.min); });
+    std::ranges::copy_if(sites.guards, std::back_inserter(own.guards), [&](const QcGuardSite &site) { return generates(generator, site.box.low); });
     std::ranges::copy_if(sites.spawnAreas, std::back_inserter(own.spawnAreas),
                          [&](const QcSpawnArea &area) { return generates(generator, area.min); });
     return own;

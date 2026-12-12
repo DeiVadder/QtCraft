@@ -1,0 +1,17 @@
+{
+    "name": "shade_crystal",
+    "type": "shaped",
+    "pattern": [
+        "GGG",
+        "GEG",
+        "GTG"
+    ],
+    "key": {
+        "G": "glass",
+        "E": "shade_eye",
+        "T": "wailer_tear"
+    },
+    "result": {
+        "item": "shade_crystal"
+    }
+}

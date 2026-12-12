@@ -8,8 +8,9 @@
 #include "clientcore/control/QcControlCommandTable.h"
 #include "clientcore/control/QcControlContext.h"
 #include "clientcore/session/QcClientSession.h"
+#include "common/content/registry/QcContentNames.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcCrafting.h"
+#include "common/inventory/QcCrafting.h"
 
 #include <QJsonArray>
 
@@ -123,7 +124,7 @@ void QcControlInventoryCommands::creativeItem(const QJsonObject &request)
 {
     const auto content = session().content();
     const QString name = request.value(u"item"_s).toString();
-    const QString qualified = name.contains(u':') ? name : u"qtcraft:"_s + name;
+    const QString qualified = QcContentNames::withNamespace(name);
     const std::optional<QcItemId> item = content && !name.isEmpty() ? content->itemId(qualified) : std::nullopt;
     if (!name.isEmpty() && !item) {
         m_context.fail(request, u"Unknown item '%1'"_s.arg(name));

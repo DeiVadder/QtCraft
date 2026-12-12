@@ -3,6 +3,8 @@
 
 #include "worldgen/terrain/QcTerrainDefinitions.h"
 
+#include "common/world/QcGeneratorVersion.h"
+
 #include <algorithm>
 #include <optional>
 
@@ -54,8 +56,10 @@ public:
         if (definition.delta && (!definition.riverBiome.isEmpty() || definition.rarity > 0.0)) {
             warn(u"Delta biome %1 names a river biome or has a rarity, which is ignored"_s.arg(definition.name));
         }
-        if (!definition.delta && !definition.surfacePatches.isEmpty() && definition.dimension.isEmpty()) {
-            warn(u"Biome %1 has surface patches, which only delta biomes use"_s.arg(definition.name));
+        // Land biomes lay their surface patches too (decision E-1462); the water of a river has
+        // no land.
+        if (definition.river && !definition.surfacePatches.isEmpty()) {
+            warn(u"River biome %1 has surface patches, which are ignored"_s.arg(definition.name));
         }
     }
     // The river (`kind` Biome::river, decision E-840) or delta biome (Biome::delta, decision E-850)
@@ -87,8 +91,10 @@ public:
 private:
     // The features a biome places (pools and unknown ones left out with a warning).
     [[nodiscard]] decltype(Biome::features) featuresOf(const QcBiomeDefinition &definition);
-    // Whether the feature at this index is a giant tree (decision E-822).
+    // Whether the feature at this index is a giant tree (decision E-822) or a wide one (decision
+    // E-1490).
     [[nodiscard]] bool isGiant(int feature) const;
+    [[nodiscard]] bool isWide(int feature) const;
 
     const QcContentRegistry &m_content;
     QStringList m_warnings;
@@ -151,6 +157,12 @@ Feature Loader::feature(const QcFeatureDefinition &definition, quint64 patchSeed
     if (!definition.vinesBlock.isEmpty()) {
         feature.shape.vines = QcTreeShape::vinesOf(m_content, resolve(definition.vinesBlock, qcAirBlockId));
     }
+    // The bee nest faces south like the role model's (decision E-1282).
+    if (!definition.nestBlock.isEmpty()) {
+        feature.shape.nest = m_content.withProperty(resolve(definition.nestBlock, qcAirBlockId), u"facing"_s, u"south"_s);
+    }
+    feature.shape.flowering = definition.floweringLeavesBlock.isEmpty() ? qcAirBlockId : resolve(definition.floweringLeavesBlock, qcAirBlockId);
+    feature.shape.soil = definition.soilBlock.isEmpty() ? qcAirBlockId : resolve(definition.soilBlock, qcAirBlockId);
     feature.nearWater = definition.nearWater;
     feature.onWater = definition.onWater;
     feature.patchSize = definition.patchSize;
@@ -183,8 +195,11 @@ Biome Loader::biome(const QcBiomeDefinition &definition, QcBlockId stone, QcBloc
     biome.subsurfaceDepth = definition.subsurfaceDepth;
     biome.underwater = resolve(definition.underwaterBlock, biome.subsurface);
     biome.underwaterPatches = patches(definition, definition.underwaterPatches, biome.underwater, u"underwater"_s);
-    biome.surfacePatches = definition.delta ? patches(definition, definition.surfacePatches, biome.surface, u"surface"_s)
-                                          : decltype(biome.surfacePatches)();
+    biome.surfacePatches = patches(definition, definition.surfacePatches, biome.surface, u"surface"_s);
+    biome.patchScale = definition.patchScale > 0.0 ? definition.patchScale : biome.patchScale;
+    biome.patchDepth = definition.patchDepth;
+    biome.firstVersion = definition.firstVersion;
+    biome.lastVersion = definition.lastVersion;
     biome.beach = resolve(definition.beachBlock, biome.surface);
     biome.frozenWater = definition.frozenWaterBlock.isEmpty() ? water : resolve(definition.frozenWaterBlock, water);
     biome.frozenDepth = definition.frozenDepth;
@@ -192,6 +207,8 @@ Biome Loader::biome(const QcBiomeDefinition &definition, QcBlockId stone, QcBloc
     biome.snow = definition.snowBlock.isEmpty() ? biome.surface : resolve(definition.snowBlock, biome.surface);
     biome.river = definition.river;
     biome.delta = definition.delta;
+    biome.cave = definition.cave.cave;
+    biome.beeNests = definition.beeNests;
 
     // Giant trees are placed per cell (decision E-822): their density per column becomes the chance
     // of one in a whole cell.
@@ -200,6 +217,9 @@ Biome Loader::biome(const QcBiomeDefinition &definition, QcBlockId stone, QcBloc
         if (isGiant(feature)) {
             constexpr double cellArea = static_cast<double>(QcTerrainDefinitions::giantCell) * QcTerrainDefinitions::giantCell;
             biome.giants.append({feature, std::min(1.0, density * cellArea)});
+        } else if (isWide(feature)) {
+            constexpr double cellArea = static_cast<double>(QcTerrainDefinitions::wideCell) * QcTerrainDefinitions::wideCell;
+            biome.wideTrees.append({feature, std::min(1.0, density * cellArea)});
         } else {
             biome.features.append({feature, density});
         }
@@ -231,6 +251,12 @@ bool Loader::isGiant(int feature) const
     return definition.type == QcFeatureDefinition::Type::Tree && QcTreeShape::paramsOf(m_content, definition).giant();
 }
 
+bool Loader::isWide(int feature) const
+{
+    const QcFeatureDefinition &definition = m_content.worldgen().features()[feature];
+    return definition.type == QcFeatureDefinition::Type::Tree && QcTreeShape::paramsOf(m_content, definition).wide();
+}
+
 void Loader::warnSharedClimate(const QList<Biome> &biomes, const Biome &biome)
 {
     if (!biome.byClimate()) {
@@ -249,11 +275,12 @@ QList<std::pair<QcBlockId, double>> Loader::patches(const QcBiomeDefinition &def
 {
     QList<std::pair<QcBlockId, double>> resolved;
     for (const QcBlockShare &patch : shares) {
-        // Patches are ground: air, plants or liquids would leave holes or open water.
+        // Patches are ground: air, plants or liquids would leave holes or open water. A block one
+        // sinks into (powder snow, decision E-1505) is ground too.
         const QcBlockId block = resolve(patch.block, own);
         const QcBlockDefinition &patchBlock = m_content.block(block);
-        if (!patchBlock.solid || patchBlock.liquid) {
-            warn(u"Biome %1 has the %2 patch %3, which is no solid block; left out"_s.arg(definition.name, where, patch.block));
+        if ((!patchBlock.solid && !patchBlock.sinking.sinks()) || patchBlock.liquid) {
+            warn(u"Biome %1 has the %2 patch %3, which is no solid block nor one to sink into; left out"_s.arg(definition.name, where, patch.block));
             continue;
         }
         resolved.append({block, patch.share});
@@ -331,7 +358,14 @@ std::optional<Ore> Loader::ore(const QcOreDefinition &definition, QcBlockId ston
     ore.veins = definition.veinsPerChunk;
     ore.veinSize = definition.veinSize;
     ore.hidden = definition.hidden;
+    ore.discardOnAir = definition.discardOnAir;
+    ore.rarity = definition.rarity;
     ore.seed = seed;
+    ore.inDeepslate = resolve(definition.deepslateBlock, qcAirBlockId);
+    ore.deepRock = resolve(m_content.worldgen().terrainSettings().deepslate.block, qcAirBlockId);
+    ore.peakY = definition.peakY;
+    ore.firstVersion = definition.firstVersion;
+    ore.lastVersion = definition.lastVersion;
     for (const QString &biome : definition.biomes) {
         const auto found = std::ranges::find(m_content.worldgen().biomes(), biome, &QcBiomeDefinition::name);
         if (found != m_content.worldgen().biomes().end()) {
@@ -383,6 +417,10 @@ QSet<QcBlockId> naturalGroundOf(const QList<QcTerrainDefinitions::Biome> &biomes
 {
     QSet<QcBlockId> ground{stone};
     for (const QcTerrainDefinitions::Biome &biome : biomes) {
+        // A cave biome (decision E-1495) has no ground of its own.
+        if (!biome.inVersion || biome.cave) {
+            continue;
+        }
         for (const QcBlockId block : {biome.surface, biome.subsurface, biome.underwater, biome.beach, biome.steep, biome.snow}) {
             ground.insert(block);
         }
@@ -408,11 +446,11 @@ QSet<QcBlockId> waterKindsOf(const QList<QcTerrainDefinitions::Biome> &biomes, Q
     return kinds;
 }
 
-// The chance of any giant tree per cell of the biome.
-double giantChanceOf(const QcTerrainDefinitions::Biome &biome)
+// The chance of any of the trees `placed` per cell (giant or wide trees of a biome).
+double cellChanceOf(const QList<std::pair<int, double>> &placed)
 {
     double sum = 0.0;
-    for (const auto &[feature, chance] : biome.giants) {
+    for (const auto &[feature, chance] : placed) {
         sum += chance;
     }
     return sum;
@@ -500,7 +538,7 @@ QcTerrainDefinitions::QcTerrainDefinitions(const QcContentRegistry &content, qui
             maxPatchChance[layer] = std::max(maxPatchChance[layer], vegetation.patches[layer].patches.chance);
         }
         biome.patches = std::move(vegetation.patches);
-        maxGiantChance = std::max(maxGiantChance, giantChanceOf(biome));
+        maxGiantChance = std::max(maxGiantChance, cellChanceOf(biome.giants));
         anyOverhangs = anyOverhangs || biome.overhang > 0;
         anyRidges = anyRidges || biome.ridges > 0.0;
         anyTerraces = anyTerraces || biome.terraceHeight > 0;
@@ -524,10 +562,24 @@ QcTerrainDefinitions::QcTerrainDefinitions(const QcContentRegistry &content, qui
         loader.warn(u"Every biome has a rarity; outside the rare spots the nearest biome is used"_s);
     }
 
-    naturalGround = naturalGroundOf(biomes, stone, water);
+    setVersion(QcGeneratorVersion::current);
     waterKinds = waterKindsOf(biomes, water, coldEdges.ice);
     loader.warnUnknownBiome(biomes, terrain.vegetationBiome);
 
     ores = oresOf(loader, content, stone, seed);
     warnings = loader.takeWarnings();
+}
+
+void QcTerrainDefinitions::setVersion(int version)
+{
+    // Wide trees come with the biomes of version 4 (decision E-1490): an older version asks no
+    // column for them.
+    maxWideChance = 0.0;
+    for (Biome &biome : biomes) {
+        biome.inVersion = biome.knownIn(version);
+        if (biome.inVersion) {
+            maxWideChance = std::max(maxWideChance, cellChanceOf(biome.wideTrees));
+        }
+    }
+    naturalGround = naturalGroundOf(biomes, stone, water);
 }

@@ -42,6 +42,9 @@ public:
     Q_INVOKABLE void toggleHud();
     // Shows the HUD again (a world ends).
     void showHud();
+    // Hides the HUD while `hidden` (a camera flight, decision E-1296) and shows it again after,
+    // without the hint how to get it back.
+    void holdHudHidden(bool hidden);
     // Where the picture comes from; without one nothing can be saved.
     void setGrabber(std::function<QImage()> grabber) { m_grabber = std::move(grabber); }
     // Saves the window now; the file's path, or why it failed (logged and sent as screenshotFailed).

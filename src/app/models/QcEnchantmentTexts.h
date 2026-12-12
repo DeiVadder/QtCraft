@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/gameplay/QcItemStack.h"
+#include "common/inventory/QcItemStack.h"
 
 #include <QString>
 #include <QStringList>
@@ -19,6 +19,9 @@ namespace QcEnchantmentTexts {
 [[nodiscard]] QString nameOf(const QcContentRegistry &content, const QcEnchantment &enchantment, const QString &language);
 // One line per enchantment of `stack`, in its order.
 [[nodiscard]] QStringList linesOf(const QcContentRegistry &content, const QcItemStack &stack, const QString &language);
+// The indices in linesOf() of the curses (QcEnchantmentDefinition::curse), which tooltips show in
+// red as in the reference (decision E-1246).
+[[nodiscard]] QList<int> curseLinesOf(const QcContentRegistry &content, const QcItemStack &stack);
 // 1 → "I" … 10 → "X"; larger levels as digits.
 [[nodiscard]] QString roman(int level);
 

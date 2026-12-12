@@ -1,0 +1,69 @@
+{
+    "name": "block.deepslate.break",
+    "volume": 0.892,
+    "variants": 3,
+    "pitchVariation": 0.1,
+    "volumeVariation": 0.15,
+    "layers": [
+        {
+            "wave": "noise",
+            "duration": 0.012,
+            "attack": 0.0005,
+            "curve": 4,
+            "highpass": 1440,
+            "gain": 0.04
+        },
+        {
+            "wave": "noise",
+            "duration": 0.1,
+            "attack": 0.001,
+            "curve": 5,
+            "bandpass": 1224,
+            "resonance": 2,
+            "lowpass": 3672,
+            "gain": 1.0
+        },
+        {
+            "wave": "noise",
+            "duration": 0.12,
+            "attack": 0.001,
+            "curve": 5,
+            "bandpass": 288,
+            "resonance": 1.8,
+            "lowpass": 864,
+            "gain": 0.8
+        },
+        {
+            "wave": "noise",
+            "duration": 0.12,
+            "attack": 0.002,
+            "curve": 4,
+            "bandpass": 79,
+            "resonance": 1.2,
+            "lowpass": 238,
+            "gain": 0.8
+        },
+        {
+            "wave": "crackle",
+            "start": 0.01,
+            "duration": 0.25,
+            "attack": 0.002,
+            "curve": 2,
+            "lowpass": 3600,
+            "highpass": 720,
+            "density": 700,
+            "gain": 0.45
+        },
+        {
+            "wave": "noise",
+            "start": 0.06,
+            "duration": 0.06,
+            "attack": 0.001,
+            "curve": 5,
+            "bandpass": 1872,
+            "resonance": 3,
+            "lowpass": 5616,
+            "gain": 0.5
+        }
+    ]
+}

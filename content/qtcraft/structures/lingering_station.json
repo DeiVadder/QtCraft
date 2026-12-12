@@ -1,0 +1,191 @@
+{
+    "name": "lingering_station",
+    "showcase": {
+        "order": 125
+    },
+    "palette": {
+        "P": "polished_stone",
+        "S": "brewing_stand",
+        "C": "chest[facing=south]",
+        "T": "crafting_table",
+        "D": "signal_dispenser[facing=south]",
+        "B": "stone_button[attach=west]"
+    },
+    "layers": [
+        [
+            "PPPPPPPPP",
+            "PPPPPPPPP",
+            "PPPPPPPPP",
+            "PPPPPPPPP",
+            "PPPPPPPPP",
+            "PPPPPPPPP",
+            "PPPPPPPPP",
+            "PPPPPPPPP",
+            "PPPPPPPPP",
+            "PPPPPPPPP",
+            "PPPPPPPPP"
+        ],
+        [
+            "         ",
+            " S   C T ",
+            "         ",
+            "         ",
+            "   DB    ",
+            "         ",
+            "         ",
+            "         ",
+            "         ",
+            "         ",
+            "         "
+        ],
+        [
+            "         ",
+            "         ",
+            "         ",
+            "         ",
+            "         ",
+            "         ",
+            "         ",
+            "         ",
+            "         ",
+            "         ",
+            "         "
+        ],
+        [
+            "         ",
+            "         ",
+            "         ",
+            "         ",
+            "         ",
+            "         ",
+            "         ",
+            "         ",
+            "         ",
+            "         ",
+            "         "
+        ]
+    ],
+    "contents": [
+        {
+            "at": [
+                1,
+                1,
+                1
+            ],
+            "items": [
+                {
+                    "item": "shade_breath",
+                    "count": 4
+                },
+                {
+                    "item": "ember_dust",
+                    "count": 4
+                },
+                {
+                    "item": "regeneration_splash_potion",
+                    "count": 1
+                },
+                {
+                    "item": "speed_splash_potion",
+                    "count": 1
+                },
+                {
+                    "item": "poison_splash_potion",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "at": [
+                5,
+                1,
+                1
+            ],
+            "items": [
+                {
+                    "item": "shade_breath",
+                    "count": 8
+                },
+                {
+                    "item": "glass_bottle",
+                    "count": 8
+                },
+                {
+                    "item": "poison_lingering_potion",
+                    "count": 2
+                },
+                {
+                    "item": "healing_lingering_potion",
+                    "count": 2
+                },
+                {
+                    "item": "regeneration_lingering_potion",
+                    "count": 2
+                },
+                {
+                    "item": "harming_lingering_potion",
+                    "count": 2
+                },
+                {
+                    "item": "arrow",
+                    "count": 64
+                },
+                {
+                    "item": "poison_tipped_arrow",
+                    "count": 8
+                },
+                {
+                    "item": "bow",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "at": [
+                3,
+                1,
+                4
+            ],
+            "items": [
+                {
+                    "item": "regeneration_lingering_potion",
+                    "count": 8
+                }
+            ]
+        }
+    ],
+    "labels": [
+        {
+            "at": [
+                4.5,
+                3.6,
+                1.5
+            ],
+            "text": "structure.qtcraft.lingering_station"
+        },
+        {
+            "at": [
+                1.5,
+                2.6,
+                1.5
+            ],
+            "text": "structure.qtcraft.lingering_station.stand"
+        },
+        {
+            "at": [
+                6.5,
+                2.6,
+                1.5
+            ],
+            "text": "structure.qtcraft.lingering_station.chest"
+        },
+        {
+            "at": [
+                3.5,
+                2.6,
+                4.5
+            ],
+            "text": "structure.qtcraft.lingering_station.dispenser"
+        }
+    ]
+}

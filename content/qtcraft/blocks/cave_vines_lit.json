@@ -1,0 +1,36 @@
+{
+    "name": "cave_vines_lit",
+    "sound": "cave_vines",
+    "shape": "cross",
+    "render": "cutout",
+    "lightOpacity": 0,
+    "hardness": 0.0,
+    "light": 14,
+    "climbable": true,
+    "support": "above",
+    "ground": [
+        "cave_vines"
+    ],
+    "washable": true,
+    "item": false,
+    "drops": [
+        {
+            "item": "glow_berries"
+        }
+    ],
+    "growth": {
+        "maxHeight": 26,
+        "averageSeconds": 1800,
+        "tip": "cave_vines",
+        "tipVariant": "cave_vines_lit",
+        "tipVariantChance": 0.11
+    },
+    "picks": {
+        "into": "cave_vines",
+        "drop": "glow_berries",
+        "sound": "block.cave_vines.pick"
+    },
+    "textures": {
+        "all": "cave_vines_lit"
+    }
+}

@@ -8,6 +8,7 @@
 #include "clientcore/debug/QcDebugJson.h"
 #include "clientcore/debug/QcStatsLog.h"
 #include "clientcore/session/QcClientSession.h"
+#include "common/content/registry/QcContentNames.h"
 #include "common/core/QcConsole.h"
 #include "common/diagnostics/QcDiagnosticsSession.h"
 #include "common/diagnostics/QcHealthLog.h"
@@ -573,15 +574,7 @@ QcResult<QcHeadlessGame::WorldChoice> QcHeadlessGame::createdWorld(const QJsonOb
         return qcError(entry.error());
     }
 
-    QcServerConfig config = m_baseConfig;
-    config.worldName = entry->info.name;
-    config.seed = entry->info.seed;
-    config.generator = entry->info.generator;
-    config.generatorOptions = entry->info.generatorOptions;
-    config.worldOptions = entry->info.worldOptions;
-    config.generatorVersion = entry->info.generatorVersion;
-    config.worldDirectory = entry->directory;
-    return WorldChoice{std::move(config), entry->folder};
+    return WorldChoice{QcServerConfig::withWorld(m_baseConfig, entry->info, entry->directory), entry->folder};
 }
 
 QcResult<QcHeadlessGame::WorldChoice> QcHeadlessGame::listedWorld(const QJsonObject &request) const
@@ -596,15 +589,7 @@ QcResult<QcHeadlessGame::WorldChoice> QcHeadlessGame::listedWorld(const QJsonObj
         return qcError(it->error);
     }
 
-    QcServerConfig config = m_baseConfig;
-    config.worldName = it->info.name;
-    config.seed = it->info.seed;
-    config.generator = it->info.generator;
-    config.generatorOptions = it->info.generatorOptions;
-    config.worldOptions = it->info.worldOptions;
-    config.generatorVersion = it->info.generatorVersion;
-    config.worldDirectory = it->directory;
-    return WorldChoice{std::move(config), folder};
+    return WorldChoice{QcServerConfig::withWorld(m_baseConfig, it->info, it->directory), folder};
 }
 
 const QcHandbook &QcHeadlessGame::handbook(const QString &language)
@@ -636,9 +621,9 @@ QJsonObject QcHeadlessGame::handbookCommand(const QJsonObject &request)
 
     if (request.contains(u"entry"_s)) {
         // An entry id ("block:qtcraft:stone") or a content name ("stone", "qtcraft:zombie").
-        QString id = request.value(u"entry"_s).toString();
+        const QString id = request.value(u"entry"_s).toString();
         const QcHandbookEntry *entry = book.entry(id);
-        const QString name = id.contains(u':') ? id : u"qtcraft:"_s + id;
+        const QString name = QcContentNames::withNamespace(id);
         for (const QString &prefix : {u"block:"_s, u"item:"_s, u"mob:"_s, u"biome:"_s, u"chapter:"_s, u"tag:"_s, u"feature:"_s, u"ore:"_s}) {
             if (entry) {
                 break;

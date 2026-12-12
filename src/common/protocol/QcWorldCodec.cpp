@@ -104,18 +104,19 @@ void encode(QDataStream &stream, const QcMsg::ChunkLabels &m)
     return m;
 }
 
-void encode(QDataStream &stream, QcMsg::SpawnerDisplay m)
+void encode(QDataStream &stream, const QcMsg::SpawnerDisplay &m)
 {
     writePos(stream, m.pos);
-    stream << m.mob;
+    stream << m.mob << m.delay << m.range << m.spawned;
 }
 
 [[nodiscard]] QcResult<QcMessage> decode(Tag<QcMsg::SpawnerDisplay>, QDataStream &stream)
 {
     QcMsg::SpawnerDisplay m;
     m.pos = readPos(stream);
-    stream >> m.mob;
-    if (m.mob < -1) {
+    stream >> m.mob >> m.delay >> m.range >> m.spawned;
+    const bool rangeValid = std::isfinite(m.range) && m.range > 0.0 && m.range <= QcMsg::SpawnerDisplay::maxRange;
+    if (m.mob < -1 || !rangeValid || m.spawned > QcMsg::SpawnerDisplay::maxSpawned) {
         return qcError(u"Invalid spawner display"_s);
     }
     return m;
@@ -176,7 +177,7 @@ void encode(QDataStream &stream, QcMsg::SpawnerDisplay m)
     }
 
     // Written as negated range checks so that NaN fails them too.
-    if (!isFinite(m.position) || !(m.volume >= 0.0f && m.volume <= QcMsg::SoundEvent::maxVolume)
+    if (!m.position.isFinite() || !(m.volume >= 0.0f && m.volume <= QcMsg::SoundEvent::maxVolume)
         || !(m.pitch >= QcMsg::SoundEvent::minPitch && m.pitch <= QcMsg::SoundEvent::maxPitch)) {
         return qcError(u"Invalid sound event"_s);
     }
@@ -200,7 +201,7 @@ void encode(QDataStream &stream, QcMsg::SpawnerDisplay m)
         QcWorldLabel label;
         stream >> label.position >> label.text >> label.detail >> label.heading;
         const bool sized = label.text.size() <= QcWorldLabel::maxTextLength && label.detail.size() <= QcWorldLabel::maxTextLength;
-        if (!isFinite(label.position) || !sized) {
+        if (!label.position.isFinite() || !sized) {
             return qcError(u"Invalid label"_s);
         }
         m.labels.append(label);
@@ -235,7 +236,7 @@ void encode(QDataStream &stream, const QcMsg::Lightning &m)
 {
     QcMsg::Lightning m;
     stream >> m.position;
-    if (!isFinite(m.position)) {
+    if (!m.position.isFinite()) {
         return qcError(u"Invalid lightning"_s);
     }
     return m;
@@ -276,7 +277,7 @@ void encode(QDataStream &stream, const QcMsg::Explosion &m)
 {
     QcMsg::Explosion m;
     stream >> m.centre >> m.power;
-    if (!isFinite(m.centre) || !(m.power > 0.0f && m.power <= 64.0f)) {
+    if (!m.centre.isFinite() || !(m.power > 0.0f && m.power <= 64.0f)) {
         return qcError(u"Invalid explosion"_s);
     }
     return m;

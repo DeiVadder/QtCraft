@@ -1,11 +1,12 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "common/gameplay/QcKeyBindings.h"
 #include "common/handbook/builder/QcHandbookBuilder.h"
 #include "common/handbook/QcHandbookJson.h"
 #include "common/handbook/QcHandbookMarkdown.h"
+#include "common/world/QcGeneratorVersion.h"
 #include "fixtures/QcTestUtil.h"
 #include "worlds/QcHandbookRules.h"
 #include "worlds/QcModLoader.h"
@@ -166,8 +167,9 @@ private slots:
         for (const QcBiomeDefinition &biome : content.worldgen().biomes()) {
             QVERIFY2(book.entry(u"biome:"_s + biome.name), qPrintable(biome.name));
         }
+        // Ores the current generator version no longer places have no entry (decision E-1486).
         for (const QcOreDefinition &ore : content.worldgen().ores()) {
-            QVERIFY2(book.entry(u"ore:"_s + ore.name), qPrintable(ore.name));
+            QVERIFY2(book.entry(u"ore:"_s + ore.name) || !ore.placedIn(QcGeneratorVersion::current), qPrintable(ore.name));
         }
         for (const QcFeatureDefinition &feature : content.worldgen().features()) {
             QVERIFY2(book.entry(u"feature:"_s + feature.name), qPrintable(feature.name));
@@ -177,7 +179,7 @@ private slots:
             QVERIFY2(entry && entry->sections.size() >= chapter.sections.size(), qPrintable(chapter.name));
         }
 
-        QCOMPARE(content.handbookChapters().size(), 43);
+        QCOMPARE(content.handbookChapters().size(), 47);
         QVERIFY(book.entry(u"tag:qtcraft:planks"_s));
         QVERIFY(book.entry(u"world:terrain"_s));
 
@@ -377,7 +379,9 @@ private slots:
         QCOMPARE(recipe.note, u"Furnace, Blast furnace: 10 s per item, needs fuel"_s);
 
         QVERIFY(section(*ore, u"Found in"_s));
-        QCOMPARE(targets(section(*ore, u"Found in"_s)->links), QStringList{u"ore:qtcraft:iron"_s});
+        // The three iron ores of overworld version 4 (decision E-1486); the iron veins are no ore.
+        QCOMPARE(targets(section(*ore, u"Found in"_s)->links),
+                 (QStringList{u"ore:qtcraft:iron_middle"_s, u"ore:qtcraft:iron_small"_s, u"ore:qtcraft:iron_upper"_s}));
 
         const QcHandbookEntry *german = m_german.entry(u"block:qtcraft:iron_ore"_s);
         QCOMPARE(german->title, u"Eisenerz"_s);
@@ -408,7 +412,7 @@ private slots:
 
         const QcHandbookEntry *planks = m_english.entry(u"tag:qtcraft:planks"_s);
         QCOMPARE(targets(section(*planks, u"Items in this group"_s)->links),
-                 (QStringList{u"block:qtcraft:birch_planks"_s, u"block:qtcraft:crimson_planks"_s, u"block:qtcraft:jungle_planks"_s, u"block:qtcraft:oak_planks"_s, u"block:qtcraft:spruce_planks"_s, u"block:qtcraft:warped_planks"_s}));
+                 (QStringList{u"block:qtcraft:birch_planks"_s, u"block:qtcraft:cherry_planks"_s, u"block:qtcraft:crimson_planks"_s, u"block:qtcraft:jungle_planks"_s, u"block:qtcraft:oak_planks"_s, u"block:qtcraft:spruce_planks"_s, u"block:qtcraft:warped_planks"_s}));
 
         // The oak planks page lists the stick through the tag.
         const QcHandbookEntry::Section *usedIn = section(*m_english.entry(u"block:qtcraft:oak_planks"_s), u"Used in"_s);
@@ -609,9 +613,9 @@ private slots:
         QCOMPARE(fact(*zombie, u"Spawn light"_s)->value, u"block light up to 0"_s);
         QCOMPARE(fact(*zombie, u"Limit"_s)->value, u"all monsters together: 70 per 289 loaded chunks around the players"_s);
         QCOMPARE(fact(*zombie, u"Attack"_s)->value, u"3 damage within 1.6 m, every 1 s"_s);
-        // Rarely a carrot or a potato as well (decision E-294).
+        // Rarely an iron ingot, a carrot or a potato as well (decisions E-294, E-1253).
         QCOMPARE(targets(fact(*zombie, u"Drops"_s)->links),
-                 (QStringList{u"item:qtcraft:rotten_flesh"_s, u"item:qtcraft:carrot"_s, u"item:qtcraft:potato"_s}));
+                 (QStringList{u"item:qtcraft:rotten_flesh"_s, u"item:qtcraft:iron_ingot"_s, u"item:qtcraft:carrot"_s, u"item:qtcraft:potato"_s}));
         QVERIFY(section(*zombie, u"Appears on"_s)->links.isEmpty());
         QCOMPARE(section(*zombie, u"Appears on"_s)->text, u"Any solid, opaque block with a full top (no glass, leaves, ice or lower slab)."_s);
 

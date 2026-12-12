@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/core/QcVec3.h"
 #include "common/gameplay/QcGameMode.h"
+#include "common/geometry/QcVec3.h"
 #include "server/commands/QcCommandRegistry.h"
 #include "server/commands/QcStandCommands.h"
 
@@ -59,6 +59,11 @@ private:
     void give(const QcCommandContext &context);
     void spawnItem(const QcCommandContext &context);
     void summon(const QcCommandContext &context);
+    // /summon of `count` vehicles of an item that `places(definition)` accepts in a row in front of
+    // the player, `spacing` metres apart; `summon(name, at, yaw)` makes one and tells the player
+    // when it cannot. False when the name is no such item.
+    template<typename Places, typename Summon>
+    bool summonRow(const QcCommandContext &context, Places places, double spacing, Summon summon);
     // /summon of a cart item (minecart, chest_minecart, hopper_minecart); false for other names.
     bool summonCarts(const QcCommandContext &context);
     // /summon of a boat item (decision E-920): boats in a row in front of the player; false when the

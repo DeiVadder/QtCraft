@@ -92,11 +92,14 @@ QList<bool> visible(const QList<QcAdvancementDefinition> &advancements, const Qc
 QList<Tree> trees(const QList<QcAdvancementDefinition> &advancements, const QcAdvancementProgress &progress)
 {
     const QList<bool> shown = visible(advancements, progress);
-    // Hidden ones leave the layout: their parent becomes -2, which roots nothing.
+    // Hidden ones leave the layout: their parent becomes -2, which roots nothing. One in another tab
+    // than its parent roots a tree there.
     QList<qsizetype> parents = parentIndices(advancements);
     for (qsizetype index = 0; index < parents.size(); ++index) {
         if (!shown[index]) {
             parents[index] = -2;
+        } else if (parents[index] >= 0 && tabOf(advancements[index]) != tabOf(advancements[parents[index]])) {
+            parents[index] = -1;
         }
     }
 
@@ -118,6 +121,55 @@ QList<Tree> trees(const QList<QcAdvancementDefinition> &advancements, const QcAd
             tree.nodes.append(node);
         }
         result.append(tree);
+    }
+    return result;
+}
+
+void Page::append(const Tree &tree)
+{
+    const double offset = nodes.isEmpty() ? 0.0 : rows + treeGap;
+    const qsizetype first = nodes.size();
+    for (Node node : tree.nodes) {
+        node.parent = node.parent < 0 ? -1 : node.parent + first;
+        node.row += offset;
+        nodes.append(node);
+    }
+    columns = std::max(columns, tree.columns);
+    rows = offset + tree.rows;
+}
+
+QString tabOf(const QcAdvancementDefinition &advancement)
+{
+    return advancement.tab.isEmpty() ? QcAdvancementTab::defaultTab() : advancement.tab;
+}
+
+QList<Page> pages(const QList<QcAdvancementDefinition> &advancements, const QList<QcAdvancementTab> &tabs, const QcAdvancementProgress &progress)
+{
+    const QList<Tree> all = trees(advancements, progress);
+    // The tabs by their order (the content's are sorted already; tests give them as they come).
+    QList<QcAdvancementTab> sorted = tabs;
+    std::ranges::stable_sort(sorted, {}, &QcAdvancementTab::order);
+    QStringList order;
+    for (const QcAdvancementTab &tab : std::as_const(sorted)) {
+        order.append(tab.name);
+    }
+    for (const Tree &tree : all) {
+        if (const QString tab = tabOf(advancements[tree.root]); !order.contains(tab)) {
+            order.append(tab);
+        }
+    }
+
+    QList<Page> result;
+    for (const QString &tab : std::as_const(order)) {
+        Page page{tab, {}, 0, 0.0};
+        for (const Tree &tree : all) {
+            if (tabOf(advancements[tree.root]) == tab) {
+                page.append(tree);
+            }
+        }
+        if (!page.nodes.isEmpty()) {
+            result.append(std::move(page));
+        }
     }
     return result;
 }

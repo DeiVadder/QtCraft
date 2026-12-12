@@ -1,0 +1,23 @@
+{
+    "name": "mob.goat.horn_break",
+    "volume": 0.8,
+    "variants": 1,
+    "pitchVariation": 0.1,
+    "layers": [
+        {
+            "wave": "noise",
+            "duration": 0.15,
+            "attack": 0.001,
+            "curve": 3.0,
+            "highpass": 1500
+        },
+        {
+            "wave": "triangle",
+            "duration": 0.2,
+            "frequency": 900,
+            "endFrequency": 500,
+            "attack": 0.001,
+            "curve": 3.0
+        }
+    ]
+}

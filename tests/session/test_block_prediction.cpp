@@ -99,6 +99,7 @@ private:
                            [&sent](const QcMessage &message) { sent.append(message); }, [](const QcSoundCue &) {},
                            [&predicted](const QList<QcMsg::BlockUpdate> &) { return ++predicted; });
         const QcContentRegistry &content = *session.worldMirror().content();
+        hand.setDimension(session.worldMirror().dimension().name);
         hand.refreshTarget(*session.world(), content);
         hand.setMining(mining);
         hand.holdUse();
@@ -121,9 +122,18 @@ private:
                            [&sent](const QcMessage &message) { sent.append(message); }, [](const QcSoundCue &) {},
                            [&predicted](const QList<QcMsg::BlockUpdate> &) { return ++predicted; });
         const QcContentRegistry &content = *session.worldMirror().content();
+        hand.setDimension(session.worldMirror().dimension().name);
         hand.refreshTarget(*session.world(), content);
         std::ignore = hand.use(*session.world(), content);
         return sent;
+    }
+
+    // Sets the block state `state` at `pos` through the console and waits until `session` shows it.
+    bool setState(const QcClientSession &session, QcBlockPos pos, const QString &state)
+    {
+        fixture().host().runConsoleCommand(u"setblock %1 %2 %3 %4"_s.arg(pos.x).arg(pos.y).arg(pos.z).arg(state));
+        const std::optional<QcBlockId> id = m_content->stateId(state);
+        return id && fixture().waitFor([&] { return session.world()->blockAt(pos) == id; });
     }
 
     template<typename Message>
@@ -480,6 +490,28 @@ private slots:
         QVERIFY(QcPredictionFixture::aim(*session, ground, QcBlockFace::Up));
         QCOMPARE(heldUseSends(*session, false).size(), 1);
         QVERIFY(heldUseSends(*session, true).isEmpty());
+        fixture().forget(session.get());
+    }
+
+    void aShadeEyeGoesIntoAnEmptyFrame()
+    {
+        // Decision E-1201: aimed at an end portal frame without an eye the hand asks the server to
+        // put it in; at a frame with its eye it throws as anywhere else.
+        auto session = start(QcGameMode::Survival);
+        QVERIFY(session);
+        const QcBlockPos frame = QcPredictionFixture::feet(*session).offset(2, 0, 0);
+        QVERIFY(fixture().clearCellOnStone(*session, frame));
+        QVERIFY(setState(*session, frame, u"qtcraft:end_portal_frame[facing=west,eye=false]"_s));
+        session->selectHotbarSlot(0);
+        QVERIFY(fixture().give(*session, u"qtcraft:shade_eye"_s, 2));
+        QVERIFY(aimAnyFace(*session, frame));
+        const QList<QcMessage> inserted = useSends(*session, false);
+        QVERIFY(sends<QcMsg::UseItem>(inserted));
+        QVERIFY(!sends<QcMsg::ThrowItem>(inserted));
+
+        QVERIFY(setState(*session, frame, u"qtcraft:end_portal_frame[facing=west,eye=true]"_s));
+        QVERIFY(aimAnyFace(*session, frame));
+        QVERIFY(sends<QcMsg::ThrowItem>(useSends(*session, false)));
         fixture().forget(session.get());
     }
 

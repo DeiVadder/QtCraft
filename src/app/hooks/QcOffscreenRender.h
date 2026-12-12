@@ -46,6 +46,9 @@ public:
     QQuickWindow *window() const;
     // Renders a frame and returns it.
     QImage grab();
+    // Frames at the screen's refresh rate (like a window with VSync) or as fast as they come (a
+    // benchmark run without a limit, decision E-1315).
+    void setPaced(bool paced);
 
 private:
     bool createRenderTarget();
@@ -62,5 +65,7 @@ private:
     std::unique_ptr<QRhiTextureRenderTarget> m_renderTarget;
     std::unique_ptr<QRhiRenderPassDescriptor> m_renderPass;
     QTimer m_frameTimer;
+    // The timer's interval while paced: one frame at the screen's refresh rate.
+    int m_pacedIntervalMs = 16;
     QImage m_lastImage;
 };

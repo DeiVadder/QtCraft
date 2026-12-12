@@ -3,8 +3,8 @@
 
 #include "server/versions/QcGeneratorSwitch.h"
 
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/content/worldgen/QcDimensionDefinition.h"
 #include "common/world/QcBlendWidth.h"
 #include "common/world/QcGeneratorVersionMap.h"
 #include "common/world/QcWorldInfo.h"
@@ -340,11 +340,9 @@ QcResult<Outcome> switchDimensions(const QString &worldDirectory, const QList<Ta
         return qcError(checked.error());
     }
 
-    // Like the server (QcServerPersistence::lockWorld): a lock goes stale only with its process.
-    QLockFile lock(QDir(worldDirectory).filePath(QcServerPersistence::lockFileName.toString()));
-    lock.setStaleLockTime(0);
-    if (!lock.tryLock(0)) {
-        return qcError(u"The world %1 is open in QtCraft or cannot be locked; it can only be switched while it is closed"_s.arg(worldDirectory));
+    const std::unique_ptr<QLockFile> lock = QcServerPersistence::tryLockWorld(worldDirectory);
+    if (!lock) {
+        return qcError(QcServerPersistence::openRefusal(worldDirectory));
     }
     return switchLocked(worldDirectory, targets, content, control);
 }

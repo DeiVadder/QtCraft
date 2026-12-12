@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "fixtures/QcServerTestFixture.h"
+#include "fixtures/QcTestArena.h"
 
 #include <QElapsedTimer>
 
@@ -35,14 +36,7 @@ class TestKjutMeasure : public QcServerTestFixture
         chat(u"/time set night"_s);
         m_server->mobs().setNaturalSpawning(false);
         m_server->mobs().removeAll();
-        for (int dx = -20; dx <= 20; ++dx) {
-            for (int dz = -20; dz <= 20; ++dz) {
-                m_server->world().setBlock(m_feet.offset(dx, -1, dz), id("qtcraft:grass_block"));
-                for (int dy = 0; dy <= 4; ++dy) {
-                    m_server->world().setBlock(m_feet.offset(dx, dy, dz), qcAirBlockId);
-                }
-            }
-        }
+        QcTestArena::lay(m_server->world(), m_feet, 20, id("qtcraft:grass_block"), 4);
     }
 
     // `families` creatures of `type` on a ring of 12 m around the player.

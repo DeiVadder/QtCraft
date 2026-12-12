@@ -1,0 +1,19 @@
+{
+    "name": "mob.goat.screaming.hurt",
+    "volume": 0.8,
+    "variants": 2,
+    "pitchVariation": 0.15,
+    "layers": [
+        {
+            "wave": "saw",
+            "duration": 0.4,
+            "frequency": 800,
+            "endFrequency": 600,
+            "attack": 0.02,
+            "curve": 1.3,
+            "lowpass": 3000,
+            "tremoloRate": 22,
+            "tremoloDepth": 0.45
+        }
+    ]
+}

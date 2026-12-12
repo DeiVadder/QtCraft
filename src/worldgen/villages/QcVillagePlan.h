@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/content/blocks/QcPlacedBlock.h"
-#include "common/core/QcXzRect.h"
+#include "common/geometry/QcXzRect.h"
 #include "worldgen/structures/QcStructurePlacement.h"
 #include "worldgen/villages/QcVillageStyles.h"
 

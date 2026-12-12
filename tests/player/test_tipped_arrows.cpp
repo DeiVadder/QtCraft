@@ -1,23 +1,23 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/content/items/QcPotionParser.h"
-#include "common/gameplay/QcCrafting.h"
+#include "common/content/effects/QcPotionParser.h"
+#include "common/inventory/QcCrafting.h"
 #include "fixtures/QcMachineFixture.h"
 #include "server/machines/QcBrewingRules.h"
 #include "server/projectiles/QcHitEffects.h"
 #include "server/projectiles/QcPlayerLaunchers.h"
-#include "server/storage/QcEntityCodec.h"
-#include "server/storage/QcEntityRecords.h"
+#include "server/records/QcEntityCodec.h"
+#include "server/records/QcEntityRecords.h"
 
 #include <QJsonArray>
 #include <QJsonObject>
 
 using namespace Qt::StringLiterals;
 
-// Tipped arrows (decisions E-1100 to E-1102): every potion with an effect and a splash form has
-// its arrow, made of eight arrows around the splash potion; a hit gives the eighth part of the
-// potion's time, from a bow as from a dispenser, and a stuck one comes back as itself.
+// Tipped arrows (decisions E-1100 to E-1102, E-1403): every potion with an effect and a lingering
+// form has its arrow, made of eight arrows around the lingering potion; a hit gives the eighth
+// part of the potion's time, from a bow as from a dispenser, and a stuck one comes back as itself.
 class TestTippedArrows : public QcMachineFixture
 {
     Q_OBJECT
@@ -100,14 +100,14 @@ private slots:
         m_server.reset();
     }
 
-    void everyPotionWithAnEffectAndASplashFormHasItsArrow()
+    void everyPotionWithAnEffectAndALingeringFormHasItsArrow()
     {
         int arrows = 0;
         const QList<QcPotionDefinition> potions = m_content->potionCatalog().potions();
         for (const QcPotionDefinition &potion : potions) {
             const QString name = potion.name + u"_tipped_arrow"_s;
             const std::optional<QcItemId> id = m_content->itemId(name);
-            QCOMPARE(id.has_value(), !potion.effects.isEmpty() && potion.hasForm(QcPotionForm::Splash));
+            QCOMPARE(id.has_value(), !potion.effects.isEmpty() && potion.hasForm(QcPotionForm::Lingering));
             if (!id) {
                 continue;
             }
@@ -121,9 +121,9 @@ private slots:
             QVERIFY(!definition.throwable);
             QCOMPARE(m_content->projectile(name)->item, name);
         }
-        // All 33 kinds but water and the three bases without an effect.
-        QCOMPARE(potions.size(), 33);
-        QCOMPARE(arrows, 29);
+        // All 35 kinds but water and the three bases without an effect.
+        QCOMPARE(potions.size(), 35);
+        QCOMPARE(arrows, 31);
     }
 
     void aPackThatChangesThePlainArrowChangesThemToo()
@@ -209,16 +209,16 @@ private slots:
         QCOMPARE(harming.effects.front().strength, 1.0);
     }
 
-    void eightArrowsAroundASplashPotionMakeEight()
+    void eightArrowsAroundALingeringPotionMakeEight()
     {
-        const std::optional<qsizetype> recipe = QcCrafting::match(*m_content, ring("qtcraft:poison_splash_potion"), 3);
+        const std::optional<qsizetype> recipe = QcCrafting::match(*m_content, ring("qtcraft:poison_lingering_potion"), 3);
         QVERIFY(recipe);
         const QcRecipeDefinition &definition = m_content->recipes()[*recipe];
         QCOMPARE(definition.resultItem, u"qtcraft:poison_tipped_arrow"_s);
         QCOMPARE(definition.resultCount, 8);
 
-        // The old splash ids make the arrow of their kind, and the bottle is used up.
-        const QcRecipeDefinition &harming = m_content->recipes()[*QcCrafting::match(*m_content, ring("qtcraft:harming_splash_potion"), 3)];
+        // Every kind makes its own arrow.
+        const QcRecipeDefinition &harming = m_content->recipes()[*QcCrafting::match(*m_content, ring("qtcraft:harming_lingering_potion"), 3)];
         QCOMPARE(harming.resultItem, u"qtcraft:harming_tipped_arrow"_s);
     }
 
@@ -226,27 +226,28 @@ private slots:
     {
         QcInventory inventory;
         QCOMPARE(inventory.add(item("qtcraft:arrow"), 8, *m_content), 0);
-        QCOMPARE(inventory.add(item("qtcraft:poison_splash_potion"), 1, *m_content), 0);
-        const qsizetype recipe = *QcCrafting::match(*m_content, ring("qtcraft:poison_splash_potion"), 3);
+        QCOMPARE(inventory.add(item("qtcraft:poison_lingering_potion"), 1, *m_content), 0);
+        const qsizetype recipe = *QcCrafting::match(*m_content, ring("qtcraft:poison_lingering_potion"), 3);
         QVERIFY(QcCrafting::consume(*m_content, inventory, m_content->recipes()[recipe], 1));
         QCOMPARE(inventory.countOf(item("qtcraft:arrow")), 0);
-        QCOMPARE(inventory.countOf(item("qtcraft:poison_splash_potion")), 0);
+        QCOMPARE(inventory.countOf(item("qtcraft:poison_lingering_potion")), 0);
         QCOMPARE(inventory.countOf(item("qtcraft:glass_bottle")), 0);
     }
 
     void nothingElseTipsArrows()
     {
-        // The lingering potion waits for the End; a drink and a tipped arrow are no ingredient.
-        for (const char *middle : {"qtcraft:poison_lingering_potion", "qtcraft:poison_potion", "qtcraft:water_bottle", "qtcraft:awkward_potion", "qtcraft:awkward_splash_potion", "qtcraft:poison_tipped_arrow"}) {
+        // Only the lingering potion, as in the role model: the splash potion of 85.3 no longer
+        // (decision E-1403); a drink and a tipped arrow are no ingredient.
+        for (const char *middle : {"qtcraft:poison_splash_potion", "qtcraft:harming_splash_potion", "qtcraft:poison_potion", "qtcraft:water_bottle", "qtcraft:awkward_potion", "qtcraft:awkward_splash_potion", "qtcraft:poison_tipped_arrow"}) {
             QVERIFY2(!QcCrafting::match(*m_content, ring(middle), 3), middle);
         }
 
         // Tipped arrows do not take a second potion.
         QList<QcItemStack> tipped(9, stack("qtcraft:poison_tipped_arrow", 1));
-        tipped[4] = stack("qtcraft:speed_splash_potion", 1);
+        tipped[4] = stack("qtcraft:speed_lingering_potion", 1);
         QVERIFY(!QcCrafting::match(*m_content, tipped, 3));
 
-        QList<QcItemStack> seven = ring("qtcraft:poison_splash_potion");
+        QList<QcItemStack> seven = ring("qtcraft:poison_lingering_potion");
         seven[0] = {};
         QVERIFY(!QcCrafting::match(*m_content, seven, 3));
     }
@@ -259,14 +260,14 @@ private slots:
         const QcLauncherDefinition &bow = *content->item(*content->itemId(u"qtcraft:bow"_s)).launcher;
         QVERIFY(bow.takes(content->item(*arrow).name, content->item(*arrow).tags));
         QVERIFY(content->recipeIndex(u"mod:venom_tipped_arrow"_s));
-        QCOMPARE(content->recipes()[*content->recipeIndex(u"mod:venom_tipped_arrow"_s)].itemAt(1, 1), u"mod:venom_splash_potion"_s);
+        QCOMPARE(content->recipes()[*content->recipeIndex(u"mod:venom_tipped_arrow"_s)].itemAt(1, 1), u"mod:venom_lingering_potion"_s);
         QVERIFY(content->assets().texture(u"mod:venom_tipped_arrow"_s));
     }
 
-    void aPotionWithoutASplashFormHasNoArrow()
+    void aPotionWithoutALingeringFormHasNoArrow()
     {
         QJsonObject tonic = potionFile(u"tonic"_s, u"qtcraft:speed"_s);
-        tonic.insert(u"forms"_s, QJsonArray{u"drink"_s});
+        tonic.insert(u"forms"_s, QJsonArray{u"drink"_s, u"splash"_s});
         const auto content = contentWith(tonic);
         QVERIFY(content->itemId(u"mod:tonic_potion"_s));
         QVERIFY(!content->itemId(u"mod:tonic_tipped_arrow"_s));

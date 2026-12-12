@@ -4,7 +4,8 @@
 #include "worldgen/villages/QcVillageDraft.h"
 
 #include "common/content/villages/QcVillageLayoutParser.h"
-#include "worldgen/surface/QcSurfaceBlend.h"
+#include "common/core/QcIntMath.h"
+#include "worldgen/structures/QcSurfaceBlend.h"
 #include "worldgen/terrain/QcNoise.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 #include "worldgen/villages/QcBoardwalkPlanner.h"
@@ -65,7 +66,7 @@ bool QcVillageDraft::touchesRoad(QcXzRect rect, int gap) const
 {
     for (int z = rect.minZ - gap; z <= rect.maxZ + gap; ++z) {
         for (int x = rect.minX - gap; x <= rect.maxX + gap; ++x) {
-            if (roadCells.contains(cellKey(x, z))) {
+            if (roadCells.contains(qcXzKey(x, z))) {
                 return true;
             }
         }
@@ -77,7 +78,7 @@ void QcVillageDraft::markRoad(QcXzRect rect)
 {
     for (int z = rect.minZ; z <= rect.maxZ; ++z) {
         for (int x = rect.minX; x <= rect.maxX; ++x) {
-            roadCells.insert(cellKey(x, z));
+            roadCells.insert(qcXzKey(x, z));
         }
     }
     roads.append(rect);
@@ -87,7 +88,7 @@ void QcVillageDraft::addRoadCell(const QcTerrainGenerator &terrain, std::pair<in
 {
     const auto [x, z] = cell;
     const bool underPiece = std::ranges::any_of(pieces, [&](QcXzRect piece) { return piece.intersects({x, z, x, z}, 0); });
-    if (underPiece || roadCells.contains(cellKey(x, z))) {
+    if (underPiece || roadCells.contains(qcXzKey(x, z))) {
         return;
     }
 
@@ -100,7 +101,7 @@ void QcVillageDraft::addRoadCell(const QcTerrainGenerator &terrain, std::pair<in
         return;
     }
 
-    roadCells.insert(cellKey(x, z));
+    roadCells.insert(qcXzKey(x, z));
     if (!style->overWater && style->bridge.deck != qcAirBlockId && water && level && level->bridge) {
         // A bridge over a river (decision E-841): a deck one block above the water, posts on a grid.
         const bool post = x % bridgePostSpacing == 0 && z % bridgePostSpacing == 0;
@@ -202,8 +203,8 @@ const QcStructurePlacement &QcVillageDraft::addPiece(QcStructurePlacement piece,
 void QcVillageDraft::addThresholds(const QList<QcBlockPos> &steps)
 {
     for (const QcBlockPos &at : steps) {
-        if (!roadCells.contains(cellKey(at.x, at.z))) {
-            roadCells.insert(cellKey(at.x, at.z));
+        if (!roadCells.contains(qcXzKey(at.x, at.z))) {
+            roadCells.insert(qcXzKey(at.x, at.z));
             plan.thresholds.append(at);
             plan.branchRoads.append(at);
         }

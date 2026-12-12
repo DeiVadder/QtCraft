@@ -4,6 +4,7 @@
 #include "common/physics/QcPhysics.h"
 #include "common/world/QcDayCycle.h"
 #include "fixtures/QcServerTestFixture.h"
+#include "fixtures/QcTestArena.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/mobbrains/QcMobSteering.h"
 #include "server/villages/QcServerVillagers.h"
@@ -107,14 +108,7 @@ private:
         chat(u"/gamerule mobSpawning false"_s);
         chat(u"/gamerule weatherCycle false"_s);
         loadAround(m_feet, 2);
-        for (int dx = -radius; dx <= radius; ++dx) {
-            for (int dz = -radius; dz <= radius; ++dz) {
-                m_server->world().setBlock(m_feet.offset(dx, -1, dz), id("qtcraft:stone"));
-                for (int dy = 0; dy <= 4; ++dy) {
-                    m_server->world().setBlock(m_feet.offset(dx, dy, dz), qcAirBlockId);
-                }
-            }
-        }
+        QcTestArena::lay(m_server->world(), m_feet, radius, id("qtcraft:stone"), 4);
         setPhase(phase);
     }
 

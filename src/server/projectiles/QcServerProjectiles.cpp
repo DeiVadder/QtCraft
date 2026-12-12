@@ -3,12 +3,16 @@
 
 #include "server/projectiles/QcServerProjectiles.h"
 
+#include "common/content/mobs/QcMobHitbox.h"
 #include "common/content/registry/QcSoundKeys.h"
-#include "common/gameplay/QcArmour.h"
+#include "common/enchanting/QcArmourEnchanting.h"
+#include "common/enchanting/QcBowEnchanting.h"
 #include "common/gameplay/QcEffectRules.h"
+#include "common/inventory/QcArmour.h"
 #include "common/physics/QcPhysics.h"
 #include "server/animals/QcPetOwners.h"
 #include "server/animals/QcServerAnimals.h"
+#include "server/bosses/QcDragonRules.h"
 #include "server/bosses/QcHydraRules.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"
@@ -23,16 +27,11 @@
 
 namespace {
 
-bool isPresent(const QcServerClient &client)
-{
-    return client.hasBody();
-}
-
 // The share of a splash at `at` with `radius` that reaches a body (decision E-624): 1 at the body,
 // falling with the distance to its nearest point, 0 at the radius and beyond.
 double splashShare(const QcVec3 &at, double radius, const QcAabb &box)
 {
-    const QcVec3 nearest{std::clamp(at.x, box.min.x, box.max.x), std::clamp(at.y, box.min.y, box.max.y), std::clamp(at.z, box.min.z, box.max.z)};
+    const QcVec3 nearest = box.nearestTo(at);
     return 1.0 - (nearest - at).length() / radius;
 }
 
@@ -46,8 +45,9 @@ QcServerProjectiles::QcServerProjectiles(QcServerState &state, QcServerSounds &s
     , m_inventory(inventory)
     , m_explosions(explosions)
     , m_launchers(state, sounds, inventory, *this)
-    , m_throws(state, inventory, *this)
+    , m_throws(state, sounds, inventory, *this)
     , m_fishing(state, sounds, inventory)
+    , m_lingering(state)
 {
 }
 
@@ -98,6 +98,7 @@ void QcServerProjectiles::tick()
                 m_sounds.play(effect->sound, projectile.motion.position);
             }
             spawnWhereBroken(projectile, definition);
+            m_lingering.leave(projectile, definition);
             if (const QcHitEffect *splash = definition.effect(QcHitEffect::splash)) {
                 splashCreatures(projectile, definition, splash->number);
                 splashPlayers(projectile, definition, splash->number);
@@ -114,18 +115,43 @@ void QcServerProjectiles::tick()
                                  QcHydraRules::sparedBy(m_state.content(), m_state.entities().creatures(), projectile.shooter)});
             }
         },
-        m_blockHit};
+        m_blockHit,
+        [this](const QcProjectile &projectile, const QcProjectileDefinition &definition) { endSeek(projectile, definition); }};
     const QList<QcProjectileFlight::Body> bodies = projectiles.anyFlying() ? this->bodies() : QList<QcProjectileFlight::Body>();
     projectiles.tick(m_state.world(), bodies, collectors(), QcPhysics::tickDuration, handlers);
     const QList<QcServerExplosions::Blast> blasts = std::exchange(m_blasts, {});
     for (const QcServerExplosions::Blast &blast : blasts) {
         m_explosions.explode(blast);
     }
+    m_lingering.tick();
+}
+
+void QcServerProjectiles::endSeek(const QcProjectile &projectile, const QcProjectileDefinition &definition)
+{
+    if (!definition.seek) {
+        return;
+    }
+    const QcSeekDefinition &seek = *definition.seek;
+    const QcVec3 &at = projectile.motion.position;
+    if (!seek.sound.isEmpty()) {
+        m_sounds.play(seek.sound, at);
+    }
+    // As in the role model, a creative throw (which used no item) drops its eye too (E-1200).
+    const std::optional<QcItemId> item = m_state.content().itemId(definition.item);
+    const bool kept = m_state.random().generateDouble() < seek.keepChance;
+    if (kept && item) {
+        QcItemEntityManager::Drop drop;
+        drop.stack = {*item, 1, 0};
+        drop.position = at;
+        m_state.entities().items().spawn(drop, m_state.entities().newId());
+    } else if (!kept && !seek.breakSound.isEmpty()) {
+        m_sounds.play(seek.breakSound, at);
+    }
 }
 
 bool QcServerProjectiles::byPresentPlayer(quint32 shooter) const
 {
-    return std::ranges::any_of(m_state.clients(), [&](const auto &client) { return client->id == shooter && isPresent(*client); });
+    return std::ranges::any_of(m_state.clients(), [&](const auto &client) { return client->id == shooter && client->hasBody(); });
 }
 
 bool QcServerProjectiles::mayKindle(quint32 shooter) const
@@ -159,12 +185,19 @@ QList<QcProjectileFlight::Body> QcServerProjectiles::bodies() const
     const QcEntities &entities = m_state.entities();
     QList<QcProjectileFlight::Body> bodies;
     for (const QcCreature &mob : entities.creatures().mobs()) {
-        if (const std::optional<QcAabb> box = mob.dormant ? std::nullopt : entities.boxOf(mob)) {
+        const QcMobDefinition &kind = m_state.content().mobs()[mob.type];
+        // A creature with a hitbox of parts is hit part by part (decision E-1230).
+        if (!mob.dormant && !kind.hitboxes.isEmpty()) {
+            const QList<QcAabb> parts = QcMobHitboxes::boxes(kind.hitboxes, mob.motion.position, mob.yaw);
+            for (qsizetype part = 0; part < parts.size(); ++part) {
+                bodies.append({mob.id, parts[part], part});
+            }
+        } else if (const std::optional<QcAabb> box = mob.dormant ? std::nullopt : entities.boxOf(mob)) {
             bodies.append({mob.id, *box});
         }
     }
     for (const auto &client : m_state.clients()) {
-        if (const std::optional<QcAabb> box = isPresent(*client) ? entities.boxOf(*client) : std::nullopt) {
+        if (const std::optional<QcAabb> box = client->hasBody() ? entities.boxOf(*client) : std::nullopt) {
             bodies.append({client->id, *box});
         }
     }
@@ -175,7 +208,7 @@ QList<QcProjectileManager::PlayerView> QcServerProjectiles::collectors() const
 {
     QList<QcProjectileManager::PlayerView> players;
     for (const auto &client : m_state.clients()) {
-        if (const std::optional<QcAabb> box = isPresent(*client) ? m_state.entities().boxOf(*client) : std::nullopt) {
+        if (const std::optional<QcAabb> box = client->hasBody() ? m_state.entities().boxOf(*client) : std::nullopt) {
             players.append({client->id, *box});
         }
     }
@@ -191,7 +224,13 @@ bool QcServerProjectiles::hit(const QcProjectileManager::Hit &hit)
     const QcProjectile &projectile = hit.projectile;
     // Pushed along the flight, as if struck from behind.
     const QcVec3 along = QcVec3{projectile.motion.velocity.x, 0.0, projectile.motion.velocity.z}.normalized();
-    const QcHitEffects::Impact impact = m_effects.impactOf(hit.definition, hit.damage);
+    QcHitEffects::Impact impact = m_effects.impactOf(hit.definition, hit.damage);
+    // A burning shot sets what it hits alight (the role model's arrow on fire).
+    if (projectile.burnTicks > 0) {
+        impact.burnTicks = std::max(impact.burnTicks, burningShotTicks);
+    }
+    // A bow with punch pushes further (decision E-1475).
+    impact.knockback += QcBowEnchanting::punchKnockback(projectile.punch);
     bool took = false;
     if (m_state.entities().creatures().find(hit.body)) {
         took = hitCreature(hit, impact, along);
@@ -201,7 +240,7 @@ bool QcServerProjectiles::hit(const QcProjectileManager::Hit &hit)
             if (client->id == hit.body && hit.definition.effect(QcHitEffect::kindle) && QcEffectRules::fireProof(m_state.content(), client->effects.all())) {
                 return false;
             }
-            if (client->id == hit.body && isPresent(*client) && client->hurt.wouldTake(impact.damage) != QcHurtWindow::Take::Ignored
+            if (client->id == hit.body && client->hasBody() && client->hurt.wouldTake(impact.damage) != QcHurtWindow::Take::Ignored
                 && !client->rules().invulnerable) {
                 // A killing shot names the shooter when it is a creature (decision E-873).
                 hitPlayer(*client, impact, along, noteShot(projectile.shooter, *client));
@@ -235,6 +274,17 @@ bool QcServerProjectiles::hitCreature(const QcProjectileManager::Hit &hit, const
     if (QcHydraRules::shields(m_state.content(), m_state.entities().creatures(), *target, hit.definition, projectile.shooter)) {
         return false;
     }
+    // Arrows bounce off a shut shell (decision E-1211).
+    if (target->shell && target->shell->closed() && hit.definition.sticks) {
+        return false;
+    }
+    // A perched shade dragon sets arrows alight, and they bounce off (decision E-1234).
+    if (QcDragonRules::bouncesOff(*target, hit.definition)) {
+        if (QcProjectile *shot = m_state.entities().projectiles().find(projectile.id)) {
+            shot->burnTicks = std::max(shot->burnTicks, QcDragonRules::arrowBurnTicks);
+        }
+        return false;
+    }
     if (definition.teleport && definition.teleport->dodgesProjectiles) {
         m_state.entities().creatures().teleport(hit.body, m_state.world());
         return false;
@@ -254,7 +304,8 @@ bool QcServerProjectiles::hitCreature(const QcProjectileManager::Hit &hit, const
                                                          .from = projectile.motion.position - along,
                                                          .attacker = byPlayer ? projectile.shooter : 0,
                                                          .knockback = impact.knockback,
-                                                         .projectile = hit.definition.name});
+                                                         .projectile = hit.definition.name,
+                                                         .part = hit.part});
     // The hit may have killed it.
     QcCreature *mob = took ? m_state.entities().creatures().find(hit.body) : nullptr;
     if (mob) {
@@ -290,9 +341,11 @@ quint32 QcServerProjectiles::noteShot(quint32 shooter, QcServerClient &player)
 
 void QcServerProjectiles::hitPlayer(QcServerClient &client, const QcHitEffects::Impact &impact, const QcVec3 &along, quint32 creature)
 {
-    // Alight first, so the health sent with the damage says it burns.
-    const bool alight = impact.burnTicks > client.burnTicks && client.burnTicks <= 0;
-    client.burnTicks = std::max(client.burnTicks, impact.burnTicks);
+    // Alight first, so the health sent with the damage says it burns; fire protection shortens it
+    // (decision E-1472).
+    const int burns = QcArmourEnchanting::burnTicks(m_state.content(), client.equipment, impact.burnTicks);
+    const bool alight = burns > client.burnTicks && client.burnTicks <= 0;
+    client.burnTicks = std::max(client.burnTicks, burns);
 
     // The damage without its push, then the push of the knockback effects (also without damage).
     // A stronger hit during the invulnerability does not push (decision E-429).
@@ -327,9 +380,16 @@ void QcServerProjectiles::spawnWhereBroken(const QcProjectile &projectile, const
         if (!type) {
             continue;
         }
+        // An animal that breeds comes young and is kept (a chick from an egg); any other kind grown
+        // and not kept (a mite from a shade pearl, decision E-1213).
+        const bool breeds = m_state.content().mobs()[*type].breeding.breeds();
         const int count = QcHitEffects::spawnCount(effect, random);
         for (int i = 0; i < count; ++i) {
-            QcServerAnimals::spawnYoung(m_state, *type, projectile.motion.position);
+            if (breeds) {
+                QcServerAnimals::spawnYoung(m_state, *type, projectile.motion.position);
+            } else {
+                m_state.entities().creatures().spawn(*type, projectile.motion.position, m_state.entities().newId());
+            }
         }
     }
 }
@@ -346,13 +406,17 @@ void QcServerProjectiles::splashCreatures(const QcProjectile &projectile, const 
         }
     }
 
+    // A player's splash gives its effects as his: his instant damage hurts the shade dragon
+    // (decision E-1236).
+    const bool byPlayer = std::ranges::any_of(m_state.clients(), [&](const auto &client) { return client->id == projectile.shooter; });
     // Hurting may remove a creature from the list it was found in: deal after the search.
     for (const auto &[id, share] : std::as_const(creatures)) {
         const QcHitEffects::Impact impact = QcHitEffects::splashImpact(definition, share);
         const bool took = impact.damage <= 0.0
                           || QcServerCombat::hurtCreature(m_state, m_sounds, {.creature = id, .damage = impact.damage, .from = at, .knockback = 0.0});
         if (took && entities.creatures().find(id)) {
-            for (const QcStatusEffect &effect : impact.effects) {
+            for (QcStatusEffect effect : impact.effects) {
+                effect.giver = byPlayer ? projectile.shooter : 0;
                 QcServerEffects::giveCreature(m_state.content(), entities.creatures(), id, effect);
             }
         }
@@ -362,7 +426,7 @@ void QcServerProjectiles::splashCreatures(const QcProjectile &projectile, const 
 void QcServerProjectiles::splashPlayers(const QcProjectile &projectile, const QcProjectileDefinition &definition, double radius)
 {
     for (const auto &client : m_state.clients()) {
-        const bool exposed = isPresent(*client) && client->id != projectile.shooter && !client->rules().invulnerable;
+        const bool exposed = client->hasBody() && client->id != projectile.shooter && !client->rules().invulnerable;
         const std::optional<QcAabb> box = exposed ? m_state.entities().boxOf(*client) : std::nullopt;
         const double share = box ? splashShare(projectile.motion.position, radius, *box) : 0.0;
         if (share <= 0.0) {
@@ -387,7 +451,7 @@ void QcServerProjectiles::teleportThrower(const QcProjectile &projectile, const 
     // Only a player who is still there; the thrower is not saved, so a pearl that flew on after a
     // load teleports nobody.
     const auto it = std::ranges::find_if(m_state.clients(), [&](const auto &client) { return client->id == projectile.shooter; });
-    if (it == m_state.clients().end() || !isPresent(**it)) {
+    if (it == m_state.clients().end() || !(*it)->hasBody()) {
         return;
     }
 

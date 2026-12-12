@@ -228,7 +228,7 @@ QcAdvancementMatch::Place QcServerAdvancements::placeOf(const QcServerClient &cl
     QcServerWorld &world = m_state.dimensionOf(client).world();
     QcAdvancementMatch::Place place{pos.y, client.dimension, {}, {}};
     if (asks([](const QcAdvancementConditions &c) { return c.biome; })) {
-        place.biome = world.generator().biomeAt(pos.x, pos.z);
+        place.biome = world.generator().biomeAtBlock(pos);
     }
     if (!asks([](const QcAdvancementConditions &c) { return c.structure; })) {
         return place;

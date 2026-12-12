@@ -11,7 +11,10 @@
         "c": "chest[facing=north]",
         "F": "oak_fence",
         "k": "chest[facing=north]",
-        "b": "barrel[facing=north]"
+        "b": "barrel[facing=north]",
+        "G": "grindstone[attach=floor,facing=north]",
+        "W": "grindstone[attach=east,facing=east]",
+        "g": "chest[facing=north]"
     },
     "layers": [
         [
@@ -31,8 +34,8 @@
             "  FFFFF  ",
             "         ",
             "  k c b  ",
-            "         ",
-            "         ",
+            " G  g  WP",
+            "  b b b  ",
             " A  C  D ",
             "         "
         ],
@@ -156,6 +159,33 @@
                     ]
                 },
                 {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "sharpness",
+                            "level": 5
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "binding_curse",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "vanishing_curse",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
                     "item": "book",
                     "count": 16
                 },
@@ -166,6 +196,24 @@
                 {
                     "item": "diamond_pickaxe",
                     "count": 1
+                },
+                {
+                    "item": "iron_axe",
+                    "count": 1
+                },
+                {
+                    "item": "iron_chestplate",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "binding_curse",
+                            "level": 1
+                        },
+                        {
+                            "name": "protection",
+                            "level": 1
+                        }
+                    ]
                 }
             ]
         },
@@ -191,6 +239,635 @@
                     "item": "furnace",
                     "count": 1,
                     "name": "Kitchen"
+                }
+            ]
+        },
+        {
+            "at": [
+                4,
+                1,
+                5
+            ],
+            "name": "Grindstone",
+            "items": [
+                {
+                    "item": "iron_chestplate",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "binding_curse",
+                            "level": 1
+                        },
+                        {
+                            "name": "protection",
+                            "level": 2
+                        }
+                    ]
+                },
+                {
+                    "item": "diamond_sword",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "sharpness",
+                            "level": 3
+                        },
+                        {
+                            "name": "vanishing_curse",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "iron_pickaxe",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "efficiency",
+                            "level": 2
+                        },
+                        {
+                            "name": "unbreaking",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "iron_pickaxe",
+                    "count": 1
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "unbreaking",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "vanishing_curse",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "grindstone",
+                    "count": 2
+                }
+            ]
+        },
+        {
+            "at": [
+                4,
+                1,
+                6
+            ],
+            "name": "Tool Enchantments",
+            "items": [
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "silk_touch",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "fortune",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "looting",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "mending",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "luck_of_the_sea",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "lure",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "diamond_pickaxe",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "silk_touch",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "diamond_pickaxe",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "fortune",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "diamond_shovel",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "silk_touch",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "diamond_sword",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "looting",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "iron_pickaxe",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "mending",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "iron_chestplate",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "mending",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "fishing_rod",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "luck_of_the_sea",
+                            "level": 3
+                        },
+                        {
+                            "name": "lure",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "diamond_ore",
+                    "count": 8
+                },
+                {
+                    "item": "coal_ore",
+                    "count": 8
+                },
+                {
+                    "item": "glowstone",
+                    "count": 8
+                },
+                {
+                    "item": "gravel",
+                    "count": 16
+                },
+                {
+                    "item": "glass",
+                    "count": 8
+                },
+                {
+                    "item": "bookshelf",
+                    "count": 4
+                },
+                {
+                    "item": "oak_leaves",
+                    "count": 16
+                },
+                {
+                    "item": "grass_block",
+                    "count": 8
+                }
+            ]
+        },
+        {
+            "at": [
+                2,
+                1,
+                6
+            ],
+            "name": "Combat Enchantments",
+            "items": [
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "smite",
+                            "level": 5
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "bane_of_arthropods",
+                            "level": 5
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "knockback",
+                            "level": 2
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "fire_aspect",
+                            "level": 2
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "sweeping_edge",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "diamond_sword",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "smite",
+                            "level": 5
+                        },
+                        {
+                            "name": "fire_aspect",
+                            "level": 2
+                        },
+                        {
+                            "name": "knockback",
+                            "level": 2
+                        },
+                        {
+                            "name": "sweeping_edge",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "diamond_sword",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "bane_of_arthropods",
+                            "level": 5
+                        },
+                        {
+                            "name": "sweeping_edge",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "iron_axe",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "smite",
+                            "level": 5
+                        }
+                    ]
+                },
+                {
+                    "item": "iron_sword",
+                    "count": 1
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "power",
+                            "level": 5
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "punch",
+                            "level": 2
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "flame",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "infinity",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "bow",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "power",
+                            "level": 5
+                        },
+                        {
+                            "name": "punch",
+                            "level": 2
+                        },
+                        {
+                            "name": "flame",
+                            "level": 1
+                        },
+                        {
+                            "name": "infinity",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "bow",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "power",
+                            "level": 5
+                        },
+                        {
+                            "name": "unbreaking",
+                            "level": 3
+                        },
+                        {
+                            "name": "mending",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "bow",
+                    "count": 1
+                },
+                {
+                    "item": "arrow",
+                    "count": 64
+                }
+            ]
+        },
+        {
+            "at": [
+                6,
+                1,
+                6
+            ],
+            "name": "Armour Enchantments",
+            "items": [
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "fire_protection",
+                            "level": 4
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "blast_protection",
+                            "level": 4
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "projectile_protection",
+                            "level": 4
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "thorns",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "respiration",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "aqua_affinity",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "depth_strider",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "frost_walker",
+                            "level": 2
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "soul_speed",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "enchanted_book",
+                    "enchantments": [
+                        {
+                            "name": "swift_sneak",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "diamond_helmet",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "respiration",
+                            "level": 3
+                        },
+                        {
+                            "name": "aqua_affinity",
+                            "level": 1
+                        },
+                        {
+                            "name": "fire_protection",
+                            "level": 4
+                        }
+                    ]
+                },
+                {
+                    "item": "diamond_chestplate",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "thorns",
+                            "level": 3
+                        },
+                        {
+                            "name": "blast_protection",
+                            "level": 4
+                        }
+                    ]
+                },
+                {
+                    "item": "diamond_leggings",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "swift_sneak",
+                            "level": 3
+                        },
+                        {
+                            "name": "projectile_protection",
+                            "level": 4
+                        }
+                    ]
+                },
+                {
+                    "item": "diamond_boots",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "depth_strider",
+                            "level": 3
+                        },
+                        {
+                            "name": "feather_falling",
+                            "level": 4
+                        }
+                    ]
+                },
+                {
+                    "item": "diamond_boots",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "frost_walker",
+                            "level": 2
+                        }
+                    ]
+                },
+                {
+                    "item": "golden_boots",
+                    "count": 1,
+                    "enchantments": [
+                        {
+                            "name": "soul_speed",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "item": "soul_sand",
+                    "count": 16
+                },
+                {
+                    "item": "soul_soil",
+                    "count": 16
+                },
+                {
+                    "item": "magma_block",
+                    "count": 4
                 }
             ]
         }
@@ -254,6 +931,46 @@
                 4.5
             ],
             "text": "showcase.named_container"
+        },
+        {
+            "at": [
+                1.5,
+                2.4,
+                5.5
+            ],
+            "text": "block.qtcraft.grindstone"
+        },
+        {
+            "at": [
+                7.5,
+                2.4,
+                5.5
+            ],
+            "text": "block.qtcraft.grindstone"
+        },
+        {
+            "at": [
+                4.5,
+                2.4,
+                6.5
+            ],
+            "text": "showcase.tool_enchantments"
+        },
+        {
+            "at": [
+                2.5,
+                2.4,
+                6.5
+            ],
+            "text": "showcase.combat_enchantments"
+        },
+        {
+            "at": [
+                6.5,
+                2.4,
+                6.5
+            ],
+            "text": "showcase.armour_enchantments"
         }
     ]
 }

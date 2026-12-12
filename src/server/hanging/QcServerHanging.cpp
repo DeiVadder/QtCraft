@@ -67,9 +67,7 @@ bool QcServerHanging::place(QcServerClient &client, const QcMsg::UseItem &messag
         return true;
     }
 
-    if (!client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-    }
+    client.consumeHeldItem();
     m_sounds.play(placeSound, spawned->motion.position);
     m_inventory.send(client);
     return true;
@@ -91,7 +89,7 @@ bool QcServerHanging::canReach(const QcServerClient &client, const QcHangingEnti
     // Measured to the nearest point of its box, so a large painting is in reach at its edge.
     const QcAabb body = hanging.hanging.box();
     const QcVec3 eye = client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0};
-    const QcVec3 nearest{std::clamp(eye.x, body.min.x, body.max.x), std::clamp(eye.y, body.min.y, body.max.y), std::clamp(eye.z, body.min.z, body.max.z)};
+    const QcVec3 nearest = body.nearestTo(eye);
     return !client.dead && (nearest - eye).length() <= QcServerCombat::attackReach + 1.0 && QcLineOfSight::canSee(m_state.world(), client, body);
 }
 
@@ -124,9 +122,7 @@ void QcServerHanging::useFrame(QcServerClient &client, quint32 id)
     }
     frame.held = held.withCount(1);
     frame.hanging.rotation = 0;
-    if (!client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-    }
+    client.consumeHeldItem();
     m_sounds.play(QString::fromLatin1(QcSoundKeys::armourEquip), frame.motion.position);
     changed(frame);
     m_inventory.send(client);

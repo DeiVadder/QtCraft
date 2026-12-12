@@ -1,0 +1,44 @@
+{
+    "name": "amethyst_cluster",
+    "sound": "amethyst_cluster",
+    "shape": "amethyst_cluster",
+    "render": "cutout",
+    "opaque": false,
+    "lightOpacity": 0,
+    "light": 5,
+    "hardness": 1.5,
+    "blastResistance": 1.5,
+    "tool": "pickaxe",
+    "toolLevel": 0,
+    "support": "attached",
+    "facing": "out",
+    "states": {
+        "facing": [
+            "up",
+            "down",
+            "north",
+            "south",
+            "east",
+            "west"
+        ]
+    },
+    "itemTexture": "amethyst_cluster_item",
+    "textures": {
+        "all": "amethyst_cluster"
+    },
+    "silkTouch": true,
+    "drops": [
+        {
+            "item": "amethyst_shard",
+            "count": 4,
+            "withTool": true,
+            "fortune": "ore"
+        },
+        {
+            "item": "amethyst_shard",
+            "count": 2,
+            "otherwise": true
+        }
+    ],
+    "projectileSound": "block.amethyst.chime"
+}

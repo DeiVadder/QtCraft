@@ -155,8 +155,10 @@ QcPostProcess::Composite QcWorldRenderer::composite(const QMatrix4x4 &viewProjec
     composite.viewProjection = viewProjection;
     composite.fogColor = sky.fogColor();
     // Rain brings the classic fog closer (fogScale below 1); the height fog thickens with it. Caves
-    // stay clear (FrameInput::outdoors).
-    composite.fogDensity = QcPostProcess::fogDensity * m_frame.outdoors / static_cast<float>(std::max(sky.fogScale, 0.25));
+    // stay clear (FrameInput::outdoors). The end has no height fog: its base at the overworld's sea
+    // level would lie on the island and band the vault (decision E-1186); its distance fog remains.
+    const float heightFog = sky.voidField > 0.0 ? 0.0f : m_frame.outdoors;
+    composite.fogDensity = QcPostProcess::fogDensity * heightFog / static_cast<float>(std::max(sky.fogScale, 0.25));
     composite.cameraHeight = static_cast<float>(m_frame.camera.position.y);
     composite.fogBase = static_cast<float>(QcWorld::seaLevel) + QcPostProcess::fogBaseAboveSea;
     composite.fogDistance = m_frame.fogEnd;
@@ -315,6 +317,7 @@ void QcWorldRenderer::uploadFrameUniforms(QRhiResourceUpdateBatch *updates, cons
     const int lightCount = plan().postProcessed() ? m_frame.render.movingLights() : 0;
     const QcPackedLights lights = QcMovingLights::pack(m_frame.movingLights, m_frame.camera.position, lightCount);
     uniforms.animation[2] = static_cast<float>(lights.count);
+    uniforms.animation[3] = m_frame.glintSeconds;
     for (std::size_t i = 0; i < lights.lights.size(); ++i) {
         std::ranges::copy(lights.lights[i], uniforms.lights[i]);
     }
@@ -472,6 +475,17 @@ void QcWorldRenderer::drawOutlineAndHand(QRhiCommandBuffer *commandBuffer)
         usePipeline(commandBuffer, m_pass.handPipeline.get());
         drawBuffers(commandBuffer, m_device.handBuffers.list(), m_handOrigin);
     }
+    drawGlint(commandBuffer, m_device.handBuffers, m_pass.handGlintPipeline.get(), m_handOrigin);
+}
+
+void QcWorldRenderer::drawGlint(QRhiCommandBuffer *commandBuffer, const QcGpuBuffers &buffers, QRhiGraphicsPipeline *pipeline, quint32 origin)
+{
+    // Only while an enchanted item is drawn (decision E-1270): no pipeline change and no draw else.
+    if (buffers.glintCount == 0 || !pipeline) {
+        return;
+    }
+    usePipeline(commandBuffer, pipeline);
+    drawBuffers(commandBuffer, buffers.list(), origin, buffers.indexCount, buffers.glintCount);
 }
 
 float QcWorldRenderer::distanceSquared(const QcGpuMesh &mesh, const QcDrawOrigins &origins, QVector3D camera)
@@ -537,16 +551,29 @@ void QcWorldRenderer::drawOpaque(QRhiCommandBuffer *commandBuffer, const FrameVi
 
     // The cut-out faces after all solid ones (decision E-756): with the depth of the solid world
     // written first, most of their hidden fragments fail the depth test before shading too.
-    bool cutoutPipelineSet = false;
+    drawSectionList(commandBuffer, view, m_pass.cutoutPipeline.get(), &QcGpuMesh::cutout);
+    // The stars of the End's portals (decision E-1545), opaque as well.
+    drawSectionList(commandBuffer, view, m_pass.portalPipeline.get(), &QcGpuMesh::portal);
+}
+
+void QcWorldRenderer::drawSectionList(QRhiCommandBuffer *commandBuffer, const FrameView &view, QRhiGraphicsPipeline *pipeline,
+                                      QcGpuList QcGpuMesh::*list)
+{
+    if (!pipeline) {
+        return;
+    }
+    // The pipeline only once a section has faces in the list: most frames have none of the rarer ones.
+    bool pipelineSet = false;
     for (const auto &[mesh, origin] : view.visible) {
-        if (mesh->cutout.indexCount == 0) {
+        const QcGpuList &faces = mesh->*list;
+        if (faces.indexCount == 0) {
             continue;
         }
-        if (!cutoutPipelineSet) {
-            usePipeline(commandBuffer, m_pass.cutoutPipeline.get());
-            cutoutPipelineSet = true;
+        if (!pipelineSet) {
+            usePipeline(commandBuffer, pipeline);
+            pipelineSet = true;
         }
-        drawBuffers(commandBuffer, mesh->cutout, origin);
+        drawBuffers(commandBuffer, faces, origin);
     }
 }
 
@@ -556,6 +583,7 @@ void QcWorldRenderer::drawEntities(QRhiCommandBuffer *commandBuffer)
         usePipeline(commandBuffer, m_pass.entityPipeline.get());
         drawBuffers(commandBuffer, m_device.entityBuffers.list(), m_entityOrigin);
     }
+    drawGlint(commandBuffer, m_device.entityBuffers, m_pass.glintPipeline.get(), m_entityOrigin);
     // The maps in item frames: the same pipeline with the framed-map texture (decision E-809), whose
     // bindings must have the pipeline's layout (decision E-896): with the receivers' bindings when
     // the pipeline receives the sun shadows (decision E-903).

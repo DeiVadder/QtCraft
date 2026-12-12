@@ -1,0 +1,12 @@
+{
+    "name": "power",
+    "effect": "power",
+    "maxLevel": 5,
+    "weight": 10,
+    "items": [
+        "launcher"
+    ],
+    "minPower": 1,
+    "powerPerLevel": 10,
+    "powerSpread": 15
+}

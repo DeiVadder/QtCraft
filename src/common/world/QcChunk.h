@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 #include "common/world/QcChunkSection.h"
 
 #include <array>
@@ -19,6 +19,11 @@ public:
 
     /*! Returns the chunk's position. */
     QcChunkPos pos() const { return m_pos; }
+    /*! Returns the world cell of the local cell \a local of this chunk. */
+    [[nodiscard]] QcBlockPos worldCell(QcBlockPos local) const
+    {
+        return {pos().x * QcWorld::chunkSize + local.x, local.y, pos().z * QcWorld::chunkSize + local.z};
+    }
 
     /*! Returns the block at local \a x and \a z in [0, chunkSize) and \a y in [0, worldHeight).
         Outside the height range reads air. */

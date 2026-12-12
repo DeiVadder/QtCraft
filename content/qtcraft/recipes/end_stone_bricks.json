@@ -1,0 +1,15 @@
+{
+    "name": "end_stone_bricks",
+    "type": "shaped",
+    "pattern": [
+        "##",
+        "##"
+    ],
+    "key": {
+        "#": "end_stone"
+    },
+    "result": {
+        "item": "end_stone_bricks",
+        "count": 4
+    }
+}

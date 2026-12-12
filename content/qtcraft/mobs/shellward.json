@@ -1,0 +1,174 @@
+{
+    "name": "shellward",
+    "sounds": {
+        "ambient": "mob.shellward.ambient",
+        "hurt": "mob.shellward.hurt",
+        "death": "mob.shellward.death"
+    },
+    "health": 30,
+    "width": 1.0,
+    "height": 1.0,
+    "walkSpeed": 0.0,
+    "chaseSpeed": 0.0,
+    "hostile": true,
+    "ai": "shell",
+    "fireImmune": true,
+    "attackDamage": 0,
+    "attackRange": 0.5,
+    "attackCooldown": 1.0,
+    "sightRange": 16,
+    "archer": {
+        "projectile": "shellward_spark",
+        "drawSeconds": 0.1,
+        "cooldownSeconds": 1.0,
+        "speed": 3.0,
+        "spreadDegrees": 0.0,
+        "range": 16,
+        "minDistance": 0,
+        "keepDistance": 16
+    },
+    "shell": {
+        "closedArmour": 20,
+        "openSpeed": 1.0,
+        "peekChance": 0.5,
+        "peekShare": 0.3,
+        "minPeekSeconds": 1.0,
+        "maxPeekSeconds": 3.0,
+        "shotJitterSeconds": 4.5,
+        "fleeShare": 0.5,
+        "fleeChance": 0.25,
+        "openSound": "mob.shellward.open",
+        "closeSound": "mob.shellward.close"
+    },
+    "teleport": {
+        "range": 8,
+        "attempts": 5,
+        "cooldownSeconds": 0.5,
+        "dodgesProjectiles": false,
+        "whenWet": false,
+        "towardsTargetChance": 0.0,
+        "sound": "mob.shellward.teleport"
+    },
+    "spawn": {
+        "weight": 0
+    },
+    "model": [
+        {
+            "from": [
+                -0.5,
+                0.0,
+                -0.5
+            ],
+            "to": [
+                0.5,
+                0.375,
+                0.5
+            ],
+            "texture": "shellward_plate"
+        },
+        {
+            "from": [
+                -0.52,
+                0.32,
+                -0.52
+            ],
+            "to": [
+                0.52,
+                0.375,
+                0.52
+            ],
+            "texture": "shellward_rim"
+        },
+        {
+            "from": [
+                -0.3,
+                0.3,
+                -0.3
+            ],
+            "to": [
+                0.3,
+                0.9,
+                0.3
+            ],
+            "texture": "shellward_inner"
+        },
+        {
+            "from": [
+                -0.2,
+                0.62,
+                -0.305
+            ],
+            "to": [
+                -0.06,
+                0.74,
+                -0.3
+            ],
+            "texture": "shellward_eye"
+        },
+        {
+            "from": [
+                0.06,
+                0.62,
+                -0.305
+            ],
+            "to": [
+                0.2,
+                0.74,
+                -0.3
+            ],
+            "texture": "shellward_eye"
+        },
+        {
+            "from": [
+                -0.5,
+                0.375,
+                -0.5
+            ],
+            "to": [
+                0.5,
+                1.0,
+                0.5
+            ],
+            "texture": "shellward_plate",
+            "lift": 0.5
+        },
+        {
+            "from": [
+                -0.52,
+                0.375,
+                -0.52
+            ],
+            "to": [
+                0.52,
+                0.43,
+                0.52
+            ],
+            "texture": "shellward_rim",
+            "lift": 0.5
+        },
+        {
+            "from": [
+                -0.25,
+                1.0,
+                -0.25
+            ],
+            "to": [
+                0.25,
+                1.06,
+                0.25
+            ],
+            "texture": "shellward_rim",
+            "lift": 0.5
+        }
+    ],
+    "drops": [
+        {
+            "item": "shellward_shell",
+            "chance": 0.5,
+            "looting": {
+                "chancePerLevel": 0.0625
+            }
+        }
+    ],
+    "experience": 5
+}

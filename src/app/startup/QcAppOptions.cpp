@@ -24,11 +24,19 @@ QList<QCommandLineOption> commandLineOptions()
         {u"game-mode"_s, u"Game mode for --play: survival (default), creative or adventure."_s, u"mode"_s, u"survival"_s},
         {u"start-dimension"_s, u"Dimension the world of --play starts in, e.g. 'qtcraft:nether' (default: the overworld)."_s, u"name"_s},
         {u"showcase"_s, u"Start an unsaved showcase world immediately: every block, creature and item on show (same as --world-type showcase)."_s},
+        // NOLINT(qc-duplicate): rows of the option table, alike in shape only
+        {u"flight"_s, u"Fly a camera flight of the content ('overworld_tour') in the unsaved world its track names (implies --play); --camera behind follows the own figure."_s,
+         u"track"_s},
+        {u"flight-at"_s, u"With --flight: hold at this moment of the track, in seconds (pictures at fixed times)."_s, u"seconds"_s},
+        {u"benchmark"_s, u"Run the game's benchmark on a camera flight of the content ('overworld_tour'): measure the frames, save the result in <data>/benchmarks and quit; the own figure is seen from behind, --camera first flies in its eyes."_s,
+         u"track"_s},
+        {u"benchmark-seconds"_s, u"With --benchmark: stop after this many seconds instead of at the track's end."_s, u"seconds"_s},
+        {u"benchmark-result"_s, u"With --benchmark: also write the result as JSON to this file."_s, u"file"_s},
         {u"world"_s, u"World name for --play."_s, u"name"_s, u"Test World"_s},
         {u"seed"_s, u"World seed for --play."_s, u"seed"_s, u"0"_s},
         {u"look"_s, u"Initial view direction 'yaw,pitch' in degrees."_s, u"yaw,pitch"_s},
         {u"camera"_s, u"View mode: first, behind, front or side (test hook, not saved)."_s, u"mode"_s},
-        {u"pose"_s, u"Freeze the player's pose: walk (walk:<metres> also freezes every creature at that point of its walk), swing (swing:<0..1> for a moment of the swing), swim, jump, sneak, death, hurt:<0..1>[:<degrees>] (a moment of a hurt from that side of the view), pulse:<0..1> (the tentacles of pulsing swimmers held that far open) or draw:<0..1> (a launcher drawn with that power; test hook)."_s, u"pose"_s},
+        {u"pose"_s, u"Freeze the player's pose: walk (walk:<metres> also freezes every creature at that point of its walk), swing (swing:<0..1> for a moment of the swing), swim, jump, sneak, death, hurt:<0..1>[:<degrees>] (a moment of a hurt from that side of the view), pulse:<0..1> (the tentacles of pulsing swimmers held that far open) draw:<0..1> (a launcher drawn with that power) or glide (glide:<degrees> at that glide pitch, default -10; lying with worn wings spread; test hook)."_s, u"pose"_s},
         {u"spawn"_s, u"Spawn above the block column 'x,z' (test hook)."_s, u"x,z"_s},
         {u"chat"_s, u"Chat line or /command sent once the world is loaded (repeatable); '@<ms> <text>' sends it that many milliseconds later."_s,
          u"text"_s},
@@ -36,7 +44,7 @@ QList<QCommandLineOption> commandLineOptions()
          u"name"_s},
         {u"handbook"_s, u"Open the handbook at an entry ('block:qtcraft:stone', 'zombie') or with a search, once the world is loaded (at once without --play)."_s,
          u"entry"_s},
-        {u"view-distance"_s, u"View distance in chunks."_s, u"chunks"_s},
+        {u"view-distance"_s, u"View distance in chunks for this run, 2 to 64 (decision E-1320; not stored)."_s, u"chunks"_s},
         {u"language"_s, u"UI language, e.g. 'de'."_s, u"locale"_s},
         {u"mods-dir"_s, u"Directory with mods (default: the game's mods directory)."_s, u"dir"_s},
         {u"no-mods"_s, u"Load only the base game."_s},
@@ -86,6 +94,30 @@ QString debugOptionsError(const QcAppOptions &options)
     return {};
 }
 
+// The first error of the options that need no parser any more; empty when they fit together.
+QString optionsError(const QcAppOptions &options, bool flatLayersSet)
+{
+    if (const QString error = worldTypeError(options, flatLayersSet); !error.isEmpty()) {
+        return error;
+    }
+    if (!QcGameModes::parse(options.gameMode)) {
+        return u"Unknown game mode '%1' (survival, creative, adventure or spectator)"_s.arg(options.gameMode);
+    }
+    if (const QString error = debugOptionsError(options); !error.isEmpty()) {
+        return error;
+    }
+    if (options.flightAt && !options.flight) {
+        return u"--flight-at needs --flight"_s;
+    }
+    if ((options.benchmarkSeconds || !options.benchmarkResult.isEmpty()) && !options.benchmark) {
+        return u"--benchmark-seconds and --benchmark-result need --benchmark"_s;
+    }
+    if (options.benchmark && options.play) {
+        return u"--benchmark starts the world of its track; leave out --play, --flight and --world-type"_s;
+    }
+    return {};
+}
+
 } // namespace
 
 QcAppOptions QcAppOptions::parse(const QGuiApplication &app)
@@ -105,7 +137,12 @@ QcAppOptions QcAppOptions::parse(const QGuiApplication &app)
     options.flatLayers = parser.value(u"flat-layers"_s);
     options.gameMode = parser.value(u"game-mode"_s);
     options.startDimension = parser.value(u"start-dimension"_s);
-    options.play = parser.isSet(u"play"_s) || !options.worldType.isEmpty();
+    options.flight = optional(u"flight"_s);
+    options.flightAt = optional(u"flight-at"_s);
+    options.benchmark = optional(u"benchmark"_s);
+    options.benchmarkSeconds = optional(u"benchmark-seconds"_s);
+    options.benchmarkResult = parser.value(u"benchmark-result"_s);
+    options.play = parser.isSet(u"play"_s) || !options.worldType.isEmpty() || options.flight.has_value();
     options.world = parser.value(u"world"_s);
     options.seed = parser.value(u"seed"_s);
     options.camera = optional(u"camera"_s);
@@ -131,13 +168,7 @@ QcAppOptions QcAppOptions::parse(const QGuiApplication &app)
     if (parser.isSet(u"host-lan"_s)) {
         options.hostLan = parser.value(u"host-lan"_s).toInt();
     }
-    options.error = worldTypeError(options, parser.isSet(u"flat-layers"_s));
-    if (options.error.isEmpty() && !QcGameModes::parse(options.gameMode)) {
-        options.error = u"Unknown game mode '%1' (survival, creative, adventure or spectator)"_s.arg(options.gameMode);
-    }
-    if (options.error.isEmpty()) {
-        options.error = debugOptionsError(options);
-    }
+    options.error = optionsError(options, parser.isSet(u"flat-layers"_s));
     if (QcResult<QcDiagnosticsSetup> diagnostics = diagnosticsOptions.read(parser); !diagnostics) {
         options.error = options.error.isEmpty() ? diagnostics.error() : options.error;
     } else {
@@ -151,12 +182,13 @@ QcAppOptions QcAppOptions::parse(const QGuiApplication &app)
     return options;
 }
 
-QString QcAppOptions::offscreenRunError()
+QString QcAppOptions::offscreenRunError() const
 {
     if (qEnvironmentVariableIntValue("QTCRAFT_BENCHMARK") > 0) {
         return u"Benchmarks measure the real window and do not run offscreen (set QTCRAFT_OFFSCREEN=0, decision E-229)"_s;
     }
-    if (qEnvironmentVariableIsEmpty("QTCRAFT_SCREENSHOT")) {
+    // The game's benchmark ends the run itself (tests and pictures of its pages, decision E-1314).
+    if (qEnvironmentVariableIsEmpty("QTCRAFT_SCREENSHOT") && !benchmark) {
         return u"An offscreen run needs QTCRAFT_SCREENSHOT: without a window nothing would end it"_s;
     }
     return {};

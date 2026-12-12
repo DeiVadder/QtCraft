@@ -1,0 +1,36 @@
+{
+    "name": "grindstone_side",
+    "pattern": "emblem",
+    "primary": "#8e8e8e",
+    "variation": 0.05,
+    "seed": 9501,
+    "palette": {
+        "o": "#5c5c5c",
+        "r": "#a6a6a6",
+        "c": "#6e6e6e",
+        "h": "#3a3a3a"
+    },
+    "bitmap": [
+        "................",
+        ".....oooooo.....",
+        "...oorrrrrroo...",
+        "..orr......rro..",
+        ".orr........rro.",
+        ".or....cc....ro.",
+        "or....cccc....ro",
+        "or...cchhcc...ro",
+        "or...cchhcc...ro",
+        "or....cccc....ro",
+        ".or....cc....ro.",
+        ".orr........rro.",
+        "..orr......rro..",
+        "...oorrrrrroo...",
+        ".....oooooo.....",
+        "................"
+    ],
+    "material": {
+        "smoothness": 0.2,
+        "bump": 1.2,
+        "porosity": 0.3
+    }
+}

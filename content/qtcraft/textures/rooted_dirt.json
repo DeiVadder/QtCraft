@@ -1,0 +1,13 @@
+{
+    "name": "rooted_dirt",
+    "pattern": "speckle",
+    "primary": "#8a6442",
+    "secondary": "#c8a070",
+    "variation": 0.14,
+    "seed": 10122,
+    "hd": {
+        "pattern": "rooted_soil",
+        "primary": "#7a5536",
+        "secondary": "#33200f"
+    }
+}

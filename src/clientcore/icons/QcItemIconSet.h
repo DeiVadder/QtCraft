@@ -13,7 +13,8 @@ class QcTextureAtlas;
 
 /*! \brief The icon of every item of a content registry, keyed by item name: blocks drawn as their
     shape when a render table is given, everything else (and blocks with a flat icon, plants) as its
-    texture; and the icon of every creature (QcMobIcon) under QcHandbookLinks::mobIcon(name).
+    texture; the icon of every creature (QcMobIcon) under QcHandbookLinks::mobIcon(name); and the
+    model of every block without an item under QcHandbookLinks::blockIcon(name) (decision E-1552).
 
     The game shows them through QcItemIcons, the web handbook export packs them into one sheet. */
 namespace QcItemIconSet {

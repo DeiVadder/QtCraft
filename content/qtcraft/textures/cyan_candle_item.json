@@ -1,0 +1,33 @@
+{
+    "name": "cyan_candle_item",
+    "pattern": "icon",
+    "primary": "#168a8e",
+    "variation": 0.0,
+    "seed": 15550,
+    "palette": {
+        "P": "#168a8e",
+        "L": "#3eb2b6",
+        "K": "#0c5e62",
+        "W": "#3a3028",
+        "F": "#f0a030",
+        "Y": "#fff0a0"
+    },
+    "bitmap": [
+        "",
+        "",
+        "",
+        "       F",
+        "      FYF",
+        "       F",
+        "       W",
+        "      KPPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PPPK",
+        "      KKKK",
+        ""
+    ]
+}

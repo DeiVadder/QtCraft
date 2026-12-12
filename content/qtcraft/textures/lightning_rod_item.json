@@ -1,0 +1,30 @@
+{
+    "name": "lightning_rod_item",
+    "pattern": "icon",
+    "primary": "#c87850",
+    "variation": 0.0,
+    "seed": 15396,
+    "palette": {
+        "C": "#c87850",
+        "L": "#f0b088",
+        "K": "#8a4c30"
+    },
+    "bitmap": [
+        "",
+        "      KKKK",
+        "      KLLCK",
+        "      KLCCK",
+        "      KKKK",
+        "       KCK",
+        "       KCK",
+        "       KLK",
+        "       KCK",
+        "       KCK",
+        "       KLK",
+        "       KCK",
+        "       KCK",
+        "       KCK",
+        "       KKK",
+        ""
+    ]
+}

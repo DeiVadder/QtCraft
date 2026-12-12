@@ -11,10 +11,11 @@ using namespace Qt::StringLiterals;
 namespace {
 
 constexpr auto kindNames = std::to_array<QStringView>({u"ash", u"white_ash", u"crimson_spore", u"warped_spore", u"soul", u"dripping_lava",
-                                                      u"dripping_tear"});
+                                                      u"dripping_tear", u"dragon_breath", u"end_rod", u"smoke", u"firework_spark",
+                                                      u"entity_effect", u"flame", u"cherry_leaves", u"spore_blossom"});
 static_assert(kindNames.size() == qcParticleKindCount);
-constexpr auto fromNames = std::to_array<QStringView>({u"top", u"bottom", u"faces", u"through"});
-static_assert(fromNames.size() == static_cast<std::size_t>(QcParticleEmitter::From::Through) + 1);
+constexpr auto fromNames = std::to_array<QStringView>({u"top", u"bottom", u"faces", u"through", u"inside"});
+static_assert(fromNames.size() == static_cast<std::size_t>(QcParticleEmitter::From::Inside) + 1);
 
 constexpr quint8 flagFogColour = 1;
 constexpr quint8 flagFogStart = 2;
@@ -136,7 +137,7 @@ std::optional<QList<QcParticleEmitter>> readEmitters(QDataStream &stream)
         quint8 from = 0;
         stream >> kind >> emitter.chance >> from;
         const std::optional<QcParticleKind> known = kindOf(kind);
-        if (!known || from > static_cast<quint8>(QcParticleEmitter::From::Through) || !isShare(emitter.chance)) {
+        if (!known || from > static_cast<quint8>(QcParticleEmitter::From::Inside) || !isShare(emitter.chance)) {
             stream.setStatus(QDataStream::ReadCorruptData);
             return std::nullopt;
         }

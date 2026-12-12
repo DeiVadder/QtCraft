@@ -3,6 +3,7 @@
 
 #include "worldgen/villages/QcVillageGenerator.h"
 
+#include "worldgen/generators/QcLocatedPlace.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
 #include <algorithm>
@@ -140,7 +141,7 @@ std::shared_ptr<const QcVillagePlan> QcVillageGenerator::nearest(QcBlockPos from
             if (!plan) {
                 continue;
             }
-            const double distance = std::hypot(static_cast<double>(plan->centre.x - from.x), static_cast<double>(plan->centre.z - from.z));
+            const double distance = QcPlaceSearch::distance(plan->centre, from);
             if (distance <= bestDistance) {
                 bestDistance = distance;
                 best = std::move(plan);
@@ -184,8 +185,8 @@ bool QcVillageGenerator::isGround(QcBlockId block) const
 
 void QcVillageGenerator::buildPiece(QcChunk &chunk, const QcStructurePlacement &piece, const QcVillagePlan &plan) const
 {
-    const int chunkX = chunk.pos().x * QcWorld::chunkSize;
-    const int chunkZ = chunk.pos().z * QcWorld::chunkSize;
+    const int chunkX = chunk.pos().blockX();
+    const int chunkZ = chunk.pos().blockZ();
     const QcBlockPos origin = piece.origin();
     // Over water the pieces stand on stilts instead of a foundation.
     const QcBlockId foundation = plan.stiltPost == qcAirBlockId ? plan.foundation : qcAirBlockId;

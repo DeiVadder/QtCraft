@@ -1,0 +1,8 @@
+{
+    "name": "deepslate",
+    "pattern": "flow_bands",
+    "primary": "#56565c",
+    "secondary": "#3c3c42",
+    "variation": 0.08,
+    "seed": 10101
+}

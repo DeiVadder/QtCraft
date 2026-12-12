@@ -16,11 +16,6 @@
 
 namespace {
 
-QcVec3 between(const QcVec3 &a, const QcVec3 &b, double t)
-{
-    return a + (b - a) * t;
-}
-
 // The light levels of items, looked up once per item in one gathering.
 class ItemLevels
 {
@@ -57,7 +52,7 @@ private:
 QList<QcMovingLight> lightsOf(ItemLevels &items, const QcClientEntity &entity, double alpha)
 {
     QList<QcMovingLight> lights;
-    const QcVec3 feet = between(entity.previousPosition, entity.position, alpha);
+    const QcVec3 feet = entity.shownPosition(alpha);
     const auto add = [&lights](std::optional<QcMovingLight> light) {
         if (light) {
             lights.append(*light);
@@ -86,7 +81,7 @@ float QcMovingLights::itemLevel(const QcContentRegistry &content, QcItemId item)
     }
     const QString &places = content.item(item).placesBlock;
     const std::optional<QcBlockId> block = places.isEmpty() ? std::nullopt : content.blockId(places);
-    return block ? static_cast<float>(std::clamp(content.block(*block).lightLevel, 0, QcBlockDefinition::maxLightLevel)) : 0.0f;
+    return block ? static_cast<float>(std::clamp(content.state(*block).light, 0, QcBlockDefinition::maxLightLevel)) : 0.0f;
 }
 
 float QcMovingLights::creatureLevel(const QcMobDefinition &mob)

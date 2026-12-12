@@ -1,0 +1,29 @@
+{
+    "name": "shade_dragon_wing",
+    "pattern": "emblem",
+    "primary": "#4a4456",
+    "variation": 0.05,
+    "seed": 9116,
+    "palette": {
+        "v": "#312d39",
+        "l": "#544d61"
+    },
+    "bitmap": [
+        "l...l......l....",
+        "..l.l.......v..l",
+        "l.......l.vv.l..",
+        "vv......vv.ll...",
+        "..vv.l.v.l......",
+        "....vvvl.l......",
+        "..l..lvv.....l..",
+        "...l..l.vv......",
+        ".l........vv..l.",
+        "...l........vvl.",
+        ".......l..lvv.vv",
+        "l..vvv..lvvl....",
+        "vvv.l.vvv......l",
+        "....l...vv......",
+        ".ll.......vvv..l",
+        "l....l.......v.."
+    ]
+}

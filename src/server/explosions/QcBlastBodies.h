@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/core/QcCreatureKindId.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 
 #include <optional>
 

@@ -21,17 +21,10 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
-// A fixed order of positions, so that blocks are set and sent in the same order in every run (the
-// result of a step does not depend on it).
-bool before(QcBlockPos a, QcBlockPos b)
-{
-    return std::tuple{a.y, a.z, a.x} < std::tuple{b.y, b.z, b.x};
-}
-
 // The positions in that order, each once (moved in and out, no copy).
 [[nodiscard]] std::vector<QcBlockPos> sortedUnique(std::vector<QcBlockPos> positions)
 {
-    std::ranges::sort(positions, before);
+    std::ranges::sort(positions, qcBeforeInLayers);
     const auto [first, last] = std::ranges::unique(positions);
     positions.erase(first, last);
     return positions;
@@ -50,11 +43,6 @@ bool before(QcBlockPos a, QcBlockPos b)
         }
     }
     return cells;
-}
-
-QcVec3 centreOf(QcBlockPos pos)
-{
-    return {pos.x + 0.5, pos.y + 0.5, pos.z + 0.5};
 }
 
 } // namespace
@@ -163,7 +151,7 @@ bool QcServerCircuits::use(QcBlockPos pos)
         return false;
     }
 
-    m_sounds.play(QString::fromLatin1(QcSoundKeys::signalClick), centreOf(pos));
+    m_sounds.play(QString::fromLatin1(QcSoundKeys::signalClick), pos.centre());
     return true;
 }
 
@@ -180,6 +168,23 @@ bool QcServerCircuits::hitTarget(QcBlockPos pos, int power, bool stuck)
     QcSignalSchedule &schedule = m_state.blockEntities().schedule();
     schedule.remove(pos);
     schedule.add(pos, m_state.clock().tick() + static_cast<quint64>(stuck ? definition.stuckHitTicks : definition.hitTicks),
+        QcSignalSchedule::Priority::Release);
+    return true;
+}
+
+bool QcServerCircuits::strikeRod(QcBlockPos pos)
+{
+    const std::optional<QcBlockId> block = m_state.world().blockAt(pos);
+    if (!block || m_table.at(*block).kind != QcSignalKind::Rod) {
+        return false;
+    }
+
+    if (!m_table.at(*block).on) {
+        m_blocks.setAndBroadcast(pos, m_table.withFlag(*block, u"powered"_s, true));
+    }
+    QcSignalSchedule &schedule = m_state.blockEntities().schedule();
+    schedule.remove(pos);
+    schedule.add(pos, m_state.clock().tick() + static_cast<quint64>(m_table.content().block(*block).signal.pulseTicks),
         QcSignalSchedule::Priority::Release);
     return true;
 }
@@ -215,7 +220,7 @@ void QcServerCircuits::playNote(QcBlockPos pos)
     const QString sound = content.block(*block).signal.instruments.of(ground.name, ground.soundMaterial);
     // Semitones around the middle note: 0.5 (F#3) to 2 (F#5) times the instrument's own pitch.
     const int note = std::clamp(content.property(*block, u"note"_s).toInt(), 0, QcSignalDefinition::noteCount - 1);
-    m_sounds.play(sound, centreOf(pos), 1.0f, static_cast<float>(std::exp2(static_cast<double>(note - 12) / 12.0)));
+    m_sounds.play(sound, pos.centre(), 1.0f, static_cast<float>(std::exp2(static_cast<double>(note - 12) / 12.0)));
 }
 
 void QcServerCircuits::pressPlates()
@@ -388,7 +393,7 @@ void QcServerCircuits::Collected::addObservers(QcBlockPos pos, const QcServerWor
     for (const QcBlockFace face : qcAllBlockFaces) {
         const QcBlockPos next = qcNeighbour(pos, face);
         const QcSignalState &state = table.at(world.blockAt(next).value_or(qcAirBlockId));
-        if (state.kind == QcSignalKind::Observer && state.facing == QcBlockRules::opposite(face)) {
+        if (state.kind == QcSignalKind::Observer && state.facing == qcOppositeFace(face)) {
             observers.push_back(next);
         }
     }
@@ -436,7 +441,7 @@ QList<QcCircuitState::Change> QcServerCircuits::takeChanges(qsizetype limit)
     if (changes.size() > room) {
         // Too many for one step: the first ones in a fixed order of positions now, the rest in the
         // next step. Such a split step is no longer simultaneous (decision E-335).
-        std::ranges::stable_sort(changes, [](const QcCircuitState::Change &a, const QcCircuitState::Change &b) { return before(a.pos, b.pos); });
+        std::ranges::stable_sort(changes, [](const QcCircuitState::Change &a, const QcCircuitState::Change &b) { return qcBeforeInLayers(a.pos, b.pos); });
         m_state.circuits().changes = changes.mid(room);
         changes.resize(room);
     }
@@ -501,7 +506,7 @@ void QcServerCircuits::reactReadersAndObservers(const Collected &collected, QcCi
     const QcSignalPower power(m_state.world(), m_table);
     for (const QcBlockPos &pos : collected.readers) {
         // Already looked at for a block change in this step.
-        if (!std::ranges::binary_search(collected.components, pos, before) && !power.unloadedNear(pos)) {
+        if (!std::ranges::binary_search(collected.components, pos, qcBeforeInLayers) && !power.unloadedNear(pos)) {
             reactions.react(pos, plan);
         }
     }
@@ -515,7 +520,7 @@ void QcServerCircuits::reactReadersAndObservers(const Collected &collected, QcCi
 void QcServerCircuits::runScheduled(quint64 due, QcSignalSchedule::Priority priority)
 {
     QList<QcBlockPos> positions = m_state.blockEntities().schedule().takeGroup(due, priority);
-    std::ranges::sort(positions, before);
+    std::ranges::sort(positions, qcBeforeInLayers);
     const QcServerLimits &limits = m_state.config().limits;
     const qsizetype room = std::max(m_budget / static_cast<qsizetype>(limits.signalWorkPerChange), static_cast<qsizetype>(limits.signalMinimumStep));
     // A group larger than the budget: the rest stays due with its tick and priority for the next
@@ -562,7 +567,7 @@ void QcServerCircuits::apply(QcCircuitPlan &plan)
         playNote(pos);
     }
     for (const QcBlockPos &pos : std::as_const(plan.burntOut)) {
-        m_sounds.play(QString::fromLatin1(QcSoundKeys::torchFizz), centreOf(pos));
+        m_sounds.play(QString::fromLatin1(QcSoundKeys::torchFizz), pos.centre());
     }
 }
 
@@ -573,7 +578,7 @@ void QcServerCircuits::applyWrites(const QcCircuitPlan &plan)
     for (auto it = plan.writes.constBegin(); it != plan.writes.constEnd(); ++it) {
         cells.push_back(it.key());
     }
-    std::ranges::sort(cells, before);
+    std::ranges::sort(cells, qcBeforeInLayers);
 
     for (const QcBlockPos &cell : cells) {
         const QcBlockId block = plan.writes.value(cell);
@@ -609,7 +614,7 @@ qsizetype QcServerCircuits::applyPistons(const QcCircuitPlan &plan)
     }
 
     QList<QcPistonPlan> pistons = kept;
-    std::ranges::sort(pistons, [](const QcPistonPlan &a, const QcPistonPlan &b) { return before(a.base, b.base); });
+    std::ranges::sort(pistons, [](const QcPistonPlan &a, const QcPistonPlan &b) { return qcBeforeInLayers(a.base, b.base); });
     qsizetype work = 0;
     for (const QcPistonPlan &piston : std::as_const(pistons)) {
         work += m_mover.apply(piston);

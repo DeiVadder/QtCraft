@@ -1,0 +1,15 @@
+{
+    "name": "respawn_dragon",
+    "parent": "kill_dragon",
+    "icon": "shade_crystal",
+    "frame": "goal",
+    "handbook": "chapter:end",
+    "criteria": {
+        "summoned": {
+            "trigger": "entity_summoned",
+            "conditions": {
+                "entity": "shade_dragon"
+            }
+        }
+    }
+}

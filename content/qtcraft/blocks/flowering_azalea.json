@@ -1,0 +1,41 @@
+{
+    "name": "flowering_azalea",
+    "sound": "grass",
+    "shape": "azalea",
+    "render": "cutout",
+    "solid": false,
+    "lightOpacity": 0,
+    "hardness": 0.0,
+    "support": "below",
+    "ground": [
+        "moss_block",
+        "grass_block",
+        "dirt",
+        "rooted_dirt",
+        "clay",
+        "mud",
+        "farmland"
+    ],
+    "sapling": {
+        "feature": "azalea_tree",
+        "minSeconds": 90,
+        "maxSeconds": 240,
+        "plantOn": [
+            "moss_block",
+            "grass_block",
+            "dirt",
+            "rooted_dirt",
+            "clay",
+            "mud",
+            "farmland"
+        ],
+        "boneMealOnly": true
+    },
+    "textures": {
+        "all": "flowering_azalea_side",
+        "slots": {
+            "top": "flowering_azalea_top",
+            "side": "flowering_azalea_side"
+        }
+    }
+}

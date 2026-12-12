@@ -4,7 +4,9 @@
 #include "server/core/QcServer.h"
 
 #include "common/auth/QcProfileValidation.h"
+#include "common/enchanting/QcArmourEnchanting.h"
 #include "common/gameplay/QcEffectRules.h"
+#include "common/physics/QcGlideFlight.h"
 #include "common/physics/QcPhysics.h"
 #include "common/protocol/QcChatText.h"
 #include "common/protocol/QcConnection.h"
@@ -15,10 +17,12 @@
 #include "server/core/QcServerLogging.h"
 #include "server/core/QcServerSetup.h"
 #include "server/gameplay/QcLineOfSight.h"
+#include "server/gameplay/QcServerGliding.h"
 #include "server/gameplay/QcSpectatorRules.h"
 #include "server/hanging/QcServerHanging.h"
 #include "server/maps/QcServerMaps.h"
 #include "server/mobs/QcNameTags.h"
+#include "server/projectiles/QcCloudBottling.h"
 
 #include <QTimer>
 
@@ -55,6 +59,30 @@ double walkedDistance(const QcVec3 &from, const QcVec3 &to, const QcVec3 &push)
     return std::min(std::hypot(dx, dz), std::hypot(dx - pushed.x, dz - pushed.z));
 }
 
+// Starting, cancelling and finishing to mine a block; false for other types.
+bool handleMiningMessage(QcServerInteraction &interaction, const QcServerState &state, QcServerClient &client,
+                         const QcMessage &message)
+{
+    if (const auto *start = std::get_if<QcMsg::StartMining>(&message)) {
+        // A block that hopped away is not mined (decision E-1382).
+        if (interaction.hitBlock(client, start->pos)) {
+            client.mining.pos.reset();
+            return true;
+        }
+        client.mining.pos = start->pos;
+        client.mining.startTick = state.clock().tick();
+        client.mining.startNs = state.clock().playerTimeNs();
+        client.mining.startFactor = QcServerInteraction::miningFactor(state, client);
+    } else if (std::holds_alternative<QcMsg::CancelMining>(message)) {
+        client.mining.pos.reset();
+    } else if (const auto *finish = std::get_if<QcMsg::FinishMining>(&message)) {
+        interaction.finishMining(client, finish->pos);
+    } else {
+        return false;
+    }
+    return true;
+}
+
 } // namespace
 
 QcServer::QcServer(QcServerConfig config, std::shared_ptr<const QcContentRegistry> content,
@@ -83,13 +111,13 @@ QcServer::QcServer(QcServerConfig config, std::shared_ptr<const QcContentRegistr
     , m_vehicles(m_state, m_sounds, m_inventory, m_screens)
     , m_gameModes(m_state, m_inventory, m_crafting, m_vehicles)
     , m_stands(m_state, m_sounds, m_inventory)
-    , m_animals(m_state, m_sounds, m_inventory)
+    , m_animals(m_state, m_sounds, m_inventory, m_blocks)
     , m_plants(m_state, m_sounds, m_blocks, m_inventory)
     , m_golems(m_state, m_sounds, m_blocks, m_inventory)
     , m_interaction(m_state, {m_sounds, m_blocks, m_inventory, m_crafting, m_screens, m_stands, m_vehicles.minecarts(), m_vehicles.boats(), m_animals, m_plants, m_health, m_circuits,
                               m_ignition, m_portals, m_golems, m_kitchen, m_workstations, m_explosions})
     , m_items(m_state, m_sounds, m_inventory)
-    , m_experience(m_state, m_sounds)
+    , m_experience(m_state, m_sounds, m_inventory)
     , m_combat(m_state, m_sounds, m_inventory)
     , m_creatures(m_state, m_sounds, m_health, m_blocks, m_explosions)
     , m_projectiles(m_state, m_sounds, m_health, m_inventory, m_explosions)
@@ -97,7 +125,7 @@ QcServer::QcServer(QcServerConfig config, std::shared_ptr<const QcContentRegistr
     , m_environment(m_state, m_sounds, m_health)
     , m_burning(m_state, m_sounds, m_health)
     , m_effects(m_state, m_sounds, m_health)
-    , m_lightning(m_state, m_sounds, m_health, m_ignition)
+    , m_lightning(m_state, m_sounds, m_health, m_ignition, m_circuits)
     , m_snowfall(m_state, m_blocks, m_weather)
     , m_entitySync(m_state)
     , m_chunkLoading(m_state, m_blocks, m_blockUpdates)
@@ -125,6 +153,7 @@ QcServer::QcServer(QcServerConfig config, std::shared_ptr<const QcContentRegistr
     m_tickTimer->setSingleShot(true);
     connect(m_tickTimer, &QTimer::timeout, this, &QcServer::runDueTicks);
     m_circuits.setIgnite([this](QcBlockPos pos) { return m_ignition.strike(pos); });
+    m_circuits.setHarvestHive([this](QcBlockPos pos, const QcItemStack &tool) { return m_animals.bees().harvest().dispense(pos, tool); });
     m_blockSimulation.setIgnition(&m_ignition);
     // Explosives catch from flint and steel, fire and power (decision E-601); unlit campfires only from
     // flint and steel and dispensers (decision E-772).
@@ -137,6 +166,15 @@ QcServer::QcServer(QcServerConfig config, std::shared_ptr<const QcContentRegistr
         m_circuits.hitTarget(hit.block, QcServerCircuits::targetStrength(hit.block, hit.face, hit.point), hit.stuck);
         if (hit.kindles && m_projectiles.mayKindle(hit.shooter)) {
             m_fire.ignite(qcNeighbour(hit.block, hit.face));
+        }
+        // A burning arrow lights the campfire or explosive it meets (decision E-1475).
+        if (hit.burning && m_projectiles.mayKindle(hit.shooter) && !m_kitchen.light(hit.block)) {
+            m_explosions.light(hit.block);
+        }
+        // Amethyst chimes where a projectile meets it (decision E-1527).
+        const std::optional<QcBlockId> met = m_state.world().blockAt(hit.block);
+        if (met && m_state.content().isValidBlock(*met) && !m_state.content().block(*met).projectileSound.isEmpty()) {
+            m_sounds.play(m_state.content().block(*met).projectileSound, hit.point);
         }
     });
     m_circuits.setEquipPlayer([this](QcServerClient &client, const QcEquipment &equipment) { m_inventory.equipmentWorn(client, equipment, false); });
@@ -222,6 +260,10 @@ QcStatus QcServer::stop()
             const QcServerState::Scope scope(m_state, m_state.dimensionOf(*client));
             m_crafting.returnCraftingGrid(*client);
             m_inventory.returnScreenInputs(*client);
+            // One in the credits is saved at home (decision E-1265).
+            m_portals.goHome(*client);
+            // A flight puts the world's rules, time and weather back before the save.
+            m_commands.playerLeft(*client);
         }
     }
 
@@ -293,12 +335,23 @@ void QcServer::handleMessage(Client &client, const QcMessage &message)
         return;
     }
 
-    // The dead neither mine nor use items; their mining state is dropped.
+    // The dead neither mine nor use items; their mining state is dropped. Nor does a player on a
+    // camera flight (decision E-1296): his figure only flies the track.
     const bool worldAction = std::holds_alternative<QcMsg::StartMining>(message)
                              || std::holds_alternative<QcMsg::FinishMining>(message)
-                             || std::holds_alternative<QcMsg::UseItem>(message) || std::holds_alternative<QcMsg::UseEntity>(message);
-    if (client.dead && worldAction) {
+                             || std::holds_alternative<QcMsg::UseItem>(message) || std::holds_alternative<QcMsg::UseEntity>(message)
+                             || std::holds_alternative<QcMsg::SwingArm>(message);
+    if ((client.dead || client.flight) && worldAction) {
         client.mining.pos.reset();
+        return;
+    }
+
+    // In the credits he has no body (decision E-1265): what acts on the world or the inventory is
+    // dropped; his inputs are acknowledged without moving (handleInput), the rest counts.
+    if (client.inCredits && QcSpectatorRules::acts(message)) {
+        if (std::holds_alternative<QcMsg::StartMining>(message) || std::holds_alternative<QcMsg::FinishMining>(message)) {
+            client.mining.pos.reset();
+        }
         return;
     }
 
@@ -370,17 +423,11 @@ void QcServer::resendDroppedMiningTarget(Client &client, const QcMessage &messag
 
 bool QcServer::handlePlayerMessage(Client &client, const QcMessage &message)
 {
+    if (handleMiningMessage(m_interaction, m_state, client, message)) {
+        return true;
+    }
     if (const auto *input = std::get_if<QcMsg::PlayerInput>(&message)) {
         handleInput(client, *input);
-    } else if (const auto *start = std::get_if<QcMsg::StartMining>(&message)) {
-        client.mining.pos = start->pos;
-        client.mining.startTick = m_state.clock().tick();
-        client.mining.startNs = m_state.clock().playerTimeNs();
-        client.mining.startFactor = QcEffectRules::miningFactor(m_state.content(), client.effects.all());
-    } else if (std::holds_alternative<QcMsg::CancelMining>(message)) {
-        client.mining.pos.reset();
-    } else if (const auto *finish = std::get_if<QcMsg::FinishMining>(&message)) {
-        m_interaction.finishMining(client, finish->pos);
     } else if (const auto *use = std::get_if<QcMsg::UseItem>(&message)) {
         m_interaction.useItem(client, *use);
     } else if (const auto *attack = std::get_if<QcMsg::AttackEntity>(&message)) {
@@ -388,14 +435,17 @@ bool QcServer::handlePlayerMessage(Client &client, const QcMessage &message)
             && !QcServerHanging(m_state, m_sounds, m_inventory).hit(client, attack->id)) {
             m_combat.attack(client, attack->id);
         }
+    } else if (std::holds_alternative<QcMsg::SwingArm>(message)) {
+        m_combat.swingIntoAir(client);
     } else if (const auto *useEntity = std::get_if<QcMsg::UseEntity>(&message)) {
         if (!QcNameTags::use(m_state, client, useEntity->id) && !m_stands.use(client, useEntity->id) && !m_vehicles.use(client, useEntity->id)
             && !QcServerHanging(m_state, m_sounds, m_inventory).use(client, useEntity->id) && !m_trading.open(client, useEntity->id)) {
             m_interaction.useEntity(client, useEntity->id);
         }
     } else if (std::holds_alternative<QcMsg::Respawn>(message)) {
-        // Only the dead respawn; asking the anchor first would spend a charge for a living player.
-        if (client.dead) {
+        // After the credits he goes home (decision E-1265). Only the dead respawn; asking the anchor
+        // first would spend a charge for a living player.
+        if (!m_portals.goHome(client) && client.dead) {
             m_health.respawn(client, m_interaction.anchors().respawnAt(client));
         }
     } else if (const auto *chat = std::get_if<QcMsg::ChatInput>(&message)) {
@@ -419,6 +469,10 @@ bool QcServer::handlePlayerMessage(Client &client, const QcMessage &message)
 
 void QcServer::consumeHeld(Client &client)
 {
+    // A glass bottle used in the air fills from a cloud nearby (decision E-1402).
+    if (QcCloudBottling(m_state, m_sounds, m_inventory).fill(client)) {
+        return;
+    }
     // A backpack used in the air opens in the hand (decision E-833).
     if (const std::optional<QList<QcItemStack>> leftOver = m_screens.openHeld(client)) {
         for (const QcItemStack &stack : *leftOver) {
@@ -549,7 +603,9 @@ void QcServer::handleInput(Client &client, const QcMsg::PlayerInput &message)
         return;
     }
 
-    if (client.dead) {
+    // A dead player, one in the credits and one on a camera flight (decision E-1292) do not move
+    // by their inputs.
+    if (client.dead || client.inCredits || client.flight) {
         // Acknowledge without moving so the client's queue of predicted inputs drains.
         client.input.lastSequence = message.input.sequence;
         client.stateDirty = true;
@@ -581,12 +637,20 @@ void QcServer::handleInput(Client &client, const QcMsg::PlayerInput &message)
 
     // The creatures push the player's body out of theirs (decision E-882); a spectator has none.
     input.push = client.hasBody() ? m_state.entities().creatures().pushOnPlayer(client.motion.position, m_state.clock().tick()) : QcVec3{};
+    // Wings in the chest slot carry a glide, a rocket in the hand pushes it (decisions E-1340, E-1342).
+    QcServerGliding gliding(m_state, m_sounds, m_inventory, m_health);
+    input.wings = QcGlideFlight::usableWings(m_state.content(), client.equipment.at(QcEquipmentSlot::Chest));
+    // And the enchantments of the armour change the steps (decision E-1474).
+    input.worn = QcArmourEnchanting::movement(m_state.content(), client.equipment);
+    input.rocket = gliding.fireRocket(client, input.rocket);
+    const QcServerGliding::Before before{client.motion.velocity, client.motion.gliding};
     const bool wasOnGround = client.motion.onGround;
     const bool wasInWater = client.motion.inWater;
     const QcVec3 previous = client.motion.position;
     client.previousPosition = previous;
-    client.motion.stepPlayer(input, m_state.world(), QcPhysics::tickDuration, client.rules().movement());
+    const QcPhysics::MoveResult move = client.motion.stepPlayer(input, m_state.world(), QcPhysics::tickDuration, client.rules().movement());
     m_health.afterMove(client, wasOnGround, wasInWater, previous.y, input.effects.maxFallSpeed);
+    gliding.afterStep(client, before, move);
 
     client.yaw = input.yaw;
     client.pitch = input.pitch;
@@ -597,7 +661,8 @@ void QcServer::handleInput(Client &client, const QcMsg::PlayerInput &message)
     client.sprinting = input.sprints() && !input.sneak;
 
     const bool jumped = input.jump && wasOnGround && !client.motion.onGround && client.motion.velocity.y > 0.0;
-    const double distance = walkedDistance(previous, client.motion.position, input.push);
+    // A glide costs no movement exhaustion (decision E-1340).
+    const double distance = move.glided || before.gliding ? 0.0 : walkedDistance(previous, client.motion.position, input.push);
     client.hunger.exhaust(QcHunger::movementExhaustion(distance, client.sprinting, client.motion.inWater, jumped));
 
     client.input.lastSequence = input.sequence;

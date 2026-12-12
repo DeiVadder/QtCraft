@@ -4,7 +4,7 @@
 #include "common/world/QcMinecartBody.h"
 #include "fixtures/QcRailFixture.h"
 #include "fixtures/QcTestUtil.h"
-#include "server/minecarts/QcServerMinecarts.h"
+#include "server/vehicles/QcServerMinecarts.h"
 
 #include <QTemporaryDir>
 

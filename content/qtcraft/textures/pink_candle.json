@@ -1,0 +1,11 @@
+{
+    "name": "pink_candle",
+    "pattern": "noise",
+    "primary": "#e88aa8",
+    "secondary": "#b0607c",
+    "variation": 0.05,
+    "seed": 15534,
+    "hd": {
+        "pattern": "wax"
+    }
+}

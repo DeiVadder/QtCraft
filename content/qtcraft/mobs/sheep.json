@@ -157,16 +157,12 @@
             "count": 1
         },
         {
-            "item": "white_wool",
-            "count": 1,
-            "chance": 0.5
-        },
-        {
-            "item": "raw_mutton"
-        },
-        {
             "item": "raw_mutton",
-            "chance": 0.5
+            "count": 1,
+            "maxCount": 2,
+            "looting": {
+                "rounded": 1
+            }
         }
     ],
     "experience": [

@@ -32,8 +32,8 @@ QcAudioEngine::QcAudioEngine(QObject *parent)
     , m_random(QRandomGenerator::global()->generate())
 {
     connect(&m_bankWatcher, &QFutureWatcherBase::finished, this, [this] {
-        m_bank = m_bankWatcher.result();
-        for (const QString &name : m_bank->skipped()) {
+        setBank(m_bankWatcher.result());
+        for (const QString &name : bank()->skipped()) {
             qCWarning(lcAudio) << "Sound left out (memory budget):" << name;
         }
         emit bankReady();
@@ -74,7 +74,7 @@ void QcAudioEngine::setContent(std::shared_ptr<const QcContentRegistry> content)
 
 void QcAudioEngine::buildBank()
 {
-    m_bank.reset();
+    setBank(nullptr);
     if (!m_content || !isActive()) {
         return;
     }
@@ -91,6 +91,7 @@ void QcAudioEngine::mixerReset()
     // setAmbience once the bank is ready, music with its next piece.
     m_ambienceVoices = {};
     setBiomeVoice(0);
+    setWindVoice(0);
     m_positional.clear();
     m_music.interrupted();
     buildBank();
@@ -136,11 +137,11 @@ void QcAudioEngine::warnUnknown(const QString &key)
 
 void QcAudioEngine::play(const QcSoundCue &cue, const QcSoundSpatial::Listener &listener)
 {
-    if (!isActive() || !m_bank) {
+    if (!isActive() || !bank()) {
         return;
     }
 
-    const QcSoundBank::Entry *entry = m_bank->find(cue.key);
+    const QcSoundBank::Entry *entry = bank()->find(cue.key);
     if (!entry) {
         warnUnknown(cue.key);
         return;
@@ -174,11 +175,11 @@ void QcAudioEngine::moveListener(const QcSoundSpatial::Listener &listener)
 
 void QcAudioEngine::playUi(const QString &key)
 {
-    if (!isActive() || !m_bank) {
+    if (!isActive() || !bank()) {
         return;
     }
 
-    const QcSoundBank::Entry *entry = m_bank->find(key);
+    const QcSoundBank::Entry *entry = bank()->find(key);
     if (!entry) {
         warnUnknown(key);
         return;
@@ -191,7 +192,7 @@ void QcAudioEngine::playUi(const QString &key)
 void QcAudioEngine::setAmbience(QcAmbience::Levels levels)
 {
     m_ambience = levels;
-    if (!isActive() || !m_bank) {
+    if (!isActive() || !bank()) {
         return;
     }
 
@@ -199,21 +200,11 @@ void QcAudioEngine::setAmbience(QcAmbience::Levels levels)
     const float open = 1.0f - std::clamp(biomeLevel(), 0.0f, 1.0f);
     const std::array<float, 4> values = {levels.wind * open, levels.cave * open, levels.water, levels.rain};
     for (std::size_t i = 0; i < values.size(); ++i) {
-        const QcSoundBank::Entry *entry = m_bank->find(ambienceKeys()[i]);
+        const QcSoundBank::Entry *entry = bank()->find(ambienceKeys()[i]);
         if (!entry) {
             continue;
         }
-
-        const float gain = values[i] * static_cast<float>(entry->definition.volume);
-        QcAudioMixer::VoiceId &voice = m_ambienceVoices[i];
-        if (voice == 0) {
-            // Levels fade in from zero, so the loop starts quietly.
-            if (gain >= audibleGain) {
-                voice = startVoice(*entry, {gain, 0.0f, 1.0, entry->category, true});
-            }
-        } else {
-            m_output.withMixer([voice, gain](QcAudioMixer &mixer) { mixer.setGain(voice, gain); });
-        }
+        m_ambienceVoices[i] = loopEntry(*entry, values[i], m_ambienceVoices[i]);
     }
 }
 
@@ -226,24 +217,40 @@ void QcAudioEngine::setBiomeAmbience(const QString &key, float level)
         m_output.withMixer([old](QcAudioMixer &mixer) { mixer.stop(old); });
         setBiomeLoop(key);
     }
-    if (!isActive() || !m_bank || key.isEmpty()) {
+    if (!isActive() || !bank() || key.isEmpty()) {
         return;
     }
 
-    const QcSoundBank::Entry *entry = m_bank->find(key);
-    if (!entry) {
-        warnUnknown(key);
+    setBiomeVoice(loopAt(key, level, biomeVoice()));
+}
+
+void QcAudioEngine::setGlideWind(float level)
+{
+    if (!isActive() || !bank()) {
         return;
     }
-    const float gain = level * static_cast<float>(entry->definition.volume);
-    if (biomeVoice() == 0) {
-        if (gain >= audibleGain) {
-            setBiomeVoice(startVoice(*entry, {gain, 0.0f, 1.0, entry->category, true}));
-        }
-    } else {
-        const QcAudioMixer::VoiceId voice = biomeVoice();
-        m_output.withMixer([voice, gain](QcAudioMixer &mixer) { mixer.setGain(voice, gain); });
+    setWindVoice(loopAt(QString::fromLatin1(QcMotionSounds::windKey), level, windVoice()));
+}
+
+QcAudioMixer::VoiceId QcAudioEngine::loopAt(const QString &key, float level, QcAudioMixer::VoiceId voice)
+{
+    const QcSoundBank::Entry *entry = bank()->find(key);
+    if (!entry) {
+        warnUnknown(key);
+        return voice;
     }
+    return loopEntry(*entry, level, voice);
+}
+
+QcAudioMixer::VoiceId QcAudioEngine::loopEntry(const QcSoundBank::Entry &entry, float level, QcAudioMixer::VoiceId voice)
+{
+    const float gain = level * static_cast<float>(entry.definition.volume);
+    if (voice == 0) {
+        // Levels fade in from zero, so the loop starts quietly.
+        return gain >= audibleGain ? startVoice(entry, {gain, 0.0f, 1.0, entry.category, true}) : 0;
+    }
+    m_output.withMixer([voice, gain](QcAudioMixer &mixer) { mixer.setGain(voice, gain); });
+    return voice;
 }
 
 void QcAudioEngine::stopWorldSounds()
@@ -256,5 +263,6 @@ void QcAudioEngine::stopWorldSounds()
     setBiomeVoice(0);
     setBiomeLoop({});
     setBiomeLevel(0.0f);
+    setWindVoice(0);
     m_positional.clear();
 }

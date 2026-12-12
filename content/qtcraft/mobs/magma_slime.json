@@ -152,8 +152,12 @@
     "drops": [
         {
             "item": "magma_cream",
-            "chance": 0.25
+            "chance": 0.25,
+            "looting": {
+                "rounded": 1
+            }
         }
     ],
-    "experience": 4
+    "experience": 4,
+    "frostDamage": 5.0
 }

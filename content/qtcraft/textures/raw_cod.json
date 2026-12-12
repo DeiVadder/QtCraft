@@ -1,8 +1,8 @@
 {
     "name": "raw_cod",
-    "pattern": "lump",
-    "primary": "#c8b8a0",
-    "secondary": "#8c9ca8",
+    "pattern": "fish",
+    "primary": "#9a8c74",
+    "secondary": "#e0d6c0",
     "variation": 0.1,
     "seed": 5210
 }

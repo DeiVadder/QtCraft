@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/core/QcBlockPos.h"
 #include "common/core/QcCreatureKindId.h"
+#include "common/geometry/QcBlockPos.h"
 #include "server/entities/QcCreature.h"
 #include "server/villages/QcVillagerHomes.h"
 

@@ -1,8 +1,9 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "fixtures/QcRawClient.h"
+#include "fixtures/QcTestFiles.h"
 #include "network/QcTcpConnector.h"
 #include "server/network/QcServerSettings.h"
 #include "server/storage/QcWorldStorage.h"
@@ -29,27 +30,6 @@ using namespace Qt::StringLiterals;
 namespace {
 
 constexpr int timeoutMs = 30'000;
-
-void writeFile(const QString &path, const QByteArray &bytes)
-{
-    QDir().mkpath(QFileInfo(path).absolutePath());
-    QFile file(path);
-    QVERIFY(file.open(QIODevice::WriteOnly));
-    file.write(bytes);
-}
-
-bool copyDirectory(const QString &from, const QString &to)
-{
-    QDirIterator it(from, QDir::Files, QDirIterator::Subdirectories);
-    while (it.hasNext()) {
-        const QString source = it.next();
-        const QString target = QDir(to).filePath(QDir(from).relativeFilePath(source));
-        if (!QDir().mkpath(QFileInfo(target).path()) || !QFile::copy(source, target)) {
-            return false;
-        }
-    }
-    return true;
-}
 
 } // namespace
 
@@ -167,7 +147,9 @@ private slots:
 
         // An empty seed is a random one.
         QVERIFY(!QcServerSettings::fromJson(QJsonObject{{u"seed"_s, u""_s}})->seed);
-        for (const QJsonObject &bad : {QJsonObject{{u"port"_s, 70000}}, QJsonObject{{u"maxPlayers"_s, 0}}, QJsonObject{{u"viewDistance"_s, 99}},
+        // The admin may allow up to the extreme view distance (decision E-1320).
+        QCOMPARE(QcServerSettings::fromJson(QJsonObject{{u"viewDistance"_s, 64}})->viewDistance, 64);
+        for (const QJsonObject &bad : {QJsonObject{{u"port"_s, 70000}}, QJsonObject{{u"maxPlayers"_s, 0}}, QJsonObject{{u"viewDistance"_s, 65}},
                                        QJsonObject{{u"port"_s, u"25600"_s}}, QJsonObject{{u"bindAddress"_s, u"nowhere"_s}},
                                        QJsonObject{{u"seed"_s, u"abc"_s}}, QJsonObject{{u"motd"_s, QString(300, u'x')}},
                                        QJsonObject{{u"maxPlayers"_s, 2.5}}, QJsonObject{{u"operators"_s, u"Ann"_s}},
@@ -178,7 +160,7 @@ private slots:
         // Invalid operator names are named instead of becoming "Player".
         const QcResult<QcServerSettings> badOperator = QcServerSettings::fromJson(QJsonObject{{u"operators"_s, QJsonArray{u"Ann"_s, u"?!"_s}}});
         QVERIFY(!badOperator && badOperator.error().contains(u"\"?!\""_s));
-        writeFile(path, "{ no json");
+        QcTestFiles::writeFile(path, "{ no json");
         QVERIFY(!QcServerSettings::read(path).has_value());
     }
 
@@ -192,10 +174,11 @@ private slots:
         file.seed = 7;
         QVERIFY(file.write(m_data.filePath(u"server.json"_s)).has_value());
 
-        const quint16 port = startServer({u"--max-players"_s, u"5"_s, u"--time-limit"_s, u"2"_s});
+        // A view distance limit beyond the usual one, for a measurement (decision E-1320).
+        const quint16 port = startServer({u"--max-players"_s, u"5"_s, u"--view-distance"_s, u"48"_s, u"--time-limit"_s, u"2"_s});
         QVERIFY2(port != 0 && port != 1, qPrintable(m_output));
         const QString output = finish();
-        QVERIFY2(output.contains(u"up to 5 players"_s), qPrintable(output));
+        QVERIFY2(output.contains(u"up to 5 players, view distance 48"_s), qPrintable(output));
         QVERIFY(output.contains(u"Created the world \"Island\" (seed 7)"_s));
         QVERIFY(QFile::exists(QDir(worldDirectory(u"Island"_s)).filePath(u"world.json"_s)));
         // The time limit ends it with code 2, after saving.
@@ -220,7 +203,7 @@ private slots:
 
     void invalidSettingsStopTheStart()
     {
-        writeFile(m_data.filePath(u"server.json"_s), R"({"maxPlayers": -1})");
+        QcTestFiles::writeFile(m_data.filePath(u"server.json"_s), R"({"maxPlayers": -1})");
         QCOMPARE(startServer({}), quint16(0));
         finish();
         QCOMPARE(m_process.exitCode(), 1);
@@ -231,7 +214,8 @@ private slots:
     {
         // A valid seed after an invalid number must not hide it.
         for (const QStringList &options : {QStringList{u"--max-players"_s, u"0"_s, u"--seed"_s, u"5"_s},
-                                           QStringList{u"--port"_s, u"70000"_s, u"--seed"_s, u"1"_s}}) {
+                                           QStringList{u"--port"_s, u"70000"_s, u"--seed"_s, u"1"_s},
+                                           QStringList{u"--view-distance"_s, u"65"_s, u"--seed"_s, u"1"_s}}) {
             QCOMPARE(startServer(options), quint16(0));
             finish();
             QCOMPARE(m_process.exitCode(), 1);
@@ -311,7 +295,7 @@ private slots:
 
         // With the example mod: a second pack with its own hash.
         const QString mods = m_data.filePath(u"mods"_s);
-        QVERIFY(copyDirectory(QStringLiteral(QTCRAFT_MODS_SOURCE_DIR "/rubies"), QDir(mods).filePath(u"rubies"_s)));
+        QVERIFY(QcTestFiles::copyDirectory(QStringLiteral(QTCRAFT_MODS_SOURCE_DIR "/rubies"), QDir(mods).filePath(u"rubies"_s)));
         const QcModLoader::Loaded withMod = QcModLoader::load(mods);
         QVERIFY(withMod.has_value());
         const QList<QcPackFingerprint> modPacks = QcContentFingerprint::of(*withMod->content, withMod->mods);
@@ -325,30 +309,30 @@ private slots:
         const QString directory = QDir(mods).filePath(u"rubies"_s);
         const QString before = *QcContentFingerprint::hashOf(directory);
         QCOMPARE(*QcContentFingerprint::hashOf(directory), before);
-        writeFile(QDir(directory).filePath(u".DS_Store"_s), "finder");
-        writeFile(QDir(directory).filePath(u"items/._ruby.json"_s), "apple double");
-        writeFile(QDir(directory).filePath(u"README.txt"_s), "notes");
-        writeFile(QDir(directory).filePath(u"items/old/ruby.json"_s), "{}");
+        QcTestFiles::writeFile(QDir(directory).filePath(u".DS_Store"_s), "finder");
+        QcTestFiles::writeFile(QDir(directory).filePath(u"items/._ruby.json"_s), "apple double");
+        QcTestFiles::writeFile(QDir(directory).filePath(u"README.txt"_s), "notes");
+        QcTestFiles::writeFile(QDir(directory).filePath(u"items/old/ruby.json"_s), "{}");
         QCOMPARE(*QcContentFingerprint::hashOf(directory), before);
 
         // Any change of a file it reads, its name or a new one changes the hash.
-        writeFile(QDir(directory).filePath(u"items/extra.json"_s), "{}");
+        QcTestFiles::writeFile(QDir(directory).filePath(u"items/extra.json"_s), "{}");
         const QString added = *QcContentFingerprint::hashOf(directory);
         QVERIFY(added != before);
         QVERIFY(QFile::rename(QDir(directory).filePath(u"items/extra.json"_s), QDir(directory).filePath(u"items/other.json"_s)));
         QVERIFY(*QcContentFingerprint::hashOf(directory) != added);
-        writeFile(QDir(directory).filePath(u"items/other.json"_s), "{ }");
+        QcTestFiles::writeFile(QDir(directory).filePath(u"items/other.json"_s), "{ }");
         QVERIFY(*QcContentFingerprint::hashOf(directory) != added);
-        writeFile(QDir(directory).filePath(u"pack.json"_s), "{}");
+        QcTestFiles::writeFile(QDir(directory).filePath(u"pack.json"_s), "{}");
         QVERIFY(*QcContentFingerprint::hashOf(directory) != added);
 
         // The village files of decision E-421 count: a profession and a villager species.
-        writeFile(QDir(directory).filePath(u"professions/baker.json"_s), R"({"name": "baker"})");
+        QcTestFiles::writeFile(QDir(directory).filePath(u"professions/baker.json"_s), R"({"name": "baker"})");
         const QString withProfession = *QcContentFingerprint::hashOf(directory);
-        writeFile(QDir(directory).filePath(u"professions/baker.json"_s), R"({"name": "baker", "offersPerLevel": 3})");
+        QcTestFiles::writeFile(QDir(directory).filePath(u"professions/baker.json"_s), R"({"name": "baker", "offersPerLevel": 3})");
         QVERIFY(*QcContentFingerprint::hashOf(directory) != withProfession);
         const QString changedProfession = *QcContentFingerprint::hashOf(directory);
-        writeFile(QDir(directory).filePath(u"villagers/gnome.json"_s), R"({"name": "gnome"})");
+        QcTestFiles::writeFile(QDir(directory).filePath(u"villagers/gnome.json"_s), R"({"name": "gnome"})");
         QVERIFY(*QcContentFingerprint::hashOf(directory) != changedProfession);
     }
 };

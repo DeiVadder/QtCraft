@@ -8,5 +8,7 @@
     },
     "textures": {
         "all": "blue_ice"
-    }
+    },
+    "drops": [],
+    "silkTouch": true
 }

@@ -15,5 +15,8 @@
     },
     "textures": {
         "all": "allium"
-    }
+    },
+    "tags": [
+        "flowers"
+    ]
 }

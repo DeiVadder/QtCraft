@@ -1,0 +1,15 @@
+{
+    "name": "crystal_clear",
+    "parent": "deep_down",
+    "icon": "amethyst_shard",
+    "frame": "task",
+    "handbook": "chapter:mining",
+    "criteria": {
+        "shard": {
+            "trigger": "item_obtained",
+            "conditions": {
+                "item": "amethyst_shard"
+            }
+        }
+    }
+}

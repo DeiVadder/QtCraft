@@ -93,6 +93,12 @@ Item {
         screen: BeaconScreen { game: screens.game }
     }
 
+    OverlayScreen {
+        overlay: GameController.Overlay.Grindstone
+
+        screen: GrindstoneScreen { game: screens.game }
+    }
+
     // A moment after the world starts to play, the pause menu is made in the background (decision
     // E-875): after the world's first frames and the creative screen, before the first Esc.
     Timer {
@@ -168,6 +174,13 @@ Item {
             game: screens.game
             statusReserved: screens.statusReserved
         }
+    }
+
+    // The credits after the first way home from the End (decision E-1265).
+    OverlayScreen {
+        open: screens.game.player.creditsShown
+
+        screen: CreditsScreen { game: screens.game }
     }
 
     // Only in the menu phase: in the world its objects are given back once the keep-alive time ran out.

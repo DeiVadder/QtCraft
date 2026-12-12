@@ -10,16 +10,20 @@
 #include "common/content/blocks/QcBlockDefinition.h"
 #include "common/content/mobs/QcAppearance.h"
 #include "common/core/QcCreatureKindId.h"
-#include "common/core/QcVec3.h"
-#include "common/gameplay/QcEquipment.h"
 #include "common/gameplay/QcHanging.h"
-#include "common/gameplay/QcItemStack.h"
 #include "common/gameplay/QcStandPose.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcVec3.h"
+#include "common/inventory/QcEquipment.h"
+#include "common/inventory/QcItemStack.h"
 #include "common/physics/QcPose.h"
 #include "common/world/QcEntityKind.h"
 
 #include <QList>
 #include <QString>
+
+#include <algorithm>
+#include <optional>
 
 namespace QcMsg {
 
@@ -43,6 +47,9 @@ inline constexpr quint16 Rowing = Sprinting;
 inline constexpr quint16 Young = 32;
 /*! An animal in love after feeding: hearts above it. */
 inline constexpr quint16 InLove = 64;
+/*! On a player the love bit tells that he glides with wings (decision E-1340): his figure lies
+    along his flight with the wings spread. */
+inline constexpr quint16 Gliding = InLove;
 /*! A player sitting in a minecart (decision E-382). */
 inline constexpr quint16 Riding = 128;
 /*! On fire (decision E-393): flames around the body. */
@@ -53,6 +60,9 @@ inline constexpr quint16 Lying = 512;
 inline constexpr quint16 Sitting = 1024;
 /*! A player drawing a bow (decision E-425): arms raised to aim in the third person. */
 inline constexpr quint16 Drawing = 2048;
+/*! On a creature with joints the drawing bit tells that its jaw is open (the shade dragon roaring
+    or breathing, decision E-1237): QcMobJoint::gape turns its joints. */
+inline constexpr quint16 Gaping = Drawing;
 /*! A projectile stuck in a block: it no longer turns with its flight. */
 inline constexpr quint16 Stuck = 4096;
 /*! Under an invisibility effect (decision E-992): the body is not drawn, what it wears and holds
@@ -63,6 +73,9 @@ inline constexpr quint16 Saddled = 16384;
 /*! On a projectile the saddle bit tells that a player can strike it (decision E-1053): the
     crosshair finds it. */
 inline constexpr quint16 Deflectable = Saddled;
+/*! On a bee the saddle bit tells that it carries pollen (decision E-1280): its saddle parts are
+    the pollen. */
+inline constexpr quint16 Pollen = Saddled;
 /*! A charred hydra in its armour (decision E-1126): its QcMobPart::armour parts are drawn; while it
     charges the bit blinks. */
 inline constexpr quint16 Armoured = 32768;
@@ -76,6 +89,23 @@ inline quint16 poseFlags(QcPose pose)
 inline QcPose poseOf(quint16 flags)
 {
     return (flags & Lying) != 0 ? QcPose::Lying : (flags & Sitting) != 0 ? QcPose::Sitting : QcPose::Standing;
+}
+
+/*! A creature in a shell (one with QcMobPart::lift boxes, decision E-1211) sends how far its shell
+    is open as its pitch: shellPitch degrees when fully open, 0 when closed. */
+inline constexpr float shellPitch = 90.0f;
+/*! Returns how far open (0..1) the shell of a creature that sends \a pitch is. */
+inline double shellOpenAt(float pitch)
+{
+    return std::clamp(static_cast<double>(pitch / shellPitch), 0.0, 1.0);
+}
+
+/*! A creature with joints (QcMobDefinition::joints, decision E-1237) sends how far it has settled
+    on its perch as its pitch, on the scale of a shell: shellPitch degrees when it sits, 0 in
+    flight. Returns that share (0..1) of \a pitch. */
+inline double perchedAt(float pitch)
+{
+    return shellOpenAt(pitch);
 }
 
 /*! The size of a young animal relative to a grown one. */
@@ -112,6 +142,9 @@ struct EntitySpawn
     float pitch = 0.0f;
     quint16 flags = 0;
     QcItemId held = qcNoItem;
+    /*! The held item glints (decision E-1275): its stack is enchanted, or the item always glints
+        (QcItemDefinition::glint); \c {held} alone does not tell the enchantments. */
+    bool heldGlints = false;
     /*! The block of a falling or moving block entity; air otherwise. */
     QcBlockId block = qcAirBlockId;
     /*! Players and armour stands: what they wear, so others draw it (decision E-234); empty for
@@ -125,6 +158,9 @@ struct EntitySpawn
         \c {held} names their own item (the client finds a painting's motifs there), \c {item} is
         the stack a frame holds. */
     QcHanging hanging{};
+    /*! Creatures only: where a crystal's beam points (decision E-1380, the dragon's revival);
+        none for no beam. */
+    std::optional<QcBlockPos> beamTarget{}; // NOLINT(readability-redundant-member-init): spawns built field by field leave it out (-Wmissing-field-initializers)
 };
 
 /*! \brief The state of one entity in EntityMoves; the fields as in EntitySpawn. */
@@ -148,6 +184,8 @@ struct EntityMove
     float pitch = 0.0f;
     quint16 flags = 0;
     QcItemId held = qcNoItem;
+    /*! As EntitySpawn::heldGlints. */
+    bool heldGlints = false;
 };
 
 /*! \brief Server -> client: positions of all visible entities that changed this tick, with the
@@ -175,6 +213,12 @@ struct AttackEntity
 {
     /*! The entity's id. */
     quint32 id = 0;
+};
+
+/*! \brief Client -> server: the left click hit nothing and the arm swings into the air (decision
+    E-1449): the others see the swing, and the attack cooldown starts again as after a blow. */
+struct SwingArm
+{
 };
 
 /*! \brief Client -> server: use the held item on a creature (catch a firefly with an empty

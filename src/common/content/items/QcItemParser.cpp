@@ -4,16 +4,18 @@
 #include "common/content/items/QcItemParser.h"
 
 #include "common/content/blockbehaviour/QcHangingParser.h"
+#include "common/content/effects/QcPotionParser.h"
 #include "common/content/items/QcArmourParser.h"
 #include "common/content/items/QcHoldParser.h"
-#include "common/content/items/QcPotionParser.h"
 #include "common/content/registry/QcContentFields.h"
 #include "common/content/registry/QcJsonFieldReader.h"
 #include "common/core/QcLogging.h"
+#include "common/physics/QcGlideFlight.h"
 
 #include <QJsonArray>
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 
 using namespace Qt::StringLiterals;
@@ -28,7 +30,7 @@ public:
     ItemReader(const QJsonObject &json, const QString &packNamespace)
         : m_json(json)
         , m_namespace(packNamespace)
-        , m_reader{json, u"item"_s, {}}
+        , m_reader(json, u"item"_s, {})
     {
     }
 
@@ -41,12 +43,13 @@ private:
     void parseDispense();
     void parseContainerUses();
     void parseFishing();
+    void parseFlight();
     void applyStackRules();
 
     const QJsonObject &m_json;
     const QString &m_namespace;
-    QcJsonFieldReader m_reader;
-    QcItemDefinition m_item;
+    QcJsonFieldReader m_reader; // NOLINT(qc-member-access): the field reader of this parse; every read step goes through it
+    QcItemDefinition m_item; // NOLINT(qc-member-access): the definition this parse fills field by field and returns
 };
 
 // What it does used on a block besides placing one: hoe, shovel, flint and steel, bone meal.
@@ -57,6 +60,10 @@ void ItemReader::parseBlockUses()
     m_item.carves = m_reader.boolean(u"carves"_s, false);
     m_item.strips = m_reader.boolean(u"strips"_s, false);
     m_item.dye = m_reader.string(u"dye"_s);
+    m_item.signInk = m_reader.string(u"signInk"_s);
+    if (!m_item.signInk.isEmpty() && m_item.signInk != u"glow"_s && m_item.signInk != u"plain"_s) {
+        m_reader.fail(u"'signInk' must be glow or plain"_s);
+    }
     const QString dial = m_reader.string(u"dial"_s);
     if (dial == u"compass"_s) {
         m_item.dial = QcItemDial::Compass;
@@ -147,31 +154,29 @@ void ItemReader::parseProjectileUses()
 // "dispense": throw (default), place_liquid, scoop, equip, ignite or shoot, checked against what the item is.
 void ItemReader::parseDispense()
 {
+    // Each action but throw, and what the item needs for it.
+    struct Action
+    {
+        const char16_t *name;
+        QcDispenseAction action;
+        bool (*fits)(const QcItemDefinition &item);
+        const char16_t *needs;
+    };
+    static constexpr std::array<Action, 5> actions{{
+        {u"place_liquid", QcDispenseAction::PlaceLiquid,
+         [](const QcItemDefinition &item) { return !item.placesBlock.isEmpty() && !item.emptiesTo.isEmpty(); }, u"'places' and 'emptiesTo'"},
+        {u"scoop", QcDispenseAction::Scoop, [](const QcItemDefinition &item) { return item.scoops; }, u"'scoops'"},
+        {u"equip", QcDispenseAction::Equip, [](const QcItemDefinition &item) { return item.armour.has_value(); }, u"'armour'"},
+        {u"ignite", QcDispenseAction::Ignite, [](const QcItemDefinition &item) { return item.ignites; }, u"'ignites'"},
+        {u"shoot", QcDispenseAction::Shoot, [](const QcItemDefinition &item) { return !item.projectile.isEmpty(); }, u"'projectile'"},
+    }};
+
     const QString action = m_reader.string(u"dispense"_s, u"throw"_s);
-    if (action == u"place_liquid"_s) {
-        m_item.dispense = QcDispenseAction::PlaceLiquid;
-        if (m_item.placesBlock.isEmpty() || m_item.emptiesTo.isEmpty()) {
-            m_reader.fail(u"'dispense': place_liquid needs 'places' and 'emptiesTo'"_s);
-        }
-    } else if (action == u"scoop"_s) {
-        m_item.dispense = QcDispenseAction::Scoop;
-        if (!m_item.scoops) {
-            m_reader.fail(u"'dispense': scoop needs 'scoops'"_s);
-        }
-    } else if (action == u"equip"_s) {
-        m_item.dispense = QcDispenseAction::Equip;
-        if (!m_item.armour) {
-            m_reader.fail(u"'dispense': equip needs 'armour'"_s);
-        }
-    } else if (action == u"ignite"_s) {
-        m_item.dispense = QcDispenseAction::Ignite;
-        if (!m_item.ignites) {
-            m_reader.fail(u"'dispense': ignite needs 'ignites'"_s);
-        }
-    } else if (action == u"shoot"_s) {
-        m_item.dispense = QcDispenseAction::Shoot;
-        if (m_item.projectile.isEmpty()) {
-            m_reader.fail(u"'dispense': shoot needs 'projectile'"_s);
+    const auto found = std::ranges::find_if(actions, [&action](const Action &candidate) { return action == QStringView(candidate.name); });
+    if (found != actions.end()) {
+        m_item.dispense = found->action;
+        if (!found->fits(m_item)) {
+            m_reader.fail(u"'dispense': %1 needs %2"_s.arg(action, QStringView(found->needs)));
         }
     } else if (action != u"throw"_s) {
         m_reader.fail(u"'dispense' must be throw, place_liquid, scoop, equip, ignite or shoot"_s);
@@ -196,7 +201,8 @@ void ItemReader::parseContainerUses()
     }
 }
 
-// The loot table of a fishing rod: [{"item", "weight", "count"}, ...] (decision E-503).
+// The loot table of a fishing rod: [{"item" | "table", "weight", "count", "quality"}, ...]
+// (decisions E-503, E-1255).
 QList<QcFishingLoot> parseFishingLoot(const QString &packNamespace, QcJsonFieldReader &reader)
 {
     const QJsonValue value = reader.json.value(u"loot"_s);
@@ -211,11 +217,17 @@ QList<QcFishingLoot> parseFishingLoot(const QString &packNamespace, QcJsonFieldR
         QcJsonFieldReader nested{entry.toObject(), reader.context + u" loot"_s, {}};
         QcFishingLoot one;
         one.item = nested.name(u"item"_s, packNamespace);
-        if (!entry.isObject() || one.item.isEmpty()) {
-            nested.fail(u"every entry needs an 'item'"_s);
+        one.table = nested.name(u"table"_s, packNamespace);
+        if (!entry.isObject() || one.item.isEmpty() == one.table.isEmpty()) {
+            nested.fail(u"every entry needs an 'item' or a 'table'"_s);
+        }
+        // A table draws its own counts (decision E-1255).
+        if (!one.table.isEmpty() && entry.toObject().contains(u"count"_s)) {
+            nested.fail(u"an entry with a 'table' takes no 'count'"_s);
         }
         one.weight = nested.integer(u"weight"_s, one.weight, 1, 10000);
         one.count = nested.integer(u"count"_s, one.count, 1, 64);
+        one.quality = nested.integer(u"quality"_s, 0, -100, 100);
         reader.adopt(nested);
         loot.append(one);
     }
@@ -247,6 +259,35 @@ void ItemReader::parseFishing()
     }
 }
 
+// Wings worn in the chest slot (decision E-1340) and a firework rocket that pushes the glide
+// (decision E-1342).
+void ItemReader::parseFlight()
+{
+    m_item.glider = m_reader.name(u"glider"_s, m_namespace);
+    if (m_item.glides() && (!m_item.armour || m_item.armour->slot != QcEquipmentSlot::Chest)) {
+        m_reader.fail(u"wings ('glider') are worn in the chest slot: they need 'armour' with the slot 'chest'"_s);
+    }
+    m_reader.nestedObject(u"rocket"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
+        m_item.rocketFlight = nested.integer(u"flight"_s, 1, 1, QcGlideFlight::maxRocketFlight);
+    });
+    // The trail of a projectile that looks like it (decision E-1392).
+    m_reader.nestedObject(u"trail"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
+        const std::optional<QcParticleKind> kind = QcAtmosphere::particleKind(nested.string(u"particle"_s));
+        if (!kind) {
+            nested.fail(u"'trail' needs a known 'particle'"_s);
+            return;
+        }
+        m_item.trail = QcParticleChance{*kind, nested.number(u"perTick"_s, 1.0, 0.0, QcItemDefinition::maxTrailPerTick)};
+    });
+    // The spyglass (decision E-1529).
+    m_reader.nestedObject(u"spyglass"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
+        m_item.spyglass = QcSpyglassDefinition{.zoom = nested.number(u"zoom"_s, 0.1, 0.01, 1.0),
+                                               .seconds = nested.number(u"seconds"_s, 60.0, 1.0, 3600.0),
+                                               .useSound = nested.name(u"useSound"_s, m_namespace),
+                                               .stopSound = nested.name(u"stopSound"_s, m_namespace)};
+    });
+}
+
 void ItemReader::parseBaseFields()
 {
     m_item.texture = m_reader.name(u"texture"_s, m_namespace, m_item.name);
@@ -259,12 +300,32 @@ void ItemReader::parseBaseFields()
     m_item.enchantability = m_reader.integer(u"enchantability"_s, 0, 0, 100);
     m_item.enchantsInto = m_reader.name(u"enchantsInto"_s, m_namespace);
     m_item.storesEnchantments = m_reader.boolean(u"storesEnchantments"_s, false);
+    m_item.glint = m_reader.boolean(u"glint"_s, false);
+    m_item.liquidColour = m_reader.colour(u"liquidColour"_s);
     m_item.repairWith = m_reader.string(u"repairWith"_s);
     m_item.namesCreatures = m_reader.boolean(u"nameTag"_s, false);
     m_item.attackDamage = m_reader.number(u"attackDamage"_s, 1.0, 0.0, 1000.0);
     // Whole food points; larger values (older content) fill the bar completely.
     m_item.food = static_cast<int>(std::lround(std::min(m_reader.number(u"food"_s, 0.0, 0.0, 100.0), static_cast<double>(QcItemDefinition::maxFood))));
     m_item.saturation = m_reader.number(u"saturation"_s, QcItemDefinition::defaultSaturationModifier, 0.0, QcItemDefinition::maxSaturationModifier);
+    m_item.cures = QcContentFields::parseNames(u"cures"_s, m_namespace, m_reader);
+    m_item.alwaysEdible = m_reader.boolean(u"alwaysEdible"_s, false);
+    m_reader.nestedObject(u"teleports"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
+        m_item.teleports = QcEatTeleport{.range = nested.number(u"range"_s, 8.0, 1.0, 64.0),
+                                         .attempts = nested.integer(u"attempts"_s, 16, 1, 64),
+                                         .cooldownSeconds = nested.number(u"cooldownSeconds"_s, 1.0, 0.0, 60.0),
+                                         .sound = nested.name(u"sound"_s, m_namespace)};
+    });
+    m_reader.nestedObject(u"horn"_s, [this](const QJsonObject &, QcJsonFieldReader &nested) {
+        m_item.horn = QcHornDefinition{.sound = nested.name(u"sound"_s, m_namespace),
+                                       .cooldownSeconds = nested.number(u"cooldownSeconds"_s, 7.0, 0.0, 60.0)};
+    });
+    if (m_item.horn && (m_item.horn->sound.isEmpty() || m_item.food > 0)) {
+        m_reader.fail(u"'horn' needs a 'sound' and no 'food'"_s);
+    }
+    if (m_item.teleports && m_item.food <= 0) {
+        m_reader.fail(u"'teleports' needs 'food'"_s);
+    }
     m_item.fuelSeconds = m_reader.number(u"fuelSeconds"_s, 0.0, 0.0, QcContentFields::maxFuelSeconds);
     m_item.tags = QcContentFields::parseTags(m_json.value(u"tags"_s), m_namespace, m_reader);
     m_item.scoops = m_reader.boolean(u"scoops"_s, false);
@@ -272,6 +333,11 @@ void ItemReader::parseBaseFields()
     m_item.emptiesTo = m_reader.name(u"emptiesTo"_s, m_namespace);
     m_item.placesStand = m_reader.boolean(u"placesStand"_s, false);
     m_item.placesCart = m_reader.boolean(u"placesCart"_s, false);
+    m_item.placesCreature = m_reader.name(u"placesCreature"_s, m_namespace);
+    m_item.placesOn = QcContentFields::parseNames(u"placesOn"_s, m_namespace, m_reader);
+    if (m_item.placesCreature.isEmpty() != m_item.placesOn.isEmpty()) {
+        m_reader.fail(u"'placesCreature' and 'placesOn' come together"_s);
+    }
     if (m_item.placesStand && m_item.placesCart) {
         m_reader.fail(u"an item places either an armour stand or a minecart"_s);
     }
@@ -338,6 +404,7 @@ QcResult<QcItemDefinition> ItemReader::read()
     parseDispense();
     parseContainerUses();
     parseFishing();
+    parseFlight();
     applyStackRules();
 
     if (!m_reader.ok()) {

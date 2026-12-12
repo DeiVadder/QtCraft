@@ -1,6 +1,9 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "common/protocol/QcProtocol.h"
+#include "fixtures/QcTestFiles.h"
+
 #include <QDir>
 #include <QDirIterator>
 #include <QFileInfo>
@@ -23,19 +26,6 @@ constexpr int timeoutMs = 30000;
 // The longest wait for one answer: beyond the minute `waitUntilReady` gives the world itself, so
 // the program's own answer arrives first even when a TSan run starts many tests at once.
 constexpr int answerTimeoutMs = 90000;
-
-bool copyDirectory(const QString &from, const QString &to)
-{
-    QDirIterator it(from, QDir::Files, QDirIterator::Subdirectories);
-    while (it.hasNext()) {
-        const QString source = it.next();
-        const QString target = QDir(to).filePath(QDir(from).relativeFilePath(source));
-        if (!QDir().mkpath(QFileInfo(target).path()) || !QFile::copy(source, target)) {
-            return false;
-        }
-    }
-    return true;
-}
 
 // Ends a dedicated server: SIGTERM where there is one; Windows sends a program without a window
 // nothing it reacts to, so the process is killed there (the tests check nothing after the stop).
@@ -138,8 +128,10 @@ private slots:
         // Zombie, skeleton, spider, cave spider, silverfish, shadewalker, pig, chicken, slime, firefly,
         // sheep, villager, iron golem, sand golem, witch, wolf, dog, cat, ocelot, cow, cod, salmon, the
         // Kjut and its child, the squid, the two mannequins of the showcase (one with a cape), and
-        // the nether creatures up to the charred hydra.
-        QCOMPARE(creatures.size(), 41);
+        // the nether creatures up to the charred hydra, the shellward, the shade mite, the shade
+        // dragon and its crystal, the bee, the goat and the screaming goat, the axolotl and the glow
+        // squid.
+        QCOMPARE(creatures.size(), 50);
 
         const QJsonObject missing = ask(R"({"cmd":"handbook","entry":"no_such_block"})");
         QCOMPARE(missing.value(u"ok"_s).toBool(), false);
@@ -160,7 +152,7 @@ private slots:
 
         // A data directory with the example mod: the export still documents only the base game.
         QTemporaryDir data;
-        QVERIFY(copyDirectory(QStringLiteral(QTCRAFT_MODS_SOURCE_DIR), QDir(data.path()).filePath(u"mods"_s)));
+        QVERIFY(QcTestFiles::copyDirectory(QStringLiteral(QTCRAFT_MODS_SOURCE_DIR), QDir(data.path()).filePath(u"mods"_s)));
         m_process.setArguments({u"--data-dir"_s, data.path(), u"--export-handbook"_s, dir.path(), u"--language"_s, u"de"_s});
         m_process.start();
         QVERIFY(m_process.waitForFinished(timeoutMs));
@@ -170,7 +162,7 @@ private slots:
         QVERIFY(index.open(QIODevice::ReadOnly));
         const QByteArray indexText = index.readAll();
         QVERIFY(indexText.startsWith("# QtCraft-Handbuch\n"));
-        QVERIFY(indexText.contains("**Inhaltspakete:** QtCraft 1.1.0\n"));
+        QVERIFY(indexText.contains("**Inhaltspakete:** QtCraft 1.2.0\n"));
         QVERIFY(QFile::exists(QDir(dir.path()).filePath(u"blocks.md"_s)));
     }
 
@@ -472,7 +464,7 @@ private slots:
         const QJsonObject debug = ask(R"({"cmd":"debug","goals":true})");
         QCOMPARE(debug.value(u"ok"_s).toBool(), true);
         const QJsonObject client = debug.value(u"client"_s).toObject();
-        QCOMPARE(client.value(u"protocol"_s).toInt(), 97);
+        QCOMPARE(client.value(u"protocol"_s).toInt(), static_cast<int>(QcProtocol::version));
         // The round trip to the in-process server (decision E-886) is reported once measured.
         QVERIFY(client.value(u"latency"_s).isObject());
         QCOMPARE(client.value(u"position"_s).toArray().size(), 3);
@@ -498,7 +490,7 @@ private slots:
             timeoutMs));
         const qsizetype start = log.indexOf("STATS {") + 6;
         const QJsonObject line = QJsonDocument::fromJson(log.mid(start, log.indexOf('\n', start) - start)).object();
-        QCOMPARE(line.value(u"client"_s).toObject().value(u"protocol"_s).toInt(), 97);
+        QCOMPARE(line.value(u"client"_s).toObject().value(u"protocol"_s).toInt(), static_cast<int>(QcProtocol::version));
         QCOMPARE(ask(R"({"cmd":"debug","off":true})").value(u"ok"_s).toBool(), true);
 
         // The statistics log keeps its share of the subscription: the server's part stays in it.

@@ -63,6 +63,15 @@ QHash<QString, QImage> draw(const QcContentRegistry &content, const QcTextureAtl
     for (const QcMobDefinition &mob : content.mobs()) {
         icons.insert(QcHandbookLinks::mobIcon(mob.name), QcMobIcon::render(content, mob, atlas, shaded, size));
     }
+    // Blocks without an item for the handbook (a lava cauldron, decision E-1552), likewise.
+    if (renderTable) {
+        for (const QcBlockDefinition &definition : content.blocks()) {
+            const std::optional<QcBlockId> block = content.blockId(definition.name);
+            if (block && QcHandbookLinks::drawsBlockIcon(content, *block)) {
+                icons.insert(QcHandbookLinks::blockIcon(definition.name), blockIcon(content, *renderTable, *block, shaded, size));
+            }
+        }
+    }
     return icons;
 }
 

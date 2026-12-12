@@ -111,14 +111,9 @@ bool QcWaterSurface::createCopy(QRhi *rhi, const QcPostProcess &post)
         return false;
     }
 
-    std::unique_ptr<QRhiGraphicsPipeline> pipeline(rhi->newGraphicsPipeline());
-    pipeline->setShaderStages({{QRhiShaderStage::Vertex, loadShader(u":/shaders/post.vert.qsb"_s, lcRenderer())},
-                               {QRhiShaderStage::Fragment, loadShader(u":/shaders/water_behind.frag.qsb"_s, lcRenderer())}});
-    // No vertex buffer: the shader makes the triangle from the vertex index.
-    pipeline->setVertexInputLayout({});
-    pipeline->setShaderResourceBindings(m_gpu.copyBindings.get());
-    pipeline->setRenderPassDescriptor(m_gpu.behindPass.get());
-    if (!pipeline->create()) {
+    std::unique_ptr<QRhiGraphicsPipeline> pipeline =
+        QcRenderPipelines::fullScreenPipeline(rhi, u":/shaders/water_behind.frag.qsb"_s, m_gpu.copyBindings.get(), m_gpu.behindPass.get());
+    if (!pipeline) {
         return false;
     }
     m_gpu.copyPipeline = std::move(pipeline);

@@ -1,0 +1,33 @@
+{
+    "name": "jagged_summit",
+    "icon": "cobblestone",
+    "mapColour": "#c4c8d0",
+    "firstVersion": 4,
+    "temperature": 0.22,
+    "humidity": 0.3,
+    "ruggedness": 1.0,
+    "baseHeight": 140,
+    "heightVariation": 50,
+    "ridges": 0.9,
+    "overhang": 6,
+    "surface": "snow_block",
+    "steep": "stone",
+    "frozenWater": "ice",
+    "riverBiome": "frozen_river",
+    "subsurface": "stone",
+    "subsurfaceDepth": 1,
+    "underwater": "gravel",
+    "beach": "gravel",
+    "steepSlope": 2,
+    "vegetation": {
+        "grass": {
+            "density": 0.0,
+            "plants": [
+                {
+                    "block": "tall_grass",
+                    "weight": 1
+                }
+            ]
+        }
+    }
+}

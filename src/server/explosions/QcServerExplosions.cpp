@@ -109,9 +109,14 @@ void QcServerExplosions::announce(const Blast &blast)
     // loudness comes from the rendering's drive. Stronger blasts go up to 1.4.
     const float volume = std::clamp(0.275f * static_cast<float>(blast.power), 0.8f, 1.4f);
     m_sounds.play(QString::fromLatin1(QcSoundKeys::explosion), blast.centre, volume);
-    const QcMsg::Explosion message{blast.centre, static_cast<float>(blast.power)};
-    for (const auto &client : m_state.clients()) {
-        if (client->state == QcServerClient::State::Playing && (client->motion.position - blast.centre).length() <= viewDistance) {
+    show(m_state, blast.centre, static_cast<float>(blast.power));
+}
+
+void QcServerExplosions::show(const QcServerState &state, const QcVec3 &centre, float power)
+{
+    const QcMsg::Explosion message{centre, power};
+    for (const auto &client : state.clients()) {
+        if (client->state == QcServerClient::State::Playing && (client->motion.position - centre).length() <= viewDistance) {
             client->connection->send(message);
         }
     }

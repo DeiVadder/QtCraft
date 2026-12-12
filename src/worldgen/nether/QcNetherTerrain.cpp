@@ -3,9 +3,13 @@
 
 #include "worldgen/nether/QcNetherTerrain.h"
 
+#include "worldgen/terrain/QcTerrainMath.h"
+
 #include <algorithm>
 #include <cmath>
 #include <limits>
+
+using QcTerrainMath::lerp;
 
 namespace {
 
@@ -31,18 +35,13 @@ GridPoint gridPoint(int value, int size)
     return {cell, static_cast<double>(value - cell * size) / size};
 }
 
-double mix(double from, double to, double part)
-{
-    return from + (to - from) * part;
-}
-
 // The value between the eight corners around a cell: `at(dx, dy, dz)` gives each corner.
 template <typename Corner>
 double trilinear(const Corner &at, double partX, double partY, double partZ)
 {
-    const double low = mix(mix(at(0, 0, 0), at(1, 0, 0), partX), mix(at(0, 0, 1), at(1, 0, 1), partX), partZ);
-    const double high = mix(mix(at(0, 1, 0), at(1, 1, 0), partX), mix(at(0, 1, 1), at(1, 1, 1), partX), partZ);
-    return mix(low, high, partY);
+    const double low = lerp(partZ, lerp(partX, at(0, 0, 0), at(1, 0, 0)), lerp(partX, at(0, 0, 1), at(1, 0, 1)));
+    const double high = lerp(partZ, lerp(partX, at(0, 1, 0), at(1, 1, 0)), lerp(partX, at(0, 1, 1), at(1, 1, 1)));
+    return lerp(partY, low, high);
 }
 
 } // namespace
@@ -104,13 +103,13 @@ std::bitset<QcWorld::worldHeight> QcNetherTerrain::solidColumn(int x, int z) con
     const int lastRow = settings.roof / cellHeight + 1;
     for (int row = firstRow; row <= lastRow; ++row) {
         const auto corner = [&](int dx, int dz) { return density((gridX.cell + dx) * cellWidth, row * cellHeight, (gridZ.cell + dz) * cellWidth); };
-        rows[static_cast<std::size_t>(row)] = mix(mix(corner(0, 0), corner(1, 0), gridX.part), mix(corner(0, 1), corner(1, 1), gridX.part), gridZ.part);
+        rows[static_cast<std::size_t>(row)] = lerp(gridZ.part, lerp(gridX.part, corner(0, 0), corner(1, 0)), lerp(gridX.part, corner(0, 1), corner(1, 1)));
     }
 
     std::bitset<QcWorld::worldHeight> column;
     for (int y = settings.liquidLevel + 1; y <= settings.roof; ++y) {
         const GridPoint gridY = gridPoint(y, cellHeight);
-        const double value = mix(rows[static_cast<std::size_t>(gridY.cell)], rows[static_cast<std::size_t>(gridY.cell) + 1], gridY.part);
+        const double value = lerp(gridY.part, rows[static_cast<std::size_t>(gridY.cell)], rows[static_cast<std::size_t>(gridY.cell) + 1]);
         column[static_cast<std::size_t>(y)] = isBedrock(x, y, z) || value > 0.0;
     }
     return column;
@@ -119,8 +118,8 @@ std::bitset<QcWorld::worldHeight> QcNetherTerrain::solidColumn(int x, int z) con
 void QcNetherTerrain::fillColumn(QcChunk &chunk, const Corners &corners, int localX, int localZ) const
 {
     const QcNetherSettings &settings = m_definitions.settings;
-    const int worldX = chunk.pos().x * QcWorld::chunkSize + localX;
-    const int worldZ = chunk.pos().z * QcWorld::chunkSize + localZ;
+    const int worldX = chunk.pos().blockX() + localX;
+    const int worldZ = chunk.pos().blockZ() + localZ;
     const GridPoint gridX = gridPoint(localX, cellWidth);
     const GridPoint gridZ = gridPoint(localZ, cellWidth);
     for (int y = 0; y <= settings.roof; ++y) {
@@ -140,8 +139,8 @@ void QcNetherTerrain::fill(QcChunk &chunk) const
 {
     static_assert(static_cast<std::size_t>(cornersX) * cornersX * cornersY == std::tuple_size_v<Corners>);
     Corners corners{};
-    const int originX = chunk.pos().x * QcWorld::chunkSize;
-    const int originZ = chunk.pos().z * QcWorld::chunkSize;
+    const int originX = chunk.pos().blockX();
+    const int originZ = chunk.pos().blockZ();
     const int rows = m_definitions.settings.roof / cellHeight + 2;
     for (int y = 0; y < std::min(rows, cornersY); ++y) {
         for (int z = 0; z < cornersX; ++z) {

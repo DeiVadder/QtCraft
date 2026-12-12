@@ -22,8 +22,13 @@ bool isValidQualified(const QString &name)
 
 QString qualify(const QString &name, const QString &defaultNamespace)
 {
-    const QString qualified = name.contains(u':') ? name : defaultNamespace + u':' + name;
+    const QString qualified = withNamespace(name, defaultNamespace);
     return isValidQualified(qualified) ? qualified : QString();
+}
+
+QString withNamespace(const QString &name, const QString &defaultNamespace)
+{
+    return name.contains(u':') ? name : defaultNamespace + u':' + name;
 }
 
 } // namespace QcContentNames

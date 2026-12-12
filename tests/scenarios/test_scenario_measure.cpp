@@ -4,7 +4,7 @@
 #include "fixtures/QcServerTestFixture.h"
 
 #include "common/core/QcProcessMemory.h"
-#include "common/core/QcTickPhase.h"
+#include "common/core/QcTickSummary.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/blockentities/QcBlockEntityChecks.h"
 #include "server/entities/QcEntityChecks.h"
@@ -36,8 +36,8 @@ using namespace Qt::StringLiterals;
 // Environment (scripts/bench-headless.sh sets it from scripts/bench-common.sh):
 //   QTCRAFT_SCENARIO_MEASURE  file with the chat lines; unset: a short built-in scene (every test run)
 //   QTCRAFT_SCENARIO_SECONDS  measured game seconds (default 20)
-//   QTCRAFT_SCENARIO_WORLD    terrain, flat, void or showcase (default terrain); _LAYERS the options
-//                             of a flat world
+//   QTCRAFT_SCENARIO_WORLD    terrain, flat, void, showcase or benchmark (default terrain); _LAYERS
+//                             the options of a flat world or the name of a prepared one
 //   QTCRAFT_SCENARIO_SPAWN    "x,z" spawn column; _LOOK "yaw,pitch" (default 45,-10); _VIEW view
 //                             distance (default 8); _SEED (default 42)
 //   QTCRAFT_SCENARIO_SAMPLE   game seconds between SAMPLE lines (memory, chunks, creatures; 0: none)
@@ -263,17 +263,6 @@ private:
               static_cast<qlonglong>(m_server->items().items().size()), static_cast<qlonglong>(m_server->fallingBlocks().all().size()));
     }
 
-    static QString phasePairs(const QcTickStats::Summary &ticks)
-    {
-        QStringList pairs;
-        for (int phase = 0; phase < QcTickPhases::count; ++phase) {
-            const QLatin1StringView id(QcTickPhases::ids[static_cast<std::size_t>(phase)]);
-            pairs.append(u"tick_%1_avg_ms=%2"_s.arg(id).arg(ticks.phaseAverageMs[static_cast<std::size_t>(phase)], 0, 'f', 4));
-            pairs.append(u"tick_%1_max_ms=%2"_s.arg(id).arg(ticks.phaseWorstMs[static_cast<std::size_t>(phase)], 0, 'f', 3));
-        }
-        return pairs.join(u' ');
-    }
-
     QString report(double wallSeconds)
     {
         const QcTickStats::Summary ticks = m_stats.summary();
@@ -299,7 +288,7 @@ private:
             .arg(blockEntityCount)
             .arg(QcBlockEntityChecks::problems(m_server->world()).size())
             .arg(QcEntityChecks::problems(m_server->entities()).size())
-            .arg(phasePairs(ticks));
+            .arg(ticks.phasePairs());
     }
 
     // A last save of everything, timed until it is on disk, and the size of the world folder then.

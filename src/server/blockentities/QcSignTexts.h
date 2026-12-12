@@ -5,8 +5,8 @@
 
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/world/QcChunk.h"
+#include "server/blockentities/QcChunkFiled.h"
 
-#include <QHash>
 #include <QList>
 #include <QString>
 
@@ -36,6 +36,8 @@ public:
         Lines lines;
         /*! QcSignText::Text::color: empty for the default. */
         QString color;
+        /*! QcSignText::Text::glowing (decision E-1541). */
+        bool glowing = false;
 
         bool operator==(const Entry &) const = default;
     };
@@ -63,17 +65,23 @@ public:
     /*! Sets the \a color of the text of the sign at \a pos (QcSignText::colorOfDye) and keeps its
         lines; the caller checked the block. A changed colour is announced to the clients. */
     void setColor(QcBlockPos pos, const QString &color);
+    /*! Makes the text of the sign at \a pos glow when \a glowing is true, or not (glow ink,
+        decision E-1541) and keeps its lines and colour; the caller checked the block. A change
+        is announced to the clients. */
+    void setGlowing(QcBlockPos pos, bool glowing);
 
     /*! Returns the lines at \a pos; null for a sign without an entry. */
     const Lines *at(QcBlockPos pos) const;
     /*! Returns the colour of the text at \a pos; empty for the default. */
     QString colorAt(QcBlockPos pos) const;
+    /*! Returns whether the text at \a pos glows. */
+    bool glowingAt(QcBlockPos pos) const;
     /*! Returns whether the sign at \a pos has an entry. */
     bool contains(QcBlockPos pos) const { return m_entries.contains(pos); }
     /*! Returns the number of entries. */
     qsizetype size() const { return m_entries.size(); }
     /*! Returns the positions of the entries in the chunk at \a pos. */
-    QList<QcBlockPos> positionsIn(QcChunkPos pos) const { return m_byChunk.value(pos); }
+    QList<QcBlockPos> positionsIn(QcChunkPos pos) const { return m_entries.positionsIn(pos); }
     /*! Returns the signs whose text changed, appeared or went since the last call, in position
         order. */
     [[nodiscard]] QList<QcBlockPos> takeChanges();
@@ -86,7 +94,6 @@ private:
 
     // Per block state: its sign definition (no lines: no sign).
     std::vector<QcSignDefinition> m_sign;
-    QHash<QcBlockPos, QcSignText::Text> m_entries;
-    QHash<QcChunkPos, QList<QcBlockPos>> m_byChunk;
+    QcChunkFiled<QcSignText::Text> m_entries;
     QList<QcBlockPos> m_changes;
 };

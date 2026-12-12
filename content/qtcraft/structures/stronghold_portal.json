@@ -1,0 +1,24 @@
+{
+    "name": "stronghold_portal",
+    "showcase": { "order": 121 },
+    "palette": {
+        "B": "stone_bricks",
+        "M": "mossy_stone_bricks",
+        "C": "cracked_stone_bricks",
+        "L": "lava",
+        "N": "end_portal_frame[facing=south,eye=true]",
+        "S": "end_portal_frame[facing=north,eye=true]",
+        "E": "end_portal_frame[facing=east,eye=true]",
+        "W": "end_portal_frame[facing=west,eye=true]",
+        "p": "end_portal"
+    },
+    "layers": [
+        ["BMBCBMB", "BBBBBBB", "BBLLLBB", "CBLLLBM", "BBLLLBB", "BBBBBBB", "BMBCBMB"],
+        ["       ", "  NNN  ", " EpppW ", " EpppW ", " EpppW ", "  SSS  ", "       "]
+    ],
+    "labels": [
+        { "at": [3.5, 2.6, 3.5], "text": "structure.qtcraft.stronghold_portal" },
+        { "at": [3.5, 2.2, 1.5], "text": "block.qtcraft.end_portal_frame" },
+        { "at": [3.5, 2.2, 5.5], "text": "block.qtcraft.end_portal" }
+    ]
+}

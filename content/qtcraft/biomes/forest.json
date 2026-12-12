@@ -10,6 +10,7 @@
     "subsurface": "dirt",
     "underwater": "dirt",
     "beach": "sand",
+    "beeNests": 0.002,
     "features": [
         {
             "feature": "oak_tree",

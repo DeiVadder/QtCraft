@@ -92,7 +92,7 @@ void QcCircuitState::takeReaders(const QcServerWorld &world)
 {
     QList<QcBlockPos> pending(readers.begin(), readers.end());
     readers.clear();
-    std::ranges::sort(pending, [](QcBlockPos a, QcBlockPos b) { return std::tuple{a.y, a.z, a.x} < std::tuple{b.y, b.z, b.x}; });
+    std::ranges::sort(pending, qcBeforeInLayers);
     for (const QcBlockPos &pos : std::as_const(pending)) {
         const QcBlockId block = world.blockAt(pos).value_or(qcAirBlockId);
         changes.append({pos, block, block, true});
@@ -160,13 +160,12 @@ void QcCircuitState::chunkLoaded(const QcServerWorld &world, QcChunkPos chunk)
         changes.append({pos, qcAirBlockId, qcAirBlockId, false, signalWaits.remove(pos)});
     }
 
-    constexpr std::array<QcBlockFace, 4> sides{QcBlockFace::North, QcBlockFace::East, QcBlockFace::South, QcBlockFace::West};
-    for (const QcBlockFace side : sides) {
+    for (const QcBlockFace side : qcHorizontalFaces) {
         const QcFaceOffset offset = qcFaceOffset(side);
         const QcChunkPos neighbour{chunk.x + offset.dx, chunk.z + offset.dz};
         if (world.chunk(neighbour)) {
             wakeBorder(world, chunk, side);
-            wakeBorder(world, neighbour, QcBlockRules::opposite(side));
+            wakeBorder(world, neighbour, qcOppositeFace(side));
         }
     }
 

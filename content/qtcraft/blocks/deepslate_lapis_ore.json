@@ -1,0 +1,24 @@
+{
+    "name": "deepslate_lapis_ore",
+    "sound": "deepslate",
+    "hardness": 4.5,
+    "blastResistance": 3.0,
+    "tool": "pickaxe",
+    "toolLevel": 2,
+    "drops": [
+        {
+            "item": "lapis_lazuli",
+            "count": 4,
+            "maxCount": 9,
+            "fortune": "ore"
+        }
+    ],
+    "experience": [
+        2,
+        5
+    ],
+    "textures": {
+        "all": "deepslate_lapis_ore"
+    },
+    "silkTouch": true
+}

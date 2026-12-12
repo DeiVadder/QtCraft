@@ -1,0 +1,170 @@
+{
+    "name": "end_city_third_floor_2",
+    "palette": {
+        "C": "chest[facing=west]",
+        "D": "end_rod[facing=down]",
+        "E": "end_stone_bricks",
+        "G": "magenta_stained_glass",
+        "I": "purpur_pillar[axis=y]",
+        "P": "purpur_block",
+        "c": "chest[facing=east]"
+    },
+    "layers": [
+        [
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              "
+        ],
+        [
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              "
+        ],
+        [
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              "
+        ],
+        [
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              ",
+            "              "
+        ],
+        [
+            "IEEEEEEEEEEEEI",
+            "EPPPPPPPPPPPPE",
+            "EPPPPPPPPPPPPE",
+            "EPPPPPPPPPPPPE",
+            "EPPPPPPPPPPPPE",
+            "EPPPPPPPPPPPPE",
+            "EPPPPPPPPPPPPE",
+            "EPPPPPPPPPPPPE",
+            "EPPPPPPPPPPPPE",
+            "EPPPPPPPPPPPPE",
+            "EPPPPPPPPPPPPE",
+            "EPPPPPPPPPPPPE",
+            "EPPPPPPPPPPPPE",
+            "IEEEEEEEEEEEEI"
+        ],
+        [
+            "IPPPPPPPPPPPPI",
+            "P            P",
+            "P            P",
+            "P            P",
+            "P            P",
+            "P            P",
+            "Pc           P",
+            "P           CP",
+            "P            P",
+            "P            P",
+            "P            P",
+            "P            P",
+            "P            P",
+            "IPPPPPPPPPPPPI"
+        ],
+        [
+            "IPGGPPPPPPGGPI",
+            "P            P",
+            "G            G",
+            "G            G",
+            "P            P",
+            "P            P",
+            "P            P",
+            "P            P",
+            "P            P",
+            "P            P",
+            "G            G",
+            "G            G",
+            "P            P",
+            "IPGGPPPPPPGGPI"
+        ],
+        [
+            "IPPPPPPPPPPPPI",
+            "PD          DP",
+            "P            P",
+            "P            P",
+            "P            P",
+            "P            P",
+            "P            P",
+            "P            P",
+            "P            P",
+            "P            P",
+            "P            P",
+            "P            P",
+            "PD          DP",
+            "IPPPPPPPPPPPPI"
+        ]
+    ],
+    "loot": [
+        {
+            "at": [
+                1,
+                5,
+                6
+            ],
+            "table": "end_city_treasure"
+        },
+        {
+            "at": [
+                12,
+                5,
+                7
+            ],
+            "table": "end_city_treasure"
+        }
+    ],
+    "mobs": [
+        {
+            "mob": "shellward",
+            "at": [
+                11.5,
+                5.0,
+                11.5
+            ]
+        }
+    ]
+}

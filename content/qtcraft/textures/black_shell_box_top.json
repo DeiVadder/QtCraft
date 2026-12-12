@@ -1,0 +1,36 @@
+{
+    "name": "black_shell_box_top",
+    "pattern": "icon",
+    "primary": "#2c2c30",
+    "variation": 0.0,
+    "seed": 9343,
+    "palette": {
+        "B": "#2c2c30",
+        "L": "#606063",
+        "D": "#1b1b1d",
+        "S": "#111113"
+    },
+    "bitmap": [
+        "DDDDDDDDDDDDDDDD",
+        "DLLLLLLLLLLLLLLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBDDDDDDDDBBLD",
+        "DLBBDBBBBBBDBBLD",
+        "DLBBDBLLLLBDBBLD",
+        "DLBBDBLBBLBDBBLD",
+        "DLBBDBLBBLBDBBLD",
+        "DLBBDBLLLLBDBBLD",
+        "DLBBDBBBBBBDBBLD",
+        "DLBBDDDDDDDDBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLLLLLLLLLLLLLLD",
+        "DDDDDDDDDDDDDDDD"
+    ],
+    "material": {
+        "smoothness": 0.55,
+        "bump": 0.5,
+        "porosity": 0.0
+    }
+}

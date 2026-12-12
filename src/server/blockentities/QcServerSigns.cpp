@@ -52,12 +52,7 @@ void QcServerSigns::announceChanges()
 {
     const QList<QcBlockPos> changes = m_state.world().signs().takeChanges();
     for (const QcBlockPos &pos : changes) {
-        const QcMsg::SignText text = textAt(pos);
-        for (const auto &client : m_state.clients()) {
-            if (client->state == QcServerClient::State::Playing && client->view.sentChunks.contains(pos.chunk())) {
-                client->connection->send(text);
-            }
-        }
+        m_state.sendToViewers(pos.chunk(), textAt(pos));
     }
 }
 
@@ -73,5 +68,5 @@ bool QcServerSigns::mayWrite(const QcServerClient &client, QcBlockPos pos) const
 QcMsg::SignText QcServerSigns::textAt(QcBlockPos pos) const
 {
     const QcSignTexts::Lines *lines = m_state.world().signs().at(pos);
-    return {pos, lines ? *lines : QcSignTexts::Lines{}, m_state.world().signs().colorAt(pos)};
+    return {pos, lines ? *lines : QcSignTexts::Lines{}, m_state.world().signs().colorAt(pos), m_state.world().signs().glowingAt(pos)};
 }

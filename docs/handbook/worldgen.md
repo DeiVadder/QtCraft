@@ -2,7 +2,7 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [Ancient debris veins](#ore-qtcraft-ancient_debris_large) · [Ancient debris veins](#ore-qtcraft-ancient_debris_small) · [Birch tree](#feature-qtcraft-birch_tree) · [Brown mushrooms](#feature-qtcraft-brown_mushroom) · [Cactus](#feature-qtcraft-cactus) · [Clay veins](#ore-qtcraft-clay_pocket) · [Coal ore veins](#ore-qtcraft-coal) · [Cobweb veins](#ore-qtcraft-cobweb) · [Copper ore veins](#ore-qtcraft-copper) · [Dead bushes](#feature-qtcraft-dead_bush) · [Diamond ore veins](#ore-qtcraft-diamond) · [Dirt veins](#ore-qtcraft-dirt_pocket) · [Dry shrub](#feature-qtcraft-dry_shrub) · [Emerald ore veins](#ore-qtcraft-emerald) · [Giant jungle tree](#feature-qtcraft-giant_jungle_tree) · [Giant spruce](#feature-qtcraft-giant_spruce_tree) · [Gold ore veins](#ore-qtcraft-gold) · [Gravel veins](#ore-qtcraft-gravel_pocket) · [Huge crimson fungus](#feature-qtcraft-huge_crimson_fungus) · [Huge warped fungus](#feature-qtcraft-huge_warped_fungus) · [Infested stone veins](#ore-qtcraft-infested_stone) · [Iron ore veins](#ore-qtcraft-iron) · [Jungle bush](#feature-qtcraft-jungle_bush) · [Jungle tree](#feature-qtcraft-jungle_tree) · [Lapis lazuli ore veins](#ore-qtcraft-lapis) · [Lava lake](#feature-qtcraft-lava_lake) · [Lava pool](#feature-qtcraft-lava_pool) · [Lily pads](#feature-qtcraft-lily_pad) · [Magma block veins](#ore-qtcraft-magma) · [Melons](#feature-qtcraft-melon_patch) · [Nether gold ore veins](#ore-qtcraft-nether_gold) · [Nether quartz ore veins](#ore-qtcraft-nether_quartz) · [Oak bush](#feature-qtcraft-oak_bush) · [Oak tree](#feature-qtcraft-oak_tree) · [Pumpkins](#feature-qtcraft-pumpkin_patch) · [Red mushrooms](#feature-qtcraft-red_mushroom) · [Reeds](#feature-qtcraft-reeds) · [Signal ore veins](#ore-qtcraft-signal) · [Snow cover](#feature-qtcraft-snow_layer) · [Spruce tree](#feature-qtcraft-spruce_tree) · [Sugar cane](#feature-qtcraft-sugar_cane) · [Terrain](#world-terrain) · [Twisting vines](#feature-qtcraft-twisting_vines) · [Weeping vines](#feature-qtcraft-weeping_vines) · [Wild carrots](#feature-qtcraft-wild_carrots) · [Wild potatoes](#feature-qtcraft-wild_potatoes)
+**QtCraft:** [Ancient debris veins](#ore-qtcraft-ancient_debris_large) · [Ancient debris veins](#ore-qtcraft-ancient_debris_small) · [Azalea tree](#feature-qtcraft-azalea_tree) · [Birch tree](#feature-qtcraft-birch_tree) · [Brown mushrooms](#feature-qtcraft-brown_mushroom) · [Cactus](#feature-qtcraft-cactus) · [Cherry tree](#feature-qtcraft-cherry_tree) · [Clay veins](#ore-qtcraft-clay_pocket) · [Coal ore veins](#ore-qtcraft-coal_lower) · [Coal ore veins](#ore-qtcraft-coal_upper) · [Copper ore veins](#ore-qtcraft-copper_middle) · [Dead bushes](#feature-qtcraft-dead_bush) · [Diamond ore veins](#ore-qtcraft-diamond_buried) · [Diamond ore veins](#ore-qtcraft-diamond_large) · [Diamond ore veins](#ore-qtcraft-diamond_lower) · [Dirt veins](#ore-qtcraft-dirt_blob) · [Dry shrub](#feature-qtcraft-dry_shrub) · [Emerald ore veins](#ore-qtcraft-emerald_upper) · [Giant jungle tree](#feature-qtcraft-giant_jungle_tree) · [Giant spruce](#feature-qtcraft-giant_spruce_tree) · [Gold ore veins](#ore-qtcraft-gold_lower) · [Gold ore veins](#ore-qtcraft-gold_middle) · [Gravel veins](#ore-qtcraft-gravel_blob) · [Huge crimson fungus](#feature-qtcraft-huge_crimson_fungus) · [Huge warped fungus](#feature-qtcraft-huge_warped_fungus) · [Infested stone veins](#ore-qtcraft-infested_stone_deep) · [Iron ore veins](#ore-qtcraft-iron_middle) · [Iron ore veins](#ore-qtcraft-iron_small) · [Iron ore veins](#ore-qtcraft-iron_upper) · [Jungle bush](#feature-qtcraft-jungle_bush) · [Jungle tree](#feature-qtcraft-jungle_tree) · [Lapis lazuli ore veins](#ore-qtcraft-lapis_buried) · [Lapis lazuli ore veins](#ore-qtcraft-lapis_middle) · [Lava lake](#feature-qtcraft-lava_lake) · [Lava pool](#feature-qtcraft-lava_pool) · [Lily pads](#feature-qtcraft-lily_pad) · [Magma block veins](#ore-qtcraft-magma) · [Melons](#feature-qtcraft-melon_patch) · [Nether gold ore veins](#ore-qtcraft-nether_gold) · [Nether quartz ore veins](#ore-qtcraft-nether_quartz) · [Oak bush](#feature-qtcraft-oak_bush) · [Oak tree](#feature-qtcraft-oak_tree) · [Pumpkins](#feature-qtcraft-pumpkin_patch) · [Red mushrooms](#feature-qtcraft-red_mushroom) · [Reeds](#feature-qtcraft-reeds) · [Signal ore veins](#ore-qtcraft-signal_lower) · [Signal ore veins](#ore-qtcraft-signal_upper) · [Snow cover](#feature-qtcraft-snow_layer) · [Spruce tree](#feature-qtcraft-spruce_tree) · [Sugar cane](#feature-qtcraft-sugar_cane) · [Terrain](#world-terrain) · [Tuff veins](#ore-qtcraft-tuff) · [Twisting vines](#feature-qtcraft-twisting_vines) · [Weeping vines](#feature-qtcraft-weeping_vines) · [Wild carrots](#feature-qtcraft-wild_carrots) · [Wild potatoes](#feature-qtcraft-wild_potatoes)
 
 ## QtCraft
 
@@ -26,6 +26,18 @@
 | Heights | y 8–119 |
 | Veins | 1 per chunk, up to 2 blocks each |
 
+### <a id="feature-qtcraft-azalea_tree"></a>Azalea tree
+
+| | |
+|---|---|
+| ID | `qtcraft:azalea_tree` |
+| Kind | tree |
+| Blocks | [Oak log](blocks.md#block-qtcraft-oak_log), [Azalea leaves](blocks.md#block-qtcraft-azalea_leaves) |
+| Size | 4–6 blocks |
+| Grows on | [Grass block](blocks.md#block-qtcraft-grass_block), [Dirt](blocks.md#block-qtcraft-dirt), [Moss block](blocks.md#block-qtcraft-moss_block), [Rooted dirt](blocks.md#block-qtcraft-rooted_dirt) |
+| Grows from | [Azalea](blocks.md#block-qtcraft-azalea) |
+| Grows from | [Flowering azalea](blocks.md#block-qtcraft-flowering_azalea) |
+
 ### <a id="feature-qtcraft-birch_tree"></a>Birch tree
 
 | | |
@@ -39,7 +51,7 @@
 
 **In biomes**
 
-[Birch Forest](biomes.md#biome-qtcraft-birch_forest) (2.8 % of columns), [Flower Valley](biomes.md#biome-qtcraft-flower_valley) (0.12 % of columns), [Forest](biomes.md#biome-qtcraft-forest) (0.8 % of columns), [River Delta](biomes.md#biome-qtcraft-delta) (0.15 % of columns)
+[Birch Forest](biomes.md#biome-qtcraft-birch_forest) (2.8 % of columns), [Flower Valley](biomes.md#biome-qtcraft-flower_valley) (0.12 % of columns), [Forest](biomes.md#biome-qtcraft-forest) (0.8 % of columns), [Mountain meadow](biomes.md#biome-qtcraft-mountain_meadow) (0.01 % of columns), [River Delta](biomes.md#biome-qtcraft-delta) (0.15 % of columns)
 
 ### <a id="feature-qtcraft-brown_mushroom"></a>Brown mushrooms
 
@@ -69,6 +81,21 @@
 
 [Desert](biomes.md#biome-qtcraft-desert) (0.6 % of columns)
 
+### <a id="feature-qtcraft-cherry_tree"></a>Cherry tree
+
+| | |
+|---|---|
+| ID | `qtcraft:cherry_tree` |
+| Kind | tree |
+| Blocks | [Cherry log](blocks.md#block-qtcraft-cherry_log), [Cherry leaves](blocks.md#block-qtcraft-cherry_leaves) |
+| Size | 7–8 blocks |
+| Grows on | [Grass block](blocks.md#block-qtcraft-grass_block), [Dirt](blocks.md#block-qtcraft-dirt) |
+| Grows from | [Cherry sapling](blocks.md#block-qtcraft-cherry_sapling) |
+
+**In biomes**
+
+[Cherry grove](biomes.md#biome-qtcraft-cherry_grove) (2.5 % of columns)
+
 ### <a id="ore-qtcraft-clay_pocket"></a>Clay veins
 
 | | |
@@ -79,35 +106,40 @@
 | Heights | y 40–70 |
 | Veins | 2 per chunk, up to 12 blocks each |
 
-### <a id="ore-qtcraft-coal"></a>Coal ore veins
+### <a id="ore-qtcraft-coal_lower"></a>Coal ore veins
 
 | | |
 |---|---|
-| ID | `qtcraft:coal` |
+| ID | `qtcraft:coal_lower` |
 | Block | [Coal ore](blocks.md#block-qtcraft-coal_ore) |
 | Replaces | [Stone](blocks.md#block-qtcraft-stone) |
-| Heights | y 5–110 |
-| Veins | 20 per chunk, up to 12 blocks each |
+| In deepslate | [Deepslate coal ore](blocks.md#block-qtcraft-deepslate_coal_ore) |
+| Heights | y 31–191 |
+| Most often at | 95 |
+| Veins | 18 per chunk, up to 17 blocks each |
 
-### <a id="ore-qtcraft-cobweb"></a>Cobweb veins
-
-| | |
-|---|---|
-| ID | `qtcraft:cobweb` |
-| Block | [Cobweb](blocks.md#block-qtcraft-cobweb) |
-| Replaces | Cave air |
-| Heights | y 10–50 |
-| Veins | 10 per chunk, up to 4 blocks each |
-
-### <a id="ore-qtcraft-copper"></a>Copper ore veins
+### <a id="ore-qtcraft-coal_upper"></a>Coal ore veins
 
 | | |
 |---|---|
-| ID | `qtcraft:copper` |
+| ID | `qtcraft:coal_upper` |
+| Block | [Coal ore](blocks.md#block-qtcraft-coal_ore) |
+| Replaces | [Stone](blocks.md#block-qtcraft-stone) |
+| In deepslate | [Deepslate coal ore](blocks.md#block-qtcraft-deepslate_coal_ore) |
+| Heights | y 135–255 |
+| Veins | 20 per chunk, up to 17 blocks each |
+
+### <a id="ore-qtcraft-copper_middle"></a>Copper ore veins
+
+| | |
+|---|---|
+| ID | `qtcraft:copper_middle` |
 | Block | [Copper ore](blocks.md#block-qtcraft-copper_ore) |
 | Replaces | [Stone](blocks.md#block-qtcraft-stone) |
-| Heights | y 16–96 |
-| Veins | 10 per chunk, up to 9 blocks each |
+| In deepslate | [Deepslate copper ore](blocks.md#block-qtcraft-deepslate_copper_ore) |
+| Heights | y 23–111 |
+| Most often at | 55 |
+| Veins | 10 per chunk, up to 10 blocks each |
 
 ### <a id="feature-qtcraft-dead_bush"></a>Dead bushes
 
@@ -123,25 +155,52 @@
 
 [Desert](biomes.md#biome-qtcraft-desert) (2 % of columns)
 
-### <a id="ore-qtcraft-diamond"></a>Diamond ore veins
+### <a id="ore-qtcraft-diamond_buried"></a>Diamond ore veins
 
 | | |
 |---|---|
-| ID | `qtcraft:diamond` |
+| ID | `qtcraft:diamond_buried` |
 | Block | [Diamond ore](blocks.md#block-qtcraft-diamond_ore) |
 | Replaces | [Stone](blocks.md#block-qtcraft-stone) |
-| Heights | y 2–16 |
-| Veins | 1 per chunk, up to 6 blocks each |
+| In deepslate | [Deepslate diamond ore](blocks.md#block-qtcraft-deepslate_diamond_ore) |
+| Heights | y 1–39 |
+| Most often at | 1 |
+| Veins | 1 per chunk, up to 8 blocks each |
 
-### <a id="ore-qtcraft-dirt_pocket"></a>Dirt veins
+### <a id="ore-qtcraft-diamond_large"></a>Diamond ore veins
 
 | | |
 |---|---|
-| ID | `qtcraft:dirt_pocket` |
+| ID | `qtcraft:diamond_large` |
+| Block | [Diamond ore](blocks.md#block-qtcraft-diamond_ore) |
+| Replaces | [Stone](blocks.md#block-qtcraft-stone) |
+| In deepslate | [Deepslate diamond ore](blocks.md#block-qtcraft-deepslate_diamond_ore) |
+| Heights | y 1–39 |
+| Most often at | 1 |
+| Veins | 1 per chunk, up to 12 blocks each |
+
+### <a id="ore-qtcraft-diamond_lower"></a>Diamond ore veins
+
+| | |
+|---|---|
+| ID | `qtcraft:diamond_lower` |
+| Block | [Diamond ore](blocks.md#block-qtcraft-diamond_ore) |
+| Replaces | [Stone](blocks.md#block-qtcraft-stone) |
+| In deepslate | [Deepslate diamond ore](blocks.md#block-qtcraft-deepslate_diamond_ore) |
+| Heights | y 1–39 |
+| Most often at | 1 |
+| Veins | 2 per chunk, up to 4 blocks each |
+
+### <a id="ore-qtcraft-dirt_blob"></a>Dirt veins
+
+| | |
+|---|---|
+| ID | `qtcraft:dirt_blob` |
 | Block | [Dirt](blocks.md#block-qtcraft-dirt) |
 | Replaces | [Stone](blocks.md#block-qtcraft-stone) |
-| Heights | y 20–100 |
-| Veins | 5 per chunk, up to 20 blocks each |
+| In deepslate | [Dirt](blocks.md#block-qtcraft-dirt) |
+| Heights | y 31–159 |
+| Veins | 6 per chunk, up to 33 blocks each |
 
 ### <a id="feature-qtcraft-dry_shrub"></a>Dry shrub
 
@@ -157,15 +216,17 @@
 
 [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe) (0.6 % of columns)
 
-### <a id="ore-qtcraft-emerald"></a>Emerald ore veins
+### <a id="ore-qtcraft-emerald_upper"></a>Emerald ore veins
 
 | | |
 |---|---|
-| ID | `qtcraft:emerald` |
+| ID | `qtcraft:emerald_upper` |
 | Block | [Emerald ore](blocks.md#block-qtcraft-emerald_ore) |
 | Replaces | [Stone](blocks.md#block-qtcraft-stone) |
-| Heights | y 4–32 |
-| Veins | 1 per chunk, up to 2 blocks each |
+| In deepslate | [Deepslate emerald ore](blocks.md#block-qtcraft-deepslate_emerald_ore) |
+| Heights | y 23–255 |
+| Most often at | 231 |
+| Veins | 57 per chunk, up to 3 blocks each |
 
 ### <a id="feature-qtcraft-giant_jungle_tree"></a>Giant jungle tree
 
@@ -195,25 +256,39 @@
 
 [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga) (0.05 % of columns), [Taiga](biomes.md#biome-qtcraft-taiga) (0.12 % of columns)
 
-### <a id="ore-qtcraft-gold"></a>Gold ore veins
+### <a id="ore-qtcraft-gold_lower"></a>Gold ore veins
 
 | | |
 |---|---|
-| ID | `qtcraft:gold` |
+| ID | `qtcraft:gold_lower` |
 | Block | [Gold ore](blocks.md#block-qtcraft-gold_ore) |
 | Replaces | [Stone](blocks.md#block-qtcraft-stone) |
-| Heights | y 5–32 |
-| Veins | 2 per chunk, up to 7 blocks each |
+| In deepslate | [Deepslate gold ore](blocks.md#block-qtcraft-deepslate_gold_ore) |
+| Heights | y 1–8 |
+| Veins | 1 per chunk, up to 9 blocks each |
 
-### <a id="ore-qtcraft-gravel_pocket"></a>Gravel veins
+### <a id="ore-qtcraft-gold_middle"></a>Gold ore veins
 
 | | |
 |---|---|
-| ID | `qtcraft:gravel_pocket` |
+| ID | `qtcraft:gold_middle` |
+| Block | [Gold ore](blocks.md#block-qtcraft-gold_ore) |
+| Replaces | [Stone](blocks.md#block-qtcraft-stone) |
+| In deepslate | [Deepslate gold ore](blocks.md#block-qtcraft-deepslate_gold_ore) |
+| Heights | y 1–47 |
+| Most often at | 23 |
+| Veins | 2 per chunk, up to 9 blocks each |
+
+### <a id="ore-qtcraft-gravel_blob"></a>Gravel veins
+
+| | |
+|---|---|
+| ID | `qtcraft:gravel_blob` |
 | Block | [Gravel](blocks.md#block-qtcraft-gravel) |
 | Replaces | [Stone](blocks.md#block-qtcraft-stone) |
-| Heights | y 5–100 |
-| Veins | 5 per chunk, up to 20 blocks each |
+| In deepslate | [Gravel](blocks.md#block-qtcraft-gravel) |
+| Heights | y 1–255 |
+| Veins | 9 per chunk, up to 33 blocks each |
 
 ### <a id="feature-qtcraft-huge_crimson_fungus"></a>Huge crimson fungus
 
@@ -245,25 +320,50 @@
 
 [Warped forest](biomes.md#biome-qtcraft-warped_forest) (0.8 % of columns)
 
-### <a id="ore-qtcraft-infested_stone"></a>Infested stone veins
+### <a id="ore-qtcraft-infested_stone_deep"></a>Infested stone veins
 
 | | |
 |---|---|
-| ID | `qtcraft:infested_stone` |
+| ID | `qtcraft:infested_stone_deep` |
 | Block | [Infested stone](blocks.md#block-qtcraft-infested_stone) |
 | Replaces | [Stone](blocks.md#block-qtcraft-stone) |
-| Heights | y 40–160 |
+| Heights | y 1–62 |
 | Veins | 7 per chunk, up to 9 blocks each |
 
-### <a id="ore-qtcraft-iron"></a>Iron ore veins
+### <a id="ore-qtcraft-iron_middle"></a>Iron ore veins
 
 | | |
 |---|---|
-| ID | `qtcraft:iron` |
+| ID | `qtcraft:iron_middle` |
 | Block | [Iron ore](blocks.md#block-qtcraft-iron_ore) |
 | Replaces | [Stone](blocks.md#block-qtcraft-stone) |
-| Heights | y 5–72 |
-| Veins | 12 per chunk, up to 8 blocks each |
+| In deepslate | [Deepslate iron ore](blocks.md#block-qtcraft-deepslate_iron_ore) |
+| Heights | y 20–59 |
+| Most often at | 39 |
+| Veins | 5 per chunk, up to 9 blocks each |
+
+### <a id="ore-qtcraft-iron_small"></a>Iron ore veins
+
+| | |
+|---|---|
+| ID | `qtcraft:iron_small` |
+| Block | [Iron ore](blocks.md#block-qtcraft-iron_ore) |
+| Replaces | [Stone](blocks.md#block-qtcraft-stone) |
+| In deepslate | [Deepslate iron ore](blocks.md#block-qtcraft-deepslate_iron_ore) |
+| Heights | y 1–71 |
+| Veins | 5 per chunk, up to 4 blocks each |
+
+### <a id="ore-qtcraft-iron_upper"></a>Iron ore veins
+
+| | |
+|---|---|
+| ID | `qtcraft:iron_upper` |
+| Block | [Iron ore](blocks.md#block-qtcraft-iron_ore) |
+| Replaces | [Stone](blocks.md#block-qtcraft-stone) |
+| In deepslate | [Deepslate iron ore](blocks.md#block-qtcraft-deepslate_iron_ore) |
+| Heights | y 79–255 |
+| Most often at | 231 |
+| Veins | 58 per chunk, up to 9 blocks each |
 
 ### <a id="feature-qtcraft-jungle_bush"></a>Jungle bush
 
@@ -294,15 +394,28 @@
 
 [Jungle](biomes.md#biome-qtcraft-jungle) (5 % of columns), [Jungle Edge](biomes.md#biome-qtcraft-jungle_edge) (1 % of columns), [Lush River Delta](biomes.md#biome-qtcraft-lush_delta) (0.5 % of columns)
 
-### <a id="ore-qtcraft-lapis"></a>Lapis lazuli ore veins
+### <a id="ore-qtcraft-lapis_buried"></a>Lapis lazuli ore veins
 
 | | |
 |---|---|
-| ID | `qtcraft:lapis` |
+| ID | `qtcraft:lapis_buried` |
 | Block | [Lapis lazuli ore](blocks.md#block-qtcraft-lapis_ore) |
 | Replaces | [Stone](blocks.md#block-qtcraft-stone) |
-| Heights | y 2–34 |
+| In deepslate | [Deepslate lapis lazuli ore](blocks.md#block-qtcraft-deepslate_lapis_ore) |
+| Heights | y 1–63 |
 | Veins | 2 per chunk, up to 7 blocks each |
+
+### <a id="ore-qtcraft-lapis_middle"></a>Lapis lazuli ore veins
+
+| | |
+|---|---|
+| ID | `qtcraft:lapis_middle` |
+| Block | [Lapis lazuli ore](blocks.md#block-qtcraft-lapis_ore) |
+| Replaces | [Stone](blocks.md#block-qtcraft-stone) |
+| In deepslate | [Deepslate lapis lazuli ore](blocks.md#block-qtcraft-deepslate_lapis_ore) |
+| Heights | y 16–47 |
+| Most often at | 31 |
+| Veins | 1 per chunk, up to 7 blocks each |
 
 ### <a id="feature-qtcraft-lava_lake"></a>Lava lake
 
@@ -318,7 +431,7 @@
 
 Planned per square of chunks where the middle column lies in one of these biomes.
 
-[Desert](biomes.md#biome-qtcraft-desert), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe), [Mountains](biomes.md#biome-qtcraft-mountains), [Plains](biomes.md#biome-qtcraft-plains), [Taiga](biomes.md#biome-qtcraft-taiga)
+[Cherry grove](biomes.md#biome-qtcraft-cherry_grove), [Desert](biomes.md#biome-qtcraft-desert), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe), [Ice summit](biomes.md#biome-qtcraft-ice_summit), [Jagged summit](biomes.md#biome-qtcraft-jagged_summit), [Mountain meadow](biomes.md#biome-qtcraft-mountain_meadow), [Mountains](biomes.md#biome-qtcraft-mountains), [Plains](biomes.md#biome-qtcraft-plains), [Snow slope](biomes.md#biome-qtcraft-snow_slope), [Spruce grove](biomes.md#biome-qtcraft-spruce_grove), [Stone summit](biomes.md#biome-qtcraft-stone_summit), [Taiga](biomes.md#biome-qtcraft-taiga), [Windy gravel hills](biomes.md#biome-qtcraft-windy_gravel_hills), [Windy hills](biomes.md#biome-qtcraft-windy_hills), [Windy wooded hills](biomes.md#biome-qtcraft-windy_wooded_hills)
 
 ### <a id="feature-qtcraft-lava_pool"></a>Lava pool
 
@@ -421,7 +534,7 @@ Tried in every chunk, whatever the biome.
 
 **In biomes**
 
-[Flower Valley](biomes.md#biome-qtcraft-flower_valley) (0.08 % of columns), [Forest](biomes.md#biome-qtcraft-forest) (3.2 % of columns), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe) (0.4 % of columns), [Jungle Edge](biomes.md#biome-qtcraft-jungle_edge) (0.3 % of columns), [Plains](biomes.md#biome-qtcraft-plains) (0.2 % of columns), [River Delta](biomes.md#biome-qtcraft-delta) (0.4 % of columns), [Swamp](biomes.md#biome-qtcraft-swamp) (1.2 % of columns)
+[Flower Valley](biomes.md#biome-qtcraft-flower_valley) (0.08 % of columns), [Forest](biomes.md#biome-qtcraft-forest) (3.2 % of columns), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe) (0.4 % of columns), [Jungle Edge](biomes.md#biome-qtcraft-jungle_edge) (0.3 % of columns), [Mountain meadow](biomes.md#biome-qtcraft-mountain_meadow) (0.01 % of columns), [Plains](biomes.md#biome-qtcraft-plains) (0.2 % of columns), [River Delta](biomes.md#biome-qtcraft-delta) (0.4 % of columns), [Swamp](biomes.md#biome-qtcraft-swamp) (1.2 % of columns), [Windy gravel hills](biomes.md#biome-qtcraft-windy_gravel_hills) (0.02 % of columns), [Windy hills](biomes.md#biome-qtcraft-windy_hills) (0.02 % of columns), [Windy wooded hills](biomes.md#biome-qtcraft-windy_wooded_hills) (0.4 % of columns)
 
 ### <a id="feature-qtcraft-pumpkin_patch"></a>Pumpkins
 
@@ -466,15 +579,28 @@ Tried in every chunk, whatever the biome.
 
 [Frozen River Delta](biomes.md#biome-qtcraft-frozen_delta) (5 % of columns), [Lush River Delta](biomes.md#biome-qtcraft-lush_delta) (50 % of columns), [River Delta](biomes.md#biome-qtcraft-delta) (35 % of columns)
 
-### <a id="ore-qtcraft-signal"></a>Signal ore veins
+### <a id="ore-qtcraft-signal_lower"></a>Signal ore veins
 
 | | |
 |---|---|
-| ID | `qtcraft:signal` |
+| ID | `qtcraft:signal_lower` |
 | Block | [Signal ore](blocks.md#block-qtcraft-signal_ore) |
 | Replaces | [Stone](blocks.md#block-qtcraft-stone) |
-| Heights | y 2–16 |
-| Veins | 8 per chunk, up to 7 blocks each |
+| In deepslate | [Deepslate signal ore](blocks.md#block-qtcraft-deepslate_signal_ore) |
+| Heights | y 1–16 |
+| Most often at | 1 |
+| Veins | 2 per chunk, up to 8 blocks each |
+
+### <a id="ore-qtcraft-signal_upper"></a>Signal ore veins
+
+| | |
+|---|---|
+| ID | `qtcraft:signal_upper` |
+| Block | [Signal ore](blocks.md#block-qtcraft-signal_ore) |
+| Replaces | [Stone](blocks.md#block-qtcraft-stone) |
+| In deepslate | [Deepslate signal ore](blocks.md#block-qtcraft-deepslate_signal_ore) |
+| Heights | y 1–39 |
+| Veins | 2 per chunk, up to 8 blocks each |
 
 ### <a id="feature-qtcraft-snow_layer"></a>Snow cover
 
@@ -488,7 +614,7 @@ Tried in every chunk, whatever the biome.
 
 **In biomes**
 
-[Taiga](biomes.md#biome-qtcraft-taiga) (25 % of columns)
+[Spruce grove](biomes.md#biome-qtcraft-spruce_grove) (100 % of columns), [Taiga](biomes.md#biome-qtcraft-taiga) (25 % of columns)
 
 ### <a id="feature-qtcraft-spruce_tree"></a>Spruce tree
 
@@ -503,7 +629,7 @@ Tried in every chunk, whatever the biome.
 
 **In biomes**
 
-[Mountains](biomes.md#biome-qtcraft-mountains) (0.6 % of columns), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga) (1.4 % of columns), [Taiga](biomes.md#biome-qtcraft-taiga) (2.2 % of columns), [Tundra](biomes.md#biome-qtcraft-tundra) (0.15 % of columns)
+[Mountains](biomes.md#biome-qtcraft-mountains) (0.6 % of columns), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga) (1.4 % of columns), [Spruce grove](biomes.md#biome-qtcraft-spruce_grove) (3.9 % of columns), [Taiga](biomes.md#biome-qtcraft-taiga) (2.2 % of columns), [Tundra](biomes.md#biome-qtcraft-tundra) (0.15 % of columns), [Windy gravel hills](biomes.md#biome-qtcraft-windy_gravel_hills) (0.03 % of columns), [Windy hills](biomes.md#biome-qtcraft-windy_hills) (0.03 % of columns), [Windy wooded hills](biomes.md#biome-qtcraft-windy_wooded_hills) (0.8 % of columns)
 
 ### <a id="feature-qtcraft-sugar_cane"></a>Sugar cane
 
@@ -534,11 +660,21 @@ Every world is generated from its seed: hills and plains by biome, caves below, 
 
 **Ore veins**
 
-[Ancient debris veins](#ore-qtcraft-ancient_debris_large) (y 8–24), [Ancient debris veins](#ore-qtcraft-ancient_debris_small) (y 8–119), [Clay veins](#ore-qtcraft-clay_pocket) (y 40–70), [Coal ore veins](#ore-qtcraft-coal) (y 5–110), [Cobweb veins](#ore-qtcraft-cobweb) (y 10–50), [Copper ore veins](#ore-qtcraft-copper) (y 16–96), [Diamond ore veins](#ore-qtcraft-diamond) (y 2–16), [Dirt veins](#ore-qtcraft-dirt_pocket) (y 20–100), [Emerald ore veins](#ore-qtcraft-emerald) (y 4–32), [Gold ore veins](#ore-qtcraft-gold) (y 5–32), [Gravel veins](#ore-qtcraft-gravel_pocket) (y 5–100), [Infested stone veins](#ore-qtcraft-infested_stone) (y 40–160), [Iron ore veins](#ore-qtcraft-iron) (y 5–72), [Lapis lazuli ore veins](#ore-qtcraft-lapis) (y 2–34), [Magma block veins](#ore-qtcraft-magma) (y 5–24), [Nether gold ore veins](#ore-qtcraft-nether_gold) (y 10–117), [Nether quartz ore veins](#ore-qtcraft-nether_quartz) (y 10–117), [Signal ore veins](#ore-qtcraft-signal) (y 2–16)
+[Ancient debris veins](#ore-qtcraft-ancient_debris_large) (y 8–24), [Ancient debris veins](#ore-qtcraft-ancient_debris_small) (y 8–119), [Clay veins](#ore-qtcraft-clay_pocket) (y 40–70), [Coal ore veins](#ore-qtcraft-coal_lower) (y 31–191), [Coal ore veins](#ore-qtcraft-coal_upper) (y 135–255), [Copper ore veins](#ore-qtcraft-copper_middle) (y 23–111), [Diamond ore veins](#ore-qtcraft-diamond_buried) (y 1–39), [Diamond ore veins](#ore-qtcraft-diamond_large) (y 1–39), [Diamond ore veins](#ore-qtcraft-diamond_lower) (y 1–39), [Dirt veins](#ore-qtcraft-dirt_blob) (y 31–159), [Emerald ore veins](#ore-qtcraft-emerald_upper) (y 23–255), [Gold ore veins](#ore-qtcraft-gold_lower) (y 1–8), [Gold ore veins](#ore-qtcraft-gold_middle) (y 1–47), [Gravel veins](#ore-qtcraft-gravel_blob) (y 1–255), [Infested stone veins](#ore-qtcraft-infested_stone_deep) (y 1–62), [Iron ore veins](#ore-qtcraft-iron_middle) (y 20–59), [Iron ore veins](#ore-qtcraft-iron_small) (y 1–71), [Iron ore veins](#ore-qtcraft-iron_upper) (y 79–255), [Lapis lazuli ore veins](#ore-qtcraft-lapis_buried) (y 1–63), [Lapis lazuli ore veins](#ore-qtcraft-lapis_middle) (y 16–47), [Magma block veins](#ore-qtcraft-magma) (y 5–24), [Nether gold ore veins](#ore-qtcraft-nether_gold) (y 10–117), [Nether quartz ore veins](#ore-qtcraft-nether_quartz) (y 10–117), [Signal ore veins](#ore-qtcraft-signal_lower) (y 1–16), [Signal ore veins](#ore-qtcraft-signal_upper) (y 1–39), [Tuff veins](#ore-qtcraft-tuff) (y 1–31)
 
 **Biomes**
 
-[Basalt deltas](biomes.md#biome-qtcraft-basalt_deltas), [Birch Forest](biomes.md#biome-qtcraft-birch_forest), [Crimson forest](biomes.md#biome-qtcraft-crimson_forest), [Desert](biomes.md#biome-qtcraft-desert), [Flower Valley](biomes.md#biome-qtcraft-flower_valley), [Forest](biomes.md#biome-qtcraft-forest), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe), [Frozen River](biomes.md#biome-qtcraft-frozen_river), [Frozen River Delta](biomes.md#biome-qtcraft-frozen_delta), [Jungle](biomes.md#biome-qtcraft-jungle), [Jungle Edge](biomes.md#biome-qtcraft-jungle_edge), [Lush River Delta](biomes.md#biome-qtcraft-lush_delta), [Mountains](biomes.md#biome-qtcraft-mountains), [Nether Wastes](biomes.md#biome-qtcraft-nether_wastes), [Plains](biomes.md#biome-qtcraft-plains), [River](biomes.md#biome-qtcraft-river), [River Delta](biomes.md#biome-qtcraft-delta), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Soul Sand Valley](biomes.md#biome-qtcraft-soul_sand_valley), [Swamp](biomes.md#biome-qtcraft-swamp), [Taiga](biomes.md#biome-qtcraft-taiga), [Tundra](biomes.md#biome-qtcraft-tundra), [Warped forest](biomes.md#biome-qtcraft-warped_forest)
+[Basalt deltas](biomes.md#biome-qtcraft-basalt_deltas), [Birch Forest](biomes.md#biome-qtcraft-birch_forest), [Cherry grove](biomes.md#biome-qtcraft-cherry_grove), [Crimson forest](biomes.md#biome-qtcraft-crimson_forest), [Desert](biomes.md#biome-qtcraft-desert), [Dripstone caves](biomes.md#biome-qtcraft-dripstone_caves), [End Barrens](biomes.md#biome-qtcraft-end_barrens), [End Highlands](biomes.md#biome-qtcraft-end_highlands), [End Midlands](biomes.md#biome-qtcraft-end_midlands), [Flower Valley](biomes.md#biome-qtcraft-flower_valley), [Forest](biomes.md#biome-qtcraft-forest), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe), [Frozen River](biomes.md#biome-qtcraft-frozen_river), [Frozen River Delta](biomes.md#biome-qtcraft-frozen_delta), [Ice summit](biomes.md#biome-qtcraft-ice_summit), [Jagged summit](biomes.md#biome-qtcraft-jagged_summit), [Jungle](biomes.md#biome-qtcraft-jungle), [Jungle Edge](biomes.md#biome-qtcraft-jungle_edge), [Lush caves](biomes.md#biome-qtcraft-lush_caves), [Lush River Delta](biomes.md#biome-qtcraft-lush_delta), [Mountain meadow](biomes.md#biome-qtcraft-mountain_meadow), [Mountains](biomes.md#biome-qtcraft-mountains), [Nether Wastes](biomes.md#biome-qtcraft-nether_wastes), [Plains](biomes.md#biome-qtcraft-plains), [River](biomes.md#biome-qtcraft-river), [River Delta](biomes.md#biome-qtcraft-delta), [Small End Islands](biomes.md#biome-qtcraft-end_small_islands), [Snow slope](biomes.md#biome-qtcraft-snow_slope), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Soul Sand Valley](biomes.md#biome-qtcraft-soul_sand_valley), [Spruce grove](biomes.md#biome-qtcraft-spruce_grove), [Stone summit](biomes.md#biome-qtcraft-stone_summit), [Swamp](biomes.md#biome-qtcraft-swamp), [Taiga](biomes.md#biome-qtcraft-taiga), [The End](biomes.md#biome-qtcraft-the_end), [Tundra](biomes.md#biome-qtcraft-tundra), [Warped forest](biomes.md#biome-qtcraft-warped_forest), [Windy gravel hills](biomes.md#biome-qtcraft-windy_gravel_hills), [Windy hills](biomes.md#biome-qtcraft-windy_hills), [Windy wooded hills](biomes.md#biome-qtcraft-windy_wooded_hills)
+
+### <a id="ore-qtcraft-tuff"></a>Tuff veins
+
+| | |
+|---|---|
+| ID | `qtcraft:tuff` |
+| Block | [Tuff](blocks.md#block-qtcraft-tuff) |
+| Replaces | [Deepslate](blocks.md#block-qtcraft-deepslate) |
+| Heights | y 1–31 |
+| Veins | 1 per chunk, up to 64 blocks each |
 
 ### <a id="feature-qtcraft-twisting_vines"></a>Twisting vines
 

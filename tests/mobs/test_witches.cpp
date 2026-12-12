@@ -8,6 +8,7 @@
 #include "common/physics/QcPhysics.h"
 #include "common/world/QcDayCycle.h"
 #include "fixtures/QcServerTestFixture.h"
+#include "fixtures/QcTestArena.h"
 #include "server/gameplay/QcServerEffects.h"
 #include "server/mobbrains/QcArcherBrain.h"
 #include "server/mobbrains/QcArcherState.h"
@@ -52,14 +53,7 @@ private:
         chat(u"/gamerule daylightCycle false"_s);
         m_server->setWorldTime(midnight);
         loadAround(m_feet, 2);
-        for (int dx = -arena; dx <= arena; ++dx) {
-            for (int dz = -arena; dz <= arena; ++dz) {
-                m_server->world().setBlock(m_feet.offset(dx, -1, dz), id("qtcraft:grass_block"));
-                for (int dy = 0; dy <= 8; ++dy) {
-                    m_server->world().setBlock(m_feet.offset(dx, dy, dz), qcAirBlockId);
-                }
-            }
-        }
+        QcTestArena::lay(m_server->world(), m_feet, arena, id("qtcraft:grass_block"), 8);
     }
 
     quint32 spawn(const char *name, double dx, double dz)

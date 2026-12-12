@@ -11,6 +11,7 @@
 #include "server/core/QcServerLogging.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"
+#include "server/machines/QcContainerLids.h"
 #include "server/signal/QcSignalTable.h"
 
 #include <algorithm>
@@ -25,11 +26,6 @@ namespace {
 double along(const QcVec3 &v, QcFaceOffset axis)
 {
     return v.x * axis.dx + v.y * axis.dy + v.z * axis.dz;
-}
-
-QcVec3 centreOf(QcBlockPos pos)
-{
-    return {pos.x + 0.5, pos.y + 0.5, pos.z + 0.5};
 }
 
 } // namespace
@@ -97,7 +93,7 @@ void QcPistonMover::extend(const QcPistonPlan &plan)
         occupied.append(qcNeighbour(cell, plan.facing));
     }
     pushBodies(occupied, plan.facing);
-    m_sounds.play(QString::fromLatin1(QcSoundKeys::pistonOut), centreOf(plan.base));
+    m_sounds.play(QString::fromLatin1(QcSoundKeys::pistonOut), plan.base.centre());
 }
 
 void QcPistonMover::retract(const QcPistonPlan &plan)
@@ -108,15 +104,13 @@ void QcPistonMover::retract(const QcPistonPlan &plan)
     // The head goes at once (decision E-885): a head still sliding out (a short pulse) stops sliding
     // and never arrives, and the clients see its cell empty before a pulled block slides into it.
     m_state.entities().movingBlocks().cancelTo(head);
+    const bool hasHead = headBlock && m_table.at(*headBlock).kind == QcSignalKind::PistonHead;
     if (!plan.moved.isEmpty()) {
-        const QcBlockPos pulled = plan.moved.constFirst();
-        const QcBlockId block = m_state.world().blockAt(pulled).value_or(qcAirBlockId);
-        if (headBlock && m_table.at(*headBlock).kind == QcSignalKind::PistonHead) {
+        if (hasHead) {
             m_blocks.sendBlock(head, qcAirBlockId);
         }
-        moveBlock(pulled, head, block);
-        m_blocks.setAndBroadcast(pulled, qcAirBlockId);
-    } else if (headBlock && m_table.at(*headBlock).kind == QcSignalKind::PistonHead) {
+        pull(plan);
+    } else if (hasHead) {
         m_blocks.setAndBroadcast(head, qcAirBlockId);
     }
 
@@ -126,7 +120,30 @@ void QcPistonMover::retract(const QcPistonPlan &plan)
     if (m_state.blockEntities().memory(plan.base)) {
         m_state.blockEntities().memoryAt(plan.base).extendingSince.reset();
     }
-    m_sounds.play(QString::fromLatin1(QcSoundKeys::pistonIn), centreOf(plan.base));
+    m_sounds.play(QString::fromLatin1(QcSoundKeys::pistonIn), plan.base.centre());
+}
+
+void QcPistonMover::pull(const QcPistonPlan &plan)
+{
+    for (const QcBlockPos &cell : plan.broken) {
+        m_blocks.breakBlock(cell, true);
+    }
+
+    // Read every block first, then move from the near end, so each lands in a cell already emptied
+    // (the head's cell first).
+    const QcBlockFace back = qcOppositeFace(plan.facing);
+    QList<QcBlockId> blocks;
+    QList<QcBlockPos> targets;
+    for (const QcBlockPos &cell : plan.moved) {
+        blocks.append(m_state.world().blockAt(cell).value_or(qcAirBlockId));
+        targets.append(qcNeighbour(cell, back));
+    }
+    for (qsizetype i = 0; i < plan.moved.size(); ++i) {
+        moveBlock(plan.moved[i], targets[i], blocks[i]);
+    }
+
+    // moveBlock emptied every source cell, also for the clients: those no block moved into stay so.
+    pushBodies(targets, back);
 }
 
 void QcPistonMover::moveBlock(QcBlockPos from, QcBlockPos to, QcBlockId block)
@@ -150,16 +167,18 @@ void QcPistonMover::moveBlock(QcBlockPos from, QcBlockPos to, QcBlockId block)
         qCWarning(lcServer) << "A piston could not empty the cell of a moved block at" << from.x << from.y << from.z;
     }
     m_state.hoppers().wake(to);
+    // Its screens closed above: a lid comes along shut (decision E-1221).
+    const QcBlockId moved = QcContainerLids::withLid(m_state.content(), block, false);
     // The planner moves blocks only within loaded chunks and the world height (QcPistonPlanner), so
     // the cell takes the block; the block entity moved first and would otherwise sit on air.
-    if (!m_blocks.setQuietly(to, block)) {
+    if (!m_blocks.setQuietly(to, moved)) {
         qCWarning(lcServer) << "A piston could not place a moved block at" << to.x << to.y << to.z;
         Q_ASSERT(false);
     }
 
     // The clients see the source empty at once and the block sliding into its new cell.
     m_blocks.sendBlock(from, qcAirBlockId);
-    showSlide(from, to, block);
+    showSlide(from, to, moved);
 }
 
 void QcPistonMover::showSlide(QcBlockPos from, QcBlockPos to, QcBlockId block)

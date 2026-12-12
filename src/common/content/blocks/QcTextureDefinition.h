@@ -5,6 +5,7 @@
 
 #include <QByteArray>
 #include <QJsonObject>
+#include <QLatin1StringView>
 #include <QString>
 
 /*! \brief Texture source as delivered by content packs.
@@ -18,4 +19,14 @@ struct QcTextureDefinition
     QJsonObject procedural;
     /*! Encoded PNG image supplied by a content pack. */
     QByteArray png;
+
+    /*! The key of the procedural description that names a shader drawing the faces with this
+        texture instead of its pixels (decision E-1545). */
+    static constexpr QLatin1StringView shaderKey{"shader"};
+    /*! The value of shaderKey for the starry depth of the End's portals (decision E-1545). */
+    static constexpr QLatin1StringView starShader{"stars"};
+
+    /*! Returns whether faces with this texture are drawn by the star shader (decision E-1545);
+        its pixels remain for everything else (icons, particles, the map). */
+    bool drawnAsStars() const { return procedural.value(shaderKey).toString() == starShader; }
 };

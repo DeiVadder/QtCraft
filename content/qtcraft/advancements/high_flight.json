@@ -1,0 +1,15 @@
+{
+    "name": "high_flight",
+    "parent": "end_city",
+    "icon": "shade_wings",
+    "frame": "goal",
+    "handbook": "chapter:end",
+    "criteria": {
+        "wings": {
+            "trigger": "item_obtained",
+            "conditions": {
+                "item": "shade_wings"
+            }
+        }
+    }
+}

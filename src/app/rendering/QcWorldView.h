@@ -13,8 +13,8 @@
 #include "clientcore/meshing/QcChunkMesh.h"
 #include "clientcore/settings/QcGameSettings.h"
 #include "clientcore/weather/QcPrecipitationField.h"
-#include "common/core/QcAabb.h"
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcAabb.h"
+#include "common/geometry/QcBlockPos.h"
 #include "common/world/QcDayCycle.h"
 
 #include <QColor>
@@ -78,6 +78,8 @@ public:
         // the waves' time in seconds (QcWaterLook::waveSeconds, held with the animation tick).
         bool underwater = false;
         float waterSeconds = 0.0f;
+        // The time of the enchanted items' glint (QcGlint::seconds, decision E-1270).
+        float glintSeconds = 0.0f;
         // Torches in hands, fireflies (decision E-902): drawn by the realistic mode only, at most
         // QcRenderOptions::movingLights() of them; world positions.
         QList<QcMovingLight> movingLights;
@@ -120,6 +122,9 @@ public:
     // The animation time of the last setAnimationTime as the block shader gets it (wrapped, or the
     // tick the test hook holds): entity meshes pick their frames at it (decision E-919).
     [[nodiscard]] double animationTicks() const { return m_frame.animationTicks; }
+    // The glint's time of the last setAnimationTime (QcGlint::seconds, held by the test hook as
+    // well): the item icons of the screens shimmer at it too (decision E-1272).
+    [[nodiscard]] float glintSeconds() const { return m_frame.glintSeconds; }
     void submitMesh(quint64 key, std::shared_ptr<const QcChunkMesh> mesh);
     void removeMesh(quint64 key);
     void clearMeshes();
@@ -134,6 +139,8 @@ public:
     void setBeams(std::shared_ptr<const QcEntityMesh> core, std::shared_ptr<const QcEntityMesh> glow);
     // First-person arm and held item; drawn in front of everything else. Null hides it.
     void setHandMesh(std::shared_ptr<const QcEntityMesh> mesh);
+    // Whether the frame draws the first-person hand.
+    [[nodiscard]] bool showsHand() const { return m_frame.handMesh != nullptr; }
     // Sky dome, fog colour (its horizon) and the daylight factor of the shaders.
     void setSky(const QcSkyState &sky);
     // The view distance in blocks, the end of the clear fog (QcSkyState::fogStart and fogEnd are

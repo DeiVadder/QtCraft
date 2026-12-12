@@ -3,6 +3,8 @@
 
 #include "server/weather/QcWeatherCycle.h"
 
+#include "common/core/QcRandomBits.h"
+
 #include <algorithm>
 #include <cmath>
 
@@ -13,10 +15,7 @@ namespace {
 // A well-mixed 64-bit value of the seed, the spell and what it decides (splitmix64).
 quint64 mix(qint64 seed, qint64 spell, quint64 salt)
 {
-    quint64 z = static_cast<quint64>(seed) ^ (static_cast<quint64>(spell) * 0x9E3779B97F4A7C15ull) ^ (salt * 0xD1B54A32D192ED03ull);
-    z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ull;
-    z = (z ^ (z >> 27)) * 0x94D049BB133111EBull;
-    return z ^ (z >> 31);
+    return qcMix64(static_cast<quint64>(seed) ^ (static_cast<quint64>(spell) * 0x9E3779B97F4A7C15ull) ^ (salt * 0xD1B54A32D192ED03ull));
 }
 
 constexpr quint64 kindSalt = 1;
@@ -67,11 +66,8 @@ Draws::Draws(qint64 seed, const QcWeatherState &state, quint64 purpose)
 
 int Draws::bounded(int lowest, int highest)
 {
-    m_state += 0x9E3779B97F4A7C15ull;
-    quint64 z = m_state;
-    z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ull;
-    z = (z ^ (z >> 27)) * 0x94D049BB133111EBull;
-    z ^= z >> 31;
+    m_state += qcGoldenGamma;
+    const quint64 z = qcMix64(m_state);
     return lowest + static_cast<int>(z % static_cast<quint64>(highest - lowest));
 }
 

@@ -5,7 +5,9 @@
 
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/core/QcNameText.h"
-#include "common/gameplay/QcArmour.h"
+#include "common/enchanting/QcEnchanting.h"
+#include "common/inventory/QcArmour.h"
+#include "server/commands/QcCommandArguments.h"
 
 #include <algorithm>
 #include <cmath>
@@ -14,10 +16,7 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
-QString qualified(const QString &name)
-{
-    return name.contains(u':') ? name : u"qtcraft:"_s + name;
-}
+using QcCommandArguments::qualified;
 
 [[nodiscard]] std::optional<bool> parseBool(const QString &value)
 {
@@ -97,6 +96,27 @@ bool applyEquip(const QcContentRegistry &content, QcArmourStand &stand, const QS
     return !items.isEmpty();
 }
 
+// Enchants the held item with `name` at `level` (decision E-1275): the item must take it, the
+// level lies within the enchantment's, and the stack does not carry it yet.
+bool applyEnchant(const QcContentRegistry &content, QcArmourStand &stand, const QString &name, const QString &level)
+{
+    const QcEnchantmentDefinition *definition = content.enchantment(qualified(name));
+    bool ok = false;
+    const int value = level.toInt(&ok);
+    if (!definition || !ok || value < 1 || value > definition->maxLevel || stand.held.isEmpty()) {
+        return false;
+    }
+
+    QList<QcEnchantment> enchantments = stand.held.enchantments();
+    const bool present = std::ranges::any_of(enchantments, [definition](const QcEnchantment &enchantment) { return enchantment.name == definition->name; });
+    if (present || !QcEnchanting::appliesTo(*definition, content.item(stand.held.item))) {
+        return false;
+    }
+    enchantments.append({definition->name, value});
+    stand.held = stand.held.withEnchantments(enchantments);
+    return true;
+}
+
 bool applyCape(const QcContentRegistry &content, QcArmourStand &stand, const QString &name)
 {
     if (name == u"none"_s) {
@@ -156,6 +176,9 @@ QList<QcItemStack> itemsNamed(const QcContentRegistry &content, const QString &n
     }
     if (property == u"cape"_s) {
         return args.size() == 2 && applyCape(content, stand, args[1]);
+    }
+    if (property == u"enchant"_s) {
+        return args.size() == 3 && applyEnchant(content, stand, args[1], args[2]);
     }
     if (property == u"clear"_s && args.size() == 1) {
         stand.equipment = {};

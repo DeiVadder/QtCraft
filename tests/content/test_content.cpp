@@ -13,11 +13,6 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
-QJsonObject json(const char *text)
-{
-    return QJsonDocument::fromJson(QByteArray(text)).object();
-}
-
 QcBlockDefinition block(const QString &name)
 {
     QcBlockDefinition definition;
@@ -35,14 +30,14 @@ class TestContent : public QObject
 private slots:
     void proceduralTexturesKeepOnlyKnownFields()
     {
-        QJsonObject texture = json("{\"name\":\"t\",\"pattern\":\"noise\",\"primary\":\"#112233\",\"seed\":7,\"variation\":0.2}");
+        QJsonObject texture = QcTestUtil::json("{\"name\":\"t\",\"pattern\":\"noise\",\"primary\":\"#112233\",\"seed\":7,\"variation\":0.2}");
         texture.insert(u"padding"_s, QJsonArray::fromVariantList(QVariantList(10000, 0)));
         const QcResult<QcTextureDefinition> parsed = QcContentParser::parseProceduralTexture(texture, u"a"_s);
         QVERIFY2(parsed.has_value(), qcErrorText(parsed));
         QCOMPARE(parsed->procedural.keys(), (QStringList{u"pattern"_s, u"primary"_s, u"seed"_s, u"variation"_s}));
-        QVERIFY(!QcContentParser::parseProceduralTexture(json("{\"name\":\"t\",\"pattern\":\"noise\",\"seed\":\"7\"}"), u"a"_s));
+        QVERIFY(!QcContentParser::parseProceduralTexture(QcTestUtil::json("{\"name\":\"t\",\"pattern\":\"noise\",\"seed\":\"7\"}"), u"a"_s));
         QVERIFY(!QcContentParser::parseProceduralTexture(
-            json("{\"name\":\"t\",\"pattern\":\"noise\",\"primary\":\"#1122334455667788990011223344556677\"}"), u"a"_s));
+            QcTestUtil::json("{\"name\":\"t\",\"pattern\":\"noise\",\"primary\":\"#1122334455667788990011223344556677\"}"), u"a"_s));
     }
 
     void airIsAlwaysIdZero()
@@ -103,7 +98,7 @@ private slots:
         glass.drops = {{u"a:shard"_s, 3}};
         glass.faceTextures[static_cast<std::size_t>(QcBlockFace::Up)] = u"a:glass_top"_s;
         QVERIFY(registry.registerBlock(glass).has_value());
-        registry.assets().registerTexture({u"a:glass"_s, json(R"({"pattern":"glass","seed":3})"), {}});
+        registry.assets().registerTexture({u"a:glass"_s, QcTestUtil::json(R"({"pattern":"glass","seed":3})"), {}});
         registry.assets().registerTexture({u"a:png"_s, {}, QByteArray("\x89PNG-bytes", 10)});
         registry.translations().add(u"de"_s, {{u"block.a.glass"_s, u"Glas"_s}});
 
@@ -156,7 +151,7 @@ private slots:
 
     void parserAppliesDefaultsAndNamespaces()
     {
-        const auto parsed = QcContentParser::parseBlock(json(R"({"name":"stone","textures":{"all":"stone"}})"), u"base"_s);
+        const auto parsed = QcContentParser::parseBlock(QcTestUtil::json(R"({"name":"stone","textures":{"all":"stone"}})"), u"base"_s);
         QVERIFY2(parsed.has_value(), qcErrorText(parsed).constData());
 
         QCOMPARE(parsed->name, u"base:stone"_s);
@@ -175,7 +170,7 @@ private slots:
     void parserResolvesFaceTexturePrecedence()
     {
         const auto parsed = QcContentParser::parseBlock(
-            json(R"({"name":"grass","textures":{"top":"grass_top","bottom":"other:dirt","side":"grass_side","north":"special"}})"),
+            QcTestUtil::json(R"({"name":"grass","textures":{"top":"grass_top","bottom":"other:dirt","side":"grass_side","north":"special"}})"),
             u"base"_s);
         QVERIFY2(parsed.has_value(), qcErrorText(parsed).constData());
         QCOMPARE(parsed->texture(QcBlockFace::Up), u"base:grass_top"_s);
@@ -187,7 +182,7 @@ private slots:
     void parserTranslucentDefaults()
     {
         const auto water = QcContentParser::parseBlock(
-            json(R"({"name":"water","render":"translucent","solid":false,"liquid":true,"textures":{"all":"water"}})"), u"b"_s);
+            QcTestUtil::json(R"({"name":"water","render":"translucent","solid":false,"liquid":true,"textures":{"all":"water"}})"), u"b"_s);
         QVERIFY(water.has_value());
         QVERIFY(!water->opaque);
         QCOMPARE(water->lightOpacity, 2);
@@ -241,7 +236,7 @@ private slots:
     void parsesSaplingsCrossShapesAndDropChances()
     {
         const auto sapling = QcContentParser::parseBlock(
-            json(R"({"name":"oak_sapling","shape":"cross","hardness":0,"drops":[{"item":"stick","chance":0.25}],)"
+            QcTestUtil::json(R"({"name":"oak_sapling","shape":"cross","hardness":0,"drops":[{"item":"stick","chance":0.25}],)"
                  R"("sapling":{"feature":"oak_tree","minSeconds":10,"maxSeconds":20,"plantOn":["grass","other:dirt"],"plantChance":0.5},)"
                  R"("textures":{"all":"oak_sapling"}})"),
             u"b"_s);
@@ -261,7 +256,7 @@ private slots:
         QCOMPARE(sapling->sapling.plantChance, 0.5);
         QVERIFY(sapling->sapling.isSapling());
 
-        const auto plain = QcContentParser::parseBlock(json(R"({"name":"stone","textures":{"all":"stone"}})"), u"b"_s);
+        const auto plain = QcContentParser::parseBlock(QcTestUtil::json(R"({"name":"stone","textures":{"all":"stone"}})"), u"b"_s);
         QVERIFY(plain->shapeName.isEmpty());
         QVERIFY(plain->shape.isEmpty());
         QCOMPARE(plain->support, QcBlockSupport::None);
@@ -340,7 +335,7 @@ private slots:
     void parsesModelsAndAppearances()
     {
         const auto model = QcContentParser::parseModel(
-            json(R"({"name":"biped","bones":[{"name":"head","role":"head","pivot":[0,1.4,0],)"
+            QcTestUtil::json(R"({"name":"biped","bones":[{"name":"head","role":"head","pivot":[0,1.4,0],)"
                  R"("boxes":[{"from":[-0.2,1.4,-0.2],"to":[0.2,1.8,0.2],"slot":"head"}]},)"
                  R"({"name":"tail","pivot":[0,1,0.3],"boxes":[{"from":[-0.05,0.9,0.3],"to":[0.05,1,0.8],"slot":"fur"}]}]})"),
             u"m"_s);
@@ -352,7 +347,7 @@ private slots:
         QCOMPARE(model->bones.last().boxes.first().slot, u"fur"_s);
 
         const auto outfit = QcContentParser::parseAppearance(
-            json(R"({"name":"robe","layers":{"head":{"texture":"skin","tint":"skin"},"fur":{"texture":"fur"}}})"), u"m"_s);
+            QcTestUtil::json(R"({"name":"robe","layers":{"head":{"texture":"skin","tint":"skin"},"fur":{"texture":"fur"}}})"), u"m"_s);
         QVERIFY2(outfit.has_value(), qcErrorText(outfit).constData());
         QCOMPARE(outfit->kind, QcAppearanceDefinition::Kind::Outfit);
         QCOMPARE(outfit->translationKey, u"appearance.m.robe"_s);
@@ -363,19 +358,19 @@ private slots:
         QVERIFY(outfit->playable);
 
         const auto creature = QcContentParser::parseAppearance(
-            json(R"({"name":"rags","playable":false,"layers":{"head":{"texture":"skin"}}})"), u"m"_s);
+            QcTestUtil::json(R"({"name":"rags","playable":false,"layers":{"head":{"texture":"skin"}}})"), u"m"_s);
         QVERIFY2(creature.has_value(), qcErrorText(creature).constData());
         QVERIFY(!creature->playable);
 
         const auto hair = QcContentParser::parseAppearance(
-            json(R"({"name":"bun","kind":"hair","layers":{"hair":{"texture":"hair","tint":"hair"}},)"
+            QcTestUtil::json(R"({"name":"bun","kind":"hair","layers":{"hair":{"texture":"hair","tint":"hair"}},)"
                  R"("boxes":[{"from":[-0.1,1.8,0],"to":[0.1,1.95,0.2],"slot":"hair"}]})"),
             u"m"_s);
         QVERIFY2(hair.has_value(), qcErrorText(hair).constData());
         QCOMPARE(hair->kind, QcAppearanceDefinition::Kind::Hair);
         QCOMPARE(hair->boxes.size(), 1);
 
-        const auto mob = QcContentParser::parseMob(json(R"({"name":"ghoul","skeleton":"biped","outfit":"robe","armsForward":true})"),
+        const auto mob = QcContentParser::parseMob(QcTestUtil::json(R"({"name":"ghoul","skeleton":"biped","outfit":"robe","armsForward":true})"),
                                                    u"m"_s);
         QVERIFY2(mob.has_value(), qcErrorText(mob).constData());
         QCOMPARE(mob->skeleton, u"m:biped"_s);
@@ -467,14 +462,14 @@ private slots:
 
     void invisibleBlocksNeedNoTextures()
     {
-        const auto parsed = QcContentParser::parseBlock(json(R"({"name":"barrier","render":"invisible"})"), u"b"_s);
+        const auto parsed = QcContentParser::parseBlock(QcTestUtil::json(R"({"name":"barrier","render":"invisible"})"), u"b"_s);
         QVERIFY2(parsed.has_value(), qcErrorText(parsed).constData());
     }
 
     void parsesBiomesWithDefaults()
     {
         const auto biome = QcContentParser::parseBiome(
-            json(R"({"name":"dunes","temperature":0.9,"humidity":0.1,"surface":"sand","features":[{"feature":"cactus","density":0.01}]})"),
+            QcTestUtil::json(R"({"name":"dunes","temperature":0.9,"humidity":0.1,"surface":"sand","features":[{"feature":"cactus","density":0.01}]})"),
             u"b"_s);
         QVERIFY2(biome.has_value(), qcErrorText(biome).constData());
         QCOMPARE(biome->name, u"b:dunes"_s);
@@ -487,42 +482,42 @@ private slots:
         QCOMPARE(biome->features.first().feature, u"b:cactus"_s);
         QCOMPARE(biome->features.first().density, 0.01);
 
-        QVERIFY(!QcContentParser::parseBiome(json(R"({"name":"x"})"), u"b"_s).has_value());
-        QVERIFY(!QcContentParser::parseBiome(json(R"({"name":"x","surface":"s","temperature":2})"), u"b"_s).has_value());
-        QVERIFY(!QcContentParser::parseBiome(json(R"({"name":"x","surface":"s","snowLine":100})"), u"b"_s).has_value());
+        QVERIFY(!QcContentParser::parseBiome(QcTestUtil::json(R"({"name":"x"})"), u"b"_s).has_value());
+        QVERIFY(!QcContentParser::parseBiome(QcTestUtil::json(R"({"name":"x","surface":"s","temperature":2})"), u"b"_s).has_value());
+        QVERIFY(!QcContentParser::parseBiome(QcTestUtil::json(R"({"name":"x","surface":"s","snowLine":100})"), u"b"_s).has_value());
         // Spread (decision E-824) and rarity (E-821) stay in their ranges.
-        QVERIFY(!QcContentParser::parseBiome(json(R"({"name":"x","surface":"s","spread":0.2})"), u"b"_s).has_value());
-        QVERIFY(!QcContentParser::parseBiome(json(R"({"name":"x","surface":"s","spread":-0.01})"), u"b"_s).has_value());
-        QVERIFY(!QcContentParser::parseBiome(json(R"({"name":"x","surface":"s","rarity":1.5})"), u"b"_s).has_value());
-        QCOMPARE(QcContentParser::parseBiome(json(R"({"name":"x","surface":"s","spread":0.03})"), u"b"_s)->spread, 0.03);
-        QVERIFY(!QcContentParser::parseBiome(json(R"({"name":"x","surface":"s","features":[{"density":0.1}]})"), u"b"_s).has_value());
+        QVERIFY(!QcContentParser::parseBiome(QcTestUtil::json(R"({"name":"x","surface":"s","spread":0.2})"), u"b"_s).has_value());
+        QVERIFY(!QcContentParser::parseBiome(QcTestUtil::json(R"({"name":"x","surface":"s","spread":-0.01})"), u"b"_s).has_value());
+        QVERIFY(!QcContentParser::parseBiome(QcTestUtil::json(R"({"name":"x","surface":"s","rarity":1.5})"), u"b"_s).has_value());
+        QCOMPARE(QcContentParser::parseBiome(QcTestUtil::json(R"({"name":"x","surface":"s","spread":0.03})"), u"b"_s)->spread, 0.03);
+        QVERIFY(!QcContentParser::parseBiome(QcTestUtil::json(R"({"name":"x","surface":"s","features":[{"density":0.1}]})"), u"b"_s).has_value());
     }
 
     void parsesFeaturesOresAndTerrain()
     {
         const auto tree = QcContentParser::parseFeature(
-            json(R"({"name":"palm","trunk":"log","leaves":"other:leaf","minHeight":5,"maxHeight":8,"ground":["sand"]})"), u"b"_s);
+            QcTestUtil::json(R"({"name":"palm","trunk":"log","leaves":"other:leaf","minHeight":5,"maxHeight":8,"ground":["sand"]})"), u"b"_s);
         QVERIFY2(tree.has_value(), qcErrorText(tree).constData());
         QCOMPARE(tree->trunkBlock, u"b:log"_s);
         QCOMPARE(tree->leavesBlock, u"other:leaf"_s);
         QCOMPARE(tree->groundBlocks, (QList<QString>{u"b:sand"_s}));
 
-        QVERIFY(!QcContentParser::parseFeature(json(R"({"name":"t","trunk":"log"})"), u"b"_s).has_value());
-        QVERIFY(!QcContentParser::parseFeature(json(R"({"name":"t","trunk":"l","leaves":"x","minHeight":6,"maxHeight":3})"), u"b"_s)
+        QVERIFY(!QcContentParser::parseFeature(QcTestUtil::json(R"({"name":"t","trunk":"log"})"), u"b"_s).has_value());
+        QVERIFY(!QcContentParser::parseFeature(QcTestUtil::json(R"({"name":"t","trunk":"l","leaves":"x","minHeight":6,"maxHeight":3})"), u"b"_s)
                      .has_value());
-        QVERIFY(QcContentParser::parseFeature(json(R"({"name":"c","type":"column","trunk":"cactus"})"), u"b"_s).has_value());
+        QVERIFY(QcContentParser::parseFeature(QcTestUtil::json(R"({"name":"c","type":"column","trunk":"cactus"})"), u"b"_s).has_value());
 
-        const auto ore = QcContentParser::parseOre(json(R"({"name":"ruby","block":"ruby_ore","minY":4,"maxY":12})"), u"b"_s);
+        const auto ore = QcContentParser::parseOre(QcTestUtil::json(R"({"name":"ruby","block":"ruby_ore","minY":4,"maxY":12})"), u"b"_s);
         QVERIFY2(ore.has_value(), qcErrorText(ore).constData());
         QCOMPARE(ore->block, u"b:ruby_ore"_s);
         QVERIFY(ore->replaces.isEmpty());
-        QVERIFY(!QcContentParser::parseOre(json(R"({"name":"r","block":"x","minY":20,"maxY":10})"), u"b"_s).has_value());
+        QVERIFY(!QcContentParser::parseOre(QcTestUtil::json(R"({"name":"r","block":"x","minY":20,"maxY":10})"), u"b"_s).has_value());
 
-        const auto terrain = QcContentParser::parseTerrainSettings(json(R"({"seaLevel":40,"stone":"rock","water":"h2o"})"), u"b"_s);
+        const auto terrain = QcContentParser::parseTerrainSettings(QcTestUtil::json(R"({"seaLevel":40,"stone":"rock","water":"h2o"})"), u"b"_s);
         QVERIFY2(terrain.has_value(), qcErrorText(terrain).constData());
         QCOMPARE(terrain->seaLevel, 40);
         QCOMPARE(terrain->stoneBlock, u"b:rock"_s);
-        QVERIFY(!QcContentParser::parseTerrainSettings(json(R"({"seaLevel":40})"), u"b"_s).has_value());
+        QVERIFY(!QcContentParser::parseTerrainSettings(QcTestUtil::json(R"({"seaLevel":40})"), u"b"_s).has_value());
 
         // Straight runs of a mine shaft's corridors (decision E-889): 1 to 8 lattice steps.
         const auto shafts = [](int maxRun) {
@@ -540,7 +535,7 @@ private slots:
     void parsesMobs()
     {
         const auto mob = QcContentParser::parseMob(
-            json(R"({"name":"boar","health":12,"hostile":true,"spawn":{"time":"night","blocks":["grass"],"caves":true},
+            QcTestUtil::json(R"({"name":"boar","health":12,"hostile":true,"spawn":{"time":"night","blocks":["grass"],"caves":true},
                      "model":[{"from":[-0.4,0,-0.6],"to":[0.4,0.8,0.6],"texture":"boar"}],"drops":[{"item":"tusk","count":2}]})"),
             u"b"_s);
         QVERIFY2(mob.has_value(), qcErrorText(mob).constData());
@@ -555,18 +550,18 @@ private slots:
 
         // Default chase speed is twice the walking speed.
         QCOMPARE(mob->chaseSpeed, 2.0 * mob->walkSpeed);
-        QVERIFY(!QcContentParser::parseMob(json(R"({"name":"x"})"), u"b"_s).has_value());
-        QVERIFY(!QcContentParser::parseMob(json(R"({"name":"x","model":[{"from":[0,0,0],"to":[0,1,1],"texture":"t"}]})"), u"b"_s)
+        QVERIFY(!QcContentParser::parseMob(QcTestUtil::json(R"({"name":"x"})"), u"b"_s).has_value());
+        QVERIFY(!QcContentParser::parseMob(QcTestUtil::json(R"({"name":"x","model":[{"from":[0,0,0],"to":[0,1,1],"texture":"t"}]})"), u"b"_s)
                      .has_value());
         QVERIFY(!QcContentParser::parseMob(
-                     json(R"({"name":"x","spawn":{"time":"dusk"},"model":[{"from":[0,0,0],"to":[1,1,1],"texture":"t"}]})"), u"b"_s)
+                     QcTestUtil::json(R"({"name":"x","spawn":{"time":"dusk"},"model":[{"from":[0,0,0],"to":[1,1,1],"texture":"t"}]})"), u"b"_s)
                      .has_value());
-        QVERIFY(!QcContentParser::parseMob(json(R"({"name":"x","model":[{"from":[0,0,0],"to":[20,1,1],"texture":"t"}]})"), u"b"_s)
+        QVERIFY(!QcContentParser::parseMob(QcTestUtil::json(R"({"name":"x","model":[{"from":[0,0,0],"to":[20,1,1],"texture":"t"}]})"), u"b"_s)
                      .has_value());
 
         // Extra spawn rules: own time, biomes, blocks, height and light; defaults like the main rule.
         const auto slime = QcContentParser::parseMob(
-            json(R"({"name":"slime","hostile":true,"spawn":{"caves":true,"chunkChance":0.1,"maxY":40,
+            QcTestUtil::json(R"({"name":"slime","hostile":true,"spawn":{"caves":true,"chunkChance":0.1,"maxY":40,
                      "also":[{"time":"night","biomes":["swamp"],"blocks":["grass"],"maxY":70,"weight":2}]},
                      "model":[{"from":[0,0,0],"to":[1,1,1],"texture":"t"}]})"),
             u"b"_s);
@@ -588,7 +583,7 @@ private slots:
 
         const auto bad = [&](const char *spawn) {
             return !QcContentParser::parseMob(
-                        json(QByteArray(QByteArray(R"({"name":"x","spawn":)") + spawn + R"(,"model":[{"from":[0,0,0],"to":[1,1,1],"texture":"t"}]})").constData()),
+                        QcTestUtil::json(QByteArray(QByteArray(R"({"name":"x","spawn":)") + spawn + R"(,"model":[{"from":[0,0,0],"to":[1,1,1],"texture":"t"}]})").constData()),
                         u"b"_s)
                         .has_value();
         };
@@ -608,7 +603,7 @@ private slots:
         // Hostile creatures need darkness by default (decision E-836): no block light and the
         // monsters' sky light test, in the main rule and the extra ones; peaceful creatures keep the
         // old defaults, and a hostile rule may give up the darkness.
-        const auto parse = [&](const char *text) { return QcContentParser::parseMob(json(text), u"b"_s); };
+        const auto parse = [&](const char *text) { return QcContentParser::parseMob(QcTestUtil::json(text), u"b"_s); };
         const auto slime = parse(R"({"name":"slime","hostile":true,"spawn":{"also":[{"time":"night"}]},
                                      "model":[{"from":[0,0,0],"to":[1,1,1],"texture":"t"}]})");
         QVERIFY2(slime.has_value(), qcErrorText(slime).constData());
@@ -630,7 +625,7 @@ private slots:
     void parsesItems()
     {
         const auto pick = QcContentParser::parseItem(
-            json(R"({"name":"iron_pickaxe","texture":"pick","tool":"pickaxe","toolLevel":2,"toolSpeed":6,"durability":250})"), u"b"_s);
+            QcTestUtil::json(R"({"name":"iron_pickaxe","texture":"pick","tool":"pickaxe","toolLevel":2,"toolSpeed":6,"durability":250})"), u"b"_s);
         QVERIFY2(pick.has_value(), qcErrorText(pick).constData());
         QCOMPARE(pick->translationKey, u"item.b.iron_pickaxe"_s);
         QCOMPARE(pick->texture, u"b:pick"_s);
@@ -639,57 +634,57 @@ private slots:
         QCOMPARE(pick->maxStack, 1);
         QCOMPARE(pick->durability, 250);
 
-        const auto stick = QcContentParser::parseItem(json(R"({"name":"stick"})"), u"b"_s);
+        const auto stick = QcContentParser::parseItem(QcTestUtil::json(R"({"name":"stick"})"), u"b"_s);
         QVERIFY(stick.has_value());
         QCOMPARE(stick->maxStack, 64);
         QCOMPARE(stick->texture, u"b:stick"_s);
-        QVERIFY(!QcContentParser::parseItem(json(R"({"name":"x","maxStack":0})"), u"b"_s).has_value());
+        QVERIFY(!QcContentParser::parseItem(QcTestUtil::json(R"({"name":"x","maxStack":0})"), u"b"_s).has_value());
     }
 
     void parsesMachinesFuelAndFood()
     {
         const auto furnace = QcContentParser::parseBlock(
-            json(R"({"name":"kiln","machine":{"category":"firing","speed":2.5},"fuelSeconds":0,"textures":{"all":"k"}})"), u"b"_s);
+            QcTestUtil::json(R"({"name":"kiln","machine":{"category":"firing","speed":2.5},"fuelSeconds":0,"textures":{"all":"k"}})"), u"b"_s);
         QVERIFY2(furnace.has_value(), qcErrorText(furnace).constData());
         QVERIFY(furnace->machine.isMachine());
         QCOMPARE(furnace->machine.category, u"firing"_s);
         QCOMPARE(furnace->machine.speed, 2.5);
 
         // Without a category a machine smelts; without "machine" a block is none.
-        const auto plain = QcContentParser::parseBlock(json(R"({"name":"f","machine":{},"textures":{"all":"k"}})"), u"b"_s);
+        const auto plain = QcContentParser::parseBlock(QcTestUtil::json(R"({"name":"f","machine":{},"textures":{"all":"k"}})"), u"b"_s);
         QCOMPARE(plain->machine.category, u"smelting"_s);
         QCOMPARE(plain->machine.speed, 1.0);
-        const auto log = QcContentParser::parseBlock(json(R"({"name":"log","fuelSeconds":15,"textures":{"all":"l"}})"), u"b"_s);
+        const auto log = QcContentParser::parseBlock(QcTestUtil::json(R"({"name":"log","fuelSeconds":15,"textures":{"all":"l"}})"), u"b"_s);
         QVERIFY(!log->machine.isMachine());
         QCOMPARE(log->fuelSeconds, 15.0);
 
         // Fuel in a container leaves the empty one in the fuel slot, so it must not stack.
-        const auto stackedCans = QcContentParser::parseItem(json(R"({"name":"can","fuelSeconds":80,"emptiesTo":"bucket"})"), u"b"_s);
+        const auto stackedCans = QcContentParser::parseItem(QcTestUtil::json(R"({"name":"can","fuelSeconds":80,"emptiesTo":"bucket"})"), u"b"_s);
         QVERIFY(!stackedCans);
         QVERIFY(stackedCans.error().contains(u"maxStack"_s));
-        QVERIFY(QcContentParser::parseItem(json(R"({"name":"can","fuelSeconds":80,"emptiesTo":"bucket","maxStack":1})"), u"b"_s));
-        QVERIFY(QcContentParser::parseItem(json(R"({"name":"water_can","emptiesTo":"bucket","maxStack":16})"), u"b"_s));
+        QVERIFY(QcContentParser::parseItem(QcTestUtil::json(R"({"name":"can","fuelSeconds":80,"emptiesTo":"bucket","maxStack":1})"), u"b"_s));
+        QVERIFY(QcContentParser::parseItem(QcTestUtil::json(R"({"name":"water_can","emptiesTo":"bucket","maxStack":16})"), u"b"_s));
 
         // A bucket scoops, a bottle fills; an item cannot do both.
-        const auto both = QcContentParser::parseItem(json(R"({"name":"jug","scoops":true,"bottles":true})"), u"b"_s);
+        const auto both = QcContentParser::parseItem(QcTestUtil::json(R"({"name":"jug","scoops":true,"bottles":true})"), u"b"_s);
         QVERIFY(!both);
         QVERIFY2(both.error().contains(u"'scoops' and 'bottles' exclude each other"_s), qPrintable(both.error()));
-        QVERIFY(QcContentParser::parseItem(json(R"({"name":"jug","bottles":true})"), u"b"_s)->bottles);
-        const auto coal = QcContentParser::parseItem(json(R"({"name":"coal","fuelSeconds":80})"), u"b"_s);
+        QVERIFY(QcContentParser::parseItem(QcTestUtil::json(R"({"name":"jug","bottles":true})"), u"b"_s)->bottles);
+        const auto coal = QcContentParser::parseItem(QcTestUtil::json(R"({"name":"coal","fuelSeconds":80})"), u"b"_s);
         QCOMPARE(coal->fuelSeconds, 80.0);
         QCOMPARE(coal->food, 0);
-        const auto meat = QcContentParser::parseItem(json(R"({"name":"meat","food":8})"), u"b"_s);
+        const auto meat = QcContentParser::parseItem(QcTestUtil::json(R"({"name":"meat","food":8})"), u"b"_s);
         QCOMPARE(meat->food, 8);
 
         // Food is counted in whole points up to a full bar.
-        QCOMPARE(QcContentParser::parseItem(json(R"({"name":"stew","food":2.6})"), u"b"_s)->food, 3);
-        QCOMPARE(QcContentParser::parseItem(json(R"({"name":"feast","food":60})"), u"b"_s)->food, 20);
+        QCOMPARE(QcContentParser::parseItem(QcTestUtil::json(R"({"name":"stew","food":2.6})"), u"b"_s)->food, 3);
+        QCOMPARE(QcContentParser::parseItem(QcTestUtil::json(R"({"name":"feast","food":60})"), u"b"_s)->food, 20);
     }
 
     void parsesSmeltingRecipes()
     {
         const auto recipe = QcContentParser::parseSmeltingRecipe(
-            json(R"({"name":"ingot","input":"ore","result":{"item":"other:ingot","count":2},"seconds":4.5})"), u"b"_s);
+            QcTestUtil::json(R"({"name":"ingot","input":"ore","result":{"item":"other:ingot","count":2},"seconds":4.5})"), u"b"_s);
         QVERIFY2(recipe.has_value(), qcErrorText(recipe).constData());
         QCOMPARE(recipe->name, u"b:ingot"_s);
         QCOMPARE(recipe->category, u"smelting"_s);
@@ -699,7 +694,7 @@ private slots:
         QCOMPARE(recipe->seconds, 4.5);
 
         const auto defaults = QcContentParser::parseSmeltingRecipe(
-            json(R"({"name":"glass","category":"firing","input":"sand","result":{"item":"glass"}})"), u"b"_s);
+            QcTestUtil::json(R"({"name":"glass","category":"firing","input":"sand","result":{"item":"glass"}})"), u"b"_s);
         QCOMPARE(defaults->category, u"firing"_s);
         QCOMPARE(defaults->resultCount, 1);
         QCOMPARE(defaults->seconds, 10.0);
@@ -794,15 +789,15 @@ private slots:
 
     void translationsMustBeStrings()
     {
-        QVERIFY(QcContentParser::parseTranslations(json(R"({"a":"b"})")).has_value());
-        QVERIFY(!QcContentParser::parseTranslations(json(R"({"a":1})")).has_value());
+        QVERIFY(QcContentParser::parseTranslations(QcTestUtil::json(R"({"a":"b"})")).has_value());
+        QVERIFY(!QcContentParser::parseTranslations(QcTestUtil::json(R"({"a":1})")).has_value());
     }
 
     void signalMachineFields()
     {
         // A comparator reads contents of containers and machines, or a state property.
         const auto box = QcContentParser::parseBlock(
-            json(R"({"name":"box","textures":{"all":"box"},"container":{"slots":9,"columns":3},"facing":"into",
+            QcTestUtil::json(R"({"name":"box","textures":{"all":"box"},"container":{"slots":9,"columns":3},"facing":"into",
                      "states":{"facing":["down","north"]},"signal":{"comparator":"contents"}})"),
             u"a"_s);
         QVERIFY2(box.has_value(), qcErrorText(box));
@@ -812,31 +807,31 @@ private slots:
         QVERIFY(!box->signal.isComponent());
 
         const auto gauge = QcContentParser::parseBlock(
-            json(R"({"name":"gauge","textures":{"all":"g"},"states":{"level":["0","1","2"]},"signal":{"comparator":{"property":"level"}}})"),
+            QcTestUtil::json(R"({"name":"gauge","textures":{"all":"g"},"states":{"level":["0","1","2"]},"signal":{"comparator":{"property":"level"}}})"),
             u"a"_s);
         QVERIFY2(gauge.has_value(), qcErrorText(gauge));
         QCOMPARE(gauge->signal.reading, QcComparatorReading::Property);
         QCOMPARE(gauge->signal.readProperty, u"level"_s);
 
-        QVERIFY(!QcContentParser::parseBlock(json(R"({"name":"x","textures":{"all":"x"},"signal":{"comparator":"contents"}})"), u"a"_s));
-        QVERIFY(!QcContentParser::parseBlock(json(R"({"name":"x","textures":{"all":"x"},"signal":{"comparator":{"property":"none"}}})"), u"a"_s));
-        QVERIFY(!QcContentParser::parseBlock(json(R"({"name":"x","textures":{"all":"x"},"container":{"columns":10}})"), u"a"_s));
+        QVERIFY(!QcContentParser::parseBlock(QcTestUtil::json(R"({"name":"x","textures":{"all":"x"},"signal":{"comparator":"contents"}})"), u"a"_s));
+        QVERIFY(!QcContentParser::parseBlock(QcTestUtil::json(R"({"name":"x","textures":{"all":"x"},"signal":{"comparator":{"property":"none"}}})"), u"a"_s));
+        QVERIFY(!QcContentParser::parseBlock(QcTestUtil::json(R"({"name":"x","textures":{"all":"x"},"container":{"columns":10}})"), u"a"_s));
         // A dispenser needs its states.
-        QVERIFY(!QcContentParser::parseBlock(json(R"({"name":"x","textures":{"all":"x"},"signal":{"type":"dispenser"}})"), u"a"_s));
+        QVERIFY(!QcContentParser::parseBlock(QcTestUtil::json(R"({"name":"x","textures":{"all":"x"},"signal":{"type":"dispenser"}})"), u"a"_s));
     }
 
     void dispenseActionsMatchTheItem()
     {
-        const auto bucket = QcContentParser::parseItem(json(R"({"name":"b","places":"water","emptiesTo":"e","maxStack":1,"dispense":"place_liquid"})"), u"a"_s);
+        const auto bucket = QcContentParser::parseItem(QcTestUtil::json(R"({"name":"b","places":"water","emptiesTo":"e","maxStack":1,"dispense":"place_liquid"})"), u"a"_s);
         QVERIFY2(bucket.has_value(), qcErrorText(bucket));
         QCOMPARE(bucket->dispense, QcDispenseAction::PlaceLiquid);
-        QCOMPARE(QcContentParser::parseItem(json(R"({"name":"s","places":"wheat"})"), u"a"_s)->dispense, QcDispenseAction::Throw);
+        QCOMPARE(QcContentParser::parseItem(QcTestUtil::json(R"({"name":"s","places":"wheat"})"), u"a"_s)->dispense, QcDispenseAction::Throw);
 
         // Seeds cannot be given an action that places them: only liquids are poured.
-        QVERIFY(!QcContentParser::parseItem(json(R"({"name":"s","places":"wheat","dispense":"place_liquid"})"), u"a"_s));
-        QVERIFY(!QcContentParser::parseItem(json(R"({"name":"s","places":"wheat","dispense":"plant"})"), u"a"_s));
-        QVERIFY(!QcContentParser::parseItem(json(R"({"name":"s","dispense":"scoop"})"), u"a"_s));
-        QVERIFY(!QcContentParser::parseItem(json(R"({"name":"s","dispense":"equip"})"), u"a"_s));
+        QVERIFY(!QcContentParser::parseItem(QcTestUtil::json(R"({"name":"s","places":"wheat","dispense":"place_liquid"})"), u"a"_s));
+        QVERIFY(!QcContentParser::parseItem(QcTestUtil::json(R"({"name":"s","places":"wheat","dispense":"plant"})"), u"a"_s));
+        QVERIFY(!QcContentParser::parseItem(QcTestUtil::json(R"({"name":"s","dispense":"scoop"})"), u"a"_s));
+        QVERIFY(!QcContentParser::parseItem(QcTestUtil::json(R"({"name":"s","dispense":"equip"})"), u"a"_s));
     }
 };
 

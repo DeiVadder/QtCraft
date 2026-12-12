@@ -4,11 +4,14 @@
 #pragma once
 
 #include "common/content/blockbehaviour/QcHangingDefinition.h"
+#include "common/content/effects/QcPotionDefinition.h"
 #include "common/content/items/QcAnvilSwap.h"
 #include "common/content/items/QcArmourDefinition.h"
 #include "common/content/items/QcHoldDisplay.h"
-#include "common/content/items/QcPotionDefinition.h"
+#include "common/content/items/QcHornDefinition.h"
 #include "common/content/items/QcProjectileDefinition.h"
+#include "common/content/items/QcSpyglassDefinition.h"
+#include "common/world/QcAtmosphere.h"
 
 #include <QString>
 #include <QStringList>
@@ -76,6 +79,21 @@ struct QcDrinkDefinition
     bool operator==(const QcDrinkDefinition &) const = default;
 };
 
+/*! \brief Eating the item teleports the eater (chorus fruit, decision E-1361; \c {"teleports"}):
+    to a random place within \c {range} blocks where he can stand (QcSafeSpot::randomAround), at
+    most \c {attempts} tries, after which the item waits \c {cooldownSeconds} before it can be
+    eaten again, whether he went or not; \c {sound} plays where he leaves and where he arrives.
+    Server side only. \qcfields */
+struct QcEatTeleport
+{
+    double range = 8.0;
+    int attempts = 16;
+    double cooldownSeconds = 1.0;
+    QString sound;
+
+    bool operator==(const QcEatTeleport &) const = default;
+};
+
 /*! \brief An item kind of a content pack (items/<name>.json, QcItemParser): its stack size, tool,
     food and fuel values and all the ways it can be used.
 
@@ -131,6 +149,31 @@ struct QcItemDefinition
         on to the item in its left slot. Sent to the client with the content (its mining
         prediction). */
     bool storesEnchantments = false;
+    /*! It always shimmers like an enchanted item, without enchantments (the nether star, decision
+        E-1273). Sent to the client with the content (it draws the glint). */
+    bool glint = false;
+    /*! Wings (\c {"glider"}, decision E-1340): the texture of the wings it spreads; worn in the
+        chest slot (its \c {armour} slot must be chest), it lets the wearer glide while it has more
+        than one use left, and the figure wears the wings instead of a cape. Empty for items that
+        do not glide. Reaches the client (prediction and figure). */
+    QString glider;
+    /*! Returns whether it lets its wearer glide (\c {glider} is set). */
+    bool glides() const { return !glider.isEmpty(); }
+    /*! A firework rocket (\c {"rocket": {"flight": n}}, decision E-1342): fired with the use
+        button while gliding, it pushes the glide for QcGlideFlight::boostTicks of its flight
+        duration (1 to 3); 0 for items that are no rocket. Reaches the client (prediction). */
+    int rocketFlight = 0;
+    /*! The trail it leaves while it flies as a projectile's look (\c {"trail": {"particle",
+        "perTick"}}, decision E-1392): \c {perTick} particles a tick on average; none for no trail.
+        Reaches the client (it draws the trail). The shade flame leaves dragon's breath, the
+        shellward's spark end rod sparks, as in the role model. */
+    std::optional<QcParticleChance> trail;
+    /*! The most trail particles a tick (content and wire). */
+    static constexpr double maxTrailPerTick = 8.0;
+    /*! The colour of the liquid it holds as 0xRRGGBB (\c {"liquidColour": "#rrggbb"}, decision
+        E-1407); none for items without one. QcPotionGenerator sets it on every potion and tipped
+        arrow. Reaches the client: the cloud of a lingering potion shows its particles in it. */
+    std::optional<quint32> liquidColour;
     /*! What repairs it at the anvil (decision E-866): an item name or "#tag"; empty for none.
         Each item restores a quarter of the durability. Server side only. */
     QString repairWith;
@@ -148,6 +191,20 @@ struct QcItemDefinition
         maxSaturationModifier, default 0.6): eating gives food × saturation × 2 hidden saturation,
         like the reference (bread 0.6, cooked beef 0.8, raw cod 0.1). Server side only. */
     double saturation = defaultSaturationModifier;
+    /*! Status effects eating it ends (\c {"cures"}, effect names; a honey bottle's poison,
+        decision E-1284). Server side only. */
+    QStringList cures;
+    /*! Eaten even by a player whose food bar is full (\c {"alwaysEdible"}, chorus fruit). Server
+        side only. */
+    bool alwaysEdible = false;
+    /*! Where eating it sends the eater (decision E-1361); none for other items. Server side
+        only. */
+    std::optional<QcEatTeleport> teleports;
+    /*! Sounds when used (the goat horn, decision E-1506); none for other items. Only that it is a
+        horn reaches the client. */
+    std::optional<QcHornDefinition> horn;
+    /*! Looked through while used (the spyglass, decision E-1529); none for other items. */
+    std::optional<QcSpyglassDefinition> spyglass;
     /*! Seconds the item burns as fuel in a machine; 0 for items that are no fuel. */
     double fuelSeconds = 0.0;
     /*! Groups the item belongs to ("qtcraft:planks"); recipes accept any member of "#group". */
@@ -165,6 +222,11 @@ struct QcItemDefinition
     /*! Used on the top of a block, places an armour stand that drops this item again (decision
         E-238). */
     bool placesStand = false;
+    /*! Used on the top of one of the blocks \c {placesOn}, places a creature of this kind there
+        (\c {"placesCreature"}; the shade crystal, decision E-1380): the cell above and the one
+        over it must be free of blocks and bodies. Server side only. \qcshared */
+    QString placesCreature;
+    QStringList placesOn;
     /*! Used on a block face, hangs an item frame or a painting there that drops this item again
         (decision E-790). */
     std::optional<QcHangingDefinition> hangs;
@@ -204,6 +266,10 @@ struct QcItemDefinition
         has this value, sets it and takes one item (the signal indicator light, decision E-765);
         empty for none. Server side only. */
     QString dye;
+    /*! Used on a written sign (\c {"signInk"}, decision E-1541): \c {"glow"} makes its text glow
+        (the glow ink sac), \c {"plain"} stops it glowing (the ink sac); empty for neither. Takes
+        one item. Server side only. */
+    QString signInk;
     /*! Used on a block face, lights fire in the cell in front of it and wears by one (flint and
         steel, decision E-393). Also reaches the client (the creative inventory files it under
         tools). */
@@ -252,6 +318,9 @@ struct QcItemDefinition
         \c {container.portable}): the item carries the block's contents, stacks to one, opens
         from the hand and never goes into a portable container. Reaches the client. */
     bool portableContainer = false;
+    /*! A portable container that opens from the hand (the block's \c {container.fromHand}: a
+        backpack, not a shell box, decision E-1215). Reaches the client. */
+    bool opensFromHand = false;
 
     /*! Returns the \a damage a stack of this item may carry (decision E-798): worn uses below
         the durability, else 0 (the map id of a filled map is item data, decision E-823). */

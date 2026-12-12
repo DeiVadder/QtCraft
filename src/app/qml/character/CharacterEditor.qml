@@ -163,14 +163,9 @@ RowLayout {
                                                   && event.key !== Qt.Key_Backtab
         spacing: Ui.space.m
 
-        Label {
+        TitleLabel {
             visible: !screen.showClose
             text: qsTr("Character")
-            font.pixelSize: Ui.type.title
-            font.bold: true
-            color: Theme.text
-            Accessible.role: Accessible.Heading
-            Accessible.name: text
         }
         ScreenHeader {
             Layout.fillWidth: true

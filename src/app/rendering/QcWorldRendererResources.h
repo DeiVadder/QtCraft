@@ -8,7 +8,7 @@
 #include "app/rendering/QcGpuMeshStore.h"
 #include "app/rendering/QcPrecipitationRenderer.h"
 #include "app/rendering/QcSkyRenderer.h"
-#include "common/core/QcAabb.h"
+#include "common/geometry/QcAabb.h"
 
 #include <QImage>
 #include <QList>
@@ -125,11 +125,16 @@ struct QcWorldPassResources
     std::unique_ptr<QRhiGraphicsPipeline> translucentPipeline;
     // The water lists; today the same shaders and blending as translucentPipeline.
     std::unique_ptr<QRhiGraphicsPipeline> waterPipeline;
+    // The faces of the End's portals (decision E-1545): opaque, the star shader in both modes.
+    std::unique_ptr<QRhiGraphicsPipeline> portalPipeline;
     std::unique_ptr<QRhiGraphicsPipeline> outlinePipeline;
     std::unique_ptr<QRhiGraphicsPipeline> entityPipeline;
     std::unique_ptr<QRhiGraphicsPipeline> handPipeline;
     // The glows of the beacon beams: entity meshes added to the colour without writing depth.
     std::unique_ptr<QRhiGraphicsPipeline> glowPipeline;
+    // The glint of enchanted items (decision E-1270), added over the entities and over the hand.
+    std::unique_ptr<QRhiGraphicsPipeline> glintPipeline;
+    std::unique_ptr<QRhiGraphicsPipeline> handGlintPipeline;
     QcSkyRenderer skyRenderer;
     QcDebugLineRenderer debugLineRenderer;
     // Rain and snow, one instance per particle (decisions E-395, E-397).

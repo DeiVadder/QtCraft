@@ -13,11 +13,12 @@ namespace {
 
 // Sources, plates, torches and comparators (side inputs) take dust from every side, repeaters only
 // along their axis, observers only at their back, where their pulse leaves.
-bool connectsSideways(QcSignalState state, QcBlockFace towards)
+bool connectsSideways(const QcSignalState &state, QcBlockFace towards)
 {
     switch (state.kind) {
     case QcSignalKind::Lever:
     case QcSignalKind::Button:
+    case QcSignalKind::Rod:
     case QcSignalKind::Plate:
     case QcSignalKind::Torch:
     case QcSignalKind::Comparator:
@@ -28,9 +29,9 @@ bool connectsSideways(QcSignalState state, QcBlockFace towards)
     case QcSignalKind::Viewers:
         return true;
     case QcSignalKind::Repeater:
-        return state.facing == towards || state.facing == QcBlockRules::opposite(towards);
+        return state.facing == towards || state.facing == qcOppositeFace(towards);
     case QcSignalKind::Observer:
-        return state.facing && QcBlockRules::opposite(*state.facing) == towards;
+        return state.facing && qcOppositeFace(*state.facing) == towards;
     default:
         return false;
     }
@@ -141,7 +142,7 @@ std::array<QcDustSide, 4> QcDustNetwork::sidesOf(QcBlockPos pos) const
         const QcBlockFace face = QcSignalTable::horizontal[i];
         const QcBlockPos beside = qcNeighbour(pos, face);
         const QcSignalState &neighbour = m_power.at(beside);
-        const bool flat = neighbour.kind == QcSignalKind::Dust || connectsSideways(neighbour, QcBlockRules::opposite(face));
+        const bool flat = neighbour.kind == QcSignalKind::Dust || connectsSideways(neighbour, qcOppositeFace(face));
         const bool up = !flat && !coveredAbove && isDust(beside.offset(0, 1, 0));
         const bool down = !flat && !up && !neighbour.conductor && isDust(beside.offset(0, -1, 0));
         if (up) {

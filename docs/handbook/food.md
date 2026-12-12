@@ -2,7 +2,7 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [Apple](#item-qtcraft-apple) · [Baked potato](#item-qtcraft-baked_potato) · [Bread](#item-qtcraft-bread) · [Carrot](#item-qtcraft-carrot) · [Cooked chicken](#item-qtcraft-cooked_chicken) · [Cooked cod](#item-qtcraft-cooked_cod) · [Cooked mutton](#item-qtcraft-cooked_mutton) · [Cooked porkchop](#item-qtcraft-cooked_porkchop) · [Cooked salmon](#item-qtcraft-cooked_salmon) · [Golden carrot](#item-qtcraft-golden_carrot) · [Melon slice](#item-qtcraft-melon_slice) · [Mushroom stew](#item-qtcraft-mushroom_stew) · [Potato](#item-qtcraft-potato) · [Pumpkin pie](#item-qtcraft-pumpkin_pie) · [Raw beef](#item-qtcraft-raw_beef) · [Raw chicken](#item-qtcraft-raw_chicken) · [Raw cod](#item-qtcraft-raw_cod) · [Raw mutton](#item-qtcraft-raw_mutton) · [Raw porkchop](#item-qtcraft-raw_porkchop) · [Raw salmon](#item-qtcraft-raw_salmon) · [Rotten flesh](#item-qtcraft-rotten_flesh) · [Steak](#item-qtcraft-cooked_beef)
+**QtCraft:** [Apple](#item-qtcraft-apple) · [Baked potato](#item-qtcraft-baked_potato) · [Bread](#item-qtcraft-bread) · [Carrot](#item-qtcraft-carrot) · [Chorus fruit](#item-qtcraft-chorus_fruit) · [Cooked chicken](#item-qtcraft-cooked_chicken) · [Cooked cod](#item-qtcraft-cooked_cod) · [Cooked mutton](#item-qtcraft-cooked_mutton) · [Cooked porkchop](#item-qtcraft-cooked_porkchop) · [Cooked salmon](#item-qtcraft-cooked_salmon) · [Glow berries](#item-qtcraft-glow_berries) · [Golden carrot](#item-qtcraft-golden_carrot) · [Honey bottle](#item-qtcraft-honey_bottle) · [Melon slice](#item-qtcraft-melon_slice) · [Mushroom stew](#item-qtcraft-mushroom_stew) · [Potato](#item-qtcraft-potato) · [Pumpkin pie](#item-qtcraft-pumpkin_pie) · [Raw beef](#item-qtcraft-raw_beef) · [Raw chicken](#item-qtcraft-raw_chicken) · [Raw cod](#item-qtcraft-raw_cod) · [Raw mutton](#item-qtcraft-raw_mutton) · [Raw porkchop](#item-qtcraft-raw_porkchop) · [Raw salmon](#item-qtcraft-raw_salmon) · [Rotten flesh](#item-qtcraft-rotten_flesh) · [Steak](#item-qtcraft-cooked_beef)
 
 ## QtCraft
 
@@ -18,7 +18,7 @@ Now and then an oak leaf block drops one.
 
 **Dropped by**
 
-[Oak leaves](blocks.md#block-qtcraft-oak_leaves) (2 %)
+[Oak leaves](blocks.md#block-qtcraft-oak_leaves) (0.5 %)
 
 ### <a id="item-qtcraft-baked_potato"></a>Baked potato
 
@@ -77,7 +77,33 @@ A snack and the seed of carrot plants. Pigs follow their love for it.
 
 **Dropped by**
 
-[Carrot crop](blocks.md#block-qtcraft-carrot_crop) (2×, 50 %), [Husk](creatures.md#mob-qtcraft-husk) (2.5 %), [Wild carrots](blocks.md#block-qtcraft-wild_carrots) (50 %), [Zombie](creatures.md#mob-qtcraft-zombie) (2.5 %)
+[Carrot crop](blocks.md#block-qtcraft-carrot_crop) (2–5×), [Husk](creatures.md#mob-qtcraft-husk) (2.5 %, player kills only), [Wild carrots](blocks.md#block-qtcraft-wild_carrots) (50 %), [Zombie](creatures.md#mob-qtcraft-zombie) (2.5 %, player kills only)
+
+### <a id="item-qtcraft-chorus_fruit"></a>Chorus fruit
+
+The fruit of the chorus plant. You can eat it even when you are full; it restores four food points and teleports you to a random place within eight blocks where you can stand, with sixteen tries. Afterwards it waits a second before you can eat the next one. Smelted, it pops.
+
+| | |
+|---|---|
+| ID | `qtcraft:chorus_fruit` |
+| Stack size | 64 |
+| Food | 4 food points |
+
+**Smelts into**
+
+*Furnace: 10 s per item, needs fuel*
+
+| 1 | → |
+|---|---|
+| [Chorus fruit](#item-qtcraft-chorus_fruit) | [Popped Chorus Fruit](items.md#item-qtcraft-popped_chorus_fruit) |
+
+[Furnace](blocks.md#block-qtcraft-furnace)
+
+[Fuels](tables.md#table-fuels)
+
+**Dropped by**
+
+[Chorus plant](blocks.md#block-qtcraft-chorus_plant) (50 %)
 
 ### <a id="item-qtcraft-cooked_chicken"></a>Cooked chicken
 
@@ -189,6 +215,21 @@ Cooked salmon, a good meal.
 
 [Fuels](tables.md#table-fuels)
 
+### <a id="item-qtcraft-glow_berries"></a>Glow berries
+
+A sweet snack; it also plants a cave vine on a ceiling.
+
+| | |
+|---|---|
+| ID | `qtcraft:glow_berries` |
+| Stack size | 64 |
+| Food | 2 food points |
+| Places | [Cave vines](blocks.md#block-qtcraft-cave_vines) |
+
+**Dropped by**
+
+[Cave vines with glow berries](blocks.md#block-qtcraft-cave_vines_lit)
+
 ### <a id="item-qtcraft-golden_carrot"></a>Golden carrot
 
 A carrot in eight gold nuggets. It fills well and is the ingredient of night vision potions.
@@ -209,6 +250,30 @@ A carrot in eight gold nuggets. It fills well and is the ingredient of night vis
 | [Gold nugget](items.md#item-qtcraft-gold_nugget) | [Carrot](#item-qtcraft-carrot) | [Gold nugget](items.md#item-qtcraft-gold_nugget) |  |
 | [Gold nugget](items.md#item-qtcraft-gold_nugget) | [Gold nugget](items.md#item-qtcraft-gold_nugget) | [Gold nugget](items.md#item-qtcraft-gold_nugget) |  |
 
+### <a id="item-qtcraft-honey_bottle"></a>Honey bottle
+
+Honey from a full hive, taken with a glass bottle. It stills hunger and cures poison; the bottle stays.
+
+| | |
+|---|---|
+| ID | `qtcraft:honey_bottle` |
+| Stack size | 16 |
+| Food | 6 food points |
+| Afterwards | [Glass bottle](items.md#item-qtcraft-glass_bottle) |
+
+**How to make it**
+
+*Crafting table (3 × 3), any arrangement*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Honey block](blocks.md#block-qtcraft-honey_block) | [Glass bottle](items.md#item-qtcraft-glass_bottle) | [Glass bottle](items.md#item-qtcraft-glass_bottle) | 4 × [Honey bottle](#item-qtcraft-honey_bottle) |
+| [Glass bottle](items.md#item-qtcraft-glass_bottle) | [Glass bottle](items.md#item-qtcraft-glass_bottle) | · |  |
+
+**Used in**
+
+[Honey block](blocks.md#block-qtcraft-honey_block), [Sugar](items.md#item-qtcraft-sugar)
+
 ### <a id="item-qtcraft-melon_slice"></a>Melon slice
 
 A juicy bite; nine make a whole melon again.
@@ -225,7 +290,7 @@ A juicy bite; nine make a whole melon again.
 
 **Dropped by**
 
-[Melon](blocks.md#block-qtcraft-melon) (3×, 50 %)
+[Melon](blocks.md#block-qtcraft-melon) (3–7×)
 
 ### <a id="item-qtcraft-mushroom_stew"></a>Mushroom stew
 
@@ -272,7 +337,7 @@ Barely filling raw; plant it on farmland or bake it in a furnace.
 
 **Dropped by**
 
-[Husk](creatures.md#mob-qtcraft-husk) (2.5 %), [Potato crop](blocks.md#block-qtcraft-potato_crop) (2×, 50 %), [Wild potatoes](blocks.md#block-qtcraft-wild_potatoes) (50 %), [Zombie](creatures.md#mob-qtcraft-zombie) (2.5 %)
+[Husk](creatures.md#mob-qtcraft-husk) (2.5 %, player kills only), [Potato crop](blocks.md#block-qtcraft-potato_crop) (2–5×), [Wild potatoes](blocks.md#block-qtcraft-wild_potatoes) (50 %), [Zombie](creatures.md#mob-qtcraft-zombie) (2.5 %, player kills only)
 
 ### <a id="item-qtcraft-pumpkin_pie"></a>Pumpkin pie
 
@@ -317,7 +382,7 @@ Meat of a cow; cook it in a furnace for a filling steak.
 
 **Dropped by**
 
-[Cow](creatures.md#mob-qtcraft-cow) (50 %)
+[Cow](creatures.md#mob-qtcraft-cow) (1–3×)
 
 ### <a id="item-qtcraft-raw_chicken"></a>Raw chicken
 
@@ -395,7 +460,7 @@ Meat of a sheep; better cooked in a furnace.
 
 **Dropped by**
 
-[Sheep](creatures.md#mob-qtcraft-sheep) (50 %)
+[Sheep](creatures.md#mob-qtcraft-sheep) (1–2×)
 
 ### <a id="item-qtcraft-raw_porkchop"></a>Raw porkchop
 
@@ -421,7 +486,7 @@ Food from pigs; cook it in the furnace for more.
 
 **Dropped by**
 
-[Bristleboar](creatures.md#mob-qtcraft-bristleboar) (2–4×), [Pig](creatures.md#mob-qtcraft-pig) (2×)
+[Bristleboar](creatures.md#mob-qtcraft-bristleboar) (2–4×), [Pig](creatures.md#mob-qtcraft-pig) (1–3×)
 
 ### <a id="item-qtcraft-raw_salmon"></a>Raw salmon
 
@@ -473,7 +538,7 @@ Dropped by zombies. Barely food.
 
 **Dropped by**
 
-[Drowned](creatures.md#mob-qtcraft-drowned), [Husk](creatures.md#mob-qtcraft-husk), [Rottusk](creatures.md#mob-qtcraft-rottusk), [Zombie](creatures.md#mob-qtcraft-zombie)
+[Drowned](creatures.md#mob-qtcraft-drowned) (0–2×), [Husk](creatures.md#mob-qtcraft-husk) (0–2×), [Rottusk](creatures.md#mob-qtcraft-rottusk) (0–1×), [Zombie](creatures.md#mob-qtcraft-zombie) (0–2×)
 
 ### <a id="item-qtcraft-cooked_beef"></a>Steak
 

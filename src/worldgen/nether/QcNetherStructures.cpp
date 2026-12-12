@@ -3,7 +3,6 @@
 
 #include "worldgen/nether/QcNetherStructures.h"
 
-#include "common/core/QcIntMath.h"
 #include "worldgen/bastion/QcBastionGenerator.h"
 #include "worldgen/fortress/QcFortressGenerator.h"
 #include "worldgen/nether/QcNetherTerrain.h"
@@ -82,8 +81,9 @@ QList<QcStructurePlacement> QcNetherStructures::plansIn(const QcNetherDefinition
 {
     QList<QcStructurePlacement> plans;
     // A region's size is no multiple of a chunk's for every spacing: a chunk may touch four.
-    for (int regionZ = qcFloorDiv(area.minZ, kind.spacing); regionZ <= qcFloorDiv(area.maxZ, kind.spacing); ++regionZ) {
-        for (int regionX = qcFloorDiv(area.minX, kind.spacing); regionX <= qcFloorDiv(area.maxX, kind.spacing); ++regionX) {
+    const QcXzRect regions = area.regions(kind.spacing);
+    for (int regionZ = regions.minZ; regionZ <= regions.maxZ; ++regionZ) {
+        for (int regionX = regions.minX; regionX <= regions.maxX; ++regionX) {
             if (std::optional<QcStructurePlacement> plan = planOf(kind, regionX, regionZ)) {
                 plans.append(std::move(*plan));
             }
@@ -121,8 +121,8 @@ void QcNetherStructures::prepare(QcChunk &chunk, const QcStructurePlacement &pla
     const QcBlockPos origin = plan.origin();
     for (int z = 0; z < QcWorld::chunkSize; ++z) {
         for (int x = 0; x < QcWorld::chunkSize; ++x) {
-            const int worldX = chunk.pos().x * QcWorld::chunkSize + x;
-            const int worldZ = chunk.pos().z * QcWorld::chunkSize + z;
+            const int worldX = chunk.pos().blockX() + x;
+            const int worldZ = chunk.pos().blockZ() + z;
             if (worldX < origin.x || worldX >= origin.x + plan.sizeX() || worldZ < origin.z || worldZ >= origin.z + plan.sizeZ()) {
                 continue;
             }
@@ -177,18 +177,7 @@ QcChunkFurnishing QcNetherStructures::furnishingIn(QcChunkPos pos) const
 
 QList<QcWorldLabel> QcNetherStructures::labelsIn(QcChunkPos pos) const
 {
-    QList<QcWorldLabel> labels;
-    if (!station() || !station()->overlaps(pos)) {
-        return labels;
-    }
-    for (const QcStructure::Label &label : station()->structure().labels) {
-        const QcVec3 at = station()->toWorld(label.at);
-        const QcBlockPos cell{static_cast<int>(std::floor(at.x)), static_cast<int>(std::floor(at.y)), static_cast<int>(std::floor(at.z))};
-        if (cell.chunk() == pos) {
-            labels.append({at, label.text, label.detail, label.heading});
-        }
-    }
-    return labels;
+    return station() ? station()->labelsIn(pos) : QList<QcWorldLabel>();
 }
 
 QStringList QcNetherStructures::names() const

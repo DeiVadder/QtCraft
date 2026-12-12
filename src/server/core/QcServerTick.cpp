@@ -9,6 +9,8 @@
 #include "server/blockentities/QcServerSigns.h"
 #include "server/core/QcServerLogging.h"
 #include "server/gameplay/QcDrowning.h"
+#include "server/gameplay/QcFlightPilot.h"
+#include "server/gameplay/QcFreezing.h"
 #include "server/hanging/QcServerHanging.h"
 #include "server/maps/QcServerMaps.h"
 
@@ -197,6 +199,8 @@ void QcServer::addUpkeepSystems()
             sendPlayerList();
         }
     });
+    // Players on a camera flight follow their track, the chunks ahead load (decisions E-1292, E-1293).
+    m_tickSystems.add(Players, When::Always, eachDimension, [this] { m_commands.flights().tick(m_chunkLoading); });
     m_tickSystems.add(Saving, When::Always, [this] { m_saving.autosave(); });
     m_tickSystems.add(Saving, When::Always, eachDimension, [this] { reportDamagedChunks(); });
 
@@ -241,6 +245,7 @@ void QcServer::addSimulationSystems()
         m_effects.tick();
         m_environment.applySuffocation();
         QcDrowning(m_state, m_sounds, m_health).tick();
+        QcFreezing(m_state, m_sounds, m_health).tick();
     });
     m_tickSystems.add(Projectiles, simulating, eachDimension, [this] {
         m_projectiles.tick();
@@ -377,7 +382,8 @@ void QcServer::updateClient(Client &client, QcClientSyncPace::Due sync)
 
     if (client.stateDirty) {
         client.connection->send(
-            QcMsg::PlayerState{client.input.lastSequence, client.motion, m_vehicles.vehicleOf(client), m_vehicles.boatOf(client), client.drawing});
+            QcMsg::PlayerState{client.input.lastSequence, client.motion, m_vehicles.vehicleOf(client), m_vehicles.boatOf(client), client.drawing,
+                               QcFlightPilot::status(client, m_state.clock().tick())});
         client.stateDirty = false;
     }
 }
@@ -410,12 +416,14 @@ void QcServer::removeClosedClients()
         if (client->state == Client::State::Closed && client->joined) {
             // Only a player who was on the list changes it; refused logins do not.
             m_state.notePlayerListChanged();
+            // One who leaves while the credits run is saved at home (decision E-1265).
+            m_portals.goHome(*client);
             const QcServerState::Scope scope(m_state, m_state.dimensionOf(*client));
             m_crafting.returnCraftingGrid(*client);
             m_workstations.leave(*client);
             // A rider gets out first, so he is saved standing beside the cart or the boat.
             m_vehicles.leave(*client);
-            m_commands.playerLeft(client->id);
+            m_commands.playerLeft(*client);
             QcServerMaps(m_state, m_inventory).forget(*client);
             leaving = true;
         }

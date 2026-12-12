@@ -1,0 +1,50 @@
+{
+    "name": "ambient.end.loop",
+    "bus": "ambient",
+    "volume": 0.45,
+    "loop": true,
+    "layers": [
+        {
+            "wave": "sine",
+            "attack": 0.0,
+            "curve": 0,
+            "duration": 8.0,
+            "frequency": 41,
+            "tremoloRate": 0.125,
+            "tremoloDepth": 0.5,
+            "gain": 0.35
+        },
+        {
+            "wave": "sine",
+            "attack": 0.0,
+            "curve": 0,
+            "duration": 8.0,
+            "frequency": 61.5,
+            "tremoloRate": 0.25,
+            "tremoloDepth": 0.6,
+            "gain": 0.18
+        },
+        {
+            "wave": "noise",
+            "attack": 0.0,
+            "curve": 0,
+            "duration": 8.0,
+            "bandpass": 220,
+            "resonance": 2.0,
+            "tremoloRate": 0.125,
+            "tremoloDepth": 0.7,
+            "gain": 0.35
+        },
+        {
+            "wave": "sine",
+            "attack": 0.0,
+            "curve": 0,
+            "duration": 8.0,
+            "frequency": 492,
+            "tremoloRate": 0.375,
+            "tremoloDepth": 0.9,
+            "lowpass": 900,
+            "gain": 0.025
+        }
+    ]
+}

@@ -1,0 +1,14 @@
+{
+    "name": "cobbled_deepslate",
+    "sound": "deepslate",
+    "hardness": 3.5,
+    "blastResistance": 6.0,
+    "tool": "pickaxe",
+    "toolLevel": 1,
+    "tags": [
+        "stone_crafting_materials"
+    ],
+    "textures": {
+        "all": "cobbled_deepslate"
+    }
+}

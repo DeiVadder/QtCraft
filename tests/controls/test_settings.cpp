@@ -4,6 +4,7 @@
 #include "clientcore/settings/QcCharacterPresets.h"
 #include "clientcore/settings/QcGameSettings.h"
 #include "common/core/QcNameText.h"
+#include "fixtures/QcTestFiles.h"
 #include "fixtures/QcTestUtil.h"
 
 #include <QCoreApplication>
@@ -19,14 +20,6 @@
 using namespace Qt::StringLiterals;
 
 namespace {
-
-// Replaces the file at `path` with `text`.
-void writeText(const QString &path, const char *text)
-{
-    QFile file(path);
-    QVERIFY(file.open(QIODevice::WriteOnly | QIODevice::Truncate));
-    file.write(text);
-}
 
 // A German translation of one preset name, without a .qm file.
 class PresetTranslator : public QTranslator
@@ -309,7 +302,7 @@ private slots:
 
         QTemporaryDir dir;
         const QString path = dir.filePath(u"settings.ini"_s);
-        writeText(path, "[audio]\nmaster=1.5\nblocks=-2\nmusic=loud\nambient=nan\nplayers=0.25\nmuted=true\n");
+        QcTestFiles::writeFile(path, "[audio]\nmaster=1.5\nblocks=-2\nmusic=loud\nambient=nan\nplayers=0.25\nmuted=true\n");
         const QcGameSettings settings = QcGameSettings::load(path);
         QCOMPARE(settings.audio.master, 1.0);
         QCOMPARE(settings.audio.categories.volume(QcSoundCategory::Blocks), 0.0);
@@ -326,7 +319,7 @@ private slots:
     {
         QTemporaryDir dir;
         const QString path = dir.filePath(u"settings.ini"_s);
-        writeText(path, "[audio]\nmaster=0.6\neffects=0.3\nmusic=0.2\nambient=0.4\n");
+        QcTestFiles::writeFile(path, "[audio]\nmaster=0.6\neffects=0.3\nmusic=0.2\nambient=0.4\n");
         const QcGameSettings settings = QcGameSettings::load(path);
         QCOMPARE(settings.audio.master, 0.6);
         for (const QcSoundCategory category : {QcSoundCategory::Blocks, QcSoundCategory::Hostile, QcSoundCategory::Friendly,
@@ -339,7 +332,7 @@ private slots:
 
         // A category's own key wins over the old one; music and ambience never take the effects
         // volume, without their keys they keep the default.
-        writeText(path, "[audio]\neffects=0.3\nhostile=0.9\n");
+        QcTestFiles::writeFile(path, "[audio]\neffects=0.3\nhostile=0.9\n");
         const QcAudioVolumes effectsOnly = QcGameSettings::load(path).audio;
         QCOMPARE(effectsOnly.categories.volume(QcSoundCategory::Hostile), 0.9);
         QCOMPARE(effectsOnly.categories.volume(QcSoundCategory::Friendly), 0.3);
@@ -548,6 +541,30 @@ private slots:
         QCOMPARE(options.materials(), (QcRenderOptions::Materials{.maps = true, .lightHighlights = false}));
         options.quality = QcRenderOptions::Quality::High;
         QCOMPARE(options.materials(), (QcRenderOptions::Materials{.maps = true, .lightHighlights = true}));
+    }
+
+    // The usual view distances reach 32 chunks, the extreme ones 64 (decision E-1320); a file
+    // keeps an extreme view distance only with its switch.
+    void extremeViewDistancesNeedTheirSwitch()
+    {
+        QCOMPARE(QcGameSettings::maxViewDistance, 32);
+        QCOMPARE(QcGameSettings::extremeMaxViewDistance, 64);
+        QCOMPARE(QcGameSettings::defaultViewDistance, 8);
+        QCOMPARE(QcGameSettings::clampViewDistance(48), 32);
+        QCOMPARE(QcGameSettings::clampViewDistance(48, true), 48);
+        QCOMPARE(QcGameSettings::clampViewDistance(99, true), 64);
+        QCOMPARE(QcGameSettings::clampViewDistance(1, true), QcGameSettings::minViewDistance);
+
+        QTemporaryDir dir;
+        const QString path = dir.filePath(u"settings.ini"_s);
+        QcGameSettings settings;
+        settings.viewDistance = 48;
+        settings.extremeViewDistance = true;
+        QVERIFY(settings.save(path).has_value());
+        QCOMPARE(QcGameSettings::load(path), settings);
+
+        QSettings(path, QSettings::IniFormat).setValue(u"extremeViewDistance"_s, false);
+        QCOMPARE(QcGameSettings::load(path).viewDistance, QcGameSettings::maxViewDistance);
     }
 
     void clampHelpers()

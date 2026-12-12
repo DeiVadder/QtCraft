@@ -10,7 +10,7 @@
 struct QcJsonFieldReader;
 
 /*! \brief Parses the cooking fields of a block: "machine" (furnaces, smokers, blast furnaces;
-    decision E-770), "campfire" (decision E-772) and "bites" (cake, decision E-773). */
+    decision E-770), "campfire" (decision E-772), "bites" (cake, decision E-773) and "cauldron". */
 namespace QcCookingParser {
 
 /*! Returns the "machine" object \a json read by \a reader: its recipe category, speed, sound
@@ -23,5 +23,9 @@ namespace QcCookingParser {
 /*! Returns the "bites" object read by \a reader; \a block (read so far) needs the state
     \c {bites} with at least two values. Failures go to \a reader. */
 [[nodiscard]] QcBitesDefinition parseBites(const QcBlockDefinition &block, QcJsonFieldReader &reader);
+/*! Returns the "cauldron" object read by \a reader, names qualified with \a packNamespace
+    (decisions E-1065, E-1508, E-1517): it needs "bucket" and either "bottle" or "empty", and
+    "snow" and "lava" each with their bucket. Failures go to \a reader. */
+[[nodiscard]] QcCauldronDefinition parseCauldron(QcJsonFieldReader &reader, const QString &packNamespace);
 
 } // namespace QcCookingParser

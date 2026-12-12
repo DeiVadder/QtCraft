@@ -1,0 +1,37 @@
+{
+    "name": "lectern_post",
+    "pattern": "emblem",
+    "primary": "#a8844e",
+    "variation": 0.04,
+    "seed": 9562,
+    "palette": {
+        "a": "#a8844e",
+        "b": "#94733f",
+        "c": "#bf9a60",
+        "s": "#6b5030",
+        "f": "#5a4228"
+    },
+    "bitmap": [
+        "baabsabcsabsabaa",
+        "aabasbcasbasbaab",
+        "abaascaasaasaabc",
+        "bcaasaabsabsaaca",
+        "caabsabasbcsabaa",
+        "aabasbaascasbaab",
+        "abaasaaasaasaaba",
+        "baabsaabsabsabaa",
+        "aabcsabasbasbcaa",
+        "abcasbaasaascaab",
+        "acaasaabsaasaaba",
+        "baabsabasacsabaa",
+        "aabasbcasbasbaab",
+        "abaascaasaasaabc",
+        "baaasaabsabsabca",
+        "caabsabasbasacaa"
+    ],
+    "material": {
+        "smoothness": 0.28,
+        "bump": 0.9,
+        "porosity": 0.6
+    }
+}

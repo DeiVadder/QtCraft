@@ -6,7 +6,7 @@
 #include "common/protocol/QcProtocolCodec.h"
 
 #include "common/content/recipes/QcStonecutting.h"
-#include "common/gameplay/QcInventory.h"
+#include "common/inventory/QcInventory.h"
 #include "common/protocol/QcStreamLimits.h"
 
 #include <algorithm>

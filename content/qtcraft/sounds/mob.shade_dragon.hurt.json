@@ -1,0 +1,27 @@
+{
+    "name": "mob.shade_dragon.hurt",
+    "volume": 1.0,
+    "variants": 2,
+    "pitchVariation": 0.08,
+    "range": 64,
+    "layers": [
+        {
+            "wave": "saw",
+            "duration": 0.5,
+            "frequency": 160,
+            "endFrequency": 90,
+            "attack": 0.01,
+            "curve": 1.4,
+            "lowpass": 1500,
+            "gain": 0.45
+        },
+        {
+            "wave": "noise",
+            "duration": 0.4,
+            "attack": 0.01,
+            "curve": 1.5,
+            "bandpass": 800,
+            "gain": 0.25
+        }
+    ]
+}

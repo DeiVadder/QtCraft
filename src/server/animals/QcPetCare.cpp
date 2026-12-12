@@ -35,8 +35,8 @@ bool QcPetCare::use(QcServerClient &client, quint32 mobId)
 
     // Out of reach or hidden: nothing happens, and nothing is eaten instead.
     const QcVec3 eye = client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0};
-    const QcVec3 centre = mob->motion.position + QcVec3{0.0, definition.height * 0.5, 0.0};
-    if ((centre - eye).length() > QcServerCombat::attackReach + definition.width + 1.0
+    const QcVec3 centre = QcServerCombat::creatureCentre(*mob, definition);
+    if ((centre - eye).length() > QcServerCombat::creatureReach(definition)
         || !QcLineOfSight::canSee(m_state.world(), client, QcServerAnimals::shownBox(definition, *mob))) {
         return true;
     }
@@ -135,8 +135,6 @@ void QcPetCare::tame(QcEntities &entities, const QcContentRegistry &content, QcC
 
 void QcPetCare::consume(QcServerClient &client)
 {
-    if (!client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-    }
+    client.consumeHeldItem();
     m_inventory.send(client);
 }

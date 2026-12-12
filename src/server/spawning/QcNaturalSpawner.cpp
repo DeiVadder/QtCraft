@@ -3,7 +3,8 @@
 
 #include "server/spawning/QcNaturalSpawner.h"
 
-#include "common/content/worldgen/QcDimensionDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
+#include "common/content/mobs/QcMobVariants.h"
 #include "common/core/QcWeightedChoice.h"
 #include "common/core/QcWorldConstants.h"
 #include "common/physics/QcSpawnGround.h"
@@ -528,6 +529,10 @@ bool QcNaturalSpawner::ruleAllows(const QcServerWorld &world, SpawnPlace &place,
     if (rule.sky && place.skyLightIn(world) < QcLightEngine::maxLevel) {
         return false;
     }
+    // Glow squids only where no sky light reaches (decision E-1540).
+    if (rule.noSky && place.skyLightIn(world) > 0) {
+        return false;
+    }
     if (!lightOk || !m_chunks.spawnsInChunk(candidate.type, QcBlockPos{place.x, 0, place.z}.chunk(), rule.chunkChance, ruleIndex)
         || (!definition.flying && !definition.aquatic && !roomAbove(world, {place.x, place.floorY + 1, place.z}, definition.height))) {
         return false;
@@ -675,7 +680,9 @@ bool QcNaturalSpawner::spawnWalker(const QcServerWorld &world, const SpawnPlace 
     // Each member decides for itself whether rock covers it, e.g. at the edge of a ravine.
     const std::shared_ptr<const QcChunk> column = world.chunk(feet.chunk());
     const bool covered = place.cave && column && column->highestNonAir(feet.localX(), feet.localZ()) > feet.y + caveDepth;
-    m_mobs.spawn(chosen.type, {feet.x + 0.5, static_cast<double>(feet.y), feet.z + 0.5}, nextEntityId(), covered, QcChunkSpawns::isAnimal(definition));
+    // A member may come as a variant of its kind (decision E-1507).
+    const QcCreatureKindId kind = QcMobVariants::roll(content, chosen.type, *m_draws);
+    m_mobs.spawn(kind, {feet.x + 0.5, static_cast<double>(feet.y), feet.z + 0.5}, nextEntityId(), covered, QcChunkSpawns::isAnimal(definition));
     // Spawned by a night-only rule (swamp slimes): goes with the daylight like night creatures.
     m_mobs.editableMobs().last().nightRule = chosen.rule->time == QcMobDefinition::SpawnTime::Night;
     // Some of a kind come young (decision E-1083); one that stays young keeps its timer for ever.

@@ -4,7 +4,7 @@
 #include "fixtures/QcServerTestFixture.h"
 #include "server/animals/QcMobLaying.h"
 #include "server/projectiles/QcHitEffects.h"
-#include "server/storage/QcEntityCodec.h"
+#include "server/records/QcEntityCodec.h"
 
 using namespace Qt::StringLiterals;
 
@@ -48,8 +48,10 @@ private slots:
         QVERIFY(chicken().breeding.food.contains(u"qtcraft:wheat_seeds"_s));
         QVERIFY(chicken().breeding.food.contains(u"qtcraft:pumpkin_seeds"_s));
         // Feathers 0 to 2 and one raw chicken.
-        const auto feathers = std::ranges::count(chicken().drops, u"qtcraft:feather"_s, &QcItemDrop::item);
-        QCOMPARE(feathers, 2);
+        const auto feathers = std::ranges::find(chicken().drops, u"qtcraft:feather"_s, &QcItemDrop::item);
+        QVERIFY(feathers != chicken().drops.end());
+        QCOMPARE(feathers->count, 0);
+        QCOMPARE(feathers->maxCount, 2);
         QVERIFY(std::ranges::find(chicken().drops, u"qtcraft:raw_chicken"_s, &QcItemDrop::item) != chicken().drops.end());
 
         // The egg is thrown and breaks; raw chicken cooks in the furnace.

@@ -1,0 +1,21 @@
+{
+    "name": "mob.bee.ambient",
+    "bus": "ambient",
+    "volume": 0.25,
+    "variants": 3,
+    "pitchVariation": 0.15,
+    "range": 12,
+    "layers": [
+        {
+            "wave": "saw",
+            "duration": 0.9,
+            "frequency": 210,
+            "endFrequency": 230,
+            "attack": 0.03,
+            "curve": 1,
+            "tremoloRate": 24,
+            "tremoloDepth": 0.5,
+            "gain": 0.5
+        }
+    ]
+}

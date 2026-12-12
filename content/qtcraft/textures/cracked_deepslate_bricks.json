@@ -1,0 +1,8 @@
+{
+    "name": "cracked_deepslate_bricks",
+    "pattern": "cracked_ashlar",
+    "primary": "#4e4e54",
+    "secondary": "#24242a",
+    "variation": 0.05,
+    "seed": 10105
+}

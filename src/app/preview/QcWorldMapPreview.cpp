@@ -6,8 +6,8 @@
 #include "app/debug/QcAppLogging.h"
 #include "app/models/QcWorldMapImageProvider.h"
 #include "app/preview/QcWorldMapTexts.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/content/worldgen/QcDimensionDefinition.h"
 #include "common/core/QcWorkerPool.h"
 #include "worldgen/generators/QcDimensionMaps.h"
 #include "worlds/QcWorldLibrary.h"
@@ -146,14 +146,11 @@ QVariantList QcWorldMapPreview::dimensions() const
     }
     const QcWorldMapTexts names = texts();
     QVariantList list;
-    for (const QcDimensionDefinition &definition : content()->worldgen().dimensions()) {
+    // In the content's order (decision E-1216), not the order the packs register them.
+    const QList<QcDimensionDefinition> definitions = content()->worldgen().dimensionsInOrder();
+    for (const QcDimensionDefinition &definition : definitions) {
         if (QcDimensionMaps::hasMap(definition, *content())) {
-            const QVariantMap entry{{u"value"_s, definition.name}, {u"text"_s, names.dimension(definition)}};
-            if (definition.isOverworld()) {
-                list.prepend(entry);
-            } else {
-                list.append(entry);
-            }
+            list.append(QVariantMap{{u"value"_s, definition.name}, {u"text"_s, names.dimension(definition)}});
         }
     }
     return list;

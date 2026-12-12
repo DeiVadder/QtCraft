@@ -57,7 +57,7 @@ public:
     ~QcDisplaySettings() override;
     Q_DISABLE_COPY_MOVE(QcDisplaySettings)
 
-    // Shows `window` (not made yet) with the stored VSync, in the stored mode on the stored screen,
+    // Shows `window` (not made yet) with the stored VSync (applyVsync()), in the stored mode on the stored screen,
     // and limits its frames from now on.
     void showWindow(QQuickWindow &window);
     bool controlsWindow() const { return m_window != nullptr; }
@@ -76,6 +76,17 @@ public:
     void setBackgroundFrameLimit(FrameLimit limit);
     int activeFrameLimit() const { return m_frames.limit(); }
     const QcDisplayOptions &options() const { return m_options; }
+    // Whether the window draws with VSync: what it was made with, not the stored setting.
+    bool vsyncInEffect() const { return m_vsyncInEffect; }
+
+    // A benchmark run measures without a frame limit (decision E-1315): while held, the world's
+    // frames are not paced; the stored limits stay and apply again when it is let go.
+    void holdUncapped(bool held);
+    bool uncappedHeld() const { return m_uncappedHeld; }
+    // Before the window is made (--benchmark): it is made without VSync, whatever the setting says.
+    void makeWindowWithoutVsync() { m_vsyncHeldOff = true; }
+    // Sets the swap interval of `window` (not made yet) from the setting or makeWindowWithoutVsync().
+    void applyVsync(QQuickWindow &window);
 
     // Playing in the foreground (the world shown, no menu, the window active): the game's limit;
     // otherwise the background limit.
@@ -91,6 +102,7 @@ signals:
     void changed();
     void screensChanged();
     void activeFrameLimitChanged();
+    void uncappedHeldChanged();
     void controlsWindowChanged();
 
 private:
@@ -117,6 +129,10 @@ private:
     QcDisplayOptions m_options;
     // VSync of the window (swap interval 1, Qt's default, unless showWindow() made it without).
     bool m_vsyncInEffect = true;
+    // makeWindowWithoutVsync() was asked for before the window was made.
+    bool m_vsyncHeldOff = false;
+    // holdUncapped(): no frame limit while a benchmark runs.
+    bool m_uncappedHeld = false;
     bool m_foreground = false;
     QPointer<QQuickWindow> m_window;
     QcWindowPlacement m_placement;

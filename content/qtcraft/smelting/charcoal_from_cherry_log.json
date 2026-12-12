@@ -1,0 +1,9 @@
+{
+    "name": "charcoal_from_cherry_log",
+    "input": "cherry_log",
+    "result": {
+        "item": "charcoal"
+    },
+    "seconds": 10,
+    "experience": 0.15
+}

@@ -5,7 +5,7 @@
 #include "fixtures/QcTestUtil.h"
 #include "server/core/QcServerSystems.h"
 #include "server/projectiles/QcPlayerFishing.h"
-#include "server/storage/QcEntityRecords.h"
+#include "server/records/QcEntityRecords.h"
 #include "server/weather/QcServerWeather.h"
 #include "server/weather/QcWeatherCycle.h"
 
@@ -94,11 +94,32 @@ private:
 
     int rodDamage() { return player().inventory.slot(player().inventory.selectedHotbarSlot()).damage; }
 
+    // The items the rod can catch: its entries' and those of the loot tables they name.
+    QStringList lootNames() const
+    {
+        QStringList names;
+        for (const QcFishingLoot &entry : rod().loot) {
+            if (!entry.item.isEmpty()) {
+                names.append(entry.item);
+            }
+            const QcLootTableDefinition *table = entry.table.isEmpty() ? nullptr : m_content->lootTables().find(entry.table);
+            for (const QcLootTableDefinition::Pool &pool : table ? table->pools : QList<QcLootTableDefinition::Pool>{}) {
+                for (const QcLootTableDefinition::Entry &one : pool.entries) {
+                    names.append(one.item);
+                }
+            }
+        }
+        return names;
+    }
+
     QList<QcItemId> lootItems() const
     {
         QList<QcItemId> items;
-        for (const QcFishingLoot &entry : rod().loot) {
-            items.append(*m_content->itemId(entry.item));
+        const QStringList names = lootNames();
+        for (const QString &name : names) {
+            if (const std::optional<QcItemId> item = m_content->itemId(name)) {
+                items.append(*item);
+            }
         }
         return items;
     }
@@ -123,7 +144,11 @@ private slots:
         QVERIFY(rod().minSeconds < rod().maxSeconds);
         QVERIFY(!rod().loot.isEmpty());
         for (const QcFishingLoot &entry : rod().loot) {
-            QVERIFY2(m_content->itemId(entry.item), qPrintable(entry.item));
+            QVERIFY2(entry.table.isEmpty() || m_content->lootTables().find(entry.table), qPrintable(entry.table));
+        }
+        const QStringList names = lootNames();
+        for (const QString &name : names) {
+            QVERIFY2(m_content->itemId(name), qPrintable(name));
         }
         QVERIFY(std::ranges::any_of(m_content->recipes(), [](const QcRecipeDefinition &recipe) { return recipe.resultItem == u"qtcraft:fishing_rod"_s; }));
     }
@@ -146,24 +171,43 @@ private slots:
 
     void lootFollowsTheWeights()
     {
+        // Luck of the sea shifts the weights by the entries' quality (decision E-1255): the rod's
+        // treasure goes from 5 % at luck 0 to 11/103 ≈ 10.7 % at luck III, as in the reference.
         QRandomGenerator random(99);
-        QHash<QString, int> drawn;
-        constexpr int rolls = 20000;
-        for (int i = 0; i < rolls; ++i) {
-            const QcFishingLoot *entry = QcPlayerFishing::draw(rod(), random);
-            QVERIFY(entry);
-            ++drawn[entry->item];
-        }
+        for (int luck = 0; luck <= 3; ++luck) {
+            QHash<QString, int> drawn;
+            constexpr int rolls = 20000;
+            for (int i = 0; i < rolls; ++i) {
+                const QcFishingLoot *entry = QcPlayerFishing::draw(rod(), random, luck);
+                QVERIFY(entry);
+                ++drawn[entry->item + entry->table];
+            }
 
-        int total = 0;
-        for (const QcFishingLoot &entry : rod().loot) {
-            total += entry.weight;
+            int total = 0;
+            for (const QcFishingLoot &entry : rod().loot) {
+                total += entry.weightAt(luck);
+            }
+            for (const QcFishingLoot &entry : rod().loot) {
+                const QString key = entry.item + entry.table;
+                const double expected = static_cast<double>(entry.weightAt(luck)) / total;
+                const double share = static_cast<double>(drawn.value(key)) / rolls;
+                QVERIFY2(std::abs(share - expected) < 0.015, qPrintable(u"%1 at luck %4: %2 instead of %3"_s.arg(key).arg(share).arg(expected).arg(luck)));
+            }
         }
-        for (const QcFishingLoot &entry : rod().loot) {
-            const double expected = static_cast<double>(entry.weight) / total;
-            const double share = static_cast<double>(drawn.value(entry.item)) / rolls;
-            QVERIFY2(std::abs(share - expected) < 0.015, qPrintable(u"%1: %2 instead of %3"_s.arg(entry.item).arg(share).arg(expected)));
-        }
+        const QList<QcFishingLoot> &loot = rod().loot;
+        const auto group = [&loot](QStringView name) {
+            return std::ranges::find_if(loot, [name](const QcFishingLoot &entry) { return entry.table.endsWith(name); });
+        };
+        const auto treasure = group(u"fishing_treasure");
+        const auto fish = group(u"fishing_fish");
+        const auto junk = group(u"fishing_junk");
+        QVERIFY(treasure != loot.end() && fish != loot.end() && junk != loot.end());
+        QCOMPARE(treasure->weightAt(0), 5);
+        QCOMPARE(treasure->weightAt(3), 11);
+        QCOMPARE(fish->weightAt(0), 85);
+        QCOMPARE(fish->weightAt(3), 82);
+        QCOMPARE(junk->weightAt(0), 10);
+        QCOMPARE(junk->weightAt(3), 4);
 
         QcFishingDefinition empty;
         QCOMPARE(QcPlayerFishing::draw(empty, random), nullptr);

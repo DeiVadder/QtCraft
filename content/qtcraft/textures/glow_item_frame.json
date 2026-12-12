@@ -1,0 +1,8 @@
+{
+    "name": "glow_item_frame",
+    "pattern": "item_frame",
+    "primary": "#9a7446",
+    "secondary": "#3ab8a4",
+    "variation": 0.08,
+    "seed": 15392
+}

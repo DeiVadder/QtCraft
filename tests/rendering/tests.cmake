@@ -7,6 +7,8 @@
 
 # The material maps of the realistic mode (decision E-908): generator, mip levels, rules, packs.
 qc_add_test(test_material_maps SOURCES rendering/test_material_maps.cpp LIBRARIES qc_base_content qc_clientcore TIMEOUT 300)
+# Animated textures keep their brightness over a cycle, colour and light of their own (E-1425).
+qc_add_test(test_animation_brightness SOURCES rendering/test_animation_brightness.cpp LIBRARIES qc_base_content qc_clientcore TIMEOUT 300)
 # block.vert's frame choice in float32 with reciprocal division, and the animation clock (E-878).
 qc_add_test(test_texture_animation_shader SOURCES rendering/test_texture_animation_shader.cpp LIBRARIES qc_clientcore)
 qc_add_test(test_sky SOURCES rendering/test_sky.cpp LIBRARIES qc_clientcore)
@@ -22,6 +24,9 @@ qc_add_test(test_graphics_guard SOURCES rendering/test_graphics_guard.cpp LIBRAR
 # The frame limit on the world's frames: QcFrameDriver::onFrame with a session and a fake clock
 # (decision E-835).
 qc_add_test(test_frame_driver SOURCES rendering/test_frame_driver.cpp LIBRARIES qc_server qc_app_core qc_worlds)
+# The glint in the app (decisions E-1270, E-1272, E-1273): the inventory model's role, the GPU
+# buffers on the Null backend and the local player's held item in the frame builder's meshes.
+qc_add_test(test_glint_render SOURCES rendering/test_glint_render.cpp LIBRARIES qc_server qc_app_core qc_worlds qc_base_content)
 # The baked shader variants of the game (decision E-332): read from the game's build tree.
 qc_add_test(test_shader_variants SOURCES rendering/test_shader_variants.cpp LIBRARIES Qt::Gui Qt::GuiPrivate)
 target_compile_definitions(test_shader_variants PRIVATE QTCRAFT_QSB_DIR="${PROJECT_BINARY_DIR}/src/app/.qsb/shaders")

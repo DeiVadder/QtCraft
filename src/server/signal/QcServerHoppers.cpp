@@ -15,11 +15,6 @@
 
 namespace {
 
-bool before(QcBlockPos a, QcBlockPos b)
-{
-    return std::tuple{a.y, a.z, a.x} < std::tuple{b.y, b.z, b.x};
-}
-
 bool fillsUnitCell(const QList<QcAabb> &boxes)
 {
     constexpr double slack = 1e-6;
@@ -155,12 +150,12 @@ QList<QcBlockPos> QcServerHoppers::actors()
         }
         ready.append(pos);
     }
-    std::ranges::sort(ready, before);
+    std::ranges::sort(ready, qcBeforeInLayers);
 
     const auto budget = static_cast<qsizetype>(m_state.config().limits.hopperBudget);
     if (ready.size() > budget) {
         // Overloaded: go on after the hopper where the last tick stopped, the rest waits.
-        const auto start = m_cursor ? std::ranges::upper_bound(ready, *m_cursor, before) : ready.begin();
+        const auto start = m_cursor ? std::ranges::upper_bound(ready, *m_cursor, qcBeforeInLayers) : ready.begin();
         std::ranges::rotate(ready, start);
         for (qsizetype i = budget; i < ready.size(); ++i) {
             hoppers.wake(ready[i]);
@@ -185,7 +180,7 @@ QSet<QcBlockPos> QcServerHoppers::push(const QList<QcBlockPos> &hoppers, QcInven
         }
 
         // The first slot whose item fits, as in the reference.
-        const QcBlockFace face = QcBlockRules::opposite(*facing);
+        const QcBlockFace face = qcOppositeFace(*facing);
         const QList<QcItemStack> stacks = access.slotsAt(hopper);
         const QList<QcItemStack> room = access.slotsAt(target);
         const QList<int> cells = access.slotsIn(target, face);

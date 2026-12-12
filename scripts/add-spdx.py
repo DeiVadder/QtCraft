@@ -126,7 +126,7 @@ def selected(paths):
     tracked = tracked_files()
     result = []
     for path in sorted(paths):
-        relative = os.path.relpath(os.path.abspath(os.path.join(ROOT, path)), ROOT)
+        relative = os.path.relpath(os.path.abspath(os.path.join(ROOT, path)), ROOT).replace(os.sep, "/")
         style = style_of(relative)
         if style and relative in tracked and os.path.isfile(os.path.join(ROOT, relative)):
             result.append((relative, style))
@@ -235,7 +235,7 @@ def main(args):
             print(f"add-spdx: base '{base}' does not exist (--changed compares against it)", file=sys.stderr)
             return 2
     if args:
-        given = {os.path.relpath(os.path.abspath(os.path.join(ROOT, arg)), ROOT) for arg in args}
+        given = {os.path.relpath(os.path.abspath(os.path.join(ROOT, arg)), ROOT).replace(os.sep, "/") for arg in args}
         paths = given if paths is None else paths & given
     return run(selected(tracked_files() if paths is None else paths), check)
 

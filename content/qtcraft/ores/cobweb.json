@@ -5,5 +5,6 @@
     "minY": 10,
     "maxY": 50,
     "veinsPerChunk": 10,
-    "veinSize": 4
+    "veinSize": 4,
+    "lastVersion": 3
 }

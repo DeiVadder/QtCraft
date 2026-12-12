@@ -13,14 +13,14 @@
 
 namespace {
 
+// One step of a stored 16-bit level (QcSampleBuffer): the precision the mix is compared with.
+constexpr float quantum = QcSampleBuffer::step;
+
 // A buffer holding `count` samples of the same value: the mix of one voice is then the value times
 // the gains, which the tests compute by hand.
 std::shared_ptr<const QcSampleBuffer> constant(float value, std::size_t count, int rate = 1000)
 {
-    auto buffer = std::make_shared<QcSampleBuffer>();
-    buffer->samples.assign(count, value);
-    buffer->sampleRate = rate;
-    return buffer;
+    return std::make_shared<const QcSampleBuffer>(QcSampleBuffer::quantised(std::vector<float>(count, value), rate));
 }
 
 std::vector<float> mixFrames(QcAudioMixer &mixer, int frames)
@@ -84,12 +84,12 @@ private slots:
         const std::vector<float> out = mixFrames(mixer, 10);
         const float expected = 0.5f * 0.8f * 0.5f * 0.5f * centre;
         for (const float sample : out) {
-            QVERIFY(std::abs(sample - expected) < 1e-6f);
+            QVERIFY(std::abs(sample - expected) < quantum);
         }
 
         // Other categories do not change this voice; muting silences everything.
         mixer.setCategoryVolume(QcSoundCategory::Music, 0.0f);
-        QVERIFY(std::abs(mixFrames(mixer, 1)[0] - expected) < 1e-6f);
+        QVERIFY(std::abs(mixFrames(mixer, 1)[0] - expected) < quantum);
         mixer.setMuted(true);
         for (const float sample : mixFrames(mixer, 10)) {
             QCOMPARE(sample, 0.0f);
@@ -111,8 +111,8 @@ private slots:
         mixer.play(constant(0.2f, 50), {1.0f, -1.0f, 1.0, QcSoundCategory::Blocks, false});
         mixer.play(constant(0.3f, 50), {1.0f, 1.0f, 1.0, QcSoundCategory::Ambient, false});
         const std::vector<float> out = mixFrames(mixer, 4);
-        QVERIFY(std::abs(out[0] - 0.2f) < 1e-6f);
-        QVERIFY(std::abs(out[1] - 0.3f) < 1e-6f);
+        QVERIFY(std::abs(out[0] - 0.2f) < quantum);
+        QVERIFY(std::abs(out[1] - 0.3f) < quantum);
     }
 
     void voicesEndOrLoop()
@@ -123,9 +123,9 @@ private slots:
         const std::vector<float> out = mixFrames(mixer, 25);
 
         // The one-shot plays its ten samples, the loop keeps going.
-        QVERIFY(std::abs(out[18] - 0.5f) < 1e-6f);
-        QVERIFY(std::abs(out[20]) < 1e-6f);
-        QVERIFY(std::abs(out[49] - 0.25f) < 1e-6f);
+        QVERIFY(std::abs(out[18] - 0.5f) < quantum);
+        QVERIFY(std::abs(out[20]) < quantum);
+        QVERIFY(std::abs(out[49] - 0.25f) < quantum);
         QVERIFY(!mixer.isPlaying(once));
         QVERIFY(mixer.isPlaying(loop));
         QCOMPARE(mixer.voiceCount(), 1);
@@ -156,17 +156,16 @@ private slots:
 
     void interpolatesBetweenSamples()
     {
-        auto ramp = std::make_shared<QcSampleBuffer>();
-        ramp->samples = {0.0f, 0.4f, 0.8f};
-        ramp->sampleRate = 1000;
+        const std::vector<float> levels{0.0f, 0.4f, 0.8f};
+        auto ramp = std::make_shared<const QcSampleBuffer>(QcSampleBuffer::quantised(levels, 1000));
         QcAudioMixer mixer(2000);
         mixer.play(ramp, {1.0f, -1.0f, 1.0, QcSoundCategory::Blocks, false});
         const std::vector<float> out = mixFrames(mixer, 4);
         // Positions 0, 0.5, 1, 1.5 source samples.
-        QVERIFY(std::abs(out[0] - 0.0f) < 1e-6f);
-        QVERIFY(std::abs(out[2] - 0.2f) < 1e-6f);
-        QVERIFY(std::abs(out[4] - 0.4f) < 1e-6f);
-        QVERIFY(std::abs(out[6] - 0.6f) < 1e-6f);
+        QVERIFY(std::abs(out[0] - 0.0f) < quantum);
+        QVERIFY(std::abs(out[2] - 0.2f) < quantum);
+        QVERIFY(std::abs(out[4] - 0.4f) < quantum);
+        QVERIFY(std::abs(out[6] - 0.6f) < quantum);
     }
 
     void gainChangesRampOverOneBlock()
@@ -177,9 +176,9 @@ private slots:
         const std::vector<float> out = mixFrames(mixer, 10);
         // From 0 towards 0.5 in ten equal steps, no jump.
         for (int frame = 0; frame < 10; ++frame) {
-            QVERIFY2(std::abs(out[std::size_t(2 * frame)] - 0.05f * float(frame + 1)) < 1e-5f, qPrintable(QString::number(frame)));
+            QVERIFY2(std::abs(out[std::size_t(2 * frame)] - 0.05f * float(frame + 1)) < quantum, qPrintable(QString::number(frame)));
         }
-        QVERIFY(std::abs(mixFrames(mixer, 1)[0] - 0.5f) < 1e-6f);
+        QVERIFY(std::abs(mixFrames(mixer, 1)[0] - 0.5f) < quantum);
     }
 
     void voiceLimitReplacesTheQuietestOneShot()
@@ -335,7 +334,7 @@ private slots:
         const QcAudioMixer::VoiceId id = mixer.play(constant(0.5f, 100), {});
         mixer.setPan(id, 1.0f);
         std::vector<float> mixed = mixFrames(mixer, 1);
-        QVERIFY(std::abs(mixed[0]) < 1e-6f);
+        QVERIFY(std::abs(mixed[0]) < quantum);
         QVERIFY(mixed[1] > 0.4f);
         mixer.setPan(id, std::numeric_limits<float>::quiet_NaN());
         QCOMPARE(mixer.voices().constFirst().pan, 0.0f);
@@ -350,12 +349,12 @@ private slots:
         // The left gain falls from 1 to 0 and the right one rises in ten equal steps, no jump.
         for (int frame = 0; frame < 10; ++frame) {
             const float reached = 0.1f * static_cast<float>(frame + 1);
-            QVERIFY2(std::abs(out[static_cast<std::size_t>(2 * frame)] - 0.5f * (1.0f - reached)) < 1e-5f, qPrintable(QString::number(frame)));
-            QVERIFY2(std::abs(out[static_cast<std::size_t>(2 * frame + 1)] - 0.5f * reached) < 1e-5f, qPrintable(QString::number(frame)));
+            QVERIFY2(std::abs(out[static_cast<std::size_t>(2 * frame)] - 0.5f * (1.0f - reached)) < quantum, qPrintable(QString::number(frame)));
+            QVERIFY2(std::abs(out[static_cast<std::size_t>(2 * frame + 1)] - 0.5f * reached) < quantum, qPrintable(QString::number(frame)));
         }
         const std::vector<float> after = mixFrames(mixer, 1);
-        QVERIFY(std::abs(after[0]) < 1e-6f);
-        QVERIFY(std::abs(after[1] - 0.5f) < 1e-6f);
+        QVERIFY(std::abs(after[0]) < quantum);
+        QVERIFY(std::abs(after[1] - 0.5f) < quantum);
     }
 
     void aFadedVoiceFallsSilentAndGoes()
@@ -363,20 +362,20 @@ private slots:
         // 5 ms at 2000 Hz: ten frames, over two blocks of six and four.
         QcAudioMixer mixer(2000);
         const QcAudioMixer::VoiceId id = mixer.play(constant(0.5f, 2000), {1.0f, -1.0f, 1.0, QcSoundCategory::Blocks, false});
-        QCOMPARE(mixFrames(mixer, 1)[0], 0.5f);
+        QVERIFY(std::abs(mixFrames(mixer, 1)[0] - 0.5f) < quantum);
         mixer.fadeOut(id);
         // Fading, it ignores new gains.
         mixer.setGain(id, 1.0f);
         const std::vector<float> first = mixFrames(mixer, 6);
         for (int frame = 0; frame < 6; ++frame) {
             const float expected = 0.5f * (1.0f - 0.1f * static_cast<float>(frame + 1));
-            QVERIFY2(std::abs(first[static_cast<std::size_t>(2 * frame)] - expected) < 1e-5f, qPrintable(QString::number(frame)));
+            QVERIFY2(std::abs(first[static_cast<std::size_t>(2 * frame)] - expected) < quantum, qPrintable(QString::number(frame)));
         }
         QVERIFY(mixer.isPlaying(id));
         const std::vector<float> second = mixFrames(mixer, 6);
-        QVERIFY(std::abs(second[0] - 0.5f * 0.3f) < 1e-5f);
-        QVERIFY(std::abs(second[6]) < 1e-6f);
-        QVERIFY(std::abs(second[10]) < 1e-6f);
+        QVERIFY(std::abs(second[0] - 0.5f * 0.3f) < quantum);
+        QVERIFY(std::abs(second[6]) < quantum);
+        QVERIFY(std::abs(second[10]) < quantum);
         QVERIFY(!mixer.isPlaying(id));
     }
 

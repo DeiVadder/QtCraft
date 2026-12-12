@@ -4,8 +4,9 @@
 #include "clientcore/entitymeshes/QcEntityMesher.h"
 
 #include "clientcore/entitymeshes/QcHeldItemMesher.h"
+#include "clientcore/entitymeshes/QcJointPose.h"
 #include "clientcore/entitymeshes/QcMeshRotation.h"
-#include "common/core/QcBlockFace.h"
+#include "common/geometry/QcBlockFace.h"
 
 #include <QtMath>
 
@@ -263,6 +264,20 @@ void emitAttachment(const LayerPainter &paint, const Attachment &attachment, con
     }
 }
 
+// An attachment placed by `place`; a wing turns about its hinge by `wings` first, mirrored on the
+// -X side (decision E-1344).
+template<typename Place>
+void emitWorn(const LayerPainter &paint, const Attachment &attachment, const QcAnimator::BoneRotation &wings, const Place &place)
+{
+    if (attachment.wing == 0) {
+        emitAttachment(paint, attachment, place);
+        return;
+    }
+    const double side = attachment.wing > 0 ? 1.0 : -1.0;
+    const Rotate turn(wings.pitch, side * wings.roll, side * wings.yaw);
+    emitAttachment(paint, attachment, [&](const QcVec3 &p) { return place(attachment.hinge + turn(p - attachment.hinge)); });
+}
+
 bool isHidden(const Figure &figure, QcBoneRole role)
 {
     return (figure.hiddenBones & boneBit(role)) != 0;
@@ -491,38 +506,6 @@ void paintBody(const LayerPainter &paint, const Figure &figure, const QcAnimator
 
 } // namespace
 
-const QList<QcMobPart> &playerParts()
-{
-    static const QList<QcMobPart> model = {
-        {{-0.25, 0.0, -0.125}, {0.0, 0.75, 0.125}, u"qtcraft:zombie_pants"_s},
-        {{0.0, 0.0, -0.125}, {0.25, 0.75, 0.125}, u"qtcraft:zombie_pants"_s},
-        {{-0.25, 0.75, -0.125}, {0.25, 1.45, 0.125}, u"qtcraft:oak_planks"_s},
-        {{-0.45, 0.8, -0.1}, {-0.25, 1.45, 0.1}, u"qtcraft:pig_skin"_s},
-        {{0.25, 0.8, -0.1}, {0.45, 1.45, 0.1}, u"qtcraft:pig_skin"_s},
-        {{-0.25, 1.45, -0.25}, {0.25, 1.8, 0.25}, u"qtcraft:pig_skin"_s},
-    };
-    return model;
-}
-
-const QList<QcMobPart> &minecartParts()
-{
-    // An open iron tub on four wheels, as long as a block along its track (z) and as wide as its body.
-    static const QString side = u"qtcraft:minecart_side"_s;
-    static const QString wheel = u"qtcraft:coal_block"_s;
-    static const QList<QcMobPart> model = {
-        {{-0.45, 0.1, -0.6}, {0.45, 0.18, 0.6}, side},
-        {{-0.49, 0.18, -0.6}, {-0.41, 0.65, 0.6}, side},
-        {{0.41, 0.18, -0.6}, {0.49, 0.65, 0.6}, side},
-        {{-0.41, 0.18, -0.6}, {0.41, 0.65, -0.52}, side},
-        {{-0.41, 0.18, 0.52}, {0.41, 0.65, 0.6}, side},
-        {{-0.47, 0.0, -0.45}, {-0.39, 0.16, -0.25}, wheel},
-        {{0.39, 0.0, -0.45}, {0.47, 0.16, -0.25}, wheel},
-        {{-0.47, 0.0, 0.25}, {-0.39, 0.16, 0.45}, wheel},
-        {{0.39, 0.0, 0.25}, {0.47, 0.16, 0.45}, wheel},
-    };
-    return model;
-}
-
 void appendParts(QcEntityMesh &mesh, const QList<QcMobPart> &parts, const Placement &placement, const UvLookup &uv, const PartLook &look)
 {
     const Turn turn(placement.yaw);
@@ -532,17 +515,24 @@ void appendParts(QcEntityMesh &mesh, const QList<QcMobPart> &parts, const Placem
     const double stride = walking ? QcAnimator::legSwing(look.walked, look.speed, look.legs->length() * placement.scale) : 0.0;
     const double swing = walking ? stride * look.legs->maxSwing() / QcAnimator::maxLegSwing : 0.0;
     const bool swimming = look.tilt != 0.0 || look.spread != 0.0;
+    static const QList<QcMobJoint> noJoints;
+    const QcJointPose joints(look.joints ? *look.joints : noJoints, {look.seconds, look.perched, look.gape});
+    // Boxes that glow by themselves (decision E-1237) are lit as emissive faces.
+    const QcEntityLight glowLight(placement.light.sky, QcEntityVertex::emissiveLight);
     for (qsizetype index = 0; index < parts.size(); ++index) {
         const QcMobPart &part = parts.at(index);
         if ((part.saddled && !look.saddled) || (part.armour && !look.armoured)) {
             continue;
         }
-        const QcVec3 offset = look.sitting ? part.sitOffset : QcVec3{};
+        // A lid rises as the shell opens (decision E-1211).
+        const QcVec3 offset = (look.sitting ? part.sitOffset : QcVec3{}) + QcVec3{0.0, part.lift * look.opened, 0.0};
         const Tint tint = part.armour ? multiply(shimmer(look.seconds, index), overlay) : overlay;
-        const Surface surface{uv(part.texture), multiply(tintFor(part.tint, look.colors), tint), placement.light};
+        const Surface surface{uv(part.texture), multiply(tintFor(part.tint, look.colors), tint), part.glow ? glowLight : placement.light};
         if (part.spin != 0.0) {
             const Turn spin(static_cast<float>(std::fmod(part.spin * look.seconds, 360.0)));
             emitBox(mesh, {part.from + offset, part.to + offset}, [&](const QcVec3 &p) { return place(spin(p)); }, surface);
+        } else if (part.joint >= 0) {
+            emitBox(mesh, {part.from, part.to}, [&](const QcVec3 &p) { return place(joints.place(part.joint, p)); }, surface);
         } else if (walking && index < look.legs->swings().size()) {
             const QcBoxLegs::Swing &leg = look.legs->swings().at(index);
             emitBox(mesh, {part.from, part.to}, [&](const QcVec3 &p) { return place(leg.apply(p, swing) + offset); }, surface);
@@ -574,10 +564,14 @@ void appendModel(QcEntityMesh &mesh, const Figure &figure, const QcAnimator::Bod
             if (isHidden(figure, attachment.bone)) {
                 continue;
             }
+            const qsizetype first = mesh.indices.size();
             if (bone) {
-                emitAttachment(paint, attachment, toWorld.bone(*bone));
+                emitWorn(paint, attachment, pose.wings, toWorld.bone(*bone));
             } else {
-                emitAttachment(paint, attachment, toWorld);
+                emitWorn(paint, attachment, pose.wings, toWorld);
+            }
+            if (attachment.glint) {
+                mesh.addGlint(first);
             }
         }
     }
@@ -594,7 +588,7 @@ void appendModel(QcEntityMesh &mesh, const Figure &figure, const QcAnimator::Bod
 
 void appendItem(QcEntityMesh &mesh, const QcClientEntity &entity, const ItemLook &look, const ItemFrame &frame, const UvLookup &uv)
 {
-    const QcVec3 position = entity.previousPosition + (entity.position - entity.previousPosition) * frame.alpha;
+    const QcVec3 position = entity.shownPosition(frame.alpha);
     // Every item spins at the same speed but starts at its own angle.
     const double yaw = std::fmod(frame.seconds * 60.0 + (entity.id % 360) * 37.0, 360.0);
     const double bob = 0.06 + 0.05 * std::sin(frame.seconds * 2.5 + entity.id);
@@ -605,6 +599,7 @@ void appendItem(QcEntityMesh &mesh, const QcClientEntity &entity, const ItemLook
     const QcVec3 centre{0.0, look.cube ? itemCubeSize * 0.5 : 0.0, 0.0};
     const bool solid = !look.cube && look.shape && !look.shape->isEmpty();
 
+    const qsizetype first = mesh.indices.size();
     for (int copy = 0; copy < copies; ++copy) {
         const QcVec3 origin = position + QcVec3{copy * 0.07, bob + copy * 0.05, copy * -0.06};
         const auto place = [&](const QcVec3 &p) { return origin + turn(p + centre); };
@@ -613,6 +608,9 @@ void appendItem(QcEntityMesh &mesh, const QcClientEntity &entity, const ItemLook
         } else {
             emitItem(mesh, look, place, frame.light, uv);
         }
+    }
+    if (look.glint) {
+        mesh.addGlint(first);
     }
 }
 
@@ -635,7 +633,7 @@ void appendOrb(QcEntityMesh &mesh, const QcClientEntity &entity, const ItemFrame
 {
     // From 0.2 m for one point up to half a metre for the biggest orbs.
     const double size = std::clamp(0.2 + 0.03 * std::log2(std::max(1.0, entity.health)), 0.2, 0.5);
-    const QcVec3 position = entity.previousPosition + (entity.position - entity.previousPosition) * frame.alpha;
+    const QcVec3 position = entity.shownPosition(frame.alpha);
     const double yaw = std::fmod(frame.seconds * 140.0 + (entity.id % 360) * 37.0, 360.0);
     const double bob = 0.05 + 0.04 * std::sin(frame.seconds * 5.0 + entity.id);
     const QcVec3 origin = position + QcVec3{0.0, bob, 0.0};

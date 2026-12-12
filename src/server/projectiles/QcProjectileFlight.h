@@ -4,9 +4,9 @@
 #pragma once
 
 #include "common/content/items/QcProjectileDefinition.h"
-#include "common/core/QcAabb.h"
-#include "common/core/QcBlockFace.h"
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcAabb.h"
+#include "common/geometry/QcBlockFace.h"
+#include "common/geometry/QcBlockPos.h"
 #include "server/entities/QcProjectile.h"
 
 #include <QList>
@@ -23,7 +23,8 @@ class QcBlockAccess;
     segment is the sub-step. */
 namespace QcProjectileFlight {
 
-/*! It does not hit the entity that shot it before it is this old (it starts inside his box). */
+/*! It does not hit the entity that shot it before it is this old (it starts inside his box), and
+    never a part of a shooter with a hitbox of parts (the shade dragon, decision E-1230). */
 inline constexpr double shooterGraceSeconds = 0.25;
 /*! How far a stuck projectile's tip goes into the block (m). */
 inline constexpr double stickDepth = 0.1;
@@ -41,6 +42,9 @@ struct Body
     quint32 id = 0;
     /*! Its box. */
     QcAabb box;
+    /*! The part of a creature with a hitbox of parts (QcMobDefinition::hitboxes) this box is; -1
+        for a whole body. */
+    qsizetype part = -1;
 };
 
 /*! \brief How a step of a projectile ended. */
@@ -63,8 +67,9 @@ struct Step
 {
     /*! How the step ended. */
     Outcome outcome = Outcome::Flying;
-    /*! Entity id of the body hit (Outcome::HitBody). */
+    /*! Entity id of the body hit (Outcome::HitBody) and the part of it (Body::part). \qcshared */
     quint32 body = 0;
+    qsizetype part = -1;
     /*! The block hit (Outcome::HitBlock). */
     QcBlockPos block;
     /*! A hit block: the face it was met through and the point on it (world space). \qcshared */
@@ -83,6 +88,12 @@ void turnAlong(QcProjectile &projectile);
     age is left to the caller. */
 Step step(const QcBlockAccess &world, QcProjectile &projectile, const QcProjectileDefinition &definition, const QList<Body> &bodies,
           double dt);
+
+/*! Returns the velocity of the homing \a projectile of the kind \a definition after \a dt seconds
+    of steering towards the middle of its target among \a bodies (QcProjectileDefinition::homing,
+    decision E-1212), at the same speed; its velocity as it is when the target is not among them. */
+[[nodiscard]] QcVec3 homedVelocity(const QcProjectile &projectile, const QcProjectileDefinition &definition, const QList<Body> &bodies,
+                                   double dt);
 
 /*! Returns the damage of a hit at \a speed m/s: the damage of \a definition per
     QcProjectileDefinition::damageSpeed, times the projectile's \a factor, rounded up. */

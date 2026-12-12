@@ -1,5 +1,6 @@
 {
     "name": "monster_hunter",
+    "tab": "adventure",
     "parent": "crafting_table",
     "icon": "stone_sword",
     "frame": "task",

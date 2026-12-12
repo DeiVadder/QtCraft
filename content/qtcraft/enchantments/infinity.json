@@ -1,0 +1,15 @@
+{
+    "name": "infinity",
+    "effect": "infinity",
+    "maxLevel": 1,
+    "weight": 1,
+    "items": [
+        "launcher"
+    ],
+    "conflicts": [
+        "mending"
+    ],
+    "minPower": 20,
+    "powerPerLevel": 0,
+    "powerSpread": 30
+}

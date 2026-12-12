@@ -18,7 +18,6 @@ QcMsg::LoginResponse QcClientLogin::answer(const QcMsg::LoginChallenge &challeng
 
     m_serverName = challenge.serverName;
     m_motd = challenge.motd;
-    m_passwordMissing = challenge.passwordRequired && m_credentials.password.isEmpty();
     if (m_credentials.installationKey.size() != QcLoginCrypto::keyBytes) {
         m_credentials.installationKey = QcLoginCrypto::randomBytes(QcLoginCrypto::keyBytes);
     }

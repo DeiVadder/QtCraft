@@ -146,6 +146,8 @@ QJsonObject entityJson(const QcContentRegistry *content, const QcClientEntity &e
         json.insert(u"armour"_s, armourJson(content, entity.equipment));
         json.insert(u"held"_s, entity.held != qcNoItem && content && content->isValidItem(entity.held) ? QJsonValue(content->item(entity.held).name)
                                                                                                          : QJsonValue());
+        // Whether the held item glints for others (decision E-1275).
+        json.insert(u"heldGlints"_s, entity.heldGlints);
     }
     return json;
 }

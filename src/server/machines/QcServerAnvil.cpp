@@ -11,6 +11,7 @@
 #include "server/gameplay/QcLineOfSight.h"
 #include "server/gameplay/QcServerInventory.h"
 #include "server/machines/QcBlockScreens.h"
+#include "server/machines/QcWorkstationScreen.h"
 
 QcServerAnvil::QcServerAnvil(QcServerState &state, QcServerSounds &sounds, QcServerInventory &inventory, QcBlockScreens &screens, QcServerBlocks &blocks)
     : m_state(state)
@@ -50,18 +51,7 @@ bool QcServerAnvil::open(QcServerClient &client, QcBlockPos pos)
 
 void QcServerAnvil::close(QcServerClient &client, bool notify)
 {
-    if (!client.screen.anvil) {
-        return;
-    }
-    m_inventory.returnScreenInputs(client);
-    client.screen.anvil.reset();
-    if (client.state == QcServerClient::State::Closed) {
-        return;
-    }
-    if (notify) {
-        client.connection->send(QcMsg::CloseAnvil{});
-    }
-    m_inventory.send(client);
+    QcWorkstationScreen::close<&QcPlayerScreen::anvil, QcMsg::CloseAnvil>(m_inventory, client, notify);
 }
 
 bool QcServerAnvil::canStayOpen(const QcServerClient &client) const
@@ -72,11 +62,9 @@ bool QcServerAnvil::canStayOpen(const QcServerClient &client) const
 
 void QcServerAnvil::update()
 {
-    for (const auto &client : m_state.clients()) {
-        if (client->state == QcServerClient::State::Playing && client->screen.anvil && !canStayOpen(*client)) {
-            close(*client, true);
-        }
-    }
+    QcWorkstationScreen::closeUnreachable<&QcPlayerScreen::anvil>(
+        m_state.clients(), [this](const QcServerClient &client) { return canStayOpen(client); },
+        [this](QcServerClient &client, bool notify) { close(client, notify); });
 }
 
 QcAnvil::Result QcServerAnvil::resultFor(const QcServerState &state, const QcServerClient &client)

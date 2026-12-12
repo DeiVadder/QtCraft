@@ -14,17 +14,6 @@ constexpr int fungusAboveSea = 4;
 // Free cells a fungus leaves between its cap and a roof.
 constexpr int capRoom = 2;
 
-// The world coordinates of the cell `local` of `chunk`.
-QcBlockPos worldCell(const QcChunk &chunk, QcBlockPos local)
-{
-    return {chunk.pos().x * QcWorld::chunkSize + local.x, local.y, chunk.pos().z * QcWorld::chunkSize + local.z};
-}
-
-double roll(quint64 seed, QcBlockPos pos, int salt)
-{
-    return qcPositionRandom(seed + static_cast<quint64>(salt), pos.x, pos.y, pos.z);
-}
-
 // How many free cells stand over the floor `y` of `column`.
 int roomOver(const std::bitset<QcWorld::worldHeight> &column, int y, int roof)
 {
@@ -77,7 +66,7 @@ void QcNetherGrowth::growFungusColumn(QcChunk &chunk, const QcNetherDefinitions:
         QcTreeShape::Params params = fungus.params;
         params.maxHeight = std::min(params.maxHeight, room);
         const QcBlockPos base{x, y + 1, z};
-        QcTreeShape::buildInChunk(chunk, params, base, roll(fungus.seed, base, 1), fungus.seed + static_cast<quint64>(y));
+        QcTreeShape::buildInChunk(chunk, params, base, qcCellRandom(fungus.seed, base, 1), fungus.seed + static_cast<quint64>(y));
     }
 }
 
@@ -92,8 +81,8 @@ void QcNetherGrowth::growFungi(QcChunk &chunk) const
 
 void QcNetherGrowth::growFungiOf(QcChunk &chunk, const QcNetherDefinitions::Fungus &fungus, qsizetype biome) const
 {
-    const int startX = chunk.pos().x * QcWorld::chunkSize;
-    const int startZ = chunk.pos().z * QcWorld::chunkSize;
+    const int startX = chunk.pos().blockX();
+    const int startZ = chunk.pos().blockZ();
     const int reach = QcTreeShape::reach(fungus.params);
     for (int z = startZ - reach; z < startZ + QcWorld::chunkSize + reach; ++z) {
         for (int x = startX - reach; x < startX + QcWorld::chunkSize + reach; ++x) {
@@ -106,21 +95,21 @@ void QcNetherGrowth::growFungiOf(QcChunk &chunk, const QcNetherDefinitions::Fung
 
 void QcNetherGrowth::growFloor(QcChunk &chunk, const QcNetherDefinitions::Biome &biome, QcBlockPos floor) const
 {
-    const QcBlockPos world = worldCell(chunk, floor);
+    const QcBlockPos world = chunk.worldCell(floor);
     const QcBlockId ground = chunk.block(floor.x, floor.y, floor.z);
     for (const QcNetherDefinitions::Strand &strand : biome.strands) {
-        if (strand.fromRoof || !strand.ground.contains(ground) || roll(strand.seed, world, 2) >= strand.density) {
+        if (strand.fromRoof || !strand.ground.contains(ground) || qcCellRandom(strand.seed, world, 2) >= strand.density) {
             continue;
         }
-        const int length = pickLength(strand, roll(strand.seed, world, 3));
+        const int length = pickLength(strand, qcCellRandom(strand.seed, world, 3));
         writeStrand(chunk, strand, floor.offset(0, 1, 0), 1, length);
         return;
     }
 
-    if (biome.plants.isEmpty() || roll(m_definitions.patchSeed, world, 4) >= biome.plantDensity) {
+    if (biome.plants.isEmpty() || qcCellRandom(m_definitions.patchSeed, world, 4) >= biome.plantDensity) {
         return;
     }
-    const QcVegetationTable::Plant &plant = biome.plants.pick(roll(m_definitions.patchSeed, world, 5));
+    const QcVegetationTable::Plant &plant = biome.plants.pick(qcCellRandom(m_definitions.patchSeed, world, 5));
     if (plant.ground.isEmpty() || plant.ground.contains(ground)) {
         chunk.setBlock(floor.x, floor.y + 1, floor.z, plant.block);
     }
@@ -128,10 +117,10 @@ void QcNetherGrowth::growFloor(QcChunk &chunk, const QcNetherDefinitions::Biome 
 
 void QcNetherGrowth::growRoof(QcChunk &chunk, const QcNetherDefinitions::Biome &biome, QcBlockPos roof) const
 {
-    const QcBlockPos world = worldCell(chunk, roof);
+    const QcBlockPos world = chunk.worldCell(roof);
     for (const QcNetherDefinitions::Strand &strand : biome.strands) {
-        if (strand.fromRoof && roll(strand.seed, world, 2) < strand.density) {
-            writeStrand(chunk, strand, roof.offset(0, -1, 0), -1, pickLength(strand, roll(strand.seed, world, 3)));
+        if (strand.fromRoof && qcCellRandom(strand.seed, world, 2) < strand.density) {
+            writeStrand(chunk, strand, roof.offset(0, -1, 0), -1, pickLength(strand, qcCellRandom(strand.seed, world, 3)));
             return;
         }
     }
@@ -139,7 +128,7 @@ void QcNetherGrowth::growRoof(QcChunk &chunk, const QcNetherDefinitions::Biome &
 
 void QcNetherGrowth::growColumn(QcChunk &chunk, int localX, int localZ) const
 {
-    const QcBlockPos world = worldCell(chunk, {localX, 0, localZ});
+    const QcBlockPos world = chunk.worldCell({localX, 0, localZ});
     const QcNetherDefinitions::Biome &biome = m_definitions.biomes[m_terrain.biomeAt(world.x, world.z)];
     if (biome.plants.isEmpty() && biome.strands.isEmpty()) {
         return;

@@ -3,13 +3,12 @@
 
 #include "server/bosses/QcServerHydras.h"
 
+#include "common/physics/QcPhysics.h"
 #include "server/blocks/QcServerBlocks.h"
 #include "server/bosses/QcHydraBrain.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"
 #include "server/explosions/QcServerExplosions.h"
-
-#include <cmath>
 
 // A hydra's request of this tick, taken before any of them is served: a blast may remove
 // creatures from the list it was found in.
@@ -67,8 +66,7 @@ void QcServerHydras::blast(const Request &request)
 
 void QcServerHydras::breakAround(const Request &request)
 {
-    const QcBlockPos feet{static_cast<int>(std::floor(request.feet.x)), static_cast<int>(std::floor(request.feet.y)),
-                          static_cast<int>(std::floor(request.feet.z))};
+    const QcBlockPos feet = QcPhysics::blockContaining(request.feet);
     bool broke = false;
     // Every cell of the column, layer by layer from the feet up.
     constexpr int layer = breakColumn * breakColumn;

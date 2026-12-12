@@ -4,7 +4,13 @@
 #include "common/content/recipes/QcFarmingParser.h"
 
 #include "common/content/registry/QcContentFields.h"
+#include "common/content/registry/QcContentNames.h"
 #include "common/content/registry/QcJsonFieldReader.h"
+
+#include <QJsonArray>
+#include <QJsonObject>
+
+#include <algorithm>
 
 using namespace Qt::StringLiterals;
 
@@ -63,6 +69,40 @@ QcSoilDefinition parseSoil(const QcBlockDefinition &block, QcJsonFieldReader &so
         soilReader.fail(u"'revertsTo' must name another block"_s);
     }
     return soil;
+}
+
+QcSaplingDefinition parseSapling(const QcBlockDefinition &block, const QJsonObject &saplingJson, QcJsonFieldReader &saplingReader, const QString &packNamespace)
+{
+    QcSaplingDefinition sapling;
+    sapling.feature = saplingReader.name(u"feature"_s, packNamespace);
+    sapling.giantFeature = saplingReader.name(u"giantFeature"_s, packNamespace);
+    sapling.boneMealOnly = saplingReader.boolean(u"boneMealOnly"_s, false);
+    sapling.minSeconds = saplingReader.number(u"minSeconds"_s, 120.0, 1.0, 86400.0);
+    sapling.maxSeconds = saplingReader.number(u"maxSeconds"_s, std::max(300.0, sapling.minSeconds), sapling.minSeconds, 86400.0);
+    sapling.plantChance = saplingReader.number(u"plantChance"_s, 0.0, 0.0, 1.0);
+
+    const QJsonValue plantOn = saplingJson.value(u"plantOn"_s);
+    if (!plantOn.isUndefined() && (!plantOn.isArray() || plantOn.toArray().size() > 64)) {
+        saplingReader.fail(u"'plantOn' must be an array of at most 64 block names"_s);
+    }
+
+    const QJsonArray plantOnList = plantOn.toArray();
+    for (const auto &entry : plantOnList) {
+        const QString name = entry.isString() ? QcContentNames::qualify(entry.toString(), packNamespace) : QString();
+        if (name.isEmpty()) {
+            saplingReader.fail(u"invalid 'plantOn' entry"_s);
+            break;
+        }
+        sapling.plantOn.append(name);
+    }
+
+    if (saplingReader.ok() && sapling.feature.isEmpty()) {
+        saplingReader.fail(u"'feature' is required"_s);
+    }
+    if (saplingReader.ok() && block.solid) {
+        saplingReader.fail(u"saplings must not be solid"_s);
+    }
+    return sapling;
 }
 
 } // namespace QcFarmingParser

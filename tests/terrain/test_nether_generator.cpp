@@ -245,7 +245,8 @@ private slots:
     void seeds_data()
     {
         QTest::addColumn<qint64>("seed");
-        for (const qint64 seed : {qint64{42}, qint64{7}, qint64{1110}, qint64{20261105}, randomSeed()}) {
+        // 1958444286 stood its spawn on a warped stem (decision E-1550).
+        for (const qint64 seed : {qint64{42}, qint64{7}, qint64{1110}, qint64{20261105}, qint64{1958444286}, randomSeed()}) {
             QTest::addRow("seed %lld", static_cast<long long>(seed)) << seed;
         }
     }
@@ -510,7 +511,8 @@ private slots:
         const QcBlockPos spawn = nether->spawnPoint();
         const std::shared_ptr<QcChunk> chunk = nether->generate(spawn.chunk());
         QVERIFY(spawn.y > lavaLevel);
-        QVERIFY(nether->isNaturalGround(chunk->block(spawn.localX(), spawn.y - 1, spawn.localZ())));
+        const QcBlockId ground = chunk->block(spawn.localX(), spawn.y - 1, spawn.localZ());
+        QVERIFY2(nether->isNaturalGround(ground), qPrintable(u"%1 at %2 %3 %4"_s.arg(m_content->block(ground).name).arg(spawn.x).arg(spawn.y - 1).arg(spawn.z)));
         QVERIFY(!nether->terrain().isSolid(spawn.x, spawn.y, spawn.z));
         QVERIFY(!nether->terrain().isSolid(spawn.x, spawn.y + 1, spawn.z));
         const QString unsafe = unsafeAt(Generated(*nether, *m_content), spawn);
@@ -605,6 +607,13 @@ private slots:
 
         // Chunks inside each of the biomes with the most to build (seed 42).
         qInfo("ms per chunk: crimson forest %.2f, warped forest %.2f, basalt deltas %.2f", timed(*nether, -70, -77), timed(*nether, -49, -69), timed(*nether, -60, -103));
+        // The deltas of version 1 (posts) against the newest (columns, decision E-1420), each with
+        // a generator of its own, so both plan from nothing.
+        const std::unique_ptr<QcNetherGenerator> posts = generator(42);
+        posts->setVersion(1);
+        const std::unique_ptr<QcNetherGenerator> columns = generator(42);
+        columns->setVersion(QcGeneratorVersion::nether.current);
+        qInfo("ms per chunk in the basalt deltas: version 1 %.2f, version %d %.2f", timed(*posts, -60, -103), columns->version(), timed(*columns, -60, -103));
 
         // A fortress: planning a region, and the chunks around the middle of one, first with its
         // plan still to make, then with the plan in the cache.

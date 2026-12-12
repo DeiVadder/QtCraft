@@ -26,6 +26,9 @@ qint16 codeOf(QcBiomeMap::Cell cell)
     if (cell.water == QcBiomeMap::Water::Sea) {
         return cell.frozen ? QcWorldMapResult::iceCell : QcWorldMapResult::seaCell;
     }
+    if (cell.water == QcBiomeMap::Water::Void) {
+        return QcWorldMapResult::voidCell;
+    }
     return cell.biome >= 0 ? static_cast<qint16>(cell.biome) : QcWorldMapResult::unknownCell;
 }
 

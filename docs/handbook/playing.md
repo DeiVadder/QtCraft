@@ -2,7 +2,7 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [Getting started](#chapter-qtcraft-basics) · [Adventure guide](#chapter-qtcraft-advancements) · [Controls](#chapter-qtcraft-controls) · [Mining](#chapter-qtcraft-mining) · [Building](#chapter-qtcraft-building) · [Crafting](#chapter-qtcraft-crafting) · [Furnace and fuel](#chapter-qtcraft-smelting) · [Brewing](#chapter-qtcraft-brewing) · [Food and hunger](#chapter-qtcraft-hunger) · [Farming](#chapter-qtcraft-farming) · [Boats](#chapter-qtcraft-boats) · [Signal Dust](#chapter-qtcraft-signal) · [Rails and Minecarts](#chapter-qtcraft-rails) · [Health and damage](#chapter-qtcraft-health) · [Fire](#chapter-qtcraft-fire) · [Weather](#chapter-qtcraft-weather) · [Villages](#chapter-qtcraft-villages) · [Villagers](#chapter-qtcraft-villagers) · [Trading](#chapter-qtcraft-trading) · [Archery](#chapter-qtcraft-archery) · [Explosives](#chapter-qtcraft-explosives) · [Nether blocks](#chapter-qtcraft-nether_blocks) · [Portals](#chapter-qtcraft-portals) · [Death and respawn](#chapter-qtcraft-death) · [The Nether](#chapter-qtcraft-nether) · [Experience](#chapter-qtcraft-experience) · [Starting in the Nether](#chapter-qtcraft-nether_start) · [Netherite](#chapter-qtcraft-netherite) · [The Charred Hydra](#chapter-qtcraft-charred_hydra) · [The Beacon](#chapter-qtcraft-beacon) · [Creatures](#chapter-qtcraft-creatures) · [The world](#chapter-qtcraft-world) · [Maps](#chapter-qtcraft-maps) · [Switching a world to a new generator](#chapter-qtcraft-generator_switch) · [Backpack](#chapter-qtcraft-backpack) · [Creative mode](#chapter-qtcraft-creative) · [Spectator mode](#chapter-qtcraft-spectator) · [Adventure mode](#chapter-qtcraft-adventure) · [Game rules](#chapter-qtcraft-rules) · [Commands](#chapter-qtcraft-commands) · [Multiplayer](#chapter-qtcraft-multiplayer) · [Texture packs](#chapter-qtcraft-texture_packs) · [Music](#chapter-qtcraft-music)
+**QtCraft:** [Getting started](#chapter-qtcraft-basics) · [Adventure guide](#chapter-qtcraft-advancements) · [Controls](#chapter-qtcraft-controls) · [Mining](#chapter-qtcraft-mining) · [Lush caves](#chapter-qtcraft-lush_caves) · [Building](#chapter-qtcraft-building) · [Crafting](#chapter-qtcraft-crafting) · [Furnace and fuel](#chapter-qtcraft-smelting) · [Brewing](#chapter-qtcraft-brewing) · [Food and hunger](#chapter-qtcraft-hunger) · [Farming](#chapter-qtcraft-farming) · [Bees and Honey](#chapter-qtcraft-bees) · [Boats](#chapter-qtcraft-boats) · [Signal Dust](#chapter-qtcraft-signal) · [Rails and Minecarts](#chapter-qtcraft-rails) · [Health and damage](#chapter-qtcraft-health) · [Fire](#chapter-qtcraft-fire) · [Weather](#chapter-qtcraft-weather) · [Villages](#chapter-qtcraft-villages) · [Villagers](#chapter-qtcraft-villagers) · [Trading](#chapter-qtcraft-trading) · [Archery](#chapter-qtcraft-archery) · [Explosives](#chapter-qtcraft-explosives) · [Nether blocks](#chapter-qtcraft-nether_blocks) · [Portals](#chapter-qtcraft-portals) · [Death and respawn](#chapter-qtcraft-death) · [The Nether](#chapter-qtcraft-nether) · [Experience](#chapter-qtcraft-experience) · [Starting in the Nether](#chapter-qtcraft-nether_start) · [Enchanting](#chapter-qtcraft-enchanting) · [Netherite](#chapter-qtcraft-netherite) · [The Charred Hydra](#chapter-qtcraft-charred_hydra) · [The Beacon](#chapter-qtcraft-beacon) · [The End](#chapter-qtcraft-end) · [Creatures](#chapter-qtcraft-creatures) · [The world](#chapter-qtcraft-world) · [Maps](#chapter-qtcraft-maps) · [Switching a world to a new generator](#chapter-qtcraft-generator_switch) · [Backpack](#chapter-qtcraft-backpack) · [Creative mode](#chapter-qtcraft-creative) · [Spectator mode](#chapter-qtcraft-spectator) · [Adventure mode](#chapter-qtcraft-adventure) · [Game rules](#chapter-qtcraft-rules) · [Commands](#chapter-qtcraft-commands) · [Multiplayer](#chapter-qtcraft-multiplayer) · [Texture packs](#chapter-qtcraft-texture_packs) · [Music](#chapter-qtcraft-music)
 
 ## QtCraft
 
@@ -36,7 +36,7 @@ The adventure guide is a tree of advancements that leads you from your first log
 
 **Reaching an advancement**
 
-When you reach an advancement a small notice slides in at the top right: "Advancement made!" for an ordinary step, "Goal reached!" for a goal and "Challenge complete!" for a challenge. The other players read in the chat that you made it (the game rule announceAdvancements switches this off). The whole tree opens with J (a key of its own in the controls) or Advancements in the pause menu: one tab per root, a check mark on what you reached, a count like 2/4 on what you reached in part, and hidden advancements only once you reach them. Point at an advancement or move the focus to it to see its description and criteria, click it to open its handbook page; drag or scroll to move the tree, Ctrl and the wheel or + and - zoom.
+When you reach an advancement a small notice slides in at the top right: "Advancement made!" for an ordinary step, "Goal reached!" for a goal and "Challenge complete!" for a challenge. The other players read in the chat that you made it (the game rule announceAdvancements switches this off). The whole tree opens with J (a key of its own in the controls) or Advancements in the pause menu: the tabs Overworld, The Nether, The End, Adventure and Husbandry on the left with how many of their advancements you reached (Ctrl+Tab or the shoulder buttons switch them), a check mark on what you reached, a count like 2/4 on what you reached in part, and hidden advancements only once you reach them. Point at an advancement or move the focus to it to see its description and criteria, click it to open its handbook page; drag or scroll to move the tree, Ctrl and the wheel or + and - zoom.
 
 **The /advancement command**
 
@@ -121,9 +121,51 @@ Stone and ores need a pickaxe of a certain level: wood is level 1, stone 2, iron
 
 Iron, gold and copper ore do not drop themselves but **raw metal**: raw iron, raw gold and two to five pieces of raw copper. A furnace smelts each piece into an ingot. Nine pieces of raw metal pack into a block of raw metal for storage, which crafts back into nine. Copper ore is common from deep below up into the mountains, iron lies below the middle heights, gold only deep down. Coal, diamonds, lapis lazuli, emeralds and Signal Dust drop their gems and dust directly.
 
+**Dripstone caves**
+
+Far inland and deep under the surface some caves are **dripstone caves**: thick columns of dripstone block hang from their ceilings and stand on their floors, clusters of stalactites and stalagmites cover the rock around small pools of water, and single spikes of pointed dripstone grow on every wall. A stalactite under a dripstone block with water above it slowly grows longer, or the stalagmite below it grows towards it until the two tips merge. Water or lava above the block a stalactite hangs from drips from its tip: a cauldron up to eleven blocks below fills with water level by level, an empty one with lava at once. Mud above a stalactite dries into clay. A stalactite falls when its hold breaks and hurts whatever it hits for six points; landing on the tip of a stalagmite adds two and a half blocks to the fall and doubles its damage.
+
+**Amethyst geodes**
+
+Deep underground, about one chunk in 24 holds an **amethyst geode**: a hollow ball in a shell of smooth basalt, calcite and amethyst, often cracked open to one side. Some of its walls are **budding amethyst**: on random ticks it grows buds into the free cells around it, from a small, a medium and a large bud to an **amethyst cluster**, which glows faintly. A cluster broken with a pickaxe drops four **amethyst shards** (fortune adds more), otherwise two; buds drop nothing without silk touch, and budding amethyst never drops, not even with silk touch, and breaks when a piston pushes it. Four shards make a block of amethyst, which chimes when a projectile hits it. Four shards around a glass make two **tinted glass**, which lets you see through but keeps all light out. Two shards over a copper ingot make a **spyglass**: hold the use button to look ten times closer.
+
 **See also**
 
-[Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe), [Iron ore](blocks.md#block-qtcraft-iron_ore), [Diamond ore](blocks.md#block-qtcraft-diamond_ore), [Copper ore](blocks.md#block-qtcraft-copper_ore), [Raw iron](items.md#item-qtcraft-raw_iron), [Raw copper](items.md#item-qtcraft-raw_copper)
+[Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe), [Iron ore](blocks.md#block-qtcraft-iron_ore), [Diamond ore](blocks.md#block-qtcraft-diamond_ore), [Copper ore](blocks.md#block-qtcraft-copper_ore), [Raw iron](items.md#item-qtcraft-raw_iron), [Raw copper](items.md#item-qtcraft-raw_copper), [Dripstone block](blocks.md#block-qtcraft-dripstone_block), [Pointed dripstone](blocks.md#block-qtcraft-pointed_dripstone), [Lava cauldron](blocks.md#block-qtcraft-lava_cauldron), [Amethyst shard](items.md#item-qtcraft-amethyst_shard), [Amethyst cluster](blocks.md#block-qtcraft-amethyst_cluster), [Budding amethyst](blocks.md#block-qtcraft-budding_amethyst), [Tinted glass](blocks.md#block-qtcraft-tinted_glass), [Spyglass](items.md#item-qtcraft-spyglass)
+
+### <a id="chapter-qtcraft-lush_caves"></a>Lush caves
+
+**Finding lush caves**
+
+Lush caves lie deep below damp land, from about 25 to 115 blocks under the surface. Above them an azalea tree often stands on the grass; its rooted dirt and hanging roots reach down through the rock into the cave.
+
+**Moss**
+
+Moss covers floors and ceilings. Bone meal on a moss block spreads moss over the stone and dirt around it and grows grass, moss carpets and azaleas on it. Two moss blocks side by side make three moss carpets; moss with cobblestone or stone bricks makes their mossy kind.
+
+**Azaleas**
+
+Azaleas only grow into a tree with bone meal, then into an azalea tree with a bent oak trunk, azalea leaves and flowering leaves, standing on rooted dirt. A hoe turns rooted dirt into dirt and drops hanging roots; bone meal on rooted dirt grows hanging roots below it.
+
+**Cave vines and glow berries**
+
+Cave vines hang from mossy ceilings and grow downwards; now and then a new piece carries glow berries, which shine with light 14. Use a vine with berries to pick them; bone meal makes a vine bear berries. Glow berries are a snack and plant a new vine on a ceiling.
+
+**Dripleaves and spore blossoms**
+
+Clay pools hold small and big dripleaves. A big dripleaf carries you, but stand on it and after half a second it tilts, after one more it drops you, and five seconds later it rises again. Bone meal makes it grow a block taller; on a small dripleaf it grows a big one. Spore blossoms hang from the ceilings and drop green spores.
+
+**Axolotls**
+
+Axolotls live in the water of lush caves. On land they dry out after five minutes. Catch one with a water bucket and pour it out elsewhere; a bucket of cod or salmon makes two of them fall in love.
+
+**Glow lichen**
+
+Glow lichen grows in every cave deep below the surface, not only in the lush caves: thin glowing patches on the walls and ceilings that light the dark a little (light level 7). It breaks into nothing; mined with silk touch it can be placed on any side of a block, and bone meal spreads it to a free side nearby.
+
+**See also**
+
+[Lush caves](biomes.md#biome-qtcraft-lush_caves), [Moss block](blocks.md#block-qtcraft-moss_block), [Moss carpet](blocks.md#block-qtcraft-moss_carpet), [Azalea](blocks.md#block-qtcraft-azalea), [Flowering azalea](blocks.md#block-qtcraft-flowering_azalea), [Azalea leaves](blocks.md#block-qtcraft-azalea_leaves), [Flowering azalea leaves](blocks.md#block-qtcraft-flowering_azalea_leaves), [Rooted dirt](blocks.md#block-qtcraft-rooted_dirt), [Hanging roots](blocks.md#block-qtcraft-hanging_roots), [Cave vines](blocks.md#block-qtcraft-cave_vines), [Cave vines with glow berries](blocks.md#block-qtcraft-cave_vines_lit), [Glow berries](food.md#item-qtcraft-glow_berries), [Spore blossom](blocks.md#block-qtcraft-spore_blossom), [Big dripleaf](blocks.md#block-qtcraft-big_dripleaf), [Big dripleaf stem](blocks.md#block-qtcraft-big_dripleaf_stem), [Small dripleaf](blocks.md#block-qtcraft-small_dripleaf), [Axolotl](creatures.md#mob-qtcraft-axolotl), [Bucket of axolotl](items.md#item-qtcraft-axolotl_bucket), [Glow lichen](blocks.md#block-qtcraft-glow_lichen)
 
 ### <a id="chapter-qtcraft-building"></a>Building
 
@@ -157,7 +199,7 @@ A sign stands on the floor, turned towards you in sixteen steps, or hangs on the
 
 **See also**
 
-[Oak stairs](parts.md#block-qtcraft-oak_stairs), [Cobblestone wall](parts.md#block-qtcraft-cobblestone_wall), [Oak fence](parts.md#block-qtcraft-oak_fence), [Oak door](blocks.md#block-qtcraft-oak_door), [Ladder](blocks.md#block-qtcraft-ladder), [Torch](blocks.md#block-qtcraft-torch), [Oak vertical slab](parts.md#block-qtcraft-oak_vertical_slab), [Oak log](blocks.md#block-qtcraft-oak_log), [Stripped oak log](blocks.md#block-qtcraft-stripped_oak_log), [Oak Sign](blocks.md#block-qtcraft-oak_sign)
+[Oak stairs](parts.md#block-qtcraft-oak_stairs), [Cobblestone wall](parts.md#block-qtcraft-cobblestone_wall), [Oak fence](parts.md#block-qtcraft-oak_fence), [Oak door](blocks.md#block-qtcraft-oak_door), [Ladder](blocks.md#block-qtcraft-ladder), [Torch](blocks.md#block-qtcraft-torch), [Oak vertical slab](parts.md#block-qtcraft-oak_vertical_slab), [Oak log](blocks.md#block-qtcraft-oak_log), [Stripped oak log](blocks.md#block-qtcraft-stripped_oak_log), [Oak Sign](blocks.md#block-qtcraft-oak_sign), [Glow ink sac](items.md#item-qtcraft-glow_ink_sac)
 
 ### <a id="chapter-qtcraft-crafting"></a>Crafting
 
@@ -209,13 +251,17 @@ A hopper from above fills the ingredient, a hopper from the side fills bottles a
 
 **Base and effects**
 
-Nearly every potion starts as a water bottle with nether wart, which makes an odd potion. An odd potion then takes the ingredient of the effect: sugar for swiftness, gilded melon slice for healing, spider eye for poison, magma cream for fire resistance, golden carrot for night vision, Ember Dust for strength and a wailer tear for regeneration. A fermented spider eye in a water bottle makes a potion of weakness. Other ingredients on water only give a plain potion, glowstone dust a thick one.
+Nearly every potion starts as a water bottle with nether wart, which makes an odd potion. An odd potion then takes the ingredient of the effect: sugar for swiftness, gilded melon slice for healing, spider eye for poison, magma cream for fire resistance, golden carrot for night vision, Ember Dust for strength, a wailer tear for regeneration and void membrane for slow falling. A fermented spider eye in a water bottle makes a potion of weakness. Other ingredients on water only give a plain potion, glowstone dust a thick one.
 
 **Longer, stronger, thrown, turned**
 
 Signal dust makes a potion last longer, glowstone dust makes it stronger but shorter; a potion is either one or the other. Gunpowder turns a potion into a splash potion, which reaches everyone around where it breaks, less with the distance. A fermented spider eye turns a potion around: swiftness into slowness, healing and poison into harming, night vision into invisibility.
 
-Lingering potions exist as items but cannot be brewed yet; thrown, they act like a splash potion for a quarter of the time.
+**Lingering potions**
+
+The shade dragon's breath lies on the ground as a violet cloud. Use a glass bottle near the cloud, wherever you aim, to fill it with shade breath; each bottle makes the cloud a little smaller. In a brewing stand, shade breath turns splash potions into lingering potions, and the empty bottle stays in the ingredient slot (or drops out while more breath is left).
+
+A thrown lingering potion leaves a cloud of radius 3 where it breaks. After half a second it gives its effect to everyone in it, the thrower too, once a second at most: lasting effects for a quarter of their time, healing and harming at half strength. Each time it reaches someone it shrinks by half a block, and it shrinks by itself until it is gone after 30 seconds at the latest. Eight arrows around a lingering potion make tipped arrows.
 
 **Water from the cauldron**
 
@@ -229,7 +275,7 @@ A villager who claims a brewing stand becomes a cleric in a dark red robe. Churc
 
 **See also**
 
-[Brewing stand](blocks.md#block-qtcraft-brewing_stand), [Ember Dust](items.md#item-qtcraft-ember_dust), [Nether wart](items.md#item-qtcraft-nether_wart), [Glass bottle](items.md#item-qtcraft-glass_bottle), [Arrow of poison](items.md#item-qtcraft-poison_tipped_arrow), [Water bottle](items.md#item-qtcraft-water_bottle), [Cauldron](blocks.md#block-qtcraft-cauldron), [Fermented spider eye](items.md#item-qtcraft-fermented_spider_eye), [Gilded melon slice](items.md#item-qtcraft-gilded_melon_slice), [Golden carrot](food.md#item-qtcraft-golden_carrot), [Magma Cream](items.md#item-qtcraft-magma_cream), [Wailer Tear](items.md#item-qtcraft-wailer_tear), [Witch](creatures.md#mob-qtcraft-witch), [Potion of water breathing](items.md#item-qtcraft-water_breathing_potion)
+[Brewing stand](blocks.md#block-qtcraft-brewing_stand), [Ember Dust](items.md#item-qtcraft-ember_dust), [Nether wart](items.md#item-qtcraft-nether_wart), [Glass bottle](items.md#item-qtcraft-glass_bottle), [Bottled Shade Breath](items.md#item-qtcraft-shade_breath), [Lingering potion of poison](items.md#item-qtcraft-poison_lingering_potion), [Arrow of poison](items.md#item-qtcraft-poison_tipped_arrow), [Water bottle](items.md#item-qtcraft-water_bottle), [Cauldron](blocks.md#block-qtcraft-cauldron), [Fermented spider eye](items.md#item-qtcraft-fermented_spider_eye), [Gilded melon slice](items.md#item-qtcraft-gilded_melon_slice), [Golden carrot](food.md#item-qtcraft-golden_carrot), [Magma Cream](items.md#item-qtcraft-magma_cream), [Wailer Tear](items.md#item-qtcraft-wailer_tear), [Witch](creatures.md#mob-qtcraft-witch), [Potion of water breathing](items.md#item-qtcraft-water_breathing_potion)
 
 ### <a id="chapter-qtcraft-hunger"></a>Food and hunger
 
@@ -287,6 +333,40 @@ Bread from three wheat, baked potatoes from the furnace, pumpkin pie from a pump
 
 [Wooden hoe](tools.md#item-qtcraft-wooden_hoe), [Farmland](blocks.md#block-qtcraft-farmland), [Wheat seeds](items.md#item-qtcraft-wheat_seeds), [Wheat crop](blocks.md#block-qtcraft-wheat_crop), [Carrot](food.md#item-qtcraft-carrot), [Potato](food.md#item-qtcraft-potato), [Pumpkin stem](blocks.md#block-qtcraft-pumpkin_stem), [Melon stem](blocks.md#block-qtcraft-melon_stem), [Bone meal](items.md#item-qtcraft-bone_meal), [Bread](food.md#item-qtcraft-bread), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep)
 
+### <a id="chapter-qtcraft-bees"></a>Bees and Honey
+
+**Bees**
+
+**Bees** live in **bee nests** on oak and birch trees, most often in the plains and the flower valley. By day without rain they fly to flowers near their nest, hover at one until they carry yellow **pollen** and bring it home; on the way a bee with pollen now and then makes a crop below it grow. At night and in the rain they stay inside. A bee follows you when you hold a flower, and two bees fed with flowers get a young one.
+
+**Nests and beehives**
+
+A nest or **beehive** holds up to three bees. Craft a beehive from three planks, three **honeycombs** and three planks; bees without a home move in when they find it. Each bee that comes home with pollen fills the hive with honey, up to five levels; a comparator reads the level.
+
+**Harvest**
+
+A hive is full at the fifth level. Use **shears** on it for three honeycombs, or a **glass bottle** for a **honey bottle**; the hive is empty again. A honey bottle stills six points of hunger and cures **poison**. A dispenser with shears or bottles harvests a full hive in front of it.
+
+**Smoke and anger**
+
+Harvest a hive without a **lit campfire** at most five blocks below it, and the bees come out and attack you, together with every bee around. A bee you hit calls the others too. An angry bee stings once and poisons you; then it has lost its sting and dies within a minute. The smoke rises only through blocks without a solid shape.
+
+**Moving a hive**
+
+Break a nest or beehive with a **silk touch** tool to keep the bees and the honey inside its item; placed again, the hive has them back. Without silk touch the bees come out and the bees around attack you, even over a campfire, and a nest drops nothing. Pistons do not move hives.
+
+**Honey blocks**
+
+Four honey bottles make a **honey block**, and a honey block with four glass bottles gives them back. On honey you walk at two fifths of your speed and jump only half as high, and a fall onto it hurts only a fifth as much. Pressed against its side while you fall, you slide down slowly and the fall starts again where you leave it. One honey bottle also makes three **sugar**, and four honeycombs make a **honeycomb block**.
+
+**Honey, slime and pistons**
+
+Like a **slime block**, a honey block that a piston moves takes every block beside it along, and a sticky piston pulls the whole group back, up to 12 blocks. Honey and slime do not stick to each other: a machine made of a slime half and a honey half comes apart when only one half is pushed. Blocks that break instead of moving, immovable ones and hives stay behind.
+
+**See also**
+
+[Bee nest](blocks.md#block-qtcraft-bee_nest), [Beehive](blocks.md#block-qtcraft-beehive), [Honeycomb](items.md#item-qtcraft-honeycomb), [Candle](blocks.md#block-qtcraft-candle), [Honey bottle](food.md#item-qtcraft-honey_bottle), [Shears](items.md#item-qtcraft-shears), [Glass bottle](items.md#item-qtcraft-glass_bottle), [Campfire](blocks.md#block-qtcraft-campfire), [Honey block](blocks.md#block-qtcraft-honey_block), [Honeycomb block](blocks.md#block-qtcraft-honeycomb_block), [Slime block](blocks.md#block-qtcraft-slime_block), [Sticky Signal Piston](blocks.md#block-qtcraft-sticky_signal_piston)
+
 ### <a id="chapter-qtcraft-boats"></a>Boats
 
 **Building and placing a boat**
@@ -303,7 +383,7 @@ A boat has a seat in front for one creature. A creature that touches a boat with
 
 **See also**
 
-[Oak Boat](items.md#item-qtcraft-oak_boat), [Birch Boat](items.md#item-qtcraft-birch_boat), [Spruce Boat](items.md#item-qtcraft-spruce_boat), [Jungle Boat](items.md#item-qtcraft-jungle_boat), [Packed ice](blocks.md#block-qtcraft-packed_ice)
+[Oak Boat](items.md#item-qtcraft-oak_boat), [Birch Boat](items.md#item-qtcraft-birch_boat), [Spruce Boat](items.md#item-qtcraft-spruce_boat), [Jungle Boat](items.md#item-qtcraft-jungle_boat), [Cherry Boat](items.md#item-qtcraft-cherry_boat), [Packed ice](blocks.md#block-qtcraft-packed_ice)
 
 ### <a id="chapter-qtcraft-signal"></a>Signal Dust
 
@@ -333,7 +413,7 @@ What reacts to a signal is called a slot. A Signal Lamp lights at once and goes 
 
 **Pistons**
 
-A powered Signal Piston pushes up to 12 blocks in front of it by one. Chests, barrels and furnaces move with everything in them. Plants, torches, dust and liquids in the way break; bedrock, obsidian and extended pistons stop it. Players, creatures, items and armour stands in the way are pushed along. A Sticky Signal Piston pulls the block in front of its head back when it retracts. A piston is not powered through its front. Levers, buttons, torches and dust on its back, sides, top or bottom stay when it extends; what hangs on the first pushed block or on a pulled block drops; on blocks further along it currently stays.
+A powered Signal Piston pushes up to 12 blocks in front of it by one. Chests, barrels and furnaces move with everything in them. Plants, torches, dust and liquids in the way break; bedrock, obsidian and extended pistons stop it. Players, creatures, items and armour stands in the way are pushed along. A Sticky Signal Piston pulls the block in front of its head back when it retracts. A slime or honey block it moves takes the blocks beside it along; slime and honey do not stick to each other. A piston is not powered through its front. Levers, buttons, torches and dust on its back, sides, top or bottom stay when it extends; what hangs on the first pushed block or on a pulled block drops; on blocks further along it currently stays.
 
 **Hoppers**
 
@@ -475,9 +555,17 @@ Rain puts out the fires it falls on, sooner or later (the older the fire, the so
 
 `/weather` shows the weather. Operators set it with `/weather clear`, `/weather rain` or `/weather thunder`, for a number of seconds (`/weather rain 120`) or as long as the course of the world says. With the game rule **weatherCycle** off (`/gamerule weatherCycle false`) the weather stays as it is until it is set again; the showcase world starts that way, with a clear sky.
 
+**Powder snow**
+
+Patches of powder snow lie two blocks deep on snowy slopes and in spruce groves. It looks like snow but bears nothing: a body sinks in at a little over two metres a second, moves at less than half its speed and takes no fall damage there. Inside it the cold creeps in: after seven seconds a rim of ice covers the view and the frost deals a point of damage every two seconds; out of the snow it thaws twice as fast. Any piece of leather armour keeps the frost away. Leather boots also let you walk on top of it (sneak to sink in) and climb out by jumping or walking against a wall. Fiery creatures suffer five times the frost, strays none, and silverfish and shade mites walk on top. An empty bucket takes a block of powder snow; snow falling on a cauldron fills it with powder snow now and then.
+
+**Lightning rods**
+
+A lightning rod made from three copper ingots draws the lightning of a thunderstorm: a strike within 128 blocks hits the nearest rod that nothing stands above, not the house or the tree beside it. The struck rod gives a short signal into the block it is fixed to, which can set off a circuit.
+
 **See also**
 
-[Snow block](blocks.md#block-qtcraft-snow_block), [Snow layer](blocks.md#block-qtcraft-snow_layer), [Ice](blocks.md#block-qtcraft-ice), [Farmland](blocks.md#block-qtcraft-farmland), [Fire](blocks.md#block-qtcraft-fire)
+[Snow block](blocks.md#block-qtcraft-snow_block), [Snow layer](blocks.md#block-qtcraft-snow_layer), [Ice](blocks.md#block-qtcraft-ice), [Farmland](blocks.md#block-qtcraft-farmland), [Fire](blocks.md#block-qtcraft-fire), [Powder snow](blocks.md#block-qtcraft-powder_snow), [Powder snow bucket](items.md#item-qtcraft-powder_snow_bucket), [Powder snow cauldron](blocks.md#block-qtcraft-powder_snow_cauldron), [Lightning rod](blocks.md#block-qtcraft-lightning_rod)
 
 ### <a id="chapter-qtcraft-villages"></a>Villages
 
@@ -513,7 +601,7 @@ When the part of a village with a bed is seen for the first time, a villager mov
 
 **Professions**
 
-A villager without work claims a free workstation and takes its profession: the composter makes a farmer (apron and straw hat), the furnace a smith (leather apron), the barrel a fisher (oilskin vest and hat) and the brewing stand a cleric (dark red robe). Each workstation belongs to one villager. Farmers harvest the ripe crops of every field within 8 blocks of their composter, yours too, and plant them again at once; the harvest stays with the village (no items drop). With the game rule `mobGriefing` off they leave the crops alone. A villager that loses its workstation before it ever traded is out of work again. Villagers with a profession trade with you (see the chapter on trading).
+A villager without work claims a free workstation and takes its profession: the composter makes a farmer (apron and straw hat), the furnace a smith (leather apron), the barrel a fisher (oilskin vest and hat), the brewing stand a cleric (dark red robe) and the lectern a librarian (cream robe). Each workstation belongs to one villager. Farmers harvest the ripe crops of every field within 8 blocks of their composter, yours too, and plant them again at once; the harvest stays with the village (no items drop). With the game rule `mobGriefing` off they leave the crops alone. A villager that loses its workstation before it ever traded is out of work again. Villagers with a profession trade with you (see the chapter on trading).
 
 **A villager's day**
 
@@ -573,17 +661,21 @@ Buys string and coal (novice), sugar cane (apprentice), slimeballs (journeyman) 
 
 Buys rotten flesh (novice), gold ingots (apprentice), glass bottles (expert) and nether wart (master). Sells signal dust and lapis lazuli, as a journeyman glowstone and as an expert shade pearls.
 
+**The librarian**
+
+Buys paper (novice), books (apprentice) and ink sacs (journeyman) for an emerald. Sells bookshelves, lanterns, glass, a clock and a compass, as a master name tags, and at each level from novice to expert maybe an enchanted book: for emeralds and a book, with one enchantment chosen once for that librarian at a random level. Any enchantment can turn up, mending and the curses too. A book costs 2 + 3 × level emeralds plus a random part of up to 4 + 10 × level, twice that for a treasure (mending, the curses), at most 64; its price rises with demand by a fifth of it. Lecterns are the librarians' workstations.
+
 **Emeralds**
 
 Emeralds are the villagers' money. You earn them by selling goods, or mine them: emerald ore lies rarely and in very small veins deep in the stone and needs an iron pickaxe or better. Nine emeralds make a block of emerald and back.
 
 **Offers in mods**
 
-A file in `trades/` lists offers of one profession: for each the level from which it is offered, one or two costs and a result (item and count), how often it can be traded until the next restock (`maxUses`), the experience for the villager and for the player and the price rise for demand. A file of another name adds offers to the profession; one of the same name as an earlier pack's replaces it. The experience per level, the number of offers per level and the restocks per day are set under `trading` in the villagers' species file in `villagers/`; a profession may set its own number of offers.
+A file in `trades/` lists offers of one profession: for each the level from which it is offered, one or two costs and a result (item and count), how often it can be traded until the next restock (`maxUses`), the experience for the villager and for the player and the price rise for demand; with `"enchant": true` the result (an enchanted book) gets a tradeable enchantment and the first cost the librarian's price for it. A file of another name adds offers to the profession; one of the same name as an earlier pack's replaces it. The experience per level, the number of offers per level and the restocks per day are set under `trading` in the villagers' species file in `villagers/`; a profession may set its own number of offers.
 
 **See also**
 
-[Villager](creatures.md#mob-qtcraft-villager), [Emerald](items.md#item-qtcraft-emerald), [Emerald ore](blocks.md#block-qtcraft-emerald_ore), [Block of emerald](blocks.md#block-qtcraft-emerald_block), [Composter](blocks.md#block-qtcraft-composter), [Furnace](blocks.md#block-qtcraft-furnace), [Barrel](blocks.md#block-qtcraft-barrel), [Brewing stand](blocks.md#block-qtcraft-brewing_stand)
+[Villager](creatures.md#mob-qtcraft-villager), [Emerald](items.md#item-qtcraft-emerald), [Emerald ore](blocks.md#block-qtcraft-emerald_ore), [Block of emerald](blocks.md#block-qtcraft-emerald_block), [Composter](blocks.md#block-qtcraft-composter), [Furnace](blocks.md#block-qtcraft-furnace), [Barrel](blocks.md#block-qtcraft-barrel), [Brewing stand](blocks.md#block-qtcraft-brewing_stand), [Lectern](blocks.md#block-qtcraft-lectern), [Enchanted Book](items.md#item-qtcraft-enchanted_book)
 
 ### <a id="chapter-qtcraft-archery"></a>Archery
 
@@ -597,7 +689,7 @@ Arrows fall in an arc and slow down, much faster in water. A hit deals more dama
 
 **Tipped arrows**
 
-Eight arrows around a splash potion in the crafting grid make eight tipped arrows of that potion, its long and strong kinds too. The bottle is used up. Bows and dispensers shoot them like any arrow. What a tipped arrow hits takes the arrow's damage and gets the potion's effect for an eighth of its time: a poison arrow poisons for about five and a half seconds, and instant effects like healing and harming act at once. A stuck tipped arrow gives itself back when you pick it up.
+Eight arrows around a lingering potion in the crafting grid make eight tipped arrows of that potion, its long and strong kinds too. The bottle is used up. Bows and dispensers shoot them like any arrow. What a tipped arrow hits takes the arrow's damage and gets the potion's effect for an eighth of its time: a poison arrow poisons for about five and a half seconds, and instant effects like healing and harming act at once. A stuck tipped arrow gives itself back when you pick it up.
 
 **Throwing**
 
@@ -689,9 +781,13 @@ Stand in the portal for 4 seconds to travel; in creative mode you travel at once
 
 One block in the Nether stands for 8 in the overworld. The portal looks for a nether portal near the matching point on the other side, within 128 overworld blocks (16 in the Nether), and leads there. If there is none, it builds a new frame there, on solid ground within 16 blocks if it can, else right at the point on a small floor of obsidian with room around it, also over lava or nothing. Portals you lit, used or arrived at are remembered with the world, so the way back finds the portal you came through. Until the real Nether arrives, it is a flat place of netherrack.
 
+**The end portal**
+
+The end portal is no frame you build from scratch: its twelve frames stand in the portal room of a stronghold and cannot be mined. Fill all of them with shade eyes; the ring lights with the last eye and fills its 3 by 3 middle. It takes you to the End at once, without waiting, to the platform of obsidian 100 blocks east of the middle of the End, which is built anew with room above it on every arrival. No portal is made on the other side, so the way back is a different one (see the chapter on the End).
+
 **See also**
 
-[Obsidian](blocks.md#block-qtcraft-obsidian), [Crying obsidian](blocks.md#block-qtcraft-crying_obsidian), [Flint and steel](items.md#item-qtcraft-flint_and_steel), [Fire](blocks.md#block-qtcraft-fire), [Netherrack](blocks.md#block-qtcraft-netherrack)
+[Obsidian](blocks.md#block-qtcraft-obsidian), [Crying obsidian](blocks.md#block-qtcraft-crying_obsidian), [Flint and steel](items.md#item-qtcraft-flint_and_steel), [Fire](blocks.md#block-qtcraft-fire), [Netherrack](blocks.md#block-qtcraft-netherrack), [End portal frame](blocks.md#block-qtcraft-end_portal_frame), [End portal](blocks.md#block-qtcraft-end_portal), [Shade Eye](items.md#item-qtcraft-shade_eye)
 
 ### <a id="chapter-qtcraft-death"></a>Death and respawn
 
@@ -747,6 +843,10 @@ Mining ores (coal, diamond, lapis lazuli, Signal Dust ore), killing creatures, s
 
 Experience fills the green bar above the hotbar; when it is full you reach the next level, shown by the number in the middle, with a fanfare. Each level costs more than the one before: 7 points for the first, 17 for level 5, 37 for level 15 and 112 for level 30. Levels are what traders and enchanting will ask for.
 
+**Costs at the anvil**
+
+The anvil adds up its price in levels as in the reference game. Repairing with material costs 1 level per item, each item mends a quarter of the durability. Combining two items of the same kind costs 2 levels for the repair (both durabilities plus 12 %) and, for every enchantment the right item gives, its level times its cost per level: 1 for common enchantments, 2, 4 or 8 for rarer ones; a book gives them at half that price (at least 1). Equal levels rise by one up to the highest, otherwise the higher one stays; an enchantment that does not fit the item stays away for free, one that conflicts with enchantments already on the item stays away and costs 1 for each of them. Renaming costs 1 more. Every time an item goes through an anvil its next use costs 1, 3, 7, 15 … levels more (2^n − 1, for both items). From 40 levels on the anvil says "Too expensive!" outside creative mode; renaming alone never gets that expensive.
+
 **Experience and death**
 
 When you die you drop 7 points per level as orbs, at most 100 points; the rest is lost and you start again at level 0. With the game rule keepInventory you keep your experience, and so do players in creative mode.
@@ -757,7 +857,7 @@ Operators change experience with /xp add <player> <amount> [points|levels] (a ne
 
 **See also**
 
-[Lapis lazuli ore](blocks.md#block-qtcraft-lapis_ore), [Furnace](blocks.md#block-qtcraft-furnace)
+[Lapis lazuli ore](blocks.md#block-qtcraft-lapis_ore), [Furnace](blocks.md#block-qtcraft-furnace), [Anvil](blocks.md#block-qtcraft-anvil)
 
 ### <a id="chapter-qtcraft-nether_start"></a>Starting in the Nether
 
@@ -780,6 +880,77 @@ A bed cannot be slept in where the dimension does not allow it: used in the Neth
 **See also**
 
 [Soul anchor](blocks.md#block-qtcraft-soul_anchor), [Crying obsidian](blocks.md#block-qtcraft-crying_obsidian), [Glowstone](blocks.md#block-qtcraft-glowstone), [Crimson stem](blocks.md#block-qtcraft-crimson_stem), [Warped stem](blocks.md#block-qtcraft-warped_stem), [Blackstone](blocks.md#block-qtcraft-blackstone), [Nether gold ore](blocks.md#block-qtcraft-nether_gold_ore), [Bed](blocks.md#block-qtcraft-bed)
+
+### <a id="chapter-qtcraft-enchanting"></a>Enchanting
+
+**The enchanting table**
+
+The enchanting table offers enchantments as in the reference game: use it, put a tool, weapon, piece of armour, bow, fishing rod or single book into the left slot and lapis lazuli beside it, then choose one of three offers. The more bookshelves stand one block away around the table (up to 15), the higher the offers go, up to 30 levels. You need at least the levels an offer shows; it costs 1, 2 or 3 levels and as many lapis. Each offer names one enchantment it gives, more may come with it, the more likely the higher the offer. The table offers an enchantment only for its main items (Sharpness for swords, though an anvil also puts it on an axe) and never a treasure; a book becomes an enchanted book that an anvil puts on an item. Enchanted books and items also come from chests, fishing and trades.
+
+**Enchantments for tools and loot**
+
+Some enchantments change what you get rather than how fast you get it, as in the reference game. **Silk Touch** (pickaxe, axe, shovel, hoe) makes a block drop itself: ores, glass and panes, ice, packed and blue ice, bookshelves, grass blocks, nylium, leaves, glowstone, melons, cobwebs, clay, snow, campfires and stone instead of cobblestone; mined ores then give no experience, and an infested block gives its plain block without a silverfish. A shade chest mined with Silk Touch drops the shade chest instead of 8 obsidian; its contents stay with every player as before. **Fortune** (the same tools, up to III) multiplies ore drops (on average by 1.33, 1.75 and 2.2), adds glowstone dust (at most 4), melon slices (at most 9), Signal Dust, seeds and crops and nether wart, and makes flint from gravel and saplings, sticks and apples from leaves more likely. Silk Touch and Fortune exclude each other. **Looting** (swords, up to III) adds up to one more of each common creature drop per level and 1 % more chance per level for the rare ones (an iron ingot from a zombie, a skull, a creature's weapon); it counts for blows by hand, not for arrows. **Mending** (anything that wears) is a treasure: no enchanting table offers it, it comes from chests and fishing. An experience orb you pick up first repairs a worn item with Mending in your hand or in your armour, chosen at random, by 2 durability per point; only the points left over count as experience. Mending and Infinity exclude each other. On a fishing rod, **Luck of the Sea** (up to III) shifts the catch from fish and junk to treasure (5 % at first, about 11 % at III), and **Lure** (up to III) makes a fish bite 5 seconds sooner per level. Fishing treasure is an enchanted bow, book or rod, a name tag or a saddle.
+
+**Enchantments for weapons**
+
+Swords (and at the anvil also axes) take the damage enchantments as in the reference game, only one of them: **Sharpness** adds 0.5 × level + 0.5 against everything, **Smite** 2.5 per level against the undead (zombies, skeletons, the charred and the rottusk) and **Bane of Arthropods** 2.5 per level against spiders, cave spiders, bees, silverfish and shade mites, which it also slows (Slowness IV for 1.5 s, up to 3.5 s at level V). **Knockback** (up to II) pushes as far as one sprint more per level, **Fire Aspect** (up to II) sets the creature you hit alight for 4 seconds per level unless fire does it no harm. A sword sweeps when you strike standing on the ground and not sprinting: every creature within a block of the one you hit and within 3 blocks of you takes 1 damage and a push; **Sweeping Edge** (up to III) adds 50, 67 or 75 % of the blow, and each creature's own Smite or Bane counts. Tame creatures are spared by the sweep.
+
+**Enchantments for bows**
+
+Bows take four enchantments of their own, as in the reference game. **Power** (up to V) raises the damage of every arrow by 25 % × (level + 1): 50 % at level I, 150 % at V. **Punch** (up to II) pushes what the arrow hits further, by about one and a half blows per level. **Flame** sets the arrow alight: it flies and rests burning for 100 seconds, sets the creature or player it hits on fire for 5 seconds and lights an unlit campfire or an explosive it hits. With **Infinity** a shot uses no plain arrow (one must still be in your inventory; tipped arrows are used up), and the arrow cannot be picked up again; Infinity and Mending exclude each other. Unbreaking and Mending work on bows as on tools.
+
+**Enchantments for armour**
+
+Each armour piece takes one of the four protections, as in the reference game. **Protection** gives its level in protection points against almost every hurt; **Fire Protection**, **Blast Protection** and **Projectile Protection** give 2 points per level against fire and burning, explosions or shots (**Feather Falling** on boots 3 per level against falls). All points of the worn pieces add up to at most 20, and each takes 4 % off what the armour lets through, at most 80 %. Fire protection also makes you burn 15 % shorter per level, blast protection takes 15 % per level off the push of an explosion. **Thorns** (up to III, offered for chestplates) answers a creature's blow with 1 to 4 damage with a chance of 15 % per level and costs the piece 2 durability more each time. On the helmet, **Respiration** (up to III) keeps your breath under water with a chance of 1/2, 2/3 or 3/4 each tick, and **Aqua Affinity** lets you mine with your eyes under water as fast as on land (otherwise five times slower). On boots, **Depth Strider** (up to III) moves you a third of the way from swimming to walking speed in water per level, half of it while you do not touch the ground. Three are treasures that no enchanting table offers: **Frost Walker** (boots, up to II, comes from chests) keeps magma blocks from hurting you; it excludes Depth Strider. **Soul Speed** (boots, up to III) only comes from bastion chests and from bartering: on soul sand and soul soil you walk 40 to 60 % faster instead of slower, and the boots wear with a chance of 4 % each step. **Swift Sneak** (leggings, up to III) lets you sneak at 45, 60 or 75 % of the walking speed instead of 30 %; it only comes from /enchant for now.
+
+**Curses**
+
+Two enchantments are curses: they come only from chests, never from the enchanting table. Armour with the Curse of Binding cannot be taken off until it breaks (except in creative mode). An item with the Curse of Vanishing is gone when you die instead of dropping. An anvil carries curses over like other enchantments, and a grindstone cannot take them off. Tooltips show curses in red.
+
+**The grindstone**
+
+The grindstone takes enchantments off as in the reference game. One enchanted item or book in either slot loses every enchantment but the curses; a book left without any becomes a plain book. Two items of the same kind (one in each slot) become one: both durabilities plus 5 % of the maximum, at most full, with the curses of both and no other enchantment; two items without durability must be exactly alike and both come out. Afterwards an anvil prices the item as new, apart from one use for each curse it keeps. Every enchantment that goes counts the lowest enchanting level at which the table offers it at its level (Sharpness III: 23); of that sum between half and all drops as experience orbs at the grindstone. Grinding costs nothing, and the grindstone never wears.
+
+**All enchantments**
+
+Every enchantment with its highest level, the items it goes on (at the enchanting table only the main ones, if those differ) and what it does.
+
+- **Aqua Affinity** (one level; helmets): Mining with the eyes under water is as fast as on land instead of five times slower.
+- **Bane of Arthropods** (up to V; swords, axes, at the table swords): +2.5 damage per level against spiders, cave spiders, bees, silverfish and shade mites, which it also slows (Slowness IV for 1.5 s, 0.5 s longer per level at most). Excludes Sharpness, Smite.
+- **Blast Protection** (up to IV; all armour): 2 protection points per level against explosions and 15 % less of their push per level. Excludes Fire Protection, Projectile Protection, Protection.
+- **Curse of Binding** (one level; all armour, wings): The armour stays on until it breaks (not in creative mode). Curse: never at the enchanting table, no grindstone takes it off.
+- **Curse of Vanishing** (one level; everything that wears): The item is gone when you die instead of dropping. Curse: never at the enchanting table, no grindstone takes it off.
+- **Depth Strider** (up to III; boots): A third of the way from swimming to walking speed in water per level, half of it off the ground. Excludes Frost Walker.
+- **Efficiency** (up to V; pickaxes, axes, shovels, hoes, shears, at the table pickaxes, axes, shovels, hoes): Mining speed + level² + 1 on the blocks the tool is made for.
+- **Feather Falling** (up to IV; boots): 3 protection points per level against falls.
+- **Fire Aspect** (up to II; swords): Sets the creature hit alight for 4 s per level.
+- **Fire Protection** (up to IV; all armour): 2 protection points per level against fire and burning, and 15 % shorter burning per level. Excludes Blast Protection, Projectile Protection, Protection.
+- **Flame** (one level; bows): Arrows fly burning, set what they hit on fire for 5 s and light campfires and explosives.
+- **Fortune** (up to III; pickaxes, axes, shovels, hoes): More drops from ores, glowstone, melons and plants, rarer finds from gravel and leaves more often. Excludes Silk Touch.
+- **Frost Walker** (up to II; boots): Magma blocks do not hurt. Treasure: never at the enchanting table. Excludes Depth Strider.
+- **Infinity** (one level; bows): A shot uses no plain arrow while one is in the inventory; the arrow cannot be picked up. Excludes Mending.
+- **Knockback** (up to II; swords): A blow pushes as far as one sprint more per level.
+- **Looting** (up to III; swords): Up to one more of each common creature drop per level, 1 % more chance per level for the rare ones.
+- **Luck of the Sea** (up to III; fishing rods): Shifts the catch towards treasure.
+- **Lure** (up to III; fishing rods): A fish bites 5 s sooner per level.
+- **Mending** (one level; everything that wears): Collected experience repairs the item, 2 durability per point. Treasure: never at the enchanting table. Excludes Infinity.
+- **Power** (up to V; bows): +25 % × (level + 1) arrow damage.
+- **Projectile Protection** (up to IV; all armour): 2 protection points per level against shots. Excludes Blast Protection, Fire Protection, Protection.
+- **Protection** (up to IV; all armour): 1 protection point per level against almost every hurt. Excludes Blast Protection, Fire Protection, Projectile Protection.
+- **Punch** (up to II; bows): The arrow pushes what it hits about one and a half blows further per level.
+- **Respiration** (up to III; helmets): Keeps the breath under water each tick with chance level / (level + 1).
+- **Sharpness** (up to V; swords, axes, at the table swords): +0.5 × level + 0.5 damage against everything. Excludes Bane of Arthropods, Smite.
+- **Silk Touch** (one level; pickaxes, axes, shovels, hoes): A mined block drops itself instead of its drops. Excludes Fortune.
+- **Smite** (up to V; swords, axes, at the table swords): +2.5 damage per level against the undead. Excludes Bane of Arthropods, Sharpness.
+- **Soul Speed** (up to III; boots): Faster instead of slower on soul sand and soul soil, at wear of the boots. Treasure: never at the enchanting table. Only from the chests and trades that name it.
+- **Sweeping Edge** (up to III; swords): A sweep deals level / (level + 1) of the blow to the creatures around the target.
+- **Swift Sneak** (up to III; leggings): Sneaking at 30 % + 15 % per level of the walking speed. Treasure: never at the enchanting table. Only from the chests and trades that name it.
+- **Thorns** (up to III; all armour, at the table chestplates): Answers a creature's blow with 1 to 4 damage with chance 15 % per level, at 2 more durability.
+- **Unbreaking** (up to III; everything that wears): A use wears the item only with chance 1 / (level + 1); armour 60 % + 40 % / (level + 1).
+
+**See also**
+
+[Enchanting Table](blocks.md#block-qtcraft-enchanting_table), [Bookshelf](blocks.md#block-qtcraft-bookshelf), [Lapis lazuli](items.md#item-qtcraft-lapis_lazuli), [Enchanted Book](items.md#item-qtcraft-enchanted_book), [Anvil](blocks.md#block-qtcraft-anvil), [Grindstone](blocks.md#block-qtcraft-grindstone)
 
 ### <a id="chapter-qtcraft-netherite"></a>Netherite
 
@@ -847,6 +1018,88 @@ A beacon shines only with **open sky** above: glass and other clear blocks let t
 
 [Beacon](blocks.md#block-qtcraft-beacon), [Nether Star](items.md#item-qtcraft-nether_star), [Block of iron](blocks.md#block-qtcraft-iron_block), [Block of gold](blocks.md#block-qtcraft-gold_block), [Block of emerald](blocks.md#block-qtcraft-emerald_block), [Block of diamond](blocks.md#block-qtcraft-diamond_block), [Block of netherite](blocks.md#block-qtcraft-netherite_block)
 
+### <a id="chapter-qtcraft-end"></a>The End
+
+**Islands in the void**
+
+The End is a dark void with islands of end stone floating in it. There is no sun, no moon, no weather and no time of day; a dark sky with a faint pattern hangs over everything. Below the islands there is nothing: whoever falls off drops into the void and takes damage until they die. Beds explode here, and compasses and clocks only spin. The main island lies around the middle of the dimension and is about 180 blocks across.
+
+**Arrival**
+
+Every traveller arrives on a small platform of obsidian 100 blocks east of the middle, at height 48, off the edge of the main island. It is built anew on each arrival, and the room above it is cleared, so nobody arrives inside a wall. From there you build or climb your way over to the island.
+
+**The way there**
+
+Every stronghold hides a portal room with twelve end portal frames round a pool of lava; each frame holds an eye already with a chance of one in ten. Craft shade eyes from shade pearls and ember dust and throw them in the overworld: each one flies about 12 blocks towards the nearest stronghold, so following them leads you there; over the stronghold they sink into the ground. Put an eye into every empty frame (use it on the frame). With the twelfth eye the inside of the ring fills with the end portal, provided all frames face into the ring as they do in a stronghold. Step in to reach the End.
+
+**The obsidian pillars**
+
+Ten pillars of obsidian stand on a circle of radius 42 around the middle of the main island, from the bottom of the world up to heights between 76 and 103; which pillar is how tall and how thick follows the seed of the world. On the top of each one stands a block of bedrock, the place of an end crystal. Two of the lower pillars carry a cage of iron bars around their top.
+
+**The outer islands**
+
+Around the main island lies an empty ring of void about a thousand blocks wide. Beyond it, as far as the End goes, the outer islands float: large islands of end stone, often well over a hundred blocks across, with gently rolling tops at heights of about 56 to 70, sides that bulge and slope, steep in places, and undersides that narrow downwards like a bowl to about height 10 in their middles. Their broad middles are the *End Highlands*, their slopes the *End Midlands* and their bare edges the *End Barrens*. In the void between them, the *Small End Islands*, small floating islands of a few blocks hang at heights of 55 to 70, about one in every fourteen chunks. Shadewalkers appear on all of them. Every seed has its own islands; the map of a new world shows them when you switch it to the End and zoom out, and `/locatebiome end_highlands` names the nearest highlands.
+
+**Chorus plants**
+
+On the End Highlands, the broad middles of the outer islands, chorus plants grow in forests of up to four plants a chunk: violet stems that branch out up to seven blocks from where they stand, with a dead flower at the end of each branch. A chorus flower planted on end stone grows a whole plant by itself with random ticks; it climbs while the stems below it are short, then branches out to the sides, each new flower a stage older, and dies at the fifth stage. Every part needs the part below it or a stem beside it that stands: break the stem at the bottom and the whole plant falls. Stems drop chorus fruit, which teleports whoever eats it a few blocks away; flowers drop themselves.
+
+**Purpur and end rods**
+
+Smelted chorus fruit pops. Four popped fruits make four purpur blocks, and from those come purpur slabs, stairs and pillars. End stone gives end stone bricks, which make slabs, stairs and walls. An end rod, an ember rod over a popped fruit, is a slim light source as bright as a torch that points away from the block it stands on.
+
+**End cities**
+
+On the highlands and midlands of the outer islands stand end cities, at most one in every square of 320 blocks, and only where the end stone lies at least 60 blocks high. A city grows from a house of three floors: a tower rises from its roof, and from the towers bridges lead over the void to further houses with towers of their own, or a broad tower with more bridges crowns a tower. Everything is built of purpur, end stone bricks and magenta glass, lit by end rods; ladders run up inside the towers. The crowns of the broad towers and the third floors of the houses hold two chests each with diamonds, iron, gold, emeralds, a saddle and enchanted iron and diamond gear. Shellwards keep watch in the crowns of the towers and the broad towers and in the third floors. `/locate end_city` names the nearest city.
+
+**End ships**
+
+Some end cities have a ship: at the end of a bridge, about seventy blocks out over the void, floats a purpur galleon with a curved hull, a raised stern castle and three masts whose yards are end rods; a city has one ship at most. A dragon head sits on the forecastle behind the bowsprit. A hatch with a ladder in the deck leads down into the hold, where a brewing stand keeps two strong potions of healing. The cabin in the stern castle holds two chests with the treasure of the cities, and a shellward keeps watch there and on the forecastle. The bow cabin, through a door at the front of the hold, holds the prize: a pair of shade wings in an item frame. Every ship has exactly one pair, also in multiplayer; whoever takes them first has them, and they do not come back. Hit the frame to take the wings out.
+
+**The exit portal**
+
+In the middle of the main island stands a basin of bedrock with a column and four torches in its centre: the exit portal. It stays empty while the guardian of the End lives. When the shade dragon dies, the basin fills with the end portal, and the first time the dragon falls a shade egg appears on top of the column.
+
+**The way back**
+
+Until the guardian of the End is beaten, the only way home is to die: you respawn at your soul anchor or at the world spawn and leave your belongings behind in the End, so plan your first trip so that you can afford that. Once the shade dragon is dead, the exit portal in the middle of the main island takes you home with all you carry: to your soul anchor, without using one of its charges, or to the world spawn. Stepping in, you leave the End for the credits, which roll the first time (skip them with Esc or the button); nothing can hurt you meanwhile, and you arrive home when they end.
+
+**Calling the dragon back**
+
+Once the shade dragon is beaten, it can be fought again. Set a shade crystal on the middle of each of the four edges of the open exit portal, on its rim of bedrock. With the fourth the portal closes and the crystals turn their beams to the sky over it; one after the other the ten pillars burst and rise again with a crystal on top that nothing can hurt until the dragon is back. After about thirty seconds the four crystals on the portal burst and the dragon comes. If you break one of the four before that, the call breaks off and the portal opens again; the pillars already rebuilt stay. A dragon called back leaves no egg and gives 500 experience, but every victory opens another end gateway.
+
+**End gateways**
+
+Each victory over the shade dragon opens an end gateway on a ring 96 blocks round the exit portal, at height 75, in an order of its own for every world, up to twenty. Go into one, or throw a shade pearl through it, and you come out on the outer islands, about a thousand blocks out in the same direction; a second gateway there, ten blocks above the highest ground, leads back. Where it finds no land it builds a small island of end stone to stand on. After a trip you wait 15 seconds before a gateway takes you again.
+
+**Shadewalkers**
+
+Shadewalkers are at home in the End and appear on its islands in great numbers, wherever no torch shines. They leave you alone as long as you do not look them in the face.
+
+**Shellwards and mites**
+
+Shellwards sit in their shells on the blocks of the End and do not move. Shut, they take little damage and arrows bounce off; they open to look out now and then and fully when they see you, and then they shoot slow sparks that follow you around corners. A spark hurts and makes you levitate for ten seconds: you rise about a block a second and fall when it ends, so fight them near the ground or with a potion of slow falling at hand. A shellward hurt below half its health may teleport a few blocks away. Half of them drop their shell. Shade mites come out of thrown shade pearls, one in twenty, live two minutes and drop void dust; shadewalkers chase them.
+
+**Shell boxes**
+
+Two shellward shells above and below a chest make a shell box with 27 slots. Break it and everything stays inside: it drops as a single item that you can carry, put in a chest and place again elsewhere. It opens only where it stands. Neither a shell box nor a backpack fits into a shell box, and no shell box fits into a backpack. Craft a shell box with a dye to give it one of 16 colours; a filled one keeps its contents.
+
+**Shade chests**
+
+Eight obsidian around a shade eye make a shade chest. It holds 27 slots that belong to you alone: every shade chest of the world, in the Overworld, the Nether or the End, opens onto the same slots for you, and another player at the same chest sees his own. Breaking the chest gives eight obsidian and leaves your items where they are, waiting in your next shade chest. Hoppers cannot take from it or fill it. Shell boxes and backpacks fit into it like into any chest.
+
+**Shade wings**
+
+Shade wings are worn in the chest slot instead of a chestplate and give no armour. Jump off something high, and while you fall press jump again: the wings spread and you glide. Where you look steers the flight. Looking down you dive and gather speed, looking up you climb and lose it again; level, you sink slowly and glide far. The glide ends when you land or fall into water; a ladder does not stop it. Fly into a wall at speed and the blow hurts you, the harder the faster you were; a steep dive into the ground hurts like a fall, a gentle landing does not. While you glide the wings wear by one point a second; with one point left they no longer spread, but they do not break. Mend them at an anvil with void membranes, each one gives back a quarter. Others see you lying in the air with the wings spread; if you wear a cape, the wings take on its look and the cape itself is hidden.
+
+**Firework rockets**
+
+Paper and one to three gunpowder make three firework rockets; more gunpowder burns longer (flight 1 to 3). Fire one with the use button while you glide and it pushes you along where you look, for about 1.25, 1.75 or 2.25 seconds, up to about 30 blocks a second. On the ground a rocket does nothing yet.
+
+**See also**
+
+[End Stone](blocks.md#block-qtcraft-end_stone), [Obsidian](blocks.md#block-qtcraft-obsidian), [Bedrock](blocks.md#block-qtcraft-bedrock), [Iron bars](blocks.md#block-qtcraft-iron_bars), [Shade Eye](items.md#item-qtcraft-shade_eye), [End portal frame](blocks.md#block-qtcraft-end_portal_frame), [End portal](blocks.md#block-qtcraft-end_portal), [Shade Crystal](items.md#item-qtcraft-shade_crystal), [End gateway](blocks.md#block-qtcraft-end_gateway), [Shade Egg](blocks.md#block-qtcraft-shade_egg), [Shell box](blocks.md#block-qtcraft-shell_box), [Shellward Shell](items.md#item-qtcraft-shellward_shell), [Void Membrane](items.md#item-qtcraft-void_membrane), [Shade chest](blocks.md#block-qtcraft-shade_chest), [Shade Wings](tools.md#item-qtcraft-shade_wings), [Firework Rocket (Flight 1)](items.md#item-qtcraft-firework_rocket), [Firework Rocket (Flight 2)](items.md#item-qtcraft-firework_rocket_2), [Firework Rocket (Flight 3)](items.md#item-qtcraft-firework_rocket_3), [Chorus plant](blocks.md#block-qtcraft-chorus_plant), [Chorus flower](blocks.md#block-qtcraft-chorus_flower), [Chorus fruit](food.md#item-qtcraft-chorus_fruit), [Popped Chorus Fruit](items.md#item-qtcraft-popped_chorus_fruit), [Purpur block](blocks.md#block-qtcraft-purpur_block), [Purpur pillar](blocks.md#block-qtcraft-purpur_pillar), [End stone bricks](blocks.md#block-qtcraft-end_stone_bricks), [End rod](blocks.md#block-qtcraft-end_rod), [Dragon Head](blocks.md#block-qtcraft-dragon_head), [Item frame](items.md#item-qtcraft-item_frame)
+
 ### <a id="chapter-qtcraft-creatures"></a>Creatures
 
 **Where creatures appear**
@@ -893,6 +1146,10 @@ Use an empty bucket on a grown cow to milk it. Drinking the milk with the use bu
 
 Squids live in rivers, lakes and seas below the sea level, in groups of up to four. They swim in pushes: the tentacles close, the squid shoots forwards and glides on with its tentacles spread until the next push, its top always leading the way. A hurt squid leaves a dark cloud of ink and flees in quick pushes; it never attacks. Like fish, squids only live in water and suffocate on land after 15 seconds; they share the spawn limit of the fish. A squid drops one to three ink sacs, and an ink sac makes black dye like a coal chunk does.
 
+**Glow squids**
+
+Glow squids live in water in complete darkness far below the sea level, in groups of up to four. They swim like squids and glow as they go, but light nothing around them. A glow squid drops one to three glow ink sacs: used on a sign, glow ink makes its text shine in the dark; with an item frame it makes a glow item frame.
+
 **Wolves, dogs and cats**
 
 Wolves roam forests, taiga and tundra in packs: strike one, and every wolf of the pack nearby chases you. Feed a wolf bones to tame it; each bone works with a chance of one in three, and the tamed wolf becomes your dog with a red collar. Cats live in villages and are tamed the same way with raw cod. A pet belongs to you, not to your character on one login: it stays yours when you leave and waits, standing or sitting, until you come back. Use your pet with an empty hand or any other item to make it sit or stand up. A pet that does not sit follows you when you walk away and, when you are farther than 12 m, teleports next to you, but only onto safe ground in loaded chunks. A dog fights what hurts you and what you hit, never you and never your other pets. Meat heals a dog, fish a cat; a dye colours a dog's collar. Ocelots are shy and run from anyone who comes close, unless you hold raw cod and sneak up slowly.
@@ -901,9 +1158,13 @@ Wolves roam forests, taiga and tundra in packs: strike one, and every wolf of th
 
 Monsters share one cap: the world holds at most 70 of them for every 289 loaded chunks within 8 chunks of a player, so players far apart each bring their own share and players close together share one, and a monster only appears where a player nearby has fewer than 70 around. Near each player there are at most 6 peaceful and 10 ambient creatures. Monsters and ambient creatures vanish as soon as every player is farther than 128 m away; once no player has come within 32 m of one for 30 s, it vanishes by chance, after 40 s more on average. Peaceful animals stay: about one in ten new chunks brings a group of them, they wait while their area is not loaded and are saved with the world. New ones only appear near you while no animal is around. Hostile creatures only go after players they see, and follow one they lost sight of for a few seconds. Many creatures in one block cell think less to save work: from 8 on only now and then and without looking for a way, from 24 on not at all; they still fall, are pushed apart and strike a player right next to them.
 
+**Goats**
+
+Goats live on snowy slopes and the jagged and icy peaks, in groups of up to three. Now and then a goat leaps far, up to five blocks across and up or down, to a place where it can stand. Every half minute to five minutes it lowers its head at the nearest player or creature of another kind four to seven blocks away, waits a second and charges: a hit deals two points of damage (one from a kid) and throws the target far back. A goat that charges into stone, ore, packed ice or a log breaks off one of its two horns. A goat horn sounds far over the mountains with the use button and rests seven seconds before it sounds again. Goats are milked with a bucket like cows, fall in love with wheat, and one in fifty is a screaming goat, which rams much more often and breeds with the others.
+
 **See also**
 
-[Zombie](creatures.md#mob-qtcraft-zombie), [Skeleton](creatures.md#mob-qtcraft-skeleton), [Shadewalker](creatures.md#mob-qtcraft-shadewalker), [Husk](creatures.md#mob-qtcraft-husk), [Stray](creatures.md#mob-qtcraft-stray), [Drowned](creatures.md#mob-qtcraft-drowned), [Slime](creatures.md#mob-qtcraft-slime), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Firefly](creatures.md#mob-qtcraft-firefly), [Wolf](creatures.md#mob-qtcraft-wolf), [Dog](creatures.md#mob-qtcraft-dog), [Cat](creatures.md#mob-qtcraft-cat), [Ocelot](creatures.md#mob-qtcraft-ocelot), [Spider](creatures.md#mob-qtcraft-spider), [Cave spider](creatures.md#mob-qtcraft-cave_spider), [Silverfish](creatures.md#mob-qtcraft-silverfish), [Infested stone](blocks.md#block-qtcraft-infested_stone), [Chicken](creatures.md#mob-qtcraft-chicken), [Egg](items.md#item-qtcraft-egg), [Cow](creatures.md#mob-qtcraft-cow), [Milk bucket](items.md#item-qtcraft-milk_bucket), [Cod](creatures.md#mob-qtcraft-cod), [Salmon](creatures.md#mob-qtcraft-salmon), [Bucket of cod](items.md#item-qtcraft-cod_bucket), [Squid](creatures.md#mob-qtcraft-squid), [Ink sac](items.md#item-qtcraft-ink_sac), [Kjut](creatures.md#mob-qtcraft-kjut), [Little Kjut](creatures.md#mob-qtcraft-kjut_child), [Spark gel](items.md#item-qtcraft-spark_gel), [Gunpowder](items.md#item-qtcraft-gunpowder), [Rottusk](creatures.md#mob-qtcraft-rottusk), [Tuskling](creatures.md#mob-qtcraft-tuskling), [Tuskling Bruiser](creatures.md#mob-qtcraft-tuskling_bruiser), [Bristleboar](creatures.md#mob-qtcraft-bristleboar), [Magma Slime](creatures.md#mob-qtcraft-magma_slime), [Little Magma Slime](creatures.md#mob-qtcraft-magma_slime_small), [Wailer](creatures.md#mob-qtcraft-wailer), [Lava Wader](creatures.md#mob-qtcraft-lava_wader), [Ember Wraith](creatures.md#mob-qtcraft-ember_wraith), [Charred Skeleton](creatures.md#mob-qtcraft-charred_skeleton), [Magma Cream](items.md#item-qtcraft-magma_cream), [Wailer Tear](items.md#item-qtcraft-wailer_tear), [Fireball](items.md#item-qtcraft-fireball), [Ember Rod](items.md#item-qtcraft-ember_rod), [Ember Dust](items.md#item-qtcraft-ember_dust), [Charred Skull](blocks.md#block-qtcraft-charred_skull), [Saddle](items.md#item-qtcraft-saddle), [Fungus on a Stick](items.md#item-qtcraft-fungus_on_a_stick)
+[Zombie](creatures.md#mob-qtcraft-zombie), [Skeleton](creatures.md#mob-qtcraft-skeleton), [Shadewalker](creatures.md#mob-qtcraft-shadewalker), [Husk](creatures.md#mob-qtcraft-husk), [Stray](creatures.md#mob-qtcraft-stray), [Drowned](creatures.md#mob-qtcraft-drowned), [Slime](creatures.md#mob-qtcraft-slime), [Pig](creatures.md#mob-qtcraft-pig), [Sheep](creatures.md#mob-qtcraft-sheep), [Firefly](creatures.md#mob-qtcraft-firefly), [Wolf](creatures.md#mob-qtcraft-wolf), [Dog](creatures.md#mob-qtcraft-dog), [Cat](creatures.md#mob-qtcraft-cat), [Ocelot](creatures.md#mob-qtcraft-ocelot), [Spider](creatures.md#mob-qtcraft-spider), [Cave spider](creatures.md#mob-qtcraft-cave_spider), [Silverfish](creatures.md#mob-qtcraft-silverfish), [Infested stone](blocks.md#block-qtcraft-infested_stone), [Chicken](creatures.md#mob-qtcraft-chicken), [Egg](items.md#item-qtcraft-egg), [Cow](creatures.md#mob-qtcraft-cow), [Milk bucket](items.md#item-qtcraft-milk_bucket), [Cod](creatures.md#mob-qtcraft-cod), [Salmon](creatures.md#mob-qtcraft-salmon), [Bucket of cod](items.md#item-qtcraft-cod_bucket), [Squid](creatures.md#mob-qtcraft-squid), [Ink sac](items.md#item-qtcraft-ink_sac), [Glow squid](creatures.md#mob-qtcraft-glow_squid), [Glow ink sac](items.md#item-qtcraft-glow_ink_sac), [Glow item frame](items.md#item-qtcraft-glow_item_frame), [Kjut](creatures.md#mob-qtcraft-kjut), [Little Kjut](creatures.md#mob-qtcraft-kjut_child), [Spark gel](items.md#item-qtcraft-spark_gel), [Gunpowder](items.md#item-qtcraft-gunpowder), [Rottusk](creatures.md#mob-qtcraft-rottusk), [Tuskling](creatures.md#mob-qtcraft-tuskling), [Tuskling Bruiser](creatures.md#mob-qtcraft-tuskling_bruiser), [Bristleboar](creatures.md#mob-qtcraft-bristleboar), [Magma Slime](creatures.md#mob-qtcraft-magma_slime), [Little Magma Slime](creatures.md#mob-qtcraft-magma_slime_small), [Wailer](creatures.md#mob-qtcraft-wailer), [Lava Wader](creatures.md#mob-qtcraft-lava_wader), [Ember Wraith](creatures.md#mob-qtcraft-ember_wraith), [Charred Skeleton](creatures.md#mob-qtcraft-charred_skeleton), [Magma Cream](items.md#item-qtcraft-magma_cream), [Wailer Tear](items.md#item-qtcraft-wailer_tear), [Fireball](items.md#item-qtcraft-fireball), [Ember Rod](items.md#item-qtcraft-ember_rod), [Ember Dust](items.md#item-qtcraft-ember_dust), [Charred Skull](blocks.md#block-qtcraft-charred_skull), [Saddle](items.md#item-qtcraft-saddle), [Fungus on a Stick](items.md#item-qtcraft-fungus_on_a_stick), [Goat](creatures.md#mob-qtcraft-goat), [Screaming goat](creatures.md#mob-qtcraft-screaming_goat), [Goat horn](items.md#item-qtcraft-goat_horn)
 
 ### <a id="chapter-qtcraft-world"></a>The world
 
@@ -927,6 +1188,10 @@ Ice, packed ice and blue ice are slippery. On them you speed up slowly and keep 
 
 Abandoned mine shafts lie deep underground: long corridors of wooden supports with many branches and crossings, reaching up to some 70 blocks from a central room, on two to four levels joined by staircases. Some corridors carry rails, and now and then a chest minecart with loot stands on them. Where a corridor crosses a cave, it runs on a plank bridge held up by pillars. Cobwebs hang in the corners, thickest around the spawners of cave spiders. Dead ends sometimes lead to a storeroom. Some mine shafts come up to the surface: look for a small wooden headframe with a ladder going down, or a timbered tunnel sloping into a hillside, sometimes with rails, most often in the mountains.
 
+**Strongholds**
+
+Deep underground, far from the place where the world began, lie strongholds: mazes of stone bricks, many of them cracked or overgrown with moss. The first three lie between about 1,300 and 2,800 blocks from the middle of the world, more of them on rings further out, 128 in all. You enter one by digging down to its spiral staircase or by breaking into a corridor from a cave. Corridors, turns and stairs lead to crossings, some with a pillar, a fountain or a store room with a wooden gallery and a chest, to halls with prison cells behind iron bars, and to libraries of one or two storeys, full of bookshelves and cobwebs, with chests of books and paper. Doorways are open or closed by wooden doors, bars or iron doors with buttons beside them. Some bricks in the walls are infested: breaking one lets out a silverfish. Each stronghold has one portal room: steps lead up past a silverfish spawner to a platform over lava, where twelve end portal frames stand round a pool, now and then one of them with an eye in it. The frames cannot be broken in survival. /locate stronghold names the nearest one. Only worlds of generator version 4 and newer have strongholds; an older world gets them through a generator switch.
+
 **Desert temples and sand golems**
 
 Desert temples stand alone in the desert, and some desert villages are built around one. Steps lead up to the entrance between two towers; ladders in the towers climb to the galleries above the colonnades at the sides and on to the roof. The hall under the dome has a pattern of orange and blue terracotta in its floor. Below the pattern lies a hidden chamber: four chests hold gold, emeralds and now and then diamonds, but the pressure plate in the middle of its floor sets off the explosives beneath it, so dig down beside it rather than falling onto it; a monster that appears in the dark chamber can set it off as well. A ladder at the back of the hall leads down into the dark cellar, guarded by a sand golem. It attacks whoever comes within a few blocks of its cellar and returns there. A sand golem that touches a water source block crumbles into four blocks of sand and a carved sandstone head; a block without room drops as an item (with the game rule mobGriefing off the whole build drops as items). Its arms fall as sand and can fill the water they land in. While fewer golems guard the cellar than it holds (one), a new one appears in the cellar after 120 s (in a cellar seen for the first time since the world was loaded, after 60 s), as long as the cellar is dark (block light at most 7), no player is closer than 12 blocks and one is within 48 blocks. A sand farm: dig holes one block deep into the cellar floor, pour water into them, keep the cellar dark and wait a little away from it; a new golem appears on the dry floor beside the water and crumbles at once (a cellar full of water stays empty). Its arms stand beside its middle, left and right of where it looks, and fall to the floor: a hole right beside its feet fills with sand. Place the holes diagonally next to the golem's spot (it touches them, its arms miss them) or keep the falling sand off them with a block. That gives at most 120 blocks of sand and 30 heads per hour and temple. The sand fills the cellar until you dig it out.
@@ -949,7 +1214,7 @@ Old stone towers stand on the coasts, on low land with the open sea close by. A 
 
 **See also**
 
-[Water](liquids.md#block-qtcraft-water), [Lava](liquids.md#block-qtcraft-lava), [Bucket](items.md#item-qtcraft-bucket), [Obsidian](blocks.md#block-qtcraft-obsidian), [Ice](blocks.md#block-qtcraft-ice), [Blue ice](blocks.md#block-qtcraft-blue_ice), [Monster spawner](blocks.md#block-qtcraft-spawner), [Cobweb](blocks.md#block-qtcraft-cobweb), [Minecart with Chest](items.md#item-qtcraft-chest_minecart), [Rail](blocks.md#block-qtcraft-rail), [Sand](blocks.md#block-qtcraft-sand), [Carved sandstone](blocks.md#block-qtcraft-carved_sandstone), [Vines](blocks.md#block-qtcraft-vines), [Cauldron](blocks.md#block-qtcraft-cauldron), [Flower pot](blocks.md#block-qtcraft-flower_pot), [Signal Dispenser](blocks.md#block-qtcraft-signal_dispenser), [Crying obsidian](blocks.md#block-qtcraft-crying_obsidian), [Explosive](blocks.md#block-qtcraft-explosive), [Stone pressure plate](blocks.md#block-qtcraft-stone_pressure_plate), [Compass](items.md#item-qtcraft-compass), [Clock](items.md#item-qtcraft-clock)
+[Water](liquids.md#block-qtcraft-water), [Lava](liquids.md#block-qtcraft-lava), [Bucket](items.md#item-qtcraft-bucket), [Obsidian](blocks.md#block-qtcraft-obsidian), [Ice](blocks.md#block-qtcraft-ice), [Blue ice](blocks.md#block-qtcraft-blue_ice), [Monster spawner](blocks.md#block-qtcraft-spawner), [Cobweb](blocks.md#block-qtcraft-cobweb), [Minecart with Chest](items.md#item-qtcraft-chest_minecart), [Rail](blocks.md#block-qtcraft-rail), [Sand](blocks.md#block-qtcraft-sand), [Carved sandstone](blocks.md#block-qtcraft-carved_sandstone), [Vines](blocks.md#block-qtcraft-vines), [Cauldron](blocks.md#block-qtcraft-cauldron), [Flower pot](blocks.md#block-qtcraft-flower_pot), [Signal Dispenser](blocks.md#block-qtcraft-signal_dispenser), [Crying obsidian](blocks.md#block-qtcraft-crying_obsidian), [Explosive](blocks.md#block-qtcraft-explosive), [Stone pressure plate](blocks.md#block-qtcraft-stone_pressure_plate), [Compass](items.md#item-qtcraft-compass), [Clock](items.md#item-qtcraft-clock), [End portal frame](blocks.md#block-qtcraft-end_portal_frame)
 
 ### <a id="chapter-qtcraft-maps"></a>Maps
 
@@ -1087,7 +1352,7 @@ Most commands are for **operators**. In single player you are always an operator
 
 - `/list`: who is online
 - `/locatebiome <biome>`: where the nearest place of a biome is
-- `/locate <structure>`: where the nearest village (`village`), mine shaft (`mineshaft`, with its way in from the surface), dungeon (`dungeon`), coastal tower (`coastal_tower`) or surface structure (`desert_temple`, `witch_hut` …) is (operators; `/help locate` names them all); `/village [<x> <z>]`: its state as JSON, with beds and workstations
+- `/locate <structure>`: where the nearest village (`village`), mine shaft (`mineshaft`, with its way in from the surface), dungeon (`dungeon`), coastal tower (`coastal_tower`), stronghold (`stronghold`) or surface structure (`desert_temple`, `witch_hut` …) is (operators; `/help locate` names them all); `/village [<x> <z>]`: its state as JSON, with beds and workstations
 - `/kick <player> [reason]`: disconnect a player (he may come back)
 - `/ban <player> [reason]`, `/unban <player>`, `/banlist`: keep a name out of this world
 - `/whitelist on|off|list|add <player>|remove <player>`: with the whitelist on, only listed players and operators join; a ban holds for operators too
@@ -1119,14 +1384,16 @@ Operators, bans and the whitelist are saved with the world. The host of a world 
 - `/tick query`: rate, measured rate, freezing and the time per tick phase
 Rate and freezing are not saved; a world always opens normally.
 - `/forceload add <x> <z> [<x2> <z2>]`, `/forceload remove <x> <z> [<x2> <z2>]|all`, `/forceload query [<x> <z>]`: keeps chunks loaded although no player is near them (block coordinates of a chunk or of the corners of an area, at most 256 chunks at once and `forcedChunks` in the world), lets them go or lists them; circuits connected to a forced chunk stay loaded with it
+- `/flight start <track> [<seconds>]`, `/flight stop`, `/flight`: flies yourself along a camera flight of the content, or holds you at that many seconds of it; `/flight` lists the tracks. It needs a game mode that flies and the dimension of the track; the time of day and the weather of the track hold during the flight, and the world gets its own back afterwards. Death, another game mode or dimension and leaving end it.
 
 **Items, creatures and armour**
 
 - `/give <item> [count]`, `/spawnitem <item> [count]`
 - `/summon <creature> [count] [noai]` (at most 64 awake summoned creatures, server limit `summonLimit`; creatures of the world do not count), `/kill`, `/heal`, `/feed [points]`
-- `/mob <nearest|looking|id> noai <on|off>` takes a creature's mind away or gives it back, like `noai` in `/summon`: without a mind it neither walks, swims, attacks nor teleports and changes no block, but it still falls, is pushed and takes damage; it stays with the world.
+- `/mob <nearest|looking|id|creature> noai <on|off>` takes a creature's mind away or gives it back, like `noai` in `/summon`: without a mind it neither walks, swims, attacks nor teleports and changes no block, but it still falls, is pushed and takes damage; it stays with the world. `/mob <nearest|looking|id|creature> kill` kills it without loot. A kind of creature (`shade_dragon`) picks the nearest one of it at any distance.
 - `/equip <set|armour|clear>` puts on armour (`/equip iron`)
-- `/summon armor_stand [property=value …]` and `/armorstand <nearest|looking|id> <property> [values]` place and change armour stands. Properties: `pose <head|body|left_arm|right_arm|left_leg|right_leg> <x> <y> <z>` (degrees), `rotation <degrees>`, `arms`, `plate`, `small`, `showname` with `true|false`, `name [text]`, `equip <set|item>`, `cape <cape|none>`, `clear`, `reset`; `info` lists them. Stand ids are only valid until the world is loaded again; scripts use `nearest` or `looking`. In `/summon` values follow `=` separated by commas: `/summon armor_stand equip=iron pose=right_arm,90,0,0 small`.
+- `/enchant <enchantment> [level]` enchants the item in your hand (`/enchant sharpness 5`) up to the enchantment's highest level, if it fits the item and is neither on it already nor conflicts with one that is; an enchanted book takes any
+- `/summon armor_stand [property=value …]` and `/armorstand <nearest|looking|id> <property> [values]` place and change armour stands. Properties: `pose <head|body|left_arm|right_arm|left_leg|right_leg> <x> <y> <z>` (degrees), `rotation <degrees>`, `arms`, `plate`, `small`, `showname` with `true|false`, `name [text]`, `equip <set|item>`, `enchant <enchantment> <level>` (enchants the held item), `cape <cape|none>`, `clear`, `reset`; `info` lists them. Stand ids are only valid until the world is loaded again; scripts use `nearest` or `looking`. In `/summon` values follow `=` separated by commas: `/summon armor_stand equip=iron pose=right_arm,90,0,0 small`.
 
 **Commands from mods**
 

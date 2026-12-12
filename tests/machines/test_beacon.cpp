@@ -9,7 +9,7 @@
 #include "fixtures/QcTestUtil.h"
 #include "machines/QcEnchantingFixture.h"
 #include "server/machines/QcBeacons.h"
-#include "server/storage/QcBlockEntityCodec.h"
+#include "server/records/QcBlockEntityCodec.h"
 #include "server/storage/QcLoadWarnings.h"
 
 #include <QHash>

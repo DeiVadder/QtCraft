@@ -1,0 +1,15 @@
+{
+    "name": "fortune",
+    "effect": "fortune",
+    "maxLevel": 3,
+    "weight": 2,
+    "items": [
+        "digger"
+    ],
+    "conflicts": [
+        "silk_touch"
+    ],
+    "minPower": 15,
+    "powerPerLevel": 9,
+    "powerSpread": 50
+}

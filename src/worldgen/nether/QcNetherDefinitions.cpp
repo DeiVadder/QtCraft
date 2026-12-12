@@ -199,7 +199,12 @@ QcNetherDefinitions::QcNetherDefinitions(const QcContentRegistry &content, quint
     for (const QcNetherSettings::Pillar &pillar : std::as_const(settings.pillars)) {
         warnings.append(unknownBiomes(pillar.biomes, biomes, u"The pillar of %1"_s.arg(pillar.block)));
         const quint64 own = qcMixSeed(seed, qcNameSalt(pillar.block) + 6);
-        pillars.append({QcNoise(own), blocks.of(pillar.block, filler), pillar.biomes, pillar.scale, pillar.threshold, pillar.height, own + 1});
+        pillars.append({QcNoise(own), blocks.of(pillar.block, filler), pillar.biomes, pillar.scale, pillar.threshold, pillar.height, pillar.lastVersion, own + 1});
+    }
+    for (const QcNetherSettings::Columns &kind : std::as_const(settings.columns)) {
+        warnings.append(unknownBiomes(kind.biomes, biomes, u"The columns of %1"_s.arg(kind.block)));
+        const quint64 own = qcMixSeed(seed, qcNameSalt(kind.block) + 8 + static_cast<quint64>(columns.size()));
+        columns.append({blocks.of(kind.block, filler), kind.biomes, kind.count, kind.minReach, kind.maxReach, kind.minHeight, kind.maxHeight, own});
     }
     for (const QcNetherSettings::Pool &pool : std::as_const(settings.pools)) {
         warnings.append(unknownBiomes(pool.biomes, biomes, u"The pool of %1"_s.arg(pool.block)));
@@ -232,15 +237,15 @@ void QcNetherDefinitions::sealPools(QcChunk &chunk, const QcBlockBox &box) const
     const int lowest = std::max(box.low.y, settings.liquidLevel + 2);
     const int top = std::min(box.high.y, settings.roof - 1);
     // The box in the chunk's own columns.
-    const int originX = chunk.pos().x * QcWorld::chunkSize;
-    const int originZ = chunk.pos().z * QcWorld::chunkSize;
+    const int originX = chunk.pos().blockX();
+    const int originZ = chunk.pos().blockZ();
     const int firstX = std::max(box.low.x - originX, 0);
     const int lastX = std::min(box.high.x - originX, QcWorld::chunkSize - 1);
     const int firstZ = std::max(box.low.z - originZ, 0);
     const int lastZ = std::min(box.high.z - originZ, QcWorld::chunkSize - 1);
     const int width = lastX - firstX + 1;
-    const int columns = width > 0 && lastZ >= firstZ ? width * (lastZ - firstZ + 1) : 0;
-    for (int column = 0; column < columns; ++column) {
+    const int boxColumns = width > 0 && lastZ >= firstZ ? width * (lastZ - firstZ + 1) : 0;
+    for (int column = 0; column < boxColumns; ++column) {
         const int x = firstX + column % width;
         const int z = firstZ + column / width;
         for (int y = lowest; y <= top; ++y) {

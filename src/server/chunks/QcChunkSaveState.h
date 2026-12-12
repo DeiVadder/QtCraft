@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/core/QcChunkPos.h"
+#include "common/geometry/QcChunkPos.h"
 #include "server/storage/QcChunkIo.h"
 #include "server/storage/QcChunkStore.h"
 

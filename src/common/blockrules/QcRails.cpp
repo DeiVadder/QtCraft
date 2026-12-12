@@ -14,14 +14,12 @@ namespace QcRails {
 
 namespace {
 
-constexpr std::array<QcBlockFace, 4> sides = {QcBlockFace::North, QcBlockFace::East, QcBlockFace::South, QcBlockFace::West};
-
 // How a side of a rail meets the rail beside it.
 enum class Level : quint8 { None, Level, Higher, Lower };
 
 [[nodiscard]] std::optional<QcBlockFace> sideFromName(const QString &name)
 {
-    for (const QcBlockFace side : sides) {
+    for (const QcBlockFace side : qcHorizontalFaces) {
         if (QcBlockRules::faceName(side) == name) {
             return side;
         }
@@ -31,13 +29,13 @@ enum class Level : quint8 { None, Level, Higher, Lower };
 
 std::size_t indexOf(QcBlockFace side)
 {
-    return static_cast<std::size_t>(std::ranges::find(sides, side) - sides.begin());
+    return static_cast<std::size_t>(std::ranges::find(qcHorizontalFaces, side) - qcHorizontalFaces.begin());
 }
 
 // The side clockwise of `side` seen from above.
 QcBlockFace clockwise(QcBlockFace side)
 {
-    return sides[(indexOf(side) + 1) % sides.size()];
+    return qcHorizontalFaces[(indexOf(side) + 1) % qcHorizontalFaces.size()];
 }
 
 bool isNorthOrEast(QcBlockFace side)
@@ -48,7 +46,7 @@ bool isNorthOrEast(QcBlockFace side)
 // The canonical facing of a straight track along the axis of `side` (north or east).
 QcBlockFace axisOf(QcBlockFace side)
 {
-    return isNorthOrEast(side) ? side : QcBlockRules::opposite(side);
+    return isNorthOrEast(side) ? side : qcOppositeFace(side);
 }
 
 QString kindName(Kind kind)
@@ -74,7 +72,7 @@ bool canCurve(const QcContentRegistry &content, QcBlockId id)
 // Whether any side's neighbour column lies in a chunk that is not loaded.
 bool besideUnloaded(const QcBlockAccess &world, QcBlockPos pos)
 {
-    return std::ranges::any_of(sides, [&](QcBlockFace side) { return !world.blockAt(qcNeighbour(pos, side)); });
+    return std::ranges::any_of(qcHorizontalFaces, [&](QcBlockFace side) { return !world.blockAt(qcNeighbour(pos, side)); });
 }
 
 // How the side `side` of the rail at `pos` meets a rail beside it, by where rails lie alone.
@@ -98,7 +96,7 @@ Level levelTowards(const QcBlockAccess &world, QcBlockPos pos, QcBlockFace side)
 std::array<Level, 4> levelsAround(const QcBlockAccess &world, QcBlockPos pos)
 {
     std::array<Level, 4> levels{};
-    for (const QcBlockFace side : sides) {
+    for (const QcBlockFace side : qcHorizontalFaces) {
         levels[indexOf(side)] = levelTowards(world, pos, side);
     }
     return levels;
@@ -114,7 +112,7 @@ QcBlockFace keptAxis(const QcContentRegistry &content, QcBlockId id)
 // A straight track along the axis of `side`, rising towards the one end with a rail above.
 QcBlockId straightState(const QcContentRegistry &content, QcBlockId id, QcBlockFace side, std::array<Level, 4> levels)
 {
-    const QcBlockFace back = QcBlockRules::opposite(side);
+    const QcBlockFace back = qcOppositeFace(side);
     const bool upFront = levels[indexOf(side)] == Level::Higher;
     const bool upBack = levels[indexOf(back)] == Level::Higher;
     if (upFront != upBack) {
@@ -130,19 +128,19 @@ QcBlockId straightState(const QcContentRegistry &content, QcBlockId id, QcBlockF
 QcBlockId shapeFrom(const QcContentRegistry &content, QcBlockId id, std::array<Level, 4> levels, std::optional<QcBlockFace> lookSide)
 {
     QList<QcBlockFace> connected;
-    for (const QcBlockFace side : sides) {
+    for (const QcBlockFace side : qcHorizontalFaces) {
         if (levels[indexOf(side)] != Level::None) {
             connected.append(side);
         }
     }
 
-    const bool corner = connected.size() == 2 && connected[1] != QcBlockRules::opposite(connected[0]);
+    const bool corner = connected.size() == 2 && connected[1] != qcOppositeFace(connected[0]);
     if (corner && canCurve(content, id)) {
         const QcBlockFace first = clockwise(connected[0]) == connected[1] ? connected[0] : connected[1];
         return stateOf(content, id, Kind::Curve, first);
     }
     if (connected.size() == 3) {
-        const auto paired = std::ranges::find_if(connected, [&](QcBlockFace side) { return connected.contains(QcBlockRules::opposite(side)); });
+        const auto paired = std::ranges::find_if(connected, [&](QcBlockFace side) { return connected.contains(qcOppositeFace(side)); });
         return straightState(content, id, *paired, levels);
     }
     if (connected.size() == 1 || (connected.size() == 2 && !corner)) {
@@ -218,12 +216,12 @@ std::optional<Track> trackOf(const QcContentRegistry &content, QcBlockId block)
     const QcBlockFace facing = sideFromName(content.property(block, u"facing"_s)).value_or(QcBlockFace::North);
     const QString shape = content.property(block, u"shape"_s);
     if (shape == u"ascending"_s) {
-        return Track{{End{facing, true}, End{QcBlockRules::opposite(facing), false}}};
+        return Track{{End{facing, true}, End{qcOppositeFace(facing), false}}};
     }
     if (shape == u"curve"_s) {
         return Track{{End{facing, false}, End{clockwise(facing), false}}};
     }
-    return Track{{End{facing, false}, End{QcBlockRules::opposite(facing), false}}};
+    return Track{{End{facing, false}, End{qcOppositeFace(facing), false}}};
 }
 
 QcVec3 endPoint(QcBlockPos cell, End end)
@@ -248,7 +246,7 @@ QcBlockId shapedState(const QcBlockAccess &world, QcBlockPos pos, QcBlockId id, 
     // A rail one higher or lower counts only if it reaches this rail (decision E-382): a line of
     // rails passing beside and above does not bend or raise the rail at the end of another line.
     std::array<Level, 4> levels = levelsAround(world, pos);
-    for (const QcBlockFace side : sides) {
+    for (const QcBlockFace side : qcHorizontalFaces) {
         Level &level = levels[indexOf(side)];
         if (level != Level::Higher && level != Level::Lower) {
             continue;
@@ -268,7 +266,7 @@ std::array<QcBlockPos, 8> slopeNeighbours(QcBlockPos pos)
 {
     std::array<QcBlockPos, 8> positions;
     std::size_t next = 0;
-    for (const QcBlockFace side : sides) {
+    for (const QcBlockFace side : qcHorizontalFaces) {
         const QcBlockPos beside = qcNeighbour(pos, side);
         positions[next++] = beside.offset(0, 1, 0);
         positions[next++] = beside.offset(0, -1, 0);

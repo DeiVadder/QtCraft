@@ -15,5 +15,6 @@
         "top": "warped_nylium",
         "bottom": "netherrack",
         "side": "warped_nylium_side"
-    }
+    },
+    "silkTouch": true
 }

@@ -4,8 +4,8 @@
 #pragma once
 
 #include "common/blockrules/QcPortalShapes.h"
-#include "common/content/worldgen/QcDimensionDefinition.h"
-#include "common/content/worldgen/QcPortalDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
+#include "common/content/dimensions/QcPortalDefinition.h"
 
 #include <optional>
 

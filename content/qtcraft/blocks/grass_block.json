@@ -15,5 +15,6 @@
     },
     "tillsInto": "farmland",
     "flattensInto": "dirt_path",
-    "growsVegetation": true
+    "growsVegetation": true,
+    "silkTouch": true
 }

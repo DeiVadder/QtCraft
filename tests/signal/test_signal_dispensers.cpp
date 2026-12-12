@@ -10,7 +10,8 @@ using namespace Qt::StringLiterals;
 // power, into a container in front like a hopper, liquids poured and taken with buckets, armour put
 // on stands and players, seeds only thrown (never planted, decision E-294), a random slot from a
 // generator seeded by the world and the names of the items (not their load-order ids),
-// quasi-connectivity per world, and actions on one cell that fail together.
+// quasi-connectivity per world, actions on one cell that fail together and full hives harvested
+// with shears and bottles (decision E-1283).
 class TestSignalDispensers : public QcMachineFixture
 {
     Q_OBJECT
@@ -267,6 +268,35 @@ private slots:
         pulse(4, 0, 6);
         QVERIFY(blockAt(5, 0, 5) != u"water[falling=false,level=0]"_s);
         QCOMPARE(slotsAt(4, 0, 5).value(0), stack("qtcraft:water_bucket", 1));
+    }
+
+    void dispensersHarvestFullHives()
+    {
+        // Decision E-1283: a bottle becomes a honey bottle in its slot, shears wear and the three
+        // combs drop at the hive; the hive is empty again. Before an empty hive the shears are
+        // thrown as before.
+        buildArea();
+        put(4, 0, 5, u"signal_dispenser[facing=east]"_s);
+        put(4, 0, 6, u"lever[attach=floor]"_s);
+        put(5, 0, 5, u"beehive[facing=west,honey_level=5]"_s);
+        fill(4, 0, 5, {stack("qtcraft:glass_bottle", 1)});
+        ticks(2);
+        pulse(4, 0, 6);
+        QCOMPARE(countIn(4, 0, 5, "qtcraft:honey_bottle"), 1);
+        QCOMPARE(countIn(4, 0, 5, "qtcraft:glass_bottle"), 0);
+        QCOMPARE(blockAt(5, 0, 5), u"beehive[facing=west,honey_level=0]"_s);
+
+        put(5, 0, 5, u"beehive[facing=west,honey_level=5]"_s);
+        fill(4, 0, 5, {stack("qtcraft:shears", 1)});
+        ticks(2);
+        pulse(4, 0, 6);
+        QCOMPARE(everywhere("qtcraft:honeycomb"), 3);
+        QCOMPARE(slotsAt(4, 0, 5).constFirst().damage, 1);
+        QCOMPARE(blockAt(5, 0, 5), u"beehive[facing=west,honey_level=0]"_s);
+
+        pulse(4, 0, 6);
+        QCOMPARE(countIn(4, 0, 5, "qtcraft:shears"), 0);
+        QCOMPARE(everywhere("qtcraft:shears"), 1);
     }
 
     void dropperOnlyThrowsBuckets()

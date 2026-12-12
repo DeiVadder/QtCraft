@@ -103,7 +103,8 @@ void QcSkyRenderer::prepare(QRhi *rhi, QRhiRenderTarget *target, QRhiResourceUpd
     const float starAngle = std::atan2(sky.sunDirection.y(), sky.sunDirection.x());
     // Drift and camera wrap by the period of the cloud pattern, so the floats keep their precision
     // in long sessions and far from the origin without a seam.
-    uniforms.params[0] = static_cast<float>(sky.stars);
+    // params.x: the stars' visibility under a celestial sky, the end's field on a vault (E-1186).
+    uniforms.params[0] = static_cast<float>(sky.celestial ? sky.stars : sky.voidField);
     uniforms.params[1] = starAngle;
     uniforms.params[2] = wrapped(sky.cloudOffsetX);
     uniforms.params[3] = wrapped(sky.cloudOffsetZ);

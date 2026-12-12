@@ -5,8 +5,10 @@
 
 #include "common/blockrules/QcBlockRules.h"
 #include "common/content/registry/QcSoundKeys.h"
+#include "common/enchanting/QcArmourEnchanting.h"
+#include "common/enchanting/QcEnchanting.h"
+#include "common/gameplay/QcAirSupply.h"
 #include "common/gameplay/QcEffectRules.h"
-#include "common/gameplay/QcEnchanting.h"
 #include "common/gameplay/QcMining.h"
 #include "common/gameplay/QcSwingSpeed.h"
 #include "common/physics/QcPhysics.h"
@@ -15,10 +17,11 @@
 #include "server/animals/QcServerAnimals.h"
 #include "server/blockentities/QcServerSigns.h"
 #include "server/blocks/QcBlockDyeing.h"
+#include "server/blocks/QcBlockHopping.h"
 #include "server/blocks/QcFireIgnition.h"
 #include "server/blocks/QcOpeners.h"
 #include "server/blocks/QcServerBlocks.h"
-#include "server/boats/QcServerBoats.h"
+#include "server/bosses/QcCrystalPlacing.h"
 #include "server/bosses/QcHydraSummoning.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"
@@ -35,9 +38,11 @@
 #include "server/machines/QcBlockScreens.h"
 #include "server/machines/QcServerKitchen.h"
 #include "server/machines/QcServerWorkstations.h"
-#include "server/minecarts/QcServerMinecarts.h"
 #include "server/plants/QcServerPlants.h"
+#include "server/projectiles/QcCloudBottling.h"
 #include "server/signal/QcServerCircuits.h"
+#include "server/vehicles/QcServerBoats.h"
+#include "server/vehicles/QcServerMinecarts.h"
 
 #include <algorithm>
 #include <cmath>
@@ -49,6 +54,13 @@ QcServerInteraction::QcServerInteraction(QcServerState &state, const Parts &part
     , m_parts(parts)
     , m_anchors(state, parts.sounds, parts.blocks, parts.inventory, parts.explosions)
 {
+}
+
+double QcServerInteraction::miningFactor(const QcServerState &state, const QcServerClient &client)
+{
+    const QcVec3 eyes = client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0};
+    const bool submerged = QcAirSupply::submergedAt(state.world(), eyes);
+    return QcEffectRules::miningFactor(state.content(), client.effects.all()) * QcArmourEnchanting::miningFactor(state.content(), client.equipment, submerged);
 }
 
 void QcServerInteraction::finishMining(QcServerClient &client, QcBlockPos pos)
@@ -89,7 +101,7 @@ void QcServerInteraction::finishMining(QcServerClient &client, QcBlockPos pos)
     const int efficiency = QcEnchanting::levelOf(m_state.content(), heldStack, QcEnchantmentEffect::Efficiency);
     // Haste counts as it was when the mining began or as it is now, whichever is faster: the client
     // may have mined on with an effect that ended meanwhile (decision E-992).
-    const double haste = std::max(client.mining.startFactor, QcEffectRules::miningFactor(m_state.content(), client.effects.all()));
+    const double haste = std::max(client.mining.startFactor, miningFactor(m_state, client));
     const double seconds = QcMining::breakSeconds(definition, held, QcEnchanting::speedBonus(efficiency)) / haste;
     // In the players' time, so the mining takes as long at every tick rate.
     constexpr qint64 tickNs = static_cast<qint64>(QcPhysics::tickDuration * 1e9);
@@ -100,9 +112,11 @@ void QcServerInteraction::finishMining(QcServerClient &client, QcBlockPos pos)
         return;
     }
 
-    // Drops fall into the world as items (decision E-028).
+    // Drops fall into the world as items (decision E-028). The bees of a nest or hive come out at
+    // the player before it goes (decision E-1283).
     disarmCutWire();
-    m_parts.blocks.breakBlock(pos, QcMining::canHarvest(definition, held));
+    m_parts.animals.bees().brokenBy(pos, client.id, heldStack);
+    m_parts.blocks.breakBlock(pos, QcMining::canHarvest(definition, held), heldStack);
     m_state.advancements().trigger(client, {.trigger = QcAdvancementTrigger::BlockBroken, .block = definition.name});
     // Gold and containers the creatures that barter guard (decision E-1081).
     m_parts.animals.barter().alarm(client, definition.name, false);
@@ -155,6 +169,10 @@ void QcServerInteraction::useItem(QcServerClient &client, const QcMsg::UseItem &
 
     const std::optional<QcBlockId> clicked = m_state.world().blockAt(message.target);
     if (held && (held->scoops || held->bottles)) {
+        // A cloud with a bottle item comes before the water aimed at (decision E-1402).
+        if (held->bottles && QcCloudBottling(m_state, m_parts.sounds, m_parts.inventory).fill(client)) {
+            return;
+        }
         if (takeLiquid(client, message.target, *held)) {
             noteUse(client, held, clicked);
         }
@@ -171,8 +189,8 @@ void QcServerInteraction::useItem(QcServerClient &client, const QcMsg::UseItem &
         noteUse(client, held, clicked);
         return;
     }
-    if (m_parts.stands.place(client, message) || m_parts.minecarts.place(client, message)
-        || m_parts.boats.place(client, message) || QcServerHanging(m_state, m_parts.sounds, m_parts.inventory).place(client, message)) {
+    if (m_parts.stands.place(client, message) || m_parts.minecarts.place(client, message) || m_parts.boats.place(client, message)
+        || QcServerHanging(m_state, m_parts.sounds, m_parts.inventory).place(client, message) || QcCrystalPlacing(m_state, m_parts.inventory).place(client, message)) {
         return;
     }
     placeHeld(client, message, held);
@@ -193,48 +211,51 @@ bool QcServerInteraction::permits(const QcServerClient &client, QcAdventureRules
 
 bool QcServerInteraction::useClickedBlock(QcServerClient &client, QcBlockPos target)
 {
-    // Using a machine opens its screen, a crafting table its 3 x 3 grid, unless the player sneaks
-    // to place against them.
+    // Every use below needs a block, and a sneaking player places against it instead.
     const std::optional<QcBlockId> clickedBlock = m_state.world().blockAt(target);
-    const bool storage = clickedBlock && m_state.blockEntities().containerSlots(*clickedBlock) > 0;
+    if (!clickedBlock || client.sneaking) {
+        return false;
+    }
 
-    if (clickedBlock && (m_state.machineRules().machineOf(*clickedBlock) || storage) && !client.sneaking && QcLineOfSight::isWithinReach(client, target)) {
-        m_parts.screens.open(client, target);
-        if (storage) {
-            m_parts.animals.barter().alarm(client, m_state.content().block(*clickedBlock).name, true);
-        }
+    if (openScreen(client, target, *clickedBlock)) {
         return true;
     }
 
-    if (clickedBlock && m_state.content().block(*clickedBlock).opensCrafting && !client.sneaking && QcLineOfSight::isWithinReach(client, target)) {
-        m_parts.crafting.openCraftingTable(client, target);
+    // Glow berries off a cave vine (decision E-1498).
+    if (m_parts.plants.pick(client, target)) {
         return true;
     }
 
-    // The stonecutter, the enchanting table, the anvil, the smithing table and the beacon.
-    if (clickedBlock && !client.sneaking && QcLineOfSight::isWithinReach(client, target) && m_parts.workstations.open(client, target)) {
-        return true;
-    }
-
-    if (clickedBlock && m_state.content().block(*clickedBlock).toggles && !client.sneaking && QcLineOfSight::isWithinReach(client, target)) {
+    if (m_state.content().block(*clickedBlock).toggles && QcLineOfSight::isWithinReach(client, target)) {
         QcOpeners(m_state, m_parts.sounds, m_parts.blocks).toggle(target, *clickedBlock);
         return true;
     }
 
-    // A dye colours a sign's text, else the sign opens its editor (decisions E-830, E-766).
-    if (clickedBlock && !client.sneaking
-        && (QcBlockDyeing(m_state, m_parts.blocks, m_parts.sounds, m_parts.inventory).dyeSign(client, target, m_state.heldItem(client))
-            || QcServerSigns(m_state).openEditor(client, target))) {
+    // A dye colours a sign's text, glow ink makes it glow, else the sign opens its editor
+    // (decisions E-830, E-1541, E-766).
+    QcBlockDyeing dyeing(m_state, m_parts.blocks, m_parts.sounds, m_parts.inventory);
+    if (dyeing.dyeSign(client, target, m_state.heldItem(client)) || dyeing.inkSign(client, target, m_state.heldItem(client))
+        || QcServerSigns(m_state).openEditor(client, target)) {
         return true;
     }
 
     // Cake and campfires (decisions E-772, E-773).
-    if (clickedBlock && !client.sneaking && QcLineOfSight::isWithinReach(client, target) && m_parts.kitchen.use(client, target)) {
+    if (QcLineOfSight::isWithinReach(client, target) && m_parts.kitchen.use(client, target)) {
+        return true;
+    }
+
+    // Shears and glass bottles harvest full nests and hives (decision E-1283).
+    if (QcLineOfSight::isWithinReach(client, target) && m_parts.animals.bees().harvest().use(client, target)) {
+        return true;
+    }
+
+    // The shade egg hops away (decision E-1382).
+    if (hop(client, target)) {
         return true;
     }
 
     // Levers, buttons and repeaters (decision E-339); a spammed switch is ignored beyond its budget.
-    if (clickedBlock && m_state.content().block(*clickedBlock).signal.isUsable() && !client.sneaking && QcLineOfSight::isWithinReach(client, target)) {
+    if (m_state.content().block(*clickedBlock).signal.isUsable() && QcLineOfSight::isWithinReach(client, target)) {
         if (client.input.rateLimiter.allow(QcRateLimiter::Kind::Switch, m_state.clock().playerTimeNs())) {
             m_parts.circuits.use(target);
         }
@@ -242,6 +263,46 @@ bool QcServerInteraction::useClickedBlock(QcServerClient &client, QcBlockPos tar
     }
 
     return false;
+}
+
+bool QcServerInteraction::openScreen(QcServerClient &client, QcBlockPos target, QcBlockId clickedBlock)
+{
+    // Using a machine opens its screen, a crafting table its 3 x 3 grid.
+    const bool storage = m_state.blockEntities().containerSlots(clickedBlock) > 0 || m_state.blockEntities().isPersonal(clickedBlock);
+
+    if ((m_state.machineRules().machineOf(clickedBlock) || storage) && QcLineOfSight::isWithinReach(client, target)) {
+        m_parts.screens.open(client, target);
+        if (storage) {
+            m_parts.animals.barter().alarm(client, m_state.content().block(clickedBlock).name, true);
+        }
+        return true;
+    }
+
+    if (m_state.content().block(clickedBlock).opensCrafting && QcLineOfSight::isWithinReach(client, target)) {
+        m_parts.crafting.openCraftingTable(client, target);
+        return true;
+    }
+
+    // The stonecutter, the enchanting table, the anvil, the smithing table, the beacon and the
+    // grindstone.
+    return QcLineOfSight::isWithinReach(client, target) && m_parts.workstations.open(client, target);
+}
+
+bool QcServerInteraction::hop(const QcServerClient &client, QcBlockPos target)
+{
+    QcBlockHopping hopping(m_state, m_parts.blocks);
+    if (!client.hasBody() || !hopping.hops(target) || !QcLineOfSight::isWithinReach(client, target) || !QcLineOfSight::canSee(m_state.world(), client, target)) {
+        return false;
+    }
+    hopping.hop(target);
+    return true;
+}
+
+bool QcServerInteraction::hitBlock(QcServerClient &client, QcBlockPos target)
+{
+    // In creative mode the hit breaks it, as in the role model; where a player may not break the
+    // block (adventure mode), the hit does nothing to it either.
+    return client.gameMode != QcGameMode::Creative && !client.dead && permits(client, QcAdventureRules::Action::Break, target) && hop(client, target);
 }
 
 void QcServerInteraction::placeHeld(QcServerClient &client, const QcMsg::UseItem &message, const QcItemDefinition *held)
@@ -292,7 +353,7 @@ bool QcServerInteraction::mayPlace(QcServerClient &client, QcBlockId state, QcBl
         return false;
     }
 
-    if (placedDefinition.containerSlots > 0 && m_state.blockEntities().isContainerTableFull()) {
+    if (placedDefinition.containerSlots > 0 && !placedDefinition.personalContainer && m_state.blockEntities().isContainerTableFull()) {
         client.connection->send(QcChatText::message(QT_TRANSLATE_NOOP("QcServerMessages", "Too many chests in the world (at most %1)"),
             {QString::number(m_state.blockEntities().limits().containers)}));
         return false;
@@ -343,6 +404,8 @@ void QcServerInteraction::applyPlacement(QcServerClient &client, const QcItemDef
     if (placedStack.hasContents()) {
         m_parts.blocks.dropStacks(m_state.blockEntities().fillPortable(target, placedStack), target);
     }
+    // A nest or hive taken with silk touch gets its honey and bees back (decision E-1283).
+    m_parts.animals.bees().harvest().placed(target, placedStack);
     // A chest or furnace placed from a named item keeps the name (decision E-873).
     if (!placedStack.name().isEmpty()) {
         m_state.blockEntities().setName(target, placedStack.name());
@@ -399,15 +462,17 @@ bool QcServerInteraction::scoopLiquid(QcServerClient &client, QcBlockPos pos)
         return false;
     }
 
+    // A liquid's source, or a block a bucket takes whole (powder snow, decision E-1505).
     const QcBlockDefinition &definition = m_state.content().block(*block);
-    if (!definition.liquid || definition.flow.bucket.isEmpty() || !QcLiquidFlow::isSource(m_state.content(), *block)
-        || !m_state.content().itemId(definition.flow.bucket)) {
+    const bool liquid = definition.liquid && QcLiquidFlow::isSource(m_state.content(), *block);
+    const QString &bucket = liquid ? definition.flow.bucket : definition.sinking.bucket;
+    if ((!liquid && definition.liquid) || bucket.isEmpty() || !m_state.content().itemId(bucket)) {
         return false;
     }
 
     m_parts.blocks.setAndBroadcast(pos, qcAirBlockId);
     m_parts.sounds.play(QString::fromLatin1(QcSoundKeys::bucketFill), {pos.x + 0.5, pos.y + 0.5, pos.z + 0.5});
-    m_parts.inventory.exchangeHeld(client, definition.flow.bucket);
+    m_parts.inventory.exchangeHeld(client, bucket);
     m_parts.inventory.send(client);
     return true;
 }
@@ -508,9 +573,9 @@ void QcServerInteraction::useEntity(QcServerClient &client, quint32 entityId)
 
     const QcMobDefinition &definition = m_state.content().mobs()[mob->type];
     const QcVec3 eye = client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0};
-    const QcVec3 centre = mob->motion.position + QcVec3{0.0, definition.height * 0.5, 0.0};
+    const QcVec3 centre = QcServerCombat::creatureCentre(*mob, definition);
     if (definition.catchWith != held->name || !m_state.content().itemId(definition.catchItem)
-        || (centre - eye).length() > QcServerCombat::attackReach + definition.width + 1.0
+        || (centre - eye).length() > QcServerCombat::creatureReach(definition)
         || !QcLineOfSight::canSee(m_state.world(), client, QcServerAnimals::shownBox(definition, *mob))) {
         // Food and armour aimed at a creature that does not take them are eaten or put on.
         m_parts.health.consume(client);

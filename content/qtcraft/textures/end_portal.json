@@ -1,0 +1,12 @@
+{
+    "name": "end_portal",
+    "pattern": "portal",
+    "primary": "#04110df0",
+    "secondary": "#3fe0aaf0",
+    "variation": 0.2,
+    "seed": 9817,
+    "frames": 16,
+    "frameTime": 3,
+    "interpolate": true,
+    "shader": "stars"
+}

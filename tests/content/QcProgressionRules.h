@@ -41,6 +41,16 @@ namespace QcProgressionNode {
 {
     return QStringLiteral("portal ") + name;
 }
+// The boss `name` beaten.
+[[nodiscard]] inline QString defeated(const QString &name)
+{
+    return QStringLiteral("defeated ") + name;
+}
+// The land behind the gateway block `name`: the outer islands of the end.
+[[nodiscard]] inline QString beyond(const QString &name)
+{
+    return QStringLiteral("beyond ") + name;
+}
 // A villager to trade with: a village.
 [[nodiscard]] inline QString villagers()
 {

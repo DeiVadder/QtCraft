@@ -1,0 +1,13 @@
+{
+    "name": "moss_block",
+    "sound": "moss",
+    "hardness": 0.1,
+    "tool": "hoe",
+    "textures": {
+        "all": "moss_block"
+    },
+    "boneMeal": {
+        "rule": "patch",
+        "biome": "lush_caves"
+    }
+}

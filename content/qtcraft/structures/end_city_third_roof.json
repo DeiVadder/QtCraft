@@ -1,0 +1,47 @@
+{
+    "name": "end_city_third_roof",
+    "palette": {
+        "I": "purpur_pillar[axis=y]",
+        "P": "purpur_block",
+        "R": "end_rod[facing=up]",
+        "s": "purpur_slab[type=bottom]"
+    },
+    "layers": [
+        [
+            "IPPPPPPPPPPPPPPI",
+            "PPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPP",
+            "IPPPPPPPPPPPPPPI"
+        ],
+        [
+            "RssssssPPssssssR",
+            "s              s",
+            "s              s",
+            "s              s",
+            "s              s",
+            "s              s",
+            "s              s",
+            "P              P",
+            "P              P",
+            "s              s",
+            "s              s",
+            "s              s",
+            "s              s",
+            "s              s",
+            "s              s",
+            "RssssssPPssssssR"
+        ]
+    ]
+}

@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "common/content/registry/QcAdvancementNames.h"
+
 #include <QList>
 #include <QSet>
 #include <QString>
@@ -36,7 +38,8 @@ enum class QcAdvancementTrigger : quint8 {
     /*! An item taken out of a furnace-like machine. */
     ItemSmelted,
     /*! The player killed a creature of kind \c {entity}, with the projectile \c {projectile} when
-        it asks for one (decision E-1162). */
+        it asks for one (decision E-1162), at least \c {minDistance} blocks away (decision
+        E-1477). */
     EntityKilled,
     EntityBred, // Two animals bred by the player got a young of kind \c {entity}.
     EntityTamed, // The player tamed a creature of kind \c {entity}.
@@ -60,6 +63,18 @@ enum class QcAdvancementTrigger : quint8 {
     /*! A creature of kind \c {entity} bartered an item matching \c {item} that the player gave
         it from his hand (decision E-1163). */
     Bartered,
+    /*! The player slides down the side of a block matching \c {block} (every 20 ticks while he
+        slides, decision E-1304). */
+    SlideDownBlock,
+    /*! The player harvested a full hive matching \c {block} with an item matching \c {item} over
+        smoke, so the bees stay calm (decision E-1304). */
+    SafelyHarvestHoney,
+    /*! The player entered a block matching \c {block}: went through an end gateway (the role
+        model's enter_block, decision E-1383). */
+    EnteredBlock,
+    /*! The player hurt a creature of kind \c {entity}, with the projectile \c {projectile} when
+        it asks for one (the role model's player_hurt_entity, decision E-1477). */
+    PlayerHurtEntity,
 };
 
 /*! \brief What an event must show for a criterion to be met; empty fields accept anything.
@@ -76,8 +91,8 @@ struct QcAdvancementConditions
     QString entity = {}; // NOLINT(readability-redundant-member-init): designated initializers may leave it out
     /*! A biome name (Location). */
     QString biome = {}; // NOLINT(readability-redundant-member-init): designated initializers may leave it out
-    /*! "village", "fortress" or "bastion": inside the area of such a structure (Location,
-        decision E-1160). */
+    /*! "village", "fortress", "bastion", "stronghold" or "end_city": inside the area of such a
+        structure (Location, decisions E-1160, E-1173, E-1374). */
     QString structure = {}; // NOLINT(readability-redundant-member-init): designated initializers may leave it out
     /*! "minecart" or "boat". */
     QString vehicle = {}; // NOLINT(readability-redundant-member-init): designated initializers may leave it out
@@ -96,6 +111,9 @@ struct QcAdvancementConditions
     /*! The experience level reached at least (LevelReached), the beacon's level at least
         (BeaconConstructed). */
     int level = 0;
+    /*! The distance across (blocks, height left out) from the player to the creature killed at
+        least (EntityKilled, decision E-1477; the role model's sniper duel); 0 for any. */
+    int minDistance = 0;
 };
 
 /*! \brief One criterion of an advancement: its name inside the advancement, the event and its
@@ -125,7 +143,7 @@ struct QcAdvancementDefinition
     /*! The most criteria, and requirement groups, an advancement may have. */
     static constexpr int maxCriteria = 32;
     /*! The longest qualified name of an advancement, its parent and its icon. */
-    static constexpr int maxNameLength = 128;
+    static constexpr int maxNameLength = qcAdvancementNameLength;
 
     /*! The qualified name (JSON \c {"name"}). */
     QString name;
@@ -133,6 +151,10 @@ struct QcAdvancementDefinition
     QString parent;
     /*! The qualified name of the item shown as its icon. */
     QString icon;
+    /*! The qualified name of its tab in the tree view (JSON \c {"tab"}, decision E-1585): empty
+        in the file takes the parent's; QcAdvancementCatalog::resolve() fills in the tab it shows
+        in, QcAdvancementTab::defaultTab() for a root without one or an unknown tab. */
+    QString tab;
     /*! The translation key of the title (JSON \c {"title"}, by default
         QcContentFields::translationKey() with the prefix \c {advancement}). */
     QString titleKey;

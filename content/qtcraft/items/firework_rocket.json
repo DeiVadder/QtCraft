@@ -1,0 +1,7 @@
+{
+    "name": "firework_rocket",
+    "texture": "firework_rocket",
+    "rocket": {
+        "flight": 1
+    }
+}

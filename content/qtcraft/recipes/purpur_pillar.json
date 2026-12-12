@@ -1,0 +1,15 @@
+{
+    "name": "purpur_pillar",
+    "type": "shaped",
+    "pattern": [
+        "#",
+        "#"
+    ],
+    "key": {
+        "#": "purpur_slab"
+    },
+    "result": {
+        "item": "purpur_pillar",
+        "count": 1
+    }
+}

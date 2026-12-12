@@ -69,6 +69,7 @@ public:
             vehicle = state->vehicle;
             boat = state->boat;
             usingItem = state->usingItem;
+            flight = state->flight;
         } else if (const auto *welcome = std::get_if<QcMsg::Welcome>(&message)) {
             entityId = welcome->playerEntityId;
             viewDistanceGranted = welcome->viewDistance;

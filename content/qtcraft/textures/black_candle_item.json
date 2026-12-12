@@ -1,0 +1,33 @@
+{
+    "name": "black_candle_item",
+    "pattern": "icon",
+    "primary": "#24202a",
+    "variation": 0.0,
+    "seed": 15535,
+    "palette": {
+        "P": "#24202a",
+        "L": "#4c4852",
+        "K": "#141218",
+        "W": "#3a3028",
+        "F": "#f0a030",
+        "Y": "#fff0a0"
+    },
+    "bitmap": [
+        "",
+        "",
+        "",
+        "       F",
+        "      FYF",
+        "       F",
+        "       W",
+        "      KPPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PPPK",
+        "      KKKK",
+        ""
+    ]
+}

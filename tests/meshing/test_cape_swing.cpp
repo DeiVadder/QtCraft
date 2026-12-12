@@ -74,10 +74,14 @@ private slots:
         for (int step = 0; step < 200; ++step) {
             QVERIFY(std::abs(QcCapeSwing::target({}, step * 0.05).lift - QcCapeSwing::restLift) <= 4.0);
         }
-        // Walking lifts it clearly, sprinting more, falling most (upwards past horizontal).
+        // Walking lifts it clearly, sprinting more; falling lifts it too, but like the role model
+        // by about 30 degrees at most, so a fall or a fast flight never throws it over the head
+        // (decision E-1296).
         QVERIFY2(walking > standing + 25.0, qPrintable(QString::number(walking)));
         QVERIFY2(sprinting > walking + 15.0, qPrintable(QString::number(sprinting)));
-        QVERIFY2(falling > 80.0, qPrintable(QString::number(falling)));
+        QVERIFY2(falling > standing + 25.0 && falling < standing + 33.0, qPrintable(QString::number(falling)));
+        const double flying = meanTarget(moving(QcPhysics::flySprintSpeed, -8.0, false));
+        QVERIFY2(flying < 115.0 && flying > sprinting, qPrintable(QString::number(flying)));
         // Rising after a jump presses it to the back; walking backwards holds it off the legs that
         // swing back into it (decision E-240), but far less than walking forwards.
         QVERIFY(rising < standing);
@@ -201,6 +205,28 @@ private slots:
         drive = QcCapeDrive::from({3.0, 0.0, 0.5}, 90.0, pose);
         QVERIFY(std::abs(drive.forwardSpeed - 3.0) < 1e-9);
         QVERIFY(std::abs(drive.sideSpeed - 0.5) < 1e-9);
+    }
+
+    void aGlidingCapeTrailsAlongTheBack()
+    {
+        // Decision E-1297: the body lies along the flight, so neither speed nor a dive lifts the
+        // cape off the back; it flutters at its rest lift, also on a fast flight.
+        for (const QcVec3 &velocity : {QcVec3{0.0, 0.0, -20.0}, QcVec3{0.0, -15.0, -10.0}, QcVec3{0.0, 8.0, -12.0}}) {
+            QcEntityPose pose;
+            pose.onGround = false;
+            pose.glide = QcGlide{};
+            const QcCapeDrive drive = QcCapeDrive::from(velocity, 0.0, pose);
+            QVERIFY(drive.gliding);
+            const double mean = meanTarget(drive);
+            QVERIFY2(std::abs(mean - QcCapeSwing::restLift) < 1.0, qPrintable(u"mean lift %1"_s.arg(mean)));
+            for (int i = 0; i < 100; ++i) {
+                QVERIFY(QcCapeSwing::target(drive, i * 0.037).lift <= QcCapeSwing::restLift + 2.5 + 1e-9);
+            }
+            // Upright at the same speed the cape stands far off the back.
+            QcCapeDrive upright = drive;
+            upright.gliding = false;
+            QVERIFY(meanTarget(upright) > mean + 20.0);
+        }
     }
 
     void trackerKeepsOneSwingPerDrawnFigure()

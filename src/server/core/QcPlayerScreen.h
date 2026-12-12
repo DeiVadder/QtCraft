@@ -3,10 +3,11 @@
 
 #pragma once
 
-#include "common/core/QcBlockPos.h"
-#include "common/gameplay/QcEnchantingTable.h"
-#include "common/gameplay/QcInventory.h"
-#include "common/gameplay/QcSmithing.h"
+#include "common/enchanting/QcEnchantingTable.h"
+#include "common/enchanting/QcGrindstone.h"
+#include "common/enchanting/QcSmithing.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/inventory/QcInventory.h"
 #include "common/protocol/QcMessages.h"
 
 #include <QList>
@@ -86,6 +87,16 @@ struct QcOpenSmithing
     QcSmithing::Inputs inputs;
 };
 
+/*! \brief The open grindstone (QcServerGrindstone, decision E-1244): where it stands and the
+    stacks in its top and bottom slots (by QcGrindstone::Slot).
+
+    What it makes follows from them (QcGrindstone::output). \qcfields */
+struct QcOpenGrindstone
+{
+    QcBlockPos pos;
+    QcGrindstone::Inputs inputs;
+};
+
 /*! \brief The open beacon (QcServerBeacons, decision E-1142): where it stands and the stack in
     its payment slot. \qcfields */
 struct QcOpenBeacon
@@ -134,6 +145,8 @@ struct QcPlayerScreen
     std::optional<QcOpenAnvil> anvil;
     /*! The smithing table whose screen is open; never together with any of the above. */
     std::optional<QcOpenSmithing> smithing;
+    /*! The grindstone whose screen is open; never together with any of the above. */
+    std::optional<QcOpenGrindstone> grindstone;
     /*! The beacon whose screen is open; never together with any of the above. */
     std::optional<QcOpenBeacon> beacon;
     /*! The sign whose editor the server opened for the player (QcServerSigns, decision
@@ -141,8 +154,8 @@ struct QcPlayerScreen
     std::optional<QcBlockPos> sign;
 
     /*! Returns the stacks in the slots of the open workstation screen (stonecutter, enchanting
-        table, anvil, smithing table or beacon), empty ones included; none without such a
-        screen. */
+        table, anvil, smithing table, grindstone or beacon), empty ones included; none without
+        such a screen. */
     QList<QcItemStack> workstationStacks() const
     {
         QList<QcItemStack> stacks;
@@ -157,6 +170,9 @@ struct QcPlayerScreen
         }
         if (smithing) {
             stacks.append(QList<QcItemStack>(smithing->inputs.begin(), smithing->inputs.end()));
+        }
+        if (grindstone) {
+            stacks.append(QList<QcItemStack>(grindstone->inputs.begin(), grindstone->inputs.end()));
         }
         if (beacon) {
             stacks.append(beacon->payment);
@@ -182,6 +198,9 @@ struct QcPlayerScreen
         }
         if (smithing) {
             smithing->inputs = {};
+        }
+        if (grindstone) {
+            grindstone->inputs = {};
         }
         if (beacon) {
             beacon->payment = {};

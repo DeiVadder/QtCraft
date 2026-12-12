@@ -18,5 +18,6 @@
         "top": "oak_planks",
         "bottom": "oak_planks",
         "side": "bookshelf"
-    }
+    },
+    "silkTouch": true
 }

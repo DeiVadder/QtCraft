@@ -1,0 +1,12 @@
+{
+    "name": "orange_shell_box_from_dye",
+    "type": "shapeless",
+    "ingredients": [
+        "#shell_boxes",
+        "orange_dye"
+    ],
+    "keepsContents": true,
+    "result": {
+        "item": "orange_shell_box"
+    }
+}

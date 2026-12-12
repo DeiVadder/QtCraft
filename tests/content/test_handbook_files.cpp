@@ -1,8 +1,9 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/content/loader/QcContentPackLoader.h"
+#include "common/content/registry/QcContentPackLoader.h"
 #include "common/content/registry/QcContentParser.h"
+#include "fixtures/QcTestFiles.h"
 #include "fixtures/QcTestUtil.h"
 
 #include <QDir>
@@ -25,16 +26,10 @@ private slots:
     void languageFilesKeepDotsOtherThanTheHandbookSuffix()
     {
         QTemporaryDir dir;
-        const auto write = [&dir](const QString &name, const QByteArray &content) {
-            QDir().mkpath(QFileInfo(dir.filePath(name)).path());
-            QFile file(dir.filePath(name));
-            return file.open(QIODevice::WriteOnly) && file.write(content) == content.size();
-        };
-
-        QVERIFY(write(u"pack.json"_s, R"({"id":"langs","version":"1"})"));
-        QVERIFY(write(u"lang/en.json"_s, R"({"a":"A"})"));
-        QVERIFY(write(u"lang/de.handbook.json"_s, R"({"b":"B"})"));
-        QVERIFY(write(u"lang/pt.BR.json"_s, R"({"c":"C"})"));
+        QcTestFiles::writeFile(dir.filePath(u"pack.json"_s), R"({"id":"langs","version":"1"})");
+        QcTestFiles::writeFile(dir.filePath(u"lang/en.json"_s), R"({"a":"A"})");
+        QcTestFiles::writeFile(dir.filePath(u"lang/de.handbook.json"_s), R"({"b":"B"})");
+        QcTestFiles::writeFile(dir.filePath(u"lang/pt.BR.json"_s), R"({"c":"C"})");
 
         QcContentRegistry content;
         QVERIFY(QcContentPackLoader::load(dir.path(), content).has_value());

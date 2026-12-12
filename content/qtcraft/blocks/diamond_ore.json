@@ -6,7 +6,8 @@
     "toolLevel": 3,
     "drops": [
         {
-            "item": "diamond"
+            "item": "diamond",
+            "fortune": "ore"
         }
     ],
     "experience": [
@@ -15,5 +16,6 @@
     ],
     "textures": {
         "all": "diamond_ore"
-    }
+    },
+    "silkTouch": true
 }

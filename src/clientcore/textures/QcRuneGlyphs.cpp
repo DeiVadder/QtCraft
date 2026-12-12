@@ -161,19 +161,7 @@ int cellOf(int index)
 
 QImage page(int page, int tileSize)
 {
-    QImage picture(baseTile, baseTile, QImage::Format_RGBA8888);
-    picture.fill(Qt::transparent);
-    {
-        QPainter painter(&picture);
-        painter.setCompositionMode(QPainter::CompositionMode_Source);
-        for (int cell = 0; cell < runesPerPage; ++cell) {
-            const int index = page * runesPerPage + cell;
-            if (index < count) {
-                painter.drawImage(QPoint((cell % cellsPerRow) * cellSize, (cell / cellsPerRow) * cellSize), image(index, Qt::white));
-            }
-        }
-    }
-    return tileSize == baseTile ? picture : picture.scaled(tileSize, tileSize, Qt::IgnoreAspectRatio, Qt::FastTransformation);
+    return QcPixelFont::glyphPage(page, tileSize, count, [](int index) { return image(index, Qt::white); });
 }
 
 QColor bookColour(char key)

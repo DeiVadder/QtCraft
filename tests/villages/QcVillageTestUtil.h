@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "fixtures/QcTestUtil.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 #include "worldgen/villages/QcVillageGenerator.h"
 
@@ -113,18 +114,8 @@ inline std::optional<QcBlockId> blockIn(const Chunks &chunks, QcBlockPos pos)
     return (*it)->block(pos.localX(), pos.y, pos.localZ());
 }
 
-inline bool sameBlocks(const QcChunk &a, const QcChunk &b)
-{
-    for (int cell = 0; cell < QcWorld::chunkSize * QcWorld::chunkSize * QcWorld::worldHeight; ++cell) {
-        const int x = cell % QcWorld::chunkSize;
-        const int z = cell / QcWorld::chunkSize % QcWorld::chunkSize;
-        const int y = cell / (QcWorld::chunkSize * QcWorld::chunkSize);
-        if (a.block(x, y, z) != b.block(x, y, z)) {
-            return false;
-        }
-    }
-    return true;
-}
+// Whether two chunks hold the same block in every cell.
+using QcTestUtil::sameBlocks;
 
 // Every placed cell of the piece holds its state.
 inline bool pieceIsBuilt(const Chunks &chunks, const QcStructurePlacement &piece)

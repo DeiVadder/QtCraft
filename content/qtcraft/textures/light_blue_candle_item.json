@@ -1,0 +1,33 @@
+{
+    "name": "light_blue_candle_item",
+    "pattern": "icon",
+    "primary": "#4ab0dc",
+    "variation": 0.0,
+    "seed": 15499,
+    "palette": {
+        "P": "#4ab0dc",
+        "L": "#72d8ff",
+        "K": "#2a80a8",
+        "W": "#3a3028",
+        "F": "#f0a030",
+        "Y": "#fff0a0"
+    },
+    "bitmap": [
+        "",
+        "",
+        "",
+        "       F",
+        "      FYF",
+        "       F",
+        "       W",
+        "      KPPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PLPK",
+        "      PPPK",
+        "      KKKK",
+        ""
+    ]
+}

@@ -4,7 +4,9 @@
 #include "clientcore/meshing/QcBlockRenderTable.h"
 
 #include "clientcore/textures/QcTextureAtlas.h"
+#include "common/content/blocks/QcTextureDefinition.h"
 #include "common/content/registry/QcContentRegistry.h"
+#include "common/geometry/QcBlockFace.h"
 #include "common/physics/QcBoatMotion.h"
 
 #include <algorithm>
@@ -29,25 +31,6 @@ constexpr std::array<std::array<std::array<int, 3>, 4>, 6> faceCorners = {{
     {{{0, 0, 1}, {1, 0, 1}, {1, 1, 1}, {0, 1, 1}}}, // South
     {{{1, 0, 0}, {0, 0, 0}, {0, 1, 0}, {1, 1, 0}}}, // North
 }};
-
-QcBlockFace opposite(QcBlockFace face)
-{
-    switch (face) {
-    case QcBlockFace::East:
-        return QcBlockFace::West;
-    case QcBlockFace::West:
-        return QcBlockFace::East;
-    case QcBlockFace::Up:
-        return QcBlockFace::Down;
-    case QcBlockFace::Down:
-        return QcBlockFace::Up;
-    case QcBlockFace::South:
-        return QcBlockFace::North;
-    case QcBlockFace::North:
-        return QcBlockFace::South;
-    }
-    return face;
-}
 
 int normalAxis(QcBlockFace face)
 {
@@ -148,8 +131,17 @@ bool insideShape(const QList<QcAabb> &boxes, const QcAabb &box, QcBlockFace face
     const SideRect rect = rectOf(box, face);
     const double plane = planeOf(box, face);
     return std::ranges::any_of(boxes, [&](const QcAabb &other) {
-        return &other != &box && planeOf(other, opposite(face)) == plane && rectOf(other, opposite(face)).contains(rect);
+        return &other != &box && planeOf(other, qcOppositeFace(face)) == plane && rectOf(other, qcOppositeFace(face)).contains(rect);
     });
+}
+
+// The texture slot the face `face` (of the world) of box `box` of `state` shows; empty for the face
+// texture. A part's slot covers only its faces (QcShapePart::textureFaces), as drawn facing north.
+QString slotOf(const QcBlockState &state, qsizetype box, QcBlockFace face)
+{
+    const auto source = static_cast<unsigned>(state.faceSource[static_cast<std::size_t>(face)]);
+    const unsigned faces = state.boxTextureFaces.value(box, QcShapePart::allFaces);
+    return (faces & (1U << source)) != 0 ? state.boxTextures.value(box) : QString();
 }
 
 // Quads, side covers and crosses of a state that is not the full cube.
@@ -168,12 +160,12 @@ struct Shape
     Shape shape;
     for (qsizetype b = 0; b < state.boxes.size(); ++b) {
         const QcAabb &box = state.boxes[b];
-        const QString slot = state.boxTextures.value(b);
         const bool stretch = state.boxStretch.value(b);
         for (const QcBlockFace face : qcAllBlockFaces) {
             if (insideShape(state.boxes, box, face)) {
                 continue;
             }
+            const QString slot = slotOf(state, b, face);
             const QRectF uv = slot.isEmpty() ? faceUv[static_cast<std::size_t>(face)] : atlas.uv(block.slotTexture(slot));
             const std::size_t turns = lockTextures ? 0 : state.faceUvTurns[static_cast<std::size_t>(face)];
             const QcBlockRenderTable::Quad quad = makeQuad(box, face, uv, stretch, turns);
@@ -189,7 +181,7 @@ struct Shape
         const QString slot = state.crossTextures.value(c);
         const QRectF uv = slot.isEmpty() ? faceUv[static_cast<std::size_t>(QcBlockFace::North)] : atlas.uv(block.slotTexture(slot));
         shape.crosses.append({{static_cast<float>(box.min.x), static_cast<float>(box.min.y), static_cast<float>(box.min.z),
-            static_cast<float>(box.max.x), static_cast<float>(box.max.y), static_cast<float>(box.max.z)}, uv});
+            static_cast<float>(box.max.x), static_cast<float>(box.max.y), static_cast<float>(box.max.z)}, uv, QcShapePart::isPlane(box)});
     }
     return shape;
 }
@@ -252,6 +244,16 @@ QcSurfaceMaterial materialOf(const Entry &entry)
     return QcSurfaceMaterial::Solid;
 }
 
+// Whether the state shows the stars of the End's portals (decision E-1545): the texture of every
+// face is drawn by the star shader.
+bool drawnAsStars(const QcContentRegistry &content, const QcBlockState &state, const QcBlockDefinition &block)
+{
+    return std::ranges::all_of(qcAllBlockFaces, [&](QcBlockFace face) {
+        const QcTextureDefinition *texture = content.assets().texture(block.texture(state.faceSource[static_cast<std::size_t>(face)]));
+        return texture != nullptr && texture->drawnAsStars();
+    });
+}
+
 // Whether a liquid beside the state slopes down into its cell (Entry::liquidMayEnter).
 bool liquidMayEnter(const QcBlockState &state, const QcBlockDefinition &block)
 {
@@ -284,10 +286,13 @@ Entry entryOf(const QcContentRegistry &content, const QcTextureAtlas &atlas, QcB
     entry.liquidMayEnter = liquidMayEnter(state, block);
     entry.lightOpacity = state.lightOpacity;
     entry.lightBlockedFaces = state.lightBlockedFaces;
-    entry.lightLevel = block.lightLevel;
-    entry.material = materialOf(entry);
+    entry.lightLevel = state.light;
+    entry.material = drawnAsStars(content, state, block) ? QcSurfaceMaterial::Portal : materialOf(entry);
+    // A full cube shows the slot of its one box where that box has one (the front of a full hive).
     for (const QcBlockFace face : qcAllBlockFaces) {
-        entry.faceUv[static_cast<std::size_t>(face)] = atlas.uv(block.texture(state.faceSource[static_cast<std::size_t>(face)]));
+        const QString slot = state.fullCube ? slotOf(state, 0, face) : QString();
+        const QString &texture = slot.isEmpty() ? block.texture(state.faceSource[static_cast<std::size_t>(face)]) : block.slotTexture(slot);
+        entry.faceUv[static_cast<std::size_t>(face)] = atlas.uv(texture);
     }
     entry.faceUvTurns = state.faceUvTurns;
 
@@ -352,7 +357,7 @@ bool QcBlockRenderTable::hides(const Entry &self, SideRect rect, QcBlockFace fac
     if (neighbour.layer != QcRenderLayer::Opaque && !sameTranslucent) {
         return false;
     }
-    const QList<SideRect> &covers = neighbour.cover[static_cast<std::size_t>(opposite(face))];
+    const QList<SideRect> &covers = neighbour.cover[static_cast<std::size_t>(qcOppositeFace(face))];
     return std::ranges::any_of(covers, [rect](SideRect cover) { return cover.contains(rect); });
 }
 
@@ -369,7 +374,7 @@ QcBlockRenderTable::QcBlockRenderTable(const QcContentRegistry &content, const Q
 {
     m_entries.reserve(content.stateCount());
     for (qsizetype id = 0; id < content.stateCount(); ++id) {
-        m_hasLightSources = m_hasLightSources || content.block(static_cast<QcBlockId>(id)).lightLevel > 0;
+        m_hasLightSources = m_hasLightSources || content.state(static_cast<QcBlockId>(id)).light > 0;
         m_entries.append(entryOf(content, atlas, static_cast<QcBlockId>(id)));
     }
 }

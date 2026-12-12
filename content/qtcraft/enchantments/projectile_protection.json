@@ -1,0 +1,17 @@
+{
+    "name": "projectile_protection",
+    "effect": "projectile_protection",
+    "maxLevel": 4,
+    "weight": 5,
+    "items": [
+        "armour"
+    ],
+    "conflicts": [
+        "protection",
+        "fire_protection",
+        "blast_protection"
+    ],
+    "minPower": 3,
+    "powerPerLevel": 6,
+    "powerSpread": 6
+}

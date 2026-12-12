@@ -13,20 +13,20 @@
 #include "app/inventory/QcSlotCursor.h"
 #include "app/multiplayer/QcPlayerList.h"
 #include "app/rendering/QcFramePlan.h"
+#include "app/session/QcNewWorldSetup.h"
 #include "audio/QcAudioEngine.h"
 #include "clientcore/input/QcGamepadSource.h"
 #include "clientcore/meshing/QcMeshScheduler.h"
 #include "clientcore/music/QcMusicLibrary.h"
 #include "clientcore/textures/QcTextureAtlas.h"
 #include "common/content/worldgen/QcWorldTypeParser.h"
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 #include "worldgen/generators/QcWorldGenerators.h"
 #include "worldgen/generators/QcWorldOptions.h"
 #include "worlds/QcLocalServerHost.h"
 #include "worlds/QcWorldLibrary.h"
 
 #include <QCoreApplication>
-#include <QMetaEnum>
 #include <QQuickWindow>
 
 #include <algorithm>
@@ -36,49 +36,11 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
-// The value of `key` in a new world's setup as a whole number, `missing` without the key; none for
-// anything else (a text, a fraction). QML may hand a whole number over as a double.
-std::optional<int> wholeNumberOf(const QVariantMap &setup, const QString &key, int missing)
+// Whether the player is in a world: the world behind the main menu (decision E-1669) is not one,
+// the menu's icons, previews and sounds stay the menu's then.
+bool inWorld(const QcSessionParts &parts, const QcSceneryFlight &scenery)
 {
-    const QVariant given = setup.value(key, missing);
-    const bool integer = given.typeId() == QMetaType::Int || given.typeId() == QMetaType::LongLong;
-    const bool wholeDouble = given.typeId() == QMetaType::Double && given.toDouble() == std::trunc(given.toDouble());
-    return integer || wholeDouble ? std::optional<int>(given.toInt()) : std::nullopt;
-}
-
-// The "generatorVersion" of a new world's setup (decision E-922): a whole number the game has; none
-// for anything else. Without the key the current version.
-std::optional<int> generatorVersionOf(const QVariantMap &setup)
-{
-    const std::optional<int> version = wholeNumberOf(setup, u"generatorVersion"_s, QcGeneratorVersion::current);
-    return version && QcGeneratorVersion::isKnown(*version) ? version : std::nullopt;
-}
-
-// The generator of a new world's "worldType" (WorldLibrary.WorldType); none, with a warning, for
-// a value that is no world type. Without the key a terrain world.
-std::optional<QString> generatorOf(const QVariantMap &setup)
-{
-    using WorldType = QcWorldLibraryController::WorldType;
-    const std::optional<int> value = wholeNumberOf(setup, u"worldType"_s, static_cast<int>(WorldType::Terrain));
-    if (!value || !QMetaEnum::fromType<WorldType>().valueToKey(*value)) {
-        qCWarning(lcGame) << "createWorld: refused the world type" << setup.value(u"worldType"_s) << "(a WorldLibrary.WorldType is needed)";
-        return std::nullopt;
-    }
-    return QString(QcWorldLibraryController::generatorOf(static_cast<WorldType>(*value)));
-}
-
-// The game mode of a new world's "gameMode" (GameMode.Mode); none, with a warning, for a value
-// that is no game mode. Without the key survival.
-std::optional<QcGameMode> gameModeOf(const QVariantMap &setup)
-{
-    const std::optional<int> value = wholeNumberOf(setup, u"gameMode"_s, static_cast<int>(QcGameMode::Survival));
-    const std::optional<QcGameMode> mode = value && *value >= 0 && *value < QcGameModes::count
-                                               ? QcGameModes::fromValue(static_cast<quint8>(*value))
-                                               : std::nullopt;
-    if (!mode) {
-        qCWarning(lcGame) << "createWorld: refused the game mode" << setup.value(u"gameMode"_s) << "(a GameMode.Mode is needed)";
-    }
-    return mode;
+    return parts.session && !scenery.running();
 }
 
 } // namespace
@@ -103,6 +65,7 @@ QcGameController::QcGameController(QObject *parent)
     , m_preview(std::make_unique<QcPreviewSource>(m_parts, *m_library, *m_settings->character(), *m_settings->texturePacks()))
     , m_benchmark(std::make_unique<QcBenchmarkRun>(m_screens, m_parts, *m_input, *m_settings))
     , m_startup(std::make_unique<QcStartupHooks>(QcStartupHooks::Screens{m_screens, *m_handbook, *m_input, m_loading, *m_player->slotCursor(), *m_library->upgrade()}, m_parts, m_benchmark.get()))
+    , m_benchmarkUi(std::make_unique<QcBenchmarkController>(QcBenchmarkController::Parts{*m_benchmark, m_flight, *m_startup, *m_settings, *m_library, m_screens, m_parts}))
     , m_multiplayer(std::make_unique<QcMultiplayerController>(m_parts, m_worlds, *m_settings, *m_library))
     , m_admin(std::make_unique<QcAdminController>())
     , m_pause(std::make_unique<QcWorldPause>(m_parts, m_screens, *m_settings))
@@ -111,7 +74,9 @@ QcGameController::QcGameController(QObject *parent)
     , m_render(m_parts, *m_settings)
     , m_worldAtlas(m_parts, {*m_settings->texturePacks(), m_icons, *m_preview, m_render, *m_hud->heldMap()})
     , m_wiring(m_parts, {*m_audio, *m_hud, *m_player, *m_trade, m_workstations, *m_advancements, m_screens, *m_startup, m_worldAtlas})
-    , m_frame(m_parts, {*m_settings, *m_input, m_gamepad, *m_preview, m_render, *m_hud, *m_benchmark, *m_startup}, [this] { return m_screens.playing(); })
+    , m_scenery({m_parts, m_worlds, m_flight, m_screens, *m_settings, *m_library, m_wiring, *m_player}, [this] { beginSession(); },
+                [this] { std::ignore = stopSession(); })
+    , m_frame(m_parts, {*m_settings, *m_input, m_gamepad, *m_preview, m_render, *m_hud, *m_benchmark, *m_startup, m_flight}, [this] { return m_screens.playing(); })
 {
     connect(m_handbook.get(), &QcHandbookController::opening, this, [this] {
         m_input->clearKeys();
@@ -125,6 +90,9 @@ QcGameController::QcGameController(QObject *parent)
     connect(m_input.get(), &QcGameInput::handbookRequested, this, [this] { m_handbook->open(m_hud->targetName()); });
     connectPhotoMode();
     connectFrameLimit();
+    // The game's benchmark starts and leaves its worlds (decision E-1314).
+    connect(m_benchmarkUi.get(), &QcBenchmarkController::worldRequested, this, &QcGameController::startSingleplayer);
+    connect(m_benchmarkUi.get(), &QcBenchmarkController::leaveRequested, this, &QcGameController::leaveGame);
     // A world made with an older generator opens once its question is answered (decision E-1014).
     m_library->upgrade()->setLanguage([this] { return m_settings->contentLanguage(); });
     connect(m_library->upgrade(), &QcGeneratorUpgradeController::playRequested, this, &QcGameController::playWorld);
@@ -147,7 +115,7 @@ QcGameController::QcGameController(QObject *parent)
                 m_worldAtlas.apply(atlas, materials);
             });
     connect(m_settings->texturePacks(), &QcTexturePackController::stackChanged, this, [this] {
-        if (!m_parts.session) {
+        if (!inWorld(m_parts, *scenery())) {
             m_icons.invalidate();
             m_preview->useMenu();
         }
@@ -291,6 +259,7 @@ void QcGameController::attachWindow(QQuickWindow *window)
     m_parts.window = window;
     m_gamepadUi.setWindow(window);
     m_graphics->setWindow(window);
+    scenery()->setWindow(window);
     afterFrame().setWindow(window);
     if (m_parts.window) {
         connect(m_parts.window, &QQuickWindow::afterAnimating, this, [this] {
@@ -335,7 +304,7 @@ void QcGameController::startAudio(bool enabled)
     m_audio->music().director().setSituation(QcMusicDirector::menu());
     // Without an output (audio off or no device) the music's timer stays off.
     m_audio->setMusicEnabled(m_audio->isActive());
-    if (m_audio->isActive() && !m_parts.session) {
+    if (m_audio->isActive() && !inWorld(m_parts, *scenery())) {
         // Menu clicks come from the content as well; the base game and mods are loaded once here.
         m_library->content();
         m_audio->setContent(m_library->loadedContent());
@@ -382,22 +351,15 @@ void QcGameController::setLanguage(const QString &language)
 
 void QcGameController::startSingleplayer(const QString &worldName, const QString &seedText, const QVariantMap &setup)
 {
-    QcWorldInfo world;
-    world.name = worldName.trimmed().isEmpty() ? tr("New World") : worldName.trimmed();
-    world.seed = QcWorldLibrary::seedFromText(seedText);
-    world.generator = setup.value(u"generator"_s, u"terrain"_s).toString();
-    world.generatorOptions = setup.value(u"options"_s).toString().trimmed();
-    world.defaultGameMode = QcGameModes::parse(setup.value(u"gameMode"_s).toString()).value_or(QcGameMode::Survival);
-    world.startDimension = setup.value(u"startDimension"_s).toString();
-    startWorld({}, world, QcLoadingProgress::Kind::NewWorld);
+    startWorld({}, QcNewWorldSetup::unsavedWorld(worldName, seedText, setup), QcLoadingProgress::Kind::NewWorld);
 }
 
 void QcGameController::createWorld(const QString &worldName, const QString &seedText, const QVariantMap &setup)
 {
     QcWorldLibrary::NewWorld world;
     world.keepInventory = setup.value(u"keepInventory"_s, true).toBool();
-    const std::optional<QString> generator = generatorOf(setup);
-    const std::optional<QcGameMode> gameMode = gameModeOf(setup);
+    const std::optional<QString> generator = QcNewWorldSetup::generatorOf(setup);
+    const std::optional<QcGameMode> gameMode = QcNewWorldSetup::gameModeOf(setup);
     if (!generator || !gameMode) {
         setPhase(Phase::Error, tr("Cannot create the world: unknown world type or game mode"));
         return;
@@ -405,7 +367,7 @@ void QcGameController::createWorld(const QString &worldName, const QString &seed
     world.generator = *generator;
     world.gameMode = *gameMode;
     // The menu offers no choice while the game has a single generator version (decision E-922).
-    const std::optional<int> version = generatorVersionOf(setup);
+    const std::optional<int> version = QcNewWorldSetup::generatorVersionOf(setup);
     if (!version) {
         qCWarning(lcGame) << "createWorld: refused the world generator version" << setup.value(u"generatorVersion"_s)
                           << "(a whole number the game has is needed)";
@@ -573,6 +535,7 @@ void QcGameController::onWorldReady()
     // The test hooks plan their steps once per world start, not again after a dimension.
     if (loading()->kind() != QcLoadingProgress::Kind::Dimension) {
         m_startup->worldPlaying();
+        m_flight.worldPlaying(*m_parts.session);
     }
 }
 
@@ -616,6 +579,13 @@ bool QcGameController::startServer(const std::shared_ptr<const QcContentRegistry
 void QcGameController::connectPhotoMode()
 {
     connect(m_input.get(), &QcGameInput::hudToggleRequested, m_photo.get(), &QcPhotoMode::toggleHud);
+    // A camera flight shows the world without the HUD (decision E-1296) and is what a benchmark
+    // of a track measures (decision E-1311).
+    m_flight.setShowingChanged([this](bool showing) {
+        m_photo->holdHudHidden(showing);
+        m_benchmark->flightShown(showing);
+        scenery()->flightShown(showing);
+    });
     // The notice and the log say where it went or why it failed.
     connect(m_input.get(), &QcGameInput::screenshotRequested, this, [this] { std::ignore = m_photo->takeScreenshot(); });
     connect(m_photo.get(), &QcPhotoMode::handHiddenChanged, this, [this] { m_render.setPhotoMode(m_photo->hudHidden(), m_photo->handHidden()); });
@@ -628,7 +598,7 @@ void QcGameController::connectPhotoMode()
 
 void QcGameController::onContentReset()
 {
-    if (!m_parts.session) {
+    if (!inWorld(m_parts, *scenery())) {
         m_icons.invalidate();
         m_preview->useMenu();
     }
@@ -638,6 +608,7 @@ void QcGameController::onContentReset()
 QcStatus QcGameController::stopSession()
 {
     QcStatus saved;
+    scenery()->sessionStopped();
     // A draft of the look left open by a screen destroyed with the session is dropped, and a
     // change of the settings still waiting for its save is stored with the session's end.
     m_settings->character()->endDraft();
@@ -654,6 +625,7 @@ QcStatus QcGameController::stopSession()
     if (m_parts.session) {
         m_parts.session->disconnectFromServer();
         m_parts.session.reset();
+        m_player->sessionChanged();
     }
     if (m_parts.server) {
         saved = m_parts.server->shutdown();

@@ -73,7 +73,7 @@ int main(int argc, char *argv[])
     QcAppOptions options = QcAppOptions::parse(app);
     const bool offscreen = QcOffscreenRender::requested();
     if (options.error.isEmpty() && offscreen) {
-        options.error = QcAppOptions::offscreenRunError();
+        options.error = options.offscreenRunError();
     }
     if (!options.error.isEmpty()) {
         QcConsole::printErrorLine(u"qtcraft: "_s + options.error);

@@ -4,13 +4,16 @@
 #pragma once
 
 #include "common/content/blocks/QcBlockDefinition.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
+#include "common/inventory/QcItemStack.h"
 
 #include <QList>
 #include <QString>
 
 class QcServerInventory;
 class QcServerSounds;
+struct QcCreature;
+struct QcMobDefinition;
 struct QcServerClient;
 class QcServerState;
 
@@ -31,6 +34,13 @@ public:
 
     QcServerCombat(QcServerState &state, QcServerSounds &sounds, QcServerInventory &inventory);
 
+    /*! Returns the centre of \a mob of the kind \a definition: half its height above its feet.
+        Players reach a creature from their eyes to there. */
+    [[nodiscard]] static QcVec3 creatureCentre(const QcCreature &mob, const QcMobDefinition &definition);
+    /*! Returns how far a player reaches from the eyes to the centre of a creature of the kind
+        \a definition: attackReach, its width and one block. */
+    [[nodiscard]] static double creatureReach(const QcMobDefinition &definition);
+
     /*! \brief A blow or a hit on a creature: from where, and the player who dealt it (only then
         it gives experience and provokes a neutral creature, decision E-460, and villages and
         golems remember them: QcGolemGrudges, decision E-471). */
@@ -50,11 +60,19 @@ public:
         double lift = 1.0;
         /*! The projectile that struck; empty for a blow by hand (decision E-1162). */
         QString projectile = {}; // NOLINT(readability-redundant-member-init): designated initializers may leave it out
+        /*! The part of a creature with a hitbox of parts that was struck (QcMobDefinition::
+            hitboxes, decision E-1230); -1 for its body as a whole. */
+        qsizetype part = -1;
+        /*! Dealt by an explosion: it hurts the shade dragon without a player (decision E-1234). */
+        bool blast = false;
     };
 
     /*! Handles an attack of the player \a client on the entity \a entityId; a sprinting
         player pushes harder (sprintKnockback). */
     void attack(QcServerClient &client, quint32 entityId);
+    /*! The player \a client swung into the air (QcMsg::SwingArm, decision E-1449): the others
+        see the swing, and the attack cooldown starts again. */
+    void swingIntoAir(QcServerClient &client);
     /*! Deals \a blow in \a state with the creature's \a sounds, its loot and experience when it
         dies. Returns \c false when the creature was not hurt (unknown, or invulnerable for a
         moment after the last hit and the blow no stronger than the strongest of that moment,
@@ -67,13 +85,17 @@ public:
     static void woundCreature(QcServerState &state, QcServerSounds &sounds, quint32 id, double amount);
     /*! Drops the loot \a drops of a creature of \a state that died at \a position, each drop by
         its chance (also burn deaths, QcBodyBurning), a drop with a loot table as one draw of it
-        (decision E-1106); those for a player's kill only with \a byPlayer. */
-    static void dropLoot(QcServerState &state, const QList<QcItemDrop> &drops, const QcVec3 &position, bool byPlayer = false);
+        (decision E-1106); those for a player's kill only with \a byPlayer. \a looting is the
+        level of looting on the killing weapon (decision E-1253). */
+    static void dropLoot(QcServerState &state, const QList<QcItemDrop> &drops, const QcVec3 &position, bool byPlayer = false, int looting = 0);
     /*! Tells every player of \a state that the creature named \a name died (decision E-866);
         nothing for no name. */
     static void tellNamedDeath(QcServerState &state, const QString &name);
 
 private:
+    // What the enchantments of `weapon` do to the creature `entityId` after a blow of `client`
+    // that hurt it (decision E-1471): fire aspect and the slowness of bane of arthropods.
+    void afterBlow(const QcServerClient &client, quint32 entityId, const QcItemStack &weapon);
 
     QcServerState &m_state;
     QcServerSounds &m_sounds;

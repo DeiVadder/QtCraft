@@ -7,6 +7,7 @@
 #include "app/models/QcItemIconUrls.h"
 
 #include "common/content/registry/QcContentRegistry.h"
+#include "common/enchanting/QcGlintRule.h"
 #include "common/maps/QcMapData.h"
 #include "common/protocol/QcMessages.h"
 
@@ -18,16 +19,29 @@ QcInventoryModel::QcInventoryModel(QObject *parent)
     : QAbstractListModel(parent)
 {
     // New icons come with new URLs (decision E-650).
-    connect(QcItemIconUrls::instance(), &QcItemIconUrls::generationChanged, this, [this] {
-        if (rowCount() > 0) {
-            emit dataChanged(index(0), index(rowCount() - 1), {IconRole});
-        }
-    });
+    QcItemIconUrls::followIcons(this, IconRole);
 }
 
 int QcInventoryModel::rowCount(const QModelIndex &parent) const
 {
     return parent.isValid() ? 0 : rowCountTotal;
+}
+
+QcItemStack QcInventoryModel::stackAt(int row) const
+{
+    if (row < gridFirstRow) {
+        return m_inventory.slot(row);
+    }
+    if (row < resultRow) {
+        return m_craftingGrid.value(row - gridFirstRow);
+    }
+    if (row >= equipmentFirstRow) {
+        return m_equipment.stacks[static_cast<std::size_t>(row - equipmentFirstRow)];
+    }
+    if (row >= machineFirstRow) {
+        return m_machine.value(row - machineFirstRow);
+    }
+    return m_craftingResult;
 }
 
 QVariant QcInventoryModel::data(const QModelIndex &index, int role) const
@@ -36,21 +50,17 @@ QVariant QcInventoryModel::data(const QModelIndex &index, int role) const
         return {};
     }
 
-    const int row = index.row();
-    QcItemStack stack = m_craftingResult;
-    if (row < gridFirstRow) {
-        stack = m_inventory.slot(row);
-    } else if (row < resultRow) {
-        stack = m_craftingGrid.value(row - gridFirstRow);
-    } else if (row >= equipmentFirstRow) {
-        stack = m_equipment.stacks[static_cast<std::size_t>(row - equipmentFirstRow)];
-    } else if (row >= machineFirstRow) {
-        stack = m_machine.value(row - machineFirstRow);
-    }
-
+    const QcItemStack stack = stackAt(index.row());
     const bool empty = stack.isEmpty() || !m_content || !m_content->isValidItem(stack.item);
     if (role == EmptyRole) {
         return empty;
+    }
+    if (role == CurseLinesRole) {
+        return empty ? QVariantList() : tooltipCurseLines(*m_content, stack);
+    }
+    if (role == GlintRole) {
+        // An enchanted stack and an item that always glints shimmer (decisions E-1270, E-1273).
+        return !empty && QcGlintRule::shows(*m_content, stack);
     }
     if (empty) {
         return role == CountRole ? QVariant(0) : QVariant(QString());
@@ -65,7 +75,7 @@ QVariant QcInventoryModel::data(const QModelIndex &index, int role) const
     case ItemNameRole:
         return item.name;
     case LabelRole:
-        return stack.name().isEmpty() ? m_content->translations().translate(item.translationKey, m_language) : stack.name();
+        return shownName(*m_content, stack, m_language);
     case CountRole:
         return stack.count;
     case IconRole:
@@ -74,15 +84,7 @@ QVariant QcInventoryModel::data(const QModelIndex &index, int role) const
         return item.durability > 0 ? 1.0 - static_cast<double>(stack.damage) / item.durability : -1.0;
     case TooltipRole: {
         // A custom name stands in for the item's name on the first line (decision E-866).
-        const QString title = stack.name().isEmpty() ? m_content->translations().translate(item.translationKey, m_language) : stack.name();
-        QStringList lines = tooltipOf(*m_content, stack, title, mapScaleOf(item, stack)).split(u'\n');
-        // Enchantments right below the name, as in the reference (decision E-864).
-        const QStringList enchantments = QcEnchantmentTexts::linesOf(*m_content, stack, m_language);
-        for (qsizetype i = 0; i < enchantments.size(); ++i) {
-            lines.insert(1 + i, enchantments[i]);
-        }
-        lines.append(contentsLines(*m_content, stack, m_language));
-        return lines.join(u'\n');
+        return fullTooltipOf(*m_content, stack, shownName(*m_content, stack, m_language), m_language, mapScaleOf(item, stack));
     }
     default:
         return {};
@@ -93,7 +95,8 @@ QHash<int, QByteArray> QcInventoryModel::roleNames() const
 {
     return {{ItemNameRole, "itemName"}, {LabelRole, "label"},           {CountRole, "count"},
             {IconRole, "icon"},         {DurabilityRole, "durability"}, {EmptyRole, "empty"},
-            {TooltipRole, "tooltip"},   {CustomNameRole, "customName"}};
+            {TooltipRole, "tooltip"},   {CustomNameRole, "customName"}, {CurseLinesRole, "curseLines"},
+            {GlintRole, "glint"}};
 }
 
 void QcInventoryModel::setContent(std::shared_ptr<const QcContentRegistry> content, QString language)
@@ -164,6 +167,29 @@ std::optional<int> QcInventoryModel::mapScaleOf(const QcItemDefinition &item, co
     return m_mapScale(stack.mapId());
 }
 
+QString QcInventoryModel::fullTooltipOf(const QcContentRegistry &content, const QcItemStack &stack, const QString &title, const QString &language,
+                                        std::optional<int> mapScale)
+{
+    QStringList lines = tooltipOf(content, stack, title, mapScale).split(u'\n');
+    // Enchantments right below the name, as in the reference (decision E-864).
+    const QStringList enchantments = QcEnchantmentTexts::linesOf(content, stack, language);
+    for (qsizetype i = 0; i < enchantments.size(); ++i) {
+        lines.insert(1 + i, enchantments[i]);
+    }
+    lines.append(contentsLines(content, stack, language));
+    return lines.join(u'\n');
+}
+
+QVariantList QcInventoryModel::tooltipCurseLines(const QcContentRegistry &content, const QcItemStack &stack)
+{
+    QVariantList lines;
+    const QList<int> curses = QcEnchantmentTexts::curseLinesOf(content, stack);
+    for (const int curse : curses) {
+        lines.append(1 + curse);
+    }
+    return lines;
+}
+
 QStringList QcInventoryModel::contentsLines(const QcContentRegistry &content, const QcItemStack &stack, const QString &language)
 {
     QStringList lines;
@@ -176,13 +202,21 @@ QStringList QcInventoryModel::contentsLines(const QcContentRegistry &content, co
             more += 1;
             continue;
         }
-        const QString name = content.translations().translate(content.item(inside.item).translationKey, language);
+        const QString name = content.itemLabel(inside.item, language);
         lines.append(inside.count > 1 ? tr("%1 × %2").arg(name).arg(inside.count) : name);
     }
     if (more > 0) {
         lines.append(tr("and %n more", nullptr, more));
     }
     return lines;
+}
+
+QString QcInventoryModel::shownName(const QcContentRegistry &content, const QcItemStack &stack, const QString &language)
+{
+    if (!stack.name().isEmpty()) {
+        return stack.name();
+    }
+    return content.isValidItem(stack.item) ? content.itemLabel(stack.item, language) : QString();
 }
 
 QString QcInventoryModel::tooltipOf(const QcContentRegistry &content, const QcItemStack &stack, const QString &label, std::optional<int> mapScale)

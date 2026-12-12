@@ -6,12 +6,13 @@
 
 #include "clientcore/music/QcMusicDirector.h"
 #include "clientcore/session/QcClientSounds.h"
+#include "clientcore/session/QcClientWorld.h"
 #include "clientcore/session/QcWorldMirror.h"
 #include "clientcore/sound/QcMusicArrangement.h"
 #include "clientcore/sound/QcMusicComposer.h"
 #include "clientcore/weather/QcAtmosphereParticles.h"
 #include "clientcore/weather/QcClientAtmosphere.h"
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "common/physics/QcPhysics.h"
 #include "fixtures/QcTestWorld.h"
 
@@ -65,10 +66,31 @@ quint64 fingerprint(const QcMusicComposer::Piece &piece)
     return hash;
 }
 
-QcBlockPos cellOf(const QcVec3 &position)
+// A client world that counts its block lookups, to see what the ambient particles ask.
+class CountingWorld : public QcBlockAccess
 {
-    return {static_cast<int>(std::floor(position.x)), static_cast<int>(std::floor(position.y)), static_cast<int>(std::floor(position.z))};
-}
+public:
+    explicit CountingWorld(const QcClientWorld &world)
+        : m_world(world)
+    {
+    }
+
+    std::optional<QcBlockId> blockAt(QcBlockPos pos) const override
+    {
+        ++m_lookups;
+        return m_world.blockAt(pos);
+    }
+    const QcContentRegistry &content() const override { return m_world.content(); }
+    quint32 particleSectionsOf(QcChunkPos chunk) const override { return m_everySection ? ~quint32{0} : m_world.particleSectionsOf(chunk); }
+    int lookups() const { return m_lookups; }
+    // Reports every section as one that may give off particles, as worlds without the masks do.
+    void reportEverySection() { m_everySection = true; }
+
+private:
+    const QcClientWorld &m_world;
+    mutable int m_lookups = 0;
+    bool m_everySection = false;
+};
 
 } // namespace
 
@@ -214,8 +236,8 @@ private slots:
         for (const QcAtmosphereParticles::Particle &tear : open.particles()) {
             QCOMPARE(tear.kind, QcParticleKind::DrippingTear);
             QVERIFY(tear.position.y < obsidian.y + 1.0);
-            QVERIFY(cellOf(tear.position) != obsidian);
-            QVERIFY(world.blockAt(cellOf(tear.position)) == qcAirBlockId);
+            QVERIFY(QcPhysics::blockContaining(tear.position) != obsidian);
+            QVERIFY(world.blockAt(QcPhysics::blockContaining(tear.position)) == qcAirBlockId);
         }
 
         // Covered on all sides but below, it only drips down.
@@ -226,7 +248,7 @@ private slots:
         QVERIFY(!covered.particles().isEmpty());
         QVERIFY(covered.particles().size() < 200);
         for (const QcAtmosphereParticles::Particle &tear : covered.particles()) {
-            QCOMPARE(cellOf(tear.position), (QcBlockPos{0, 63, 0}));
+            QCOMPARE(QcPhysics::blockContaining(tear.position), (QcBlockPos{0, 63, 0}));
         }
     }
 
@@ -243,7 +265,7 @@ private slots:
         QVERIFY2(drips.particles().size() > 60 && drips.particles().size() < 140, qPrintable(QString::number(drips.particles().size())));
         for (const QcAtmosphereParticles::Particle &drip : drips.particles()) {
             QCOMPARE(drip.kind, QcParticleKind::DrippingLava);
-            QCOMPARE(cellOf(drip.position), (QcBlockPos{0, 68, 0}));
+            QCOMPARE(QcPhysics::blockContaining(drip.position), (QcBlockPos{0, 68, 0}));
         }
 
         world.set(lava.offset(0, -2, 0), id(u"qtcraft:netherrack"_s));
@@ -260,7 +282,7 @@ private slots:
         QVERIFY2(souls.particles().size() > 20 && souls.particles().size() < 70, qPrintable(QString::number(souls.particles().size())));
         for (const QcAtmosphereParticles::Particle &soul : souls.particles()) {
             QCOMPARE(soul.kind, QcParticleKind::Soul);
-            QCOMPARE(cellOf(soul.position), (QcBlockPos{0, 65, 0}));
+            QCOMPARE(QcPhysics::blockContaining(soul.position), (QcBlockPos{0, 65, 0}));
         }
 
         world.set(sand.offset(0, 1, 0), id(u"qtcraft:netherrack"_s));
@@ -301,6 +323,74 @@ private slots:
         QcAtmosphereParticles inLava;
         inLava.spawnTick(world, spores, eye);
         QVERIFY(std::ranges::none_of(inLava.particles(), [](const auto &p) { return p.kind == QcParticleKind::CrimsonSpore; }));
+    }
+
+    // Where the biome has no particles (the overworld), sections without a block giving off
+    // particles are not looked at, and a world without such blocks costs no lookup at all; soul
+    // sand in one section still gives off its souls (decision E-1192).
+    void particlesSkipSectionsWithoutParticleBlocks()
+    {
+        QcClientWorld world(m_base);
+        for (int x = -3; x <= 3; ++x) {
+            for (int z = -3; z <= 3; ++z) {
+                auto chunk = std::make_shared<QcChunk>(QcChunkPos{x, z});
+                for (int lx = 0; lx < QcWorld::chunkSize; ++lx) {
+                    for (int lz = 0; lz < QcWorld::chunkSize; ++lz) {
+                        chunk->setBlock(lx, 60, lz, id(u"qtcraft:stone"_s));
+                    }
+                }
+                world.setChunk(chunk);
+            }
+        }
+        QCOMPARE(world.particleSectionsOf({0, 0}), quint32{0});
+        QCOMPARE(world.particleSectionsOf({9, 9}), quint32{0});
+
+        const QcVec3 eye{8.5, 70.5, 8.5};
+        const CountingWorld counting(world);
+        QcAtmosphereParticles overworld;
+        for (int tick = 0; tick < 20; ++tick) {
+            overworld.spawnTick(counting, {}, eye);
+        }
+        QVERIFY(overworld.particles().isEmpty());
+        QCOMPARE(counting.lookups(), 0);
+
+        // Soul sand as the floor of one chunk, in section 3 (y 48..63): only that section's
+        // samples are looked at.
+        for (int x = 0; x < QcWorld::chunkSize; ++x) {
+            for (int z = 0; z < QcWorld::chunkSize; ++z) {
+                QVERIFY(world.setBlock({x, 60, z}, id(u"qtcraft:soul_sand"_s)));
+            }
+        }
+        QCOMPARE(world.particleSectionsOf({0, 0}), quint32{1} << 3);
+        QcAtmosphereParticles souls(100000);
+        const CountingWorld soulWorld(world);
+        constexpr int ticks = 200;
+        for (int tick = 0; tick < ticks; ++tick) {
+            souls.spawnTick(soulWorld, {}, eye);
+        }
+        QVERIFY2(!souls.particles().isEmpty(), qPrintable(QString::number(soulWorld.lookups())));
+        QVERIFY(std::ranges::all_of(souls.particles(), [](const auto &p) { return p.kind == QcParticleKind::Soul; }));
+        const int perTick = soulWorld.lookups() / ticks;
+        QVERIFY2(perTick > 0 && perTick < 300, qPrintable(QString::number(perTick)));
+
+        // Without the masks the same ticks look up every sample: several times as many.
+        QcAtmosphereParticles unmasked(100000);
+        CountingWorld everySection(world);
+        everySection.reportEverySection();
+        for (int tick = 0; tick < ticks; ++tick) {
+            unmasked.spawnTick(everySection, {}, eye);
+        }
+        QVERIFY2(everySection.lookups() > 4 * soulWorld.lookups(),
+                 qPrintable(u"%1 vs %2"_s.arg(everySection.lookups()).arg(soulWorld.lookups())));
+
+        // A biome with particles of its own (the Nether's) samples every cell as before.
+        QcBiomeAtmosphere spores;
+        spores.particles = {{QcParticleKind::CrimsonSpore, 0.5}};
+        QcAtmosphereParticles nether(300);
+        const CountingWorld netherWorld(world);
+        nether.spawnTick(netherWorld, spores, eye);
+        QCOMPARE(nether.particles().size(), 300);
+        QVERIFY(netherWorld.lookups() > 300);
     }
 
     // A drop hangs for its kind's ticks, then falls and ends on the floor; ash sinks and ends with

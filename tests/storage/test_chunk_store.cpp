@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "common/core/QcCrc32.h"
+#include "fixtures/QcTestFiles.h"
 #include "fixtures/QcTestUtil.h"
-#include "server/storage/QcBlockEntityCodec.h"
+#include "server/records/QcBlockEntityCodec.h"
 #include "server/storage/QcChunkCodec.h"
 #include "server/storage/QcChunkIo.h"
 #include "server/storage/QcChunkStore.h"
@@ -19,16 +20,6 @@
 #include <QTest>
 
 using namespace Qt::StringLiterals;
-
-namespace {
-
-QByteArray readFile(const QString &path)
-{
-    QFile file(path);
-    return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
-}
-
-} // namespace
 
 // The chunk storage of a world (stage 31.3, decision E-373): indexed region files read chunk by
 // chunk, damaged chunks found on their own, a save written as one through its journal (a save that
@@ -77,7 +68,7 @@ private slots:
         QVERIFY(elsewhere->contains({-29, 68}));
 
         // A damaged blob fails alone; a damaged index fails the file; another version is refused.
-        QByteArray data = readFile(path);
+        QByteArray data = QcTestFiles::readFile(path);
         data[static_cast<qsizetype>(index->value({3, 4}).offset)] = 'X';
         QFile file(path);
         QVERIFY(file.open(QIODevice::WriteOnly));
@@ -177,7 +168,7 @@ private slots:
             QVERIFY(store.commit({{u"world.json"_s, QByteArray("first")}}).has_value());
         }
         const QString region = dir.filePath(u"regions/r.0.0.qcr"_s);
-        const QByteArray firstRegion = readFile(region);
+        const QByteArray firstRegion = QcTestFiles::readFile(region);
 
         // Broke off before the journal: staged files lie around, the previous save stays.
         QFile staged(region + u".next"_s);
@@ -193,8 +184,8 @@ private slots:
             QVERIFY(store.open().has_value());
             QCOMPARE(store.catalog().size(), 1);
         }
-        QCOMPARE(readFile(region), firstRegion);
-        QCOMPARE(readFile(dir.filePath(u"world.json"_s)), QByteArray("first"));
+        QCOMPARE(QcTestFiles::readFile(region), firstRegion);
+        QCOMPARE(QcTestFiles::readFile(dir.filePath(u"world.json"_s)), QByteArray("first"));
         QVERIFY(!QFile::exists(region + u".next"_s));
 
         // Broke off after the journal: the save is finished on opening.
@@ -204,7 +195,7 @@ private slots:
             store.put(QcChunkStore::Kind::Blocks, {1, 0}, QcChunkCodec::encode(*generated({1, 0}), *m_content));
             QVERIFY(store.commit({}).has_value());
         }
-        const QByteArray secondRegion = readFile(region);
+        const QByteArray secondRegion = QcTestFiles::readFile(region);
         QVERIFY(QFile::copy(region, region + u".next"_s));
         QVERIFY(stagedInfo.open(QIODevice::WriteOnly));
         stagedInfo.write("third");
@@ -216,8 +207,8 @@ private slots:
             QVERIFY2(store.open().has_value(), "the journal finishes the save");
             QCOMPARE(store.catalog().size(), 2);
         }
-        QCOMPARE(readFile(region), secondRegion);
-        QCOMPARE(readFile(dir.filePath(u"world.json"_s)), QByteArray("third"));
+        QCOMPARE(QcTestFiles::readFile(region), secondRegion);
+        QCOMPARE(QcTestFiles::readFile(dir.filePath(u"world.json"_s)), QByteArray("third"));
         QVERIFY(!QFile::exists(dir.filePath(u"save.journal"_s)));
     }
 
@@ -246,7 +237,7 @@ private slots:
         const QcStatus opened = store.open();
         QVERIFY(!opened.has_value());
         QVERIFY2(opened.error().contains(u"is not the file the save wrote"_s), qPrintable(opened.error()));
-        QCOMPARE(readFile(QDir(dir.path()).filePath(u"world.json"_s)), QByteArray("first"));
+        QCOMPARE(QcTestFiles::readFile(QDir(dir.path()).filePath(u"world.json"_s)), QByteArray("first"));
     }
 
     // A save that cannot be written keeps everything handed over for the next one.
@@ -337,7 +328,7 @@ private slots:
         }
         const QString path = dir.filePath(u"regions/r.0.0.qcr"_s);
         const QcResult<QcRegionFile::Index> index = QcRegionFile::readIndex(path, {0, 0}, "QCRG", 3);
-        QByteArray data = readFile(path);
+        QByteArray data = QcTestFiles::readFile(path);
         data[static_cast<qsizetype>(index->value({0, 0}).offset) + 5] ^= 0x10;
         QFile file(path);
         QVERIFY(file.open(QIODevice::WriteOnly));

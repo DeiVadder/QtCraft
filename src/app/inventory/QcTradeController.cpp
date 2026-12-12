@@ -3,11 +3,14 @@
 
 #include "app/inventory/QcTradeController.h"
 
+#include "app/models/QcEnchantmentTexts.h"
+#include "app/models/QcInventoryModel.h"
 #include "app/models/QcItemIconUrls.h"
 #include "app/session/QcSessionParts.h"
 #include "app/settings/QcSettingsController.h"
 #include "clientcore/session/QcClientSession.h"
 #include "common/content/registry/QcContentRegistry.h"
+#include "common/enchanting/QcGlintRule.h"
 
 #include <algorithm>
 
@@ -19,7 +22,7 @@ QcTradeController::QcTradeController(const QcSessionParts &parts, const QcSettin
     , m_settings(settings)
 {
     // The offers carry icon URLs, which change with new icons (decision E-650).
-    connect(QcItemIconUrls::instance(), &QcItemIconUrls::generationChanged, this, [this] {
+    QcItemIconUrls::onNewIcons(this, [this] {
         if (m_parts.session) {
             update();
         }
@@ -79,11 +82,19 @@ double QcTradeController::levelProgress() const
 
 void QcTradeController::select(int index)
 {
-    const int clamped = std::clamp(index, 0, std::max(0, static_cast<int>(m_offers.size()) - 1));
-    if (clamped != m_selected) {
-        m_selected = clamped;
+    if (setSelected(index)) {
         emit changed();
     }
+}
+
+bool QcTradeController::setSelected(int index)
+{
+    const int clamped = std::clamp(index, 0, std::max(0, static_cast<int>(offers().size()) - 1));
+    if (clamped == selected()) {
+        return false;
+    }
+    m_selected = clamped;
+    return true;
 }
 
 void QcTradeController::trade(int index, bool repeat) const
@@ -97,17 +108,25 @@ QVariantMap QcTradeController::stackMap(const QcItemStack &stack) const
 {
     const std::shared_ptr<const QcContentRegistry> content = m_parts.session->content();
     if (!content || !content->isValidItem(stack.item)) {
-        return {{u"icon"_s, QString()}, {u"count"_s, 0}, {u"label"_s, QString()}};
+        return {{u"icon"_s, QString()}, {u"count"_s, 0}, {u"label"_s, QString()}, {u"tooltip"_s, QString()}, {u"enchantments"_s, QString()},
+                {u"curseLines"_s, QVariantList()}, {u"glint"_s, false}};
     }
     const QcItemDefinition &item = content->item(stack.item);
+    const QString language = m_settings.contentLanguage();
+    const QString label = content->translations().translate(item.translationKey, language);
+    // An enchanted book shows what it stores, in the row and in the tooltip (decision E-1465).
     return {{u"icon"_s, QcItemIconUrls::url(item.name)},
             {u"count"_s, stack.count},
-            {u"label"_s, content->translations().translate(item.translationKey, m_settings.contentLanguage())}};
+            {u"label"_s, label},
+            {u"tooltip"_s, QcInventoryModel::fullTooltipOf(*content, stack, label, language)},
+            {u"enchantments"_s, QcEnchantmentTexts::linesOf(*content, stack, language).join(u", "_s)},
+            {u"curseLines"_s, QcInventoryModel::tooltipCurseLines(*content, stack)},
+            {u"glint"_s, QcGlintRule::shows(*content, stack)}};
 }
 
 void QcTradeController::update()
 {
-    m_offers.clear();
+    QVariantList offers;
     if (isOpen()) {
         const QcClientTrading &trading = m_parts.session->trading();
         const QList<QcItemStack> &inventory = m_parts.session->inventory().allSlots();
@@ -117,20 +136,21 @@ void QcTradeController::update()
             for (const QcItemStack &cost : offer.costs) {
                 costs.append(stackMap(cost));
             }
-            m_offers.append(QVariantMap{{u"costs"_s, costs},
-                                        {u"result"_s, stackMap(offer.result)},
-                                        {u"uses"_s, offer.uses},
-                                        {u"maxUses"_s, offer.maxUses},
-                                        {u"soldOut"_s, offer.uses >= offer.maxUses},
-                                        {u"affordable"_s, trading.affordable(static_cast<int>(i), inventory)}});
+            offers.append(QVariantMap{{u"costs"_s, costs},
+                                      {u"result"_s, stackMap(offer.result)},
+                                      {u"uses"_s, offer.uses},
+                                      {u"maxUses"_s, offer.maxUses},
+                                      {u"soldOut"_s, offer.uses >= offer.maxUses},
+                                      {u"affordable"_s, trading.affordable(static_cast<int>(i), inventory)}});
         }
     }
-    m_selected = std::clamp(m_selected, 0, std::max(0, static_cast<int>(m_offers.size()) - 1));
+    m_offers = std::move(offers);
+    setSelected(selected());
     emit changed();
 }
 
 void QcTradeController::reset()
 {
-    m_selected = 0;
+    setSelected(0);
     update();
 }

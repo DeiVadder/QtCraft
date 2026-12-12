@@ -17,11 +17,14 @@ target_sources(qc_server PRIVATE
 )
 target_sources(qc_server PRIVATE
     animals/QcBarterState.h
+    animals/QcGoatLeap.h animals/QcGoatLeap.cpp
     animals/QcMobBreeding.h animals/QcMobBreeding.cpp
     animals/QcMobFamilies.h animals/QcMobFamilies.cpp
     animals/QcMobLaying.h animals/QcMobLaying.cpp
     animals/QcPetCare.h animals/QcPetCare.cpp
     animals/QcPetOwners.h animals/QcPetOwners.cpp
+    animals/QcRammerBrain.h animals/QcRammerBrain.cpp
+    animals/QcRamState.h
     animals/QcServerAnimals.h animals/QcServerAnimals.cpp
     animals/QcServerBarter.h animals/QcServerBarter.cpp
 )
@@ -30,15 +33,26 @@ target_sources(qc_server PRIVATE
     backup/QcChunkRegeneration.h backup/QcChunkRegeneration.cpp
     backup/QcWorldBackup.h backup/QcWorldBackup.cpp
 )
+
+target_sources(qc_server PRIVATE
+    bees/QcBeeBrain.h bees/QcBeeBrain.cpp
+    bees/QcBeehives.h bees/QcBeehives.cpp
+    bees/QcBeeRules.h
+    bees/QcBeeState.h
+    bees/QcHiveHarvest.h bees/QcHiveHarvest.cpp
+    bees/QcServerBees.h bees/QcServerBees.cpp
+)
 target_sources(qc_server PRIVATE
     blockentities/QcBlockEntities.h blockentities/QcBlockEntities.cpp
     blockentities/QcBlockEntityChecks.h blockentities/QcBlockEntityChecks.cpp
     blockentities/QcBlockEntityExtras.h blockentities/QcBlockEntityExtras.cpp
+    blockentities/QcChunkFiled.h
     blockentities/QcServerSigns.h blockentities/QcServerSigns.cpp
     blockentities/QcSignTexts.h blockentities/QcSignTexts.cpp
 )
 target_sources(qc_server PRIVATE
     blocks/QcBlockDyeing.h blocks/QcBlockDyeing.cpp
+    blocks/QcBlockHopping.h blocks/QcBlockHopping.cpp
     blocks/QcBlockSimulation.h blocks/QcBlockSimulation.cpp
     blocks/QcBlockUpdateQueue.h blocks/QcBlockUpdateQueue.cpp
     blocks/QcFallingBlockManager.h blocks/QcFallingBlockManager.cpp
@@ -52,16 +66,21 @@ target_sources(qc_server PRIVATE
     blocks/QcServerFire.h blocks/QcServerFire.cpp
 )
 target_sources(qc_server PRIVATE
-    boats/QcBoatManager.h boats/QcBoatManager.cpp
-    boats/QcBoxGrid.h boats/QcBoxGrid.cpp
-    boats/QcServerBoats.h boats/QcServerBoats.cpp
-)
-target_sources(qc_server PRIVATE
+    bosses/QcCrystalPlacing.h bosses/QcCrystalPlacing.cpp
+    bosses/QcDragonBrain.h bosses/QcDragonBrain.cpp
+    bosses/QcDragonFight.h bosses/QcDragonFight.cpp
+    bosses/QcDragonFlight.h bosses/QcDragonFlight.cpp
+    bosses/QcDragonPerch.cpp
+    bosses/QcDragonRules.h bosses/QcDragonRules.cpp
+    bosses/QcDragonState.h
     bosses/QcHydraBrain.h bosses/QcHydraBrain.cpp
     bosses/QcHydraRules.h bosses/QcHydraRules.cpp
     bosses/QcHydraState.h
     bosses/QcHydraSummoning.h bosses/QcHydraSummoning.cpp
     bosses/QcServerBossBars.h bosses/QcServerBossBars.cpp
+    bosses/QcServerDragonFight.h bosses/QcServerDragonFight.cpp
+    bosses/QcServerDragonRevival.h bosses/QcServerDragonRevival.cpp
+    bosses/QcServerDragons.h bosses/QcServerDragons.cpp
     bosses/QcServerHydras.h bosses/QcServerHydras.cpp
 )
 target_sources(qc_server PRIVATE
@@ -70,6 +89,7 @@ target_sources(qc_server PRIVATE
     chunks/QcChunkLinks.h chunks/QcChunkLinks.cpp
     chunks/QcChunkLoaders.h chunks/QcChunkLoaders.cpp
     chunks/QcChunkLoading.h chunks/QcChunkLoading.cpp
+    chunks/QcChunkLoadingNeeds.cpp
     chunks/QcChunkSaveState.h chunks/QcChunkSaveState.cpp
     chunks/QcChunkStreaming.h chunks/QcChunkStreaming.cpp
     chunks/QcChunkTickets.h chunks/QcChunkTickets.cpp
@@ -87,7 +107,9 @@ target_sources(qc_server PRIVATE
     commands/QcCommandRegistry.h commands/QcCommandRegistry.cpp
     commands/QcCommandSource.h commands/QcCommandSource.cpp
     commands/QcEffectCommands.h commands/QcEffectCommands.cpp
+    commands/QcEnchantCommands.h commands/QcEnchantCommands.cpp
     commands/QcExperienceCommands.h commands/QcExperienceCommands.cpp
+    commands/QcFlightCommands.h commands/QcFlightCommands.cpp
     commands/QcGameRules.h commands/QcGameRules.cpp
     commands/QcLimitCommands.h commands/QcLimitCommands.cpp
     commands/QcMobCommands.h commands/QcMobCommands.cpp
@@ -125,12 +147,14 @@ target_sources(qc_server PRIVATE
 target_sources(qc_server PRIVATE
     dimensions/QcDimensions.h dimensions/QcDimensions.cpp
     dimensions/QcEntityTravel.h dimensions/QcEntityTravel.cpp
+    dimensions/QcGatewayLinks.h dimensions/QcGatewayLinks.cpp
     dimensions/QcPerDimension.h
     dimensions/QcPlayerTravel.h dimensions/QcPlayerTravel.cpp
     dimensions/QcPortalIndex.h dimensions/QcPortalIndex.cpp
     dimensions/QcPortalLinks.h dimensions/QcPortalLinks.cpp
     dimensions/QcServerAnchors.h dimensions/QcServerAnchors.cpp
     dimensions/QcServerDimension.h dimensions/QcServerDimension.cpp
+    dimensions/QcServerGateways.h dimensions/QcServerGateways.cpp
     dimensions/QcServerPortals.h dimensions/QcServerPortals.cpp
     dimensions/QcTravellers.h dimensions/QcTravellers.cpp
 )
@@ -167,6 +191,8 @@ target_sources(qc_server PRIVATE
     gameplay/QcBodyBurning.h gameplay/QcBodyBurning.cpp
     gameplay/QcDrowning.h gameplay/QcDrowning.cpp
     gameplay/QcEnvironmentDamage.h gameplay/QcEnvironmentDamage.cpp
+    gameplay/QcFlightPilot.h gameplay/QcFlightPilot.cpp
+    gameplay/QcFreezing.h gameplay/QcFreezing.cpp
     gameplay/QcHunger.h gameplay/QcHunger.cpp
     gameplay/QcLineOfSight.h gameplay/QcLineOfSight.cpp
     gameplay/QcMovementEpochs.h gameplay/QcMovementEpochs.cpp
@@ -175,12 +201,16 @@ target_sources(qc_server PRIVATE
     gameplay/QcServerCombat.h gameplay/QcServerCombat.cpp
     gameplay/QcServerCrafting.h gameplay/QcServerCrafting.cpp
     gameplay/QcServerEffects.h gameplay/QcServerEffects.cpp
+    gameplay/QcServerFlight.h
+    gameplay/QcServerFlights.h gameplay/QcServerFlights.cpp
     gameplay/QcServerGameModes.h gameplay/QcServerGameModes.cpp
+    gameplay/QcServerGliding.h gameplay/QcServerGliding.cpp
     gameplay/QcServerInteraction.h gameplay/QcServerInteraction.cpp
     gameplay/QcServerInventory.h gameplay/QcServerInventory.cpp
     gameplay/QcServerStands.h gameplay/QcServerStands.cpp
     gameplay/QcSpectatorRules.h gameplay/QcSpectatorRules.cpp
     gameplay/QcStandProperties.h gameplay/QcStandProperties.cpp
+    gameplay/QcSweepAttack.h gameplay/QcSweepAttack.cpp
     gameplay/QcToolWear.h gameplay/QcToolWear.cpp
 )
 target_sources(qc_server PRIVATE
@@ -218,17 +248,21 @@ target_sources(qc_server PRIVATE
     machines/QcBlockScreens.h machines/QcBlockScreens.cpp
     machines/QcBrewingRules.h machines/QcBrewingRules.cpp
     machines/QcCampfires.h machines/QcCampfires.cpp
+    machines/QcContainerLids.h machines/QcContainerLids.cpp
     machines/QcContainerSounds.h machines/QcContainerSounds.cpp
     machines/QcInventoryAccess.h machines/QcInventoryAccess.cpp
     machines/QcMachineRules.h machines/QcMachineRules.cpp
     machines/QcServerAnvil.h machines/QcServerAnvil.cpp
     machines/QcServerBeacons.h machines/QcServerBeacons.cpp
+    machines/QcServerCandles.h machines/QcServerCandles.cpp
     machines/QcServerEnchanting.h machines/QcServerEnchanting.cpp
+    machines/QcServerGrindstone.h machines/QcServerGrindstone.cpp
     machines/QcServerKitchen.h machines/QcServerKitchen.cpp
     machines/QcServerMachines.h machines/QcServerMachines.cpp
     machines/QcServerSmithing.h machines/QcServerSmithing.cpp
     machines/QcServerStonecutter.h machines/QcServerStonecutter.cpp
     machines/QcServerWorkstations.h
+    machines/QcWorkstationScreen.h
 )
 target_sources(qc_server PRIVATE
     maps/QcMapPending.h maps/QcMapPending.cpp
@@ -236,13 +270,6 @@ target_sources(qc_server PRIVATE
     maps/QcMapStore.h maps/QcMapStore.cpp
     maps/QcMapSurvey.h maps/QcMapSurvey.cpp
     maps/QcServerMaps.h maps/QcServerMaps.cpp
-)
-target_sources(qc_server PRIVATE
-    minecarts/QcMinecartCollisions.h minecarts/QcMinecartCollisions.cpp
-    minecarts/QcMinecartHoppers.h minecarts/QcMinecartHoppers.cpp
-    minecarts/QcMinecartManager.h minecarts/QcMinecartManager.cpp
-    minecarts/QcMinecartMotion.h minecarts/QcMinecartMotion.cpp
-    minecarts/QcServerMinecarts.h minecarts/QcServerMinecarts.cpp
 )
 target_sources(qc_server PRIVATE
     mobbrains/QcArcherBrain.h mobbrains/QcArcherBrain.cpp
@@ -258,6 +285,8 @@ target_sources(qc_server PRIVATE
     mobbrains/QcMobSteering.h mobbrains/QcMobSteering.cpp
     mobbrains/QcMobTeleport.h mobbrains/QcMobTeleport.cpp
     mobbrains/QcNeutralBrain.h mobbrains/QcNeutralBrain.cpp
+    mobbrains/QcShellBrain.h mobbrains/QcShellBrain.cpp
+    mobbrains/QcShellState.h mobbrains/QcShellState.cpp
     mobbrains/QcTameBrain.h mobbrains/QcTameBrain.cpp
     mobbrains/QcTameState.h
 )
@@ -269,9 +298,11 @@ target_sources(qc_server PRIVATE
     mobs/QcMobBehaviour.h mobs/QcMobBehaviour.cpp
     mobs/QcMobCramming.h mobs/QcMobCramming.cpp
     mobs/QcMobCrowd.h mobs/QcMobCrowd.cpp
+    mobs/QcMobDamageRules.h mobs/QcMobDamageRules.cpp
     mobs/QcMobDrinking.h mobs/QcMobDrinking.cpp
     mobs/QcMobExchange.h
     mobs/QcMobManager.h mobs/QcMobManager.cpp
+    mobs/QcMobManagerStorage.cpp
     mobs/QcMobUpkeep.h mobs/QcMobUpkeep.cpp
     mobs/QcNameTags.h mobs/QcNameTags.cpp
     mobs/QcServerCreatures.h mobs/QcServerCreatures.cpp
@@ -299,20 +330,43 @@ target_sources(qc_server PRIVATE
     pathing/QcSwimSpace.h pathing/QcSwimSpace.cpp
 )
 target_sources(qc_server PRIVATE
+    plants/QcCavePlants.h plants/QcCavePlants.cpp
     plants/QcCropGrowth.h plants/QcCropGrowth.cpp
+    plants/QcDripstoneGrowth.h plants/QcDripstoneGrowth.cpp
     plants/QcPlantGrowth.h plants/QcPlantGrowth.cpp
     plants/QcPlantManager.h plants/QcPlantManager.cpp
     plants/QcServerPlants.h plants/QcServerPlants.cpp
     plants/QcVegetationSpread.h plants/QcVegetationSpread.cpp
 )
 target_sources(qc_server PRIVATE
+    projectiles/QcCloudBottling.h projectiles/QcCloudBottling.cpp
     projectiles/QcHitEffects.h projectiles/QcHitEffects.cpp
     projectiles/QcPlayerFishing.h projectiles/QcPlayerFishing.cpp
     projectiles/QcPlayerLaunchers.h projectiles/QcPlayerLaunchers.cpp
     projectiles/QcPlayerThrows.h projectiles/QcPlayerThrows.cpp
     projectiles/QcProjectileFlight.h projectiles/QcProjectileFlight.cpp
     projectiles/QcProjectileManager.h projectiles/QcProjectileManager.cpp
+    projectiles/QcSeekFlight.h projectiles/QcSeekFlight.cpp
+    projectiles/QcServerLingering.h projectiles/QcServerLingering.cpp
     projectiles/QcServerProjectiles.h projectiles/QcServerProjectiles.cpp
+)
+target_sources(qc_server PRIVATE
+    records/QcBarterCodec.h records/QcBarterCodec.cpp
+    records/QcBlockEntityCodec.h records/QcBlockEntityCodec.cpp
+    records/QcBlockEntityFormat.h
+    records/QcBlockEntityRecord.h
+    records/QcBlockEntityRecords.h records/QcBlockEntityRecords.cpp
+    records/QcBlockEntityWriter.h records/QcBlockEntityWriter.cpp
+    records/QcBoatCodec.h records/QcBoatCodec.cpp
+    records/QcComponentFrames.h records/QcComponentFrames.cpp
+    records/QcCreatureComponents.h records/QcCreatureComponents.cpp
+    records/QcEntityCodec.h records/QcEntityCodec.cpp
+    records/QcEntityRecord.h
+    records/QcEntityRecords.h records/QcEntityRecords.cpp
+    records/QcHangingCodec.h records/QcHangingCodec.cpp
+    records/QcItemEntityEntries.h
+    records/QcMinecartCodec.h records/QcMinecartCodec.cpp
+    records/QcVillagerCodec.h records/QcVillagerCodec.cpp
 )
 target_sources(qc_server PRIVATE
     signal/QcCircuitComponents.h signal/QcCircuitComponents.cpp
@@ -327,6 +381,7 @@ target_sources(qc_server PRIVATE
     signal/QcNoteBudget.h signal/QcNoteBudget.cpp
     signal/QcPistonMover.h signal/QcPistonMover.cpp
     signal/QcPistonPlanner.h signal/QcPistonPlanner.cpp
+    signal/QcPistonStructure.h signal/QcPistonStructure.cpp
     signal/QcServerCircuits.h signal/QcServerCircuits.cpp
     signal/QcServerHoppers.h signal/QcServerHoppers.cpp
     signal/QcSignalPower.h signal/QcSignalPower.cpp
@@ -348,34 +403,21 @@ target_sources(qc_server PRIVATE
     spawning/QcSpawnLight.h spawning/QcSpawnLight.cpp
 )
 target_sources(qc_server PRIVATE
-    storage/QcBarterCodec.h storage/QcBarterCodec.cpp
-    storage/QcBlockEntityCodec.h storage/QcBlockEntityCodec.cpp
-    storage/QcBlockEntityFormat.h
-    storage/QcBlockEntityRecord.h
-    storage/QcBlockEntityRecords.h storage/QcBlockEntityRecords.cpp
-    storage/QcBlockEntityWriter.h storage/QcBlockEntityWriter.cpp
-    storage/QcBoatCodec.h storage/QcBoatCodec.cpp
     storage/QcChunkCodec.h storage/QcChunkCodec.cpp
     storage/QcChunkIo.h storage/QcChunkIo.cpp
     storage/QcChunkStore.h storage/QcChunkStore.cpp
-    storage/QcComponentFrames.h storage/QcComponentFrames.cpp
-    storage/QcCreatureComponents.h storage/QcCreatureComponents.cpp
-    storage/QcEntityCodec.h storage/QcEntityCodec.cpp
-    storage/QcEntityRecord.h
-    storage/QcEntityRecords.h storage/QcEntityRecords.cpp
     storage/QcGeneratedChunks.h storage/QcGeneratedChunks.cpp
-    storage/QcHangingCodec.h storage/QcHangingCodec.cpp
     storage/QcItemDataCodec.h storage/QcItemDataCodec.cpp
     storage/QcLoadWarnings.h
-    storage/QcMinecartCodec.h storage/QcMinecartCodec.cpp
     storage/QcPlayerRecords.h storage/QcPlayerRecords.cpp
     storage/QcPlayerReturn.h
     storage/QcPlayerStorage.h storage/QcPlayerStorage.cpp
     storage/QcRegionFile.h storage/QcRegionFile.cpp
     storage/QcSaveFile.h storage/QcSaveFile.cpp
     storage/QcServerPersistence.h storage/QcServerPersistence.cpp
+    storage/QcServerPersistenceRestore.cpp
     storage/QcStackReader.h storage/QcStackReader.cpp
-    storage/QcVillagerCodec.h storage/QcVillagerCodec.cpp
+    storage/QcVersionedJson.h storage/QcVersionedJson.cpp
     storage/QcWorldStorage.h storage/QcWorldStorage.cpp
 )
 target_sources(qc_server PRIVATE
@@ -391,6 +433,16 @@ target_sources(qc_server PRIVATE
     tick/QcTimerResolution.h tick/QcTimerResolution.cpp
 )
 target_sources(qc_server PRIVATE
+    vehicles/QcBoatManager.h vehicles/QcBoatManager.cpp
+    vehicles/QcBoxGrid.h vehicles/QcBoxGrid.cpp
+    vehicles/QcMinecartCollisions.h vehicles/QcMinecartCollisions.cpp
+    vehicles/QcMinecartHoppers.h vehicles/QcMinecartHoppers.cpp
+    vehicles/QcMinecartManager.h vehicles/QcMinecartManager.cpp
+    vehicles/QcMinecartMotion.h vehicles/QcMinecartMotion.cpp
+    vehicles/QcServerBoats.h vehicles/QcServerBoats.cpp
+    vehicles/QcServerMinecarts.h vehicles/QcServerMinecarts.cpp
+)
+target_sources(qc_server PRIVATE
     versions/QcExploredArea.h versions/QcExploredArea.cpp
     versions/QcGeneratorSwitch.h versions/QcGeneratorSwitch.cpp
     versions/QcVersionMapFile.h versions/QcVersionMapFile.cpp
@@ -398,6 +450,7 @@ target_sources(qc_server PRIVATE
 target_sources(qc_server PRIVATE
     villages/QcServerTrading.h villages/QcServerTrading.cpp
     villages/QcServerVillagers.h villages/QcServerVillagers.cpp
+    villages/QcTradeBooks.h villages/QcTradeBooks.cpp
     villages/QcVillage.h villages/QcVillage.cpp
     villages/QcVillageGolems.h villages/QcVillageGolems.cpp
     villages/QcVillagePopulation.h villages/QcVillagePopulation.cpp

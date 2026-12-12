@@ -4,12 +4,21 @@
 #pragma once
 
 #include "common/content/blockbehaviour/QcBlastDefinition.h"
+#include "common/content/blockbehaviour/QcBuddingDefinition.h"
+#include "common/content/blockbehaviour/QcCavePlantDefinition.h"
+#include "common/content/blockbehaviour/QcChorusDefinition.h"
+#include "common/content/blockbehaviour/QcDripstoneDefinition.h"
 #include "common/content/blockbehaviour/QcFireDefinition.h"
+#include "common/content/blockbehaviour/QcFlameDefinition.h"
 #include "common/content/blockbehaviour/QcLiquidDefinition.h"
 #include "common/content/blockbehaviour/QcSignalDefinition.h"
+#include "common/content/blockbehaviour/QcSinkingDefinition.h"
 #include "common/content/blockbehaviour/QcSpawnerDefinition.h"
 #include "common/content/blocks/QcAnchorDefinition.h"
 #include "common/content/blocks/QcBlockProperty.h"
+#include "common/content/blocks/QcBlockSupport.h"
+#include "common/content/blocks/QcGatewayDefinition.h"
+#include "common/content/blocks/QcItemDrop.h"
 #include "common/content/blocks/QcShapeCondition.h"
 #include "common/content/blocks/QcShapeDefinition.h"
 #include "common/content/items/QcAnvilSwap.h"
@@ -17,7 +26,7 @@
 #include "common/content/recipes/QcCookingDefinitions.h"
 #include "common/content/recipes/QcFarmingDefinitions.h"
 #include "common/content/recipes/QcMachineDefinition.h"
-#include "common/core/QcBlockFace.h"
+#include "common/geometry/QcBlockFace.h"
 #include "common/world/QcAtmosphere.h"
 #include "common/world/QcSignText.h"
 
@@ -46,21 +55,8 @@ enum class QcRenderLayer : quint8 {
     Translucent,
 };
 
-/*! \brief What a block needs next to it to stay in place; without it, it breaks and drops. */
-enum class QcBlockSupport : quint8 {
-    None, // Needs nothing next to it.
-    /*! A full solid top face below (plants, floor torches). */
-    Below,
-    /*! A full solid face on the side its \c {attach} property names (torches, ladders). */
-    Attached,
-    /*! The frame of a portal it fills, or more of itself, in the plane of the frame
-        (QcPortalShapes::isHeld, decision E-1021). */
-    Portal,
-    /*! A full solid bottom face above, or more of itself (hanging plants, decision E-1044). */
-    Above,
-};
-
 /*! \brief How a placed block's \c {facing} follows the player's horizontal view direction. */
+// NOLINT(qc-duplicate): three enums of the block, alike in shape only
 enum class QcFacingRule : quint8 {
     /*! Facing where the player looks (stairs climb away, doors open away). */
     Away,
@@ -71,6 +67,8 @@ enum class QcFacingRule : quint8 {
     /*! Towards the clicked block on a side face, where the player looks on the top or bottom (a
         vertical slab lying against the clicked block, decision E-755). */
     Against,
+    /*! Out of the clicked face; on an end rod of the same facing, back (decision E-1363). */
+    Out,
 };
 
 /*! \brief What a rail does to the minecarts on it (decision E-384): a powered rail speeds them
@@ -94,33 +92,6 @@ enum class QcBlockSoundAction : quint8 {
 
 /*! Number of values of QcBlockSoundAction. */
 inline constexpr int qcBlockSoundActionCount = 4;
-
-/*! \brief An item that a block (or other content) drops, with count, chance and conditions. */
-struct QcItemDrop
-{
-    /*! Qualified name of the dropped item (\c {"item"}). */
-    QString item;
-    /*! Number of items dropped (\c {"count"}, 1 to 64 for blocks). */
-    int count = 1;
-    /*! Probability in [0, 1] that this drop appears at all. */
-    double chance = 1.0;
-    /*! Block drops only: states that drop it (every condition holds); empty for all states.
-        Server side only (crops drop their harvest only when ripe, decision E-289). */
-    QList<QcShapeCondition> when = {}; // NOLINT(readability-redundant-member-init): keeps aggregate initialisations warning-free
-    /*! More than \c {count} items, chosen evenly between \c {count} and this (lapis lazuli drops
-        4 to 9, a squid 1 to 3 ink sacs); 0 for exactly \c {count}. A later fortune enchantment
-        raises it. */
-    int maxCount = 0;
-    /*! Creature drops only: it drops only when a player dealt the killing blow (\c {"byPlayer"},
-        decision E-1059). Server side only. */
-    bool byPlayer = false;
-    /*! Creature drops only: the loot table (QcLootTables) drawn instead of an \c {item}
-        (\c {"table"}, decision E-1106; the witch's draws). Server side only. */
-    QString table = {}; // NOLINT(readability-redundant-member-init): keeps aggregate initialisations warning-free
-
-    /*! Returns the most items this drop gives. */
-    int mostCount() const { return std::max(count, maxCount); }
-};
 
 /*! \brief A sign (decision E-766): \c {lines} lines of at most \c {lineLength} characters that
     players write and everyone sees (QcSignTexts on the server, QcMsg::SignText); 0 lines: no sign.
@@ -185,6 +156,11 @@ struct QcBlockDefinition
     int toolLevel = 0;
     /*! Items dropped when broken (\c {"drops"}, at most 64 entries). */
     QList<QcItemDrop> drops;
+    /*! The item it drops instead of its drops when a tool with silk touch mines it
+        (\c {"silkTouch"}: \c {true} for its own item, or an item name; decision E-1250), without
+        experience and without letting an infested creature out; empty: silk touch changes
+        nothing. Server side only. */
+    QString silkTouchDrop;
     /*! Experience points mining it gives as orbs, with a tool that gets its drops (ores;
         decision E-398). Server side only. */
     QcExperienceDrop experience;
@@ -203,6 +179,8 @@ struct QcBlockDefinition
     bool opensAnvil = false;
     /*! Using the block opens the smithing table's screen (decision E-1115). */
     bool opensSmithing = false;
+    /*! Using the block opens the grindstone's screen (decision E-1243). */
+    bool opensGrindstone = false;
     /*! The block is a beacon (decision E-1142): using it opens the beacon's screen, and on a
         pyramid of beacon base blocks under open sky it gives the players around it status
         effects (QcBeacon). */
@@ -222,6 +200,9 @@ struct QcBlockDefinition
     double landingDamage = 0.0;
     /*! Largest landing damage of a falling block in total and largest \c {landingDamage}. */
     static constexpr double landingDamageLimit = 40.0;
+    /*! Largest landing damage of this block in total (\c {"landingDamageMax"}, up to
+        landingDamageLimit; a falling stalactite: 6, decision E-1517). Server side only. */
+    double landingDamageMax = landingDamageLimit;
     /*! Using the block opens its machine screen (furnace). */
     QcMachineDefinition machine;
     /*! Seconds the block's item burns as fuel in a machine; 0 for blocks that are no fuel. */
@@ -257,6 +238,11 @@ struct QcBlockDefinition
     bool climbable = false;
     /*! Using the block flips its \c {open} property (doors, trapdoors, gates). */
     bool toggles = false;
+    /*! Using or hitting it moves it to a free cell near (decision E-1382; the role model's
+        dragon egg) instead of acting on it (\c {"hops"}). */
+    bool hops = false;
+    /*! An end gateway (decision E-1381); none for other blocks. Server side only. */
+    std::optional<QcGatewayDefinition> gateway;
     /*! Two blocks tall: placed, opened and broken together; \c {half} tells bottom from top. */
     bool door = false;
     /*! Two blocks long: placed and broken together, the head in the \c {facing} direction of the
@@ -288,6 +274,15 @@ struct QcBlockDefinition
         drops as one item that carries its contents; it holds no portable container. Its item
         gets QcItemDefinition::portableContainer. Server side only. */
     bool portableContainer = false;
+    /*! A portable container that opens from the hand when used in the air (\c {"fromHand"},
+        true: a backpack, decision E-833; a shell box does not, decision E-1215). Server side
+        only; its item gets QcItemDefinition::opensFromHand. */
+    bool portableFromHand = true;
+    /*! A personal container (\c {"perPlayer": true}, the shade chest, decision E-1220): every
+        block of this kind opens onto the same personalContainerSlots slots of the player who uses
+        it, kept in his player file; the block itself holds nothing, so hoppers do not reach it
+        and breaking it drops no contents. Server side only. */
+    bool personalContainer = false;
     /*! Sounds of a storage block opening (its first viewer) and closing (its last one): a
         chest's lid, a barrel's cover, a backpack's flap (\c {"openSound"}, \c {"closeSound"},
         decision E-879); empty for silence. Server side only. \qcshared */
@@ -314,6 +309,9 @@ struct QcBlockDefinition
     /*! Factor on the movement of bodies inside the block (cobweb; 1 = no effect). Reaches the
         client. */
     double slowsInside = 1.0;
+    /*! Bodies sink into it (powder snow, \c {"sinks"}, decision E-1505); the movement values
+        reach the client. */
+    QcSinkingDefinition sinking;
     /*! Factors on walking speed and jump of bodies standing on the block (mud; \c {"surface"}:
         \c {"speed"}, \c {"jump"}, 0.1 to 2). Reach the client. \qcshared */
     double surfaceSpeed = 1.0;
@@ -322,6 +320,12 @@ struct QcBlockDefinition
         E-430): the default 0.6 grips, ice 0.98; above 0.6 bodies keep their momentum
         (QcEntityMotion::step). Reaches the client. */
     double slipperiness = grippingSlipperiness;
+    /*! Bodies pressed against its side while falling slide down it slowly and gather no fall
+        (the honey block, decision E-1301; \c {"surface"}: \c {"slide"}). Reaches the client. */
+    bool slidesDown = false;
+    /*! Factor on the fall damage of a body landing on the block (honey, hay; \c {"surface"}:
+        \c {"fall"}, 0 to 1, decision E-1302). Server side only. */
+    double fallDamage = 1.0;
     /*! Touching a block named \c {hardensWith} (any state, e.g. water) turns this block into
         \c {hardensInto} (concrete powder into concrete). Server side only. \qcshared */
     QString hardensWith;
@@ -337,6 +341,19 @@ struct QcBlockDefinition
     QcCauldronDefinition cauldron;
     /*! A soul anchor (decision E-1112). Server side only. */
     QcAnchorDefinition anchor;
+    /*! A stem or flower of a chorus plant (decision E-1360). Server side only. */
+    QcChorusDefinition chorus;
+    /*! Pointed dripstone (decision E-1516); the client learns it for its placement. */
+    QcDripstoneDefinition dripstone;
+    /*! Grows crystal buds on its faces (budding amethyst, decision E-1526). Server side only. */
+    QcBuddingDefinition budding;
+    /*! Heard where a projectile hits the block (\c {"projectileSound"}, the chime of amethyst,
+        decision E-1527); empty: silent. Server side only. */
+    QString projectileSound;
+    /*! A bee nest or hive (\c {"hive": {"bees": 3}}, decision E-1283): it houses this many
+        bees at most (1 to QcHiveData::maxBees; 0: no hive) and keeps its honey in the property
+        \c {honey_level}. Server side only. */
+    int hiveBees = 0;
     /*! A liquid flowing into the block breaks it with its drops (plants, torches). Server side
         only. */
     bool washable = false;
@@ -364,6 +381,11 @@ struct QcBlockDefinition
     /*! Growing upwards in a column (\c {"growth"}, sugar cane); needs support below. Server side
         only. */
     QcGrowthDefinition growth;
+    /*! Bone meal, picking, tilting dripleaves and tilling of the lush caves' plants (decisions
+        E-1498, E-1499). Server side only. */
+    QcCavePlantDefinition cavePlant;
+    /*! A small flame in the state \c {lit} (candles and candle cakes, decision E-1537). */
+    QcFlameDefinition flame;
     /*! Ripening in stages (crops, stems) and being soil for them (farmland); server side only.
         \qcshared */
     QcCropDefinition crop;
@@ -414,22 +436,27 @@ struct QcBlockDefinition
     static constexpr int maxLightLevel = 15;
     /*! Most item slots a storage block may have (\c {containerSlots}). */
     static constexpr int maxContainerSlots = 54;
+    /*! The slots of a personal container (\c {personalContainer}): one set per player shared by
+        every such block, so all of them have this many. */
+    static constexpr int personalContainerSlots = 27;
     /*! Slipperiness of a block that grips (the default and the least a block may have). */
     static constexpr double grippingSlipperiness = 0.6;
     /*! The most slippery a block may be. */
     static constexpr double maxSlipperiness = 0.995;
 
     /*! Returns whether creatures keep from spawning on or in the block because it hurts or slows
-        them (lava, cobweb; QcNaturalSpawner) or is solid and cannot be broken (bedrock). */
-    bool keepsSpawnsAway() const { return contactDamage > 0.0 || slowsInside < 1.0 || (solid && hardness < 0.0); }
+        them (lava, cobweb, powder snow; QcNaturalSpawner) or is solid and cannot be broken
+        (bedrock). */
+    bool keepsSpawnsAway() const { return contactDamage > 0.0 || slowsInside < 1.0 || sinking.sinks() || (solid && hardness < 0.0); }
     /*! Returns whether the block is water: a liquid that sets nothing alight (lava does); the one
         test for spawn spots in water, drowned and fish, putting out burning bodies and
         QcPhysics::isWaterAt. */
     bool isWater() const { return liquid && fire.setsAlightSeconds == 0; }
     /*! Returns whether it is a liquid that sets bodies alight: lava (decision E-1051). */
     bool isLava() const { return liquid && fire.setsAlightSeconds > 0; }
-    /*! Returns whether the server gives the block random ticks (growing plants, crops, soil). */
-    bool hasRandomTicks() const { return growth.grows() || crop.isCrop() || soil.isSoil(); }
+    /*! Returns whether the server gives the block random ticks (growing plants, crops, soil,
+        chorus flowers, budding blocks). */
+    bool hasRandomTicks() const { return growth.grows() || crop.isCrop() || soil.isSoil() || chorus.isFlower() || dripstone.isSpike() || budding.buds(); }
     /*! Returns the texture name of the block's \a face. */
     const QString &texture(QcBlockFace face) const { return faceTextures[static_cast<std::size_t>(face)]; }
     /*! Returns the texture of the named \a slot, or an empty string. */

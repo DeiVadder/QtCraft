@@ -1,0 +1,154 @@
+{
+    "name": "bee_station",
+    "showcase": {
+        "order": 122
+    },
+    "palette": {
+        "g": "grass_block",
+        ".": "air",
+        "F": "campfire",
+        "H": "beehive[facing=south,honey_level=5]",
+        "N": "bee_nest[facing=south,honey_level=5]",
+        "L": "oak_log",
+        "D": "signal_dispenser[facing=north]",
+        "B": "stone_button[attach=north]",
+        "C": "chest[facing=south]",
+        "1": "poppy",
+        "2": "dandelion",
+        "3": "cornflower",
+        "4": "allium",
+        "5": "oxeye_daisy",
+        "6": "blue_orchid",
+        "7": "pink_tulip",
+        "8": "lily_of_the_valley",
+        "9": "orange_tulip"
+    },
+    "layers": [
+        [
+            "ggggggggggg",
+            "ggggggggggg",
+            "ggggggggggg",
+            "ggggggggggg",
+            "ggggggggggg",
+            "ggggggggggg",
+            "ggggggggggg",
+            "ggggggggggg",
+            "ggggggggggg"
+        ],
+        [
+            "...........",
+            "...........",
+            ".....L.....",
+            "..F.....H..",
+            "........D..",
+            "........B..",
+            ".123456789.",
+            "...........",
+            "C.........."
+        ],
+        [
+            "...........",
+            "...........",
+            ".....L.....",
+            "..H..N.....",
+            "...........",
+            "...........",
+            "...........",
+            "...........",
+            "..........."
+        ],
+        [
+            "...........",
+            "...........",
+            ".....L.....",
+            "...........",
+            "...........",
+            "...........",
+            "...........",
+            "...........",
+            "..........."
+        ]
+    ],
+    "contents": [
+        {
+            "at": [
+                8,
+                1,
+                4
+            ],
+            "items": [
+                {
+                    "item": "shears",
+                    "count": 1
+                },
+                {
+                    "item": "glass_bottle",
+                    "count": 8
+                }
+            ]
+        },
+        {
+            "at": [
+                0,
+                1,
+                8
+            ],
+            "items": [
+                {
+                    "item": "shears",
+                    "count": 1
+                },
+                {
+                    "item": "glass_bottle",
+                    "count": 16
+                },
+                {
+                    "item": "campfire",
+                    "count": 4
+                },
+                {
+                    "item": "beehive",
+                    "count": 2
+                },
+                {
+                    "item": "poppy",
+                    "count": 16
+                },
+                {
+                    "item": "honey_bottle",
+                    "count": 4
+                },
+                {
+                    "item": "honeycomb",
+                    "count": 9
+                }
+            ]
+        }
+    ],
+    "labels": [
+        {
+            "at": [
+                5.5,
+                4.6,
+                3.5
+            ],
+            "text": "structure.qtcraft.bee_station"
+        },
+        {
+            "at": [
+                2.5,
+                3.6,
+                3.5
+            ],
+            "text": "structure.qtcraft.bee_station.smoke"
+        },
+        {
+            "at": [
+                8.5,
+                2.6,
+                5.5
+            ],
+            "text": "structure.qtcraft.bee_station.dispenser"
+        }
+    ]
+}

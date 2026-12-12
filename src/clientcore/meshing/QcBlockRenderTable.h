@@ -62,13 +62,17 @@ public:
         bool operator==(const Quad &) const = default;
     };
 
-    /*! \brief A pair of crossed planes (plants, saplings) spanning a box of the cell. */
+    /*! \brief A pair of crossed planes (plants, saplings) spanning a box of the cell, or a single
+        plane along a flat box (one of the four planes of a crop's "#", decision E-1430). */
     struct Cross
     {
         /*! The box as min x, y, z and max x, y, z in block-local coordinates. */
         std::array<float, 6> box{};
         /*! Atlas rectangle of the planes' texture. */
         QRectF uv;
+        /*! The box is flat (QcShapePart::isPlane): one plane from its min to its max corner
+            instead of its two diagonals. */
+        bool plane = false;
 
         bool operator==(const Cross &) const = default;
     };

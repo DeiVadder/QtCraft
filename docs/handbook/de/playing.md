@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Erste Schritte](#chapter-qtcraft-basics) · [Abenteuer-Leitfaden](#chapter-qtcraft-advancements) · [Steuerung](#chapter-qtcraft-controls) · [Abbauen](#chapter-qtcraft-mining) · [Bauen](#chapter-qtcraft-building) · [Herstellen](#chapter-qtcraft-crafting) · [Ofen und Brennstoff](#chapter-qtcraft-smelting) · [Brauen](#chapter-qtcraft-brewing) · [Nahrung und Hunger](#chapter-qtcraft-hunger) · [Landwirtschaft](#chapter-qtcraft-farming) · [Boote](#chapter-qtcraft-boats) · [Signalstaub](#chapter-qtcraft-signal) · [Schienen und Loren](#chapter-qtcraft-rails) · [Gesundheit und Schaden](#chapter-qtcraft-health) · [Feuer](#chapter-qtcraft-fire) · [Wetter](#chapter-qtcraft-weather) · [Dörfer](#chapter-qtcraft-villages) · [Dorfbewohner](#chapter-qtcraft-villagers) · [Handel](#chapter-qtcraft-trading) · [Bogenschießen](#chapter-qtcraft-archery) · [Sprengstoff](#chapter-qtcraft-explosives) · [Nether-Blöcke](#chapter-qtcraft-nether_blocks) · [Portale](#chapter-qtcraft-portals) · [Der Nether](#chapter-qtcraft-nether) · [Tod und Wiederbeleben](#chapter-qtcraft-death) · [Erfahrung](#chapter-qtcraft-experience) · [Im Nether beginnen](#chapter-qtcraft-nether_start) · [Netherit](#chapter-qtcraft-netherite) · [Die Verkohlte Hydra](#chapter-qtcraft-charred_hydra) · [Das Leuchtfeuer](#chapter-qtcraft-beacon) · [Wesen](#chapter-qtcraft-creatures) · [Die Welt](#chapter-qtcraft-world) · [Karten](#chapter-qtcraft-maps) · [Welt auf neuen Generator umstellen](#chapter-qtcraft-generator_switch) · [Rucksack](#chapter-qtcraft-backpack) · [Kreativmodus](#chapter-qtcraft-creative) · [Zuschauermodus](#chapter-qtcraft-spectator) · [Abenteuermodus](#chapter-qtcraft-adventure) · [Spielregeln](#chapter-qtcraft-rules) · [Befehle](#chapter-qtcraft-commands) · [Mehrspieler](#chapter-qtcraft-multiplayer) · [Texturpakete](#chapter-qtcraft-texture_packs) · [Musik](#chapter-qtcraft-music)
+**QtCraft:** [Erste Schritte](#chapter-qtcraft-basics) · [Abenteuer-Leitfaden](#chapter-qtcraft-advancements) · [Steuerung](#chapter-qtcraft-controls) · [Abbauen](#chapter-qtcraft-mining) · [Üppige Höhlen](#chapter-qtcraft-lush_caves) · [Bauen](#chapter-qtcraft-building) · [Herstellen](#chapter-qtcraft-crafting) · [Ofen und Brennstoff](#chapter-qtcraft-smelting) · [Brauen](#chapter-qtcraft-brewing) · [Nahrung und Hunger](#chapter-qtcraft-hunger) · [Landwirtschaft](#chapter-qtcraft-farming) · [Bienen und Honig](#chapter-qtcraft-bees) · [Boote](#chapter-qtcraft-boats) · [Signalstaub](#chapter-qtcraft-signal) · [Schienen und Loren](#chapter-qtcraft-rails) · [Gesundheit und Schaden](#chapter-qtcraft-health) · [Feuer](#chapter-qtcraft-fire) · [Wetter](#chapter-qtcraft-weather) · [Dörfer](#chapter-qtcraft-villages) · [Dorfbewohner](#chapter-qtcraft-villagers) · [Handel](#chapter-qtcraft-trading) · [Bogenschießen](#chapter-qtcraft-archery) · [Sprengstoff](#chapter-qtcraft-explosives) · [Nether-Blöcke](#chapter-qtcraft-nether_blocks) · [Portale](#chapter-qtcraft-portals) · [Der Nether](#chapter-qtcraft-nether) · [Tod und Wiederbeleben](#chapter-qtcraft-death) · [Erfahrung](#chapter-qtcraft-experience) · [Im Nether beginnen](#chapter-qtcraft-nether_start) · [Netherit](#chapter-qtcraft-netherite) · [Verzaubern](#chapter-qtcraft-enchanting) · [Die Verkohlte Hydra](#chapter-qtcraft-charred_hydra) · [Das Leuchtfeuer](#chapter-qtcraft-beacon) · [Das Ende](#chapter-qtcraft-end) · [Wesen](#chapter-qtcraft-creatures) · [Die Welt](#chapter-qtcraft-world) · [Karten](#chapter-qtcraft-maps) · [Welt auf neuen Generator umstellen](#chapter-qtcraft-generator_switch) · [Rucksack](#chapter-qtcraft-backpack) · [Kreativmodus](#chapter-qtcraft-creative) · [Zuschauermodus](#chapter-qtcraft-spectator) · [Abenteuermodus](#chapter-qtcraft-adventure) · [Spielregeln](#chapter-qtcraft-rules) · [Befehle](#chapter-qtcraft-commands) · [Mehrspieler](#chapter-qtcraft-multiplayer) · [Texturpakete](#chapter-qtcraft-texture_packs) · [Musik](#chapter-qtcraft-music)
 
 ## QtCraft
 
@@ -10,7 +10,7 @@
 
 **Worum es geht**
 
-QtCraft ist eine Welt aus Blöcken. Sammle sie, baue damit, stelle Werkzeuge her, schmelze Metall und bleib am Leben: Nachts kommen Wesen heraus, und bei der Arbeit wächst der Hunger. Hast du Diamanten, baue Obsidian ab und baue ein Portal in den Nether. Dort durchsuchst du eine Festung nach Glutruten zum Brauen von Tränken und nach den Schädeln verkohlter Skelette, gräbst nach antikem Schrott für Netherit, und mit drei Schädeln beschwörst du die Verkohlte Hydra, deren Stern ein Leuchtfeuer entzündet.
+QtCraft ist eine Welt aus Blöcken. Sammle sie, baue damit, stelle Werkzeuge her, schmelze Metall und bleib am Leben: Nachts kommen Wesen heraus, und bei der Arbeit wächst der Hunger. Hast du Diamanten, baue Obsidian ab und baue ein Portal in den Nether. Dort durchsuchst du eine Netherfestung nach Glutruten zum Brauen von Tränken und nach den Schädeln verkohlter Skelette, gräbst nach antikem Schrott für Netherit, und mit drei Schädeln beschwörst du die Verkohlte Hydra, deren Stern ein Leuchtfeuer entzündet.
 
 **Der erste Tag**
 
@@ -32,11 +32,11 @@ Drücke jederzeit H / F1. Jeder Block, jedes Item, jedes Wesen und jedes Biom ha
 
 **Dein nächster Schritt**
 
-Der Abenteuer-Leitfaden ist ein Baum von Fortschritten, der dich vom ersten Holzstamm über Werkzeuge, Unterschlupf, Eisen und Ackerbau zu Dörfern, Verzauberung und Diamanten führt und von dort durch ein Portal aus Obsidian in den Nether: zu seinen Festungen und Bastionen, zu Glutruten und dem Brauen, zu Netherit, zur Verkohlten Hydra und zum Leuchtfeuer. Jeder Fortschritt sagt, was zu tun ist, und verweist auf die Seite des Handbuchs, die es erklärt. Der Server merkt sich, was du erreicht hast, und speichert es mit deinem Spieler, auch im Mehrspielermodus.
+Der Abenteuer-Leitfaden ist ein Baum von Fortschritten, der dich vom ersten Holzstamm über Werkzeuge, Unterschlupf, Eisen und Ackerbau zu Dörfern, Verzauberung und Diamanten führt und von dort durch ein Portal aus Obsidian in den Nether: zu seinen Netherfestungen und Bastionen, zu Glutruten und dem Brauen, zu Netherit, zur Verkohlten Hydra und zum Leuchtfeuer. Jeder Fortschritt sagt, was zu tun ist, und verweist auf die Seite des Handbuchs, die es erklärt. Der Server merkt sich, was du erreicht hast, und speichert es mit deinem Spieler, auch im Mehrspielermodus.
 
 **Einen Fortschritt erreichen**
 
-Erreichst du einen Fortschritt, gleitet oben rechts ein kleiner Hinweis herein: „Fortschritt erzielt!“ für einen gewöhnlichen Schritt, „Ziel erreicht!“ für ein Ziel und „Herausforderung gemeistert!“ für eine Herausforderung. Die anderen Spieler lesen im Chat, dass du ihn erzielt hast (die Spielregel announceAdvancements schaltet das ab). Den ganzen Baum öffnet J (eine eigene Taste in der Steuerung) oder Fortschritte im Pausenmenü: ein Reiter je Wurzel, ein Haken an dem, was du erreicht hast, eine Zahl wie 2/4 an dem, was du zum Teil erreicht hast, und versteckte Fortschritte erst, wenn du sie erreichst. Zeige auf einen Fortschritt oder bewege den Fokus dorthin, um Beschreibung und Kriterien zu sehen, ein Klick öffnet seine Seite im Handbuch; Ziehen oder Scrollen verschiebt den Baum, Strg und das Mausrad oder + und - zoomen.
+Erreichst du einen Fortschritt, gleitet oben rechts ein kleiner Hinweis herein: „Fortschritt erzielt!“ für einen gewöhnlichen Schritt, „Ziel erreicht!“ für ein Ziel und „Herausforderung gemeistert!“ für eine Herausforderung. Die anderen Spieler lesen im Chat, dass du ihn erzielt hast (die Spielregel announceAdvancements schaltet das ab). Den ganzen Baum öffnet J (eine eigene Taste in der Steuerung) oder Fortschritte im Pausenmenü: links die Reiter Oberwelt, Nether, Das Ende, Abenteuer und Landwirtschaft mit der Zahl ihrer erreichten Fortschritte (Strg+Tab oder die Schultertasten wechseln sie), ein Haken an dem, was du erreicht hast, eine Zahl wie 2/4 an dem, was du zum Teil erreicht hast, und versteckte Fortschritte erst, wenn du sie erreichst. Zeige auf einen Fortschritt oder bewege den Fokus dorthin, um Beschreibung und Kriterien zu sehen, ein Klick öffnet seine Seite im Handbuch; Ziehen oder Scrollen verschiebt den Baum, Strg und das Mausrad oder + und - zoomen.
 
 **Der Befehl /advancement**
 
@@ -121,9 +121,51 @@ Stein und Erze brauchen eine Spitzhacke einer bestimmten Stufe: Holz ist Stufe 1
 
 Eisen-, Gold- und Kupfererz lassen nicht sich selbst fallen, sondern **Rohmetall**: Roheisen, Rohgold und zwei bis fünf Stück Rohkupfer. Ein Ofen schmilzt jedes Stück zu einem Barren. Neun Stück Rohmetall ergeben einen Rohmetallblock zum Lagern, der sich wieder in neun zerlegen lässt. Kupfererz ist häufig, von tief unten bis hinauf in die Berge, Eisen liegt unterhalb der mittleren Höhen, Gold nur tief unten. Kohle, Diamanten, Lapislazuli, Smaragde und Signalstaub lassen ihre Steine und ihren Staub direkt fallen.
 
+**Tropfsteinhöhlen**
+
+Weit im Landesinneren und tief unter der Oberfläche sind manche Höhlen **Tropfsteinhöhlen**: dicke Säulen aus Tropfsteinblock hängen von ihren Decken und stehen auf ihren Böden, Gruppen von Stalaktiten und Stalagmiten bedecken das Gestein um kleine Wasserbecken, und einzelne spitze Tropfsteine wachsen an jeder Wand. Ein Stalaktit unter einem Tropfsteinblock mit Wasser darüber wird langsam länger, oder der Stalagmit unter ihm wächst ihm entgegen, bis die beiden Spitzen verwachsen. Wasser oder Lava über dem Block, an dem ein Stalaktit hängt, tropft von seiner Spitze: ein Kessel bis zu elf Blöcke darunter füllt sich mit Wasser Stufe um Stufe, ein leerer mit Lava auf einmal. Schlamm über einem Stalaktiten trocknet zu Ton. Ein Stalaktit fällt, wenn sein Halt bricht, und verletzt, was er trifft, um sechs Punkte; wer auf die Spitze eines Stalagmiten fällt, stürzt zweieinhalb Blöcke tiefer und nimmt doppelten Schaden.
+
+**Amethystgeoden**
+
+Tief unter der Erde liegt in etwa einem von 24 Chunks eine **Amethystgeode**: eine hohle Kugel in einer Schale aus glattem Basalt, Calcit und Amethyst, oft zu einer Seite aufgebrochen. Manche ihrer Wände sind **knospender Amethyst**: in zufälligen Ticks lässt er Knospen in die freien Zellen um sich wachsen, von einer kleinen über eine mittlere und eine große Knospe bis zum **Amethysthaufen**, der schwach leuchtet. Ein Haufen, mit einer Spitzhacke abgebaut, gibt vier **Amethystscherben** (Glück gibt mehr), sonst zwei; Knospen geben ohne Behutsamkeit nichts, und knospender Amethyst gibt nie etwas, auch nicht mit Behutsamkeit, und zerbricht, wenn ein Kolben ihn schiebt. Vier Scherben ergeben einen Amethystblock, der klingt, wenn ein Geschoss ihn trifft. Vier Scherben um ein Glas ergeben zwei **getönte Gläser**: man sieht hindurch, aber kein Licht dringt durch. Zwei Scherben über einem Kupferbarren ergeben ein **Fernrohr**: mit gehaltener Benutzen-Taste schaut man zehnmal näher heran.
+
 **Siehe auch**
 
-[Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe), [Eisenerz](blocks.md#block-qtcraft-iron_ore), [Diamanterz](blocks.md#block-qtcraft-diamond_ore), [Kupfererz](blocks.md#block-qtcraft-copper_ore), [Roheisen](items.md#item-qtcraft-raw_iron), [Rohkupfer](items.md#item-qtcraft-raw_copper)
+[Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe), [Eisenerz](blocks.md#block-qtcraft-iron_ore), [Diamanterz](blocks.md#block-qtcraft-diamond_ore), [Kupfererz](blocks.md#block-qtcraft-copper_ore), [Roheisen](items.md#item-qtcraft-raw_iron), [Rohkupfer](items.md#item-qtcraft-raw_copper), [Tropfsteinblock](blocks.md#block-qtcraft-dripstone_block), [Spitzer Tropfstein](blocks.md#block-qtcraft-pointed_dripstone), [Lavakessel](blocks.md#block-qtcraft-lava_cauldron), [Amethystscherbe](items.md#item-qtcraft-amethyst_shard), [Amethysthaufen](blocks.md#block-qtcraft-amethyst_cluster), [Knospender Amethyst](blocks.md#block-qtcraft-budding_amethyst), [Getöntes Glas](blocks.md#block-qtcraft-tinted_glass), [Fernrohr](items.md#item-qtcraft-spyglass)
+
+### <a id="chapter-qtcraft-lush_caves"></a>Üppige Höhlen
+
+**Üppige Höhlen finden**
+
+Üppige Höhlen liegen tief unter feuchtem Land, etwa 25 bis 115 Blöcke unter der Oberfläche. Darüber steht oft ein Azaleenbaum auf dem Gras; seine Wurzelerde und hängenden Wurzeln reichen durch den Fels bis in die Höhle.
+
+**Moos**
+
+Moos bedeckt Böden und Decken. Knochenmehl auf einem Moosblock breitet Moos über Stein und Erde ringsum aus und lässt darauf Gras, Moosteppiche und Azaleen wachsen. Zwei Moosblöcke nebeneinander ergeben drei Moosteppiche; Moos mit Bruchstein oder Steinziegeln ergibt ihre bemooste Art.
+
+**Azaleen**
+
+Azaleen wachsen nur mit Knochenmehl zum Baum, dann zu einem Azaleenbaum mit gebogenem Eichenstamm, Azaleenlaub und blühendem Laub, der auf Wurzelerde steht. Eine Hacke macht aus Wurzelerde Erde und lässt hängende Wurzeln fallen; Knochenmehl auf Wurzelerde lässt darunter hängende Wurzeln wachsen.
+
+**Höhlenranken und Leuchtbeeren**
+
+Höhlenranken hängen von bemoosten Decken und wachsen nach unten; ab und zu trägt ein neues Stück Leuchtbeeren, die mit Licht 14 leuchten. Benutze eine Ranke mit Beeren, um sie zu pflücken; Knochenmehl lässt eine Ranke Beeren tragen. Leuchtbeeren sind ein Happen und pflanzen eine neue Ranke an eine Decke.
+
+**Tropfblätter und Sporenblüten**
+
+In Tonbecken wachsen kleine und große Tropfblätter. Ein großes Tropfblatt trägt dich, doch nach einer halben Sekunde darauf kippt es, nach einer weiteren lässt es dich fallen, und fünf Sekunden später richtet es sich wieder auf. Knochenmehl lässt es einen Block höher wachsen; auf einem kleinen Tropfblatt wächst daraus ein großes. Sporenblüten hängen von den Decken und lassen grüne Sporen fallen.
+
+**Axolotl**
+
+Axolotl leben im Wasser üppiger Höhlen. An Land trocknen sie nach fünf Minuten aus. Fang einen mit einem Wassereimer und gieß ihn woanders aus; ein Kabeljau- oder Lachseimer lässt zwei von ihnen sich verlieben.
+
+**Leuchtflechte**
+
+Leuchtflechte wächst in jeder Höhle tief unter der Oberfläche, nicht nur in den üppigen Höhlen: dünne leuchtende Flecken an Wänden und Decken, die das Dunkel ein wenig erhellen (Lichtstufe 7). Abgebaut zerfällt sie; mit Behutsamkeit abgebaut lässt sie sich auf jede Seite eines Blocks setzen, und Knochenmehl breitet sie auf eine freie Seite in der Nähe aus.
+
+**Siehe auch**
+
+[Üppige Höhle](biomes.md#biome-qtcraft-lush_caves), [Moosblock](blocks.md#block-qtcraft-moss_block), [Moosteppich](blocks.md#block-qtcraft-moss_carpet), [Azalee](blocks.md#block-qtcraft-azalea), [Blühende Azalee](blocks.md#block-qtcraft-flowering_azalea), [Azaleenlaub](blocks.md#block-qtcraft-azalea_leaves), [Blühendes Azaleenlaub](blocks.md#block-qtcraft-flowering_azalea_leaves), [Wurzelerde](blocks.md#block-qtcraft-rooted_dirt), [Hängende Wurzeln](blocks.md#block-qtcraft-hanging_roots), [Höhlenranken](blocks.md#block-qtcraft-cave_vines), [Höhlenranken mit Leuchtbeeren](blocks.md#block-qtcraft-cave_vines_lit), [Leuchtbeeren](food.md#item-qtcraft-glow_berries), [Sporenblüte](blocks.md#block-qtcraft-spore_blossom), [Großes Tropfblatt](blocks.md#block-qtcraft-big_dripleaf), [Stiel des großen Tropfblatts](blocks.md#block-qtcraft-big_dripleaf_stem), [Kleines Tropfblatt](blocks.md#block-qtcraft-small_dripleaf), [Axolotl](creatures.md#mob-qtcraft-axolotl), [Axolotleimer](items.md#item-qtcraft-axolotl_bucket), [Leuchtflechte](blocks.md#block-qtcraft-glow_lichen)
 
 ### <a id="chapter-qtcraft-building"></a>Bauen
 
@@ -157,7 +199,7 @@ Ein Schild steht auf dem Boden, in sechzehn Stufen zu dir gedreht, oder hängt a
 
 **Siehe auch**
 
-[Eichentreppe](parts.md#block-qtcraft-oak_stairs), [Bruchsteinmauer](parts.md#block-qtcraft-cobblestone_wall), [Eichenzaun](parts.md#block-qtcraft-oak_fence), [Eichentür](blocks.md#block-qtcraft-oak_door), [Leiter](blocks.md#block-qtcraft-ladder), [Fackel](blocks.md#block-qtcraft-torch), [Eichenstufe (senkrecht)](parts.md#block-qtcraft-oak_vertical_slab), [Eichenstamm](blocks.md#block-qtcraft-oak_log), [Entrindeter Eichenstamm](blocks.md#block-qtcraft-stripped_oak_log), [Eichenschild](blocks.md#block-qtcraft-oak_sign)
+[Eichentreppe](parts.md#block-qtcraft-oak_stairs), [Bruchsteinmauer](parts.md#block-qtcraft-cobblestone_wall), [Eichenzaun](parts.md#block-qtcraft-oak_fence), [Eichentür](blocks.md#block-qtcraft-oak_door), [Leiter](blocks.md#block-qtcraft-ladder), [Fackel](blocks.md#block-qtcraft-torch), [Eichenstufe (senkrecht)](parts.md#block-qtcraft-oak_vertical_slab), [Eichenstamm](blocks.md#block-qtcraft-oak_log), [Entrindeter Eichenstamm](blocks.md#block-qtcraft-stripped_oak_log), [Eichenschild](blocks.md#block-qtcraft-oak_sign), [Leuchttintenbeutel](items.md#item-qtcraft-glow_ink_sac)
 
 ### <a id="chapter-qtcraft-crafting"></a>Herstellen
 
@@ -209,13 +251,17 @@ Ein Trichter von oben füllt die Zutat, ein Trichter von der Seite füllt Flasch
 
 **Grundlage und Wirkung**
 
-Fast jeder Trank beginnt als Wasserflasche mit Netherwarze, das ergibt einen seltsamen Trank. Der nimmt dann die Zutat der Wirkung auf: Zucker für Schnelligkeit, vergoldete Melonenscheibe für Heilung, Spinnenauge für Vergiftung, Magmacreme für Feuerresistenz, goldene Karotte für Nachtsicht, Glutstaub für Stärke und eine Klageträne für Regeneration. Ein fermentiertes Spinnenauge in einer Wasserflasche ergibt einen Trank der Schwäche. Andere Zutaten auf Wasser ergeben nur einen schlichten Trank, Leuchtsteinstaub einen dicken.
+Fast jeder Trank beginnt als Wasserflasche mit Netherwarze, das ergibt einen seltsamen Trank. Der nimmt dann die Zutat der Wirkung auf: Zucker für Schnelligkeit, vergoldete Melonenscheibe für Heilung, Spinnenauge für Vergiftung, Magmacreme für Feuerresistenz, goldene Karotte für Nachtsicht, Glutstaub für Stärke, eine Klageträne für Regeneration und Leere-Membran für sanften Fall. Ein fermentiertes Spinnenauge in einer Wasserflasche ergibt einen Trank der Schwäche. Andere Zutaten auf Wasser ergeben nur einen schlichten Trank, Leuchtsteinstaub einen dicken.
 
 **Länger, stärker, geworfen, umgekehrt**
 
 Signalstaub lässt einen Trank länger wirken, Leuchtsteinstaub macht ihn stärker, aber kürzer; ein Trank ist entweder das eine oder das andere. Schwarzpulver macht aus einem Trank einen Wurftrank, der alle rund um die Stelle trifft, an der er zerbricht, mit der Entfernung schwächer. Ein fermentiertes Spinnenauge kehrt einen Trank um: Schnelligkeit wird Langsamkeit, Heilung und Vergiftung werden Schaden, Nachtsicht wird Unsichtbarkeit.
 
-Verweiltränke gibt es als Gegenstände, sie lassen sich aber noch nicht brauen; geworfen wirken sie wie ein Wurftrank ein Viertel der Zeit.
+**Verweiltränke**
+
+Der Atem des Schattendrachen liegt als violette Wolke auf dem Boden. Benutze eine Glasflasche nahe einer solchen Wolke, egal wohin du zielst, um sie mit Schattenatem zu füllen; jede Flasche macht die Wolke ein wenig kleiner. Im Braustand macht Schattenatem aus Wurftränken Verweiltränke, und die leere Flasche bleibt im Zutatenplatz (oder fällt heraus, solange noch Atem übrig ist).
+
+Ein geworfener Verweiltrank hinterlässt, wo er zerbricht, eine Wolke mit Radius 3. Nach einer halben Sekunde gibt sie allen darin ihre Wirkung, auch dem Werfer, höchstens einmal je Sekunde: anhaltende Wirkungen für ein Viertel ihrer Zeit, Heilung und Schaden mit halber Stärke. Jedes Mal, wenn sie jemanden erreicht, schrumpft sie um einen halben Block, und von selbst schrumpft sie, bis sie nach spätestens 30 Sekunden verschwunden ist. Acht Pfeile rund um einen Verweiltrank ergeben getränkte Pfeile.
 
 **Wasser aus dem Kessel**
 
@@ -229,7 +275,7 @@ Ein Dorfbewohner, der einen Braustand beansprucht, wird Kleriker in dunkelroter 
 
 **Siehe auch**
 
-[Braustand](blocks.md#block-qtcraft-brewing_stand), [Glutstaub](items.md#item-qtcraft-ember_dust), [Netherwarze](items.md#item-qtcraft-nether_wart), [Glasflasche](items.md#item-qtcraft-glass_bottle), [Pfeil der Vergiftung](items.md#item-qtcraft-poison_tipped_arrow), [Wasserflasche](items.md#item-qtcraft-water_bottle), [Kessel](blocks.md#block-qtcraft-cauldron), [Fermentiertes Spinnenauge](items.md#item-qtcraft-fermented_spider_eye), [Vergoldete Melonenscheibe](items.md#item-qtcraft-gilded_melon_slice), [Goldene Karotte](food.md#item-qtcraft-golden_carrot), [Magmacreme](items.md#item-qtcraft-magma_cream), [Klageträne](items.md#item-qtcraft-wailer_tear), [Hexe](creatures.md#mob-qtcraft-witch), [Trank der Wasseratmung](items.md#item-qtcraft-water_breathing_potion)
+[Braustand](blocks.md#block-qtcraft-brewing_stand), [Glutstaub](items.md#item-qtcraft-ember_dust), [Netherwarze](items.md#item-qtcraft-nether_wart), [Glasflasche](items.md#item-qtcraft-glass_bottle), [Schattenatem in der Flasche](items.md#item-qtcraft-shade_breath), [Verweiltrank der Vergiftung](items.md#item-qtcraft-poison_lingering_potion), [Pfeil der Vergiftung](items.md#item-qtcraft-poison_tipped_arrow), [Wasserflasche](items.md#item-qtcraft-water_bottle), [Kessel](blocks.md#block-qtcraft-cauldron), [Fermentiertes Spinnenauge](items.md#item-qtcraft-fermented_spider_eye), [Vergoldete Melonenscheibe](items.md#item-qtcraft-gilded_melon_slice), [Goldene Karotte](food.md#item-qtcraft-golden_carrot), [Magmacreme](items.md#item-qtcraft-magma_cream), [Klageträne](items.md#item-qtcraft-wailer_tear), [Hexe](creatures.md#mob-qtcraft-witch), [Trank der Wasseratmung](items.md#item-qtcraft-water_breathing_potion)
 
 ### <a id="chapter-qtcraft-hunger"></a>Nahrung und Hunger
 
@@ -287,6 +333,40 @@ Brot aus drei Weizen, Ofenkartoffeln aus dem Ofen, Kürbiskuchen aus Kürbis, Zu
 
 [Holzhacke](tools.md#item-qtcraft-wooden_hoe), [Ackerboden](blocks.md#block-qtcraft-farmland), [Weizenkörner](items.md#item-qtcraft-wheat_seeds), [Weizenpflanze](blocks.md#block-qtcraft-wheat_crop), [Karotte](food.md#item-qtcraft-carrot), [Kartoffel](food.md#item-qtcraft-potato), [Kürbisstängel](blocks.md#block-qtcraft-pumpkin_stem), [Melonenstängel](blocks.md#block-qtcraft-melon_stem), [Knochenmehl](items.md#item-qtcraft-bone_meal), [Brot](food.md#item-qtcraft-bread), [Schwein](creatures.md#mob-qtcraft-pig), [Schaf](creatures.md#mob-qtcraft-sheep)
 
+### <a id="chapter-qtcraft-bees"></a>Bienen und Honig
+
+**Bienen**
+
+**Bienen** wohnen in **Bienennestern** an Eichen und Birken, am häufigsten in der Ebene und im Blumental. Bei Tag ohne Regen fliegen sie zu Blumen in der Nähe ihres Nests, schweben an einer, bis sie gelben **Pollen** tragen, und bringen ihn heim; unterwegs lässt eine Biene mit Pollen ab und zu eine Pflanze unter sich wachsen. Bei Nacht und Regen bleiben sie drinnen. Eine Biene folgt dir, wenn du eine Blume hältst, und zwei mit Blumen gefütterte Bienen bekommen ein Junges.
+
+**Nester und Bienenstöcke**
+
+Ein Nest oder **Bienenstock** fasst bis zu drei Bienen. Einen Bienenstock stellst du aus drei Brettern, drei **Honigwaben** und drei Brettern her; Bienen ohne Zuhause ziehen ein, wenn sie ihn finden. Jede Biene, die mit Pollen heimkommt, füllt den Stock mit Honig, bis zu fünf Stufen; ein Komparator liest die Stufe.
+
+**Ernte**
+
+Bei der fünften Stufe ist ein Stock voll. Nimm die **Schere** für drei Honigwaben oder eine **Glasflasche** für eine **Honigflasche**; danach ist der Stock wieder leer. Eine Honigflasche stillt sechs Punkte Hunger und heilt **Gift**. Ein Werfer mit Schere oder Flaschen erntet einen vollen Stock vor ihm.
+
+**Rauch und Wut**
+
+Erntest du einen Stock ohne **brennendes Lagerfeuer** höchstens fünf Blöcke darunter, kommen die Bienen heraus und greifen dich an, zusammen mit allen Bienen ringsum. Eine Biene, die du schlägst, ruft die anderen ebenfalls. Eine wütende Biene sticht einmal und vergiftet dich; danach hat sie ihren Stachel verloren und stirbt innerhalb einer Minute. Der Rauch steigt nur durch Blöcke ohne feste Form.
+
+**Einen Stock umziehen**
+
+Baust du ein Nest oder einen Bienenstock mit einem Werkzeug mit **Behutsamkeit** ab, bleiben Bienen und Honig in seinem Gegenstand; wieder gesetzt, hat der Stock sie zurück. Ohne Behutsamkeit kommen die Bienen heraus, und die Bienen ringsum greifen dich an, auch über einem Lagerfeuer; ein Nest lässt nichts fallen. Kolben bewegen Stöcke nicht.
+
+**Honigblöcke**
+
+Vier Honigflaschen ergeben einen **Honigblock**, und ein Honigblock mit vier Glasflaschen gibt sie zurück. Auf Honig gehst du mit zwei Fünfteln deiner Geschwindigkeit und springst nur halb so hoch, und ein Sturz darauf schadet nur ein Fünftel so viel. Drückst du dich im Fallen an seine Seite, rutschst du langsam hinab, und der Sturz beginnt erst dort neu, wo du ihn verlässt. Eine Honigflasche ergibt auch drei **Zucker**, und vier Honigwaben ergeben einen **Honigwabenblock**.
+
+**Honig, Schleim und Kolben**
+
+Wie ein **Schleimblock** nimmt ein Honigblock, den ein Kolben bewegt, jeden Block neben sich mit, und ein klebriger Kolben zieht die ganze Gruppe zurück, bis zu 12 Blöcke. Honig und Schleim kleben nicht aneinander: eine Maschine aus einer Schleimhälfte und einer Honighälfte geht auseinander, wenn nur eine Hälfte geschoben wird. Blöcke, die statt bewegt zu werden zerbrechen, unbewegliche Blöcke und Stöcke bleiben zurück.
+
+**Siehe auch**
+
+[Bienennest](blocks.md#block-qtcraft-bee_nest), [Bienenstock](blocks.md#block-qtcraft-beehive), [Honigwabe](items.md#item-qtcraft-honeycomb), [Kerze](blocks.md#block-qtcraft-candle), [Honigflasche](food.md#item-qtcraft-honey_bottle), [Schere](items.md#item-qtcraft-shears), [Glasflasche](items.md#item-qtcraft-glass_bottle), [Lagerfeuer](blocks.md#block-qtcraft-campfire), [Honigblock](blocks.md#block-qtcraft-honey_block), [Honigwabenblock](blocks.md#block-qtcraft-honeycomb_block), [Schleimblock](blocks.md#block-qtcraft-slime_block), [Klebriger Signalkolben](blocks.md#block-qtcraft-sticky_signal_piston)
+
 ### <a id="chapter-qtcraft-boats"></a>Boote
 
 **Boote bauen und setzen**
@@ -303,7 +383,7 @@ Ein Boot hat vorn einen Platz für ein Wesen. Ein Wesen, das ein Boot mit freiem
 
 **Siehe auch**
 
-[Eichenboot](items.md#item-qtcraft-oak_boat), [Birkenboot](items.md#item-qtcraft-birch_boat), [Fichtenboot](items.md#item-qtcraft-spruce_boat), [Tropenholzboot](items.md#item-qtcraft-jungle_boat), [Packeis](blocks.md#block-qtcraft-packed_ice)
+[Eichenboot](items.md#item-qtcraft-oak_boat), [Birkenboot](items.md#item-qtcraft-birch_boat), [Fichtenboot](items.md#item-qtcraft-spruce_boat), [Tropenholzboot](items.md#item-qtcraft-jungle_boat), [Kirschholzboot](items.md#item-qtcraft-cherry_boat), [Packeis](blocks.md#block-qtcraft-packed_ice)
 
 ### <a id="chapter-qtcraft-signal"></a>Signalstaub
 
@@ -333,7 +413,7 @@ Was auf ein Signal reagiert, heißt Slot. Eine Signallampe leuchtet sofort und e
 
 **Kolben**
 
-Ein versorgter Signalkolben schiebt bis zu 12 Blöcke vor sich um einen weiter. Truhen, Fässer und Öfen wandern samt Inhalt mit. Pflanzen, Fackeln, Staub und Flüssigkeiten im Weg gehen kaputt; Grundgestein, Obsidian und ausgefahrene Kolben halten ihn auf. Spieler, Wesen, Gegenstände und Rüstungsständer im Weg werden mitgeschoben. Ein klebriger Signalkolben zieht den Block vor seinem Kopf beim Einfahren zurück. Durch seine Vorderseite wird ein Kolben nicht versorgt. Hebel, Knöpfe, Fackeln und Staub an seiner Rückseite, seinen Seiten, oben oder unten bleiben, wenn er ausfährt; was am ersten geschobenen oder an einem gezogenen Block hängt, fällt ab; an weiter geschobenen Blöcken bleibt es derzeit hängen.
+Ein versorgter Signalkolben schiebt bis zu 12 Blöcke vor sich um einen weiter. Truhen, Fässer und Öfen wandern samt Inhalt mit. Pflanzen, Fackeln, Staub und Flüssigkeiten im Weg gehen kaputt; Grundgestein, Obsidian und ausgefahrene Kolben halten ihn auf. Spieler, Wesen, Gegenstände und Rüstungsständer im Weg werden mitgeschoben. Ein klebriger Signalkolben zieht den Block vor seinem Kopf beim Einfahren zurück. Ein Schleim- oder Honigblock, den er bewegt, nimmt die Blöcke neben sich mit; Schleim und Honig kleben nicht aneinander. Durch seine Vorderseite wird ein Kolben nicht versorgt. Hebel, Knöpfe, Fackeln und Staub an seiner Rückseite, seinen Seiten, oben oder unten bleiben, wenn er ausfährt; was am ersten geschobenen oder an einem gezogenen Block hängt, fällt ab; an weiter geschobenen Blöcken bleibt es derzeit hängen.
 
 **Trichter**
 
@@ -475,9 +555,17 @@ Regen löscht die Feuer, auf die er fällt, früher oder später (je älter das 
 
 `/weather` zeigt das Wetter. Operatoren setzen es mit `/weather clear`, `/weather rain` oder `/weather thunder`, für eine Zahl von Sekunden (`/weather rain 120`) oder so lange, wie der Verlauf der Welt sagt. Mit der Spielregel **weatherCycle** aus (`/gamerule weatherCycle false`) bleibt das Wetter, wie es ist, bis es neu gesetzt wird; die Showcase-Welt beginnt so, mit klarem Himmel.
 
+**Pulverschnee**
+
+Flecken von Pulverschnee liegen zwei Blöcke tief auf verschneiten Hängen und in Fichtenhainen. Er sieht aus wie Schnee, trägt aber nichts: ein Körper sinkt mit gut zwei Metern in der Sekunde ein, bewegt sich mit weniger als halber Geschwindigkeit und nimmt dort keinen Fallschaden. Darin kriecht die Kälte heran: nach sieben Sekunden bedeckt ein Rand aus Eis die Sicht, und der Frost macht alle zwei Sekunden einen Punkt Schaden; außerhalb des Schnees taut man doppelt so schnell auf. Jedes Teil einer Lederrüstung hält den Frost fern. Mit Lederstiefeln läuft man zudem oben darüber (schleichend sinkt man ein) und klettert durch Springen oder Laufen gegen eine Wand heraus. Feurige Wesen leiden fünffach unter dem Frost, Eiswanderer gar nicht, und Silberfische und Schattenmilben laufen oben darüber. Ein leerer Eimer nimmt einen Block Pulverschnee auf; Schnee, der auf einen Kessel fällt, füllt ihn ab und zu mit Pulverschnee.
+
+**Blitzableiter**
+
+Ein Blitzableiter aus drei Kupferbarren zieht die Blitze eines Gewitters an: Ein Einschlag im Umkreis von 128 Blöcken trifft den nächsten Blitzableiter, über dem nichts steht, nicht das Haus oder den Baum daneben. Der getroffene Blitzableiter gibt ein kurzes Signal in den Block, an dem er befestigt ist, das eine Schaltung auslösen kann.
+
 **Siehe auch**
 
-[Schneeblock](blocks.md#block-qtcraft-snow_block), [Schneeschicht](blocks.md#block-qtcraft-snow_layer), [Eis](blocks.md#block-qtcraft-ice), [Ackerboden](blocks.md#block-qtcraft-farmland), [Feuer](blocks.md#block-qtcraft-fire)
+[Schneeblock](blocks.md#block-qtcraft-snow_block), [Schneeschicht](blocks.md#block-qtcraft-snow_layer), [Eis](blocks.md#block-qtcraft-ice), [Ackerboden](blocks.md#block-qtcraft-farmland), [Feuer](blocks.md#block-qtcraft-fire), [Pulverschnee](blocks.md#block-qtcraft-powder_snow), [Pulverschneeeimer](items.md#item-qtcraft-powder_snow_bucket), [Pulverschneekessel](blocks.md#block-qtcraft-powder_snow_cauldron), [Blitzableiter](blocks.md#block-qtcraft-lightning_rod)
 
 ### <a id="chapter-qtcraft-villages"></a>Dörfer
 
@@ -513,7 +601,7 @@ Wird der Teil eines Dorfs mit einem Bett zum ersten Mal gesehen, zieht in jedes 
 
 **Berufe**
 
-Ein Dorfbewohner ohne Arbeit beansprucht einen freien Arbeitsplatz und nimmt dessen Beruf an: Der Komposter macht einen Bauern (Schürze und Strohhut), der Ofen einen Schmied (Lederschürze), das Fass einen Fischer (Ölzeugweste und Südwester) und der Braustand einen Kleriker (dunkelrote Robe). Jeder Arbeitsplatz gehört einem Bewohner. Bauern ernten die reifen Früchte jedes Felds bis 8 Blöcke um ihren Komposter, auch deiner, und pflanzen sie gleich wieder; die Ernte bleibt im Dorf (es fallen keine Gegenstände). Mit der Spielregel `mobGriefing` aus lassen sie die Felder in Ruhe. Wer seinen Arbeitsplatz verliert, bevor er je gehandelt hat, ist wieder ohne Beruf. Dorfbewohner mit Beruf handeln mit dir (siehe das Kapitel zum Handel).
+Ein Dorfbewohner ohne Arbeit beansprucht einen freien Arbeitsplatz und nimmt dessen Beruf an: Der Komposter macht einen Bauern (Schürze und Strohhut), der Ofen einen Schmied (Lederschürze), das Fass einen Fischer (Ölzeugweste und Südwester), der Braustand einen Kleriker (dunkelrote Robe) und das Lesepult einen Bibliothekar (cremefarbene Robe). Jeder Arbeitsplatz gehört einem Bewohner. Bauern ernten die reifen Früchte jedes Felds bis 8 Blöcke um ihren Komposter, auch deiner, und pflanzen sie gleich wieder; die Ernte bleibt im Dorf (es fallen keine Gegenstände). Mit der Spielregel `mobGriefing` aus lassen sie die Felder in Ruhe. Wer seinen Arbeitsplatz verliert, bevor er je gehandelt hat, ist wieder ohne Beruf. Dorfbewohner mit Beruf handeln mit dir (siehe das Kapitel zum Handel).
 
 **Der Tag eines Dorfbewohners**
 
@@ -573,17 +661,21 @@ Kauft Faden und Kohle (Neuling), Zuckerrohr (Lehrling), Schleimbälle (Geselle) 
 
 Kauft verrottetes Fleisch (Neuling), Goldbarren (Lehrling), Glasflaschen (Experte) und Netherwarzen (Meister). Verkauft Signalstaub und Lapislazuli, als Geselle Leuchtstein und als Experte Schattenperlen.
 
+**Der Bibliothekar**
+
+Kauft Papier (Neuling), Bücher (Lehrling) und Tintenbeutel (Geselle) für einen Smaragd. Verkauft Bücherregale, Laternen, Glas, eine Uhr und einen Kompass, als Meister Namensschilder, und auf jeder Stufe vom Neuling bis zum Experten vielleicht ein verzaubertes Buch: für Smaragde und ein Buch, mit einer Verzauberung, die für diesen Bibliothekar einmal auf zufälliger Stufe gewählt wird. Jede Verzauberung kann vorkommen, auch Reparatur und die Flüche. Ein Buch kostet 2 + 3 × Stufe Smaragde und einen Zufallsteil von bis zu 4 + 10 × Stufe, doppelt so viel für einen Schatz (Reparatur, die Flüche), höchstens 64; bei Nachfrage steigt sein Preis um ein Fünftel. Lesepulte sind die Arbeitsplätze der Bibliothekare.
+
 **Smaragde**
 
 Smaragde sind das Geld der Dorfbewohner. Du verdienst sie, indem du Waren verkaufst, oder baust sie ab: Smaragderz liegt selten und in sehr kleinen Adern tief im Stein und braucht eine Eisenspitzhacke oder besser. Neun Smaragde ergeben einen Smaragdblock und zurück.
 
 **Angebote in Mods**
 
-Eine Datei in `trades/` listet Angebote eines Berufs: für jedes die Stufe, ab der es angeboten wird, ein oder zwei Preise und ein Ergebnis (Item und Anzahl), wie oft es bis zum nächsten Auffüllen gehandelt werden kann (`maxUses`), die Erfahrung für den Dorfbewohner und für den Spieler und den Preisanstieg bei Nachfrage. Eine Datei mit anderem Namen fügt dem Beruf Angebote hinzu, eine mit dem Namen der Datei eines früheren Pakets ersetzt sie. Die Erfahrung je Stufe, die Zahl der Angebote je Stufe und das Auffüllen pro Tag stehen unter `trading` in der Datei der Bewohner-Art in `villagers/`; ein Beruf kann eine eigene Zahl der Angebote haben.
+Eine Datei in `trades/` listet Angebote eines Berufs: für jedes die Stufe, ab der es angeboten wird, ein oder zwei Preise und ein Ergebnis (Item und Anzahl), wie oft es bis zum nächsten Auffüllen gehandelt werden kann (`maxUses`), die Erfahrung für den Dorfbewohner und für den Spieler und den Preisanstieg bei Nachfrage; mit `"enchant": true` bekommt das Ergebnis (ein verzaubertes Buch) eine handelbare Verzauberung und der erste Preis den Preis des Bibliothekars dafür. Eine Datei mit anderem Namen fügt dem Beruf Angebote hinzu, eine mit dem Namen der Datei eines früheren Pakets ersetzt sie. Die Erfahrung je Stufe, die Zahl der Angebote je Stufe und das Auffüllen pro Tag stehen unter `trading` in der Datei der Bewohner-Art in `villagers/`; ein Beruf kann eine eigene Zahl der Angebote haben.
 
 **Siehe auch**
 
-[Dorfbewohner](creatures.md#mob-qtcraft-villager), [Smaragd](items.md#item-qtcraft-emerald), [Smaragderz](blocks.md#block-qtcraft-emerald_ore), [Smaragdblock](blocks.md#block-qtcraft-emerald_block), [Komposter](blocks.md#block-qtcraft-composter), [Ofen](blocks.md#block-qtcraft-furnace), [Fass](blocks.md#block-qtcraft-barrel), [Braustand](blocks.md#block-qtcraft-brewing_stand)
+[Dorfbewohner](creatures.md#mob-qtcraft-villager), [Smaragd](items.md#item-qtcraft-emerald), [Smaragderz](blocks.md#block-qtcraft-emerald_ore), [Smaragdblock](blocks.md#block-qtcraft-emerald_block), [Komposter](blocks.md#block-qtcraft-composter), [Ofen](blocks.md#block-qtcraft-furnace), [Fass](blocks.md#block-qtcraft-barrel), [Braustand](blocks.md#block-qtcraft-brewing_stand), [Lesepult](blocks.md#block-qtcraft-lectern), [Verzaubertes Buch](items.md#item-qtcraft-enchanted_book)
 
 ### <a id="chapter-qtcraft-archery"></a>Bogenschießen
 
@@ -597,7 +689,7 @@ Pfeile fliegen im Bogen und werden langsamer, im Wasser viel schneller. Ein Tref
 
 **Getränkte Pfeile**
 
-Acht Pfeile rund um einen Wurftrank im Handwerksraster ergeben acht getränkte Pfeile dieses Tranks, auch aus seinen langen und starken Arten. Die Flasche ist dabei verbraucht. Bögen und Spender schießen sie wie jeden Pfeil. Was ein getränkter Pfeil trifft, nimmt den Schaden des Pfeils und bekommt die Wirkung des Tranks für ein Achtel seiner Zeit: Ein Giftpfeil vergiftet etwa fünfeinhalb Sekunden, Sofortwirkungen wie Heilung und Schaden wirken sofort. Ein steckender getränkter Pfeil kommt beim Aufheben als er selbst zurück.
+Acht Pfeile rund um einen Verweiltrank im Handwerksraster ergeben acht getränkte Pfeile dieses Tranks, auch aus seinen langen und starken Arten. Die Flasche ist dabei verbraucht. Bögen und Spender schießen sie wie jeden Pfeil. Was ein getränkter Pfeil trifft, nimmt den Schaden des Pfeils und bekommt die Wirkung des Tranks für ein Achtel seiner Zeit: Ein Giftpfeil vergiftet etwa fünfeinhalb Sekunden, Sofortwirkungen wie Heilung und Schaden wirken sofort. Ein steckender getränkter Pfeil kommt beim Aufheben als er selbst zurück.
 
 **Werfen**
 
@@ -689,9 +781,13 @@ Bleib 4 Sekunden im Portal stehen, um zu reisen; im Kreativmodus reist du sofort
 
 Ein Block im Nether steht für 8 in der Oberwelt. Das Portal sucht ein Netherportal nahe dem passenden Punkt auf der anderen Seite, im Umkreis von 128 Oberwelt-Blöcken (16 im Nether), und führt dorthin. Gibt es keines, baut es dort einen neuen Rahmen, auf festem Boden im Umkreis von 16 Blöcken, wenn es einen findet, sonst genau am Punkt auf einem kleinen Boden aus Obsidian mit Platz ringsum, auch über Lava oder dem Nichts. Portale, die du entzündet, benutzt oder bei der Ankunft gefunden hast, merkt sich die Welt, so findet der Rückweg das Portal, durch das du gekommen bist. Bis der richtige Nether kommt, ist er eine flache Ebene aus Netherrack.
 
+**Das Endportal**
+
+Das Endportal baut man nicht von Grund auf: Seine zwölf Rahmen stehen im Portalraum einer Festung und lassen sich nicht abbauen. Fülle sie alle mit Schattenaugen; mit dem letzten Auge leuchtet der Ring auf und füllt seine Mitte von 3 × 3. Es bringt dich sofort, ohne Warten, ins Ende, auf die Plattform aus Obsidian 100 Blöcke östlich der Mitte des Endes, die bei jeder Ankunft neu entsteht, mit Platz darüber. Auf der anderen Seite entsteht kein Portal; der Rückweg ist ein anderer (siehe das Kapitel über das Ende).
+
 **Siehe auch**
 
-[Obsidian](blocks.md#block-qtcraft-obsidian), [Weinender Obsidian](blocks.md#block-qtcraft-crying_obsidian), [Feuerzeug](items.md#item-qtcraft-flint_and_steel), [Feuer](blocks.md#block-qtcraft-fire), [Netherrack](blocks.md#block-qtcraft-netherrack)
+[Obsidian](blocks.md#block-qtcraft-obsidian), [Weinender Obsidian](blocks.md#block-qtcraft-crying_obsidian), [Feuerzeug](items.md#item-qtcraft-flint_and_steel), [Feuer](blocks.md#block-qtcraft-fire), [Netherrack](blocks.md#block-qtcraft-netherrack), [Endportalrahmen](blocks.md#block-qtcraft-end_portal_frame), [Endportal](blocks.md#block-qtcraft-end_portal), [Schattenauge](items.md#item-qtcraft-shade_eye)
 
 ### <a id="chapter-qtcraft-nether"></a>Der Nether
 
@@ -711,13 +807,13 @@ Glowstone hängt in Trauben von den Decken der Hallen. Netherquarz- und Nethergo
 
 Ab und zu steht auf einem Boden über der Lava eine Portal-Ruine, mit einer Truhe und einem kaputten Rahmen aus Obsidian und Weinendem Obsidian. Ergänze den Rahmen mit Obsidian und entzünde ihn, dann hast du einen zweiten Heimweg.
 
-**Festungen**
+**Netherfestungen**
 
-Zwischen dem Lavameer und der Decke stehen Festungen aus Netherziegeln: Hallen, verbunden durch lange, gerade Gänge. Über offenen Höhlen und dem Lavameer läuft ein Gang als Brücke auf Pfeilern, durch den Fels als geschlossene Galerie mit Schießscharten und Leuchtstein-Lampen; Treppen steigen zwischen den Böden, und ein Treppenhaus führt in ein oberes Geschoss. Eine Halle ist eine offene Plattform mit einem Monster-Spawner auf einem Podest, eine andere ein Garten, in dem Netherwarze auf Seelensand um eine Truhe wächst. Weitere Truhen stehen in den Hallen, mit Gold, Eisen, Diamanten, Obsidian, Netherwarze, Sätteln und goldener Ausrüstung. In einer Festung kommen zu jeder Tageszeit Monster. /locate fortress nennt die nächste. Der Spawner bringt Glutgeister hervor. In den Teilen einer Festung kommen, wo das Licht schwach ist, auch verkohlte Skelette und Skelette, bei jedem Licht Moderhauer, Magmaschleime und weitere Glutgeister, in kleinen Gruppen.
+Zwischen dem Lavameer und der Decke stehen Netherfestungen aus Netherziegeln: Hallen, verbunden durch lange, gerade Gänge. Über offenen Höhlen und dem Lavameer läuft ein Gang als Brücke auf Pfeilern, durch den Fels als geschlossene Galerie mit Schießscharten und Leuchtstein-Lampen; Treppen steigen zwischen den Böden, und ein Treppenhaus führt in ein oberes Geschoss. Eine Halle ist eine offene Plattform mit einem Monster-Spawner auf einem Podest, eine andere ein Garten, in dem Netherwarze auf Seelensand um eine Truhe wächst. Weitere Truhen stehen in den Hallen, mit Gold, Eisen, Diamanten, Obsidian, Netherwarze, Sätteln und goldener Ausrüstung. In einer Netherfestung kommen zu jeder Tageszeit Monster. /locate fortress nennt die nächste. Der Spawner bringt Glutgeister hervor. In den Teilen einer Netherfestung kommen, wo das Licht schwach ist, auch verkohlte Skelette und Skelette, bei jedem Licht Moderhauer, Magmaschleime und weitere Glutgeister, in kleinen Gruppen.
 
 **Bastionsruinen**
 
-Wo keine Festung steht, erhebt sich aus dem Lavameer eine Ruine aus Schwarzstein: der alte Sitz der Hauerlinge, in einer von vier Formen. Eine Brücke trägt einen Dammweg über einem Lavakanal zwischen zwei Türmen. In den Stallungen stehen Borstenkeiler in Boxen unter einem Dachboden. In einem Wohnviertel stehen Häuser hinter einer Ringmauer, hoch oben durch Brücken verbunden. Die Schatzhalle ist die reichste: Brücken führen über einen Boden aus Lava zu einem Pfeiler aus Gold, aus ihren Spawnern kommen Magmaschleime, und die Truhe auf dem Pfeiler hält Diamantrüstung und viel Gold. In den Basaltdeltas gibt es keine. Hauerlinge und Hauerling-Recken stehen von Anfang an in einer Bastion; was du dort tötest, kommt nicht wieder, und ein Recke schert sich nicht um das Gold an deinem Körper. Gold abbauen oder Truhen vor den Augen der Hauerlinge öffnen bringt sie alle gegen dich auf. /locate bastion nennt die nächste.
+Wo keine Netherfestung steht, erhebt sich aus dem Lavameer eine Ruine aus Schwarzstein: der alte Sitz der Hauerlinge, in einer von vier Formen. Eine Brücke trägt einen Dammweg über einem Lavakanal zwischen zwei Türmen. In den Stallungen stehen Borstenkeiler in Boxen unter einem Dachboden. In einem Wohnviertel stehen Häuser hinter einer Ringmauer, hoch oben durch Brücken verbunden. Die Schatzhalle ist die reichste: Brücken führen über einen Boden aus Lava zu einem Pfeiler aus Gold, aus ihren Spawnern kommen Magmaschleime, und die Truhe auf dem Pfeiler hält Diamantrüstung und viel Gold. In den Basaltdeltas gibt es keine. Hauerlinge und Hauerling-Recken stehen von Anfang an in einer Bastion; was du dort tötest, kommt nicht wieder, und ein Recke schert sich nicht um das Gold an deinem Körper. Gold abbauen oder Truhen vor den Augen der Hauerlinge öffnen bringt sie alle gegen dich auf. /locate bastion nennt die nächste.
 
 **Siehe auch**
 
@@ -747,6 +843,10 @@ Erze abbauen (Kohle, Diamant, Lapislazuli, Signal-Dust-Erz), Wesen besiegen, im 
 
 Erfahrung füllt die grüne Leiste über der Schnellleiste; ist sie voll, erreichst du mit einer Fanfare die nächste Stufe, die als Zahl in der Mitte steht. Jede Stufe kostet mehr als die vorige: 7 Punkte für die erste, 17 für Stufe 5, 37 für Stufe 15 und 112 für Stufe 30. Stufen verlangen später Händler und die Verzauberung.
 
+**Kosten am Amboss**
+
+Der Amboss zählt seinen Preis in Stufen wie im Vorbild zusammen. Reparieren mit Material kostet 1 Stufe je Stück, jedes Stück stellt ein Viertel der Haltbarkeit wieder her. Zwei Gegenstände derselben Art zu kombinieren kostet 2 Stufen für die Reparatur (beide Haltbarkeiten plus 12 %) und für jede Verzauberung, die der rechte Gegenstand gibt, ihre Stufe mal ihren Preis je Stufe: 1 für häufige Verzauberungen, 2, 4 oder 8 für seltenere; ein Buch gibt sie zum halben Preis (mindestens 1). Gleiche Stufen steigen um eins bis zur höchsten, sonst bleibt die höhere; eine Verzauberung, die nicht zum Gegenstand passt, bleibt kostenlos weg, eine, die vorhandenen widerspricht, bleibt weg und kostet 1 je widersprechender. Umbenennen kostet 1 mehr. Jedes Mal, wenn ein Gegenstand über einen Amboss geht, kostet seine nächste Benutzung 1, 3, 7, 15 … Stufen mehr (2^n − 1, für beide Gegenstände). Ab 40 Stufen sagt der Amboss außerhalb des Kreativmodus „Zu teuer!“; Umbenennen allein wird nie so teuer.
+
 **Erfahrung und Tod**
 
 Stirbst du, lässt du 7 Punkte je Stufe als Kugeln fallen, höchstens 100 Punkte; der Rest ist verloren und du beginnst wieder bei Stufe 0. Mit der Spielregel keepInventory behältst du deine Erfahrung, ebenso Spieler im Kreativmodus.
@@ -757,7 +857,7 @@ Operatoren ändern Erfahrung mit /xp add <Spieler> <Menge> [points|levels] (eine
 
 **Siehe auch**
 
-[Lapislazulierz](blocks.md#block-qtcraft-lapis_ore), [Ofen](blocks.md#block-qtcraft-furnace)
+[Lapislazulierz](blocks.md#block-qtcraft-lapis_ore), [Ofen](blocks.md#block-qtcraft-furnace), [Amboss](blocks.md#block-qtcraft-anvil)
 
 ### <a id="chapter-qtcraft-nether_start"></a>Im Nether beginnen
 
@@ -803,11 +903,82 @@ Werkzeuge aus Netherit halten 2031 Einsätze, bauen schneller ab als Diamant und
 
 [Antiker Schrott](blocks.md#block-qtcraft-ancient_debris), [Netheritschrott](items.md#item-qtcraft-netherite_scrap), [Netheritbarren](items.md#item-qtcraft-netherite_ingot), [Netheritblock](blocks.md#block-qtcraft-netherite_block), [Schmiedetisch](blocks.md#block-qtcraft-smithing_table), [Netherit-Aufwertung](items.md#item-qtcraft-netherite_upgrade_smithing_template), [Netheritschwert](tools.md#item-qtcraft-netherite_sword), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe), [Netheritbrustplatte](tools.md#item-qtcraft-netherite_chestplate)
 
+### <a id="chapter-qtcraft-enchanting"></a>Verzaubern
+
+**Der Zaubertisch**
+
+Der Zaubertisch bietet Verzauberungen an wie im Vorbild: Benutze ihn, lege ein Werkzeug, eine Waffe, ein Rüstungsteil, einen Bogen, eine Angel oder ein einzelnes Buch in den linken Platz und Lapislazuli daneben und wähle eins von drei Angeboten. Je mehr Bücherregale einen Block entfernt um den Tisch stehen (bis 15), desto höher gehen die Angebote, bis 30 Stufen. Du brauchst mindestens die Stufen, die ein Angebot zeigt; es kostet 1, 2 oder 3 Stufen und ebenso viele Lapislazuli. Jedes Angebot nennt eine Verzauberung, die es gibt, weitere können dazukommen, je höher das Angebot, desto eher. Der Tisch bietet eine Verzauberung nur für ihre Hauptgegenstände an (Schärfe für Schwerter, ein Amboss legt sie auch auf eine Axt) und nie einen Schatz; ein Buch wird zum verzauberten Buch, das ein Amboss auf einen Gegenstand legt. Verzauberte Bücher und Gegenstände gibt es auch in Truhen, beim Angeln und im Handel.
+
+**Verzauberungen für Werkzeuge und Beute**
+
+Manche Verzauberungen ändern, was du bekommst, nicht wie schnell, wie im Vorbild. **Behutsamkeit** (Spitzhacke, Axt, Schaufel, Hacke) lässt einen Block sich selbst fallen: Erze, Glas und Scheiben, Eis, Packeis und Blaueis, Bücherregale, Grasblöcke, Nezel, Laub, Leuchtstein, Melonen, Spinnweben, Ton, Schnee, Lagerfeuer und Stein statt Bruchstein; abgebaute Erze geben dann keine Erfahrung, und ein befallener Block gibt seinen einfachen Block ohne Silberfischchen. Eine Schattentruhe, mit Behutsamkeit abgebaut, fällt als Schattentruhe statt als 8 Obsidian; ihr Inhalt bleibt wie bisher bei jedem Spieler. **Glück** (dieselben Werkzeuge, bis III) vervielfacht die Beute von Erzen (im Mittel mal 1,33, 1,75 und 2,2), gibt mehr Leuchtsteinstaub (höchstens 4), Melonenscheiben (höchstens 9), Signalstaub, Samen und Feldfrüchte und Netherwarzen und macht Feuerstein aus Kies sowie Setzlinge, Stöcke und Äpfel aus Laub wahrscheinlicher. Behutsamkeit und Glück schließen sich aus. **Plünderung** (Schwerter, bis III) gibt je Stufe bis zu einen weiteren jeder gewöhnlichen Beute einer Kreatur und 1 % mehr Chance je Stufe auf die seltenen (ein Eisenbarren vom Zombie, ein Schädel, die Waffe einer Kreatur); sie zählt für Schläge mit der Hand, nicht für Pfeile. **Reparatur** (alles, was sich abnutzt) ist ein Schatz: kein Zaubertisch bietet sie an, sie kommt aus Truhen und vom Angeln. Eine aufgesammelte Erfahrungskugel repariert zuerst einen abgenutzten Gegenstand mit Reparatur in deiner Hand oder deiner Rüstung, zufällig gewählt, um 2 Haltbarkeit je Punkt; nur die übrigen Punkte zählen als Erfahrung. Reparatur und Unendlichkeit schließen sich aus. An einer Angel verschiebt **Glück des Meeres** (bis III) den Fang von Fischen und Müll zu Schätzen (erst 5 %, bei III etwa 11 %), und **Köder** (bis III) lässt einen Fisch je Stufe 5 Sekunden früher anbeißen. Schätze beim Angeln sind ein verzauberter Bogen, ein Buch oder eine Angel, ein Namensschild oder ein Sattel.
+
+**Verzauberungen für Waffen**
+
+Schwerter (am Amboss auch Äxte) nehmen die Schadens-Verzauberungen wie im Vorbild, nur eine davon: **Schärfe** gibt 0,5 × Stufe + 0,5 gegen alles, **Bann** 2,5 je Stufe gegen Untote (Zombies, Skelette, die Verkohlten und den Rottusk) und **Nemesis der Gliederfüßer** 2,5 je Stufe gegen Spinnen, Höhlenspinnen, Bienen, Silberfischchen und Schattenmilben, die sie auch verlangsamt (Langsamkeit IV für 1,5 s, bei Stufe V bis 3,5 s). **Rückstoß** (bis II) stößt je Stufe so weit wie ein Sprint mehr, **Verbrennung** (bis II) setzt die getroffene Kreatur je Stufe 4 Sekunden in Brand, wenn Feuer ihr schadet. Ein Schwert schwingt aus, wenn du auf dem Boden stehst und nicht sprintest: jede Kreatur bis einen Block um die getroffene und bis 3 Blöcke von dir nimmt 1 Schaden und einen Stoß; **Schwungkraft** (bis III) gibt 50, 67 oder 75 % des Schlags dazu, und Bann oder Nemesis zählen für jede Kreatur selbst. Zahme Kreaturen verschont der Schwung.
+
+**Verzauberungen für Bögen**
+
+Bögen nehmen vier eigene Verzauberungen, wie im Vorbild. **Stärke** (bis V) erhöht den Schaden jedes Pfeils um 25 % × (Stufe + 1): 50 % auf Stufe I, 150 % auf V. **Schlag** (bis II) stößt, was der Pfeil trifft, weiter zurück, je Stufe um etwa anderthalb Schläge. **Flamme** setzt den Pfeil in Brand: Er fliegt und steckt 100 Sekunden brennend, setzt das Wesen oder den Spieler, den er trifft, für 5 Sekunden in Brand und entzündet ein erloschenes Lagerfeuer oder einen Sprengstoff, den er trifft. Mit **Unendlichkeit** verbraucht ein Schuss keinen einfachen Pfeil (einer muss trotzdem im Inventar sein; getränkte Pfeile werden verbraucht), und der Pfeil lässt sich nicht wieder aufheben; Unendlichkeit und Reparatur schließen sich aus. Haltbarkeit und Reparatur wirken auf Bögen wie auf Werkzeuge.
+
+**Verzauberungen für Rüstung**
+
+Jedes Rüstungsteil nimmt einen der vier Schutze, wie im Vorbild. **Schutz** gibt seine Stufe in Schutzpunkten gegen fast jeden Schaden; **Feuerschutz**, **Explosionsschutz** und **Schusssicher** geben 2 Punkte je Stufe gegen Feuer und Brennen, Explosionen oder Schüsse (**Federfall** an Stiefeln 3 je Stufe gegen Stürze). Die Punkte aller getragenen Teile zählen zusammen bis höchstens 20, und jeder nimmt 4 % von dem, was die Rüstung durchlässt, höchstens 80 %. Feuerschutz lässt dich außerdem je Stufe 15 % kürzer brennen, Explosionsschutz nimmt je Stufe 15 % vom Stoß einer Explosion. **Dornen** (bis III, am Tisch für Brustpanzer) antwortet auf den Schlag einer Kreatur mit 1 bis 4 Schaden, mit 15 % Chance je Stufe, und kostet das Teil dann 2 Haltbarkeit mehr. Am Helm hält **Atmung** (bis III) unter Wasser je Tick mit 1/2, 2/3 oder 3/4 Chance den Atem, und **Wasseraffinität** lässt dich mit den Augen unter Wasser so schnell abbauen wie an Land (sonst fünfmal langsamer). An Stiefeln bringt **Wasserläufer** (bis III) dich im Wasser je Stufe ein Drittel des Wegs vom Schwimm- zum Gehtempo, die Hälfte davon, solange du den Boden nicht berührst. Drei sind Schätze, die kein Zaubertisch anbietet: **Eisläufer** (Stiefel, bis II, aus Truhen) schützt dich vor Magmablöcken; es schließt Wasserläufer aus. **Seelenläufer** (Stiefel, bis III) kommt nur aus Truhen der Bastionen und vom Tauschhandel: auf Seelensand und Seelenerde gehst du 40 bis 60 % schneller statt langsamer, und die Stiefel nutzen sich je Schritt mit 4 % Chance ab. **Huschen** (Hose, bis III) lässt dich mit 45, 60 oder 75 % des Gehtempos schleichen statt mit 30 %; vorerst gibt es es nur mit /enchant.
+
+**Flüche**
+
+Zwei Verzauberungen sind Flüche: Sie kommen nur aus Truhen, nie vom Zaubertisch. Rüstung mit dem Fluch der Bindung lässt sich nicht ablegen, bis sie zerbricht (außer im Kreativmodus). Ein Gegenstand mit dem Fluch des Verschwindens ist beim Tod weg, statt zu fallen. Ein Amboss überträgt Flüche wie andere Verzauberungen, und ein Schleifstein nimmt sie nicht ab. Tooltips zeigen Flüche rot.
+
+**Der Schleifstein**
+
+Der Schleifstein nimmt Verzauberungen ab wie im Vorbild. Ein verzauberter Gegenstand oder ein verzaubertes Buch in einem der beiden Plätze verliert alle Verzauberungen außer den Flüchen; ein Buch ohne Verzauberungen wird ein einfaches Buch. Zwei Gegenstände derselben Art (einer in jedem Platz) werden einer: beide Haltbarkeiten plus 5 % des Höchstwerts, höchstens voll, mit den Flüchen beider und keiner anderen Verzauberung; zwei Gegenstände ohne Haltbarkeit müssen genau gleich sein, und beide kommen heraus. Danach berechnet ein Amboss den Gegenstand wie neu, bis auf eine Benutzung für jeden Fluch, den er behält. Jede Verzauberung, die geht, zählt die niedrigste Zauberstufe, ab der der Tisch sie in ihrer Stufe anbietet (Schärfe III: 23); von dieser Summe fällt zwischen der Hälfte und allem als Erfahrungskugeln am Schleifstein. Schleifen kostet nichts, und der Schleifstein nutzt sich nie ab.
+
+**Alle Verzauberungen**
+
+Jede Verzauberung mit ihrer höchsten Stufe, den Gegenständen, auf die sie passt (am Zaubertisch nur die Hauptgegenstände, wenn diese andere sind), und dem, was sie tut.
+
+- **Atmung** (bis III; Helme): Behält unter Wasser je Tick mit Chance Stufe / (Stufe + 1) den Atem.
+- **Bann** (bis V; Schwerter, Äxte, am Tisch Schwerter): +2,5 Schaden je Stufe gegen Untote. Schließt Nemesis der Gliederfüßer, Schärfe aus.
+- **Behutsamkeit** (eine Stufe; Spitzhacken, Äxte, Schaufeln, Hacken): Ein abgebauter Block lässt sich selbst fallen statt seiner Beute. Schließt Glück aus.
+- **Dornen** (bis III; alle Rüstungsteile, am Tisch Brustpanzer): Beantwortet den Schlag eines Wesens mit Chance 15 % je Stufe mit 1 bis 4 Schaden, bei 2 mehr Abnutzung.
+- **Effizienz** (bis V; Spitzhacken, Äxte, Schaufeln, Hacken, Scheren, am Tisch Spitzhacken, Äxte, Schaufeln, Hacken): Abbautempo + Stufe² + 1 auf den Blöcken, für die das Werkzeug gemacht ist.
+- **Eisläufer** (bis II; Stiefel): Magmablöcke schaden nicht. Schatz: nie am Zaubertisch. Schließt Wasserläufer aus.
+- **Explosionsschutz** (bis IV; alle Rüstungsteile): 2 Schutzpunkte je Stufe gegen Explosionen und 15 % weniger ihres Stoßes je Stufe. Schließt Feuerschutz, Schusssicher, Schutz aus.
+- **Federfall** (bis IV; Stiefel): 3 Schutzpunkte je Stufe gegen Stürze.
+- **Feuerschutz** (bis IV; alle Rüstungsteile): 2 Schutzpunkte je Stufe gegen Feuer und Brennen, und 15 % kürzeres Brennen je Stufe. Schließt Explosionsschutz, Schusssicher, Schutz aus.
+- **Flamme** (eine Stufe; Bögen): Pfeile fliegen brennend, setzen, was sie treffen, für 5 s in Brand und entzünden Lagerfeuer und Sprengstoff.
+- **Fluch der Bindung** (eine Stufe; alle Rüstungsteile, Schwingen): Die Rüstung bleibt angelegt, bis sie zerbricht (nicht im Kreativmodus). Fluch: nie am Zaubertisch, kein Schleifstein nimmt ihn ab.
+- **Fluch des Verschwindens** (eine Stufe; alles, was sich abnutzt): Der Gegenstand ist beim Tod weg, statt zu fallen. Fluch: nie am Zaubertisch, kein Schleifstein nimmt ihn ab.
+- **Glück** (bis III; Spitzhacken, Äxte, Schaufeln, Hacken): Mehr Beute aus Erzen, Leuchtstein, Melonen und Pflanzen, seltene Funde aus Kies und Laub öfter. Schließt Behutsamkeit aus.
+- **Glück des Meeres** (bis III; Angeln): Verschiebt den Fang zu Schätzen.
+- **Haltbarkeit** (bis III; alles, was sich abnutzt): Eine Benutzung nutzt den Gegenstand nur mit Chance 1 / (Stufe + 1) ab, Rüstung mit 60 % + 40 % / (Stufe + 1).
+- **Huschen** (bis III; Hosen): Schleichen mit 30 % + 15 % je Stufe des Gehtempos. Schatz: nie am Zaubertisch. Nur aus den Truhen und dem Handel, die ihn nennen.
+- **Köder** (bis III; Angeln): Ein Fisch beißt je Stufe 5 s früher.
+- **Nemesis der Gliederfüßer** (bis V; Schwerter, Äxte, am Tisch Schwerter): +2,5 Schaden je Stufe gegen Spinnen, Höhlenspinnen, Bienen, Silberfischchen und Schattenmilben, die sie auch verlangsamt (Langsamkeit IV für 1,5 s, je Stufe höchstens 0,5 s länger). Schließt Bann, Schärfe aus.
+- **Plünderung** (bis III; Schwerter): Je Stufe bis zu einem mehr von jeder gewöhnlichen Beute eines Wesens, 1 % mehr Chance je Stufe für die seltene.
+- **Reparatur** (eine Stufe; alles, was sich abnutzt): Gesammelte Erfahrung repariert den Gegenstand, 2 Haltbarkeit je Punkt. Schatz: nie am Zaubertisch. Schließt Unendlichkeit aus.
+- **Rückstoß** (bis II; Schwerter): Ein Schlag stößt je Stufe so weit wie ein Sprint mehr.
+- **Schärfe** (bis V; Schwerter, Äxte, am Tisch Schwerter): +0,5 × Stufe + 0,5 Schaden gegen alles. Schließt Bann, Nemesis der Gliederfüßer aus.
+- **Schlag** (bis II; Bögen): Der Pfeil stößt, was er trifft, je Stufe um etwa anderthalb Schläge weiter.
+- **Schusssicher** (bis IV; alle Rüstungsteile): 2 Schutzpunkte je Stufe gegen Schüsse. Schließt Explosionsschutz, Feuerschutz, Schutz aus.
+- **Schutz** (bis IV; alle Rüstungsteile): 1 Schutzpunkt je Stufe gegen fast jeden Schaden. Schließt Explosionsschutz, Feuerschutz, Schusssicher aus.
+- **Schwungkraft** (bis III; Schwerter): Ein Schwung trifft die Wesen um das Ziel mit Stufe / (Stufe + 1) des Schlags.
+- **Seelenläufer** (bis III; Stiefel): Schneller statt langsamer auf Seelensand und Seelenerde, bei Abnutzung der Stiefel. Schatz: nie am Zaubertisch. Nur aus den Truhen und dem Handel, die ihn nennen.
+- **Stärke** (bis V; Bögen): +25 % × (Stufe + 1) Pfeilschaden.
+- **Unendlichkeit** (eine Stufe; Bögen): Ein Schuss verbraucht keinen einfachen Pfeil, solange einer im Inventar ist; der Pfeil lässt sich nicht aufheben. Schließt Reparatur aus.
+- **Verbrennung** (bis II; Schwerter): Setzt das getroffene Wesen für 4 s je Stufe in Brand.
+- **Wasseraffinität** (eine Stufe; Helme): Abbauen mit den Augen unter Wasser ist so schnell wie an Land statt fünfmal langsamer.
+- **Wasserläufer** (bis III; Stiefel): Im Wasser je Stufe ein Drittel des Wegs vom Schwimm- zum Gehtempo, ohne Boden die Hälfte davon. Schließt Eisläufer aus.
+
+**Siehe auch**
+
+[Zaubertisch](blocks.md#block-qtcraft-enchanting_table), [Bücherregal](blocks.md#block-qtcraft-bookshelf), [Lapislazuli](items.md#item-qtcraft-lapis_lazuli), [Verzaubertes Buch](items.md#item-qtcraft-enchanted_book), [Amboss](blocks.md#block-qtcraft-anvil), [Schleifstein](blocks.md#block-qtcraft-grindstone)
+
 ### <a id="chapter-qtcraft-charred_hydra"></a>Die Verkohlte Hydra
 
 **Beschwörung**
 
-Baue ein **T** aus vier Blöcken Seelensand oder Seelenerde: drei in einer Reihe und einen unter der Mitte, mit Luft zu beiden Seiten dieses Fußes. Setze dann drei **verkohlte Schädel** oben auf die Reihe, von den Verkohlten Skeletten der Festungen. Der letzte Schädel weckt die Hydra, auch im Kreativmodus, und jeder Spieler im Umkreis von 50 Blöcken bekommt den Fortschritt. Baue sie weit weg von deinem Zuhause.
+Baue ein **T** aus vier Blöcken Seelensand oder Seelenerde: drei in einer Reihe und einen unter der Mitte, mit Luft zu beiden Seiten dieses Fußes. Setze dann drei **verkohlte Schädel** oben auf die Reihe, von den Verkohlten Skeletten der Netherfestungen. Der letzte Schädel weckt die Hydra, auch im Kreativmodus, und jeder Spieler im Umkreis von 50 Blöcken bekommt den Fortschritt. Baue sie weit weg von deinem Zuhause.
 
 **Der Kampf**
 
@@ -846,6 +1017,88 @@ Ein Leuchtfeuer strahlt nur unter **freiem Himmel**: Glas und andere klare Blöc
 **Siehe auch**
 
 [Leuchtfeuer](blocks.md#block-qtcraft-beacon), [Netherstern](items.md#item-qtcraft-nether_star), [Eisenblock](blocks.md#block-qtcraft-iron_block), [Goldblock](blocks.md#block-qtcraft-gold_block), [Smaragdblock](blocks.md#block-qtcraft-emerald_block), [Diamantblock](blocks.md#block-qtcraft-diamond_block), [Netheritblock](blocks.md#block-qtcraft-netherite_block)
+
+### <a id="chapter-qtcraft-end"></a>Das Ende
+
+**Inseln in der Leere**
+
+Das Ende ist eine dunkle Leere, in der Inseln aus Endstein schweben. Es gibt keine Sonne, keinen Mond, kein Wetter und keine Tageszeit; über allem hängt ein dunkler Himmel mit einem schwachen Muster. Unter den Inseln ist nichts: Wer hinunterfällt, stürzt in die Leere und nimmt Schaden, bis er stirbt. Betten explodieren hier, Kompass und Uhr drehen sich nur. Die Hauptinsel liegt um die Mitte der Dimension und ist rund 180 Blöcke breit.
+
+**Ankunft**
+
+Jeder Reisende kommt auf einer kleinen Plattform aus Obsidian an, 100 Blöcke östlich der Mitte auf Höhe 48, vor dem Rand der Hauptinsel. Sie entsteht bei jeder Ankunft neu, und der Raum darüber wird frei geräumt, damit niemand in einer Wand ankommt. Von dort baust oder kletterst du hinüber zur Insel.
+
+**Der Weg dorthin**
+
+Jede Festung verbirgt einen Portalraum mit zwölf Endportalrahmen um ein Lavabecken; jeder Rahmen trägt mit einer Chance von eins zu zehn schon ein Auge. Stelle Schattenaugen aus Schattenperlen und Lohenstaub her und wirf sie in der Oberwelt: Jedes fliegt etwa 12 Blöcke in Richtung der nächsten Festung, wer ihnen folgt, findet sie; über der Festung sinken sie in den Boden. Setze in jeden leeren Rahmen ein Auge ein (das Auge auf den Rahmen anwenden). Mit dem zwölften Auge füllt sich das Innere des Rings mit dem Endportal, sofern alle Rahmen wie in einer Festung zum Ring hin schauen. Tritt hinein, um ins Ende zu gelangen.
+
+**Die Obsidiansäulen**
+
+Zehn Säulen aus Obsidian stehen auf einem Kreis mit Radius 42 um die Mitte der Hauptinsel, vom Boden der Welt bis auf Höhen zwischen 76 und 103; welche Säule wie hoch und wie dick ist, bestimmt der Seed der Welt. Oben auf jeder steht ein Block Grundgestein, der Platz eines Endkristalls. Zwei der niedrigeren Säulen tragen um ihre Spitze einen Käfig aus Eisengittern.
+
+**Die äußeren Inseln**
+
+Um die Hauptinsel liegt ein leerer Ring aus Leere, rund tausend Blöcke breit. Dahinter schweben, so weit das Ende reicht, die äußeren Inseln: große Inseln aus Endstein, oft weit über hundert Blöcke breit, mit sanft gewellten Oberseiten in Höhen von etwa 56 bis 70, gewölbten, stellenweise steilen Seiten und Unterseiten, die sich wie eine Schale nach unten verjüngen und in ihrer Mitte bis etwa auf Höhe 10 hinabreichen. Ihre weiten Mitten sind das *Hochland des Endes*, ihre Hänge das *Mittelland des Endes* und ihre kahlen Ränder das *Ödland des Endes*. In der Leere dazwischen, den *Kleinen Inseln des Endes*, hängen kleine schwebende Inseln von wenigen Blöcken in Höhen von 55 bis 70, etwa in jedem vierzehnten Chunk eine. Auf allen erscheinen Schattenwandler. Jeder Seed hat seine eigenen Inseln; die Karte einer neuen Welt zeigt sie, wenn du sie auf das Ende umschaltest und herauszoomst, und `/locatebiome end_highlands` nennt das nächste Hochland.
+
+**Choruspflanzen**
+
+Im Hochland des Endes, den breiten Mitten der äußeren Inseln, wachsen Choruspflanzen in Wäldern von bis zu vier Pflanzen je Chunk: violette Stiele, die sich bis zu sieben Blöcke von ihrem Fuß verzweigen, mit einer toten Blüte am Ende jedes Zweigs. Eine Chorusblüte auf Endstein lässt durch Zufallsticks von selbst eine solche Pflanze wachsen; sie klettert, solange die Stiele unter ihr kurz sind, dann verzweigt sie sich zur Seite, jede neue Blüte eine Stufe älter, und stirbt in der fünften Stufe. Jeder Teil braucht den Teil unter sich oder einen stehenden Stiel daneben: Bricht der unterste Stiel, fällt die ganze Pflanze. Stiele lassen Chorusfrüchte fallen, die jeden, der sie isst, ein paar Blöcke weit teleportieren; Blüten lassen sich selbst fallen.
+
+**Purpur und Endstäbe**
+
+Geschmolzene Chorusfrucht platzt auf. Vier geplatzte Früchte ergeben vier Purpurblöcke, und daraus entstehen Purpurstufen, -treppen und -säulen. Endstein ergibt Endsteinziegel, daraus Stufen, Treppen und Mauern. Ein Endstab, eine Glutrute über einer geplatzten Frucht, ist eine schlanke Lichtquelle, so hell wie eine Fackel, die von dem Block wegzeigt, auf dem sie steht.
+
+**Endstädte**
+
+Auf dem Hochland und Mittelland der äußeren Inseln stehen Endstädte, höchstens eine in jedem Quadrat von 320 Blöcken, und nur dort, wo der Endstein mindestens 60 Blöcke hoch liegt. Eine Stadt wächst aus einem Haus mit drei Stockwerken: Aus seinem Dach steigt ein Turm, und von den Türmen führen Brücken über die Leere zu weiteren Häusern mit eigenen Türmen, oder ein breiter Turm mit weiteren Brücken krönt einen Turm. Alles ist aus Purpur, Endsteinziegeln und magentafarbenem Glas gebaut und von Endstäben erhellt; in den Türmen führen Leitern nach oben. Die Kronen der breiten Türme und die dritten Stockwerke der Häuser bergen je zwei Truhen mit Diamanten, Eisen, Gold, Smaragden, einem Sattel und verzauberter Ausrüstung aus Eisen und Diamant. In den Kronen der Türme und der breiten Türme und in den dritten Stockwerken halten Schalenwachen Wache. `/locate end_city` nennt die nächste Stadt.
+
+**Endschiffe**
+
+Manche Endstädte haben ein Schiff: am Ende einer Brücke, rund siebzig Blöcke weit über der Leere, schwebt eine Galeone aus Purpur mit gewölbtem Rumpf, erhöhtem Achterkastell und drei Masten, deren Rahen Endstäbe sind; eine Stadt hat höchstens eines. Auf dem Vorderdeck hinter dem Bugspriet sitzt ein Drachenkopf. Eine Luke mit Leiter im Deck führt hinunter in den Laderaum, wo ein Braustand zwei starke Heiltränke hält. Die Kajüte im Achterkastell birgt zwei Truhen mit dem Schatz der Städte, und eine Schalenwacht hält dort und auf dem Vorderdeck Wache. Die Bugkajüte, durch eine Tür vorn im Laderaum, birgt den Preis: ein Paar Schattenschwingen in einem Rahmen. Jedes Schiff hat genau ein Paar, auch im Mehrspieler; wer es zuerst nimmt, hat es, und es kommt nicht wieder. Ein Schlag auf den Rahmen nimmt die Schwingen heraus.
+
+**Das Ausgangsportal**
+
+In der Mitte der Hauptinsel steht ein Becken aus Grundgestein mit einer Säule und vier Fackeln in der Mitte: das Ausgangsportal. Es bleibt leer, solange der Wächter des Endes lebt. Stirbt der Schattendrache, füllt sich das Becken mit dem Endportal, und beim ersten Sieg erscheint oben auf der Säule ein Schattenei.
+
+**Der Weg zurück**
+
+Solange der Wächter des Endes lebt, führt nur der Tod nach Hause: Du erscheinst wieder an deinem Seelenanker oder am Spawn der Welt, und deine Sachen bleiben im Ende liegen; plane die erste Reise so, dass du das verschmerzen kannst. Ist der Schattendrache tot, bringt dich das Ausgangsportal in der Mitte der Hauptinsel mit allem, was du trägst, nach Hause: zu deinem Seelenanker, ohne eine seiner Ladungen zu verbrauchen, oder zum Spawn der Welt. Trittst du hinein, verlässt du das Ende für die Credits, die beim ersten Mal laufen (Esc oder die Schaltfläche überspringen sie); solange kann dir nichts schaden, und du kommst an, wenn sie enden.
+
+**Den Drachen zurückrufen**
+
+Ist der Schattendrache besiegt, lässt er sich noch einmal bekämpfen. Setze auf die Mitte jeder der vier Kanten des offenen Ausgangsportals einen Schattenkristall, auf seinen Rand aus Grundgestein. Mit dem vierten schließt sich das Portal, und die Kristalle richten ihre Strahlen in den Himmel darüber; nacheinander bersten die zehn Säulen und entstehen neu, mit einem Kristall darauf, dem nichts schadet, bis der Drache zurück ist. Nach rund dreißig Sekunden bersten die vier Kristalle auf dem Portal, und der Drache kommt. Zerbrichst du vorher einen der vier, bricht der Ruf ab und das Portal öffnet sich wieder; schon neu gebaute Säulen bleiben. Ein zurückgerufener Drache hinterlässt kein Ei und gibt 500 Erfahrung, aber jeder Sieg öffnet ein weiteres Endtransitportal.
+
+**Endtransitportale**
+
+Jeder Sieg über den Schattendrachen öffnet ein Endtransitportal auf einem Ring 96 Blöcke um das Ausgangsportal, in Höhe 75, in einer eigenen Reihenfolge für jede Welt, bis zu zwanzig. Geh hinein oder wirf eine Schattenperle hindurch, und du kommst auf den äußeren Inseln heraus, rund tausend Blöcke weiter draußen in derselben Richtung; ein zweites Tor dort, zehn Blöcke über dem höchsten Boden, führt zurück. Findet es kein Land, baut es eine kleine Insel aus Endstein zum Stehen. Nach einer Reise wartest du 15 Sekunden, bis dich ein Tor wieder nimmt.
+
+**Schattenwandler**
+
+Schattenwandler sind im Ende zu Hause und erscheinen auf seinen Inseln in großer Zahl, überall, wo keine Fackel leuchtet. Sie lassen dich in Ruhe, solange du ihnen nicht ins Gesicht siehst.
+
+**Schalenwachten und Milben**
+
+Schalenwachten sitzen in ihren Schalen auf den Blöcken des Endes und bewegen sich nicht. Geschlossen nehmen sie wenig Schaden, und Pfeile prallen ab; sie öffnen sich ab und zu, um hinauszuspähen, und ganz, wenn sie dich sehen, und schießen dann langsame Funken, die dir um Ecken folgen. Ein Funke verletzt und lässt dich zehn Sekunden schweben: du steigst etwa einen Block pro Sekunde und fällst, wenn es endet; kämpfe also nah am Boden oder mit einem Trank des sanften Falls zur Hand. Eine Schalenwacht unter halber Gesundheit teleportiert sich manchmal ein paar Blöcke fort. Die Hälfte lässt ihre Schale fallen. Schattenmilben kommen aus geworfenen Schattenperlen, eine von zwanzig, leben zwei Minuten und hinterlassen Leerstaub; Schattenwandler jagen sie.
+
+**Schalenkisten**
+
+Zwei Schalenwacht-Schalen über und unter einer Truhe ergeben eine Schalenkiste mit 27 Plätzen. Baust du sie ab, bleibt alles darin: sie fällt als ein einziger Gegenstand, den du tragen, in eine Truhe legen und anderswo wieder hinstellen kannst. Öffnen lässt sie sich nur, wo sie steht. In eine Schalenkiste passt weder eine Schalenkiste noch ein Rucksack, und in einen Rucksack keine Schalenkiste. Mit einem Farbstoff gefertigt, bekommt eine Schalenkiste eine von 16 Farben; eine gefüllte behält ihren Inhalt.
+
+**Schattentruhen**
+
+Acht Obsidian um ein Schattenauge ergeben eine Schattentruhe. Sie hat 27 Plätze, die nur dir gehören: Jede Schattentruhe der Welt, in der Oberwelt, im Nether oder im Ende, öffnet für dich dieselben Plätze, und ein anderer Spieler an derselben Truhe sieht seine eigenen. Baust du die Truhe ab, bekommst du acht Obsidian, und deine Gegenstände bleiben, wo sie sind: in deiner nächsten Schattentruhe. Trichter können nichts herausnehmen und nichts hineinlegen. Schalenkisten und Rucksäcke passen hinein wie in jede Truhe.
+
+**Schattenschwingen**
+
+Schattenschwingen trägst du im Brustplatz statt eines Brustpanzers; sie geben keine Rüstung. Spring von etwas Hohem ab und drück im Fallen noch einmal Springen: Die Schwingen breiten sich aus und du gleitest. Wohin du schaust, dahin lenkst du den Flug. Blickst du nach unten, stürzt du und wirst schneller, blickst du nach oben, steigst du und verlierst die Fahrt wieder; geradeaus sinkst du langsam und gleitest weit. Der Flug endet, wenn du landest oder ins Wasser fällst; eine Leiter hält ihn nicht auf. Fliegst du schnell gegen eine Wand, tut der Aufprall weh, umso mehr, je schneller du warst; ein steiler Sturz auf den Boden schmerzt wie ein Fall, eine sanfte Landung nicht. Beim Gleiten nutzen sich die Schwingen um einen Punkt je Sekunde ab; mit dem letzten Punkt breiten sie sich nicht mehr aus, zerbrechen aber nicht. Am Amboss flickst du sie mit Leere-Membranen, jede gibt ein Viertel zurück. Andere sehen dich mit ausgebreiteten Schwingen in der Luft liegen; trägst du einen Umhang, nehmen die Schwingen sein Aussehen an und der Umhang selbst verschwindet.
+
+**Feuerwerksraketen**
+
+Papier und ein bis drei Schwarzpulver ergeben drei Feuerwerksraketen; mehr Schwarzpulver brennt länger (Flugdauer 1 bis 3). Zünde eine im Gleitflug mit der Benutzen-Taste, und sie schiebt dich in Blickrichtung an, etwa 1,25, 1,75 oder 2,25 Sekunden lang, bis auf etwa 30 Blöcke je Sekunde. Am Boden tut eine Rakete noch nichts.
+
+**Siehe auch**
+
+[Endstein](blocks.md#block-qtcraft-end_stone), [Obsidian](blocks.md#block-qtcraft-obsidian), [Grundgestein](blocks.md#block-qtcraft-bedrock), [Eisengitter](blocks.md#block-qtcraft-iron_bars), [Schattenauge](items.md#item-qtcraft-shade_eye), [Endportalrahmen](blocks.md#block-qtcraft-end_portal_frame), [Endportal](blocks.md#block-qtcraft-end_portal), [Schattenkristall](items.md#item-qtcraft-shade_crystal), [Endtransitportal](blocks.md#block-qtcraft-end_gateway), [Schattenei](blocks.md#block-qtcraft-shade_egg), [Schalenkiste](blocks.md#block-qtcraft-shell_box), [Schalenwacht-Schale](items.md#item-qtcraft-shellward_shell), [Leere-Membran](items.md#item-qtcraft-void_membrane), [Schattentruhe](blocks.md#block-qtcraft-shade_chest), [Schattenschwingen](tools.md#item-qtcraft-shade_wings), [Feuerwerksrakete (Flugdauer 1)](items.md#item-qtcraft-firework_rocket), [Feuerwerksrakete (Flugdauer 2)](items.md#item-qtcraft-firework_rocket_2), [Feuerwerksrakete (Flugdauer 3)](items.md#item-qtcraft-firework_rocket_3), [Choruspflanze](blocks.md#block-qtcraft-chorus_plant), [Chorusblüte](blocks.md#block-qtcraft-chorus_flower), [Chorusfrucht](food.md#item-qtcraft-chorus_fruit), [Geplatzte Chorusfrucht](items.md#item-qtcraft-popped_chorus_fruit), [Purpurblock](blocks.md#block-qtcraft-purpur_block), [Purpursäule](blocks.md#block-qtcraft-purpur_pillar), [Endsteinziegel](blocks.md#block-qtcraft-end_stone_bricks), [Endstab](blocks.md#block-qtcraft-end_rod), [Drachenkopf](blocks.md#block-qtcraft-dragon_head), [Rahmen](items.md#item-qtcraft-item_frame)
 
 ### <a id="chapter-qtcraft-creatures"></a>Wesen
 
@@ -893,6 +1146,10 @@ Ein leerer Eimer an einer ausgewachsenen Kuh melkt sie. Mit der Benutzen-Taste g
 
 Tintenfische leben in Flüssen, Seen und Meeren unter dem Meeresspiegel, in Gruppen von bis zu vier. Sie schwimmen in Stößen: die Tentakel schließen sich, der Tintenfisch schießt voran und gleitet mit gespreizten Tentakeln weiter bis zum nächsten Stoß, das obere Ende immer voraus. Ein verletzter Tintenfisch lässt eine dunkle Tintenwolke zurück und flieht in schnellen Stößen; er greift nie an. Wie Fische leben Tintenfische nur im Wasser und ersticken an Land nach 15 Sekunden; sie teilen sich die Spawn-Grenze der Fische. Ein Tintenfisch lässt einen bis drei Tintenbeutel fallen, und ein Tintenbeutel ergibt schwarzen Farbstoff wie ein Kohlestück.
 
+**Leuchttintenfische**
+
+Leuchttintenfische leben im Wasser in völliger Dunkelheit weit unter dem Meeresspiegel, in Gruppen bis zu vier. Sie schwimmen wie Tintenfische und leuchten dabei, erhellen aber nichts um sich herum. Ein Leuchttintenfisch lässt ein bis drei Leuchttintenbeutel fallen: Auf ein Schild angewandt, lässt Leuchttinte seinen Text im Dunkeln leuchten; mit einem Rahmen ergibt sie einen Leuchtrahmen.
+
 **Wölfe, Hunde und Katzen**
 
 Wölfe streifen im Rudel durch Wälder, Taiga und Tundra: Schlägst du einen, jagt dich jeder Wolf des Rudels in der Nähe. Füttere einen Wolf mit Knochen, um ihn zu zähmen; jeder Knochen wirkt mit einer Chance von eins zu drei, und der gezähmte Wolf wird dein Hund mit rotem Halsband. Katzen leben in Dörfern und werden ebenso mit rohem Kabeljau gezähmt. Ein Haustier gehört dir, nicht deiner Spielfigur einer Anmeldung: Es bleibt deins, wenn du gehst, und wartet stehend oder sitzend, bis du zurückkommst. Benutze dein Tier mit leerer Hand oder einem anderen Gegenstand, damit es sich setzt oder aufsteht. Ein Tier, das nicht sitzt, folgt dir, wenn du weggehst, und teleportiert sich neben dich, wenn du weiter als 12 m entfernt bist, aber nur auf sicheren Boden in geladenen Chunks. Ein Hund kämpft gegen das, was dich verletzt oder was du schlägst, nie gegen dich und nie gegen deine anderen Tiere. Fleisch heilt einen Hund, Fisch eine Katze; ein Farbstoff färbt das Halsband eines Hundes. Ozelots sind scheu und laufen vor jedem weg, der ihnen nahe kommt, außer du hältst rohen Kabeljau und schleichst dich langsam an.
@@ -901,9 +1158,13 @@ Wölfe streifen im Rudel durch Wälder, Taiga und Tundra: Schlägst du einen, ja
 
 Monster teilen sich eine Obergrenze: Die Welt hält höchstens 70 von ihnen je 289 geladene Chunks im Umkreis von 8 Chunks um einen Spieler. Weit voneinander entfernte Spieler bringen also je einen eigenen Anteil mit, nah beieinander stehende teilen sich einen, und ein Monster erscheint nur dort, wo ein Spieler in der Nähe weniger als 70 um sich hat. Bei jedem Spieler gibt es höchstens 6 friedliche und 10 Umgebungswesen. Monster und Umgebungswesen verschwinden, sobald alle Spieler weiter als 128 m entfernt sind; ist 30 s lang kein Spieler näher als 32 m an eines herangekommen, verschwindet es zufällig, im Mittel nach weiteren 40 s. Friedliche Tiere bleiben: Etwa jeder zehnte neue Chunk bringt eine Gruppe mit, sie warten, solange ihre Gegend nicht geladen ist, und werden mit der Welt gespeichert. Neue erscheinen bei dir nur, solange kein Tier in der Nähe ist. Feindliche Wesen verfolgen nur Spieler, die sie sehen, und einen, den sie aus den Augen verloren haben, noch einige Sekunden. Viele Wesen in einer Blockzelle denken weniger, um Arbeit zu sparen: ab 8 nur ab und zu und ohne Wegsuche, ab 24 gar nicht mehr; sie fallen trotzdem, werden auseinandergeschoben und schlagen einen Spieler direkt neben sich.
 
+**Ziegen**
+
+Ziegen leben auf verschneiten Hängen und den zerklüfteten und vereisten Gipfeln, in Gruppen von bis zu drei. Ab und zu springt eine Ziege weit, bis zu fünf Blöcke hinüber und hinauf oder hinab, an eine Stelle, an der sie stehen kann. Alle halbe Minute bis fünf Minuten senkt sie den Kopf gegen den nächsten Spieler oder ein Wesen anderer Art in vier bis sieben Blöcken Abstand, wartet eine Sekunde und rennt los: ein Treffer macht zwei Punkte Schaden (ein Zicklein einen) und wirft das Ziel weit zurück. Eine Ziege, die gegen Stein, Erz, Packeis oder einen Stamm rennt, bricht sich eines ihrer zwei Hörner ab. Ein Ziegenhorn klingt mit der Benutzen-Taste weit über die Berge und ruht sieben Sekunden, bevor es wieder klingt. Ziegen melkt man mit einem Eimer wie Kühe, Weizen macht sie verliebt, und jede fünfzigste ist eine schreiende Ziege, die viel öfter rammt und sich mit den anderen paart.
+
 **Siehe auch**
 
-[Zombie](creatures.md#mob-qtcraft-zombie), [Skelett](creatures.md#mob-qtcraft-skeleton), [Schattenwandler](creatures.md#mob-qtcraft-shadewalker), [Wüstenzombie](creatures.md#mob-qtcraft-husk), [Eiswanderer](creatures.md#mob-qtcraft-stray), [Ertrunkener](creatures.md#mob-qtcraft-drowned), [Schleim](creatures.md#mob-qtcraft-slime), [Schwein](creatures.md#mob-qtcraft-pig), [Schaf](creatures.md#mob-qtcraft-sheep), [Glühwürmchen](creatures.md#mob-qtcraft-firefly), [Wolf](creatures.md#mob-qtcraft-wolf), [Hund](creatures.md#mob-qtcraft-dog), [Katze](creatures.md#mob-qtcraft-cat), [Ozelot](creatures.md#mob-qtcraft-ocelot), [Spinne](creatures.md#mob-qtcraft-spider), [Höhlenspinne](creatures.md#mob-qtcraft-cave_spider), [Silberfischchen](creatures.md#mob-qtcraft-silverfish), [Befallener Stein](blocks.md#block-qtcraft-infested_stone), [Huhn](creatures.md#mob-qtcraft-chicken), [Ei](items.md#item-qtcraft-egg), [Kuh](creatures.md#mob-qtcraft-cow), [Milcheimer](items.md#item-qtcraft-milk_bucket), [Kabeljau](creatures.md#mob-qtcraft-cod), [Lachs](creatures.md#mob-qtcraft-salmon), [Kabeljaueimer](items.md#item-qtcraft-cod_bucket), [Tintenfisch](creatures.md#mob-qtcraft-squid), [Tintenbeutel](items.md#item-qtcraft-ink_sac), [Kjut](creatures.md#mob-qtcraft-kjut), [Kleiner Kjut](creatures.md#mob-qtcraft-kjut_child), [Funkengel](items.md#item-qtcraft-spark_gel), [Schwarzpulver](items.md#item-qtcraft-gunpowder), [Moderhauer](creatures.md#mob-qtcraft-rottusk), [Hauerling](creatures.md#mob-qtcraft-tuskling), [Hauerling-Recke](creatures.md#mob-qtcraft-tuskling_bruiser), [Borstenkeiler](creatures.md#mob-qtcraft-bristleboar), [Magmaschleim](creatures.md#mob-qtcraft-magma_slime), [Kleiner Magmaschleim](creatures.md#mob-qtcraft-magma_slime_small), [Klagegeist](creatures.md#mob-qtcraft-wailer), [Lavastelze](creatures.md#mob-qtcraft-lava_wader), [Glutgeist](creatures.md#mob-qtcraft-ember_wraith), [Verkohltes Skelett](creatures.md#mob-qtcraft-charred_skeleton), [Magmacreme](items.md#item-qtcraft-magma_cream), [Klageträne](items.md#item-qtcraft-wailer_tear), [Feuerkugel](items.md#item-qtcraft-fireball), [Glutrute](items.md#item-qtcraft-ember_rod), [Glutstaub](items.md#item-qtcraft-ember_dust), [Verkohlter Schädel](blocks.md#block-qtcraft-charred_skull), [Sattel](items.md#item-qtcraft-saddle), [Wirrpilz an der Angel](items.md#item-qtcraft-fungus_on_a_stick)
+[Zombie](creatures.md#mob-qtcraft-zombie), [Skelett](creatures.md#mob-qtcraft-skeleton), [Schattenwandler](creatures.md#mob-qtcraft-shadewalker), [Wüstenzombie](creatures.md#mob-qtcraft-husk), [Eiswanderer](creatures.md#mob-qtcraft-stray), [Ertrunkener](creatures.md#mob-qtcraft-drowned), [Schleim](creatures.md#mob-qtcraft-slime), [Schwein](creatures.md#mob-qtcraft-pig), [Schaf](creatures.md#mob-qtcraft-sheep), [Glühwürmchen](creatures.md#mob-qtcraft-firefly), [Wolf](creatures.md#mob-qtcraft-wolf), [Hund](creatures.md#mob-qtcraft-dog), [Katze](creatures.md#mob-qtcraft-cat), [Ozelot](creatures.md#mob-qtcraft-ocelot), [Spinne](creatures.md#mob-qtcraft-spider), [Höhlenspinne](creatures.md#mob-qtcraft-cave_spider), [Silberfischchen](creatures.md#mob-qtcraft-silverfish), [Befallener Stein](blocks.md#block-qtcraft-infested_stone), [Huhn](creatures.md#mob-qtcraft-chicken), [Ei](items.md#item-qtcraft-egg), [Kuh](creatures.md#mob-qtcraft-cow), [Milcheimer](items.md#item-qtcraft-milk_bucket), [Kabeljau](creatures.md#mob-qtcraft-cod), [Lachs](creatures.md#mob-qtcraft-salmon), [Kabeljaueimer](items.md#item-qtcraft-cod_bucket), [Tintenfisch](creatures.md#mob-qtcraft-squid), [Tintenbeutel](items.md#item-qtcraft-ink_sac), [Leuchttintenfisch](creatures.md#mob-qtcraft-glow_squid), [Leuchttintenbeutel](items.md#item-qtcraft-glow_ink_sac), [Leuchtrahmen](items.md#item-qtcraft-glow_item_frame), [Kjut](creatures.md#mob-qtcraft-kjut), [Kleiner Kjut](creatures.md#mob-qtcraft-kjut_child), [Funkengel](items.md#item-qtcraft-spark_gel), [Schwarzpulver](items.md#item-qtcraft-gunpowder), [Moderhauer](creatures.md#mob-qtcraft-rottusk), [Hauerling](creatures.md#mob-qtcraft-tuskling), [Hauerling-Recke](creatures.md#mob-qtcraft-tuskling_bruiser), [Borstenkeiler](creatures.md#mob-qtcraft-bristleboar), [Magmaschleim](creatures.md#mob-qtcraft-magma_slime), [Kleiner Magmaschleim](creatures.md#mob-qtcraft-magma_slime_small), [Klagegeist](creatures.md#mob-qtcraft-wailer), [Lavastelze](creatures.md#mob-qtcraft-lava_wader), [Glutgeist](creatures.md#mob-qtcraft-ember_wraith), [Verkohltes Skelett](creatures.md#mob-qtcraft-charred_skeleton), [Magmacreme](items.md#item-qtcraft-magma_cream), [Klageträne](items.md#item-qtcraft-wailer_tear), [Feuerkugel](items.md#item-qtcraft-fireball), [Glutrute](items.md#item-qtcraft-ember_rod), [Glutstaub](items.md#item-qtcraft-ember_dust), [Verkohlter Schädel](blocks.md#block-qtcraft-charred_skull), [Sattel](items.md#item-qtcraft-saddle), [Wirrpilz an der Angel](items.md#item-qtcraft-fungus_on_a_stick), [Ziege](creatures.md#mob-qtcraft-goat), [Schreiende Ziege](creatures.md#mob-qtcraft-screaming_goat), [Ziegenhorn](items.md#item-qtcraft-goat_horn)
 
 ### <a id="chapter-qtcraft-world"></a>Die Welt
 
@@ -927,6 +1188,10 @@ Eis, Packeis und blaues Eis sind rutschig. Darauf wirst du nur langsam schneller
 
 Verlassene Minenschächte liegen tief unter der Erde: lange Gänge mit Holzstützen, vielen Abzweigungen und Kreuzungen, bis zu rund 70 Blöcke um einen Hauptraum, auf zwei bis vier Ebenen, verbunden durch Treppen. Auf manchen Gängen liegen Schienen, hin und wieder steht darauf eine Truhenlore mit Beute. Wo ein Gang eine Höhle kreuzt, führt er über eine Brücke aus Brettern auf Pfeilern. In den Ecken hängen Spinnennetze, am dichtesten um die Spawner der Höhlenspinnen. Sackgassen führen manchmal in einen Lagerraum. Manche Minenschächte reichen bis an die Oberfläche: Achte auf ein kleines Fördergerüst aus Holz mit einer Leiter nach unten oder auf einen abgestützten Stollen, der schräg in einen Hang führt, manchmal mit Schienen; am häufigsten in den Bergen.
 
+**Festungen**
+
+Tief unter der Erde, weit weg vom Ort, an dem die Welt begann, liegen Festungen: Irrgärten aus Steinziegeln, viele davon rissig oder bemoost. Die ersten drei liegen etwa 1300 bis 2800 Blöcke von der Mitte der Welt entfernt, weitere auf Ringen weiter draußen, 128 insgesamt. Hinein kommst du, wenn du zu ihrer Wendeltreppe hinunter gräbst oder aus einer Höhle in einen Gang einbrichst. Gänge, Biegungen und Treppen führen zu Kreuzungen, manche mit einer Säule, einem Brunnen oder einem Lagerraum mit hölzerner Empore und Truhe, zu Hallen mit Kerkerzellen hinter Eisengittern und zu Bibliotheken mit einem oder zwei Stockwerken voller Bücherregale und Spinnweben, mit Truhen voller Bücher und Papier. Durchgänge sind offen oder verschlossen mit Holztüren, Gittern oder Eisentüren mit Knöpfen daneben. Manche Ziegel in den Wänden sind befallen: Wer einen abbaut, lässt ein Silberfischchen heraus. Jede Festung hat einen Portalraum: Stufen führen an einem Spawner für Silberfischchen vorbei auf eine Plattform über Lava, wo zwölf Endportalrahmen um ein Becken stehen, hin und wieder einer mit einem Auge darin. Die Rahmen lassen sich im Überlebensmodus nicht abbauen. /locate stronghold nennt die nächste. Festungen gibt es nur in Welten ab Generator-Version 4; eine ältere Welt bekommt sie über einen Generator-Umstieg.
+
 **Wüstentempel und Sandgolems**
 
 Wüstentempel stehen allein in der Wüste, und manche Wüstendörfer sind um einen herum gebaut. Stufen führen hinauf zum Eingang zwischen zwei Türmen; Leitern in den Türmen führen zu den Galerien über den Säulengängen an den Seiten und weiter aufs Dach. Die Halle unter der Kuppel hat im Boden ein Muster aus orangem und blauem Terrakotta. Unter dem Muster liegt eine versteckte Kammer: In vier Truhen liegen Gold, Smaragde und hin und wieder Diamanten, doch die Druckplatte in der Mitte ihres Bodens zündet den Sprengstoff darunter – also daneben hinabgraben, statt auf sie zu fallen; auch ein Monster, das in der dunklen Kammer erscheint, kann sie auslösen. Über die Leiter hinten in der Halle geht es in den dunklen Keller, bewacht von einem Sandgolem. Er greift jeden an, der seinem Keller auf wenige Blöcke nahe kommt, und kehrt dorthin zurück. Berührt ein Sandgolem einen Wasser-Quellblock, zerfällt er in vier Sandblöcke und einen Kopf aus gemeißeltem Sandstein; ein Block ohne Platz fällt als Gegenstand (mit der Spielregel mobGriefing aus fällt der ganze Bau als Gegenstände). Seine Arme fallen als Sand herab und können das Wasser füllen, in dem sie landen. Solange weniger Golems den Keller bewachen, als er fasst (einen), erscheint nach 120 s ein neuer im Keller (in einem seit dem Laden der Welt erstmals gesehenen Keller nach 60 s), sofern der Keller dunkel ist (Blocklicht höchstens 7), kein Spieler näher als 12 Blöcke ist und einer höchstens 48 Blöcke entfernt. Eine Sandfarm: Löcher einen Block tief in den Kellerboden graben, Wasser hineingießen, den Keller dunkel lassen und etwas abseits warten; ein neuer Golem erscheint auf dem trockenen Boden neben dem Wasser und zerfällt sofort (ein Keller voller Wasser bleibt leer). Seine Arme stehen neben seiner Mitte, links und rechts seiner Blickrichtung, und fallen auf den Boden: ein Loch direkt neben seinen Füßen füllt sich mit Sand. Die Löcher schräg neben den Platz des Golems legen (er berührt sie, seine Arme verfehlen sie) oder den fallenden Sand mit einem Block abhalten. Das gibt je Tempel und Stunde höchstens 120 Sandblöcke und 30 Köpfe. Der Sand füllt den Keller, bis man ihn ausgräbt.
@@ -949,7 +1214,7 @@ Alte Steintürme stehen an den Küsten, auf niedrigem Land nahe am offenen Meer.
 
 **Siehe auch**
 
-[Wasser](liquids.md#block-qtcraft-water), [Lava](liquids.md#block-qtcraft-lava), [Eimer](items.md#item-qtcraft-bucket), [Obsidian](blocks.md#block-qtcraft-obsidian), [Eis](blocks.md#block-qtcraft-ice), [Blaues Eis](blocks.md#block-qtcraft-blue_ice), [Monster-Spawner](blocks.md#block-qtcraft-spawner), [Spinnennetz](blocks.md#block-qtcraft-cobweb), [Truhenlore](items.md#item-qtcraft-chest_minecart), [Schiene](blocks.md#block-qtcraft-rail), [Sand](blocks.md#block-qtcraft-sand), [Gemeißelter Sandstein](blocks.md#block-qtcraft-carved_sandstone), [Ranken](blocks.md#block-qtcraft-vines), [Kessel](blocks.md#block-qtcraft-cauldron), [Blumentopf](blocks.md#block-qtcraft-flower_pot), [Signalspender](blocks.md#block-qtcraft-signal_dispenser), [Weinender Obsidian](blocks.md#block-qtcraft-crying_obsidian), [Sprengstoff](blocks.md#block-qtcraft-explosive), [Steindruckplatte](blocks.md#block-qtcraft-stone_pressure_plate), [Kompass](items.md#item-qtcraft-compass), [Uhr](items.md#item-qtcraft-clock)
+[Wasser](liquids.md#block-qtcraft-water), [Lava](liquids.md#block-qtcraft-lava), [Eimer](items.md#item-qtcraft-bucket), [Obsidian](blocks.md#block-qtcraft-obsidian), [Eis](blocks.md#block-qtcraft-ice), [Blaues Eis](blocks.md#block-qtcraft-blue_ice), [Monster-Spawner](blocks.md#block-qtcraft-spawner), [Spinnennetz](blocks.md#block-qtcraft-cobweb), [Truhenlore](items.md#item-qtcraft-chest_minecart), [Schiene](blocks.md#block-qtcraft-rail), [Sand](blocks.md#block-qtcraft-sand), [Gemeißelter Sandstein](blocks.md#block-qtcraft-carved_sandstone), [Ranken](blocks.md#block-qtcraft-vines), [Kessel](blocks.md#block-qtcraft-cauldron), [Blumentopf](blocks.md#block-qtcraft-flower_pot), [Signalspender](blocks.md#block-qtcraft-signal_dispenser), [Weinender Obsidian](blocks.md#block-qtcraft-crying_obsidian), [Sprengstoff](blocks.md#block-qtcraft-explosive), [Steindruckplatte](blocks.md#block-qtcraft-stone_pressure_plate), [Kompass](items.md#item-qtcraft-compass), [Uhr](items.md#item-qtcraft-clock), [Endportalrahmen](blocks.md#block-qtcraft-end_portal_frame)
 
 ### <a id="chapter-qtcraft-maps"></a>Karten
 
@@ -1087,7 +1352,7 @@ Die meisten Befehle sind für **Operatoren**. Im Einzelspieler bist du immer Ope
 
 - `/list`: wer online ist
 - `/locatebiome <Biom>`: wo der nächste Ort eines Bioms liegt
-- `/locate <Bauwerk>`: wo das nächste Dorf (`village`), der nächste Minenschacht (`mineshaft`, mit seinem Weg von der Oberfläche hinein), das nächste Verlies (`dungeon`), der nächste Küstenturm (`coastal_tower`) oder das nächste Bauwerk der Oberfläche (`desert_temple`, `witch_hut` …) liegt (Operatoren; `/help locate` nennt alle); `/village [<x> <z>]`: sein Zustand als JSON, mit Betten und Arbeitsplätzen
+- `/locate <Bauwerk>`: wo das nächste Dorf (`village`), der nächste Minenschacht (`mineshaft`, mit seinem Weg von der Oberfläche hinein), das nächste Verlies (`dungeon`), der nächste Küstenturm (`coastal_tower`), die nächste Festung (`stronghold`) oder das nächste Bauwerk der Oberfläche (`desert_temple`, `witch_hut` …) liegt (Operatoren; `/help locate` nennt alle); `/village [<x> <z>]`: sein Zustand als JSON, mit Betten und Arbeitsplätzen
 - `/kick <Spieler> [Grund]`: einen Spieler trennen (er darf wiederkommen)
 - `/ban <Spieler> [Grund]`, `/unban <Spieler>`, `/banlist`: einen Namen aus dieser Welt aussperren
 - `/whitelist on|off|list|add <Spieler>|remove <Spieler>`: mit eingeschalteter Whitelist kommen nur gelistete Spieler und Operatoren herein; eine Sperre gilt auch für Operatoren
@@ -1119,14 +1384,16 @@ Operatoren, Sperren und die Whitelist werden mit der Welt gespeichert. Der Gastg
 - `/tick query`: Rate, gemessene Rate, Einfrieren und die Zeit pro Tick-Phase
 Rate und Einfrieren werden nicht gespeichert; eine Welt öffnet immer normal.
 - `/forceload add <x> <z> [<x2> <z2>]`, `/forceload remove <x> <z> [<x2> <z2>]|all`, `/forceload query [<x> <z>]`: hält Chunks geladen, auch wenn kein Spieler in der Nähe ist (Blockkoordinaten eines Chunks oder der Ecken eines Bereichs, höchstens 256 Chunks auf einmal und `forcedChunks` in der Welt), gibt sie frei oder listet sie; mit einem erzwungenen Chunk verbundene Schaltungen bleiben mit ihm geladen
+- `/flight start <Strecke> [<Sekunden>]`, `/flight stop`, `/flight`: fliegt dich einen Kameraflug des Inhalts entlang oder hält dich bei so vielen Sekunden davon an; `/flight` listet die Strecken. Er braucht einen Spielmodus, der fliegt, und die Dimension der Strecke; während des Flugs gelten Tageszeit und Wetter der Strecke, danach bekommt die Welt ihre eigenen zurück. Tod, ein anderer Spielmodus oder eine andere Dimension und das Verlassen beenden ihn.
 
 **Items, Wesen und Rüstung**
 
 - `/give <item> [anzahl]`, `/spawnitem <item> [anzahl]`
 - `/summon <wesen> [anzahl] [noai]` (höchstens 64 wache gerufene Wesen, Server-Grenze `summonLimit`; Wesen der Welt zählen nicht), `/kill`, `/heal`, `/feed [punkte]`
-- `/mob <nearest|looking|id> noai <on|off>` nimmt einem Wesen den eigenen Willen oder gibt ihn zurück, wie `noai` bei `/summon`: ohne Willen läuft, schwimmt, greift und teleportiert es nicht und verändert keinen Block, fällt aber weiter, lässt sich schieben und nimmt Schaden; es bleibt in der Welt.
+- `/mob <nearest|looking|id|creature> noai <on|off>` nimmt einem Wesen den eigenen Willen oder gibt ihn zurück, wie `noai` bei `/summon`: ohne Willen läuft, schwimmt, greift und teleportiert es nicht und verändert keinen Block, fällt aber weiter, lässt sich schieben und nimmt Schaden; es bleibt in der Welt. `/mob <nearest|looking|id|creature> kill` tötet es ohne Beute. Eine Wesensart (`shade_dragon`) wählt das nächste Wesen dieser Art in jeder Entfernung.
 - `/equip <satz|rüstung|clear>` legt Rüstung an (`/equip iron`)
-- `/summon armor_stand [eigenschaft=wert …]` und `/armorstand <nearest|looking|id> <eigenschaft> [werte]` stellen und ändern Rüstungsständer. Eigenschaften: `pose <head|body|left_arm|right_arm|left_leg|right_leg> <x> <y> <z>` (Grad), `rotation <grad>`, `arms`, `plate`, `small`, `showname` mit `true|false`, `name [text]`, `equip <satz|item>`, `cape <umhang|none>`, `clear`, `reset`; `info` listet sie. Ständer-Ids gelten nur bis zum nächsten Laden der Welt; Skripte nutzen `nearest` oder `looking`. In `/summon` folgen Werte auf `=`, durch Kommas getrennt: `/summon armor_stand equip=iron pose=right_arm,90,0,0 small`.
+- `/enchant <verzauberung> [stufe]` verzaubert den Gegenstand in der Hand (`/enchant sharpness 5`) bis zur höchsten Stufe der Verzauberung, wenn sie zum Gegenstand passt, nicht schon darauf ist und keiner vorhandenen widerspricht; ein verzaubertes Buch nimmt jede
+- `/summon armor_stand [eigenschaft=wert …]` und `/armorstand <nearest|looking|id> <eigenschaft> [werte]` stellen und ändern Rüstungsständer. Eigenschaften: `pose <head|body|left_arm|right_arm|left_leg|right_leg> <x> <y> <z>` (Grad), `rotation <grad>`, `arms`, `plate`, `small`, `showname` mit `true|false`, `name [text]`, `equip <satz|item>`, `enchant <verzauberung> <stufe>` (verzaubert das gehaltene Item), `cape <umhang|none>`, `clear`, `reset`; `info` listet sie. Ständer-Ids gelten nur bis zum nächsten Laden der Welt; Skripte nutzen `nearest` oder `looking`. In `/summon` folgen Werte auf `=`, durch Kommas getrennt: `/summon armor_stand equip=iron pose=right_arm,90,0,0 small`.
 
 **Befehle aus Mods**
 

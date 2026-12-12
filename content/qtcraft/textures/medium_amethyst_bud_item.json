@@ -1,0 +1,31 @@
+{
+    "name": "medium_amethyst_bud_item",
+    "pattern": "icon",
+    "primary": "#000000",
+    "variation": 0.0,
+    "seed": 15261,
+    "palette": {
+        "T": "#3e2468",
+        "D": "#8e5ed0",
+        "H": "#c49af0",
+        "W": "#efe0ff"
+    },
+    "bitmap": [
+        "                ",
+        "                ",
+        "                ",
+        "                ",
+        "                ",
+        "       T        ",
+        "      THT       ",
+        "      TWHT      ",
+        "     TDWHT  T   ",
+        "  T  TDHDT TDT  ",
+        " TDT TDHDT THDT ",
+        " TDHTTDHDTTHDT  ",
+        "  TDHTDHDTDHT   ",
+        "  TDDDDDDDDDT   ",
+        "   TTTTTTTTT    ",
+        "                "
+    ]
+}

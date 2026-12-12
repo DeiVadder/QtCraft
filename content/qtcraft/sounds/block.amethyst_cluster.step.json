@@ -1,0 +1,41 @@
+{
+    "name": "block.amethyst_cluster.step",
+    "volume": 0.35,
+    "variants": 4,
+    "pitchVariation": 0.15,
+    "volumeVariation": 0.15,
+    "layers": [
+        {
+            "wave": "sine",
+            "duration": 0.35,
+            "frequency": 1560,
+            "attack": 0.002,
+            "curve": 3,
+            "gain": 1.0
+        },
+        {
+            "wave": "sine",
+            "duration": 0.27999999999999997,
+            "frequency": 4305.599999999999,
+            "attack": 0.002,
+            "curve": 4,
+            "gain": 0.45
+        },
+        {
+            "wave": "sine",
+            "duration": 0.21,
+            "frequency": 8424.0,
+            "attack": 0.001,
+            "curve": 5,
+            "gain": 0.2
+        },
+        {
+            "wave": "noise",
+            "duration": 0.02,
+            "attack": 0.0005,
+            "curve": 4,
+            "highpass": 4000,
+            "gain": 0.05
+        }
+    ]
+}

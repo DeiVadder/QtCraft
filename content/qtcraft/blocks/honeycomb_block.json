@@ -1,0 +1,8 @@
+{
+    "name": "honeycomb_block",
+    "sound": "wool",
+    "hardness": 0.6,
+    "textures": {
+        "all": "honeycomb_block"
+    }
+}

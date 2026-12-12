@@ -9,5 +9,6 @@
     "drops": [],
     "textures": {
         "all": "lime_stained_glass"
-    }
+    },
+    "silkTouch": true
 }

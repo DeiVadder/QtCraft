@@ -1,5 +1,6 @@
 {
     "name": "cave_spider",
+    "arthropod": true,
     "sounds": {
         "ambient": "mob.spider.ambient",
         "hurt": "mob.spider.hurt",
@@ -336,11 +337,19 @@
     "drops": [
         {
             "item": "string",
-            "count": 1
+            "count": 0,
+            "maxCount": 2,
+            "looting": {
+                "rounded": 1
+            }
         },
         {
             "item": "spider_eye",
-            "chance": 0.33
+            "chance": 0.3333333,
+            "byPlayer": true,
+            "looting": {
+                "rounded": 1
+            }
         }
     ],
     "experience": 5

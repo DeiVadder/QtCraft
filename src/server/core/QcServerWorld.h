@@ -4,12 +4,14 @@
 #pragma once
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/core/QcAabb.h"
 #include "common/core/QcMailbox.h"
 #include "common/core/QcWorkerPool.h"
+#include "common/geometry/QcAabb.h"
+#include "common/geometry/QcXzRect.h"
 #include "common/light/QcLightEngine.h"
 #include "common/world/QcBlockAccess.h"
 #include "common/world/QcChunk.h"
+#include "server/bees/QcBeehives.h"
 #include "server/blockentities/QcBlockEntities.h"
 #include "server/blockentities/QcBlockEntityExtras.h"
 #include "server/blockentities/QcSignTexts.h"
@@ -92,6 +94,9 @@ public:
     /*! Returns the loaded daylight sensors (decision E-982): every chunk that arrives or leaves and
         every block set keeps them up to date, so that reading them scans no chunk. */
     const QcBlockIndex &daylightSensors() const { return m_daylightSensors; }
+    /*! Returns the loaded lightning rods (decision E-1543), kept like the daylight sensors:
+        lightning looks for one near where it strikes. */
+    const QcBlockIndex &lightningRods() const { return m_lightningRods; }
     /*! Returns the burning fires of the loaded chunks and their next steps (decision E-392),
         kept in step with every block set here and every chunk that arrives, leaves or is
         generated again. */
@@ -117,6 +122,11 @@ public:
     QcBeacons &beacons() { return m_beacons; }
     /*! Returns the beacons, read-only. */
     const QcBeacons &beacons() const { return m_beacons; }
+    /*! Returns the bee nests and hives of the loaded chunks with their bees (decision E-1283), kept
+        in step like the beacons. */
+    QcBeehives &beehives() { return m_beehives; }
+    /*! Returns the nests and hives, read-only. */
+    const QcBeehives &beehives() const { return m_beehives; }
     /*! Returns which loaded chunks were furnished and the parts of their saved block entities this
         version does not read (decisions E-520, E-440); kept in step with every block set here. */
     QcBlockEntityExtras &blockEntityExtras() { return m_blockEntityExtras; }
@@ -159,6 +169,8 @@ public:
 
     /*! Returns the loaded chunk \a pos; null when it is not loaded. */
     std::shared_ptr<const QcChunk> chunk(QcChunkPos pos) const;
+    /*! Returns whether every chunk under the columns of \a area is loaded. */
+    bool chunksLoaded(QcXzRect area) const;
     /*! Returns the chunk \a pos, reading or generating it synchronously when needed (spawn,
         commands, tests). */
     std::shared_ptr<const QcChunk> loadChunk(QcChunkPos pos);
@@ -263,6 +275,8 @@ private:
     QcBlockIndex m_hoppers;
     // NOLINT(qc-member-access): the sensors' index, built in the constructor, kept by noteSections, forgetSections and setBlock, read only through daylightSensors().
     QcBlockIndex m_daylightSensors;
+    // NOLINT(qc-member-access): the rods' index, built in the constructor, kept by noteSections, forgetSections and setBlock, read only through lightningRods().
+    QcBlockIndex m_lightningRods;
     QcChunkLinks m_links;
     QcChunkLoaders m_loaders;
     // Refers to the generator, which lives as long as the world.
@@ -273,6 +287,7 @@ private:
     QcCampfires m_campfires;
     QcSignTexts m_signs;
     QcBeacons m_beacons;
+    QcBeehives m_beehives;
     QcBlockEntityExtras m_blockEntityExtras;
     QHash<QcChunkPos, std::shared_ptr<QcChunk>> m_chunks;
     // Reads the chunks of m_chunks in place (told about every replaced copy).

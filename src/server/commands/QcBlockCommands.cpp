@@ -75,7 +75,7 @@ void QcBlockCommands::setBlock(const QcCommandContext &context)
     // A spawner's creature kind (decision E-520): checked before the block is set.
     std::optional<QString> mob;
     if (context.args.size() > 4) {
-        mob = context.args[4].contains(u':') ? context.args[4] : u"qtcraft:"_s + context.args[4];
+        mob = QcCommandArguments::qualified(context.args[4]);
         if (!m_state.content().block(area->block).spawner.isSpawner) {
             context.reply(QT_TRANSLATE_NOOP("QcServerMessages", "Only a spawner takes a creature"));
             return;

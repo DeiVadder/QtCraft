@@ -3,19 +3,10 @@
 
 #include "server/machines/QcContainerSounds.h"
 
-#include "common/gameplay/QcPortableContainers.h"
+#include "common/inventory/QcPortableContainers.h"
 #include "common/physics/QcPhysics.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"
-
-namespace {
-
-QcVec3 centreOf(QcBlockPos pos)
-{
-    return {pos.x + 0.5, pos.y + 0.5, pos.z + 0.5};
-}
-
-} // namespace
 
 QcContainerSounds::QcContainerSounds(QcServerState &state, QcServerSounds &sounds)
     : m_state(state)
@@ -30,14 +21,14 @@ void QcContainerSounds::update()
 
     for (auto it = now.placed.cbegin(); it != now.placed.cend(); ++it) {
         if (!before.placed.contains(it.key())) {
-            play(it.value(), true, centreOf(it.key()));
+            play(it.value(), true, it.key().centre());
         }
     }
     for (auto it = before.placed.cbegin(); it != before.placed.cend(); ++it) {
         // A container broken while open makes its breaking sound instead. The comparison is by block
         // type, not state: a trapped chest switches its power state while it is open and closing.
         if (!now.placed.contains(it.key()) && isSameBlockAt(it.key(), it.value())) {
-            play(it.value(), false, centreOf(it.key()));
+            play(it.value(), false, it.key().centre());
         }
     }
 

@@ -1,0 +1,36 @@
+{
+    "name": "white_shell_box_top",
+    "pattern": "icon",
+    "primary": "#e8e8e8",
+    "variation": 0.0,
+    "seed": 9313,
+    "palette": {
+        "B": "#e8e8e8",
+        "L": "#ededed",
+        "D": "#8f8f8f",
+        "S": "#5c5c5c"
+    },
+    "bitmap": [
+        "DDDDDDDDDDDDDDDD",
+        "DLLLLLLLLLLLLLLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBDDDDDDDDBBLD",
+        "DLBBDBBBBBBDBBLD",
+        "DLBBDBLLLLBDBBLD",
+        "DLBBDBLBBLBDBBLD",
+        "DLBBDBLBBLBDBBLD",
+        "DLBBDBLLLLBDBBLD",
+        "DLBBDBBBBBBDBBLD",
+        "DLBBDDDDDDDDBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLBBBBBBBBBBBBLD",
+        "DLLLLLLLLLLLLLLD",
+        "DDDDDDDDDDDDDDDD"
+    ],
+    "material": {
+        "smoothness": 0.55,
+        "bump": 0.5,
+        "porosity": 0.0
+    }
+}

@@ -7,6 +7,7 @@
 #include "common/core/QcWorldConstants.h"
 #include "common/physics/QcPhysics.h"
 #include "common/world/QcBlockAccess.h"
+#include "server/projectiles/QcSeekFlight.h"
 
 #include <QHash>
 
@@ -50,6 +51,10 @@ bool QcProjectileManager::launch(const Launch &shot, quint32 id)
     projectile.pickup = shot.pickup;
     projectile.damageFactor = shot.damageFactor;
     projectile.transient = shot.transient;
+    projectile.target = shot.target;
+    projectile.homingTarget = shot.homingTarget;
+    projectile.punch = shot.punch;
+    projectile.burnTicks = shot.burnTicks;
     QcProjectileFlight::turnAlong(projectile);
     return add(std::move(projectile));
 }
@@ -108,6 +113,8 @@ void QcProjectileManager::tick(const QcBlockAccess &world, const QList<QcProject
 bool QcProjectileManager::update(QcProjectile &projectile, const QcProjectileDefinition &definition, const Pass &pass)
 {
     projectile.age += pass.dt;
+    // A burning shot (one that bounced off a perched shade dragon) burns out.
+    projectile.burnTicks = std::max(0, projectile.burnTicks - 1);
     if (projectile.stuck) {
         // Its block changed (mined, burnt, moved, opened): it falls again from where it is. Another
         // state of the same block with the same boxes (a target giving its signal and releasing it,
@@ -121,8 +128,19 @@ bool QcProjectileManager::update(QcProjectile &projectile, const QcProjectileDef
         return projectile.stuck ? projectile.age < definition.despawnSeconds : true;
     }
 
+    if (definition.seek) {
+        return seek(projectile, definition, pass);
+    }
+    // A cloud stays where it is until its time is up or it shrank too small (QcServerLingering,
+    // decisions E-1233, E-1401).
+    if (definition.linger) {
+        return definition.linger->lasts(projectile.age, projectile.shrunk);
+    }
     if (projectile.age >= definition.flightSeconds || QcWorld::isInVoid(projectile.motion.position.y)) {
         return false;
+    }
+    if (definition.homing > 0.0 && projectile.homingTarget != 0) {
+        projectile.motion.velocity = QcProjectileFlight::homedVelocity(projectile, definition, pass.bodies, pass.dt);
     }
     return fly(projectile, definition, pass);
 }
@@ -136,7 +154,7 @@ bool QcProjectileManager::fly(QcProjectile &projectile, const QcProjectileDefini
         return true;
     case QcProjectileFlight::Outcome::HitBody: {
         const double speed = projectile.motion.velocity.length();
-        const Hit hit{projectile, definition, step.body, QcProjectileFlight::damageAt(definition, speed, projectile.damageFactor)};
+        const Hit hit{projectile, definition, step.body, QcProjectileFlight::damageAt(definition, speed, projectile.damageFactor), step.part};
         const bool took = pass.handlers.hit(hit);
         if (definition.breaks()) {
             pass.handlers.broken(projectile, definition);
@@ -157,7 +175,7 @@ bool QcProjectileManager::fly(QcProjectile &projectile, const QcProjectileDefini
 
     if (pass.handlers.blockHit) {
         pass.handlers.blockHit({step.block, step.face, step.point, definition.sticks && !definition.breaks(),
-                                definition.effect(QcHitEffect::kindle) != nullptr, projectile.shooter});
+                                definition.effect(QcHitEffect::kindle) != nullptr, projectile.burnTicks > 0, projectile.shooter});
     }
 
     if (definition.breaks()) {
@@ -173,6 +191,20 @@ bool QcProjectileManager::fly(QcProjectile &projectile, const QcProjectileDefini
     projectile.motion.velocity = {};
     projectile.age = 0.0;
     pass.handlers.stuck(projectile, definition);
+    return true;
+}
+
+bool QcProjectileManager::seek(QcProjectile &projectile, const QcProjectileDefinition &definition, const Pass &pass)
+{
+    // It ends its flight where it is, even in the void (the role model's eye flies on there).
+    if (projectile.age >= definition.flightSeconds) {
+        if (pass.handlers.sought) {
+            pass.handlers.sought(projectile, definition);
+        }
+        return false;
+    }
+    projectile.motion = QcSeekFlight::step(projectile.motion, projectile.target, pass.dt);
+    QcProjectileFlight::turnAlong(projectile);
     return true;
 }
 

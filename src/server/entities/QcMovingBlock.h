@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/content/blocks/QcBlockDefinition.h"
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 #include "server/entities/QcEntity.h"
 
 /*! \brief A block sliding where a piston moved it, as the clients see it (decisions E-337,

@@ -7,11 +7,40 @@
     "drops": [
         {
             "item": "oak_sapling",
-            "chance": 0.08
+            "fortune": {
+                "chances": [
+                    0.05,
+                    0.0625,
+                    0.083333336,
+                    0.1
+                ]
+            }
+        },
+        {
+            "item": "stick",
+            "count": 1,
+            "maxCount": 2,
+            "fortune": {
+                "chances": [
+                    0.02,
+                    0.022222223,
+                    0.025,
+                    0.033333335,
+                    0.1
+                ]
+            }
         },
         {
             "item": "apple",
-            "chance": 0.02
+            "fortune": {
+                "chances": [
+                    0.005,
+                    0.0055555557,
+                    0.00625,
+                    0.008333334,
+                    0.025
+                ]
+            }
         }
     ],
     "flammable": {
@@ -20,5 +49,6 @@
     },
     "textures": {
         "all": "oak_leaves"
-    }
+    },
+    "silkTouch": true
 }

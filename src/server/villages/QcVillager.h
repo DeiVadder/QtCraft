@@ -4,12 +4,13 @@
 #pragma once
 
 #include "common/content/villages/QcVillagerDefinitions.h"
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcVec3.h"
 #include "server/pathing/QcMobLegs.h"
 
 #include <QString>
 
+#include <algorithm>
 #include <optional>
 
 /*! \brief The state of one of a villager's offers (decision E-414), by the offer's id: how often
@@ -44,6 +45,8 @@ struct QcVillagerRecord
     static constexpr int maxProduce = 1 << 16;
     /*! The most offers a saved villager may have. */
     static constexpr int maxOffers = 32;
+    /*! The highest offer generation a saved villager may have. */
+    static constexpr quint32 maxOfferGeneration = 1u << 20;
     /*! The latest world time a restock may lie at (about 30 million years of play); a saved time
         beyond it is refused as damaged. */
     static constexpr double maxRestockTime = 1e15;
@@ -75,6 +78,10 @@ struct QcVillagerRecord
     /*! World time it last lay in its bed (negative: never): villagers that slept within a day
         summon iron golems (QcVillageGolems, decision E-470). */
     double sleptAt = -1.0;
+    /*! How often it lost its profession before its first trade (decision E-1469): mixed into the
+        seed of its offers (QcVillagerTrades), so a new job site draws new ones; 0 keeps the
+        offers drawn from its look alone. */
+    quint32 offerGeneration = 0;
 
     bool operator==(const QcVillagerRecord &) const = default;
 };
@@ -120,4 +127,19 @@ struct QcVillager : QcVillagerRecord
     int decideIn = 0;
     /*! Its look changed (a new profession): clients get it again. */
     bool lookChanged = false;
+
+    /*! Becomes \a unemployed if it has a profession but never traded (no experience), as in the
+        role model (decision E-1469): its offers are forgotten and the next generation of offers
+        is drawn when it takes up a profession again. Returns whether it lost its profession. */
+    bool dropUntradedProfession(const QString &unemployed)
+    {
+        if (experience != 0 || profession == unemployed) {
+            return false;
+        }
+        profession = unemployed;
+        offers.clear();
+        offerGeneration = std::min(offerGeneration + 1, maxOfferGeneration);
+        lookChanged = true;
+        return true;
+    }
 };

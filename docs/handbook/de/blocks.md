@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Ackerboden](#block-qtcraft-farmland) · [Aktivierungsschiene](#block-qtcraft-activator_rail) · [Amboss](#block-qtcraft-anvil) · [Angeschlagener Amboss](#block-qtcraft-chipped_anvil) · [Antiker Schrott](#block-qtcraft-ancient_debris) · [Antriebsschiene](#block-qtcraft-powered_rail) · [Basalt](#block-qtcraft-basalt) · [Befallene Steinziegel](#block-qtcraft-infested_stone_bricks) · [Befallener Bruchstein](#block-qtcraft-infested_cobblestone) · [Befallener Stein](#block-qtcraft-infested_stone) · [Bemooste Steinziegel](#block-qtcraft-mossy_stone_bricks) · [Bemooster Bruchstein](#block-qtcraft-mossy_cobblestone) · [Beschädigter Amboss](#block-qtcraft-damaged_anvil) · [Bett](#block-qtcraft-bed) · [Birkenbretter](#block-qtcraft-birch_planks) · [Birkenfalltür](#block-qtcraft-birch_trapdoor) · [Birkenholz](#block-qtcraft-birch_wood) · [Birkenlaub](#block-qtcraft-birch_leaves) · [Birkenschild](#block-qtcraft-birch_sign) · [Birkensetzling](#block-qtcraft-birch_sapling) · [Birkenstamm](#block-qtcraft-birch_log) · [Birkentür](#block-qtcraft-birch_door) · [Blaue glasierte Terrakotta](#block-qtcraft-blue_glazed_terracotta) · [Blaue Glasscheibe](#block-qtcraft-blue_stained_glass_pane) · [Blaue Orchidee](#block-qtcraft-blue_orchid) · [Blaue Terrakotta](#block-qtcraft-blue_terracotta) · [Blaue Wolle](#block-qtcraft-blue_wool) · [Blauer Beton](#block-qtcraft-blue_concrete) · [Blaues Betonpulver](#block-qtcraft-blue_concrete_powder) · [Blaues Bett](#block-qtcraft-blue_bed) · [Blaues Eis](#block-qtcraft-blue_ice) · [Blaues Glas](#block-qtcraft-blue_stained_glass) · [Blumentopf](#block-qtcraft-flower_pot) · [Braune glasierte Terrakotta](#block-qtcraft-brown_glazed_terracotta) · [Braune Glasscheibe](#block-qtcraft-brown_stained_glass_pane) · [Braune Terrakotta](#block-qtcraft-brown_terracotta) · [Braune Wolle](#block-qtcraft-brown_wool) · [Brauner Beton](#block-qtcraft-brown_concrete) · [Brauner Pilz](#block-qtcraft-brown_mushroom) · [Braunes Betonpulver](#block-qtcraft-brown_concrete_powder) · [Braunes Bett](#block-qtcraft-brown_bed) · [Braunes Glas](#block-qtcraft-brown_stained_glass) · [Braustand](#block-qtcraft-brewing_stand) · [Bruchstein](#block-qtcraft-cobblestone) · [Bücherregal](#block-qtcraft-bookshelf) · [Chunk-Lader](#block-qtcraft-chunk_loader) · [Diamantblock](#block-qtcraft-diamond_block) · [Diamanterz](#block-qtcraft-diamond_ore) · [Dschungelfalltür](#block-qtcraft-jungle_trapdoor) · [Dschungelholz](#block-qtcraft-jungle_wood) · [Dschungelholzbretter](#block-qtcraft-jungle_planks) · [Dschungellaub](#block-qtcraft-jungle_leaves) · [Dschungelschild](#block-qtcraft-jungle_sign) · [Dschungelsetzling](#block-qtcraft-jungle_sapling) · [Dschungelstamm](#block-qtcraft-jungle_log) · [Dschungeltür](#block-qtcraft-jungle_door) · [Eichenbretter](#block-qtcraft-oak_planks) · [Eichenfalltür](#block-qtcraft-oak_trapdoor) · [Eichenholz](#block-qtcraft-oak_wood) · [Eichenholzdruckplatte](#block-qtcraft-oak_pressure_plate) · [Eichenholzknopf](#block-qtcraft-oak_button) · [Eichenlaub](#block-qtcraft-oak_leaves) · [Eichenschild](#block-qtcraft-oak_sign) · [Eichensetzling](#block-qtcraft-oak_sapling) · [Eichenstamm](#block-qtcraft-oak_log) · [Eichentür](#block-qtcraft-oak_door) · [Eis](#block-qtcraft-ice) · [Eisenblock](#block-qtcraft-iron_block) · [Eisenerz](#block-qtcraft-iron_ore) · [Eisenfalltür](#block-qtcraft-iron_trapdoor) · [Eisengitter](#block-qtcraft-iron_bars) · [Eisentür](#block-qtcraft-iron_door) · [Entkoppelter klebriger Signalkolben](#block-qtcraft-decoupled_sticky_signal_piston) · [Entkoppelter Signalkolben](#block-qtcraft-decoupled_signal_piston) · [Entkoppelter Signalspender](#block-qtcraft-decoupled_signal_dispenser) · [Entkoppelter Signalwerfer](#block-qtcraft-decoupled_signal_dropper) · [Entrindete karmesinhyphen](#block-qtcraft-stripped_crimson_hyphae) · [Entrindete wirrhyphen](#block-qtcraft-stripped_warped_hyphae) · [Entrindeter Birkenstamm](#block-qtcraft-stripped_birch_log) · [Entrindeter Dschungelstamm](#block-qtcraft-stripped_jungle_log) · [Entrindeter Eichenstamm](#block-qtcraft-stripped_oak_log) · [Entrindeter Fichtenstamm](#block-qtcraft-stripped_spruce_log) · [Entrindeter Karmesinstamm](#block-qtcraft-stripped_crimson_stem) · [Entrindeter wirrstamm](#block-qtcraft-stripped_warped_stem) · [Entrindetes Birkenholz](#block-qtcraft-stripped_birch_wood) · [Entrindetes Dschungelholz](#block-qtcraft-stripped_jungle_wood) · [Entrindetes Eichenholz](#block-qtcraft-stripped_oak_wood) · [Entrindetes Fichtenholz](#block-qtcraft-stripped_spruce_wood) · [Erde](#block-qtcraft-dirt) · [Erloschenes Lagerfeuer](#block-qtcraft-unlit_campfire) · [Fackel](#block-qtcraft-torch) · [Fallentruhe](#block-qtcraft-trapped_chest) · [Farn](#block-qtcraft-fern) · [Fass](#block-qtcraft-barrel) · [Feuer](#block-qtcraft-fire) · [Fichtenbretter](#block-qtcraft-spruce_planks) · [Fichtenfalltür](#block-qtcraft-spruce_trapdoor) · [Fichtenholz](#block-qtcraft-spruce_wood) · [Fichtennadeln](#block-qtcraft-spruce_leaves) · [Fichtenschild](#block-qtcraft-spruce_sign) · [Fichtensetzling](#block-qtcraft-spruce_sapling) · [Fichtenstamm](#block-qtcraft-spruce_log) · [Fichtentür](#block-qtcraft-spruce_door) · [Gelbe glasierte Terrakotta](#block-qtcraft-yellow_glazed_terracotta) · [Gelbe Glasscheibe](#block-qtcraft-yellow_stained_glass_pane) · [Gelbe Terrakotta](#block-qtcraft-yellow_terracotta) · [Gelbe Wolle](#block-qtcraft-yellow_wool) · [Gelber Beton](#block-qtcraft-yellow_concrete) · [Gelbes Betonpulver](#block-qtcraft-yellow_concrete_powder) · [Gelbes Bett](#block-qtcraft-yellow_bed) · [Gelbes Glas](#block-qtcraft-yellow_stained_glass) · [Gemeißelte Netherziegel](#block-qtcraft-chiseled_nether_bricks) · [Gemeißelte Steinziegel](#block-qtcraft-chiseled_stone_bricks) · [Gemeißelter polierter Schwarzstein](#block-qtcraft-chiseled_polished_blackstone) · [Gemeißelter Quarzblock](#block-qtcraft-chiseled_quartz_block) · [Gemeißelter Sandstein](#block-qtcraft-carved_sandstone) · [Geschnittener Sandstein](#block-qtcraft-cut_sandstone) · [Geschnitzter Kürbis](#block-qtcraft-carved_pumpkin) · [Gestampfter Schlamm](#block-qtcraft-packed_mud) · [Glas](#block-qtcraft-glass) · [Glasscheibe](#block-qtcraft-glass_pane) · [Glatter Basalt](#block-qtcraft-smooth_basalt) · [Glatter Quarzblock](#block-qtcraft-smooth_quartz) · [Glatter Sandstein](#block-qtcraft-smooth_sandstone) · [Glatter Stein](#block-qtcraft-smooth_stone) · [Glattstein](#block-qtcraft-polished_stone) · [Glocke](#block-qtcraft-bell) · [Glühwürmchenglas](#block-qtcraft-firefly_glass) · [Goldblock](#block-qtcraft-gold_block) · [Golddurchzogener Schwarzstein](#block-qtcraft-gilded_blackstone) · [Golderz](#block-qtcraft-gold_ore) · [Grasblock](#block-qtcraft-grass_block) · [Graue glasierte Terrakotta](#block-qtcraft-gray_glazed_terracotta) · [Graue Glasscheibe](#block-qtcraft-gray_stained_glass_pane) · [Graue Terrakotta](#block-qtcraft-gray_terracotta) · [Graue Wolle](#block-qtcraft-gray_wool) · [Grauer Beton](#block-qtcraft-gray_concrete) · [Graues Betonpulver](#block-qtcraft-gray_concrete_powder) · [Graues Bett](#block-qtcraft-gray_bed) · [Graues Glas](#block-qtcraft-gray_stained_glass) · [Grobe Erde](#block-qtcraft-coarse_dirt) · [Grundgestein](#block-qtcraft-bedrock) · [Grüne glasierte Terrakotta](#block-qtcraft-green_glazed_terracotta) · [Grüne Glasscheibe](#block-qtcraft-green_stained_glass_pane) · [Grüne Terrakotta](#block-qtcraft-green_terracotta) · [Grüne Wolle](#block-qtcraft-green_wool) · [Grüner Beton](#block-qtcraft-green_concrete) · [Grünes Betonpulver](#block-qtcraft-green_concrete_powder) · [Grünes Bett](#block-qtcraft-green_bed) · [Grünes Glas](#block-qtcraft-green_stained_glass) · [Hebel](#block-qtcraft-lever) · [Hellblaue glasierte Terrakotta](#block-qtcraft-light_blue_glazed_terracotta) · [Hellblaue Glasscheibe](#block-qtcraft-light_blue_stained_glass_pane) · [Hellblaue Terrakotta](#block-qtcraft-light_blue_terracotta) · [Hellblaue Wolle](#block-qtcraft-light_blue_wool) · [Hellblauer Beton](#block-qtcraft-light_blue_concrete) · [Hellblaues Betonpulver](#block-qtcraft-light_blue_concrete_powder) · [Hellblaues Bett](#block-qtcraft-light_blue_bed) · [Hellblaues Glas](#block-qtcraft-light_blue_stained_glass) · [Hellgraue glasierte Terrakotta](#block-qtcraft-light_gray_glazed_terracotta) · [Hellgraue Glasscheibe](#block-qtcraft-light_gray_stained_glass_pane) · [Hellgraue Terrakotta](#block-qtcraft-light_gray_terracotta) · [Hellgraue Wolle](#block-qtcraft-light_gray_wool) · [Hellgrauer Beton](#block-qtcraft-light_gray_concrete) · [Hellgraues Betonpulver](#block-qtcraft-light_gray_concrete_powder) · [Hellgraues Bett](#block-qtcraft-light_gray_bed) · [Hellgraues Glas](#block-qtcraft-light_gray_stained_glass) · [Hellgrüne glasierte Terrakotta](#block-qtcraft-lime_glazed_terracotta) · [Hellgrüne Glasscheibe](#block-qtcraft-lime_stained_glass_pane) · [Hellgrüne Terrakotta](#block-qtcraft-lime_terracotta) · [Hellgrüne Wolle](#block-qtcraft-lime_wool) · [Hellgrüner Beton](#block-qtcraft-lime_concrete) · [Hellgrünes Betonpulver](#block-qtcraft-lime_concrete_powder) · [Hellgrünes Bett](#block-qtcraft-lime_bed) · [Hellgrünes Glas](#block-qtcraft-lime_stained_glass) · [Hohes Gras](#block-qtcraft-tall_grass) · [Kaktus](#block-qtcraft-cactus) · [Karmesin-Nylium](#block-qtcraft-crimson_nylium) · [Karmesinbretter](#block-qtcraft-crimson_planks) · [Karmesinfalltür](#block-qtcraft-crimson_trapdoor) · [Karmesinhyphen](#block-qtcraft-crimson_hyphae) · [Karmesinpilz](#block-qtcraft-crimson_fungus) · [Karmesinschild](#block-qtcraft-crimson_sign) · [Karmesinstamm](#block-qtcraft-crimson_stem) · [Karmesintür](#block-qtcraft-crimson_door) · [Karmesinwurzeln](#block-qtcraft-crimson_roots) · [Karottenpflanze](#block-qtcraft-carrot_crop) · [Kartoffelpflanze](#block-qtcraft-potato_crop) · [Kessel](#block-qtcraft-cauldron) · [Kette](#block-qtcraft-chain) · [Kies](#block-qtcraft-gravel) · [Klebriger Signalkolben](#block-qtcraft-sticky_signal_piston) · [Kleine Fackel](#block-qtcraft-small_torch) · [Kleine Kürbislaterne](#block-qtcraft-small_jack_o_lantern) · [Kleine Signalfackel](#block-qtcraft-small_signal_torch) · [Kleine Signalfackel (aus)](#block-qtcraft-small_signal_torch_off) · [Knochenblock](#block-qtcraft-bone_block) · [Kohleblock](#block-qtcraft-coal_block) · [Kolbenkopf](#block-qtcraft-signal_piston_head) · [Komposter](#block-qtcraft-composter) · [Kornblume](#block-qtcraft-cornflower) · [Kuchen](#block-qtcraft-cake) · [Kupferblock](#block-qtcraft-copper_block) · [Kupfererz](#block-qtcraft-copper_ore) · [Kupferfalltür](#block-qtcraft-copper_trapdoor) · [Kupfergitter](#block-qtcraft-copper_bars) · [Kupferkette](#block-qtcraft-copper_chain) · [Kupferlaterne](#block-qtcraft-copper_lantern) · [Kupfertür](#block-qtcraft-copper_door) · [Kürbis](#block-qtcraft-pumpkin) · [Kürbislaterne](#block-qtcraft-jack_o_lantern) · [Kürbisstängel](#block-qtcraft-pumpkin_stem) · [Lagerfeuer](#block-qtcraft-campfire) · [Lapislazuliblock](#block-qtcraft-lapis_block) · [Lapislazulierz](#block-qtcraft-lapis_ore) · [Laterne](#block-qtcraft-lantern) · [Lehmziegel](#block-qtcraft-mud_bricks) · [Leiter](#block-qtcraft-ladder) · [Leuchtfeuer](#block-qtcraft-beacon) · [Leuchtstein](#block-qtcraft-glowstone) · [Löwenzahn](#block-qtcraft-dandelion) · [Magentafarbene glasierte Terrakotta](#block-qtcraft-magenta_glazed_terracotta) · [Magentafarbene Glasscheibe](#block-qtcraft-magenta_stained_glass_pane) · [Magentafarbene Terrakotta](#block-qtcraft-magenta_terracotta) · [Magentafarbene Wolle](#block-qtcraft-magenta_wool) · [Magentafarbener Beton](#block-qtcraft-magenta_concrete) · [Magentafarbenes Betonpulver](#block-qtcraft-magenta_concrete_powder) · [Magentafarbenes Bett](#block-qtcraft-magenta_bed) · [Magentafarbenes Glas](#block-qtcraft-magenta_stained_glass) · [Magmablock](#block-qtcraft-magma_block) · [Maiglöckchen](#block-qtcraft-lily_of_the_valley) · [Margerite](#block-qtcraft-oxeye_daisy) · [Melone](#block-qtcraft-melon) · [Melonenstängel](#block-qtcraft-melon_stem) · [Minenlampe](#block-qtcraft-mine_lamp) · [Mohn](#block-qtcraft-poppy) · [Monster-Spawner](#block-qtcraft-spawner) · [Nethergolderz](#block-qtcraft-nether_gold_ore) · [Netheritblock](#block-qtcraft-netherite_block) · [Netherportal](#block-qtcraft-nether_portal) · [Netherquarzerz](#block-qtcraft-nether_quartz_ore) · [Netherrack](#block-qtcraft-netherrack) · [Nethersprossen](#block-qtcraft-nether_sprouts) · [Netherwarze (Pflanze)](#block-qtcraft-nether_wart_crop) · [Netherwarzenblock](#block-qtcraft-nether_wart_block) · [Netherziegel](#block-qtcraft-nether_bricks) · [Netherziegelzaun](#block-qtcraft-nether_brick_fence) · [Notenblock](#block-qtcraft-note_block) · [Obsidian](#block-qtcraft-obsidian) · [Ofen](#block-qtcraft-furnace) · [Orange Tulpe](#block-qtcraft-orange_tulip) · [Orangefarbene glasierte Terrakotta](#block-qtcraft-orange_glazed_terracotta) · [Orangefarbene Glasscheibe](#block-qtcraft-orange_stained_glass_pane) · [Orangefarbene Terrakotta](#block-qtcraft-orange_terracotta) · [Orangefarbene Wolle](#block-qtcraft-orange_wool) · [Orangefarbener Beton](#block-qtcraft-orange_concrete) · [Orangefarbenes Betonpulver](#block-qtcraft-orange_concrete_powder) · [Orangefarbenes Bett](#block-qtcraft-orange_bed) · [Orangefarbenes Glas](#block-qtcraft-orange_stained_glass) · [Packeis](#block-qtcraft-packed_ice) · [Pilzlicht](#block-qtcraft-shroomlight) · [Polierte Schwarzsteinziegel](#block-qtcraft-polished_blackstone_bricks) · [Polierter Basalt](#block-qtcraft-polished_basalt) · [Polierter Schwarzstein](#block-qtcraft-polished_blackstone) · [Quarzblock](#block-qtcraft-quartz_block) · [Quarzsäule](#block-qtcraft-quartz_pillar) · [Quarzziegel](#block-qtcraft-quartz_bricks) · [Ranken](#block-qtcraft-vines) · [Räucherofen](#block-qtcraft-smoker) · [Rissige Netherziegel](#block-qtcraft-cracked_nether_bricks) · [Rissige polierte Schwarzsteinziegel](#block-qtcraft-cracked_polished_blackstone_bricks) · [Rissige Steinziegel](#block-qtcraft-cracked_stone_bricks) · [Roheisenblock](#block-qtcraft-raw_iron_block) · [Rohgoldblock](#block-qtcraft-raw_gold_block) · [Rohkupferblock](#block-qtcraft-raw_copper_block) · [Rosa Tulpe](#block-qtcraft-pink_tulip) · [Rosafarbene glasierte Terrakotta](#block-qtcraft-pink_glazed_terracotta) · [Rosafarbene Glasscheibe](#block-qtcraft-pink_stained_glass_pane) · [Rosafarbene Terrakotta](#block-qtcraft-pink_terracotta) · [Rosafarbene Wolle](#block-qtcraft-pink_wool) · [Rosafarbener Beton](#block-qtcraft-pink_concrete) · [Rosafarbenes Betonpulver](#block-qtcraft-pink_concrete_powder) · [Rosafarbenes Bett](#block-qtcraft-pink_bed) · [Rosafarbenes Glas](#block-qtcraft-pink_stained_glass) · [Rote glasierte Terrakotta](#block-qtcraft-red_glazed_terracotta) · [Rote Glasscheibe](#block-qtcraft-red_stained_glass_pane) · [Rote Netherziegel](#block-qtcraft-red_nether_bricks) · [Rote Terrakotta](#block-qtcraft-red_terracotta) · [Rote Wolle](#block-qtcraft-red_wool) · [Roter Beton](#block-qtcraft-red_concrete) · [Roter Pilz](#block-qtcraft-red_mushroom) · [Rotes Betonpulver](#block-qtcraft-red_concrete_powder) · [Rotes Glas](#block-qtcraft-red_stained_glass) · [Rucksack](#block-qtcraft-backpack) · [Sand](#block-qtcraft-sand) · [Sandstein](#block-qtcraft-sandstone) · [Schiene](#block-qtcraft-rail) · [Schilf](#block-qtcraft-reeds) · [Schlamm](#block-qtcraft-mud) · [Schleimblock](#block-qtcraft-slime_block) · [Schmelzofen](#block-qtcraft-blast_furnace) · [Schmiedetisch](#block-qtcraft-smithing_table) · [Schneeblock](#block-qtcraft-snow_block) · [Schneeschicht](#block-qtcraft-snow_layer) · [Schwarze glasierte Terrakotta](#block-qtcraft-black_glazed_terracotta) · [Schwarze Glasscheibe](#block-qtcraft-black_stained_glass_pane) · [Schwarze Terrakotta](#block-qtcraft-black_terracotta) · [Schwarze Wolle](#block-qtcraft-black_wool) · [Schwarzer Beton](#block-qtcraft-black_concrete) · [Schwarzes Betonpulver](#block-qtcraft-black_concrete_powder) · [Schwarzes Bett](#block-qtcraft-black_bed) · [Schwarzes Glas](#block-qtcraft-black_stained_glass) · [Schwarzstein](#block-qtcraft-blackstone) · [Seelenanker](#block-qtcraft-soul_anchor) · [Seelenanker (1 von 4)](#block-qtcraft-soul_anchor_1) · [Seelenanker (2 von 4)](#block-qtcraft-soul_anchor_2) · [Seelenanker (3 von 4)](#block-qtcraft-soul_anchor_3) · [Seelenanker (4 von 4)](#block-qtcraft-soul_anchor_4) · [Seelenerde](#block-qtcraft-soul_soil) · [Seelenfackel](#block-qtcraft-soul_torch) · [Seelenfeuer](#block-qtcraft-soul_fire) · [Seelenlaterne](#block-qtcraft-soul_lantern) · [Seelensand](#block-qtcraft-soul_sand) · [Seerose](#block-qtcraft-lily_pad) · [Sensorschiene](#block-qtcraft-detector_rail) · [Signal-Kontrollleuchte](#block-qtcraft-signal_indicator_light) · [Signal-Kontrollleuchte (an)](#block-qtcraft-signal_indicator_light_lit) · [Signal-Repeater](#block-qtcraft-signal_repeater) · [Signalbeobachter](#block-qtcraft-signal_observer) · [Signalerz](#block-qtcraft-signal_ore) · [Signalfackel](#block-qtcraft-signal_torch) · [Signalfackel (aus)](#block-qtcraft-signal_torch_off) · [Signalkolben](#block-qtcraft-signal_piston) · [Signalkomparator](#block-qtcraft-signal_comparator) · [Signallampe](#block-qtcraft-signal_lamp) · [Signallampe (an)](#block-qtcraft-signal_lamp_lit) · [Signalspender](#block-qtcraft-signal_dispenser) · [Signalstaub](#block-qtcraft-signal_dust) · [Signalstaubblock](#block-qtcraft-signal_dust_block) · [Signaltrichter](#block-qtcraft-signal_hopper) · [Signalwerfer](#block-qtcraft-signal_dropper) · [Smaragdblock](#block-qtcraft-emerald_block) · [Smaragderz](#block-qtcraft-emerald_ore) · [Spinnennetz](#block-qtcraft-cobweb) · [Sprengstoff](#block-qtcraft-explosive) · [Stein](#block-qtcraft-stone) · [Steindruckplatte](#block-qtcraft-stone_pressure_plate) · [Steinknopf](#block-qtcraft-stone_button) · [Steinkohle](#block-qtcraft-coal_ore) · [Steinschneider](#block-qtcraft-stonecutter) · [Steinziegel](#block-qtcraft-stone_bricks) · [Stolperdraht](#block-qtcraft-tripwire) · [Stolperdrahthaken](#block-qtcraft-tripwire_hook) · [Strohballen](#block-qtcraft-hay_block) · [Tageslichtsensor](#block-qtcraft-daylight_sensor) · [Terrakotta](#block-qtcraft-terracotta) · [Ton](#block-qtcraft-clay) · [Toter Busch](#block-qtcraft-dead_bush) · [Trampelpfad](#block-qtcraft-dirt_path) · [Trauerranken](#block-qtcraft-weeping_vines) · [Truhe](#block-qtcraft-chest) · [Türkise glasierte Terrakotta](#block-qtcraft-cyan_glazed_terracotta) · [Türkise Glasscheibe](#block-qtcraft-cyan_stained_glass_pane) · [Türkise Terrakotta](#block-qtcraft-cyan_terracotta) · [Türkise Wolle](#block-qtcraft-cyan_wool) · [Türkiser Beton](#block-qtcraft-cyan_concrete) · [Türkises Betonpulver](#block-qtcraft-cyan_concrete_powder) · [Türkises Bett](#block-qtcraft-cyan_bed) · [Türkises Glas](#block-qtcraft-cyan_stained_glass) · [Verkohlter Schädel](#block-qtcraft-charred_skull) · [Violette glasierte Terrakotta](#block-qtcraft-purple_glazed_terracotta) · [Violette Glasscheibe](#block-qtcraft-purple_stained_glass_pane) · [Violette Terrakotta](#block-qtcraft-purple_terracotta) · [Violette Wolle](#block-qtcraft-purple_wool) · [Violetter Beton](#block-qtcraft-purple_concrete) · [Violettes Betonpulver](#block-qtcraft-purple_concrete_powder) · [Violettes Bett](#block-qtcraft-purple_bed) · [Violettes Glas](#block-qtcraft-purple_stained_glass) · [Weinender Obsidian](#block-qtcraft-crying_obsidian) · [Weizenpflanze](#block-qtcraft-wheat_crop) · [Weiße glasierte Terrakotta](#block-qtcraft-white_glazed_terracotta) · [Weiße Glasscheibe](#block-qtcraft-white_stained_glass_pane) · [Weiße Terrakotta](#block-qtcraft-white_terracotta) · [Weiße Wolle](#block-qtcraft-white_wool) · [Weißer Beton](#block-qtcraft-white_concrete) · [Weißes Betonpulver](#block-qtcraft-white_concrete_powder) · [Weißes Bett](#block-qtcraft-white_bed) · [Weißes Glas](#block-qtcraft-white_stained_glass) · [Werkbank](#block-qtcraft-crafting_table) · [Wilde Karotten](#block-qtcraft-wild_carrots) · [Wilde Kartoffeln](#block-qtcraft-wild_potatoes) · [Wirr-Nylium](#block-qtcraft-warped_nylium) · [Wirrbretter](#block-qtcraft-warped_planks) · [Wirrfalltür](#block-qtcraft-warped_trapdoor) · [Wirrhyphen](#block-qtcraft-warped_hyphae) · [Wirrpilz](#block-qtcraft-warped_fungus) · [Wirrschild](#block-qtcraft-warped_sign) · [Wirrstamm](#block-qtcraft-warped_stem) · [Wirrtür](#block-qtcraft-warped_door) · [Wirrwarzenblock](#block-qtcraft-warped_wart_block) · [Wirrwurzeln](#block-qtcraft-warped_roots) · [Zaubertisch](#block-qtcraft-enchanting_table) · [Ziegel](#block-qtcraft-bricks) · [Zielscheibe](#block-qtcraft-target) · [Zierlauch](#block-qtcraft-allium) · [Zuckerrohr](#block-qtcraft-sugar_cane) · [Zwirbelranken](#block-qtcraft-twisting_vines)
+**QtCraft:** [Ackerboden](#block-qtcraft-farmland) · [Aktivierungsschiene](#block-qtcraft-activator_rail) · [Amboss](#block-qtcraft-anvil) · [Amethystblock](#block-qtcraft-amethyst_block) · [Amethysthaufen](#block-qtcraft-amethyst_cluster) · [Angeschlagener Amboss](#block-qtcraft-chipped_anvil) · [Antiker Schrott](#block-qtcraft-ancient_debris) · [Antriebsschiene](#block-qtcraft-powered_rail) · [Azalee](#block-qtcraft-azalea) · [Azaleenlaub](#block-qtcraft-azalea_leaves) · [Basalt](#block-qtcraft-basalt) · [Befallene Steinziegel](#block-qtcraft-infested_stone_bricks) · [Befallener Bruchstein](#block-qtcraft-infested_cobblestone) · [Befallener Stein](#block-qtcraft-infested_stone) · [Bemooste Steinziegel](#block-qtcraft-mossy_stone_bricks) · [Bemooster Bruchstein](#block-qtcraft-mossy_cobblestone) · [Beschädigter Amboss](#block-qtcraft-damaged_anvil) · [Bett](#block-qtcraft-bed) · [Bienennest](#block-qtcraft-bee_nest) · [Bienenstock](#block-qtcraft-beehive) · [Birkenbretter](#block-qtcraft-birch_planks) · [Birkenfalltür](#block-qtcraft-birch_trapdoor) · [Birkenholz](#block-qtcraft-birch_wood) · [Birkenlaub](#block-qtcraft-birch_leaves) · [Birkenschild](#block-qtcraft-birch_sign) · [Birkensetzling](#block-qtcraft-birch_sapling) · [Birkenstamm](#block-qtcraft-birch_log) · [Birkentür](#block-qtcraft-birch_door) · [Blaue glasierte Terrakotta](#block-qtcraft-blue_glazed_terracotta) · [Blaue Glasscheibe](#block-qtcraft-blue_stained_glass_pane) · [Blaue Kerze](#block-qtcraft-blue_candle) · [Blaue Orchidee](#block-qtcraft-blue_orchid) · [Blaue Schalenkiste](#block-qtcraft-blue_shell_box) · [Blaue Terrakotta](#block-qtcraft-blue_terracotta) · [Blaue Wolle](#block-qtcraft-blue_wool) · [Blauer Beton](#block-qtcraft-blue_concrete) · [Blaues Betonpulver](#block-qtcraft-blue_concrete_powder) · [Blaues Bett](#block-qtcraft-blue_bed) · [Blaues Eis](#block-qtcraft-blue_ice) · [Blaues Glas](#block-qtcraft-blue_stained_glass) · [Blitzableiter](#block-qtcraft-lightning_rod) · [Blühende Azalee](#block-qtcraft-flowering_azalea) · [Blühendes Azaleenlaub](#block-qtcraft-flowering_azalea_leaves) · [Blumentopf](#block-qtcraft-flower_pot) · [Braune glasierte Terrakotta](#block-qtcraft-brown_glazed_terracotta) · [Braune Glasscheibe](#block-qtcraft-brown_stained_glass_pane) · [Braune Kerze](#block-qtcraft-brown_candle) · [Braune Schalenkiste](#block-qtcraft-brown_shell_box) · [Braune Terrakotta](#block-qtcraft-brown_terracotta) · [Braune Wolle](#block-qtcraft-brown_wool) · [Brauner Beton](#block-qtcraft-brown_concrete) · [Brauner Pilz](#block-qtcraft-brown_mushroom) · [Braunes Betonpulver](#block-qtcraft-brown_concrete_powder) · [Braunes Bett](#block-qtcraft-brown_bed) · [Braunes Glas](#block-qtcraft-brown_stained_glass) · [Braustand](#block-qtcraft-brewing_stand) · [Bruchstein](#block-qtcraft-cobblestone) · [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) · [Bücherregal](#block-qtcraft-bookshelf) · [Calcit](#block-qtcraft-calcite) · [Chorusblüte](#block-qtcraft-chorus_flower) · [Choruspflanze](#block-qtcraft-chorus_plant) · [Chunk-Lader](#block-qtcraft-chunk_loader) · [Diamantblock](#block-qtcraft-diamond_block) · [Diamanterz](#block-qtcraft-diamond_ore) · [Drachenkopf](#block-qtcraft-dragon_head) · [Dschungelfalltür](#block-qtcraft-jungle_trapdoor) · [Dschungelholz](#block-qtcraft-jungle_wood) · [Dschungelholzbretter](#block-qtcraft-jungle_planks) · [Dschungellaub](#block-qtcraft-jungle_leaves) · [Dschungelschild](#block-qtcraft-jungle_sign) · [Dschungelsetzling](#block-qtcraft-jungle_sapling) · [Dschungelstamm](#block-qtcraft-jungle_log) · [Dschungeltür](#block-qtcraft-jungle_door) · [Eichenbretter](#block-qtcraft-oak_planks) · [Eichenfalltür](#block-qtcraft-oak_trapdoor) · [Eichenholz](#block-qtcraft-oak_wood) · [Eichenholzdruckplatte](#block-qtcraft-oak_pressure_plate) · [Eichenholzknopf](#block-qtcraft-oak_button) · [Eichenlaub](#block-qtcraft-oak_leaves) · [Eichenschild](#block-qtcraft-oak_sign) · [Eichensetzling](#block-qtcraft-oak_sapling) · [Eichenstamm](#block-qtcraft-oak_log) · [Eichentür](#block-qtcraft-oak_door) · [Eis](#block-qtcraft-ice) · [Eisenblock](#block-qtcraft-iron_block) · [Eisenerz](#block-qtcraft-iron_ore) · [Eisenfalltür](#block-qtcraft-iron_trapdoor) · [Eisengitter](#block-qtcraft-iron_bars) · [Eisentür](#block-qtcraft-iron_door) · [Endportal](#block-qtcraft-end_portal) · [Endportalrahmen](#block-qtcraft-end_portal_frame) · [Endstab](#block-qtcraft-end_rod) · [Endstein](#block-qtcraft-end_stone) · [Endsteinziegel](#block-qtcraft-end_stone_bricks) · [Endtransitportal](#block-qtcraft-end_gateway) · [Entkoppelter klebriger Signalkolben](#block-qtcraft-decoupled_sticky_signal_piston) · [Entkoppelter Signalkolben](#block-qtcraft-decoupled_signal_piston) · [Entkoppelter Signalspender](#block-qtcraft-decoupled_signal_dispenser) · [Entkoppelter Signalwerfer](#block-qtcraft-decoupled_signal_dropper) · [Entrindete karmesinhyphen](#block-qtcraft-stripped_crimson_hyphae) · [Entrindete wirrhyphen](#block-qtcraft-stripped_warped_hyphae) · [Entrindeter Birkenstamm](#block-qtcraft-stripped_birch_log) · [Entrindeter Dschungelstamm](#block-qtcraft-stripped_jungle_log) · [Entrindeter Eichenstamm](#block-qtcraft-stripped_oak_log) · [Entrindeter Fichtenstamm](#block-qtcraft-stripped_spruce_log) · [Entrindeter Karmesinstamm](#block-qtcraft-stripped_crimson_stem) · [Entrindeter Kirschstamm](#block-qtcraft-stripped_cherry_log) · [Entrindeter wirrstamm](#block-qtcraft-stripped_warped_stem) · [Entrindetes Birkenholz](#block-qtcraft-stripped_birch_wood) · [Entrindetes Dschungelholz](#block-qtcraft-stripped_jungle_wood) · [Entrindetes Eichenholz](#block-qtcraft-stripped_oak_wood) · [Entrindetes Fichtenholz](#block-qtcraft-stripped_spruce_wood) · [Entrindetes Kirschholz](#block-qtcraft-stripped_cherry_wood) · [Erde](#block-qtcraft-dirt) · [Erloschenes Lagerfeuer](#block-qtcraft-unlit_campfire) · [Fackel](#block-qtcraft-torch) · [Fallentruhe](#block-qtcraft-trapped_chest) · [Farn](#block-qtcraft-fern) · [Fass](#block-qtcraft-barrel) · [Feuer](#block-qtcraft-fire) · [Fichtenbretter](#block-qtcraft-spruce_planks) · [Fichtenfalltür](#block-qtcraft-spruce_trapdoor) · [Fichtenholz](#block-qtcraft-spruce_wood) · [Fichtennadeln](#block-qtcraft-spruce_leaves) · [Fichtenschild](#block-qtcraft-spruce_sign) · [Fichtensetzling](#block-qtcraft-spruce_sapling) · [Fichtenstamm](#block-qtcraft-spruce_log) · [Fichtentür](#block-qtcraft-spruce_door) · [Gelbe glasierte Terrakotta](#block-qtcraft-yellow_glazed_terracotta) · [Gelbe Glasscheibe](#block-qtcraft-yellow_stained_glass_pane) · [Gelbe Kerze](#block-qtcraft-yellow_candle) · [Gelbe Schalenkiste](#block-qtcraft-yellow_shell_box) · [Gelbe Terrakotta](#block-qtcraft-yellow_terracotta) · [Gelbe Wolle](#block-qtcraft-yellow_wool) · [Gelber Beton](#block-qtcraft-yellow_concrete) · [Gelbes Betonpulver](#block-qtcraft-yellow_concrete_powder) · [Gelbes Bett](#block-qtcraft-yellow_bed) · [Gelbes Glas](#block-qtcraft-yellow_stained_glass) · [Gemeißelte Netherziegel](#block-qtcraft-chiseled_nether_bricks) · [Gemeißelte Steinziegel](#block-qtcraft-chiseled_stone_bricks) · [Gemeißelter polierter Schwarzstein](#block-qtcraft-chiseled_polished_blackstone) · [Gemeißelter Quarzblock](#block-qtcraft-chiseled_quartz_block) · [Gemeißelter Sandstein](#block-qtcraft-carved_sandstone) · [Gemeißelter Tiefenschiefer](#block-qtcraft-chiseled_deepslate) · [Geschnittener Sandstein](#block-qtcraft-cut_sandstone) · [Geschnitzter Kürbis](#block-qtcraft-carved_pumpkin) · [Gestampfter Schlamm](#block-qtcraft-packed_mud) · [Getöntes Glas](#block-qtcraft-tinted_glass) · [Glas](#block-qtcraft-glass) · [Glasscheibe](#block-qtcraft-glass_pane) · [Glatter Basalt](#block-qtcraft-smooth_basalt) · [Glatter Quarzblock](#block-qtcraft-smooth_quartz) · [Glatter Sandstein](#block-qtcraft-smooth_sandstone) · [Glatter Stein](#block-qtcraft-smooth_stone) · [Glattstein](#block-qtcraft-polished_stone) · [Glocke](#block-qtcraft-bell) · [Glühwürmchenglas](#block-qtcraft-firefly_glass) · [Goldblock](#block-qtcraft-gold_block) · [Golddurchzogener Schwarzstein](#block-qtcraft-gilded_blackstone) · [Golderz](#block-qtcraft-gold_ore) · [Granit](#block-qtcraft-granite) · [Grasblock](#block-qtcraft-grass_block) · [Graue glasierte Terrakotta](#block-qtcraft-gray_glazed_terracotta) · [Graue Glasscheibe](#block-qtcraft-gray_stained_glass_pane) · [Graue Kerze](#block-qtcraft-gray_candle) · [Graue Schalenkiste](#block-qtcraft-gray_shell_box) · [Graue Terrakotta](#block-qtcraft-gray_terracotta) · [Graue Wolle](#block-qtcraft-gray_wool) · [Grauer Beton](#block-qtcraft-gray_concrete) · [Graues Betonpulver](#block-qtcraft-gray_concrete_powder) · [Graues Bett](#block-qtcraft-gray_bed) · [Graues Glas](#block-qtcraft-gray_stained_glass) · [Grobe Erde](#block-qtcraft-coarse_dirt) · [Große Amethystknospe](#block-qtcraft-large_amethyst_bud) · [Großes Tropfblatt](#block-qtcraft-big_dripleaf) · [Grundgestein](#block-qtcraft-bedrock) · [Grüne glasierte Terrakotta](#block-qtcraft-green_glazed_terracotta) · [Grüne Glasscheibe](#block-qtcraft-green_stained_glass_pane) · [Grüne Kerze](#block-qtcraft-green_candle) · [Grüne Schalenkiste](#block-qtcraft-green_shell_box) · [Grüne Terrakotta](#block-qtcraft-green_terracotta) · [Grüne Wolle](#block-qtcraft-green_wool) · [Grüner Beton](#block-qtcraft-green_concrete) · [Grünes Betonpulver](#block-qtcraft-green_concrete_powder) · [Grünes Bett](#block-qtcraft-green_bed) · [Grünes Glas](#block-qtcraft-green_stained_glass) · [Hängende Wurzeln](#block-qtcraft-hanging_roots) · [Hebel](#block-qtcraft-lever) · [Hellblaue glasierte Terrakotta](#block-qtcraft-light_blue_glazed_terracotta) · [Hellblaue Glasscheibe](#block-qtcraft-light_blue_stained_glass_pane) · [Hellblaue Kerze](#block-qtcraft-light_blue_candle) · [Hellblaue Schalenkiste](#block-qtcraft-light_blue_shell_box) · [Hellblaue Terrakotta](#block-qtcraft-light_blue_terracotta) · [Hellblaue Wolle](#block-qtcraft-light_blue_wool) · [Hellblauer Beton](#block-qtcraft-light_blue_concrete) · [Hellblaues Betonpulver](#block-qtcraft-light_blue_concrete_powder) · [Hellblaues Bett](#block-qtcraft-light_blue_bed) · [Hellblaues Glas](#block-qtcraft-light_blue_stained_glass) · [Hellgraue glasierte Terrakotta](#block-qtcraft-light_gray_glazed_terracotta) · [Hellgraue Glasscheibe](#block-qtcraft-light_gray_stained_glass_pane) · [Hellgraue Kerze](#block-qtcraft-light_gray_candle) · [Hellgraue Schalenkiste](#block-qtcraft-light_gray_shell_box) · [Hellgraue Terrakotta](#block-qtcraft-light_gray_terracotta) · [Hellgraue Wolle](#block-qtcraft-light_gray_wool) · [Hellgrauer Beton](#block-qtcraft-light_gray_concrete) · [Hellgraues Betonpulver](#block-qtcraft-light_gray_concrete_powder) · [Hellgraues Bett](#block-qtcraft-light_gray_bed) · [Hellgraues Glas](#block-qtcraft-light_gray_stained_glass) · [Hellgrüne glasierte Terrakotta](#block-qtcraft-lime_glazed_terracotta) · [Hellgrüne Glasscheibe](#block-qtcraft-lime_stained_glass_pane) · [Hellgrüne Kerze](#block-qtcraft-lime_candle) · [Hellgrüne Schalenkiste](#block-qtcraft-lime_shell_box) · [Hellgrüne Terrakotta](#block-qtcraft-lime_terracotta) · [Hellgrüne Wolle](#block-qtcraft-lime_wool) · [Hellgrüner Beton](#block-qtcraft-lime_concrete) · [Hellgrünes Betonpulver](#block-qtcraft-lime_concrete_powder) · [Hellgrünes Bett](#block-qtcraft-lime_bed) · [Hellgrünes Glas](#block-qtcraft-lime_stained_glass) · [Hohes Gras](#block-qtcraft-tall_grass) · [Höhlenranken](#block-qtcraft-cave_vines) · [Höhlenranken mit Leuchtbeeren](#block-qtcraft-cave_vines_lit) · [Honigblock](#block-qtcraft-honey_block) · [Honigwabenblock](#block-qtcraft-honeycomb_block) · [Kaktus](#block-qtcraft-cactus) · [Karmesin-Nylium](#block-qtcraft-crimson_nylium) · [Karmesinbretter](#block-qtcraft-crimson_planks) · [Karmesinfalltür](#block-qtcraft-crimson_trapdoor) · [Karmesinhyphen](#block-qtcraft-crimson_hyphae) · [Karmesinpilz](#block-qtcraft-crimson_fungus) · [Karmesinschild](#block-qtcraft-crimson_sign) · [Karmesinstamm](#block-qtcraft-crimson_stem) · [Karmesintür](#block-qtcraft-crimson_door) · [Karmesinwurzeln](#block-qtcraft-crimson_roots) · [Karottenpflanze](#block-qtcraft-carrot_crop) · [Kartoffelpflanze](#block-qtcraft-potato_crop) · [Kerze](#block-qtcraft-candle) · [Kessel](#block-qtcraft-cauldron) · [Kette](#block-qtcraft-chain) · [Kies](#block-qtcraft-gravel) · [Kirschholz](#block-qtcraft-cherry_wood) · [Kirschholzbretter](#block-qtcraft-cherry_planks) · [Kirschholzfalltür](#block-qtcraft-cherry_trapdoor) · [Kirschholzschild](#block-qtcraft-cherry_sign) · [Kirschholztür](#block-qtcraft-cherry_door) · [Kirschlaub](#block-qtcraft-cherry_leaves) · [Kirschsetzling](#block-qtcraft-cherry_sapling) · [Kirschstamm](#block-qtcraft-cherry_log) · [Klebriger Signalkolben](#block-qtcraft-sticky_signal_piston) · [Kleine Amethystknospe](#block-qtcraft-small_amethyst_bud) · [Kleine Fackel](#block-qtcraft-small_torch) · [Kleine Kürbislaterne](#block-qtcraft-small_jack_o_lantern) · [Kleine Signalfackel](#block-qtcraft-small_signal_torch) · [Kleine Signalfackel (aus)](#block-qtcraft-small_signal_torch_off) · [Kleines Tropfblatt](#block-qtcraft-small_dripleaf) · [Knochenblock](#block-qtcraft-bone_block) · [Knospender Amethyst](#block-qtcraft-budding_amethyst) · [Kohleblock](#block-qtcraft-coal_block) · [Kolbenkopf](#block-qtcraft-signal_piston_head) · [Komposter](#block-qtcraft-composter) · [Kornblume](#block-qtcraft-cornflower) · [Kuchen](#block-qtcraft-cake) · [Kuchen mit blauer Kerze](#block-qtcraft-blue_candle_cake) · [Kuchen mit brauner Kerze](#block-qtcraft-brown_candle_cake) · [Kuchen mit gelber Kerze](#block-qtcraft-yellow_candle_cake) · [Kuchen mit grauer Kerze](#block-qtcraft-gray_candle_cake) · [Kuchen mit grüner Kerze](#block-qtcraft-green_candle_cake) · [Kuchen mit hellblauer Kerze](#block-qtcraft-light_blue_candle_cake) · [Kuchen mit hellgrauer Kerze](#block-qtcraft-light_gray_candle_cake) · [Kuchen mit hellgrüner Kerze](#block-qtcraft-lime_candle_cake) · [Kuchen mit Kerze](#block-qtcraft-candle_cake) · [Kuchen mit magentafarbener Kerze](#block-qtcraft-magenta_candle_cake) · [Kuchen mit orangefarbener Kerze](#block-qtcraft-orange_candle_cake) · [Kuchen mit rosafarbener Kerze](#block-qtcraft-pink_candle_cake) · [Kuchen mit roter Kerze](#block-qtcraft-red_candle_cake) · [Kuchen mit schwarzer Kerze](#block-qtcraft-black_candle_cake) · [Kuchen mit türkiser Kerze](#block-qtcraft-cyan_candle_cake) · [Kuchen mit violetter Kerze](#block-qtcraft-purple_candle_cake) · [Kuchen mit weißer Kerze](#block-qtcraft-white_candle_cake) · [Kupferblock](#block-qtcraft-copper_block) · [Kupfererz](#block-qtcraft-copper_ore) · [Kupferfalltür](#block-qtcraft-copper_trapdoor) · [Kupfergitter](#block-qtcraft-copper_bars) · [Kupferkette](#block-qtcraft-copper_chain) · [Kupferlaterne](#block-qtcraft-copper_lantern) · [Kupfertür](#block-qtcraft-copper_door) · [Kürbis](#block-qtcraft-pumpkin) · [Kürbislaterne](#block-qtcraft-jack_o_lantern) · [Kürbisstängel](#block-qtcraft-pumpkin_stem) · [Lagerfeuer](#block-qtcraft-campfire) · [Lapislazuliblock](#block-qtcraft-lapis_block) · [Lapislazulierz](#block-qtcraft-lapis_ore) · [Laterne](#block-qtcraft-lantern) · [Lavakessel](#block-qtcraft-lava_cauldron) · [Lehmziegel](#block-qtcraft-mud_bricks) · [Leiter](#block-qtcraft-ladder) · [Lesepult](#block-qtcraft-lectern) · [Leuchtfeuer](#block-qtcraft-beacon) · [Leuchtflechte](#block-qtcraft-glow_lichen) · [Leuchtstein](#block-qtcraft-glowstone) · [Löwenzahn](#block-qtcraft-dandelion) · [Magentafarbene glasierte Terrakotta](#block-qtcraft-magenta_glazed_terracotta) · [Magentafarbene Glasscheibe](#block-qtcraft-magenta_stained_glass_pane) · [Magentafarbene Kerze](#block-qtcraft-magenta_candle) · [Magentafarbene Schalenkiste](#block-qtcraft-magenta_shell_box) · [Magentafarbene Terrakotta](#block-qtcraft-magenta_terracotta) · [Magentafarbene Wolle](#block-qtcraft-magenta_wool) · [Magentafarbener Beton](#block-qtcraft-magenta_concrete) · [Magentafarbenes Betonpulver](#block-qtcraft-magenta_concrete_powder) · [Magentafarbenes Bett](#block-qtcraft-magenta_bed) · [Magentafarbenes Glas](#block-qtcraft-magenta_stained_glass) · [Magmablock](#block-qtcraft-magma_block) · [Maiglöckchen](#block-qtcraft-lily_of_the_valley) · [Margerite](#block-qtcraft-oxeye_daisy) · [Melone](#block-qtcraft-melon) · [Melonenstängel](#block-qtcraft-melon_stem) · [Minenlampe](#block-qtcraft-mine_lamp) · [Mittlere Amethystknospe](#block-qtcraft-medium_amethyst_bud) · [Mohn](#block-qtcraft-poppy) · [Monster-Spawner](#block-qtcraft-spawner) · [Moosblock](#block-qtcraft-moss_block) · [Moosteppich](#block-qtcraft-moss_carpet) · [Nethergolderz](#block-qtcraft-nether_gold_ore) · [Netheritblock](#block-qtcraft-netherite_block) · [Netherportal](#block-qtcraft-nether_portal) · [Netherquarzerz](#block-qtcraft-nether_quartz_ore) · [Netherrack](#block-qtcraft-netherrack) · [Nethersprossen](#block-qtcraft-nether_sprouts) · [Netherwarze (Pflanze)](#block-qtcraft-nether_wart_crop) · [Netherwarzenblock](#block-qtcraft-nether_wart_block) · [Netherziegel](#block-qtcraft-nether_bricks) · [Netherziegelzaun](#block-qtcraft-nether_brick_fence) · [Notenblock](#block-qtcraft-note_block) · [Obsidian](#block-qtcraft-obsidian) · [Ofen](#block-qtcraft-furnace) · [Orange Tulpe](#block-qtcraft-orange_tulip) · [Orangefarbene glasierte Terrakotta](#block-qtcraft-orange_glazed_terracotta) · [Orangefarbene Glasscheibe](#block-qtcraft-orange_stained_glass_pane) · [Orangefarbene Kerze](#block-qtcraft-orange_candle) · [Orangefarbene Schalenkiste](#block-qtcraft-orange_shell_box) · [Orangefarbene Terrakotta](#block-qtcraft-orange_terracotta) · [Orangefarbene Wolle](#block-qtcraft-orange_wool) · [Orangefarbener Beton](#block-qtcraft-orange_concrete) · [Orangefarbenes Betonpulver](#block-qtcraft-orange_concrete_powder) · [Orangefarbenes Bett](#block-qtcraft-orange_bed) · [Orangefarbenes Glas](#block-qtcraft-orange_stained_glass) · [Packeis](#block-qtcraft-packed_ice) · [Pilzlicht](#block-qtcraft-shroomlight) · [Polierte Schwarzsteinziegel](#block-qtcraft-polished_blackstone_bricks) · [Polierter Basalt](#block-qtcraft-polished_basalt) · [Polierter Schwarzstein](#block-qtcraft-polished_blackstone) · [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) · [Pulverschnee](#block-qtcraft-powder_snow) · [Pulverschneekessel](#block-qtcraft-powder_snow_cauldron) · [Purpurblock](#block-qtcraft-purpur_block) · [Purpursäule](#block-qtcraft-purpur_pillar) · [Quarzblock](#block-qtcraft-quartz_block) · [Quarzsäule](#block-qtcraft-quartz_pillar) · [Quarzziegel](#block-qtcraft-quartz_bricks) · [Ranken](#block-qtcraft-vines) · [Räucherofen](#block-qtcraft-smoker) · [Rissige Netherziegel](#block-qtcraft-cracked_nether_bricks) · [Rissige polierte Schwarzsteinziegel](#block-qtcraft-cracked_polished_blackstone_bricks) · [Rissige Steinziegel](#block-qtcraft-cracked_stone_bricks) · [Rissige Tiefenschieferfliesen](#block-qtcraft-cracked_deepslate_tiles) · [Rissige Tiefenschieferziegel](#block-qtcraft-cracked_deepslate_bricks) · [Roheisenblock](#block-qtcraft-raw_iron_block) · [Rohgoldblock](#block-qtcraft-raw_gold_block) · [Rohkupferblock](#block-qtcraft-raw_copper_block) · [Rosa Blütenblätter](#block-qtcraft-pink_petals) · [Rosa Tulpe](#block-qtcraft-pink_tulip) · [Rosafarbene glasierte Terrakotta](#block-qtcraft-pink_glazed_terracotta) · [Rosafarbene Glasscheibe](#block-qtcraft-pink_stained_glass_pane) · [Rosafarbene Kerze](#block-qtcraft-pink_candle) · [Rosafarbene Schalenkiste](#block-qtcraft-pink_shell_box) · [Rosafarbene Terrakotta](#block-qtcraft-pink_terracotta) · [Rosafarbene Wolle](#block-qtcraft-pink_wool) · [Rosafarbener Beton](#block-qtcraft-pink_concrete) · [Rosafarbenes Betonpulver](#block-qtcraft-pink_concrete_powder) · [Rosafarbenes Bett](#block-qtcraft-pink_bed) · [Rosafarbenes Glas](#block-qtcraft-pink_stained_glass) · [Rote glasierte Terrakotta](#block-qtcraft-red_glazed_terracotta) · [Rote Glasscheibe](#block-qtcraft-red_stained_glass_pane) · [Rote Kerze](#block-qtcraft-red_candle) · [Rote Netherziegel](#block-qtcraft-red_nether_bricks) · [Rote Schalenkiste](#block-qtcraft-red_shell_box) · [Rote Terrakotta](#block-qtcraft-red_terracotta) · [Rote Wolle](#block-qtcraft-red_wool) · [Roter Beton](#block-qtcraft-red_concrete) · [Roter Pilz](#block-qtcraft-red_mushroom) · [Rotes Betonpulver](#block-qtcraft-red_concrete_powder) · [Rotes Glas](#block-qtcraft-red_stained_glass) · [Rucksack](#block-qtcraft-backpack) · [Sand](#block-qtcraft-sand) · [Sandstein](#block-qtcraft-sandstone) · [Schalenkiste](#block-qtcraft-shell_box) · [Schattenei](#block-qtcraft-shade_egg) · [Schattentruhe](#block-qtcraft-shade_chest) · [Schiene](#block-qtcraft-rail) · [Schilf](#block-qtcraft-reeds) · [Schlamm](#block-qtcraft-mud) · [Schleifstein](#block-qtcraft-grindstone) · [Schleimblock](#block-qtcraft-slime_block) · [Schmelzofen](#block-qtcraft-blast_furnace) · [Schmiedetisch](#block-qtcraft-smithing_table) · [Schneeblock](#block-qtcraft-snow_block) · [Schneeschicht](#block-qtcraft-snow_layer) · [Schwarze glasierte Terrakotta](#block-qtcraft-black_glazed_terracotta) · [Schwarze Glasscheibe](#block-qtcraft-black_stained_glass_pane) · [Schwarze Kerze](#block-qtcraft-black_candle) · [Schwarze Schalenkiste](#block-qtcraft-black_shell_box) · [Schwarze Terrakotta](#block-qtcraft-black_terracotta) · [Schwarze Wolle](#block-qtcraft-black_wool) · [Schwarzer Beton](#block-qtcraft-black_concrete) · [Schwarzes Betonpulver](#block-qtcraft-black_concrete_powder) · [Schwarzes Bett](#block-qtcraft-black_bed) · [Schwarzes Glas](#block-qtcraft-black_stained_glass) · [Schwarzstein](#block-qtcraft-blackstone) · [Seelenanker](#block-qtcraft-soul_anchor) · [Seelenanker (1 von 4)](#block-qtcraft-soul_anchor_1) · [Seelenanker (2 von 4)](#block-qtcraft-soul_anchor_2) · [Seelenanker (3 von 4)](#block-qtcraft-soul_anchor_3) · [Seelenanker (4 von 4)](#block-qtcraft-soul_anchor_4) · [Seelenerde](#block-qtcraft-soul_soil) · [Seelenfackel](#block-qtcraft-soul_torch) · [Seelenfeuer](#block-qtcraft-soul_fire) · [Seelenlaterne](#block-qtcraft-soul_lantern) · [Seelensand](#block-qtcraft-soul_sand) · [Seerose](#block-qtcraft-lily_pad) · [Sensorschiene](#block-qtcraft-detector_rail) · [Signal-Kontrollleuchte](#block-qtcraft-signal_indicator_light) · [Signal-Kontrollleuchte (an)](#block-qtcraft-signal_indicator_light_lit) · [Signal-Repeater](#block-qtcraft-signal_repeater) · [Signalbeobachter](#block-qtcraft-signal_observer) · [Signalerz](#block-qtcraft-signal_ore) · [Signalfackel](#block-qtcraft-signal_torch) · [Signalfackel (aus)](#block-qtcraft-signal_torch_off) · [Signalkolben](#block-qtcraft-signal_piston) · [Signalkomparator](#block-qtcraft-signal_comparator) · [Signallampe](#block-qtcraft-signal_lamp) · [Signallampe (an)](#block-qtcraft-signal_lamp_lit) · [Signalspender](#block-qtcraft-signal_dispenser) · [Signalstaub](#block-qtcraft-signal_dust) · [Signalstaubblock](#block-qtcraft-signal_dust_block) · [Signaltrichter](#block-qtcraft-signal_hopper) · [Signalwerfer](#block-qtcraft-signal_dropper) · [Smaragdblock](#block-qtcraft-emerald_block) · [Smaragderz](#block-qtcraft-emerald_ore) · [Spinnennetz](#block-qtcraft-cobweb) · [Spitzer Tropfstein](#block-qtcraft-pointed_dripstone) · [Sporenblüte](#block-qtcraft-spore_blossom) · [Sprengstoff](#block-qtcraft-explosive) · [Stein](#block-qtcraft-stone) · [Steindruckplatte](#block-qtcraft-stone_pressure_plate) · [Steinknopf](#block-qtcraft-stone_button) · [Steinkohle](#block-qtcraft-coal_ore) · [Steinschneider](#block-qtcraft-stonecutter) · [Steinziegel](#block-qtcraft-stone_bricks) · [Stiel des großen Tropfblatts](#block-qtcraft-big_dripleaf_stem) · [Stolperdraht](#block-qtcraft-tripwire) · [Stolperdrahthaken](#block-qtcraft-tripwire_hook) · [Strohballen](#block-qtcraft-hay_block) · [Tageslichtsensor](#block-qtcraft-daylight_sensor) · [Terrakotta](#block-qtcraft-terracotta) · [Tiefenschiefer](#block-qtcraft-deepslate) · [Tiefenschiefer-Diamanterz](#block-qtcraft-deepslate_diamond_ore) · [Tiefenschiefer-Eisenerz](#block-qtcraft-deepslate_iron_ore) · [Tiefenschiefer-Golderz](#block-qtcraft-deepslate_gold_ore) · [Tiefenschiefer-Kupfererz](#block-qtcraft-deepslate_copper_ore) · [Tiefenschiefer-Lapislazulierz](#block-qtcraft-deepslate_lapis_ore) · [Tiefenschiefer-Signalerz](#block-qtcraft-deepslate_signal_ore) · [Tiefenschiefer-Smaragderz](#block-qtcraft-deepslate_emerald_ore) · [Tiefenschiefer-Steinkohle](#block-qtcraft-deepslate_coal_ore) · [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) · [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) · [Ton](#block-qtcraft-clay) · [Toter Busch](#block-qtcraft-dead_bush) · [Trampelpfad](#block-qtcraft-dirt_path) · [Trauerranken](#block-qtcraft-weeping_vines) · [Tropfsteinblock](#block-qtcraft-dripstone_block) · [Truhe](#block-qtcraft-chest) · [Tuffstein](#block-qtcraft-tuff) · [Türkise glasierte Terrakotta](#block-qtcraft-cyan_glazed_terracotta) · [Türkise Glasscheibe](#block-qtcraft-cyan_stained_glass_pane) · [Türkise Kerze](#block-qtcraft-cyan_candle) · [Türkise Schalenkiste](#block-qtcraft-cyan_shell_box) · [Türkise Terrakotta](#block-qtcraft-cyan_terracotta) · [Türkise Wolle](#block-qtcraft-cyan_wool) · [Türkiser Beton](#block-qtcraft-cyan_concrete) · [Türkises Betonpulver](#block-qtcraft-cyan_concrete_powder) · [Türkises Bett](#block-qtcraft-cyan_bed) · [Türkises Glas](#block-qtcraft-cyan_stained_glass) · [Verkohlter Schädel](#block-qtcraft-charred_skull) · [Violette glasierte Terrakotta](#block-qtcraft-purple_glazed_terracotta) · [Violette Glasscheibe](#block-qtcraft-purple_stained_glass_pane) · [Violette Kerze](#block-qtcraft-purple_candle) · [Violette Schalenkiste](#block-qtcraft-purple_shell_box) · [Violette Terrakotta](#block-qtcraft-purple_terracotta) · [Violette Wolle](#block-qtcraft-purple_wool) · [Violetter Beton](#block-qtcraft-purple_concrete) · [Violettes Betonpulver](#block-qtcraft-purple_concrete_powder) · [Violettes Bett](#block-qtcraft-purple_bed) · [Violettes Glas](#block-qtcraft-purple_stained_glass) · [Weinender Obsidian](#block-qtcraft-crying_obsidian) · [Weizenpflanze](#block-qtcraft-wheat_crop) · [Weiße glasierte Terrakotta](#block-qtcraft-white_glazed_terracotta) · [Weiße Glasscheibe](#block-qtcraft-white_stained_glass_pane) · [Weiße Kerze](#block-qtcraft-white_candle) · [Weiße Schalenkiste](#block-qtcraft-white_shell_box) · [Weiße Terrakotta](#block-qtcraft-white_terracotta) · [Weiße Wolle](#block-qtcraft-white_wool) · [Weißer Beton](#block-qtcraft-white_concrete) · [Weißes Betonpulver](#block-qtcraft-white_concrete_powder) · [Weißes Bett](#block-qtcraft-white_bed) · [Weißes Glas](#block-qtcraft-white_stained_glass) · [Werkbank](#block-qtcraft-crafting_table) · [Wilde Karotten](#block-qtcraft-wild_carrots) · [Wilde Kartoffeln](#block-qtcraft-wild_potatoes) · [Wirr-Nylium](#block-qtcraft-warped_nylium) · [Wirrbretter](#block-qtcraft-warped_planks) · [Wirrfalltür](#block-qtcraft-warped_trapdoor) · [Wirrhyphen](#block-qtcraft-warped_hyphae) · [Wirrpilz](#block-qtcraft-warped_fungus) · [Wirrschild](#block-qtcraft-warped_sign) · [Wirrstamm](#block-qtcraft-warped_stem) · [Wirrtür](#block-qtcraft-warped_door) · [Wirrwarzenblock](#block-qtcraft-warped_wart_block) · [Wirrwurzeln](#block-qtcraft-warped_roots) · [Wurzelerde](#block-qtcraft-rooted_dirt) · [Zaubertisch](#block-qtcraft-enchanting_table) · [Ziegel](#block-qtcraft-bricks) · [Zielscheibe](#block-qtcraft-target) · [Zierlauch](#block-qtcraft-allium) · [Zuckerrohr](#block-qtcraft-sugar_cane) · [Zwirbelranken](#block-qtcraft-twisting_vines)
 
 ## QtCraft
 
@@ -90,6 +90,56 @@ Repariert, kombiniert und benennt um: benutze ihn, lege einen Gegenstand in den 
 | [Eisenbarren](items.md#item-qtcraft-iron_ingot) | [Eisenbarren](items.md#item-qtcraft-iron_ingot) | [Eisenbarren](items.md#item-qtcraft-iron_ingot) |  |
 
 **Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-amethyst_block"></a>Amethystblock
+
+Die innere Wand der Amethystgeoden, oder vier Amethystscherben. Braucht eine Spitzhacke und lässt sich selbst fallen; er klingt, wenn ein Geschoss ihn trifft.
+
+| | |
+|---|---|
+| ID | `qtcraft:amethyst_block` |
+| Härte | 1,5 |
+| Abbauen mit der Hand | 7,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,19 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Amethystblock](#block-qtcraft-amethyst_block) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Amethyst |
+
+**Herstellung**
+
+*Handwerksraster*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Amethystscherbe](items.md#item-qtcraft-amethyst_shard) | [Amethystscherbe](items.md#item-qtcraft-amethyst_shard) | [Amethystblock](#block-qtcraft-amethyst_block) |
+| [Amethystscherbe](items.md#item-qtcraft-amethyst_shard) | [Amethystscherbe](items.md#item-qtcraft-amethyst_shard) |  |
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-amethyst_cluster"></a>Amethysthaufen
+
+Die ausgewachsenen Kristalle auf einem knospenden Amethyst. Leuchtet; eine Spitzhacke bricht vier Amethystscherben heraus (Glück gibt mehr), alles andere zwei.
+
+| | |
+|---|---|
+| ID | `qtcraft:amethyst_cluster` |
+| Härte | 1,5 |
+| Abbauen mit der Hand | 2,25 s |
+| Werkzeug | Spitzhacke (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,19 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Amethystscherbe](items.md#item-qtcraft-amethyst_shard) (4×), [Amethystscherbe](items.md#item-qtcraft-amethyst_shard) (2×, sonst) |
+| Licht | 5 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | eine feste Fläche, an der es hängt |
+| Klang | Amethyst cluster |
+| Zustände | facing (up, down, north, south, east, west) |
+
+**Schneller mit**
 
 [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
 
@@ -183,6 +233,41 @@ Schiene, die Loren beschleunigt, solange sie Signal-Dust-Strom bekommt, und sie 
 **Schneller mit**
 
 [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-azalea"></a>Azalee
+
+Ein kleiner Busch üppiger Höhlen; Knochenmehl lässt daraus einen Azaleenbaum wachsen.
+
+| | |
+|---|---|
+| ID | `qtcraft:azalea` |
+| Härte | 0 |
+| Abbauen mit der Hand | 0,05 s |
+| Beute | [Azalee](#block-qtcraft-azalea) |
+| Lichtdämpfung | 0 von 15 |
+| Fest | nein |
+| Braucht Halt | steht nur auf: [Moosblock](#block-qtcraft-moss_block), [Grasblock](#block-qtcraft-grass_block), [Erde](#block-qtcraft-dirt), [Wurzelerde](#block-qtcraft-rooted_dirt), [Ton](#block-qtcraft-clay), [Schlamm](#block-qtcraft-mud), [Ackerboden](#block-qtcraft-farmland) |
+| Wächst zu | 90–240 s: [Azaleenbaum](worldgen.md#feature-qtcraft-azalea_tree) |
+| Pflanzbar auf | [Moosblock](#block-qtcraft-moss_block), [Grasblock](#block-qtcraft-grass_block), [Erde](#block-qtcraft-dirt), [Wurzelerde](#block-qtcraft-rooted_dirt), [Ton](#block-qtcraft-clay), [Schlamm](#block-qtcraft-mud), [Ackerboden](#block-qtcraft-farmland) |
+| Klang | Gras und Pflanzen |
+
+**Droppt aus**
+
+[Azaleenlaub](#block-qtcraft-azalea_leaves) (5 %)
+
+### <a id="block-qtcraft-azalea_leaves"></a>Azaleenlaub
+
+Laub des Azaleenbaums; es lässt ab und zu Azaleen fallen.
+
+| | |
+|---|---|
+| ID | `qtcraft:azalea_leaves` |
+| Härte | 0,2 |
+| Abbauen mit der Hand | 0,3 s |
+| Beute | [Azalee](#block-qtcraft-azalea) (5 %), [Stock](items.md#item-qtcraft-stick) (1–2×, 2 %) |
+| Lichtdämpfung | 1 von 15 |
+| Brennbar | fängt Feuer 30, brennt ab 60 (0 bis 100) |
+| Klang | Gras und Pflanzen |
 
 ### <a id="block-qtcraft-basalt"></a>Basalt
 
@@ -293,7 +378,7 @@ Sieht aus wie Stein, doch darin lebt ein Silberfischchen. Der Block bricht schne
 
 **Kommt vor in**
 
-[Befallener Stein-Vorkommen](worldgen.md#ore-qtcraft-infested_stone) (y 40–160)
+[Befallener Stein-Vorkommen](worldgen.md#ore-qtcraft-infested_stone_deep) (y 1–62)
 
 ### <a id="block-qtcraft-mossy_stone_bricks"></a>Bemooste Steinziegel
 
@@ -321,6 +406,12 @@ Steinziegel, auf denen Moos wächst: Steinziegel und Ranken im Handwerksraster. 
 | 1 | 2 | → |
 |---|---|---|
 | [Steinziegel](#block-qtcraft-stone_bricks) | [Ranken](#block-qtcraft-vines) | [Bemooste Steinziegel](#block-qtcraft-mossy_stone_bricks) |
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Steinziegel](#block-qtcraft-stone_bricks) | [Moosblock](#block-qtcraft-moss_block) | [Bemooste Steinziegel](#block-qtcraft-mossy_stone_bricks) |
 
 **Der Steinschneider schneidet daraus**
 
@@ -390,6 +481,12 @@ Bruchstein, auf dem Moos wächst. Verliese und ihre Gänge sind aus ihm und aus 
 | 1 | 2 | → |
 |---|---|---|
 | [Bruchstein](#block-qtcraft-cobblestone) | [Ranken](#block-qtcraft-vines) | [Bemooster Bruchstein](#block-qtcraft-mossy_cobblestone) |
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Bruchstein](#block-qtcraft-cobblestone) | [Moosblock](#block-qtcraft-moss_block) | [Bemooster Bruchstein](#block-qtcraft-mossy_cobblestone) |
 
 **Der Steinschneider schneidet daraus**
 
@@ -496,6 +593,56 @@ Zwei Blöcke lang: Gesetzt wird das Fußende, das Kopfende liegt einen Block wei
 
 [Goldaxt](tools.md#item-qtcraft-golden_axe) (Stufe 1), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Stufe 1), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Stufe 2), [Eisenaxt](tools.md#item-qtcraft-iron_axe) (Stufe 3), [Diamantaxt](tools.md#item-qtcraft-diamond_axe) (Stufe 4), [Netheritaxt](tools.md#item-qtcraft-netherite_axe) (Stufe 5)
 
+### <a id="block-qtcraft-bee_nest"></a>Bienennest
+
+Das Zuhause wilder Bienen an Eichen und Birken. Es füllt sich mit Honig, wenn seine Bienen mit Pollen heimkommen. Ohne Behutsamkeit lässt es nichts fallen.
+
+| | |
+|---|---|
+| ID | `qtcraft:bee_nest` |
+| Härte | 0,3 |
+| Abbauen mit der Hand | 0,45 s |
+| Werkzeug | Axt (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,05 s: [Goldaxt](tools.md#item-qtcraft-golden_axe) |
+| Beute | nichts |
+| Brennbar | fängt Feuer 5, brennt ab 20 (0 bis 100) |
+| Klang | Gras und Pflanzen |
+| Zustände | facing (north, east, south, west); honey_level (0, 1, 2, 3, 4, 5) |
+
+**Schneller mit**
+
+[Goldaxt](tools.md#item-qtcraft-golden_axe) (Stufe 1), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Stufe 1), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Stufe 2), [Eisenaxt](tools.md#item-qtcraft-iron_axe) (Stufe 3), [Diamantaxt](tools.md#item-qtcraft-diamond_axe) (Stufe 4), [Netheritaxt](tools.md#item-qtcraft-netherite_axe) (Stufe 5)
+
+### <a id="block-qtcraft-beehive"></a>Bienenstock
+
+Ein Zuhause für Bienen aus Brettern und Honigwaben. Bienen ohne Zuhause ziehen ein, und es füllt sich mit Honig bis zu fünf Stufen.
+
+| | |
+|---|---|
+| ID | `qtcraft:beehive` |
+| Härte | 0,6 |
+| Abbauen mit der Hand | 0,9 s |
+| Werkzeug | Axt (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,08 s: [Goldaxt](tools.md#item-qtcraft-golden_axe) |
+| Beute | [Bienenstock](#block-qtcraft-beehive) |
+| Brennbar | fängt Feuer 5, brennt ab 20 (0 bis 100) |
+| Klang | Holz |
+| Zustände | facing (north, east, south, west); honey_level (0, 1, 2, 3, 4, 5) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Beliebige Bretter](tags.md#tag-qtcraft-planks) | [Beliebige Bretter](tags.md#tag-qtcraft-planks) | [Beliebige Bretter](tags.md#tag-qtcraft-planks) | [Bienenstock](#block-qtcraft-beehive) |
+| [Honigwabe](items.md#item-qtcraft-honeycomb) | [Honigwabe](items.md#item-qtcraft-honeycomb) | [Honigwabe](items.md#item-qtcraft-honeycomb) |  |
+| [Beliebige Bretter](tags.md#tag-qtcraft-planks) | [Beliebige Bretter](tags.md#tag-qtcraft-planks) | [Beliebige Bretter](tags.md#tag-qtcraft-planks) |  |
+
+**Schneller mit**
+
+[Goldaxt](tools.md#item-qtcraft-golden_axe) (Stufe 1), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Stufe 1), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Stufe 2), [Eisenaxt](tools.md#item-qtcraft-iron_axe) (Stufe 3), [Diamantaxt](tools.md#item-qtcraft-diamond_axe) (Stufe 4), [Netheritaxt](tools.md#item-qtcraft-netherite_axe) (Stufe 5)
+
 ### <a id="block-qtcraft-birch_planks"></a>Birkenbretter
 
 Bauholz; alle Bretter passen in Rezepte, die Bretter verlangen.
@@ -539,7 +686,7 @@ Bauholz; alle Bretter passen in Rezepte, die Bretter verlangen.
 
 **Wird verwendet für**
 
-[Bett](#block-qtcraft-bed) (Beliebige Bretter), [Birkenboot](items.md#item-qtcraft-birch_boat), [Birkenfalltür](#block-qtcraft-birch_trapdoor), [Birkenholzdruckplatte](parts.md#block-qtcraft-birch_pressure_plate), [Birkenholzknopf](parts.md#block-qtcraft-birch_button), [Birkenschild](#block-qtcraft-birch_sign), [Birkenstufe](parts.md#block-qtcraft-birch_slab), [Birkentreppe](parts.md#block-qtcraft-birch_stairs), [Birkentür](#block-qtcraft-birch_door), [Birkenzaun](parts.md#block-qtcraft-birch_fence), [Birkenzauntor](parts.md#block-qtcraft-birch_fence_gate), [Blaues Bett](#block-qtcraft-blue_bed) (Beliebige Bretter), [Braunes Bett](#block-qtcraft-brown_bed) (Beliebige Bretter), [Bücherregal](#block-qtcraft-bookshelf) (Beliebige Bretter), [Fass](#block-qtcraft-barrel) (Beliebige Bretter), [Gelbes Bett](#block-qtcraft-yellow_bed) (Beliebige Bretter), [Graues Bett](#block-qtcraft-gray_bed) (Beliebige Bretter), [Grünes Bett](#block-qtcraft-green_bed) (Beliebige Bretter), [Hellblaues Bett](#block-qtcraft-light_blue_bed) (Beliebige Bretter), [Hellgraues Bett](#block-qtcraft-light_gray_bed) (Beliebige Bretter), [Hellgrünes Bett](#block-qtcraft-lime_bed) (Beliebige Bretter), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Beliebige Bretter), [Holzhacke](tools.md#item-qtcraft-wooden_hoe) (Beliebige Bretter), [Holzschaufel](tools.md#item-qtcraft-wooden_shovel) (Beliebige Bretter), [Holzschwert](tools.md#item-qtcraft-wooden_sword) (Beliebige Bretter), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Beliebige Bretter), [Komposter](#block-qtcraft-composter) (Beliebige Bretter), [Magentafarbenes Bett](#block-qtcraft-magenta_bed) (Beliebige Bretter), [Notenblock](#block-qtcraft-note_block) (Beliebige Bretter), [Orangefarbenes Bett](#block-qtcraft-orange_bed) (Beliebige Bretter), [Rosafarbenes Bett](#block-qtcraft-pink_bed) (Beliebige Bretter), [Schmiedetisch](#block-qtcraft-smithing_table) (Beliebige Bretter), [Schüssel](items.md#item-qtcraft-bowl) (Beliebige Bretter), [Schwarzes Bett](#block-qtcraft-black_bed) (Beliebige Bretter), [Signalkolben](#block-qtcraft-signal_piston) (Beliebige Bretter), [Stock](items.md#item-qtcraft-stick) (Beliebige Bretter), [Stolperdrahthaken](#block-qtcraft-tripwire_hook) (Beliebige Bretter), [Truhe](#block-qtcraft-chest) (Beliebige Bretter), [Türkises Bett](#block-qtcraft-cyan_bed) (Beliebige Bretter), [Violettes Bett](#block-qtcraft-purple_bed) (Beliebige Bretter), [Weißes Bett](#block-qtcraft-white_bed) (Beliebige Bretter), [Werkbank](#block-qtcraft-crafting_table) (Beliebige Bretter)
+[Bett](#block-qtcraft-bed) (Beliebige Bretter), [Bienenstock](#block-qtcraft-beehive) (Beliebige Bretter), [Birkenboot](items.md#item-qtcraft-birch_boat), [Birkenfalltür](#block-qtcraft-birch_trapdoor), [Birkenholzdruckplatte](parts.md#block-qtcraft-birch_pressure_plate), [Birkenholzknopf](parts.md#block-qtcraft-birch_button), [Birkenschild](#block-qtcraft-birch_sign), [Birkenstufe](parts.md#block-qtcraft-birch_slab), [Birkentreppe](parts.md#block-qtcraft-birch_stairs), [Birkentür](#block-qtcraft-birch_door), [Birkenzaun](parts.md#block-qtcraft-birch_fence), [Birkenzauntor](parts.md#block-qtcraft-birch_fence_gate), [Blaues Bett](#block-qtcraft-blue_bed) (Beliebige Bretter), [Braunes Bett](#block-qtcraft-brown_bed) (Beliebige Bretter), [Bücherregal](#block-qtcraft-bookshelf) (Beliebige Bretter), [Fass](#block-qtcraft-barrel) (Beliebige Bretter), [Gelbes Bett](#block-qtcraft-yellow_bed) (Beliebige Bretter), [Graues Bett](#block-qtcraft-gray_bed) (Beliebige Bretter), [Grünes Bett](#block-qtcraft-green_bed) (Beliebige Bretter), [Hellblaues Bett](#block-qtcraft-light_blue_bed) (Beliebige Bretter), [Hellgraues Bett](#block-qtcraft-light_gray_bed) (Beliebige Bretter), [Hellgrünes Bett](#block-qtcraft-lime_bed) (Beliebige Bretter), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Beliebige Bretter), [Holzhacke](tools.md#item-qtcraft-wooden_hoe) (Beliebige Bretter), [Holzschaufel](tools.md#item-qtcraft-wooden_shovel) (Beliebige Bretter), [Holzschwert](tools.md#item-qtcraft-wooden_sword) (Beliebige Bretter), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Beliebige Bretter), [Komposter](#block-qtcraft-composter) (Beliebige Bretter), [Magentafarbenes Bett](#block-qtcraft-magenta_bed) (Beliebige Bretter), [Notenblock](#block-qtcraft-note_block) (Beliebige Bretter), [Orangefarbenes Bett](#block-qtcraft-orange_bed) (Beliebige Bretter), [Rosafarbenes Bett](#block-qtcraft-pink_bed) (Beliebige Bretter), [Schleifstein](#block-qtcraft-grindstone) (Beliebige Bretter), [Schmiedetisch](#block-qtcraft-smithing_table) (Beliebige Bretter), [Schüssel](items.md#item-qtcraft-bowl) (Beliebige Bretter), [Schwarzes Bett](#block-qtcraft-black_bed) (Beliebige Bretter), [Signalkolben](#block-qtcraft-signal_piston) (Beliebige Bretter), [Stock](items.md#item-qtcraft-stick) (Beliebige Bretter), [Stolperdrahthaken](#block-qtcraft-tripwire_hook) (Beliebige Bretter), [Truhe](#block-qtcraft-chest) (Beliebige Bretter), [Türkises Bett](#block-qtcraft-cyan_bed) (Beliebige Bretter), [Violettes Bett](#block-qtcraft-purple_bed) (Beliebige Bretter), [Weißes Bett](#block-qtcraft-white_bed) (Beliebige Bretter), [Werkbank](#block-qtcraft-crafting_table) (Beliebige Bretter)
 
 **Schneller mit**
 
@@ -621,14 +768,14 @@ Laub zerfällt nach und nach, wenn kein Stamm mehr in der Nähe ist. Manchmal f�
 | ID | `qtcraft:birch_leaves` |
 | Härte | 0,2 |
 | Abbauen mit der Hand | 0,3 s |
-| Beute | [Birkensetzling](#block-qtcraft-birch_sapling) (8 %) |
+| Beute | [Birkensetzling](#block-qtcraft-birch_sapling) (5 %), [Stock](items.md#item-qtcraft-stick) (1–2×, 2 %) |
 | Lichtdämpfung | 1 von 15 |
 | Brennbar | fängt Feuer 30, brennt ab 60 (0 bis 100) |
 | Klang | Gras und Pflanzen |
 
 **Kommt vor in**
 
-[Birkenwald](biomes.md#biome-qtcraft-birch_forest) (Birke), [Blumental](biomes.md#biome-qtcraft-flower_valley) (Birke), [Flussdelta](biomes.md#biome-qtcraft-delta) (Birke), [Wald](biomes.md#biome-qtcraft-forest) (Birke)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow) (Birke), [Birkenwald](biomes.md#biome-qtcraft-birch_forest) (Birke), [Blumental](biomes.md#biome-qtcraft-flower_valley) (Birke), [Flussdelta](biomes.md#biome-qtcraft-delta) (Birke), [Wald](biomes.md#biome-qtcraft-forest) (Birke)
 
 ### <a id="block-qtcraft-birch_sign"></a>Birkenschild
 
@@ -686,7 +833,7 @@ Auf Gras oder Erde gepflanzt wächst er nach einer Weile zu einer Birke.
 
 **Droppt aus**
 
-[Birkenlaub](#block-qtcraft-birch_leaves) (8 %)
+[Birkenlaub](#block-qtcraft-birch_leaves) (5 %)
 
 ### <a id="block-qtcraft-birch_log"></a>Birkenstamm
 
@@ -705,7 +852,7 @@ Holz der Birke. Ergibt je vier Bretter; wird im Ofen zu Holzkohle.
 | Axt macht daraus | [Entrindeter Birkenstamm](#block-qtcraft-stripped_birch_log) |
 | Klang | Holz |
 | Zustände | axis (y, x, z) |
-| Gruppen | [Beliebiger Stamm oder beliebiges Holz](tags.md#tag-qtcraft-logs) |
+| Gruppen | [Beliebiger Stamm oder beliebiges Holz](tags.md#tag-qtcraft-logs), [#snaps_goat_horn](tags.md#tag-qtcraft-snaps_goat_horn) |
 
 **Wird im Ofen zu**
 
@@ -729,7 +876,7 @@ Holz der Birke. Ergibt je vier Bretter; wird im Ofen zu Holzkohle.
 
 **Kommt vor in**
 
-[Birkenwald](biomes.md#biome-qtcraft-birch_forest) (Birke), [Blumental](biomes.md#biome-qtcraft-flower_valley) (Birke), [Flussdelta](biomes.md#biome-qtcraft-delta) (Birke), [Wald](biomes.md#biome-qtcraft-forest) (Birke)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow) (Birke), [Birkenwald](biomes.md#biome-qtcraft-birch_forest) (Birke), [Blumental](biomes.md#biome-qtcraft-flower_valley) (Birke), [Flussdelta](biomes.md#biome-qtcraft-delta) (Birke), [Wald](biomes.md#biome-qtcraft-forest) (Birke)
 
 ### <a id="block-qtcraft-birch_door"></a>Birkentür
 
@@ -821,6 +968,35 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 | [Blaues Glas](#block-qtcraft-blue_stained_glass) | [Blaues Glas](#block-qtcraft-blue_stained_glass) | [Blaues Glas](#block-qtcraft-blue_stained_glass) | 16 × [Blaue Glasscheibe](#block-qtcraft-blue_stained_glass_pane) |
 | [Blaues Glas](#block-qtcraft-blue_stained_glass) | [Blaues Glas](#block-qtcraft-blue_stained_glass) | [Blaues Glas](#block-qtcraft-blue_stained_glass) |  |
 
+### <a id="block-qtcraft-blue_candle"></a>Blaue Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:blue_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Blaue Kerze](#block-qtcraft-blue_candle) (amount: 1), [Blaue Kerze](#block-qtcraft-blue_candle) (2×, amount: 2), [Blaue Kerze](#block-qtcraft-blue_candle) (3×, amount: 3), [Blaue Kerze](#block-qtcraft-blue_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Blauer Farbstoff](items.md#item-qtcraft-blue_dye) | [Blaue Kerze](#block-qtcraft-blue_candle) |
+
+**Droppt aus**
+
+[Kuchen mit blauer Kerze](#block-qtcraft-blue_candle_cake)
+
 ### <a id="block-qtcraft-blue_orchid"></a>Blaue Orchidee
 
 Eine Blume, die nur im Sumpf wächst; ergibt hellblauen Farbstoff.
@@ -837,6 +1013,7 @@ Eine Blume, die nur im Sumpf wächst; ergibt hellblauen Farbstoff.
 | Wird von Flüssigkeiten weggespült | ja |
 | Brennbar | fängt Feuer 60, brennt ab 100 (0 bis 100) |
 | Klang | Gras und Pflanzen |
+| Gruppen | [#flowers](tags.md#tag-qtcraft-flowers) |
 
 **Wird verwendet für**
 
@@ -845,6 +1022,33 @@ Eine Blume, die nur im Sumpf wächst; ergibt hellblauen Farbstoff.
 **Kommt vor in**
 
 [Sumpf](biomes.md#biome-qtcraft-swamp) (Blumen), [Üppiges Flussdelta](biomes.md#biome-qtcraft-lush_delta) (Blumen)
+
+### <a id="block-qtcraft-blue_shell_box"></a>Blaue Schalenkiste
+
+Eine Schalenkiste in einer anderen Farbe: aus einer beliebigen Schalenkiste und einem Farbstoff gefertigt, gefüllt oder leer. Sie funktioniert wie jede Schalenkiste.
+
+| | |
+|---|---|
+| ID | `qtcraft:blue_shell_box` |
+| Härte | 2 |
+| Abbauen mit der Hand | 3 s |
+| Beute | [Blaue Schalenkiste](#block-qtcraft-blue_shell_box) |
+| Lichtdämpfung | 0 von 15 |
+| Lager | 27 Felder |
+| Klang | Stein |
+| Gruppen | [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) | [Blauer Farbstoff](items.md#item-qtcraft-blue_dye) | [Blaue Schalenkiste](#block-qtcraft-blue_shell_box) |
+
+**Wird verwendet für**
+
+[Blaue Schalenkiste](#block-qtcraft-blue_shell_box) (#shell_boxes), [Braune Schalenkiste](#block-qtcraft-brown_shell_box) (#shell_boxes), [Gelbe Schalenkiste](#block-qtcraft-yellow_shell_box) (#shell_boxes), [Graue Schalenkiste](#block-qtcraft-gray_shell_box) (#shell_boxes), [Grüne Schalenkiste](#block-qtcraft-green_shell_box) (#shell_boxes), [Hellblaue Schalenkiste](#block-qtcraft-light_blue_shell_box) (#shell_boxes), [Hellgraue Schalenkiste](#block-qtcraft-light_gray_shell_box) (#shell_boxes), [Hellgrüne Schalenkiste](#block-qtcraft-lime_shell_box) (#shell_boxes), [Magentafarbene Schalenkiste](#block-qtcraft-magenta_shell_box) (#shell_boxes), [Orangefarbene Schalenkiste](#block-qtcraft-orange_shell_box) (#shell_boxes), [Rosafarbene Schalenkiste](#block-qtcraft-pink_shell_box) (#shell_boxes), [Rote Schalenkiste](#block-qtcraft-red_shell_box) (#shell_boxes), [Schwarze Schalenkiste](#block-qtcraft-black_shell_box) (#shell_boxes), [Türkise Schalenkiste](#block-qtcraft-cyan_shell_box) (#shell_boxes), [Violette Schalenkiste](#block-qtcraft-purple_shell_box) (#shell_boxes), [Weiße Schalenkiste](#block-qtcraft-white_shell_box) (#shell_boxes)
 
 ### <a id="block-qtcraft-blue_terracotta"></a>Blaue Terrakotta
 
@@ -1020,7 +1224,7 @@ Neun Packeis, zum rutschigsten Block gepresst: Körper, Items und Loren rutschen
 | Abbauen mit der Hand | 4,2 s |
 | Werkzeug | Spitzhacke (schneller, nicht nötig) |
 | Abbauen mit dem besten Werkzeug | 0,35 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
-| Beute | [Blaues Eis](#block-qtcraft-blue_ice) |
+| Beute | nichts |
 | Rutschig: Tempo, das je Tick darauf bleibt | 90 % |
 | Klang | Glas |
 
@@ -1064,6 +1268,71 @@ Gefärbtes Glas; wie Glas zerbricht es ohne Drop.
 **Wird verwendet für**
 
 [Blaue Glasscheibe](#block-qtcraft-blue_stained_glass_pane)
+
+### <a id="block-qtcraft-lightning_rod"></a>Blitzableiter
+
+Ein Blitz, der im Umkreis von 128 Blöcken einschlägt, trifft stattdessen den nächsten Blitzableiter, solange nichts über ihm steht. Ein getroffener Blitzableiter gibt kurz ein Signal, stark in den Block, an dem er befestigt ist. Aus drei Kupferbarren übereinander; er zeigt von der Fläche weg, auf die du ihn setzt.
+
+| | |
+|---|---|
+| ID | `qtcraft:lightning_rod` |
+| Härte | 3 |
+| Abbauen mit der Hand | 4,5 s |
+| Werkzeug | Spitzhacke (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,38 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Blitzableiter](#block-qtcraft-lightning_rod) |
+| Lichtdämpfung | 0 von 15 |
+| Klang | Metall |
+| Zustände | attach (floor, ceiling, north, east, south, west); powered (false, true) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | → |
+|---|---|
+| [Kupferbarren](items.md#item-qtcraft-copper_ingot) | [Blitzableiter](#block-qtcraft-lightning_rod) |
+| [Kupferbarren](items.md#item-qtcraft-copper_ingot) |  |
+| [Kupferbarren](items.md#item-qtcraft-copper_ingot) |  |
+
+**Schneller mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-flowering_azalea"></a>Blühende Azalee
+
+Eine blühende Azalee; Knochenmehl lässt daraus einen Azaleenbaum wachsen.
+
+| | |
+|---|---|
+| ID | `qtcraft:flowering_azalea` |
+| Härte | 0 |
+| Abbauen mit der Hand | 0,05 s |
+| Beute | [Blühende Azalee](#block-qtcraft-flowering_azalea) |
+| Lichtdämpfung | 0 von 15 |
+| Fest | nein |
+| Braucht Halt | steht nur auf: [Moosblock](#block-qtcraft-moss_block), [Grasblock](#block-qtcraft-grass_block), [Erde](#block-qtcraft-dirt), [Wurzelerde](#block-qtcraft-rooted_dirt), [Ton](#block-qtcraft-clay), [Schlamm](#block-qtcraft-mud), [Ackerboden](#block-qtcraft-farmland) |
+| Wächst zu | 90–240 s: [Azaleenbaum](worldgen.md#feature-qtcraft-azalea_tree) |
+| Pflanzbar auf | [Moosblock](#block-qtcraft-moss_block), [Grasblock](#block-qtcraft-grass_block), [Erde](#block-qtcraft-dirt), [Wurzelerde](#block-qtcraft-rooted_dirt), [Ton](#block-qtcraft-clay), [Schlamm](#block-qtcraft-mud), [Ackerboden](#block-qtcraft-farmland) |
+| Klang | Gras und Pflanzen |
+
+**Droppt aus**
+
+[Blühendes Azaleenlaub](#block-qtcraft-flowering_azalea_leaves) (5 %)
+
+### <a id="block-qtcraft-flowering_azalea_leaves"></a>Blühendes Azaleenlaub
+
+Blühendes Laub des Azaleenbaums; es lässt ab und zu blühende Azaleen fallen.
+
+| | |
+|---|---|
+| ID | `qtcraft:flowering_azalea_leaves` |
+| Härte | 0,2 |
+| Abbauen mit der Hand | 0,3 s |
+| Beute | [Blühende Azalee](#block-qtcraft-flowering_azalea) (5 %), [Stock](items.md#item-qtcraft-stick) (1–2×, 2 %) |
+| Lichtdämpfung | 1 von 15 |
+| Brennbar | fängt Feuer 30, brennt ab 60 (0 bis 100) |
+| Klang | Gras und Pflanzen |
 
 ### <a id="block-qtcraft-flower_pot"></a>Blumentopf
 
@@ -1146,6 +1415,62 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 |---|---|---|---|
 | [Braunes Glas](#block-qtcraft-brown_stained_glass) | [Braunes Glas](#block-qtcraft-brown_stained_glass) | [Braunes Glas](#block-qtcraft-brown_stained_glass) | 16 × [Braune Glasscheibe](#block-qtcraft-brown_stained_glass_pane) |
 | [Braunes Glas](#block-qtcraft-brown_stained_glass) | [Braunes Glas](#block-qtcraft-brown_stained_glass) | [Braunes Glas](#block-qtcraft-brown_stained_glass) |  |
+
+### <a id="block-qtcraft-brown_candle"></a>Braune Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:brown_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Braune Kerze](#block-qtcraft-brown_candle) (amount: 1), [Braune Kerze](#block-qtcraft-brown_candle) (2×, amount: 2), [Braune Kerze](#block-qtcraft-brown_candle) (3×, amount: 3), [Braune Kerze](#block-qtcraft-brown_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Brauner Farbstoff](items.md#item-qtcraft-brown_dye) | [Braune Kerze](#block-qtcraft-brown_candle) |
+
+**Droppt aus**
+
+[Kuchen mit brauner Kerze](#block-qtcraft-brown_candle_cake)
+
+### <a id="block-qtcraft-brown_shell_box"></a>Braune Schalenkiste
+
+Eine Schalenkiste in einer anderen Farbe: aus einer beliebigen Schalenkiste und einem Farbstoff gefertigt, gefüllt oder leer. Sie funktioniert wie jede Schalenkiste.
+
+| | |
+|---|---|
+| ID | `qtcraft:brown_shell_box` |
+| Härte | 2 |
+| Abbauen mit der Hand | 3 s |
+| Beute | [Braune Schalenkiste](#block-qtcraft-brown_shell_box) |
+| Lichtdämpfung | 0 von 15 |
+| Lager | 27 Felder |
+| Klang | Stein |
+| Gruppen | [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) | [Brauner Farbstoff](items.md#item-qtcraft-brown_dye) | [Braune Schalenkiste](#block-qtcraft-brown_shell_box) |
+
+**Wird verwendet für**
+
+[Blaue Schalenkiste](#block-qtcraft-blue_shell_box) (#shell_boxes), [Braune Schalenkiste](#block-qtcraft-brown_shell_box) (#shell_boxes), [Gelbe Schalenkiste](#block-qtcraft-yellow_shell_box) (#shell_boxes), [Graue Schalenkiste](#block-qtcraft-gray_shell_box) (#shell_boxes), [Grüne Schalenkiste](#block-qtcraft-green_shell_box) (#shell_boxes), [Hellblaue Schalenkiste](#block-qtcraft-light_blue_shell_box) (#shell_boxes), [Hellgraue Schalenkiste](#block-qtcraft-light_gray_shell_box) (#shell_boxes), [Hellgrüne Schalenkiste](#block-qtcraft-lime_shell_box) (#shell_boxes), [Magentafarbene Schalenkiste](#block-qtcraft-magenta_shell_box) (#shell_boxes), [Orangefarbene Schalenkiste](#block-qtcraft-orange_shell_box) (#shell_boxes), [Rosafarbene Schalenkiste](#block-qtcraft-pink_shell_box) (#shell_boxes), [Rote Schalenkiste](#block-qtcraft-red_shell_box) (#shell_boxes), [Schwarze Schalenkiste](#block-qtcraft-black_shell_box) (#shell_boxes), [Türkise Schalenkiste](#block-qtcraft-cyan_shell_box) (#shell_boxes), [Violette Schalenkiste](#block-qtcraft-purple_shell_box) (#shell_boxes), [Weiße Schalenkiste](#block-qtcraft-white_shell_box) (#shell_boxes)
 
 ### <a id="block-qtcraft-brown_terracotta"></a>Braune Terrakotta
 
@@ -1386,7 +1711,7 @@ Macht mit einer Zutat und Glutstaub als Brennstoff aus Flaschen Tränke.
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | · | [Glutrute](items.md#item-qtcraft-ember_rod) | · | [Braustand](#block-qtcraft-brewing_stand) |
-| [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) | [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) | [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) |  |
+| [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) | [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) | [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) |  |
 
 **Schneller mit**
 
@@ -1406,7 +1731,7 @@ Daraus wird Stein beim Abbauen. Material für Steinwerkzeuge und den Ofen.
 | Beute | [Bruchstein](#block-qtcraft-cobblestone) |
 | Beute ohne passendes Werkzeug | nichts |
 | Klang | Stein |
-| Gruppen | [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) |
+| Gruppen | [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) |
 
 **Bauteile**
 
@@ -1460,11 +1785,217 @@ Daraus wird Stein beim Abbauen. Material für Steinwerkzeuge und den Ofen.
 
 **Wird verwendet für**
 
-[Bemooster Bruchstein](#block-qtcraft-mossy_cobblestone), [Braustand](#block-qtcraft-brewing_stand) (Bruchstein oder Schwarzstein), [Bruchsteinmauer](parts.md#block-qtcraft-cobblestone_wall), [Bruchsteinstufe](parts.md#block-qtcraft-cobblestone_slab), [Bruchsteintreppe](parts.md#block-qtcraft-cobblestone_stairs), [Hebel](#block-qtcraft-lever), [Ofen](#block-qtcraft-furnace) (Bruchstein oder Schwarzstein), [Signalbeobachter](#block-qtcraft-signal_observer), [Signalkolben](#block-qtcraft-signal_piston), [Signalspender](#block-qtcraft-signal_dispenser), [Signalwerfer](#block-qtcraft-signal_dropper), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Bruchstein oder Schwarzstein), [Steinhacke](tools.md#item-qtcraft-stone_hoe) (Bruchstein oder Schwarzstein), [Steinschaufel](tools.md#item-qtcraft-stone_shovel) (Bruchstein oder Schwarzstein), [Steinschwert](tools.md#item-qtcraft-stone_sword) (Bruchstein oder Schwarzstein), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Bruchstein oder Schwarzstein)
+[Bemooster Bruchstein](#block-qtcraft-mossy_cobblestone), [Braustand](#block-qtcraft-brewing_stand) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Bruchsteinmauer](parts.md#block-qtcraft-cobblestone_wall), [Bruchsteinstufe](parts.md#block-qtcraft-cobblestone_slab), [Bruchsteintreppe](parts.md#block-qtcraft-cobblestone_stairs), [Hebel](#block-qtcraft-lever), [Ofen](#block-qtcraft-furnace) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Signalbeobachter](#block-qtcraft-signal_observer), [Signalkolben](#block-qtcraft-signal_piston), [Signalspender](#block-qtcraft-signal_dispenser), [Signalwerfer](#block-qtcraft-signal_dropper), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Steinhacke](tools.md#item-qtcraft-stone_hoe) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Steinschaufel](tools.md#item-qtcraft-stone_shovel) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Steinschwert](tools.md#item-qtcraft-stone_sword) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer)
 
 **Droppt aus**
 
 [Stein](#block-qtcraft-stone)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-cobbled_deepslate"></a>Bruchtiefenschiefer
+
+Zerbrochener Tiefenschiefer. Er dient wie Bruchstein für Steinwerkzeuge und den Ofen, wird im Ofen wieder zu Tiefenschiefer und gibt polierten Tiefenschiefer, Ziegel, Fliesen, Stufen, Treppen und Mauern.
+
+| | |
+|---|---|
+| ID | `qtcraft:cobbled_deepslate` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+| Gruppen | [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) |
+
+**Bauteile**
+
+[Bruchtiefenschiefermauer](parts.md#block-qtcraft-cobbled_deepslate_wall), [Bruchtiefenschieferstufe](parts.md#block-qtcraft-cobbled_deepslate_slab), [Bruchtiefenschieferstufe (senkrecht)](parts.md#block-qtcraft-cobbled_deepslate_vertical_slab), [Bruchtiefenschiefertreppe](parts.md#block-qtcraft-cobbled_deepslate_stairs)
+
+**Wird im Ofen zu**
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Tiefenschiefer](#block-qtcraft-deepslate) |
+
+[Ofen](#block-qtcraft-furnace)
+
+[Brennstoffe](tables.md#table-fuels)
+
+**Der Steinschneider schneidet daraus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Gemeißelter Tiefenschiefer](#block-qtcraft-chiseled_deepslate) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | 2 × [Bruchtiefenschieferstufe](parts.md#block-qtcraft-cobbled_deepslate_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Bruchtiefenschiefertreppe](parts.md#block-qtcraft-cobbled_deepslate_stairs) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Bruchtiefenschiefermauer](parts.md#block-qtcraft-cobbled_deepslate_wall) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | 2 × [Bruchtiefenschieferstufe (senkrecht)](parts.md#block-qtcraft-cobbled_deepslate_vertical_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | 2 × [Tiefenschieferziegelstufe](parts.md#block-qtcraft-deepslate_brick_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Tiefenschieferziegeltreppe](parts.md#block-qtcraft-deepslate_brick_stairs) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Tiefenschieferziegelmauer](parts.md#block-qtcraft-deepslate_brick_wall) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | 2 × [Tiefenschieferziegelstufe (senkrecht)](parts.md#block-qtcraft-deepslate_brick_vertical_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | 2 × [Tiefenschieferfliesenstufe](parts.md#block-qtcraft-deepslate_tile_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Tiefenschieferfliesentreppe](parts.md#block-qtcraft-deepslate_tile_stairs) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Tiefenschieferfliesenmauer](parts.md#block-qtcraft-deepslate_tile_wall) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | 2 × [Tiefenschieferfliesenstufe (senkrecht)](parts.md#block-qtcraft-deepslate_tile_vertical_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | 2 × [Polierte Tiefenschieferstufe](parts.md#block-qtcraft-polished_deepslate_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Polierte Tiefenschiefertreppe](parts.md#block-qtcraft-polished_deepslate_stairs) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Polierte Tiefenschiefermauer](parts.md#block-qtcraft-polished_deepslate_wall) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | 2 × [Polierte Tiefenschieferstufe (senkrecht)](parts.md#block-qtcraft-polished_deepslate_vertical_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+**Wird verwendet für**
+
+[Braustand](#block-qtcraft-brewing_stand) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Bruchtiefenschiefermauer](parts.md#block-qtcraft-cobbled_deepslate_wall), [Bruchtiefenschieferstufe](parts.md#block-qtcraft-cobbled_deepslate_slab), [Bruchtiefenschiefertreppe](parts.md#block-qtcraft-cobbled_deepslate_stairs), [Ofen](#block-qtcraft-furnace) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Steinhacke](tools.md#item-qtcraft-stone_hoe) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Steinschaufel](tools.md#item-qtcraft-stone_shovel) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Steinschwert](tools.md#item-qtcraft-stone_sword) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer)
+
+**Droppt aus**
+
+[Tiefenschiefer](#block-qtcraft-deepslate)
 
 **Abbaubar mit**
 
@@ -1495,6 +2026,71 @@ Regale voller Bücher; abgebaut gibt es die drei Bücher zurück.
 | [Beliebige Bretter](tags.md#tag-qtcraft-planks) | [Beliebige Bretter](tags.md#tag-qtcraft-planks) | [Beliebige Bretter](tags.md#tag-qtcraft-planks) | [Bücherregal](#block-qtcraft-bookshelf) |
 | [Buch](items.md#item-qtcraft-book) | [Buch](items.md#item-qtcraft-book) | [Buch](items.md#item-qtcraft-book) |  |
 | [Beliebige Bretter](tags.md#tag-qtcraft-planks) | [Beliebige Bretter](tags.md#tag-qtcraft-planks) | [Beliebige Bretter](tags.md#tag-qtcraft-planks) |  |
+
+**Wird verwendet für**
+
+[Lesepult](#block-qtcraft-lectern)
+
+**Schneller mit**
+
+[Goldaxt](tools.md#item-qtcraft-golden_axe) (Stufe 1), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Stufe 1), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Stufe 2), [Eisenaxt](tools.md#item-qtcraft-iron_axe) (Stufe 3), [Diamantaxt](tools.md#item-qtcraft-diamond_axe) (Stufe 4), [Netheritaxt](tools.md#item-qtcraft-netherite_axe) (Stufe 5)
+
+### <a id="block-qtcraft-calcite"></a>Calcit
+
+Ein weicher weißer Stein, der sich in gewundenen Bändern durch die kahlen Gipfel warmer Gebirge zieht. Bricht schnell mit der Spitzhacke und lässt sich selbst fallen.
+
+| | |
+|---|---|
+| ID | `qtcraft:calcite` |
+| Härte | 0,75 |
+| Abbauen mit der Hand | 3,75 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,09 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Calcit](#block-qtcraft-calcite) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Stein |
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-chorus_flower"></a>Chorusblüte
+
+Die wachsende Spitze einer Choruspflanze. Auf Endstein gepflanzt wächst sie durch Zufallsticks, solange sie lebt: Sie klettert und macht ihre eigene Zelle zum Stiel, oder sie treibt bis zu vier neue Blüten zur Seite, jede eine Stufe älter, und stirbt in der fünften Stufe oder wenn ihr der Platz fehlt. Je höher die Stiele unter ihr, desto seltener klettert eine Blüte weiter. Eine tote Blüte wächst nicht mehr; abgebaut lässt eine Blüte sich selbst fallen.
+
+| | |
+|---|---|
+| ID | `qtcraft:chorus_flower` |
+| Härte | 0,4 |
+| Abbauen mit der Hand | 0,6 s |
+| Werkzeug | Axt (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,05 s: [Goldaxt](tools.md#item-qtcraft-golden_axe) |
+| Beute | [Chorusblüte](#block-qtcraft-chorus_flower) |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | steht nur auf: [Endstein](#block-qtcraft-end_stone) |
+| Klang | Holz |
+| Zustände | age (0, 1, 2, 3, 4, 5) |
+
+**Schneller mit**
+
+[Goldaxt](tools.md#item-qtcraft-golden_axe) (Stufe 1), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Stufe 1), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Stufe 2), [Eisenaxt](tools.md#item-qtcraft-iron_axe) (Stufe 3), [Diamantaxt](tools.md#item-qtcraft-diamond_axe) (Stufe 4), [Netheritaxt](tools.md#item-qtcraft-netherite_axe) (Stufe 5)
+
+### <a id="block-qtcraft-chorus_plant"></a>Choruspflanze
+
+Der Stiel einer Choruspflanze, die auf Endstein im Hochland des Endes wächst. Jeder Stiel verbindet sich mit den Stielen und Blüten neben, über und unter ihm. Er hält nur auf einem Stiel oder auf Endstein oder neben einem Stiel, der so steht; bricht einer, brechen alle Teile mit, die ihren Halt verlieren. Abgebaut lässt er in der Hälfte der Fälle eine Chorusfrucht fallen.
+
+| | |
+|---|---|
+| ID | `qtcraft:chorus_plant` |
+| Härte | 0,4 |
+| Abbauen mit der Hand | 0,6 s |
+| Werkzeug | Axt (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,05 s: [Goldaxt](tools.md#item-qtcraft-golden_axe) |
+| Beute | [Chorusfrucht](food.md#item-qtcraft-chorus_fruit) (50 %) |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | steht nur auf: [Endstein](#block-qtcraft-end_stone) |
+| Klang | Holz |
+| Zustände | down (false, true); east (false, true); north (false, true); south (false, true); up (false, true); west (false, true) |
 
 **Schneller mit**
 
@@ -1576,7 +2172,22 @@ Selten und tief. Braucht eine Spitzhacke der Stufe 3 oder besser.
 
 **Kommt vor in**
 
-[Diamanterz-Vorkommen](worldgen.md#ore-qtcraft-diamond) (y 2–16)
+[Diamanterz-Vorkommen](worldgen.md#ore-qtcraft-diamond_buried) (y 1–39), [Diamanterz-Vorkommen](worldgen.md#ore-qtcraft-diamond_large) (y 1–39), [Diamanterz-Vorkommen](worldgen.md#ore-qtcraft-diamond_lower) (y 1–39)
+
+### <a id="block-qtcraft-dragon_head"></a>Drachenkopf
+
+Der geschuppte Kopf eines Schattendrachen mit Hörnern und violetten Augen, zu finden am Bug der Endschiffe. Auf dem Boden dreht er sich in sechzehn Stufen zu dir, an einer Wand blickt er von ihr weg. Er braucht keinen Block darunter und fällt beim Abbauen als er selbst ab.
+
+| | |
+|---|---|
+| ID | `qtcraft:dragon_head` |
+| Härte | 1 |
+| Abbauen mit der Hand | 1,5 s |
+| Beute | [Drachenkopf](#block-qtcraft-dragon_head) |
+| Lichtdämpfung | 0 von 15 |
+| Fest | nein |
+| Klang | Stein |
+| Zustände | attach (floor, north, east, south, west); rotation (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15) |
 
 ### <a id="block-qtcraft-jungle_trapdoor"></a>Dschungelfalltür
 
@@ -1688,7 +2299,7 @@ Bauholz; alle Bretter passen in Rezepte, die Bretter verlangen.
 
 **Wird verwendet für**
 
-[Bett](#block-qtcraft-bed) (Beliebige Bretter), [Blaues Bett](#block-qtcraft-blue_bed) (Beliebige Bretter), [Braunes Bett](#block-qtcraft-brown_bed) (Beliebige Bretter), [Bücherregal](#block-qtcraft-bookshelf) (Beliebige Bretter), [Dschungelfalltür](#block-qtcraft-jungle_trapdoor), [Dschungelholzdruckplatte](parts.md#block-qtcraft-jungle_pressure_plate), [Dschungelholzknopf](parts.md#block-qtcraft-jungle_button), [Dschungelschild](#block-qtcraft-jungle_sign), [Dschungelstufe](parts.md#block-qtcraft-jungle_slab), [Dschungeltreppe](parts.md#block-qtcraft-jungle_stairs), [Dschungeltür](#block-qtcraft-jungle_door), [Dschungelzaun](parts.md#block-qtcraft-jungle_fence), [Dschungelzauntor](parts.md#block-qtcraft-jungle_fence_gate), [Fass](#block-qtcraft-barrel) (Beliebige Bretter), [Gelbes Bett](#block-qtcraft-yellow_bed) (Beliebige Bretter), [Graues Bett](#block-qtcraft-gray_bed) (Beliebige Bretter), [Grünes Bett](#block-qtcraft-green_bed) (Beliebige Bretter), [Hellblaues Bett](#block-qtcraft-light_blue_bed) (Beliebige Bretter), [Hellgraues Bett](#block-qtcraft-light_gray_bed) (Beliebige Bretter), [Hellgrünes Bett](#block-qtcraft-lime_bed) (Beliebige Bretter), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Beliebige Bretter), [Holzhacke](tools.md#item-qtcraft-wooden_hoe) (Beliebige Bretter), [Holzschaufel](tools.md#item-qtcraft-wooden_shovel) (Beliebige Bretter), [Holzschwert](tools.md#item-qtcraft-wooden_sword) (Beliebige Bretter), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Beliebige Bretter), [Komposter](#block-qtcraft-composter) (Beliebige Bretter), [Magentafarbenes Bett](#block-qtcraft-magenta_bed) (Beliebige Bretter), [Notenblock](#block-qtcraft-note_block) (Beliebige Bretter), [Orangefarbenes Bett](#block-qtcraft-orange_bed) (Beliebige Bretter), [Rosafarbenes Bett](#block-qtcraft-pink_bed) (Beliebige Bretter), [Schmiedetisch](#block-qtcraft-smithing_table) (Beliebige Bretter), [Schüssel](items.md#item-qtcraft-bowl) (Beliebige Bretter), [Schwarzes Bett](#block-qtcraft-black_bed) (Beliebige Bretter), [Signalkolben](#block-qtcraft-signal_piston) (Beliebige Bretter), [Stock](items.md#item-qtcraft-stick) (Beliebige Bretter), [Stolperdrahthaken](#block-qtcraft-tripwire_hook) (Beliebige Bretter), [Tropenholzboot](items.md#item-qtcraft-jungle_boat), [Truhe](#block-qtcraft-chest) (Beliebige Bretter), [Türkises Bett](#block-qtcraft-cyan_bed) (Beliebige Bretter), [Violettes Bett](#block-qtcraft-purple_bed) (Beliebige Bretter), [Weißes Bett](#block-qtcraft-white_bed) (Beliebige Bretter), [Werkbank](#block-qtcraft-crafting_table) (Beliebige Bretter)
+[Bett](#block-qtcraft-bed) (Beliebige Bretter), [Bienenstock](#block-qtcraft-beehive) (Beliebige Bretter), [Blaues Bett](#block-qtcraft-blue_bed) (Beliebige Bretter), [Braunes Bett](#block-qtcraft-brown_bed) (Beliebige Bretter), [Bücherregal](#block-qtcraft-bookshelf) (Beliebige Bretter), [Dschungelfalltür](#block-qtcraft-jungle_trapdoor), [Dschungelholzdruckplatte](parts.md#block-qtcraft-jungle_pressure_plate), [Dschungelholzknopf](parts.md#block-qtcraft-jungle_button), [Dschungelschild](#block-qtcraft-jungle_sign), [Dschungelstufe](parts.md#block-qtcraft-jungle_slab), [Dschungeltreppe](parts.md#block-qtcraft-jungle_stairs), [Dschungeltür](#block-qtcraft-jungle_door), [Dschungelzaun](parts.md#block-qtcraft-jungle_fence), [Dschungelzauntor](parts.md#block-qtcraft-jungle_fence_gate), [Fass](#block-qtcraft-barrel) (Beliebige Bretter), [Gelbes Bett](#block-qtcraft-yellow_bed) (Beliebige Bretter), [Graues Bett](#block-qtcraft-gray_bed) (Beliebige Bretter), [Grünes Bett](#block-qtcraft-green_bed) (Beliebige Bretter), [Hellblaues Bett](#block-qtcraft-light_blue_bed) (Beliebige Bretter), [Hellgraues Bett](#block-qtcraft-light_gray_bed) (Beliebige Bretter), [Hellgrünes Bett](#block-qtcraft-lime_bed) (Beliebige Bretter), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Beliebige Bretter), [Holzhacke](tools.md#item-qtcraft-wooden_hoe) (Beliebige Bretter), [Holzschaufel](tools.md#item-qtcraft-wooden_shovel) (Beliebige Bretter), [Holzschwert](tools.md#item-qtcraft-wooden_sword) (Beliebige Bretter), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Beliebige Bretter), [Komposter](#block-qtcraft-composter) (Beliebige Bretter), [Magentafarbenes Bett](#block-qtcraft-magenta_bed) (Beliebige Bretter), [Notenblock](#block-qtcraft-note_block) (Beliebige Bretter), [Orangefarbenes Bett](#block-qtcraft-orange_bed) (Beliebige Bretter), [Rosafarbenes Bett](#block-qtcraft-pink_bed) (Beliebige Bretter), [Schleifstein](#block-qtcraft-grindstone) (Beliebige Bretter), [Schmiedetisch](#block-qtcraft-smithing_table) (Beliebige Bretter), [Schüssel](items.md#item-qtcraft-bowl) (Beliebige Bretter), [Schwarzes Bett](#block-qtcraft-black_bed) (Beliebige Bretter), [Signalkolben](#block-qtcraft-signal_piston) (Beliebige Bretter), [Stock](items.md#item-qtcraft-stick) (Beliebige Bretter), [Stolperdrahthaken](#block-qtcraft-tripwire_hook) (Beliebige Bretter), [Tropenholzboot](items.md#item-qtcraft-jungle_boat), [Truhe](#block-qtcraft-chest) (Beliebige Bretter), [Türkises Bett](#block-qtcraft-cyan_bed) (Beliebige Bretter), [Violettes Bett](#block-qtcraft-purple_bed) (Beliebige Bretter), [Weißes Bett](#block-qtcraft-white_bed) (Beliebige Bretter), [Werkbank](#block-qtcraft-crafting_table) (Beliebige Bretter)
 
 **Schneller mit**
 
@@ -1703,7 +2314,7 @@ Laub zerfällt nach und nach, wenn kein Stamm mehr in der Nähe ist. Manchmal f�
 | ID | `qtcraft:jungle_leaves` |
 | Härte | 0,2 |
 | Abbauen mit der Hand | 0,3 s |
-| Beute | [Dschungelsetzling](#block-qtcraft-jungle_sapling) (2,5 %) |
+| Beute | [Dschungelsetzling](#block-qtcraft-jungle_sapling) (2,5 %), [Stock](items.md#item-qtcraft-stick) (1–2×, 2 %) |
 | Lichtdämpfung | 1 von 15 |
 | Brennbar | fängt Feuer 30, brennt ab 60 (0 bis 100) |
 | Klang | Gras und Pflanzen |
@@ -1787,7 +2398,7 @@ Holz des Dschungelbaums. Ergibt je vier Bretter.
 | Axt macht daraus | [Entrindeter Dschungelstamm](#block-qtcraft-stripped_jungle_log) |
 | Klang | Holz |
 | Zustände | axis (y, x, z) |
-| Gruppen | [Beliebiger Stamm oder beliebiges Holz](tags.md#tag-qtcraft-logs) |
+| Gruppen | [Beliebiger Stamm oder beliebiges Holz](tags.md#tag-qtcraft-logs), [#snaps_goat_horn](tags.md#tag-qtcraft-snaps_goat_horn) |
 
 **Wird im Ofen zu**
 
@@ -1889,7 +2500,7 @@ Bauholz; alle Bretter passen in Rezepte, die Bretter verlangen.
 
 **Wird verwendet für**
 
-[Bett](#block-qtcraft-bed) (Beliebige Bretter), [Blaues Bett](#block-qtcraft-blue_bed) (Beliebige Bretter), [Braunes Bett](#block-qtcraft-brown_bed) (Beliebige Bretter), [Bücherregal](#block-qtcraft-bookshelf) (Beliebige Bretter), [Eichenboot](items.md#item-qtcraft-oak_boat), [Eichenfalltür](#block-qtcraft-oak_trapdoor), [Eichenholzdruckplatte](#block-qtcraft-oak_pressure_plate), [Eichenholzknopf](#block-qtcraft-oak_button), [Eichenschild](#block-qtcraft-oak_sign), [Eichenstufe](parts.md#block-qtcraft-oak_slab), [Eichentreppe](parts.md#block-qtcraft-oak_stairs), [Eichentür](#block-qtcraft-oak_door), [Eichenzaun](parts.md#block-qtcraft-oak_fence), [Eichenzauntor](parts.md#block-qtcraft-oak_fence_gate), [Fass](#block-qtcraft-barrel) (Beliebige Bretter), [Gelbes Bett](#block-qtcraft-yellow_bed) (Beliebige Bretter), [Graues Bett](#block-qtcraft-gray_bed) (Beliebige Bretter), [Grünes Bett](#block-qtcraft-green_bed) (Beliebige Bretter), [Hellblaues Bett](#block-qtcraft-light_blue_bed) (Beliebige Bretter), [Hellgraues Bett](#block-qtcraft-light_gray_bed) (Beliebige Bretter), [Hellgrünes Bett](#block-qtcraft-lime_bed) (Beliebige Bretter), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Beliebige Bretter), [Holzhacke](tools.md#item-qtcraft-wooden_hoe) (Beliebige Bretter), [Holzschaufel](tools.md#item-qtcraft-wooden_shovel) (Beliebige Bretter), [Holzschwert](tools.md#item-qtcraft-wooden_sword) (Beliebige Bretter), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Beliebige Bretter), [Komposter](#block-qtcraft-composter) (Beliebige Bretter), [Magentafarbenes Bett](#block-qtcraft-magenta_bed) (Beliebige Bretter), [Notenblock](#block-qtcraft-note_block) (Beliebige Bretter), [Orangefarbenes Bett](#block-qtcraft-orange_bed) (Beliebige Bretter), [Rosafarbenes Bett](#block-qtcraft-pink_bed) (Beliebige Bretter), [Schmiedetisch](#block-qtcraft-smithing_table) (Beliebige Bretter), [Schüssel](items.md#item-qtcraft-bowl) (Beliebige Bretter), [Schwarzes Bett](#block-qtcraft-black_bed) (Beliebige Bretter), [Signalkolben](#block-qtcraft-signal_piston) (Beliebige Bretter), [Stock](items.md#item-qtcraft-stick) (Beliebige Bretter), [Stolperdrahthaken](#block-qtcraft-tripwire_hook) (Beliebige Bretter), [Truhe](#block-qtcraft-chest) (Beliebige Bretter), [Türkises Bett](#block-qtcraft-cyan_bed) (Beliebige Bretter), [Violettes Bett](#block-qtcraft-purple_bed) (Beliebige Bretter), [Weißes Bett](#block-qtcraft-white_bed) (Beliebige Bretter), [Werkbank](#block-qtcraft-crafting_table) (Beliebige Bretter)
+[Bett](#block-qtcraft-bed) (Beliebige Bretter), [Bienenstock](#block-qtcraft-beehive) (Beliebige Bretter), [Blaues Bett](#block-qtcraft-blue_bed) (Beliebige Bretter), [Braunes Bett](#block-qtcraft-brown_bed) (Beliebige Bretter), [Bücherregal](#block-qtcraft-bookshelf) (Beliebige Bretter), [Eichenboot](items.md#item-qtcraft-oak_boat), [Eichenfalltür](#block-qtcraft-oak_trapdoor), [Eichenholzdruckplatte](#block-qtcraft-oak_pressure_plate), [Eichenholzknopf](#block-qtcraft-oak_button), [Eichenschild](#block-qtcraft-oak_sign), [Eichenstufe](parts.md#block-qtcraft-oak_slab), [Eichentreppe](parts.md#block-qtcraft-oak_stairs), [Eichentür](#block-qtcraft-oak_door), [Eichenzaun](parts.md#block-qtcraft-oak_fence), [Eichenzauntor](parts.md#block-qtcraft-oak_fence_gate), [Fass](#block-qtcraft-barrel) (Beliebige Bretter), [Gelbes Bett](#block-qtcraft-yellow_bed) (Beliebige Bretter), [Graues Bett](#block-qtcraft-gray_bed) (Beliebige Bretter), [Grünes Bett](#block-qtcraft-green_bed) (Beliebige Bretter), [Hellblaues Bett](#block-qtcraft-light_blue_bed) (Beliebige Bretter), [Hellgraues Bett](#block-qtcraft-light_gray_bed) (Beliebige Bretter), [Hellgrünes Bett](#block-qtcraft-lime_bed) (Beliebige Bretter), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Beliebige Bretter), [Holzhacke](tools.md#item-qtcraft-wooden_hoe) (Beliebige Bretter), [Holzschaufel](tools.md#item-qtcraft-wooden_shovel) (Beliebige Bretter), [Holzschwert](tools.md#item-qtcraft-wooden_sword) (Beliebige Bretter), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Beliebige Bretter), [Komposter](#block-qtcraft-composter) (Beliebige Bretter), [Magentafarbenes Bett](#block-qtcraft-magenta_bed) (Beliebige Bretter), [Notenblock](#block-qtcraft-note_block) (Beliebige Bretter), [Orangefarbenes Bett](#block-qtcraft-orange_bed) (Beliebige Bretter), [Rosafarbenes Bett](#block-qtcraft-pink_bed) (Beliebige Bretter), [Schleifstein](#block-qtcraft-grindstone) (Beliebige Bretter), [Schmiedetisch](#block-qtcraft-smithing_table) (Beliebige Bretter), [Schüssel](items.md#item-qtcraft-bowl) (Beliebige Bretter), [Schwarzes Bett](#block-qtcraft-black_bed) (Beliebige Bretter), [Signalkolben](#block-qtcraft-signal_piston) (Beliebige Bretter), [Stock](items.md#item-qtcraft-stick) (Beliebige Bretter), [Stolperdrahthaken](#block-qtcraft-tripwire_hook) (Beliebige Bretter), [Truhe](#block-qtcraft-chest) (Beliebige Bretter), [Türkises Bett](#block-qtcraft-cyan_bed) (Beliebige Bretter), [Violettes Bett](#block-qtcraft-purple_bed) (Beliebige Bretter), [Weißes Bett](#block-qtcraft-white_bed) (Beliebige Bretter), [Werkbank](#block-qtcraft-crafting_table) (Beliebige Bretter)
 
 **Schneller mit**
 
@@ -2032,14 +2643,14 @@ Laub zerfällt nach und nach, wenn kein Stamm mehr in der Nähe ist. Manchmal f�
 | ID | `qtcraft:oak_leaves` |
 | Härte | 0,2 |
 | Abbauen mit der Hand | 0,3 s |
-| Beute | [Eichensetzling](#block-qtcraft-oak_sapling) (8 %), [Apfel](food.md#item-qtcraft-apple) (2 %) |
+| Beute | [Eichensetzling](#block-qtcraft-oak_sapling) (5 %), [Stock](items.md#item-qtcraft-stick) (1–2×, 2 %), [Apfel](food.md#item-qtcraft-apple) (0,5 %) |
 | Lichtdämpfung | 1 von 15 |
 | Brennbar | fängt Feuer 30, brennt ab 60 (0 bis 100) |
 | Klang | Gras und Pflanzen |
 
 **Kommt vor in**
 
-[Blumental](biomes.md#biome-qtcraft-flower_valley) (Eiche), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge) (Eiche), [Ebene](biomes.md#biome-qtcraft-plains) (Eiche), [Flussdelta](biomes.md#biome-qtcraft-delta) (Eichenbusch), [Sumpf](biomes.md#biome-qtcraft-swamp) (Eiche), [Üppiges Flussdelta](biomes.md#biome-qtcraft-lush_delta) (Eichenbusch), [Wald](biomes.md#biome-qtcraft-forest) (Eiche), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe) (Eiche, Eichenbusch)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow) (Eiche), [Blumental](biomes.md#biome-qtcraft-flower_valley) (Eiche), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge) (Eiche), [Ebene](biomes.md#biome-qtcraft-plains) (Eiche), [Flussdelta](biomes.md#biome-qtcraft-delta) (Eichenbusch), [Sumpf](biomes.md#biome-qtcraft-swamp) (Eiche), [Üppiges Flussdelta](biomes.md#biome-qtcraft-lush_delta) (Eichenbusch), [Wald](biomes.md#biome-qtcraft-forest) (Eiche), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe) (Eiche, Eichenbusch), [Windige Hügel](biomes.md#biome-qtcraft-windy_hills) (Eiche), [Windige Kieshügel](biomes.md#biome-qtcraft-windy_gravel_hills) (Eiche), [Windige Waldhügel](biomes.md#biome-qtcraft-windy_wooded_hills) (Eiche)
 
 ### <a id="block-qtcraft-oak_sign"></a>Eichenschild
 
@@ -2097,7 +2708,7 @@ Auf Gras oder Erde gepflanzt wächst er nach einer Weile zu einer Eiche.
 
 **Droppt aus**
 
-[Eichenlaub](#block-qtcraft-oak_leaves) (8 %)
+[Eichenlaub](#block-qtcraft-oak_leaves) (5 %)
 
 ### <a id="block-qtcraft-oak_log"></a>Eichenstamm
 
@@ -2116,7 +2727,7 @@ Holz der Eiche: das Erste, was man sammelt. Ergibt je vier Bretter.
 | Axt macht daraus | [Entrindeter Eichenstamm](#block-qtcraft-stripped_oak_log) |
 | Klang | Holz |
 | Zustände | axis (y, x, z) |
-| Gruppen | [Beliebiger Stamm oder beliebiges Holz](tags.md#tag-qtcraft-logs) |
+| Gruppen | [Beliebiger Stamm oder beliebiges Holz](tags.md#tag-qtcraft-logs), [#snaps_goat_horn](tags.md#tag-qtcraft-snaps_goat_horn) |
 
 **Wird im Ofen zu**
 
@@ -2140,7 +2751,7 @@ Holz der Eiche: das Erste, was man sammelt. Ergibt je vier Bretter.
 
 **Kommt vor in**
 
-[Blumental](biomes.md#biome-qtcraft-flower_valley) (Eiche), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge) (Eiche), [Ebene](biomes.md#biome-qtcraft-plains) (Eiche), [Flussdelta](biomes.md#biome-qtcraft-delta) (Eichenbusch), [Sumpf](biomes.md#biome-qtcraft-swamp) (Eiche), [Üppiges Flussdelta](biomes.md#biome-qtcraft-lush_delta) (Eichenbusch), [Wald](biomes.md#biome-qtcraft-forest) (Eiche), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe) (Eiche, Eichenbusch)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow) (Eiche), [Blumental](biomes.md#biome-qtcraft-flower_valley) (Eiche), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge) (Eiche), [Ebene](biomes.md#biome-qtcraft-plains) (Eiche), [Flussdelta](biomes.md#biome-qtcraft-delta) (Eichenbusch), [Sumpf](biomes.md#biome-qtcraft-swamp) (Eiche), [Üppiges Flussdelta](biomes.md#biome-qtcraft-lush_delta) (Eichenbusch), [Wald](biomes.md#biome-qtcraft-forest) (Eiche), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe) (Eiche, Eichenbusch), [Windige Hügel](biomes.md#biome-qtcraft-windy_hills) (Eiche), [Windige Kieshügel](biomes.md#biome-qtcraft-windy_gravel_hills) (Eiche), [Windige Waldhügel](biomes.md#biome-qtcraft-windy_wooded_hills) (Eiche)
 
 ### <a id="block-qtcraft-oak_door"></a>Eichentür
 
@@ -2201,7 +2812,7 @@ Bedeckt das Wasser kalter Biome. Rutschig: Wer darauf läuft, rutscht weiter und
 
 **Kommt vor in**
 
-[Gefrorenes Flussdelta](biomes.md#biome-qtcraft-frozen_delta) (Gefrorenes Wasser), [Taiga](biomes.md#biome-qtcraft-taiga) (Gefrorenes Wasser), [Tundra](biomes.md#biome-qtcraft-tundra) (Gefrorenes Wasser), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga) (Gefrorenes Wasser), [Zugefrorener Fluss](biomes.md#biome-qtcraft-frozen_river) (Gefrorenes Wasser)
+[Eisgipfel](biomes.md#biome-qtcraft-ice_summit) (Gefrorenes Wasser), [Fichtenhain](biomes.md#biome-qtcraft-spruce_grove) (Gefrorenes Wasser), [Gefrorenes Flussdelta](biomes.md#biome-qtcraft-frozen_delta) (Gefrorenes Wasser), [Schneehang](biomes.md#biome-qtcraft-snow_slope) (Gefrorenes Wasser), [Taiga](biomes.md#biome-qtcraft-taiga) (Gefrorenes Wasser), [Tundra](biomes.md#biome-qtcraft-tundra) (Gefrorenes Wasser), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga) (Gefrorenes Wasser), [Zackengipfel](biomes.md#biome-qtcraft-jagged_summit) (Gefrorenes Wasser), [Zugefrorener Fluss](biomes.md#biome-qtcraft-frozen_river) (Gefrorenes Wasser)
 
 ### <a id="block-qtcraft-iron_block"></a>Eisenblock
 
@@ -2251,6 +2862,7 @@ Braucht eine Spitzhacke der Stufe 2 oder besser. Lässt Roheisen fallen, aus dem
 | Beute | [Roheisen](items.md#item-qtcraft-raw_iron) |
 | Beute ohne passendes Werkzeug | nichts |
 | Klang | Stein |
+| Gruppen | [#snaps_goat_horn](tags.md#tag-qtcraft-snaps_goat_horn) |
 
 **Abbaubar mit**
 
@@ -2258,7 +2870,7 @@ Braucht eine Spitzhacke der Stufe 2 oder besser. Lässt Roheisen fallen, aus dem
 
 **Kommt vor in**
 
-[Eisenerz-Vorkommen](worldgen.md#ore-qtcraft-iron) (y 5–72)
+[Eisenerz-Vorkommen](worldgen.md#ore-qtcraft-iron_middle) (y 20–59), [Eisenerz-Vorkommen](worldgen.md#ore-qtcraft-iron_small) (y 1–71), [Eisenerz-Vorkommen](worldgen.md#ore-qtcraft-iron_upper) (y 79–255)
 
 ### <a id="block-qtcraft-iron_trapdoor"></a>Eisenfalltür
 
@@ -2352,6 +2964,218 @@ Eine schwere Tür, die nur ein Signal öffnet: ein Hebel, ein Knopf, eine Druckp
 **Abbaubar mit**
 
 [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-end_portal"></a>Endportal
+
+Das schwarze Lichtfeld, das den Ring aus zwölf Endportalrahmen füllt, sobald das letzte Auge eingesetzt ist. Wer hineintritt, reist sofort ins Ende und kommt dort auf der Plattform aus Obsidian an; Wesen und fallen gelassene Gegenstände reisen mit. Im Ende selbst benutzt, führt es zurück zum Spawn der Welt. Es lässt sich nicht abbauen und leuchtet mit Licht 15.
+
+| | |
+|---|---|
+| ID | `qtcraft:end_portal` |
+| Härte | unzerstörbar |
+| Licht | 15 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Fest | nein |
+| Klang | Glas |
+
+### <a id="block-qtcraft-end_portal_frame"></a>Endportalrahmen
+
+Ein blassgrüner Steinrahmen mit einer Mulde obenauf. Zwölf davon stehen im Portalraum jeder Festung um ein Lavabecken, in manchen liegt ein Auge in der Mulde. Im Überlebensmodus lässt er sich weder abbauen noch sprengen und lässt nichts fallen.
+
+| | |
+|---|---|
+| ID | `qtcraft:end_portal_frame` |
+| Härte | unzerstörbar |
+| Licht | 1 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Klang | Stein |
+| Zustände | eye (false, true); facing (north, east, south, west) |
+
+### <a id="block-qtcraft-end_rod"></a>Endstab
+
+Ein dünner weißer Stab, der mit Lichtstufe 14 leuchtet, so hell wie eine Fackel. Er zeigt in alle sechs Richtungen von der Fläche weg, auf die du ihn setzt; auf das Ende eines gleich gerichteten Endstabs gesetzt, zeigt er zurück. Aus einer Glutrute über geplatzter Chorusfrucht, vier auf einmal.
+
+| | |
+|---|---|
+| ID | `qtcraft:end_rod` |
+| Härte | 0 |
+| Abbauen mit der Hand | 0,05 s |
+| Beute | [Endstab](#block-qtcraft-end_rod) |
+| Licht | 14 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Klang | Holz |
+| Zustände | facing (up, down, north, south, east, west) |
+
+**Herstellung**
+
+*Handwerksraster*
+
+| 1 | → |
+|---|---|
+| [Glutrute](items.md#item-qtcraft-ember_rod) | 4 × [Endstab](#block-qtcraft-end_rod) |
+| [Geplatzte Chorusfrucht](items.md#item-qtcraft-popped_chorus_fruit) |  |
+
+### <a id="block-qtcraft-end_stone"></a>Endstein
+
+Der blasse Stein, aus dem die Inseln des Endes bestehen. Er hält Explosionen besser stand als Stein; jede Spitzhacke baut ihn ab.
+
+| | |
+|---|---|
+| ID | `qtcraft:end_stone` |
+| Härte | 3 |
+| Abbauen mit der Hand | 15 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,38 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Endstein](#block-qtcraft-end_stone) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Stein |
+
+**Der Steinschneider schneidet daraus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Endstein](#block-qtcraft-end_stone) | [Endsteinziegel](#block-qtcraft-end_stone_bricks) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Endstein](#block-qtcraft-end_stone) | 2 × [Endsteinziegelstufe](parts.md#block-qtcraft-end_stone_brick_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Endstein](#block-qtcraft-end_stone) | [Endsteinziegeltreppe](parts.md#block-qtcraft-end_stone_brick_stairs) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Endstein](#block-qtcraft-end_stone) | [Endsteinziegelmauer](parts.md#block-qtcraft-end_stone_brick_wall) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Endstein](#block-qtcraft-end_stone) | 2 × [Endsteinziegelstufe (senkrecht)](parts.md#block-qtcraft-end_stone_brick_vertical_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+**Wird verwendet für**
+
+[Endsteinziegel](#block-qtcraft-end_stone_bricks)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+**Kommt vor in**
+
+[Das Ende](biomes.md#biome-qtcraft-the_end) (Oberfläche, Unter der Oberfläche, Unter Wasser, Strände), [Hochland des Endes](biomes.md#biome-qtcraft-end_highlands) (Oberfläche, Unter der Oberfläche, Unter Wasser, Strände), [Kleine Inseln des Endes](biomes.md#biome-qtcraft-end_small_islands) (Oberfläche, Unter der Oberfläche, Unter Wasser, Strände), [Mittelland des Endes](biomes.md#biome-qtcraft-end_midlands) (Oberfläche, Unter der Oberfläche, Unter Wasser, Strände), [Ödland des Endes](biomes.md#biome-qtcraft-end_barrens) (Oberfläche, Unter der Oberfläche, Unter Wasser, Strände)
+
+### <a id="block-qtcraft-end_stone_bricks"></a>Endsteinziegel
+
+Vier Endstein, als Ziegel gelegt. Genauso fest gegen Explosionen wie Endstein; sie ergeben Stufen, Treppen, Mauern und senkrechte Stufen, mit der Steinsäge auch gleich aus Endstein.
+
+| | |
+|---|---|
+| ID | `qtcraft:end_stone_bricks` |
+| Härte | 3 |
+| Abbauen mit der Hand | 15 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,38 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Endsteinziegel](#block-qtcraft-end_stone_bricks) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Stein |
+
+**Bauteile**
+
+[Endsteinziegelmauer](parts.md#block-qtcraft-end_stone_brick_wall), [Endsteinziegelstufe](parts.md#block-qtcraft-end_stone_brick_slab), [Endsteinziegelstufe (senkrecht)](parts.md#block-qtcraft-end_stone_brick_vertical_slab), [Endsteinziegeltreppe](parts.md#block-qtcraft-end_stone_brick_stairs)
+
+**Herstellung**
+
+*Handwerksraster*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Endstein](#block-qtcraft-end_stone) | [Endstein](#block-qtcraft-end_stone) | 4 × [Endsteinziegel](#block-qtcraft-end_stone_bricks) |
+| [Endstein](#block-qtcraft-end_stone) | [Endstein](#block-qtcraft-end_stone) |  |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Endstein](#block-qtcraft-end_stone) | [Endsteinziegel](#block-qtcraft-end_stone_bricks) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+**Der Steinschneider schneidet daraus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Endsteinziegel](#block-qtcraft-end_stone_bricks) | 2 × [Endsteinziegelstufe](parts.md#block-qtcraft-end_stone_brick_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Endsteinziegel](#block-qtcraft-end_stone_bricks) | [Endsteinziegeltreppe](parts.md#block-qtcraft-end_stone_brick_stairs) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Endsteinziegel](#block-qtcraft-end_stone_bricks) | [Endsteinziegelmauer](parts.md#block-qtcraft-end_stone_brick_wall) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Endsteinziegel](#block-qtcraft-end_stone_bricks) | 2 × [Endsteinziegelstufe (senkrecht)](parts.md#block-qtcraft-end_stone_brick_vertical_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+**Wird verwendet für**
+
+[Endsteinziegelmauer](parts.md#block-qtcraft-end_stone_brick_wall), [Endsteinziegelstufe](parts.md#block-qtcraft-end_stone_brick_slab), [Endsteinziegeltreppe](parts.md#block-qtcraft-end_stone_brick_stairs)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-end_gateway"></a>Endtransitportal
+
+Ein schwebendes Tor des Endes in einem Rahmen aus Grundgestein. Jeder Sieg über den Schattendrachen öffnet eines von zwanzig auf einem Ring 96 Blöcke um das Ausgangsportal. Was hineingeht, -fliegt oder -fällt, kommt sofort zu den äußeren Inseln rund tausend Blöcke weiter draußen in derselben Richtung, wo ein zweites Tor zurückführt. Leuchtet mit voller Helligkeit.
+
+| | |
+|---|---|
+| ID | `qtcraft:end_gateway` |
+| Härte | unzerstörbar |
+| Licht | 15 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Fest | nein |
+| Klang | Glas |
 
 ### <a id="block-qtcraft-decoupled_sticky_signal_piston"></a>Entkoppelter klebriger Signalkolben
 
@@ -2679,6 +3503,44 @@ Ein Stamm ohne Haut: mit der Axt auf einen Stamm. Er gibt Bretter wie der Stamm.
 
 [Goldaxt](tools.md#item-qtcraft-golden_axe) (Stufe 1), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Stufe 1), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Stufe 2), [Eisenaxt](tools.md#item-qtcraft-iron_axe) (Stufe 3), [Diamantaxt](tools.md#item-qtcraft-diamond_axe) (Stufe 4), [Netheritaxt](tools.md#item-qtcraft-netherite_axe) (Stufe 5)
 
+### <a id="block-qtcraft-stripped_cherry_log"></a>Entrindeter Kirschstamm
+
+Ein Stamm ohne Rinde: eine Axt auf einen Stamm anwenden. Er liegt entlang der angeklickten Fläche und gibt Bretter wie der Stamm.
+
+| | |
+|---|---|
+| ID | `qtcraft:stripped_cherry_log` |
+| Härte | 2 |
+| Abbauen mit der Hand | 3 s |
+| Werkzeug | Axt (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,25 s: [Goldaxt](tools.md#item-qtcraft-golden_axe) |
+| Beute | [Entrindeter Kirschstamm](#block-qtcraft-stripped_cherry_log) |
+| Brennbar | fängt Feuer 5, brennt ab 5 (0 bis 100) |
+| Brennt als Brennstoff | 15 s: [Brennstoffe](tables.md#table-fuels) |
+| Klang | Holz |
+| Zustände | axis (y, x, z) |
+| Gruppen | [Beliebiger Stamm oder beliebiges Holz](tags.md#tag-qtcraft-logs) |
+
+**Wird im Ofen zu**
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Entrindeter Kirschstamm](#block-qtcraft-stripped_cherry_log) | [Holzkohle](items.md#item-qtcraft-charcoal) |
+
+[Ofen](#block-qtcraft-furnace)
+
+[Brennstoffe](tables.md#table-fuels)
+
+**Wird verwendet für**
+
+[Entrindetes Kirschholz](#block-qtcraft-stripped_cherry_wood), [Kirschholzbretter](#block-qtcraft-cherry_planks), [Lagerfeuer](#block-qtcraft-campfire) (Beliebiger Stamm oder beliebiges Holz), [Räucherofen](#block-qtcraft-smoker) (Beliebiger Stamm oder beliebiges Holz)
+
+**Schneller mit**
+
+[Goldaxt](tools.md#item-qtcraft-golden_axe) (Stufe 1), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Stufe 1), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Stufe 2), [Eisenaxt](tools.md#item-qtcraft-iron_axe) (Stufe 3), [Diamantaxt](tools.md#item-qtcraft-diamond_axe) (Stufe 4), [Netheritaxt](tools.md#item-qtcraft-netherite_axe) (Stufe 5)
+
 ### <a id="block-qtcraft-stripped_warped_stem"></a>Entrindeter wirrstamm
 
 Ein Stamm ohne Haut: mit der Axt auf einen Stamm. Er gibt Bretter wie der Stamm.
@@ -2891,6 +3753,53 @@ Holz ohne Rinde: eine Axt auf Holz anwenden oder vier entrindete Stämme zusamme
 
 [Goldaxt](tools.md#item-qtcraft-golden_axe) (Stufe 1), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Stufe 1), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Stufe 2), [Eisenaxt](tools.md#item-qtcraft-iron_axe) (Stufe 3), [Diamantaxt](tools.md#item-qtcraft-diamond_axe) (Stufe 4), [Netheritaxt](tools.md#item-qtcraft-netherite_axe) (Stufe 5)
 
+### <a id="block-qtcraft-stripped_cherry_wood"></a>Entrindetes Kirschholz
+
+Holz ohne Rinde: eine Axt auf Holz anwenden oder vier entrindete Stämme zusammenlegen.
+
+| | |
+|---|---|
+| ID | `qtcraft:stripped_cherry_wood` |
+| Härte | 2 |
+| Abbauen mit der Hand | 3 s |
+| Werkzeug | Axt (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,25 s: [Goldaxt](tools.md#item-qtcraft-golden_axe) |
+| Beute | [Entrindetes Kirschholz](#block-qtcraft-stripped_cherry_wood) |
+| Brennbar | fängt Feuer 5, brennt ab 5 (0 bis 100) |
+| Brennt als Brennstoff | 15 s: [Brennstoffe](tables.md#table-fuels) |
+| Klang | Holz |
+| Zustände | axis (y, x, z) |
+| Gruppen | [Beliebiger Stamm oder beliebiges Holz](tags.md#tag-qtcraft-logs) |
+
+**Herstellung**
+
+*Handwerksraster*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Entrindeter Kirschstamm](#block-qtcraft-stripped_cherry_log) | [Entrindeter Kirschstamm](#block-qtcraft-stripped_cherry_log) | 3 × [Entrindetes Kirschholz](#block-qtcraft-stripped_cherry_wood) |
+| [Entrindeter Kirschstamm](#block-qtcraft-stripped_cherry_log) | [Entrindeter Kirschstamm](#block-qtcraft-stripped_cherry_log) |  |
+
+**Wird im Ofen zu**
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Entrindetes Kirschholz](#block-qtcraft-stripped_cherry_wood) | [Holzkohle](items.md#item-qtcraft-charcoal) |
+
+[Ofen](#block-qtcraft-furnace)
+
+[Brennstoffe](tables.md#table-fuels)
+
+**Wird verwendet für**
+
+[Kirschholzbretter](#block-qtcraft-cherry_planks), [Lagerfeuer](#block-qtcraft-campfire) (Beliebiger Stamm oder beliebiges Holz), [Räucherofen](#block-qtcraft-smoker) (Beliebiger Stamm oder beliebiges Holz)
+
+**Schneller mit**
+
+[Goldaxt](tools.md#item-qtcraft-golden_axe) (Stufe 1), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Stufe 1), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Stufe 2), [Eisenaxt](tools.md#item-qtcraft-iron_axe) (Stufe 3), [Diamantaxt](tools.md#item-qtcraft-diamond_axe) (Stufe 4), [Netheritaxt](tools.md#item-qtcraft-netherite_axe) (Stufe 5)
+
 ### <a id="block-qtcraft-dirt"></a>Erde
 
 Einfache Erde unter dem Gras.
@@ -2921,7 +3830,7 @@ Einfache Erde unter dem Gras.
 
 **Kommt vor in**
 
-[Birkenwald](biomes.md#biome-qtcraft-birch_forest) (Unter der Oberfläche, Unter Wasser), [Blumental](biomes.md#biome-qtcraft-flower_valley) (Unter der Oberfläche), [Dschungel](biomes.md#biome-qtcraft-jungle) (Unter der Oberfläche, Unter Wasser), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge) (Unter der Oberfläche, Unter Wasser), [Ebene](biomes.md#biome-qtcraft-plains) (Unter der Oberfläche), [Erde-Vorkommen](worldgen.md#ore-qtcraft-dirt_pocket) (y 20–100), [Flussdelta](biomes.md#biome-qtcraft-delta) (Unter der Oberfläche), [Gebirge](biomes.md#biome-qtcraft-mountains) (Unter der Oberfläche), [Sumpf](biomes.md#biome-qtcraft-swamp) (Unter der Oberfläche), [Taiga](biomes.md#biome-qtcraft-taiga) (Unter der Oberfläche), [Tundra](biomes.md#biome-qtcraft-tundra) (Unter der Oberfläche), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga) (Unter der Oberfläche), [Wald](biomes.md#biome-qtcraft-forest) (Unter der Oberfläche, Unter Wasser), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe) (Unter der Oberfläche)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow) (Unter der Oberfläche), [Birkenwald](biomes.md#biome-qtcraft-birch_forest) (Unter der Oberfläche, Unter Wasser), [Blumental](biomes.md#biome-qtcraft-flower_valley) (Unter der Oberfläche), [Dschungel](biomes.md#biome-qtcraft-jungle) (Unter der Oberfläche, Unter Wasser), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge) (Unter der Oberfläche, Unter Wasser), [Ebene](biomes.md#biome-qtcraft-plains) (Unter der Oberfläche), [Erde-Vorkommen](worldgen.md#ore-qtcraft-dirt_blob) (y 31–159), [Fichtenhain](biomes.md#biome-qtcraft-spruce_grove) (Unter der Oberfläche), [Flussdelta](biomes.md#biome-qtcraft-delta) (Unter der Oberfläche), [Gebirge](biomes.md#biome-qtcraft-mountains) (Unter der Oberfläche), [Kirschhain](biomes.md#biome-qtcraft-cherry_grove) (Unter der Oberfläche), [Sumpf](biomes.md#biome-qtcraft-swamp) (Unter der Oberfläche), [Taiga](biomes.md#biome-qtcraft-taiga) (Unter der Oberfläche), [Tundra](biomes.md#biome-qtcraft-tundra) (Unter der Oberfläche), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga) (Unter der Oberfläche), [Wald](biomes.md#biome-qtcraft-forest) (Unter der Oberfläche, Unter Wasser), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe) (Unter der Oberfläche), [Windige Hügel](biomes.md#biome-qtcraft-windy_hills) (Unter der Oberfläche), [Windige Kieshügel](biomes.md#biome-qtcraft-windy_gravel_hills) (Unter der Oberfläche), [Windige Waldhügel](biomes.md#biome-qtcraft-windy_wooded_hills) (Unter der Oberfläche)
 
 ### <a id="block-qtcraft-unlit_campfire"></a>Erloschenes Lagerfeuer
 
@@ -3023,7 +3932,7 @@ Wächst im Schatten der Taiga. Wie hohes Gras wird er von hineingesetzten Blöck
 
 **Kommt vor in**
 
-[Dschungel](biomes.md#biome-qtcraft-jungle) (Gräser), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge) (Gräser), [Taiga](biomes.md#biome-qtcraft-taiga) (Gräser), [Üppiges Flussdelta](biomes.md#biome-qtcraft-lush_delta) (Gräser)
+[Dschungel](biomes.md#biome-qtcraft-jungle) (Gräser), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge) (Gräser), [Taiga](biomes.md#biome-qtcraft-taiga) (Gräser), [Üppiges Flussdelta](biomes.md#biome-qtcraft-lush_delta) (Gräser), [Windige Waldhügel](biomes.md#biome-qtcraft-windy_wooded_hills) (Gräser)
 
 ### <a id="block-qtcraft-barrel"></a>Fass
 
@@ -3118,7 +4027,7 @@ Bauholz; alle Bretter passen in Rezepte, die Bretter verlangen.
 
 **Wird verwendet für**
 
-[Bett](#block-qtcraft-bed) (Beliebige Bretter), [Blaues Bett](#block-qtcraft-blue_bed) (Beliebige Bretter), [Braunes Bett](#block-qtcraft-brown_bed) (Beliebige Bretter), [Bücherregal](#block-qtcraft-bookshelf) (Beliebige Bretter), [Fass](#block-qtcraft-barrel) (Beliebige Bretter), [Fichtenboot](items.md#item-qtcraft-spruce_boat), [Fichtenfalltür](#block-qtcraft-spruce_trapdoor), [Fichtenholzdruckplatte](parts.md#block-qtcraft-spruce_pressure_plate), [Fichtenholzknopf](parts.md#block-qtcraft-spruce_button), [Fichtenschild](#block-qtcraft-spruce_sign), [Fichtenstufe](parts.md#block-qtcraft-spruce_slab), [Fichtentreppe](parts.md#block-qtcraft-spruce_stairs), [Fichtentür](#block-qtcraft-spruce_door), [Fichtenzaun](parts.md#block-qtcraft-spruce_fence), [Fichtenzauntor](parts.md#block-qtcraft-spruce_fence_gate), [Gelbes Bett](#block-qtcraft-yellow_bed) (Beliebige Bretter), [Graues Bett](#block-qtcraft-gray_bed) (Beliebige Bretter), [Grünes Bett](#block-qtcraft-green_bed) (Beliebige Bretter), [Hellblaues Bett](#block-qtcraft-light_blue_bed) (Beliebige Bretter), [Hellgraues Bett](#block-qtcraft-light_gray_bed) (Beliebige Bretter), [Hellgrünes Bett](#block-qtcraft-lime_bed) (Beliebige Bretter), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Beliebige Bretter), [Holzhacke](tools.md#item-qtcraft-wooden_hoe) (Beliebige Bretter), [Holzschaufel](tools.md#item-qtcraft-wooden_shovel) (Beliebige Bretter), [Holzschwert](tools.md#item-qtcraft-wooden_sword) (Beliebige Bretter), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Beliebige Bretter), [Komposter](#block-qtcraft-composter) (Beliebige Bretter), [Magentafarbenes Bett](#block-qtcraft-magenta_bed) (Beliebige Bretter), [Notenblock](#block-qtcraft-note_block) (Beliebige Bretter), [Orangefarbenes Bett](#block-qtcraft-orange_bed) (Beliebige Bretter), [Rosafarbenes Bett](#block-qtcraft-pink_bed) (Beliebige Bretter), [Schmiedetisch](#block-qtcraft-smithing_table) (Beliebige Bretter), [Schüssel](items.md#item-qtcraft-bowl) (Beliebige Bretter), [Schwarzes Bett](#block-qtcraft-black_bed) (Beliebige Bretter), [Signalkolben](#block-qtcraft-signal_piston) (Beliebige Bretter), [Stock](items.md#item-qtcraft-stick) (Beliebige Bretter), [Stolperdrahthaken](#block-qtcraft-tripwire_hook) (Beliebige Bretter), [Truhe](#block-qtcraft-chest) (Beliebige Bretter), [Türkises Bett](#block-qtcraft-cyan_bed) (Beliebige Bretter), [Violettes Bett](#block-qtcraft-purple_bed) (Beliebige Bretter), [Weißes Bett](#block-qtcraft-white_bed) (Beliebige Bretter), [Werkbank](#block-qtcraft-crafting_table) (Beliebige Bretter)
+[Bett](#block-qtcraft-bed) (Beliebige Bretter), [Bienenstock](#block-qtcraft-beehive) (Beliebige Bretter), [Blaues Bett](#block-qtcraft-blue_bed) (Beliebige Bretter), [Braunes Bett](#block-qtcraft-brown_bed) (Beliebige Bretter), [Bücherregal](#block-qtcraft-bookshelf) (Beliebige Bretter), [Fass](#block-qtcraft-barrel) (Beliebige Bretter), [Fichtenboot](items.md#item-qtcraft-spruce_boat), [Fichtenfalltür](#block-qtcraft-spruce_trapdoor), [Fichtenholzdruckplatte](parts.md#block-qtcraft-spruce_pressure_plate), [Fichtenholzknopf](parts.md#block-qtcraft-spruce_button), [Fichtenschild](#block-qtcraft-spruce_sign), [Fichtenstufe](parts.md#block-qtcraft-spruce_slab), [Fichtentreppe](parts.md#block-qtcraft-spruce_stairs), [Fichtentür](#block-qtcraft-spruce_door), [Fichtenzaun](parts.md#block-qtcraft-spruce_fence), [Fichtenzauntor](parts.md#block-qtcraft-spruce_fence_gate), [Gelbes Bett](#block-qtcraft-yellow_bed) (Beliebige Bretter), [Graues Bett](#block-qtcraft-gray_bed) (Beliebige Bretter), [Grünes Bett](#block-qtcraft-green_bed) (Beliebige Bretter), [Hellblaues Bett](#block-qtcraft-light_blue_bed) (Beliebige Bretter), [Hellgraues Bett](#block-qtcraft-light_gray_bed) (Beliebige Bretter), [Hellgrünes Bett](#block-qtcraft-lime_bed) (Beliebige Bretter), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Beliebige Bretter), [Holzhacke](tools.md#item-qtcraft-wooden_hoe) (Beliebige Bretter), [Holzschaufel](tools.md#item-qtcraft-wooden_shovel) (Beliebige Bretter), [Holzschwert](tools.md#item-qtcraft-wooden_sword) (Beliebige Bretter), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Beliebige Bretter), [Komposter](#block-qtcraft-composter) (Beliebige Bretter), [Magentafarbenes Bett](#block-qtcraft-magenta_bed) (Beliebige Bretter), [Notenblock](#block-qtcraft-note_block) (Beliebige Bretter), [Orangefarbenes Bett](#block-qtcraft-orange_bed) (Beliebige Bretter), [Rosafarbenes Bett](#block-qtcraft-pink_bed) (Beliebige Bretter), [Schleifstein](#block-qtcraft-grindstone) (Beliebige Bretter), [Schmiedetisch](#block-qtcraft-smithing_table) (Beliebige Bretter), [Schüssel](items.md#item-qtcraft-bowl) (Beliebige Bretter), [Schwarzes Bett](#block-qtcraft-black_bed) (Beliebige Bretter), [Signalkolben](#block-qtcraft-signal_piston) (Beliebige Bretter), [Stock](items.md#item-qtcraft-stick) (Beliebige Bretter), [Stolperdrahthaken](#block-qtcraft-tripwire_hook) (Beliebige Bretter), [Truhe](#block-qtcraft-chest) (Beliebige Bretter), [Türkises Bett](#block-qtcraft-cyan_bed) (Beliebige Bretter), [Violettes Bett](#block-qtcraft-purple_bed) (Beliebige Bretter), [Weißes Bett](#block-qtcraft-white_bed) (Beliebige Bretter), [Werkbank](#block-qtcraft-crafting_table) (Beliebige Bretter)
 
 **Schneller mit**
 
@@ -3200,14 +4109,14 @@ Laub zerfällt nach und nach, wenn kein Stamm mehr in der Nähe ist. Manchmal f�
 | ID | `qtcraft:spruce_leaves` |
 | Härte | 0,2 |
 | Abbauen mit der Hand | 0,3 s |
-| Beute | [Fichtensetzling](#block-qtcraft-spruce_sapling) (8 %) |
+| Beute | [Fichtensetzling](#block-qtcraft-spruce_sapling) (5 %), [Stock](items.md#item-qtcraft-stick) (1–2×, 2 %) |
 | Lichtdämpfung | 1 von 15 |
 | Brennbar | fängt Feuer 30, brennt ab 60 (0 bis 100) |
 | Klang | Gras und Pflanzen |
 
 **Kommt vor in**
 
-[Gebirge](biomes.md#biome-qtcraft-mountains) (Fichte), [Taiga](biomes.md#biome-qtcraft-taiga) (Riesenfichte, Fichte), [Tundra](biomes.md#biome-qtcraft-tundra) (Fichte), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga) (Riesenfichte, Fichte)
+[Fichtenhain](biomes.md#biome-qtcraft-spruce_grove) (Fichte), [Gebirge](biomes.md#biome-qtcraft-mountains) (Fichte), [Taiga](biomes.md#biome-qtcraft-taiga) (Riesenfichte, Fichte), [Tundra](biomes.md#biome-qtcraft-tundra) (Fichte), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga) (Riesenfichte, Fichte), [Windige Hügel](biomes.md#biome-qtcraft-windy_hills) (Fichte), [Windige Kieshügel](biomes.md#biome-qtcraft-windy_gravel_hills) (Fichte), [Windige Waldhügel](biomes.md#biome-qtcraft-windy_wooded_hills) (Fichte)
 
 ### <a id="block-qtcraft-spruce_sign"></a>Fichtenschild
 
@@ -3265,7 +4174,7 @@ Auf Gras, Erde oder Schnee gepflanzt wächst er nach einer Weile zu einer Fichte
 
 **Droppt aus**
 
-[Fichtennadeln](#block-qtcraft-spruce_leaves) (8 %)
+[Fichtennadeln](#block-qtcraft-spruce_leaves) (5 %)
 
 ### <a id="block-qtcraft-spruce_log"></a>Fichtenstamm
 
@@ -3284,7 +4193,7 @@ Holz der Fichte. Ergibt je vier Bretter.
 | Axt macht daraus | [Entrindeter Fichtenstamm](#block-qtcraft-stripped_spruce_log) |
 | Klang | Holz |
 | Zustände | axis (y, x, z) |
-| Gruppen | [Beliebiger Stamm oder beliebiges Holz](tags.md#tag-qtcraft-logs) |
+| Gruppen | [Beliebiger Stamm oder beliebiges Holz](tags.md#tag-qtcraft-logs), [#snaps_goat_horn](tags.md#tag-qtcraft-snaps_goat_horn) |
 
 **Wird im Ofen zu**
 
@@ -3308,7 +4217,7 @@ Holz der Fichte. Ergibt je vier Bretter.
 
 **Kommt vor in**
 
-[Gebirge](biomes.md#biome-qtcraft-mountains) (Fichte), [Taiga](biomes.md#biome-qtcraft-taiga) (Riesenfichte, Fichte), [Tundra](biomes.md#biome-qtcraft-tundra) (Fichte), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga) (Riesenfichte, Fichte)
+[Fichtenhain](biomes.md#biome-qtcraft-spruce_grove) (Fichte), [Gebirge](biomes.md#biome-qtcraft-mountains) (Fichte), [Taiga](biomes.md#biome-qtcraft-taiga) (Riesenfichte, Fichte), [Tundra](biomes.md#biome-qtcraft-tundra) (Fichte), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga) (Riesenfichte, Fichte), [Windige Hügel](biomes.md#biome-qtcraft-windy_hills) (Fichte), [Windige Kieshügel](biomes.md#biome-qtcraft-windy_gravel_hills) (Fichte), [Windige Waldhügel](biomes.md#biome-qtcraft-windy_wooded_hills) (Fichte)
 
 ### <a id="block-qtcraft-spruce_door"></a>Fichtentür
 
@@ -3399,6 +4308,62 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 |---|---|---|---|
 | [Gelbes Glas](#block-qtcraft-yellow_stained_glass) | [Gelbes Glas](#block-qtcraft-yellow_stained_glass) | [Gelbes Glas](#block-qtcraft-yellow_stained_glass) | 16 × [Gelbe Glasscheibe](#block-qtcraft-yellow_stained_glass_pane) |
 | [Gelbes Glas](#block-qtcraft-yellow_stained_glass) | [Gelbes Glas](#block-qtcraft-yellow_stained_glass) | [Gelbes Glas](#block-qtcraft-yellow_stained_glass) |  |
+
+### <a id="block-qtcraft-yellow_candle"></a>Gelbe Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:yellow_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Gelbe Kerze](#block-qtcraft-yellow_candle) (amount: 1), [Gelbe Kerze](#block-qtcraft-yellow_candle) (2×, amount: 2), [Gelbe Kerze](#block-qtcraft-yellow_candle) (3×, amount: 3), [Gelbe Kerze](#block-qtcraft-yellow_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Gelber Farbstoff](items.md#item-qtcraft-yellow_dye) | [Gelbe Kerze](#block-qtcraft-yellow_candle) |
+
+**Droppt aus**
+
+[Kuchen mit gelber Kerze](#block-qtcraft-yellow_candle_cake)
+
+### <a id="block-qtcraft-yellow_shell_box"></a>Gelbe Schalenkiste
+
+Eine Schalenkiste in einer anderen Farbe: aus einer beliebigen Schalenkiste und einem Farbstoff gefertigt, gefüllt oder leer. Sie funktioniert wie jede Schalenkiste.
+
+| | |
+|---|---|
+| ID | `qtcraft:yellow_shell_box` |
+| Härte | 2 |
+| Abbauen mit der Hand | 3 s |
+| Beute | [Gelbe Schalenkiste](#block-qtcraft-yellow_shell_box) |
+| Lichtdämpfung | 0 von 15 |
+| Lager | 27 Felder |
+| Klang | Stein |
+| Gruppen | [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) | [Gelber Farbstoff](items.md#item-qtcraft-yellow_dye) | [Gelbe Schalenkiste](#block-qtcraft-yellow_shell_box) |
+
+**Wird verwendet für**
+
+[Blaue Schalenkiste](#block-qtcraft-blue_shell_box) (#shell_boxes), [Braune Schalenkiste](#block-qtcraft-brown_shell_box) (#shell_boxes), [Gelbe Schalenkiste](#block-qtcraft-yellow_shell_box) (#shell_boxes), [Graue Schalenkiste](#block-qtcraft-gray_shell_box) (#shell_boxes), [Grüne Schalenkiste](#block-qtcraft-green_shell_box) (#shell_boxes), [Hellblaue Schalenkiste](#block-qtcraft-light_blue_shell_box) (#shell_boxes), [Hellgraue Schalenkiste](#block-qtcraft-light_gray_shell_box) (#shell_boxes), [Hellgrüne Schalenkiste](#block-qtcraft-lime_shell_box) (#shell_boxes), [Magentafarbene Schalenkiste](#block-qtcraft-magenta_shell_box) (#shell_boxes), [Orangefarbene Schalenkiste](#block-qtcraft-orange_shell_box) (#shell_boxes), [Rosafarbene Schalenkiste](#block-qtcraft-pink_shell_box) (#shell_boxes), [Rote Schalenkiste](#block-qtcraft-red_shell_box) (#shell_boxes), [Schwarze Schalenkiste](#block-qtcraft-black_shell_box) (#shell_boxes), [Türkise Schalenkiste](#block-qtcraft-cyan_shell_box) (#shell_boxes), [Violette Schalenkiste](#block-qtcraft-purple_shell_box) (#shell_boxes), [Weiße Schalenkiste](#block-qtcraft-white_shell_box) (#shell_boxes)
 
 ### <a id="block-qtcraft-yellow_terracotta"></a>Gelbe Terrakotta
 
@@ -3788,6 +4753,44 @@ Sandstein mit Gesicht: der Kopf, den ein Sandgolem zurücklässt, wenn er im Was
 
 [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
 
+### <a id="block-qtcraft-chiseled_deepslate"></a>Gemeißelter Tiefenschiefer
+
+Zwei übereinander gelegte Bruchtiefenschieferstufen ergeben diesen verzierten Block.
+
+| | |
+|---|---|
+| ID | `qtcraft:chiseled_deepslate` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Gemeißelter Tiefenschiefer](#block-qtcraft-chiseled_deepslate) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Herstellung**
+
+*Handwerksraster*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschieferstufe](parts.md#block-qtcraft-cobbled_deepslate_slab) | [Gemeißelter Tiefenschiefer](#block-qtcraft-chiseled_deepslate) |
+| [Bruchtiefenschieferstufe](parts.md#block-qtcraft-cobbled_deepslate_slab) |  |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Gemeißelter Tiefenschiefer](#block-qtcraft-chiseled_deepslate) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
 ### <a id="block-qtcraft-cut_sandstone"></a>Geschnittener Sandstein
 
 In große, ebene Platten geschnittener Sandstein.
@@ -3909,6 +4912,28 @@ Im Ofen hart getrockneter Schlamm.
 
 [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
 
+### <a id="block-qtcraft-tinted_glass"></a>Getöntes Glas
+
+Glas, durch das man sieht, aber kein Licht dringt. Vier Amethystscherben um ein Glas ergeben zwei; es lässt sich selbst fallen.
+
+| | |
+|---|---|
+| ID | `qtcraft:tinted_glass` |
+| Härte | 0,3 |
+| Abbauen mit der Hand | 0,45 s |
+| Beute | [Getöntes Glas](#block-qtcraft-tinted_glass) |
+| Klang | Glas |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| · | [Amethystscherbe](items.md#item-qtcraft-amethyst_shard) | · | 2 × [Getöntes Glas](#block-qtcraft-tinted_glass) |
+| [Amethystscherbe](items.md#item-qtcraft-amethyst_shard) | [Glas](#block-qtcraft-glass) | [Amethystscherbe](items.md#item-qtcraft-amethyst_shard) |  |
+| · | [Amethystscherbe](items.md#item-qtcraft-amethyst_shard) | · |  |
+
 ### <a id="block-qtcraft-glass"></a>Glas
 
 Durchsichtiger Block aus Sand, im Ofen gebrannt.
@@ -3936,7 +4961,7 @@ Durchsichtiger Block aus Sand, im Ofen gebrannt.
 
 **Wird verwendet für**
 
-[Blaues Glas](#block-qtcraft-blue_stained_glass), [Braunes Glas](#block-qtcraft-brown_stained_glass), [Gelbes Glas](#block-qtcraft-yellow_stained_glass), [Glasflasche](items.md#item-qtcraft-glass_bottle), [Glasscheibe](#block-qtcraft-glass_pane), [Glühwürmchenglas](#block-qtcraft-firefly_glass), [Graues Glas](#block-qtcraft-gray_stained_glass), [Grünes Glas](#block-qtcraft-green_stained_glass), [Hellblaues Glas](#block-qtcraft-light_blue_stained_glass), [Hellgraues Glas](#block-qtcraft-light_gray_stained_glass), [Hellgrünes Glas](#block-qtcraft-lime_stained_glass), [Leuchtfeuer](#block-qtcraft-beacon), [Magentafarbenes Glas](#block-qtcraft-magenta_stained_glass), [Orangefarbenes Glas](#block-qtcraft-orange_stained_glass), [Rosafarbenes Glas](#block-qtcraft-pink_stained_glass), [Rotes Glas](#block-qtcraft-red_stained_glass), [Schwarzes Glas](#block-qtcraft-black_stained_glass), [Tageslichtsensor](#block-qtcraft-daylight_sensor), [Türkises Glas](#block-qtcraft-cyan_stained_glass), [Violettes Glas](#block-qtcraft-purple_stained_glass), [Weißes Glas](#block-qtcraft-white_stained_glass)
+[Blaues Glas](#block-qtcraft-blue_stained_glass), [Braunes Glas](#block-qtcraft-brown_stained_glass), [Gelbes Glas](#block-qtcraft-yellow_stained_glass), [Getöntes Glas](#block-qtcraft-tinted_glass), [Glasflasche](items.md#item-qtcraft-glass_bottle), [Glasscheibe](#block-qtcraft-glass_pane), [Glühwürmchenglas](#block-qtcraft-firefly_glass), [Graues Glas](#block-qtcraft-gray_stained_glass), [Grünes Glas](#block-qtcraft-green_stained_glass), [Hellblaues Glas](#block-qtcraft-light_blue_stained_glass), [Hellgraues Glas](#block-qtcraft-light_gray_stained_glass), [Hellgrünes Glas](#block-qtcraft-lime_stained_glass), [Leuchtfeuer](#block-qtcraft-beacon), [Magentafarbenes Glas](#block-qtcraft-magenta_stained_glass), [Orangefarbenes Glas](#block-qtcraft-orange_stained_glass), [Rosafarbenes Glas](#block-qtcraft-pink_stained_glass), [Rotes Glas](#block-qtcraft-red_stained_glass), [Schattenkristall](items.md#item-qtcraft-shade_crystal), [Schwarzes Glas](#block-qtcraft-black_stained_glass), [Tageslichtsensor](#block-qtcraft-daylight_sensor), [Türkises Glas](#block-qtcraft-cyan_stained_glass), [Violettes Glas](#block-qtcraft-purple_stained_glass), [Weißes Glas](#block-qtcraft-white_stained_glass)
 
 ### <a id="block-qtcraft-glass_pane"></a>Glasscheibe
 
@@ -4359,7 +5384,7 @@ Neun Goldbarren als Block; zurück ergibt er alle neun.
 
 ### <a id="block-qtcraft-gilded_blackstone"></a>Golddurchzogener Schwarzstein
 
-Schwarzstein mit Goldadern. Abgebaut lässt er sich selbst fallen.
+Schwarzstein mit Goldadern. Abgebaut gibt er mit 10 % Wahrscheinlichkeit zwei bis fünf Goldklumpen (mit Glück öfter), sonst sich selbst.
 
 | | |
 |---|---|
@@ -4368,7 +5393,7 @@ Schwarzstein mit Goldadern. Abgebaut lässt er sich selbst fallen.
 | Abbauen mit der Hand | 7,5 s |
 | Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
 | Abbauen mit dem besten Werkzeug | 0,19 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
-| Beute | [Golddurchzogener Schwarzstein](#block-qtcraft-gilded_blackstone) |
+| Beute | [Goldnugget](items.md#item-qtcraft-gold_nugget) (2–5×, 10 %), [Golddurchzogener Schwarzstein](#block-qtcraft-gilded_blackstone) (sonst) |
 | Beute ohne passendes Werkzeug | nichts |
 | Klang | Schwarzstein |
 
@@ -4397,7 +5422,26 @@ Tiefes Erz, das eine Spitzhacke der Stufe 3 oder besser braucht; lässt Rohgold 
 
 **Kommt vor in**
 
-[Golderz-Vorkommen](worldgen.md#ore-qtcraft-gold) (y 5–32)
+[Golderz-Vorkommen](worldgen.md#ore-qtcraft-gold_lower) (y 1–8), [Golderz-Vorkommen](worldgen.md#ore-qtcraft-gold_middle) (y 1–47)
+
+### <a id="block-qtcraft-granite"></a>Granit
+
+Rötlich gesprenkeltes Gestein. In den großen Kupferadern liegt es zwischen dem Erz.
+
+| | |
+|---|---|
+| ID | `qtcraft:granite` |
+| Härte | 1,5 |
+| Abbauen mit der Hand | 7,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,19 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Granit](#block-qtcraft-granite) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Stein |
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
 
 ### <a id="block-qtcraft-grass_block"></a>Grasblock
 
@@ -4421,7 +5465,7 @@ Mit Gras bewachsene Erde, die Oberfläche des meisten Landes.
 
 **Kommt vor in**
 
-[Birkenwald](biomes.md#biome-qtcraft-birch_forest) (Oberfläche), [Blumental](biomes.md#biome-qtcraft-flower_valley) (Oberfläche), [Dschungel](biomes.md#biome-qtcraft-jungle) (Oberfläche), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge) (Oberfläche), [Ebene](biomes.md#biome-qtcraft-plains) (Oberfläche), [Flussdelta](biomes.md#biome-qtcraft-delta) (Oberfläche), [Gebirge](biomes.md#biome-qtcraft-mountains) (Oberfläche), [Sumpf](biomes.md#biome-qtcraft-swamp) (Oberfläche), [Taiga](biomes.md#biome-qtcraft-taiga) (Oberfläche), [Üppiges Flussdelta](biomes.md#biome-qtcraft-lush_delta) (Oberfläche), [Wald](biomes.md#biome-qtcraft-forest) (Oberfläche), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe) (Oberfläche)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow) (Oberfläche), [Birkenwald](biomes.md#biome-qtcraft-birch_forest) (Oberfläche), [Blumental](biomes.md#biome-qtcraft-flower_valley) (Oberfläche), [Dschungel](biomes.md#biome-qtcraft-jungle) (Oberfläche), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge) (Oberfläche), [Ebene](biomes.md#biome-qtcraft-plains) (Oberfläche), [Fichtenhain](biomes.md#biome-qtcraft-spruce_grove) (Oberfläche), [Flussdelta](biomes.md#biome-qtcraft-delta) (Oberfläche), [Gebirge](biomes.md#biome-qtcraft-mountains) (Oberfläche), [Kirschhain](biomes.md#biome-qtcraft-cherry_grove) (Oberfläche), [Sumpf](biomes.md#biome-qtcraft-swamp) (Oberfläche), [Taiga](biomes.md#biome-qtcraft-taiga) (Oberfläche), [Üppiges Flussdelta](biomes.md#biome-qtcraft-lush_delta) (Oberfläche), [Wald](biomes.md#biome-qtcraft-forest) (Oberfläche), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe) (Oberfläche), [Windige Hügel](biomes.md#biome-qtcraft-windy_hills) (Oberfläche), [Windige Kieshügel](biomes.md#biome-qtcraft-windy_gravel_hills) (Oberfläche), [Windige Waldhügel](biomes.md#biome-qtcraft-windy_wooded_hills) (Oberfläche)
 
 **Wesen, die darauf erscheinen**
 
@@ -4483,6 +5527,62 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 |---|---|---|---|
 | [Graues Glas](#block-qtcraft-gray_stained_glass) | [Graues Glas](#block-qtcraft-gray_stained_glass) | [Graues Glas](#block-qtcraft-gray_stained_glass) | 16 × [Graue Glasscheibe](#block-qtcraft-gray_stained_glass_pane) |
 | [Graues Glas](#block-qtcraft-gray_stained_glass) | [Graues Glas](#block-qtcraft-gray_stained_glass) | [Graues Glas](#block-qtcraft-gray_stained_glass) |  |
+
+### <a id="block-qtcraft-gray_candle"></a>Graue Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:gray_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Graue Kerze](#block-qtcraft-gray_candle) (amount: 1), [Graue Kerze](#block-qtcraft-gray_candle) (2×, amount: 2), [Graue Kerze](#block-qtcraft-gray_candle) (3×, amount: 3), [Graue Kerze](#block-qtcraft-gray_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Grauer Farbstoff](items.md#item-qtcraft-gray_dye) | [Graue Kerze](#block-qtcraft-gray_candle) |
+
+**Droppt aus**
+
+[Kuchen mit grauer Kerze](#block-qtcraft-gray_candle_cake)
+
+### <a id="block-qtcraft-gray_shell_box"></a>Graue Schalenkiste
+
+Eine Schalenkiste in einer anderen Farbe: aus einer beliebigen Schalenkiste und einem Farbstoff gefertigt, gefüllt oder leer. Sie funktioniert wie jede Schalenkiste.
+
+| | |
+|---|---|
+| ID | `qtcraft:gray_shell_box` |
+| Härte | 2 |
+| Abbauen mit der Hand | 3 s |
+| Beute | [Graue Schalenkiste](#block-qtcraft-gray_shell_box) |
+| Lichtdämpfung | 0 von 15 |
+| Lager | 27 Felder |
+| Klang | Stein |
+| Gruppen | [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) | [Grauer Farbstoff](items.md#item-qtcraft-gray_dye) | [Graue Schalenkiste](#block-qtcraft-gray_shell_box) |
+
+**Wird verwendet für**
+
+[Blaue Schalenkiste](#block-qtcraft-blue_shell_box) (#shell_boxes), [Braune Schalenkiste](#block-qtcraft-brown_shell_box) (#shell_boxes), [Gelbe Schalenkiste](#block-qtcraft-yellow_shell_box) (#shell_boxes), [Graue Schalenkiste](#block-qtcraft-gray_shell_box) (#shell_boxes), [Grüne Schalenkiste](#block-qtcraft-green_shell_box) (#shell_boxes), [Hellblaue Schalenkiste](#block-qtcraft-light_blue_shell_box) (#shell_boxes), [Hellgraue Schalenkiste](#block-qtcraft-light_gray_shell_box) (#shell_boxes), [Hellgrüne Schalenkiste](#block-qtcraft-lime_shell_box) (#shell_boxes), [Magentafarbene Schalenkiste](#block-qtcraft-magenta_shell_box) (#shell_boxes), [Orangefarbene Schalenkiste](#block-qtcraft-orange_shell_box) (#shell_boxes), [Rosafarbene Schalenkiste](#block-qtcraft-pink_shell_box) (#shell_boxes), [Rote Schalenkiste](#block-qtcraft-red_shell_box) (#shell_boxes), [Schwarze Schalenkiste](#block-qtcraft-black_shell_box) (#shell_boxes), [Türkise Schalenkiste](#block-qtcraft-cyan_shell_box) (#shell_boxes), [Violette Schalenkiste](#block-qtcraft-purple_shell_box) (#shell_boxes), [Weiße Schalenkiste](#block-qtcraft-white_shell_box) (#shell_boxes)
 
 ### <a id="block-qtcraft-gray_terracotta"></a>Graue Terrakotta
 
@@ -4703,6 +5803,53 @@ Erde mit Kies vermischt: zwei Erde und zwei Kies ergeben vier. Gras wächst nie 
 
 [Goldschaufel](tools.md#item-qtcraft-golden_shovel) (Stufe 1), [Holzschaufel](tools.md#item-qtcraft-wooden_shovel) (Stufe 1), [Steinschaufel](tools.md#item-qtcraft-stone_shovel) (Stufe 2), [Eisenschaufel](tools.md#item-qtcraft-iron_shovel) (Stufe 3), [Diamantschaufel](tools.md#item-qtcraft-diamond_shovel) (Stufe 4), [Netheritschaufel](tools.md#item-qtcraft-netherite_shovel) (Stufe 5)
 
+### <a id="block-qtcraft-large_amethyst_bud"></a>Große Amethystknospe
+
+Die dritte Stufe auf einem knospenden Amethyst. Leuchtet; nur mit Behutsamkeit zu holen.
+
+| | |
+|---|---|
+| ID | `qtcraft:large_amethyst_bud` |
+| Härte | 1,5 |
+| Abbauen mit der Hand | 2,25 s |
+| Werkzeug | Spitzhacke (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,19 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | nichts |
+| Licht | 4 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | eine feste Fläche, an der es hängt |
+| Klang | Amethyst bud |
+| Zustände | facing (up, down, north, south, east, west) |
+
+**Schneller mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-big_dripleaf"></a>Großes Tropfblatt
+
+Ein Blatt zum Draufstehen, das nach einer halben Sekunde kippt und dich nach einer weiteren fallen lässt. Knochenmehl lässt es einen Block höher wachsen.
+
+| | |
+|---|---|
+| ID | `qtcraft:big_dripleaf` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Werkzeug | Axt (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,05 s: [Diamantaxt](tools.md#item-qtcraft-diamond_axe) |
+| Beute | [Großes Tropfblatt](#block-qtcraft-big_dripleaf) |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | steht nur auf: [Ton](#block-qtcraft-clay), [Moosblock](#block-qtcraft-moss_block), [Grasblock](#block-qtcraft-grass_block), [Erde](#block-qtcraft-dirt), [Wurzelerde](#block-qtcraft-rooted_dirt), [Schlamm](#block-qtcraft-mud), [Ackerboden](#block-qtcraft-farmland), [Stiel des großen Tropfblatts](#block-qtcraft-big_dripleaf_stem) |
+| Klang | Big dripleaf |
+| Zustände | facing (north, east, south, west); tilt (none, unstable, partial, full) |
+
+**Droppt aus**
+
+[Stiel des großen Tropfblatts](#block-qtcraft-big_dripleaf_stem)
+
+**Schneller mit**
+
+[Goldaxt](tools.md#item-qtcraft-golden_axe) (Stufe 1), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Stufe 1), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Stufe 2), [Eisenaxt](tools.md#item-qtcraft-iron_axe) (Stufe 3), [Diamantaxt](tools.md#item-qtcraft-diamond_axe) (Stufe 4), [Netheritaxt](tools.md#item-qtcraft-netherite_axe) (Stufe 5)
+
 ### <a id="block-qtcraft-bedrock"></a>Grundgestein
 
 Der unzerstörbare Boden der Welt.
@@ -4769,6 +5916,62 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 |---|---|---|---|
 | [Grünes Glas](#block-qtcraft-green_stained_glass) | [Grünes Glas](#block-qtcraft-green_stained_glass) | [Grünes Glas](#block-qtcraft-green_stained_glass) | 16 × [Grüne Glasscheibe](#block-qtcraft-green_stained_glass_pane) |
 | [Grünes Glas](#block-qtcraft-green_stained_glass) | [Grünes Glas](#block-qtcraft-green_stained_glass) | [Grünes Glas](#block-qtcraft-green_stained_glass) |  |
+
+### <a id="block-qtcraft-green_candle"></a>Grüne Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:green_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Grüne Kerze](#block-qtcraft-green_candle) (amount: 1), [Grüne Kerze](#block-qtcraft-green_candle) (2×, amount: 2), [Grüne Kerze](#block-qtcraft-green_candle) (3×, amount: 3), [Grüne Kerze](#block-qtcraft-green_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Grüner Farbstoff](items.md#item-qtcraft-green_dye) | [Grüne Kerze](#block-qtcraft-green_candle) |
+
+**Droppt aus**
+
+[Kuchen mit grüner Kerze](#block-qtcraft-green_candle_cake)
+
+### <a id="block-qtcraft-green_shell_box"></a>Grüne Schalenkiste
+
+Eine Schalenkiste in einer anderen Farbe: aus einer beliebigen Schalenkiste und einem Farbstoff gefertigt, gefüllt oder leer. Sie funktioniert wie jede Schalenkiste.
+
+| | |
+|---|---|
+| ID | `qtcraft:green_shell_box` |
+| Härte | 2 |
+| Abbauen mit der Hand | 3 s |
+| Beute | [Grüne Schalenkiste](#block-qtcraft-green_shell_box) |
+| Lichtdämpfung | 0 von 15 |
+| Lager | 27 Felder |
+| Klang | Stein |
+| Gruppen | [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) | [Grüner Farbstoff](items.md#item-qtcraft-green_dye) | [Grüne Schalenkiste](#block-qtcraft-green_shell_box) |
+
+**Wird verwendet für**
+
+[Blaue Schalenkiste](#block-qtcraft-blue_shell_box) (#shell_boxes), [Braune Schalenkiste](#block-qtcraft-brown_shell_box) (#shell_boxes), [Gelbe Schalenkiste](#block-qtcraft-yellow_shell_box) (#shell_boxes), [Graue Schalenkiste](#block-qtcraft-gray_shell_box) (#shell_boxes), [Grüne Schalenkiste](#block-qtcraft-green_shell_box) (#shell_boxes), [Hellblaue Schalenkiste](#block-qtcraft-light_blue_shell_box) (#shell_boxes), [Hellgraue Schalenkiste](#block-qtcraft-light_gray_shell_box) (#shell_boxes), [Hellgrüne Schalenkiste](#block-qtcraft-lime_shell_box) (#shell_boxes), [Magentafarbene Schalenkiste](#block-qtcraft-magenta_shell_box) (#shell_boxes), [Orangefarbene Schalenkiste](#block-qtcraft-orange_shell_box) (#shell_boxes), [Rosafarbene Schalenkiste](#block-qtcraft-pink_shell_box) (#shell_boxes), [Rote Schalenkiste](#block-qtcraft-red_shell_box) (#shell_boxes), [Schwarze Schalenkiste](#block-qtcraft-black_shell_box) (#shell_boxes), [Türkise Schalenkiste](#block-qtcraft-cyan_shell_box) (#shell_boxes), [Violette Schalenkiste](#block-qtcraft-purple_shell_box) (#shell_boxes), [Weiße Schalenkiste](#block-qtcraft-white_shell_box) (#shell_boxes)
 
 ### <a id="block-qtcraft-green_terracotta"></a>Grüne Terrakotta
 
@@ -4960,6 +6163,23 @@ Gefärbtes Glas; wie Glas zerbricht es ohne Drop.
 
 [Grüne Glasscheibe](#block-qtcraft-green_stained_glass_pane)
 
+### <a id="block-qtcraft-hanging_roots"></a>Hängende Wurzeln
+
+Wurzeln, die von Wurzelerde und Fels hängen.
+
+| | |
+|---|---|
+| ID | `qtcraft:hanging_roots` |
+| Härte | 0 |
+| Abbauen mit der Hand | 0,05 s |
+| Beute | nichts |
+| Lichtdämpfung | 0 von 15 |
+| Fest | nein |
+| Wird beim Bauen ersetzt | ja |
+| Braucht Halt | einen festen Block darüber |
+| Wird von Flüssigkeiten weggespült | ja |
+| Klang | Wurzeln und Sprossen |
+
 ### <a id="block-qtcraft-lever"></a>Hebel
 
 Schaltet ein Signal der Stärke 15 ein und aus. Er versorgt seine Nachbarn und den Block, an dem er hängt.
@@ -5042,6 +6262,62 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 |---|---|---|---|
 | [Hellblaues Glas](#block-qtcraft-light_blue_stained_glass) | [Hellblaues Glas](#block-qtcraft-light_blue_stained_glass) | [Hellblaues Glas](#block-qtcraft-light_blue_stained_glass) | 16 × [Hellblaue Glasscheibe](#block-qtcraft-light_blue_stained_glass_pane) |
 | [Hellblaues Glas](#block-qtcraft-light_blue_stained_glass) | [Hellblaues Glas](#block-qtcraft-light_blue_stained_glass) | [Hellblaues Glas](#block-qtcraft-light_blue_stained_glass) |  |
+
+### <a id="block-qtcraft-light_blue_candle"></a>Hellblaue Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:light_blue_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Hellblaue Kerze](#block-qtcraft-light_blue_candle) (amount: 1), [Hellblaue Kerze](#block-qtcraft-light_blue_candle) (2×, amount: 2), [Hellblaue Kerze](#block-qtcraft-light_blue_candle) (3×, amount: 3), [Hellblaue Kerze](#block-qtcraft-light_blue_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Hellblauer Farbstoff](items.md#item-qtcraft-light_blue_dye) | [Hellblaue Kerze](#block-qtcraft-light_blue_candle) |
+
+**Droppt aus**
+
+[Kuchen mit hellblauer Kerze](#block-qtcraft-light_blue_candle_cake)
+
+### <a id="block-qtcraft-light_blue_shell_box"></a>Hellblaue Schalenkiste
+
+Eine Schalenkiste in einer anderen Farbe: aus einer beliebigen Schalenkiste und einem Farbstoff gefertigt, gefüllt oder leer. Sie funktioniert wie jede Schalenkiste.
+
+| | |
+|---|---|
+| ID | `qtcraft:light_blue_shell_box` |
+| Härte | 2 |
+| Abbauen mit der Hand | 3 s |
+| Beute | [Hellblaue Schalenkiste](#block-qtcraft-light_blue_shell_box) |
+| Lichtdämpfung | 0 von 15 |
+| Lager | 27 Felder |
+| Klang | Stein |
+| Gruppen | [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) | [Hellblauer Farbstoff](items.md#item-qtcraft-light_blue_dye) | [Hellblaue Schalenkiste](#block-qtcraft-light_blue_shell_box) |
+
+**Wird verwendet für**
+
+[Blaue Schalenkiste](#block-qtcraft-blue_shell_box) (#shell_boxes), [Braune Schalenkiste](#block-qtcraft-brown_shell_box) (#shell_boxes), [Gelbe Schalenkiste](#block-qtcraft-yellow_shell_box) (#shell_boxes), [Graue Schalenkiste](#block-qtcraft-gray_shell_box) (#shell_boxes), [Grüne Schalenkiste](#block-qtcraft-green_shell_box) (#shell_boxes), [Hellblaue Schalenkiste](#block-qtcraft-light_blue_shell_box) (#shell_boxes), [Hellgraue Schalenkiste](#block-qtcraft-light_gray_shell_box) (#shell_boxes), [Hellgrüne Schalenkiste](#block-qtcraft-lime_shell_box) (#shell_boxes), [Magentafarbene Schalenkiste](#block-qtcraft-magenta_shell_box) (#shell_boxes), [Orangefarbene Schalenkiste](#block-qtcraft-orange_shell_box) (#shell_boxes), [Rosafarbene Schalenkiste](#block-qtcraft-pink_shell_box) (#shell_boxes), [Rote Schalenkiste](#block-qtcraft-red_shell_box) (#shell_boxes), [Schwarze Schalenkiste](#block-qtcraft-black_shell_box) (#shell_boxes), [Türkise Schalenkiste](#block-qtcraft-cyan_shell_box) (#shell_boxes), [Violette Schalenkiste](#block-qtcraft-purple_shell_box) (#shell_boxes), [Weiße Schalenkiste](#block-qtcraft-white_shell_box) (#shell_boxes)
 
 ### <a id="block-qtcraft-light_blue_terracotta"></a>Hellblaue Terrakotta
 
@@ -5290,6 +6566,62 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 | [Hellgraues Glas](#block-qtcraft-light_gray_stained_glass) | [Hellgraues Glas](#block-qtcraft-light_gray_stained_glass) | [Hellgraues Glas](#block-qtcraft-light_gray_stained_glass) | 16 × [Hellgraue Glasscheibe](#block-qtcraft-light_gray_stained_glass_pane) |
 | [Hellgraues Glas](#block-qtcraft-light_gray_stained_glass) | [Hellgraues Glas](#block-qtcraft-light_gray_stained_glass) | [Hellgraues Glas](#block-qtcraft-light_gray_stained_glass) |  |
 
+### <a id="block-qtcraft-light_gray_candle"></a>Hellgraue Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:light_gray_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Hellgraue Kerze](#block-qtcraft-light_gray_candle) (amount: 1), [Hellgraue Kerze](#block-qtcraft-light_gray_candle) (2×, amount: 2), [Hellgraue Kerze](#block-qtcraft-light_gray_candle) (3×, amount: 3), [Hellgraue Kerze](#block-qtcraft-light_gray_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Hellgrauer Farbstoff](items.md#item-qtcraft-light_gray_dye) | [Hellgraue Kerze](#block-qtcraft-light_gray_candle) |
+
+**Droppt aus**
+
+[Kuchen mit hellgrauer Kerze](#block-qtcraft-light_gray_candle_cake)
+
+### <a id="block-qtcraft-light_gray_shell_box"></a>Hellgraue Schalenkiste
+
+Eine Schalenkiste in einer anderen Farbe: aus einer beliebigen Schalenkiste und einem Farbstoff gefertigt, gefüllt oder leer. Sie funktioniert wie jede Schalenkiste.
+
+| | |
+|---|---|
+| ID | `qtcraft:light_gray_shell_box` |
+| Härte | 2 |
+| Abbauen mit der Hand | 3 s |
+| Beute | [Hellgraue Schalenkiste](#block-qtcraft-light_gray_shell_box) |
+| Lichtdämpfung | 0 von 15 |
+| Lager | 27 Felder |
+| Klang | Stein |
+| Gruppen | [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) | [Hellgrauer Farbstoff](items.md#item-qtcraft-light_gray_dye) | [Hellgraue Schalenkiste](#block-qtcraft-light_gray_shell_box) |
+
+**Wird verwendet für**
+
+[Blaue Schalenkiste](#block-qtcraft-blue_shell_box) (#shell_boxes), [Braune Schalenkiste](#block-qtcraft-brown_shell_box) (#shell_boxes), [Gelbe Schalenkiste](#block-qtcraft-yellow_shell_box) (#shell_boxes), [Graue Schalenkiste](#block-qtcraft-gray_shell_box) (#shell_boxes), [Grüne Schalenkiste](#block-qtcraft-green_shell_box) (#shell_boxes), [Hellblaue Schalenkiste](#block-qtcraft-light_blue_shell_box) (#shell_boxes), [Hellgraue Schalenkiste](#block-qtcraft-light_gray_shell_box) (#shell_boxes), [Hellgrüne Schalenkiste](#block-qtcraft-lime_shell_box) (#shell_boxes), [Magentafarbene Schalenkiste](#block-qtcraft-magenta_shell_box) (#shell_boxes), [Orangefarbene Schalenkiste](#block-qtcraft-orange_shell_box) (#shell_boxes), [Rosafarbene Schalenkiste](#block-qtcraft-pink_shell_box) (#shell_boxes), [Rote Schalenkiste](#block-qtcraft-red_shell_box) (#shell_boxes), [Schwarze Schalenkiste](#block-qtcraft-black_shell_box) (#shell_boxes), [Türkise Schalenkiste](#block-qtcraft-cyan_shell_box) (#shell_boxes), [Violette Schalenkiste](#block-qtcraft-purple_shell_box) (#shell_boxes), [Weiße Schalenkiste](#block-qtcraft-white_shell_box) (#shell_boxes)
+
 ### <a id="block-qtcraft-light_gray_terracotta"></a>Hellgraue Terrakotta
 
 Gefärbte Terrakotta in erdigen Tönen.
@@ -5537,6 +6869,62 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 | [Hellgrünes Glas](#block-qtcraft-lime_stained_glass) | [Hellgrünes Glas](#block-qtcraft-lime_stained_glass) | [Hellgrünes Glas](#block-qtcraft-lime_stained_glass) | 16 × [Hellgrüne Glasscheibe](#block-qtcraft-lime_stained_glass_pane) |
 | [Hellgrünes Glas](#block-qtcraft-lime_stained_glass) | [Hellgrünes Glas](#block-qtcraft-lime_stained_glass) | [Hellgrünes Glas](#block-qtcraft-lime_stained_glass) |  |
 
+### <a id="block-qtcraft-lime_candle"></a>Hellgrüne Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:lime_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Hellgrüne Kerze](#block-qtcraft-lime_candle) (amount: 1), [Hellgrüne Kerze](#block-qtcraft-lime_candle) (2×, amount: 2), [Hellgrüne Kerze](#block-qtcraft-lime_candle) (3×, amount: 3), [Hellgrüne Kerze](#block-qtcraft-lime_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Hellgrüner Farbstoff](items.md#item-qtcraft-lime_dye) | [Hellgrüne Kerze](#block-qtcraft-lime_candle) |
+
+**Droppt aus**
+
+[Kuchen mit hellgrüner Kerze](#block-qtcraft-lime_candle_cake)
+
+### <a id="block-qtcraft-lime_shell_box"></a>Hellgrüne Schalenkiste
+
+Eine Schalenkiste in einer anderen Farbe: aus einer beliebigen Schalenkiste und einem Farbstoff gefertigt, gefüllt oder leer. Sie funktioniert wie jede Schalenkiste.
+
+| | |
+|---|---|
+| ID | `qtcraft:lime_shell_box` |
+| Härte | 2 |
+| Abbauen mit der Hand | 3 s |
+| Beute | [Hellgrüne Schalenkiste](#block-qtcraft-lime_shell_box) |
+| Lichtdämpfung | 0 von 15 |
+| Lager | 27 Felder |
+| Klang | Stein |
+| Gruppen | [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) | [Hellgrüner Farbstoff](items.md#item-qtcraft-lime_dye) | [Hellgrüne Schalenkiste](#block-qtcraft-lime_shell_box) |
+
+**Wird verwendet für**
+
+[Blaue Schalenkiste](#block-qtcraft-blue_shell_box) (#shell_boxes), [Braune Schalenkiste](#block-qtcraft-brown_shell_box) (#shell_boxes), [Gelbe Schalenkiste](#block-qtcraft-yellow_shell_box) (#shell_boxes), [Graue Schalenkiste](#block-qtcraft-gray_shell_box) (#shell_boxes), [Grüne Schalenkiste](#block-qtcraft-green_shell_box) (#shell_boxes), [Hellblaue Schalenkiste](#block-qtcraft-light_blue_shell_box) (#shell_boxes), [Hellgraue Schalenkiste](#block-qtcraft-light_gray_shell_box) (#shell_boxes), [Hellgrüne Schalenkiste](#block-qtcraft-lime_shell_box) (#shell_boxes), [Magentafarbene Schalenkiste](#block-qtcraft-magenta_shell_box) (#shell_boxes), [Orangefarbene Schalenkiste](#block-qtcraft-orange_shell_box) (#shell_boxes), [Rosafarbene Schalenkiste](#block-qtcraft-pink_shell_box) (#shell_boxes), [Rote Schalenkiste](#block-qtcraft-red_shell_box) (#shell_boxes), [Schwarze Schalenkiste](#block-qtcraft-black_shell_box) (#shell_boxes), [Türkise Schalenkiste](#block-qtcraft-cyan_shell_box) (#shell_boxes), [Violette Schalenkiste](#block-qtcraft-purple_shell_box) (#shell_boxes), [Weiße Schalenkiste](#block-qtcraft-white_shell_box) (#shell_boxes)
+
 ### <a id="block-qtcraft-lime_terracotta"></a>Hellgrüne Terrakotta
 
 Gefärbte Terrakotta in erdigen Tönen.
@@ -5740,14 +7128,100 @@ Bedeckt Wiesen; man kann direkt hineinbauen.
 | Lichtdämpfung | 0 von 15 |
 | Fest | nein |
 | Wird beim Bauen ersetzt | ja |
-| Braucht Halt | steht nur auf: [Grasblock](#block-qtcraft-grass_block), [Erde](#block-qtcraft-dirt), [Schlamm](#block-qtcraft-mud) |
+| Braucht Halt | steht nur auf: [Grasblock](#block-qtcraft-grass_block), [Erde](#block-qtcraft-dirt), [Schlamm](#block-qtcraft-mud), [Moosblock](#block-qtcraft-moss_block), [Wurzelerde](#block-qtcraft-rooted_dirt) |
 | Wird von Flüssigkeiten weggespült | ja |
 | Brennbar | fängt Feuer 60, brennt ab 100 (0 bis 100) |
 | Klang | Gras und Pflanzen |
 
 **Kommt vor in**
 
-[Birkenwald](biomes.md#biome-qtcraft-birch_forest) (Gräser), [Blumental](biomes.md#biome-qtcraft-flower_valley) (Gräser), [Dschungel](biomes.md#biome-qtcraft-jungle) (Gräser), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge) (Gräser), [Ebene](biomes.md#biome-qtcraft-plains) (Gräser), [Flussdelta](biomes.md#biome-qtcraft-delta) (Gräser), [Gebirge](biomes.md#biome-qtcraft-mountains) (Gräser), [Sumpf](biomes.md#biome-qtcraft-swamp) (Gräser), [Taiga](biomes.md#biome-qtcraft-taiga) (Gräser), [Üppiges Flussdelta](biomes.md#biome-qtcraft-lush_delta) (Gräser), [Wald](biomes.md#biome-qtcraft-forest) (Gräser), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe) (Gräser)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow) (Gräser), [Birkenwald](biomes.md#biome-qtcraft-birch_forest) (Gräser), [Blumental](biomes.md#biome-qtcraft-flower_valley) (Gräser), [Dschungel](biomes.md#biome-qtcraft-jungle) (Gräser), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge) (Gräser), [Ebene](biomes.md#biome-qtcraft-plains) (Gräser), [Flussdelta](biomes.md#biome-qtcraft-delta) (Gräser), [Gebirge](biomes.md#biome-qtcraft-mountains) (Gräser), [Kirschhain](biomes.md#biome-qtcraft-cherry_grove) (Gräser), [Sumpf](biomes.md#biome-qtcraft-swamp) (Gräser), [Taiga](biomes.md#biome-qtcraft-taiga) (Gräser), [Üppiges Flussdelta](biomes.md#biome-qtcraft-lush_delta) (Gräser), [Wald](biomes.md#biome-qtcraft-forest) (Gräser), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe) (Gräser), [Windige Hügel](biomes.md#biome-qtcraft-windy_hills) (Gräser), [Windige Kieshügel](biomes.md#biome-qtcraft-windy_gravel_hills) (Gräser), [Windige Waldhügel](biomes.md#biome-qtcraft-windy_wooded_hills) (Gräser)
+
+### <a id="block-qtcraft-cave_vines"></a>Höhlenranken
+
+Hängt von Decken und wächst nach unten; du kannst daran klettern. Knochenmehl lässt sie Leuchtbeeren tragen.
+
+| | |
+|---|---|
+| ID | `qtcraft:cave_vines` |
+| Härte | 0 |
+| Abbauen mit der Hand | 0,05 s |
+| Beute | nichts |
+| Lichtdämpfung | 0 von 15 |
+| Fest | nein |
+| Braucht Halt | steht nur auf: [Höhlenranken mit Leuchtbeeren](#block-qtcraft-cave_vines_lit) |
+| Wächst von selbst | bis 26 Blöcke hoch, etwa alle 30 min ein Block |
+| Wird von Flüssigkeiten weggespült | ja |
+| Kletterbar | ja |
+| Klang | Cave vines |
+
+### <a id="block-qtcraft-cave_vines_lit"></a>Höhlenranken mit Leuchtbeeren
+
+Eine Höhlenranke mit Leuchtbeeren, Licht 14. Benutze sie, um die Beeren zu pflücken.
+
+| | |
+|---|---|
+| ID | `qtcraft:cave_vines_lit` |
+| Härte | 0 |
+| Abbauen mit der Hand | 0,05 s |
+| Beute | [Leuchtbeeren](food.md#item-qtcraft-glow_berries) |
+| Licht | 14 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Fest | nein |
+| Braucht Halt | steht nur auf: [Höhlenranken](#block-qtcraft-cave_vines) |
+| Wächst von selbst | bis 26 Blöcke hoch, etwa alle 30 min ein Block |
+| Wird von Flüssigkeiten weggespült | ja |
+| Kletterbar | ja |
+| Klang | Cave vines |
+
+### <a id="block-qtcraft-honey_block"></a>Honigblock
+
+Zu einem Block gepresster Honig. Er bremst dich, mildert Stürze und lässt dich an seinen Seiten hinabrutschen; Kolben nehmen die Blöcke an ihm mit, aber keinen Schleim.
+
+| | |
+|---|---|
+| ID | `qtcraft:honey_block` |
+| Härte | 0 |
+| Abbauen mit der Hand | 0,05 s |
+| Beute | [Honigblock](#block-qtcraft-honey_block) |
+| Lichtdämpfung | 0 von 15 |
+| Gehtempo darauf | 40 % |
+| Sprungkraft darauf | 50 % |
+| Klang | Honey |
+
+**Herstellung**
+
+*Handwerksraster*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Honigflasche](food.md#item-qtcraft-honey_bottle) | [Honigflasche](food.md#item-qtcraft-honey_bottle) | [Honigblock](#block-qtcraft-honey_block) |
+| [Honigflasche](food.md#item-qtcraft-honey_bottle) | [Honigflasche](food.md#item-qtcraft-honey_bottle) |  |
+
+**Wird verwendet für**
+
+[Honigflasche](food.md#item-qtcraft-honey_bottle)
+
+### <a id="block-qtcraft-honeycomb_block"></a>Honigwabenblock
+
+Vier zu einem Block gepresste Honigwaben zum Bauen.
+
+| | |
+|---|---|
+| ID | `qtcraft:honeycomb_block` |
+| Härte | 0,6 |
+| Abbauen mit der Hand | 0,9 s |
+| Beute | [Honigwabenblock](#block-qtcraft-honeycomb_block) |
+| Klang | Wolle |
+
+**Herstellung**
+
+*Handwerksraster*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Honigwabe](items.md#item-qtcraft-honeycomb) | [Honigwabe](items.md#item-qtcraft-honeycomb) | [Honigwabenblock](#block-qtcraft-honeycomb_block) |
+| [Honigwabe](items.md#item-qtcraft-honeycomb) | [Honigwabe](items.md#item-qtcraft-honeycomb) |  |
 
 ### <a id="block-qtcraft-cactus"></a>Kaktus
 
@@ -5848,7 +7322,7 @@ Bauholz des Nethers; alle Bretter passen in Rezepte, die Bretter verlangen. Es b
 
 **Wird verwendet für**
 
-[Bett](#block-qtcraft-bed) (Beliebige Bretter), [Blaues Bett](#block-qtcraft-blue_bed) (Beliebige Bretter), [Braunes Bett](#block-qtcraft-brown_bed) (Beliebige Bretter), [Bücherregal](#block-qtcraft-bookshelf) (Beliebige Bretter), [Fass](#block-qtcraft-barrel) (Beliebige Bretter), [Gelbes Bett](#block-qtcraft-yellow_bed) (Beliebige Bretter), [Graues Bett](#block-qtcraft-gray_bed) (Beliebige Bretter), [Grünes Bett](#block-qtcraft-green_bed) (Beliebige Bretter), [Hellblaues Bett](#block-qtcraft-light_blue_bed) (Beliebige Bretter), [Hellgraues Bett](#block-qtcraft-light_gray_bed) (Beliebige Bretter), [Hellgrünes Bett](#block-qtcraft-lime_bed) (Beliebige Bretter), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Beliebige Bretter), [Holzhacke](tools.md#item-qtcraft-wooden_hoe) (Beliebige Bretter), [Holzschaufel](tools.md#item-qtcraft-wooden_shovel) (Beliebige Bretter), [Holzschwert](tools.md#item-qtcraft-wooden_sword) (Beliebige Bretter), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Beliebige Bretter), [Karmesinfalltür](#block-qtcraft-crimson_trapdoor), [Karmesinholzdruckplatte](parts.md#block-qtcraft-crimson_pressure_plate), [Karmesinholzknopf](parts.md#block-qtcraft-crimson_button), [Karmesinschild](#block-qtcraft-crimson_sign), [Karmesinstufe](parts.md#block-qtcraft-crimson_slab), [Karmesintreppe](parts.md#block-qtcraft-crimson_stairs), [Karmesintür](#block-qtcraft-crimson_door), [Karmesinzaun](parts.md#block-qtcraft-crimson_fence), [Karmesinzauntor](parts.md#block-qtcraft-crimson_fence_gate), [Komposter](#block-qtcraft-composter) (Beliebige Bretter), [Magentafarbenes Bett](#block-qtcraft-magenta_bed) (Beliebige Bretter), [Notenblock](#block-qtcraft-note_block) (Beliebige Bretter), [Orangefarbenes Bett](#block-qtcraft-orange_bed) (Beliebige Bretter), [Rosafarbenes Bett](#block-qtcraft-pink_bed) (Beliebige Bretter), [Schmiedetisch](#block-qtcraft-smithing_table) (Beliebige Bretter), [Schüssel](items.md#item-qtcraft-bowl) (Beliebige Bretter), [Schwarzes Bett](#block-qtcraft-black_bed) (Beliebige Bretter), [Signalkolben](#block-qtcraft-signal_piston) (Beliebige Bretter), [Stock](items.md#item-qtcraft-stick) (Beliebige Bretter), [Stolperdrahthaken](#block-qtcraft-tripwire_hook) (Beliebige Bretter), [Truhe](#block-qtcraft-chest) (Beliebige Bretter), [Türkises Bett](#block-qtcraft-cyan_bed) (Beliebige Bretter), [Violettes Bett](#block-qtcraft-purple_bed) (Beliebige Bretter), [Weißes Bett](#block-qtcraft-white_bed) (Beliebige Bretter), [Werkbank](#block-qtcraft-crafting_table) (Beliebige Bretter)
+[Bett](#block-qtcraft-bed) (Beliebige Bretter), [Bienenstock](#block-qtcraft-beehive) (Beliebige Bretter), [Blaues Bett](#block-qtcraft-blue_bed) (Beliebige Bretter), [Braunes Bett](#block-qtcraft-brown_bed) (Beliebige Bretter), [Bücherregal](#block-qtcraft-bookshelf) (Beliebige Bretter), [Fass](#block-qtcraft-barrel) (Beliebige Bretter), [Gelbes Bett](#block-qtcraft-yellow_bed) (Beliebige Bretter), [Graues Bett](#block-qtcraft-gray_bed) (Beliebige Bretter), [Grünes Bett](#block-qtcraft-green_bed) (Beliebige Bretter), [Hellblaues Bett](#block-qtcraft-light_blue_bed) (Beliebige Bretter), [Hellgraues Bett](#block-qtcraft-light_gray_bed) (Beliebige Bretter), [Hellgrünes Bett](#block-qtcraft-lime_bed) (Beliebige Bretter), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Beliebige Bretter), [Holzhacke](tools.md#item-qtcraft-wooden_hoe) (Beliebige Bretter), [Holzschaufel](tools.md#item-qtcraft-wooden_shovel) (Beliebige Bretter), [Holzschwert](tools.md#item-qtcraft-wooden_sword) (Beliebige Bretter), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Beliebige Bretter), [Karmesinfalltür](#block-qtcraft-crimson_trapdoor), [Karmesinholzdruckplatte](parts.md#block-qtcraft-crimson_pressure_plate), [Karmesinholzknopf](parts.md#block-qtcraft-crimson_button), [Karmesinschild](#block-qtcraft-crimson_sign), [Karmesinstufe](parts.md#block-qtcraft-crimson_slab), [Karmesintreppe](parts.md#block-qtcraft-crimson_stairs), [Karmesintür](#block-qtcraft-crimson_door), [Karmesinzaun](parts.md#block-qtcraft-crimson_fence), [Karmesinzauntor](parts.md#block-qtcraft-crimson_fence_gate), [Komposter](#block-qtcraft-composter) (Beliebige Bretter), [Magentafarbenes Bett](#block-qtcraft-magenta_bed) (Beliebige Bretter), [Notenblock](#block-qtcraft-note_block) (Beliebige Bretter), [Orangefarbenes Bett](#block-qtcraft-orange_bed) (Beliebige Bretter), [Rosafarbenes Bett](#block-qtcraft-pink_bed) (Beliebige Bretter), [Schleifstein](#block-qtcraft-grindstone) (Beliebige Bretter), [Schmiedetisch](#block-qtcraft-smithing_table) (Beliebige Bretter), [Schüssel](items.md#item-qtcraft-bowl) (Beliebige Bretter), [Schwarzes Bett](#block-qtcraft-black_bed) (Beliebige Bretter), [Signalkolben](#block-qtcraft-signal_piston) (Beliebige Bretter), [Stock](items.md#item-qtcraft-stick) (Beliebige Bretter), [Stolperdrahthaken](#block-qtcraft-tripwire_hook) (Beliebige Bretter), [Truhe](#block-qtcraft-chest) (Beliebige Bretter), [Türkises Bett](#block-qtcraft-cyan_bed) (Beliebige Bretter), [Violettes Bett](#block-qtcraft-purple_bed) (Beliebige Bretter), [Weißes Bett](#block-qtcraft-white_bed) (Beliebige Bretter), [Werkbank](#block-qtcraft-crafting_table) (Beliebige Bretter)
 
 **Schneller mit**
 
@@ -6056,14 +7530,14 @@ Niedriger Bewuchs auf den Böden der Netherwälder.
 
 ### <a id="block-qtcraft-carrot_crop"></a>Karottenpflanze
 
-Wächst aus einer Karotte auf Ackerboden in vier Stufen. Reife Pflanzen geben zwei bis vier Karotten.
+Wächst aus einer Karotte auf Ackerboden in vier Stufen. Reife Pflanzen geben zwei bis fünf Karotten.
 
 | | |
 |---|---|
 | ID | `qtcraft:carrot_crop` |
 | Härte | 0 |
 | Abbauen mit der Hand | 0,05 s |
-| Beute | [Karotte](food.md#item-qtcraft-carrot) (solange unreif), [Karotte](food.md#item-qtcraft-carrot) (2×, wenn reif), [Karotte](food.md#item-qtcraft-carrot) (50 %, wenn reif), [Karotte](food.md#item-qtcraft-carrot) (50 %, wenn reif) |
+| Beute | [Karotte](food.md#item-qtcraft-carrot) (solange unreif), [Karotte](food.md#item-qtcraft-carrot) (2–5×, wenn reif) |
 | Lichtdämpfung | 0 von 15 |
 | Fest | nein |
 | Braucht Halt | steht nur auf: [Ackerboden](#block-qtcraft-farmland) |
@@ -6076,14 +7550,14 @@ Wächst aus einer Karotte auf Ackerboden in vier Stufen. Reife Pflanzen geben zw
 
 ### <a id="block-qtcraft-potato_crop"></a>Kartoffelpflanze
 
-Wächst aus einer Kartoffel auf Ackerboden in vier Stufen. Reife Pflanzen geben zwei bis vier Kartoffeln.
+Wächst aus einer Kartoffel auf Ackerboden in vier Stufen. Reife Pflanzen geben zwei bis fünf Kartoffeln.
 
 | | |
 |---|---|
 | ID | `qtcraft:potato_crop` |
 | Härte | 0 |
 | Abbauen mit der Hand | 0,05 s |
-| Beute | [Kartoffel](food.md#item-qtcraft-potato) (solange unreif), [Kartoffel](food.md#item-qtcraft-potato) (2×, wenn reif), [Kartoffel](food.md#item-qtcraft-potato) (50 %, wenn reif), [Kartoffel](food.md#item-qtcraft-potato) (50 %, wenn reif) |
+| Beute | [Kartoffel](food.md#item-qtcraft-potato) (solange unreif), [Kartoffel](food.md#item-qtcraft-potato) (2–5×, wenn reif) |
 | Lichtdämpfung | 0 von 15 |
 | Fest | nein |
 | Braucht Halt | steht nur auf: [Ackerboden](#block-qtcraft-farmland) |
@@ -6093,6 +7567,40 @@ Wächst aus einer Kartoffel auf Ackerboden in vier Stufen. Reife Pflanzen geben 
 | Fallengelassene Saat pflanzt sich auf Ackerboden | 90 % |
 | Klang | Gras und Pflanzen |
 | Zustände | age (0, 1, 2, 3) |
+
+### <a id="block-qtcraft-candle"></a>Kerze
+
+Bis zu vier Kerzen stehen an einem Platz: setze weitere darauf. Feuerzeug, Feuerkugel, ein Signalspender mit Feuerzeug oder ein brennender Pfeil zünden sie an, jede brennende Kerze gibt Lichtstufe 3 (bis zu 12 für vier); ein Rechtsklick mit leerer Hand löscht sie. Aus einem Faden über einer Honigwabe, mit Farbstoff gefärbt. Eine Kerze auf einem ganzen Kuchen ergibt einen Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Kerze](#block-qtcraft-candle) (amount: 1), [Kerze](#block-qtcraft-candle) (2×, amount: 2), [Kerze](#block-qtcraft-candle) (3×, amount: 3), [Kerze](#block-qtcraft-candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster*
+
+| 1 | → |
+|---|---|
+| [Faden](items.md#item-qtcraft-string) | [Kerze](#block-qtcraft-candle) |
+| [Honigwabe](items.md#item-qtcraft-honeycomb) |  |
+
+**Wird verwendet für**
+
+[Blaue Kerze](#block-qtcraft-blue_candle), [Braune Kerze](#block-qtcraft-brown_candle), [Gelbe Kerze](#block-qtcraft-yellow_candle), [Graue Kerze](#block-qtcraft-gray_candle), [Grüne Kerze](#block-qtcraft-green_candle), [Hellblaue Kerze](#block-qtcraft-light_blue_candle), [Hellgraue Kerze](#block-qtcraft-light_gray_candle), [Hellgrüne Kerze](#block-qtcraft-lime_candle), [Magentafarbene Kerze](#block-qtcraft-magenta_candle), [Orangefarbene Kerze](#block-qtcraft-orange_candle), [Rosafarbene Kerze](#block-qtcraft-pink_candle), [Rote Kerze](#block-qtcraft-red_candle), [Schwarze Kerze](#block-qtcraft-black_candle), [Türkise Kerze](#block-qtcraft-cyan_candle), [Violette Kerze](#block-qtcraft-purple_candle), [Weiße Kerze](#block-qtcraft-white_candle)
+
+**Droppt aus**
+
+[Kuchen mit Kerze](#block-qtcraft-candle_cake)
 
 ### <a id="block-qtcraft-cauldron"></a>Kessel
 
@@ -6119,6 +7627,10 @@ Ein eiserner Topf auf kurzen Beinen, wie Hexen ihn in ihren Hütten haben. Vorer
 | [Eisenbarren](items.md#item-qtcraft-iron_ingot) | · | [Eisenbarren](items.md#item-qtcraft-iron_ingot) | [Kessel](#block-qtcraft-cauldron) |
 | [Eisenbarren](items.md#item-qtcraft-iron_ingot) | · | [Eisenbarren](items.md#item-qtcraft-iron_ingot) |  |
 | [Eisenbarren](items.md#item-qtcraft-iron_ingot) | [Eisenbarren](items.md#item-qtcraft-iron_ingot) | [Eisenbarren](items.md#item-qtcraft-iron_ingot) |  |
+
+**Droppt aus**
+
+[Lavakessel](#block-qtcraft-lava_cauldron), [Pulverschneekessel](#block-qtcraft-powder_snow_cauldron)
 
 **Schneller mit**
 
@@ -6157,7 +7669,7 @@ Eine Eisenkette, die entlang der Fläche verläuft, auf die du sie setzt: aufrec
 
 ### <a id="block-qtcraft-gravel"></a>Kies
 
-Lose Steine, die fallen, wenn nichts sie hält. Ab und zu fällt dabei auch ein Feuerstein heraus.
+Lose Steine, die fallen, wenn nichts sie hält. Abgebaut lässt er sich selbst fallen, ab und zu stattdessen einen Feuerstein (mit Glück III immer).
 
 | | |
 |---|---|
@@ -6166,7 +7678,7 @@ Lose Steine, die fallen, wenn nichts sie hält. Ab und zu fällt dabei auch ein 
 | Abbauen mit der Hand | 0,9 s |
 | Werkzeug | Schaufel (schneller, nicht nötig) |
 | Abbauen mit dem besten Werkzeug | 0,08 s: [Goldschaufel](tools.md#item-qtcraft-golden_shovel) |
-| Beute | [Kies](#block-qtcraft-gravel), [Feuerstein](items.md#item-qtcraft-flint) (10 %) |
+| Beute | [Feuerstein](items.md#item-qtcraft-flint) (10 %), [Kies](#block-qtcraft-gravel) (sonst) |
 | Fällt ohne Stütze | ja |
 | Klang | Kies |
 
@@ -6180,7 +7692,297 @@ Lose Steine, die fallen, wenn nichts sie hält. Ab und zu fällt dabei auch ein 
 
 **Kommt vor in**
 
-[Gebirge](biomes.md#biome-qtcraft-mountains) (Unter Wasser, Strände), [Gefrorenes Flussdelta](biomes.md#biome-qtcraft-frozen_delta) (Oberfläche, Unter der Oberfläche, Unter Wasser, Strände), [Kies-Vorkommen](worldgen.md#ore-qtcraft-gravel_pocket) (y 5–100), [Taiga](biomes.md#biome-qtcraft-taiga) (Unter Wasser, Strände), [Tundra](biomes.md#biome-qtcraft-tundra) (Unter Wasser), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga) (Unter Wasser, Strände), [Zugefrorener Fluss](biomes.md#biome-qtcraft-frozen_river) (Oberfläche, Unter der Oberfläche, Unter Wasser, Strände)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow) (Unter Wasser, Strände), [Eisgipfel](biomes.md#biome-qtcraft-ice_summit) (Unter Wasser, Strände), [Fichtenhain](biomes.md#biome-qtcraft-spruce_grove) (Unter Wasser, Strände), [Gebirge](biomes.md#biome-qtcraft-mountains) (Unter Wasser, Strände), [Gefrorenes Flussdelta](biomes.md#biome-qtcraft-frozen_delta) (Oberfläche, Unter der Oberfläche, Unter Wasser, Strände), [Kies-Vorkommen](worldgen.md#ore-qtcraft-gravel_blob) (y 1–255), [Kirschhain](biomes.md#biome-qtcraft-cherry_grove) (Unter Wasser, Strände), [Schneehang](biomes.md#biome-qtcraft-snow_slope) (Unter Wasser, Strände), [Steingipfel](biomes.md#biome-qtcraft-stone_summit) (Unter Wasser, Strände), [Taiga](biomes.md#biome-qtcraft-taiga) (Unter Wasser, Strände), [Tundra](biomes.md#biome-qtcraft-tundra) (Unter Wasser), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga) (Unter Wasser, Strände), [Windige Hügel](biomes.md#biome-qtcraft-windy_hills) (Unter Wasser, Strände), [Windige Kieshügel](biomes.md#biome-qtcraft-windy_gravel_hills) (Unter Wasser, Strände), [Windige Waldhügel](biomes.md#biome-qtcraft-windy_wooded_hills) (Unter Wasser, Strände), [Zackengipfel](biomes.md#biome-qtcraft-jagged_summit) (Unter Wasser, Strände), [Zugefrorener Fluss](biomes.md#biome-qtcraft-frozen_river) (Oberfläche, Unter der Oberfläche, Unter Wasser, Strände)
+
+**Wesen, die darauf erscheinen**
+
+[Ziege](creatures.md#mob-qtcraft-goat)
+
+### <a id="block-qtcraft-cherry_wood"></a>Kirschholz
+
+Ein Stamm mit Rinde auf allen sechs Seiten, für Wände und Balken.
+
+| | |
+|---|---|
+| ID | `qtcraft:cherry_wood` |
+| Härte | 2 |
+| Abbauen mit der Hand | 3 s |
+| Werkzeug | Axt (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,25 s: [Goldaxt](tools.md#item-qtcraft-golden_axe) |
+| Beute | [Kirschholz](#block-qtcraft-cherry_wood) |
+| Brennbar | fängt Feuer 5, brennt ab 5 (0 bis 100) |
+| Brennt als Brennstoff | 15 s: [Brennstoffe](tables.md#table-fuels) |
+| Axt macht daraus | [Entrindetes Kirschholz](#block-qtcraft-stripped_cherry_wood) |
+| Klang | Holz |
+| Zustände | axis (y, x, z) |
+| Gruppen | [Beliebiger Stamm oder beliebiges Holz](tags.md#tag-qtcraft-logs) |
+
+**Herstellung**
+
+*Handwerksraster*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kirschstamm](#block-qtcraft-cherry_log) | [Kirschstamm](#block-qtcraft-cherry_log) | 3 × [Kirschholz](#block-qtcraft-cherry_wood) |
+| [Kirschstamm](#block-qtcraft-cherry_log) | [Kirschstamm](#block-qtcraft-cherry_log) |  |
+
+**Wird im Ofen zu**
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Kirschholz](#block-qtcraft-cherry_wood) | [Holzkohle](items.md#item-qtcraft-charcoal) |
+
+[Ofen](#block-qtcraft-furnace)
+
+[Brennstoffe](tables.md#table-fuels)
+
+**Wird verwendet für**
+
+[Kirschholzbretter](#block-qtcraft-cherry_planks), [Lagerfeuer](#block-qtcraft-campfire) (Beliebiger Stamm oder beliebiges Holz), [Räucherofen](#block-qtcraft-smoker) (Beliebiger Stamm oder beliebiges Holz)
+
+**Schneller mit**
+
+[Goldaxt](tools.md#item-qtcraft-golden_axe) (Stufe 1), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Stufe 1), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Stufe 2), [Eisenaxt](tools.md#item-qtcraft-iron_axe) (Stufe 3), [Diamantaxt](tools.md#item-qtcraft-diamond_axe) (Stufe 4), [Netheritaxt](tools.md#item-qtcraft-netherite_axe) (Stufe 5)
+
+### <a id="block-qtcraft-cherry_planks"></a>Kirschholzbretter
+
+Blassrosa Bauholz; alle Bretter passen in Rezepte, die Bretter verlangen.
+
+| | |
+|---|---|
+| ID | `qtcraft:cherry_planks` |
+| Härte | 2 |
+| Abbauen mit der Hand | 3 s |
+| Werkzeug | Axt (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,25 s: [Goldaxt](tools.md#item-qtcraft-golden_axe) |
+| Beute | [Kirschholzbretter](#block-qtcraft-cherry_planks) |
+| Brennbar | fängt Feuer 5, brennt ab 20 (0 bis 100) |
+| Brennt als Brennstoff | 15 s: [Brennstoffe](tables.md#table-fuels) |
+| Klang | Holz |
+| Gruppen | [Beliebige Bretter](tags.md#tag-qtcraft-planks) |
+
+**Bauteile**
+
+[Kirschholzdruckplatte](parts.md#block-qtcraft-cherry_pressure_plate), [Kirschholzknopf](parts.md#block-qtcraft-cherry_button), [Kirschstufe](parts.md#block-qtcraft-cherry_slab), [Kirschstufe (senkrecht)](parts.md#block-qtcraft-cherry_vertical_slab), [Kirschtreppe](parts.md#block-qtcraft-cherry_stairs), [Kirschzaun](parts.md#block-qtcraft-cherry_fence), [Kirschzauntor](parts.md#block-qtcraft-cherry_fence_gate)
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | → |
+|---|---|
+| [Kirschstamm](#block-qtcraft-cherry_log) | 4 × [Kirschholzbretter](#block-qtcraft-cherry_planks) |
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | → |
+|---|---|
+| [Kirschholz](#block-qtcraft-cherry_wood) | 4 × [Kirschholzbretter](#block-qtcraft-cherry_planks) |
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | → |
+|---|---|
+| [Entrindeter Kirschstamm](#block-qtcraft-stripped_cherry_log) | 4 × [Kirschholzbretter](#block-qtcraft-cherry_planks) |
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | → |
+|---|---|
+| [Entrindetes Kirschholz](#block-qtcraft-stripped_cherry_wood) | 4 × [Kirschholzbretter](#block-qtcraft-cherry_planks) |
+
+**Wird verwendet für**
+
+[Bett](#block-qtcraft-bed) (Beliebige Bretter), [Bienenstock](#block-qtcraft-beehive) (Beliebige Bretter), [Blaues Bett](#block-qtcraft-blue_bed) (Beliebige Bretter), [Braunes Bett](#block-qtcraft-brown_bed) (Beliebige Bretter), [Bücherregal](#block-qtcraft-bookshelf) (Beliebige Bretter), [Fass](#block-qtcraft-barrel) (Beliebige Bretter), [Gelbes Bett](#block-qtcraft-yellow_bed) (Beliebige Bretter), [Graues Bett](#block-qtcraft-gray_bed) (Beliebige Bretter), [Grünes Bett](#block-qtcraft-green_bed) (Beliebige Bretter), [Hellblaues Bett](#block-qtcraft-light_blue_bed) (Beliebige Bretter), [Hellgraues Bett](#block-qtcraft-light_gray_bed) (Beliebige Bretter), [Hellgrünes Bett](#block-qtcraft-lime_bed) (Beliebige Bretter), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Beliebige Bretter), [Holzhacke](tools.md#item-qtcraft-wooden_hoe) (Beliebige Bretter), [Holzschaufel](tools.md#item-qtcraft-wooden_shovel) (Beliebige Bretter), [Holzschwert](tools.md#item-qtcraft-wooden_sword) (Beliebige Bretter), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Beliebige Bretter), [Kirschholzboot](items.md#item-qtcraft-cherry_boat), [Kirschholzdruckplatte](parts.md#block-qtcraft-cherry_pressure_plate), [Kirschholzfalltür](#block-qtcraft-cherry_trapdoor), [Kirschholzknopf](parts.md#block-qtcraft-cherry_button), [Kirschholzschild](#block-qtcraft-cherry_sign), [Kirschholztür](#block-qtcraft-cherry_door), [Kirschstufe](parts.md#block-qtcraft-cherry_slab), [Kirschtreppe](parts.md#block-qtcraft-cherry_stairs), [Kirschzaun](parts.md#block-qtcraft-cherry_fence), [Kirschzauntor](parts.md#block-qtcraft-cherry_fence_gate), [Komposter](#block-qtcraft-composter) (Beliebige Bretter), [Magentafarbenes Bett](#block-qtcraft-magenta_bed) (Beliebige Bretter), [Notenblock](#block-qtcraft-note_block) (Beliebige Bretter), [Orangefarbenes Bett](#block-qtcraft-orange_bed) (Beliebige Bretter), [Rosafarbenes Bett](#block-qtcraft-pink_bed) (Beliebige Bretter), [Schleifstein](#block-qtcraft-grindstone) (Beliebige Bretter), [Schmiedetisch](#block-qtcraft-smithing_table) (Beliebige Bretter), [Schüssel](items.md#item-qtcraft-bowl) (Beliebige Bretter), [Schwarzes Bett](#block-qtcraft-black_bed) (Beliebige Bretter), [Signalkolben](#block-qtcraft-signal_piston) (Beliebige Bretter), [Stock](items.md#item-qtcraft-stick) (Beliebige Bretter), [Stolperdrahthaken](#block-qtcraft-tripwire_hook) (Beliebige Bretter), [Truhe](#block-qtcraft-chest) (Beliebige Bretter), [Türkises Bett](#block-qtcraft-cyan_bed) (Beliebige Bretter), [Violettes Bett](#block-qtcraft-purple_bed) (Beliebige Bretter), [Weißes Bett](#block-qtcraft-white_bed) (Beliebige Bretter), [Werkbank](#block-qtcraft-crafting_table) (Beliebige Bretter)
+
+**Schneller mit**
+
+[Goldaxt](tools.md#item-qtcraft-golden_axe) (Stufe 1), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Stufe 1), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Stufe 2), [Eisenaxt](tools.md#item-qtcraft-iron_axe) (Stufe 3), [Diamantaxt](tools.md#item-qtcraft-diamond_axe) (Stufe 4), [Netheritaxt](tools.md#item-qtcraft-netherite_axe) (Stufe 5)
+
+### <a id="block-qtcraft-cherry_trapdoor"></a>Kirschholzfalltür
+
+Eine Klappe, die nach oben öffnet; sitzt oben oder unten im Block.
+
+| | |
+|---|---|
+| ID | `qtcraft:cherry_trapdoor` |
+| Härte | 3 |
+| Abbauen mit der Hand | 4,5 s |
+| Werkzeug | Axt (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,38 s: [Goldaxt](tools.md#item-qtcraft-golden_axe) |
+| Beute | [Kirschholzfalltür](#block-qtcraft-cherry_trapdoor) |
+| Lichtdämpfung | 0 von 15 |
+| Öffnet und schließt beim Benutzen | ja |
+| Brennt als Brennstoff | 10 s: [Brennstoffe](tables.md#table-fuels) |
+| Klang | Holz |
+| Zustände | facing (north, east, south, west); half (bottom, top); open (false, true) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Kirschholzbretter](#block-qtcraft-cherry_planks) | [Kirschholzbretter](#block-qtcraft-cherry_planks) | [Kirschholzbretter](#block-qtcraft-cherry_planks) | 2 × [Kirschholzfalltür](#block-qtcraft-cherry_trapdoor) |
+| [Kirschholzbretter](#block-qtcraft-cherry_planks) | [Kirschholzbretter](#block-qtcraft-cherry_planks) | [Kirschholzbretter](#block-qtcraft-cherry_planks) |  |
+
+**Schneller mit**
+
+[Goldaxt](tools.md#item-qtcraft-golden_axe) (Stufe 1), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Stufe 1), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Stufe 2), [Eisenaxt](tools.md#item-qtcraft-iron_axe) (Stufe 3), [Diamantaxt](tools.md#item-qtcraft-diamond_axe) (Stufe 4), [Netheritaxt](tools.md#item-qtcraft-netherite_axe) (Stufe 5)
+
+### <a id="block-qtcraft-cherry_sign"></a>Kirschholzschild
+
+Ein Schild aus Kirschholz.
+
+| | |
+|---|---|
+| ID | `qtcraft:cherry_sign` |
+| Härte | 1 |
+| Abbauen mit der Hand | 1,5 s |
+| Werkzeug | Axt (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,13 s: [Goldaxt](tools.md#item-qtcraft-golden_axe) |
+| Beute | [Kirschholzschild](#block-qtcraft-cherry_sign) |
+| Lichtdämpfung | 0 von 15 |
+| Fest | nein |
+| Braucht Halt | eine feste Fläche, an der es hängt |
+| Brennbar | fängt Feuer 5, brennt ab 20 (0 bis 100) |
+| Brennt als Brennstoff | 10 s: [Brennstoffe](tables.md#table-fuels) |
+| Klang | Holz |
+| Zustände | attach (floor, north, east, south, west); rotation (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Kirschholzbretter](#block-qtcraft-cherry_planks) | [Kirschholzbretter](#block-qtcraft-cherry_planks) | [Kirschholzbretter](#block-qtcraft-cherry_planks) | 3 × [Kirschholzschild](#block-qtcraft-cherry_sign) |
+| [Kirschholzbretter](#block-qtcraft-cherry_planks) | [Kirschholzbretter](#block-qtcraft-cherry_planks) | [Kirschholzbretter](#block-qtcraft-cherry_planks) |  |
+| · | [Stock](items.md#item-qtcraft-stick) | · |  |
+
+**Schneller mit**
+
+[Goldaxt](tools.md#item-qtcraft-golden_axe) (Stufe 1), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Stufe 1), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Stufe 2), [Eisenaxt](tools.md#item-qtcraft-iron_axe) (Stufe 3), [Diamantaxt](tools.md#item-qtcraft-diamond_axe) (Stufe 4), [Netheritaxt](tools.md#item-qtcraft-netherite_axe) (Stufe 5)
+
+### <a id="block-qtcraft-cherry_door"></a>Kirschholztür
+
+Zwei Blöcke hoch; mit der Benutzen-Taste öffnen und schließen.
+
+| | |
+|---|---|
+| ID | `qtcraft:cherry_door` |
+| Härte | 3 |
+| Abbauen mit der Hand | 4,5 s |
+| Werkzeug | Axt (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,38 s: [Goldaxt](tools.md#item-qtcraft-golden_axe) |
+| Beute | [Kirschholztür](#block-qtcraft-cherry_door) |
+| Lichtdämpfung | 0 von 15 |
+| Öffnet und schließt beim Benutzen | ja |
+| Zwei Blöcke hoch | ja |
+| Brennt als Brennstoff | 10 s: [Brennstoffe](tables.md#table-fuels) |
+| Klang | Holz |
+| Zustände | facing (north, east, south, west); half (bottom, top); hinge (left, right); open (false, true) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kirschholzbretter](#block-qtcraft-cherry_planks) | [Kirschholzbretter](#block-qtcraft-cherry_planks) | 3 × [Kirschholztür](#block-qtcraft-cherry_door) |
+| [Kirschholzbretter](#block-qtcraft-cherry_planks) | [Kirschholzbretter](#block-qtcraft-cherry_planks) |  |
+| [Kirschholzbretter](#block-qtcraft-cherry_planks) | [Kirschholzbretter](#block-qtcraft-cherry_planks) |  |
+
+**Schneller mit**
+
+[Goldaxt](tools.md#item-qtcraft-golden_axe) (Stufe 1), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Stufe 1), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Stufe 2), [Eisenaxt](tools.md#item-qtcraft-iron_axe) (Stufe 3), [Diamantaxt](tools.md#item-qtcraft-diamond_axe) (Stufe 4), [Netheritaxt](tools.md#item-qtcraft-netherite_axe) (Stufe 5)
+
+### <a id="block-qtcraft-cherry_leaves"></a>Kirschlaub
+
+Rosa Laub, aus dem Blütenblätter herabschweben, wo nichts darunter ist. Es zerfällt nach und nach, wenn kein Stamm in der Nähe ist, und lässt manchmal einen Setzling fallen.
+
+| | |
+|---|---|
+| ID | `qtcraft:cherry_leaves` |
+| Härte | 0,2 |
+| Abbauen mit der Hand | 0,3 s |
+| Beute | [Kirschsetzling](#block-qtcraft-cherry_sapling) (5 %), [Stock](items.md#item-qtcraft-stick) (1–2×, 2 %) |
+| Lichtdämpfung | 1 von 15 |
+| Brennbar | fängt Feuer 30, brennt ab 60 (0 bis 100) |
+| Klang | Gras und Pflanzen |
+
+**Kommt vor in**
+
+[Kirschhain](biomes.md#biome-qtcraft-cherry_grove) (Kirschbaum)
+
+### <a id="block-qtcraft-cherry_sapling"></a>Kirschsetzling
+
+Auf Gras oder Erde gepflanzt wächst er nach einer Weile zu einem Kirschbaum: ein Stamm, der sich in ein bis drei gebogene Äste teilt, jeder unter einer breiten Krone mit hängendem Laub. Er braucht Platz um sich.
+
+| | |
+|---|---|
+| ID | `qtcraft:cherry_sapling` |
+| Härte | 0 |
+| Abbauen mit der Hand | 0,05 s |
+| Beute | [Kirschsetzling](#block-qtcraft-cherry_sapling) |
+| Lichtdämpfung | 0 von 15 |
+| Fest | nein |
+| Braucht Halt | einen festen Block darunter |
+| Wird von Flüssigkeiten weggespült | ja |
+| Brennt als Brennstoff | 5 s: [Brennstoffe](tables.md#table-fuels) |
+| Wächst zu | 90–240 s: [Kirschbaum](worldgen.md#feature-qtcraft-cherry_tree) |
+| Pflanzbar auf | [Grasblock](#block-qtcraft-grass_block), [Erde](#block-qtcraft-dirt) |
+| Pflanzt sich selbst, wenn das Item verschwindet | 75 % |
+| Klang | Gras und Pflanzen |
+
+**Droppt aus**
+
+[Kirschlaub](#block-qtcraft-cherry_leaves) (5 %)
+
+### <a id="block-qtcraft-cherry_log"></a>Kirschstamm
+
+Holz des Kirschbaums, dunkle Rinde um blassrosa Holz. Ergibt je vier Bretter.
+
+| | |
+|---|---|
+| ID | `qtcraft:cherry_log` |
+| Härte | 2 |
+| Abbauen mit der Hand | 3 s |
+| Werkzeug | Axt (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,25 s: [Goldaxt](tools.md#item-qtcraft-golden_axe) |
+| Beute | [Kirschstamm](#block-qtcraft-cherry_log) |
+| Brennbar | fängt Feuer 5, brennt ab 5 (0 bis 100) |
+| Brennt als Brennstoff | 15 s: [Brennstoffe](tables.md#table-fuels) |
+| Axt macht daraus | [Entrindeter Kirschstamm](#block-qtcraft-stripped_cherry_log) |
+| Klang | Holz |
+| Zustände | axis (y, x, z) |
+| Gruppen | [Beliebiger Stamm oder beliebiges Holz](tags.md#tag-qtcraft-logs), [#snaps_goat_horn](tags.md#tag-qtcraft-snaps_goat_horn) |
+
+**Wird im Ofen zu**
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Kirschstamm](#block-qtcraft-cherry_log) | [Holzkohle](items.md#item-qtcraft-charcoal) |
+
+[Ofen](#block-qtcraft-furnace)
+
+[Brennstoffe](tables.md#table-fuels)
+
+**Wird verwendet für**
+
+[Kirschholz](#block-qtcraft-cherry_wood), [Kirschholzbretter](#block-qtcraft-cherry_planks), [Lagerfeuer](#block-qtcraft-campfire) (Beliebiger Stamm oder beliebiges Holz), [Räucherofen](#block-qtcraft-smoker) (Beliebiger Stamm oder beliebiges Holz)
+
+**Schneller mit**
+
+[Goldaxt](tools.md#item-qtcraft-golden_axe) (Stufe 1), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Stufe 1), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Stufe 2), [Eisenaxt](tools.md#item-qtcraft-iron_axe) (Stufe 3), [Diamantaxt](tools.md#item-qtcraft-diamond_axe) (Stufe 4), [Netheritaxt](tools.md#item-qtcraft-netherite_axe) (Stufe 5)
+
+**Kommt vor in**
+
+[Kirschhain](biomes.md#biome-qtcraft-cherry_grove) (Kirschbaum)
 
 ### <a id="block-qtcraft-sticky_signal_piston"></a>Klebriger Signalkolben
 
@@ -6207,6 +8009,28 @@ Ein Kolben, der den Block vor sich beim Einfahren zurückzieht; bei einem zu kur
 |---|---|
 | [Schleimball](items.md#item-qtcraft-slimeball) | [Klebriger Signalkolben](#block-qtcraft-sticky_signal_piston) |
 | [Signalkolben](#block-qtcraft-signal_piston) |  |
+
+**Schneller mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-small_amethyst_bud"></a>Kleine Amethystknospe
+
+Die erste Stufe, die ein knospender Amethyst wachsen lässt. Leuchtet schwach; nur mit Behutsamkeit zu holen.
+
+| | |
+|---|---|
+| ID | `qtcraft:small_amethyst_bud` |
+| Härte | 1,5 |
+| Abbauen mit der Hand | 2,25 s |
+| Werkzeug | Spitzhacke (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,19 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | nichts |
+| Licht | 1 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | eine feste Fläche, an der es hängt |
+| Klang | Amethyst bud |
+| Zustände | facing (up, down, north, south, east, west) |
 
 **Schneller mit**
 
@@ -6320,6 +8144,22 @@ Eine kleine Signalfackel, deren Block versorgt ist, oder eine ausgebrannte.
 | Klang | Holz |
 | Zustände | attach (floor, north, east, south, west) |
 
+### <a id="block-qtcraft-small_dripleaf"></a>Kleines Tropfblatt
+
+Eine zwei Blöcke hohe Pflanze der Tonbecken; Knochenmehl lässt daraus ein großes Tropfblatt wachsen.
+
+| | |
+|---|---|
+| ID | `qtcraft:small_dripleaf` |
+| Härte | 0 |
+| Abbauen mit der Hand | 0,05 s |
+| Beute | nichts |
+| Lichtdämpfung | 0 von 15 |
+| Fest | nein |
+| Zwei Blöcke hoch | ja |
+| Klang | Big dripleaf |
+| Zustände | facing (north, east, south, west); half (bottom, top) |
+
 ### <a id="block-qtcraft-bone_block"></a>Knochenblock
 
 Neun Knochenmehl zu einem Block gepresst, und wieder zurück zu neun. Wie ein Stamm liegt er entlang der angeklickten Fläche.
@@ -6349,6 +8189,24 @@ Neun Knochenmehl zu einem Block gepresst, und wieder zurück zu neun. Wie ein St
 **Wird verwendet für**
 
 [Knochenmehl](items.md#item-qtcraft-bone_meal)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-budding_amethyst"></a>Knospender Amethyst
+
+Amethyst, der Knospen in die freien Zellen neben sich wachsen lässt, klein, mittel, groß und zuletzt einen Haufen. Er lässt nie etwas fallen, auch nicht mit Behutsamkeit, und zerbricht, wenn ein Kolben ihn schiebt.
+
+| | |
+|---|---|
+| ID | `qtcraft:budding_amethyst` |
+| Härte | 1,5 |
+| Abbauen mit der Hand | 7,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,19 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | nichts |
+| Klang | Amethyst |
 
 **Abbaubar mit**
 
@@ -6455,6 +8313,7 @@ Eine blaue Blume der Ebenen; ergibt blauen Farbstoff.
 | Wird von Flüssigkeiten weggespült | ja |
 | Brennbar | fängt Feuer 60, brennt ab 100 (0 bis 100) |
 | Klang | Gras und Pflanzen |
+| Gruppen | [#flowers](tags.md#tag-qtcraft-flowers) |
 
 **Wird verwendet für**
 
@@ -6462,7 +8321,7 @@ Eine blaue Blume der Ebenen; ergibt blauen Farbstoff.
 
 **Kommt vor in**
 
-[Birkenwald](biomes.md#biome-qtcraft-birch_forest) (Blumen), [Blumental](biomes.md#biome-qtcraft-flower_valley) (Blumen), [Ebene](biomes.md#biome-qtcraft-plains) (Blumen), [Gebirge](biomes.md#biome-qtcraft-mountains) (Blumen)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow) (Blumen), [Birkenwald](biomes.md#biome-qtcraft-birch_forest) (Blumen), [Blumental](biomes.md#biome-qtcraft-flower_valley) (Blumen), [Ebene](biomes.md#biome-qtcraft-plains) (Blumen), [Gebirge](biomes.md#biome-qtcraft-mountains) (Blumen)
 
 ### <a id="block-qtcraft-cake"></a>Kuchen
 
@@ -6489,6 +8348,278 @@ Wird aufgestellt, nicht aus der Hand gegessen: Jede Benutzung isst eines seiner 
 | [Milcheimer](items.md#item-qtcraft-milk_bucket) | [Milcheimer](items.md#item-qtcraft-milk_bucket) | [Milcheimer](items.md#item-qtcraft-milk_bucket) | [Kuchen](#block-qtcraft-cake) |
 | [Zucker](items.md#item-qtcraft-sugar) | [Ei](items.md#item-qtcraft-egg) | [Zucker](items.md#item-qtcraft-sugar) |  |
 | [Weizen](items.md#item-qtcraft-wheat) | [Weizen](items.md#item-qtcraft-wheat) | [Weizen](items.md#item-qtcraft-wheat) |  |
+
+### <a id="block-qtcraft-blue_candle_cake"></a>Kuchen mit blauer Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:blue_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Blaue Kerze](#block-qtcraft-blue_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-brown_candle_cake"></a>Kuchen mit brauner Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:brown_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Braune Kerze](#block-qtcraft-brown_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-yellow_candle_cake"></a>Kuchen mit gelber Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:yellow_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Gelbe Kerze](#block-qtcraft-yellow_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-gray_candle_cake"></a>Kuchen mit grauer Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:gray_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Graue Kerze](#block-qtcraft-gray_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-green_candle_cake"></a>Kuchen mit grüner Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:green_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Grüne Kerze](#block-qtcraft-green_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-light_blue_candle_cake"></a>Kuchen mit hellblauer Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:light_blue_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Hellblaue Kerze](#block-qtcraft-light_blue_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-light_gray_candle_cake"></a>Kuchen mit hellgrauer Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:light_gray_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Hellgraue Kerze](#block-qtcraft-light_gray_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-lime_candle_cake"></a>Kuchen mit hellgrüner Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:lime_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Hellgrüne Kerze](#block-qtcraft-lime_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-candle_cake"></a>Kuchen mit Kerze
+
+Ein ganzer Kuchen mit einer Kerze darauf, angezündet und gelöscht wie eine Kerze (Lichtstufe 3, solange sie brennt). Wer davon isst, nimmt das erste Stück: Es wird ein Kuchen mit einem fehlenden Stück, und die Kerze fällt herunter. Abgebaut gibt er nur die Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Kerze](#block-qtcraft-candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-magenta_candle_cake"></a>Kuchen mit magentafarbener Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:magenta_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Magentafarbene Kerze](#block-qtcraft-magenta_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-orange_candle_cake"></a>Kuchen mit orangefarbener Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:orange_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Orangefarbene Kerze](#block-qtcraft-orange_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-pink_candle_cake"></a>Kuchen mit rosafarbener Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:pink_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Rosafarbene Kerze](#block-qtcraft-pink_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-red_candle_cake"></a>Kuchen mit roter Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:red_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Rote Kerze](#block-qtcraft-red_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-black_candle_cake"></a>Kuchen mit schwarzer Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:black_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Schwarze Kerze](#block-qtcraft-black_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-cyan_candle_cake"></a>Kuchen mit türkiser Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:cyan_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Türkise Kerze](#block-qtcraft-cyan_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-purple_candle_cake"></a>Kuchen mit violetter Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:purple_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Violette Kerze](#block-qtcraft-purple_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
+
+### <a id="block-qtcraft-white_candle_cake"></a>Kuchen mit weißer Kerze
+
+Ein Kuchen mit einer farbigen Kerze. Er funktioniert wie jeder Kuchen mit Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:white_candle_cake` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Beute | [Weiße Kerze](#block-qtcraft-white_candle) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Schnee |
+| Zustände | lit (false, true) |
 
 ### <a id="block-qtcraft-copper_block"></a>Kupferblock
 
@@ -6537,6 +8668,7 @@ Braucht eine Spitzhacke der Stufe 2 oder besser und lässt zwei bis fünf Stück
 | Beute | [Rohkupfer](items.md#item-qtcraft-raw_copper) (2–5×) |
 | Beute ohne passendes Werkzeug | nichts |
 | Klang | Stein |
+| Gruppen | [#snaps_goat_horn](tags.md#tag-qtcraft-snaps_goat_horn) |
 
 **Abbaubar mit**
 
@@ -6544,7 +8676,7 @@ Braucht eine Spitzhacke der Stufe 2 oder besser und lässt zwei bis fünf Stück
 
 **Kommt vor in**
 
-[Kupfererz-Vorkommen](worldgen.md#ore-qtcraft-copper) (y 16–96)
+[Kupfererz-Vorkommen](worldgen.md#ore-qtcraft-copper_middle) (y 23–111)
 
 ### <a id="block-qtcraft-copper_trapdoor"></a>Kupferfalltür
 
@@ -6927,7 +9059,7 @@ Tiefblaue Flecken im Stein, selten über Höhe 30. Braucht eine Spitzhacke der S
 
 **Kommt vor in**
 
-[Lapislazulierz-Vorkommen](worldgen.md#ore-qtcraft-lapis) (y 2–34)
+[Lapislazulierz-Vorkommen](worldgen.md#ore-qtcraft-lapis_buried) (y 1–63), [Lapislazulierz-Vorkommen](worldgen.md#ore-qtcraft-lapis_middle) (y 16–47)
 
 ### <a id="block-qtcraft-lantern"></a>Laterne
 
@@ -6961,6 +9093,29 @@ Eine Eisenlaterne um eine Fackelflamme; das hellste Licht, das sich bauen lässt
 **Wird verwendet für**
 
 [Signallampe](#block-qtcraft-signal_lamp)
+
+**Schneller mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-lava_cauldron"></a>Lavakessel
+
+Ein Kessel voll Lava, gefüllt mit einem Lavaeimer oder von spitzem Tropfstein, der Lava tropft. Er leuchtet und verbrennt, was die Lava berührt; ein leerer Eimer nimmt sie.
+
+| | |
+|---|---|
+| ID | `qtcraft:lava_cauldron` |
+| Härte | 2 |
+| Abbauen mit der Hand | 3 s |
+| Werkzeug | Spitzhacke (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,25 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Kessel](#block-qtcraft-cauldron) |
+| Licht | 15 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Schaden bei Berührung | 3 Lebenspunkte |
+| Setzt Körper in Brand für | 15 s |
+| Klang | Metall |
+| Zustände | level (3) |
 
 **Schneller mit**
 
@@ -7069,6 +9224,37 @@ An eine Wand gehängt klettert man hinauf, indem man hineinläuft oder springt; 
 
 [Goldaxt](tools.md#item-qtcraft-golden_axe) (Stufe 1), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Stufe 1), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Stufe 2), [Eisenaxt](tools.md#item-qtcraft-iron_axe) (Stufe 3), [Diamantaxt](tools.md#item-qtcraft-diamond_axe) (Stufe 4), [Netheritaxt](tools.md#item-qtcraft-netherite_axe) (Stufe 5)
 
+### <a id="block-qtcraft-lectern"></a>Lesepult
+
+Der Arbeitsplatz des Bibliothekars: Ein Dorfbewohner ohne Arbeit, der ein Lesepult beansprucht, wird Bibliothekar und handelt mit Papier, Büchern, Bücherregalen, Glas und verzauberten Büchern (siehe das Kapitel zum Handel). Große Häuser der Ebenen-, Taiga- und Schneedörfer neuer Welten haben eines.
+
+| | |
+|---|---|
+| ID | `qtcraft:lectern` |
+| Härte | 2,5 |
+| Abbauen mit der Hand | 3,75 s |
+| Werkzeug | Axt (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,31 s: [Goldaxt](tools.md#item-qtcraft-golden_axe) |
+| Beute | [Lesepult](#block-qtcraft-lectern) |
+| Lichtdämpfung | 0 von 15 |
+| Brennt als Brennstoff | 15 s: [Brennstoffe](tables.md#table-fuels) |
+| Klang | Holz |
+| Zustände | facing (north, east, south, west) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [#wooden_slabs](tags.md#tag-qtcraft-wooden_slabs) | [#wooden_slabs](tags.md#tag-qtcraft-wooden_slabs) | [#wooden_slabs](tags.md#tag-qtcraft-wooden_slabs) | [Lesepult](#block-qtcraft-lectern) |
+| · | [Bücherregal](#block-qtcraft-bookshelf) | · |  |
+| · | [#wooden_slabs](tags.md#tag-qtcraft-wooden_slabs) | · |  |
+
+**Schneller mit**
+
+[Goldaxt](tools.md#item-qtcraft-golden_axe) (Stufe 1), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Stufe 1), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Stufe 2), [Eisenaxt](tools.md#item-qtcraft-iron_axe) (Stufe 3), [Diamantaxt](tools.md#item-qtcraft-diamond_axe) (Stufe 4), [Netheritaxt](tools.md#item-qtcraft-netherite_axe) (Stufe 5)
+
 ### <a id="block-qtcraft-beacon"></a>Leuchtfeuer
 
 Ein Block aus Glas um einen Kern, der einen Strahl in den Himmel wirft, wenn er auf einer Pyramide aus Eisen-, Gold-, Smaragd-, Diamant- oder Netheritblöcken steht und über ihm freier Himmel ist. Er gibt den Spielern in der Nähe eine Kraft ihrer Wahl, bezahlt mit einem Eisenbarren, einem Goldbarren, einem Smaragd, einem Diamanten oder einem Netheritbarren.
@@ -7093,6 +9279,25 @@ Ein Block aus Glas um einen Kern, der einen Strahl in den Himmel wirft, wenn er 
 | [Glas](#block-qtcraft-glass) | [Glas](#block-qtcraft-glass) | [Glas](#block-qtcraft-glass) | [Leuchtfeuer](#block-qtcraft-beacon) |
 | [Glas](#block-qtcraft-glass) | [Netherstern](items.md#item-qtcraft-nether_star) | [Glas](#block-qtcraft-glass) |  |
 | [Obsidian](#block-qtcraft-obsidian) | [Obsidian](#block-qtcraft-obsidian) | [Obsidian](#block-qtcraft-obsidian) |  |
+
+### <a id="block-qtcraft-glow_lichen"></a>Leuchtflechte
+
+Eine dünne leuchtende Kruste an Wänden und Decken von Höhlen, die mit Lichtstufe 7 leuchtet. Ein Block kann alle sechs Seiten seiner Zelle bedecken; setze mehr auf eine Zelle, um mehr Seiten zu bedecken. Eine Seite fällt ab, wenn ihr Block verschwindet. Knochenmehl breitet sie auf eine freie Seite in der Nähe aus. Abgebaut zerfällt sie, außer mit Behutsamkeit, und sie brennt.
+
+| | |
+|---|---|
+| ID | `qtcraft:glow_lichen` |
+| Härte | 0,2 |
+| Abbauen mit der Hand | 0,3 s |
+| Beute | nichts |
+| Licht | 7 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Fest | nein |
+| Wird beim Bauen ersetzt | ja |
+| Braucht Halt | eine feste Fläche, an der es hängt |
+| Brennbar | fängt Feuer 15, brennt ab 100 (0 bis 100) |
+| Klang | Cave vines |
+| Zustände | down (false, true); east (false, true); north (false, true); south (false, true); up (false, true); west (false, true) |
 
 ### <a id="block-qtcraft-glowstone"></a>Leuchtstein
 
@@ -7136,6 +9341,7 @@ Eine gelbe Blume; ergibt gelben Farbstoff.
 | Wird von Flüssigkeiten weggespült | ja |
 | Brennbar | fängt Feuer 60, brennt ab 100 (0 bis 100) |
 | Klang | Gras und Pflanzen |
+| Gruppen | [#flowers](tags.md#tag-qtcraft-flowers) |
 
 **Wird verwendet für**
 
@@ -7143,7 +9349,7 @@ Eine gelbe Blume; ergibt gelben Farbstoff.
 
 **Kommt vor in**
 
-[Birkenwald](biomes.md#biome-qtcraft-birch_forest) (Blumen), [Blumental](biomes.md#biome-qtcraft-flower_valley) (Blumen), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge) (Blumen), [Ebene](biomes.md#biome-qtcraft-plains) (Blumen), [Wald](biomes.md#biome-qtcraft-forest) (Blumen), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe) (Blumen)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow) (Blumen), [Birkenwald](biomes.md#biome-qtcraft-birch_forest) (Blumen), [Blumental](biomes.md#biome-qtcraft-flower_valley) (Blumen), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge) (Blumen), [Ebene](biomes.md#biome-qtcraft-plains) (Blumen), [Wald](biomes.md#biome-qtcraft-forest) (Blumen), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe) (Blumen)
 
 ### <a id="block-qtcraft-magenta_glazed_terracotta"></a>Magentafarbene glasierte Terrakotta
 
@@ -7201,6 +9407,62 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 |---|---|---|---|
 | [Magentafarbenes Glas](#block-qtcraft-magenta_stained_glass) | [Magentafarbenes Glas](#block-qtcraft-magenta_stained_glass) | [Magentafarbenes Glas](#block-qtcraft-magenta_stained_glass) | 16 × [Magentafarbene Glasscheibe](#block-qtcraft-magenta_stained_glass_pane) |
 | [Magentafarbenes Glas](#block-qtcraft-magenta_stained_glass) | [Magentafarbenes Glas](#block-qtcraft-magenta_stained_glass) | [Magentafarbenes Glas](#block-qtcraft-magenta_stained_glass) |  |
+
+### <a id="block-qtcraft-magenta_candle"></a>Magentafarbene Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:magenta_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Magentafarbene Kerze](#block-qtcraft-magenta_candle) (amount: 1), [Magentafarbene Kerze](#block-qtcraft-magenta_candle) (2×, amount: 2), [Magentafarbene Kerze](#block-qtcraft-magenta_candle) (3×, amount: 3), [Magentafarbene Kerze](#block-qtcraft-magenta_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Magentafarbener Farbstoff](items.md#item-qtcraft-magenta_dye) | [Magentafarbene Kerze](#block-qtcraft-magenta_candle) |
+
+**Droppt aus**
+
+[Kuchen mit magentafarbener Kerze](#block-qtcraft-magenta_candle_cake)
+
+### <a id="block-qtcraft-magenta_shell_box"></a>Magentafarbene Schalenkiste
+
+Eine Schalenkiste in einer anderen Farbe: aus einer beliebigen Schalenkiste und einem Farbstoff gefertigt, gefüllt oder leer. Sie funktioniert wie jede Schalenkiste.
+
+| | |
+|---|---|
+| ID | `qtcraft:magenta_shell_box` |
+| Härte | 2 |
+| Abbauen mit der Hand | 3 s |
+| Beute | [Magentafarbene Schalenkiste](#block-qtcraft-magenta_shell_box) |
+| Lichtdämpfung | 0 von 15 |
+| Lager | 27 Felder |
+| Klang | Stein |
+| Gruppen | [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) | [Magentafarbener Farbstoff](items.md#item-qtcraft-magenta_dye) | [Magentafarbene Schalenkiste](#block-qtcraft-magenta_shell_box) |
+
+**Wird verwendet für**
+
+[Blaue Schalenkiste](#block-qtcraft-blue_shell_box) (#shell_boxes), [Braune Schalenkiste](#block-qtcraft-brown_shell_box) (#shell_boxes), [Gelbe Schalenkiste](#block-qtcraft-yellow_shell_box) (#shell_boxes), [Graue Schalenkiste](#block-qtcraft-gray_shell_box) (#shell_boxes), [Grüne Schalenkiste](#block-qtcraft-green_shell_box) (#shell_boxes), [Hellblaue Schalenkiste](#block-qtcraft-light_blue_shell_box) (#shell_boxes), [Hellgraue Schalenkiste](#block-qtcraft-light_gray_shell_box) (#shell_boxes), [Hellgrüne Schalenkiste](#block-qtcraft-lime_shell_box) (#shell_boxes), [Magentafarbene Schalenkiste](#block-qtcraft-magenta_shell_box) (#shell_boxes), [Orangefarbene Schalenkiste](#block-qtcraft-orange_shell_box) (#shell_boxes), [Rosafarbene Schalenkiste](#block-qtcraft-pink_shell_box) (#shell_boxes), [Rote Schalenkiste](#block-qtcraft-red_shell_box) (#shell_boxes), [Schwarze Schalenkiste](#block-qtcraft-black_shell_box) (#shell_boxes), [Türkise Schalenkiste](#block-qtcraft-cyan_shell_box) (#shell_boxes), [Violette Schalenkiste](#block-qtcraft-purple_shell_box) (#shell_boxes), [Weiße Schalenkiste](#block-qtcraft-white_shell_box) (#shell_boxes)
 
 ### <a id="block-qtcraft-magenta_terracotta"></a>Magentafarbene Terrakotta
 
@@ -7434,6 +9696,7 @@ Eine kleine weiße Waldblume; ergibt weißen Farbstoff.
 | Wird von Flüssigkeiten weggespült | ja |
 | Brennbar | fängt Feuer 60, brennt ab 100 (0 bis 100) |
 | Klang | Gras und Pflanzen |
+| Gruppen | [#flowers](tags.md#tag-qtcraft-flowers) |
 
 **Wird verwendet für**
 
@@ -7459,6 +9722,7 @@ Eine weiße Blume mit gelbem Herz, die nur in Blumentälern wächst; ergibt hell
 | Wird von Flüssigkeiten weggespült | ja |
 | Brennbar | fängt Feuer 60, brennt ab 100 (0 bis 100) |
 | Klang | Gras und Pflanzen |
+| Gruppen | [#flowers](tags.md#tag-qtcraft-flowers) |
 
 **Wird verwendet für**
 
@@ -7466,7 +9730,7 @@ Eine weiße Blume mit gelbem Herz, die nur in Blumentälern wächst; ergibt hell
 
 **Kommt vor in**
 
-[Blumental](biomes.md#biome-qtcraft-flower_valley) (Blumen)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow) (Blumen), [Blumental](biomes.md#biome-qtcraft-flower_valley) (Blumen)
 
 ### <a id="block-qtcraft-melon"></a>Melone
 
@@ -7479,7 +9743,7 @@ Wächst neben einem Melonenstängel und wild in Wäldern und Sümpfen. Zerfällt
 | Abbauen mit der Hand | 1,5 s |
 | Werkzeug | Axt (schneller, nicht nötig) |
 | Abbauen mit dem besten Werkzeug | 0,13 s: [Goldaxt](tools.md#item-qtcraft-golden_axe) |
-| Beute | [Melonenscheibe](food.md#item-qtcraft-melon_slice) (3×), [Melonenscheibe](food.md#item-qtcraft-melon_slice) (50 %), [Melonenscheibe](food.md#item-qtcraft-melon_slice) (50 %), [Melonenscheibe](food.md#item-qtcraft-melon_slice) (50 %), [Melonenscheibe](food.md#item-qtcraft-melon_slice) (50 %) |
+| Beute | [Melonenscheibe](food.md#item-qtcraft-melon_slice) (3–7×) |
 | Klang | Holz |
 
 **Herstellung**
@@ -7547,6 +9811,28 @@ Eine Lampe mit einem Glühwürmchen: hängt an Decken, Wänden oder Böden und l
 |---|---|---|
 | [Gebranntes Lampengehäuse](items.md#item-qtcraft-fired_lamp_shell) | [Glühwürmchen in der Flasche](items.md#item-qtcraft-firefly_bottle) | [Minenlampe](#block-qtcraft-mine_lamp) |
 
+### <a id="block-qtcraft-medium_amethyst_bud"></a>Mittlere Amethystknospe
+
+Die zweite Stufe auf einem knospenden Amethyst. Leuchtet schwach; nur mit Behutsamkeit zu holen.
+
+| | |
+|---|---|
+| ID | `qtcraft:medium_amethyst_bud` |
+| Härte | 1,5 |
+| Abbauen mit der Hand | 2,25 s |
+| Werkzeug | Spitzhacke (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,19 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | nichts |
+| Licht | 2 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | eine feste Fläche, an der es hängt |
+| Klang | Amethyst bud |
+| Zustände | facing (up, down, north, south, east, west) |
+
+**Schneller mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
 ### <a id="block-qtcraft-poppy"></a>Mohn
 
 Eine rote Blume; ergibt roten Farbstoff.
@@ -7563,6 +9849,7 @@ Eine rote Blume; ergibt roten Farbstoff.
 | Wird von Flüssigkeiten weggespült | ja |
 | Brennbar | fängt Feuer 60, brennt ab 100 (0 bis 100) |
 | Klang | Gras und Pflanzen |
+| Gruppen | [#flowers](tags.md#tag-qtcraft-flowers) |
 
 **Wird verwendet für**
 
@@ -7574,7 +9861,7 @@ Eine rote Blume; ergibt roten Farbstoff.
 
 **Kommt vor in**
 
-[Blumental](biomes.md#biome-qtcraft-flower_valley) (Blumen), [Dschungel](biomes.md#biome-qtcraft-jungle) (Blumen), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge) (Blumen), [Ebene](biomes.md#biome-qtcraft-plains) (Blumen), [Wald](biomes.md#biome-qtcraft-forest) (Blumen), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe) (Blumen)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow) (Blumen), [Blumental](biomes.md#biome-qtcraft-flower_valley) (Blumen), [Dschungel](biomes.md#biome-qtcraft-jungle) (Blumen), [Dschungelrand](biomes.md#biome-qtcraft-jungle_edge) (Blumen), [Ebene](biomes.md#biome-qtcraft-plains) (Blumen), [Wald](biomes.md#biome-qtcraft-forest) (Blumen), [Waldsteppe](biomes.md#biome-qtcraft-forest_steppe) (Blumen)
 
 ### <a id="block-qtcraft-spawner"></a>Monster-Spawner
 
@@ -7594,6 +9881,58 @@ Ein Käfig aus dunklem Eisen, in dem sich ein kleines Wesen dreht. Solange ein S
 **Abbaubar mit**
 
 [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-moss_block"></a>Moosblock
+
+Weicher grüner Boden üppiger Höhlen. Knochenmehl breitet ihn über den Stein ringsum aus und lässt darauf Pflanzen wachsen.
+
+| | |
+|---|---|
+| ID | `qtcraft:moss_block` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Werkzeug | Hacke (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,05 s: [Diamanthacke](tools.md#item-qtcraft-diamond_hoe) |
+| Beute | [Moosblock](#block-qtcraft-moss_block) |
+| Klang | Moss |
+
+**Wird verwendet für**
+
+[Bemooste Steinziegel](#block-qtcraft-mossy_stone_bricks), [Bemooster Bruchstein](#block-qtcraft-mossy_cobblestone), [Moosteppich](#block-qtcraft-moss_carpet)
+
+**Schneller mit**
+
+[Goldhacke](tools.md#item-qtcraft-golden_hoe) (Stufe 1), [Holzhacke](tools.md#item-qtcraft-wooden_hoe) (Stufe 1), [Steinhacke](tools.md#item-qtcraft-stone_hoe) (Stufe 2), [Eisenhacke](tools.md#item-qtcraft-iron_hoe) (Stufe 3), [Diamanthacke](tools.md#item-qtcraft-diamond_hoe) (Stufe 4), [Netherithacke](tools.md#item-qtcraft-netherite_hoe) (Stufe 5)
+
+### <a id="block-qtcraft-moss_carpet"></a>Moosteppich
+
+Eine dünne Schicht Moos für jeden Boden.
+
+| | |
+|---|---|
+| ID | `qtcraft:moss_carpet` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Werkzeug | Hacke (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,05 s: [Diamanthacke](tools.md#item-qtcraft-diamond_hoe) |
+| Beute | [Moosteppich](#block-qtcraft-moss_carpet) |
+| Lichtdämpfung | 0 von 15 |
+| Fest | nein |
+| Braucht Halt | einen festen Block darunter |
+| Wird von Flüssigkeiten weggespült | ja |
+| Klang | Moss |
+
+**Herstellung**
+
+*Handwerksraster*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Moosblock](#block-qtcraft-moss_block) | [Moosblock](#block-qtcraft-moss_block) | 3 × [Moosteppich](#block-qtcraft-moss_carpet) |
+
+**Schneller mit**
+
+[Goldhacke](tools.md#item-qtcraft-golden_hoe) (Stufe 1), [Holzhacke](tools.md#item-qtcraft-wooden_hoe) (Stufe 1), [Steinhacke](tools.md#item-qtcraft-stone_hoe) (Stufe 2), [Eisenhacke](tools.md#item-qtcraft-iron_hoe) (Stufe 3), [Diamanthacke](tools.md#item-qtcraft-diamond_hoe) (Stufe 4), [Netherithacke](tools.md#item-qtcraft-netherite_hoe) (Stufe 5)
 
 ### <a id="block-qtcraft-nether_gold_ore"></a>Nethergolderz
 
@@ -7999,7 +10338,11 @@ Entsteht, wo Wasser auf eine Lavaquelle trifft. Sehr hart; braucht eine Spitzhac
 
 **Wird verwendet für**
 
-[Leuchtfeuer](#block-qtcraft-beacon), [Zaubertisch](#block-qtcraft-enchanting_table)
+[Leuchtfeuer](#block-qtcraft-beacon), [Schattentruhe](#block-qtcraft-shade_chest), [Zaubertisch](#block-qtcraft-enchanting_table)
+
+**Droppt aus**
+
+[Schattentruhe](#block-qtcraft-shade_chest) (8×)
 
 **Abbaubar mit**
 
@@ -8028,9 +10371,9 @@ Schmilzt Rohmetall, Sand, Ton und Essen, solange Brennstoff brennt: oben das Mat
 
 | 1 | 2 | 3 | → |
 |---|---|---|---|
-| [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) | [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) | [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) | [Ofen](#block-qtcraft-furnace) |
-| [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) | · | [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) |  |
-| [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) | [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) | [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) |  |
+| [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) | [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) | [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) | [Ofen](#block-qtcraft-furnace) |
+| [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) | · | [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) |  |
+| [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) | [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) | [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) |  |
 
 **Wird verwendet für**
 
@@ -8094,6 +10437,22 @@ Schmilzt Rohmetall, Sand, Ton und Essen, solange Brennstoff brennt: oben das Mat
 
 | 1 | → |
 |---|---|
+| [Kirschstamm](#block-qtcraft-cherry_log) | [Holzkohle](items.md#item-qtcraft-charcoal) |
+
+[Ofen](#block-qtcraft-furnace)
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Kirschholz](#block-qtcraft-cherry_wood) | [Holzkohle](items.md#item-qtcraft-charcoal) |
+
+[Ofen](#block-qtcraft-furnace)
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
 | [Dschungelstamm](#block-qtcraft-jungle_log) | [Holzkohle](items.md#item-qtcraft-charcoal) |
 
 [Ofen](#block-qtcraft-furnace)
@@ -8127,6 +10486,22 @@ Schmilzt Rohmetall, Sand, Ton und Essen, solange Brennstoff brennt: oben das Mat
 | 1 | → |
 |---|---|
 | [Entrindetes Birkenholz](#block-qtcraft-stripped_birch_wood) | [Holzkohle](items.md#item-qtcraft-charcoal) |
+
+[Ofen](#block-qtcraft-furnace)
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Entrindeter Kirschstamm](#block-qtcraft-stripped_cherry_log) | [Holzkohle](items.md#item-qtcraft-charcoal) |
+
+[Ofen](#block-qtcraft-furnace)
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Entrindetes Kirschholz](#block-qtcraft-stripped_cherry_wood) | [Holzkohle](items.md#item-qtcraft-charcoal) |
 
 [Ofen](#block-qtcraft-furnace)
 
@@ -8238,6 +10613,22 @@ Schmilzt Rohmetall, Sand, Ton und Essen, solange Brennstoff brennt: oben das Mat
 
 | 1 | → |
 |---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | [Rissige Tiefenschieferziegel](#block-qtcraft-cracked_deepslate_bricks) |
+
+[Ofen](#block-qtcraft-furnace)
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) | [Rissige Tiefenschieferfliesen](#block-qtcraft-cracked_deepslate_tiles) |
+
+[Ofen](#block-qtcraft-furnace)
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
 | [Netherziegel](#block-qtcraft-nether_bricks) | [Rissige Netherziegel](#block-qtcraft-cracked_nether_bricks) |
 
 [Ofen](#block-qtcraft-furnace)
@@ -8263,6 +10654,14 @@ Schmilzt Rohmetall, Sand, Ton und Essen, solange Brennstoff brennt: oben das Mat
 | 1 | → |
 |---|---|
 | [Türkise Terrakotta](#block-qtcraft-cyan_terracotta) | [Türkise glasierte Terrakotta](#block-qtcraft-cyan_glazed_terracotta) |
+
+[Ofen](#block-qtcraft-furnace)
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Tiefenschiefer](#block-qtcraft-deepslate) |
 
 [Ofen](#block-qtcraft-furnace)
 
@@ -8422,6 +10821,14 @@ Schmilzt Rohmetall, Sand, Ton und Essen, solange Brennstoff brennt: oben das Mat
 
 | 1 | → |
 |---|---|
+| [Chorusfrucht](food.md#item-qtcraft-chorus_fruit) | [Geplatzte Chorusfrucht](items.md#item-qtcraft-popped_chorus_fruit) |
+
+[Ofen](#block-qtcraft-furnace)
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
 | [Violette Terrakotta](#block-qtcraft-purple_terracotta) | [Violette glasierte Terrakotta](#block-qtcraft-purple_glazed_terracotta) |
 
 [Ofen](#block-qtcraft-furnace)
@@ -8522,6 +10929,7 @@ Eine orange Tulpe der Blumentäler; ergibt orangen Farbstoff.
 | Wird von Flüssigkeiten weggespült | ja |
 | Brennbar | fängt Feuer 60, brennt ab 100 (0 bis 100) |
 | Klang | Gras und Pflanzen |
+| Gruppen | [#flowers](tags.md#tag-qtcraft-flowers) |
 
 **Wird verwendet für**
 
@@ -8587,6 +10995,62 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 |---|---|---|---|
 | [Orangefarbenes Glas](#block-qtcraft-orange_stained_glass) | [Orangefarbenes Glas](#block-qtcraft-orange_stained_glass) | [Orangefarbenes Glas](#block-qtcraft-orange_stained_glass) | 16 × [Orangefarbene Glasscheibe](#block-qtcraft-orange_stained_glass_pane) |
 | [Orangefarbenes Glas](#block-qtcraft-orange_stained_glass) | [Orangefarbenes Glas](#block-qtcraft-orange_stained_glass) | [Orangefarbenes Glas](#block-qtcraft-orange_stained_glass) |  |
+
+### <a id="block-qtcraft-orange_candle"></a>Orangefarbene Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:orange_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Orangefarbene Kerze](#block-qtcraft-orange_candle) (amount: 1), [Orangefarbene Kerze](#block-qtcraft-orange_candle) (2×, amount: 2), [Orangefarbene Kerze](#block-qtcraft-orange_candle) (3×, amount: 3), [Orangefarbene Kerze](#block-qtcraft-orange_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Orangefarbener Farbstoff](items.md#item-qtcraft-orange_dye) | [Orangefarbene Kerze](#block-qtcraft-orange_candle) |
+
+**Droppt aus**
+
+[Kuchen mit orangefarbener Kerze](#block-qtcraft-orange_candle_cake)
+
+### <a id="block-qtcraft-orange_shell_box"></a>Orangefarbene Schalenkiste
+
+Eine Schalenkiste in einer anderen Farbe: aus einer beliebigen Schalenkiste und einem Farbstoff gefertigt, gefüllt oder leer. Sie funktioniert wie jede Schalenkiste.
+
+| | |
+|---|---|
+| ID | `qtcraft:orange_shell_box` |
+| Härte | 2 |
+| Abbauen mit der Hand | 3 s |
+| Beute | [Orangefarbene Schalenkiste](#block-qtcraft-orange_shell_box) |
+| Lichtdämpfung | 0 von 15 |
+| Lager | 27 Felder |
+| Klang | Stein |
+| Gruppen | [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) | [Orangefarbener Farbstoff](items.md#item-qtcraft-orange_dye) | [Orangefarbene Schalenkiste](#block-qtcraft-orange_shell_box) |
+
+**Wird verwendet für**
+
+[Blaue Schalenkiste](#block-qtcraft-blue_shell_box) (#shell_boxes), [Braune Schalenkiste](#block-qtcraft-brown_shell_box) (#shell_boxes), [Gelbe Schalenkiste](#block-qtcraft-yellow_shell_box) (#shell_boxes), [Graue Schalenkiste](#block-qtcraft-gray_shell_box) (#shell_boxes), [Grüne Schalenkiste](#block-qtcraft-green_shell_box) (#shell_boxes), [Hellblaue Schalenkiste](#block-qtcraft-light_blue_shell_box) (#shell_boxes), [Hellgraue Schalenkiste](#block-qtcraft-light_gray_shell_box) (#shell_boxes), [Hellgrüne Schalenkiste](#block-qtcraft-lime_shell_box) (#shell_boxes), [Magentafarbene Schalenkiste](#block-qtcraft-magenta_shell_box) (#shell_boxes), [Orangefarbene Schalenkiste](#block-qtcraft-orange_shell_box) (#shell_boxes), [Rosafarbene Schalenkiste](#block-qtcraft-pink_shell_box) (#shell_boxes), [Rote Schalenkiste](#block-qtcraft-red_shell_box) (#shell_boxes), [Schwarze Schalenkiste](#block-qtcraft-black_shell_box) (#shell_boxes), [Türkise Schalenkiste](#block-qtcraft-cyan_shell_box) (#shell_boxes), [Violette Schalenkiste](#block-qtcraft-purple_shell_box) (#shell_boxes), [Weiße Schalenkiste](#block-qtcraft-white_shell_box) (#shell_boxes)
 
 ### <a id="block-qtcraft-orange_terracotta"></a>Orangefarbene Terrakotta
 
@@ -8789,9 +11253,10 @@ So fest gepresstes Eis, dass es weder Licht durchlässt noch schmilzt. Rutschig 
 | Abbauen mit der Hand | 0,75 s |
 | Werkzeug | Spitzhacke (schneller, nicht nötig) |
 | Abbauen mit dem besten Werkzeug | 0,06 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
-| Beute | [Packeis](#block-qtcraft-packed_ice) |
+| Beute | nichts |
 | Rutschig: Tempo, das je Tick darauf bleibt | 89,18 % |
 | Klang | Glas |
+| Gruppen | [#snaps_goat_horn](tags.md#tag-qtcraft-snaps_goat_horn) |
 
 **Herstellung**
 
@@ -8810,6 +11275,14 @@ So fest gepresstes Eis, dass es weder Licht durchlässt noch schmilzt. Rutschig 
 **Schneller mit**
 
 [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+**Kommt vor in**
+
+[Eisgipfel](biomes.md#biome-qtcraft-ice_summit) (Steile Hänge)
+
+**Wesen, die darauf erscheinen**
+
+[Ziege](creatures.md#mob-qtcraft-goat)
 
 ### <a id="block-qtcraft-shroomlight"></a>Pilzlicht
 
@@ -9092,6 +11565,314 @@ Vier Schwarzstein glatt poliert. Daraus entstehen Ziegel, gemeißelter Stein, St
 **Wird verwendet für**
 
 [Polierte Schwarzsteinmauer](parts.md#block-qtcraft-polished_blackstone_wall), [Polierte Schwarzsteinstufe](parts.md#block-qtcraft-polished_blackstone_slab), [Polierte Schwarzsteintreppe](parts.md#block-qtcraft-polished_blackstone_stairs), [Polierte Schwarzsteinziegel](#block-qtcraft-polished_blackstone_bricks)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-polished_deepslate"></a>Polierter Tiefenschiefer
+
+Vier Bruchtiefenschiefer glatt poliert, mit eigenen Stufen, Treppen und Mauern. Vier davon ergeben Tiefenschieferziegel.
+
+| | |
+|---|---|
+| ID | `qtcraft:polished_deepslate` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Bauteile**
+
+[Polierte Tiefenschiefermauer](parts.md#block-qtcraft-polished_deepslate_wall), [Polierte Tiefenschieferstufe](parts.md#block-qtcraft-polished_deepslate_slab), [Polierte Tiefenschieferstufe (senkrecht)](parts.md#block-qtcraft-polished_deepslate_vertical_slab), [Polierte Tiefenschiefertreppe](parts.md#block-qtcraft-polished_deepslate_stairs)
+
+**Herstellung**
+
+*Handwerksraster*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | 4 × [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) |
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) |  |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+**Der Steinschneider schneidet daraus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | 2 × [Polierte Tiefenschieferstufe](parts.md#block-qtcraft-polished_deepslate_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | [Polierte Tiefenschiefertreppe](parts.md#block-qtcraft-polished_deepslate_stairs) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | [Polierte Tiefenschiefermauer](parts.md#block-qtcraft-polished_deepslate_wall) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | 2 × [Polierte Tiefenschieferstufe (senkrecht)](parts.md#block-qtcraft-polished_deepslate_vertical_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | 2 × [Tiefenschieferziegelstufe](parts.md#block-qtcraft-deepslate_brick_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | [Tiefenschieferziegeltreppe](parts.md#block-qtcraft-deepslate_brick_stairs) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | [Tiefenschieferziegelmauer](parts.md#block-qtcraft-deepslate_brick_wall) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | 2 × [Tiefenschieferziegelstufe (senkrecht)](parts.md#block-qtcraft-deepslate_brick_vertical_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | 2 × [Tiefenschieferfliesenstufe](parts.md#block-qtcraft-deepslate_tile_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | [Tiefenschieferfliesentreppe](parts.md#block-qtcraft-deepslate_tile_stairs) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | [Tiefenschieferfliesenmauer](parts.md#block-qtcraft-deepslate_tile_wall) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | 2 × [Tiefenschieferfliesenstufe (senkrecht)](parts.md#block-qtcraft-deepslate_tile_vertical_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+**Wird verwendet für**
+
+[Polierte Tiefenschiefermauer](parts.md#block-qtcraft-polished_deepslate_wall), [Polierte Tiefenschieferstufe](parts.md#block-qtcraft-polished_deepslate_slab), [Polierte Tiefenschiefertreppe](parts.md#block-qtcraft-polished_deepslate_stairs), [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-powder_snow"></a>Pulverschnee
+
+Lockerer Schnee, der nicht trägt: Man sinkt langsam ein, kommt nur kriechend voran und erfriert nach ein paar Sekunden. Mit Lederstiefeln läuft man oben darüber und klettert heraus. Liegt in Flecken auf verschneiten Hängen und in Fichtenhainen; ein leerer Eimer nimmt ihn auf.
+
+| | |
+|---|---|
+| ID | `qtcraft:powder_snow` |
+| Härte | 0,25 |
+| Abbauen mit der Hand | 0,38 s |
+| Werkzeug | Schaufel (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,05 s: [Diamantschaufel](tools.md#item-qtcraft-diamond_shovel) |
+| Beute | nichts |
+| Fest | nein |
+| Klang | Schnee |
+
+**Schneller mit**
+
+[Goldschaufel](tools.md#item-qtcraft-golden_shovel) (Stufe 1), [Holzschaufel](tools.md#item-qtcraft-wooden_shovel) (Stufe 1), [Steinschaufel](tools.md#item-qtcraft-stone_shovel) (Stufe 2), [Eisenschaufel](tools.md#item-qtcraft-iron_shovel) (Stufe 3), [Diamantschaufel](tools.md#item-qtcraft-diamond_shovel) (Stufe 4), [Netheritschaufel](tools.md#item-qtcraft-netherite_shovel) (Stufe 5)
+
+### <a id="block-qtcraft-powder_snow_cauldron"></a>Pulverschneekessel
+
+Ein Kessel voll Pulverschnee, nach und nach durch Schneefall oder auf einmal mit einem Pulverschneeeimer gefüllt. Ein leerer Eimer nimmt ihn, wenn er voll ist.
+
+| | |
+|---|---|
+| ID | `qtcraft:powder_snow_cauldron` |
+| Härte | 2 |
+| Abbauen mit der Hand | 3 s |
+| Werkzeug | Spitzhacke (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,25 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Kessel](#block-qtcraft-cauldron) |
+| Lichtdämpfung | 0 von 15 |
+| Klang | Metall |
+| Zustände | level (1, 2, 3) |
+
+**Schneller mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-purpur_block"></a>Purpurblock
+
+Ein Block aus blassviolettem Stein aus vier geplatzten Chorusfrüchten. Er ergibt Stufen, Treppen und senkrechte Stufen; zwei Stufen übereinander ergeben eine Purpursäule.
+
+| | |
+|---|---|
+| ID | `qtcraft:purpur_block` |
+| Härte | 1,5 |
+| Abbauen mit der Hand | 7,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,19 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Purpurblock](#block-qtcraft-purpur_block) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Stein |
+
+**Bauteile**
+
+[Purpurstufe](parts.md#block-qtcraft-purpur_slab), [Purpurstufe (senkrecht)](parts.md#block-qtcraft-purpur_vertical_slab), [Purpurtreppe](parts.md#block-qtcraft-purpur_stairs)
+
+**Herstellung**
+
+*Handwerksraster*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Geplatzte Chorusfrucht](items.md#item-qtcraft-popped_chorus_fruit) | [Geplatzte Chorusfrucht](items.md#item-qtcraft-popped_chorus_fruit) | 4 × [Purpurblock](#block-qtcraft-purpur_block) |
+| [Geplatzte Chorusfrucht](items.md#item-qtcraft-popped_chorus_fruit) | [Geplatzte Chorusfrucht](items.md#item-qtcraft-popped_chorus_fruit) |  |
+
+**Der Steinschneider schneidet daraus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Purpurblock](#block-qtcraft-purpur_block) | [Purpursäule](#block-qtcraft-purpur_pillar) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Purpurblock](#block-qtcraft-purpur_block) | 2 × [Purpurstufe](parts.md#block-qtcraft-purpur_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Purpurblock](#block-qtcraft-purpur_block) | [Purpurtreppe](parts.md#block-qtcraft-purpur_stairs) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Purpurblock](#block-qtcraft-purpur_block) | 2 × [Purpurstufe (senkrecht)](parts.md#block-qtcraft-purpur_vertical_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+**Wird verwendet für**
+
+[Purpurstufe](parts.md#block-qtcraft-purpur_slab), [Purpurtreppe](parts.md#block-qtcraft-purpur_stairs)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-purpur_pillar"></a>Purpursäule
+
+Eine Purpursäule, deren Maserung wie bei einem Stamm entlang der Achse der Fläche läuft, an die sie gesetzt wurde. Aus zwei Purpurstufen oder mit der Steinsäge.
+
+| | |
+|---|---|
+| ID | `qtcraft:purpur_pillar` |
+| Härte | 1,5 |
+| Abbauen mit der Hand | 7,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,19 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Purpursäule](#block-qtcraft-purpur_pillar) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Stein |
+| Zustände | axis (y, x, z) |
+
+**Herstellung**
+
+*Handwerksraster*
+
+| 1 | → |
+|---|---|
+| [Purpurstufe](parts.md#block-qtcraft-purpur_slab) | [Purpursäule](#block-qtcraft-purpur_pillar) |
+| [Purpurstufe](parts.md#block-qtcraft-purpur_slab) |  |
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Purpurblock](#block-qtcraft-purpur_block) | [Purpursäule](#block-qtcraft-purpur_pillar) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
 
 **Abbaubar mit**
 
@@ -9477,6 +12258,68 @@ Steinziegel, im Ofen gebrannt, bis sie reißen.
 
 [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
 
+### <a id="block-qtcraft-cracked_deepslate_tiles"></a>Rissige Tiefenschieferfliesen
+
+Tiefenschieferfliesen, im Ofen gebrannt, bis sie reißen.
+
+| | |
+|---|---|
+| ID | `qtcraft:cracked_deepslate_tiles` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Rissige Tiefenschieferfliesen](#block-qtcraft-cracked_deepslate_tiles) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Im Ofen hergestellt**
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) | [Rissige Tiefenschieferfliesen](#block-qtcraft-cracked_deepslate_tiles) |
+
+[Ofen](#block-qtcraft-furnace)
+
+[Brennstoffe](tables.md#table-fuels)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-cracked_deepslate_bricks"></a>Rissige Tiefenschieferziegel
+
+Tiefenschieferziegel, im Ofen gebrannt, bis sie reißen.
+
+| | |
+|---|---|
+| ID | `qtcraft:cracked_deepslate_bricks` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Rissige Tiefenschieferziegel](#block-qtcraft-cracked_deepslate_bricks) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Im Ofen hergestellt**
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | [Rissige Tiefenschieferziegel](#block-qtcraft-cracked_deepslate_bricks) |
+
+[Ofen](#block-qtcraft-furnace)
+
+[Brennstoffe](tables.md#table-fuels)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
 ### <a id="block-qtcraft-raw_iron_block"></a>Roheisenblock
 
 Neun Stück Roheisen als Block zum Lagern; zurück ergibt er alle neun. Er lässt sich nicht schmelzen.
@@ -9576,6 +12419,33 @@ Neun Stück Rohkupfer als Block zum Lagern; zurück ergibt er alle neun. Er läs
 
 [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
 
+### <a id="block-qtcraft-pink_petals"></a>Rosa Blütenblätter
+
+Blütenblätter, die flach auf Gras oder Erde liegen, ein bis vier Büschel in einem Block. Weitere Blütenblätter darauf setzen fügt ein Büschel hinzu; Knochenmehl ebenso, und bei vier Büscheln lässt es ein Blütenblatt fallen. Sie geben rosa Farbstoff, und Bienen zählen sie als Blumen.
+
+| | |
+|---|---|
+| ID | `qtcraft:pink_petals` |
+| Härte | 0 |
+| Abbauen mit der Hand | 0,05 s |
+| Beute | [Rosa Blütenblätter](#block-qtcraft-pink_petals) (amount: 1), [Rosa Blütenblätter](#block-qtcraft-pink_petals) (2×, amount: 2), [Rosa Blütenblätter](#block-qtcraft-pink_petals) (3×, amount: 3), [Rosa Blütenblätter](#block-qtcraft-pink_petals) (4×, amount: 4) |
+| Lichtdämpfung | 0 von 15 |
+| Fest | nein |
+| Braucht Halt | steht nur auf: [Grasblock](#block-qtcraft-grass_block), [Erde](#block-qtcraft-dirt), [Grobe Erde](#block-qtcraft-coarse_dirt), [Schlamm](#block-qtcraft-mud) |
+| Wird von Flüssigkeiten weggespült | ja |
+| Brennbar | fängt Feuer 60, brennt ab 100 (0 bis 100) |
+| Klang | Gras und Pflanzen |
+| Zustände | amount (1, 2, 3, 4); facing (north, east, south, west) |
+| Gruppen | [#flowers](tags.md#tag-qtcraft-flowers) |
+
+**Wird verwendet für**
+
+[Rosafarbener Farbstoff](items.md#item-qtcraft-pink_dye)
+
+**Kommt vor in**
+
+[Kirschhain](biomes.md#biome-qtcraft-cherry_grove) (Blumen)
+
 ### <a id="block-qtcraft-pink_tulip"></a>Rosa Tulpe
 
 Eine rosa Tulpe der Blumentäler; ergibt rosa Farbstoff.
@@ -9592,6 +12462,7 @@ Eine rosa Tulpe der Blumentäler; ergibt rosa Farbstoff.
 | Wird von Flüssigkeiten weggespült | ja |
 | Brennbar | fängt Feuer 60, brennt ab 100 (0 bis 100) |
 | Klang | Gras und Pflanzen |
+| Gruppen | [#flowers](tags.md#tag-qtcraft-flowers) |
 
 **Wird verwendet für**
 
@@ -9657,6 +12528,62 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 |---|---|---|---|
 | [Rosafarbenes Glas](#block-qtcraft-pink_stained_glass) | [Rosafarbenes Glas](#block-qtcraft-pink_stained_glass) | [Rosafarbenes Glas](#block-qtcraft-pink_stained_glass) | 16 × [Rosafarbene Glasscheibe](#block-qtcraft-pink_stained_glass_pane) |
 | [Rosafarbenes Glas](#block-qtcraft-pink_stained_glass) | [Rosafarbenes Glas](#block-qtcraft-pink_stained_glass) | [Rosafarbenes Glas](#block-qtcraft-pink_stained_glass) |  |
+
+### <a id="block-qtcraft-pink_candle"></a>Rosafarbene Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:pink_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Rosafarbene Kerze](#block-qtcraft-pink_candle) (amount: 1), [Rosafarbene Kerze](#block-qtcraft-pink_candle) (2×, amount: 2), [Rosafarbene Kerze](#block-qtcraft-pink_candle) (3×, amount: 3), [Rosafarbene Kerze](#block-qtcraft-pink_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Rosafarbener Farbstoff](items.md#item-qtcraft-pink_dye) | [Rosafarbene Kerze](#block-qtcraft-pink_candle) |
+
+**Droppt aus**
+
+[Kuchen mit rosafarbener Kerze](#block-qtcraft-pink_candle_cake)
+
+### <a id="block-qtcraft-pink_shell_box"></a>Rosafarbene Schalenkiste
+
+Eine Schalenkiste in einer anderen Farbe: aus einer beliebigen Schalenkiste und einem Farbstoff gefertigt, gefüllt oder leer. Sie funktioniert wie jede Schalenkiste.
+
+| | |
+|---|---|
+| ID | `qtcraft:pink_shell_box` |
+| Härte | 2 |
+| Abbauen mit der Hand | 3 s |
+| Beute | [Rosafarbene Schalenkiste](#block-qtcraft-pink_shell_box) |
+| Lichtdämpfung | 0 von 15 |
+| Lager | 27 Felder |
+| Klang | Stein |
+| Gruppen | [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) | [Rosafarbener Farbstoff](items.md#item-qtcraft-pink_dye) | [Rosafarbene Schalenkiste](#block-qtcraft-pink_shell_box) |
+
+**Wird verwendet für**
+
+[Blaue Schalenkiste](#block-qtcraft-blue_shell_box) (#shell_boxes), [Braune Schalenkiste](#block-qtcraft-brown_shell_box) (#shell_boxes), [Gelbe Schalenkiste](#block-qtcraft-yellow_shell_box) (#shell_boxes), [Graue Schalenkiste](#block-qtcraft-gray_shell_box) (#shell_boxes), [Grüne Schalenkiste](#block-qtcraft-green_shell_box) (#shell_boxes), [Hellblaue Schalenkiste](#block-qtcraft-light_blue_shell_box) (#shell_boxes), [Hellgraue Schalenkiste](#block-qtcraft-light_gray_shell_box) (#shell_boxes), [Hellgrüne Schalenkiste](#block-qtcraft-lime_shell_box) (#shell_boxes), [Magentafarbene Schalenkiste](#block-qtcraft-magenta_shell_box) (#shell_boxes), [Orangefarbene Schalenkiste](#block-qtcraft-orange_shell_box) (#shell_boxes), [Rosafarbene Schalenkiste](#block-qtcraft-pink_shell_box) (#shell_boxes), [Rote Schalenkiste](#block-qtcraft-red_shell_box) (#shell_boxes), [Schwarze Schalenkiste](#block-qtcraft-black_shell_box) (#shell_boxes), [Türkise Schalenkiste](#block-qtcraft-cyan_shell_box) (#shell_boxes), [Violette Schalenkiste](#block-qtcraft-purple_shell_box) (#shell_boxes), [Weiße Schalenkiste](#block-qtcraft-white_shell_box) (#shell_boxes)
 
 ### <a id="block-qtcraft-pink_terracotta"></a>Rosafarbene Terrakotta
 
@@ -9905,6 +12832,35 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 | [Rotes Glas](#block-qtcraft-red_stained_glass) | [Rotes Glas](#block-qtcraft-red_stained_glass) | [Rotes Glas](#block-qtcraft-red_stained_glass) | 16 × [Rote Glasscheibe](#block-qtcraft-red_stained_glass_pane) |
 | [Rotes Glas](#block-qtcraft-red_stained_glass) | [Rotes Glas](#block-qtcraft-red_stained_glass) | [Rotes Glas](#block-qtcraft-red_stained_glass) |  |
 
+### <a id="block-qtcraft-red_candle"></a>Rote Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:red_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Rote Kerze](#block-qtcraft-red_candle) (amount: 1), [Rote Kerze](#block-qtcraft-red_candle) (2×, amount: 2), [Rote Kerze](#block-qtcraft-red_candle) (3×, amount: 3), [Rote Kerze](#block-qtcraft-red_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Roter Farbstoff](items.md#item-qtcraft-red_dye) | [Rote Kerze](#block-qtcraft-red_candle) |
+
+**Droppt aus**
+
+[Kuchen mit roter Kerze](#block-qtcraft-red_candle_cake)
+
 ### <a id="block-qtcraft-red_nether_bricks"></a>Rote Netherziegel
 
 Netherziegelsteine mit Netherwarze: dunkelrote Ziegel mit eigenen Stufen, Treppen und Mauern.
@@ -9974,6 +12930,33 @@ Netherziegelsteine mit Netherwarze: dunkelrote Ziegel mit eigenen Stufen, Treppe
 **Abbaubar mit**
 
 [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-red_shell_box"></a>Rote Schalenkiste
+
+Eine Schalenkiste in einer anderen Farbe: aus einer beliebigen Schalenkiste und einem Farbstoff gefertigt, gefüllt oder leer. Sie funktioniert wie jede Schalenkiste.
+
+| | |
+|---|---|
+| ID | `qtcraft:red_shell_box` |
+| Härte | 2 |
+| Abbauen mit der Hand | 3 s |
+| Beute | [Rote Schalenkiste](#block-qtcraft-red_shell_box) |
+| Lichtdämpfung | 0 von 15 |
+| Lager | 27 Felder |
+| Klang | Stein |
+| Gruppen | [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) | [Roter Farbstoff](items.md#item-qtcraft-red_dye) | [Rote Schalenkiste](#block-qtcraft-red_shell_box) |
+
+**Wird verwendet für**
+
+[Blaue Schalenkiste](#block-qtcraft-blue_shell_box) (#shell_boxes), [Braune Schalenkiste](#block-qtcraft-brown_shell_box) (#shell_boxes), [Gelbe Schalenkiste](#block-qtcraft-yellow_shell_box) (#shell_boxes), [Graue Schalenkiste](#block-qtcraft-gray_shell_box) (#shell_boxes), [Grüne Schalenkiste](#block-qtcraft-green_shell_box) (#shell_boxes), [Hellblaue Schalenkiste](#block-qtcraft-light_blue_shell_box) (#shell_boxes), [Hellgraue Schalenkiste](#block-qtcraft-light_gray_shell_box) (#shell_boxes), [Hellgrüne Schalenkiste](#block-qtcraft-lime_shell_box) (#shell_boxes), [Magentafarbene Schalenkiste](#block-qtcraft-magenta_shell_box) (#shell_boxes), [Orangefarbene Schalenkiste](#block-qtcraft-orange_shell_box) (#shell_boxes), [Rosafarbene Schalenkiste](#block-qtcraft-pink_shell_box) (#shell_boxes), [Rote Schalenkiste](#block-qtcraft-red_shell_box) (#shell_boxes), [Schwarze Schalenkiste](#block-qtcraft-black_shell_box) (#shell_boxes), [Türkise Schalenkiste](#block-qtcraft-cyan_shell_box) (#shell_boxes), [Violette Schalenkiste](#block-qtcraft-purple_shell_box) (#shell_boxes), [Weiße Schalenkiste](#block-qtcraft-white_shell_box) (#shell_boxes)
 
 ### <a id="block-qtcraft-red_terracotta"></a>Rote Terrakotta
 
@@ -10334,6 +13317,83 @@ Gepresster Sand, liegt unter Wüsten.
 
 [Wüste](biomes.md#biome-qtcraft-desert) (Steile Hänge)
 
+### <a id="block-qtcraft-shell_box"></a>Schalenkiste
+
+Eine Truhe zwischen zwei Schalenwacht-Schalen, mit drei Reihen zu neun Plätzen. Abgebaut, auch mit bloßer Hand, behält sie alles darin und fällt als ein Gegenstand, den du trägst und wieder hinstellst; öffnen lässt sie sich nur, wo sie steht. In eine Schalenkiste passt keine Schalenkiste und kein Rucksack, und in einen Rucksack keine Schalenkiste. Mit einem Farbstoff gefertigt, gefüllt oder leer, nimmt sie dessen Farbe an und behält, was sie enthält.
+
+| | |
+|---|---|
+| ID | `qtcraft:shell_box` |
+| Härte | 2 |
+| Abbauen mit der Hand | 3 s |
+| Beute | [Schalenkiste](#block-qtcraft-shell_box) |
+| Lichtdämpfung | 0 von 15 |
+| Lager | 27 Felder |
+| Klang | Stein |
+| Gruppen | [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | → |
+|---|---|
+| [Schalenwacht-Schale](items.md#item-qtcraft-shellward_shell) | [Schalenkiste](#block-qtcraft-shell_box) |
+| [Truhe](#block-qtcraft-chest) |  |
+| [Schalenwacht-Schale](items.md#item-qtcraft-shellward_shell) |  |
+
+**Wird verwendet für**
+
+[Blaue Schalenkiste](#block-qtcraft-blue_shell_box) (#shell_boxes), [Braune Schalenkiste](#block-qtcraft-brown_shell_box) (#shell_boxes), [Gelbe Schalenkiste](#block-qtcraft-yellow_shell_box) (#shell_boxes), [Graue Schalenkiste](#block-qtcraft-gray_shell_box) (#shell_boxes), [Grüne Schalenkiste](#block-qtcraft-green_shell_box) (#shell_boxes), [Hellblaue Schalenkiste](#block-qtcraft-light_blue_shell_box) (#shell_boxes), [Hellgraue Schalenkiste](#block-qtcraft-light_gray_shell_box) (#shell_boxes), [Hellgrüne Schalenkiste](#block-qtcraft-lime_shell_box) (#shell_boxes), [Magentafarbene Schalenkiste](#block-qtcraft-magenta_shell_box) (#shell_boxes), [Orangefarbene Schalenkiste](#block-qtcraft-orange_shell_box) (#shell_boxes), [Rosafarbene Schalenkiste](#block-qtcraft-pink_shell_box) (#shell_boxes), [Rote Schalenkiste](#block-qtcraft-red_shell_box) (#shell_boxes), [Schwarze Schalenkiste](#block-qtcraft-black_shell_box) (#shell_boxes), [Türkise Schalenkiste](#block-qtcraft-cyan_shell_box) (#shell_boxes), [Violette Schalenkiste](#block-qtcraft-purple_shell_box) (#shell_boxes), [Weiße Schalenkiste](#block-qtcraft-white_shell_box) (#shell_boxes)
+
+### <a id="block-qtcraft-shade_egg"></a>Schattenei
+
+Ein dunkles Ei mit violetten Sprenkeln, das schwach leuchtet. Es erscheint einmal auf der Säule des Ausgangsportals, wenn der Schattendrache zum ersten Mal stirbt, und fällt wie Sand, wenn nichts es hält. Berührst du es, ob mit Benutzen oder außerhalb des Kreativmodus mit einem Schlag, springt es an einen freien Platz bis zu 15 Blöcke zur Seite und 7 nach oben oder unten. Um es mitzunehmen, schieb es mit einem Kolben: dann fällt es als Gegenstand. Im Kreativmodus zerbricht es ein Schlag.
+
+| | |
+|---|---|
+| ID | `qtcraft:shade_egg` |
+| Härte | 3 |
+| Abbauen mit der Hand | 4,5 s |
+| Beute | [Schattenei](#block-qtcraft-shade_egg) |
+| Licht | 1 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Fällt ohne Stütze | ja |
+| Klang | Stein |
+
+### <a id="block-qtcraft-shade_chest"></a>Schattentruhe
+
+Eine Truhe aus Obsidian um ein Schattenauge, die schwach leuchtet. Jede Schattentruhe einer Welt öffnet dieselben 27 Plätze, wo sie auch steht und in jeder Dimension, aber jeder Spieler sieht nur seine eigenen: Was du in eine legst, nimmst du aus jeder anderen wieder heraus, und niemand sonst kommt daran. Trichter erreichen sie nicht. Mit der Spitzhacke abgebaut, gibt sie acht Obsidian; die Gegenstände bleiben deine und warten in der nächsten Schattentruhe.
+
+| | |
+|---|---|
+| ID | `qtcraft:shade_chest` |
+| Härte | 22,5 |
+| Abbauen mit der Hand | 112,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 2,81 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Obsidian](#block-qtcraft-obsidian) (8×) |
+| Beute ohne passendes Werkzeug | nichts |
+| Licht | 7 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Lager | 27 Felder |
+| Klang | Stein |
+| Zustände | facing (north, east, south, west); lid (closed, open) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Obsidian](#block-qtcraft-obsidian) | [Obsidian](#block-qtcraft-obsidian) | [Obsidian](#block-qtcraft-obsidian) | [Schattentruhe](#block-qtcraft-shade_chest) |
+| [Obsidian](#block-qtcraft-obsidian) | [Schattenauge](items.md#item-qtcraft-shade_eye) | [Obsidian](#block-qtcraft-obsidian) |  |
+| [Obsidian](#block-qtcraft-obsidian) | [Obsidian](#block-qtcraft-obsidian) | [Obsidian](#block-qtcraft-obsidian) |  |
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
 ### <a id="block-qtcraft-rail"></a>Schiene
 
 Gleis für Loren. Sie braucht einen festen Block darunter, verbindet sich mit den Schienen daneben und steigt einen Block zu einer höheren Schiene an.
@@ -10433,9 +13493,40 @@ Durchnässte Erde an den Ufern von Sümpfen. Darauf geht man langsam und springt
 
 [Sumpf](biomes.md#biome-qtcraft-swamp) (Strände), [Üppiges Flussdelta](biomes.md#biome-qtcraft-lush_delta) (Unter der Oberfläche, Unter Wasser)
 
+### <a id="block-qtcraft-grindstone"></a>Schleifstein
+
+Nimmt Verzauberungen wieder ab: benutze ihn, lege einen verzauberten Gegenstand oder ein verzaubertes Buch in einen seiner beiden Plätze und nimm das Ergebnis. Jede Verzauberung außer den Flüchen geht und gibt Erfahrung als Kugeln zurück; ein Buch ohne Verzauberungen wird ein einfaches Buch. Zwei abgenutzte Gegenstände derselben Art werden einer, repariert um beide Haltbarkeiten plus 5 %, nur mit den Flüchen beider. An eine Wand oder Decke gesetzt hängt er dort; er braucht eine Spitzhacke.
+
+| | |
+|---|---|
+| ID | `qtcraft:grindstone` |
+| Härte | 2 |
+| Abbauen mit der Hand | 10 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,25 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Schleifstein](#block-qtcraft-grindstone) |
+| Beute ohne passendes Werkzeug | nichts |
+| Lichtdämpfung | 0 von 15 |
+| Schleifstein | öffnet den Schleifstein: nimmt alle Verzauberungen außer Flüchen gegen Erfahrung ab und repariert zwei Gegenstände derselben Art |
+| Klang | Stein |
+| Zustände | attach (floor, ceiling, north, east, south, west); facing (north, east, south, west) |
+
+**Herstellung**
+
+*Werkbank (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Stock](items.md#item-qtcraft-stick) | [Steinstufe](parts.md#block-qtcraft-stone_slab) | [Stock](items.md#item-qtcraft-stick) | [Schleifstein](#block-qtcraft-grindstone) |
+| [Beliebige Bretter](tags.md#tag-qtcraft-planks) | · | [Beliebige Bretter](tags.md#tag-qtcraft-planks) |  |
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
 ### <a id="block-qtcraft-slime_block"></a>Schleimblock
 
-Neun Schleimbälle zusammengepresst.
+Neun Schleimbälle zusammengepresst. Kolben nehmen die Blöcke an ihm mit, aber keinen Honig.
 
 | | |
 |---|---|
@@ -10606,11 +13697,11 @@ Fester Schnee kalter Berge und der Tundra.
 
 **Kommt vor in**
 
-[Gebirge](biomes.md#biome-qtcraft-mountains) (Schnee), [Tundra](biomes.md#biome-qtcraft-tundra) (Oberfläche, Strände), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga) (Oberfläche)
+[Eisgipfel](biomes.md#biome-qtcraft-ice_summit) (Oberfläche), [Gebirge](biomes.md#biome-qtcraft-mountains) (Schnee), [Schneehang](biomes.md#biome-qtcraft-snow_slope) (Oberfläche), [Tundra](biomes.md#biome-qtcraft-tundra) (Oberfläche, Strände), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga) (Oberfläche), [Windige Hügel](biomes.md#biome-qtcraft-windy_hills) (Schnee), [Windige Kieshügel](biomes.md#biome-qtcraft-windy_gravel_hills) (Schnee), [Windige Waldhügel](biomes.md#biome-qtcraft-windy_wooded_hills) (Schnee), [Zackengipfel](biomes.md#biome-qtcraft-jagged_summit) (Oberfläche)
 
 **Wesen, die darauf erscheinen**
 
-[Wolf](creatures.md#mob-qtcraft-wolf)
+[Wolf](creatures.md#mob-qtcraft-wolf), [Ziege](creatures.md#mob-qtcraft-goat)
 
 ### <a id="block-qtcraft-snow_layer"></a>Schneeschicht
 
@@ -10643,7 +13734,7 @@ Eine dünne Schneedecke, die einen Block darunter braucht. Sie legt sich von sel
 
 **Kommt vor in**
 
-[Taiga](biomes.md#biome-qtcraft-taiga) (Schneedecke)
+[Fichtenhain](biomes.md#biome-qtcraft-spruce_grove) (Schneedecke), [Taiga](biomes.md#biome-qtcraft-taiga) (Schneedecke)
 
 ### <a id="block-qtcraft-black_glazed_terracotta"></a>Schwarze glasierte Terrakotta
 
@@ -10701,6 +13792,62 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 |---|---|---|---|
 | [Schwarzes Glas](#block-qtcraft-black_stained_glass) | [Schwarzes Glas](#block-qtcraft-black_stained_glass) | [Schwarzes Glas](#block-qtcraft-black_stained_glass) | 16 × [Schwarze Glasscheibe](#block-qtcraft-black_stained_glass_pane) |
 | [Schwarzes Glas](#block-qtcraft-black_stained_glass) | [Schwarzes Glas](#block-qtcraft-black_stained_glass) | [Schwarzes Glas](#block-qtcraft-black_stained_glass) |  |
+
+### <a id="block-qtcraft-black_candle"></a>Schwarze Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:black_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Schwarze Kerze](#block-qtcraft-black_candle) (amount: 1), [Schwarze Kerze](#block-qtcraft-black_candle) (2×, amount: 2), [Schwarze Kerze](#block-qtcraft-black_candle) (3×, amount: 3), [Schwarze Kerze](#block-qtcraft-black_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Schwarzer Farbstoff](items.md#item-qtcraft-black_dye) | [Schwarze Kerze](#block-qtcraft-black_candle) |
+
+**Droppt aus**
+
+[Kuchen mit schwarzer Kerze](#block-qtcraft-black_candle_cake)
+
+### <a id="block-qtcraft-black_shell_box"></a>Schwarze Schalenkiste
+
+Eine Schalenkiste in einer anderen Farbe: aus einer beliebigen Schalenkiste und einem Farbstoff gefertigt, gefüllt oder leer. Sie funktioniert wie jede Schalenkiste.
+
+| | |
+|---|---|
+| ID | `qtcraft:black_shell_box` |
+| Härte | 2 |
+| Abbauen mit der Hand | 3 s |
+| Beute | [Schwarze Schalenkiste](#block-qtcraft-black_shell_box) |
+| Lichtdämpfung | 0 von 15 |
+| Lager | 27 Felder |
+| Klang | Stein |
+| Gruppen | [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) | [Schwarzer Farbstoff](items.md#item-qtcraft-black_dye) | [Schwarze Schalenkiste](#block-qtcraft-black_shell_box) |
+
+**Wird verwendet für**
+
+[Blaue Schalenkiste](#block-qtcraft-blue_shell_box) (#shell_boxes), [Braune Schalenkiste](#block-qtcraft-brown_shell_box) (#shell_boxes), [Gelbe Schalenkiste](#block-qtcraft-yellow_shell_box) (#shell_boxes), [Graue Schalenkiste](#block-qtcraft-gray_shell_box) (#shell_boxes), [Grüne Schalenkiste](#block-qtcraft-green_shell_box) (#shell_boxes), [Hellblaue Schalenkiste](#block-qtcraft-light_blue_shell_box) (#shell_boxes), [Hellgraue Schalenkiste](#block-qtcraft-light_gray_shell_box) (#shell_boxes), [Hellgrüne Schalenkiste](#block-qtcraft-lime_shell_box) (#shell_boxes), [Magentafarbene Schalenkiste](#block-qtcraft-magenta_shell_box) (#shell_boxes), [Orangefarbene Schalenkiste](#block-qtcraft-orange_shell_box) (#shell_boxes), [Rosafarbene Schalenkiste](#block-qtcraft-pink_shell_box) (#shell_boxes), [Rote Schalenkiste](#block-qtcraft-red_shell_box) (#shell_boxes), [Schwarze Schalenkiste](#block-qtcraft-black_shell_box) (#shell_boxes), [Türkise Schalenkiste](#block-qtcraft-cyan_shell_box) (#shell_boxes), [Violette Schalenkiste](#block-qtcraft-purple_shell_box) (#shell_boxes), [Weiße Schalenkiste](#block-qtcraft-white_shell_box) (#shell_boxes)
 
 ### <a id="block-qtcraft-black_terracotta"></a>Schwarze Terrakotta
 
@@ -10906,7 +14053,7 @@ Schwarzer Stein, der wie Bruchstein dient: auch Steinwerkzeuge und der Ofen lass
 | Beute | [Schwarzstein](#block-qtcraft-blackstone) |
 | Beute ohne passendes Werkzeug | nichts |
 | Klang | Schwarzstein |
-| Gruppen | [Bruchstein oder Schwarzstein](tags.md#tag-qtcraft-stone_crafting_materials) |
+| Gruppen | [Bruchstein, Schwarzstein oder Bruchtiefenschiefer](tags.md#tag-qtcraft-stone_crafting_materials) |
 
 **Bauteile**
 
@@ -11036,7 +14183,7 @@ Schwarzer Stein, der wie Bruchstein dient: auch Steinwerkzeuge und der Ofen lass
 
 **Wird verwendet für**
 
-[Braustand](#block-qtcraft-brewing_stand) (Bruchstein oder Schwarzstein), [Ofen](#block-qtcraft-furnace) (Bruchstein oder Schwarzstein), [Polierter Schwarzstein](#block-qtcraft-polished_blackstone), [Schwarzsteinmauer](parts.md#block-qtcraft-blackstone_wall), [Schwarzsteinstufe](parts.md#block-qtcraft-blackstone_slab), [Schwarzsteintreppe](parts.md#block-qtcraft-blackstone_stairs), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Bruchstein oder Schwarzstein), [Steinhacke](tools.md#item-qtcraft-stone_hoe) (Bruchstein oder Schwarzstein), [Steinschaufel](tools.md#item-qtcraft-stone_shovel) (Bruchstein oder Schwarzstein), [Steinschwert](tools.md#item-qtcraft-stone_sword) (Bruchstein oder Schwarzstein), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Bruchstein oder Schwarzstein)
+[Braustand](#block-qtcraft-brewing_stand) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Ofen](#block-qtcraft-furnace) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Polierter Schwarzstein](#block-qtcraft-polished_blackstone), [Schwarzsteinmauer](parts.md#block-qtcraft-blackstone_wall), [Schwarzsteinstufe](parts.md#block-qtcraft-blackstone_slab), [Schwarzsteintreppe](parts.md#block-qtcraft-blackstone_stairs), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Steinhacke](tools.md#item-qtcraft-stone_hoe) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Steinschaufel](tools.md#item-qtcraft-stone_shovel) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Steinschwert](tools.md#item-qtcraft-stone_sword) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Bruchstein, Schwarzstein oder Bruchtiefenschiefer)
 
 **Abbaubar mit**
 
@@ -11465,7 +14612,7 @@ Erz tief unten, das Signalstaub gibt; braucht eine Eisenspitzhacke.
 | Abbauen mit der Hand | 15 s |
 | Werkzeug | Spitzhacke, Stufe 2 oder besser (nötig für Beute) |
 | Abbauen mit dem besten Werkzeug | 0,5 s: [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) |
-| Beute | [Signalstaub](#block-qtcraft-signal_dust) (4×), [Signalstaub](#block-qtcraft-signal_dust) (50 %) |
+| Beute | [Signalstaub](#block-qtcraft-signal_dust) (4–5×) |
 | Beute ohne passendes Werkzeug | nichts |
 | Klang | Stein |
 
@@ -11475,7 +14622,7 @@ Erz tief unten, das Signalstaub gibt; braucht eine Eisenspitzhacke.
 
 **Kommt vor in**
 
-[Signalerz-Vorkommen](worldgen.md#ore-qtcraft-signal) (y 2–16)
+[Signalerz-Vorkommen](worldgen.md#ore-qtcraft-signal_lower) (y 1–16), [Signalerz-Vorkommen](worldgen.md#ore-qtcraft-signal_upper) (y 1–39)
 
 ### <a id="block-qtcraft-signal_torch"></a>Signalfackel
 
@@ -11698,7 +14845,7 @@ Die Leitung jeder Schaltung. Sie trägt ein Signal der Stärke 15 von einer Quel
 
 **Droppt aus**
 
-[Hexe](creatures.md#mob-qtcraft-witch) (0–2×), [Signalerz](#block-qtcraft-signal_ore) (4×, 50 %)
+[Hexe](creatures.md#mob-qtcraft-witch) (0–2×), [Signalerz](#block-qtcraft-signal_ore) (4–5×), [Tiefenschiefer-Signalerz](#block-qtcraft-deepslate_signal_ore) (4–5×)
 
 ### <a id="block-qtcraft-signal_dust_block"></a>Signalstaubblock
 
@@ -11847,6 +14994,7 @@ Grüne Sprenkel in tiefem Stein, selten und in Adern zu ein oder zwei. Braucht e
 | Beute | [Smaragd](items.md#item-qtcraft-emerald) |
 | Beute ohne passendes Werkzeug | nichts |
 | Klang | Stein |
+| Gruppen | [#snaps_goat_horn](tags.md#tag-qtcraft-snaps_goat_horn) |
 
 **Abbaubar mit**
 
@@ -11854,7 +15002,7 @@ Grüne Sprenkel in tiefem Stein, selten und in Adern zu ein oder zwei. Braucht e
 
 **Kommt vor in**
 
-[Smaragderz-Vorkommen](worldgen.md#ore-qtcraft-emerald) (y 4–32)
+[Smaragderz-Vorkommen](worldgen.md#ore-qtcraft-emerald_upper) (y 23–255)
 
 ### <a id="block-qtcraft-cobweb"></a>Spinnennetz
 
@@ -11872,9 +15020,39 @@ Hängt in Höhlen und Minenschächten. Wer darin steckt, bewegt sich mit einem V
 | Bewegung darin | 25 % |
 | Klang | Wolle |
 
-**Kommt vor in**
+### <a id="block-qtcraft-pointed_dripstone"></a>Spitzer Tropfstein
 
-[Spinnennetz-Vorkommen](worldgen.md#ore-qtcraft-cobweb) (y 10–50)
+Ein Zapfen aus Tropfstein. Mit dem Blick nach oben gesetzt hängt er von der Decke, mit dem Blick nach unten steht er auf dem Boden; aufeinander gesetzte Zapfen werden länger und zur Wurzel hin dicker. Wasser über dem Block, an dem ein Stalaktit hängt, tropft in einen Kessel darunter und füllt ihn Stufe um Stufe; Lava füllt einen leeren Kessel mit Lava. Ein Stalaktit, der seinen Halt verliert, fällt und verletzt, was er trifft; wer auf die Spitze eines Stalagmiten fällt, verletzt sich mehr als bei einem Sturz.
+
+| | |
+|---|---|
+| ID | `qtcraft:pointed_dripstone` |
+| Härte | 1,5 |
+| Abbauen mit der Hand | 2,25 s |
+| Beute | [Spitzer Tropfstein](#block-qtcraft-pointed_dripstone) |
+| Lichtdämpfung | 0 von 15 |
+| Klang | Dripstone |
+| Zustände | thickness (tip, tip_merge, frustum, middle, base); tip_direction (up, down) |
+
+**Wird verwendet für**
+
+[Tropfsteinblock](#block-qtcraft-dripstone_block)
+
+### <a id="block-qtcraft-spore_blossom"></a>Sporenblüte
+
+Eine rosa Blüte an Höhlendecken, die grüne Sporen fallen lässt.
+
+| | |
+|---|---|
+| ID | `qtcraft:spore_blossom` |
+| Härte | 0 |
+| Abbauen mit der Hand | 0,05 s |
+| Beute | [Sporenblüte](#block-qtcraft-spore_blossom) |
+| Lichtdämpfung | 0 von 15 |
+| Fest | nein |
+| Braucht Halt | einen festen Block darüber |
+| Wird von Flüssigkeiten weggespült | ja |
+| Klang | Spore blossom |
 
 ### <a id="block-qtcraft-explosive"></a>Sprengstoff
 
@@ -11913,6 +15091,7 @@ Das Gestein der Welt. Ergibt Bruchstein; braucht eine Spitzhacke.
 | Beute | [Bruchstein](#block-qtcraft-cobblestone) |
 | Beute ohne passendes Werkzeug | nichts |
 | Klang | Stein |
+| Gruppen | [#snaps_goat_horn](tags.md#tag-qtcraft-snaps_goat_horn) |
 
 **Bauteile**
 
@@ -12026,7 +15205,11 @@ Das Gestein der Welt. Ergibt Bruchstein; braucht eine Spitzhacke.
 
 **Kommt vor in**
 
-[Gebirge](biomes.md#biome-qtcraft-mountains) (Steile Hänge), [Taiga](biomes.md#biome-qtcraft-taiga) (Steile Hänge), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga) (Steile Hänge)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow) (Steile Hänge), [Eisgipfel](biomes.md#biome-qtcraft-ice_summit) (Unter der Oberfläche), [Fichtenhain](biomes.md#biome-qtcraft-spruce_grove) (Steile Hänge), [Gebirge](biomes.md#biome-qtcraft-mountains) (Steile Hänge), [Kirschhain](biomes.md#biome-qtcraft-cherry_grove) (Steile Hänge), [Schneehang](biomes.md#biome-qtcraft-snow_slope) (Unter der Oberfläche, Steile Hänge), [Steingipfel](biomes.md#biome-qtcraft-stone_summit) (Oberfläche, Unter der Oberfläche, Steile Hänge), [Taiga](biomes.md#biome-qtcraft-taiga) (Steile Hänge), [Tropfsteinhöhle](biomes.md#biome-qtcraft-dripstone_caves) (Oberfläche, Unter der Oberfläche, Unter Wasser, Strände), [Üppige Höhle](biomes.md#biome-qtcraft-lush_caves) (Oberfläche, Unter der Oberfläche, Unter Wasser, Strände), [Verschneite Taiga](biomes.md#biome-qtcraft-snowy_taiga) (Steile Hänge), [Windige Hügel](biomes.md#biome-qtcraft-windy_hills) (Steile Hänge), [Windige Kieshügel](biomes.md#biome-qtcraft-windy_gravel_hills) (Steile Hänge), [Windige Waldhügel](biomes.md#biome-qtcraft-windy_wooded_hills) (Steile Hänge), [Zackengipfel](biomes.md#biome-qtcraft-jagged_summit) (Unter der Oberfläche, Steile Hänge)
+
+**Wesen, die darauf erscheinen**
+
+[Ziege](creatures.md#mob-qtcraft-goat)
 
 ### <a id="block-qtcraft-stone_pressure_plate"></a>Steindruckplatte
 
@@ -12107,6 +15290,7 @@ Das häufigste Erz; ergibt Kohle, den besten frühen Brennstoff.
 | Beute | [Kohle](items.md#item-qtcraft-coal) |
 | Beute ohne passendes Werkzeug | nichts |
 | Klang | Stein |
+| Gruppen | [#snaps_goat_horn](tags.md#tag-qtcraft-snaps_goat_horn) |
 
 **Abbaubar mit**
 
@@ -12114,7 +15298,7 @@ Das häufigste Erz; ergibt Kohle, den besten frühen Brennstoff.
 
 **Kommt vor in**
 
-[Steinkohle-Vorkommen](worldgen.md#ore-qtcraft-coal) (y 5–110)
+[Steinkohle-Vorkommen](worldgen.md#ore-qtcraft-coal_lower) (y 31–191), [Steinkohle-Vorkommen](worldgen.md#ore-qtcraft-coal_upper) (y 135–255)
 
 ### <a id="block-qtcraft-stonecutter"></a>Steinschneider
 
@@ -12246,6 +15430,29 @@ Sauber geschnittener Stein.
 **Abbaubar mit**
 
 [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-big_dripleaf_stem"></a>Stiel des großen Tropfblatts
+
+Der Stiel eines großen Tropfblatts.
+
+| | |
+|---|---|
+| ID | `qtcraft:big_dripleaf_stem` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Werkzeug | Axt (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,05 s: [Diamantaxt](tools.md#item-qtcraft-diamond_axe) |
+| Beute | [Großes Tropfblatt](#block-qtcraft-big_dripleaf) |
+| Lichtdämpfung | 0 von 15 |
+| Fest | nein |
+| Braucht Halt | steht nur auf: [Ton](#block-qtcraft-clay), [Moosblock](#block-qtcraft-moss_block), [Grasblock](#block-qtcraft-grass_block), [Erde](#block-qtcraft-dirt), [Wurzelerde](#block-qtcraft-rooted_dirt), [Schlamm](#block-qtcraft-mud), [Ackerboden](#block-qtcraft-farmland), [Stiel des großen Tropfblatts](#block-qtcraft-big_dripleaf_stem) |
+| Wird von Flüssigkeiten weggespült | ja |
+| Klang | Big dripleaf |
+| Zustände | facing (north, east, south, west) |
+
+**Schneller mit**
+
+[Goldaxt](tools.md#item-qtcraft-golden_axe) (Stufe 1), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Stufe 1), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Stufe 2), [Eisenaxt](tools.md#item-qtcraft-iron_axe) (Stufe 3), [Diamantaxt](tools.md#item-qtcraft-diamond_axe) (Stufe 4), [Netheritaxt](tools.md#item-qtcraft-netherite_axe) (Stufe 5)
 
 ### <a id="block-qtcraft-tripwire"></a>Stolperdraht
 
@@ -12402,6 +15609,469 @@ Ein im Ofen gebrannter Tonblock: hart, glatt und färbbar.
 
 [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
 
+### <a id="block-qtcraft-deepslate"></a>Tiefenschiefer
+
+Das dunkle Gestein der Tiefe: unter Höhe 35 löst es den Stein ab, ab 31 abwärts gibt es nur noch Tiefenschiefer. Härter als Stein; ergibt Bruchtiefenschiefer, mit Behutsamkeit sich selbst.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate` |
+| Härte | 3 |
+| Abbauen mit der Hand | 15 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,38 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Im Ofen hergestellt**
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Tiefenschiefer](#block-qtcraft-deepslate) |
+
+[Ofen](#block-qtcraft-furnace)
+
+[Brennstoffe](tables.md#table-fuels)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-deepslate_diamond_ore"></a>Tiefenschiefer-Diamanterz
+
+Diamanterz im Tiefenschiefer, tief unten. Gibt dasselbe wie im Stein, braucht aber länger zum Abbauen.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_diamond_ore` |
+| Härte | 4,5 |
+| Abbauen mit der Hand | 22,5 s |
+| Werkzeug | Spitzhacke, Stufe 3 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,75 s: [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) |
+| Beute | [Diamant](items.md#item-qtcraft-diamond) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Abbaubar mit**
+
+[Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+**Kommt vor in**
+
+[Diamanterz-Vorkommen](worldgen.md#ore-qtcraft-diamond_buried) (y 1–39), [Diamanterz-Vorkommen](worldgen.md#ore-qtcraft-diamond_large) (y 1–39), [Diamanterz-Vorkommen](worldgen.md#ore-qtcraft-diamond_lower) (y 1–39)
+
+### <a id="block-qtcraft-deepslate_iron_ore"></a>Tiefenschiefer-Eisenerz
+
+Eisenerz im Tiefenschiefer, tief unten. Gibt dasselbe wie im Stein, braucht aber länger zum Abbauen.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_iron_ore` |
+| Härte | 4,5 |
+| Abbauen mit der Hand | 22,5 s |
+| Werkzeug | Spitzhacke, Stufe 2 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,75 s: [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) |
+| Beute | [Roheisen](items.md#item-qtcraft-raw_iron) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Abbaubar mit**
+
+[Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+**Kommt vor in**
+
+[Eisenerz-Vorkommen](worldgen.md#ore-qtcraft-iron_middle) (y 20–59), [Eisenerz-Vorkommen](worldgen.md#ore-qtcraft-iron_small) (y 1–71), [Eisenerz-Vorkommen](worldgen.md#ore-qtcraft-iron_upper) (y 79–255)
+
+### <a id="block-qtcraft-deepslate_gold_ore"></a>Tiefenschiefer-Golderz
+
+Golderz im Tiefenschiefer, tief unten. Gibt dasselbe wie im Stein, braucht aber länger zum Abbauen.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_gold_ore` |
+| Härte | 4,5 |
+| Abbauen mit der Hand | 22,5 s |
+| Werkzeug | Spitzhacke, Stufe 3 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,75 s: [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) |
+| Beute | [Rohgold](items.md#item-qtcraft-raw_gold) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Abbaubar mit**
+
+[Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+**Kommt vor in**
+
+[Golderz-Vorkommen](worldgen.md#ore-qtcraft-gold_lower) (y 1–8), [Golderz-Vorkommen](worldgen.md#ore-qtcraft-gold_middle) (y 1–47)
+
+### <a id="block-qtcraft-deepslate_copper_ore"></a>Tiefenschiefer-Kupfererz
+
+Kupfererz im Tiefenschiefer, tief unten. Gibt dasselbe wie im Stein, braucht aber länger zum Abbauen.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_copper_ore` |
+| Härte | 4,5 |
+| Abbauen mit der Hand | 22,5 s |
+| Werkzeug | Spitzhacke, Stufe 2 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,75 s: [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) |
+| Beute | [Rohkupfer](items.md#item-qtcraft-raw_copper) (2–5×) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Abbaubar mit**
+
+[Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+**Kommt vor in**
+
+[Kupfererz-Vorkommen](worldgen.md#ore-qtcraft-copper_middle) (y 23–111)
+
+### <a id="block-qtcraft-deepslate_lapis_ore"></a>Tiefenschiefer-Lapislazulierz
+
+Lapislazulierz im Tiefenschiefer, tief unten. Gibt dasselbe wie im Stein, braucht aber länger zum Abbauen.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_lapis_ore` |
+| Härte | 4,5 |
+| Abbauen mit der Hand | 22,5 s |
+| Werkzeug | Spitzhacke, Stufe 2 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,75 s: [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) |
+| Beute | [Lapislazuli](items.md#item-qtcraft-lapis_lazuli) (4–9×) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Abbaubar mit**
+
+[Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+**Kommt vor in**
+
+[Lapislazulierz-Vorkommen](worldgen.md#ore-qtcraft-lapis_buried) (y 1–63), [Lapislazulierz-Vorkommen](worldgen.md#ore-qtcraft-lapis_middle) (y 16–47)
+
+### <a id="block-qtcraft-deepslate_signal_ore"></a>Tiefenschiefer-Signalerz
+
+Signalerz im Tiefenschiefer, tief unten. Gibt dasselbe wie im Stein, braucht aber länger zum Abbauen.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_signal_ore` |
+| Härte | 4,5 |
+| Abbauen mit der Hand | 22,5 s |
+| Werkzeug | Spitzhacke, Stufe 2 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,75 s: [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) |
+| Beute | [Signalstaub](#block-qtcraft-signal_dust) (4–5×) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Abbaubar mit**
+
+[Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+**Kommt vor in**
+
+[Signalerz-Vorkommen](worldgen.md#ore-qtcraft-signal_lower) (y 1–16), [Signalerz-Vorkommen](worldgen.md#ore-qtcraft-signal_upper) (y 1–39)
+
+### <a id="block-qtcraft-deepslate_emerald_ore"></a>Tiefenschiefer-Smaragderz
+
+Smaragderz im Tiefenschiefer, tief unten. Gibt dasselbe wie im Stein, braucht aber länger zum Abbauen.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_emerald_ore` |
+| Härte | 4,5 |
+| Abbauen mit der Hand | 22,5 s |
+| Werkzeug | Spitzhacke, Stufe 3 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,75 s: [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) |
+| Beute | [Smaragd](items.md#item-qtcraft-emerald) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Abbaubar mit**
+
+[Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+**Kommt vor in**
+
+[Smaragderz-Vorkommen](worldgen.md#ore-qtcraft-emerald_upper) (y 23–255)
+
+### <a id="block-qtcraft-deepslate_coal_ore"></a>Tiefenschiefer-Steinkohle
+
+Steinkohle im Tiefenschiefer, tief unten. Gibt dasselbe wie im Stein, braucht aber länger zum Abbauen.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_coal_ore` |
+| Härte | 4,5 |
+| Abbauen mit der Hand | 22,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,56 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Kohle](items.md#item-qtcraft-coal) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+**Kommt vor in**
+
+[Steinkohle-Vorkommen](worldgen.md#ore-qtcraft-coal_lower) (y 31–191), [Steinkohle-Vorkommen](worldgen.md#ore-qtcraft-coal_upper) (y 135–255)
+
+### <a id="block-qtcraft-deepslate_tiles"></a>Tiefenschieferfliesen
+
+Tiefenschiefer in kleine quadratische Fliesen geschnitten, mit eigenen Stufen, Treppen und Mauern.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_tiles` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Bauteile**
+
+[Tiefenschieferfliesenmauer](parts.md#block-qtcraft-deepslate_tile_wall), [Tiefenschieferfliesenstufe](parts.md#block-qtcraft-deepslate_tile_slab), [Tiefenschieferfliesenstufe (senkrecht)](parts.md#block-qtcraft-deepslate_tile_vertical_slab), [Tiefenschieferfliesentreppe](parts.md#block-qtcraft-deepslate_tile_stairs)
+
+**Herstellung**
+
+*Handwerksraster*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | 4 × [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) |
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) |  |
+
+**Wird im Ofen zu**
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) | [Rissige Tiefenschieferfliesen](#block-qtcraft-cracked_deepslate_tiles) |
+
+[Ofen](#block-qtcraft-furnace)
+
+[Brennstoffe](tables.md#table-fuels)
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+**Der Steinschneider schneidet daraus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) | 2 × [Tiefenschieferfliesenstufe](parts.md#block-qtcraft-deepslate_tile_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) | [Tiefenschieferfliesentreppe](parts.md#block-qtcraft-deepslate_tile_stairs) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) | [Tiefenschieferfliesenmauer](parts.md#block-qtcraft-deepslate_tile_wall) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) | 2 × [Tiefenschieferfliesenstufe (senkrecht)](parts.md#block-qtcraft-deepslate_tile_vertical_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+**Wird verwendet für**
+
+[Tiefenschieferfliesenmauer](parts.md#block-qtcraft-deepslate_tile_wall), [Tiefenschieferfliesenstufe](parts.md#block-qtcraft-deepslate_tile_slab), [Tiefenschieferfliesentreppe](parts.md#block-qtcraft-deepslate_tile_stairs)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+### <a id="block-qtcraft-deepslate_bricks"></a>Tiefenschieferziegel
+
+Polierter Tiefenschiefer als Ziegel gelegt, mit eigenen Stufen, Treppen und Mauern. Vier davon ergeben Tiefenschieferfliesen.
+
+| | |
+|---|---|
+| ID | `qtcraft:deepslate_bricks` |
+| Härte | 3,5 |
+| Abbauen mit der Hand | 17,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,44 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tiefenschiefer |
+
+**Bauteile**
+
+[Tiefenschieferziegelmauer](parts.md#block-qtcraft-deepslate_brick_wall), [Tiefenschieferziegelstufe](parts.md#block-qtcraft-deepslate_brick_slab), [Tiefenschieferziegelstufe (senkrecht)](parts.md#block-qtcraft-deepslate_brick_vertical_slab), [Tiefenschieferziegeltreppe](parts.md#block-qtcraft-deepslate_brick_stairs)
+
+**Herstellung**
+
+*Handwerksraster*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | 4 × [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) |
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) |  |
+
+**Wird im Ofen zu**
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | [Rissige Tiefenschieferziegel](#block-qtcraft-cracked_deepslate_bricks) |
+
+[Ofen](#block-qtcraft-furnace)
+
+[Brennstoffe](tables.md#table-fuels)
+
+**Im Steinschneider geschnitten aus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Bruchtiefenschiefer](#block-qtcraft-cobbled_deepslate) | [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Polierter Tiefenschiefer](#block-qtcraft-polished_deepslate) | [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+**Der Steinschneider schneidet daraus**
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | [Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | 2 × [Tiefenschieferziegelstufe](parts.md#block-qtcraft-deepslate_brick_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | [Tiefenschieferziegeltreppe](parts.md#block-qtcraft-deepslate_brick_stairs) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | [Tiefenschieferziegelmauer](parts.md#block-qtcraft-deepslate_brick_wall) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | 2 × [Tiefenschieferziegelstufe (senkrecht)](parts.md#block-qtcraft-deepslate_brick_vertical_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | 2 × [Tiefenschieferfliesenstufe](parts.md#block-qtcraft-deepslate_tile_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | [Tiefenschieferfliesentreppe](parts.md#block-qtcraft-deepslate_tile_stairs) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | [Tiefenschieferfliesenmauer](parts.md#block-qtcraft-deepslate_tile_wall) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+*Steinschneider: ein Block nach dem anderen, ohne Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Tiefenschieferziegel](#block-qtcraft-deepslate_bricks) | 2 × [Tiefenschieferfliesenstufe (senkrecht)](parts.md#block-qtcraft-deepslate_tile_vertical_slab) |
+
+[Steinschneider](#block-qtcraft-stonecutter)
+
+**Wird verwendet für**
+
+[Tiefenschieferfliesen](#block-qtcraft-deepslate_tiles), [Tiefenschieferziegelmauer](parts.md#block-qtcraft-deepslate_brick_wall), [Tiefenschieferziegelstufe](parts.md#block-qtcraft-deepslate_brick_slab), [Tiefenschieferziegeltreppe](parts.md#block-qtcraft-deepslate_brick_stairs)
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
 ### <a id="block-qtcraft-clay"></a>Ton
 
 Liegt unter flachem Wasser. Vier Ton ergeben ein ungebranntes Lampengehäuse; Ziegel kommen aus dem Ofen.
@@ -12511,6 +16181,34 @@ Hängt von Decken und von den Hüten der Karmesinpilze und wächst nach unten. M
 
 [Karmesinwald](biomes.md#biome-qtcraft-crimson_forest) (Trauerranken)
 
+### <a id="block-qtcraft-dripstone_block"></a>Tropfsteinblock
+
+Braunes Gestein der Tropfsteinhöhlen. Vier spitze Tropfsteine ergeben einen Block. Spitzer Tropfstein, der unter einem Tropfsteinblock mit Wasser darüber hängt, wächst ab und zu.
+
+| | |
+|---|---|
+| ID | `qtcraft:dripstone_block` |
+| Härte | 1,5 |
+| Abbauen mit der Hand | 7,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,19 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Tropfsteinblock](#block-qtcraft-dripstone_block) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Dripstone |
+
+**Herstellung**
+
+*Handwerksraster*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Spitzer Tropfstein](#block-qtcraft-pointed_dripstone) | [Spitzer Tropfstein](#block-qtcraft-pointed_dripstone) | [Tropfsteinblock](#block-qtcraft-dripstone_block) |
+| [Spitzer Tropfstein](#block-qtcraft-pointed_dripstone) | [Spitzer Tropfstein](#block-qtcraft-pointed_dripstone) |  |
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
 ### <a id="block-qtcraft-chest"></a>Truhe
 
 Lagert 27 Stapel. Beim Abbauen fällt der Inhalt heraus.
@@ -12541,11 +16239,34 @@ Lagert 27 Stapel. Beim Abbauen fällt der Inhalt heraus.
 
 **Wird verwendet für**
 
-[Fallentruhe](#block-qtcraft-trapped_chest), [Rucksack](#block-qtcraft-backpack), [Signaltrichter](#block-qtcraft-signal_hopper), [Truhenlore](items.md#item-qtcraft-chest_minecart)
+[Fallentruhe](#block-qtcraft-trapped_chest), [Rucksack](#block-qtcraft-backpack), [Schalenkiste](#block-qtcraft-shell_box), [Signaltrichter](#block-qtcraft-signal_hopper), [Truhenlore](items.md#item-qtcraft-chest_minecart)
 
 **Schneller mit**
 
 [Goldaxt](tools.md#item-qtcraft-golden_axe) (Stufe 1), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Stufe 1), [Steinaxt](tools.md#item-qtcraft-stone_axe) (Stufe 2), [Eisenaxt](tools.md#item-qtcraft-iron_axe) (Stufe 3), [Diamantaxt](tools.md#item-qtcraft-diamond_axe) (Stufe 4), [Netheritaxt](tools.md#item-qtcraft-netherite_axe) (Stufe 5)
+
+### <a id="block-qtcraft-tuff"></a>Tuffstein
+
+Graues vulkanisches Gestein, das in großen Klumpen im Tiefenschiefer liegt und in Eisenadern die Lücken zwischen dem Erz füllt.
+
+| | |
+|---|---|
+| ID | `qtcraft:tuff` |
+| Härte | 1,5 |
+| Abbauen mit der Hand | 7,5 s |
+| Werkzeug | Spitzhacke, Stufe 1 oder besser (nötig für Beute) |
+| Abbauen mit dem besten Werkzeug | 0,19 s: [Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) |
+| Beute | [Tuffstein](#block-qtcraft-tuff) |
+| Beute ohne passendes Werkzeug | nichts |
+| Klang | Tuffstein |
+
+**Abbaubar mit**
+
+[Goldspitzhacke](tools.md#item-qtcraft-golden_pickaxe) (Stufe 1), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Stufe 1), [Steinspitzhacke](tools.md#item-qtcraft-stone_pickaxe) (Stufe 2), [Eisenspitzhacke](tools.md#item-qtcraft-iron_pickaxe) (Stufe 3), [Diamantspitzhacke](tools.md#item-qtcraft-diamond_pickaxe) (Stufe 4), [Netheritspitzhacke](tools.md#item-qtcraft-netherite_pickaxe) (Stufe 5)
+
+**Kommt vor in**
+
+[Tuffstein-Vorkommen](worldgen.md#ore-qtcraft-tuff) (y 1–31)
 
 ### <a id="block-qtcraft-cyan_glazed_terracotta"></a>Türkise glasierte Terrakotta
 
@@ -12603,6 +16324,62 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 |---|---|---|---|
 | [Türkises Glas](#block-qtcraft-cyan_stained_glass) | [Türkises Glas](#block-qtcraft-cyan_stained_glass) | [Türkises Glas](#block-qtcraft-cyan_stained_glass) | 16 × [Türkise Glasscheibe](#block-qtcraft-cyan_stained_glass_pane) |
 | [Türkises Glas](#block-qtcraft-cyan_stained_glass) | [Türkises Glas](#block-qtcraft-cyan_stained_glass) | [Türkises Glas](#block-qtcraft-cyan_stained_glass) |  |
+
+### <a id="block-qtcraft-cyan_candle"></a>Türkise Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:cyan_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Türkise Kerze](#block-qtcraft-cyan_candle) (amount: 1), [Türkise Kerze](#block-qtcraft-cyan_candle) (2×, amount: 2), [Türkise Kerze](#block-qtcraft-cyan_candle) (3×, amount: 3), [Türkise Kerze](#block-qtcraft-cyan_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Türkiser Farbstoff](items.md#item-qtcraft-cyan_dye) | [Türkise Kerze](#block-qtcraft-cyan_candle) |
+
+**Droppt aus**
+
+[Kuchen mit türkiser Kerze](#block-qtcraft-cyan_candle_cake)
+
+### <a id="block-qtcraft-cyan_shell_box"></a>Türkise Schalenkiste
+
+Eine Schalenkiste in einer anderen Farbe: aus einer beliebigen Schalenkiste und einem Farbstoff gefertigt, gefüllt oder leer. Sie funktioniert wie jede Schalenkiste.
+
+| | |
+|---|---|
+| ID | `qtcraft:cyan_shell_box` |
+| Härte | 2 |
+| Abbauen mit der Hand | 3 s |
+| Beute | [Türkise Schalenkiste](#block-qtcraft-cyan_shell_box) |
+| Lichtdämpfung | 0 von 15 |
+| Lager | 27 Felder |
+| Klang | Stein |
+| Gruppen | [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) | [Türkiser Farbstoff](items.md#item-qtcraft-cyan_dye) | [Türkise Schalenkiste](#block-qtcraft-cyan_shell_box) |
+
+**Wird verwendet für**
+
+[Blaue Schalenkiste](#block-qtcraft-blue_shell_box) (#shell_boxes), [Braune Schalenkiste](#block-qtcraft-brown_shell_box) (#shell_boxes), [Gelbe Schalenkiste](#block-qtcraft-yellow_shell_box) (#shell_boxes), [Graue Schalenkiste](#block-qtcraft-gray_shell_box) (#shell_boxes), [Grüne Schalenkiste](#block-qtcraft-green_shell_box) (#shell_boxes), [Hellblaue Schalenkiste](#block-qtcraft-light_blue_shell_box) (#shell_boxes), [Hellgraue Schalenkiste](#block-qtcraft-light_gray_shell_box) (#shell_boxes), [Hellgrüne Schalenkiste](#block-qtcraft-lime_shell_box) (#shell_boxes), [Magentafarbene Schalenkiste](#block-qtcraft-magenta_shell_box) (#shell_boxes), [Orangefarbene Schalenkiste](#block-qtcraft-orange_shell_box) (#shell_boxes), [Rosafarbene Schalenkiste](#block-qtcraft-pink_shell_box) (#shell_boxes), [Rote Schalenkiste](#block-qtcraft-red_shell_box) (#shell_boxes), [Schwarze Schalenkiste](#block-qtcraft-black_shell_box) (#shell_boxes), [Türkise Schalenkiste](#block-qtcraft-cyan_shell_box) (#shell_boxes), [Violette Schalenkiste](#block-qtcraft-purple_shell_box) (#shell_boxes), [Weiße Schalenkiste](#block-qtcraft-white_shell_box) (#shell_boxes)
 
 ### <a id="block-qtcraft-cyan_terracotta"></a>Türkise Terrakotta
 
@@ -12870,6 +16647,62 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 | [Violettes Glas](#block-qtcraft-purple_stained_glass) | [Violettes Glas](#block-qtcraft-purple_stained_glass) | [Violettes Glas](#block-qtcraft-purple_stained_glass) | 16 × [Violette Glasscheibe](#block-qtcraft-purple_stained_glass_pane) |
 | [Violettes Glas](#block-qtcraft-purple_stained_glass) | [Violettes Glas](#block-qtcraft-purple_stained_glass) | [Violettes Glas](#block-qtcraft-purple_stained_glass) |  |
 
+### <a id="block-qtcraft-purple_candle"></a>Violette Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:purple_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Violette Kerze](#block-qtcraft-purple_candle) (amount: 1), [Violette Kerze](#block-qtcraft-purple_candle) (2×, amount: 2), [Violette Kerze](#block-qtcraft-purple_candle) (3×, amount: 3), [Violette Kerze](#block-qtcraft-purple_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Violetter Farbstoff](items.md#item-qtcraft-purple_dye) | [Violette Kerze](#block-qtcraft-purple_candle) |
+
+**Droppt aus**
+
+[Kuchen mit violetter Kerze](#block-qtcraft-purple_candle_cake)
+
+### <a id="block-qtcraft-purple_shell_box"></a>Violette Schalenkiste
+
+Eine Schalenkiste in einer anderen Farbe: aus einer beliebigen Schalenkiste und einem Farbstoff gefertigt, gefüllt oder leer. Sie funktioniert wie jede Schalenkiste.
+
+| | |
+|---|---|
+| ID | `qtcraft:purple_shell_box` |
+| Härte | 2 |
+| Abbauen mit der Hand | 3 s |
+| Beute | [Violette Schalenkiste](#block-qtcraft-purple_shell_box) |
+| Lichtdämpfung | 0 von 15 |
+| Lager | 27 Felder |
+| Klang | Stein |
+| Gruppen | [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) | [Violetter Farbstoff](items.md#item-qtcraft-purple_dye) | [Violette Schalenkiste](#block-qtcraft-purple_shell_box) |
+
+**Wird verwendet für**
+
+[Blaue Schalenkiste](#block-qtcraft-blue_shell_box) (#shell_boxes), [Braune Schalenkiste](#block-qtcraft-brown_shell_box) (#shell_boxes), [Gelbe Schalenkiste](#block-qtcraft-yellow_shell_box) (#shell_boxes), [Graue Schalenkiste](#block-qtcraft-gray_shell_box) (#shell_boxes), [Grüne Schalenkiste](#block-qtcraft-green_shell_box) (#shell_boxes), [Hellblaue Schalenkiste](#block-qtcraft-light_blue_shell_box) (#shell_boxes), [Hellgraue Schalenkiste](#block-qtcraft-light_gray_shell_box) (#shell_boxes), [Hellgrüne Schalenkiste](#block-qtcraft-lime_shell_box) (#shell_boxes), [Magentafarbene Schalenkiste](#block-qtcraft-magenta_shell_box) (#shell_boxes), [Orangefarbene Schalenkiste](#block-qtcraft-orange_shell_box) (#shell_boxes), [Rosafarbene Schalenkiste](#block-qtcraft-pink_shell_box) (#shell_boxes), [Rote Schalenkiste](#block-qtcraft-red_shell_box) (#shell_boxes), [Schwarze Schalenkiste](#block-qtcraft-black_shell_box) (#shell_boxes), [Türkise Schalenkiste](#block-qtcraft-cyan_shell_box) (#shell_boxes), [Violette Schalenkiste](#block-qtcraft-purple_shell_box) (#shell_boxes), [Weiße Schalenkiste](#block-qtcraft-white_shell_box) (#shell_boxes)
+
 ### <a id="block-qtcraft-purple_terracotta"></a>Violette Terrakotta
 
 Gefärbte Terrakotta in erdigen Tönen.
@@ -13093,7 +16926,7 @@ Wächst aus Weizenkörnern auf Ackerboden in acht Stufen. Reifer Weizen gibt Wei
 | ID | `qtcraft:wheat_crop` |
 | Härte | 0 |
 | Abbauen mit der Hand | 0,05 s |
-| Beute | [Weizenkörner](items.md#item-qtcraft-wheat_seeds) (solange unreif), [Weizen](items.md#item-qtcraft-wheat) (wenn reif), [Weizenkörner](items.md#item-qtcraft-wheat_seeds) (wenn reif), [Weizenkörner](items.md#item-qtcraft-wheat_seeds) (50 %, wenn reif), [Weizenkörner](items.md#item-qtcraft-wheat_seeds) (50 %, wenn reif) |
+| Beute | [Weizenkörner](items.md#item-qtcraft-wheat_seeds) (solange unreif), [Weizen](items.md#item-qtcraft-wheat) (wenn reif), [Weizenkörner](items.md#item-qtcraft-wheat_seeds) (1–4×, wenn reif) |
 | Lichtdämpfung | 0 von 15 |
 | Fest | nein |
 | Braucht Halt | steht nur auf: [Ackerboden](#block-qtcraft-farmland) |
@@ -13160,6 +16993,62 @@ Eine dünne Wand aus gefärbtem Glas, die sich mit ihren Nachbarn verbindet.
 |---|---|---|---|
 | [Weißes Glas](#block-qtcraft-white_stained_glass) | [Weißes Glas](#block-qtcraft-white_stained_glass) | [Weißes Glas](#block-qtcraft-white_stained_glass) | 16 × [Weiße Glasscheibe](#block-qtcraft-white_stained_glass_pane) |
 | [Weißes Glas](#block-qtcraft-white_stained_glass) | [Weißes Glas](#block-qtcraft-white_stained_glass) | [Weißes Glas](#block-qtcraft-white_stained_glass) |  |
+
+### <a id="block-qtcraft-white_candle"></a>Weiße Kerze
+
+Eine mit Farbstoff gefärbte Kerze. Sie funktioniert wie jede Kerze.
+
+| | |
+|---|---|
+| ID | `qtcraft:white_candle` |
+| Härte | 0,1 |
+| Abbauen mit der Hand | 0,15 s |
+| Beute | [Weiße Kerze](#block-qtcraft-white_candle) (amount: 1), [Weiße Kerze](#block-qtcraft-white_candle) (2×, amount: 2), [Weiße Kerze](#block-qtcraft-white_candle) (3×, amount: 3), [Weiße Kerze](#block-qtcraft-white_candle) (4×, amount: 4) |
+| Licht | 3 von 15 |
+| Lichtdämpfung | 0 von 15 |
+| Braucht Halt | einen festen Block darunter |
+| Klang | Wolle |
+| Zustände | amount (1, 2, 3, 4); lit (false, true) |
+| Gruppen | [#candles](tags.md#tag-qtcraft-candles) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Kerze](#block-qtcraft-candle) | [Weißer Farbstoff](items.md#item-qtcraft-white_dye) | [Weiße Kerze](#block-qtcraft-white_candle) |
+
+**Droppt aus**
+
+[Kuchen mit weißer Kerze](#block-qtcraft-white_candle_cake)
+
+### <a id="block-qtcraft-white_shell_box"></a>Weiße Schalenkiste
+
+Eine Schalenkiste in einer anderen Farbe: aus einer beliebigen Schalenkiste und einem Farbstoff gefertigt, gefüllt oder leer. Sie funktioniert wie jede Schalenkiste.
+
+| | |
+|---|---|
+| ID | `qtcraft:white_shell_box` |
+| Härte | 2 |
+| Abbauen mit der Hand | 3 s |
+| Beute | [Weiße Schalenkiste](#block-qtcraft-white_shell_box) |
+| Lichtdämpfung | 0 von 15 |
+| Lager | 27 Felder |
+| Klang | Stein |
+| Gruppen | [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) |
+
+**Herstellung**
+
+*Handwerksraster, beliebige Anordnung*
+
+| 1 | 2 | → |
+|---|---|---|
+| [#shell_boxes](tags.md#tag-qtcraft-shell_boxes) | [Weißer Farbstoff](items.md#item-qtcraft-white_dye) | [Weiße Schalenkiste](#block-qtcraft-white_shell_box) |
+
+**Wird verwendet für**
+
+[Blaue Schalenkiste](#block-qtcraft-blue_shell_box) (#shell_boxes), [Braune Schalenkiste](#block-qtcraft-brown_shell_box) (#shell_boxes), [Gelbe Schalenkiste](#block-qtcraft-yellow_shell_box) (#shell_boxes), [Graue Schalenkiste](#block-qtcraft-gray_shell_box) (#shell_boxes), [Grüne Schalenkiste](#block-qtcraft-green_shell_box) (#shell_boxes), [Hellblaue Schalenkiste](#block-qtcraft-light_blue_shell_box) (#shell_boxes), [Hellgraue Schalenkiste](#block-qtcraft-light_gray_shell_box) (#shell_boxes), [Hellgrüne Schalenkiste](#block-qtcraft-lime_shell_box) (#shell_boxes), [Magentafarbene Schalenkiste](#block-qtcraft-magenta_shell_box) (#shell_boxes), [Orangefarbene Schalenkiste](#block-qtcraft-orange_shell_box) (#shell_boxes), [Rosafarbene Schalenkiste](#block-qtcraft-pink_shell_box) (#shell_boxes), [Rote Schalenkiste](#block-qtcraft-red_shell_box) (#shell_boxes), [Schwarze Schalenkiste](#block-qtcraft-black_shell_box) (#shell_boxes), [Türkise Schalenkiste](#block-qtcraft-cyan_shell_box) (#shell_boxes), [Violette Schalenkiste](#block-qtcraft-purple_shell_box) (#shell_boxes), [Weiße Schalenkiste](#block-qtcraft-white_shell_box) (#shell_boxes)
 
 ### <a id="block-qtcraft-white_terracotta"></a>Weiße Terrakotta
 
@@ -13237,7 +17126,7 @@ Weicher Block vom Schaf; jede Wolle lässt sich mit einem Farbstoff färben.
 
 **Droppt aus**
 
-[Schaf](creatures.md#mob-qtcraft-sheep) (50 %)
+[Schaf](creatures.md#mob-qtcraft-sheep)
 
 ### <a id="block-qtcraft-white_concrete"></a>Weißer Beton
 
@@ -13487,7 +17376,7 @@ Bauholz des Nethers; alle Bretter passen in Rezepte, die Bretter verlangen. Es b
 
 **Wird verwendet für**
 
-[Bett](#block-qtcraft-bed) (Beliebige Bretter), [Blaues Bett](#block-qtcraft-blue_bed) (Beliebige Bretter), [Braunes Bett](#block-qtcraft-brown_bed) (Beliebige Bretter), [Bücherregal](#block-qtcraft-bookshelf) (Beliebige Bretter), [Fass](#block-qtcraft-barrel) (Beliebige Bretter), [Gelbes Bett](#block-qtcraft-yellow_bed) (Beliebige Bretter), [Graues Bett](#block-qtcraft-gray_bed) (Beliebige Bretter), [Grünes Bett](#block-qtcraft-green_bed) (Beliebige Bretter), [Hellblaues Bett](#block-qtcraft-light_blue_bed) (Beliebige Bretter), [Hellgraues Bett](#block-qtcraft-light_gray_bed) (Beliebige Bretter), [Hellgrünes Bett](#block-qtcraft-lime_bed) (Beliebige Bretter), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Beliebige Bretter), [Holzhacke](tools.md#item-qtcraft-wooden_hoe) (Beliebige Bretter), [Holzschaufel](tools.md#item-qtcraft-wooden_shovel) (Beliebige Bretter), [Holzschwert](tools.md#item-qtcraft-wooden_sword) (Beliebige Bretter), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Beliebige Bretter), [Komposter](#block-qtcraft-composter) (Beliebige Bretter), [Magentafarbenes Bett](#block-qtcraft-magenta_bed) (Beliebige Bretter), [Notenblock](#block-qtcraft-note_block) (Beliebige Bretter), [Orangefarbenes Bett](#block-qtcraft-orange_bed) (Beliebige Bretter), [Rosafarbenes Bett](#block-qtcraft-pink_bed) (Beliebige Bretter), [Schmiedetisch](#block-qtcraft-smithing_table) (Beliebige Bretter), [Schüssel](items.md#item-qtcraft-bowl) (Beliebige Bretter), [Schwarzes Bett](#block-qtcraft-black_bed) (Beliebige Bretter), [Signalkolben](#block-qtcraft-signal_piston) (Beliebige Bretter), [Stock](items.md#item-qtcraft-stick) (Beliebige Bretter), [Stolperdrahthaken](#block-qtcraft-tripwire_hook) (Beliebige Bretter), [Truhe](#block-qtcraft-chest) (Beliebige Bretter), [Türkises Bett](#block-qtcraft-cyan_bed) (Beliebige Bretter), [Violettes Bett](#block-qtcraft-purple_bed) (Beliebige Bretter), [Weißes Bett](#block-qtcraft-white_bed) (Beliebige Bretter), [Werkbank](#block-qtcraft-crafting_table) (Beliebige Bretter), [Wirrfalltür](#block-qtcraft-warped_trapdoor), [Wirrholzdruckplatte](parts.md#block-qtcraft-warped_pressure_plate), [Wirrholzknopf](parts.md#block-qtcraft-warped_button), [Wirrschild](#block-qtcraft-warped_sign), [Wirrstufe](parts.md#block-qtcraft-warped_slab), [Wirrtreppe](parts.md#block-qtcraft-warped_stairs), [Wirrtür](#block-qtcraft-warped_door), [Wirrzaun](parts.md#block-qtcraft-warped_fence), [Wirrzauntor](parts.md#block-qtcraft-warped_fence_gate)
+[Bett](#block-qtcraft-bed) (Beliebige Bretter), [Bienenstock](#block-qtcraft-beehive) (Beliebige Bretter), [Blaues Bett](#block-qtcraft-blue_bed) (Beliebige Bretter), [Braunes Bett](#block-qtcraft-brown_bed) (Beliebige Bretter), [Bücherregal](#block-qtcraft-bookshelf) (Beliebige Bretter), [Fass](#block-qtcraft-barrel) (Beliebige Bretter), [Gelbes Bett](#block-qtcraft-yellow_bed) (Beliebige Bretter), [Graues Bett](#block-qtcraft-gray_bed) (Beliebige Bretter), [Grünes Bett](#block-qtcraft-green_bed) (Beliebige Bretter), [Hellblaues Bett](#block-qtcraft-light_blue_bed) (Beliebige Bretter), [Hellgraues Bett](#block-qtcraft-light_gray_bed) (Beliebige Bretter), [Hellgrünes Bett](#block-qtcraft-lime_bed) (Beliebige Bretter), [Holzaxt](tools.md#item-qtcraft-wooden_axe) (Beliebige Bretter), [Holzhacke](tools.md#item-qtcraft-wooden_hoe) (Beliebige Bretter), [Holzschaufel](tools.md#item-qtcraft-wooden_shovel) (Beliebige Bretter), [Holzschwert](tools.md#item-qtcraft-wooden_sword) (Beliebige Bretter), [Holzspitzhacke](tools.md#item-qtcraft-wooden_pickaxe) (Beliebige Bretter), [Komposter](#block-qtcraft-composter) (Beliebige Bretter), [Magentafarbenes Bett](#block-qtcraft-magenta_bed) (Beliebige Bretter), [Notenblock](#block-qtcraft-note_block) (Beliebige Bretter), [Orangefarbenes Bett](#block-qtcraft-orange_bed) (Beliebige Bretter), [Rosafarbenes Bett](#block-qtcraft-pink_bed) (Beliebige Bretter), [Schleifstein](#block-qtcraft-grindstone) (Beliebige Bretter), [Schmiedetisch](#block-qtcraft-smithing_table) (Beliebige Bretter), [Schüssel](items.md#item-qtcraft-bowl) (Beliebige Bretter), [Schwarzes Bett](#block-qtcraft-black_bed) (Beliebige Bretter), [Signalkolben](#block-qtcraft-signal_piston) (Beliebige Bretter), [Stock](items.md#item-qtcraft-stick) (Beliebige Bretter), [Stolperdrahthaken](#block-qtcraft-tripwire_hook) (Beliebige Bretter), [Truhe](#block-qtcraft-chest) (Beliebige Bretter), [Türkises Bett](#block-qtcraft-cyan_bed) (Beliebige Bretter), [Violettes Bett](#block-qtcraft-purple_bed) (Beliebige Bretter), [Weißes Bett](#block-qtcraft-white_bed) (Beliebige Bretter), [Werkbank](#block-qtcraft-crafting_table) (Beliebige Bretter), [Wirrfalltür](#block-qtcraft-warped_trapdoor), [Wirrholzdruckplatte](parts.md#block-qtcraft-warped_pressure_plate), [Wirrholzknopf](parts.md#block-qtcraft-warped_button), [Wirrschild](#block-qtcraft-warped_sign), [Wirrstufe](parts.md#block-qtcraft-warped_slab), [Wirrtreppe](parts.md#block-qtcraft-warped_stairs), [Wirrtür](#block-qtcraft-warped_door), [Wirrzaun](parts.md#block-qtcraft-warped_fence), [Wirrzauntor](parts.md#block-qtcraft-warped_fence_gate)
 
 **Schneller mit**
 
@@ -13719,6 +17608,25 @@ Niedriger Bewuchs auf den Böden der Netherwälder.
 
 [Wirrwald](biomes.md#biome-qtcraft-warped_forest) (Gräser)
 
+### <a id="block-qtcraft-rooted_dirt"></a>Wurzelerde
+
+Erde voller Wurzeln unter Azaleenbäumen. Eine Hacke macht daraus Erde und lässt hängende Wurzeln fallen; Knochenmehl lässt darunter hängende Wurzeln wachsen.
+
+| | |
+|---|---|
+| ID | `qtcraft:rooted_dirt` |
+| Härte | 0,5 |
+| Abbauen mit der Hand | 0,75 s |
+| Werkzeug | Schaufel (schneller, nicht nötig) |
+| Abbauen mit dem besten Werkzeug | 0,06 s: [Goldschaufel](tools.md#item-qtcraft-golden_shovel) |
+| Beute | [Wurzelerde](#block-qtcraft-rooted_dirt) |
+| Hacke macht daraus | [Erde](#block-qtcraft-dirt) |
+| Klang | Erde |
+
+**Schneller mit**
+
+[Goldschaufel](tools.md#item-qtcraft-golden_shovel) (Stufe 1), [Holzschaufel](tools.md#item-qtcraft-wooden_shovel) (Stufe 1), [Steinschaufel](tools.md#item-qtcraft-stone_shovel) (Stufe 2), [Eisenschaufel](tools.md#item-qtcraft-iron_shovel) (Stufe 3), [Diamantschaufel](tools.md#item-qtcraft-diamond_shovel) (Stufe 4), [Netheritschaufel](tools.md#item-qtcraft-netherite_shovel) (Stufe 5)
+
 ### <a id="block-qtcraft-enchanting_table"></a>Zaubertisch
 
 Bietet Verzauberungen für Werkzeuge, Waffen, Rüstung und einzelne Bücher an (sie werden zu verzauberten Büchern): benutze ihn, lege den Gegenstand in den linken Platz und Lapislazuli daneben und wähle eines von drei Angeboten, bezahlt mit Erfahrungsstufen und Lapis. Bis zu 15 Bücherregale mit einem Block Abstand rund um den Tisch heben die Angebote.
@@ -13867,6 +17775,7 @@ Eine violette Blütenkugel auf Wiesen und im Gebirge; ergibt magentafarbenen Far
 | Wird von Flüssigkeiten weggespült | ja |
 | Brennbar | fängt Feuer 60, brennt ab 100 (0 bis 100) |
 | Klang | Gras und Pflanzen |
+| Gruppen | [#flowers](tags.md#tag-qtcraft-flowers) |
 
 **Wird verwendet für**
 
@@ -13874,7 +17783,7 @@ Eine violette Blütenkugel auf Wiesen und im Gebirge; ergibt magentafarbenen Far
 
 **Kommt vor in**
 
-[Blumental](biomes.md#biome-qtcraft-flower_valley) (Blumen), [Ebene](biomes.md#biome-qtcraft-plains) (Blumen), [Gebirge](biomes.md#biome-qtcraft-mountains) (Blumen)
+[Bergwiese](biomes.md#biome-qtcraft-mountain_meadow) (Blumen), [Blumental](biomes.md#biome-qtcraft-flower_valley) (Blumen), [Ebene](biomes.md#biome-qtcraft-plains) (Blumen), [Gebirge](biomes.md#biome-qtcraft-mountains) (Blumen)
 
 ### <a id="block-qtcraft-sugar_cane"></a>Zuckerrohr
 

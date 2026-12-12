@@ -1,0 +1,5 @@
+{
+    "name": "shade_breath",
+    "maxStack": 64,
+    "emptiesTo": "glass_bottle"
+}

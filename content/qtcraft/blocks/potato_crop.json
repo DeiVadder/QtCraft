@@ -43,20 +43,10 @@
             "count": 2,
             "when": {
                 "age": "3"
-            }
-        },
-        {
-            "item": "potato",
-            "chance": 0.5,
-            "when": {
-                "age": "3"
-            }
-        },
-        {
-            "item": "potato",
-            "chance": 0.5,
-            "when": {
-                "age": "3"
+            },
+            "fortune": {
+                "binomial": 3,
+                "probability": 0.5714286
             }
         }
     ],

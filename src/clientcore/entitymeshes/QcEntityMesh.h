@@ -4,9 +4,11 @@
 #pragma once
 
 #include "clientcore/entitymeshes/QcEntityVertex.h"
-#include "common/core/QcVec3.h"
+#include "clientcore/light/QcEntityLight.h"
+#include "common/geometry/QcVec3.h"
 
 #include <QList>
+#include <QRectF>
 
 #include <array>
 #include <span>
@@ -23,8 +25,21 @@ struct QcEntityMesh
     QList<QcEntityVertex> vertices;
     /*! Indices into vertices, three per triangle. */
     QList<quint32> indices;
+    /*! Indices of the triangles that shimmer like enchanted items (decision E-1270), three per
+        triangle, a copy of some of \c {indices}: the renderer draws them a second time with the
+        glint added on top, and not at all while the list is empty. */
+    QList<quint32> glintIndices;
     /*! World position the vertex positions are relative to. */
     QcVec3 origin;
+
+    /*! Lets the triangles appended since \a firstIndex (a size of \c {indices} taken before them)
+        shimmer: copies their indices to \c {glintIndices}. */
+    void addGlint(qsizetype firstIndex)
+    {
+        if (firstIndex < indices.size()) {
+            glintIndices.append(indices.sliced(firstIndex));
+        }
+    }
 
     /*! Returns a vertex at \a world relative to \c {origin}, subtracted in double; the rest at its
         defaults. */
@@ -35,6 +50,23 @@ struct QcEntityMesh
         vertex.y = static_cast<float>(world.y - origin.y);
         vertex.z = static_cast<float>(world.z - origin.z);
         return vertex;
+    }
+
+    /*! Returns the four \a corners (bottom left, bottom right, top right, top left) as vertices
+        relative to \c {origin}, not yet added: \a rect of the atlas spread over them, lit by
+        \a light; the rest at its defaults. */
+    [[nodiscard]] std::array<QcEntityVertex, 4> rectQuad(const std::array<QcVec3, 4> &corners, const QRectF &rect, QcEntityLight light) const
+    {
+        std::array<QcEntityVertex, 4> quad;
+        for (std::size_t corner = 0; corner < quad.size(); ++corner) {
+            QcEntityVertex vertex = vertexAt(corners[corner]);
+            vertex.u = static_cast<float>((corner == 0 || corner == 3) ? rect.left() : rect.right());
+            vertex.v = static_cast<float>(corner < 2 ? rect.bottom() : rect.top());
+            vertex.skyLight = light.sky;
+            vertex.blockLight = light.block;
+            quad[corner] = vertex;
+        }
+        return quad;
     }
 
     /*! Appends a quad: its four \a corners in order and the two triangles 0 1 2 and 0 2 3;

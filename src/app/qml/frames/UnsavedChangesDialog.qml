@@ -41,17 +41,7 @@ ModalDialog {
     onOpened: keepButton.forceActiveFocus(Qt.TabFocusReason)
     onClosed: proceed = null
 
-    header: Label {
-        leftPadding: Ui.space.xl
-        rightPadding: Ui.space.xl
-        topPadding: Ui.space.xl
-        text: qsTr("Unsaved changes")
-        font.pixelSize: Ui.type.title
-        font.bold: true
-        color: Theme.text
-        Accessible.role: Accessible.Heading
-        Accessible.name: text
-    }
+    title: qsTr("Unsaved changes")
 
     Label {
         width: dialog.availableWidth

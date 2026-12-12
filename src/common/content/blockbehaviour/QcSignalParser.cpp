@@ -5,6 +5,7 @@
 
 #include "common/content/registry/QcContentNames.h"
 #include "common/content/registry/QcJsonFieldReader.h"
+#include "common/geometry/QcBlockFace.h"
 
 #include <array>
 #include <utility>
@@ -37,6 +38,7 @@ constexpr std::array<std::pair<QcSignalKind, const char *>, qcSignalKindCount - 
     {QcSignalKind::Hook, "hook"},
     {QcSignalKind::Tripwire, "tripwire"},
     {QcSignalKind::Viewers, "viewers"},
+    {QcSignalKind::Rod, "rod"},
 }};
 
 [[nodiscard]] std::optional<QcSignalKind> kindFromName(const QString &name)
@@ -65,7 +67,7 @@ bool hasValues(const QcBlockDefinition &block, const QString &property, const QS
 }
 
 const QStringList booleans{u"false"_s, u"true"_s};
-const QStringList horizontal{u"north"_s, u"east"_s, u"south"_s, u"west"_s};
+const QStringList horizontal(qcHorizontalFaceNameStrings().begin(), qcHorizontalFaceNameStrings().end());
 const QStringList allSides{u"north"_s, u"east"_s, u"south"_s, u"west"_s, u"up"_s, u"down"_s};
 
 QStringList powerValues()
@@ -99,6 +101,7 @@ QList<std::pair<QString, QStringList>> requiredStates(QcSignalKind kind)
     case QcSignalKind::Lever:
     case QcSignalKind::Button:
     case QcSignalKind::Plate:
+    case QcSignalKind::Rod:
         return {{u"powered"_s, booleans}};
     case QcSignalKind::Torch:
         return {{u"attach"_s, {u"floor"_s}}};
@@ -179,6 +182,7 @@ void SignalReader::readMobility()
     } else if (movable != u"default"_s) {
         m_reader.fail(u"'movable' must be default, push, immovable or breaks"_s);
     }
+    m_signal.glue = m_reader.string(u"glue"_s);
 }
 
 void SignalReader::readKindFields()

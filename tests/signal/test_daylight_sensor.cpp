@@ -7,7 +7,10 @@
 #include "server/signal/QcDaylightSensors.h"
 #include "server/signal/QcServerCircuits.h"
 
+#include <algorithm>
+#include <array>
 #include <numbers>
+#include <utility>
 
 using namespace Qt::StringLiterals;
 
@@ -405,9 +408,16 @@ private slots:
         m_server->setWorldTime(midnight);
         toNextPass();
 
-        // Back: it comes as it was saved and takes the night at the next pass.
+        // Back: it comes as it was saved and takes the night at the next pass, once the chunks
+        // around it are there as well (a sensor next to an unloaded chunk waits for it).
         chat(u"/tp %1 %2 %3"_s.arg(home.x).arg(home.y).arg(home.z));
-        for (int tick = 0; tick < 400 && !m_server->world().blockAt(sensor); ++tick) {
+        const auto loadedAround = [this, sensor] {
+            static constexpr std::array<std::pair<int, int>, 4> corners{{{-2, -2}, {-2, 2}, {2, -2}, {2, 2}}};
+            return std::ranges::all_of(corners, [&](std::pair<int, int> corner) {
+                return m_server->world().blockAt(sensor.offset(corner.first, 0, corner.second)).has_value();
+            });
+        };
+        for (int tick = 0; tick < 400 && !(m_server->world().blockAt(sensor) && loadedAround()); ++tick) {
             ticks(1);
         }
         QVERIFY(m_server->world().blockAt(sensor).has_value());

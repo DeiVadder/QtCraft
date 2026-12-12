@@ -53,7 +53,7 @@ qc_add_test(test_scenarios SOURCES scenarios/test_scenarios.cpp LIBRARIES qc_ser
 # A virtual gamepad steering the player through the control interface (decision E-541); the client
 # ticks by hand, only the flight case and the waits for the server run in real time (label realtime).
 qc_add_test(test_gamepad_scenarios SOURCES scenarios/test_gamepad_scenarios.cpp LIBRARIES qc_server qc_worlds qc_clientcore)
-qc_add_test(test_headless_cli SOURCES scenarios/test_headless_cli.cpp TIMEOUT 800)
+qc_add_test(test_headless_cli SOURCES scenarios/test_headless_cli.cpp LIBRARIES qc_common TIMEOUT 800)
 target_compile_definitions(test_headless_cli PRIVATE QTCRAFT_HEADLESS_PATH="$<TARGET_FILE:qtcraft-headless>"
                                                     QTCRAFT_MODS_SOURCE_DIR="${PROJECT_SOURCE_DIR}/mods")
 add_dependencies(test_headless_cli qtcraft-headless)

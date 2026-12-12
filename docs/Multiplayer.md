@@ -32,7 +32,7 @@ QTCRAFT_SERVER_PASSWORD=secret qtcraft-headless --server --console
 | `worldOptions` | `--world-options` | empty (the defaults) | World generation options of a new terrain world (E-917), e.g. `preset=more_villages,caves=off`; for a new world only, the world keeps them |
 | `generatorVersion` | `--generator-version` | 0 (the current one) | World generator version of a new world (E-922; 0 or omitted: the current one, also on the command line; showcase worlds are always the current one); for a new world only, a saved world keeps the version it was made with |
 | `startDimension` | `--start-dimension` | empty (the overworld) | The dimension a new world starts in (E-1110), e.g. `qtcraft:nether`; for a new world only, a saved world keeps its own |
-| `viewDistance` | `--view-distance` | 8 | Chunks streamed at most; clients may ask for fewer |
+| `viewDistance` | `--view-distance` | 8 | Chunks streamed at most (1–64; E-1320); clients may ask for fewer. The game asks for its view distance plus one ring for meshing |
 | `loginTimeoutSeconds` | – | 10 | A login must be done within this time |
 | `pauseWhenEmptySeconds` | – | 60 | Seconds without anyone connected before the server pauses (0: never; E-877) |
 | `connectionsPerSecond`, `connectionBurst`, `maxConnectionsPerAddress` | – | 1, 8, 8 | Limits for new connections per address |
@@ -99,6 +99,8 @@ QTCRAFT_SERVER_PASSWORD=secret qtcraft-headless --server --console
 | `forcedChunks` | 256 | 0 – 65536 | Chunks kept loaded by `/forceload`; each also keeps its circuit group (up to `chunkGroupLimit` chunks) (E-377) |
 | `chunkLoadersPerPlayer` | 4 | 0 – 1024 | Chunk loader blocks a player may place (E-377) |
 | `chunkLoaders` | 64 | 0 – 65536 | Chunk loader blocks that work in the world, the first placed first; each also keeps its circuit group (E-377) |
+| `flightChunksPerTick` | 8 | 0 – 1024 | Chunks a camera flight may ask the server to load ahead per tick, all flights of a dimension together (E-1296) |
+| `flightChunks` | 1024 | 0 – 65536 | Chunks loaded ahead of camera flights at once per dimension, their circuit groups counted whole; apart from the chunks of circuits (E-1296) |
 | `villages` | 4096 | 0 – 65536 | Villages the world keeps in `villages.json`; further ones are generated but not tracked (E-403) |
 | `villageBeds` | 64 | 0 – 1024 | Beds listed per village (E-403) |
 | `villageWorkstations` | 64 | 0 – 1024 | Workstations listed per village (E-403) |

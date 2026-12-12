@@ -245,30 +245,14 @@ int QcVillageGolems::golemsIn(const QcVillage &village, const QList<QcCreature> 
 
 bool QcVillageGolems::loaded(const QcServerWorld &world, const QcVillage &village)
 {
-    const QcChunkPos low = QcBlockPos{village.minX - QcVillage::reach, 0, village.minZ - QcVillage::reach}.chunk();
-    const QcChunkPos high = QcBlockPos{village.maxX + QcVillage::reach, 0, village.maxZ + QcVillage::reach}.chunk();
-    for (int x = low.x; x <= high.x; ++x) {
-        for (int z = low.z; z <= high.z; ++z) {
-            if (!world.chunk({x, z})) {
-                return false;
-            }
-        }
-    }
-    return true;
+    return world.chunksLoaded(village.columns().grown(QcVillage::reach));
 }
 
 bool QcVillageGolems::loadedAround(const QcServerWorld &world, const QcVec3 &at, double distance)
 {
-    const QcChunkPos low = QcPhysics::blockContaining(at - QcVec3{distance, 0.0, distance}).chunk();
-    const QcChunkPos high = QcPhysics::blockContaining(at + QcVec3{distance, 0.0, distance}).chunk();
-    for (int x = low.x; x <= high.x; ++x) {
-        for (int z = low.z; z <= high.z; ++z) {
-            if (!world.chunk({x, z})) {
-                return false;
-            }
-        }
-    }
-    return true;
+    const QcBlockPos low = QcPhysics::blockContaining(at - QcVec3{distance, 0.0, distance});
+    const QcBlockPos high = QcPhysics::blockContaining(at + QcVec3{distance, 0.0, distance});
+    return world.chunksLoaded({low.x, low.z, high.x, high.z});
 }
 
 std::optional<QcVec3> QcVillageGolems::placeNear(const QcVec3 &around, QcCreatureKindId type, int radius, const Context &context, quint64 draw) const

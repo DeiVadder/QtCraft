@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "common/content/items/QcAnvilSwaps.h"
-#include "common/gameplay/QcAnvil.h"
+#include "common/enchanting/QcAnvil.h"
 #include "fixtures/QcTestUtil.h"
 #include "machines/QcEnchantingFixture.h"
 

@@ -2,9 +2,26 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [Armour stand](#item-qtcraft-armor_stand) · [Arrow](#item-qtcraft-arrow) · [Arrow of fire resistance](#item-qtcraft-fire_resistance_tipped_arrow) · [Arrow of fire resistance (long)](#item-qtcraft-long_fire_resistance_tipped_arrow) · [Arrow of harming](#item-qtcraft-harming_tipped_arrow) · [Arrow of harming II](#item-qtcraft-strong_harming_tipped_arrow) · [Arrow of healing](#item-qtcraft-healing_tipped_arrow) · [Arrow of healing II](#item-qtcraft-strong_healing_tipped_arrow) · [Arrow of invisibility](#item-qtcraft-invisibility_tipped_arrow) · [Arrow of invisibility (long)](#item-qtcraft-long_invisibility_tipped_arrow) · [Arrow of night vision](#item-qtcraft-night_vision_tipped_arrow) · [Arrow of night vision (long)](#item-qtcraft-long_night_vision_tipped_arrow) · [Arrow of poison](#item-qtcraft-poison_tipped_arrow) · [Arrow of poison (long)](#item-qtcraft-long_poison_tipped_arrow) · [Arrow of poison II](#item-qtcraft-strong_poison_tipped_arrow) · [Arrow of regeneration](#item-qtcraft-regeneration_tipped_arrow) · [Arrow of regeneration (long)](#item-qtcraft-long_regeneration_tipped_arrow) · [Arrow of regeneration II](#item-qtcraft-strong_regeneration_tipped_arrow) · [Arrow of slowness](#item-qtcraft-slowness_tipped_arrow) · [Arrow of slowness (long)](#item-qtcraft-long_slowness_tipped_arrow) · [Arrow of slowness II](#item-qtcraft-strong_slowness_tipped_arrow) · [Arrow of strength](#item-qtcraft-strength_tipped_arrow) · [Arrow of strength (long)](#item-qtcraft-long_strength_tipped_arrow) · [Arrow of strength II](#item-qtcraft-strong_strength_tipped_arrow) · [Arrow of swiftness](#item-qtcraft-speed_tipped_arrow) · [Arrow of swiftness (long)](#item-qtcraft-long_speed_tipped_arrow) · [Arrow of swiftness II](#item-qtcraft-strong_speed_tipped_arrow) · [Arrow of water breathing](#item-qtcraft-water_breathing_tipped_arrow) · [Arrow of water breathing (long)](#item-qtcraft-long_water_breathing_tipped_arrow) · [Arrow of weakness](#item-qtcraft-weakness_tipped_arrow) · [Arrow of weakness (long)](#item-qtcraft-long_weakness_tipped_arrow) · [Birch Boat](#item-qtcraft-birch_boat) · [Black dye](#item-qtcraft-black_dye) · [Blue dye](#item-qtcraft-blue_dye) · [Bone](#item-qtcraft-bone) · [Bone meal](#item-qtcraft-bone_meal) · [Book](#item-qtcraft-book) · [Bow](#item-qtcraft-bow) · [Bowl](#item-qtcraft-bowl) · [Brick](#item-qtcraft-brick) · [Brown dye](#item-qtcraft-brown_dye) · [Bucket](#item-qtcraft-bucket) · [Bucket of cod](#item-qtcraft-cod_bucket) · [Bucket of salmon](#item-qtcraft-salmon_bucket) · [Charcoal](#item-qtcraft-charcoal) · [Charged Hydra Skull](#item-qtcraft-charged_hydra_skull) · [Clay ball](#item-qtcraft-clay_ball) · [Clock](#item-qtcraft-clock) · [Coal](#item-qtcraft-coal) · [Coal chunk](#item-qtcraft-coal_chunk) · [Compass](#item-qtcraft-compass) · [Copper ingot](#item-qtcraft-copper_ingot) · [Copper nugget](#item-qtcraft-copper_nugget) · [Cyan dye](#item-qtcraft-cyan_dye) · [Diamond](#item-qtcraft-diamond) · [Egg](#item-qtcraft-egg) · [Ember Dust](#item-qtcraft-ember_dust) · [Ember Rod](#item-qtcraft-ember_rod) · [Emerald](#item-qtcraft-emerald) · [Empty Map](#item-qtcraft-map) · [Enchanted Book](#item-qtcraft-enchanted_book) · [Feather](#item-qtcraft-feather) · [Fermented spider eye](#item-qtcraft-fermented_spider_eye) · [Fireball](#item-qtcraft-fireball) · [Fired lamp shell](#item-qtcraft-fired_lamp_shell) · [Firefly in a bottle](#item-qtcraft-firefly_bottle) · [Fishing bobber](#item-qtcraft-fishing_bobber) · [Fishing rod](#item-qtcraft-fishing_rod) · [Flint](#item-qtcraft-flint) · [Flint and steel](#item-qtcraft-flint_and_steel) · [Fungus on a Stick](#item-qtcraft-fungus_on_a_stick) · [Gilded melon slice](#item-qtcraft-gilded_melon_slice) · [Glass bottle](#item-qtcraft-glass_bottle) · [Glowstone dust](#item-qtcraft-glowstone_dust) · [Gold ingot](#item-qtcraft-gold_ingot) · [Gold nugget](#item-qtcraft-gold_nugget) · [Gray dye](#item-qtcraft-gray_dye) · [Green dye](#item-qtcraft-green_dye) · [Gunpowder](#item-qtcraft-gunpowder) · [Hydra Skull](#item-qtcraft-hydra_skull) · [Ink sac](#item-qtcraft-ink_sac) · [Iron ingot](#item-qtcraft-iron_ingot) · [Iron nugget](#item-qtcraft-iron_nugget) · [Item frame](#item-qtcraft-item_frame) · [Jungle Boat](#item-qtcraft-jungle_boat) · [Lapis lazuli](#item-qtcraft-lapis_lazuli) · [Lava bucket](#item-qtcraft-lava_bucket) · [Leather](#item-qtcraft-leather) · [Leather scrap](#item-qtcraft-leather_scrap) · [Light blue dye](#item-qtcraft-light_blue_dye) · [Light gray dye](#item-qtcraft-light_gray_dye) · [Lime dye](#item-qtcraft-lime_dye) · [Lingering potion of fire resistance](#item-qtcraft-fire_resistance_lingering_potion) · [Lingering potion of fire resistance (long)](#item-qtcraft-long_fire_resistance_lingering_potion) · [Lingering potion of harming](#item-qtcraft-harming_lingering_potion) · [Lingering potion of harming II](#item-qtcraft-strong_harming_lingering_potion) · [Lingering potion of healing](#item-qtcraft-healing_lingering_potion) · [Lingering potion of healing II](#item-qtcraft-strong_healing_lingering_potion) · [Lingering potion of invisibility](#item-qtcraft-invisibility_lingering_potion) · [Lingering potion of invisibility (long)](#item-qtcraft-long_invisibility_lingering_potion) · [Lingering potion of night vision](#item-qtcraft-night_vision_lingering_potion) · [Lingering potion of night vision (long)](#item-qtcraft-long_night_vision_lingering_potion) · [Lingering potion of oddity](#item-qtcraft-awkward_lingering_potion) · [Lingering potion of plainness](#item-qtcraft-mundane_lingering_potion) · [Lingering potion of poison](#item-qtcraft-poison_lingering_potion) · [Lingering potion of poison (long)](#item-qtcraft-long_poison_lingering_potion) · [Lingering potion of poison II](#item-qtcraft-strong_poison_lingering_potion) · [Lingering potion of regeneration](#item-qtcraft-regeneration_lingering_potion) · [Lingering potion of regeneration (long)](#item-qtcraft-long_regeneration_lingering_potion) · [Lingering potion of regeneration II](#item-qtcraft-strong_regeneration_lingering_potion) · [Lingering potion of slowness](#item-qtcraft-slowness_lingering_potion) · [Lingering potion of slowness (long)](#item-qtcraft-long_slowness_lingering_potion) · [Lingering potion of slowness II](#item-qtcraft-strong_slowness_lingering_potion) · [Lingering potion of strength](#item-qtcraft-strength_lingering_potion) · [Lingering potion of strength (long)](#item-qtcraft-long_strength_lingering_potion) · [Lingering potion of strength II](#item-qtcraft-strong_strength_lingering_potion) · [Lingering potion of swiftness](#item-qtcraft-speed_lingering_potion) · [Lingering potion of swiftness (long)](#item-qtcraft-long_speed_lingering_potion) · [Lingering potion of swiftness II](#item-qtcraft-strong_speed_lingering_potion) · [Lingering potion of thickness](#item-qtcraft-thick_lingering_potion) · [Lingering potion of water breathing](#item-qtcraft-water_breathing_lingering_potion) · [Lingering potion of water breathing (long)](#item-qtcraft-long_water_breathing_lingering_potion) · [Lingering potion of weakness](#item-qtcraft-weakness_lingering_potion) · [Lingering potion of weakness (long)](#item-qtcraft-long_weakness_lingering_potion) · [Magenta dye](#item-qtcraft-magenta_dye) · [Magma Cream](#item-qtcraft-magma_cream) · [Map](#item-qtcraft-filled_map) · [Melon seeds](#item-qtcraft-melon_seeds) · [Milk bucket](#item-qtcraft-milk_bucket) · [Minecart](#item-qtcraft-minecart) · [Minecart with Chest](#item-qtcraft-chest_minecart) · [Minecart with Signal Hopper](#item-qtcraft-hopper_minecart) · [Name Tag](#item-qtcraft-name_tag) · [Nether brick](#item-qtcraft-nether_brick) · [Nether quartz](#item-qtcraft-quartz) · [Nether Star](#item-qtcraft-nether_star) · [Nether wart](#item-qtcraft-nether_wart) · [Netherite ingot](#item-qtcraft-netherite_ingot) · [Netherite scrap](#item-qtcraft-netherite_scrap) · [Netherite upgrade](#item-qtcraft-netherite_upgrade_smithing_template) · [Oak Boat](#item-qtcraft-oak_boat) · [Odd potion](#item-qtcraft-awkward_potion) · [Orange dye](#item-qtcraft-orange_dye) · [Painting](#item-qtcraft-painting) · [Paper](#item-qtcraft-paper) · [Pink dye](#item-qtcraft-pink_dye) · [Plain potion](#item-qtcraft-mundane_potion) · [Potion of fire resistance](#item-qtcraft-fire_resistance_potion) · [Potion of fire resistance (long)](#item-qtcraft-long_fire_resistance_potion) · [Potion of harming](#item-qtcraft-harming_potion) · [Potion of harming II](#item-qtcraft-strong_harming_potion) · [Potion of healing](#item-qtcraft-healing_potion) · [Potion of healing II](#item-qtcraft-strong_healing_potion) · [Potion of invisibility](#item-qtcraft-invisibility_potion) · [Potion of invisibility (long)](#item-qtcraft-long_invisibility_potion) · [Potion of night vision](#item-qtcraft-night_vision_potion) · [Potion of night vision (long)](#item-qtcraft-long_night_vision_potion) · [Potion of poison](#item-qtcraft-poison_potion) · [Potion of poison (long)](#item-qtcraft-long_poison_potion) · [Potion of poison II](#item-qtcraft-strong_poison_potion) · [Potion of regeneration](#item-qtcraft-regeneration_potion) · [Potion of regeneration (long)](#item-qtcraft-long_regeneration_potion) · [Potion of regeneration II](#item-qtcraft-strong_regeneration_potion) · [Potion of slowness](#item-qtcraft-slowness_potion) · [Potion of slowness (long)](#item-qtcraft-long_slowness_potion) · [Potion of slowness II](#item-qtcraft-strong_slowness_potion) · [Potion of strength](#item-qtcraft-strength_potion) · [Potion of strength (long)](#item-qtcraft-long_strength_potion) · [Potion of strength II](#item-qtcraft-strong_strength_potion) · [Potion of swiftness](#item-qtcraft-speed_potion) · [Potion of swiftness (long)](#item-qtcraft-long_speed_potion) · [Potion of swiftness II](#item-qtcraft-strong_speed_potion) · [Potion of water breathing](#item-qtcraft-water_breathing_potion) · [Potion of water breathing (long)](#item-qtcraft-long_water_breathing_potion) · [Potion of weakness](#item-qtcraft-weakness_potion) · [Potion of weakness (long)](#item-qtcraft-long_weakness_potion) · [Pumpkin seeds](#item-qtcraft-pumpkin_seeds) · [Purple dye](#item-qtcraft-purple_dye) · [Raw copper](#item-qtcraft-raw_copper) · [Raw gold](#item-qtcraft-raw_gold) · [Raw iron](#item-qtcraft-raw_iron) · [Red dye](#item-qtcraft-red_dye) · [Saddle](#item-qtcraft-saddle) · [Shade Pearl](#item-qtcraft-shade_pearl) · [Shears](#item-qtcraft-shears) · [Signal Dust chunk](#item-qtcraft-signal_dust_chunk) · [Slimeball](#item-qtcraft-slimeball) · [Snowball](#item-qtcraft-snowball) · [Spark gel](#item-qtcraft-spark_gel) · [Spider eye](#item-qtcraft-spider_eye) · [Splash potion of fire resistance](#item-qtcraft-fire_resistance_splash_potion) · [Splash potion of fire resistance (long)](#item-qtcraft-long_fire_resistance_splash_potion) · [Splash potion of harming](#item-qtcraft-harming_splash_potion) · [Splash potion of harming II](#item-qtcraft-strong_harming_splash_potion) · [Splash potion of healing](#item-qtcraft-healing_splash_potion) · [Splash potion of healing II](#item-qtcraft-strong_healing_splash_potion) · [Splash potion of invisibility](#item-qtcraft-invisibility_splash_potion) · [Splash potion of invisibility (long)](#item-qtcraft-long_invisibility_splash_potion) · [Splash potion of night vision](#item-qtcraft-night_vision_splash_potion) · [Splash potion of night vision (long)](#item-qtcraft-long_night_vision_splash_potion) · [Splash potion of oddity](#item-qtcraft-awkward_splash_potion) · [Splash potion of plainness](#item-qtcraft-mundane_splash_potion) · [Splash potion of poison](#item-qtcraft-poison_splash_potion) · [Splash potion of poison (long)](#item-qtcraft-long_poison_splash_potion) · [Splash potion of poison II](#item-qtcraft-strong_poison_splash_potion) · [Splash potion of regeneration](#item-qtcraft-regeneration_splash_potion) · [Splash potion of regeneration (long)](#item-qtcraft-long_regeneration_splash_potion) · [Splash potion of regeneration II](#item-qtcraft-strong_regeneration_splash_potion) · [Splash potion of slowness](#item-qtcraft-slowness_splash_potion) · [Splash potion of slowness (long)](#item-qtcraft-long_slowness_splash_potion) · [Splash potion of slowness II](#item-qtcraft-strong_slowness_splash_potion) · [Splash potion of strength](#item-qtcraft-strength_splash_potion) · [Splash potion of strength (long)](#item-qtcraft-long_strength_splash_potion) · [Splash potion of strength II](#item-qtcraft-strong_strength_splash_potion) · [Splash potion of swiftness](#item-qtcraft-speed_splash_potion) · [Splash potion of swiftness (long)](#item-qtcraft-long_speed_splash_potion) · [Splash potion of swiftness II](#item-qtcraft-strong_speed_splash_potion) · [Splash potion of thickness](#item-qtcraft-thick_splash_potion) · [Splash potion of water breathing](#item-qtcraft-water_breathing_splash_potion) · [Splash potion of water breathing (long)](#item-qtcraft-long_water_breathing_splash_potion) · [Splash potion of weakness](#item-qtcraft-weakness_splash_potion) · [Splash potion of weakness (long)](#item-qtcraft-long_weakness_splash_potion) · [Spruce Boat](#item-qtcraft-spruce_boat) · [Stick](#item-qtcraft-stick) · [String](#item-qtcraft-string) · [Sugar](#item-qtcraft-sugar) · [Thick potion](#item-qtcraft-thick_potion) · [Unfired lamp shell](#item-qtcraft-unfired_lamp_shell) · [Wailer Tear](#item-qtcraft-wailer_tear) · [Water bottle](#item-qtcraft-water_bottle) · [Water bucket](#item-qtcraft-water_bucket) · [Wheat](#item-qtcraft-wheat) · [Wheat seeds](#item-qtcraft-wheat_seeds) · [White dye](#item-qtcraft-white_dye) · [Yellow dye](#item-qtcraft-yellow_dye)
+**QtCraft:** [Amethyst shard](#item-qtcraft-amethyst_shard) · [Armour stand](#item-qtcraft-armor_stand) · [Arrow](#item-qtcraft-arrow) · [Arrow of fire resistance](#item-qtcraft-fire_resistance_tipped_arrow) · [Arrow of fire resistance (long)](#item-qtcraft-long_fire_resistance_tipped_arrow) · [Arrow of harming](#item-qtcraft-harming_tipped_arrow) · [Arrow of harming II](#item-qtcraft-strong_harming_tipped_arrow) · [Arrow of healing](#item-qtcraft-healing_tipped_arrow) · [Arrow of healing II](#item-qtcraft-strong_healing_tipped_arrow) · [Arrow of invisibility](#item-qtcraft-invisibility_tipped_arrow) · [Arrow of invisibility (long)](#item-qtcraft-long_invisibility_tipped_arrow) · [Arrow of night vision](#item-qtcraft-night_vision_tipped_arrow) · [Arrow of night vision (long)](#item-qtcraft-long_night_vision_tipped_arrow) · [Arrow of poison](#item-qtcraft-poison_tipped_arrow) · [Arrow of poison (long)](#item-qtcraft-long_poison_tipped_arrow) · [Arrow of poison II](#item-qtcraft-strong_poison_tipped_arrow) · [Arrow of regeneration](#item-qtcraft-regeneration_tipped_arrow) · [Arrow of regeneration (long)](#item-qtcraft-long_regeneration_tipped_arrow) · [Arrow of regeneration II](#item-qtcraft-strong_regeneration_tipped_arrow) · [Arrow of slow falling](#item-qtcraft-slow_falling_tipped_arrow) · [Arrow of slow falling (long)](#item-qtcraft-long_slow_falling_tipped_arrow) · [Arrow of slowness](#item-qtcraft-slowness_tipped_arrow) · [Arrow of slowness (long)](#item-qtcraft-long_slowness_tipped_arrow) · [Arrow of slowness II](#item-qtcraft-strong_slowness_tipped_arrow) · [Arrow of strength](#item-qtcraft-strength_tipped_arrow) · [Arrow of strength (long)](#item-qtcraft-long_strength_tipped_arrow) · [Arrow of strength II](#item-qtcraft-strong_strength_tipped_arrow) · [Arrow of swiftness](#item-qtcraft-speed_tipped_arrow) · [Arrow of swiftness (long)](#item-qtcraft-long_speed_tipped_arrow) · [Arrow of swiftness II](#item-qtcraft-strong_speed_tipped_arrow) · [Arrow of water breathing](#item-qtcraft-water_breathing_tipped_arrow) · [Arrow of water breathing (long)](#item-qtcraft-long_water_breathing_tipped_arrow) · [Arrow of weakness](#item-qtcraft-weakness_tipped_arrow) · [Arrow of weakness (long)](#item-qtcraft-long_weakness_tipped_arrow) · [Birch Boat](#item-qtcraft-birch_boat) · [Black dye](#item-qtcraft-black_dye) · [Blue dye](#item-qtcraft-blue_dye) · [Bone](#item-qtcraft-bone) · [Bone meal](#item-qtcraft-bone_meal) · [Book](#item-qtcraft-book) · [Bottled Shade Breath](#item-qtcraft-shade_breath) · [Bow](#item-qtcraft-bow) · [Bowl](#item-qtcraft-bowl) · [Brick](#item-qtcraft-brick) · [Brown dye](#item-qtcraft-brown_dye) · [Bucket](#item-qtcraft-bucket) · [Bucket of axolotl](#item-qtcraft-axolotl_bucket) · [Bucket of cod](#item-qtcraft-cod_bucket) · [Bucket of salmon](#item-qtcraft-salmon_bucket) · [Charcoal](#item-qtcraft-charcoal) · [Charged Hydra Skull](#item-qtcraft-charged_hydra_skull) · [Cherry Boat](#item-qtcraft-cherry_boat) · [Clay ball](#item-qtcraft-clay_ball) · [Clock](#item-qtcraft-clock) · [Coal](#item-qtcraft-coal) · [Coal chunk](#item-qtcraft-coal_chunk) · [Compass](#item-qtcraft-compass) · [Copper ingot](#item-qtcraft-copper_ingot) · [Copper nugget](#item-qtcraft-copper_nugget) · [Cyan dye](#item-qtcraft-cyan_dye) · [Diamond](#item-qtcraft-diamond) · [Egg](#item-qtcraft-egg) · [Ember Dust](#item-qtcraft-ember_dust) · [Ember Rod](#item-qtcraft-ember_rod) · [Emerald](#item-qtcraft-emerald) · [Empty Map](#item-qtcraft-map) · [Enchanted Book](#item-qtcraft-enchanted_book) · [Feather](#item-qtcraft-feather) · [Fermented spider eye](#item-qtcraft-fermented_spider_eye) · [Fireball](#item-qtcraft-fireball) · [Fired lamp shell](#item-qtcraft-fired_lamp_shell) · [Firefly in a bottle](#item-qtcraft-firefly_bottle) · [Firework Rocket (Flight 1)](#item-qtcraft-firework_rocket) · [Firework Rocket (Flight 2)](#item-qtcraft-firework_rocket_2) · [Firework Rocket (Flight 3)](#item-qtcraft-firework_rocket_3) · [Fishing bobber](#item-qtcraft-fishing_bobber) · [Fishing rod](#item-qtcraft-fishing_rod) · [Flint](#item-qtcraft-flint) · [Flint and steel](#item-qtcraft-flint_and_steel) · [Fungus on a Stick](#item-qtcraft-fungus_on_a_stick) · [Gilded melon slice](#item-qtcraft-gilded_melon_slice) · [Glass bottle](#item-qtcraft-glass_bottle) · [Glow ink sac](#item-qtcraft-glow_ink_sac) · [Glow item frame](#item-qtcraft-glow_item_frame) · [Glowstone dust](#item-qtcraft-glowstone_dust) · [Goat horn](#item-qtcraft-goat_horn) · [Gold ingot](#item-qtcraft-gold_ingot) · [Gold nugget](#item-qtcraft-gold_nugget) · [Gray dye](#item-qtcraft-gray_dye) · [Green dye](#item-qtcraft-green_dye) · [Gunpowder](#item-qtcraft-gunpowder) · [Honeycomb](#item-qtcraft-honeycomb) · [Hydra Skull](#item-qtcraft-hydra_skull) · [Ink sac](#item-qtcraft-ink_sac) · [Iron ingot](#item-qtcraft-iron_ingot) · [Iron nugget](#item-qtcraft-iron_nugget) · [Item frame](#item-qtcraft-item_frame) · [Jungle Boat](#item-qtcraft-jungle_boat) · [Lapis lazuli](#item-qtcraft-lapis_lazuli) · [Lava bucket](#item-qtcraft-lava_bucket) · [Leather](#item-qtcraft-leather) · [Leather scrap](#item-qtcraft-leather_scrap) · [Light blue dye](#item-qtcraft-light_blue_dye) · [Light gray dye](#item-qtcraft-light_gray_dye) · [Lime dye](#item-qtcraft-lime_dye) · [Lingering potion of fire resistance](#item-qtcraft-fire_resistance_lingering_potion) · [Lingering potion of fire resistance (long)](#item-qtcraft-long_fire_resistance_lingering_potion) · [Lingering potion of harming](#item-qtcraft-harming_lingering_potion) · [Lingering potion of harming II](#item-qtcraft-strong_harming_lingering_potion) · [Lingering potion of healing](#item-qtcraft-healing_lingering_potion) · [Lingering potion of healing II](#item-qtcraft-strong_healing_lingering_potion) · [Lingering potion of invisibility](#item-qtcraft-invisibility_lingering_potion) · [Lingering potion of invisibility (long)](#item-qtcraft-long_invisibility_lingering_potion) · [Lingering potion of night vision](#item-qtcraft-night_vision_lingering_potion) · [Lingering potion of night vision (long)](#item-qtcraft-long_night_vision_lingering_potion) · [Lingering potion of oddity](#item-qtcraft-awkward_lingering_potion) · [Lingering potion of plainness](#item-qtcraft-mundane_lingering_potion) · [Lingering potion of poison](#item-qtcraft-poison_lingering_potion) · [Lingering potion of poison (long)](#item-qtcraft-long_poison_lingering_potion) · [Lingering potion of poison II](#item-qtcraft-strong_poison_lingering_potion) · [Lingering potion of regeneration](#item-qtcraft-regeneration_lingering_potion) · [Lingering potion of regeneration (long)](#item-qtcraft-long_regeneration_lingering_potion) · [Lingering potion of regeneration II](#item-qtcraft-strong_regeneration_lingering_potion) · [Lingering potion of slow falling](#item-qtcraft-slow_falling_lingering_potion) · [Lingering potion of slow falling (long)](#item-qtcraft-long_slow_falling_lingering_potion) · [Lingering potion of slowness](#item-qtcraft-slowness_lingering_potion) · [Lingering potion of slowness (long)](#item-qtcraft-long_slowness_lingering_potion) · [Lingering potion of slowness II](#item-qtcraft-strong_slowness_lingering_potion) · [Lingering potion of strength](#item-qtcraft-strength_lingering_potion) · [Lingering potion of strength (long)](#item-qtcraft-long_strength_lingering_potion) · [Lingering potion of strength II](#item-qtcraft-strong_strength_lingering_potion) · [Lingering potion of swiftness](#item-qtcraft-speed_lingering_potion) · [Lingering potion of swiftness (long)](#item-qtcraft-long_speed_lingering_potion) · [Lingering potion of swiftness II](#item-qtcraft-strong_speed_lingering_potion) · [Lingering potion of thickness](#item-qtcraft-thick_lingering_potion) · [Lingering potion of water breathing](#item-qtcraft-water_breathing_lingering_potion) · [Lingering potion of water breathing (long)](#item-qtcraft-long_water_breathing_lingering_potion) · [Lingering potion of weakness](#item-qtcraft-weakness_lingering_potion) · [Lingering potion of weakness (long)](#item-qtcraft-long_weakness_lingering_potion) · [Magenta dye](#item-qtcraft-magenta_dye) · [Magma Cream](#item-qtcraft-magma_cream) · [Map](#item-qtcraft-filled_map) · [Melon seeds](#item-qtcraft-melon_seeds) · [Milk bucket](#item-qtcraft-milk_bucket) · [Minecart](#item-qtcraft-minecart) · [Minecart with Chest](#item-qtcraft-chest_minecart) · [Minecart with Signal Hopper](#item-qtcraft-hopper_minecart) · [Name Tag](#item-qtcraft-name_tag) · [Nether brick](#item-qtcraft-nether_brick) · [Nether quartz](#item-qtcraft-quartz) · [Nether Star](#item-qtcraft-nether_star) · [Nether wart](#item-qtcraft-nether_wart) · [Netherite ingot](#item-qtcraft-netherite_ingot) · [Netherite scrap](#item-qtcraft-netherite_scrap) · [Netherite upgrade](#item-qtcraft-netherite_upgrade_smithing_template) · [Oak Boat](#item-qtcraft-oak_boat) · [Odd potion](#item-qtcraft-awkward_potion) · [Orange dye](#item-qtcraft-orange_dye) · [Painting](#item-qtcraft-painting) · [Paper](#item-qtcraft-paper) · [Pink dye](#item-qtcraft-pink_dye) · [Plain potion](#item-qtcraft-mundane_potion) · [Popped Chorus Fruit](#item-qtcraft-popped_chorus_fruit) · [Potion of fire resistance](#item-qtcraft-fire_resistance_potion) · [Potion of fire resistance (long)](#item-qtcraft-long_fire_resistance_potion) · [Potion of harming](#item-qtcraft-harming_potion) · [Potion of harming II](#item-qtcraft-strong_harming_potion) · [Potion of healing](#item-qtcraft-healing_potion) · [Potion of healing II](#item-qtcraft-strong_healing_potion) · [Potion of invisibility](#item-qtcraft-invisibility_potion) · [Potion of invisibility (long)](#item-qtcraft-long_invisibility_potion) · [Potion of night vision](#item-qtcraft-night_vision_potion) · [Potion of night vision (long)](#item-qtcraft-long_night_vision_potion) · [Potion of poison](#item-qtcraft-poison_potion) · [Potion of poison (long)](#item-qtcraft-long_poison_potion) · [Potion of poison II](#item-qtcraft-strong_poison_potion) · [Potion of regeneration](#item-qtcraft-regeneration_potion) · [Potion of regeneration (long)](#item-qtcraft-long_regeneration_potion) · [Potion of regeneration II](#item-qtcraft-strong_regeneration_potion) · [Potion of slow falling](#item-qtcraft-slow_falling_potion) · [Potion of slow falling (long)](#item-qtcraft-long_slow_falling_potion) · [Potion of slowness](#item-qtcraft-slowness_potion) · [Potion of slowness (long)](#item-qtcraft-long_slowness_potion) · [Potion of slowness II](#item-qtcraft-strong_slowness_potion) · [Potion of strength](#item-qtcraft-strength_potion) · [Potion of strength (long)](#item-qtcraft-long_strength_potion) · [Potion of strength II](#item-qtcraft-strong_strength_potion) · [Potion of swiftness](#item-qtcraft-speed_potion) · [Potion of swiftness (long)](#item-qtcraft-long_speed_potion) · [Potion of swiftness II](#item-qtcraft-strong_speed_potion) · [Potion of water breathing](#item-qtcraft-water_breathing_potion) · [Potion of water breathing (long)](#item-qtcraft-long_water_breathing_potion) · [Potion of weakness](#item-qtcraft-weakness_potion) · [Potion of weakness (long)](#item-qtcraft-long_weakness_potion) · [Powder snow bucket](#item-qtcraft-powder_snow_bucket) · [Pumpkin seeds](#item-qtcraft-pumpkin_seeds) · [Purple dye](#item-qtcraft-purple_dye) · [Raw copper](#item-qtcraft-raw_copper) · [Raw gold](#item-qtcraft-raw_gold) · [Raw iron](#item-qtcraft-raw_iron) · [Red dye](#item-qtcraft-red_dye) · [Saddle](#item-qtcraft-saddle) · [Shade Crystal](#item-qtcraft-shade_crystal) · [Shade Eye](#item-qtcraft-shade_eye) · [Shade Flame](#item-qtcraft-shade_flame) · [Shade Pearl](#item-qtcraft-shade_pearl) · [Shears](#item-qtcraft-shears) · [Shellward Shell](#item-qtcraft-shellward_shell) · [Shellward Spark](#item-qtcraft-shellward_spark) · [Signal Dust chunk](#item-qtcraft-signal_dust_chunk) · [Slimeball](#item-qtcraft-slimeball) · [Snowball](#item-qtcraft-snowball) · [Spark gel](#item-qtcraft-spark_gel) · [Spider eye](#item-qtcraft-spider_eye) · [Splash potion of fire resistance](#item-qtcraft-fire_resistance_splash_potion) · [Splash potion of fire resistance (long)](#item-qtcraft-long_fire_resistance_splash_potion) · [Splash potion of harming](#item-qtcraft-harming_splash_potion) · [Splash potion of harming II](#item-qtcraft-strong_harming_splash_potion) · [Splash potion of healing](#item-qtcraft-healing_splash_potion) · [Splash potion of healing II](#item-qtcraft-strong_healing_splash_potion) · [Splash potion of invisibility](#item-qtcraft-invisibility_splash_potion) · [Splash potion of invisibility (long)](#item-qtcraft-long_invisibility_splash_potion) · [Splash potion of night vision](#item-qtcraft-night_vision_splash_potion) · [Splash potion of night vision (long)](#item-qtcraft-long_night_vision_splash_potion) · [Splash potion of oddity](#item-qtcraft-awkward_splash_potion) · [Splash potion of plainness](#item-qtcraft-mundane_splash_potion) · [Splash potion of poison](#item-qtcraft-poison_splash_potion) · [Splash potion of poison (long)](#item-qtcraft-long_poison_splash_potion) · [Splash potion of poison II](#item-qtcraft-strong_poison_splash_potion) · [Splash potion of regeneration](#item-qtcraft-regeneration_splash_potion) · [Splash potion of regeneration (long)](#item-qtcraft-long_regeneration_splash_potion) · [Splash potion of regeneration II](#item-qtcraft-strong_regeneration_splash_potion) · [Splash potion of slow falling](#item-qtcraft-slow_falling_splash_potion) · [Splash potion of slow falling (long)](#item-qtcraft-long_slow_falling_splash_potion) · [Splash potion of slowness](#item-qtcraft-slowness_splash_potion) · [Splash potion of slowness (long)](#item-qtcraft-long_slowness_splash_potion) · [Splash potion of slowness II](#item-qtcraft-strong_slowness_splash_potion) · [Splash potion of strength](#item-qtcraft-strength_splash_potion) · [Splash potion of strength (long)](#item-qtcraft-long_strength_splash_potion) · [Splash potion of strength II](#item-qtcraft-strong_strength_splash_potion) · [Splash potion of swiftness](#item-qtcraft-speed_splash_potion) · [Splash potion of swiftness (long)](#item-qtcraft-long_speed_splash_potion) · [Splash potion of swiftness II](#item-qtcraft-strong_speed_splash_potion) · [Splash potion of thickness](#item-qtcraft-thick_splash_potion) · [Splash potion of water breathing](#item-qtcraft-water_breathing_splash_potion) · [Splash potion of water breathing (long)](#item-qtcraft-long_water_breathing_splash_potion) · [Splash potion of weakness](#item-qtcraft-weakness_splash_potion) · [Splash potion of weakness (long)](#item-qtcraft-long_weakness_splash_potion) · [Spruce Boat](#item-qtcraft-spruce_boat) · [Spyglass](#item-qtcraft-spyglass) · [Stick](#item-qtcraft-stick) · [String](#item-qtcraft-string) · [Sugar](#item-qtcraft-sugar) · [Thick potion](#item-qtcraft-thick_potion) · [Unfired lamp shell](#item-qtcraft-unfired_lamp_shell) · [Void Dust](#item-qtcraft-void_dust) · [Void Membrane](#item-qtcraft-void_membrane) · [Wailer Tear](#item-qtcraft-wailer_tear) · [Water bottle](#item-qtcraft-water_bottle) · [Water bucket](#item-qtcraft-water_bucket) · [Wheat](#item-qtcraft-wheat) · [Wheat seeds](#item-qtcraft-wheat_seeds) · [White dye](#item-qtcraft-white_dye) · [Yellow dye](#item-qtcraft-yellow_dye)
 
 ## QtCraft
+
+### <a id="item-qtcraft-amethyst_shard"></a>Amethyst shard
+
+Breaks from amethyst clusters. Makes blocks of amethyst, tinted glass and the spyglass.
+
+| | |
+|---|---|
+| ID | `qtcraft:amethyst_shard` |
+| Stack size | 64 |
+
+**Used in**
+
+[Block of amethyst](blocks.md#block-qtcraft-amethyst_block), [Spyglass](#item-qtcraft-spyglass), [Tinted glass](blocks.md#block-qtcraft-tinted_glass)
+
+**Dropped by**
+
+[Amethyst cluster](blocks.md#block-qtcraft-amethyst_cluster) (4×, 2×, otherwise)
 
 ### <a id="item-qtcraft-armor_stand"></a>Armour stand
 
@@ -33,7 +50,7 @@ Shot from a bow. Its damage grows with its speed; armour takes part of it. Arrow
 |---|---|
 | ID | `qtcraft:arrow` |
 | Stack size | 64 |
-| Groups | [Any arrow](tags.md#tag-qtcraft-arrows) |
+| Groups | [Any arrow](tags.md#tag-qtcraft-arrows), [Arrow that Infinity keeps](tags.md#tag-qtcraft-infinite_arrows) |
 
 **How to make it**
 
@@ -47,15 +64,15 @@ Shot from a bow. Its damage grows with its speed; armour takes part of it. Arrow
 
 **Used in**
 
-[Arrow of fire resistance](#item-qtcraft-fire_resistance_tipped_arrow), [Arrow of fire resistance (long)](#item-qtcraft-long_fire_resistance_tipped_arrow), [Arrow of harming](#item-qtcraft-harming_tipped_arrow), [Arrow of harming II](#item-qtcraft-strong_harming_tipped_arrow), [Arrow of healing](#item-qtcraft-healing_tipped_arrow), [Arrow of healing II](#item-qtcraft-strong_healing_tipped_arrow), [Arrow of invisibility](#item-qtcraft-invisibility_tipped_arrow), [Arrow of invisibility (long)](#item-qtcraft-long_invisibility_tipped_arrow), [Arrow of night vision](#item-qtcraft-night_vision_tipped_arrow), [Arrow of night vision (long)](#item-qtcraft-long_night_vision_tipped_arrow), [Arrow of poison](#item-qtcraft-poison_tipped_arrow), [Arrow of poison (long)](#item-qtcraft-long_poison_tipped_arrow), [Arrow of poison II](#item-qtcraft-strong_poison_tipped_arrow), [Arrow of regeneration](#item-qtcraft-regeneration_tipped_arrow), [Arrow of regeneration (long)](#item-qtcraft-long_regeneration_tipped_arrow), [Arrow of regeneration II](#item-qtcraft-strong_regeneration_tipped_arrow), [Arrow of slowness](#item-qtcraft-slowness_tipped_arrow), [Arrow of slowness (long)](#item-qtcraft-long_slowness_tipped_arrow), [Arrow of slowness II](#item-qtcraft-strong_slowness_tipped_arrow), [Arrow of strength](#item-qtcraft-strength_tipped_arrow), [Arrow of strength (long)](#item-qtcraft-long_strength_tipped_arrow), [Arrow of strength II](#item-qtcraft-strong_strength_tipped_arrow), [Arrow of swiftness](#item-qtcraft-speed_tipped_arrow), [Arrow of swiftness (long)](#item-qtcraft-long_speed_tipped_arrow), [Arrow of swiftness II](#item-qtcraft-strong_speed_tipped_arrow), [Arrow of water breathing](#item-qtcraft-water_breathing_tipped_arrow), [Arrow of water breathing (long)](#item-qtcraft-long_water_breathing_tipped_arrow), [Arrow of weakness](#item-qtcraft-weakness_tipped_arrow), [Arrow of weakness (long)](#item-qtcraft-long_weakness_tipped_arrow)
+[Arrow of fire resistance](#item-qtcraft-fire_resistance_tipped_arrow), [Arrow of fire resistance (long)](#item-qtcraft-long_fire_resistance_tipped_arrow), [Arrow of harming](#item-qtcraft-harming_tipped_arrow), [Arrow of harming II](#item-qtcraft-strong_harming_tipped_arrow), [Arrow of healing](#item-qtcraft-healing_tipped_arrow), [Arrow of healing II](#item-qtcraft-strong_healing_tipped_arrow), [Arrow of invisibility](#item-qtcraft-invisibility_tipped_arrow), [Arrow of invisibility (long)](#item-qtcraft-long_invisibility_tipped_arrow), [Arrow of night vision](#item-qtcraft-night_vision_tipped_arrow), [Arrow of night vision (long)](#item-qtcraft-long_night_vision_tipped_arrow), [Arrow of poison](#item-qtcraft-poison_tipped_arrow), [Arrow of poison (long)](#item-qtcraft-long_poison_tipped_arrow), [Arrow of poison II](#item-qtcraft-strong_poison_tipped_arrow), [Arrow of regeneration](#item-qtcraft-regeneration_tipped_arrow), [Arrow of regeneration (long)](#item-qtcraft-long_regeneration_tipped_arrow), [Arrow of regeneration II](#item-qtcraft-strong_regeneration_tipped_arrow), [Arrow of slow falling](#item-qtcraft-slow_falling_tipped_arrow), [Arrow of slow falling (long)](#item-qtcraft-long_slow_falling_tipped_arrow), [Arrow of slowness](#item-qtcraft-slowness_tipped_arrow), [Arrow of slowness (long)](#item-qtcraft-long_slowness_tipped_arrow), [Arrow of slowness II](#item-qtcraft-strong_slowness_tipped_arrow), [Arrow of strength](#item-qtcraft-strength_tipped_arrow), [Arrow of strength (long)](#item-qtcraft-long_strength_tipped_arrow), [Arrow of strength II](#item-qtcraft-strong_strength_tipped_arrow), [Arrow of swiftness](#item-qtcraft-speed_tipped_arrow), [Arrow of swiftness (long)](#item-qtcraft-long_speed_tipped_arrow), [Arrow of swiftness II](#item-qtcraft-strong_speed_tipped_arrow), [Arrow of water breathing](#item-qtcraft-water_breathing_tipped_arrow), [Arrow of water breathing (long)](#item-qtcraft-long_water_breathing_tipped_arrow), [Arrow of weakness](#item-qtcraft-weakness_tipped_arrow), [Arrow of weakness (long)](#item-qtcraft-long_weakness_tipped_arrow)
 
 **Dropped by**
 
-[Skeleton](creatures.md#mob-qtcraft-skeleton) (50 %), [Stray](creatures.md#mob-qtcraft-stray) (50 %)
+[Skeleton](creatures.md#mob-qtcraft-skeleton) (0–2×), [Stray](creatures.md#mob-qtcraft-stray) (0–2×)
 
 ### <a id="item-qtcraft-fire_resistance_tipped_arrow"></a>Arrow of fire resistance
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -70,12 +87,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of fire resistance](#item-qtcraft-fire_resistance_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of fire resistance](#item-qtcraft-fire_resistance_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of fire resistance](#item-qtcraft-fire_resistance_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_fire_resistance_tipped_arrow"></a>Arrow of fire resistance (long)
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -90,12 +107,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of fire resistance (long)](#item-qtcraft-long_fire_resistance_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of fire resistance (long)](#item-qtcraft-long_fire_resistance_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of fire resistance (long)](#item-qtcraft-long_fire_resistance_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-harming_tipped_arrow"></a>Arrow of harming
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -110,12 +127,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of harming](#item-qtcraft-harming_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of harming](#item-qtcraft-harming_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of harming](#item-qtcraft-harming_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-strong_harming_tipped_arrow"></a>Arrow of harming II
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -130,12 +147,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of harming II](#item-qtcraft-strong_harming_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of harming II](#item-qtcraft-strong_harming_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of harming II](#item-qtcraft-strong_harming_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-healing_tipped_arrow"></a>Arrow of healing
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -150,12 +167,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of healing](#item-qtcraft-healing_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of healing](#item-qtcraft-healing_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of healing](#item-qtcraft-healing_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-strong_healing_tipped_arrow"></a>Arrow of healing II
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -170,12 +187,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of healing II](#item-qtcraft-strong_healing_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of healing II](#item-qtcraft-strong_healing_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of healing II](#item-qtcraft-strong_healing_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-invisibility_tipped_arrow"></a>Arrow of invisibility
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -190,12 +207,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of invisibility](#item-qtcraft-invisibility_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of invisibility](#item-qtcraft-invisibility_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of invisibility](#item-qtcraft-invisibility_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_invisibility_tipped_arrow"></a>Arrow of invisibility (long)
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -210,12 +227,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of invisibility (long)](#item-qtcraft-long_invisibility_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of invisibility (long)](#item-qtcraft-long_invisibility_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of invisibility (long)](#item-qtcraft-long_invisibility_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-night_vision_tipped_arrow"></a>Arrow of night vision
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -230,12 +247,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of night vision](#item-qtcraft-night_vision_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of night vision](#item-qtcraft-night_vision_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of night vision](#item-qtcraft-night_vision_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_night_vision_tipped_arrow"></a>Arrow of night vision (long)
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -250,12 +267,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of night vision (long)](#item-qtcraft-long_night_vision_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of night vision (long)](#item-qtcraft-long_night_vision_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of night vision (long)](#item-qtcraft-long_night_vision_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-poison_tipped_arrow"></a>Arrow of poison
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -270,12 +287,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of poison](#item-qtcraft-poison_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of poison](#item-qtcraft-poison_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of poison](#item-qtcraft-poison_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_poison_tipped_arrow"></a>Arrow of poison (long)
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -290,12 +307,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of poison (long)](#item-qtcraft-long_poison_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of poison (long)](#item-qtcraft-long_poison_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of poison (long)](#item-qtcraft-long_poison_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-strong_poison_tipped_arrow"></a>Arrow of poison II
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -310,12 +327,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of poison II](#item-qtcraft-strong_poison_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of poison II](#item-qtcraft-strong_poison_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of poison II](#item-qtcraft-strong_poison_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-regeneration_tipped_arrow"></a>Arrow of regeneration
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -330,12 +347,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of regeneration](#item-qtcraft-regeneration_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of regeneration](#item-qtcraft-regeneration_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of regeneration](#item-qtcraft-regeneration_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_regeneration_tipped_arrow"></a>Arrow of regeneration (long)
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -350,12 +367,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of regeneration (long)](#item-qtcraft-long_regeneration_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of regeneration (long)](#item-qtcraft-long_regeneration_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of regeneration (long)](#item-qtcraft-long_regeneration_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-strong_regeneration_tipped_arrow"></a>Arrow of regeneration II
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -370,12 +387,52 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of regeneration II](#item-qtcraft-strong_regeneration_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of regeneration II](#item-qtcraft-strong_regeneration_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of regeneration II](#item-qtcraft-strong_regeneration_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
+
+### <a id="item-qtcraft-slow_falling_tipped_arrow"></a>Arrow of slow falling
+
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
+
+| | |
+|---|---|
+| ID | `qtcraft:slow_falling_tipped_arrow` |
+| Stack size | 64 |
+| Groups | [Any arrow](tags.md#tag-qtcraft-arrows) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of slow falling](#item-qtcraft-slow_falling_tipped_arrow) |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of slow falling](#item-qtcraft-slow_falling_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
+
+### <a id="item-qtcraft-long_slow_falling_tipped_arrow"></a>Arrow of slow falling (long)
+
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
+
+| | |
+|---|---|
+| ID | `qtcraft:long_slow_falling_tipped_arrow` |
+| Stack size | 64 |
+| Groups | [Any arrow](tags.md#tag-qtcraft-arrows) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of slow falling (long)](#item-qtcraft-long_slow_falling_tipped_arrow) |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of slow falling (long)](#item-qtcraft-long_slow_falling_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-slowness_tipped_arrow"></a>Arrow of slowness
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -390,12 +447,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of slowness](#item-qtcraft-slowness_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of slowness](#item-qtcraft-slowness_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of slowness](#item-qtcraft-slowness_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_slowness_tipped_arrow"></a>Arrow of slowness (long)
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -410,12 +467,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of slowness (long)](#item-qtcraft-long_slowness_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of slowness (long)](#item-qtcraft-long_slowness_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of slowness (long)](#item-qtcraft-long_slowness_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-strong_slowness_tipped_arrow"></a>Arrow of slowness II
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -430,12 +487,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of slowness II](#item-qtcraft-strong_slowness_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of slowness II](#item-qtcraft-strong_slowness_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of slowness II](#item-qtcraft-strong_slowness_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-strength_tipped_arrow"></a>Arrow of strength
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -450,12 +507,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of strength](#item-qtcraft-strength_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of strength](#item-qtcraft-strength_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of strength](#item-qtcraft-strength_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_strength_tipped_arrow"></a>Arrow of strength (long)
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -470,12 +527,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of strength (long)](#item-qtcraft-long_strength_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of strength (long)](#item-qtcraft-long_strength_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of strength (long)](#item-qtcraft-long_strength_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-strong_strength_tipped_arrow"></a>Arrow of strength II
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -490,12 +547,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of strength II](#item-qtcraft-strong_strength_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of strength II](#item-qtcraft-strong_strength_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of strength II](#item-qtcraft-strong_strength_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-speed_tipped_arrow"></a>Arrow of swiftness
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -510,12 +567,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of swiftness](#item-qtcraft-speed_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of swiftness](#item-qtcraft-speed_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of swiftness](#item-qtcraft-speed_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_speed_tipped_arrow"></a>Arrow of swiftness (long)
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -530,12 +587,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of swiftness (long)](#item-qtcraft-long_speed_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of swiftness (long)](#item-qtcraft-long_speed_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of swiftness (long)](#item-qtcraft-long_speed_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-strong_speed_tipped_arrow"></a>Arrow of swiftness II
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -550,12 +607,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of swiftness II](#item-qtcraft-strong_speed_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of swiftness II](#item-qtcraft-strong_speed_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of swiftness II](#item-qtcraft-strong_speed_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-water_breathing_tipped_arrow"></a>Arrow of water breathing
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -570,12 +627,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of water breathing](#item-qtcraft-water_breathing_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of water breathing](#item-qtcraft-water_breathing_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of water breathing](#item-qtcraft-water_breathing_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_water_breathing_tipped_arrow"></a>Arrow of water breathing (long)
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -590,12 +647,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of water breathing (long)](#item-qtcraft-long_water_breathing_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of water breathing (long)](#item-qtcraft-long_water_breathing_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of water breathing (long)](#item-qtcraft-long_water_breathing_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-weakness_tipped_arrow"></a>Arrow of weakness
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -610,12 +667,12 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of weakness](#item-qtcraft-weakness_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of weakness](#item-qtcraft-weakness_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of weakness](#item-qtcraft-weakness_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-long_weakness_tipped_arrow"></a>Arrow of weakness (long)
 
-Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a splash potion make eight of them.
+Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasting effects for an eighth of their time. Eight arrows around a lingering potion make eight of them.
 
 | | |
 |---|---|
@@ -630,7 +687,7 @@ Shoot it from a bow or a dispenser: what it hits gets the potion's effect, lasti
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | 8 × [Arrow of weakness (long)](#item-qtcraft-long_weakness_tipped_arrow) |
-| [Arrow](#item-qtcraft-arrow) | [Splash potion of weakness (long)](#item-qtcraft-long_weakness_splash_potion) | [Arrow](#item-qtcraft-arrow) |  |
+| [Arrow](#item-qtcraft-arrow) | [Lingering potion of weakness (long)](#item-qtcraft-long_weakness_lingering_potion) | [Arrow](#item-qtcraft-arrow) |  |
 | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) | [Arrow](#item-qtcraft-arrow) |  |
 
 ### <a id="item-qtcraft-birch_boat"></a>Birch Boat
@@ -678,7 +735,7 @@ Made from coal or an ink sac; colours wool black.
 
 **Used in**
 
-[Black bed](blocks.md#block-qtcraft-black_bed), [Black concrete powder](blocks.md#block-qtcraft-black_concrete_powder), [Black stained glass](blocks.md#block-qtcraft-black_stained_glass), [Black terracotta](blocks.md#block-qtcraft-black_terracotta), [Black wool](blocks.md#block-qtcraft-black_wool), [Gray dye](#item-qtcraft-gray_dye)
+[Black bed](blocks.md#block-qtcraft-black_bed), [Black candle](blocks.md#block-qtcraft-black_candle), [Black concrete powder](blocks.md#block-qtcraft-black_concrete_powder), [Black shell box](blocks.md#block-qtcraft-black_shell_box), [Black stained glass](blocks.md#block-qtcraft-black_stained_glass), [Black terracotta](blocks.md#block-qtcraft-black_terracotta), [Black wool](blocks.md#block-qtcraft-black_wool), [Gray dye](#item-qtcraft-gray_dye)
 
 ### <a id="item-qtcraft-blue_dye"></a>Blue dye
 
@@ -706,7 +763,7 @@ Made from cornflowers.
 
 **Used in**
 
-[Blue bed](blocks.md#block-qtcraft-blue_bed), [Blue concrete powder](blocks.md#block-qtcraft-blue_concrete_powder), [Blue stained glass](blocks.md#block-qtcraft-blue_stained_glass), [Blue terracotta](blocks.md#block-qtcraft-blue_terracotta), [Blue wool](blocks.md#block-qtcraft-blue_wool), [Cyan dye](#item-qtcraft-cyan_dye), [Purple dye](#item-qtcraft-purple_dye)
+[Blue bed](blocks.md#block-qtcraft-blue_bed), [Blue candle](blocks.md#block-qtcraft-blue_candle), [Blue concrete powder](blocks.md#block-qtcraft-blue_concrete_powder), [Blue shell box](blocks.md#block-qtcraft-blue_shell_box), [Blue stained glass](blocks.md#block-qtcraft-blue_stained_glass), [Blue terracotta](blocks.md#block-qtcraft-blue_terracotta), [Blue wool](blocks.md#block-qtcraft-blue_wool), [Cyan dye](#item-qtcraft-cyan_dye), [Purple dye](#item-qtcraft-purple_dye)
 
 ### <a id="item-qtcraft-bone"></a>Bone
 
@@ -723,7 +780,7 @@ Dropped by skeletons. Crafted into bone meal.
 
 **Dropped by**
 
-[Charred Skeleton](creatures.md#mob-qtcraft-charred_skeleton) (0–2×), [Skeleton](creatures.md#mob-qtcraft-skeleton) (50 %), [Stray](creatures.md#mob-qtcraft-stray) (50 %)
+[Charred Skeleton](creatures.md#mob-qtcraft-charred_skeleton) (0–2×), [Skeleton](creatures.md#mob-qtcraft-skeleton) (0–2×), [Stray](creatures.md#mob-qtcraft-stray) (0–2×)
 
 ### <a id="item-qtcraft-bone_meal"></a>Bone meal
 
@@ -781,6 +838,16 @@ Paper bound in leather.
 **Dropped by**
 
 [Bookshelf](blocks.md#block-qtcraft-bookshelf) (3×)
+
+### <a id="item-qtcraft-shade_breath"></a>Bottled Shade Breath
+
+The breath of the shade dragon in a bottle. Use a glass bottle near a cloud the dragon breathed to catch some; in a brewing stand it turns splash potions into lingering potions and leaves its bottle.
+
+| | |
+|---|---|
+| ID | `qtcraft:shade_breath` |
+| Stack size | 64 |
+| Afterwards | [Glass bottle](#item-qtcraft-glass_bottle) |
 
 ### <a id="item-qtcraft-bow"></a>Bow
 
@@ -870,7 +937,7 @@ Colours wool, glass, terracotta and concrete brown.
 
 **Used in**
 
-[Brown bed](blocks.md#block-qtcraft-brown_bed), [Brown concrete powder](blocks.md#block-qtcraft-brown_concrete_powder), [Brown stained glass](blocks.md#block-qtcraft-brown_stained_glass), [Brown terracotta](blocks.md#block-qtcraft-brown_terracotta), [Brown wool](blocks.md#block-qtcraft-brown_wool)
+[Brown bed](blocks.md#block-qtcraft-brown_bed), [Brown candle](blocks.md#block-qtcraft-brown_candle), [Brown concrete powder](blocks.md#block-qtcraft-brown_concrete_powder), [Brown shell box](blocks.md#block-qtcraft-brown_shell_box), [Brown stained glass](blocks.md#block-qtcraft-brown_stained_glass), [Brown terracotta](blocks.md#block-qtcraft-brown_terracotta), [Brown wool](blocks.md#block-qtcraft-brown_wool)
 
 ### <a id="item-qtcraft-bucket"></a>Bucket
 
@@ -890,6 +957,21 @@ Takes a water or lava source. Made from three iron ingots.
 |---|---|---|---|
 | [Iron ingot](#item-qtcraft-iron_ingot) | · | [Iron ingot](#item-qtcraft-iron_ingot) | [Bucket](#item-qtcraft-bucket) |
 | · | [Iron ingot](#item-qtcraft-iron_ingot) | · |  |
+
+### <a id="item-qtcraft-axolotl_bucket"></a>Bucket of axolotl
+
+An axolotl caught in a water bucket. Pouring it out places the water and lets the axolotl out.
+
+| | |
+|---|---|
+| ID | `qtcraft:axolotl_bucket` |
+| Stack size | 1 |
+| Places | [Water](liquids.md#block-qtcraft-water) |
+| Afterwards | [Bucket](#item-qtcraft-bucket) |
+
+**Caught from**
+
+[Axolotl](creatures.md#mob-qtcraft-axolotl) (Water bucket)
 
 ### <a id="item-qtcraft-cod_bucket"></a>Bucket of cod
 
@@ -946,6 +1028,22 @@ Burnt wood: fuel as good as coal and part of torches.
 
 | 1 | → |
 |---|---|
+| [Cherry log](blocks.md#block-qtcraft-cherry_log) | [Charcoal](#item-qtcraft-charcoal) |
+
+[Furnace](blocks.md#block-qtcraft-furnace)
+
+*Furnace: 10 s per item, needs fuel*
+
+| 1 | → |
+|---|---|
+| [Cherry wood](blocks.md#block-qtcraft-cherry_wood) | [Charcoal](#item-qtcraft-charcoal) |
+
+[Furnace](blocks.md#block-qtcraft-furnace)
+
+*Furnace: 10 s per item, needs fuel*
+
+| 1 | → |
+|---|---|
 | [Jungle log](blocks.md#block-qtcraft-jungle_log) | [Charcoal](#item-qtcraft-charcoal) |
 
 [Furnace](blocks.md#block-qtcraft-furnace)
@@ -979,6 +1077,22 @@ Burnt wood: fuel as good as coal and part of torches.
 | 1 | → |
 |---|---|
 | [Stripped birch wood](blocks.md#block-qtcraft-stripped_birch_wood) | [Charcoal](#item-qtcraft-charcoal) |
+
+[Furnace](blocks.md#block-qtcraft-furnace)
+
+*Furnace: 10 s per item, needs fuel*
+
+| 1 | → |
+|---|---|
+| [Stripped cherry log](blocks.md#block-qtcraft-stripped_cherry_log) | [Charcoal](#item-qtcraft-charcoal) |
+
+[Furnace](blocks.md#block-qtcraft-furnace)
+
+*Furnace: 10 s per item, needs fuel*
+
+| 1 | → |
+|---|---|
+| [Stripped cherry wood](blocks.md#block-qtcraft-stripped_cherry_wood) | [Charcoal](#item-qtcraft-charcoal) |
 
 [Furnace](blocks.md#block-qtcraft-furnace)
 
@@ -1048,6 +1162,25 @@ The rare blue skull of the Charred Hydra: slow, but its blast breaks hard blocks
 |---|---|
 | ID | `qtcraft:charged_hydra_skull` |
 | Stack size | 64 |
+
+### <a id="item-qtcraft-cherry_boat"></a>Cherry Boat
+
+Set it down on water (or on the ground) and get in with a use; sneak to get out. The forward key paddles, left and right turn it; it keeps gliding when you let go. It crawls on land and races on ice. It carries a creature too: one it bumps into climbs in. One hit breaks it.
+
+| | |
+|---|---|
+| ID | `qtcraft:cherry_boat` |
+| Stack size | 1 |
+| Burns as fuel | 60 s: [Fuels](tables.md#table-fuels) |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Cherry planks](blocks.md#block-qtcraft-cherry_planks) | · | [Cherry planks](blocks.md#block-qtcraft-cherry_planks) | [Cherry Boat](#item-qtcraft-cherry_boat) |
+| [Cherry planks](blocks.md#block-qtcraft-cherry_planks) | [Cherry planks](blocks.md#block-qtcraft-cherry_planks) | [Cherry planks](blocks.md#block-qtcraft-cherry_planks) |  |
 
 ### <a id="item-qtcraft-clay_ball"></a>Clay ball
 
@@ -1130,7 +1263,7 @@ Fuel for the furnace and part of torches.
 
 **Dropped by**
 
-[Charred Skeleton](creatures.md#mob-qtcraft-charred_skeleton) (33.33 %), [Coal ore](blocks.md#block-qtcraft-coal_ore)
+[Charred Skeleton](creatures.md#mob-qtcraft-charred_skeleton) (33.33 %), [Coal ore](blocks.md#block-qtcraft-coal_ore), [Deepslate coal ore](blocks.md#block-qtcraft-deepslate_coal_ore)
 
 ### <a id="item-qtcraft-coal_chunk"></a>Coal chunk
 
@@ -1216,11 +1349,11 @@ Smelted copper for doors, bars, chains and lanterns.
 
 **Used in**
 
-[Block of copper](blocks.md#block-qtcraft-copper_block), [Copper bars](blocks.md#block-qtcraft-copper_bars), [Copper chain](blocks.md#block-qtcraft-copper_chain), [Copper door](blocks.md#block-qtcraft-copper_door), [Copper nugget](#item-qtcraft-copper_nugget), [Copper trapdoor](blocks.md#block-qtcraft-copper_trapdoor)
+[Block of copper](blocks.md#block-qtcraft-copper_block), [Copper bars](blocks.md#block-qtcraft-copper_bars), [Copper chain](blocks.md#block-qtcraft-copper_chain), [Copper door](blocks.md#block-qtcraft-copper_door), [Copper nugget](#item-qtcraft-copper_nugget), [Copper trapdoor](blocks.md#block-qtcraft-copper_trapdoor), [Lightning rod](blocks.md#block-qtcraft-lightning_rod), [Spyglass](#item-qtcraft-spyglass)
 
 **Dropped by**
 
-[Drowned](creatures.md#mob-qtcraft-drowned) (11 %)
+[Drowned](creatures.md#mob-qtcraft-drowned) (11 %, player kills only)
 
 ### <a id="item-qtcraft-copper_nugget"></a>Copper nugget
 
@@ -1263,7 +1396,7 @@ Colours wool, glass, terracotta and concrete cyan.
 
 **Used in**
 
-[Cyan bed](blocks.md#block-qtcraft-cyan_bed), [Cyan concrete powder](blocks.md#block-qtcraft-cyan_concrete_powder), [Cyan stained glass](blocks.md#block-qtcraft-cyan_stained_glass), [Cyan terracotta](blocks.md#block-qtcraft-cyan_terracotta), [Cyan wool](blocks.md#block-qtcraft-cyan_wool)
+[Cyan bed](blocks.md#block-qtcraft-cyan_bed), [Cyan candle](blocks.md#block-qtcraft-cyan_candle), [Cyan concrete powder](blocks.md#block-qtcraft-cyan_concrete_powder), [Cyan shell box](blocks.md#block-qtcraft-cyan_shell_box), [Cyan stained glass](blocks.md#block-qtcraft-cyan_stained_glass), [Cyan terracotta](blocks.md#block-qtcraft-cyan_terracotta), [Cyan wool](blocks.md#block-qtcraft-cyan_wool)
 
 ### <a id="item-qtcraft-diamond"></a>Diamond
 
@@ -1289,7 +1422,7 @@ The hardest material, for the best tools.
 
 **Dropped by**
 
-[Diamond ore](blocks.md#block-qtcraft-diamond_ore)
+[Deepslate diamond ore](blocks.md#block-qtcraft-deepslate_diamond_ore), [Diamond ore](blocks.md#block-qtcraft-diamond_ore)
 
 ### <a id="item-qtcraft-egg"></a>Egg
 
@@ -1323,7 +1456,7 @@ Two portions come from an Ember Rod. With gunpowder and coal or charcoal it make
 
 **Used in**
 
-[Fireball](#item-qtcraft-fireball)
+[Fireball](#item-qtcraft-fireball), [Shade Eye](#item-qtcraft-shade_eye)
 
 ### <a id="item-qtcraft-ember_rod"></a>Ember Rod
 
@@ -1337,11 +1470,11 @@ The hot core of an ember wraith, dropped only when a player brings it down. It b
 
 **Used in**
 
-[Brewing stand](blocks.md#block-qtcraft-brewing_stand), [Ember Dust](#item-qtcraft-ember_dust)
+[Brewing stand](blocks.md#block-qtcraft-brewing_stand), [Ember Dust](#item-qtcraft-ember_dust), [End rod](blocks.md#block-qtcraft-end_rod)
 
 **Dropped by**
 
-[Ember Wraith](creatures.md#mob-qtcraft-ember_wraith) (50 %, player kills only)
+[Ember Wraith](creatures.md#mob-qtcraft-ember_wraith) (0–1×, player kills only)
 
 ### <a id="item-qtcraft-emerald"></a>Emerald
 
@@ -1367,7 +1500,7 @@ A green gem and the money of the villagers: they pay in emeralds for what they b
 
 **Dropped by**
 
-[Emerald ore](blocks.md#block-qtcraft-emerald_ore)
+[Deepslate emerald ore](blocks.md#block-qtcraft-deepslate_emerald_ore), [Emerald ore](blocks.md#block-qtcraft-emerald_ore)
 
 ### <a id="item-qtcraft-map"></a>Empty Map
 
@@ -1390,7 +1523,7 @@ Use it to draw the land around you: it becomes a map of a 128 × 128 block squar
 
 ### <a id="item-qtcraft-enchanted_book"></a>Enchanted Book
 
-Made by enchanting a book at an enchanting table; a book takes every enchantment. Its enchantments do nothing while you hold it: put the item to enchant into the left slot of an anvil and the book into the right one, and the book's enchantments go onto the item at half the price of combining two items. Two books with the same enchantment at the same level make one book of the next level.
+Made by enchanting a book at an enchanting table; a book takes every enchantment. Its enchantments do nothing while you hold it: put the item to enchant into the left slot of an anvil and the book into the right one, and the book's enchantments go onto the item at half the price of combining two items. Two books with the same enchantment at the same level make one book of the next level. Enchanted books also lie in the chests of dungeons, mineshafts, desert and jungle temples and strongholds (the library's may carry treasures and curses that no table offers).
 
 | | |
 |---|---|
@@ -1412,7 +1545,7 @@ Light and soft. Chickens drop them. With flint and a stick it makes arrows.
 
 **Dropped by**
 
-[Chicken](creatures.md#mob-qtcraft-chicken) (50 %)
+[Chicken](creatures.md#mob-qtcraft-chicken) (0–2×)
 
 ### <a id="item-qtcraft-fermented_spider_eye"></a>Fermented spider eye
 
@@ -1492,6 +1625,59 @@ A caught firefly. It lights the mine lamp.
 **Caught from**
 
 [Firefly](creatures.md#mob-qtcraft-firefly) (Glass bottle)
+
+### <a id="item-qtcraft-firework_rocket"></a>Firework Rocket (Flight 1)
+
+Pushes a glide for about a second and a quarter.
+
+| | |
+|---|---|
+| ID | `qtcraft:firework_rocket` |
+| Stack size | 64 |
+
+**How to make it**
+
+*Crafting grid, any arrangement*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Paper](#item-qtcraft-paper) | [Gunpowder](#item-qtcraft-gunpowder) | 3 × [Firework Rocket (Flight 1)](#item-qtcraft-firework_rocket) |
+
+### <a id="item-qtcraft-firework_rocket_2"></a>Firework Rocket (Flight 2)
+
+Pushes a glide for about a second and three quarters.
+
+| | |
+|---|---|
+| ID | `qtcraft:firework_rocket_2` |
+| Stack size | 64 |
+
+**How to make it**
+
+*Crafting grid, any arrangement*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Paper](#item-qtcraft-paper) | [Gunpowder](#item-qtcraft-gunpowder) | 3 × [Firework Rocket (Flight 2)](#item-qtcraft-firework_rocket_2) |
+| [Gunpowder](#item-qtcraft-gunpowder) | · |  |
+
+### <a id="item-qtcraft-firework_rocket_3"></a>Firework Rocket (Flight 3)
+
+Pushes a glide for about two seconds and a quarter.
+
+| | |
+|---|---|
+| ID | `qtcraft:firework_rocket_3` |
+| Stack size | 64 |
+
+**How to make it**
+
+*Crafting grid, any arrangement*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Paper](#item-qtcraft-paper) | [Gunpowder](#item-qtcraft-gunpowder) | 3 × [Firework Rocket (Flight 3)](#item-qtcraft-firework_rocket_3) |
+| [Gunpowder](#item-qtcraft-gunpowder) | [Gunpowder](#item-qtcraft-gunpowder) |  |
 
 ### <a id="item-qtcraft-fishing_bobber"></a>Fishing bobber
 
@@ -1617,6 +1803,10 @@ Use it on a firefly at night in a swamp to catch it.
 | [Glass](blocks.md#block-qtcraft-glass) | · | [Glass](blocks.md#block-qtcraft-glass) | 3 × [Glass bottle](#item-qtcraft-glass_bottle) |
 | · | [Glass](blocks.md#block-qtcraft-glass) | · |  |
 
+**Used in**
+
+[Honey bottle](food.md#item-qtcraft-honey_bottle)
+
 **Dropped by**
 
 [Witch](creatures.md#mob-qtcraft-witch) (0–2×)
@@ -1624,6 +1814,40 @@ Use it on a firefly at night in a swamp to catch it.
 **Catches**
 
 [Firefly](creatures.md#mob-qtcraft-firefly) (Firefly in a bottle)
+
+### <a id="item-qtcraft-glow_ink_sac"></a>Glow ink sac
+
+The glowing ink of a glow squid. Used on a sign it makes the text glow in the dark in its full colour; an ink sac takes the glow off again. With an item frame it makes a glow item frame.
+
+| | |
+|---|---|
+| ID | `qtcraft:glow_ink_sac` |
+| Stack size | 64 |
+
+**Used in**
+
+[Glow item frame](#item-qtcraft-glow_item_frame)
+
+**Dropped by**
+
+[Glow squid](creatures.md#mob-qtcraft-glow_squid) (1–3×)
+
+### <a id="item-qtcraft-glow_item_frame"></a>Glow item frame
+
+An item frame that shows itself and its item in full light, also in the dark. It works like an item frame. Made from an item frame and a glow ink sac.
+
+| | |
+|---|---|
+| ID | `qtcraft:glow_item_frame` |
+| Stack size | 64 |
+
+**How to make it**
+
+*Crafting grid, any arrangement*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Item frame](#item-qtcraft-item_frame) | [Glow ink sac](#item-qtcraft-glow_ink_sac) | [Glow item frame](#item-qtcraft-glow_item_frame) |
 
 ### <a id="item-qtcraft-glowstone_dust"></a>Glowstone dust
 
@@ -1641,6 +1865,15 @@ Glowing dust from glowstone; four of it make a glowstone block.
 **Dropped by**
 
 [Glowstone](blocks.md#block-qtcraft-glowstone) (2–4×), [Witch](creatures.md#mob-qtcraft-witch) (0–2×)
+
+### <a id="item-qtcraft-goat_horn"></a>Goat horn
+
+A horn a goat broke off when it rammed stone, ore, packed ice or a log. Blow it with the use button; it is heard far away and rests for a few seconds before it sounds again.
+
+| | |
+|---|---|
+| ID | `qtcraft:goat_horn` |
+| Stack size | 1 |
 
 ### <a id="item-qtcraft-gold_ingot"></a>Gold ingot
 
@@ -1694,7 +1927,7 @@ Smelted gold.
 
 **Dropped by**
 
-[Rottusk](creatures.md#mob-qtcraft-rottusk) (2.5 %)
+[Rottusk](creatures.md#mob-qtcraft-rottusk) (2.5 %, player kills only)
 
 ### <a id="item-qtcraft-gold_nugget"></a>Gold nugget
 
@@ -1719,7 +1952,7 @@ A ninth of a gold ingot.
 
 **Dropped by**
 
-[Nether gold ore](blocks.md#block-qtcraft-nether_gold_ore) (2–6×), [Rottusk](creatures.md#mob-qtcraft-rottusk) (60 %, 30 %), [Sand golem](creatures.md#mob-qtcraft-sand_golem) (30 %)
+[Gilded blackstone](blocks.md#block-qtcraft-gilded_blackstone) (2–5×, 10 %), [Nether gold ore](blocks.md#block-qtcraft-nether_gold_ore) (2–6×), [Rottusk](creatures.md#mob-qtcraft-rottusk) (0–1×), [Sand golem](creatures.md#mob-qtcraft-sand_golem) (30 %)
 
 ### <a id="item-qtcraft-gray_dye"></a>Gray dye
 
@@ -1741,7 +1974,7 @@ Colours wool, glass, terracotta and concrete gray.
 
 **Used in**
 
-[Gray bed](blocks.md#block-qtcraft-gray_bed), [Gray concrete powder](blocks.md#block-qtcraft-gray_concrete_powder), [Gray stained glass](blocks.md#block-qtcraft-gray_stained_glass), [Gray terracotta](blocks.md#block-qtcraft-gray_terracotta), [Gray wool](blocks.md#block-qtcraft-gray_wool), [Light gray dye](#item-qtcraft-light_gray_dye)
+[Gray bed](blocks.md#block-qtcraft-gray_bed), [Gray candle](blocks.md#block-qtcraft-gray_candle), [Gray concrete powder](blocks.md#block-qtcraft-gray_concrete_powder), [Gray shell box](blocks.md#block-qtcraft-gray_shell_box), [Gray stained glass](blocks.md#block-qtcraft-gray_stained_glass), [Gray terracotta](blocks.md#block-qtcraft-gray_terracotta), [Gray wool](blocks.md#block-qtcraft-gray_wool), [Light gray dye](#item-qtcraft-light_gray_dye)
 
 ### <a id="item-qtcraft-green_dye"></a>Green dye
 
@@ -1767,7 +2000,7 @@ Made from cactus in the furnace.
 
 **Used in**
 
-[Cyan dye](#item-qtcraft-cyan_dye), [Green bed](blocks.md#block-qtcraft-green_bed), [Green concrete powder](blocks.md#block-qtcraft-green_concrete_powder), [Green stained glass](blocks.md#block-qtcraft-green_stained_glass), [Green terracotta](blocks.md#block-qtcraft-green_terracotta), [Green wool](blocks.md#block-qtcraft-green_wool), [Lime dye](#item-qtcraft-lime_dye)
+[Cyan dye](#item-qtcraft-cyan_dye), [Green bed](blocks.md#block-qtcraft-green_bed), [Green candle](blocks.md#block-qtcraft-green_candle), [Green concrete powder](blocks.md#block-qtcraft-green_concrete_powder), [Green shell box](blocks.md#block-qtcraft-green_shell_box), [Green stained glass](blocks.md#block-qtcraft-green_stained_glass), [Green terracotta](blocks.md#block-qtcraft-green_terracotta), [Green wool](blocks.md#block-qtcraft-green_wool), [Lime dye](#item-qtcraft-lime_dye)
 
 ### <a id="item-qtcraft-gunpowder"></a>Gunpowder
 
@@ -1794,11 +2027,24 @@ Made from coal and flint, or richer from spark gel and coal. Popping little Kjut
 
 **Used in**
 
-[Explosive](blocks.md#block-qtcraft-explosive), [Fireball](#item-qtcraft-fireball)
+[Explosive](blocks.md#block-qtcraft-explosive), [Fireball](#item-qtcraft-fireball), [Firework Rocket (Flight 1)](#item-qtcraft-firework_rocket), [Firework Rocket (Flight 2)](#item-qtcraft-firework_rocket_2), [Firework Rocket (Flight 3)](#item-qtcraft-firework_rocket_3)
 
 **Dropped by**
 
-[Wailer](creatures.md#mob-qtcraft-wailer) (65 %, 30 %), [Witch](creatures.md#mob-qtcraft-witch) (0–2×)
+[Wailer](creatures.md#mob-qtcraft-wailer) (0–2×), [Witch](creatures.md#mob-qtcraft-witch) (0–2×)
+
+### <a id="item-qtcraft-honeycomb"></a>Honeycomb
+
+Wax from a full hive, taken with shears. It is used to craft beehives.
+
+| | |
+|---|---|
+| ID | `qtcraft:honeycomb` |
+| Stack size | 64 |
+
+**Used in**
+
+[Beehive](blocks.md#block-qtcraft-beehive), [Candle](blocks.md#block-qtcraft-candle), [Honeycomb block](blocks.md#block-qtcraft-honeycomb_block)
 
 ### <a id="item-qtcraft-hydra_skull"></a>Hydra Skull
 
@@ -1870,7 +2116,7 @@ Smelted iron for tools, buckets and more.
 
 **Dropped by**
 
-[Iron golem](creatures.md#mob-qtcraft-iron_golem) (3×, 50 %)
+[Husk](creatures.md#mob-qtcraft-husk) (2.5 %, player kills only), [Iron golem](creatures.md#mob-qtcraft-iron_golem) (3×, 50 %), [Zombie](creatures.md#mob-qtcraft-zombie) (2.5 %, player kills only)
 
 ### <a id="item-qtcraft-iron_nugget"></a>Iron nugget
 
@@ -1911,6 +2157,10 @@ Hang it on any face of a solid block, also on the floor or the ceiling. Right cl
 | [Stick](#item-qtcraft-stick) | [Stick](#item-qtcraft-stick) | [Stick](#item-qtcraft-stick) | [Item frame](#item-qtcraft-item_frame) |
 | [Stick](#item-qtcraft-stick) | [Leather](#item-qtcraft-leather) | [Stick](#item-qtcraft-stick) |  |
 | [Stick](#item-qtcraft-stick) | [Stick](#item-qtcraft-stick) | [Stick](#item-qtcraft-stick) |  |
+
+**Used in**
+
+[Glow item frame](#item-qtcraft-glow_item_frame)
 
 ### <a id="item-qtcraft-jungle_boat"></a>Jungle Boat
 
@@ -1954,11 +2204,11 @@ A blue stone from deep ores. It makes blue dye; traders and enchanting will want
 
 **Dropped by**
 
-[Lapis lazuli ore](blocks.md#block-qtcraft-lapis_ore) (4–9×)
+[Deepslate lapis lazuli ore](blocks.md#block-qtcraft-deepslate_lapis_ore) (4–9×), [Lapis lazuli ore](blocks.md#block-qtcraft-lapis_ore) (4–9×)
 
 ### <a id="item-qtcraft-lava_bucket"></a>Lava bucket
 
-Pours a lava source. Burns very long as fuel; the bucket stays.
+Pours a lava source or fills an empty cauldron. Burns very long as fuel; the bucket stays.
 
 | | |
 |---|---|
@@ -1993,7 +2243,7 @@ Tough hide for books; for now it can only be pieced together from scraps.
 
 **Dropped by**
 
-[Bristleboar](creatures.md#mob-qtcraft-bristleboar) (50 %), [Cow](creatures.md#mob-qtcraft-cow) (50 %)
+[Bristleboar](creatures.md#mob-qtcraft-bristleboar) (0–1×), [Cow](creatures.md#mob-qtcraft-cow) (0–2×)
 
 ### <a id="item-qtcraft-leather_scrap"></a>Leather scrap
 
@@ -2040,7 +2290,7 @@ Colours wool, glass, terracotta and concrete light blue.
 
 **Used in**
 
-[Light blue bed](blocks.md#block-qtcraft-light_blue_bed), [Light blue concrete powder](blocks.md#block-qtcraft-light_blue_concrete_powder), [Light blue stained glass](blocks.md#block-qtcraft-light_blue_stained_glass), [Light blue terracotta](blocks.md#block-qtcraft-light_blue_terracotta), [Light blue wool](blocks.md#block-qtcraft-light_blue_wool)
+[Light blue bed](blocks.md#block-qtcraft-light_blue_bed), [Light blue candle](blocks.md#block-qtcraft-light_blue_candle), [Light blue concrete powder](blocks.md#block-qtcraft-light_blue_concrete_powder), [Light blue shell box](blocks.md#block-qtcraft-light_blue_shell_box), [Light blue stained glass](blocks.md#block-qtcraft-light_blue_stained_glass), [Light blue terracotta](blocks.md#block-qtcraft-light_blue_terracotta), [Light blue wool](blocks.md#block-qtcraft-light_blue_wool)
 
 ### <a id="item-qtcraft-light_gray_dye"></a>Light gray dye
 
@@ -2068,7 +2318,7 @@ Colours wool, glass, terracotta and concrete light gray.
 
 **Used in**
 
-[Light gray bed](blocks.md#block-qtcraft-light_gray_bed), [Light gray concrete powder](blocks.md#block-qtcraft-light_gray_concrete_powder), [Light gray stained glass](blocks.md#block-qtcraft-light_gray_stained_glass), [Light gray terracotta](blocks.md#block-qtcraft-light_gray_terracotta), [Light gray wool](blocks.md#block-qtcraft-light_gray_wool)
+[Light gray bed](blocks.md#block-qtcraft-light_gray_bed), [Light gray candle](blocks.md#block-qtcraft-light_gray_candle), [Light gray concrete powder](blocks.md#block-qtcraft-light_gray_concrete_powder), [Light gray shell box](blocks.md#block-qtcraft-light_gray_shell_box), [Light gray stained glass](blocks.md#block-qtcraft-light_gray_stained_glass), [Light gray terracotta](blocks.md#block-qtcraft-light_gray_terracotta), [Light gray wool](blocks.md#block-qtcraft-light_gray_wool)
 
 ### <a id="item-qtcraft-lime_dye"></a>Lime dye
 
@@ -2090,101 +2340,141 @@ Colours wool, glass, terracotta and concrete lime.
 
 **Used in**
 
-[Lime bed](blocks.md#block-qtcraft-lime_bed), [Lime concrete powder](blocks.md#block-qtcraft-lime_concrete_powder), [Lime stained glass](blocks.md#block-qtcraft-lime_stained_glass), [Lime terracotta](blocks.md#block-qtcraft-lime_terracotta), [Lime wool](blocks.md#block-qtcraft-lime_wool)
+[Lime bed](blocks.md#block-qtcraft-lime_bed), [Lime candle](blocks.md#block-qtcraft-lime_candle), [Lime concrete powder](blocks.md#block-qtcraft-lime_concrete_powder), [Lime shell box](blocks.md#block-qtcraft-lime_shell_box), [Lime stained glass](blocks.md#block-qtcraft-lime_stained_glass), [Lime terracotta](blocks.md#block-qtcraft-lime_terracotta), [Lime wool](blocks.md#block-qtcraft-lime_wool)
 
 ### <a id="item-qtcraft-fire_resistance_lingering_potion"></a>Lingering potion of fire resistance
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:fire_resistance_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of fire resistance](#item-qtcraft-fire_resistance_tipped_arrow)
+
 ### <a id="item-qtcraft-long_fire_resistance_lingering_potion"></a>Lingering potion of fire resistance (long)
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_fire_resistance_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of fire resistance (long)](#item-qtcraft-long_fire_resistance_tipped_arrow)
+
 ### <a id="item-qtcraft-harming_lingering_potion"></a>Lingering potion of harming
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:harming_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of harming](#item-qtcraft-harming_tipped_arrow)
+
 ### <a id="item-qtcraft-strong_harming_lingering_potion"></a>Lingering potion of harming II
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:strong_harming_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of harming II](#item-qtcraft-strong_harming_tipped_arrow)
+
 ### <a id="item-qtcraft-healing_lingering_potion"></a>Lingering potion of healing
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:healing_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of healing](#item-qtcraft-healing_tipped_arrow)
+
 ### <a id="item-qtcraft-strong_healing_lingering_potion"></a>Lingering potion of healing II
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:strong_healing_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of healing II](#item-qtcraft-strong_healing_tipped_arrow)
+
 ### <a id="item-qtcraft-invisibility_lingering_potion"></a>Lingering potion of invisibility
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:invisibility_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of invisibility](#item-qtcraft-invisibility_tipped_arrow)
+
 ### <a id="item-qtcraft-long_invisibility_lingering_potion"></a>Lingering potion of invisibility (long)
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_invisibility_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of invisibility (long)](#item-qtcraft-long_invisibility_tipped_arrow)
+
 ### <a id="item-qtcraft-night_vision_lingering_potion"></a>Lingering potion of night vision
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:night_vision_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of night vision](#item-qtcraft-night_vision_tipped_arrow)
+
 ### <a id="item-qtcraft-long_night_vision_lingering_potion"></a>Lingering potion of night vision (long)
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_night_vision_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of night vision (long)](#item-qtcraft-long_night_vision_tipped_arrow)
+
 ### <a id="item-qtcraft-awkward_lingering_potion"></a>Lingering potion of oddity
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
@@ -2193,7 +2483,7 @@ Throw it with the use button: it acts like a splash potion for a quarter of the 
 
 ### <a id="item-qtcraft-mundane_lingering_potion"></a>Lingering potion of plainness
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
@@ -2202,142 +2492,228 @@ Throw it with the use button: it acts like a splash potion for a quarter of the 
 
 ### <a id="item-qtcraft-poison_lingering_potion"></a>Lingering potion of poison
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:poison_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of poison](#item-qtcraft-poison_tipped_arrow)
+
 ### <a id="item-qtcraft-long_poison_lingering_potion"></a>Lingering potion of poison (long)
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_poison_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of poison (long)](#item-qtcraft-long_poison_tipped_arrow)
+
 ### <a id="item-qtcraft-strong_poison_lingering_potion"></a>Lingering potion of poison II
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:strong_poison_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of poison II](#item-qtcraft-strong_poison_tipped_arrow)
+
 ### <a id="item-qtcraft-regeneration_lingering_potion"></a>Lingering potion of regeneration
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:regeneration_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of regeneration](#item-qtcraft-regeneration_tipped_arrow)
+
 ### <a id="item-qtcraft-long_regeneration_lingering_potion"></a>Lingering potion of regeneration (long)
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_regeneration_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of regeneration (long)](#item-qtcraft-long_regeneration_tipped_arrow)
+
 ### <a id="item-qtcraft-strong_regeneration_lingering_potion"></a>Lingering potion of regeneration II
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:strong_regeneration_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of regeneration II](#item-qtcraft-strong_regeneration_tipped_arrow)
+
+### <a id="item-qtcraft-slow_falling_lingering_potion"></a>Lingering potion of slow falling
+
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
+
+| | |
+|---|---|
+| ID | `qtcraft:slow_falling_lingering_potion` |
+| Stack size | 1 |
+
+**Used in**
+
+[Arrow of slow falling](#item-qtcraft-slow_falling_tipped_arrow)
+
+### <a id="item-qtcraft-long_slow_falling_lingering_potion"></a>Lingering potion of slow falling (long)
+
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
+
+| | |
+|---|---|
+| ID | `qtcraft:long_slow_falling_lingering_potion` |
+| Stack size | 1 |
+
+**Used in**
+
+[Arrow of slow falling (long)](#item-qtcraft-long_slow_falling_tipped_arrow)
+
 ### <a id="item-qtcraft-slowness_lingering_potion"></a>Lingering potion of slowness
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:slowness_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of slowness](#item-qtcraft-slowness_tipped_arrow)
+
 ### <a id="item-qtcraft-long_slowness_lingering_potion"></a>Lingering potion of slowness (long)
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_slowness_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of slowness (long)](#item-qtcraft-long_slowness_tipped_arrow)
+
 ### <a id="item-qtcraft-strong_slowness_lingering_potion"></a>Lingering potion of slowness II
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:strong_slowness_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of slowness II](#item-qtcraft-strong_slowness_tipped_arrow)
+
 ### <a id="item-qtcraft-strength_lingering_potion"></a>Lingering potion of strength
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:strength_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of strength](#item-qtcraft-strength_tipped_arrow)
+
 ### <a id="item-qtcraft-long_strength_lingering_potion"></a>Lingering potion of strength (long)
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_strength_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of strength (long)](#item-qtcraft-long_strength_tipped_arrow)
+
 ### <a id="item-qtcraft-strong_strength_lingering_potion"></a>Lingering potion of strength II
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:strong_strength_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of strength II](#item-qtcraft-strong_strength_tipped_arrow)
+
 ### <a id="item-qtcraft-speed_lingering_potion"></a>Lingering potion of swiftness
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:speed_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of swiftness](#item-qtcraft-speed_tipped_arrow)
+
 ### <a id="item-qtcraft-long_speed_lingering_potion"></a>Lingering potion of swiftness (long)
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_speed_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of swiftness (long)](#item-qtcraft-long_speed_tipped_arrow)
+
 ### <a id="item-qtcraft-strong_speed_lingering_potion"></a>Lingering potion of swiftness II
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:strong_speed_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of swiftness II](#item-qtcraft-strong_speed_tipped_arrow)
+
 ### <a id="item-qtcraft-thick_lingering_potion"></a>Lingering potion of thickness
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
@@ -2346,39 +2722,55 @@ Throw it with the use button: it acts like a splash potion for a quarter of the 
 
 ### <a id="item-qtcraft-water_breathing_lingering_potion"></a>Lingering potion of water breathing
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:water_breathing_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of water breathing](#item-qtcraft-water_breathing_tipped_arrow)
+
 ### <a id="item-qtcraft-long_water_breathing_lingering_potion"></a>Lingering potion of water breathing (long)
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_water_breathing_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of water breathing (long)](#item-qtcraft-long_water_breathing_tipped_arrow)
+
 ### <a id="item-qtcraft-weakness_lingering_potion"></a>Lingering potion of weakness
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:weakness_lingering_potion` |
 | Stack size | 1 |
 
+**Used in**
+
+[Arrow of weakness](#item-qtcraft-weakness_tipped_arrow)
+
 ### <a id="item-qtcraft-long_weakness_lingering_potion"></a>Lingering potion of weakness (long)
 
-Throw it with the use button: it acts like a splash potion for a quarter of the time.
+Throw it with the use button: where it breaks it leaves a cloud for up to 30 seconds that gives its effect to everyone who stands in it, lasting effects for a quarter of their time.
 
 | | |
 |---|---|
 | ID | `qtcraft:long_weakness_lingering_potion` |
 | Stack size | 1 |
+
+**Used in**
+
+[Arrow of weakness (long)](#item-qtcraft-long_weakness_tipped_arrow)
 
 ### <a id="item-qtcraft-magenta_dye"></a>Magenta dye
 
@@ -2400,7 +2792,7 @@ Colours wool, glass, terracotta and concrete magenta.
 
 **Used in**
 
-[Magenta bed](blocks.md#block-qtcraft-magenta_bed), [Magenta concrete powder](blocks.md#block-qtcraft-magenta_concrete_powder), [Magenta stained glass](blocks.md#block-qtcraft-magenta_stained_glass), [Magenta terracotta](blocks.md#block-qtcraft-magenta_terracotta), [Magenta wool](blocks.md#block-qtcraft-magenta_wool)
+[Magenta bed](blocks.md#block-qtcraft-magenta_bed), [Magenta candle](blocks.md#block-qtcraft-magenta_candle), [Magenta concrete powder](blocks.md#block-qtcraft-magenta_concrete_powder), [Magenta shell box](blocks.md#block-qtcraft-magenta_shell_box), [Magenta stained glass](blocks.md#block-qtcraft-magenta_stained_glass), [Magenta terracotta](blocks.md#block-qtcraft-magenta_terracotta), [Magenta wool](blocks.md#block-qtcraft-magenta_wool)
 
 ### <a id="item-qtcraft-magma_cream"></a>Magma Cream
 
@@ -2749,7 +3141,7 @@ Made from orange tulips or mixed from red and yellow dye.
 
 **Used in**
 
-[Orange bed](blocks.md#block-qtcraft-orange_bed), [Orange concrete powder](blocks.md#block-qtcraft-orange_concrete_powder), [Orange stained glass](blocks.md#block-qtcraft-orange_stained_glass), [Orange terracotta](blocks.md#block-qtcraft-orange_terracotta), [Orange wool](blocks.md#block-qtcraft-orange_wool)
+[Orange bed](blocks.md#block-qtcraft-orange_bed), [Orange candle](blocks.md#block-qtcraft-orange_candle), [Orange concrete powder](blocks.md#block-qtcraft-orange_concrete_powder), [Orange shell box](blocks.md#block-qtcraft-orange_shell_box), [Orange stained glass](blocks.md#block-qtcraft-orange_stained_glass), [Orange terracotta](blocks.md#block-qtcraft-orange_terracotta), [Orange wool](blocks.md#block-qtcraft-orange_wool)
 
 ### <a id="item-qtcraft-painting"></a>Painting
 
@@ -2789,7 +3181,7 @@ Pressed sugar cane.
 
 **Used in**
 
-[Book](#item-qtcraft-book), [Empty Map](#item-qtcraft-map)
+[Book](#item-qtcraft-book), [Empty Map](#item-qtcraft-map), [Firework Rocket (Flight 1)](#item-qtcraft-firework_rocket), [Firework Rocket (Flight 2)](#item-qtcraft-firework_rocket_2), [Firework Rocket (Flight 3)](#item-qtcraft-firework_rocket_3)
 
 ### <a id="item-qtcraft-pink_dye"></a>Pink dye
 
@@ -2813,11 +3205,17 @@ Colours wool, glass, terracotta and concrete pink.
 
 | 1 | → |
 |---|---|
+| [Pink petals](blocks.md#block-qtcraft-pink_petals) | [Pink dye](#item-qtcraft-pink_dye) |
+
+*Crafting grid, any arrangement*
+
+| 1 | → |
+|---|---|
 | [Pink tulip](blocks.md#block-qtcraft-pink_tulip) | 2 × [Pink dye](#item-qtcraft-pink_dye) |
 
 **Used in**
 
-[Pink bed](blocks.md#block-qtcraft-pink_bed), [Pink concrete powder](blocks.md#block-qtcraft-pink_concrete_powder), [Pink stained glass](blocks.md#block-qtcraft-pink_stained_glass), [Pink terracotta](blocks.md#block-qtcraft-pink_terracotta), [Pink wool](blocks.md#block-qtcraft-pink_wool)
+[Pink bed](blocks.md#block-qtcraft-pink_bed), [Pink candle](blocks.md#block-qtcraft-pink_candle), [Pink concrete powder](blocks.md#block-qtcraft-pink_concrete_powder), [Pink shell box](blocks.md#block-qtcraft-pink_shell_box), [Pink stained glass](blocks.md#block-qtcraft-pink_stained_glass), [Pink terracotta](blocks.md#block-qtcraft-pink_terracotta), [Pink wool](blocks.md#block-qtcraft-pink_wool)
 
 ### <a id="item-qtcraft-mundane_potion"></a>Plain potion
 
@@ -2828,6 +3226,31 @@ Drink it with the use button; the bottle stays.
 | ID | `qtcraft:mundane_potion` |
 | Stack size | 1 |
 | Afterwards | [Glass bottle](#item-qtcraft-glass_bottle) |
+
+### <a id="item-qtcraft-popped_chorus_fruit"></a>Popped Chorus Fruit
+
+Chorus fruit popped in the heat of a furnace. Four make four purpur blocks, one under an ember rod four end rods, and with void dust it makes void membrane.
+
+| | |
+|---|---|
+| ID | `qtcraft:popped_chorus_fruit` |
+| Stack size | 64 |
+
+**Made in a furnace**
+
+*Furnace: 10 s per item, needs fuel*
+
+| 1 | → |
+|---|---|
+| [Chorus fruit](food.md#item-qtcraft-chorus_fruit) | [Popped Chorus Fruit](#item-qtcraft-popped_chorus_fruit) |
+
+[Furnace](blocks.md#block-qtcraft-furnace)
+
+[Fuels](tables.md#table-fuels)
+
+**Used in**
+
+[End rod](blocks.md#block-qtcraft-end_rod), [Purpur block](blocks.md#block-qtcraft-purpur_block), [Void Membrane](#item-qtcraft-void_membrane)
 
 ### <a id="item-qtcraft-fire_resistance_potion"></a>Potion of fire resistance
 
@@ -2989,6 +3412,26 @@ Drink it with the use button; the bottle stays.
 | Stack size | 1 |
 | Afterwards | [Glass bottle](#item-qtcraft-glass_bottle) |
 
+### <a id="item-qtcraft-slow_falling_potion"></a>Potion of slow falling
+
+Drink it with the use button; the bottle stays.
+
+| | |
+|---|---|
+| ID | `qtcraft:slow_falling_potion` |
+| Stack size | 1 |
+| Afterwards | [Glass bottle](#item-qtcraft-glass_bottle) |
+
+### <a id="item-qtcraft-long_slow_falling_potion"></a>Potion of slow falling (long)
+
+Drink it with the use button; the bottle stays.
+
+| | |
+|---|---|
+| ID | `qtcraft:long_slow_falling_potion` |
+| Stack size | 1 |
+| Afterwards | [Glass bottle](#item-qtcraft-glass_bottle) |
+
 ### <a id="item-qtcraft-slowness_potion"></a>Potion of slowness
 
 Drink it with the use button; the bottle stays.
@@ -3119,6 +3562,17 @@ Drink it with the use button; the bottle stays.
 | Stack size | 1 |
 | Afterwards | [Glass bottle](#item-qtcraft-glass_bottle) |
 
+### <a id="item-qtcraft-powder_snow_bucket"></a>Powder snow bucket
+
+A bucket of powder snow. Use it to put the snow down as a block or to fill an empty cauldron.
+
+| | |
+|---|---|
+| ID | `qtcraft:powder_snow_bucket` |
+| Stack size | 1 |
+| Places | [Powder snow](blocks.md#block-qtcraft-powder_snow) |
+| Afterwards | [Bucket](#item-qtcraft-bucket) |
+
 ### <a id="item-qtcraft-pumpkin_seeds"></a>Pumpkin seeds
 
 Four from a pumpkin. Planted on farmland they grow into a pumpkin stem.
@@ -3161,7 +3615,7 @@ Mixed from red and blue dye.
 
 **Used in**
 
-[Purple bed](blocks.md#block-qtcraft-purple_bed), [Purple concrete powder](blocks.md#block-qtcraft-purple_concrete_powder), [Purple stained glass](blocks.md#block-qtcraft-purple_stained_glass), [Purple terracotta](blocks.md#block-qtcraft-purple_terracotta), [Purple wool](blocks.md#block-qtcraft-purple_wool)
+[Purple bed](blocks.md#block-qtcraft-purple_bed), [Purple candle](blocks.md#block-qtcraft-purple_candle), [Purple concrete powder](blocks.md#block-qtcraft-purple_concrete_powder), [Purple shell box](blocks.md#block-qtcraft-purple_shell_box), [Purple stained glass](blocks.md#block-qtcraft-purple_stained_glass), [Purple terracotta](blocks.md#block-qtcraft-purple_terracotta), [Purple wool](blocks.md#block-qtcraft-purple_wool)
 
 ### <a id="item-qtcraft-raw_copper"></a>Raw copper
 
@@ -3198,7 +3652,7 @@ What copper ore drops; a furnace smelts it into a copper ingot.
 
 **Dropped by**
 
-[Copper ore](blocks.md#block-qtcraft-copper_ore) (2–5×)
+[Copper ore](blocks.md#block-qtcraft-copper_ore) (2–5×), [Deepslate copper ore](blocks.md#block-qtcraft-deepslate_copper_ore) (2–5×)
 
 ### <a id="item-qtcraft-raw_gold"></a>Raw gold
 
@@ -3235,7 +3689,7 @@ What gold ore drops; a furnace smelts it into a gold ingot.
 
 **Dropped by**
 
-[Gold ore](blocks.md#block-qtcraft-gold_ore)
+[Deepslate gold ore](blocks.md#block-qtcraft-deepslate_gold_ore), [Gold ore](blocks.md#block-qtcraft-gold_ore)
 
 ### <a id="item-qtcraft-raw_iron"></a>Raw iron
 
@@ -3272,7 +3726,7 @@ What iron ore drops; a furnace smelts it into an iron ingot.
 
 **Dropped by**
 
-[Iron ore](blocks.md#block-qtcraft-iron_ore)
+[Deepslate iron ore](blocks.md#block-qtcraft-deepslate_iron_ore), [Iron ore](blocks.md#block-qtcraft-iron_ore)
 
 ### <a id="item-qtcraft-red_dye"></a>Red dye
 
@@ -3294,7 +3748,7 @@ Made from poppies.
 
 **Used in**
 
-[Bed](blocks.md#block-qtcraft-bed), [Orange dye](#item-qtcraft-orange_dye), [Pink dye](#item-qtcraft-pink_dye), [Purple dye](#item-qtcraft-purple_dye), [Red concrete powder](blocks.md#block-qtcraft-red_concrete_powder), [Red stained glass](blocks.md#block-qtcraft-red_stained_glass), [Red terracotta](blocks.md#block-qtcraft-red_terracotta), [Red wool](blocks.md#block-qtcraft-red_wool)
+[Bed](blocks.md#block-qtcraft-bed), [Orange dye](#item-qtcraft-orange_dye), [Pink dye](#item-qtcraft-pink_dye), [Purple dye](#item-qtcraft-purple_dye), [Red candle](blocks.md#block-qtcraft-red_candle), [Red concrete powder](blocks.md#block-qtcraft-red_concrete_powder), [Red shell box](blocks.md#block-qtcraft-red_shell_box), [Red stained glass](blocks.md#block-qtcraft-red_stained_glass), [Red terracotta](blocks.md#block-qtcraft-red_terracotta), [Red wool](blocks.md#block-qtcraft-red_wool)
 
 ### <a id="item-qtcraft-saddle"></a>Saddle
 
@@ -3315,6 +3769,55 @@ Goes on a lava wader so that it carries you. Made from leather, string and an ir
 | [String](#item-qtcraft-string) | · | [String](#item-qtcraft-string) |  |
 | [Iron nugget](#item-qtcraft-iron_nugget) | · | [Iron nugget](#item-qtcraft-iron_nugget) |  |
 
+### <a id="item-qtcraft-shade_crystal"></a>Shade Crystal
+
+Seven glass round a shade eye with a wailer tear below. Used on obsidian or bedrock with room above, it sets a shade crystal there. Four of them on the middle of each edge of the open exit portal call the shade dragon back.
+
+| | |
+|---|---|
+| ID | `qtcraft:shade_crystal` |
+| Stack size | 64 |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Glass](blocks.md#block-qtcraft-glass) | [Glass](blocks.md#block-qtcraft-glass) | [Glass](blocks.md#block-qtcraft-glass) | [Shade Crystal](#item-qtcraft-shade_crystal) |
+| [Glass](blocks.md#block-qtcraft-glass) | [Shade Eye](#item-qtcraft-shade_eye) | [Glass](blocks.md#block-qtcraft-glass) |  |
+| [Glass](blocks.md#block-qtcraft-glass) | [Wailer Tear](#item-qtcraft-wailer_tear) | [Glass](blocks.md#block-qtcraft-glass) |  |
+
+### <a id="item-qtcraft-shade_eye"></a>Shade Eye
+
+Made from a shade pearl and ember dust. Thrown with the use button in the overworld, it rises and floats about 12 blocks towards the nearest stronghold, or straight to it when it is nearer, hovers there and then falls back as an item; one throw in five it shatters instead. Follow the eyes to find the stronghold. Used on an end portal frame without an eye, it goes into the frame. Elsewhere than the overworld it is not thrown at all.
+
+| | |
+|---|---|
+| ID | `qtcraft:shade_eye` |
+| Stack size | 64 |
+
+**How to make it**
+
+*Crafting grid, any arrangement*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Shade Pearl](#item-qtcraft-shade_pearl) | [Ember Dust](#item-qtcraft-ember_dust) | [Shade Eye](#item-qtcraft-shade_eye) |
+
+**Used in**
+
+[Shade chest](blocks.md#block-qtcraft-shade_chest), [Shade Crystal](#item-qtcraft-shade_crystal)
+
+### <a id="item-qtcraft-shade_flame"></a>Shade Flame
+
+The violet flame the shade dragon spits. Where it lands, it leaves a growing cloud of breath that harms whoever stands in it.
+
+| | |
+|---|---|
+| ID | `qtcraft:shade_flame` |
+| Stack size | 64 |
+
 ### <a id="item-qtcraft-shade_pearl"></a>Shade Pearl
 
 Dropped by shadewalkers. Thrown with the use button, it carries you to where it lands, on a block or a creature; the landing hurts a little, like a fall. You always arrive in a place with room for you, never inside blocks or water, and never on the other side of a wall or a roof; a pearl that comes down under water is lost, and so are your pearls still in the air when you die. You can throw the next one after a second.
@@ -3324,9 +3827,13 @@ Dropped by shadewalkers. Thrown with the use button, it carries you to where it 
 | ID | `qtcraft:shade_pearl` |
 | Stack size | 16 |
 
+**Used in**
+
+[Shade Eye](#item-qtcraft-shade_eye)
+
 **Dropped by**
 
-[Shadewalker](creatures.md#mob-qtcraft-shadewalker) (50 %)
+[Shadewalker](creatures.md#mob-qtcraft-shadewalker) (0–1×)
 
 ### <a id="item-qtcraft-shears"></a>Shears
 
@@ -3347,6 +3854,32 @@ Carves a pumpkin into a carved pumpkin; four pumpkin seeds fall out.
 |---|---|---|
 | · | [Iron ingot](#item-qtcraft-iron_ingot) | [Shears](#item-qtcraft-shears) |
 | [Iron ingot](#item-qtcraft-iron_ingot) | · |  |
+
+### <a id="item-qtcraft-shellward_shell"></a>Shellward Shell
+
+The shell plate of a shellward. Two of them around a chest make a shell box.
+
+| | |
+|---|---|
+| ID | `qtcraft:shellward_shell` |
+| Stack size | 64 |
+
+**Used in**
+
+[Shell box](blocks.md#block-qtcraft-shell_box)
+
+**Dropped by**
+
+[Shellward](creatures.md#mob-qtcraft-shellward) (50 %)
+
+### <a id="item-qtcraft-shellward_spark"></a>Shellward Spark
+
+The glowing spark a shellward shoots. It follows its target, hurts it and lets it float upwards for a while.
+
+| | |
+|---|---|
+| ID | `qtcraft:shellward_spark` |
+| Stack size | 64 |
 
 ### <a id="item-qtcraft-signal_dust_chunk"></a>Signal Dust chunk
 
@@ -3392,7 +3925,7 @@ Dropped by slimes.
 
 **Dropped by**
 
-[Slime](creatures.md#mob-qtcraft-slime)
+[Slime](creatures.md#mob-qtcraft-slime) (0–2×)
 
 ### <a id="item-qtcraft-snowball"></a>Snowball
 
@@ -3443,7 +3976,7 @@ Spiders sometimes drop one. Its picture marks poison next to the hearts.
 
 **Dropped by**
 
-[Cave spider](creatures.md#mob-qtcraft-cave_spider) (33 %), [Spider](creatures.md#mob-qtcraft-spider) (33 %), [Witch](creatures.md#mob-qtcraft-witch) (0–2×)
+[Cave spider](creatures.md#mob-qtcraft-cave_spider) (33.33 %, player kills only), [Spider](creatures.md#mob-qtcraft-spider) (33.33 %, player kills only), [Witch](creatures.md#mob-qtcraft-witch) (0–2×)
 
 ### <a id="item-qtcraft-fire_resistance_splash_potion"></a>Splash potion of fire resistance
 
@@ -3454,10 +3987,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:fire_resistance_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of fire resistance](#item-qtcraft-fire_resistance_tipped_arrow)
-
 ### <a id="item-qtcraft-long_fire_resistance_splash_potion"></a>Splash potion of fire resistance (long)
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3466,10 +3995,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:long_fire_resistance_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of fire resistance (long)](#item-qtcraft-long_fire_resistance_tipped_arrow)
 
 ### <a id="item-qtcraft-harming_splash_potion"></a>Splash potion of harming
 
@@ -3480,10 +4005,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:harming_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of harming](#item-qtcraft-harming_tipped_arrow)
-
 ### <a id="item-qtcraft-strong_harming_splash_potion"></a>Splash potion of harming II
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3492,10 +4013,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:strong_harming_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of harming II](#item-qtcraft-strong_harming_tipped_arrow)
 
 ### <a id="item-qtcraft-healing_splash_potion"></a>Splash potion of healing
 
@@ -3506,10 +4023,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:healing_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of healing](#item-qtcraft-healing_tipped_arrow)
-
 ### <a id="item-qtcraft-strong_healing_splash_potion"></a>Splash potion of healing II
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3518,10 +4031,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:strong_healing_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of healing II](#item-qtcraft-strong_healing_tipped_arrow)
 
 ### <a id="item-qtcraft-invisibility_splash_potion"></a>Splash potion of invisibility
 
@@ -3532,10 +4041,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:invisibility_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of invisibility](#item-qtcraft-invisibility_tipped_arrow)
-
 ### <a id="item-qtcraft-long_invisibility_splash_potion"></a>Splash potion of invisibility (long)
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3544,10 +4049,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:long_invisibility_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of invisibility (long)](#item-qtcraft-long_invisibility_tipped_arrow)
 
 ### <a id="item-qtcraft-night_vision_splash_potion"></a>Splash potion of night vision
 
@@ -3558,10 +4059,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:night_vision_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of night vision](#item-qtcraft-night_vision_tipped_arrow)
-
 ### <a id="item-qtcraft-long_night_vision_splash_potion"></a>Splash potion of night vision (long)
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3570,10 +4067,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:long_night_vision_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of night vision (long)](#item-qtcraft-long_night_vision_tipped_arrow)
 
 ### <a id="item-qtcraft-awkward_splash_potion"></a>Splash potion of oddity
 
@@ -3602,10 +4095,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:poison_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of poison](#item-qtcraft-poison_tipped_arrow)
-
 ### <a id="item-qtcraft-long_poison_splash_potion"></a>Splash potion of poison (long)
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3614,10 +4103,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:long_poison_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of poison (long)](#item-qtcraft-long_poison_tipped_arrow)
 
 ### <a id="item-qtcraft-strong_poison_splash_potion"></a>Splash potion of poison II
 
@@ -3628,10 +4113,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:strong_poison_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of poison II](#item-qtcraft-strong_poison_tipped_arrow)
-
 ### <a id="item-qtcraft-regeneration_splash_potion"></a>Splash potion of regeneration
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3640,10 +4121,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:regeneration_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of regeneration](#item-qtcraft-regeneration_tipped_arrow)
 
 ### <a id="item-qtcraft-long_regeneration_splash_potion"></a>Splash potion of regeneration (long)
 
@@ -3654,10 +4131,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:long_regeneration_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of regeneration (long)](#item-qtcraft-long_regeneration_tipped_arrow)
-
 ### <a id="item-qtcraft-strong_regeneration_splash_potion"></a>Splash potion of regeneration II
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3667,9 +4140,23 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:strong_regeneration_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
+### <a id="item-qtcraft-slow_falling_splash_potion"></a>Splash potion of slow falling
 
-[Arrow of regeneration II](#item-qtcraft-strong_regeneration_tipped_arrow)
+Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
+
+| | |
+|---|---|
+| ID | `qtcraft:slow_falling_splash_potion` |
+| Stack size | 1 |
+
+### <a id="item-qtcraft-long_slow_falling_splash_potion"></a>Splash potion of slow falling (long)
+
+Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
+
+| | |
+|---|---|
+| ID | `qtcraft:long_slow_falling_splash_potion` |
+| Stack size | 1 |
 
 ### <a id="item-qtcraft-slowness_splash_potion"></a>Splash potion of slowness
 
@@ -3680,10 +4167,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:slowness_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of slowness](#item-qtcraft-slowness_tipped_arrow)
-
 ### <a id="item-qtcraft-long_slowness_splash_potion"></a>Splash potion of slowness (long)
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3692,10 +4175,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:long_slowness_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of slowness (long)](#item-qtcraft-long_slowness_tipped_arrow)
 
 ### <a id="item-qtcraft-strong_slowness_splash_potion"></a>Splash potion of slowness II
 
@@ -3706,10 +4185,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:strong_slowness_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of slowness II](#item-qtcraft-strong_slowness_tipped_arrow)
-
 ### <a id="item-qtcraft-strength_splash_potion"></a>Splash potion of strength
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3718,10 +4193,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:strength_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of strength](#item-qtcraft-strength_tipped_arrow)
 
 ### <a id="item-qtcraft-long_strength_splash_potion"></a>Splash potion of strength (long)
 
@@ -3732,10 +4203,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:long_strength_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of strength (long)](#item-qtcraft-long_strength_tipped_arrow)
-
 ### <a id="item-qtcraft-strong_strength_splash_potion"></a>Splash potion of strength II
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3744,10 +4211,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:strong_strength_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of strength II](#item-qtcraft-strong_strength_tipped_arrow)
 
 ### <a id="item-qtcraft-speed_splash_potion"></a>Splash potion of swiftness
 
@@ -3758,10 +4221,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:speed_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of swiftness](#item-qtcraft-speed_tipped_arrow)
-
 ### <a id="item-qtcraft-long_speed_splash_potion"></a>Splash potion of swiftness (long)
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3771,10 +4230,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:long_speed_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of swiftness (long)](#item-qtcraft-long_speed_tipped_arrow)
-
 ### <a id="item-qtcraft-strong_speed_splash_potion"></a>Splash potion of swiftness II
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3783,10 +4238,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:strong_speed_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of swiftness II](#item-qtcraft-strong_speed_tipped_arrow)
 
 ### <a id="item-qtcraft-thick_splash_potion"></a>Splash potion of thickness
 
@@ -3806,10 +4257,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:water_breathing_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of water breathing](#item-qtcraft-water_breathing_tipped_arrow)
-
 ### <a id="item-qtcraft-long_water_breathing_splash_potion"></a>Splash potion of water breathing (long)
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3818,10 +4265,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:long_water_breathing_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of water breathing (long)](#item-qtcraft-long_water_breathing_tipped_arrow)
 
 ### <a id="item-qtcraft-weakness_splash_potion"></a>Splash potion of weakness
 
@@ -3832,10 +4275,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 | ID | `qtcraft:weakness_splash_potion` |
 | Stack size | 1 |
 
-**Used in**
-
-[Arrow of weakness](#item-qtcraft-weakness_tipped_arrow)
-
 ### <a id="item-qtcraft-long_weakness_splash_potion"></a>Splash potion of weakness (long)
 
 Throw it with the use button: it reaches everyone around where it breaks, less with the distance.
@@ -3844,10 +4283,6 @@ Throw it with the use button: it reaches everyone around where it breaks, less w
 |---|---|
 | ID | `qtcraft:long_weakness_splash_potion` |
 | Stack size | 1 |
-
-**Used in**
-
-[Arrow of weakness (long)](#item-qtcraft-long_weakness_tipped_arrow)
 
 ### <a id="item-qtcraft-spruce_boat"></a>Spruce Boat
 
@@ -3867,6 +4302,25 @@ Set it down on water (or on the ground) and get in with a use; sneak to get out.
 |---|---|---|---|
 | [Spruce planks](blocks.md#block-qtcraft-spruce_planks) | · | [Spruce planks](blocks.md#block-qtcraft-spruce_planks) | [Spruce Boat](#item-qtcraft-spruce_boat) |
 | [Spruce planks](blocks.md#block-qtcraft-spruce_planks) | [Spruce planks](blocks.md#block-qtcraft-spruce_planks) | [Spruce planks](blocks.md#block-qtcraft-spruce_planks) |  |
+
+### <a id="item-qtcraft-spyglass"></a>Spyglass
+
+Two amethyst shards in a copper tube. Hold the use button to look through it: the view comes ten times closer and the mouse turns it more slowly.
+
+| | |
+|---|---|
+| ID | `qtcraft:spyglass` |
+| Stack size | 1 |
+
+**How to make it**
+
+*Crafting table (3 × 3)*
+
+| 1 | → |
+|---|---|
+| [Amethyst shard](#item-qtcraft-amethyst_shard) | [Spyglass](#item-qtcraft-spyglass) |
+| [Amethyst shard](#item-qtcraft-amethyst_shard) |  |
+| [Copper ingot](#item-qtcraft-copper_ingot) |  |
 
 ### <a id="item-qtcraft-stick"></a>Stick
 
@@ -3889,11 +4343,11 @@ Handle of tools and torches.
 
 **Used in**
 
-[Activator Rail](blocks.md#block-qtcraft-activator_rail), [Armour stand](#item-qtcraft-armor_stand), [Arrow](#item-qtcraft-arrow), [Barrel](blocks.md#block-qtcraft-barrel), [Birch fence](parts.md#block-qtcraft-birch_fence), [Birch fence gate](parts.md#block-qtcraft-birch_fence_gate), [Birch Sign](blocks.md#block-qtcraft-birch_sign), [Bow](#item-qtcraft-bow), [Campfire](blocks.md#block-qtcraft-campfire), [Crimson fence](parts.md#block-qtcraft-crimson_fence), [Crimson fence gate](parts.md#block-qtcraft-crimson_fence_gate), [Crimson sign](blocks.md#block-qtcraft-crimson_sign), [Diamond axe](tools.md#item-qtcraft-diamond_axe), [Diamond hoe](tools.md#item-qtcraft-diamond_hoe), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe), [Diamond shovel](tools.md#item-qtcraft-diamond_shovel), [Diamond sword](tools.md#item-qtcraft-diamond_sword), [Fishing rod](#item-qtcraft-fishing_rod), [Golden axe](tools.md#item-qtcraft-golden_axe), [Golden hoe](tools.md#item-qtcraft-golden_hoe), [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe), [Golden shovel](tools.md#item-qtcraft-golden_shovel), [Golden sword](tools.md#item-qtcraft-golden_sword), [Iron axe](tools.md#item-qtcraft-iron_axe), [Iron hoe](tools.md#item-qtcraft-iron_hoe), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe), [Iron shovel](tools.md#item-qtcraft-iron_shovel), [Iron sword](tools.md#item-qtcraft-iron_sword), [Item frame](#item-qtcraft-item_frame), [Jungle fence](parts.md#block-qtcraft-jungle_fence), [Jungle fence gate](parts.md#block-qtcraft-jungle_fence_gate), [Jungle sign](blocks.md#block-qtcraft-jungle_sign), [Ladder](blocks.md#block-qtcraft-ladder), [Lever](blocks.md#block-qtcraft-lever), [Oak fence](parts.md#block-qtcraft-oak_fence), [Oak fence gate](parts.md#block-qtcraft-oak_fence_gate), [Oak Sign](blocks.md#block-qtcraft-oak_sign), [Painting](#item-qtcraft-painting), [Powered Rail](blocks.md#block-qtcraft-powered_rail), [Rail](blocks.md#block-qtcraft-rail), [Signal Torch](blocks.md#block-qtcraft-signal_torch), [Small Signal Torch](blocks.md#block-qtcraft-small_signal_torch), [Small torch](blocks.md#block-qtcraft-small_torch), [Soul torch](blocks.md#block-qtcraft-soul_torch), [Spruce fence](parts.md#block-qtcraft-spruce_fence), [Spruce fence gate](parts.md#block-qtcraft-spruce_fence_gate), [Spruce Sign](blocks.md#block-qtcraft-spruce_sign), [Stone axe](tools.md#item-qtcraft-stone_axe), [Stone hoe](tools.md#item-qtcraft-stone_hoe), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe), [Stone shovel](tools.md#item-qtcraft-stone_shovel), [Stone sword](tools.md#item-qtcraft-stone_sword), [Torch](blocks.md#block-qtcraft-torch), [Tripwire hook](blocks.md#block-qtcraft-tripwire_hook), [Warped fence](parts.md#block-qtcraft-warped_fence), [Warped fence gate](parts.md#block-qtcraft-warped_fence_gate), [Warped sign](blocks.md#block-qtcraft-warped_sign), [Wooden axe](tools.md#item-qtcraft-wooden_axe), [Wooden hoe](tools.md#item-qtcraft-wooden_hoe), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe), [Wooden shovel](tools.md#item-qtcraft-wooden_shovel), [Wooden sword](tools.md#item-qtcraft-wooden_sword)
+[Activator Rail](blocks.md#block-qtcraft-activator_rail), [Armour stand](#item-qtcraft-armor_stand), [Arrow](#item-qtcraft-arrow), [Barrel](blocks.md#block-qtcraft-barrel), [Birch fence](parts.md#block-qtcraft-birch_fence), [Birch fence gate](parts.md#block-qtcraft-birch_fence_gate), [Birch Sign](blocks.md#block-qtcraft-birch_sign), [Bow](#item-qtcraft-bow), [Campfire](blocks.md#block-qtcraft-campfire), [Cherry fence](parts.md#block-qtcraft-cherry_fence), [Cherry fence gate](parts.md#block-qtcraft-cherry_fence_gate), [Cherry sign](blocks.md#block-qtcraft-cherry_sign), [Crimson fence](parts.md#block-qtcraft-crimson_fence), [Crimson fence gate](parts.md#block-qtcraft-crimson_fence_gate), [Crimson sign](blocks.md#block-qtcraft-crimson_sign), [Diamond axe](tools.md#item-qtcraft-diamond_axe), [Diamond hoe](tools.md#item-qtcraft-diamond_hoe), [Diamond pickaxe](tools.md#item-qtcraft-diamond_pickaxe), [Diamond shovel](tools.md#item-qtcraft-diamond_shovel), [Diamond sword](tools.md#item-qtcraft-diamond_sword), [Fishing rod](#item-qtcraft-fishing_rod), [Golden axe](tools.md#item-qtcraft-golden_axe), [Golden hoe](tools.md#item-qtcraft-golden_hoe), [Golden pickaxe](tools.md#item-qtcraft-golden_pickaxe), [Golden shovel](tools.md#item-qtcraft-golden_shovel), [Golden sword](tools.md#item-qtcraft-golden_sword), [Grindstone](blocks.md#block-qtcraft-grindstone), [Iron axe](tools.md#item-qtcraft-iron_axe), [Iron hoe](tools.md#item-qtcraft-iron_hoe), [Iron pickaxe](tools.md#item-qtcraft-iron_pickaxe), [Iron shovel](tools.md#item-qtcraft-iron_shovel), [Iron sword](tools.md#item-qtcraft-iron_sword), [Item frame](#item-qtcraft-item_frame), [Jungle fence](parts.md#block-qtcraft-jungle_fence), [Jungle fence gate](parts.md#block-qtcraft-jungle_fence_gate), [Jungle sign](blocks.md#block-qtcraft-jungle_sign), [Ladder](blocks.md#block-qtcraft-ladder), [Lever](blocks.md#block-qtcraft-lever), [Oak fence](parts.md#block-qtcraft-oak_fence), [Oak fence gate](parts.md#block-qtcraft-oak_fence_gate), [Oak Sign](blocks.md#block-qtcraft-oak_sign), [Painting](#item-qtcraft-painting), [Powered Rail](blocks.md#block-qtcraft-powered_rail), [Rail](blocks.md#block-qtcraft-rail), [Signal Torch](blocks.md#block-qtcraft-signal_torch), [Small Signal Torch](blocks.md#block-qtcraft-small_signal_torch), [Small torch](blocks.md#block-qtcraft-small_torch), [Soul torch](blocks.md#block-qtcraft-soul_torch), [Spruce fence](parts.md#block-qtcraft-spruce_fence), [Spruce fence gate](parts.md#block-qtcraft-spruce_fence_gate), [Spruce Sign](blocks.md#block-qtcraft-spruce_sign), [Stone axe](tools.md#item-qtcraft-stone_axe), [Stone hoe](tools.md#item-qtcraft-stone_hoe), [Stone pickaxe](tools.md#item-qtcraft-stone_pickaxe), [Stone shovel](tools.md#item-qtcraft-stone_shovel), [Stone sword](tools.md#item-qtcraft-stone_sword), [Torch](blocks.md#block-qtcraft-torch), [Tripwire hook](blocks.md#block-qtcraft-tripwire_hook), [Warped fence](parts.md#block-qtcraft-warped_fence), [Warped fence gate](parts.md#block-qtcraft-warped_fence_gate), [Warped sign](blocks.md#block-qtcraft-warped_sign), [Wooden axe](tools.md#item-qtcraft-wooden_axe), [Wooden hoe](tools.md#item-qtcraft-wooden_hoe), [Wooden pickaxe](tools.md#item-qtcraft-wooden_pickaxe), [Wooden shovel](tools.md#item-qtcraft-wooden_shovel), [Wooden sword](tools.md#item-qtcraft-wooden_sword)
 
 **Dropped by**
 
-[Dead bush](blocks.md#block-qtcraft-dead_bush) (50 %), [Witch](creatures.md#mob-qtcraft-witch) (0–2×)
+[Azalea leaves](blocks.md#block-qtcraft-azalea_leaves) (1–2×, 2 %), [Birch leaves](blocks.md#block-qtcraft-birch_leaves) (1–2×, 2 %), [Cherry leaves](blocks.md#block-qtcraft-cherry_leaves) (1–2×, 2 %), [Dead bush](blocks.md#block-qtcraft-dead_bush) (50 %), [Flowering azalea leaves](blocks.md#block-qtcraft-flowering_azalea_leaves) (1–2×, 2 %), [Jungle leaves](blocks.md#block-qtcraft-jungle_leaves) (1–2×, 2 %), [Oak leaves](blocks.md#block-qtcraft-oak_leaves) (1–2×, 2 %), [Spruce leaves](blocks.md#block-qtcraft-spruce_leaves) (1–2×, 2 %), [Witch](creatures.md#mob-qtcraft-witch) (0–2×)
 
 ### <a id="item-qtcraft-string"></a>String
 
@@ -3907,11 +4361,11 @@ Thread from a cobweb; four make white wool.
 
 **Used in**
 
-[Bow](#item-qtcraft-bow), [Fishing rod](#item-qtcraft-fishing_rod), [Saddle](#item-qtcraft-saddle), [Signal Dispenser](blocks.md#block-qtcraft-signal_dispenser), [White wool](blocks.md#block-qtcraft-white_wool)
+[Bow](#item-qtcraft-bow), [Candle](blocks.md#block-qtcraft-candle), [Fishing rod](#item-qtcraft-fishing_rod), [Saddle](#item-qtcraft-saddle), [Signal Dispenser](blocks.md#block-qtcraft-signal_dispenser), [White wool](blocks.md#block-qtcraft-white_wool)
 
 **Dropped by**
 
-[Cat](creatures.md#mob-qtcraft-cat) (50 %), [Cave spider](creatures.md#mob-qtcraft-cave_spider), [Cobweb](blocks.md#block-qtcraft-cobweb), [Lava Wader](creatures.md#mob-qtcraft-lava_wader) (2×, 50 %), [Spider](creatures.md#mob-qtcraft-spider) (50 %), [Tripwire](blocks.md#block-qtcraft-tripwire)
+[Cat](creatures.md#mob-qtcraft-cat) (0–2×), [Cave spider](creatures.md#mob-qtcraft-cave_spider) (0–2×), [Cobweb](blocks.md#block-qtcraft-cobweb), [Lava Wader](creatures.md#mob-qtcraft-lava_wader) (2–5×), [Spider](creatures.md#mob-qtcraft-spider) (0–2×), [Tripwire](blocks.md#block-qtcraft-tripwire)
 
 ### <a id="item-qtcraft-sugar"></a>Sugar
 
@@ -3929,6 +4383,12 @@ Made from sugar cane; sweetens a pumpkin pie.
 | 1 | → |
 |---|---|
 | [Sugar cane](blocks.md#block-qtcraft-sugar_cane) | [Sugar](#item-qtcraft-sugar) |
+
+*Crafting grid, any arrangement*
+
+| 1 | → |
+|---|---|
+| [Honey bottle](food.md#item-qtcraft-honey_bottle) | 3 × [Sugar](#item-qtcraft-sugar) |
 
 **Used in**
 
@@ -3979,6 +4439,40 @@ Clay shaped into a lamp; fire it in the furnace.
 
 [Fuels](tables.md#table-fuels)
 
+### <a id="item-qtcraft-void_dust"></a>Void Dust
+
+The dust a shade mite leaves when you kill it. With popped chorus fruit it makes void membrane.
+
+| | |
+|---|---|
+| ID | `qtcraft:void_dust` |
+| Stack size | 64 |
+
+**Used in**
+
+[Void Membrane](#item-qtcraft-void_membrane)
+
+**Dropped by**
+
+[Shade Mite](creatures.md#mob-qtcraft-shade_mite) (player kills only)
+
+### <a id="item-qtcraft-void_membrane"></a>Void Membrane
+
+A thin, tough skin from popped chorus fruit and void dust, two at a time. In an odd potion it brews a potion of slow falling.
+
+| | |
+|---|---|
+| ID | `qtcraft:void_membrane` |
+| Stack size | 64 |
+
+**How to make it**
+
+*Crafting grid, any arrangement*
+
+| 1 | 2 | → |
+|---|---|---|
+| [Popped Chorus Fruit](#item-qtcraft-popped_chorus_fruit) | [Void Dust](#item-qtcraft-void_dust) | 2 × [Void Membrane](#item-qtcraft-void_membrane) |
+
 ### <a id="item-qtcraft-wailer_tear"></a>Wailer Tear
 
 The tear of a wailer, the only thing left of it. It falls over lava as easily as over rock, so be quick.
@@ -3988,9 +4482,13 @@ The tear of a wailer, the only thing left of it. It falls over lava as easily as
 | ID | `qtcraft:wailer_tear` |
 | Stack size | 64 |
 
+**Used in**
+
+[Shade Crystal](#item-qtcraft-shade_crystal)
+
 **Dropped by**
 
-[Wailer](creatures.md#mob-qtcraft-wailer) (50 %)
+[Wailer](creatures.md#mob-qtcraft-wailer) (0–1×)
 
 ### <a id="item-qtcraft-water_bottle"></a>Water bottle
 
@@ -4019,7 +4517,7 @@ Pours a water source.
 
 **Catches**
 
-[Cod](creatures.md#mob-qtcraft-cod) (Bucket of cod), [Salmon](creatures.md#mob-qtcraft-salmon) (Bucket of salmon)
+[Axolotl](creatures.md#mob-qtcraft-axolotl) (Bucket of axolotl), [Cod](creatures.md#mob-qtcraft-cod) (Bucket of cod), [Salmon](creatures.md#mob-qtcraft-salmon) (Bucket of salmon)
 
 ### <a id="item-qtcraft-wheat"></a>Wheat
 
@@ -4058,7 +4556,7 @@ Found in tall grass. Planted on farmland they grow into wheat; dropped onto free
 
 **Dropped by**
 
-[Tall grass](blocks.md#block-qtcraft-tall_grass) (12.5 %), [Wheat crop](blocks.md#block-qtcraft-wheat_crop) (50 %)
+[Tall grass](blocks.md#block-qtcraft-tall_grass) (12.5 %), [Wheat crop](blocks.md#block-qtcraft-wheat_crop) (1–4×)
 
 ### <a id="item-qtcraft-white_dye"></a>White dye
 
@@ -4080,7 +4578,7 @@ Colours wool, glass, terracotta and concrete white.
 
 **Used in**
 
-[Gray dye](#item-qtcraft-gray_dye), [Light gray dye](#item-qtcraft-light_gray_dye), [Lime dye](#item-qtcraft-lime_dye), [Pink dye](#item-qtcraft-pink_dye), [White bed](blocks.md#block-qtcraft-white_bed), [White concrete powder](blocks.md#block-qtcraft-white_concrete_powder), [White stained glass](blocks.md#block-qtcraft-white_stained_glass), [White terracotta](blocks.md#block-qtcraft-white_terracotta)
+[Gray dye](#item-qtcraft-gray_dye), [Light gray dye](#item-qtcraft-light_gray_dye), [Lime dye](#item-qtcraft-lime_dye), [Pink dye](#item-qtcraft-pink_dye), [White bed](blocks.md#block-qtcraft-white_bed), [White candle](blocks.md#block-qtcraft-white_candle), [White concrete powder](blocks.md#block-qtcraft-white_concrete_powder), [White shell box](blocks.md#block-qtcraft-white_shell_box), [White stained glass](blocks.md#block-qtcraft-white_stained_glass), [White terracotta](blocks.md#block-qtcraft-white_terracotta)
 
 ### <a id="item-qtcraft-yellow_dye"></a>Yellow dye
 
@@ -4102,4 +4600,4 @@ Made from dandelions.
 
 **Used in**
 
-[Orange dye](#item-qtcraft-orange_dye), [Yellow bed](blocks.md#block-qtcraft-yellow_bed), [Yellow concrete powder](blocks.md#block-qtcraft-yellow_concrete_powder), [Yellow stained glass](blocks.md#block-qtcraft-yellow_stained_glass), [Yellow terracotta](blocks.md#block-qtcraft-yellow_terracotta), [Yellow wool](blocks.md#block-qtcraft-yellow_wool)
+[Orange dye](#item-qtcraft-orange_dye), [Yellow bed](blocks.md#block-qtcraft-yellow_bed), [Yellow candle](blocks.md#block-qtcraft-yellow_candle), [Yellow concrete powder](blocks.md#block-qtcraft-yellow_concrete_powder), [Yellow shell box](blocks.md#block-qtcraft-yellow_shell_box), [Yellow stained glass](blocks.md#block-qtcraft-yellow_stained_glass), [Yellow terracotta](blocks.md#block-qtcraft-yellow_terracotta), [Yellow wool](blocks.md#block-qtcraft-yellow_wool)

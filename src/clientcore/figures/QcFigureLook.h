@@ -5,8 +5,8 @@
 
 #include "clientcore/entitymeshes/QcEntityMesher.h"
 #include "common/content/mobs/QcAppearance.h"
-#include "common/gameplay/QcEquipment.h"
 #include "common/gameplay/QcStandPose.h"
+#include "common/inventory/QcEquipment.h"
 
 #include <functional>
 #include <memory>
@@ -40,9 +40,10 @@ struct Dressed
 };
 
 /*! Returns what a figure wears: the attachments of the armour in \a equipment (QcArmourLook) and \a
-    look with it: under a helmet the hair is left out, so it does not poke through, and a cape hangs
-    outside a chest layer (ModelLook::capeClearance). \a content is the registry the armour comes
-    from. */
+    look with it: under a helmet the hair is left out, so it does not poke through, a cape hangs
+    outside a chest layer (ModelLook::capeClearance) and wings take the place of the cape and its
+    textures (decision E-1344, as in the role model: the cape's outside all round, its inside
+    towards the back). \a content is the registry the armour comes from. */
 [[nodiscard]] Dressed armour(const QcContentRegistry &content, const QcEquipment &equipment, QcEntityMesher::ModelLook look);
 
 /*! Returns the armour stand of \a content in \a pose (decision E-238): the stand model with its
@@ -64,6 +65,12 @@ QcAnimator::BodyPose standBody(const QcStandPose &pose, double seconds);
     does not know looks like nothing (an empty look). How a hand holds it comes from the item's \c
     {hold}, then its block's, then its category's defaults (decision E-831). */
 QcEntityMesher::ItemLook item(const QcContentRegistry &content, QcItemId item);
+/*! Returns \a look of the item of \a stack with ItemLook::glint set when \a stack is enchanted
+    (QcGlintRule::enchanted); a look of an item that always glints (item()) keeps it (decisions
+    E-1270, E-1273). */
+[[nodiscard]] QcEntityMesher::ItemLook glinting(QcEntityMesher::ItemLook look, const QcItemStack &stack);
+/*! Returns \a look, when there is one, as glinting() does; none without one. */
+[[nodiscard]] std::optional<QcEntityMesher::ItemLook> glinting(std::optional<QcEntityMesher::ItemLook> look, const QcItemStack &stack);
 /*! Returns the look of \a item of \a content in a figure's hand (world and preview): none for no
     item or one the content does not know. */
 [[nodiscard]] std::optional<QcEntityMesher::ItemLook> held(const QcContentRegistry &content, QcItemId item);
@@ -99,6 +106,11 @@ QcEntityMesher::ItemLook item(const QcContentRegistry &content, QcItemId item);
     width wide, inside a cube of \a height (BlockPlacement::size), glowing; nothing when the content
     has no fire block. */
 [[nodiscard]] std::optional<QcEntityMesher::ItemLook> flames(const QcContentRegistry &content, double width, double height);
+
+/*! Returns the texture of a side of the default fire of \a content
+    (QcContentRegistry::defaultFire), the flames along a burning projectile (decision E-1475);
+    nothing when the content has no fire block. */
+[[nodiscard]] std::optional<QString> fireTexture(const QcContentRegistry &content);
 
 /*! Returns the state of \a block of \a content a block item is drawn in (icons, hand, dropped
     items): fences, walls and panes show a piece of a run rather than a lone post. */

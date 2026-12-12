@@ -1,0 +1,26 @@
+{
+    "name": "void_membrane",
+    "pattern": "icon",
+    "primary": "#4a3a6a",
+    "variation": 0.0,
+    "seed": 9303,
+    "palette": {
+        "D": "#4a3a6a",
+        "M": "#9a86c4",
+        "L": "#cdbfe8"
+    },
+    "bitmap": [
+        "",
+        "",
+        "    DDD",
+        "   DMMMDD",
+        "  DMLLMMMDD",
+        "  DMLMMMMMMD",
+        "   DMMMLMMMD",
+        "   DMMMMLMMMD",
+        "    DMMMMMLMD",
+        "     DMMMMMMD",
+        "      DDMMMD",
+        "        DDD"
+    ]
+}

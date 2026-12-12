@@ -1,0 +1,7 @@
+{
+    "name": "shellward_spark",
+    "trail": {
+        "particle": "end_rod",
+        "perTick": 1
+    }
+}

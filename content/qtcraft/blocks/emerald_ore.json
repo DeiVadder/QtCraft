@@ -6,7 +6,8 @@
     "toolLevel": 3,
     "drops": [
         {
-            "item": "emerald"
+            "item": "emerald",
+            "fortune": "ore"
         }
     ],
     "experience": [
@@ -15,5 +16,9 @@
     ],
     "textures": {
         "all": "emerald_ore"
-    }
+    },
+    "silkTouch": true,
+    "tags": [
+        "snaps_goat_horn"
+    ]
 }

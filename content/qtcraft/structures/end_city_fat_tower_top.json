@@ -1,0 +1,167 @@
+{
+    "name": "end_city_fat_tower_top",
+    "palette": {
+        ".": "air",
+        "C": "chest[facing=west]",
+        "E": "end_stone_bricks",
+        "G": "magenta_stained_glass",
+        "I": "purpur_pillar[axis=y]",
+        "L": "ladder[attach=east]",
+        "P": "purpur_block",
+        "R": "end_rod[facing=up]",
+        "c": "chest[facing=east]",
+        "s": "purpur_slab[type=bottom]"
+    },
+    "layers": [
+        [
+            "IEEEEEEEEEEEEEEEI",
+            "EPPPPPPPPPPPPPPPE",
+            "EPPPPPPPPPPPPPPPE",
+            "EPPPPPPPPPPPPPPPE",
+            "EPPPPPPPPPPPPPPPE",
+            "EPPPPPPPPPPPPPPPE",
+            "EPPPPPPPPPPPPPPPE",
+            "EPPPPPPPPPPPPPPPE",
+            "EPPPPPPPPPPPPPPPE",
+            "EPPPPPPPPPPPPPPPE",
+            "EPPPPPPPPPLIPPPPE",
+            "EPPPPPPPPPPPPPPPE",
+            "EPPPPPPPPPPPPPPPE",
+            "EPPPPPPPPPPPPPPPE",
+            "EPPPPPPPPPPPPPPPE",
+            "EPPPPPPPPPPPPPPPE",
+            "IEEEEEEEEEEEEEEEI"
+        ],
+        [
+            "IPPPPPPPPPPPPPPPI",
+            "P...............P",
+            "P...............P",
+            "P...............P",
+            "P...............P",
+            "P...............P",
+            "P...............P",
+            "P...............P",
+            "Pc.............CP",
+            "P...............P",
+            "P.........LI....P",
+            "P...............P",
+            "P...............P",
+            "P...............P",
+            "P...............P",
+            "P...............P",
+            "IPPPPPPPPPPPPPPPI"
+        ],
+        [
+            "IPPPGPPPGPPPGPPPI",
+            "P...............P",
+            "P...............P",
+            "P...............P",
+            "G...............G",
+            "P...............P",
+            "P...............P",
+            "P...............P",
+            "G...............G",
+            "P...............P",
+            "P.........LI....P",
+            "P...............P",
+            "G...............G",
+            "P...............P",
+            "P...............P",
+            "P...............P",
+            "IPPPGPPPGPPPGPPPI"
+        ],
+        [
+            "IPPPPPPPPPPPPPPPI",
+            "P...............P",
+            "P...............P",
+            "P...............P",
+            "P...............P",
+            "P...............P",
+            "P...............P",
+            "P...............P",
+            "P...............P",
+            "P...............P",
+            "P.........LI....P",
+            "P...............P",
+            "P...............P",
+            "P...............P",
+            "P...............P",
+            "P...............P",
+            "IPPPPPPPPPPPPPPPI"
+        ],
+        [
+            "PPPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPPP",
+            "PPPPPPPPPPPPPPPPP"
+        ],
+        [
+            "RssssssPPsssssssR",
+            "s               s",
+            "s               s",
+            "s               s",
+            "s               s",
+            "s               s",
+            "s               s",
+            "P               P",
+            "P               P",
+            "s               s",
+            "s               s",
+            "s               s",
+            "s               s",
+            "s               s",
+            "s               s",
+            "s               s",
+            "RssssssPPsssssssR"
+        ]
+    ],
+    "loot": [
+        {
+            "at": [
+                1,
+                1,
+                8
+            ],
+            "table": "end_city_treasure"
+        },
+        {
+            "at": [
+                15,
+                1,
+                8
+            ],
+            "table": "end_city_treasure"
+        }
+    ],
+    "mobs": [
+        {
+            "mob": "shellward",
+            "at": [
+                4.5,
+                1.0,
+                4.5
+            ]
+        },
+        {
+            "mob": "shellward",
+            "at": [
+                12.5,
+                1.0,
+                13.5
+            ]
+        }
+    ]
+}

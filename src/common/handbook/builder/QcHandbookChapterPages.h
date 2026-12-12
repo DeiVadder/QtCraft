@@ -10,7 +10,8 @@
 struct QcHandbookContext;
 
 /*! \brief Handbook chapters about playing (category "playing"), in content order: their sections
-    with rule and key placeholders filled, and links to related content. */
+    with rule and key placeholders filled, the tables they name (decision E-1476) and links to
+    related content. */
 namespace QcHandbookChapterPages {
 
 /*! Returns the pages, built with the shared parts of \a context. */

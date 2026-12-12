@@ -3,6 +3,7 @@
 
 #include "app/controllers/QcHudState.h"
 
+#include "app/models/QcInventoryModel.h"
 #include "app/session/QcSessionParts.h"
 #include "app/settings/QcSettingsController.h"
 #include "clientcore/camera/QcLabelProjector.h"
@@ -16,15 +17,6 @@
 using namespace Qt::StringLiterals;
 
 namespace {
-
-// The name of `stack` in `language`: its custom name, else its item's; empty for an unknown item.
-QString stackName(const QcContentRegistry &content, const QcItemStack &stack, const QString &language)
-{
-    if (!stack.name().isEmpty()) {
-        return stack.name();
-    }
-    return content.isValidItem(stack.item) ? content.translations().translate(content.item(stack.item).translationKey, language) : QString();
-}
 
 // The translated name of the item `item`, else of the item with the content key `fallback`.
 QString itemName(const QcContentRegistry &content, QcItemId item, const QString &fallback, const QString &language)
@@ -80,7 +72,7 @@ QcHudState::EntityTarget QcHudState::entityTarget(const QcContentRegistry &conte
     if (entity.isHanging()) {
         const bool painting = entity.hanging.type == QcHangingType::Painting;
         const QString own = itemName(content, entity.held, painting ? u"item.qtcraft.painting"_s : u"item.qtcraft.item_frame"_s, language);
-        const QString shown = entity.item.isEmpty() ? QString() : stackName(content, entity.item, language);
+        const QString shown = entity.item.isEmpty() ? QString() : QcInventoryModel::shownName(content, entity.item, language);
         //: An item frame in the target text: %1 the frame, %2 the item it holds.
         return {shown.isEmpty() ? own : tr("%1 (%2)", "item frame with its item").arg(own, shown), {}};
     }

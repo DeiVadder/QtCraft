@@ -31,16 +31,8 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
-QcVec3 lerp(const QcVec3 &a, const QcVec3 &b, double t)
-{
-    return a + (b - a) * t;
-}
-
-double lerpYaw(float from, float to, double t)
-{
-    const float delta = std::fmod(to - from + 540.0f, 360.0f) - 180.0f;
-    return static_cast<double>(from + delta * static_cast<float>(t));
-}
+// Server ticks a jaw takes to open (decision E-1237).
+constexpr double gapeTicks = 4.0;
 
 // Glowing creatures pulse slowly, each in its own rhythm (`phase`); at full glow they are drawn
 // brighter than any lit surface (the shader multiplies, so values above 1 shine).
@@ -85,6 +77,16 @@ std::optional<QcEntityMesher::ItemLook> QcEntityFrameBuilder::heldLook(QcItemId 
     return content ? QcFigureLook::heldAtDraw(*content, item, drawProgress, m_spriteShapes, m_atlas) : std::nullopt;
 }
 
+std::optional<QcEntityMesher::ItemLook> QcEntityFrameBuilder::heldBy(const QcClientEntity &entity, double drawProgress) const
+{
+    std::optional<QcEntityMesher::ItemLook> look = heldLook(entity.held, drawProgress);
+    // The client knows only the item of others; whether its stack is enchanted comes along.
+    if (look && entity.heldGlints) {
+        look->glint = true;
+    }
+    return look;
+}
+
 QcEntityMesher::ModelLook QcEntityFrameBuilder::playerLook(const QcAppearance &appearance) const
 {
     return QcFigureLook::player(*m_parts.session->content(), appearance);
@@ -97,8 +99,10 @@ QcEntityPose QcEntityFrameBuilder::creaturePose(const QcClientEntity &entity, do
 
 QcEntityPose QcEntityFrameBuilder::localPose(double alpha) const
 {
-    // Screenshot hook: a fixed moment of an animation, independent of the real movement.
-    return m_forcedPose.local(m_parts.session->localPose(alpha));
+    // Screenshot hook: a fixed moment of an animation, independent of the real movement; on a
+    // camera flight the figure glides along the track (decisions E-1294, E-1297).
+    const QcEntityPose pose = m_forcedPose.local(m_parts.session->localPose(alpha));
+    return flight() ? QcFlightPlayback::figurePose(pose, *flight()) : pose;
 }
 
 float QcEntityFrameBuilder::skyExposure(const QcClientWorld &world, QcBlockPos pos)
@@ -126,11 +130,34 @@ QcEntityLight QcEntityFrameBuilder::entityLight(const QcClientWorld &world, cons
 QcCapeDrive QcEntityFrameBuilder::localCapeDrive(const QcEntityPose &pose) const
 {
     const QcClientSession &session = *m_parts.session;
-    const double yaw = static_cast<double>(session.intent().yaw);
+    const double yaw = flight() ? flight()->heading : static_cast<double>(session.intent().yaw);
     if (!m_forcedPose.isSet()) {
-        return QcCapeDrive::from(session.playerMotion().velocity, yaw, pose);
+        return QcCapeDrive::from(flight() ? flight()->sample.velocity : session.playerMotion().velocity, yaw, pose);
     }
     return m_forcedPose.capeDrive(pose, yaw);
+}
+
+QcEquipment QcEntityFrameBuilder::localEquipment(const QcContentRegistry &content)
+{
+    QcEquipment worn = m_parts.session->inventoryMirror().equipment();
+    if (!flight() || !flight()->wings) {
+        return worn;
+    }
+    if (const std::optional<QcItemId> wings = wingsItem(content)) {
+        worn.at(QcEquipmentSlot::Chest) = QcItemStack{*wings, 1};
+    }
+    return worn;
+}
+
+std::optional<QcItemId> QcEntityFrameBuilder::wingsItem(const QcContentRegistry &content)
+{
+    // Looked up once per content, not in every frame.
+    if (m_wings.content != &content) {
+        const QList<QcItemDefinition> &items = content.items();
+        const auto wings = std::ranges::find_if(items, [](const QcItemDefinition &item) { return !item.glider.isEmpty(); });
+        m_wings = {.content = &content, .item = wings != items.end() ? content.itemId(wings->name) : std::nullopt};
+    }
+    return m_wings.item;
 }
 
 double QcEntityFrameBuilder::capeFrameSeconds()
@@ -145,9 +172,9 @@ double QcEntityFrameBuilder::capeFrameSeconds()
 void QcEntityFrameBuilder::appendCreature(QcEntityMesh &mesh, const QcClientEntity &entity, const EntityFrame &frame, double scale)
 {
     const QcMobDefinition *creature = entity.creature(frame.content);
-    const QcVec3 position = lerp(entity.previousPosition, entity.position, frame.alpha);
+    const QcVec3 position = qcLerp(entity.previousPosition, entity.position, frame.alpha);
     // Red while hurt and while dying, as in the reference (decision E-971).
-    QcEntityMesher::Placement placement{position, lerpYaw(entity.previousYaw, entity.yaw, frame.alpha), entityLight(frame.world, position),
+    QcEntityMesher::Placement placement{position, qcLerpYaw(entity.previousYaw, entity.yaw, frame.alpha), entityLight(frame.world, position),
                                         entity.hurtTicks > 0 || entity.deathTicks >= 0};
     placement.scale = scale;
     if ((entity.flags & QcMsg::Young) != 0) {
@@ -203,7 +230,7 @@ void QcEntityFrameBuilder::appendCreature(QcEntityMesh &mesh, const QcClientEnti
         body.capeLift = cape.lift;
         body.capeSway = cape.sway;
     }
-    const std::optional<QcEntityMesher::ItemLook> held = heldLook(entity.held, pose.drawProgress);
+    const std::optional<QcEntityMesher::ItemLook> held = heldBy(entity, pose.drawProgress);
     const QcFigureLook::Dressed dressed = QcFigureLook::armour(frame.content, entity.equipment, std::move(look));
     const bool invisible = (entity.flags & QcMsg::Invisible) != 0;
     QcEntityMesher::appendModel(mesh, {dressed.look, held ? &*held : nullptr, &dressed.armour, 0, invisible}, body, placement, frame.uv);
@@ -227,13 +254,21 @@ void QcEntityFrameBuilder::appendBoxCreature(QcEntityMesh &mesh, const QcClientE
     const bool pulses = ownParts && creature->pulse;
     const QcBoxLegs *legs = !sitting && !pulses && speed > 0.0 ? &m_legs.of(boxes) : nullptr;
     const QcSwimmerPose::Look swum = pulses ? QcSwimmerPose::of(*creature, entity, frame.alpha, frame.seconds, m_forcedPose.pulse()) : QcSwimmerPose::Look{};
-    QcEntityMesher::appendParts(mesh, boxes, placement, frame.uv, {sitting, (entity.flags & QcMsg::Saddled) != 0, entity.appearance, pose.walkDistance, speed, legs, swum.tilt, swum.height, swum.spread, frame.seconds,
-                                                                    (entity.flags & QcMsg::Armoured) != 0});
+    const float pitch = std::lerp(entity.previousPitch, entity.pitch, static_cast<float>(frame.alpha));
+    QcEntityMesher::PartLook look{sitting, (entity.flags & QcMsg::Saddled) != 0, entity.appearance, pose.walkDistance, speed, legs, swum.tilt, swum.height, swum.spread, frame.seconds,
+                                  (entity.flags & QcMsg::Armoured) != 0, QcMsg::shellOpenAt(pitch)};
+    // A creature with joints settles on its perch and opens its jaw (decision E-1237).
+    if (ownParts && !creature->joints.isEmpty()) {
+        look.joints = &creature->joints;
+        look.perched = QcMsg::perchedAt(pitch);
+        look.gape = (entity.flags & QcMsg::Gaping) != 0 ? std::clamp((entity.drawTicks + frame.alpha) / gapeTicks, 0.0, 1.0) : 0.0;
+    }
+    QcEntityMesher::appendParts(mesh, boxes, placement, frame.uv, look);
 }
 
 void QcEntityFrameBuilder::appendBlockEntity(QcEntityMesh &mesh, const QcClientEntity &entity, const EntityFrame &frame)
 {
-    const QcVec3 position = lerp(entity.previousPosition, entity.position, frame.alpha);
+    const QcVec3 position = qcLerp(entity.previousPosition, entity.position, frame.alpha);
     QcEntityMesher::BlockPlacement placement{position};
     QcEntityLight light = entityLight(frame.world, position);
     // A lit explosive flashes white every few ticks and swells in its last ticks (decision E-604).
@@ -258,38 +293,6 @@ void QcEntityFrameBuilder::appendBlockEntity(QcEntityMesh &mesh, const QcClientE
     look.cube = true;
     look.faces = frame.content.block(entity.block).faceTextures;
     QcEntityMesher::appendBlock(mesh, look, placement, light, frame.uv);
-}
-
-void QcEntityFrameBuilder::appendSpawners(QcEntityMesh &mesh, const EntityFrame &frame)
-{
-    // Only spawners this near are drawn: the creature is small, and a world may hold many.
-    constexpr double drawDistance = 48.0;
-    // The creature fits into this much of the cage and turns this many degrees a second.
-    constexpr double fit = 0.55;
-    constexpr double turnSpeed = 120.0;
-
-    const QcClientSession &session = *m_parts.session;
-    const QcVec3 viewer = session.playerMotion().position;
-    const QHash<QcBlockPos, int> &spawners = session.worldMirror().extras().spawners();
-    for (auto it = spawners.cbegin(); it != spawners.cend(); ++it) {
-        const QcBlockPos pos = it.key();
-        const QcVec3 feet{pos.x + 0.5, pos.y + 0.18, pos.z + 0.5};
-        const QcCreatureKindId type{it.value()};
-        if (!frame.content.mobs().contains(type) || (feet - viewer).length() > drawDistance) {
-            continue;
-        }
-        const QcMobDefinition &kind = frame.content.mobs()[type];
-        QcClientEntity shown;
-        // An id no entity of the server has (the capes follow entities by id).
-        shown.id = 0xff000000u | (static_cast<quint32>(qHash(pos)) & 0x00ffffffu);
-        shown.kind = QcEntityKind::Creature;
-        shown.creatureType = type;
-        shown.position = feet;
-        shown.previousPosition = feet;
-        shown.yaw = static_cast<float>(std::fmod(frame.seconds * turnSpeed + (pos.x * 37 + pos.z * 11) % 360, 360.0));
-        shown.previousYaw = shown.yaw;
-        appendCreature(mesh, shown, frame, std::min(1.0, fit / std::max({kind.height, kind.width, 0.1})));
-    }
 }
 
 void QcEntityFrameBuilder::appendSigns(QcEntityMesh &mesh, const EntityFrame &frame)
@@ -414,7 +417,7 @@ void QcEntityFrameBuilder::appendStand(QcEntityMesh &mesh, const QcClientEntity 
     }
 
     look.cape = QcFigureLook::cape(frame.content, entity.appearance.cape);
-    const std::optional<QcEntityMesher::ItemLook> held = entity.stand.arms ? heldLook(entity.held) : std::nullopt;
+    const std::optional<QcEntityMesher::ItemLook> held = entity.stand.arms ? heldBy(entity) : std::nullopt;
     const QcFigureLook::Dressed dressed = QcFigureLook::standArmour(frame.content, entity.equipment, std::move(look));
     QcEntityMesher::appendModel(mesh, {dressed.look, held ? &*held : nullptr, &dressed.armour, QcFigureLook::standHiddenBones(entity.stand)},
                                 QcFigureLook::standBody(entity.stand, frame.seconds), placement, frame.uv);
@@ -438,10 +441,10 @@ void QcEntityFrameBuilder::appendLocalPlayer(QcEntityMesh &mesh, const EntityFra
     const QcClientSession &session = *m_parts.session;
     const QcItemStack &selected = session.inventory().selectedStack();
     QcEntityPose pose = localPose(frame.alpha);
-    const std::optional<QcEntityMesher::ItemLook> held = heldLook(selected.isEmpty() ? qcNoItem : selected.item, pose.drawProgress);
-    const QcFigureLook::Dressed dressed = QcFigureLook::armour(frame.content, session.inventoryMirror().equipment(), playerLook(m_settings.character()->appearance()));
-    QcVec3 feet = lerp(session.prediction().previousMotion().position, session.playerMotion().position, frame.alpha);
-    double yaw = static_cast<double>(session.intent().yaw);
+    const std::optional<QcEntityMesher::ItemLook> held = QcFigureLook::glinting(heldLook(selected.isEmpty() ? qcNoItem : selected.item, pose.drawProgress), selected);
+    const QcFigureLook::Dressed dressed = QcFigureLook::armour(frame.content, localEquipment(frame.content), playerLook(m_settings.character()->appearance()));
+    QcVec3 feet = flight() ? flight()->feet : qcLerp(session.prediction().previousMotion().position, session.playerMotion().position, frame.alpha);
+    double yaw = flight() ? flight()->heading : static_cast<double>(session.intent().yaw);
     if (const std::optional<QcBoatRiders::Drawn> boat = ownBoat(session.prediction().riding().vehicle(), frame.alpha, frame.seconds)) {
         // Driving: on the seat of the boat as drawn, facing its way, the head following the view.
         const QcBoatRiders::Seated seated = QcBoatRiders::seated(pose, QcBoatRiders::seatIn(session.prediction().riding().vehicle(), *boat), yaw);
@@ -479,7 +482,7 @@ std::optional<QcBoatRiders::Drawn> QcEntityFrameBuilder::ownBoat(quint32 boatId,
     }
     const QcBoatState &now = *prediction.boat();
     const QcBoatState &before = *prediction.previousBoat();
-    QcBoatRiders::Drawn boat{lerp(before.motion.position, now.motion.position, alpha), lerpYaw(before.yaw, now.yaw, alpha), -1.0};
+    QcBoatRiders::Drawn boat{qcLerp(before.motion.position, now.motion.position, alpha), qcLerpYaw(before.yaw, now.yaw, alpha), -1.0};
     if (now.motion.inWater) {
         boat.position.y += QcBoatModel::bob(seconds, boatId);
     }
@@ -516,20 +519,33 @@ void QcEntityFrameBuilder::appendEntity(QcEntityMesh &mesh, const QcClientEntity
     const double alpha = frame.alpha;
     const QcEntityMesher::UvLookup &uv = frame.uv;
     if (entity.isItem()) {
-        QcEntityMesher::appendItem(mesh, entity, QcFigureLook::dropped(frame.content, entity.item.item, m_spriteShapes, m_atlas),
+        QcEntityMesher::appendItem(mesh, entity, QcFigureLook::glinting(QcFigureLook::dropped(frame.content, entity.item.item, m_spriteShapes, m_atlas), entity.item),
                                    {alpha, frame.seconds, entityLight(frame.world, entity.position)}, uv);
     } else if (entity.isExperienceOrb()) {
         QcEntityMesher::appendOrb(mesh, entity, {alpha, frame.seconds, entityLight(frame.world, entity.position)}, uv);
     } else if (entity.isProjectile()) {
-        const QcVec3 centre = lerp(entity.previousPosition, entity.position, alpha);
-        const QcProjectileMesher::Placement placement{centre, lerpYaw(entity.previousYaw, entity.yaw, alpha),
+        // A lingering cloud shows as its breath only (QcRenderBridge, decision E-1233).
+        if (entity.health > 0.0) {
+            return;
+        }
+        // A burning shot (a bow with flame, an arrow off a perched dragon; decision E-1475) flies
+        // in thin flames along its shaft and is lit by them, as burning bodies in the role model.
+        const bool burning = (entity.flags & QcMsg::Burning) != 0;
+        const QcVec3 centre = qcLerp(entity.previousPosition, entity.position, alpha);
+        const QcEntityLight light = entityLight(frame.world, centre);
+        const QcProjectileMesher::Placement placement{centre, qcLerpYaw(entity.previousYaw, entity.yaw, alpha),
                                                       entity.previousPitch + (entity.pitch - entity.previousPitch) * alpha,
-                                                      entityLight(frame.world, centre)};
+                                                      burning ? QcEntityLight{light.sky, 1.0f} : light};
         QcProjectileMesher::append(mesh, placement, uv(QcFigureLook::item(frame.content, entity.item.item).sprite));
+        if (burning) {
+            if (const std::optional<QString> fire = QcFigureLook::fireTexture(frame.content)) {
+                QcProjectileMesher::appendFlames(mesh, placement, uv(*fire));
+            }
+        }
     } else if (entity.isMinecart()) {
-        const QcVec3 position = lerp(entity.previousPosition, entity.position, alpha);
+        const QcVec3 position = qcLerp(entity.previousPosition, entity.position, alpha);
         QcEntityMesher::appendParts(mesh, QcEntityMesher::minecartParts(),
-                                    {position, lerpYaw(entity.previousYaw, entity.yaw, alpha), entityLight(frame.world, position), false}, uv);
+                                    {position, qcLerpYaw(entity.previousYaw, entity.yaw, alpha), entityLight(frame.world, position), false}, uv);
         appendCartLoad(mesh, entity, frame, position);
     } else if (entity.isBoat()) {
         appendBoat(mesh, entity, frame);
@@ -639,7 +655,8 @@ std::shared_ptr<QcEntityMesh> QcEntityFrameBuilder::buildFramedMaps(const Entity
     mesh->origin = origin;
     for (const Framed &each : std::as_const(framed)) {
         const QRectF tile = m_framedMaps.place(each.id, maps);
-        QcHangingMesher::appendFramedMap(*mesh, each.entity->hanging, tile, entityLight(frame.world, each.entity->position));
+        const QcEntityLight light = QcHangingMesher::lightOf(*each.entity, frame.content, entityLight(frame.world, each.entity->position));
+        QcHangingMesher::appendFramedMap(*mesh, each.entity->hanging, tile, light);
     }
     return mesh;
 }
@@ -662,7 +679,7 @@ std::shared_ptr<QcEntityMesh> QcEntityFrameBuilder::buildHand(double alpha, cons
     const QcEntityMesher::UvLookup uv = [this, animationTicks](const QString &texture) { return m_atlas->uvAt(texture, animationTicks); };
     const QcItemStack &selected = session.inventory().selectedStack();
     const QcEntityPose pose = localPose(alpha);
-    const std::optional<QcEntityMesher::ItemLook> held = heldLook(selected.isEmpty() ? qcNoItem : selected.item, pose.drawProgress);
+    const std::optional<QcEntityMesher::ItemLook> held = QcFigureLook::glinting(heldLook(selected.isEmpty() ? qcNoItem : selected.item, pose.drawProgress), selected);
     QcHandTimers timers = session.handTimers(alpha);
     // Screenshot hook: a frozen "swing" is a moment of the mining swing.
     timers.mining = timers.mining || m_forcedPose.swings();

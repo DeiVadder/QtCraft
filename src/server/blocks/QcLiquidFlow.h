@@ -3,9 +3,9 @@
 
 #pragma once
 
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/content/worldgen/QcDimensionDefinition.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 #include "common/world/QcBlockAccess.h"
 #include "server/core/QcServerLimits.h"
 

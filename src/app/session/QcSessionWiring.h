@@ -18,7 +18,7 @@ class QcStartupHooks;
 class QcTradeController;
 class QcWorldAtlas;
 struct QcSessionParts;
-struct QcWorkstationControllers;
+class QcWorkstationControllers;
 
 // The one place where the signals of a new client session reach the GUI (decision E-530): chunks
 // and blocks go to the mesh scheduler and its meshes to the world view, sounds and ambience to the
@@ -49,6 +49,10 @@ public:
 
     // Wires the new session (parts.session) and its mesh scheduler (parts.meshes).
     void connectSession();
+    // The session is a world behind the menu (decision E-1669), from before connectSession() until
+    // it ends: no sounds and no chat of it, its atlas leaves the menu's icons and previews.
+    void setBackdrop(bool backdrop) { m_backdrop = backdrop; }
+    [[nodiscard]] bool backdrop() const { return m_backdrop; }
 
 signals:
     // The session is in the world (the server placed the player); the world becomes playable once
@@ -75,6 +79,8 @@ private:
     void connectSmithing();
     // The beacon's screen (decision E-1142).
     void connectBeacon();
+    // The grindstone's screen (decision E-1244).
+    void connectGrindstone();
     void onSessionState(QcClientSession::State state);
     void onContentReady();
     void onDimensionChanged();
@@ -86,4 +92,5 @@ private:
     QcSessionParts &m_parts;
     Targets m_targets;
     QcSessionAudio m_audio;
+    bool m_backdrop = false;
 };

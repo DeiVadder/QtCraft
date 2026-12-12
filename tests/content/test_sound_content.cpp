@@ -1,10 +1,11 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "common/content/registry/QcContentParser.h"
 #include "common/content/registry/QcContentSerializer.h"
 #include "common/content/registry/QcSoundKeys.h"
+#include "fixtures/QcTestFiles.h"
 #include "fixtures/QcTestUtil.h"
 #include "worlds/QcModLoader.h"
 
@@ -18,24 +19,6 @@
 using namespace Qt::StringLiterals;
 
 namespace {
-
-QJsonObject json(const char *text)
-{
-    const QJsonDocument document = QJsonDocument::fromJson(QByteArray(text));
-    if (!document.isObject()) {
-        QcTestUtil::failCase(QStringLiteral("test JSON is not an object: %1").arg(QString::fromUtf8(text)));
-        return {};
-    }
-    return document.object();
-}
-
-void writeFile(const QString &path, const char *text)
-{
-    QDir().mkpath(QFileInfo(path).path());
-    QFile file(path);
-    QVERIFY(file.open(QIODevice::WriteOnly));
-    file.write(text);
-}
 
 QString key(const QcBlockDefinition &block, QcBlockSoundAction action)
 {
@@ -107,46 +90,46 @@ private slots:
     void blockMobAndMachineSoundFieldsAreParsed()
     {
         const QcResult<QcBlockDefinition> block = QcContentParser::parseBlock(
-            json(R"({"name":"bell","sound":"metal","sounds":{"break":"shatter","step":"qtcraft:block.snow.step"},"textures":{"all":"t"}})"),
+            QcTestUtil::json(R"({"name":"bell","sound":"metal","sounds":{"break":"shatter","step":"qtcraft:block.snow.step"},"textures":{"all":"t"}})"),
             u"mod"_s);
         QVERIFY2(block.has_value(), qcErrorText(block));
         QCOMPARE(key(*block, QcBlockSoundAction::Break), u"mod:shatter"_s);
         QCOMPARE(key(*block, QcBlockSoundAction::Step), u"qtcraft:block.snow.step"_s);
         QCOMPARE(key(*block, QcBlockSoundAction::Place), u"mod:block.metal.place"_s);
 
-        QVERIFY(!QcContentParser::parseBlock(json(R"({"name":"b","sounds":{"step":5},"textures":{"all":"t"}})"), u"mod"_s));
-        QVERIFY(!QcContentParser::parseBlock(json(R"({"name":"b","sounds":["x"],"textures":{"all":"t"}})"), u"mod"_s));
-        QVERIFY(!QcContentParser::parseBlock(json(R"({"name":"b","sound":"Not Valid","textures":{"all":"t"}})"), u"mod"_s));
+        QVERIFY(!QcContentParser::parseBlock(QcTestUtil::json(R"({"name":"b","sounds":{"step":5},"textures":{"all":"t"}})"), u"mod"_s));
+        QVERIFY(!QcContentParser::parseBlock(QcTestUtil::json(R"({"name":"b","sounds":["x"],"textures":{"all":"t"}})"), u"mod"_s));
+        QVERIFY(!QcContentParser::parseBlock(QcTestUtil::json(R"({"name":"b","sound":"Not Valid","textures":{"all":"t"}})"), u"mod"_s));
 
         const QcResult<QcBlockDefinition> kiln =
-            QcContentParser::parseBlock(json(R"({"name":"kiln","machine":{"category":"firing"},"textures":{"all":"t"}})"), u"mod"_s);
+            QcContentParser::parseBlock(QcTestUtil::json(R"({"name":"kiln","machine":{"category":"firing"},"textures":{"all":"t"}})"), u"mod"_s);
         QVERIFY2(kiln.has_value(), qcErrorText(kiln));
         QCOMPARE(kiln->machine.sound, u"qtcraft:machine.furnace"_s);
         const QcResult<QcBlockDefinition> quiet = QcContentParser::parseBlock(
-            json(R"({"name":"kiln","machine":{"category":"firing","sound":"hum"},"textures":{"all":"t"}})"), u"mod"_s);
+            QcTestUtil::json(R"({"name":"kiln","machine":{"category":"firing","sound":"hum"},"textures":{"all":"t"}})"), u"mod"_s);
         QVERIFY2(quiet.has_value(), qcErrorText(quiet));
         QCOMPARE(quiet->machine.sound, u"mod:hum"_s);
 
         const QcResult<QcMobDefinition> plain =
-            QcContentParser::parseMob(json(R"({"name":"blob","model":[{"from":[0,0,0],"to":[1,1,1],"texture":"t"}]})"), u"mod"_s);
+            QcContentParser::parseMob(QcTestUtil::json(R"({"name":"blob","model":[{"from":[0,0,0],"to":[1,1,1],"texture":"t"}]})"), u"mod"_s);
         QVERIFY2(plain.has_value(), qcErrorText(plain));
         QCOMPARE(plain->ambientSound, QString());
         QCOMPARE(plain->hurtSound, u"qtcraft:mob.generic.hurt"_s);
         QCOMPARE(plain->deathSound, u"qtcraft:mob.generic.death"_s);
         const QcResult<QcMobDefinition> loud = QcContentParser::parseMob(
-            json(R"({"name":"blob","sounds":{"ambient":"gurgle","hurt":"qtcraft:mob.slime.hurt"},"model":[{"from":[0,0,0],"to":[1,1,1],"texture":"t"}]})"),
+            QcTestUtil::json(R"({"name":"blob","sounds":{"ambient":"gurgle","hurt":"qtcraft:mob.slime.hurt"},"model":[{"from":[0,0,0],"to":[1,1,1],"texture":"t"}]})"),
             u"mod"_s);
         QVERIFY2(loud.has_value(), qcErrorText(loud));
         QCOMPARE(loud->ambientSound, u"mod:gurgle"_s);
         QCOMPARE(loud->hurtSound, u"qtcraft:mob.slime.hurt"_s);
         QCOMPARE(loud->deathSound, u"qtcraft:mob.generic.death"_s);
         QVERIFY(!QcContentParser::parseMob(
-            json(R"({"name":"blob","sounds":"loud","model":[{"from":[0,0,0],"to":[1,1,1],"texture":"t"}]})"), u"mod"_s));
+            QcTestUtil::json(R"({"name":"blob","sounds":"loud","model":[{"from":[0,0,0],"to":[1,1,1],"texture":"t"}]})"), u"mod"_s));
     }
 
     void soundDefinitionsAreParsed()
     {
-        const QcResult<QcSoundDefinition> sound = QcContentParser::parseSound(json(R"({
+        const QcResult<QcSoundDefinition> sound = QcContentParser::parseSound(QcTestUtil::json(R"({
             "name": "chime", "bus": "ambient", "volume": 0.5, "pitchVariation": 0.2, "volumeVariation": 0.3, "drive": 2.5,
             "variants": 4, "loop": true, "range": 30,
             "layers": [
@@ -175,7 +158,7 @@ private slots:
 
         // Defaults: an effect of volume 1 with one variant, a range of 16 m, white noise layers.
         const QcResult<QcSoundDefinition> plain =
-            QcContentParser::parseSound(json(R"({"name":"qtcraft:thud","layers":[{"duration":0.1}]})"), u"mod"_s);
+            QcContentParser::parseSound(QcTestUtil::json(R"({"name":"qtcraft:thud","layers":[{"duration":0.1}]})"), u"mod"_s);
         QVERIFY2(plain.has_value(), qcErrorText(plain));
         QCOMPARE(plain->name, u"qtcraft:thud"_s);
         QCOMPARE(plain->bus, QcSoundBus::Effects);
@@ -377,17 +360,17 @@ private slots:
     {
         QTemporaryDir dir;
         const QString mod = dir.filePath(u"bells"_s);
-        writeFile(mod + u"/pack.json"_s, R"({"id":"bells","version":"1.0"})");
-        writeFile(mod + u"/sounds/chime.json"_s, R"({"name":"chime","layers":[{"wave":"sine","frequency":1200,"duration":0.4}]})");
+        QcTestFiles::writeFile(mod + u"/pack.json"_s, R"({"id":"bells","version":"1.0"})");
+        QcTestFiles::writeFile(mod + u"/sounds/chime.json"_s, R"({"name":"chime","layers":[{"wave":"sine","frequency":1200,"duration":0.4}]})");
 
         // Replaces a base sound completely.
-        writeFile(mod + u"/sounds/stone_break.json"_s,
+        QcTestFiles::writeFile(mod + u"/sounds/stone_break.json"_s,
                   R"({"name":"qtcraft:block.stone.break","volume":0.3,"layers":[{"wave":"square","frequency":300,"duration":0.2}]})");
-        writeFile(mod + u"/sounds/broken.json"_s, R"({"name":"broken","layers":[{"wave":"kazoo"}]})");
-        writeFile(mod + u"/blocks/bell.json"_s,
+        QcTestFiles::writeFile(mod + u"/sounds/broken.json"_s, R"({"name":"broken","layers":[{"wave":"kazoo"}]})");
+        QcTestFiles::writeFile(mod + u"/blocks/bell.json"_s,
                   R"({"name":"bell","sound":"qtcraft:glass","sounds":{"hit":"chime"},"textures":{"all":"qtcraft:glass"}})");
-        writeFile(mod + u"/blocks/mute.json"_s, R"({"name":"mute","sounds":{"step":"nothing"},"textures":{"all":"qtcraft:glass"}})");
-        writeFile(mod + u"/mobs/ghost.json"_s,
+        QcTestFiles::writeFile(mod + u"/blocks/mute.json"_s, R"({"name":"mute","sounds":{"step":"nothing"},"textures":{"all":"qtcraft:glass"}})");
+        QcTestFiles::writeFile(mod + u"/mobs/ghost.json"_s,
                   R"({"name":"ghost","sounds":{"ambient":"boo"},"model":[{"from":[0,0,0],"to":[1,1,1],"texture":"qtcraft:glass"}]})");
 
         const QcModLoader::Loaded loaded = QcModLoader::load(dir.path());

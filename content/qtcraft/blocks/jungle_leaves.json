@@ -7,7 +7,29 @@
     "drops": [
         {
             "item": "jungle_sapling",
-            "chance": 0.025
+            "fortune": {
+                "chances": [
+                    0.025,
+                    0.027777778,
+                    0.03125,
+                    0.041666668,
+                    0.1
+                ]
+            }
+        },
+        {
+            "item": "stick",
+            "count": 1,
+            "maxCount": 2,
+            "fortune": {
+                "chances": [
+                    0.02,
+                    0.022222223,
+                    0.025,
+                    0.033333335,
+                    0.1
+                ]
+            }
         }
     ],
     "flammable": {
@@ -16,5 +38,6 @@
     },
     "textures": {
         "all": "jungle_leaves"
-    }
+    },
+    "silkTouch": true
 }

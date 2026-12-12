@@ -7,6 +7,13 @@
         "weapon",
         "axe"
     ],
+    "tableItems": [
+        "weapon"
+    ],
+    "conflicts": [
+        "smite",
+        "bane_of_arthropods"
+    ],
     "minPower": 1,
     "powerPerLevel": 11,
     "powerSpread": 20

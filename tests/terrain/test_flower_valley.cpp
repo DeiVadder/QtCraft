@@ -311,7 +311,9 @@ private slots:
             }
             for (const QString &flower : newFlowers) {
                 const bool listed = plants.contains(flower);
-                const bool valley = biome.name == u"qtcraft:flower_valley"_s;
+                // The mountain meadow has oxeye daisies too, as in the role model (decision E-1461).
+                const bool valley = biome.name == u"qtcraft:flower_valley"_s
+                                    || (biome.name == u"qtcraft:mountain_meadow"_s && flower == u"qtcraft:oxeye_daisy"_s);
                 QVERIFY2(listed == valley, qPrintable(biome.name + u' ' + flower));
             }
         }

@@ -5,9 +5,13 @@
 """Tests of the slot broker scripts/qc-slot.py (decision E-781).
 
 Every test runs its own broker in a temporary slot directory (QC_SLOT_DIR and HOME point there), with
-a load read from a file (it stands for both the 1-min and the short-term load), 8 cores and a tick of 50 ms, so nothing touches ~/.cache/qtcraft and the
-whole file runs in a few seconds. Run: python3 scripts/tests/test_qc_slot.py (verify.sh runs it in
-the step check-slot-broker).
+a load read from a file (it stands for both the 1-min and the short-term load), 8 cores and a tick of
+50 ms, so nothing touches ~/.cache/qtcraft; the whole file runs in well under a minute on macOS and
+in about 1-2 minutes on Windows (slower process starts). Run: python3 scripts/tests/test_qc_slot.py
+(verify.sh runs it in the step check-slot-broker); on Windows python scripts/tests/test_qc_slot.py
+(E-1206). The commands
+the tests run are Python one-liners, so they need no POSIX tools; the few tests of shell scripts
+and of the Unix socket path run on POSIX only.
 """
 
 import contextlib
@@ -25,6 +29,24 @@ import unittest
 SCRIPTS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SLOT = os.path.join(SCRIPTS, "qc-slot.py")
 WAIT_QUIET = os.path.join(SCRIPTS, "wait-quiet.sh")
+sys.path.insert(0, SCRIPTS)
+import qc_slot_platform  # noqa: E402 - lies in scripts/
+
+WINDOWS = qc_slot_platform.WINDOWS
+ENDPOINT = qc_slot_platform.ENDPOINT_NAME
+
+
+def python(code):
+    """A command that runs Python code (portable stand-in for true, false, sleep and sh -c)."""
+    return [sys.executable, "-c", code]
+
+
+TRUE = python("")
+FALSE = python("raise SystemExit(1)")
+
+
+def sleep_command(seconds):
+    return python(f"import time; time.sleep({seconds})")
 
 
 def slot_module():
@@ -56,7 +78,7 @@ def wait_until(predicate, seconds=5.0):
 class SlotBrokerTest(unittest.TestCase):
     def setUp(self):
         base = tempfile.mkdtemp(prefix="qcs")
-        if len(base) > 70:
+        if len(base) > 70 and not WINDOWS:
             shutil.rmtree(base)
             base = tempfile.mkdtemp(prefix="qcs", dir="/tmp")
         self.base = base
@@ -100,15 +122,15 @@ class SlotBrokerTest(unittest.TestCase):
         env = {**self.env, **extra}
         self.server = subprocess.Popen([sys.executable, SLOT, "serve"], env=env, stdout=subprocess.DEVNULL,
                                        stderr=subprocess.DEVNULL)
-        self.assertTrue(wait_until(lambda: os.path.exists(os.path.join(self.dir, "qc-slot.sock"))))
+        self.assertTrue(wait_until(lambda: os.path.exists(os.path.join(self.dir, ENDPOINT))))
 
     def slot(self, *args, env=None):
         return subprocess.run([sys.executable, SLOT, *args], env=env or self.env, capture_output=True, text=True,
-                              timeout=20)
+                              encoding="utf-8", timeout=20)
 
     def spawn(self, *args, env=None):
         process = subprocess.Popen([sys.executable, SLOT, *args], env=env or self.env, stdout=subprocess.PIPE,
-                                   stderr=subprocess.PIPE, text=True)
+                                   stderr=subprocess.PIPE, text=True, encoding="utf-8")
         self.processes.append(process)
         return process
 
@@ -149,7 +171,7 @@ class SlotBrokerTest(unittest.TestCase):
         return path
 
     def sleeper(self):
-        process = subprocess.Popen(["sleep", "30"])
+        process = subprocess.Popen(sleep_command(30))
         self.processes.append(process)
         return process
 
@@ -335,10 +357,10 @@ class SlotBrokerTest(unittest.TestCase):
         self.start_server()
         outer = self.hold("verify", "a", "--jobs", "8")
         inside_heavy = {**self.env, "QC_SLOT_ID": outer["QC_SLOT_ID"], "QC_SLOT_KIND": "verify"}
-        out = self.slot("run", "--kind", "build", "--who", "n", "--timeout", "0.3", "--", "true", env=inside_heavy)
+        out = self.slot("run", "--kind", "build", "--who", "n", "--timeout", "0.3", "--", *TRUE, env=inside_heavy)
         self.assertEqual(out.returncode, 0, "a build inside a verify slot asked the broker")
         inside_build = {**self.env, "QC_SLOT_ID": outer["QC_SLOT_ID"], "QC_SLOT_KIND": "build"}
-        out = self.slot("run", "--kind", "verify", "--who", "n", "--timeout", "0.3", "--", "true", env=inside_build)
+        out = self.slot("run", "--kind", "verify", "--who", "n", "--timeout", "0.3", "--", *TRUE, env=inside_build)
         self.assertEqual(out.returncode, 2, "a verify inside a build slot was not refused")
         self.assertIn("--kind verify", out.stderr)
         self.assertEqual(self.queued(), [], "a refused nested request was queued")
@@ -347,13 +369,14 @@ class SlotBrokerTest(unittest.TestCase):
         self.start_server()
         outer = self.hold("test", "t", "--jobs", "2")
         inside = {**self.env, "QC_SLOT_ID": outer["QC_SLOT_ID"], "QC_SLOT_KIND": "test"}
-        out = self.slot("run", "--kind", "bench", "--who", "b", "--", "true", env=inside)
+        out = self.slot("run", "--kind", "bench", "--who", "b", "--", *TRUE, env=inside)
         self.assertEqual(out.returncode, 2)
         self.assertIn("--kind bench", out.stderr)
         out = self.slot("acquire", "--kind", "bench", "--who", "b", "--hold", "60", env=inside)
         self.assertEqual(out.returncode, 2)
         self.assertEqual(self.queued(), [])
 
+    @unittest.skipIf(WINDOWS, "runs wait-quiet.sh, a POSIX shell script, and compares shell pids")
     def test_bench_command_owns_its_lock(self):
         self.start_server()
         script = ('grep -q "pid=$QC_BENCH_LOCK_PID " "$QC_SLOT_DIR/bench.lock/owner" || exit 5; '
@@ -384,8 +407,8 @@ class SlotBrokerTest(unittest.TestCase):
     def test_run_slot_survives_broker_restart(self):
         self.start_server()
         flag = os.path.join(self.base, "go")
-        runner = self.spawn("run", "--kind", "verify", "--who", "a", "--", "sh", "-c",
-                            f'while [ ! -e "{flag}" ]; do sleep 0.05; done')
+        runner = self.spawn("run", "--kind", "verify", "--who", "a", "--",
+                            *python(f"import os, time\nwhile not os.path.exists({flag!r}): time.sleep(0.05)"))
         wait_until(lambda: "a" in self.holders())
         old = self.status()["pid"]
         old_id = self.holders()["a"]["id"]
@@ -402,14 +425,12 @@ class SlotBrokerTest(unittest.TestCase):
         self.assertTrue(wait_until(lambda: self.status()["holders"] == []))
 
     def test_adopt_avoids_queued_ids(self):
-        import socket as sockets
         self.start_server()
         self.hold("verify", "a", "--jobs", "8")
         self.acquire("build", "b")
         wait_until(lambda: self.queued() == ["b"])
         queued_id = self.status()["queue"][0]["id"]
-        conn = sockets.socket(sockets.AF_UNIX, sockets.SOCK_STREAM)
-        conn.connect(os.path.join(self.dir, "qc-slot.sock"))
+        conn = qc_slot_platform.connect(os.path.join(self.dir, ENDPOINT))
         conn.sendall((json.dumps({"op": "adopt", "kind": "test", "who": "old", "jobs": 1, "id": queued_id,
                                   "client_pid": os.getpid()}) + "\n").encode())
         answer = json.loads(conn.makefile().readline())
@@ -437,8 +458,8 @@ class SlotBrokerTest(unittest.TestCase):
         self.start_server()
         self.hold("verify", "a", "--jobs", "6")
         env = {**self.env, "QC_TEST_JOBS": "1"}
-        out = self.slot("run", "--kind", "test", "--who", "r", "--jobs", "4", "--", "sh", "-c",
-                        "echo $QC_BUILD_JOBS $QC_TEST_JOBS", env=env)
+        out = self.slot("run", "--kind", "test", "--who", "r", "--jobs", "4", "--",
+                        *python("import os; print(os.environ['QC_BUILD_JOBS'], os.environ['QC_TEST_JOBS'])"), env=env)
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertEqual(out.stdout.strip(), "2 1")
 
@@ -568,8 +589,8 @@ class SlotBrokerTest(unittest.TestCase):
 
     def test_run_reports_exit_code_and_failed_runs_are_not_timed(self):
         self.start_server()
-        self.assertEqual(self.slot("run", "--kind", "build", "--who", "t1 fail", "--", "false").returncode, 1)
-        self.assertEqual(self.slot("run", "--kind", "build", "--who", "t1 ok", "--", "true").returncode, 0)
+        self.assertEqual(self.slot("run", "--kind", "build", "--who", "t1 fail", "--", *FALSE).returncode, 1)
+        self.assertEqual(self.slot("run", "--kind", "build", "--who", "t1 ok", "--", *TRUE).returncode, 0)
         with open(os.path.join(self.dir, "qc-slot.log"), encoding="utf-8") as handle:
             log = handle.read()
         self.assertIn("who='t1 fail' after 0s: released (exit 1)", log)
@@ -670,7 +691,7 @@ class SlotBrokerTest(unittest.TestCase):
         wait_until(lambda: self.queued() == ["b"])
         deadline = time.time() + 4
         while build.poll() is None and time.time() < deadline:
-            self.slot("run", "--kind", "light", "--who", "l", "--", "true")
+            self.slot("run", "--kind", "light", "--who", "l", "--", *TRUE)
         self.assertIsNotNone(build.poll(), "light slots ending restarted the wait of a build")
         self.granted(build)
 
@@ -822,7 +843,7 @@ class SlotBrokerTest(unittest.TestCase):
 
     def test_killed_run_client_hands_slot_to_command(self):
         self.start_server()
-        runner = self.spawn("run", "--kind", "verify", "--who", "a", "--jobs", "8", "--", "sleep", "30")
+        runner = self.spawn("run", "--kind", "verify", "--who", "a", "--jobs", "8", "--", *sleep_command(30))
         wait_until(lambda: "a" in self.holders())
         waiting = self.acquire("build", "b")
         wait_until(lambda: self.queued() == ["b"])
@@ -837,7 +858,7 @@ class SlotBrokerTest(unittest.TestCase):
 
     def test_run_client_releases_when_command_ends(self):
         self.start_server()
-        runner = self.spawn("run", "--kind", "verify", "--who", "a", "--jobs", "8", "--", "sleep", "0.5")
+        runner = self.spawn("run", "--kind", "verify", "--who", "a", "--jobs", "8", "--", *sleep_command(0.5))
         wait_until(lambda: "a" in self.holders())
         waiting = self.acquire("build", "b")
         self.granted(waiting)
@@ -845,7 +866,7 @@ class SlotBrokerTest(unittest.TestCase):
 
     def test_stale_bench_lock_is_replaced(self):
         self.start_server()
-        dead = subprocess.Popen(["true"])
+        dead = subprocess.Popen(TRUE)
         dead.wait()
         self.make_lock("bench.lock", dead.pid)
         exports = self.hold("bench", "bench")
@@ -885,20 +906,63 @@ class SlotBrokerTest(unittest.TestCase):
         self.assertNotIn("fallback", out, err)
         self.assertNotEqual(self.status()["pid"], old)
 
+    @unittest.skipIf(WINDOWS, "a Unix socket path limit; Windows listens on loopback TCP")
     def test_long_socket_path_falls_back_at_once(self):
         long_dir = os.path.join(self.base, "x" * 110)
         os.makedirs(long_dir)
         env = {**self.env, "QC_SLOT_DIR": long_dir}
         started = time.time()
-        out = self.slot("run", "--kind", "build", "--who", "r", "--", "true", env=env)
+        out = self.slot("run", "--kind", "build", "--who", "r", "--", *TRUE, env=env)
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertIn("socket path longer", out.stderr)
         self.assertLess(time.time() - started, 3)
-        self.assertEqual(self.slot("run", "--no-fallback", "--kind", "build", "--", "true", env=env).returncode, 211)
+        self.assertEqual(self.slot("run", "--no-fallback", "--kind", "build", "--", *TRUE, env=env).returncode, 211)
+
+    def test_run_log_copies_all_output(self):
+        self.start_server()
+        log = os.path.join(self.base, "run.log")
+        code = "import sys\nfor i in range(20000): print(f'line {i} ' + 'x' * 40)\nprint('to stderr', file=sys.stderr)"
+        out = subprocess.run([sys.executable, SLOT, "run", "--kind", "build", "--who", "r", "--log", log, "--",
+                              *python(code)], env=self.env, capture_output=True, timeout=60)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        with open(log, "rb") as handle:
+            logged = handle.read()
+        self.assertEqual(out.stdout, logged, "stdout and the log differ")
+        self.assertEqual(logged.count(b"line "), 20000)
+        self.assertIn(b"to stderr", logged)
+
+    def test_unwritable_log_still_drains_the_pipe(self):
+        module = slot_module()
+
+        class BrokenLog:
+            def write(self, _chunk):
+                raise OSError(28, "No space left on device")
+
+            def flush(self):
+                pass
+
+        child = subprocess.Popen(python("print('y' * 200000)"), stdout=subprocess.PIPE)
+        stdout = io.TextIOWrapper(io.BytesIO())
+        stderr = io.StringIO()
+        with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+            module.copy_output(child.stdout, BrokenLog())
+        self.assertEqual(child.wait(timeout=10), 0)
+        self.assertEqual(stdout.buffer.getvalue().count(b"y"), 200000, "output lost after the log failed")
+        self.assertEqual(stderr.getvalue().count("cannot write the log"), 1)
+
+    @unittest.skipIf(WINDOWS, "SIGTERM to a process; Windows has Ctrl+Break")
+    def test_sigterm_to_run_client_reaches_command(self):
+        import signal
+        self.start_server()
+        runner = self.spawn("run", "--kind", "build", "--who", "t", "--", *sleep_command(30))
+        self.assertTrue(wait_until(lambda: "t" in self.holders()))
+        runner.send_signal(signal.SIGTERM)
+        self.assertEqual(runner.wait(timeout=10), 143)
+        self.assertTrue(wait_until(lambda: self.status()["holders"] == []))
 
     def test_run_releases_and_passes_exit_code(self):
         self.start_server()
-        out = self.slot("run", "--kind", "build", "--who", "r", "--", "sh", "-c", "exit 7")
+        out = self.slot("run", "--kind", "build", "--who", "r", "--", *python("raise SystemExit(7)"))
         self.assertEqual(out.returncode, 7)
         self.assertEqual(self.status()["holders"], [])
 
@@ -947,34 +1011,194 @@ class SlotBrokerTest(unittest.TestCase):
 
     def test_fallback_without_broker(self):
         env = {**self.env, "QC_SLOT": "0"}
-        out = self.slot("run", "--kind", "bench", "--who", "f", "--", "sh", "-c",
-                        'test -d "$QC_SLOT_DIR/bench.lock" && echo $QC_SLOT_ID', env=env)
+        out = self.slot("run", "--kind", "bench", "--who", "f", "--",
+                        *python("import os; d = os.environ['QC_SLOT_DIR']\n"
+                                "if os.path.isdir(os.path.join(d, 'bench.lock')): print(os.environ['QC_SLOT_ID'])"), env=env)
         self.assertEqual((out.returncode, out.stdout.strip()), (0, "fallback"), out.stderr)
         self.assertFalse(os.path.exists(os.path.join(self.dir, "bench.lock")))
-        self.assertEqual(self.slot("run", "--no-fallback", "--kind", "build", "--", "true", env=env).returncode, 211)
+        self.assertEqual(self.slot("run", "--no-fallback", "--kind", "build", "--", *TRUE, env=env).returncode, 211)
         sleeper = self.sleeper()
         self.make_lock("quiet.lock", sleeper.pid)
         self.assertEqual(self.slot("wait", "--timeout", "0.3", env=env).returncode, 1)
-        self.assertFalse(os.path.exists(os.path.join(self.dir, "qc-slot.sock")), "QC_SLOT=0 started a broker")
+        self.assertFalse(os.path.exists(os.path.join(self.dir, ENDPOINT)), "QC_SLOT=0 started a broker")
 
     def test_autostart_and_single_instance(self):
-        out = self.slot("run", "--kind", "build", "--who", "r", "--", "true")
+        out = self.slot("run", "--kind", "build", "--who", "r", "--", *TRUE)
         self.assertEqual(out.returncode, 0, out.stderr)
         pid = self.status()["pid"]
         second = self.slot("serve")
         self.assertIn("already runs", second.stderr)
         self.assertEqual(self.status()["pid"], pid)
 
+    @unittest.skipIf(WINDOWS, "wait-quiet.sh is a POSIX shell script")
     def test_wait_quiet_uses_broker(self):
         env = {**self.env, "QC_QUIET_PAUSE_MAX": "1", "QC_QUIET_POLL": "1"}
         run = lambda: subprocess.run(["sh", WAIT_QUIET], env=env, capture_output=True, text=True, timeout=20)
         self.assertEqual(run().returncode, 0)
-        self.assertTrue(os.path.exists(os.path.join(self.dir, "qc-slot.sock")), "wait-quiet.sh did not use the broker")
+        self.assertTrue(os.path.exists(os.path.join(self.dir, ENDPOINT)), "wait-quiet.sh did not use the broker")
         sleeper = self.sleeper()
         self.make_lock("bench.lock", sleeper.pid)
         self.assertEqual(run().returncode, 1)
         own = {**env, "QC_BENCH_LOCK_PID": str(sleeper.pid)}
         self.assertEqual(subprocess.run(["sh", WAIT_QUIET], env=own, timeout=20).returncode, 0)
+
+
+class FakeCpus:
+    """System times (idle, kernel, user) of a machine whose CPUs are `busy` busy (share 0..1)."""
+
+    def __init__(self, cpus):
+        self.cpus = cpus
+        self.busy = 0.0
+        self.times = (0, 0, 0)
+
+    def run(self, seconds):
+        total = int(seconds * self.cpus * 10_000_000)
+        idle = int(total * (1 - self.busy))
+        work = total - idle
+        # Kernel time includes idle time, as GetSystemTimes reports it.
+        self.times = (self.times[0] + idle, self.times[1] + idle + work // 2, self.times[2] + work - work // 2)
+
+    def __call__(self):
+        return self.times
+
+
+class PlatformLayerTest(unittest.TestCase):
+    """The platform layer scripts/qc_slot_platform.py (E-1206); the Windows load emulation, the lock
+    and the token check run everywhere, the process and endpoint tests only on Windows."""
+
+    def load_average(self, cpus=8, queue=0.0):
+        clock = FakeClock()
+        machine = FakeCpus(cpus)
+        queue_value = [queue]
+
+        def sleep(seconds):
+            machine.run(seconds)
+            clock.now += seconds
+
+        average = qc_slot_platform.WindowsLoadAverage(cpus, machine, lambda: queue_value[0], clock=clock, sleep=sleep)
+        return average, machine, clock, queue_value
+
+    def test_windows_load_follows_the_kernel_formula(self):
+        average, machine, clock, queue = self.load_average(queue=2.0)
+        machine.busy = 0.5
+        self.assertAlmostEqual(average()[0], 6.0, msg="first call: the probe, n = 0.5 x 8 + 2")
+        machine.busy = 1.0
+        queue[0] = 4.0
+        machine.run(3)
+        clock.now += 3
+        self.assertAlmostEqual(average()[0], 6.0, msg="no update within 5 s")
+        machine.run(2)
+        clock.now += 2
+        decay = math.exp(-5 / 60)
+        # n = 1.0 x 8 + mean queue 4 of the two readings since the probe.
+        self.assertAlmostEqual(average()[0], 6.0 * decay + 12.0 * (1 - decay))
+        before = average()
+        machine.run(12)
+        clock.now += 12
+        after = average()
+        self.assertAlmostEqual(after[0], before[0] * decay ** 2 + 12.0 * (1 - decay ** 2), msg="two missed steps")
+        self.assertAlmostEqual(after[2], before[2] * math.exp(-10 / 900) + 12.0 * (1 - math.exp(-10 / 900)))
+
+    def test_monitor_inverts_the_windows_load(self):
+        module = slot_module()
+        average, machine, clock, _ = self.load_average()
+        monitor = module.LoadMonitor(15, source=average, clock=clock)
+        machine.busy = 0.25
+        monitor.sample()
+        machine.busy = 0.75
+        for _ in range(10):
+            machine.run(1)
+            clock.now += 1
+            monitor.sample()
+        self.assertAlmostEqual(monitor.current(), 6.0, msg="busy 0.75 x 8 CPUs, recovered from the average")
+
+    def test_pid_file_lock_is_exclusive(self):
+        base = tempfile.mkdtemp(prefix="qcs")
+        self.addCleanup(shutil.rmtree, base, True)
+        path = os.path.join(base, "qc-slot.pid")
+        with open(path, "a+", encoding="utf-8") as first, open(path, "a+", encoding="utf-8") as second:
+            self.assertTrue(qc_slot_platform.try_lock(first))
+            self.assertFalse(qc_slot_platform.try_lock(second), "a second handle took the lock")
+            first.truncate(0)
+            first.write("123\n")
+            first.flush()
+            with open(path, encoding="utf-8") as reader:
+                self.assertEqual(reader.read(), "123\n", "the lock keeps readers of the pid out")
+
+    def test_token_check(self):
+        self.assertTrue(qc_slot_platform.introduced(None, None), "POSIX: no token")
+        self.assertTrue(qc_slot_platform.introduced({"hello": "abc"}, "abc"))
+        self.assertFalse(qc_slot_platform.introduced({"op": "status"}, "abc"))
+        self.assertFalse(qc_slot_platform.introduced(None, "abc"))
+
+    @unittest.skipUnless(WINDOWS, "Windows process functions")
+    def test_windows_pid_alive_and_kill_tree(self):
+        self.assertTrue(qc_slot_platform.pid_alive(os.getpid()))
+        dead = subprocess.Popen(TRUE)
+        dead.wait()
+        self.assertFalse(qc_slot_platform.pid_alive(dead.pid), "a process that ended counts as running")
+        base = tempfile.mkdtemp(prefix="qcs")
+        self.addCleanup(shutil.rmtree, base, True)
+        pid_file = os.path.join(base, "grandchild")
+        code = (f"import subprocess\nchild = subprocess.Popen({sleep_command(60)!r})\n"
+                f"open({pid_file!r}, 'w').write(str(child.pid))\nchild.wait()")
+        parent = subprocess.Popen(python(code), **qc_slot_platform.child_options())
+
+        def grandchild_pid():
+            try:
+                with open(pid_file, encoding="utf-8") as handle:
+                    return int(handle.read() or 0)
+            except OSError:
+                return 0
+
+        grandchild = wait_until(grandchild_pid, 10)
+        self.assertTrue(qc_slot_platform.pid_alive(grandchild))
+        qc_slot_platform.kill_tree(parent.pid)
+        parent.wait(timeout=10)
+        self.assertTrue(wait_until(lambda: not qc_slot_platform.pid_alive(grandchild)), "kill_tree left a grandchild")
+
+    @unittest.skipUnless(WINDOWS, "the Windows load sources")
+    def test_windows_load_sources(self):
+        self.assertIsNotNone(qc_slot_platform.ProcessorQueue().query, "PDH counter not available")
+        for _ in range(2):
+            values = qc_slot_platform.getloadavg()
+            self.assertEqual(len(values), 3)
+            for value in values:
+                self.assertTrue(math.isfinite(value) and value >= 0, values)
+
+    @unittest.skipUnless(WINDOWS, "the token of the loopback endpoint")
+    def test_windows_connection_without_token_is_dropped(self):
+        import socket
+        base = tempfile.mkdtemp(prefix="qcs")
+        self.addCleanup(shutil.rmtree, base, True)
+        directory = os.path.join(base, "slot")
+        env = {k: v for k, v in os.environ.items() if not k.startswith("QC_")}
+        env.update(QC_SLOT_DIR=directory, QC_SLOT_IDLE="30", QC_SLOT_TICK="0.05")
+        server = subprocess.Popen([sys.executable, SLOT, "serve"], env=env, stdout=subprocess.DEVNULL,
+                                  stderr=subprocess.DEVNULL)
+        endpoint = os.path.join(directory, ENDPOINT)
+        try:
+            self.assertTrue(wait_until(lambda: qc_slot_platform.read_endpoint(endpoint)))
+            port, _, pid = qc_slot_platform.read_endpoint(endpoint)
+            self.assertEqual(pid, server.pid)
+            with socket.create_connection(("127.0.0.1", port), timeout=5) as conn:
+                conn.sendall(b'{"op": "status"}\n')
+                self.assertEqual(conn.recv(4096), b"", "the broker answered a connection without its token")
+            with socket.create_connection(("127.0.0.1", port), timeout=20) as conn:
+                started = time.time()
+                self.assertEqual(conn.recv(4096), b"", "a silent connection was kept")
+                self.assertLess(time.time() - started, 15, "a silent connection held a thread too long")
+            with qc_slot_platform.connect(endpoint) as conn:
+                conn.sendall(b'{"op": "status"}\n')
+                self.assertIn(b'"holders"', conn.makefile("rb").readline())
+            stop = subprocess.run([sys.executable, SLOT, "stop"], env=env, capture_output=True, timeout=20)
+            self.assertEqual(stop.returncode, 0)
+            server.wait(timeout=10)
+            self.assertFalse(os.path.exists(endpoint), "the port file outlived its broker")
+        finally:
+            if server.poll() is None:
+                server.kill()
+                server.wait()
 
 
 if __name__ == "__main__":

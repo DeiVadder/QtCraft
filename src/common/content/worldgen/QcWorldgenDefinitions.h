@@ -7,9 +7,13 @@
 // Plain data structs grouped in one header because they are only meaningful together; block and
 // feature references are content names resolved by the generator.
 
-#include "common/content/worldgen/QcCoastalTowerDefinition.h"
-#include "common/content/worldgen/QcDungeonDefinition.h"
-#include "common/content/worldgen/QcMineshaftDefinition.h"
+#include "common/content/structures/QcCoastalTowerDefinition.h"
+#include "common/content/structures/QcDungeonDefinition.h"
+#include "common/content/structures/QcMineshaftDefinition.h"
+#include "common/content/structures/QcStrongholdDefinition.h"
+#include "common/content/worldgen/QcCaveBiomeDefinition.h"
+#include "common/content/worldgen/QcGeodeDefinition.h"
+#include "common/content/worldgen/QcLichenDefinition.h"
 #include "common/content/worldgen/QcVegetationDefinition.h"
 #include "common/core/QcWorldConstants.h"
 #include "common/world/QcAtmosphere.h"
@@ -84,6 +88,13 @@ struct QcBiomeDefinition
         temperature, humidity and ruggedness fit best (so a temperate rare biome never replaces a
         desert). */
     double rarity = 0.0;
+    /*! The first and last overworld generator version that knows the biome (\c {"firstVersion"},
+        \c {"lastVersion"}, decision E-1460; QcGeneratorVersion): another version leaves it out
+        of the climate's choice and of the heights, so a frozen version stays bit-identical when
+        the content gains or retires a biome. \c {lastVersion} 0: up to the current version.
+        \qcshared */
+    int firstVersion = 1;
+    int lastVersion = 0;
     /*! How far the biome reaches beyond the midpoint to its neighbours in climate space
         (decision E-824): subtracted from its squared climate distance, so its share grows while
         its borders stay straight and it keeps the same neighbours; 0 for an ordinary biome. */
@@ -121,8 +132,11 @@ struct QcBiomeDefinition
     /*! Patches of other blocks among \c {underwaterBlock} (gravel and clay in river beds,
         decision E-840); their shares add up to at most 1. */
     QList<QcBlockShare> underwaterPatches;
-    /*! Patches of other blocks among \c {surfaceBlock} on the land of a delta biome (mud and
-        grass on the islands, decision E-850); shares as above. Other biomes ignore them. */
+    /*! Patches of other blocks among \c {surfaceBlock}: on the land of a delta biome (mud and
+        grass on the islands, decision E-850), shares as above; on the land of other overworld
+        biomes in patches of \c {patchScale} blocks (gravel, calcite and packed ice of the
+        mountains, decision E-1462), each block where the patch noise lies in its share after the
+        shares before it, so a share after a gap draws winding bands. */
     QList<QcBlockShare> surfacePatches;
     /*! Surface block where land meets the sea, on river banks and on the sand banks of a delta
         (\c {"beach"}, default \c {surfaceBlock}). */
@@ -161,9 +175,17 @@ struct QcBiomeDefinition
         the filler. \qcshared */
     QString rockBlock;
     QString rockBandBlock;
-    /*! Biomes of the nether: the size in blocks of the patches of \c {surfacePatches}
-        (\c {"patchScale"}, decision E-1047); 0 chooses column by column. */
+    /*! The size in blocks of the patches of \c {surfacePatches} (\c {"patchScale"}): in the
+        nether (decision E-1047) 0 chooses column by column; on the land of the overworld
+        (decision E-1462) 0 takes 8 blocks. */
     double patchScale = 0.0;
+    /*! How many blocks deep the land patches of \c {surfacePatches} go, the surface block
+        included (\c {"patchDepth"}, 1 to 8; powder snow, decision E-1505); below them the soil
+        goes on as usual. */
+    int patchDepth = 1;
+    /*! The chance in [0, 1] that a tree of the biome with a nest block gets its bee nest
+        (\c {"beeNests"}, decision E-1282). */
+    double beeNests = 0.0;
     /*! The features the biome places, with their densities (\c {"features"}, at most 64). */
     QList<QcFeaturePlacement> features;
     /*! Grass and flowers (decision E-814): placed after the listed features, used by bone meal. */
@@ -171,6 +193,9 @@ struct QcBiomeDefinition
     /*! Fog, particles, ambience and music where a player stands in the biome (\c {"atmosphere"},
         decision E-1120). The server sends it to the player (QcMsg::Atmosphere). */
     QcBiomeAtmosphere atmosphere;
+    /*! A cave biome (\c {"cave"}, decision E-1495): under which columns and how deep it lies and
+        what it lays on its floors and ceilings; the climate never chooses it for a surface. */
+    QcCaveBiomeDefinition cave;
 };
 
 /*! \brief A terrain feature (a feature file of a pack): a tree, a column, a single plant or a
@@ -207,7 +232,8 @@ struct QcFeatureDefinition
     int maxHeight = 6;
     /*! Crown of trees (QcTreeShape::Crown): "round", "cone", "bush", the giant trees on a 2×2
         trunk "giant_cone" and "giant_round" (decision E-822), or the huge fungi "fungus_dome" and
-        "fungus_canopy" (decision E-1045). */
+        "fungus_canopy" (decision E-1045), the wide cherry tree "cherry" (decision E-1490) or the
+        bending "azalea" (decision E-1496). */
     QString shape = QStringLiteral("round");
     /*! Vines hung on the trunk and lowest leaves of trees (a block with the state \c {attach});
         empty for none. */
@@ -216,6 +242,15 @@ struct QcFeatureDefinition
         (\c {"hanging"}, a block growing downwards); empty for none. \qcshared */
     QString glowBlock;
     QString hangingBlock;
+    /*! Trees: the bee nest hung on the trunk of those the biome's \c {beeNests} chooses
+        (\c {"nest"}, a block with the state \c {facing}; decision E-1282); empty for none. */
+    QString nestBlock;
+    /*! Trees: leaves mixed into the crown, one in four (\c {"flowering"}, the flowering azalea
+        leaves, decision E-1496); empty for none. */
+    QString floweringLeavesBlock;
+    /*! Trees: the block a sapling grown into the tree leaves under its trunk (\c {"soil"}, the
+        rooted dirt of an azalea, decision E-1496); empty keeps the ground. */
+    QString soilBlock;
     /*! Columns in the nether: hangs from a roof instead of standing on a floor (\c {"fromRoof"},
         decision E-1046). */
     bool fromRoof = false;
@@ -272,12 +307,33 @@ struct QcOreDefinition
     /*! Whether a vein leaves out the cells next to air (\c {"hidden"}, decision E-1117): the ore
         is never seen from a cave, as ancient debris in the reference. */
     bool hidden = false;
+    /*! The share of a vein's cells next to air that it leaves out (\c {"discardOnAir"}, 0 to 1,
+        decision E-1488), as the reference's \c {discard_chance_on_air_exposure}; \c {hidden}
+        leaves out all of them. */
+    double discardOnAir = 0.0;
+    /*! A chunk gets the ore's veins only once in about this many chunks (\c {"rarity"}, 1 to
+        1000, decision E-1488), as the reference's \c {rarity_filter}; 1: every chunk. */
+    int rarity = 1;
     /*! The dimension whose generator places the ore (\c {"dimension"}, decision E-1030); empty for
         the overworld's terrain, which leaves out all others. */
     QString dimension;
     /*! Biomes a vein may lie in (the biome of the column where it starts); empty for all
         (decision E-453: infested stone only in the mountains). */
     QList<QString> biomes;
+    /*! The block a vein places where it meets the terrain's deepslate instead of \c {replaces}
+        (\c {"deepslateBlock"}, decision E-1481); empty: it leaves the deepslate alone. */
+    QString deepslateBlock;
+    /*! The height where veins start most often (\c {"peakY"}, decision E-1482): their starts
+        thin out linearly from it to \c {minY} and \c {maxY}, as the triangle distributions of the
+        reference; -1: evenly between them. */
+    int peakY = -1;
+    /*! The oldest and newest overworld generator versions that place the ore (\c {"firstVersion"},
+        \c {"lastVersion"}, decision E-1482); 0: no bound. \qcshared */
+    int firstVersion = 0;
+    int lastVersion = 0;
+
+    /*! Returns whether the overworld generator of \a version places the ore. */
+    bool placedIn(int version) const { return version >= firstVersion && (lastVersion == 0 || version <= lastVersion); }
 };
 
 /*! \brief Soft edges of cold biomes (decision E-858): the top water layer freezes by the
@@ -303,6 +359,30 @@ struct QcColdEdgeSettings
 
     /*! Largest accepted \c {groundBlend}. */
     static constexpr int maxGroundBlend = 8;
+};
+
+/*! \brief The deep rock layer of the terrain (\c {"deepslate"} in terrain.json, decision E-1480):
+    below \c {top} the terrain's stone turns into \c {block} more and more often, from \c {full}
+    down all of it. An empty \c {block} keeps the stone. \qcfields */
+struct QcDeepslateSettings
+{
+    QString block;
+    int top = 0;
+    int full = 0;
+};
+
+/*! \brief A kind of large ore vein (\c {"oreVeins"} in terrain.json, \c {"positive"} or
+    \c {"negative"}, decision E-1485): long ribbons where the vein toggle noise has that sign,
+    between \c {minY} and \c {maxY}, of \c {ore} (\c {deepslateOre} in the deep rock) with a few
+    \c {raw} blocks in \c {filler} rock. An empty \c {ore} makes none. \qcfields */
+struct QcOreVeinSettings
+{
+    QString ore;
+    QString deepslateOre;
+    QString raw;
+    QString filler;
+    int minY = 0;
+    int maxY = 0;
 };
 
 /*! \brief Settings of the terrain generator (worldgen/terrain.json): sea level, base blocks,
@@ -368,6 +448,19 @@ struct QcTerrainSettings
     QcMineshaftSettings mineshafts;
     /*! Towers on the coasts with a trapped chest at the top (decision E-605). */
     QcCoastalTowerSettings coastalTowers;
+    /*! Strongholds on eight rings around the origin, from generator version 4 on (decision
+        E-1170). */
+    QcStrongholdSettings strongholds;
     /*! Freezing by temperature and mixed ground at biome borders (decision E-858). */
     QcColdEdgeSettings coldEdges;
+    /*! The deep rock layer, from generator version 4 on (decision E-1480). */
+    QcDeepslateSettings deepslate;
+    /*! The large ore veins where the toggle noise is positive and negative, from generator
+        version 4 on (decision E-1485). \qcshared */
+    QcOreVeinSettings positiveVeins;
+    QcOreVeinSettings negativeVeins;
+    /*! The amethyst geodes, from generator version 4 on (decision E-1525). */
+    QcGeodeSettings geodes;
+    /*! The glow lichen of the caves, from generator version 4 on (decision E-1536). */
+    QcLichenSettings lichen;
 };

@@ -20,8 +20,11 @@ namespace QcEnchantmentParser {
 /*! Returns the effect named \a text ("efficiency", "unbreaking", …); none for an unknown name. */
 [[nodiscard]] std::optional<QcEnchantmentEffect> effectOf(const QString &text);
 
+/*! The longest item kind, a tag with its \c {#} included. */
+inline constexpr qsizetype maxKindLength = 64;
+
 /*! Returns whether \a kind is one of the item kinds an enchantment may name in \c {items}
-    (QcEnchanting::kindsOf). */
+    (QcEnchanting::kindsOf) or an item tag (\c {"#<tag>"}, at most maxKindLength characters). */
 [[nodiscard]] bool isItemKind(const QString &kind);
 
 } // namespace QcEnchantmentParser

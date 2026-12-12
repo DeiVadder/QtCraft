@@ -1,0 +1,26 @@
+{
+    "name": "deepslate_signal_ore",
+    "sound": "deepslate",
+    "hardness": 4.5,
+    "blastResistance": 3.0,
+    "tool": "pickaxe",
+    "toolLevel": 2,
+    "drops": [
+        {
+            "item": "signal_dust",
+            "count": 4,
+            "maxCount": 5,
+            "fortune": {
+                "uniform": 1
+            }
+        }
+    ],
+    "experience": [
+        1,
+        5
+    ],
+    "textures": {
+        "all": "deepslate_signal_ore"
+    },
+    "silkTouch": true
+}

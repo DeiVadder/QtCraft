@@ -153,6 +153,12 @@ struct QcGrowthDefinition
     double averageSeconds = 600.0;
     /*! Bone meal adds a few blocks at the end of the column (\c {"boneMeal"}, decision E-1044). */
     bool boneMeal = false;
+    /*! The block of a new tip (\c {"tip"}; empty: the block itself) and the variant a new tip is
+        instead with \c {tipVariantChance} (\c {"tipVariant"}: cave vines with glow berries,
+        decision E-1498; empty for none). \qcshared */
+    QString tip;
+    QString tipVariant;
+    double tipVariantChance = 0.0;
 
     /*! Returns whether the block grows in a column (\c {maxHeight} above 0). */
     bool grows() const { return maxHeight > 0; }

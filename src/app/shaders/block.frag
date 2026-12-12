@@ -301,6 +301,13 @@ Surface surfaceAt(vec2 uv, vec2 dx, vec2 dy, vec3 stepX, vec3 stepY, vec3 n, vec
     float lod = clamp(log2(max(footprint, 1.0)), 0.0, log2(max(cellPixels / 10.0, 1.0)));
     vec4 normalTexel = textureLod(normalMap, uv, lod);
     vec4 specularTexel = textureLod(specularMap, uv, lod);
+    // An animated face blends the maps into the next frame's as its colour (decision E-1425), so
+    // its light of its own changes as smoothly as the picture.
+    // The maps have the colour atlas's layout, so the next frame's cell is vNextTexCoord's.
+    if (vBlend > 0.0) {
+        normalTexel = mix(normalTexel, textureLod(normalMap, vNextTexCoord, lod), vBlend);
+        specularTexel = mix(specularTexel, textureLod(specularMap, vNextTexCoord, lod), vBlend);
+    }
 
     Surface surface;
     vec2 xy = (normalTexel.xy * 2.0 - 1.0) * shadow.material.z;

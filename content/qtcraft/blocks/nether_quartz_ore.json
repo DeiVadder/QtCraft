@@ -6,7 +6,8 @@
     "toolLevel": 1,
     "drops": [
         {
-            "item": "quartz"
+            "item": "quartz",
+            "fortune": "ore"
         }
     ],
     "experience": [
@@ -15,5 +16,6 @@
     ],
     "textures": {
         "all": "nether_quartz_ore"
-    }
+    },
+    "silkTouch": true
 }

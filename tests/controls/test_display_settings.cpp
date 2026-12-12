@@ -269,6 +269,53 @@ private slots:
         QVERIFY(display.frames().frameDue(&window));
         QVERIFY(!display.frames().frameDue(&window));
     }
+
+    // A benchmark run lifts the limit for its length (decision E-1315); the stored limits stay
+    // and apply again when it lets go.
+    void benchmarkLiftsTheLimitForItsLength()
+    {
+        const QcKeyControls keys;
+        QcDisplaySettings display(keys);
+        display.setFrameLimit(FrameLimit::Fps144);
+        display.setForeground(true);
+        QQuickWindow window;
+        display.showWindow(window);
+        QCOMPARE(display.activeFrameLimit(), 144);
+
+        QSignalSpy held(&display, &QcDisplaySettings::uncappedHeldChanged);
+        display.holdUncapped(true);
+        QVERIFY(display.uncappedHeld());
+        QCOMPARE(display.activeFrameLimit(), 0);
+        QCOMPARE(display.frameLimit(), FrameLimit::Fps144);
+        display.holdUncapped(true);
+        QCOMPARE(held.count(), 1);
+
+        display.holdUncapped(false);
+        QCOMPARE(display.activeFrameLimit(), 144);
+        // Nothing of the run was stored.
+        const QcDisplaySettings again(keys);
+        QCOMPARE(again.frameLimit(), FrameLimit::Fps144);
+    }
+
+    // --benchmark makes its window without VSync, the setting stays; without it the setting counts.
+    void benchmarkWindowWithoutVsync()
+    {
+        const QcKeyControls keys;
+        QcDisplaySettings display(keys);
+        QVERIFY(display.vsync());
+        QQuickWindow window;
+        display.makeWindowWithoutVsync();
+        display.showWindow(window);
+        QCOMPARE(window.requestedFormat().swapInterval(), 0);
+        QVERIFY(!display.vsyncInEffect());
+        QVERIFY(display.vsync());
+
+        QcDisplaySettings player(keys);
+        QQuickWindow playerWindow;
+        player.applyVsync(playerWindow);
+        QCOMPARE(playerWindow.requestedFormat().swapInterval(), 1);
+        QVERIFY(player.vsyncInEffect());
+    }
 };
 
 QTEST_MAIN(TestDisplaySettings)

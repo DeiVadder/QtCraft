@@ -46,6 +46,9 @@
             "maxCount": 4,
             "when": {
                 "age": "3"
+            },
+            "fortune": {
+                "uniform": 1
             }
         }
     ],

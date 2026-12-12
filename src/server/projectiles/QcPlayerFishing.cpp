@@ -3,7 +3,11 @@
 
 #include "server/projectiles/QcPlayerFishing.h"
 
+#include "common/content/items/QcItemDefinition.h"
+#include "common/content/registry/QcContentLoot.h"
+#include "common/content/registry/QcContentRegistry.h"
 #include "common/core/QcWeightedChoice.h"
+#include "common/enchanting/QcEnchanting.h"
 #include "common/physics/QcPhysics.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"
@@ -24,17 +28,6 @@ constexpr double dipDepth = 0.3;
 constexpr double catchFlightSeconds = 0.8;
 constexpr double catchLift = 0.6;
 
-int ticksOf(double seconds)
-{
-    return std::max(1, static_cast<int>(std::lround(seconds / QcPhysics::tickDuration)));
-}
-
-// A spectator has no body to fish with (decision E-730): a cast bobber goes.
-bool isPresent(const QcServerClient &client)
-{
-    return client.hasBody();
-}
-
 } // namespace
 
 QcPlayerFishing::QcPlayerFishing(QcServerState &state, QcServerSounds &sounds, QcServerInventory &inventory)
@@ -44,27 +37,33 @@ QcPlayerFishing::QcPlayerFishing(QcServerState &state, QcServerSounds &sounds, Q
 {
 }
 
-int QcPlayerFishing::waitTicks(const QcFishingDefinition &rod, bool raining, QRandomGenerator &random)
+int QcPlayerFishing::waitTicks(const QcFishingDefinition &rod, bool raining, QRandomGenerator &random, int lure)
 {
-    const double seconds = rod.minSeconds + random.generateDouble() * (rod.maxSeconds - rod.minSeconds);
-    return ticksOf(seconds * (raining ? rod.rainFactor : 1.0));
+    const double seconds = (rod.minSeconds + random.generateDouble() * (rod.maxSeconds - rod.minSeconds)) * (raining ? rod.rainFactor : 1.0);
+    if (lure <= 0) {
+        return QcPhysics::roundedTicks(seconds);
+    }
+    // Lure takes a fixed time off the wait, as in the reference (decision E-1255).
+    return QcPhysics::roundedTicks(std::max(QcEnchanting::lureShortestSeconds, seconds - QcEnchanting::lureSeconds * lure));
 }
 
-const QcFishingLoot *QcPlayerFishing::draw(const QcFishingDefinition &rod, QRandomGenerator &random)
+const QcFishingLoot *QcPlayerFishing::draw(const QcFishingDefinition &rod, QRandomGenerator &random, int luck)
 {
-    const int total = qcWeightTotal(rod.loot, &QcFishingLoot::weight);
+    const auto weightOf = [luck](const QcFishingLoot &entry) { return entry.weightAt(luck); };
+    const int total = qcWeightTotal(rod.loot, weightOf);
     if (total <= 0) {
         return nullptr;
     }
 
-    const auto chosen = qcWeightedFind(rod.loot, static_cast<int>(random.bounded(static_cast<quint32>(total))), &QcFishingLoot::weight);
-    return chosen != rod.loot.end() ? &*chosen : nullptr;
+    const int roll = static_cast<int>(random.bounded(static_cast<quint32>(total)));
+    const auto chosen = qcWeightedFind(rod.loot, roll, weightOf);
+    return chosen != rod.loot.cend() ? &*chosen : nullptr;
 }
 
 bool QcPlayerFishing::use(QcServerClient &client)
 {
     const QcItemDefinition *held = m_state.heldItem(client);
-    if (!isPresent(client) || !held || !held->fishing) {
+    if (!client.hasBody() || !held || !held->fishing) {
         return false;
     }
 
@@ -113,7 +112,8 @@ bool QcPlayerFishing::cast(QcServerClient &client, const QcFishingDefinition &ro
 void QcPlayerFishing::reel(QcServerClient &client, const QcFishingDefinition &rod)
 {
     const QcProjectile *bobber = bobberOf(client);
-    const QcFishingLoot *loot = bobber && client.fishing.biteTicks > 0 ? draw(rod, m_state.random()) : nullptr;
+    const int luck = QcEnchanting::levelOf(m_state.content(), client.inventory.selectedStack(), QcEnchantmentEffect::LuckOfTheSea);
+    const QcFishingLoot *loot = bobber && client.fishing.biteTicks > 0 ? draw(rod, m_state.random(), luck) : nullptr;
     if (loot) {
         land(client, *bobber, *loot);
         m_inventory.wearHeld(client);
@@ -123,11 +123,21 @@ void QcPlayerFishing::reel(QcServerClient &client, const QcFishingDefinition &ro
 
 void QcPlayerFishing::land(const QcServerClient &client, const QcProjectile &bobber, const QcFishingLoot &loot)
 {
-    const std::optional<QcItemId> item = m_state.content().itemId(loot.item);
-    if (!item) {
+    // An entry with a table catches one draw of it (decision E-1255): fish, junk or treasure.
+    if (!loot.table.isEmpty()) {
+        const QList<QcItemStack> caught = QcContentLoot::draw(m_state.content(), loot.table, m_state.random().generate64());
+        for (const QcItemStack &stack : caught) {
+            throwCatch(client, bobber, stack);
+        }
         return;
     }
+    if (const std::optional<QcItemId> item = m_state.content().itemId(loot.item)) {
+        throwCatch(client, bobber, {*item, loot.count, 0});
+    }
+}
 
+void QcPlayerFishing::throwCatch(const QcServerClient &client, const QcProjectile &bobber, const QcItemStack &stack)
+{
     // Thrown from just above the water (in it, the water's drag would hold it back) so that it comes
     // down at the player's feet after catchFlightSeconds, against gravity; the drag of items makes it
     // fall a little short, close enough to be picked up.
@@ -136,7 +146,7 @@ void QcPlayerFishing::land(const QcServerClient &client, const QcProjectile &bob
     const double t = catchFlightSeconds;
     const QcVec3 velocity{(to.x - from.x) / t, (to.y - from.y) / t + QcPhysics::gravity * t * 0.5, (to.z - from.z) / t};
     QcItemEntityManager::Drop drop;
-    drop.stack = {*item, loot.count, 0};
+    drop.stack = stack;
     drop.position = from;
     drop.velocity = velocity;
     drop.pickupDelay = 0.0;
@@ -151,7 +161,8 @@ void QcPlayerFishing::tick()
         }
 
         QcProjectile *bobber = bobberOf(*client);
-        const QcFishingDefinition *rod = isPresent(*client) ? rodOf(*client) : nullptr;
+        // A spectator has no body to fish with (decision E-730): a cast bobber goes.
+        const QcFishingDefinition *rod = client->hasBody() ? rodOf(*client) : nullptr;
         if (!bobber || !rod || !tickBobber(*client, *bobber, *rod)) {
             stop(*client);
         }
@@ -170,7 +181,16 @@ void QcPlayerFishing::removeStrays()
     for (const auto &client : m_state.clients()) {
         cast.insert(client->fishing.bobber);
     }
-    all.removeIf([&cast](const QcProjectile &projectile) { return projectile.transient && !cast.contains(projectile.id); });
+    // Only bobbers: other projectiles are transient too (a shade eye, decision E-1200).
+    QSet<QString> bobbers;
+    for (const QcItemDefinition &item : m_state.content().items()) {
+        if (item.fishing) {
+            bobbers.insert(item.fishing->bobber);
+        }
+    }
+    all.removeIf([&cast, &bobbers](const QcProjectile &projectile) {
+        return projectile.transient && bobbers.contains(projectile.type) && !cast.contains(projectile.id);
+    });
 }
 
 bool QcPlayerFishing::tickBobber(QcServerClient &client, QcProjectile &bobber, const QcFishingDefinition &rod)
@@ -196,7 +216,8 @@ bool QcPlayerFishing::tickBobber(QcServerClient &client, QcProjectile &bobber, c
     }
     if (fishing.waitTicks < 0) {
         const QcBlockPos at = QcPhysics::blockContaining(bobber.motion.position);
-        fishing.waitTicks = waitTicks(rod, rainsAt(at), m_state.random());
+        const int lure = QcEnchanting::levelOf(m_state.content(), client.inventory.selectedStack(), QcEnchantmentEffect::Lure);
+        fishing.waitTicks = waitTicks(rod, rainsAt(at), m_state.random(), lure);
     }
     if (--fishing.waitTicks <= 0) {
         bite(client, bobber, rod);
@@ -207,7 +228,7 @@ bool QcPlayerFishing::tickBobber(QcServerClient &client, QcProjectile &bobber, c
 void QcPlayerFishing::bite(QcServerClient &client, QcProjectile &bobber, const QcFishingDefinition &rod)
 {
     client.fishing.waitTicks = 0;
-    client.fishing.biteTicks = ticksOf(rod.biteSeconds);
+    client.fishing.biteTicks = QcPhysics::roundedTicks(rod.biteSeconds);
     bobber.motion.position.y -= dipDepth;
     bobber.motion.velocity = {};
     if (!rod.biteSound.isEmpty()) {

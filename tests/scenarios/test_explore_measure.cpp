@@ -4,6 +4,7 @@
 #include "fixtures/QcServerTestFixture.h"
 
 #include "common/core/QcTickPhase.h"
+#include "common/physics/QcPhysics.h"
 #include "fixtures/QcTestUtil.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
@@ -141,10 +142,10 @@ private slots:
         m_server->waitForStorage();
 
         // The server keeps up: the chunks around the player are there at the end of the flight.
-        for (int i = 0; i < 400 && !m_server->world().chunk(QcChunkStreaming::chunkOf(m_client->motion.position)); ++i) {
+        for (int i = 0; i < 400 && !m_server->world().chunk(QcPhysics::chunkContaining(m_client->motion.position)); ++i) {
             ticks.push_back(timedTick(static_cast<int>(ticks.size())));
         }
-        QVERIFY(m_server->world().chunk(QcChunkStreaming::chunkOf(m_client->motion.position)));
+        QVERIFY(m_server->world().chunk(QcPhysics::chunkContaining(m_client->motion.position)));
         const qsizetype square = static_cast<qsizetype>(2 * m_viewDistance + 3) * static_cast<qsizetype>(2 * m_viewDistance + 3);
         QVERIFY2(mostLoaded <= 2 * square, qPrintable(QString::number(mostLoaded)));
 

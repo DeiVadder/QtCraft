@@ -6,10 +6,15 @@
     "toolLevel": 2,
     "drops": [
         {
-            "item": "raw_iron"
+            "item": "raw_iron",
+            "fortune": "ore"
         }
     ],
     "textures": {
         "all": "iron_ore"
-    }
+    },
+    "silkTouch": true,
+    "tags": [
+        "snaps_goat_horn"
+    ]
 }

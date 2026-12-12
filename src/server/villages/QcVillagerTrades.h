@@ -4,7 +4,8 @@
 #pragma once
 
 #include "common/content/villages/QcTradeDefinitions.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/inventory/QcItemStack.h"
+#include "server/villages/QcTradeBooks.h"
 #include "server/villages/QcVillager.h"
 
 #include <QHash>
@@ -16,7 +17,8 @@ class QcContentRegistry;
 struct QcVillagerSettings;
 
 /*! \brief The offers of the villagers (decision E-414): the offers of each profession from the
-    trade sets of the content (QcTradeSet; offers naming an unknown item are left out with a
+    trade sets of the content (QcTradeSet; offers naming an unknown item, and enchanted books
+    without a tradeable enchantment or with a result that stores none, are left out with a
     warning), which of them a villager has, their price, the villager's experience and level, and
     restocking.
 
@@ -25,7 +27,8 @@ struct QcVillagerSettings;
 
     A villager has, for each level it reached, up to QcTradingSettings::offersPerLevel offers of
     that level: those of its record that still exist, the free places drawn from its profession's
-    other offers of the level by a stable hash of its look, the level and the offer's id. So it
+    other offers of the level by a stable hash of its look (with its offer generation,
+    QcVillagerRecord::offerGeneration, decision E-1469), the level and the offer's id. So it
     keeps them for good (also when a mod adds or removes offers), two villagers of a profession
     can differ, and the draw is the same on every Qt version. Its record keeps the uses and
     demand of each by the offer's id (QcVillagerRecord::offers). */
@@ -53,10 +56,18 @@ public:
     /*! Returns the trading settings of the species. */
     const QcTradingSettings &settings() const { return m_settings; }
     /*! Returns all offers of \a profession, by level and then in the order of the content. */
-    QList<Offer> offersOfProfession(const QString &profession) const { return m_offers.value(profession); }
+    QList<Offer> offersOfProfession(const QString &profession) const { return catalog().value(profession); }
     /*! Returns the offers of \a villager by its profession, level and look, those of level 1
         first. */
     QList<const Offer *> offersOf(const QcVillagerRecord &villager) const;
+    /*! Returns \a offer as \a villager makes it: unchanged, or for an enchanted book
+        (QcTradeOffer::enchant) with the book drawn by the villager's look (with its offer
+        generation) and the offer's id
+        (QcTradeBooks), its price as the first cost and a fifth of it as demand. So each librarian
+        keeps its books, and two librarians can sell different ones. */
+    Offer offerFor(const Offer &offer, const QcVillagerRecord &villager) const;
+    /*! Returns the enchanted books librarians sell. */
+    const QcTradeBooks &books() const { return m_books; }
     /*! Aligns the saved state of \a villager with offersOf: known ids keep their uses and demand,
         new offers start fresh, others are dropped. */
     void sync(QcVillagerRecord &villager) const;
@@ -77,10 +88,13 @@ public:
     bool restock(QcVillagerRecord &villager, double worldTime) const;
 
 private:
+    // Profession -> its offers, by level.
+    const QHash<QString, QList<Offer>> &catalog() const { return m_offers; }
     // The offers of `level` from its `pool` (the profession's offers of the level) the villager has.
     QList<const Offer *> drawn(const QcVillagerRecord &villager, int level, const QList<const Offer *> &pool) const;
 
     QcTradingSettings m_settings;
+    QcTradeBooks m_books;
     // Profession -> its own offers per level.
     QHash<QString, int> m_offersPerLevel;
     QHash<QString, QList<Offer>> m_offers;

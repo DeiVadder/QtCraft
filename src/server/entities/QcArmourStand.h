@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/gameplay/QcEquipment.h"
 #include "common/gameplay/QcStandPose.h"
+#include "common/inventory/QcEquipment.h"
 #include "server/entities/QcEntity.h"
 
 #include <QString>

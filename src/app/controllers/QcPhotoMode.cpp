@@ -45,6 +45,17 @@ void QcPhotoMode::showHud()
     }
 }
 
+void QcPhotoMode::holdHudHidden(bool hidden)
+{
+    // Already so: nothing changes.
+    if (hidden == hudHidden()) {
+        return;
+    }
+    setHudHidden(hidden);
+    emit hudHiddenChanged();
+    emit handHiddenChanged();
+}
+
 QcResult<QString> QcPhotoMode::takeScreenshot()
 {
     const QString folder = directory();

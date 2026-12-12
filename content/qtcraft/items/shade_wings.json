@@ -1,0 +1,13 @@
+{
+    "name": "shade_wings",
+    "texture": "shade_wings",
+    "maxStack": 1,
+    "durability": 432,
+    "repairWith": "qtcraft:void_membrane",
+    "glider": "shade_wing",
+    "armour": {
+        "slot": "chest",
+        "points": 0
+    },
+    "dispense": "equip"
+}

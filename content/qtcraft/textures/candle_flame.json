@@ -1,0 +1,12 @@
+{
+    "name": "candle_flame",
+    "pattern": "noise",
+    "primary": "#ffd060",
+    "secondary": "#fff4c0",
+    "variation": 0.1,
+    "seed": 15382,
+    "hd": {
+        "pattern": "soft_flame",
+        "secondary": "#e08a30"
+    }
+}

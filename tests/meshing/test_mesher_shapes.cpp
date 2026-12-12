@@ -7,6 +7,7 @@
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/world/QcLightPassage.h"
 #include "common/world/QcLightVolume.h"
+#include "fixtures/QcTestUtil.h"
 #include "fixtures/QcWorldMesh.h"
 
 #include <QJsonDocument>
@@ -20,11 +21,6 @@
 using namespace Qt::StringLiterals;
 
 namespace {
-
-QJsonObject json(const char *text)
-{
-    return QJsonDocument::fromJson(QByteArray(text)).object();
-}
 
 struct Fixture
 {
@@ -41,7 +37,7 @@ struct Fixture
                      {"when":{"east":true},"boxes":[[0.625,0.375,0.4375,1,0.5625,0.5625]]},
                      {"when":{"west":true},"boxes":[[0,0.375,0.4375,0.375,0.5625,0.5625]]}]})",
                  R"({"name":"torch","boxes":[[0.4375,0,0.4375,0.5625,0.625,0.5625]],"uv":"box"})"}) {
-            QVERIFY(content.registerShape(*QcContentParser::parseShape(json(shape), u"t"_s)).has_value());
+            QVERIFY(content.registerShape(*QcContentParser::parseShape(QcTestUtil::json(shape), u"t"_s)).has_value());
         }
 
         for (const char *block : {
@@ -50,7 +46,7 @@ struct Fixture
                  R"({"name":"slab","shape":"slab","states":{"type":["bottom","top","double"]},"textures":{"all":"stone"}})",
                  R"({"name":"fence","shape":"fence","lightOpacity":0,"states":{"east":[false,true],"west":[false,true]},"textures":{"all":"stone"}})",
                  R"({"name":"torch","shape":"torch","solid":false,"render":"cutout","light":14,"lightOpacity":0,"textures":{"all":"stone"}})"}) {
-            const auto parsed = QcContentParser::parseBlock(json(block), u"t"_s);
+            const auto parsed = QcContentParser::parseBlock(QcTestUtil::json(block), u"t"_s);
             if (!parsed || !content.registerBlock(*parsed)) {
                 // Builds content for a member initialiser, outside any test case; no case can run without it.
                 qFatal("cannot register %s", block);

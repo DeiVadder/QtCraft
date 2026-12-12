@@ -67,25 +67,30 @@ private slots:
         // Three indices: two bytes each, so the next list starts after two bytes of padding.
         mesh.waterVertices = vertices(3, 100.0f);
         mesh.waterIndices = {2, 1, 0};
+        mesh.portalVertices = vertices(3, 150.0f);
+        mesh.portalIndices = {0, 1, 2};
         mesh.undersideVertices = vertices(4, 200.0f);
         mesh.undersideIndices = {3, 2, 1, 3, 1, 0};
 
         const QcPackedMesh packed = QcPackedMesh::pack(mesh);
         const QcPackedMesh::Place &opaque = packed.place(QcPackedMesh::List::Opaque);
         const QcPackedMesh::Place &water = packed.place(QcPackedMesh::List::Water);
+        const QcPackedMesh::Place &portal = packed.place(QcPackedMesh::List::Portal);
         const QcPackedMesh::Place &underside = packed.place(QcPackedMesh::List::Underside);
         QCOMPARE(packed.place(QcPackedMesh::List::Cutout).indexCount, 0u);
         QCOMPARE(packed.place(QcPackedMesh::List::Translucent).indexCount, 0u);
 
         QCOMPARE(opaque.vertexOffset, 0u);
         QCOMPARE(water.vertexOffset, 4u * quint32(sizeof(QcBlockVertex)));
-        QCOMPARE(underside.vertexOffset, 7u * quint32(sizeof(QcBlockVertex)));
-        QCOMPARE(packed.vertices.size(), 11 * qsizetype(sizeof(QcBlockVertex)));
+        QCOMPARE(portal.vertexOffset, 7u * quint32(sizeof(QcBlockVertex)));
+        QCOMPARE(underside.vertexOffset, 10u * quint32(sizeof(QcBlockVertex)));
+        QCOMPARE(packed.vertices.size(), 14 * qsizetype(sizeof(QcBlockVertex)));
 
         QCOMPARE(opaque.indexOffset, 0u);
         QCOMPARE(water.indexOffset, 12u);
-        QCOMPARE(underside.indexOffset, 20u);
-        QCOMPARE(packed.indices.size(), 32);
+        QCOMPARE(portal.indexOffset, 20u);
+        QCOMPARE(underside.indexOffset, 28u);
+        QCOMPARE(packed.indices.size(), 40);
         QCOMPARE(water.indexCount, 3u);
         QVERIFY(water.shortIndices);
     }

@@ -1,0 +1,12 @@
+{
+    "name": "sweeping_edge",
+    "effect": "sweeping_edge",
+    "maxLevel": 3,
+    "weight": 2,
+    "items": [
+        "weapon"
+    ],
+    "minPower": 5,
+    "powerPerLevel": 9,
+    "powerSpread": 15
+}

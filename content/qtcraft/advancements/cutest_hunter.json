@@ -1,0 +1,15 @@
+{
+    "name": "cutest_hunter",
+    "parent": "breeding",
+    "icon": "axolotl_bucket",
+    "frame": "task",
+    "handbook": "chapter:lush_caves",
+    "criteria": {
+        "caught": {
+            "trigger": "item_obtained",
+            "conditions": {
+                "item": "axolotl_bucket"
+            }
+        }
+    }
+}

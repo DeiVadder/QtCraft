@@ -1,0 +1,75 @@
+{
+    "name": "end_city_tower_base",
+    "palette": {
+        ".": "air",
+        "G": "magenta_stained_glass",
+        "I": "purpur_pillar[axis=y]",
+        "L": "ladder[attach=east]",
+        "P": "purpur_block"
+    },
+    "layers": [
+        [
+            "IP...PI",
+            "P.....P",
+            ".......",
+            ".......",
+            ".......",
+            "P....LP",
+            "IP...PI"
+        ],
+        [
+            "IP...PI",
+            "P.....P",
+            ".......",
+            ".......",
+            ".......",
+            "P....LP",
+            "IP...PI"
+        ],
+        [
+            "IPPPPPI",
+            "P.....P",
+            "P.....P",
+            "P.....P",
+            "P.....P",
+            "P....LP",
+            "IPPPPPI"
+        ],
+        [
+            "IPPPPPI",
+            "P.....P",
+            "P.....P",
+            "P.....P",
+            "P.....P",
+            "P....LP",
+            "IPPPPPI"
+        ],
+        [
+            "IPPGPPI",
+            "P.....P",
+            "P.....P",
+            "G.....G",
+            "P.....P",
+            "P....LP",
+            "IPPGPPI"
+        ],
+        [
+            "IPPPPPI",
+            "P.....P",
+            "P.....P",
+            "P.....P",
+            "P.....P",
+            "P....LP",
+            "IPPPPPI"
+        ],
+        [
+            "IPPPPPI",
+            "P.....P",
+            "P.....P",
+            "P.....P",
+            "P.....P",
+            "P....LP",
+            "IPPPPPI"
+        ]
+    ]
+}

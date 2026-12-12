@@ -1,0 +1,8 @@
+{
+    "name": "purpur",
+    "block": "purpur_block",
+    "kind": "stone",
+    "exclude": [
+        "wall"
+    ]
+}

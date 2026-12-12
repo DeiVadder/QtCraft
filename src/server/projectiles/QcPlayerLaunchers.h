@@ -23,7 +23,9 @@ struct QcServerClient;
     release in ticks; the release shoots the first ammunition of the inventory the launcher takes
     (decision E-427; in creative mode, when the inventory has none, creativeProjectile, and
     nothing is used) at the launcher's speed times the power of the draw. A shot uses one item of
-    ammunition and wears the launcher by one, except in creative mode. Without ammunition a draw
+    ammunition and wears the launcher by one, except in creative mode; the launcher's enchantments
+    (QcBowEnchanting, decision E-1475) raise its damage and push, set it alight or keep the
+    ammunition. Without ammunition a draw
     does not begin outside creative mode. A draw lets go without a shot when the client cancels
     it, the selected hotbar slot changes (also to another launcher), the selected item is no
     launcher any more, the player dies or the power stays below the launcher's minPower. A draw

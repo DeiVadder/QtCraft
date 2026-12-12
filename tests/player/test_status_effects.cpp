@@ -8,7 +8,7 @@
 #include "server/gameplay/QcServerEffects.h"
 #include "server/gameplay/QcServerInteraction.h"
 #include "server/projectiles/QcHitEffects.h"
-#include "server/storage/QcEntityCodec.h"
+#include "server/records/QcEntityCodec.h"
 #include "server/storage/QcPlayerStorage.h"
 
 using namespace Qt::StringLiterals;

@@ -4,7 +4,7 @@
 #pragma once
 
 #include "app/controllers/QcWorldLibraryController.h"
-#include "common/content/worldgen/QcDimensionDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/gameplay/QcGameMode.h"
 #include "common/world/QcGeneratorVersion.h"
 

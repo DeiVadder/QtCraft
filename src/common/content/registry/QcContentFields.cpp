@@ -36,9 +36,14 @@ QString localPart(const QString &qualifiedName)
     return qualifiedName.mid(qualifiedName.indexOf(u':') + 1);
 }
 
+QString namespaceOf(const QString &qualifiedName)
+{
+    return qualifiedName.left(qualifiedName.indexOf(u':'));
+}
+
 QString translationKey(const QString &prefix, const QString &qualifiedName)
 {
-    return u"%1.%2.%3"_s.arg(prefix, qualifiedName.left(qualifiedName.indexOf(u':')), localPart(qualifiedName).replace(u'/', u'.'));
+    return u"%1.%2.%3"_s.arg(prefix, namespaceOf(qualifiedName), localPart(qualifiedName).replace(u'/', u'.'));
 }
 
 QString qualifyIngredient(const QString &text, const QString &packNamespace)

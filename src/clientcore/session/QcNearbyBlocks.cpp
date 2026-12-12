@@ -3,8 +3,9 @@
 
 #include "clientcore/session/QcNearbyBlocks.h"
 
+#include "common/physics/QcPhysics.h"
+
 #include <algorithm>
-#include <cmath>
 
 QcNearbyBlocks::QcNearbyBlocks(Reach reach, Sort sort)
     : m_reach(reach)
@@ -61,7 +62,7 @@ QList<QcBlockPos> QcNearbyBlocks::inSection(const QcChunkSection &section, QcBlo
 QList<QcBlockPos> QcNearbyBlocks::scan(const QcClientWorld &world, const QcVec3 &eye) const
 {
     const int radius = m_reach.radius;
-    const QcBlockPos centre{static_cast<int>(std::floor(eye.x)), static_cast<int>(std::floor(eye.y)), static_cast<int>(std::floor(eye.z))};
+    const QcBlockPos centre = QcPhysics::blockContaining(eye);
     const int lowest = std::max(0, (centre.y - radius) / QcWorld::sectionHeight);
     const int highest = std::min(QcWorld::sectionCount - 1, (centre.y + radius) / QcWorld::sectionHeight);
     QList<QcBlockPos> found;

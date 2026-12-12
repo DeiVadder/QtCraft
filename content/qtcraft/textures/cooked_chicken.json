@@ -1,8 +1,8 @@
 {
     "name": "cooked_chicken",
-    "pattern": "lump",
-    "primary": "#c88848",
-    "secondary": "#e8b878",
+    "pattern": "drumstick",
+    "primary": "#c07a3a",
+    "secondary": "#f0e4cc",
     "variation": 0.1,
     "seed": 5507
 }

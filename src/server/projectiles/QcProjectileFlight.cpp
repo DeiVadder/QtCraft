@@ -8,6 +8,7 @@
 
 #include <QtMath>
 
+#include <algorithm>
 #include <cmath>
 #include <optional>
 
@@ -20,7 +21,7 @@ bool nearSegment(const QcAabb &box, const QcAabb &swept)
 }
 
 // The body the segment meets first, closer than `limit`; its distance along the segment.
-std::optional<std::pair<double, quint32>> firstBody(const QcProjectile &projectile, const QList<QcProjectileFlight::Body> &bodies,
+std::optional<std::pair<double, QcProjectileFlight::Body>> firstBody(const QcProjectile &projectile, const QList<QcProjectileFlight::Body> &bodies,
                                                     const QcVec3 &direction, double limit, double grow)
 {
     const QcVec3 from = projectile.motion.position;
@@ -28,9 +29,9 @@ std::optional<std::pair<double, quint32>> firstBody(const QcProjectile &projecti
     const QcVec3 margin{grow, grow, grow};
     const bool shooterImmune = projectile.age < QcProjectileFlight::shooterGraceSeconds;
 
-    std::optional<std::pair<double, quint32>> first;
+    std::optional<std::pair<double, QcProjectileFlight::Body>> first;
     for (const QcProjectileFlight::Body &body : bodies) {
-        if (shooterImmune && body.id == projectile.shooter) {
+        if ((shooterImmune || body.part >= 0) && body.id == projectile.shooter) {
             continue;
         }
 
@@ -41,7 +42,7 @@ std::optional<std::pair<double, quint32>> firstBody(const QcProjectile &projecti
 
         const std::optional<double> distance = QcRaycast::intersectBox(from, direction, box, limit);
         if (distance && (!first || *distance < first->first)) {
-            first = std::pair{*distance, body.id};
+            first = std::pair{*distance, body};
         }
     }
     return first;
@@ -110,11 +111,12 @@ void turnAlong(QcProjectile &projectile)
 namespace {
 
 // A step that ends the flight's motion this tick without a block hit: `outcome`, and the body hit.
-Step ended(Outcome outcome, quint32 body = 0)
+Step ended(Outcome outcome, const Body &body = {})
 {
     Step step;
     step.outcome = outcome;
-    step.body = body;
+    step.body = body.id;
+    step.part = body.part;
     return step;
 }
 
@@ -169,11 +171,30 @@ Step step(const QcBlockAccess &world, QcProjectile &projectile, const QcProjecti
         // The centre stops so far before the block that the tip reaches stickDepth into it.
         const double back = std::max(0.0, definition.size * 0.5 - stickDepth);
         motion.position = block->point - direction * back;
-        return {Outcome::HitBlock, 0, block->block, block->face, block->point};
+        return {Outcome::HitBlock, 0, -1, block->block, block->face, block->point};
     }
 
     motion.position = end;
     return {};
+}
+
+QcVec3 homedVelocity(const QcProjectile &projectile, const QcProjectileDefinition &definition, const QList<Body> &bodies, double dt)
+{
+    const auto target = std::ranges::find(bodies, projectile.homingTarget, &Body::id);
+    const QcVec3 velocity = projectile.motion.velocity;
+    if (target == bodies.end()) {
+        return velocity;
+    }
+    const QcVec3 towards = (target->box.min + target->box.max) * 0.5 - projectile.motion.position;
+    if (towards.length() < 1e-6) {
+        return velocity;
+    }
+    // The same speed, turned a share of the way towards the target per 1/20 s, as the reference's
+    // bullet eases towards its aim.
+    const QcVec3 wanted = towards.normalized() * velocity.length();
+    const double share = 1.0 - std::pow(1.0 - definition.homing, dt * QcPhysics::tickRate);
+    const QcVec3 turned = velocity + (wanted - velocity) * share;
+    return turned.length() < 1e-9 ? wanted : turned.normalized() * velocity.length();
 }
 
 double damageAt(const QcProjectileDefinition &definition, double speed, double factor)

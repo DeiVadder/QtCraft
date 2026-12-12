@@ -5,6 +5,7 @@
 
 #include "app/debug/QcAppLogging.h"
 #include "app/rendering/QcWorldRenderer.h"
+#include "clientcore/entitymeshes/QcGlint.h"
 #include "clientcore/light/QcWaterLook.h"
 #include "clientcore/materials/QcMaterialAtlas.h"
 
@@ -97,6 +98,7 @@ void QcWorldView::setAnimationTime(double ticks)
     const double time = std::fmod(std::max(0.0, m_fixedAnimationTicks.value_or(ticks)), static_cast<double>(m_animationCycleTicks));
     m_frame.animationTicks = static_cast<float>(time);
     m_frame.waterSeconds = QcWaterLook::waveSeconds(m_fixedAnimationTicks.value_or(ticks));
+    m_frame.glintSeconds = QcGlint::seconds(m_fixedAnimationTicks.value_or(ticks));
 }
 
 void QcWorldView::submitMesh(quint64 key, std::shared_ptr<const QcChunkMesh> mesh)

@@ -84,8 +84,8 @@
 <context>
     <name>GeneratorUpgradeDialog</name>
     <message numerus="yes">
-        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="100"/>
-        <location filename="../src/app/qml/menus/GeneratorUpgradeDialog.qml" line="101"/>
+        <location filename="../src/app/qml/worlds/GeneratorUpgradeDialog.qml" line="90"/>
+        <location filename="../src/app/qml/worlds/GeneratorUpgradeDialog.qml" line="91"/>
         <source>%n chunk(s)</source>
         <translation>
             <numerusform>%n chunk</numerusform>
@@ -96,7 +96,7 @@
 <context>
     <name>GraphicsPage</name>
     <message numerus="yes">
-        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="133"/>
+        <location filename="../src/app/qml/settings/GraphicsPage.qml" line="131"/>
         <source>%n chunk(s)</source>
         <translation>
             <numerusform>%n chunk</numerusform>
@@ -177,7 +177,7 @@
 <context>
     <name>QcInventoryModel</name>
     <message numerus="yes">
-        <location filename="../src/app/models/QcInventoryModel.cpp" line="183"/>
+        <location filename="../src/app/models/QcInventoryModel.cpp" line="209"/>
         <source>and %n more</source>
         <translation>
             <numerusform>and %n more</numerusform>
@@ -188,7 +188,7 @@
 <context>
     <name>QcServerMessages</name>
     <message numerus="yes">
-        <location filename="../src/server/advancements/QcServerAdvancements.cpp" line="173"/>
+        <location filename="../src/server/advancements/QcServerAdvancements.cpp" line="177"/>
         <source>%1 has made %n more advancements</source>
         <translation>
             <numerusform>%1 has made %n more advancement</numerusform>

@@ -11,9 +11,6 @@
 
 namespace QcSpectatorRules {
 
-namespace {
-
-// The requests of a player who acts on the world or the inventory.
 bool acts(const QcMessage &message)
 {
     if (const auto *draw = std::get_if<QcMsg::DrawLauncher>(&message)) {
@@ -29,10 +26,9 @@ bool acts(const QcMessage &message)
            || std::holds_alternative<QcMsg::PickBlock>(message) || std::holds_alternative<QcMsg::EditSign>(message)
            || std::holds_alternative<QcMsg::SelectStonecutterRecipe>(message) || std::holds_alternative<QcMsg::ChooseEnchantment>(message)
            || std::holds_alternative<QcMsg::RenameAnvil>(message) || std::holds_alternative<QcMsg::ForgeAnvil>(message)
-           || std::holds_alternative<QcMsg::ForgeSmithing>(message) || std::holds_alternative<QcMsg::ChooseBeaconEffects>(message);
+           || std::holds_alternative<QcMsg::ForgeSmithing>(message) || std::holds_alternative<QcMsg::ChooseBeaconEffects>(message)
+           || std::holds_alternative<QcMsg::GrindItem>(message) || std::holds_alternative<QcMsg::SwingArm>(message);
 }
-
-} // namespace
 
 bool allows(const QcServerClient &client, const QcMessage &message)
 {

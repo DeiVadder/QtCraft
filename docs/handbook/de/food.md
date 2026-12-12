@@ -2,7 +2,7 @@
 
 [Zurück zum Inhalt](index.md)
 
-**QtCraft:** [Apfel](#item-qtcraft-apple) · [Brot](#item-qtcraft-bread) · [Gebratener Kabeljau](#item-qtcraft-cooked_cod) · [Gebratener Lachs](#item-qtcraft-cooked_salmon) · [Gebratenes Hammelfleisch](#item-qtcraft-cooked_mutton) · [Gebratenes Hühnchen](#item-qtcraft-cooked_chicken) · [Gebratenes Schweinefleisch](#item-qtcraft-cooked_porkchop) · [Goldene Karotte](#item-qtcraft-golden_carrot) · [Karotte](#item-qtcraft-carrot) · [Kartoffel](#item-qtcraft-potato) · [Kürbiskuchen](#item-qtcraft-pumpkin_pie) · [Melonenscheibe](#item-qtcraft-melon_slice) · [Ofenkartoffel](#item-qtcraft-baked_potato) · [Pilzsuppe](#item-qtcraft-mushroom_stew) · [Roher Kabeljau](#item-qtcraft-raw_cod) · [Roher Lachs](#item-qtcraft-raw_salmon) · [Rohes Hammelfleisch](#item-qtcraft-raw_mutton) · [Rohes Hühnchen](#item-qtcraft-raw_chicken) · [Rohes Rindfleisch](#item-qtcraft-raw_beef) · [Rohes Schweinefleisch](#item-qtcraft-raw_porkchop) · [Steak](#item-qtcraft-cooked_beef) · [Verrottetes Fleisch](#item-qtcraft-rotten_flesh)
+**QtCraft:** [Apfel](#item-qtcraft-apple) · [Brot](#item-qtcraft-bread) · [Chorusfrucht](#item-qtcraft-chorus_fruit) · [Gebratener Kabeljau](#item-qtcraft-cooked_cod) · [Gebratener Lachs](#item-qtcraft-cooked_salmon) · [Gebratenes Hammelfleisch](#item-qtcraft-cooked_mutton) · [Gebratenes Hühnchen](#item-qtcraft-cooked_chicken) · [Gebratenes Schweinefleisch](#item-qtcraft-cooked_porkchop) · [Goldene Karotte](#item-qtcraft-golden_carrot) · [Honigflasche](#item-qtcraft-honey_bottle) · [Karotte](#item-qtcraft-carrot) · [Kartoffel](#item-qtcraft-potato) · [Kürbiskuchen](#item-qtcraft-pumpkin_pie) · [Leuchtbeeren](#item-qtcraft-glow_berries) · [Melonenscheibe](#item-qtcraft-melon_slice) · [Ofenkartoffel](#item-qtcraft-baked_potato) · [Pilzsuppe](#item-qtcraft-mushroom_stew) · [Roher Kabeljau](#item-qtcraft-raw_cod) · [Roher Lachs](#item-qtcraft-raw_salmon) · [Rohes Hammelfleisch](#item-qtcraft-raw_mutton) · [Rohes Hühnchen](#item-qtcraft-raw_chicken) · [Rohes Rindfleisch](#item-qtcraft-raw_beef) · [Rohes Schweinefleisch](#item-qtcraft-raw_porkchop) · [Steak](#item-qtcraft-cooked_beef) · [Verrottetes Fleisch](#item-qtcraft-rotten_flesh)
 
 ## QtCraft
 
@@ -18,7 +18,7 @@ Eichenlaub lässt hin und wieder einen fallen.
 
 **Droppt aus**
 
-[Eichenlaub](blocks.md#block-qtcraft-oak_leaves) (2 %)
+[Eichenlaub](blocks.md#block-qtcraft-oak_leaves) (0,5 %)
 
 ### <a id="item-qtcraft-bread"></a>Brot
 
@@ -37,6 +37,32 @@ Aus drei Weizen gebacken; eine gute Mahlzeit.
 | 1 | 2 | 3 | → |
 |---|---|---|---|
 | [Weizen](items.md#item-qtcraft-wheat) | [Weizen](items.md#item-qtcraft-wheat) | [Weizen](items.md#item-qtcraft-wheat) | [Brot](#item-qtcraft-bread) |
+
+### <a id="item-qtcraft-chorus_fruit"></a>Chorusfrucht
+
+Die Frucht der Choruspflanze. Du kannst sie auch satt essen; sie gibt vier Hungerpunkte und teleportiert dich an einen zufälligen Ort im Umkreis von acht Blöcken, an dem du stehen kannst, mit sechzehn Versuchen. Danach wartet sie eine Sekunde, bis du die nächste essen kannst. Geschmolzen platzt sie auf.
+
+| | |
+|---|---|
+| ID | `qtcraft:chorus_fruit` |
+| Stapelgröße | 64 |
+| Nahrung | 4 Nahrungspunkte |
+
+**Wird im Ofen zu**
+
+*Ofen: 10 s pro Stück, braucht Brennstoff*
+
+| 1 | → |
+|---|---|
+| [Chorusfrucht](#item-qtcraft-chorus_fruit) | [Geplatzte Chorusfrucht](items.md#item-qtcraft-popped_chorus_fruit) |
+
+[Ofen](blocks.md#block-qtcraft-furnace)
+
+[Brennstoffe](tables.md#table-fuels)
+
+**Droppt aus**
+
+[Choruspflanze](blocks.md#block-qtcraft-chorus_plant) (50 %)
 
 ### <a id="item-qtcraft-cooked_cod"></a>Gebratener Kabeljau
 
@@ -168,6 +194,30 @@ Eine Karotte in acht Goldnuggets. Sie macht gut satt und ist die Zutat für Trä
 | [Goldnugget](items.md#item-qtcraft-gold_nugget) | [Karotte](#item-qtcraft-carrot) | [Goldnugget](items.md#item-qtcraft-gold_nugget) |  |
 | [Goldnugget](items.md#item-qtcraft-gold_nugget) | [Goldnugget](items.md#item-qtcraft-gold_nugget) | [Goldnugget](items.md#item-qtcraft-gold_nugget) |  |
 
+### <a id="item-qtcraft-honey_bottle"></a>Honigflasche
+
+Honig aus einem vollen Stock, mit einer Glasflasche genommen. Er stillt Hunger und heilt Gift; die Flasche bleibt.
+
+| | |
+|---|---|
+| ID | `qtcraft:honey_bottle` |
+| Stapelgröße | 16 |
+| Nahrung | 6 Nahrungspunkte |
+| Danach | [Glasflasche](items.md#item-qtcraft-glass_bottle) |
+
+**Herstellung**
+
+*Werkbank (3 × 3), beliebige Anordnung*
+
+| 1 | 2 | 3 | → |
+|---|---|---|---|
+| [Honigblock](blocks.md#block-qtcraft-honey_block) | [Glasflasche](items.md#item-qtcraft-glass_bottle) | [Glasflasche](items.md#item-qtcraft-glass_bottle) | 4 × [Honigflasche](#item-qtcraft-honey_bottle) |
+| [Glasflasche](items.md#item-qtcraft-glass_bottle) | [Glasflasche](items.md#item-qtcraft-glass_bottle) | · |  |
+
+**Wird verwendet für**
+
+[Honigblock](blocks.md#block-qtcraft-honey_block), [Zucker](items.md#item-qtcraft-sugar)
+
 ### <a id="item-qtcraft-carrot"></a>Karotte
 
 Ein Happen und die Saat von Karottenpflanzen. Schweine lieben sie.
@@ -185,7 +235,7 @@ Ein Happen und die Saat von Karottenpflanzen. Schweine lieben sie.
 
 **Droppt aus**
 
-[Karottenpflanze](blocks.md#block-qtcraft-carrot_crop) (2×, 50 %), [Wilde Karotten](blocks.md#block-qtcraft-wild_carrots) (50 %), [Wüstenzombie](creatures.md#mob-qtcraft-husk) (2,5 %), [Zombie](creatures.md#mob-qtcraft-zombie) (2,5 %)
+[Karottenpflanze](blocks.md#block-qtcraft-carrot_crop) (2–5×), [Wilde Karotten](blocks.md#block-qtcraft-wild_carrots) (50 %), [Wüstenzombie](creatures.md#mob-qtcraft-husk) (2,5 %, nur wenn ein Spieler tötet), [Zombie](creatures.md#mob-qtcraft-zombie) (2,5 %, nur wenn ein Spieler tötet)
 
 ### <a id="item-qtcraft-potato"></a>Kartoffel
 
@@ -212,7 +262,7 @@ Roh kaum sättigend; auf Ackerboden pflanzen oder im Ofen backen.
 
 **Droppt aus**
 
-[Kartoffelpflanze](blocks.md#block-qtcraft-potato_crop) (2×, 50 %), [Wilde Kartoffeln](blocks.md#block-qtcraft-wild_potatoes) (50 %), [Wüstenzombie](creatures.md#mob-qtcraft-husk) (2,5 %), [Zombie](creatures.md#mob-qtcraft-zombie) (2,5 %)
+[Kartoffelpflanze](blocks.md#block-qtcraft-potato_crop) (2–5×), [Wilde Kartoffeln](blocks.md#block-qtcraft-wild_potatoes) (50 %), [Wüstenzombie](creatures.md#mob-qtcraft-husk) (2,5 %, nur wenn ein Spieler tötet), [Zombie](creatures.md#mob-qtcraft-zombie) (2,5 %, nur wenn ein Spieler tötet)
 
 ### <a id="item-qtcraft-pumpkin_pie"></a>Kürbiskuchen
 
@@ -233,6 +283,21 @@ Kürbis, Zucker und Weizen zum sättigendsten Essen vom Hof gebacken.
 | [Kürbis](blocks.md#block-qtcraft-pumpkin) | [Zucker](items.md#item-qtcraft-sugar) | [Kürbiskuchen](#item-qtcraft-pumpkin_pie) |
 | [Weizen](items.md#item-qtcraft-wheat) | · |  |
 
+### <a id="item-qtcraft-glow_berries"></a>Leuchtbeeren
+
+Ein süßer Happen; pflanzt auch eine Höhlenranke an eine Decke.
+
+| | |
+|---|---|
+| ID | `qtcraft:glow_berries` |
+| Stapelgröße | 64 |
+| Nahrung | 2 Nahrungspunkte |
+| Setzt | [Höhlenranken](blocks.md#block-qtcraft-cave_vines) |
+
+**Droppt aus**
+
+[Höhlenranken mit Leuchtbeeren](blocks.md#block-qtcraft-cave_vines_lit)
+
 ### <a id="item-qtcraft-melon_slice"></a>Melonenscheibe
 
 Ein saftiger Bissen; neun ergeben wieder eine ganze Melone.
@@ -249,7 +314,7 @@ Ein saftiger Bissen; neun ergeben wieder eine ganze Melone.
 
 **Droppt aus**
 
-[Melone](blocks.md#block-qtcraft-melon) (3×, 50 %)
+[Melone](blocks.md#block-qtcraft-melon) (3–7×)
 
 ### <a id="item-qtcraft-baked_potato"></a>Ofenkartoffel
 
@@ -369,7 +434,7 @@ Fleisch eines Schafs; im Ofen gebraten besser.
 
 **Droppt aus**
 
-[Schaf](creatures.md#mob-qtcraft-sheep) (50 %)
+[Schaf](creatures.md#mob-qtcraft-sheep) (1–2×)
 
 ### <a id="item-qtcraft-raw_chicken"></a>Rohes Hühnchen
 
@@ -421,7 +486,7 @@ Fleisch einer Kuh; im Ofen gebraten wird ein sättigendes Steak daraus.
 
 **Droppt aus**
 
-[Kuh](creatures.md#mob-qtcraft-cow) (50 %)
+[Kuh](creatures.md#mob-qtcraft-cow) (1–3×)
 
 ### <a id="item-qtcraft-raw_porkchop"></a>Rohes Schweinefleisch
 
@@ -447,7 +512,7 @@ Nahrung vom Schwein; im Ofen gebraten sättigt es mehr.
 
 **Droppt aus**
 
-[Borstenkeiler](creatures.md#mob-qtcraft-bristleboar) (2–4×), [Schwein](creatures.md#mob-qtcraft-pig) (2×)
+[Borstenkeiler](creatures.md#mob-qtcraft-bristleboar) (2–4×), [Schwein](creatures.md#mob-qtcraft-pig) (1–3×)
 
 ### <a id="item-qtcraft-cooked_beef"></a>Steak
 
@@ -495,4 +560,4 @@ Fällt von Zombies. Kaum Nahrung.
 
 **Droppt aus**
 
-[Ertrunkener](creatures.md#mob-qtcraft-drowned), [Moderhauer](creatures.md#mob-qtcraft-rottusk), [Wüstenzombie](creatures.md#mob-qtcraft-husk), [Zombie](creatures.md#mob-qtcraft-zombie)
+[Ertrunkener](creatures.md#mob-qtcraft-drowned) (0–2×), [Moderhauer](creatures.md#mob-qtcraft-rottusk) (0–1×), [Wüstenzombie](creatures.md#mob-qtcraft-husk) (0–2×), [Zombie](creatures.md#mob-qtcraft-zombie) (0–2×)

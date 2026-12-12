@@ -101,7 +101,8 @@ private slots:
         for (const auto &entry : table->pools.front().entries) {
             total += entry.weight;
         }
-        QCOMPARE(total, 406.0);
+        // With the soul speed book and boots (decision E-1470).
+        QCOMPARE(total, 419.0);
         constexpr int draws = 20000;
         QHash<QString, int> seen;
         for (quint64 seed = 1; seed <= draws; ++seed) {
@@ -114,6 +115,26 @@ private slots:
             QVERIFY2(std::abs(share - entry.weight / total) < 0.012, qPrintable(u"%1: %2"_s.arg(entry.item).arg(share)));
         }
         QCOMPARE(QcContentLoot::draw(*m_content, u"qtcraft:tuskling_barter"_s, 77), QcContentLoot::draw(*m_content, u"qtcraft:tuskling_barter"_s, 77));
+    }
+
+    // What it looks at is sent as the whole stack's glint (decision E-1275): an enchanted hoe
+    // glints in its hand, a plain ingot does not.
+    void anEnchantedStackItAdmiresGlints()
+    {
+        joinPasture();
+        const quint32 tuskling = spawn(u"tuskling"_s, 1, 0);
+        QcCreature &living = *m_server->mobs().find(tuskling);
+        living.barter->admiring = treasure();
+        living.barter->admireSeconds = 60.0;
+        ticks(2);
+        QCOMPARE(m_client->held.value(tuskling), item("qtcraft:golden_hoe"));
+        QVERIFY(m_client->heldGlints.value(tuskling));
+
+        m_server->mobs().find(tuskling)->barter->admiring = namedIngot();
+        ticks(2);
+        QCOMPARE(m_client->held.value(tuskling), item("qtcraft:gold_ingot"));
+        QVERIFY(m_client->heldGlints.contains(tuskling));
+        QVERIFY(!m_client->heldGlints.value(tuskling));
     }
 
     void itPicksUpGoldButNotStone()

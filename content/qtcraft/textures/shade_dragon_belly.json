@@ -1,0 +1,31 @@
+{
+    "name": "shade_dragon_belly",
+    "pattern": "emblem",
+    "primary": "#4b4853",
+    "variation": 0.07,
+    "seed": 9112,
+    "palette": {
+        "d": "#302e36",
+        "e": "#423f49",
+        "s": "#46434e",
+        "h": "#55525d"
+    },
+    "bitmap": [
+        "dddddddddddddddd",
+        "esssssssssssssse",
+        "e..............e",
+        "e..............e",
+        "e..............e",
+        "e..............e",
+        "ehhhhhhhhhhhhhhe",
+        "ehhhhhhhhhhhhhhe",
+        "e..............e",
+        "e..............e",
+        "e..............e",
+        "e..............e",
+        "e..............e",
+        "e..............e",
+        "esssssssssssssse",
+        "dddddddddddddddd"
+    ]
+}

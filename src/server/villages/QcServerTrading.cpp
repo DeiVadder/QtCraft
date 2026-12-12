@@ -25,11 +25,6 @@ namespace {
 // The player walks a little beyond the reach that opened the screen before it closes.
 constexpr double keepSlack = 1.0;
 
-QcVec3 centreOf(const QcCreature &mob, const QcMobDefinition &definition)
-{
-    return mob.motion.position + QcVec3{0.0, definition.height * 0.5, 0.0};
-}
-
 // Whether the inventory holds all costs (two costs of the same item add up).
 bool canPay(const QcInventory &inventory, const QList<QcItemStack> &costs)
 {
@@ -61,7 +56,7 @@ bool QcServerTrading::inReach(const QcServerClient &client, const QcCreature &vi
 {
     const QcMobDefinition &definition = m_state.content().mobs()[villager.type];
     const QcVec3 eye = client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0};
-    return (centreOf(villager, definition) - eye).length() <= QcServerCombat::attackReach + definition.width + 1.0 + slack;
+    return (QcServerCombat::creatureCentre(villager, definition) - eye).length() <= QcServerCombat::creatureReach(definition) + slack;
 }
 
 bool QcServerTrading::open(QcServerClient &client, quint32 id)
@@ -86,7 +81,7 @@ bool QcServerTrading::open(QcServerClient &client, quint32 id)
             villager->yaw = QcMobSteering::yawTowards(client.motion.position - villager->motion.position);
         }
         if (!definition.ambientSound.isEmpty()) {
-            m_sounds.play(definition.ambientSound, centreOf(*villager, definition));
+            m_sounds.play(definition.ambientSound, QcServerCombat::creatureCentre(*villager, definition));
         }
         return true;
     }
@@ -126,7 +121,7 @@ void QcServerTrading::trade(QcServerClient &client, QcMsg::Trade message)
         return;
     }
 
-    const QcVillagerTrades::Offer offer = *offers[message.offer];
+    const QcVillagerTrades::Offer offer = trades(*villager).offerFor(*offers[message.offer], *villager->villager);
     const int levelBefore = villager->villager->level;
     int traded = 0;
     while (traded < (message.repeat ? maxRepeats : 1) && tradeOnce(client, *villager, offer, message.offer)) {
@@ -142,9 +137,9 @@ void QcServerTrading::trade(QcServerClient &client, QcMsg::Trade message)
     const QcMobDefinition &definition = m_state.content().mobs()[villager->type];
     if (villager->villager->level > levelBefore) {
         trades(*villager).sync(*villager->villager);
-        m_sounds.play(QString::fromLatin1(QcSoundKeys::levelUp), centreOf(*villager, definition));
+        m_sounds.play(QString::fromLatin1(QcSoundKeys::levelUp), QcServerCombat::creatureCentre(*villager, definition));
     } else if (!definition.ambientSound.isEmpty()) {
-        m_sounds.play(definition.ambientSound, centreOf(*villager, definition));
+        m_sounds.play(definition.ambientSound, QcServerCombat::creatureCentre(*villager, definition));
     }
     m_inventory.send(client);
     send(client, *villager, true);
@@ -249,9 +244,10 @@ QcMsg::TradeState QcServerTrading::stateOf(const QcCreature &villager) const
     const QList<const QcVillagerTrades::Offer *> offers = trades(villager).offersOf(record);
     // Each offer with its state by id (a fresh one until sync adds it).
     for (qsizetype i = 0; i < offers.size() && i < QcMsg::TradeState::maxOffers; ++i) {
-        const auto known = std::ranges::find(record.offers, offers[i]->definition.id, &QcVillagerOffer::id);
-        const QcVillagerOffer offer = known != record.offers.cend() ? *known : QcVillagerOffer{offers[i]->definition.id, 0, 0};
-        state.offers.append({trades(villager).priceOf(*offers[i], offer), offers[i]->result, offer.uses, offers[i]->definition.maxUses});
+        const QcVillagerTrades::Offer made = trades(villager).offerFor(*offers[i], record);
+        const auto known = std::ranges::find(record.offers, made.definition.id, &QcVillagerOffer::id);
+        const QcVillagerOffer offer = known != record.offers.cend() ? *known : QcVillagerOffer{made.definition.id, 0, 0};
+        state.offers.append({trades(villager).priceOf(made, offer), made.result, offer.uses, made.definition.maxUses});
     }
     return state;
 }

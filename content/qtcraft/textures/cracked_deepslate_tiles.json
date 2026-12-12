@@ -1,0 +1,8 @@
+{
+    "name": "cracked_deepslate_tiles",
+    "pattern": "cracked_square_tiles",
+    "primary": "#3e3e44",
+    "secondary": "#1e1e22",
+    "variation": 0.06,
+    "seed": 10106
+}

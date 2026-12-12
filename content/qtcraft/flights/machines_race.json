@@ -1,0 +1,14 @@
+{
+    "name": "machines_race",
+    "world": {"prepared": "machines", "version": 3, "seed": 1, "timeOfDay": 0.2, "weather": "clear", "viewDistance": 10},
+    "preloadSeconds": 6,
+    "waypoints": [
+        {"time": 0, "position": [-30, 30, -38], "lookAt": [0, 23, -3], "distance": 5, "orbit": [0, 15]},
+        {"time": 8, "position": [6, 30, -40], "lookAt": [22, 23, -3]},
+        {"time": 16, "position": [40, 32, -38], "lookAt": [48, 23, -3], "fov": 75},
+        {"time": 24, "position": [70, 36, -26], "lookAt": [76, 23, -3], "distance": 6, "orbit": [20, 18]},
+        {"time": 31, "position": [100, 40, -3], "lookAt": [99, 22, -3]},
+        {"time": 38, "position": [126, 34, 26], "lookAt": [122, 23, -3], "fov": 70, "distance": 5, "orbit": [0, 15]},
+        {"time": 45, "position": [152, 30, 32], "lookAt": [145, 23, -3]}
+    ]
+}

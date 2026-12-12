@@ -3,9 +3,9 @@
 
 #pragma once
 
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcChunkPos.h"
-#include "server/storage/QcBlockEntityRecord.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcChunkPos.h"
+#include "server/records/QcBlockEntityRecord.h"
 
 #include <QHash>
 #include <QSet>

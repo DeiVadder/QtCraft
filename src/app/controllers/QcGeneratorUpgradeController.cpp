@@ -4,8 +4,8 @@
 #include "app/controllers/QcGeneratorUpgradeController.h"
 
 #include "app/debug/QcAppLogging.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/content/worldgen/QcDimensionDefinition.h"
 #include "common/world/QcWorldInfo.h"
 #include "worlds/QcWorldLibrary.h"
 

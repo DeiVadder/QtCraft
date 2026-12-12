@@ -25,6 +25,9 @@ public:
     /*! Returns the states of block \a name with its \c {facing} on each side, north, east, south
         and west; \a others are further properties of the state, each after a comma. */
     [[nodiscard]] std::array<QcBlockId, 4> facing(const QString &name, const QString &others = {});
+    /*! Returns the states of block \a name with \a property ("attach", "facing") set to each
+        side in the order of qcHorizontalFaceNames: "name[property=north]" and so on. */
+    [[nodiscard]] std::array<QcBlockId, 4> bySide(const QString &name, const QString &property);
     /*! Returns whether every state asked for so far was found. */
     [[nodiscard]] bool resolved() const { return m_resolved; }
     /*! Returns a warning for each state that was not found. */

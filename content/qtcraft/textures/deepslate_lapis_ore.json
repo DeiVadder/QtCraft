@@ -1,0 +1,11 @@
+{
+    "name": "deepslate_lapis_ore",
+    "pattern": "ore",
+    "primary": "#505056",
+    "secondary": "#2a52be",
+    "variation": 0.08,
+    "seed": 10115,
+    "hd": {
+        "pattern": "embedded_ore"
+    }
+}

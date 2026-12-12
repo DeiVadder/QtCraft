@@ -3,6 +3,7 @@
 
 #include "server/core/QcEntitySync.h"
 
+#include "common/enchanting/QcGlintRule.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "server/bosses/QcHydraRules.h"
 #include "server/core/QcServerState.h"
@@ -17,42 +18,65 @@ quint16 flagsOf(const QcEntity &entity, bool swung, bool sneaking, bool sprintin
 {
     const QcEntityMotion &motion = entity.motion;
     // Sneaking in flight is descending: the figure does not crouch (decision E-284).
-    const bool crouching = sneaking && !motion.flying;
+    const bool crouching = sneaking && !motion.flying && !motion.gliding;
     return static_cast<quint16>((swung ? QcMsg::Swing : 0) | (motion.onGround ? QcMsg::OnGround : 0) | (motion.inWater ? QcMsg::InWater : 0)
                    | (crouching ? QcMsg::Sneaking : 0) | (sprinting ? QcMsg::Sprinting : 0) | (entity.burnTicks > 0 ? QcMsg::Burning : 0));
 }
 
+// One of `item`; empty for no item.
+QcItemStack oneOf(QcItemId item)
+{
+    return item == qcNoItem ? QcItemStack() : QcItemStack{item, 1, 0};
+}
+
 // What a creature holds: the potion it drinks (decisions E-623, E-1105), else what one that
-// barters looks at (E-1081), else the block a shadewalker carries (decision E-460), else its kind's
-// item (an archer's bow, decision E-426).
-QcItemId heldBy(const QcCreature &creature, const QcMobDefinition &kind)
+// barters looks at (E-1081, the whole stack), else the block a shadewalker carries (decision
+// E-460), else its kind's item (an archer's bow, decision E-426).
+QcItemStack heldBy(const QcCreature &creature, const QcMobDefinition &kind)
 {
     if (kind.drinks && creature.archer.has() && creature.archer->drinking()) {
-        return creature.archer->drinkItem;
+        return oneOf(creature.archer->drinkItem);
     }
     if (creature.barter && creature.barter->admires()) {
-        return creature.barter->admiring.item;
+        return creature.barter->admiring;
     }
-    return creature.carriedItem != qcNoItem ? creature.carriedItem : kind.heldItemId;
+    return oneOf(creature.carriedItem != qcNoItem ? creature.carriedItem : kind.heldItemId);
+}
+
+// `now` holding `stack`: its item and whether it glints (decision E-1275, QcGlintRule::shows).
+QcMsg::EntityMove holding(QcMsg::EntityMove now, const QcItemStack &stack, const QcContentRegistry &content)
+{
+    now.held = stack.isEmpty() ? qcNoItem : stack.item;
+    now.heldGlints = QcGlintRule::shows(content, stack);
+    return now;
 }
 
 // The move of a creature: `now` with its turn, health, flags and what it holds.
-QcMsg::EntityMove creatureMove(QcMsg::EntityMove now, const QcCreature &creature, const QcMobDefinition &kind)
+QcMsg::EntityMove creatureMove(QcMsg::EntityMove now, const QcCreature &creature, const QcContentRegistry &content)
 {
+    const QcMobDefinition &kind = content.mobs()[creature.type];
     const quint16 breeding = static_cast<quint16>((creature.isYoung() ? QcMsg::Young : 0) | (creature.love > 0.0 ? QcMsg::InLove : 0)
                                      | QcMsg::poseFlags(creature.pose));
     now.yaw = creature.yaw;
-    // A creature that swims in pulses tilts along its way (decision E-974); others send no pitch.
-    now.pitch = creature.tilt;
+    // A creature that swims in pulses tilts along its way (decision E-974); a shellward sends how
+    // far its shell is open (decision E-1211), a shade dragon how far it has settled on its perch
+    // (decision E-1237); others send no pitch.
+    now.pitch = creature.shell ? static_cast<float>(creature.shell->open) * QcMsg::shellPitch : creature.tilt;
+    if (creature.dragon) {
+        now.pitch = static_cast<float>(creature.dragon->settled) * QcMsg::shellPitch;
+    }
     now.health = creature.health;
     now.hurt = creature.hurtUnsent;
     now.struck = creature.struckUnsent;
     // A drifter that flares shows the flames of a burning body (decision E-1056).
     const quint16 flare = creature.drifter && creature.drifter->flares ? QcMsg::Burning : 0;
     now.flags = static_cast<quint16>(flagsOf(creature, creature.attackedThisTick, false, false) | breeding | flare);
-    now.held = heldBy(creature, kind);
+    now = holding(now, heldBy(creature, kind), content);
     if (creature.archer.has() && creature.archer->drawing()) {
         now.flags = static_cast<quint16>(now.flags | QcMsg::Drawing);
+    }
+    if (creature.dragon && creature.dragon->gaping()) {
+        now.flags = static_cast<quint16>(now.flags | QcMsg::Gaping);
     }
     return now;
 }
@@ -74,10 +98,9 @@ QcAppearance creatureLook(const QcCreature &creature, const QcContentRegistry &c
     return look;
 }
 
-// The move of a player: `now` with the view, health, flags (`riding` a minecart) and the selected item.
+// The move of a player: `now` with the view, health and flags (`riding` a minecart).
 QcMsg::EntityMove playerMove(QcMsg::EntityMove now, const QcServerClient &player, bool riding)
 {
-    const QcItemStack &held = player.inventory.selectedStack();
     now.yaw = player.yaw;
     now.health = player.health;
     now.hurt = player.hurtThisTick;
@@ -86,9 +109,12 @@ QcMsg::EntityMove playerMove(QcMsg::EntityMove now, const QcServerClient &player
     if (riding) {
         now.flags = static_cast<quint16>((now.flags & ~QcMsg::Sneaking) | QcMsg::Riding);
     }
-    now.held = held.isEmpty() ? qcNoItem : held.item;
     if (player.drawing) {
         now.flags = static_cast<quint16>(now.flags | QcMsg::Drawing);
+    }
+    // Others see the glide (decision E-1340): the figure lies along its flight, the wings spread.
+    if (player.motion.gliding && !riding) {
+        now.flags = static_cast<quint16>(now.flags | QcMsg::Gliding);
     }
     return now;
 }
@@ -113,15 +139,53 @@ int boatCount(const QcBoat &boat)
     return static_cast<int>(std::lround(boat.yaw * 10.0f)) * 2 + (paddled(boat) ? 1 : 0);
 }
 
+// The count a client knows a projectile by: whether it sticks and burns (decision E-1475), and a
+// cloud's `radius` in half metres (decision E-1233), so that a growing cloud is sent anew.
+int projectileCount(const QcProjectile &projectile, double radius)
+{
+    return (projectile.stuck ? 1 : 0) + (projectile.burnTicks > 0 ? 2 : 0) + 4 * static_cast<int>(std::lround(radius * 2.0));
+}
+
 // What a client needs to know of a projectile: stuck in something, or open to a blow (decision
 // E-1053).
 quint16 flagsOf(const QcProjectile &projectile, const QcContentRegistry &content)
 {
+    // A burning shot shows its flames (decision E-1475).
+    const quint16 burning = projectile.burnTicks > 0 ? QcMsg::Burning : quint16{0};
     if (projectile.stuck) {
-        return QcMsg::Stuck;
+        return static_cast<quint16>(QcMsg::Stuck | burning);
     }
     const QcProjectileDefinition *kind = content.projectile(projectile.type);
-    return kind && kind->deflectable ? QcMsg::Deflectable : quint16{0};
+    return static_cast<quint16>((kind && kind->deflectable ? QcMsg::Deflectable : quint16{0}) | burning);
+}
+
+// What a client sees of `projectile`: turned along its flight, a stuck one where it points
+// (decision E-425), and a cloud's radius (decision E-1233), by which the client draws its breath.
+QcMsg::EntityMove projectileMove(QcMsg::EntityMove now, const QcProjectile &projectile, const QcContentRegistry &content)
+{
+    now.yaw = projectile.yaw;
+    now.pitch = projectile.pitch;
+    now.flags = flagsOf(projectile, content);
+    const QcProjectileDefinition *definition = content.projectile(projectile.type);
+    now.health = definition && definition->linger ? definition->linger->radiusAt(projectile.age, projectile.shrunk) : 0.0;
+    return now;
+}
+
+// The spawn of `entity` with what every kind sends: what `now` says of it; the rest per kind.
+QcMsg::EntitySpawn spawnFrom(const QcEntity &entity, const QcMsg::EntityMove &now)
+{
+    return {.id = entity.id,
+            .kind = entity.kind,
+            .name = QString(),
+            .position = now.position,
+            .yaw = now.yaw,
+            .health = now.health,
+            .item = {},
+            .appearance = {},
+            .pitch = now.pitch,
+            .flags = now.flags,
+            .held = now.held,
+            .heldGlints = now.heldGlints};
 }
 
 } // namespace
@@ -151,9 +215,12 @@ QcMsg::EntityMove QcEntitySync::seen(const QcEntity &entity) const
     switch (entity.kind) {
     case QcEntityKind::Creature: {
         const auto &creature = entity.as<QcCreature>();
-        now = creatureMove(now, creature, m_state.content().mobs()[creature.type]);
+        now = creatureMove(now, creature, m_state.content());
         if (creature.saddled) {
             now.flags = static_cast<quint16>(now.flags | QcMsg::Saddled);
+        }
+        if (creature.bee && creature.bee->pollen) {
+            now.flags = static_cast<quint16>(now.flags | QcMsg::Pollen);
         }
         if (creature.hydra && QcHydraRules::showsArmour(creature, m_state.content().mobs()[creature.type])) {
             now.flags = static_cast<quint16>(now.flags | QcMsg::Armoured);
@@ -167,6 +234,7 @@ QcMsg::EntityMove QcEntitySync::seen(const QcEntity &entity) const
         const auto &player = entity.as<QcServerClient>();
         now = playerMove(now, player, m_state.entities().minecarts().ridden(player.id) || m_state.entities().boats().drivenBy(player.id)
                                      || m_state.entities().creatures().riddenBy(player.id));
+        now = holding(now, player.inventory.selectedStack(), m_state.content());
         if (QcEffectRules::invisible(m_state.content(), player.effects.all())) {
             now.flags = static_cast<quint16>(now.flags | QcMsg::Invisible);
         }
@@ -186,21 +254,16 @@ QcMsg::EntityMove QcEntitySync::seen(const QcEntity &entity) const
     case QcEntityKind::ArmourStand: {
         const auto &stand = entity.as<QcArmourStand>();
         now.yaw = stand.yaw;
-        now.held = stand.held.isEmpty() ? qcNoItem : stand.held.item;
+        now = holding(now, stand.held, m_state.content());
         break;
     }
     case QcEntityKind::ExperienceOrb:
         // The client draws an orb by its value (decision E-398).
         now.health = entity.as<QcExperienceOrb>().value;
         break;
-    case QcEntityKind::Projectile: {
-        // Turned along its flight; a stuck one keeps where it points (decision E-425).
-        const auto &projectile = entity.as<QcProjectile>();
-        now.yaw = projectile.yaw;
-        now.pitch = projectile.pitch;
-        now.flags = flagsOf(projectile, m_state.content());
+    case QcEntityKind::Projectile:
+        now = projectileMove(now, entity.as<QcProjectile>(), m_state.content());
         break;
-    }
     case QcEntityKind::PrimedExplosive:
         // The client flashes it by the ticks left (decision E-604).
         now.health = entity.as<QcPrimedExplosive>().fuse;
@@ -215,7 +278,7 @@ QcMsg::EntityMove QcEntitySync::seen(const QcEntity &entity) const
 
 QcMsg::EntitySpawn QcEntitySync::spawnOf(const QcEntity &entity, const QcMsg::EntityMove &now) const
 {
-    QcMsg::EntitySpawn spawn{entity.id, entity.kind, QString(), now.position, now.yaw, now.health, {}, {}, now.pitch, now.flags, now.held};
+    QcMsg::EntitySpawn spawn = spawnFrom(entity, now);
     switch (entity.kind) {
     case QcEntityKind::Player: {
         const auto &player = entity.as<QcServerClient>();
@@ -249,6 +312,7 @@ QcMsg::EntitySpawn QcEntitySync::spawnOf(const QcEntity &entity, const QcMsg::En
         spawn.creatureType = entity.as<QcCreature>().type;
         spawn.name = entity.as<QcCreature>().name;
         spawn.appearance = creatureLook(entity.as<QcCreature>(), m_state.content());
+        spawn.beamTarget = entity.as<QcCreature>().beamTarget;
         break;
     case QcEntityKind::ExperienceOrb:
         break;
@@ -299,12 +363,13 @@ void QcEntitySync::Pass::consider(const QcEntity &entity)
     const QcMsg::EntityMove now = sync.seen(entity);
 
     visible.insert(entity.id);
-    // Projectiles count whether they stick, so sticking and falling again send them anew.
+    // Projectiles count whether they stick and burn, so sticking, falling again and burning out send
+    // them anew.
     const bool projectile = entity.kind == QcEntityKind::Projectile;
     const int count = orb ? entity.as<QcExperienceOrb>().value
                       : item ? entity.as<QcItemEntity>().stack.count
                       : entity.kind == QcEntityKind::Boat ? boatCount(entity.as<QcBoat>())
-                             : projectile && entity.as<QcProjectile>().stuck ? 1 : 0;
+                             : projectile ? projectileCount(entity.as<QcProjectile>(), now.health) : 0;
     const auto known = client.view.known.find(entity.id);
     if (known == client.view.known.end()) {
         client.view.known.insert(entity.id, {count, now.position});

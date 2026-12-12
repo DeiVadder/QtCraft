@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "clientcore/session/QcClientMachineScreen.h"
+#include "clientcore/screens/QcClientMachineScreen.h"
 #include "common/protocol/QcProtocol.h"
 #include "fixtures/QcPlayerUseFixture.h"
 #include "fixtures/QcTestUtil.h"

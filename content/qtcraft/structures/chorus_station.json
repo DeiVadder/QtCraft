@@ -1,0 +1,163 @@
+{
+    "name": "chorus_station",
+    "showcase": {
+        "order": 124
+    },
+    "palette": {
+        "S": "end_stone",
+        ".": "air",
+        "a": "chorus_flower[age=0]",
+        "b": "chorus_flower[age=2]",
+        "c": "chorus_flower[age=4]",
+        "d": "chorus_flower[age=5]",
+        "f": "chorus_flower[age=1]",
+        "1": "chorus_plant[down=true,up=true]",
+        "2": "chorus_plant[down=true,east=true,west=true]",
+        "3": "chorus_plant[east=true,up=true]",
+        "4": "chorus_plant[west=true,up=true]",
+        "B": "purpur_block",
+        "Y": "purpur_pillar[axis=y]",
+        "X": "purpur_pillar[axis=x]",
+        "Z": "purpur_pillar[axis=z]",
+        "L": "purpur_slab[type=bottom]",
+        "T": "purpur_stairs[facing=north]",
+        "V": "purpur_vertical_slab[facing=north]",
+        "E": "end_stone_bricks",
+        "e": "end_stone_brick_slab[type=bottom]",
+        "t": "end_stone_brick_stairs[facing=north]",
+        "w": "end_stone_brick_wall",
+        "u": "end_rod[facing=up]",
+        "n": "end_rod[facing=down]",
+        "r": "end_rod[facing=east]",
+        "l": "end_rod[facing=west]"
+    },
+    "layers": [
+        [
+            "SSSSSSSSSSSSSSS",
+            "SSSSSSSSSSSSSSS",
+            "SSSSSSSSSSSSSSS",
+            "SSSSSSSSSSSSSSS",
+            "SSSSSSSSSSSSSSS",
+            "SSSSSSSSSSSSSSS",
+            "SSSSSSSSSSSSSSS",
+            "SSSSSSSSSSSSSSS",
+            "SSSSSSSSSSSSSSS"
+        ],
+        [
+            "...............",
+            ".a.b.c.d.1..1..",
+            "...............",
+            "...............",
+            ".B.Y.X.Z.L.T.V.",
+            "...............",
+            ".E.e.t.w.......",
+            "...............",
+            ".u..B.B........"
+        ],
+        [
+            "...............",
+            ".........f..1..",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            ".n.lBnBr......."
+        ],
+        [
+            "...............",
+            "...........324.",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "....BBB........"
+        ],
+        [
+            "...............",
+            "...........d.1.",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            ".....u........."
+        ],
+        [
+            "...............",
+            ".............d.",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "..............."
+        ],
+        [
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "...............",
+            "..............."
+        ]
+    ],
+    "labels": [
+        {
+            "at": [
+                7.5,
+                4.6,
+                1.5
+            ],
+            "text": "structure.qtcraft.chorus_station"
+        },
+        {
+            "at": [
+                4.5,
+                2.6,
+                1.5
+            ],
+            "text": "structure.qtcraft.chorus_station.stages"
+        },
+        {
+            "at": [
+                12.5,
+                6.6,
+                1.5
+            ],
+            "text": "structure.qtcraft.chorus_station.grown"
+        },
+        {
+            "at": [
+                7.5,
+                2.6,
+                4.5
+            ],
+            "text": "structure.qtcraft.chorus_station.purpur"
+        },
+        {
+            "at": [
+                4.5,
+                2.6,
+                6.5
+            ],
+            "text": "structure.qtcraft.chorus_station.bricks"
+        },
+        {
+            "at": [
+                5.5,
+                5.6,
+                8.5
+            ],
+            "text": "structure.qtcraft.chorus_station.rods"
+        }
+    ]
+}

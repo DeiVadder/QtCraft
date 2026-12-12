@@ -6,13 +6,14 @@
 #include "server/machines/QcServerAnvil.h"
 #include "server/machines/QcServerBeacons.h"
 #include "server/machines/QcServerEnchanting.h"
+#include "server/machines/QcServerGrindstone.h"
 #include "server/machines/QcServerSmithing.h"
 #include "server/machines/QcServerStonecutter.h"
 
 /*! \brief The block screens with slots of their own that the player fills from the inventory and
     that give their items back on closing: the stonecutter (decision E-785), the enchanting table
-    (decision E-864), the anvil (decision E-866), the smithing table (decision E-1115) and the
-    beacon (decision E-1142), whose effects also run here.
+    (decision E-864), the anvil (decision E-866), the smithing table (decision E-1115), the
+    beacon (decision E-1142), whose effects also run here, and the grindstone (decision E-1244).
 
     At most one of them is open per player. */
 struct QcServerWorkstations
@@ -23,6 +24,7 @@ struct QcServerWorkstations
         , anvil(state, sounds, inventory, screens, blocks)
         , smithing(state, sounds, inventory, screens)
         , beacon(state, sounds, inventory, screens)
+        , grindstone(state, sounds, inventory, screens)
     {
     }
 
@@ -31,7 +33,7 @@ struct QcServerWorkstations
     bool open(QcServerClient &client, QcBlockPos pos)
     {
         return stonecutter.open(client, pos) || enchanting.open(client, pos) || anvil.open(client, pos) || smithing.open(client, pos)
-               || beacon.open(client, pos);
+               || beacon.open(client, pos) || grindstone.open(client, pos);
     }
 
     /*! Once per tick: closes the screens that may not stay open; the beacons look around on
@@ -43,6 +45,7 @@ struct QcServerWorkstations
         anvil.update();
         smithing.update();
         beacon.update();
+        grindstone.update();
     }
 
     /*! The player \a client left: the slots go back, nothing is sent. */
@@ -53,6 +56,7 @@ struct QcServerWorkstations
         anvil.close(client, false);
         smithing.close(client, false);
         beacon.close(client, false);
+        grindstone.close(client, false);
     }
 
     /*! Handles the choices and closes of the workstation screens in \a message of \a client.
@@ -81,6 +85,10 @@ struct QcServerWorkstations
             beacon.choose(client, *effects);
         } else if (std::holds_alternative<QcMsg::CloseBeacon>(message)) {
             beacon.close(client, false);
+        } else if (const auto *grind = std::get_if<QcMsg::GrindItem>(&message)) {
+            grindstone.grind(client, *grind);
+        } else if (std::holds_alternative<QcMsg::CloseGrindstone>(message)) {
+            grindstone.close(client, false);
         } else {
             return false;
         }
@@ -97,4 +105,6 @@ struct QcServerWorkstations
     QcServerSmithing smithing;
     /*! The beacons: their screens and effects. */
     QcServerBeacons beacon;
+    /*! The grindstone screens. */
+    QcServerGrindstone grindstone;
 };

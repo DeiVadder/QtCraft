@@ -3,16 +3,21 @@
 
 #include "server/gameplay/QcPlayerHealth.h"
 
+#include "common/blockrules/QcDripstoneRules.h"
 #include "common/content/registry/QcSoundKeys.h"
 #include "common/core/QcWorldConstants.h"
-#include "common/gameplay/QcArmour.h"
+#include "common/enchanting/QcArmourEnchanting.h"
+#include "common/enchanting/QcEnchanting.h"
 #include "common/gameplay/QcEffectRules.h"
-#include "common/gameplay/QcEnchanting.h"
+#include "common/inventory/QcArmour.h"
 #include "common/physics/QcPhysics.h"
 #include "common/protocol/QcChatText.h"
+#include "server/advancements/QcServerAdvancements.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"
 #include "server/dimensions/QcPlayerTravel.h"
+#include "server/gameplay/QcSafeSpot.h"
+#include "server/gameplay/QcServerCombat.h"
 #include "server/gameplay/QcServerEffects.h"
 #include "server/gameplay/QcServerInventory.h"
 #include "server/gameplay/QcToolWear.h"
@@ -26,6 +31,34 @@
 using namespace Qt::StringLiterals;
 
 namespace {
+
+// What a landing on the block under the feet does to a fall: honey and hay deal a share of its
+// damage (decision E-1302); the tip of a stalagmite adds blocks to it and doubles it, counted
+// without rounding the height down (decision E-1517, the role model's
+// `causeFallDamage(fallDistance + 2.5F, 2.0F, …)`).
+struct Landing
+{
+    double extra = 0.0;
+    double share = 1.0;
+    bool exact = false;
+};
+
+// The blocks a stalagmite's tip adds to a fall, and the factor of its damage. \qcshared
+constexpr double stalagmiteExtra = 2.5;
+constexpr double stalagmiteFactor = 2.0;
+
+Landing landingUnder(const QcBlockAccess &world, const QcVec3 &feet)
+{
+    const std::optional<QcBlockId> block = world.blockAt(QcPhysics::blockContaining(feet - QcVec3{0.0, 0.01, 0.0}));
+    const QcContentRegistry &content = world.content();
+    if (!block || !content.isValidBlock(*block)) {
+        return {};
+    }
+    if (QcDripstoneRules::isTip(content, *block, QcBlockFace::Up, false)) {
+        return {.extra = stalagmiteExtra, .share = stalagmiteFactor, .exact = true};
+    }
+    return {.share = content.block(*block).fallDamage};
+}
 
 // The world yaw in degrees looking along `direction` (yaw 0 along -Z, positive turning right);
 // none without a horizontal direction.
@@ -47,14 +80,51 @@ const char *deathMessage(QcPlayerHealth::DamageKind kind)
         return QT_TRANSLATE_NOOP("QcServerMessages", "%1 died of a status effect");
     case QcPlayerHealth::DamageKind::Drowning:
         return QT_TRANSLATE_NOOP("QcServerMessages", "%1 drowned");
+    case QcPlayerHealth::DamageKind::Kinetic:
+        return QT_TRANSLATE_NOOP("QcServerMessages", "%1 experienced kinetic energy");
+    case QcPlayerHealth::DamageKind::Freezing:
+        return QT_TRANSLATE_NOOP("QcServerMessages", "%1 froze to death");
     case QcPlayerHealth::DamageKind::Unblockable:
     case QcPlayerHealth::DamageKind::Armoured:
     case QcPlayerHealth::DamageKind::Command:
     case QcPlayerHealth::DamageKind::Blow:
     case QcPlayerHealth::DamageKind::Shot:
+    case QcPlayerHealth::DamageKind::Fire:
+    case QcPlayerHealth::DamageKind::Blast:
         break;
     }
     return QT_TRANSLATE_NOOP("QcServerMessages", "%1 died");
+}
+
+// Whether the armour takes part of a hit of `kind`.
+bool armoured(QcPlayerHealth::DamageKind kind)
+{
+    using Kind = QcPlayerHealth::DamageKind;
+    return kind == Kind::Armoured || kind == Kind::Blow || kind == Kind::Shot || kind == Kind::Fire || kind == Kind::Blast;
+}
+
+// What protection enchantments count against a hit of `kind` (decision E-1472).
+QcArmourEnchanting::Cause causeOf(QcPlayerHealth::DamageKind kind)
+{
+    switch (kind) {
+    case QcPlayerHealth::DamageKind::Fire:
+        return QcArmourEnchanting::Cause::Fire;
+    case QcPlayerHealth::DamageKind::Blast:
+        return QcArmourEnchanting::Cause::Blast;
+    case QcPlayerHealth::DamageKind::Shot:
+        return QcArmourEnchanting::Cause::Projectile;
+    case QcPlayerHealth::DamageKind::Unblockable:
+    case QcPlayerHealth::DamageKind::Armoured:
+    case QcPlayerHealth::DamageKind::Command:
+    case QcPlayerHealth::DamageKind::Void:
+    case QcPlayerHealth::DamageKind::Effect:
+    case QcPlayerHealth::DamageKind::Blow:
+    case QcPlayerHealth::DamageKind::Drowning:
+    case QcPlayerHealth::DamageKind::Kinetic:
+    case QcPlayerHealth::DamageKind::Freezing:
+        break;
+    }
+    return QcArmourEnchanting::Cause::General;
 }
 
 } // namespace
@@ -82,6 +152,10 @@ void QcPlayerHealth::tickPlayer(QcServerClient &client, double dt)
     client.hurt.tick();
     client.attackCooldown = std::max(0.0, client.attackCooldown - dt);
 
+    // Waiting for his way home from the End he is in no place: no hunger, no void (decision E-1265).
+    if (client.inCredits) {
+        return;
+    }
     if (!client.dead) {
         // Regeneration at high food, starvation at none (decision E-039). Starving is a hurt like
         // any other: it respects the invulnerability after a hurt and opens it, as in the reference
@@ -125,7 +199,8 @@ QcHurtWindow::Take QcPlayerHealth::damage(QcServerClient &client, double amount,
     }
     // Nothing reaches a spectator, not even /kill: he would drop his survival inventory unseen
     // (decision E-730).
-    if (!client.rules().tangible) {
+    // Nor a player waiting for his way home from the End (decision E-1265).
+    if (!client.rules().tangible || client.inCredits) {
         return QcHurtWindow::Take::Ignored;
     }
 
@@ -133,8 +208,8 @@ QcHurtWindow::Take QcPlayerHealth::damage(QcServerClient &client, double amount,
     // window (before armour, as in the reference), without push, hurt sound or flash (decision E-429).
     const int ticks = m_state.info().playerInvulnerabilityTicks;
     amount = fromVoid ? client.hurt.force(amount, ticks) : client.hurt.take(amount, ticks);
-    if (kind == DamageKind::Armoured || kind == DamageKind::Blow || kind == DamageKind::Shot) {
-        amount = throughArmour(client, amount);
+    if (armoured(kind)) {
+        amount = throughArmour(client, amount, kind);
     }
     if (!fromVoid && kind != DamageKind::Command) {
         amount = throughEffects(client, amount);
@@ -162,6 +237,51 @@ QcHurtWindow::Take QcPlayerHealth::damage(QcServerClient &client, double amount,
 
     sendHealth(client, fresh, fresh ? yawTowards(QcVec3{} - knockback) : std::nullopt);
     return take;
+}
+
+void QcPlayerHealth::answerWithThorns(QcServerClient &client, quint32 creature)
+{
+    const QcContentRegistry &content = m_state.content();
+    QcEquipment worn = client.equipment;
+    bool changed = false;
+    bool broke = false;
+    for (QcItemStack &piece : worn.stacks) {
+        const int level = QcEnchanting::levelOf(content, piece, QcEnchantmentEffect::Thorns);
+        // Only thorns draw, so that the server's dice stay as they were without it.
+        if (level <= 0 || !QcArmourEnchanting::thornsAnswer(level, m_state.random().generateDouble())) {
+            continue;
+        }
+        const double damage = QcArmourEnchanting::thornsDamage(m_state.random().generateDouble());
+        QcServerCombat::hurtCreature(m_state, m_sounds, {.creature = creature, .damage = damage, .from = client.motion.position, .attacker = client.id});
+        if (!client.rules().infiniteItems) {
+            piece = QcToolWear::wornArmour(m_state, piece, QcArmourEnchanting::thornsWear);
+            broke = broke || piece.isEmpty();
+            changed = true;
+        }
+    }
+    if (changed) {
+        m_inventory.equipmentWorn(client, worn, broke);
+    }
+}
+
+void QcPlayerHealth::wearSoulSpeed(QcServerClient &client)
+{
+    const QcItemStack &boots = client.equipment.at(QcEquipmentSlot::Feet);
+    const QcVec3 step = client.motion.position - client.previousPosition.value_or(client.motion.position);
+    const bool walked = client.motion.onGround && std::hypot(step.x, step.z) > 0.0;
+    if (!walked || client.rules().infiniteItems || QcEnchanting::levelOf(m_state.content(), boots, QcEnchantmentEffect::SoulSpeed) <= 0) {
+        return;
+    }
+    const std::optional<QcBlockId> below = m_state.world().blockAt(QcPhysics::blockContaining(client.motion.position - QcVec3{0.0, 0.01, 0.0}));
+    const bool soul = below && m_state.content().isValidBlock(*below) && m_state.content().block(*below).itemTags.contains(QLatin1StringView(QcWornEnchantments::soulSpeedTag));
+    if (!soul || m_state.random().generateDouble() >= QcArmourEnchanting::soulSpeedWearChance) {
+        return;
+    }
+    QcEquipment worn = client.equipment;
+    worn.at(QcEquipmentSlot::Feet) = QcToolWear::wornArmour(m_state, boots, 1);
+    if (worn != client.equipment) {
+        m_inventory.equipmentWorn(client, worn, worn.at(QcEquipmentSlot::Feet).isEmpty());
+    }
 }
 
 void QcPlayerHealth::knock(QcServerClient &client, const QcVec3 &direction, double strength)
@@ -231,7 +351,7 @@ void QcPlayerHealth::forgetTeleports(const QcServerClient &client)
     }
 }
 
-double QcPlayerHealth::throughArmour(QcServerClient &client, double amount)
+double QcPlayerHealth::throughArmour(QcServerClient &client, double amount, DamageKind kind)
 {
     const QcContentRegistry &content = m_state.content();
     const int points = QcArmour::points(content, client.equipment);
@@ -239,9 +359,10 @@ double QcPlayerHealth::throughArmour(QcServerClient &client, double amount)
         return amount;
     }
 
-    // Protection enchantments take their share off what the armour lets through (decision E-864);
-    // counted before the hit wears the armour, so a piece that breaks on this hit still protects.
-    const int protection = QcEnchanting::protectionPoints(content, client.equipment, false);
+    // Protection enchantments take their share off what the armour lets through (decisions E-864,
+    // E-1472); counted before the hit wears the armour, so a piece that breaks on this hit still
+    // protects.
+    const int protection = QcArmourEnchanting::protectionPoints(content, client.equipment, causeOf(kind));
     const double toughness = QcArmour::toughness(content, client.equipment);
     QcEquipment worn = client.equipment;
     const bool broke = !worn.wear(content, amount, [this](const QcItemStack &piece) { return QcToolWear::armourKeeps(m_state, piece); }).isEmpty();
@@ -272,24 +393,50 @@ void QcPlayerHealth::afterMove(QcServerClient &client, bool wasOnGround, bool wa
     const bool wading = QcPhysics::feetInLiquid(m_state.world(), client.motion.position);
     // So does a fall that slow falling holds back, by the effects the step ran with (decision E-992).
     const bool floats = fallHeldBack(maxFallSpeed);
-    if (client.motion.inWater || wasInWater || wading || client.motion.climbing || client.motion.slowed || client.motion.flying || floats) {
+    // Sliding down a honey block too (decision E-1301).
+    noteSlide(client);
+    const bool held = client.motion.climbing || client.motion.slowed || client.motion.slideWall.has_value() || client.motion.flying || floats;
+    if (client.motion.inWater || wasInWater || wading || held) {
         client.fallPeak = client.motion.position.y;
     } else if (!client.motion.onGround) {
         client.fallPeak = wasOnGround ? std::max(previousY, client.motion.position.y)
                                       : std::max(client.fallPeak, client.motion.position.y);
     } else if (!wasOnGround) {
-        const double height = client.fallPeak - client.motion.position.y;
-        // Jump boost lets a player fall further unhurt (decision E-992).
-        const double harmless = fallDamageThreshold + QcEffectRules::fallTolerance(m_state.content(), client.effects.all());
-        if (height > harmless) {
-            // Protection and feather falling soften a fall (decision E-864).
-            const int protection = QcEnchanting::protectionPoints(m_state.content(), client.equipment, true);
-            const double fall = QcEnchanting::reducedDamage(std::floor(height - harmless), protection);
-            if (fall > 0.0) {
-                damage(client, fall, {});
-            }
-        }
+        land(client, client.fallPeak - client.motion.position.y);
         client.fallPeak = client.motion.position.y;
+    }
+    wearSoulSpeed(client);
+}
+
+void QcPlayerHealth::land(QcServerClient &client, double height)
+{
+    // Jump boost lets a player fall further unhurt (decision E-992).
+    const double harmless = fallDamageThreshold + QcEffectRules::fallTolerance(m_state.content(), client.effects.all());
+    const Landing landing = landingUnder(m_state.world(), client.motion.position);
+    const double beyond = height + landing.extra - harmless;
+    if (beyond <= 0.0) {
+        return;
+    }
+    // Protection and feather falling soften a fall (decision E-864); honey and hay soften it
+    // first, rounded up as in the role model (decision E-1302).
+    const int protection = QcArmourEnchanting::protectionPoints(m_state.content(), client.equipment, QcArmourEnchanting::Cause::Fall);
+    const double steps = landing.exact ? beyond : std::floor(beyond);
+    const double fall = QcEnchanting::reducedDamage(std::ceil(steps * landing.share), protection);
+    if (fall > 0.0) {
+        damage(client, fall, {});
+    }
+}
+
+void QcPlayerHealth::noteSlide(QcServerClient &client)
+{
+    // As often as the role model's trigger: once a second while he slides (decision E-1304).
+    const std::optional<QcBlockPos> wall = client.motion.slideWall;
+    if (!wall || m_state.clock().tick() % slideReportTicks != 0) {
+        return;
+    }
+    const QcBlockAccess &world = m_state.world();
+    if (const std::optional<QcBlockId> block = world.blockAt(*wall)) {
+        m_state.advancements().trigger(client, {.trigger = QcAdvancementTrigger::SlideDownBlock, .block = world.content().block(*block).name});
     }
 }
 
@@ -303,6 +450,7 @@ void QcPlayerHealth::respawn(QcServerClient &client, const std::optional<QcPorta
     client.health = QcServerClient::maxHealth;
     client.hurt.clear();
     client.air.reset();
+    client.frost.reset();
     // Frozen hunger keeps the survival values for the return to survival (decision E-282).
     if (!client.hunger.frozen()) {
         client.hunger.reset();
@@ -318,6 +466,17 @@ void QcPlayerHealth::respawn(QcServerClient &client, const std::optional<QcPorta
     sendHealth(client);
 }
 
+void QcPlayerHealth::soundHorn(QcServerClient &client, const QcItemDefinition &held)
+{
+    const QcItemId item = client.inventory.slot(client.inventory.selectedHotbarSlot()).item;
+    const quint64 now = m_state.clock().tick();
+    if (client.dead || now < client.throwReady.value(item, 0) || !held.horn) {
+        return;
+    }
+    client.throwReady.insert(item, now + static_cast<quint64>(std::lround(held.horn->cooldownSeconds * QcPhysics::tickRate)));
+    m_sounds.play(held.horn->sound, client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0});
+}
+
 void QcPlayerHealth::consume(QcServerClient &client)
 {
     const QcItemDefinition *held = m_state.heldItem(client);
@@ -331,22 +490,69 @@ void QcPlayerHealth::consume(QcServerClient &client)
         drink(client, *held);
         return;
     }
-
-    // Full players do not eat (decision E-039), nor do players with frozen hunger (creative mode,
-    // decision E-282): the survival values stay as they are and the food is not used up.
-    if (client.dead || client.hunger.frozen() || !held || held->food <= 0 || !client.hunger.eat(held->food, held->saturation)) {
+    if (held && held->horn) {
+        soundHorn(client, *held);
         return;
     }
 
-    // Soup leaves its bowl behind (decision E-212).
+    // Full players do not eat (decision E-039), nor do players with frozen hunger (creative mode,
+    // decision E-282): the survival values stay as they are and the food is not used up. Food that
+    // cures (honey, decision E-1284) is taken at full hunger too, as the role model's honey bottle;
+    // food that is always edible (chorus fruit, decision E-1361) also with frozen hunger.
+    if (client.dead || !held || held->food <= 0 || (client.hunger.frozen() && !held->alwaysEdible)) {
+        return;
+    }
+    const QcItemId item = client.inventory.slot(client.inventory.selectedHotbarSlot()).item;
+    if (held->teleports && m_state.clock().tick() < client.throwReady.value(item, 0)) {
+        return;
+    }
+    if (!client.hunger.frozen() && !client.hunger.eat(held->food, held->saturation)) {
+        if (held->cures.isEmpty() && !held->alwaysEdible) {
+            return;
+        }
+        client.hunger.feed(0, QcHunger::mealSaturation(held->food, held->saturation));
+    }
+
+    // Honey ends poison (decision E-1284); the client hears of it with its health.
+    bool cured = false;
+    for (const QString &effect : held->cures) {
+        cured = client.effects.remove(effect) || cured;
+    }
+    if (cured) {
+        sendHealth(client);
+    }
+    // Soup leaves its bowl behind (decision E-212). Creative players keep what they eat.
     if (!held->emptiesTo.isEmpty() && m_state.content().itemId(held->emptiesTo)) {
         m_inventory.exchangeHeld(client, held->emptiesTo);
-    } else {
+    } else if (!client.rules().infiniteItems) {
         client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
     }
     m_sounds.play(QString::fromLatin1(QcSoundKeys::playerEat), client.motion.position + QcVec3{0.0, QcPhysics::playerEyeHeight, 0.0});
+    if (held->teleports) {
+        teleportEater(client, *held->teleports, item);
+    }
     sendFood(client);
     m_inventory.send(client);
+}
+
+void QcPlayerHealth::teleportEater(QcServerClient &client, const QcEatTeleport &teleport, QcItemId item)
+{
+    // The cooldown starts whether a place is found or not, as in the role model.
+    client.throwReady.insert(item, m_state.clock().tick() + static_cast<quint64>(std::lround(teleport.cooldownSeconds / QcPhysics::tickDuration)));
+
+    QcServerDimension &dimension = m_state.dimensionOf(client);
+    const QcSafeSpot::Search search{.range = teleport.range, .attempts = teleport.attempts, .cells = QcSafeSpot::cellsOf(QcPhysics::playerHeight)};
+    const std::optional<QcVec3> place = QcSafeSpot::randomAround(dimension.world(), client.motion.position, search, m_state.random());
+    if (!place) {
+        return;
+    }
+    if (!teleport.sound.isEmpty()) {
+        m_sounds.play(teleport.sound, client.motion.position);
+    }
+    QcPlayerTravel::move(m_state, client, dimension, *place);
+    if (!teleport.sound.isEmpty()) {
+        m_sounds.play(teleport.sound, *place);
+    }
 }
 
 void QcPlayerHealth::drink(QcServerClient &client, const QcItemDefinition &held)

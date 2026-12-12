@@ -3,15 +3,22 @@
 
 #include "worldgen/terrain/QcTerrainGenerator.h"
 
-#include "worldgen/dungeons/QcDungeonGenerator.h"
+#include "common/world/QcGeneratorVersion.h"
+#include "worldgen/caves/QcAzaleaRoots.h"
+#include "worldgen/caves/QcCaveBiomes.h"
+#include "worldgen/caves/QcCaveDecorator.h"
+#include "worldgen/caves/QcDripstoneCaves.h"
 #include "worldgen/mineshafts/QcMineshaftGenerator.h"
-#include "worldgen/surface/QcSurfaceStructures.h"
+#include "worldgen/strongholds/QcStrongholdGenerator.h"
+#include "worldgen/structures/QcCoastalTowerGenerator.h"
+#include "worldgen/structures/QcDungeonGenerator.h"
+#include "worldgen/structures/QcSurfaceStructures.h"
 #include "worldgen/terrain/QcClimateBiomes.h"
 #include "worldgen/terrain/QcOreVeins.h"
 #include "worldgen/terrain/QcTerrainColumnGrid.h"
 #include "worldgen/terrain/QcTerrainMath.h"
-#include "worldgen/terrain/QcTreeShape.h"
-#include "worldgen/towers/QcCoastalTowerGenerator.h"
+#include "worldgen/vegetation/QcTreeNests.h"
+#include "worldgen/vegetation/QcTreeShape.h"
 #include "worldgen/villages/QcVillageGenerator.h"
 
 #include <algorithm>
@@ -70,11 +77,14 @@ QcTerrainGenerator::QcTerrainGenerator(std::shared_ptr<const QcContentRegistry> 
     : m_content(std::move(content))
     , m_seed(static_cast<quint64>(seed))
     , m_definitions(*m_content, static_cast<quint64>(seed))
-    , m_caves(static_cast<quint64>(seed), m_content->worldgen().terrainSettings(), m_definitions)
+    , m_caves(static_cast<quint64>(seed), m_content->worldgen().terrainSettings(), m_definitions, [this](int x, int z) { return column(x, z).height; })
+    , m_deepRock(*m_content, m_definitions.stone, static_cast<quint64>(seed))
+    , m_geodes(*this, *m_content, static_cast<quint64>(seed))
     , m_pools(m_content, m_definitions)
     , m_climate(static_cast<quint64>(seed), m_definitions.anyRare, m_content->worldgen().terrainSettings().biomeScale)
     , m_rivers(static_cast<quint64>(seed))
     , m_riverPieces(m_rivers)
+    , m_valleys(m_climate, m_rivers, m_riverPieces)
     , m_deltas(static_cast<quint64>(seed), m_rivers, m_definitions.seaLevel, m_definitions.deltaShare)
     , m_coldEdges(m_definitions.coldEdges, static_cast<quint64>(seed))
     , m_ground(m_definitions, m_rivers, static_cast<quint64>(seed))
@@ -90,19 +100,28 @@ QcTerrainGenerator::QcTerrainGenerator(std::shared_ptr<const QcContentRegistry> 
     m_villages = std::make_unique<QcVillageGenerator>(*this, m_content, m_seed);
     m_dungeons = std::make_unique<QcDungeonGenerator>(*this, *m_content, m_seed);
     m_mineshafts = std::make_unique<QcMineshaftGenerator>(*this, *m_content, m_seed);
+    m_strongholds = std::make_unique<QcStrongholdGenerator>(*this, *m_content, m_seed);
     m_surface = std::make_unique<QcSurfaceStructures>(*this, *m_villages, *m_content, m_seed);
     m_coastalTowers = std::make_unique<QcCoastalTowerGenerator>(*this, *m_content, m_seed);
     m_vegetationPatches = std::make_unique<QcVegetationPatchPlacer>(*this, m_definitions, m_seed);
     m_giantTrees = std::make_unique<QcGiantTreePlacer>(*this, m_definitions, m_seed);
+    m_wideTrees = std::make_unique<QcGiantTreePlacer>(*this, m_definitions, m_seed, QcGiantTreePlacer::Kind::Wide);
     m_lakes = std::make_unique<QcSurfaceLakes>(*this, m_definitions, m_content);
+    m_caveBiomes = std::make_unique<QcCaveBiomes>(m_definitions, m_content->worldgen().biomes());
+    m_caveDecorator = std::make_unique<QcCaveDecorator>(*m_content, *m_caveBiomes, m_seed);
+    m_dripstoneCaves = std::make_unique<QcDripstoneCaves>(*m_content, *m_caveBiomes, m_seed);
+    m_azaleaRoots = std::make_unique<QcAzaleaRoots>(*this, *m_content, m_definitions, *m_caveBiomes, m_seed);
     m_warnings = m_definitions.warnings + m_villages->styles().warnings() + m_dungeons->planner().warnings()
-                 + m_mineshafts->planner().warnings() + m_surface->planner().warnings() + m_coastalTowers->planner().warnings();
+                 + m_mineshafts->planner().warnings() + strongholds().warnings() + m_surface->planner().warnings() + m_coastalTowers->planner().warnings();
 }
 
 QcChunkFurnishing QcTerrainGenerator::furnishingIn(QcChunkPos pos) const
 {
     QcChunkFurnishing furnishing = m_dungeons->furnishingIn(pos);
     furnishing.add(m_mineshafts->furnishingIn(pos));
+    if (hasStrongholds()) {
+        furnishing.add(strongholds().furnishingIn(pos));
+    }
     furnishing.add(m_coastalTowers->furnishingIn(pos));
     furnishing.add(m_surface->furnishingIn(pos));
     if (const std::shared_ptr<const QcVillagePlan> village = m_villages->builtPlanFor(pos)) {
@@ -115,6 +134,10 @@ QcStructureSites QcTerrainGenerator::structureSitesNear(QcBlockPos from, int rea
 {
     QcStructureSites sites = m_surface->sitesNear(from, reach);
     sites.add(m_villages->sitesNear(from, reach));
+    // Strongholds have no spawn area; planned here so that structureAt() knows them.
+    if (hasStrongholds()) {
+        strongholds().planNear(from, reach);
+    }
     return sites;
 }
 
@@ -129,27 +152,21 @@ std::optional<QcStructureSites> QcTerrainGenerator::plannedStructureSitesNear(Qc
     return surface;
 }
 
-std::optional<QcStructurePlacement> QcTerrainGenerator::nearestStructure(const QString &name, QcBlockPos from, int reach) const
-{
-    // Alone or at the centre of a village (decision E-592).
-    std::optional<QcStructurePlacement> alone = m_surface->nearest(name, from, reach);
-    std::optional<QcStructurePlacement> inVillage = m_villages->nearestPiece(name, from, reach);
-    const auto distance = [from](const QcStructurePlacement &found) {
-        return std::hypot(found.origin().x + found.sizeX() / 2.0 - from.x, found.origin().z + found.sizeZ() / 2.0 - from.z);
-    };
-    if (!alone || (inVillage && distance(*inVillage) < distance(*alone))) {
-        return inVillage;
-    }
-    return alone;
-}
-
 QcTerrainGenerator::~QcTerrainGenerator() = default;
 
 void QcTerrainGenerator::setVersion(int version)
 {
     QcWorldGenerator::setVersion(version);
-    m_rivers.setSmoothRings(version >= 2);
+    m_rivers.setSmoothRings(version >= QcGeneratorVersion::longRivers);
     m_riverPieces.setVersion(version);
+    m_deltas.setVersion(version);
+    m_climate.setRuggednessSharpness(version >= QcGeneratorVersion::deepWorld ? QcTerrainClimate::sharpnessVersion4 : QcTerrainClimate::sharpnessVersion1);
+    m_valleys.setEnabled(version >= QcGeneratorVersion::deepWorld);
+    m_definitions.setVersion(version);
+    m_caves.setVersion(version);
+    m_deepRock.setVersion(version);
+    m_geodes.setVersion(version);
+    m_caveDecorator->setVersion(version);
 }
 
 std::shared_ptr<const QcVillagePlan> QcTerrainGenerator::villageFor(QcChunkPos pos) const
@@ -176,11 +193,10 @@ double QcTerrainGenerator::biomeHeight(const Biome &biome, double rolling, doubl
     return height;
 }
 
-QcTerrainClimate::Point QcTerrainGenerator::climateAt(int x, int z) const
+QcRiverField::Point QcTerrainGenerator::warpedAt(int x, int z) const
 {
-    const double warpedX = x + warpAmplitude * m_warpNoiseX.fractal2(x / warpScale, z / warpScale, 3);
-    const double warpedZ = z + warpAmplitude * m_warpNoiseZ.fractal2(x / warpScale, z / warpScale, 3);
-    return m_climate.at(x, z, warpedX, warpedZ);
+    return {x + warpAmplitude * m_warpNoiseX.fractal2(x / warpScale, z / warpScale, 3),
+            z + warpAmplitude * m_warpNoiseZ.fractal2(x / warpScale, z / warpScale, 3)};
 }
 
 int QcTerrainGenerator::biomeForClimate(const QcTerrainClimate::Point &climate) const
@@ -195,9 +211,8 @@ double QcTerrainGenerator::continentOf(double warpedX, double warpedZ) const
 
 double QcTerrainGenerator::continentAt(int x, int z) const
 {
-    const double warpedX = x + warpAmplitude * m_warpNoiseX.fractal2(x / warpScale, z / warpScale, 3);
-    const double warpedZ = z + warpAmplitude * m_warpNoiseZ.fractal2(x / warpScale, z / warpScale, 3);
-    return continentOf(warpedX, warpedZ);
+    const QcRiverField::Point warped = warpedAt(x, z);
+    return continentOf(warped.x, warped.z);
 }
 
 QcTerrainGenerator::Blend QcTerrainGenerator::blend(const QcTerrainClimate::Point &climate, double rolling, double ridge, double terraces) const
@@ -257,10 +272,18 @@ QcTerrainGenerator::Ground QcTerrainGenerator::groundAt(int x, int z) const
 {
     // Bent coordinates for the large-scale maps, so biome borders and coasts meander (climateAt bends
     // the same way).
-    const double warpedX = x + warpAmplitude * m_warpNoiseX.fractal2(x / warpScale, z / warpScale, 3);
-    const double warpedZ = z + warpAmplitude * m_warpNoiseZ.fractal2(x / warpScale, z / warpScale, 3);
-    const QcTerrainClimate::Point climate = m_climate.at(x, z, warpedX, warpedZ);
+    const QcRiverField::Point warped = warpedAt(x, z);
+    return groundOf(x, z, warped, withValley(x, z, warped, climateMaps().at(x, z, warped.x, warped.z)));
+}
 
+QcTerrainGenerator::Ground QcTerrainGenerator::baseGroundAt(int x, int z) const
+{
+    const QcRiverField::Point warped = warpedAt(x, z);
+    return groundOf(x, z, warped, climateMaps().at(x, z, warped.x, warped.z));
+}
+
+QcTerrainGenerator::Ground QcTerrainGenerator::groundOf(int x, int z, QcRiverField::Point warped, const QcTerrainClimate::Point &climate) const
+{
     // Rolling hills: broad swells with smaller hills on top, in [-1, 1].
     const double detail = std::clamp(1.6 * m_detailNoise.fractal2(x / detailScale, z / detailScale, 5), -1.0, 1.0);
     const double rolling = std::clamp(0.75 * detail + 0.6 * m_hillNoise.fractal2(x / hillScale, z / hillScale, 3), -1.0, 1.0);
@@ -277,7 +300,7 @@ QcTerrainGenerator::Ground QcTerrainGenerator::groundAt(int x, int z) const
     Ground ground;
     ground.climate = climate;
     ground.blended = blend(climate, rolling, ridge, terraces);
-    ground.continent = continentOf(warpedX, warpedZ);
+    ground.continent = continentOf(warped.x, warped.z);
     ground.landFactor = smoothstep(-0.30, -0.05, ground.continent);
     const double oceanFloor = seaLevel() - oceanDepth + 5.0 * detail;
     ground.height = oceanFloor + (ground.blended.landHeight - oceanFloor) * ground.landFactor;
@@ -313,6 +336,8 @@ QcTerrainGenerator::Column QcTerrainGenerator::column(int x, int z) const
         }
     }
     result.temperature = climate.temperature;
+    result.humidity = climate.humidity;
+    result.continent = continent;
     result.landBiome = blended.biome;
     // Only near a border can the jittered column lie in another biome: there the next biome's
     // weight comes close to the heaviest's (weights fall with the fourth power of the distance).
@@ -391,10 +416,11 @@ void QcTerrainGenerator::fillColumn(QcChunk &chunk, int localX, int localZ, cons
     const QcBlockId stone = m_definitions.stone;
     const QcBlockId bedrock = m_definitions.bedrock;
     const int bedrockLayers = m_definitions.bedrockLayers;
-    const int worldX = chunk.pos().x * QcWorld::chunkSize + localX;
-    const int worldZ = chunk.pos().z * QcWorld::chunkSize + localZ;
+    const int worldX = chunk.pos().blockX() + localX;
+    const int worldZ = chunk.pos().blockZ() + localZ;
     const QcBlockId surface = m_ground.surface(column, worldX, worldZ);
     const QcBlockId subsurface = m_ground.subsurface(column, surface);
+    const int patchDepth = m_ground.patchDepth(column, surface);
     const bool overhangs = column.overhang >= 1.0;
     const OverhangBand band = overhangs ? overhangBand(worldX, worldZ, column) : OverhangBand{.bottom = column.height};
     const int highest = overhangs ? band.bottom + band.size - 1 : column.height - 1;
@@ -410,7 +436,7 @@ void QcTerrainGenerator::fillColumn(QcChunk &chunk, int localX, int localZ, cons
 
         depth += 1;
         QcBlockId block = stone;
-        if (depth == 0) {
+        if (depth < patchDepth) {
             block = surface;
         } else if (depth <= biome.subsurfaceDepth) {
             block = subsurface;
@@ -450,24 +476,12 @@ QList<bool> QcTerrainGenerator::carvedColumns(const QcChunk &chunk, const QcTerr
     return carved;
 }
 
-void QcTerrainGenerator::placeOres(QcChunk &chunk, const QcTerrainColumnGrid &columns) const
-{
-    const QcChunkPos pos = chunk.pos();
-    for (const Ore &ore : m_definitions.ores) {
-        for (int vein = 0; vein < ore.veins; ++vein) {
-            const QcOreVeins::Vein cells = QcOreVeins::grown(ore, vein, pos);
-            // A vein bound to biomes lies where the column of its first block has one of them.
-            const int startBiome = columns.at(pos.x * QcWorld::chunkSize + cells.first().x, pos.z * QcWorld::chunkSize + cells.first().z).biome;
-            if (ore.biomes.isEmpty() || ore.biomes.contains(startBiome)) {
-                QcOreVeins::place(chunk, ore, cells);
-            }
-        }
-    }
-}
-
-void QcTerrainGenerator::placeFeature(QcChunk &chunk, const Feature &feature, QcBlockPos base, double random) const
+void QcTerrainGenerator::placeFeature(QcChunk &chunk, const Feature &feature, QcBlockPos base, double random, double nests) const
 {
     QcTreeShape::buildInChunk(chunk, feature.shape, base, random, m_seed);
+    if (version() >= QcTreeNests::firstVersion && QcTreeNests::chosen(nests, feature.seed, base)) {
+        QcTreeNests::placeInChunk(chunk, feature.shape, base, random, m_seed);
+    }
 }
 
 std::optional<int> QcTerrainGenerator::chosenFeature(const Column &column, int x, int z, Spot spot) const
@@ -517,8 +531,8 @@ void QcTerrainGenerator::placeFeatureInColumn(QcChunk &chunk, const QcTerrainCol
     }
 
     const Feature &feature = m_definitions.features[*featureIndex];
-    const int baseX = chunk.pos().x * QcWorld::chunkSize;
-    const int baseZ = chunk.pos().z * QcWorld::chunkSize;
+    const int baseX = chunk.pos().blockX();
+    const int baseZ = chunk.pos().blockZ();
     const auto waterBeside = [&] {
         return columns.at(x + 1, z).height - 1 < seaLevel() || columns.at(x - 1, z).height - 1 < seaLevel()
                || columns.at(x, z + 1).height - 1 < seaLevel() || columns.at(x, z - 1).height - 1 < seaLevel();
@@ -547,17 +561,17 @@ void QcTerrainGenerator::placeFeatureInColumn(QcChunk &chunk, const QcTerrainCol
 
     if (plant) {
         if (top + 1 < QcWorld::worldHeight && chunk.block(x - baseX, top + 1, z - baseZ) == qcAirBlockId) {
-            chunk.setBlock(x - baseX, top + 1, z - baseZ, plant->block);
+            chunk.setBlock(x - baseX, top + 1, z - baseZ, plant->stateFor(qcPositionRandom(feature.seed, x, 3, z)));
         }
         return;
     }
-    placeFeature(chunk, feature, {x, top + 1, z}, qcPositionRandom(feature.seed, x, 1, z));
+    placeFeature(chunk, feature, {x, top + 1, z}, qcPositionRandom(feature.seed, x, 1, z), m_definitions.biomes[info.biome].beeNests);
 }
 
 void QcTerrainGenerator::placeFeatureOnWater(QcChunk &chunk, const Column &column, const QList<bool> &carved, int x, int z) const
 {
-    const int localX = x - chunk.pos().x * QcWorld::chunkSize;
-    const int localZ = z - chunk.pos().z * QcWorld::chunkSize;
+    const int localX = x - chunk.pos().blockX();
+    const int localZ = z - chunk.pos().blockZ();
     if (localX < 0 || localX >= QcWorld::chunkSize || localZ < 0 || localZ >= QcWorld::chunkSize) {
         return;
     }
@@ -577,14 +591,14 @@ void QcTerrainGenerator::placeFeatureOnWater(QcChunk &chunk, const Column &colum
     if ((!feature.ground.isEmpty() && !feature.ground.contains(surface)) || chunk.block(localX, seaLevel(), localZ) != qcAirBlockId) {
         return;
     }
-    placeFeature(chunk, feature, {x, seaLevel(), z}, qcPositionRandom(feature.seed, x, 1, z));
+    placeFeature(chunk, feature, {x, seaLevel(), z}, qcPositionRandom(feature.seed, x, 1, z), 0.0);
 }
 
 void QcTerrainGenerator::placeFeatures(QcChunk &chunk, const QcTerrainColumnGrid &columns, const QList<bool> &carved,
                                        const QcVillagePlan *village, const QList<QcXzRect> &structures) const
 {
-    const int baseX = chunk.pos().x * QcWorld::chunkSize;
-    const int baseZ = chunk.pos().z * QcWorld::chunkSize;
+    const int baseX = chunk.pos().blockX();
+    const int baseZ = chunk.pos().blockZ();
     // Trees reach featureMargin blocks from their trunk: none grows into a village, nor into a
     // surface structure, where it would be cut or left floating.
     const auto allowed = [&](int x, int z) {
@@ -612,8 +626,7 @@ QList<QcXzRect> QcTerrainGenerator::structureFootprintsNear(QcChunkPos pos, int 
     }
     // A lake lies inside its chunk: the chunks within the margin.
     const int reach = (margin + QcWorld::chunkSize - 1) / QcWorld::chunkSize;
-    const QcXzRect area{pos.x * QcWorld::chunkSize, pos.z * QcWorld::chunkSize, pos.x * QcWorld::chunkSize + QcWorld::chunkSize - 1,
-                                      pos.z * QcWorld::chunkSize + QcWorld::chunkSize - 1};
+    const QcXzRect area = QcXzRect::ofChunk(pos);
     for (int dz = -reach; dz <= reach; ++dz) {
         for (int dx = -reach; dx <= reach; ++dx) {
             if (const std::optional<QcSurfaceLakes::Site> lake = lakeIn({pos.x + dx, pos.z + dz}); lake && lake->footprint.intersects(area, margin)) {
@@ -660,13 +673,27 @@ std::shared_ptr<QcChunk> QcTerrainGenerator::generate(QcChunkPos pos) const
         }
     }
 
+    // The deep rock (decision E-1481) after the caves: it turns the stone they leave, also the
+    // walls of the aquifers, into deepslate, and its veins stay out of the caves.
     m_caves.carve(*chunk, columns);
+    m_deepRock.build(*chunk);
+    m_geodes.build(*chunk);
     const QList<bool> carved = carvedColumns(*chunk, columns);
-    placeOres(*chunk, columns);
+    QcOreVeins::placeAll(*chunk, m_definitions.ores, columns, version());
     m_pools.placeInCaves(*chunk);
+    // The dripstone of the cave biomes (decision E-1518) in the finished caves, before the
+    // structures in them, so their corridors stay open.
+    m_dripstoneCaves->build(*chunk, columns);
     // Dungeons and mine shafts after the cave pools, so their corridors open into finished caves.
     m_dungeons->build(*chunk);
     m_mineshafts->build(*chunk);
+    if (hasStrongholds()) {
+        strongholds().build(*chunk);
+    }
+    // Spikes whose rock or tip a corridor or room cut away fall or end in a new tip (E-1518).
+    m_dripstoneCaves->settle(*chunk, columns);
+    // The cave biomes on the finished caves, their corridors and rooms included (decision E-1495).
+    m_caveDecorator->decorate(*chunk, columns);
     // The ground blended around surface structures (decision E-889) before the features, which
     // stand on the ground as built.
     m_surface->blend(*chunk);
@@ -681,8 +708,11 @@ std::shared_ptr<QcChunk> QcTerrainGenerator::generate(QcChunkPos pos) const
     // from a footprint: twice the margin, so each chunk a tree reaches decides it alike.
     const QList<QcXzRect> structures = structureFootprintsNear(pos, 2 * featureMargin, true);
     placeFeatures(*chunk, columns, carved, village.get(), structures);
-    // Giant trees after the small ones (decision E-822).
+    // Giant and wide trees after the small ones (decisions E-822, E-1490).
     m_giantTrees->build(*chunk, village.get());
+    m_wideTrees->build(*chunk, village.get());
+    // The trees above the cave biomes with their roots down to the caves (decision E-1496).
+    m_azaleaRoots->build(*chunk, columns, village.get());
     if (const std::optional<QcSurfaceLakes::Site> lake = lakeIn(pos)) {
         m_lakes->carve(*chunk, *lake, columns);
     }

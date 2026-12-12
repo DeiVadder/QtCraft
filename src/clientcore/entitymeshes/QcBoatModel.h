@@ -5,7 +5,7 @@
 
 #include "common/content/mobs/QcMobDefinition.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 
 #include <QList>
 #include <QString>

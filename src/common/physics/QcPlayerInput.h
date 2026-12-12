@@ -3,10 +3,11 @@
 
 #pragma once
 
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 
 #include <QtGlobal>
 
+#include <algorithm>
 #include <cmath>
 
 /*! \brief What the status effects of a player do to his steps (QcEffectRules::movement, decision
@@ -20,8 +21,49 @@ struct QcMovementEffects
     float jump = 1.0f;
     /*! The fastest he falls in m/s (slow falling), 0 for no limit. */
     float maxFallSpeed = 0.0f;
+    /*! The upward speed in m/s he is lifted towards (levitation, decision E-1212), 0 for none. */
+    float rise = 0.0f;
 
     bool operator==(const QcMovementEffects &) const = default;
+};
+
+/*! \brief What the enchantments of a player's worn armour do to his steps (decision E-1474), and
+    whether his boots tread on powder snow (decision E-1505), as in the role model;
+    QcArmourEnchanting::movement reads them from the armour. \qcfields */
+struct QcWornEnchantments
+{
+    /*! The share of the walking speed a player sneaks at without swift sneak, and the share
+        swift sneak adds per level. \qcshared */
+    static constexpr double sneakShare = 0.3;
+    static constexpr double swiftSneakShare = 0.15;
+    /*! The item tag of the blocks soul speed runs on (soul sand, soul soil). */
+    static constexpr const char *soulSpeedTag = "qtcraft:soul_blocks";
+    /*! The levels of depth strider on the boots, soul speed on the boots and swift sneak on the
+        leggings. \qcshared */
+    quint8 depthStrider = 0;
+    quint8 soulSpeed = 0;
+    quint8 swiftSneak = 0;
+    /*! The item tag of boots that tread on powder snow (leather boots, decision E-1505). */
+    static constexpr const char *treadTag = "qtcraft:treads_powder_snow";
+    /*! The boots carry the tag \c {treadTag}: he stands on powder snow
+        (QcPhysics::Steering::treads). Not an enchantment, but worn and read with them. */
+    bool treadsPowderSnow = false;
+
+    /*! Returns the share of the walking speed a sneaking player moves at: 0.3 + 0.15 × swift
+        sneak, at most 1. */
+    [[nodiscard]] double sneakingShare() const { return std::min(1.0, sneakShare + swiftSneakShare * swiftSneak); }
+    /*! Returns the share of the way from moving in water to moving on the ground that depth
+        strider gives: a third per level, at most all, half of it when not \a onGround. */
+    [[nodiscard]] double waterGrip(bool onGround) const
+    {
+        const double grip = std::min(1.0, depthStrider / 3.0);
+        return onGround ? grip : grip * 0.5;
+    }
+    /*! Returns the factor of the walking speed on soul sand and soul soil with soul speed, their
+        own slowdown gone: 1.405 at level I and 0.105 more per level; 0 without soul speed. */
+    [[nodiscard]] double soulSpeedFactor() const { return soulSpeed > 0 ? 1.405 + 0.105 * (soulSpeed - 1) : 0.0; }
+
+    bool operator==(const QcWornEnchantments &) const = default;
 };
 
 /*! \brief Movement intent for one simulation tick, sent from client to server. */
@@ -41,6 +83,21 @@ struct QcPlayerInput
     /*! The player wants to fly (toggled by a double tap of jump); only granted where the game
         mode allows it, and dropped by the physics on landing. */
     bool flying = false;
+    /*! Jump was pressed anew in this input (decision E-1340): in the air, falling, with usable
+        wings, it starts a glide (QcGlideFlight::glides). The client sets it from the edge of
+        \c {jump}; sent. */
+    bool glide = false;
+    /*! The flight duration (1 to QcGlideFlight::maxRocketFlight) of a firework rocket fired in
+        this input to push the glide (decision E-1342), 0 for none. Sent; the server keeps it only
+        when the player glides and holds such a rocket, which it takes. */
+    quint8 rocket = 0;
+    /*! The player wears wings that still glide (QcGlideFlight::usableWings), set like
+        \c {effects} by the side that steps the input: the server from his chest slot, the client
+        from the one the server told it. Never sent. */
+    bool wings = false;
+    /*! What the enchantments of his worn armour do to his steps (decision E-1474), set like
+        \c {wings}. Never sent. */
+    QcWornEnchantments worn = {}; // NOLINT(readability-redundant-member-init): keeps aggregate initialisation warning-free
     /*! A spectator's flight speed in tenths of the normal one (minFlySpeed to maxFlySpeed,
         normalFlySpeed by default), set with the mouse wheel (decision E-730); other modes ignore
         it. \qcshared */

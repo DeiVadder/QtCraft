@@ -11,5 +11,6 @@
     },
     "textures": {
         "all": "cobblestone"
-    }
+    },
+    "silkTouch": "cobblestone"
 }

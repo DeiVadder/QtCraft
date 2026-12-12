@@ -8,7 +8,7 @@
 #include "app/preview/QcWorldMapWork.h"
 #include "common/content/blocks/QcBlockDefinition.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/content/worldgen/QcStructureDefinition.h"
+#include "common/content/structures/QcStructureDefinition.h"
 #include "common/core/QcDowncast.h"
 #include "fixtures/QcTestUtil.h"
 #include "worldgen/generators/QcWorldGenerators.h"

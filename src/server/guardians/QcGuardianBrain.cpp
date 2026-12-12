@@ -49,8 +49,8 @@ void QcGuardianBrain::keepToZone(QcCreature &mob, const QcGuardPost &post, doubl
     const bool leaves = strolling && post.distanceTo(path.goal) > 0.0;
     const bool outside = !strolling && post.distanceTo(mob.motion.position) > homeSlack;
     if (leaves || outside) {
-        const QcVec3 goal{post.min.x + random().bounded(static_cast<double>(post.max.x - post.min.x + 1)), static_cast<double>(post.min.y),
-                          post.min.z + random().bounded(static_cast<double>(post.max.z - post.min.z + 1))};
+        const QcVec3 goal{post.box.low.x + random().bounded(static_cast<double>(post.box.high.x - post.box.low.x + 1)), static_cast<double>(post.box.low.y),
+                          post.box.low.z + random().bounded(static_cast<double>(post.box.high.z - post.box.low.z + 1))};
         const QcVec3 to = outside ? post.centre() : goal;
         mob.path.clear();
         QcMobNavigator::setGoal(mob, QcMobPath::Purpose::Wander, to, 1);

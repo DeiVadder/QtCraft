@@ -3,9 +3,9 @@
 
 #include "common/content/registry/QcContentParser.h"
 #include "common/content/registry/QcContentSerializer.h"
-#include "common/gameplay/QcAnvil.h"
-#include "common/gameplay/QcEnchanting.h"
-#include "common/gameplay/QcEnchantingTable.h"
+#include "common/enchanting/QcAnvil.h"
+#include "common/enchanting/QcEnchanting.h"
+#include "common/enchanting/QcEnchantingTable.h"
 #include "fixtures/QcTestUtil.h"
 #include "machines/QcEnchantingFixture.h"
 
@@ -118,10 +118,11 @@ private slots:
         const QcAnvil::Result fromItem = QcAnvil::result(*m_content, pickaxe, stackOf("qtcraft:iron_pickaxe", {{u"qtcraft:unbreaking"_s, 3}}), QString());
         QCOMPARE(fromItem.levelCost, 6);
 
-        // Weight 10 costs 1 either way (never less than 1); an unfitting one costs 1 and stays off.
+        // Weight 10 costs 1 either way (never less than 1); an unfitting one costs nothing and stays
+        // off, as in the reference.
         const QcAnvil::Result mixed = QcAnvil::result(*m_content, pickaxe, book({{u"qtcraft:efficiency"_s, 2}, {u"qtcraft:sharpness"_s, 4}}), QString());
         QCOMPARE(mixed.output.enchantments(), (QList<QcEnchantment>{{u"qtcraft:efficiency"_s, 2}}));
-        QCOMPARE(mixed.levelCost, 2 + 1);
+        QCOMPARE(mixed.levelCost, 2);
         // A book whose enchantments all do not fit gives nothing (it is not used up).
         QVERIFY(QcAnvil::result(*m_content, pickaxe, book({{u"qtcraft:sharpness"_s, 4}}), QString()).isEmpty());
 

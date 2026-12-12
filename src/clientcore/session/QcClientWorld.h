@@ -11,6 +11,7 @@
 #include <QHash>
 
 #include <memory>
+#include <optional>
 
 /*! \brief Client-side mirror of the chunks the server sent.
 
@@ -39,8 +40,12 @@ public:
     [[nodiscard]] std::optional<QcBlockId> blockAt(QcBlockPos pos) const override;
     const QcContentRegistry &content() const override { return *m_content; }
     bool mayHaveLightSourceNear(QcBlockPos pos, int reach) const override;
-    /*! Returns the content the world's blocks belong to, shared. */
-    std::shared_ptr<const QcContentRegistry> sharedContent() const { return m_content; }
+    /*! Returns the sections of \a chunk whose palette holds a block giving off particles, kept
+        with each chunk stored (decision E-1192); 0 for chunks not loaded. */
+    [[nodiscard]] quint32 particleSectionsOf(QcChunkPos chunk) const override { return particleSections().value(chunk, 0); }
+    /*! Returns the sections of \a chunk whose palette holds a block of \a content giving off
+        particles, bit \c i for section \c i. */
+    [[nodiscard]] static quint32 particleSectionsIn(const QcChunk &chunk, const QcContentRegistry &content);
 
     /*! Returns the chunk at \a pos; null when it is not loaded. */
     std::shared_ptr<const QcChunk> chunk(QcChunkPos pos) const { return m_chunks.value(pos); }
@@ -49,7 +54,7 @@ public:
     /*! Forgets the chunk at \a pos. */
     void removeChunk(QcChunkPos pos);
     /*! Forgets every chunk (another dimension, decision E-1002). */
-    void clear() { m_chunks.clear(); }
+    void clear();
     /*! Sets the cell at \a pos to \a block in a copy of its chunk. Returns false outside the world
         height or a loaded chunk. */
     bool setBlock(QcBlockPos pos, QcBlockId block);
@@ -64,6 +69,16 @@ public:
     Memory memory() const;
 
 private:
+    // Stores chunk at its position with its particle sections.
+    void store(const std::shared_ptr<const QcChunk> &chunk);
+    const QHash<QcChunkPos, quint32> &particleSections() const { return m_particleSections; }
+    // Sets the particle sections of chunk; none forgets them.
+    void setParticleSections(QcChunkPos chunk, std::optional<quint32> sections);
+    void setParticleSections(QHash<QcChunkPos, quint32> sections) { m_particleSections = std::move(sections); }
+
     std::shared_ptr<const QcContentRegistry> m_content;
     QHash<QcChunkPos, std::shared_ptr<const QcChunk>> m_chunks;
+    // The particle sections of each stored chunk (particleSectionsIn), so the ambient particles
+    // skip sections without such a block.
+    QHash<QcChunkPos, quint32> m_particleSections;
 };

@@ -40,8 +40,6 @@ public:
     QString logDirectory() const { return m_logDirectory; }
     /*! Returns the log written now; empty when none. */
     QString logPath() const { return m_logPath; }
-    /*! Returns this run's crash report (written only on a crash). */
-    QString crashReportPath() const { return m_crashReport; }
     /*! Returns the crash report the previous session of this program left (renamed by
         QcLogFiles::markSeen); empty when it ended normally or an earlier start named it already. */
     QString previousCrashReport() const { return m_previousCrash; }

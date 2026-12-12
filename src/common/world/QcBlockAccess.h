@@ -4,8 +4,9 @@
 #pragma once
 
 #include "common/content/blocks/QcBlockDefinition.h"
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 
+#include <limits>
 #include <optional>
 
 class QcContentRegistry;
@@ -29,4 +30,17 @@ public:
         Q_UNUSED(reach);
         return true;
     }
+    /*! Returns the sections of the chunk \a chunk that may hold a block giving off particles
+        (QcBlockDefinition::particles), bit \c i for section \c i; worlds that track it answer
+        cheaply, the default says every section. */
+    [[nodiscard]] virtual quint32 particleSectionsOf(QcChunkPos chunk) const
+    {
+        Q_UNUSED(chunk);
+        return ~quint32{0};
+    }
+    /*! Returns the height at or below which the tops of blocks that bodies sink into (powder
+        snow, QcSinkingDefinition) bear the body moving among them, as full blocks (decision
+        E-1505): a view of a world for a body that treads on them (QcTreadingWorld) answers its
+        feet; a world itself answers -infinity, bodies sink into every such block. */
+    [[nodiscard]] virtual double treadHeight() const { return -std::numeric_limits<double>::infinity(); }
 };

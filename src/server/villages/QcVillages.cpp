@@ -87,16 +87,7 @@ bool QcVillages::clashes(QcXzRect box, qint64 except) const
     // The box with its reach against every other area: the chunks the box reaches into with twice
     // the reach hold every village whose area it would meet.
     const int around = 2 * QcVillage::reach;
-    const QcChunkPos low = QcBlockPos{box.minX - around, 0, box.minZ - around}.chunk();
-    const QcChunkPos high = QcBlockPos{box.maxX + around, 0, box.maxZ + around}.chunk();
-    for (int cz = low.z; cz <= high.z; ++cz) {
-        for (int cx = low.x; cx <= high.x; ++cx) {
-            if (meets(m_byChunk.value({cx, cz}), box, except)) {
-                return true;
-            }
-        }
-    }
-    return false;
+    return std::ranges::any_of(box.grown(around).chunks(), [&](QcChunkPos chunk) { return meets(m_byChunk.value(chunk), box, except); });
 }
 
 bool QcVillages::meets(const QList<qint64> &ids, QcXzRect box, qint64 except) const
@@ -104,8 +95,7 @@ bool QcVillages::meets(const QList<qint64> &ids, QcXzRect box, qint64 except) co
     const int around = 2 * QcVillage::reach;
     return std::ranges::any_of(ids, [&](qint64 id) {
         const QcVillage *other = id != except ? find(id) : nullptr;
-        return other && box.minX - around <= other->maxX && box.maxX + around >= other->minX && box.minZ - around <= other->maxZ
-               && box.maxZ + around >= other->minZ;
+        return other && box.intersects(other->columns(), around);
     });
 }
 
@@ -183,25 +173,19 @@ void QcVillages::add(const QcVillage &village, const std::shared_ptr<const QcVil
 
 void QcVillages::index(const QcVillage &village)
 {
-    const QcChunkPos low = QcBlockPos{village.minX - QcVillage::reach, 0, village.minZ - QcVillage::reach}.chunk();
-    const QcChunkPos high = QcBlockPos{village.maxX + QcVillage::reach, 0, village.maxZ + QcVillage::reach}.chunk();
-    for (int cz = low.z; cz <= high.z; ++cz) {
-        for (int cx = low.x; cx <= high.x; ++cx) {
-            m_byChunk[{cx, cz}].append(village.id);
-        }
+    const QList<QcChunkPos> chunks = village.columns().grown(QcVillage::reach).chunks();
+    for (const QcChunkPos &chunk : chunks) {
+        m_byChunk[chunk].append(village.id);
     }
 }
 
 void QcVillages::unindex(const QcVillage &village)
 {
-    const QcChunkPos low = QcBlockPos{village.minX - QcVillage::reach, 0, village.minZ - QcVillage::reach}.chunk();
-    const QcChunkPos high = QcBlockPos{village.maxX + QcVillage::reach, 0, village.maxZ + QcVillage::reach}.chunk();
-    for (int cz = low.z; cz <= high.z; ++cz) {
-        for (int cx = low.x; cx <= high.x; ++cx) {
-            const auto it = m_byChunk.find({cx, cz});
-            if (it != m_byChunk.end() && it->removeAll(village.id) > 0 && it->isEmpty()) {
-                m_byChunk.erase(it);
-            }
+    const QList<QcChunkPos> chunks = village.columns().grown(QcVillage::reach).chunks();
+    for (const QcChunkPos &chunk : chunks) {
+        const auto it = m_byChunk.find(chunk);
+        if (it != m_byChunk.end() && it->removeAll(village.id) > 0 && it->isEmpty()) {
+            m_byChunk.erase(it);
         }
     }
 }
@@ -212,13 +196,10 @@ void QcVillages::holdLoaded(const QcVillage &village, const std::shared_ptr<cons
         return;
     }
 
-    const QcChunkPos low = QcBlockPos{village.minX - QcVillage::reach, 0, village.minZ - QcVillage::reach}.chunk();
-    const QcChunkPos high = QcBlockPos{village.maxX + QcVillage::reach, 0, village.maxZ + QcVillage::reach}.chunk();
-    for (int cz = low.z; cz <= high.z; ++cz) {
-        for (int cx = low.x; cx <= high.x; ++cx) {
-            if (m_loaded({cx, cz})) {
-                hold(village, {cx, cz}, plan);
-            }
+    const QList<QcChunkPos> chunks = village.columns().grown(QcVillage::reach).chunks();
+    for (const QcChunkPos &chunk : chunks) {
+        if (m_loaded(chunk)) {
+            hold(village, chunk, plan);
         }
     }
 }

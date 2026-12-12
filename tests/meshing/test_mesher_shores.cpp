@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "clientcore/meshing/QcChunkMesher.h"
-#include "common/world/QcLightPassage.h"
+#include "common/geometry/QcBlockFace.h"
 #include "fixtures/QcMesherFixture.h"
 
 #include <QList>
@@ -53,7 +53,7 @@ QList<Corner> raisedCorners(const QcChunkMesh &mesh, QcBlockFace face)
 // is turned a quarter; the other coordinate stays.
 void checkShore(const QcMesherFixture &f, const QcChunkMesh &mesh, QcBlockId block, QcBlockFace face)
 {
-    const QcBlockFace back = QcLightPassage::opposite(face);
+    const QcBlockFace back = qcOppositeFace(face);
     // Top corner heights by position (x, z) and cell bottom (the bottom corners of a water side).
     QMap<std::tuple<float, float, float>, float> waterTop;
     const QList<QcBlockVertex> &water = mesh.waterVertices;

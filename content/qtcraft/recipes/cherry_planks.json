@@ -1,0 +1,11 @@
+{
+    "name": "cherry_planks",
+    "type": "shapeless",
+    "ingredients": [
+        "cherry_log"
+    ],
+    "result": {
+        "item": "cherry_planks",
+        "count": 4
+    }
+}

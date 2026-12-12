@@ -98,7 +98,7 @@ bool QcMobDrinking::hasEffectOf(const QcCreature &mob, const QcMobDefinition &de
     // effect it is immune to never takes, so it would drink that potion again and again.
     return std::ranges::any_of(potion.drink->effects, [&mob, &definition](const QcPotionEffect &effect) {
         const bool has = mob.effects.has() && mob.effects->find(effect.effect) != nullptr;
-        return effect.seconds > 0.0 && (has || definition.immuneTo.contains(effect.effect));
+        return effect.seconds > 0.0 && (has || definition.immuneToEffect(effect.effect));
     });
 }
 

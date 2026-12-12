@@ -1,0 +1,14 @@
+{
+    "name": "vanishing_curse",
+    "effect": "vanishing",
+    "maxLevel": 1,
+    "weight": 1,
+    "items": [
+        "durable"
+    ],
+    "minPower": 25,
+    "powerPerLevel": 0,
+    "powerSpread": 25,
+    "treasure": true,
+    "curse": true
+}

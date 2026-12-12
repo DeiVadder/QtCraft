@@ -51,7 +51,9 @@ constexpr std::array<Surface, 21> surfaces{{
 
 // The relief patterns (decision E-1043) say their finish themselves; words of the texture's name
 // do not change it.
-constexpr std::array<Surface, 32> reliefSurfaces{{
+constexpr std::array<Surface, 51> reliefSurfaces{{
+    {"square_tiles", 0.3f, 10, 1.3f, 0.2f},
+    {"cracked_square_tiles", 0.24f, 10, 1.5f, 0.25f},
     {"fused_rock", 0.14f, 10, 1.4f, 0.45f},
     {"quartz_ore", 0.14f, 10, 1.4f, 0.45f},
     {"gold_vein_ore", 0.14f, 10, 1.4f, 0.45f},
@@ -84,7 +86,31 @@ constexpr std::array<Surface, 32> reliefSurfaces{{
     {"wart_lumps", 0.36f, 10, 1.4f, 0.55f},
     {"wart_folds", 0.36f, 10, 1.4f, 0.55f},
     {"glow_lobes", 0.5f, 10, 0.6f, 0.0f},
+    {"mottled_stem", 0.3f, 10, 1.2f, 0.35f},
+    {"petal_cells", 0.28f, 10, 1.0f, 0.3f},
+    // The blocks since 1.1.0 (decision E-1577): wax and crystal smooth, cobbles and grains rough.
+    {"wax", 0.5f, 10, 0.5f, 0.0f},
+    {"crystal_facets", 0.82f, 14, 0.6f, 0.0f},
+    {"cobbles", 0.16f, 10, 1.5f, 0.4f},
+    {"embedded_ore", 0.14f, 10, 1.4f, 0.4f},
+    {"granular_stone", 0.22f, 10, 1.1f, 0.3f},
+    {"leaf_veins", 0.32f, 10, 0.8f, 0.0f},
+    {"brushed_metal", 0.55f, 10, 0.6f, 0.0f},
+    // Polished looks (decision E-1579): slate and grains rough, rod, amber and shell smooth; the
+    // flame has no relief.
+    {"slate_flakes", 0.26f, 10, 1.0f, 0.25f},
+    {"porous_stone", 0.12f, 10, 1.3f, 0.5f},
+    {"crystalline_stone", 0.38f, 12, 0.8f, 0.1f},
+    {"rooted_soil", 0.1f, 10, 1.2f, 0.7f},
+    {"soft_flame", 0.3f, 10, 0.0f, 0.0f},
+    {"glow_rod", 0.7f, 10, 0.2f, 0.0f},
+    {"amber_bubbles", 0.85f, 10, 0.3f, 0.0f},
+    {"speckled_shell", 0.6f, 10, 0.6f, 0.0f},
 }};
+
+// Patterns whose material follows from words of the name or from light (withMetal, the ores,
+// lava and fire), not from the tables.
+constexpr std::array<const char *, 10> ruledPatterns{"metal_block", "bars", "rail", "chain", "chain_across", "lantern", "raw_block", "ore", "lava", "fire"};
 
 // The metal a name speaks of, Iron for metal parts without one (bars, rails, lanterns).
 Metal metalOfName(const QString &name)
@@ -184,29 +210,44 @@ QcMaterialParams withMetal(QcMaterialParams params, const QString &pattern, cons
 
 } // namespace
 
+QString QcMaterialRules::surfacePattern(const QJsonObject &definition)
+{
+    const QString hd = definition.value("hd"_L1).toObject().value("pattern"_L1).toString();
+    return hd.isEmpty() ? definition.value("pattern"_L1).toString() : hd;
+}
+
+bool QcMaterialRules::knowsPattern(const QString &pattern)
+{
+    const auto named = [&pattern](const char *candidate) { return pattern == QLatin1StringView(candidate); };
+    const auto inTable = [&named](const Surface &surface) { return named(surface.pattern); };
+    return std::ranges::any_of(surfaces, inTable) || std::ranges::any_of(reliefSurfaces, inTable) || std::ranges::any_of(ruledPatterns, named);
+}
+
 QcMaterialParams QcMaterialRules::forTexture(const QString &name, const QJsonObject &definition, bool emitsLight)
 {
+    // The metal and the ore follow the 16 x 16 pattern, the surface the closer one of "hd".
     const QString pattern = definition.value("pattern"_L1).toString();
+    const QString surface = surfacePattern(definition);
     const QString path = name.section(u':', -1);
-    QcMaterialParams params = withMetal(surfaceOf(pattern), pattern, path);
+    QcMaterialParams params = withMetal(surfaceOf(surface), pattern, path);
     if (pattern == "ore"_L1) {
         params.inclusion = inclusionOf(path);
     } else {
-        params.inclusion = inclusionOfPattern(pattern);
+        params.inclusion = inclusionOfPattern(surface);
     }
-    if (!isRelief(pattern) && (path.contains("obsidian"_L1) || path.contains("polished"_L1) || path.startsWith("smooth_"_L1))) {
+    if (!isRelief(surface) && (path.contains("obsidian"_L1) || path.contains("polished"_L1) || path.startsWith("smooth_"_L1))) {
         params.smoothness = path.contains("obsidian"_L1) ? 0.86f : 0.5f;
         params.bump = 0.45f;
     }
     if (pattern == "lava"_L1) {
         params.emission = 1.0f;
         params.emissionTexels = 1.0f;
-    } else if (pattern == "magma_crust"_L1) {
+    } else if (surface == "magma_crust"_L1) {
         // Only the molten rock in the cracks glows, not the crust; at full strength the bloom of
         // the fine cracks would cover the plates.
         params.emission = 0.5f;
         params.emissionTexels = 0.15f;
-    } else if (pattern == "glow_cluster"_L1 || pattern == "glow_lobes"_L1) {
+    } else if (surface == "glow_cluster"_L1 || surface == "glow_lobes"_L1) {
         // Its colours are nearly white already; at full strength the bloom hides the lumps.
         params.emission = 0.4f;
     } else if (emitsLight || pattern == "fire"_L1) {

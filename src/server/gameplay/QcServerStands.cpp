@@ -4,7 +4,7 @@
 #include "server/gameplay/QcServerStands.h"
 
 #include "common/content/registry/QcSoundKeys.h"
-#include "common/gameplay/QcArmour.h"
+#include "common/inventory/QcArmour.h"
 #include "common/physics/QcPhysics.h"
 #include "common/physics/QcRaycast.h"
 #include "common/protocol/QcChatText.h"
@@ -13,6 +13,7 @@
 #include "server/gameplay/QcLineOfSight.h"
 #include "server/gameplay/QcServerCombat.h"
 #include "server/gameplay/QcServerInventory.h"
+#include "server/projectiles/QcProjectileFlight.h"
 
 #include <QtMath>
 
@@ -25,13 +26,6 @@ namespace {
 const QString placeSound = u"qtcraft:block.wood.place"_s;
 const QString hitSound = u"qtcraft:block.wood.hit"_s;
 const QString breakSound = u"qtcraft:block.wood.break"_s;
-
-QcVec3 viewDirection(const QcServerClient &client)
-{
-    const double yaw = qDegreesToRadians(static_cast<double>(client.yaw));
-    const double pitch = qDegreesToRadians(static_cast<double>(client.pitch));
-    return {std::sin(yaw) * std::cos(pitch), std::sin(pitch), -std::cos(yaw) * std::cos(pitch)};
-}
 
 } // namespace
 
@@ -104,9 +98,7 @@ bool QcServerStands::place(QcServerClient &client, const QcMsg::UseItem &message
         return true;
     }
 
-    if (!client.rules().infiniteItems) {
-        client.inventory.removeFromSlot(client.inventory.selectedHotbarSlot(), 1);
-    }
+    client.consumeHeldItem();
     m_sounds.play(placeSound, stand.motion.position);
     m_inventory.send(client);
     return true;
@@ -150,16 +142,13 @@ void QcServerStands::changed(const QcArmourStand &stand)
 
 bool QcServerStands::canReach(const QcServerClient &client, const QcArmourStand &stand) const
 {
-    const QcAabb body = QcArmourStandManager::bodyOf(stand);
-    const QcVec3 eye = QcLineOfSight::eyeOf(client);
-    const QcVec3 centre = (body.min + body.max) * 0.5;
-    return !client.dead && (centre - eye).length() <= QcServerCombat::attackReach + 1.0 && QcLineOfSight::canSee(m_state.world(), client, body);
+    return QcLineOfSight::canTouch(m_state.world(), client, QcLineOfSight::eyeOf(client), QcArmourStandManager::bodyOf(stand));
 }
 
 std::optional<double> QcServerStands::aimedHeight(const QcServerClient &client, const QcArmourStand &stand) const
 {
     const QcVec3 eye = QcLineOfSight::eyeOf(client);
-    const QcVec3 direction = viewDirection(client);
+    const QcVec3 direction = QcProjectileFlight::direction(static_cast<double>(client.yaw), static_cast<double>(client.pitch));
     const std::optional<double> distance =
         QcRaycast::intersectBox(eye, direction, QcArmourStandManager::bodyOf(stand), QcServerCombat::attackReach + 2.0);
     if (!distance) {

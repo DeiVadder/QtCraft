@@ -3,15 +3,16 @@
 
 #include "server/gameplay/QcLineOfSight.h"
 
+#include "common/physics/QcGlideFlight.h"
 #include "common/physics/QcPhysics.h"
 #include "common/physics/QcRaycast.h"
 #include "server/core/QcServerClient.h"
+#include "server/gameplay/QcServerCombat.h"
 
 #include <algorithm>
 #include <QList>
 
 #include <array>
-#include <cmath>
 
 namespace {
 
@@ -37,10 +38,6 @@ private:
     QcBlockPos m_eyeCell;
 };
 
-QcBlockPos cellOf(const QcVec3 &point)
-{
-    return {static_cast<int>(std::floor(point.x)), static_cast<int>(std::floor(point.y)), static_cast<int>(std::floor(point.z))};
-}
 
 bool reachesPoint(const QcBlockAccess &world, const QcVec3 &eye, const QcVec3 &point, std::optional<QcBlockPos> target)
 {
@@ -61,7 +58,7 @@ namespace QcLineOfSight {
 bool reaches(const QcBlockAccess &fullWorld, const QcVec3 &eye, const QcAabb &box, std::optional<QcBlockPos> target)
 {
     // The eye's own cell does not hide anything, unless it is the target itself.
-    const QcBlockPos eyeCell = cellOf(eye);
+    const QcBlockPos eyeCell = QcPhysics::blockContaining(eye);
     const WithoutEyeCell withoutEyeCell(fullWorld, eyeCell);
     const QcBlockAccess &world = target && *target == eyeCell ? fullWorld : withoutEyeCell;
 
@@ -91,7 +88,7 @@ bool reaches(const QcBlockAccess &fullWorld, const QcVec3 &eye, const QcAabb &bo
 
 bool seesPoint(const QcBlockAccess &world, const QcVec3 &eye, const QcVec3 &point)
 {
-    const WithoutEyeCell withoutEyeCell(world, cellOf(eye));
+    const WithoutEyeCell withoutEyeCell(world, QcPhysics::blockContaining(eye));
     return reachesPoint(withoutEyeCell, eye, point, std::nullopt);
 }
 
@@ -133,6 +130,10 @@ bool seenFromEyes(const QcBlockAccess &world, const QcServerClient &player, cons
 
 double eyeHeight(const QcServerClient &player)
 {
+    // A glider's eyes lie with his body (decision E-1345), as on the client.
+    if (player.motion.gliding) {
+        return QcGlideFlight::eyeHeight;
+    }
     return QcPhysics::eyeHeight(player.sneaking && !player.motion.flying);
 }
 
@@ -154,6 +155,12 @@ bool canSee(const QcBlockAccess &world, const QcServerClient &player, QcBlockPos
 bool canSee(const QcBlockAccess &world, const QcServerClient &player, const QcAabb &body)
 {
     return seenFromEyes(world, player, body, std::nullopt);
+}
+
+bool canTouch(const QcBlockAccess &world, const QcServerClient &player, const QcVec3 &eye, const QcAabb &body)
+{
+    const QcVec3 centre = (body.min + body.max) * 0.5;
+    return !player.dead && (centre - eye).length() <= QcServerCombat::attackReach + 1.0 && canSee(world, player, body);
 }
 
 } // namespace QcLineOfSight

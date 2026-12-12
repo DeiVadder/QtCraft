@@ -16,7 +16,8 @@ struct QcRenderSample
     // Wall time spent creating and filling section and entity buffers.
     double uploadMs = 0.0;
     quint64 uploadBytes = 0;
-    // GPU time of the last completed frame (whole window); 0 without timestamps (QSG_RHI_PROFILE=1).
+    // GPU time of the last completed frame (whole window); 0 when the backend reports no timestamps
+    // (the game asks for them, QcGraphicsDevice::enableTimestamps).
     double gpuMs = 0.0;
     int drawCalls = 0;
     int visibleSections = 0;

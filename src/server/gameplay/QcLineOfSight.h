@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/core/QcAabb.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcAabb.h"
+#include "common/geometry/QcVec3.h"
 #include "common/world/QcBlockAccess.h"
 
 #include <optional>
@@ -51,5 +51,9 @@ bool canSee(const QcBlockAccess &world, const QcServerClient &player, QcBlockPos
     crouching while he sneaks or sneaked on the input before, decision E-961), now or before the
     last input (decision E-092). */
 bool canSee(const QcBlockAccess &world, const QcServerClient &player, const QcAabb &body);
+/*! Returns whether \a player, alive, can hit or use the entity whose body is \a body in
+    \a world: its centre within QcServerCombat::attackReach plus a metre of slack of \a eye, and
+    seen (canSee()). */
+bool canTouch(const QcBlockAccess &world, const QcServerClient &player, const QcVec3 &eye, const QcAabb &body);
 
 } // namespace QcLineOfSight

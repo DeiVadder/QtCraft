@@ -4,6 +4,7 @@
 #include "common/physics/QcRaycast.h"
 
 #include "common/content/registry/QcContentRegistry.h"
+#include "common/physics/QcPhysics.h"
 
 #include <array>
 #include <cmath>
@@ -137,7 +138,7 @@ struct Traversal
 Traversal startTraversal(const QcVec3 &origin, const QcVec3 &dir)
 {
     Traversal t;
-    t.cell = {static_cast<int>(std::floor(origin.x)), static_cast<int>(std::floor(origin.y)), static_cast<int>(std::floor(origin.z))};
+    t.cell = QcPhysics::blockContaining(origin);
     t.stepX = dir.x > 0 ? 1 : (dir.x < 0 ? -1 : 0);
     t.stepY = dir.y > 0 ? 1 : (dir.y < 0 ? -1 : 0);
     t.stepZ = dir.z > 0 ? 1 : (dir.z < 0 ? -1 : 0);

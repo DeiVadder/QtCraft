@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "clientcore/session/QcClientSession.h"
-#include "common/content/items/QcEffectDefinition.h"
+#include "common/content/effects/QcEffectDefinition.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "common/physics/QcPhysics.h"
 #include "fixtures/QcFlatLocalHost.h"
-#include "fixtures/QcLatencyTransport.h"
+#include "fixtures/QcLatencySession.h"
 #include "fixtures/QcTestUtil.h"
 
 #include <QTest>
@@ -56,21 +56,14 @@ private:
 
     std::unique_ptr<QcClientSession> session(const QString &name)
     {
-        auto link = std::make_unique<QcLatencyTransport>(m_host->connectClient(), delayMs, jitterMs, static_cast<quint32>(delayMs * 7 + jitterMs));
-        auto started = std::make_unique<QcClientSession>(std::move(link), name);
-        started->start();
-        return started;
+        return qcLatencySession(*m_host, name, delayMs, jitterMs, static_cast<quint32>(delayMs * 7 + jitterMs));
     }
 
     // Runs `ticks` client ticks with `intent`.
     void run(int ticks, const QcPlayerInput &intent)
     {
-        m_ticks = 0;
         m_session->setIntent(intent);
-        QMetaObject::Connection connection = connect(m_session.get(), &QcClientSession::ticked, this, [this] { ++m_ticks; });
-        const bool finished = QTest::qWaitFor([&] { return m_ticks >= ticks; }, timeoutMs);
-        disconnect(connection);
-        QVERIFY(finished);
+        QVERIFY(qcRunTicks(*m_session, ticks, timeoutMs) >= ticks);
     }
 
     // Runs with `intent` until the session knows of effects or of none.

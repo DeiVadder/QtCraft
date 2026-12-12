@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 #include "server/entities/QcEntity.h"
 
 #include <QString>
@@ -42,10 +42,17 @@ struct QcProjectile : QcEntity
     double age = 0.0;
     /*! Whether a player may pick it up when it is stuck. */
     QcProjectilePickup pickup = QcProjectilePickup::Item;
-    /*! Damage of a hit is multiplied by this (a fully drawn bow: 1; later enchantments). */
+    /*! Damage of a hit is multiplied by this (a fully drawn bow: 1, more with power, decision
+        E-1475). */
     double damageFactor = 1.0;
+    /*! The level of punch of the bow that shot it (decision E-1475): its hit pushes further. Not
+        saved. */
+    int punch = 0;
     /*! The entity that shot it (not saved): it does not hit its shooter while it leaves him. */
     quint32 shooter = 0;
+    /*! The entity a homing projectile (QcProjectileDefinition::homing, decision E-1212) steers
+        towards; 0 for none. Not saved. */
+    quint32 homingTarget = 0;
     /*! Whether it sticks in a block. */
     bool stuck = false;
     /*! The block it sticks in, and that block's state: it falls again when the block changes.
@@ -55,4 +62,11 @@ struct QcProjectile : QcEntity
     /*! Never saved (a fishing rod's bobber, decision E-503): left out of the chunk's records
         (QcEntityRecords), so it goes with its chunk. */
     bool transient = false;
+    /*! Where a projectile that seeks a structure flies (QcSeekDefinition, decision E-1200); unused
+        by a ballistic one. */
+    QcVec3 target{};
+    /*! The metres of radius a cloud (QcLingerDefinition) lost to the bodies it reached and to
+        glass bottles (decisions E-1401, E-1402); 0 for any other projectile. Not saved: clouds
+        are transient. */
+    double shrunk = 0.0;
 };

@@ -1,8 +1,8 @@
 {
     "name": "potato",
-    "pattern": "lump",
-    "primary": "#c09a5a",
-    "secondary": "#8a6a3a",
+    "pattern": "tuber",
+    "primary": "#c8a060",
+    "secondary": "#7a5a30",
     "variation": 0.1,
     "seed": 1705
 }

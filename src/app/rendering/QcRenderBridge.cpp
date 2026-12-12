@@ -2,15 +2,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "app/rendering/QcRenderBridge.h"
+#include "app/models/QcItemIconUrls.h"
 
 #include "app/session/QcSessionParts.h"
 #include "app/settings/QcSettingsController.h"
 #include "clientcore/camera/QcRenderOrigin.h"
+#include "clientcore/effects/QcExplosionEffects.h"
+#include "clientcore/effects/QcSpawnerActivity.h"
 #include "clientcore/light/QcMovingLights.h"
 #include "clientcore/light/QcSky.h"
 #include "clientcore/light/QcWaterLook.h"
 #include "clientcore/session/QcClientSession.h"
-#include "clientcore/session/QcExplosionEffects.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "common/physics/QcPhysics.h"
 
@@ -38,11 +40,14 @@ void QcRenderBridge::placeCamera(const QcVec3 &eye, QcCameraMode mode, double fr
     // swimming (where a sprint does nothing).
     const QcEntityPose pose = m_entities.localPose(1.0);
     const bool sprinting = pose.sprinting && !pose.inWater && pose.speed > QcPhysics::walkSpeed + 0.5;
-    m_fov.setShare(m_settings.fovEffects());
-    const double widening = m_fov.advance({.sprinting = sprinting, .flying = pose.flying, .draw = QcFovEffect::drawShare(pose.drawProgress)}, frameSeconds);
-
     const QcClientSession &session = *m_parts.session;
-    const QcViewCamera::Placement placed = QcViewCamera::place(eye, session.intent().yaw, session.intent().pitch, mode, *session.world());
+    m_fov.setShare(m_settings.fovEffects());
+    // A spyglass zooms only the first-person view (decision E-1529).
+    const double zoom = mode == QcCameraMode::FirstPerson ? session.hand().zoom() : 1.0;
+    const double widening = m_fov.advance({.sprinting = sprinting, .flying = pose.flying, .draw = QcFovEffect::drawShare(pose.drawProgress), .zoom = zoom},
+                                          frameSeconds);
+
+    const QcViewCamera::Placement placed = flight() ? flight()->camera : QcViewCamera::place(eye, session.intent().yaw, session.intent().pitch, mode, *session.world());
     QcCamera camera = m_parts.view->camera();
     camera.position = placed.position;
     camera.yaw = placed.yaw;
@@ -63,7 +68,9 @@ void QcRenderBridge::placeCamera(const QcVec3 &eye, QcCameraMode mode, double fr
         camera.pitch = std::clamp(camera.pitch + static_cast<float>(tilt.pitch), -maxShakenPitch, maxShakenPitch);
         camera.roll = static_cast<float>(tilt.roll);
     }
-    camera.fieldOfView = static_cast<float>(std::min(m_settings.fieldOfView() * widening, maxWidenedFieldOfView));
+    // A flight's field of view is the track's, the same in every run.
+    const double fieldOfView = flight() ? flight()->sample.fieldOfView : std::min(m_settings.fieldOfView() * widening, maxWidenedFieldOfView);
+    camera.fieldOfView = static_cast<float>(fieldOfView);
     m_parts.view->setCamera(camera);
 }
 
@@ -79,8 +86,10 @@ void QcRenderBridge::updateEntities(double alpha, QcCameraMode mode)
 
 void QcRenderBridge::updateHand(double alpha, const QcVec3 &eye, QcCameraMode mode)
 {
-    // A spectator has no hand (decision E-730).
-    const bool shown = mode == QcCameraMode::FirstPerson && !m_handHidden && m_parts.session->gameMode().rules().tangible;
+    // A spectator has no hand (decision E-730), nor has a camera flight.
+    // Nor while it looks through a spyglass (decision E-1529).
+    const bool shown = mode == QcCameraMode::FirstPerson && !m_handHidden && !flight() && m_parts.session->gameMode().rules().tangible
+                       && !m_parts.session->hand().scoping();
     m_parts.view->setHandMesh(shown ? m_entities.buildHand(alpha, eye, m_parts.view->animationTicks()) : nullptr);
 }
 
@@ -129,7 +138,12 @@ void QcRenderBridge::updateSky(double alpha)
 void QcRenderBridge::updateAnimations(double frameSeconds)
 {
     m_animationClock.advance(frameSeconds, m_parts.session->serverSpeed());
-    m_parts.view->setAnimationTime(m_animationClock.ticks());
+    // A flight held at a moment (pictures) shows the animations at that moment of the track, the
+    // same in every run (decision E-1296).
+    const bool held = flight() && flight()->held;
+    m_parts.view->setAnimationTime(held ? flight()->sample.seconds / QcPhysics::tickDuration : m_animationClock.ticks());
+    // The icons' glint runs on the world's (decision E-1272).
+    QcItemIconUrls::instance()->setGlintSeconds(m_parts.view->glintSeconds());
 }
 
 void QcRenderBridge::updateWeather(const QcVec3 &eye, double frameSeconds)
@@ -140,20 +154,52 @@ void QcRenderBridge::updateWeather(const QcVec3 &eye, double frameSeconds)
     }
 
     m_precipitation.update(*session.world(), session.worldMirror().weather(), eye, frameSeconds);
-    if (session.worldMirror().dimension().name != m_particleDimension) {
-        m_particleDimension = session.worldMirror().dimension().name;
-        m_atmosphere.clear();
+    if (session.worldMirror().dimension().name != particleDimension()) {
+        setParticleDimension(session.worldMirror().dimension().name);
+        atmosphere().clear();
     }
     // While the world is paused nothing new drifts in; what floats stays where it is.
     const double atmosphereSeconds = session.serverPaused() ? 0.0 : frameSeconds;
-    m_atmosphere.update(*session.world(), session.worldMirror().atmosphere().current(), eye, atmosphereSeconds);
-    if (m_precipitation.particles().isEmpty() && m_atmosphere.particles().isEmpty()) {
+    atmosphere().update(*session.world(), session.worldMirror().atmosphere().current(), eye, atmosphereSeconds);
+    // Lingering clouds breathe (decision E-1233); a potion's in the colour of its liquid, the
+    // dragon's violet (decisions E-1406, E-1407).
+    for (const QcClientEntity &entity : session.entities()) {
+        if (entity.isProjectile() && entity.health > 0.0) {
+            const bool known = session.content() && session.content()->isValidItem(entity.item.item);
+            const std::optional<quint32> colour = known ? session.content()->item(entity.item.item).liquidColour : std::nullopt;
+            atmosphere().breathe(entity.position, entity.health, atmosphereSeconds, colour);
+        }
+    }
+    // Trails of what flies and the burst of a rocket that burnt out (decision E-1392).
+    if (atmosphereSeconds > 0.0 && session.content()) {
+        const QList<QcFlightTrails::Trail> trails = QcFlightTrails::trailsOf(session.entities(), *session.content(), session.playerMotion());
+        for (const QcFlightTrails::Trail &trail : trails) {
+            atmosphere().trail(trail.kind, trail.from, trail.at, trail.perTick, atmosphereSeconds);
+        }
+    }
+    if (const std::optional<QcVec3> burst = m_trails.burstOf(session.playerMotion())) {
+        atmosphere().burst(QcParticleKind::FireworkSpark, *burst, QcFlightTrails::burstSparks, QcFlightTrails::burstSpeed);
+    }
+    placeSpawnerParticles();
+    if (m_precipitation.particles().isEmpty() && atmosphere().particles().isEmpty()) {
         m_parts.view->setPrecipitation(nullptr, QcVec3{});
         return;
     }
 
     const QcVec3 origin = QcRenderOrigin::blockNear(eye);
-    m_parts.view->setPrecipitation(m_drops.fill(m_precipitation, session.worldMirror().weather().rain(), m_atmosphere, origin), origin);
+    m_parts.view->setPrecipitation(m_drops.fill(m_precipitation, session.worldMirror().weather().rain(), atmosphere(), origin), origin);
+}
+
+void QcRenderBridge::placeSpawnerParticles()
+{
+    const QcSpawnerActivity &spawners = m_parts.session->worldMirror().extras().spawnerActivity();
+    const QList<QcSpawnerActivity::Emission> emissions = spawners.since(spawnerSerial());
+    for (const QcSpawnerActivity::Emission &emission : emissions) {
+        atmosphere().place(emission.kind, emission.position);
+    }
+    if (!emissions.isEmpty()) {
+        setSpawnerSerial(emissions.constLast().serial);
+    }
 }
 
 void QcRenderBridge::updateSelection()
@@ -161,7 +207,8 @@ void QcRenderBridge::updateSelection()
     const QcClientSession &session = *m_parts.session;
     const std::optional<QcRaycastHit> &target = session.hand().target();
     QList<QcAabb> selection;
-    if (target && !session.hand().targetEntity() && !m_outlineHidden) {
+    // A camera flight shows the world without the outline of a block (decision E-1296).
+    if (target && !session.hand().targetEntity() && !m_outlineHidden && !flight()) {
         const std::optional<QcBlockId> block = session.world()->blockAt(target->block);
         const QcVec3 corner{static_cast<double>(target->block.x), static_cast<double>(target->block.y), static_cast<double>(target->block.z)};
         if (block && session.content()->isValidBlock(*block)) {

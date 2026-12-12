@@ -28,6 +28,13 @@ public:
         int weight = 1;
         /*! Blocks it may stand on (the block's \c {ground}); empty: any. */
         QSet<QcBlockId> ground;
+        /*! Every state of the block when the layer asks for a random one
+            (QcWeightedBlockName::randomState, decision E-1492); empty: \c {block} only. */
+        QList<QcBlockId> states;
+
+        /*! Returns the state a \a random value in [0, 1) chooses among \c {states}, \c {block}
+            without them. */
+        [[nodiscard]] QcBlockId stateFor(double random) const;
     };
 
     // A table and the block names of the layer that were left out: unknown to the content, or

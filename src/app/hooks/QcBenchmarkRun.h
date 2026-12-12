@@ -5,7 +5,7 @@
 
 #include "app/hooks/QcFrameProfile.h"
 #include "app/hooks/QcPackSwitchHitch.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 
 #include <QElapsedTimer>
 #include <QList>
@@ -14,12 +14,22 @@
 #include <QStringList>
 
 #include <array>
+#include <functional>
+#include <utility>
 
 class QcGameInput;
 class QcScreenState;
 class QcSettingsController;
 class QTimer;
 struct QcSessionParts;
+
+// What a benchmark of a camera flight measured (decision E-1311): the frame intervals in
+// nanoseconds and the BENCH line; no frames when none were drawn.
+struct QcBenchmarkMeasurement
+{
+    QList<qint64> frameNs;
+    QString benchLine;
+};
 
 // Test hook (QTCRAFT_BENCHMARK=<seconds>): once playing and after a short warm-up, frame and
 // server tick times are recorded, then the result is logged and the application quits.
@@ -29,6 +39,8 @@ struct QcSessionParts;
 // around the player, flood it and drain again (flow steps, liquid meshing).
 // QTCRAFT_BENCHMARK_PACK_SWITCH=<ids> (comma-separated texture pack ids) switches these packs on at
 // a third of the run and off again at two thirds, and logs the hitch of each switch (decision E-332).
+// A benchmark of the run's camera flight (configureTrack(), decision E-1311) measures while the
+// flight shows and hands its measurement on instead of quitting.
 class QcBenchmarkRun : public QObject
 {
     Q_OBJECT
@@ -39,7 +51,17 @@ public:
 
     // `packSwitch`: the texture packs switched on and off during the run (none: no switch).
     void configure(int seconds, const QString &scenario, const QStringList &packSwitch = {});
-    // Starts the measurement three seconds after the world became playable, when configured.
+    // A benchmark of the camera flight of the run (--benchmark, decision E-1311): measures from the
+    // moment the flight shows until it ends or, with `seconds` above 0, for that long, then hands
+    // the measurement to `finished` instead of quitting. `track` names the run in the log.
+    void configureTrack(int seconds, const QString &track, std::function<void(const QcBenchmarkMeasurement &)> finished);
+    // Forgets the track's benchmark (handed on or cancelled): the next world measures nothing.
+    void clearTrack();
+    // The flight of the run began (true) or stopped (false) to show: starts or ends a benchmark of
+    // the track.
+    void flightShown(bool showing);
+    // Starts the measurement three seconds after the world became playable, when configured (not
+    // for a track, which starts with its flight).
     void scheduleStart() const;
     // Time since the previous frame; called first in every frame.
     void recordFrame();
@@ -51,6 +73,8 @@ public:
 
 private:
     void start();
+    // The flight began to show: the measurement of the track starts.
+    void startTrack();
     // Clears the samples and starts collecting them from the server, renderer and mesher.
     void resetMeasurement();
     void startStanding();
@@ -66,8 +90,18 @@ private:
     // Switch number `index` (0 on, 1 off) of the packs of QTCRAFT_BENCHMARK_PACK_SWITCH.
     void switchPacks(int index);
     void finish();
+    // Hands `measurement` to the track's receiver and forgets the track (clearTrack()).
+    void handOn(const QcBenchmarkMeasurement &measurement);
+    [[nodiscard]] const std::function<void(const QcBenchmarkMeasurement &)> &trackFinished() const { return m_trackFinished; }
+    void setTrackFinished(std::function<void(const QcBenchmarkMeasurement &)> finished) { m_trackFinished = std::move(finished); }
+    [[nodiscard]] const QString &track() const { return m_track; }
+    void setTrack(const QString &track) { m_track = track; }
+    // How long a run measures (0: a track's run until the flight ends).
+    [[nodiscard]] int seconds() const { return m_seconds; }
+    void setSeconds(int seconds) { m_seconds = seconds; }
+    void setRunning(bool running) { m_running = running; }
     // The BENCH line for scripts/bench.sh, perf-check.sh and profile.sh.
-    void logBenchLine(const QList<qint64> &sorted, double p99Ms) const;
+    [[nodiscard]] QString benchLine(const QList<qint64> &sorted, double p99Ms) const;
     // "key=value" pairs of the entities at the end: creatures and item stacks on the server, items
     // in the player's inventory.
     QString entityPairs() const;
@@ -99,4 +133,10 @@ private:
     std::array<QcPackSwitchHitch, 2> m_switches;
     // The switch in progress (-1 before the first).
     int m_switch = -1;
+    // Takes the measurement of a track's benchmark; empty for the other scenarios.
+    std::function<void(const QcBenchmarkMeasurement &)> m_trackFinished;
+    // The track's name; empty for the other scenarios.
+    QString m_track;
+    // Counts the measurements, so that the timer of an earlier one cannot end a later one.
+    int m_measurements = 0;
 };

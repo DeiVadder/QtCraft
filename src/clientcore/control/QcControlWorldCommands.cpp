@@ -9,6 +9,7 @@
 #include "clientcore/control/QcControlContext.h"
 #include "clientcore/session/QcClientSession.h"
 #include "common/content/registry/QcContentRegistry.h"
+#include "common/physics/QcPhysics.h"
 #include "common/world/QcLightVolume.h"
 
 #include <QJsonArray>
@@ -115,7 +116,7 @@ void QcControlWorldCommands::blocks(const QJsonObject &request)
 
     const int radius = std::clamp(QcControlArguments::intField(request, u"radius"_s, 3), 0, maxBlockQueryRadius);
     const QcVec3 p = session().playerMotion().position;
-    const QcBlockPos centre{static_cast<int>(std::floor(p.x)), static_cast<int>(std::floor(p.y)), static_cast<int>(std::floor(p.z))};
+    const QcBlockPos centre = QcPhysics::blockContaining(p);
     m_context.finish(request, {{u"centre"_s, QJsonArray{centre.x, centre.y, centre.z}}, {u"blocks"_s, blocksAround(*world, centre, radius)}});
 }
 

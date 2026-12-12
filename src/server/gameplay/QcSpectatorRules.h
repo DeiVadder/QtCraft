@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 #include "common/protocol/QcMessages.h"
 
 #include <optional>
@@ -22,6 +22,11 @@ namespace QcSpectatorRules {
     items, picking blocks). Moving, looking, chat, choosing a hotbar slot and closing screens
     stay. */
 [[nodiscard]] bool allows(const QcServerClient &client, const QcMessage &message);
+/*! Returns whether \a message acts on the world or the inventory (mining, using, attacking,
+    trading, crafting, moving, dropping, throwing, catalogue items, picking blocks, signs): what a
+    player without interaction (allows()) or in the credits (QcServerClient::inCredits) does not
+    send. */
+[[nodiscard]] bool acts(const QcMessage &message);
 
 /*! Returns where a player whose body is stuck inside the blocks of \a world after leaving
     spectator mode comes out: the lowest place straight above \a feet where the body touches no

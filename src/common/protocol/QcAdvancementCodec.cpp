@@ -16,11 +16,6 @@ namespace {
 
 using Progress = QcMsg::AdvancementProgress;
 
-bool fitsName(const QString &name)
-{
-    return !name.isEmpty() && name.size() <= Progress::maxNameLength;
-}
-
 } // namespace
 
 void encode(QDataStream &stream, const QcMsg::AdvancementProgress &m)
@@ -44,7 +39,7 @@ void encode(QDataStream &stream, const QcMsg::AdvancementProgress &m)
         stream >> entry.advancement;
         const std::optional<QStringList> criteria = QcStreamLimits::readBoundedStrings(stream, Progress::maxCriteria, Progress::maxNameLength);
         stream >> entry.done >> entry.announce;
-        if (stream.status() != QDataStream::Ok || !criteria || !fitsName(entry.advancement) || !std::ranges::all_of(*criteria, fitsName)) {
+        if (stream.status() != QDataStream::Ok || !criteria || !qcFitsAdvancementName(entry.advancement) || !std::ranges::all_of(*criteria, qcFitsAdvancementName)) {
             return qcError(u"Corrupt advancement entry"_s);
         }
         entry.criteria = *criteria;

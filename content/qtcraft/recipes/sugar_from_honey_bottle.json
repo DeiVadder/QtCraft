@@ -1,0 +1,11 @@
+{
+    "name": "sugar_from_honey_bottle",
+    "type": "shapeless",
+    "ingredients": [
+        "honey_bottle"
+    ],
+    "result": {
+        "item": "sugar",
+        "count": 3
+    }
+}

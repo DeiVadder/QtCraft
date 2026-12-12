@@ -42,6 +42,15 @@ public:
     /*! Name of the lock file in the world directory, held while the world is open (decision
         E-093). */
     static constexpr QStringView lockFileName = u"session.lock";
+    /*! Returns the lock file of the world in \a directory, not yet locked. A lock never goes
+        stale by age, only when its process is gone (QLockFile checks the PID). */
+    [[nodiscard]] static std::unique_ptr<QLockFile> worldLock(const QString &directory);
+    /*! Returns the lock of the world in \a directory, held until it is destroyed; null when the
+        world is open (its lock held by a running process) or cannot be locked. */
+    [[nodiscard]] static std::unique_ptr<QLockFile> tryLockWorld(const QString &directory);
+    /*! Returns the refusal to change the world in \a directory while it is open or cannot be
+        locked. */
+    [[nodiscard]] static QString openRefusal(const QString &directory);
 
     /*! Opens or creates the world directory given in the config (no-op without one); returns an
         error when it cannot. */
@@ -101,8 +110,16 @@ private:
     // writes the file).
     std::optional<quint64> restoreVillages(const QcWorldStorage &storage);
     // Restores the known portals of the current dimension from portals.json in `directory`
-    // (decision E-1023); a damaged file is reported and the dimension starts without known portals.
+    // (decision E-1023) and where its end gateways lead from gateways.json (decision E-1381); a
+    // damaged file is reported and the dimension starts without known portals or gateway links.
     void restorePortals(const QString &directory);
+    // Restores where the end gateways of the current dimension lead from gateways.json in
+    // `directory`; a damaged file is reported and kept aside.
+    void restoreGateways(const QString &directory);
+    // Restores the dragon fight of the current dimension from fight.json in `directory` (decision
+    // E-1261); a damaged file is reported and kept aside, and the fight counts as begun and won
+    // before, so that neither a second dragon nor a second egg comes.
+    void restoreFight(const QString &directory);
     // Opens what is stored of `dimension`, the current one, which is not the overworld: its chunks,
     // block updates, villages and dimension.json; a dimension opened for the first time gets the
     // one-time setup of its generator (decision E-988).

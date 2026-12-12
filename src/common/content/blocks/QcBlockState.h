@@ -3,13 +3,15 @@
 
 #pragma once
 
-#include "common/core/QcAabb.h"
-#include "common/core/QcBlockFace.h"
+#include "common/content/blocks/QcShapePart.h"
+#include "common/geometry/QcAabb.h"
+#include "common/geometry/QcBlockFace.h"
 
 #include <QList>
 #include <QString>
 
 #include <array>
+#include <optional>
 
 /*! \brief Everything that depends on one concrete block state, derived from the block definition
     and its shape.
@@ -24,9 +26,13 @@ struct QcBlockState
     QList<QcAabb> boxes;
     /*! Texture slot per box (parallel to \c {boxes}); empty means the face textures. */
     QList<QString> boxTextures;
+    /*! The faces of each box that show its texture slot (parallel to \c {boxes}): bits of the
+        faces of the definition (QcShapePart::textureFaces), matched through \c {faceSource}. */
+    QList<quint8> boxTextureFaces;
     /*! Whether a box's faces stretch the whole texture over themselves (parallel to \c {boxes}). */
     QList<bool> boxStretch;
-    /*! Regions of crossed planes (plants), turned into place like \c {boxes}. */
+    /*! Regions of crossed planes and single planes (flat boxes, QcShapePart::isPlane) of plants,
+        turned into place like \c {boxes}. */
     QList<QcAabb> crosses;
     /*! Texture slot per cross (parallel to \c {crosses}); empty means the north face texture. */
     QList<QString> crossTextures;
@@ -58,8 +64,29 @@ struct QcBlockState
         quarter turns of the boxes: the 16 directions of a standing sign
         (QcShapeDefinition::spin). */
     quint8 fineTurns = 0;
+    /*! Block light the state gives, 0..15: its block's light, by the flame of candles
+        (QcFlameDefinition::lightOf, decision E-1537). */
+    int light = 0;
 
-    /*! Returns the boxes that can be pointed at: the drawn boxes and the regions of crossed
-        planes, or the shape's own target boxes. */
-    QList<QcAabb> targetBoxes() const { return targets.isEmpty() ? boxes + crosses : targets; }
+    /*! Returns the boxes that can be pointed at: the drawn boxes, the regions of crossed planes
+        and one box around all single planes (a crop's "#"), or the shape's own target boxes. */
+    QList<QcAabb> targetBoxes() const
+    {
+        if (!targets.isEmpty()) {
+            return targets;
+        }
+        QList<QcAabb> result = boxes;
+        std::optional<QcAabb> planes;
+        for (const QcAabb &cross : crosses) {
+            if (!QcShapePart::isPlane(cross)) {
+                result.append(cross);
+            } else {
+                planes = planes ? planes->united(cross) : cross;
+            }
+        }
+        if (planes) {
+            result.append(*planes);
+        }
+        return result;
+    }
 };

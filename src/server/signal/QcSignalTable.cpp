@@ -3,7 +3,10 @@
 
 #include "server/signal/QcSignalTable.h"
 
+#include "common/blockrules/QcBlockRules.h"
 #include "common/content/registry/QcContentRegistry.h"
+
+#include <QHash>
 
 #include <algorithm>
 #include <utility>
@@ -12,31 +15,10 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
-[[nodiscard]] std::optional<QcBlockFace> faceNamed(const QString &name)
-{
-    static const std::array<std::pair<QString, QcBlockFace>, 8> faces{{
-        {u"north"_s, QcBlockFace::North},
-        {u"east"_s, QcBlockFace::East},
-        {u"south"_s, QcBlockFace::South},
-        {u"west"_s, QcBlockFace::West},
-        {u"up"_s, QcBlockFace::Up},
-        {u"down"_s, QcBlockFace::Down},
-        {u"floor"_s, QcBlockFace::Down},
-        {u"ceiling"_s, QcBlockFace::Up},
-    }};
-    for (const auto &[text, face] : faces) {
-        if (text == name) {
-            return face;
-        }
-    }
-    return std::nullopt;
-}
-
 // The dust properties of the sides, in the order of QcSignalTable::horizontal.
 const std::array<QString, 4> &sideNames()
 {
-    static const std::array<QString, 4> names{u"north"_s, u"east"_s, u"south"_s, u"west"_s};
-    return names;
+    return qcHorizontalFaceNameStrings();
 }
 
 QcDustSide sideNamed(const QString &name)
@@ -82,6 +64,7 @@ bool emitsWhileOn(QcSignalKind kind)
     switch (kind) {
     case QcSignalKind::Lever:
     case QcSignalKind::Button:
+    case QcSignalKind::Rod:
     case QcSignalKind::Plate:
     case QcSignalKind::Torch:
     case QcSignalKind::Repeater:
@@ -112,13 +95,28 @@ QcSignalTable::QcSignalTable(const QcContentRegistry &content)
 {
     const auto count = static_cast<std::size_t>(content.stateCount());
     m_states.reserve(count);
+    // Glues get numbers in the order they turn up, from 1 (decision E-1303).
+    QHash<QString, quint8> glues;
+    const auto glueNumber = [&glues](const QString &glue) -> quint8 {
+        if (glue.isEmpty()) {
+            return 0;
+        }
+        if (!glues.contains(glue)) {
+            glues.insert(glue, static_cast<quint8>(std::min<qsizetype>(glues.size() + 1, 255)));
+        }
+        return glues.value(glue);
+    };
     for (std::size_t id = 0; id < count; ++id) {
-        m_states.push_back(decode(content, static_cast<QcBlockId>(id)));
+        const QcBlockId block = static_cast<QcBlockId>(id);
+        QcSignalState state = decode(content, block);
+        state.glue = content.isValidBlock(block) ? glueNumber(content.block(block).signal.glue) : quint8{0};
+        m_states.push_back(state);
     }
 
     for (qsizetype type = 0; type < content.blocks().size(); ++type) {
         if (content.blocks()[type].signal.kind == QcSignalKind::Dust) {
-            if (const std::optional<DustLayout> layout = dustLayout(content, static_cast<quint32>(type))) {
+            const QcBlockId first = content.stateTable().firstState(static_cast<quint32>(type));
+            if (const std::optional<DustLayout> layout = dustLayout(content.blocks()[type], first)) {
                 m_dust.insert(static_cast<quint32>(type), *layout);
             }
         }
@@ -147,12 +145,10 @@ bool QcSignalTable::DustLayout::place(const QcBlockProperty &property, int strid
     return true;
 }
 
-std::optional<QcSignalTable::DustLayout> QcSignalTable::dustLayout(const QcContentRegistry &content, quint32 type)
+std::optional<QcSignalTable::DustLayout> QcSignalTable::dustLayout(const QcBlockDefinition &block, QcBlockId first)
 {
-    Q_ASSERT_X(std::cmp_less(type, content.blocks().size()), "QcSignalTable::dustLayout", "block type out of range");
-    const QcBlockDefinition &block = content.blocks()[static_cast<qsizetype>(type)];
     DustLayout layout;
-    layout.first = content.stateTable().firstState(type);
+    layout.first = first;
     int stride = 1;
     int found = 0;
 
@@ -185,7 +181,7 @@ QcSignalState QcSignalTable::decode(const QcContentRegistry &content, QcBlockId 
     const bool flag = isFlag(content, id, u"powered"_s) || isFlag(content, id, u"extended"_s) || isFlag(content, id, u"open"_s)
                       || isFlag(content, id, u"sticky"_s) || isFlag(content, id, u"triggered"_s);
     state.on = signal.kind == QcSignalKind::Torch || signal.kind == QcSignalKind::Lamp ? signal.active : (flag || signal.kind == QcSignalKind::Constant);
-    state.facing = faceNamed(content.property(id, block.property(u"attach"_s) ? u"attach"_s : u"facing"_s));
+    state.facing = QcBlockRules::faceFromName(content.property(id, block.property(u"attach"_s) ? u"attach"_s : u"facing"_s));
     state.delay = static_cast<quint8>(std::clamp(content.property(id, u"delay"_s).toInt(), 1, 4));
     state.locked = isFlag(content, id, u"locked"_s) || content.property(id, u"enabled"_s) == u"false"_s;
     state.subtract = content.property(id, u"mode"_s) == u"subtract"_s;

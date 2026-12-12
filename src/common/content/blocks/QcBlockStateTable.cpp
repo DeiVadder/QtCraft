@@ -97,10 +97,9 @@ QcBlockFace turnedFace(QcBlockFace face, int turns)
         return it == tilt.end() ? face : tilt[(static_cast<std::size_t>(it - tilt.begin()) + step) % tilt.size()];
     }
 
-    constexpr std::array<QcBlockFace, 4> ring = {QcBlockFace::North, QcBlockFace::East, QcBlockFace::South, QcBlockFace::West};
-    for (std::size_t i = 0; i < ring.size(); ++i) {
-        if (ring[i] == face) {
-            return ring[(i + static_cast<std::size_t>(turns)) % ring.size()];
+    for (std::size_t i = 0; i < qcHorizontalFaces.size(); ++i) {
+        if (qcHorizontalFaces[i] == face) {
+            return qcHorizontalFaces[(i + static_cast<std::size_t>(turns)) % qcHorizontalFaces.size()];
         }
     }
     return face;
@@ -329,6 +328,7 @@ quint64 variantKey(const QcBlockDefinition &block, const QcShapeDefinition &shap
         for (const QcAabb &box : part.boxes) {
             state.boxes.append(place(box));
             state.boxTextures.append(partTexture(block, part, index));
+            state.boxTextureFaces.append(part.textureFaces);
             state.boxStretch.append(part.stretch);
         }
         for (const QcAabb &box : part.crosses) {
@@ -354,6 +354,16 @@ quint64 variantKey(const QcBlockDefinition &block, const QcShapeDefinition &shap
 bool hasSeparator(const QString &text)
 {
     return text.contains(u',') || text.contains(u'=') || text.contains(u'[') || text.contains(u']');
+}
+
+// The light state `index` of `block` gives: lit candles more the more they are (decision E-1537).
+int stateLight(const QcBlockDefinition &block, quint32 index)
+{
+    if (!block.flame.lights) {
+        return block.lightLevel;
+    }
+    const bool lit = QcBlockStateTable::value(block, index, u"lit"_s) == u"true"_s;
+    return block.flame.lightOf(block.lightLevel, lit, QcBlockStateTable::value(block, index, u"amount"_s).toInt());
 }
 
 } // namespace
@@ -457,6 +467,7 @@ QList<QcBlockState> QcBlockStateTable::computeAll(const QcBlockDefinition &block
             // Same boxes, faces and flags: share the lists of the first state of this variant.
             QcBlockState state = states[*variant];
             state.index = static_cast<quint32>(index);
+            state.light = stateLight(block, state.index);
             states.append(std::move(state));
             continue;
         }
@@ -555,6 +566,7 @@ QcBlockState QcBlockStateTable::compute(const QcBlockDefinition &block, const Qc
     if (shape.isEmpty()) {
         state.boxes = {unitBox};
         state.boxTextures = {QString()};
+        state.boxTextureFaces = {QcShapePart::allFaces};
         state.boxStretch = {false};
     }
 
@@ -568,6 +580,7 @@ QcBlockState QcBlockStateTable::compute(const QcBlockDefinition &block, const Qc
     state.fullCube = state.boxes.size() == 1 && state.boxes.constFirst() == unitBox && state.crosses.isEmpty();
     state.opaque = block.opaque && state.fullCube && block.renderLayer == QcRenderLayer::Opaque;
     state.lightOpacity = block.lightOpacity;
+    state.light = stateLight(block, index);
 
     for (const QcBlockFace face : qcAllBlockFaces) {
         state.fullFace[static_cast<std::size_t>(face)] = coversSide(state.boxes, face);

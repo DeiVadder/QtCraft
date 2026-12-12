@@ -1,13 +1,15 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// The beacon beams of QcEntityFrameBuilder (decision E-1143).
+// The beacon beams of QcEntityFrameBuilder (decision E-1143) and the crystals' healing beams
+// (decision E-1392).
 
 #include "app/rendering/QcEntityFrameBuilder.h"
 
 #include "app/rendering/QcWorldView.h"
 #include "app/session/QcSessionParts.h"
 #include "clientcore/entitymeshes/QcBeamMesher.h"
+#include "clientcore/entitymeshes/QcCrystalBeams.h"
 #include "clientcore/session/QcClientSession.h"
 #include "clientcore/session/QcClientWorld.h"
 #include "common/content/registry/QcContentRegistry.h"
@@ -34,6 +36,14 @@ QcEntityFrameBuilder::BeamMeshes QcEntityFrameBuilder::buildBeams(const EntityFr
         }
         QcBeamMesher::appendCore(*meshes.core, beam, camera, frame.seconds, tile);
         QcBeamMesher::appendGlow(*meshes.glow, beam, camera, frame.seconds, tile);
+    }
+
+    // A crystal heals the shade dragon along a beam drawn like the beacon's (decision E-1392).
+    const QRectF crystalTile = frame.uv(QString::fromLatin1(QcCrystalBeams::texture));
+    const QList<QcCrystalBeams::Beam> healing = QcCrystalBeams::find(m_parts.session->entities(), frame.content, frame.alpha);
+    for (const QcCrystalBeams::Beam &beam : healing) {
+        QcCrystalBeams::appendCore(*meshes.core, beam, frame.seconds, crystalTile);
+        QcCrystalBeams::appendGlow(*meshes.glow, beam, frame.seconds, crystalTile);
     }
     return meshes;
 }

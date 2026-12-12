@@ -4,13 +4,14 @@
 #include "server/machines/QcServerSmithing.h"
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcSmithing.h"
+#include "common/enchanting/QcSmithing.h"
 #include "server/core/QcServerLogging.h"
 #include "server/core/QcServerSounds.h"
 #include "server/core/QcServerState.h"
 #include "server/gameplay/QcLineOfSight.h"
 #include "server/gameplay/QcServerInventory.h"
 #include "server/machines/QcBlockScreens.h"
+#include "server/machines/QcWorkstationScreen.h"
 
 QcServerSmithing::QcServerSmithing(QcServerState &state, QcServerSounds &sounds, QcServerInventory &inventory, QcBlockScreens &screens)
     : m_state(state)
@@ -49,18 +50,7 @@ bool QcServerSmithing::open(QcServerClient &client, QcBlockPos pos)
 
 void QcServerSmithing::close(QcServerClient &client, bool notify)
 {
-    if (!client.screen.smithing) {
-        return;
-    }
-    m_inventory.returnScreenInputs(client);
-    client.screen.smithing.reset();
-    if (client.state == QcServerClient::State::Closed) {
-        return;
-    }
-    if (notify) {
-        client.connection->send(QcMsg::CloseSmithing{});
-    }
-    m_inventory.send(client);
+    QcWorkstationScreen::close<&QcPlayerScreen::smithing, QcMsg::CloseSmithing>(m_inventory, client, notify);
 }
 
 bool QcServerSmithing::canStayOpen(const QcServerClient &client) const
@@ -71,11 +61,9 @@ bool QcServerSmithing::canStayOpen(const QcServerClient &client) const
 
 void QcServerSmithing::update()
 {
-    for (const auto &client : m_state.clients()) {
-        if (client->state == QcServerClient::State::Playing && client->screen.smithing && !canStayOpen(*client)) {
-            close(*client, true);
-        }
-    }
+    QcWorkstationScreen::closeUnreachable<&QcPlayerScreen::smithing>(
+        m_state.clients(), [this](const QcServerClient &client) { return canStayOpen(client); },
+        [this](QcServerClient &client, bool notify) { close(client, notify); });
 }
 
 QcMsg::SmithingState QcServerSmithing::stateOf(const QcServerState &state, const QcServerClient &client)

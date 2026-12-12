@@ -198,7 +198,9 @@ private slots:
         QVERIFY(drops.has_value());
         QCOMPARE(drops->size(), 1);
         QCOMPARE(drops->first().item, u"qtcraft:raw_porkchop"_s);
-        QCOMPARE(drops->first().count, 2);
+        // 1 to 3 porkchops, as in the reference (decision E-1253).
+        QCOMPARE(drops->first().count, 1);
+        QCOMPARE(drops->first().maxCount, 3);
         QVERIFY(!mobs.find(1));
     }
 

@@ -42,12 +42,4 @@ private:
     // Turns a village golem's stroll back towards the centre of its village when it would leave the
     // village's area or stands outside it, with time to walk there at `walkSpeed`.
     static void keepToVillage(QcCreature &mob, const Context &context, double walkSpeed);
-    // Walks along a path towards `target`, facing it.
-    QcPhysics::Steering pursue(QcCreature &mob, const QcMobDefinition &definition, const QcVec3 &target, const Context &context,
-                               bool mayPlan);
-    // Whether a body at `position` is within the golem's reach and seen from its eyes.
-    static bool inReach(const QcCreature &mob, const QcMobDefinition &definition, const QcVec3 &position, QcPhysics::BodySize body,
-                        const QcBlockAccess &world);
-    // Turns to `target` and strikes when its attack is ready; true when it struck.
-    static bool readyToStrike(QcCreature &mob, const QcMobDefinition &definition, const QcVec3 &target);
 };

@@ -3,33 +3,19 @@
 
 #include "worldgen/terrain/QcNoise.h"
 
+#include "common/core/QcRandomBits.h"
+#include "worldgen/terrain/QcTerrainMath.h"
+
 #include <cmath>
 #include <numbers>
 
+using QcTerrainMath::lerp;
+
 namespace {
-
-// SplitMix64 generator: each next() advances the state and returns a well mixed value.
-struct SplitMix
-{
-    quint64 state = 0;
-
-    [[nodiscard]] quint64 next()
-    {
-        quint64 z = (state += 0x9E3779B97F4A7C15ull);
-        z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ull;
-        z = (z ^ (z >> 27)) * 0x94D049BB133111EBull;
-        return z ^ (z >> 31);
-    }
-};
 
 double fade(double t)
 {
     return t * t * t * (t * (t * 6.0 - 15.0) + 10.0);
-}
-
-double lerp(double t, double a, double b)
-{
-    return a + t * (b - a);
 }
 
 double gradient3(int hash, double x, double y, double z)
@@ -72,7 +58,7 @@ QcNoise::QcNoise(quint64 seed)
         values[static_cast<std::size_t>(i)] = static_cast<quint8>(i);
     }
 
-    SplitMix random{seed};
+    QcSplitMix64 random{seed};
     // Fisher-Yates shuffle driven by SplitMix64: platform independent, unlike std::shuffle.
     for (int i = 255; i > 0; --i) {
         const auto j = static_cast<std::size_t>(random.next() % static_cast<quint64>(i + 1));
@@ -173,8 +159,7 @@ double QcNoise::fractal3(double x, double y, double z, int octaves, double persi
 
 quint64 qcMixSeed(quint64 seed, quint64 salt)
 {
-    SplitMix random{seed ^ (salt * 0xD6E8FEB86659FD93ull)};
-    return random.next();
+    return qcSplitMix64(seed ^ (salt * 0xD6E8FEB86659FD93ull));
 }
 
 quint64 qcNameSalt(const QString &name)
@@ -189,8 +174,8 @@ quint64 qcNameSalt(const QString &name)
 
 double qcPositionRandom(quint64 seed, int x, int y, int z)
 {
-    SplitMix random{seed ^ (static_cast<quint64>(static_cast<quint32>(x)) * 0x9E3779B97F4A7C15ull)
+    QcSplitMix64 random{seed ^ (static_cast<quint64>(static_cast<quint32>(x)) * 0x9E3779B97F4A7C15ull)
         ^ (static_cast<quint64>(static_cast<quint32>(y)) * 0xC2B2AE3D27D4EB4Full)
                     ^ (static_cast<quint64>(static_cast<quint32>(z)) * 0x165667B19E3779F9ull)};
-    return static_cast<double>(random.next() >> 11) * (1.0 / 9007199254740992.0);
+    return qcUnitDouble(random.next());
 }

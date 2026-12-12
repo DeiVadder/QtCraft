@@ -6,13 +6,15 @@
 # properties at the end of that file (labels, costs, required files) apply to these tests.
 
 # Maps on the client (decisions E-801, E-802): the cache, the colours from the atlas, the image.
-qc_add_test(test_client_maps SOURCES session/test_client_maps.cpp LIBRARIES qc_clientcore)
+qc_add_test(test_client_maps SOURCES session/test_client_maps.cpp fixtures/QcTestImages.h LIBRARIES qc_clientcore)
 # The threads between Kjuts and their children (decision E-839).
 qc_add_test(test_kjut_threads SOURCES session/test_kjut_threads.cpp LIBRARIES qc_base_content qc_clientcore)
 # The animations' clock (decision E-962): smoke and runes run without the daylight cycle, stand
 # while the server stands and do not depend on the frame rate.
 qc_add_test(test_world_effects SOURCES session/test_world_effects.cpp LIBRARIES qc_clientcore)
 qc_add_test(test_weather_client SOURCES session/test_weather_client.cpp fixtures/QcTestWorld.h LIBRARIES qc_clientcore)
+# Rain and snow keep up with fast flight (stage 102.6, decision E-1445).
+qc_add_test(test_precipitation_flight SOURCES session/test_precipitation_flight.cpp fixtures/QcTestWorld.h LIBRARIES qc_clientcore)
 # The prediction of the local player on its own (decision E-530): reconciliation, pending inputs, riding.
 # The client session's tick thread (decision E-560): pacer and core on a fake clock, long frames of
 # the session's thread (real time), order of commands, ending sessions, the fallback without a thread.
@@ -33,11 +35,15 @@ qc_add_test(test_dimension_client SOURCES session/test_dimension_client.cpp fixt
 qc_add_test(test_block_mirror SOURCES session/test_block_mirror.cpp LIBRARIES qc_base_content qc_clientcore)
 qc_add_test(test_block_prediction SOURCES session/test_block_prediction.cpp fixtures/QcPredictionFixture.h fixtures/QcSessionMeshes.h
     LIBRARIES qc_server qc_worlds qc_clientcore TIMEOUT 150)
+# A left click into the air swings for everyone; holding adds no swings (decisions E-1449, E-1450).
+qc_add_test(test_air_swing SOURCES session/test_air_swing.cpp fixtures/QcPredictionFixture.h LIBRARIES qc_server qc_worlds qc_clientcore TIMEOUT 120)
 qc_add_test(test_block_prediction_measure SOURCES session/test_block_prediction_measure.cpp fixtures/QcPredictionFixture.h fixtures/QcSessionMeshes.h
     LIBRARIES qc_server qc_worlds qc_clientcore)
 qc_add_test(test_moving_lights SOURCES session/test_moving_lights.cpp LIBRARIES qc_base_content qc_clientcore)
 # The atmosphere of the biome on the client (decisions E-1120 to E-1123): fog blend, particles, ambience, music.
 qc_add_test(test_atmosphere_client SOURCES session/test_atmosphere_client.cpp fixtures/QcTestWorld.h LIBRARIES qc_base_content qc_clientcore)
+# The End's music, ambience, healing beam, trails and sounds from motion (decisions E-1390 to E-1395).
+qc_add_test(test_end_atmosphere SOURCES session/test_end_atmosphere.cpp fixtures/QcTestWorld.h LIBRARIES qc_base_content qc_clientcore)
 qc_add_test(test_block_light_engine SOURCES session/test_block_light_engine.cpp LIBRARIES qc_clientcore TIMEOUT 500)
 # The session's sounds reach the audio engine each tick (QcSessionAudio, part of QcSessionWiring).
 qc_add_test(test_session_audio SOURCES session/test_session_audio.cpp LIBRARIES qc_server qc_app_core qc_worlds)

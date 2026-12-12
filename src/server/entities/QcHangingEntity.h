@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/gameplay/QcHanging.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/inventory/QcItemStack.h"
 #include "server/entities/QcEntity.h"
 
 #include <QString>

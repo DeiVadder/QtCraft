@@ -1,0 +1,36 @@
+{
+    "name": "small_dripleaf",
+    "sound": "big_dripleaf",
+    "shape": "small_dripleaf",
+    "render": "cutout",
+    "solid": false,
+    "lightOpacity": 0,
+    "hardness": 0.0,
+    "door": true,
+    "states": {
+        "facing": [
+            "north",
+            "east",
+            "south",
+            "west"
+        ],
+        "half": [
+            "bottom",
+            "top"
+        ]
+    },
+    "drops": [],
+    "silkTouch": true,
+    "boneMeal": {
+        "rule": "dripleaf",
+        "block": "big_dripleaf"
+    },
+    "textures": {
+        "all": "small_dripleaf",
+        "slots": {
+            "lower": "small_dripleaf_stem",
+            "upper": "small_dripleaf"
+        }
+    },
+    "itemTexture": "small_dripleaf"
+}

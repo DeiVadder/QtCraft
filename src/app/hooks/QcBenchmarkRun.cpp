@@ -27,22 +27,6 @@
 
 using namespace Qt::StringLiterals;
 
-namespace {
-
-// Mean and longest time per server tick phase (decision E-225), "key=value" pairs for the BENCH line.
-QString tickPhasePairs(const QcTickSummary &ticks)
-{
-    QStringList pairs;
-    for (int phase = 0; phase < QcTickPhases::count; ++phase) {
-        const QLatin1StringView id(QcTickPhases::ids[static_cast<std::size_t>(phase)]);
-        pairs.append(u"tick_%1_avg_ms=%2"_s.arg(id).arg(ticks.phaseAverageMs[static_cast<std::size_t>(phase)], 0, 'f', 4));
-        pairs.append(u"tick_%1_max_ms=%2"_s.arg(id).arg(ticks.phaseWorstMs[static_cast<std::size_t>(phase)], 0, 'f', 3));
-    }
-    return pairs.join(u' ');
-}
-
-} // namespace
-
 QcBenchmarkRun::QcBenchmarkRun(QcScreenState &screens, const QcSessionParts &parts, QcGameInput &input,
                                const QcSettingsController &settings, QObject *parent)
     : QObject(parent)
@@ -55,7 +39,7 @@ QcBenchmarkRun::QcBenchmarkRun(QcScreenState &screens, const QcSessionParts &par
 
 void QcBenchmarkRun::configure(int seconds, const QString &scenario, const QStringList &packSwitch)
 {
-    m_seconds = seconds;
+    setSeconds(seconds);
     m_packSwitch = packSwitch;
 
     if (!m_packSwitch.isEmpty()) {
@@ -72,19 +56,70 @@ void QcBenchmarkRun::configure(int seconds, const QString &scenario, const QStri
     m_liquids = scenario == u"liquids";
 }
 
+void QcBenchmarkRun::configureTrack(int seconds, const QString &track, std::function<void(const QcBenchmarkMeasurement &)> finished)
+{
+    setSeconds(seconds);
+    setTrack(track);
+    setTrackFinished(std::move(finished));
+    m_walk = false;
+    m_light = false;
+    m_liquids = false;
+}
+
+void QcBenchmarkRun::clearTrack()
+{
+    setSeconds(0);
+    setTrack({});
+    setTrackFinished({});
+}
+
+void QcBenchmarkRun::flightShown(bool showing)
+{
+    if (!trackFinished()) {
+        return;
+    }
+    if (showing && !isRunning()) {
+        startTrack();
+    } else if (!showing && isRunning()) {
+        finish();
+    }
+}
+
+void QcBenchmarkRun::startTrack()
+{
+    resetMeasurement();
+    // Called inside a frame, after recordFrame(): the first interval starts with the next frame.
+    m_frame.invalidate();
+    m_clock.start();
+    setRunning(true);
+    const int measurement = ++m_measurements;
+    if (seconds() > 0) {
+        QTimer::singleShot(seconds() * 1000, this, [this, measurement] {
+            if (measurement == m_measurements) {
+                finish();
+            }
+        });
+    }
+}
+
 void QcBenchmarkRun::scheduleStart() const
 {
-    if (m_seconds > 0) {
+    if (seconds() > 0 && !trackFinished()) {
         QTimer::singleShot(3000, this, &QcBenchmarkRun::start);
     }
 }
 
 void QcBenchmarkRun::recordFrame()
 {
-    if (!m_running) {
+    if (!isRunning()) {
         return;
     }
 
+    if (!m_frame.isValid()) {
+        // The first frame of a track's measurement only starts the clock (see startTrack()).
+        m_frame.start();
+        return;
+    }
     const qint64 ns = m_frame.nsecsElapsed();
     m_frameNs.append(ns);
     if (m_switch >= 0) {
@@ -102,7 +137,7 @@ void QcBenchmarkRun::recordFrame()
 
 void QcBenchmarkRun::recordGuiFrame(double guiCpuMs, qint64 entityNs, qint64 previewNs, const QList<QcRenderSample> &samples)
 {
-    if (!m_running) {
+    if (!isRunning()) {
         return;
     }
 
@@ -127,8 +162,8 @@ void QcBenchmarkRun::start()
     resetMeasurement();
     m_clock.start();
     if (!m_packSwitch.isEmpty()) {
-        QTimer::singleShot(m_seconds * 1000 / 3, this, [this] { switchPacks(0); });
-        QTimer::singleShot(m_seconds * 2000 / 3, this, [this] { switchPacks(1); });
+        QTimer::singleShot(seconds() * 1000 / 3, this, [this] { switchPacks(0); });
+        QTimer::singleShot(seconds() * 2000 / 3, this, [this] { switchPacks(1); });
     }
     if (m_walk) {
         startWalking();
@@ -153,8 +188,8 @@ void QcBenchmarkRun::resetMeasurement()
 void QcBenchmarkRun::startStanding()
 {
     m_frame.start();
-    m_running = true;
-    QTimer::singleShot(m_seconds * 1000, this, &QcBenchmarkRun::finish);
+    setRunning(true);
+    QTimer::singleShot(seconds() * 1000, this, &QcBenchmarkRun::finish);
     if (m_light) {
         startTorchRing();
     }
@@ -168,7 +203,7 @@ void QcBenchmarkRun::startTorchRing()
     auto *torches = new QTimer(this);
     auto step = std::make_shared<int>(0);
     connect(torches, &QTimer::timeout, this, [this, torches, step] {
-        if (!m_running || !m_parts.session) {
+        if (!isRunning() || !m_parts.session) {
             torches->deleteLater();
             return;
         }
@@ -189,7 +224,7 @@ void QcBenchmarkRun::startLiquidRing()
     auto *sources = new QTimer(this);
     auto step = std::make_shared<int>(0);
     connect(sources, &QTimer::timeout, this, [this, sources, step] {
-        if (!m_running || !m_parts.session) {
+        if (!isRunning() || !m_parts.session) {
             sources->deleteLater();
             return;
         }
@@ -217,11 +252,11 @@ void QcBenchmarkRun::startWalking()
         held.insert(keys.key(A::Jump, 0));
     }
     m_input.holdKeys(std::move(held));
-    m_frameNs.reserve(static_cast<qsizetype>(m_seconds) * 240);
+    m_frameNs.reserve(static_cast<qsizetype>(seconds()) * 240);
     m_frame.start();
-    m_running = true;
+    setRunning(true);
     m_checkpoint = m_parts.session->playerMotion().position;
-    QTimer::singleShot(m_seconds * 1000, this, &QcBenchmarkRun::finish);
+    QTimer::singleShot(seconds() * 1000, this, &QcBenchmarkRun::finish);
 
     auto *timer = new QTimer(this);
     connect(timer, &QTimer::timeout, this, [this, timer] { steer(timer); });
@@ -230,7 +265,7 @@ void QcBenchmarkRun::startWalking()
 
 void QcBenchmarkRun::steer(QTimer *timer)
 {
-    if (!m_running || !m_parts.session) {
+    if (!isRunning() || !m_parts.session) {
         timer->deleteLater();
         return;
     }
@@ -247,7 +282,7 @@ void QcBenchmarkRun::steer(QTimer *timer)
 
 void QcBenchmarkRun::switchPacks(int index)
 {
-    if (!m_running) {
+    if (!isRunning()) {
         return;
     }
 
@@ -266,27 +301,47 @@ void QcBenchmarkRun::switchPacks(int index)
 
 void QcBenchmarkRun::finish()
 {
-    m_running = false;
+    if (!isRunning()) {
+        return;
+    }
+    setRunning(false);
     m_input.clearKeys();
     QList<qint64> sorted = m_frameNs;
     std::ranges::sort(sorted);
     if (sorted.isEmpty()) {
         qCWarning(lcGame) << "Benchmark: no frames rendered";
-        QCoreApplication::exit(1);
+        if (trackFinished()) {
+            handOn({});
+        } else {
+            QCoreApplication::exit(1);
+        }
         return;
     }
 
     const double p99Ms = static_cast<double>(sorted[std::min(sorted.size() - 1, sorted.size() * 99 / 100)]) / 1e6;
-    logBenchLine(sorted, p99Ms);
+    const QString line = benchLine(sorted, p99Ms);
+    qCInfo(lcGame).noquote() << line;
     logReport(sorted, p99Ms);
     for (int i = 0; i <= m_switch; ++i) {
         qCInfo(lcGame).noquote() << u"PACKSWITCH %1 packs=%2 %3"_s.arg(i == 0 ? u"on"_s : u"off"_s, m_packSwitch.join(u','),
                                                                     m_switches[static_cast<std::size_t>(i)].summary());
     }
+    if (trackFinished()) {
+        handOn({m_frameNs, line});
+        return;
+    }
     QCoreApplication::quit();
 }
 
-void QcBenchmarkRun::logBenchLine(const QList<qint64> &sorted, double p99Ms) const
+void QcBenchmarkRun::handOn(const QcBenchmarkMeasurement &measurement)
+{
+    // The run of the track is over: the next world measures nothing unless configured again.
+    const std::function<void(const QcBenchmarkMeasurement &)> finished = trackFinished();
+    clearTrack();
+    finished(measurement);
+}
+
+QString QcBenchmarkRun::benchLine(const QList<qint64> &sorted, double p99Ms) const
 {
     qint64 total = 0;
     for (const qint64 ns : sorted) {
@@ -303,7 +358,7 @@ void QcBenchmarkRun::logBenchLine(const QList<qint64> &sorted, double p99Ms) con
     const double latencyMs = mesh.latencySamples > 0 ? mesh.latencyTotalMs / static_cast<double>(mesh.latencySamples) : 0.0;
     const double lightMs = mesh.lightJobs > 0 ? mesh.lightTotalMs / static_cast<double>(mesh.lightJobs) : 0.0;
 
-    qCInfo(lcGame).noquote() << u"BENCH frame_avg_ms=%1 frame_p99_ms=%2 tick_avg_ms=%3 tick_worst_ms=%4 peak_rss_mb=%5 entities=%6 "
+    return u"BENCH frame_avg_ms=%1 frame_p99_ms=%2 tick_avg_ms=%3 tick_worst_ms=%4 peak_rss_mb=%5 entities=%6 "
                                 u"change_mesh_avg_ms=%7 change_mesh_max_ms=%8 change_sections=%9 mesh_backlog_max=%10 "
                                 u"light_jobs=%11 light_job_avg_ms=%12 light_job_max_ms=%13 mesh_jobs=%14 mesh_job_avg_ms=%15 mesh_job_max_ms=%16 "
                                 u"tick_late_avg_ms=%17 tick_late_p99_ms=%18 tick_late_max_ms=%19 ticks=%20 ticks_skipped=%21 %22 %23"_s
@@ -328,7 +383,7 @@ void QcBenchmarkRun::logBenchLine(const QList<qint64> &sorted, double p99Ms) con
                                     .arg(ticks.lateMaxMs, 0, 'f', 3)
                                     .arg(ticks.ticks)
                                     .arg(ticks.skipped)
-                                    .arg(m_frameProfile.summary(), tickPhasePairs(ticks))
+                                    .arg(m_frameProfile.summary(), ticks.phasePairs())
                                     + u' ' + entityPairs() + u' ' + clientTickPairs() + u' ' + memoryPairs();
 }
 
@@ -388,17 +443,18 @@ void QcBenchmarkRun::logReport(const QList<qint64> &sorted, double p99Ms) const
 
     const double averageFps = static_cast<double>(sorted.size()) * 1e9 / static_cast<double>(total);
     const double worstMs = static_cast<double>(sorted.constLast()) / 1e6;
+    // A walk names where it ended, a track's run the track.
     const QcVec3 position = m_parts.session ? m_parts.session->playerMotion().position : QcVec3{};
+    const QString place = track().isEmpty() ? u"walked to %1 / %2"_s.arg(position.x, 0, 'f', 0).arg(position.z, 0, 'f', 0) : u"track %1"_s.arg(track());
     const QString report = u"Benchmark: %1 frames in %2 s, average %3 FPS, 99th percentile frame %4 ms (%5 FPS), worst %6 ms, "
-                           u"view distance %7, walked to %8 / %9, %10 chunks loaded"_s.arg(sorted.size())
-                               .arg(m_seconds)
+                           u"view distance %7, %8, %9 chunks loaded"_s.arg(sorted.size())
+                               .arg(seconds())
                                .arg(averageFps, 0, 'f', 1)
                                .arg(p99Ms, 0, 'f', 2)
                                .arg(1000.0 / p99Ms, 0, 'f', 1)
                                .arg(worstMs, 0, 'f', 2)
                                .arg(m_settings.viewDistance())
-                               .arg(position.x, 0, 'f', 0)
-                               .arg(position.z, 0, 'f', 0)
+                               .arg(place)
                                .arg(m_parts.session && m_parts.session->world() ? m_parts.session->world()->chunkCount() : 0);
 
     qCInfo(lcGame).noquote() << report;

@@ -26,15 +26,9 @@ namespace {
 // The server's configuration for a world of this process.
 [[nodiscard]] QcServerConfig serverConfigOf(const QcWorldStart &start)
 {
-    QcServerConfig config;
-    config.worldName = start.world.name;
-    config.seed = start.world.seed;
-    config.generator = start.world.generator;
-    config.generatorOptions = start.world.generatorOptions;
-    config.worldOptions = start.world.worldOptions;
+    QcServerConfig config = QcServerConfig::withWorld({}, start.world, start.directory);
     config.startDimension = start.world.startDimension;
-    config.generatorVersion = start.world.generatorVersion;
-    config.worldDirectory = start.directory;
+    config.dimensionGeneratorVersions = start.world.dimensionGeneratorVersions;
     // One extra ring: sections are meshed only once their neighbours are known.
     config.viewDistance = start.viewDistance + 1;
     config.spawnColumn = start.spawnColumn;
@@ -43,6 +37,27 @@ namespace {
         config.defaultGameMode = start.world.defaultGameMode;
     }
     return config;
+}
+
+// Runs `fn(server)` in the server thread, waits for it and returns its result. The result crosses
+// threads under a std::mutex so ThreadSanitizer can see the hand-over (decision E-010); taking the
+// lock once first publishes the initialised value to the server thread.
+template<typename Fn>
+auto callInServerThread(QcServer *server, const Fn &fn) -> decltype(fn(*server))
+{
+    std::mutex mutex;
+    decltype(fn(*server)) result{};
+    { const std::scoped_lock lock(mutex); }
+    QMetaObject::invokeMethod(
+        server,
+        [server, &fn, &result, &mutex] {
+            const std::scoped_lock lock(mutex);
+            result = fn(*server);
+        },
+        Qt::BlockingQueuedConnection);
+
+    const std::scoped_lock lock(mutex);
+    return result;
 }
 
 } // namespace
@@ -120,24 +135,13 @@ QcLocalServerHost::EntityCounts QcLocalServerHost::entityCounts()
         return {};
     }
 
-    // Counted in the server thread; the result comes back under a mutex (E-010).
-    std::mutex mutex;
-    EntityCounts result;
-    { const std::scoped_lock lock(mutex); }
-    QcServer *server = m_server.get();
-    QMetaObject::invokeMethod(
-        server,
-        [server, &result, &mutex] {
-            const std::scoped_lock lock(mutex);
-            const QcBlockEntities &entities = server->blockEntities();
-            result = {server->mobs().mobs().size(), server->items().items().size(),
-                      entities.containerCount() + entities.machineCount() + entities.saplingCount(),
-                      QcBlockEntityChecks::problems(server->world()).size(), QcEntityChecks::problems(server->entities()).size()};
-        },
-        Qt::BlockingQueuedConnection);
-
-    const std::scoped_lock lock(mutex);
-    return result;
+    // Counted in the server thread.
+    return callInServerThread(m_server.get(), [](QcServer &server) {
+        const QcBlockEntities &entities = server.blockEntities();
+        return EntityCounts{server.mobs().mobs().size(), server.items().items().size(),
+                            entities.containerCount() + entities.machineCount() + entities.saplingCount(),
+                            QcBlockEntityChecks::problems(server.world()).size(), QcEntityChecks::problems(server.entities()).size()};
+    });
 }
 
 QcHealthSample QcLocalServerHost::health()
@@ -151,21 +155,7 @@ QcHealthSample QcLocalServerHost::health()
         return {};
     }
 
-    // The server thread hands the sample to this thread under this mutex.
-    std::mutex mutex;
-    QcHealthSample result;
-    { const std::scoped_lock lock(mutex); }
-    QcServer *server = m_server.get();
-    QMetaObject::invokeMethod(
-        server,
-        [server, &result, &mutex] {
-            const std::scoped_lock lock(mutex);
-            result = server->health();
-        },
-        Qt::BlockingQueuedConnection);
-
-    const std::scoped_lock lock(mutex);
-    return result;
+    return callInServerThread(m_server.get(), [](QcServer &server) { return server.health(); });
 }
 
 void QcLocalServerHost::resetTickTimes()
@@ -181,23 +171,7 @@ QcStatus QcLocalServerHost::save()
         return {};
     }
 
-    // The result crosses threads under a std::mutex so ThreadSanitizer can see the hand-over
-    // (decision E-010); taking the lock once first publishes the initialised value.
-    std::mutex mutex;
-    QcStatus result;
-    { const std::scoped_lock lock(mutex); }
-
-    QcServer *server = m_server.get();
-    QMetaObject::invokeMethod(
-        server,
-        [server, &result, &mutex] {
-            const std::scoped_lock lock(mutex);
-            result = server->save();
-        },
-        Qt::BlockingQueuedConnection);
-
-    const std::scoped_lock lock(mutex);
-    return result;
+    return callInServerThread(m_server.get(), [](QcServer &server) { return server.save(); });
 }
 
 QcResult<quint16> QcLocalServerHost::listen(const QcNetworkConfig &config, const std::optional<QcLoginSettings> &login)
@@ -255,22 +229,11 @@ QStringList QcLocalServerHost::runConsoleCommand(const QString &line)
         return {u"No world is open"_s};
     }
 
-    // The replies come back under a std::mutex like the result of save() (decision E-010).
-    std::mutex mutex;
-    QStringList replies;
-    // Publishes the empty list to the server thread (ThreadSanitizer does not see Qt's handover).
-    { const std::scoped_lock lock(mutex); }
-    QcServer *server = m_server.get();
-    QMetaObject::invokeMethod(
-        server,
-        [server, &line, &replies, &mutex] {
-            const std::scoped_lock lock(mutex);
-            server->runConsoleCommand(line, [&replies](const QcMsg::ChatMessage &reply) { replies.append(QcChatText::display(reply)); });
-        },
-        Qt::BlockingQueuedConnection);
-
-    const std::scoped_lock lock(mutex);
-    return replies;
+    return callInServerThread(m_server.get(), [&line](QcServer &server) {
+        QStringList replies;
+        server.runConsoleCommand(line, [&replies](const QcMsg::ChatMessage &reply) { replies.append(QcChatText::display(reply)); });
+        return replies;
+    });
 }
 
 QcStatus QcLocalServerHost::shutdown()

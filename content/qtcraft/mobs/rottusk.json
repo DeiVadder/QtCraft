@@ -49,23 +49,35 @@
     "drops": [
         {
             "item": "rotten_flesh",
-            "count": 1
+            "count": 0,
+            "maxCount": 1,
+            "looting": {
+                "rounded": 1
+            }
         },
         {
             "item": "gold_nugget",
-            "chance": 0.6
-        },
-        {
-            "item": "gold_nugget",
-            "chance": 0.3
+            "count": 0,
+            "maxCount": 1,
+            "looting": {
+                "rounded": 1
+            }
         },
         {
             "item": "gold_ingot",
-            "chance": 0.025
+            "chance": 0.025,
+            "byPlayer": true,
+            "looting": {
+                "chancePerLevel": 0.01
+            }
         },
         {
             "item": "golden_sword",
-            "chance": 0.04
+            "chance": 0.085,
+            "byPlayer": true,
+            "looting": {
+                "chancePerLevel": 0.01
+            }
         }
     ],
     "experience": 5

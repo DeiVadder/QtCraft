@@ -1,0 +1,12 @@
+{
+    "name": "chorus_fruit",
+    "food": 4,
+    "saturation": 0.3,
+    "alwaysEdible": true,
+    "teleports": {
+        "range": 8,
+        "attempts": 16,
+        "cooldownSeconds": 1.0,
+        "sound": "item.chorus_fruit.teleport"
+    }
+}

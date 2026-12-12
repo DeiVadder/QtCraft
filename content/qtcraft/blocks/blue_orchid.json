@@ -16,5 +16,8 @@
     },
     "textures": {
         "all": "blue_orchid"
-    }
+    },
+    "tags": [
+        "flowers"
+    ]
 }

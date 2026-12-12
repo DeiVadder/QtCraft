@@ -4,7 +4,7 @@
 #pragma once
 
 #include "clientcore/entitymeshes/QcEntityMesher.h"
-#include "common/gameplay/QcEquipment.h"
+#include "common/inventory/QcEquipment.h"
 
 #include <QList>
 
@@ -36,6 +36,18 @@ QList<QcEntityMesher::Attachment> headFillers(const QcContentRegistry &content, 
     (ModelLook::capeClearance, decisions E-235, E-240). On a stand it also covers the step from
     its pole to the humanoid's back. */
 double capeClearance(const QcModelDefinition &wearer, const QList<QcEntityMesher::Attachment> &attachments);
+
+/*! The size of a worn wing in metres (decision E-1344; the role model's 10 x 20 x 2 pixels of a
+    1.8 m figure, thinner) and its gap to the side and the back of the body. \qcshared */
+inline constexpr double wingWidth = 0.56;
+inline constexpr double wingLength = 1.12;
+inline constexpr double wingThickness = 0.06;
+inline constexpr double wingClearance = 0.03;
+
+/*! Returns the two wings with \a texture of wings worn on \a reference's back (decision E-1344):
+    hinged at the outer top corners of its body bone's boxes, each reaching in past the spine and
+    down the back (QcEntityMesher::Attachment::wing, turned by BodyPose::wings). */
+[[nodiscard]] QList<QcEntityMesher::Attachment> wings(const QString &texture, const QcModelDefinition &reference);
 
 /*! Returns the layer boxes of the piece \a armour on \a reference. */
 [[nodiscard]] QList<QcEntityMesher::Attachment> layers(const QcArmourDefinition &armour, const QcModelDefinition &reference);

@@ -9,8 +9,8 @@
 #include "clientcore/session/QcClientDebugSubscription.h"
 #include "clientcore/session/QcClientWorld.h"
 #include "clientcore/session/QcServerDebugMirror.h"
-#include "common/core/QcSectionKey.h"
 #include "common/core/QcWorldConstants.h"
+#include "common/geometry/QcSectionKey.h"
 #include "fixtures/QcTestUtil.h"
 #include "fixtures/QcTestWorld.h"
 

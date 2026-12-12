@@ -11,7 +11,7 @@
 #include "clientcore/preview/QcPreviewPose.h"
 #include "clientcore/preview/QcPreviewScene.h"
 #include "clientcore/session/QcClientEntities.h"
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "common/core/QcCrc32.h"
 #include "common/physics/QcPhysics.h"
 #include "fixtures/QcTestUtil.h"
@@ -401,7 +401,7 @@ private slots:
         look.shirtColor = 0x123456;
         const QcItemId pickaxe = *content.itemId(u"qtcraft:iron_pickaxe"_s);
         const QcEntityPose pose = QcPreviewPose::pose(QcPreviewPose::Animation::Mine, 0.1, {20.0, 5.0});
-        const QcEntityMesh preview = QcPreviewScene::build(content, {look, pickaxe, pose, 155.0, 3.0}, anyUv);
+        const QcEntityMesh preview = QcPreviewScene::build(content, {look, QcItemStack{pickaxe, 1, 0}, pose, 155.0, 3.0}, anyUv);
         QVERIFY(!preview.indices.isEmpty());
 
         // Exactly what the world draws for another player with that look, pose and item in full
@@ -422,8 +422,8 @@ private slots:
 
         // An unknown outfit falls back to the default one, as in the world; no humanoid, no figure.
         look.outfit = u"mod:nothing"_s;
-        QVERIFY(!QcPreviewScene::build(content, {look, qcNoItem, {}, 180.0, 0.0}, anyUv).indices.isEmpty());
-        QVERIFY(QcPreviewScene::build(QcContentRegistry(), {look, qcNoItem, {}, 180.0, 0.0}, anyUv).indices.isEmpty());
+        QVERIFY(!QcPreviewScene::build(content, {look, {}, {}, 180.0, 0.0}, anyUv).indices.isEmpty());
+        QVERIFY(QcPreviewScene::build(QcContentRegistry(), {look, {}, {}, 180.0, 0.0}, anyUv).indices.isEmpty());
     }
 
     void headYawTurnsOnlyTheHead()
@@ -435,8 +435,8 @@ private slots:
         QcEntityPose turned;
         turned.headYaw = 60.0f;
         // Facing -Z (yaw 0): turning to the right moves the face, which sits in front of the head, to +X.
-        const QcEntityMesh a = QcPreviewScene::build(*base->registry, {look, qcNoItem, straight, 0.0, 0.0}, anyUv);
-        const QcEntityMesh b = QcPreviewScene::build(*base->registry, {look, qcNoItem, turned, 0.0, 0.0}, anyUv);
+        const QcEntityMesh a = QcPreviewScene::build(*base->registry, {look, {}, straight, 0.0, 0.0}, anyUv);
+        const QcEntityMesh b = QcPreviewScene::build(*base->registry, {look, {}, turned, 0.0, 0.0}, anyUv);
         QCOMPARE(a.vertices.size(), b.vertices.size());
         // The body below the neck stays where it was; the face moved to +X.
         QVERIFY(std::abs(meanX(a, 0.75, 1.3) - meanX(b, 0.75, 1.3)) < 1e-4);

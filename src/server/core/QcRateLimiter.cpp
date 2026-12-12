@@ -23,7 +23,7 @@ std::optional<QcRateLimiter::Kind> QcRateLimiter::kindOf(const QcMessage &messag
         return Kind::Use;
     }
 
-    if (std::holds_alternative<QcMsg::AttackEntity>(message)) {
+    if (std::holds_alternative<QcMsg::AttackEntity>(message) || std::holds_alternative<QcMsg::SwingArm>(message)) {
         return Kind::AttackEntity;
     }
     if (std::holds_alternative<QcMsg::ChatInput>(message)) {
@@ -62,7 +62,8 @@ std::optional<QcRateLimiter::Kind> QcRateLimiter::kindOf(const QcMessage &messag
                            || std::holds_alternative<QcMsg::RenameAnvil>(message) || std::holds_alternative<QcMsg::ForgeAnvil>(message)
                            || std::holds_alternative<QcMsg::CloseAnvil>(message) || std::holds_alternative<QcMsg::PauseRequest>(message)
                            || std::holds_alternative<QcMsg::ForgeSmithing>(message) || std::holds_alternative<QcMsg::CloseSmithing>(message)
-                           || std::holds_alternative<QcMsg::ChooseBeaconEffects>(message) || std::holds_alternative<QcMsg::CloseBeacon>(message);
+                           || std::holds_alternative<QcMsg::ChooseBeaconEffects>(message) || std::holds_alternative<QcMsg::CloseBeacon>(message)
+                           || std::holds_alternative<QcMsg::GrindItem>(message) || std::holds_alternative<QcMsg::CloseGrindstone>(message);
     return inventory ? std::optional<Kind>(Kind::Inventory) : std::nullopt;
 }
 

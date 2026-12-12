@@ -3,10 +3,13 @@
 
 #pragma once
 
-#include "common/core/QcAabb.h"
+#include "common/geometry/QcAabb.h"
 #include "common/physics/QcEntityMotion.h"
 #include "common/physics/QcPlayerInput.h"
 #include "common/world/QcBlockAccess.h"
+
+#include <algorithm>
+#include <cmath>
 
 /*! \brief Deterministic movement and collision shared by server (authoritative) and client
     (prediction).
@@ -18,6 +21,17 @@ namespace QcPhysics {
 inline constexpr double tickRate = 20.0;
 /*! Seconds per tick. */
 inline constexpr double tickDuration = 1.0 / tickRate;
+
+/*! Returns \a seconds in ticks rounded to the nearest (std::lround), at least one. */
+inline int roundedTicks(double seconds)
+{
+    return std::max(1, static_cast<int>(std::lround(seconds / tickDuration)));
+}
+/*! Returns \a seconds in ticks rounded up (std::ceil). */
+inline int ceiledTicks(double seconds)
+{
+    return static_cast<int>(std::ceil(seconds / tickDuration));
+}
 
 /*! Width of the player's collision box. */
 inline constexpr double playerWidth = 0.6;
@@ -94,13 +108,15 @@ inline constexpr double climbSpeed = 2.4;
 inline constexpr double climbDownSpeed = 2.0;
 
 /*! \brief The outcome of moveBox(): the movement that was possible and the axes on which blocks
-    stopped it. \qcfields */
+    stopped it; \c {glided} marks the move of a glide step (QcEntityMotion::stepPlayer, decision
+    E-1343), also one that landed. \qcfields */
 struct MoveResult
 {
     QcVec3 applied;
     bool blockedX = false;
     bool blockedY = false;
     bool blockedZ = false;
+    bool glided = false;
 };
 
 /*! Returns the box of a standing body of \a width and \a height with its feet at the middle of its
@@ -182,6 +198,8 @@ struct SurfaceFactors
 SurfaceFactors surfaceUnder(const QcBlockAccess &world, const QcVec3 &feet);
 /*! Returns the block cell that holds \a point (each coordinate rounded down). */
 QcBlockPos blockContaining(const QcVec3 &point);
+/*! Returns the chunk that holds \a point (x and z rounded down; y does not count). */
+QcChunkPos chunkContaining(const QcVec3 &point);
 
 /*! Returns the move of \a box by \a delta, clipped against the solid blocks of \a world (Y first,
     then X, then Z). */
@@ -219,7 +237,24 @@ struct Steering
     double jumpFactor = 1.0;
     /*! The fastest it falls out of liquids in m/s (slow falling), 0 for terminalVelocity. */
     double maxFallSpeed = 0.0;
+    /*! The upward speed in m/s it is lifted towards out of liquids (levitation, decision E-1212),
+        0 for none: there neither gravity nor a jump or ladder moves it up or down. */
+    double rise = 0.0;
+    /*! The share of the way from moving in a liquid to moving on the ground (depth strider,
+        decision E-1474), 0 to 1. */
+    double waterGrip = 0.0;
+    /*! Factor of the walking speed that replaces the ground's (QcBlockDefinition::surfaceSpeed)
+        when above 0 (soul speed on soul sand, decision E-1474). */
+    double surfaceSpeed = 0.0;
+    /*! Treads on blocks bodies sink into (powder snow, decision E-1505: leather boots, small
+        creatures): stands on their top unless it \c {keepsToEdges} (sneaks), and climbs out of
+        them. */
+    bool treads = false;
 };
+
+/*! The share of the gap to its lift that a levitating body closes per 1/20 s, as in the role
+    model (decision E-1212). */
+inline constexpr double levitationEase = 0.2;
 
 /*! Returns the share of its horizontal velocity a body on ground of \a slipperiness keeps per
     tick of \a dt seconds: (slipperiness x \a drag) per 1/20 s on slippery ground or for a body

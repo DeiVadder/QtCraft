@@ -17,7 +17,7 @@ import QtCraft
 SlotScreen {
     id: screen
 
-    readonly property var enchanting: game.enchanting
+    readonly property var enchanting: game.workstations.enchanting
     readonly property int itemRow: InventoryModel.MachineFirst
 
     title: qsTr("Enchanting Table")

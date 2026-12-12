@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcVec3.h"
 #include "common/world/QcPrecipitationTable.h"
 #include "common/world/QcWeather.h"
 
@@ -17,11 +17,13 @@ class QcClientWeather;
 class QcClientWorld;
 class QcContentRegistry;
 
-/*! \brief One particle as the precipitation renderer draws it, an instance of 16 bytes: the
+/*! \brief One particle as the precipitation renderer draws it, an instance of 20 bytes: the
     lowest point of the particle, whether it is a dot like a snowflake (else a raindrop's streak),
     its opacity, its entry in the renderer's palette, 0 for the colour of rain and snow and
-    1 + QcParticleKind for an ambient particle, and how much larger than a flake a dot is, in
-    quarters of a flake (decisions E-395, E-397, E-1120). \qcfields */
+    1 + QcParticleKind for an ambient particle, how much larger than a flake a dot is, in
+    quarters of a flake (decisions E-395, E-397, E-1120), and a colour of its own that takes the
+    place of its palette entry's colour when \c tinted is not 0 (the potion's colour of a
+    lingering cloud, decision E-1407). \qcfields */
 struct QcPrecipitationDrop
 {
     float x = 0.0f;
@@ -31,15 +33,23 @@ struct QcPrecipitationDrop
     quint8 alpha = 0;
     quint8 palette = 0;
     quint8 grow = 0;
+    quint8 red = 0;
+    quint8 green = 0;
+    quint8 blue = 0;
+    quint8 tinted = 0;
 };
-static_assert(sizeof(QcPrecipitationDrop) == 16);
+static_assert(sizeof(QcPrecipitationDrop) == 20);
 
 /*! \brief Rain and snow around the camera (decision E-395): up to a budget of particles in a box
     around the eye, falling, each only where the sky is open above it.
 
     A particle starts above the top of its column (the highest cell that keeps rain out,
     QcPrecipitationTable, the same rule as the server's) and ends when it reaches that top;
-    columns that are not loaded count as covered. Whether it is a raindrop or a snowflake follows
+    columns that are not loaded count as covered. A particle that leaves the box because the eye
+    moves (or falls out of its bottom) wraps around the eye to the opposite side, keeping its
+    height when it leaves sideways and its column when it leaves up or down, so the box stays full
+    in fast flight (decision E-1445); one whose new column is covered there starts again anywhere
+    in the box. Whether it is a raindrop or a snowflake follows
     from the climate the server sent and the height it starts at. GUI-free; drawn by the world
     renderer's QcPrecipitationRenderer, one instance (QcPrecipitationDrop) per particle: a
     raindrop as a thin streak, a snowflake as a small round dot facing the camera. */
@@ -85,8 +95,9 @@ public:
     /*! Returns the budget of this run: defaultBudget or the test hook. */
     static int selectedBudget();
 
-    /*! Advances the field by \a seconds around \a eye: particles fall, those that landed or left
-        the box start again above an open column; their number follows the rain's strength in
+    /*! Advances the field by \a seconds around \a eye: particles fall, those that left the box
+        wrap around the eye, those that landed (or wrapped into a covered column) start again
+        above an open column; their number follows the rain's strength in
         \a weather; \a world tells open columns. */
     void update(const QcClientWorld &world, const QcClientWeather &weather, const QcVec3 &eye, double seconds);
     /*! Returns \a particle as an instance for the renderer (QcDropPool collects them), its position
@@ -106,13 +117,37 @@ public:
     int columnTop(const QcClientWorld &world, int x, int z);
 
 private:
+    // What became of a moved particle: it falls on in the box (maybe wrapped around the eye), it
+    // landed on its column, or it wrapped into a covered one.
+    enum class Fate
+    {
+        Falls,
+        Landed,
+        Covered
+    };
+    // A moved particle, wrapped into the box, and what became of it.
+    struct Carried
+    {
+        Particle particle;
+        Fate fate = Fate::Falls;
+    };
+
     // A new particle in an open column of the box around `eye`, at a random height (`anywhere`) or
     // at the top of the box; none after a few columns without open sky.
     [[nodiscard]] std::optional<Particle> spawn(const QcClientWorld &world, const QcClientWeather &weather, const QcVec3 &eye,
                                                 bool anywhere);
     void ensureTable(const QcClientWorld &world);
-    // Whether the particle has landed or left the box.
-    bool ended(const QcClientWorld &world, const Particle &particle, const QcVec3 &eye);
+    void setParticles(QList<Particle> particles) { m_particles = std::move(particles); }
+    QRandomGenerator &random() { return m_random; }
+    const QHash<quint64, int> &columnTops() const { return m_columnTops; }
+    void setColumnTops(QHash<quint64, int> tops) { m_columnTops = std::move(tops); }
+    double sinceRefresh() const { return m_sinceRefresh; }
+    void setSinceRefresh(double seconds) { m_sinceRefresh = seconds; }
+    // Returns `particle` after it moved: wrapped around `eye` when it left the box (its kind
+    // following the height it wrapped to), and whether it still falls above its column.
+    [[nodiscard]] Carried carried(const QcClientWorld &world, const QcClientWeather &weather, Particle particle, const QcVec3 &eye);
+    // Whether `position` lies below the top of its column (landed, or in a covered column).
+    bool belowTop(const QcClientWorld &world, const QcVec3 &position);
 
     int m_budget = defaultBudget;
     QList<Particle> m_particles;

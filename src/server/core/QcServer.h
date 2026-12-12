@@ -295,6 +295,7 @@ private:
     // What a paused tick still does: logins time out, clients that left go (decision E-877).
     void pausedUpkeep();
 
+    // NOLINT(qc-member-access): a subsystem object, never replaced; the subsystem members wait for the class split (header at its limit).
     QcServerState m_state;
     QcTickScheduler m_ticks;
     QcTickPhaseTimer m_phases;
@@ -306,6 +307,7 @@ private:
     // The systems of one tick in their order (decision E-700).
     QcTickSystems m_tickSystems;
     QcClientSyncPace m_syncPace;
+    // NOLINT(qc-member-access): a subsystem object, never replaced; the subsystem members wait for the class split (header at its limit).
     QcServerSounds m_sounds;
     QcBlockUpdateQueue m_blockUpdates;
     QcServerBlocks m_blocks;
@@ -316,6 +318,7 @@ private:
     QcServerCircuits m_circuits;
     QcBlockScreens m_screens;
     QcServerMachines m_machines;
+    // NOLINT(qc-member-access): a subsystem object, never replaced; the subsystem members wait for the class split (header at its limit).
     QcServerInventory m_inventory;
     QcServerCrafting m_crafting;
     QcFireIgnition m_ignition;

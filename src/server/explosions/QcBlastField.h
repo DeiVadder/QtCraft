@@ -5,7 +5,7 @@
 
 #include "server/explosions/QcBlastTable.h"
 
-#include "common/core/QcBlockPos.h"
+#include "common/geometry/QcBlockPos.h"
 
 #include <vector>
 

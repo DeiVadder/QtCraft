@@ -5,8 +5,8 @@
 
 #include "common/gameplay/QcBeacon.h"
 #include "common/world/QcChunk.h"
+#include "server/blockentities/QcChunkFiled.h"
 
-#include <QHash>
 #include <QList>
 #include <QString>
 
@@ -87,13 +87,13 @@ public:
     void restore(const QList<Saved> &beacons);
 
     /*! Returns the entry at \a pos, or null when no beacon stands there. */
-    Entry *at(QcBlockPos pos);
+    Entry *at(QcBlockPos pos) { return m_entries.find(pos); }
     /*! Returns the entry at \a pos, or null when no beacon stands there. */
-    const Entry *at(QcBlockPos pos) const;
+    const Entry *at(QcBlockPos pos) const { return m_entries.find(pos); }
     /*! Returns the positions of every beacon in position order (the looks go in this order). */
-    QList<QcBlockPos> positions() const;
+    QList<QcBlockPos> positions() const { return m_entries.positions(); }
     /*! Returns the positions of the beacons in the chunk at \a pos. */
-    QList<QcBlockPos> positionsIn(QcChunkPos pos) const { return m_byChunk.value(pos); }
+    QList<QcBlockPos> positionsIn(QcChunkPos pos) const { return m_entries.positionsIn(pos); }
     /*! Returns the number of beacons. */
     qsizetype size() const { return m_entries.size(); }
     /*! Returns the positions of the beacons that stopped shining because they are gone (broken or
@@ -106,7 +106,6 @@ private:
 
     // isBeacon() per block state id.
     std::vector<bool> m_beacon;
-    QHash<QcBlockPos, Entry> m_entries; // NOLINT(qc-member-access): changed in place by add(), remove() and forgetChunk() only
-    QHash<QcChunkPos, QList<QcBlockPos>> m_byChunk; // NOLINT(qc-member-access): changed in place by add(), remove() and forgetChunk() only
+    QcChunkFiled<Entry> m_entries; // NOLINT(qc-member-access): changed in place by add(), remove() and forgetChunk() only
     QList<QcBlockPos> m_darkened;
 };

@@ -1,0 +1,13 @@
+{
+    "name": "gold_lower",
+    "replaces": "stone",
+    "block": "gold_ore",
+    "deepslateBlock": "deepslate_gold_ore",
+    "minY": 1,
+    "maxY": 8,
+    "veinsPerChunk": 1,
+    "veinSize": 9,
+    "discardOnAir": 0.5,
+    "rarity": 4,
+    "firstVersion": 4
+}

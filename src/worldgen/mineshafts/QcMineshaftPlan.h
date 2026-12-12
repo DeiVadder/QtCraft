@@ -5,8 +5,8 @@
 
 #include "common/content/blocks/QcBlockDefinition.h"
 #include "common/content/blocks/QcPlacedBlock.h"
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcXzRect.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcXzRect.h"
 #include "worldgen/structures/QcStructurePlacement.h"
 
 #include <QList>
@@ -130,6 +130,9 @@ struct QcMineshaftPlan
         /*! The ladder from the room's floor up and the headframe, or the tunnel's supports and
             rails. */
         QList<QcPlacedBlock> blocks;
+        /*! Whether a plant on a cell above the shaft goes with it (generator version 4 on,
+            decisions E-1464, E-1557). */
+        bool clearsPlantAbove = false;
     };
 
     /*! \brief A spawner with its spawn area (inclusive corners). */
@@ -165,32 +168,19 @@ struct QcMineshaftPlan
     QList<QcBlockPos> pillars;
     /*! The way up to the surface, if it has one. */
     std::optional<Entrance> entrance;
-    /*! Columns touched by everything above and one more around (inclusive): the lowest and
-        highest x and z, set by bound(). \qcshared */
-    int minX = 0;
-    int minZ = 0;
-    int maxX = 0;
-    int maxZ = 0;
+    /*! Columns touched by everything above and one more around, set by bound(): what a
+        generator switch asks about (QcWorldGenerator::buildsStructure). */
+    QcXzRect bounds;
 
-    /*! Returns whether the columns \a x0 to \a x1, \a z0 to \a z1 (inclusive) share a column with
-        the plan's bounds. */
-    bool touches(int x0, int z0, int x1, int z1) const { return x1 >= minX && x0 <= maxX && z1 >= minZ && z0 <= maxZ; }
-    /*! Returns the plan's bounds as a rectangle of columns: what a generator switch asks
-        about (QcWorldGenerator::buildsStructure). */
-    QcXzRect bounds() const { return {minX, minZ, maxX, maxZ}; }
+    /*! Returns whether \a area shares a column with the plan's bounds. */
+    [[nodiscard]] bool touches(QcXzRect area) const { return bounds.intersects(area); }
     /*! Sets the columns touched by its open cells, blocks, entrance and rooms, and one more
         around. */
     void bound()
     {
         const QcBlockPos centre = nodes.constFirst().centre;
-        minX = maxX = centre.x;
-        minZ = maxZ = centre.z;
-        const auto add = [this](QcBlockPos cell) {
-            minX = std::min(minX, cell.x - 1);
-            minZ = std::min(minZ, cell.z - 1);
-            maxX = std::max(maxX, cell.x + 1);
-            maxZ = std::max(maxZ, cell.z + 1);
-        };
+        bounds = {centre.x, centre.z, centre.x, centre.z};
+        const auto add = [this](QcBlockPos cell) { bounds = bounds.united(QcXzRect{cell.x, cell.z, cell.x, cell.z}.grown(1)); };
         forEachOpenCell(add);
         for (const QcPlacedBlock &placed : std::as_const(blocks)) {
             add(placed.pos);

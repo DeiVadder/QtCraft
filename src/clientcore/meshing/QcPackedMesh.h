@@ -25,6 +25,7 @@ struct QcPackedMesh
         Cutout,      // QcChunkMesh::cutoutVertices
         Translucent, // QcChunkMesh::translucentVertices
         Water,       // QcChunkMesh::waterVertices
+        Portal,      // QcChunkMesh::portalVertices
         Underside    // QcChunkMesh::undersideVertices
     };
     /*! Number of lists. */

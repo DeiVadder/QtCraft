@@ -3,9 +3,9 @@
 
 #pragma once
 
-#include "common/core/QcBlockPos.h"
 #include "common/gameplay/QcAdventureRules.h"
 #include "common/gameplay/QcGameMode.h"
+#include "common/geometry/QcBlockPos.h"
 #include "common/protocol/QcMessages.h"
 
 #include <functional>

@@ -1,0 +1,17 @@
+{
+    "name": "purpur_pillar",
+    "sound": "stone",
+    "hardness": 1.5,
+    "blastResistance": 6.0,
+    "tool": "pickaxe",
+    "toolLevel": 1,
+    "shape": "pillar",
+    "states": {
+        "axis": ["y", "x", "z"]
+    },
+    "textures": {
+        "top": "purpur_pillar_top",
+        "bottom": "purpur_pillar_top",
+        "side": "purpur_pillar"
+    }
+}

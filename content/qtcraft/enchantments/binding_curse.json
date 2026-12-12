@@ -1,0 +1,15 @@
+{
+    "name": "binding_curse",
+    "effect": "binding",
+    "maxLevel": 1,
+    "weight": 1,
+    "items": [
+        "armour",
+        "wings"
+    ],
+    "minPower": 25,
+    "powerPerLevel": 0,
+    "powerSpread": 25,
+    "treasure": true,
+    "curse": true
+}

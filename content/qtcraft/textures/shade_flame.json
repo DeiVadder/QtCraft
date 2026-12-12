@@ -1,0 +1,8 @@
+{
+    "name": "shade_flame",
+    "pattern": "orb",
+    "primary": "#a23cdc",
+    "secondary": "#e7a0ff",
+    "variation": 0.15,
+    "seed": 9118
+}

@@ -1,0 +1,35 @@
+{
+    "name": "lush_caves",
+    "order": 31,
+    "icon": "flowering_azalea",
+    "sections": [
+        "finding",
+        "moss",
+        "azaleas",
+        "vines",
+        "dripleaves",
+        "axolotls",
+        "lichen"
+    ],
+    "related": [
+        "lush_caves",
+        "moss_block",
+        "moss_carpet",
+        "azalea",
+        "flowering_azalea",
+        "azalea_leaves",
+        "flowering_azalea_leaves",
+        "rooted_dirt",
+        "hanging_roots",
+        "cave_vines",
+        "cave_vines_lit",
+        "glow_berries",
+        "spore_blossom",
+        "big_dripleaf",
+        "big_dripleaf_stem",
+        "small_dripleaf",
+        "axolotl",
+        "axolotl_bucket",
+        "glow_lichen"
+    ]
+}

@@ -1,0 +1,34 @@
+{
+    "name": "lava_cauldron",
+    "sound": "metal",
+    "shape": "cauldron",
+    "render": "cutout",
+    "lightOpacity": 0,
+    "light": 15,
+    "hardness": 2.0,
+    "tool": "pickaxe",
+    "item": false,
+    "drops": [
+        {
+            "item": "cauldron"
+        }
+    ],
+    "contactDamage": 3,
+    "setsAlight": 15,
+    "textures": {
+        "all": "cauldron_side",
+        "top": "cauldron_top",
+        "slots": {
+            "water": "lava"
+        }
+    },
+    "states": {
+        "level": [
+            "3"
+        ]
+    },
+    "cauldron": {
+        "bucket": "lava_bucket",
+        "empty": "cauldron"
+    }
+}

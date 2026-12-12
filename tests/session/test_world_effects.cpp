@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "clientcore/session/QcCampfireSmoke.h"
-#include "clientcore/session/QcEffectClock.h"
-#include "clientcore/session/QcEnchantingAura.h"
+#include "clientcore/effects/QcCampfireSmoke.h"
+#include "clientcore/effects/QcEffectClock.h"
+#include "clientcore/effects/QcEnchantingAura.h"
 #include "clientcore/session/QcWorldMirror.h"
 #include "common/physics/QcPhysics.h"
 

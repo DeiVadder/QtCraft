@@ -3,7 +3,7 @@
 
 #include "server/gameplay/QcServerGameModes.h"
 
-#include "common/gameplay/QcArmour.h"
+#include "common/inventory/QcArmour.h"
 #include "server/core/QcServerLogging.h"
 #include "server/core/QcServerState.h"
 #include "server/core/QcServerVehicles.h"

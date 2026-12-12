@@ -17,7 +17,7 @@ import QtCraft
 SlotScreen {
     id: screen
 
-    readonly property var anvil: game.anvil
+    readonly property var anvil: game.workstations.anvil
     readonly property int leftRow: InventoryModel.MachineFirst
 
     title: qsTr("Anvil")

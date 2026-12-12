@@ -7,6 +7,7 @@
 #include "common/content/items/QcArmourSerializer.h"
 #include "common/content/items/QcHoldSerializer.h"
 #include "common/content/items/QcProjectileDefinition.h"
+#include "common/physics/QcGlideFlight.h"
 #include "common/protocol/QcStreamLimits.h"
 
 namespace {
@@ -37,12 +38,31 @@ void writeUses(QDataStream &stream, const QcItemDefinition &item)
     stream << static_cast<quint8>(item.dial);
     // A map (decision E-804): the client sends the use of an empty one and draws a filled one.
     stream << static_cast<quint8>(item.map);
-    // A portable container (a backpack, decision E-832): the client sends its use in the air as
-    // ConsumeItem and lists its contents in the tooltip.
-    stream << item.portableContainer;
+    // A portable container (a backpack, decision E-832): the client lists its contents in the
+    // tooltip and sends the use in the air of one that opens from the hand as ConsumeItem
+    // (decision E-1215).
+    stream << item.portableContainer << item.opensFromHand;
     // An enchanted book (decision E-873): its enchantments do not work while it is held, also in
     // the client's mining prediction (QcEnchanting::levelOf).
     stream << item.storesEnchantments;
+    // An item that always glints (decision E-1273): the client draws the shimmer.
+    stream << item.glint;
+    // A horn (decision E-1506): the client sends its use as ConsumeItem.
+    stream << item.horn.has_value();
+    // Wings and rockets (decisions E-1340, E-1342): the client predicts the glide and draws the wings.
+    stream << item.glider << static_cast<qint32>(item.rocketFlight);
+    // The trail of a projectile that looks like it (decision E-1392).
+    stream << item.trail.has_value();
+    if (item.trail) {
+        stream << static_cast<quint8>(item.trail->kind) << item.trail->chance;
+    }
+    // The colour of the liquid (decision E-1407): the client colours a lingering cloud with it.
+    stream << item.liquidColour.has_value() << item.liquidColour.value_or(0);
+    // The spyglass (decision E-1529): the client zooms, shows the lens and plays its sounds.
+    stream << item.spyglass.has_value();
+    if (item.spyglass) {
+        stream << item.spyglass->zoom << item.spyglass->seconds << item.spyglass->useSound << item.spyglass->stopSound;
+    }
 }
 
 // What the item hangs on a block face (decision E-790): the client targets and draws frames and
@@ -53,7 +73,7 @@ void writeHanging(QDataStream &stream, const std::optional<QcHangingDefinition> 
     if (!hangs) {
         return;
     }
-    stream << static_cast<quint8>(hangs->type) << hangs->back << static_cast<quint32>(hangs->motifs.size());
+    stream << static_cast<quint8>(hangs->type) << hangs->back << hangs->glow << static_cast<quint32>(hangs->motifs.size());
     for (const QcPaintingMotif &motif : hangs->motifs) {
         stream << motif.name << motif.texture << static_cast<qint32>(motif.width) << static_cast<qint32>(motif.height);
     }
@@ -70,7 +90,7 @@ void writeHanging(QDataStream &stream, const std::optional<QcHangingDefinition> 
 
     QcHangingDefinition read;
     quint8 type = 0;
-    stream >> type >> read.back;
+    stream >> type >> read.back >> read.glow;
     const std::optional<quint32> count = QcStreamLimits::readCount(stream, QcHangingDefinition::maxMotifs);
     if (type >= qcHangingTypeCount || !count) {
         return std::nullopt;
@@ -131,6 +151,68 @@ void writeHanging(QDataStream &stream, const std::optional<QcHangingDefinition> 
     return std::optional<QcThrowableDefinition>(read);
 }
 
+// The trail written by writeUses, read from `stream`: empty inside for none, std::nullopt for
+// corrupt data.
+[[nodiscard]] std::optional<std::optional<QcParticleChance>> readTrail(QDataStream &stream)
+{
+    bool trails = false;
+    stream >> trails;
+    if (!trails) {
+        return std::optional<QcParticleChance>();
+    }
+    quint8 kind = 0;
+    double perTick = 0.0;
+    stream >> kind >> perTick;
+    if (kind >= qcParticleKindCount || !(perTick >= 0.0 && perTick <= QcItemDefinition::maxTrailPerTick)) {
+        return std::nullopt;
+    }
+    return std::optional<std::optional<QcParticleChance>>(QcParticleChance{static_cast<QcParticleKind>(kind), perTick});
+}
+
+// The liquid colour written by writeUses (decision E-1407), read from `stream`: empty inside for
+// none, std::nullopt for corrupt data.
+[[nodiscard]] std::optional<std::optional<quint32>> readLiquidColour(QDataStream &stream)
+{
+    bool coloured = false;
+    quint32 colour = 0;
+    stream >> coloured >> colour;
+    if (colour > 0xffffffU || (!coloured && colour != 0)) {
+        return std::nullopt;
+    }
+    return coloured ? std::optional(colour) : std::optional<quint32>();
+}
+
+// The spyglass of an item (none without one); corrupt data marks the stream.
+[[nodiscard]] std::optional<QcSpyglassDefinition> readSpyglass(QDataStream &stream)
+{
+    bool spyglass = false;
+    stream >> spyglass;
+    if (!spyglass) {
+        return std::nullopt;
+    }
+    QcSpyglassDefinition definition;
+    stream >> definition.zoom >> definition.seconds >> definition.useSound >> definition.stopSound;
+    if (!(definition.zoom > 0.0 && definition.zoom <= 1.0) || !(definition.seconds > 0.0)) {
+        stream.setStatus(QDataStream::ReadCorruptData);
+    }
+    return definition;
+}
+
+// `item` with its dial and map kind read from `stream`; std::nullopt for corrupt data.
+[[nodiscard]] std::optional<QcItemDefinition> withDialAndMap(QDataStream &stream, QcItemDefinition item)
+{
+    quint8 dial = 0;
+    quint8 map = 0;
+    stream >> dial >> map;
+    if (dial >= static_cast<quint8>(qcItemDialCount) || map >= static_cast<quint8>(qcMapItemCount)) {
+        stream.setStatus(QDataStream::ReadCorruptData);
+        return std::nullopt;
+    }
+    item.dial = static_cast<QcItemDial>(dial);
+    item.map = static_cast<QcMapItem>(map);
+    return item;
+}
+
 // `item` with the uses written by writeUses read from `stream`; std::nullopt for corrupt data.
 [[nodiscard]] std::optional<QcItemDefinition> withUses(QDataStream &stream, QcItemDefinition item)
 {
@@ -156,21 +238,40 @@ void writeHanging(QDataStream &stream, const std::optional<QcHangingDefinition> 
     if (fishing) {
         item.fishing.emplace();
     }
-    quint8 dial = 0;
-    stream >> dial;
-    if (dial >= static_cast<quint8>(qcItemDialCount)) {
+    const std::optional<QcItemDefinition> withDials = withDialAndMap(stream, std::move(item));
+    if (!withDials) {
+        return std::nullopt;
+    }
+    item = *withDials;
+    stream >> item.portableContainer >> item.opensFromHand >> item.storesEnchantments >> item.glint;
+    bool horn = false;
+    stream >> horn;
+    if (horn) {
+        item.horn = QcHornDefinition{};
+    }
+    qint32 rocketFlight = 0;
+    stream >> item.glider >> rocketFlight;
+    if (rocketFlight < 0 || rocketFlight > QcGlideFlight::maxRocketFlight) {
         stream.setStatus(QDataStream::ReadCorruptData);
         return std::nullopt;
     }
-    item.dial = static_cast<QcItemDial>(dial);
-    quint8 map = 0;
-    stream >> map;
-    if (map >= static_cast<quint8>(qcMapItemCount)) {
+    item.rocketFlight = rocketFlight;
+    const std::optional<std::optional<QcParticleChance>> trail = readTrail(stream);
+    if (!trail) {
         stream.setStatus(QDataStream::ReadCorruptData);
         return std::nullopt;
     }
-    item.map = static_cast<QcMapItem>(map);
-    stream >> item.portableContainer >> item.storesEnchantments;
+    item.trail = *trail;
+    const std::optional<std::optional<quint32>> liquidColour = readLiquidColour(stream);
+    if (!liquidColour) {
+        stream.setStatus(QDataStream::ReadCorruptData);
+        return std::nullopt;
+    }
+    item.liquidColour = *liquidColour;
+    item.spyglass = readSpyglass(stream);
+    if (stream.status() != QDataStream::Ok) {
+        return std::nullopt;
+    }
     return item;
 }
 

@@ -1,0 +1,15 @@
+{
+    "name": "next_brood",
+    "parent": "kill_dragon",
+    "icon": "shade_egg",
+    "frame": "goal",
+    "handbook": "chapter:end",
+    "criteria": {
+        "egg": {
+            "trigger": "item_obtained",
+            "conditions": {
+                "item": "shade_egg"
+            }
+        }
+    }
+}

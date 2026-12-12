@@ -10,8 +10,6 @@
 
 #include <QList>
 
-#include <array>
-
 /*! \brief Sky and block light of the 3 x 3 chunk neighbourhood around one section, as the chunk
     mesher reads it.
 
@@ -42,7 +40,7 @@ public:
         if (x < 0 || x >= extent || z < 0 || z >= extent || y < m_minY || y > m_maxY) {
             return y >= QcWorld::worldHeight ? maxLevel : 0;
         }
-        return m_levels[index(x, y, z)];
+        return m_skyLight.level(x, y - m_minY, z);
     }
 
     /*! Returns the block light level of the block at chunk-local (\a lx, \a y, \a lz); a missing
@@ -64,8 +62,6 @@ public:
     QcSectionLight sectionLight(int sectionIndex) const;
 
 private:
-    qsizetype index(int x, int y, int z) const { return (static_cast<qsizetype>(y - m_minY) * extent + z) * extent + x; }
-
     int columnTop(QcMeshNeighbourhood around, int lx, int lz) const;
     void fillColumn(QcMeshNeighbourhood around, int x, int z, int top);
     void queueSkyEdge(const QList<int> &skyTop, int x, int z);
@@ -74,12 +70,8 @@ private:
     int m_minY = 0;
     int m_maxY = 0;
     int m_height = 0;
-    // Sky light, opacity and blocked faces per cell of the volume (index()).
-    QList<quint8> m_levels;
-    QList<quint8> m_opacity;
-    QList<quint8> m_blockedFaces;
-    // Cells of the sky light flood (only while the constructor floods).
-    QList<std::array<int, 3>> m_queue;
+    // Sky light, opacity and blocked faces per cell of the volume, y counted from m_minY.
+    QcLightVolume m_skyLight;
     // Without light snapshots in the input the block light is flooded here.
     bool m_floodsBlockLight = false;
     QcLightVolume m_blockLight;

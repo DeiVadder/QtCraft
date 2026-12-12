@@ -43,8 +43,9 @@ class QcWorldMapPreview : public QObject
     // The name of the dimension shown, one of `dimensions` (decision E-1078). Stays when the seed
     // or the options change.
     Q_PROPERTY(QString dimension READ dimension WRITE setDimension NOTIFY dimensionChanged FINAL)
-    // The dimensions of the content that have a map, the overworld first: maps with value (the
-    // name) and text (in the language), as Segments takes them.
+    // The dimensions of the content that have a map, in their content order
+    // (QcWorldgenCatalog::dimensionsInOrder, decision E-1216): maps with value (the name) and text
+    // (in the language), as Segments takes them.
     Q_PROPERTY(QVariantList dimensions READ dimensions NOTIFY dimensionsChanged FINAL)
     // Whether the dimension shown is the overworld.
     Q_PROPERTY(bool overworld READ overworld NOTIFY dimensionChanged FINAL)

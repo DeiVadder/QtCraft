@@ -4,6 +4,7 @@
 #include "clientcore/player/QcLocalAnimation.h"
 
 #include "clientcore/figures/QcFigureLook.h"
+#include "clientcore/figures/QcGlidePose.h"
 #include "clientcore/player/QcPrediction.h"
 #include "common/physics/QcPhysics.h"
 
@@ -63,6 +64,10 @@ void QcLocalAnimation::stepped(const QcEntityMotion &previous, const QcEntityMot
     if (current.onGround && !previous.onGround) {
         m_landingTicks = 0;
     }
+    setGlideTicks(current.gliding ? glideTicks() + 1 : 0);
+    const double from = QcGlidePose::heading(previous.velocity, 0.0);
+    const double turn = std::remainder(QcGlidePose::heading(current.velocity, from) - from, 360.0);
+    m_glideTurn = current.gliding ? turn * QcPhysics::tickRate : 0.0;
 }
 
 QcEntityPose QcLocalAnimation::localPose(double alpha, const QcPrediction &prediction, double drawProgress) const
@@ -78,6 +83,12 @@ QcEntityPose QcLocalAnimation::localPose(double alpha, const QcPrediction &predi
     pose.sneaking = prediction.crouches();
     pose.sprinting = intent.sprints() && !intent.sneak;
     pose.flying = motion.flying;
+    if (motion.gliding) {
+        // The figure lies along its glide and comes into it over the first ticks (decision E-1344).
+        QcGlide glide = QcGlidePose::fromMotion(motion.velocity, m_glideTurn, QcGlidePose::bodyMiddle);
+        glide.amount = QcGlidePose::rampIn(glideTicks() + alpha);
+        pose.glide = glide;
+    }
     pose.riding = prediction.riding().isRiding();
     pose.swingProgress = m_swingTicks < 0 ? -1.0 : (m_swingTicks + alpha) / m_swingLength;
     pose.hurtProgress = m_hurtTicks < 0 ? -1.0 : (m_hurtTicks + alpha) / hurtTicks;
@@ -127,6 +138,12 @@ QcEntityPose QcLocalAnimation::poseOf(const QcClientEntity &entity, double alpha
     pose.sprinting = (entity.flags & QcMsg::Sprinting) != 0;
     pose.riding = (entity.flags & QcMsg::Riding) != 0;
     pose.body = QcMsg::poseOf(entity.flags);
+    if (entity.isPlayer() && (entity.flags & QcMsg::Gliding) != 0) {
+        // Others glide along their last move (decision E-1344).
+        QcGlide glide = QcGlidePose::fromMotion((entity.position - entity.previousPosition) * QcPhysics::tickRate, 0.0, QcGlidePose::bodyMiddle);
+        glide.amount = QcGlidePose::rampIn(entity.glideTicks + alpha);
+        pose.glide = glide;
+    }
     pose.swingProgress = entity.swingTicks < 0 ? -1.0 : (entity.swingTicks + alpha) / swingTicks;
     pose.hurtProgress = entity.hurtTicks > 0 ? 1.0 - (entity.hurtTicks - alpha) / QcClientEntities::hurtFlashTicks : -1.0;
     pose.deathProgress = entity.deathTicks < 0 ? -1.0 : std::min(1.0, (entity.deathTicks + alpha) / deathTicks);

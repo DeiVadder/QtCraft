@@ -3,6 +3,7 @@
 
 #include "server/commands/QcCommandArguments.h"
 
+#include "common/content/registry/QcContentNames.h"
 #include "common/core/QcWorldConstants.h"
 #include "server/core/QcServerState.h"
 #include "server/login/QcAccessList.h"
@@ -15,7 +16,7 @@ namespace QcCommandArguments {
 
 QString qualified(const QString &name)
 {
-    return name.contains(u':') ? name : u"qtcraft:"_s + name;
+    return QcContentNames::withNamespace(name);
 }
 
 [[nodiscard]] std::optional<int> blockCoordinate(const QString &word, std::optional<int> origin)

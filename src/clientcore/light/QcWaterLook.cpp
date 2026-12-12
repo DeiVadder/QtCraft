@@ -30,7 +30,7 @@ bool QcWaterLook::eyeUnderWater(const QcBlockAccess &world, const QcVec3 &eye)
     if (!std::isfinite(eye.y) || !std::isfinite(eye.x) || !std::isfinite(eye.z)) {
         return false;
     }
-    const QcBlockPos cell{static_cast<int>(std::floor(eye.x)), static_cast<int>(std::floor(eye.y)), static_cast<int>(std::floor(eye.z))};
+    const QcBlockPos cell = QcPhysics::blockContaining(eye);
     if (!QcPhysics::isWaterAt(world, cell)) {
         return false;
     }

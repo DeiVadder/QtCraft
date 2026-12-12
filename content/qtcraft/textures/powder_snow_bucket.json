@@ -1,0 +1,8 @@
+{
+    "name": "powder_snow_bucket",
+    "pattern": "bucket",
+    "primary": "#b8bcc4",
+    "secondary": "#f4f8fb",
+    "variation": 0.08,
+    "seed": 1506
+}

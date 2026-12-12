@@ -21,6 +21,8 @@ Loader {
     property bool shown
     // Whether the first line is a custom name (decision E-866), shown in italics.
     property bool italicTitle
+    // The numbers of the lines (0 is the title) shown in red: curses (decision E-1246).
+    property list<int> redLines
 
     active: shown
 
@@ -53,14 +55,20 @@ Loader {
                 textFormat: Text.PlainText
             }
 
-            Text {
-                width: Math.min(implicitWidth, lines.wrapWidth)
-                visible: text !== ""
-                text: tip.text.split("\n").slice(1).join("\n")
-                font: tip.font
-                color: Theme.text
-                wrapMode: Text.Wrap
-                textFormat: Text.PlainText
+            Repeater {
+                model: tip.text.split("\n").slice(1)
+
+                Text {
+                    required property string modelData
+                    required property int index
+
+                    width: Math.min(implicitWidth, lines.wrapWidth)
+                    text: modelData
+                    font: tip.font
+                    color: holder.redLines.includes(index + 1) ? Theme.error : Theme.text
+                    wrapMode: Text.Wrap
+                    textFormat: Text.PlainText
+                }
             }
         }
 

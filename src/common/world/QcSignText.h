@@ -37,6 +37,9 @@ struct Text
     Lines lines;
     /*! The colour (see the struct). */
     QString color;
+    /*! Whether glow ink made the text glow (decision E-1541): drawn bright in the dark, in its
+        colour's glowing ink (glowInkOf). */
+    bool glowing = false;
 
     bool operator==(const Text &) const = default;
 };
@@ -56,13 +59,17 @@ struct Ink
 Lines cleaned(const Lines &lines, int count, int lineLength);
 /*! Returns whether every line of \a lines is empty. */
 bool isEmpty(const Lines &lines);
-/*! Returns whether \a text has no lines and the default colour: nothing to keep for the sign. */
+/*! Returns whether \a text has no lines, the default colour and no glow: nothing to keep for the
+    sign. */
 bool isBlank(const Text &text);
 /*! Returns the colour a dye named \a dye gives sign text as kept in a Text (black: empty);
     std::nullopt for a name that is no dye colour of signs (the 16 dye colours). */
 std::optional<QString> colorOfDye(QStringView dye);
 /*! Returns the ink of \a color (a Text's colour); the default ink for empty and unknown names. */
 Ink inkOf(QStringView color);
+/*! Returns the glowing ink of \a color (decision E-1541): the full colour of the dye, light cream
+    for the default. */
+Ink glowInkOf(QStringView color);
 /*! Returns whether every line of \a lines fits the wire (maxLineUnits). */
 bool fitsWire(const Lines &lines);
 

@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "common/content/blockbehaviour/QcHangingParser.h"
-#include "common/content/worldgen/QcStructureParser.h"
+#include "common/content/structures/QcStructureParser.h"
 #include "common/protocol/QcProtocol.h"
 #include "fixtures/QcMachineFixture.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/gameplay/QcServerCombat.h"
 #include "server/hanging/QcHangingRules.h"
-#include "server/storage/QcEntityCodec.h"
+#include "server/records/QcEntityCodec.h"
 
 #include <QJsonDocument>
 #include <QTest>
@@ -129,6 +129,34 @@ private slots:
         send(QcMsg::AttackEntity{id});
         QVERIFY(!hangings().find(id));
         QCOMPARE(droppedCount(item("qtcraft:item_frame")), 1);
+    }
+
+    // A frame and a painting name their own item in `held` and never send the glint bit (decision
+    // E-1275): an enchanted stack in a frame comes whole in `item` and glints from there.
+    void framesAndPaintingsSendNoHeldGlint()
+    {
+        join();
+        buildWall(7, 4);
+        hold(u"painting"_s);
+        const QcHangingEntity *painting = useOn(m_feet.offset(0, 1, -2), QcBlockFace::South);
+        QVERIFY(painting);
+        const quint32 paintingId = painting->id;
+        hold(u"item_frame"_s);
+        const QcHangingEntity *onFloor = useOn(m_feet.offset(1, -1, -1), QcBlockFace::Up);
+        QVERIFY(onFloor);
+        const quint32 frameId = onFloor->id;
+        hold(u"diamond_sword"_s);
+        chat(u"/enchant sharpness 1"_s);
+        send(QcMsg::UseEntity{frameId});
+        ticks(2);
+
+        const QcMsg::EntitySpawn frame = m_client->spawns.value(frameId);
+        QCOMPARE(frame.held, item("qtcraft:item_frame"));
+        QCOMPARE(frame.item.item, item("qtcraft:diamond_sword"));
+        QVERIFY(!frame.item.enchantments().isEmpty());
+        QVERIFY(!frame.heldGlints);
+        QCOMPARE(m_client->spawns.value(paintingId).held, item("qtcraft:painting"));
+        QVERIFY(!m_client->spawns.value(paintingId).heldGlints);
     }
 
     void framesFallOffWhenTheirBlockGoesOrTheirCellFills()
@@ -366,15 +394,21 @@ private slots:
         QVERIFY(countOf(item("qtcraft:item_frame")) >= 1);
     }
 
-    void onlyShowcaseStructuresHangThings()
+    // Every structure may hang frames (the showcase, the end cities' ship, decision E-1376); only
+    // the showcase's may frame maps of a wall map.
+    void structuresHangThingsOnlyTheShowcaseFramesMaps()
     {
         const auto parse = [](const QByteArray &extra) {
             const QByteArray text = QByteArray("{\"name\": \"a\", \"palette\": {\"#\": \"stone\"}, \"layers\": [[\"#\"]], ") + extra + "}";
             return QcStructureParser::parseStructure(QJsonDocument::fromJson(text).object(), u"qtcraft"_s);
         };
         const QByteArray hanging = "\"hangings\": [{\"at\": [0, 0, 0], \"face\": \"north\", \"item\": \"item_frame\", \"rotation\": 0}]";
-        QVERIFY(!parse(hanging));
-        const QcResult<QcStructureDefinition> shown = parse(QByteArray("\"showcase\": {\"order\": 1}, ") + hanging);
+        const QcResult<QcStructureDefinition> plain = parse(hanging);
+        QVERIFY2(plain, qPrintable(plain ? QString() : plain.error()));
+        QCOMPARE(plain->hangings.size(), 1);
+        const QByteArray map = "\"hangings\": [{\"at\": [0, 0, 0], \"face\": \"north\", \"item\": \"item_frame\", \"held\": \"filled_map\", \"rotation\": 0, \"map\": [0, 0]}]";
+        QVERIFY(!parse(map));
+        const QcResult<QcStructureDefinition> shown = parse(QByteArray("\"showcase\": {\"order\": 1}, ") + map);
         QVERIFY2(shown, qPrintable(shown ? QString() : shown.error()));
         QCOMPARE(shown->hangings.size(), 1);
     }

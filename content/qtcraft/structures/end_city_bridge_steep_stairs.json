@@ -1,0 +1,72 @@
+{
+    "name": "end_city_bridge_steep_stairs",
+    "palette": {
+        ".": "air",
+        "P": "purpur_block",
+        "n": "purpur_stairs[facing=north,half=bottom]",
+        "s": "purpur_slab[type=bottom]",
+        "t": "purpur_slab[type=top]"
+    },
+    "layers": [
+        [
+            "     ",
+            "     ",
+            "     ",
+            " ttt "
+        ],
+        [
+            "PPPPP",
+            "PPPPP",
+            "PPPPP",
+            "PPPPP"
+        ],
+        [
+            "PPPPP",
+            "PPPPP",
+            "PPPPP",
+            "snnns"
+        ],
+        [
+            "PPPPP",
+            "PPPPP",
+            "snnns",
+            " ... "
+        ],
+        [
+            "PPPPP",
+            "snnns",
+            " ... ",
+            " ... "
+        ],
+        [
+            "snnns",
+            " ... ",
+            " ... ",
+            " ... "
+        ],
+        [
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... "
+        ],
+        [
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... "
+        ],
+        [
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... "
+        ],
+        [
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... "
+        ]
+    ]
+}

@@ -21,7 +21,9 @@ void writeAabbs(QDataStream &stream, const QList<QcAabb> &boxes)
     }
 }
 
-[[nodiscard]] std::optional<QList<QcAabb>> readAabbs(QDataStream &stream, double maxY)
+// Boxes up to `maxY` high; with `planes` an entry may also be a single plane (QcShapePart::isPlane,
+// the planes among a part's crosses).
+[[nodiscard]] std::optional<QList<QcAabb>> readAabbs(QDataStream &stream, double maxY, bool planes = false)
 {
     const std::optional<quint32> countRead = QcStreamLimits::readCount(stream, QcShapeDefinition::maxBoxesPerPart);
     if (!countRead) {
@@ -37,8 +39,8 @@ void writeAabbs(QDataStream &stream, const QList<QcAabb> &boxes)
         // Boxes feed collision, raycasts and the mesher: they must lie within their cell.
         const bool inside = box.min.x >= 0.0 && box.max.x <= 1.0 && box.min.z >= 0.0 && box.max.z <= 1.0
                             && box.min.y >= 0.0 && box.max.y <= maxY;
-        if (stream.status() != QDataStream::Ok || !inside || !(box.min.x < box.max.x) || !(box.min.y < box.max.y)
-            || !(box.min.z < box.max.z)) {
+        const bool solid = box.min.x < box.max.x && box.min.y < box.max.y && box.min.z < box.max.z;
+        if (stream.status() != QDataStream::Ok || !inside || !(solid || (planes && QcShapePart::isPlane(box)))) {
             stream.setStatus(QDataStream::ReadCorruptData);
             return std::nullopt;
         }
@@ -65,7 +67,7 @@ void writeShape(QDataStream &stream, const QcShapeDefinition &shape)
         stream << part.customCollision;
         writeAabbs(stream, part.collision);
         writeAabbs(stream, part.target);
-        stream << part.texture << part.stretch;
+        stream << part.texture << part.stretch << part.textureFaces;
     }
 }
 
@@ -102,7 +104,7 @@ void writeShape(QDataStream &stream, const QcShapeDefinition &shape)
     }
 
     std::optional<QList<QcAabb>> boxes = readAabbs(stream, 1.0);
-    std::optional<QList<QcAabb>> crosses = boxes ? readAabbs(stream, 1.0) : std::nullopt;
+    std::optional<QList<QcAabb>> crosses = boxes ? readAabbs(stream, 1.0, true) : std::nullopt;
     if (!crosses) {
         return std::nullopt;
     }
@@ -117,7 +119,10 @@ void writeShape(QDataStream &stream, const QcShapeDefinition &shape)
     part.crosses = std::move(*crosses);
     part.collision = std::move(*collision);
     part.target = std::move(*target);
-    stream >> part.texture >> part.stretch;
+    stream >> part.texture >> part.stretch >> part.textureFaces;
+    if ((part.textureFaces & ~QcShapePart::allFaces) != 0) {
+        return std::nullopt;
+    }
     return part;
 }
 
@@ -153,7 +158,7 @@ void writeShape(QDataStream &stream, const QcShapeDefinition &shape)
     qint32 toolLevel = 0;
     stream >> block.name >> block.translationKey >> renderLayer >> block.solid >> block.opaque >> block.liquid
         >> block.replaceable >> lightOpacity >> block.hardness >> block.tool >> toolLevel >> block.opensCrafting >> block.opensStonecutter >> block.opensEnchanting
-        >> block.opensAnvil >> block.opensSmithing >> block.opensBeacon
+        >> block.opensAnvil >> block.opensSmithing >> block.opensGrindstone >> block.opensBeacon
         >> block.machine.category >> block.machine.speed >> block.fuelSeconds >> block.machine.sound >> block.machine.kinds
         >> block.soundMaterial;
     for (QString &key : block.soundKeys) {
@@ -268,6 +273,35 @@ void writeShape(QDataStream &stream, const QcShapeDefinition &shape)
     return textureSlots;
 }
 
+// Returns whether `value` is finite and lies in [`low`, `high`].
+[[nodiscard]] bool factor(double value, double low, double high)
+{
+    return std::isfinite(value) && value >= low && value <= high;
+}
+
+// Returns whether the speeds of `sinking` lie in the ranges the block reader allows.
+[[nodiscard]] bool validSinking(const QcSinkingDefinition &sinking)
+{
+    return factor(sinking.speed, 0.05, 1.0) && factor(sinking.sinkSpeed, 0.0, QcSinkingDefinition::maxSinkSpeed)
+        && factor(sinking.climbSpeed, 0.0, QcSinkingDefinition::maxClimbSpeed);
+}
+
+// The groups a block connects to (at most 16); std::nullopt on bad data.
+[[nodiscard]] std::optional<QStringList> connectGroups(QDataStream &stream)
+{
+    const std::optional<quint32> count = QcStreamLimits::readCount(stream, 16);
+    if (!count) {
+        return std::nullopt;
+    }
+    QStringList groups;
+    for (quint32 i = 0; i < *count; ++i) {
+        QString group;
+        stream >> group;
+        groups.append(group);
+    }
+    return groups;
+}
+
 // The block with its trailing fields (placement, connections, storage, flow) read and the whole block
 // checked; std::nullopt on bad data.
 [[nodiscard]] std::optional<QcBlockDefinition> withBehaviour(QDataStream &stream, QcBlockDefinition block)
@@ -275,32 +309,31 @@ void writeShape(QDataStream &stream, const QcShapeDefinition &shape)
     qint32 lightLevel = 0;
     quint8 facingRule = 0;
     quint8 support = 0;
-    stream >> block.itemTexture >> lightLevel >> block.climbable >> block.toggles >> block.door >> block.bed >> facingRule >> support
+    stream >> block.itemTexture >> lightLevel >> block.climbable >> block.toggles >> block.hops >> block.door >> block.bed >> facingRule >> support
         >> block.connectGroup;
-    const std::optional<quint32> groupCountRead = QcStreamLimits::readCount(stream, 16);
-    if (!groupCountRead) {
+    const std::optional<QStringList> groups = connectGroups(stream);
+    if (!groups) {
         return std::nullopt;
     }
-    const quint32 groupCount = *groupCountRead;
-
-    for (quint32 i = 0; i < groupCount; ++i) {
-        QString group;
-        stream >> group;
-        block.connectsTo.append(group);
-    }
+    block.connectsTo = *groups;
 
     qint32 containerSlots = 0;
     qint32 containerColumns = 0;
     qint32 flowDistance = 0;
     stream >> containerSlots >> containerColumns >> flowDistance >> block.flow.movementFactor;
     quint8 signalKind = 0;
-    stream >> block.slowsInside >> block.surfaceSpeed >> block.surfaceJump >> block.slipperiness >> signalKind >> block.fire.isFire;
+    stream >> block.slowsInside >> block.surfaceSpeed >> block.surfaceJump >> block.slipperiness >> block.slidesDown >> signalKind
+        >> block.fire.isFire;
+    stream >> block.sinking.speed >> block.sinking.sinkSpeed >> block.sinking.climbSpeed;
     quint8 signLines = 0;
     quint8 signLength = 0;
     qint32 biteFood = 0;
     qint32 campfireSlots = 0;
     stream >> signLines >> signLength;
-    stream >> block.floats >> biteFood >> campfireSlots >> block.cauldron.bottle >> block.cauldron.bucket;
+    stream >> block.floats >> biteFood >> campfireSlots >> block.cauldron.bottle >> block.cauldron.bucket >> block.cauldron.snowBucket
+        >> block.cauldron.lavaBucket;
+    stream >> block.dripstone.block;
+    stream >> block.flame.lights >> block.flame.perAmount;
     block.sign = {signLines, signLength};
     block.bites.food = biteFood;
     block.campfire.slotCount = campfireSlots;
@@ -310,17 +343,17 @@ void writeShape(QDataStream &stream, const QcShapeDefinition &shape)
         return std::nullopt;
     }
     block.signal.kind = static_cast<QcSignalKind>(signalKind);
-    const auto factor = [](double value, double low, double high) { return std::isfinite(value) && value >= low && value <= high; };
     if (flowDistance < 0 || flowDistance > QcLiquidDefinition::maxDistance || !factor(block.flow.movementFactor, 0.05, 2.0)
         || !factor(block.slowsInside, 0.01, 1.0) || !factor(block.surfaceSpeed, 0.1, 2.0) || !factor(block.surfaceJump, 0.1, 2.0)
-        || !factor(block.slipperiness, QcBlockDefinition::grippingSlipperiness, QcBlockDefinition::maxSlipperiness)) {
+        || !factor(block.slipperiness, QcBlockDefinition::grippingSlipperiness, QcBlockDefinition::maxSlipperiness)
+        || !validSinking(block.sinking)) {
         stream.setStatus(QDataStream::ReadCorruptData);
         return std::nullopt;
     }
 
     block.flow.distance = flowDistance;
     if (stream.status() != QDataStream::Ok || lightLevel < 0 || lightLevel > QcBlockDefinition::maxLightLevel
-        || facingRule > static_cast<quint8>(QcFacingRule::Against) || support > static_cast<quint8>(QcBlockSupport::Above) || containerSlots < 0
+        || facingRule > static_cast<quint8>(QcFacingRule::Out) || support > static_cast<quint8>(QcBlockSupport::Faces) || containerSlots < 0
         || containerColumns < 1 || containerColumns > 9
         || containerSlots > QcBlockDefinition::maxContainerSlots || biteFood < 0 || biteFood > QcItemDefinition::maxFood
         || campfireSlots < 0 || campfireSlots > QcCampfireDefinition::maxSlots || !QcBlockStateTable::problem(block).isEmpty()) {
@@ -350,7 +383,7 @@ void writeBlock(QDataStream &stream, const QcBlockDefinition &block, const QcSha
     stream << block.name << block.translationKey << static_cast<quint8>(block.renderLayer) << block.solid << block.opaque
            << block.liquid << block.replaceable << static_cast<qint32>(block.lightOpacity) << block.hardness << block.tool
            << static_cast<qint32>(block.toolLevel) << block.opensCrafting << block.opensStonecutter << block.opensEnchanting << block.opensAnvil
-           << block.opensSmithing << block.opensBeacon << block.machine.category
+           << block.opensSmithing << block.opensGrindstone << block.opensBeacon << block.machine.category
            << block.machine.speed << block.fuelSeconds << block.machine.sound << block.machine.kinds << block.soundMaterial;
     for (const QString &key : block.soundKeys) {
         stream << key;
@@ -386,7 +419,7 @@ void writeBlock(QDataStream &stream, const QcBlockDefinition &block, const QcSha
         stream << slot << texture;
     }
 
-    stream << block.itemTexture << static_cast<qint32>(block.lightLevel) << block.climbable << block.toggles << block.door << block.bed
+    stream << block.itemTexture << static_cast<qint32>(block.lightLevel) << block.climbable << block.toggles << block.hops << block.door << block.bed
            << static_cast<quint8>(block.facingRule) << static_cast<quint8>(block.support) << block.connectGroup
            << static_cast<quint32>(block.connectsTo.size());
     for (const QString &group : block.connectsTo) {
@@ -394,15 +427,22 @@ void writeBlock(QDataStream &stream, const QcBlockDefinition &block, const QcSha
     }
     stream << static_cast<qint32>(block.containerSlots) << static_cast<qint32>(block.containerColumns)
         << static_cast<qint32>(block.flow.distance) << block.flow.movementFactor;
-    stream << block.slowsInside << block.surfaceSpeed << block.surfaceJump << block.slipperiness << static_cast<quint8>(block.signal.kind);
+    stream << block.slowsInside << block.surfaceSpeed << block.surfaceJump << block.slipperiness << block.slidesDown
+           << static_cast<quint8>(block.signal.kind);
     // Whether it is fire: the client shows the default fire around burning bodies.
     stream << block.fire.isFire;
+    // How bodies sink into it (powder snow, decision E-1505): the client's prediction steps it.
+    stream << block.sinking.speed << block.sinking.sinkSpeed << block.sinking.climbSpeed;
     // Signs: the client draws their text and offers the editor (decision E-766).
     stream << static_cast<quint8>(block.sign.lines) << static_cast<quint8>(block.sign.lineLength);
     // What makes the use button act on the block: a lily pad aims at liquids, cake and a lit campfire
     // take the use instead of food being eaten, a cauldron takes its bottle instead of it being drunk.
     stream << block.floats << static_cast<qint32>(block.bites.food) << static_cast<qint32>(block.campfire.slotCount);
-    stream << block.cauldron.bottle << block.cauldron.bucket;
+    stream << block.cauldron.bottle << block.cauldron.bucket << block.cauldron.snowBucket << block.cauldron.lavaBucket;
+    // Pointed dripstone: the client places it by the same rules (decision E-1516).
+    stream << block.dripstone.block;
+    // Candles and candle cakes: the light of each state (decision E-1537).
+    stream << block.flame.lights << block.flame.perAmount;
     // How a hand holds its item (decision E-831).
     QcHoldSerializer::write(stream, block.hold);
     // The material and family of a building part, "<material>/<family>" (the creative tab Building

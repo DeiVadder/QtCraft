@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/content/worldgen/QcStructureDefinition.h"
-#include "common/core/QcBlockPos.h"
+#include "common/content/structures/QcStructureDefinition.h"
+#include "common/geometry/QcBlockPos.h"
 #include "worldgen/terrain/QcNoise.h"
 
 #include <QList>
@@ -12,7 +12,9 @@
 
 /*! \brief What a world generator puts into the block entities of a chunk it made (decision E-520):
     the loot of its chests, the creature kinds of its spawners (dungeons, mine shafts, the
-    showcase's dungeon station), its minecarts and those who stand in it from the start (bastions).
+    showcase's dungeon station), its minecarts, those who stand in it from the start (bastions),
+    fixed contents of machines and the item frames hung in it (an end city's ship, decision
+    E-1376).
 
     The server puts it in once, when the chunk first arrives (QcFurnishing), and marks the chunk
     so that a chest emptied since is not filled again. */
@@ -65,16 +67,27 @@ struct QcChunkFurnishing
     QList<Cart> carts;
     /*! Those who stand there from the start. */
     QList<Resident> residents;
+    /*! Fixed stacks of chests and machines (the potions of a ship's brewing stand), in world
+        cells. */
+    QList<QcStructureDefinition::Contents> contents;
+    /*! Item frames and paintings hung once, like residents (the ship's wings, decision E-1376),
+        in world cells and faces. */
+    QList<QcStructureDefinition::Hanging> hangings;
 
-    /*! Returns whether there are no chests, spawners, carts and residents. */
-    bool isEmpty() const { return chests.isEmpty() && spawners.isEmpty() && carts.isEmpty() && residents.isEmpty(); }
-    /*! Appends the chests, spawners, carts and residents of \a other (what another part of the
-        generator furnishes the same chunk with). */
+    /*! Returns whether there are no chests, spawners, carts, residents, contents and hangings. */
+    bool isEmpty() const
+    {
+        return chests.isEmpty() && spawners.isEmpty() && carts.isEmpty() && residents.isEmpty() && contents.isEmpty() && hangings.isEmpty();
+    }
+    /*! Appends everything of \a other (what another part of the generator furnishes the same
+        chunk with). */
     void add(const QcChunkFurnishing &other)
     {
         chests.append(other.chests);
         spawners.append(other.spawners);
         carts.append(other.carts);
         residents.append(other.residents);
+        contents.append(other.contents);
+        hangings.append(other.hangings);
     }
 };

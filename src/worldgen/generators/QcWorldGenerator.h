@@ -3,10 +3,11 @@
 
 #pragma once
 
-#include "common/core/QcXzRect.h"
+#include "common/geometry/QcXzRect.h"
 #include "common/world/QcChunk.h"
 #include "common/world/QcGeneratorVersion.h"
 #include "common/world/QcWorldLabel.h"
+#include "worldgen/generators/QcBossArena.h"
 #include "worldgen/generators/QcChunkFurnishing.h"
 #include "worldgen/generators/QcLocatedPlace.h"
 #include "worldgen/generators/QcStructureSites.h"
@@ -41,6 +42,9 @@ public:
         Q_UNUSED(z);
         return {};
     }
+    /*! Returns the name of the biome at the block \a pos: a cave biome below the surface
+        (decision E-1495), else the biome of its column (biomeAt()). */
+    virtual QString biomeAtBlock(QcBlockPos pos) const { return biomeAt(pos.x, pos.z); }
     /*! Returns whether a player may spawn standing on \a block: ground of the terrain itself,
         not a tree, plant or liquid. Generators without that knowledge accept every block. */
     virtual bool isNaturalGround(QcBlockId block) const
@@ -98,8 +102,8 @@ public:
         Q_UNUSED(pos);
         return {};
     }
-    /*! Returns whether furnishingIn() gives the chunk \a pos creatures, which a chunk does not show
-        by its blocks (decision E-1089). */
+    /*! Returns whether furnishingIn() gives the chunk \a pos creatures or item frames, which a
+        chunk does not show by its blocks (decisions E-1089, E-1376). */
     [[nodiscard]] virtual bool hasResidentsIn(QcChunkPos pos) const
     {
         Q_UNUSED(pos);
@@ -180,6 +184,20 @@ public:
     virtual QList<QcWorldLabel> labelsIn(QcChunkPos pos) const
     {
         Q_UNUSED(pos);
+        return {};
+    }
+    /*! Returns the arena of the dimension's boss fight (decision E-1260) with \a portal as the
+        block of its open exit portal; none for generators without a fight. */
+    [[nodiscard]] virtual std::optional<QcBossArena> bossArena(QcBlockId portal) const
+    {
+        Q_UNUSED(portal);
+        return std::nullopt;
+    }
+    /*! Returns the blocks that rebuild the pillar \a index of the boss arena when the boss is
+        revived (decision E-1380), in world coordinates; none for generators without pillars. */
+    [[nodiscard]] virtual QList<QcPlacedBlock> bossPillar(int index) const
+    {
+        Q_UNUSED(index);
         return {};
     }
     /*! Returns what could not be resolved when the generator was made (unknown blocks or

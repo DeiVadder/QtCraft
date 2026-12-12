@@ -48,7 +48,7 @@ Neighbour neighbourOf(const QcBlockAccess &world, QcBlockPos pos, QcBlockFace si
 
 bool isAcross(QcBlockFace a, QcBlockFace b)
 {
-    return a != b && a != QcBlockRules::opposite(b);
+    return a != b && a != qcOppositeFace(b);
 }
 
 // Whether the neighbour on `side` lets the stair take a corner: anything but the same stair (same
@@ -66,14 +66,14 @@ std::optional<bool> mayTurn(const QcBlockAccess &world, QcBlockPos pos, const St
 std::optional<QString> shapeOf(const QcBlockAccess &world, QcBlockPos pos, const Stair &self)
 {
     // Seen climbing up, the left is counter-clockwise of the facing.
-    const QcBlockFace left = QcBlockRules::opposite(QcBlockRules::rightOf(self.facing));
+    const QcBlockFace left = qcOppositeFace(QcBlockRules::rightOf(self.facing));
 
     const Neighbour front = neighbourOf(world, pos, self.facing);
     if (!front.loaded) {
         return std::nullopt;
     }
     if (front.stair && front.stair->half == self.half && isAcross(front.stair->facing, self.facing)) {
-        const std::optional<bool> turns = mayTurn(world, pos, self, QcBlockRules::opposite(front.stair->facing));
+        const std::optional<bool> turns = mayTurn(world, pos, self, qcOppositeFace(front.stair->facing));
         if (!turns) {
             return std::nullopt;
         }
@@ -82,7 +82,7 @@ std::optional<QString> shapeOf(const QcBlockAccess &world, QcBlockPos pos, const
         }
     }
 
-    const Neighbour back = neighbourOf(world, pos, QcBlockRules::opposite(self.facing));
+    const Neighbour back = neighbourOf(world, pos, qcOppositeFace(self.facing));
     if (!back.loaded) {
         return std::nullopt;
     }

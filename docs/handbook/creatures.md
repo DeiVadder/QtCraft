@@ -2,9 +2,56 @@
 
 [Back to the contents](index.md)
 
-**QtCraft:** [Bristleboar](#mob-qtcraft-bristleboar) · [Caped mannequin](#mob-qtcraft-caped_mannequin) · [Cat](#mob-qtcraft-cat) · [Cave spider](#mob-qtcraft-cave_spider) · [Charred Hydra](#mob-qtcraft-charred_hydra) · [Charred Skeleton](#mob-qtcraft-charred_skeleton) · [Chicken](#mob-qtcraft-chicken) · [Cod](#mob-qtcraft-cod) · [Cow](#mob-qtcraft-cow) · [Dog](#mob-qtcraft-dog) · [Drowned](#mob-qtcraft-drowned) · [Ember Wraith](#mob-qtcraft-ember_wraith) · [Firefly](#mob-qtcraft-firefly) · [Husk](#mob-qtcraft-husk) · [Iron golem](#mob-qtcraft-iron_golem) · [Kjut](#mob-qtcraft-kjut) · [Lava Wader](#mob-qtcraft-lava_wader) · [Little Kjut](#mob-qtcraft-kjut_child) · [Little Magma Slime](#mob-qtcraft-magma_slime_small) · [Magma Slime](#mob-qtcraft-magma_slime) · [Mannequin](#mob-qtcraft-mannequin) · [Ocelot](#mob-qtcraft-ocelot) · [Pig](#mob-qtcraft-pig) · [Rottusk](#mob-qtcraft-rottusk) · [Salmon](#mob-qtcraft-salmon) · [Sand golem](#mob-qtcraft-sand_golem) · [Shadewalker](#mob-qtcraft-shadewalker) · [Sheep](#mob-qtcraft-sheep) · [Silverfish](#mob-qtcraft-silverfish) · [Skeleton](#mob-qtcraft-skeleton) · [Slime](#mob-qtcraft-slime) · [Spider](#mob-qtcraft-spider) · [Squid](#mob-qtcraft-squid) · [Stray](#mob-qtcraft-stray) · [Tuskling](#mob-qtcraft-tuskling) · [Tuskling Bruiser](#mob-qtcraft-tuskling_bruiser) · [Villager](#mob-qtcraft-villager) · [Wailer](#mob-qtcraft-wailer) · [Witch](#mob-qtcraft-witch) · [Wolf](#mob-qtcraft-wolf) · [Zombie](#mob-qtcraft-zombie)
+**QtCraft:** [Axolotl](#mob-qtcraft-axolotl) · [Bee](#mob-qtcraft-bee) · [Bristleboar](#mob-qtcraft-bristleboar) · [Caped mannequin](#mob-qtcraft-caped_mannequin) · [Cat](#mob-qtcraft-cat) · [Cave spider](#mob-qtcraft-cave_spider) · [Charred Hydra](#mob-qtcraft-charred_hydra) · [Charred Skeleton](#mob-qtcraft-charred_skeleton) · [Chicken](#mob-qtcraft-chicken) · [Cod](#mob-qtcraft-cod) · [Cow](#mob-qtcraft-cow) · [Dog](#mob-qtcraft-dog) · [Drowned](#mob-qtcraft-drowned) · [Ember Wraith](#mob-qtcraft-ember_wraith) · [Firefly](#mob-qtcraft-firefly) · [Glow squid](#mob-qtcraft-glow_squid) · [Goat](#mob-qtcraft-goat) · [Husk](#mob-qtcraft-husk) · [Iron golem](#mob-qtcraft-iron_golem) · [Kjut](#mob-qtcraft-kjut) · [Lava Wader](#mob-qtcraft-lava_wader) · [Little Kjut](#mob-qtcraft-kjut_child) · [Little Magma Slime](#mob-qtcraft-magma_slime_small) · [Magma Slime](#mob-qtcraft-magma_slime) · [Mannequin](#mob-qtcraft-mannequin) · [Ocelot](#mob-qtcraft-ocelot) · [Pig](#mob-qtcraft-pig) · [Rottusk](#mob-qtcraft-rottusk) · [Salmon](#mob-qtcraft-salmon) · [Sand golem](#mob-qtcraft-sand_golem) · [Screaming goat](#mob-qtcraft-screaming_goat) · [Shade Crystal](#mob-qtcraft-shade_crystal) · [Shade Dragon](#mob-qtcraft-shade_dragon) · [Shade Mite](#mob-qtcraft-shade_mite) · [Shadewalker](#mob-qtcraft-shadewalker) · [Sheep](#mob-qtcraft-sheep) · [Shellward](#mob-qtcraft-shellward) · [Silverfish](#mob-qtcraft-silverfish) · [Skeleton](#mob-qtcraft-skeleton) · [Slime](#mob-qtcraft-slime) · [Spider](#mob-qtcraft-spider) · [Squid](#mob-qtcraft-squid) · [Stray](#mob-qtcraft-stray) · [Tuskling](#mob-qtcraft-tuskling) · [Tuskling Bruiser](#mob-qtcraft-tuskling_bruiser) · [Villager](#mob-qtcraft-villager) · [Wailer](#mob-qtcraft-wailer) · [Witch](#mob-qtcraft-witch) · [Wolf](#mob-qtcraft-wolf) · [Zombie](#mob-qtcraft-zombie)
 
 ## QtCraft
+
+### <a id="mob-qtcraft-axolotl"></a>Axolotl
+
+A pink amphibian of the water of lush caves. It dries out after five minutes on land. Catch it with a water bucket; a bucket of cod or salmon makes two of them fall in love.
+
+| | |
+|---|---|
+| ID | `qtcraft:axolotl` |
+| Behaviour | peaceful: wanders, flees when hurt |
+| Health | 14 health points |
+| Size | 0.75 m wide, 0.42 m tall |
+| Speed | 1 m/s walking, 2 m/s fleeing |
+| Appears | day and night |
+| Caves | also in caves at any time |
+| Stays | never despawns and is saved with the world |
+| Group size | up to 4 |
+| Spawn weight | 10 |
+| Limit | all peaceful creatures together: 6 per player |
+| Can be caught | [Water bucket](items.md#item-qtcraft-water_bucket), [Bucket of axolotl](items.md#item-qtcraft-axolotl_bucket) |
+| Breeds when fed | [Bucket of cod](items.md#item-qtcraft-cod_bucket), [Bucket of salmon](items.md#item-qtcraft-salmon_bucket) |
+| Breeding | again after 5 min, young grow up in 20 min |
+| Drops | nothing |
+
+**Appears on**
+
+[Water](liquids.md#block-qtcraft-water)
+
+**Appears in biomes**
+
+[Lush caves](biomes.md#biome-qtcraft-lush_caves)
+
+### <a id="mob-qtcraft-bee"></a>Bee
+
+A small striped insect that lives in nests and hives, pollinates flowers and makes honey. It is peaceful until you hit it or rob its hive without smoke; then it stings once, poisons you and dies soon after.
+
+| | |
+|---|---|
+| ID | `qtcraft:bee` |
+| Behaviour | neutral: leaves players alone until one hurts it, then chases and attacks them |
+| Health | 10 health points |
+| Size | 0.7 m wide, 0.6 m tall |
+| Speed | 2 m/s walking, 3 m/s fleeing |
+| Appears | never by itself (/summon, showcase world) |
+| Breeds when fed | [Dandelion](blocks.md#block-qtcraft-dandelion), [Poppy](blocks.md#block-qtcraft-poppy), [Blue orchid](blocks.md#block-qtcraft-blue_orchid), [Allium](blocks.md#block-qtcraft-allium), [Orange tulip](blocks.md#block-qtcraft-orange_tulip), [Pink tulip](blocks.md#block-qtcraft-pink_tulip), [Oxeye daisy](blocks.md#block-qtcraft-oxeye_daisy), [Cornflower](blocks.md#block-qtcraft-cornflower), [Lily of the valley](blocks.md#block-qtcraft-lily_of_the_valley) |
+| Breeding | again after 5 min, young grow up in 20 min |
+| Drops | nothing |
+| Pack | strike one and the others within 48 m chase you too |
 
 ### <a id="mob-qtcraft-bristleboar"></a>Bristleboar
 
@@ -25,7 +72,7 @@ A heavy tusked beast of the crimson forests with a pale crest of bristles. It ch
 | Limit | all monsters together: 70 per 289 loaded chunks around the players |
 | Breeds when fed | [Crimson fungus](blocks.md#block-qtcraft-crimson_fungus) |
 | Breeding | again after 5 min, young grow up in 20 min |
-| Drops | [Raw porkchop](food.md#item-qtcraft-raw_porkchop) (2–4×), [Leather](items.md#item-qtcraft-leather) (50 %) |
+| Drops | [Raw porkchop](food.md#item-qtcraft-raw_porkchop) (2–4×), [Leather](items.md#item-qtcraft-leather) (0–1×) |
 
 **Appears on**
 
@@ -61,7 +108,7 @@ A cat of the villages, a few in every village. Feed it raw cod: each fish tames 
 | Size | 0.6 m wide, 0.7 m tall |
 | Speed | 1.4 m/s walking, 4 m/s fleeing |
 | Appears | never by itself, but lives in villages (also /summon, showcase world) |
-| Drops | [String](items.md#item-qtcraft-string) (50 %) |
+| Drops | [String](items.md#item-qtcraft-string) (0–2×) |
 | Tamed with | 33.33 % per item: [Raw cod](food.md#item-qtcraft-raw_cod) |
 | As a pet | follows its owner, sits when its owner uses it and teleports to its owner from afar |
 | Healed by | [Raw cod](food.md#item-qtcraft-raw_cod), [Cooked cod](food.md#item-qtcraft-cooked_cod) |
@@ -70,7 +117,7 @@ A cat of the villages, a few in every village. Feed it raw cod: each fish tames 
 
 And in villages of biomes without a village style of their own.
 
-[Desert](biomes.md#biome-qtcraft-desert), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe), [Plains](biomes.md#biome-qtcraft-plains), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Swamp](biomes.md#biome-qtcraft-swamp), [Taiga](biomes.md#biome-qtcraft-taiga), [Tundra](biomes.md#biome-qtcraft-tundra)
+[Desert](biomes.md#biome-qtcraft-desert), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe), [Mountain meadow](biomes.md#biome-qtcraft-mountain_meadow), [Plains](biomes.md#biome-qtcraft-plains), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Swamp](biomes.md#biome-qtcraft-swamp), [Taiga](biomes.md#biome-qtcraft-taiga), [Tundra](biomes.md#biome-qtcraft-tundra)
 
 ### <a id="mob-qtcraft-cave_spider"></a>Cave spider
 
@@ -86,7 +133,7 @@ A small, blue spider of caves and mine shafts, where spawners bring it forth. It
 | Attack | 2 damage within 1.2 m, every 1 s |
 | Sees players within | 16 m |
 | Appears | never by itself (/summon, showcase world) |
-| Drops | [String](items.md#item-qtcraft-string), [Spider eye](items.md#item-qtcraft-spider_eye) (33 %) |
+| Drops | [String](items.md#item-qtcraft-string) (0–2×), [Spider eye](items.md#item-qtcraft-spider_eye) (33.33 %, player kills only) |
 
 ### <a id="mob-qtcraft-charred_hydra"></a>Charred Hydra
 
@@ -139,7 +186,7 @@ A small bird of the meadows. It flutters down gently instead of falling and lays
 | Breeds when fed | [Wheat seeds](items.md#item-qtcraft-wheat_seeds), [Melon seeds](items.md#item-qtcraft-melon_seeds), [Pumpkin seeds](items.md#item-qtcraft-pumpkin_seeds) |
 | Breeding | again after 5 min, young grow up in 20 min |
 | Lays | every 5–10 min: [Egg](items.md#item-qtcraft-egg) |
-| Drops | [Feather](items.md#item-qtcraft-feather) (50 %), [Feather](items.md#item-qtcraft-feather) (50 %), [Raw chicken](food.md#item-qtcraft-raw_chicken) |
+| Drops | [Feather](items.md#item-qtcraft-feather) (0–2×), [Raw chicken](food.md#item-qtcraft-raw_chicken) |
 
 **Appears on**
 
@@ -194,7 +241,7 @@ A calm grazer of the meadows. Use an empty bucket on a grown cow to milk it; whe
 | Limit | all peaceful creatures together: 6 per player |
 | Breeds when fed | [Wheat](items.md#item-qtcraft-wheat) |
 | Breeding | again after 5 min, young grow up in 20 min |
-| Drops | [Leather](items.md#item-qtcraft-leather), [Leather](items.md#item-qtcraft-leather) (50 %), [Raw beef](food.md#item-qtcraft-raw_beef), [Raw beef](food.md#item-qtcraft-raw_beef), [Raw beef](food.md#item-qtcraft-raw_beef) (50 %) |
+| Drops | [Leather](items.md#item-qtcraft-leather) (0–2×), [Raw beef](food.md#item-qtcraft-raw_beef) (1–3×) |
 
 **Appears on**
 
@@ -244,7 +291,7 @@ A zombie that lives under water. It appears in the dark water of rivers and, mor
 | Group size | up to 1 |
 | Spawn weight | 5 |
 | Limit | all monsters together: 70 per 289 loaded chunks around the players |
-| Drops | [Rotten flesh](food.md#item-qtcraft-rotten_flesh), [Copper ingot](items.md#item-qtcraft-copper_ingot) (11 %) |
+| Drops | [Rotten flesh](food.md#item-qtcraft-rotten_flesh) (0–2×), [Copper ingot](items.md#item-qtcraft-copper_ingot) (11 %, player kills only) |
 
 **Appears on**
 
@@ -279,7 +326,7 @@ A stack of glowing coal behind a mask, ringed by plates that turn on their own. 
 | Sees players within | 48 m |
 | Appears | never by itself (/summon, showcase world) |
 | Glows | 15 of 15 |
-| Drops | [Ember Rod](items.md#item-qtcraft-ember_rod) (50 %, player kills only) |
+| Drops | [Ember Rod](items.md#item-qtcraft-ember_rod) (0–1×, player kills only) |
 
 ### <a id="mob-qtcraft-firefly"></a>Firefly
 
@@ -309,6 +356,65 @@ Any solid block, glass and leaves too, or the surface of a liquid.
 
 [Swamp](biomes.md#biome-qtcraft-swamp)
 
+### <a id="mob-qtcraft-glow_squid"></a>Glow squid
+
+A squid with a glowing skin that lives in dark water deep below the sea level, in caves and deep lakes where no light falls. It swims and flees like a squid and drops one to three glow ink sacs.
+
+| | |
+|---|---|
+| ID | `qtcraft:glow_squid` |
+| Behaviour | peaceful: wanders, flees when hurt |
+| Health | 10 health points |
+| Size | 0.8 m wide, 0.8 m tall |
+| Speed | 1 m/s walking, 3 m/s fleeing |
+| Appears | day and night |
+| Caves | also in caves at any time |
+| No sky | only where no sky light reaches its feet |
+| Spawn light | block light up to 0 |
+| Spawn height | up to y 46 |
+| Stays | never despawns and is saved with the world |
+| Group size | up to 4 |
+| Spawn weight | 10 |
+| Limit | all peaceful creatures together: 6 per player |
+| Glows | 15 of 15 |
+| Drops | [Glow ink sac](items.md#item-qtcraft-glow_ink_sac) (1–3×) |
+
+**Appears on**
+
+[Water](liquids.md#block-qtcraft-water)
+
+**Appears in biomes**
+
+All biomes.
+
+### <a id="mob-qtcraft-goat"></a>Goat
+
+A nimble climber of the snowy slopes and peaks. Now and then it leaps far up or down the mountain, and it rams players and other creatures that stand a few blocks away. Milk it with a bucket; wheat makes it fall in love.
+
+| | |
+|---|---|
+| ID | `qtcraft:goat` |
+| Behaviour | peaceful: wanders, flees when hurt |
+| Health | 10 health points |
+| Size | 0.9 m wide, 1.3 m tall |
+| Speed | 1 m/s walking, 2.5 m/s fleeing |
+| Appears | by day |
+| Stays | never despawns and is saved with the world |
+| Group size | up to 3 |
+| Spawn weight | 2 |
+| Limit | all peaceful creatures together: 6 per player |
+| Breeds when fed | [Wheat](items.md#item-qtcraft-wheat) |
+| Breeding | again after 5 min, young grow up in 20 min |
+| Drops | nothing |
+
+**Appears on**
+
+[Gravel](blocks.md#block-qtcraft-gravel), [Packed ice](blocks.md#block-qtcraft-packed_ice), [Snow block](blocks.md#block-qtcraft-snow_block), [Stone](blocks.md#block-qtcraft-stone)
+
+**Appears in biomes**
+
+[Ice summit](biomes.md#biome-qtcraft-ice_summit), [Jagged summit](biomes.md#biome-qtcraft-jagged_summit), [Snow slope](biomes.md#biome-qtcraft-snow_slope)
+
 ### <a id="mob-qtcraft-husk"></a>Husk
 
 The zombie of the desert: it comes out at night under the open sky of deserts and takes most of the zombies' place there. It does not burn in sunlight, so it hunts on by day. Its blows make you hungry: your food runs down for a few seconds.
@@ -329,7 +435,7 @@ The zombie of the desert: it comes out at night under the open sky of deserts an
 | Group size | up to 3 |
 | Spawn weight | 80 |
 | Limit | all monsters together: 70 per 289 loaded chunks around the players |
-| Drops | [Rotten flesh](food.md#item-qtcraft-rotten_flesh), [Carrot](food.md#item-qtcraft-carrot) (2.5 %), [Potato](food.md#item-qtcraft-potato) (2.5 %) |
+| Drops | [Rotten flesh](food.md#item-qtcraft-rotten_flesh) (0–2×), [Iron ingot](items.md#item-qtcraft-iron_ingot) (2.5 %, player kills only), [Carrot](food.md#item-qtcraft-carrot) (2.5 %, player kills only), [Potato](food.md#item-qtcraft-potato) (2.5 %, player kills only) |
 
 **Appears on**
 
@@ -404,7 +510,7 @@ A long-legged bird of the lava seas that steps on the melt as on a floor and doe
 | Group size | up to 2 |
 | Spawn weight | 0 |
 | Limit | all peaceful creatures together: 6 per player |
-| Drops | [String](items.md#item-qtcraft-string) (2×), [String](items.md#item-qtcraft-string) (50 %), [String](items.md#item-qtcraft-string) (50 %) |
+| Drops | [String](items.md#item-qtcraft-string) (2–5×) |
 
 **Appears on**
 
@@ -549,7 +655,7 @@ Peaceful farm animal of grassy land; drops porkchops.
 | Limit | all peaceful creatures together: 6 per player |
 | Breeds when fed | [Carrot](food.md#item-qtcraft-carrot), [Potato](food.md#item-qtcraft-potato) |
 | Breeding | again after 5 min, young grow up in 20 min |
-| Drops | [Raw porkchop](food.md#item-qtcraft-raw_porkchop) (2×) |
+| Drops | [Raw porkchop](food.md#item-qtcraft-raw_porkchop) (1–3×) |
 
 **Appears on**
 
@@ -563,7 +669,7 @@ All biomes.
 
 And in villages of biomes without a village style of their own.
 
-[Desert](biomes.md#biome-qtcraft-desert), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe), [Plains](biomes.md#biome-qtcraft-plains), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Taiga](biomes.md#biome-qtcraft-taiga), [Tundra](biomes.md#biome-qtcraft-tundra)
+[Desert](biomes.md#biome-qtcraft-desert), [Forest Steppe](biomes.md#biome-qtcraft-forest_steppe), [Mountain meadow](biomes.md#biome-qtcraft-mountain_meadow), [Plains](biomes.md#biome-qtcraft-plains), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Taiga](biomes.md#biome-qtcraft-taiga), [Tundra](biomes.md#biome-qtcraft-tundra)
 
 ### <a id="mob-qtcraft-rottusk"></a>Rottusk
 
@@ -582,7 +688,7 @@ A hunched boar folk long past dying, with bare tusks, a bone collar and a golden
 | Group size | up to 4 |
 | Spawn weight | 100 |
 | Limit | all monsters together: 70 per 289 loaded chunks around the players |
-| Drops | [Rotten flesh](food.md#item-qtcraft-rotten_flesh), [Gold nugget](items.md#item-qtcraft-gold_nugget) (60 %), [Gold nugget](items.md#item-qtcraft-gold_nugget) (30 %), [Gold ingot](items.md#item-qtcraft-gold_ingot) (2.5 %), [Golden sword](tools.md#item-qtcraft-golden_sword) (4 %) |
+| Drops | [Rotten flesh](food.md#item-qtcraft-rotten_flesh) (0–1×), [Gold nugget](items.md#item-qtcraft-gold_nugget) (0–1×), [Gold ingot](items.md#item-qtcraft-gold_ingot) (2.5 %, player kills only), [Golden sword](tools.md#item-qtcraft-golden_sword) (8.5 %, player kills only) |
 | Pack | strike one and the others within 24 m chase you too |
 
 **Appears on**
@@ -624,7 +730,7 @@ A fish of the cold waters of taiga, tundra and mountains. It swims in schools, f
 
 **Appears in biomes**
 
-[Frozen River](biomes.md#biome-qtcraft-frozen_river), [Frozen River Delta](biomes.md#biome-qtcraft-frozen_delta), [Lush River Delta](biomes.md#biome-qtcraft-lush_delta), [Mountains](biomes.md#biome-qtcraft-mountains), [River](biomes.md#biome-qtcraft-river), [River Delta](biomes.md#biome-qtcraft-delta), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Taiga](biomes.md#biome-qtcraft-taiga), [Tundra](biomes.md#biome-qtcraft-tundra)
+[Cherry grove](biomes.md#biome-qtcraft-cherry_grove), [Frozen River](biomes.md#biome-qtcraft-frozen_river), [Frozen River Delta](biomes.md#biome-qtcraft-frozen_delta), [Ice summit](biomes.md#biome-qtcraft-ice_summit), [Jagged summit](biomes.md#biome-qtcraft-jagged_summit), [Lush River Delta](biomes.md#biome-qtcraft-lush_delta), [Mountain meadow](biomes.md#biome-qtcraft-mountain_meadow), [Mountains](biomes.md#biome-qtcraft-mountains), [River](biomes.md#biome-qtcraft-river), [River Delta](biomes.md#biome-qtcraft-delta), [Snow slope](biomes.md#biome-qtcraft-snow_slope), [Snowy Taiga](biomes.md#biome-qtcraft-snowy_taiga), [Spruce grove](biomes.md#biome-qtcraft-spruce_grove), [Stone summit](biomes.md#biome-qtcraft-stone_summit), [Taiga](biomes.md#biome-qtcraft-taiga), [Tundra](biomes.md#biome-qtcraft-tundra), [Windy gravel hills](biomes.md#biome-qtcraft-windy_gravel_hills), [Windy hills](biomes.md#biome-qtcraft-windy_hills), [Windy wooded hills](biomes.md#biome-qtcraft-windy_wooded_hills)
 
 ### <a id="mob-qtcraft-sand_golem"></a>Sand golem
 
@@ -641,6 +747,70 @@ A golem of sand that guards the cellar of a desert temple and attacks whoever cl
 | Sees players within | 14 m |
 | Appears | never by itself (/summon, showcase world) |
 | Drops | [Sand](blocks.md#block-qtcraft-sand) (2×), [Sand](blocks.md#block-qtcraft-sand) (50 %), [Gold nugget](items.md#item-qtcraft-gold_nugget) (30 %) |
+
+### <a id="mob-qtcraft-screaming_goat"></a>Screaming goat
+
+One goat in fifty screams instead of bleating and rams far more often. It breeds with ordinary goats like one of them.
+
+| | |
+|---|---|
+| ID | `qtcraft:screaming_goat` |
+| Behaviour | peaceful: wanders, flees when hurt |
+| Health | 10 health points |
+| Size | 0.9 m wide, 1.3 m tall |
+| Speed | 1 m/s walking, 2.5 m/s fleeing |
+| Appears | never by itself (/summon, showcase world) |
+| Breeds when fed | [Wheat](items.md#item-qtcraft-wheat) |
+| Breeding | again after 5 min, young grow up in 20 min |
+| Drops | nothing |
+
+### <a id="mob-qtcraft-shade_crystal"></a>Shade Crystal
+
+A glowing crystal that floats above a pillar of the End and heals the shade dragon near it. One hit breaks it, and it bursts with a strong explosion; the dragon it was healing is hurt.
+
+| | |
+|---|---|
+| ID | `qtcraft:shade_crystal` |
+| Behaviour | still: floats in its place and heals the boss near it |
+| Health | 1 health point |
+| Size | 2 m wide, 2 m tall |
+| Speed | 0 m/s |
+| Appears | never by itself (/summon, showcase world) |
+| Flies | yes |
+| Glows | 15 of 15 |
+| Drops | nothing |
+
+### <a id="mob-qtcraft-shade_dragon"></a>Shade Dragon
+
+The boss of the End: a dragon of dark scales that circles the main island. It comes with the first player to enter the End, together with a shade crystal on every pillar. Now and then it dives at a player and spits a violet flame that leaves a cloud of harming breath on the ground. When it lands on the fountain in the middle it looks around, roars and breathes onto the ground before it. Its head takes full damage, the rest of its body only a quarter. The shade crystals on the pillars heal it; break them first. Its head, neck and body break every block they fly through (its wings and tail none) except end stone, obsidian, bedrock, iron bars and the blocks of the portals (not under the game rule mobGriefing false). Dealt its last blow, it first flies over the exit portal, where nothing hurts it any more; then it rises for ten seconds with its jaw open, bursting and flashing, and drops 12000 experience the first time and 500 after that; then the exit portal opens.
+
+| | |
+|---|---|
+| ID | `qtcraft:shade_dragon` |
+| Behaviour | boss: circles its island, dives at players and lands to breathe |
+| Health | 200 health points |
+| Size | 16 m wide, 8 m tall |
+| Speed | 0 m/s |
+| Sees players within | 64 m |
+| Appears | never by itself (/summon, showcase world) |
+| Flies | yes |
+| Drops | nothing |
+
+### <a id="mob-qtcraft-shade_mite"></a>Shade Mite
+
+A tiny pest of the End. Now and then one crawls out where a thrown shade pearl lands, one in twenty. It bites, lives only two minutes and then crumbles away, unless it has a name. Shadewalkers hate mites and hunt them. Killed by a player, it leaves void dust.
+
+| | |
+|---|---|
+| ID | `qtcraft:shade_mite` |
+| Behaviour | hostile: chases and attacks players |
+| Health | 8 health points |
+| Size | 0.4 m wide, 0.3 m tall |
+| Speed | 1.2 m/s walking, 3.5 m/s chasing |
+| Attack | 2 damage within 1 m, every 1 s |
+| Sees players within | 16 m |
+| Appears | never by itself (/summon, showcase world) |
+| Drops | [Void Dust](items.md#item-qtcraft-void_dust) (player kills only) |
 
 ### <a id="mob-qtcraft-shadewalker"></a>Shadewalker
 
@@ -661,7 +831,7 @@ A tall, dark wanderer of the night. It leaves you alone until you look straight 
 | Group size | up to 1 |
 | Spawn weight | 10 |
 | Limit | all monsters together: 70 per 289 loaded chunks around the players |
-| Drops | [Shade Pearl](items.md#item-qtcraft-shade_pearl) (50 %) |
+| Drops | [Shade Pearl](items.md#item-qtcraft-shade_pearl) (0–1×) |
 
 **Appears on**
 
@@ -676,6 +846,12 @@ All biomes.
 day and night
 
 [Nether Wastes](biomes.md#biome-qtcraft-nether_wastes), [Soul Sand Valley](biomes.md#biome-qtcraft-soul_sand_valley), [Warped forest](biomes.md#biome-qtcraft-warped_forest)
+
+**Also appears**
+
+day and night; block light up to 0
+
+[End Barrens](biomes.md#biome-qtcraft-end_barrens), [End Highlands](biomes.md#biome-qtcraft-end_highlands), [End Midlands](biomes.md#biome-qtcraft-end_midlands), [Small End Islands](biomes.md#biome-qtcraft-end_small_islands), [The End](biomes.md#biome-qtcraft-the_end)
 
 ### <a id="mob-qtcraft-sheep"></a>Sheep
 
@@ -695,7 +871,7 @@ Peaceful animal of grassy land; drops wool.
 | Limit | all peaceful creatures together: 6 per player |
 | Breeds when fed | [Wheat](items.md#item-qtcraft-wheat) |
 | Breeding | again after 5 min, young grow up in 20 min |
-| Drops | [White wool](blocks.md#block-qtcraft-white_wool), [White wool](blocks.md#block-qtcraft-white_wool) (50 %), [Raw mutton](food.md#item-qtcraft-raw_mutton), [Raw mutton](food.md#item-qtcraft-raw_mutton) (50 %) |
+| Drops | [White wool](blocks.md#block-qtcraft-white_wool), [Raw mutton](food.md#item-qtcraft-raw_mutton) (1–2×) |
 
 **Appears on**
 
@@ -704,6 +880,21 @@ Peaceful animal of grassy land; drops wool.
 **Appears in biomes**
 
 All biomes.
+
+### <a id="mob-qtcraft-shellward"></a>Shellward
+
+A creature of the End that sits in a shell of slate-green plates on a block and never walks. Shut, its shell takes most of the damage of a blow and arrows bounce off it. Now and then it lifts its lid a little and peeks out; when it sees you within 16 blocks it opens fully and shoots sparks that follow you. A spark hurts and lifts you up for ten seconds. Hurt below half its health it may teleport away, and it does when the block under it is gone. Drops its shell half of the time.
+
+| | |
+|---|---|
+| ID | `qtcraft:shellward` |
+| Behaviour | hostile: chases and attacks players |
+| Health | 30 health points |
+| Size | 1 m wide, 1 m tall |
+| Speed | 0 m/s |
+| Sees players within | 16 m |
+| Appears | never by itself (/summon, showcase world) |
+| Drops | [Shellward Shell](items.md#item-qtcraft-shellward_shell) (50 %) |
 
 ### <a id="mob-qtcraft-silverfish"></a>Silverfish
 
@@ -741,7 +932,7 @@ Comes out at night and lives in caves. Keeps its distance, circles you and shoot
 | Group size | up to 2 |
 | Spawn weight | 100 |
 | Limit | all monsters together: 70 per 289 loaded chunks around the players |
-| Drops | [Bone](items.md#item-qtcraft-bone), [Bone](items.md#item-qtcraft-bone) (50 %), [Arrow](items.md#item-qtcraft-arrow), [Arrow](items.md#item-qtcraft-arrow) (50 %) |
+| Drops | [Bone](items.md#item-qtcraft-bone) (0–2×), [Arrow](items.md#item-qtcraft-arrow) (0–2×) |
 
 **Appears on**
 
@@ -781,7 +972,7 @@ A bouncing blob, weak but persistent. Underground it lives deep down and only in
 | Group size | up to 2 |
 | Spawn weight | 100 |
 | Limit | all monsters together: 70 per 289 loaded chunks around the players |
-| Drops | [Slimeball](items.md#item-qtcraft-slimeball) |
+| Drops | [Slimeball](items.md#item-qtcraft-slimeball) (0–2×) |
 
 **Appears on**
 
@@ -817,7 +1008,7 @@ Climbs straight up walls and down again and leaps at its prey. By day in the ope
 | Group size | up to 1 |
 | Spawn weight | 100 |
 | Limit | all monsters together: 70 per 289 loaded chunks around the players |
-| Drops | [String](items.md#item-qtcraft-string), [String](items.md#item-qtcraft-string) (50 %), [Spider eye](items.md#item-qtcraft-spider_eye) (33 %) |
+| Drops | [String](items.md#item-qtcraft-string) (0–2×), [Spider eye](items.md#item-qtcraft-spider_eye) (33.33 %, player kills only) |
 
 **Appears on**
 
@@ -874,7 +1065,7 @@ The skeleton of the snowy plains (tundra): it comes out at night under the open 
 | Group size | up to 2 |
 | Spawn weight | 80 |
 | Limit | all monsters together: 70 per 289 loaded chunks around the players |
-| Drops | [Bone](items.md#item-qtcraft-bone), [Bone](items.md#item-qtcraft-bone) (50 %), [Arrow](items.md#item-qtcraft-arrow), [Arrow](items.md#item-qtcraft-arrow) (50 %) |
+| Drops | [Bone](items.md#item-qtcraft-bone) (0–2×), [Arrow](items.md#item-qtcraft-arrow) (0–2×) |
 
 **Appears on**
 
@@ -901,7 +1092,7 @@ The living boar folk of the wastes and the crimson forests, with a broad snout, 
 | Group size | up to 4 |
 | Spawn weight | 15 |
 | Limit | all monsters together: 70 per 289 loaded chunks around the players |
-| Drops | [Golden sword](tools.md#item-qtcraft-golden_sword) (8.5 %) |
+| Drops | [Golden sword](tools.md#item-qtcraft-golden_sword) (8.5 %, player kills only) |
 | Pack | strike one and the others within 16 m chase you too |
 
 **Appears on**
@@ -932,7 +1123,7 @@ The veteran of the Tusklings, in dark plate and heavy gold, with a golden axe. A
 | Attack | 7 damage within 1.6 m, every 1 s |
 | Sees players within | 16 m |
 | Appears | never by itself (/summon, showcase world) |
-| Drops | [Golden axe](tools.md#item-qtcraft-golden_axe) (8.5 %) |
+| Drops | [Golden axe](tools.md#item-qtcraft-golden_axe) (8.5 %, player kills only) |
 
 ### <a id="mob-qtcraft-villager"></a>Villager
 
@@ -965,7 +1156,7 @@ A huge empty shroud behind a pale mask, drifting high over the lava. Its cry car
 | Spawn weight | 50 |
 | Limit | all monsters together: 70 per 289 loaded chunks around the players |
 | Glows | 4 of 15 |
-| Drops | [Wailer Tear](items.md#item-qtcraft-wailer_tear) (50 %), [Gunpowder](items.md#item-qtcraft-gunpowder) (65 %), [Gunpowder](items.md#item-qtcraft-gunpowder) (30 %) |
+| Drops | [Wailer Tear](items.md#item-qtcraft-wailer_tear) (0–1×), [Gunpowder](items.md#item-qtcraft-gunpowder) (0–2×) |
 
 **Appears on**
 
@@ -1061,7 +1252,7 @@ Comes out at night and lives in caves. Chases players it sees and hits hard. Bur
 | Group size | up to 3 |
 | Spawn weight | 100 |
 | Limit | all monsters together: 70 per 289 loaded chunks around the players |
-| Drops | [Rotten flesh](food.md#item-qtcraft-rotten_flesh), [Carrot](food.md#item-qtcraft-carrot) (2.5 %), [Potato](food.md#item-qtcraft-potato) (2.5 %) |
+| Drops | [Rotten flesh](food.md#item-qtcraft-rotten_flesh) (0–2×), [Iron ingot](items.md#item-qtcraft-iron_ingot) (2.5 %, player kills only), [Carrot](food.md#item-qtcraft-carrot) (2.5 %, player kills only), [Potato](food.md#item-qtcraft-potato) (2.5 %, player kills only) |
 
 **Appears on**
 

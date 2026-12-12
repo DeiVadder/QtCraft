@@ -3,7 +3,7 @@
 
 #include "clientcore/light/QcBlockLightEngine.h"
 
-#include "common/core/QcSectionKey.h"
+#include "common/geometry/QcSectionKey.h"
 
 namespace {
 

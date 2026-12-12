@@ -4,9 +4,9 @@
 #include "common/diagnostics/QcThreadCpuClock.h"
 #include "fixtures/QcTestUtil.h"
 #include "worldgen/showcase/QcShowcaseGenerator.h"
-#include "worldgen/surface/QcSurfaceStructures.h"
+#include "worldgen/structures/QcCoastalTowerGenerator.h"
+#include "worldgen/structures/QcSurfaceStructures.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
-#include "worldgen/towers/QcCoastalTowerGenerator.h"
 
 #include <QTest>
 
@@ -74,18 +74,6 @@ private:
     {
         const std::shared_ptr<QcChunk> chunk = chunks.value(pos.chunk());
         return chunk && pos.isInsideWorldHeight() ? chunk->block(pos.localX(), pos.y, pos.localZ()) : qcAirBlockId;
-    }
-
-    static bool sameBlocks(const QcChunk &a, const QcChunk &b)
-    {
-        for (int y = 0; y < QcWorld::worldHeight; ++y) {
-            for (int i = 0; i < QcWorld::chunkSize * QcWorld::chunkSize; ++i) {
-                if (a.block(i % QcWorld::chunkSize, y, i / QcWorld::chunkSize) != b.block(i % QcWorld::chunkSize, y, i / QcWorld::chunkSize)) {
-                    return false;
-                }
-            }
-        }
-        return true;
     }
 
     const QcBlockDefinition &block(QcBlockId id) const { return m_content->block(id); }
@@ -254,7 +242,7 @@ private slots:
             const QcTerrainGenerator fresh(m_content, seed);
             const Chunks backward = generate(fresh, positions);
             for (const QcChunkPos &pos : std::as_const(positions)) {
-                QVERIFY(sameBlocks(*forward.value(pos), *backward.value(pos)));
+                QVERIFY(QcTestUtil::sameBlocks(*forward.value(pos), *backward.value(pos)));
             }
 
             const QcStructurePlacement &placement = plan.placement;

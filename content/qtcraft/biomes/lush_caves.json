@@ -1,0 +1,108 @@
+{
+    "name": "lush_caves",
+    "icon": "flowering_azalea",
+    "mapColour": "#6fae3c",
+    "firstVersion": 4,
+    "temperature": 0.5,
+    "humidity": 0.5,
+    "ruggedness": 0.5,
+    "surface": "stone",
+    "cave": {
+        "humidity": 0.84,
+        "minDepth": 25,
+        "maxDepth": 115,
+        "replaces": [
+            "stone",
+            "deepslate",
+            "tuff",
+            "granite",
+            "diorite",
+            "andesite",
+            "dirt",
+            "gravel",
+            "cobbled_deepslate"
+        ],
+        "floor": {
+            "block": "moss_block",
+            "cover": 0.7,
+            "density": 0.8,
+            "plants": [
+                {
+                    "block": "flowering_azalea",
+                    "weight": 4
+                },
+                {
+                    "block": "azalea",
+                    "weight": 7
+                },
+                {
+                    "block": "moss_carpet",
+                    "weight": 25
+                },
+                {
+                    "block": "tall_grass",
+                    "weight": 60
+                }
+            ]
+        },
+        "ceiling": {
+            "block": "moss_block",
+            "cover": 0.55,
+            "density": 0.012,
+            "plants": [
+                {
+                    "block": "spore_blossom",
+                    "weight": 1
+                }
+            ]
+        },
+        "hanging": {
+            "block": "cave_vines",
+            "lit": "cave_vines_lit",
+            "ceiling": "moss_block",
+            "chance": 0.08,
+            "litChance": 0.2,
+            "lengths": [
+                [
+                    1,
+                    20,
+                    2
+                ],
+                [
+                    1,
+                    3,
+                    3
+                ],
+                [
+                    1,
+                    7,
+                    10
+                ]
+            ]
+        },
+        "pools": {
+            "block": "clay",
+            "liquid": "water",
+            "cover": 0.2,
+            "pools": 0.55,
+            "depth": 3,
+            "density": 0.1,
+            "plants": [
+                {
+                    "block": "small_dripleaf",
+                    "weight": 1
+                },
+                {
+                    "block": "big_dripleaf",
+                    "weight": 1
+                }
+            ]
+        },
+        "trees": {
+            "feature": "azalea_tree",
+            "root": "rooted_dirt",
+            "hanging": "hanging_roots",
+            "perChunk": 1.5
+        }
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "name": "sticky_situation",
+    "parent": "adventure",
+    "icon": "honey_block",
+    "frame": "task",
+    "handbook": "chapter:bees",
+    "criteria": {
+        "slid": {
+            "trigger": "slide_down_block",
+            "conditions": {
+                "block": "honey_block"
+            }
+        }
+    }
+}

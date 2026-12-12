@@ -1,0 +1,11 @@
+{
+    "name": "gray_candle",
+    "pattern": "noise",
+    "primary": "#4c5054",
+    "secondary": "#34383c",
+    "variation": 0.05,
+    "seed": 15535,
+    "hd": {
+        "pattern": "wax"
+    }
+}

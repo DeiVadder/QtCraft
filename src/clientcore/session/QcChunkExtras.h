@@ -3,17 +3,19 @@
 
 #pragma once
 
-#include "clientcore/session/QcExplosionEffects.h"
-#include "common/core/QcBlockPos.h"
-#include "common/protocol/QcBeaconMessages.h"
-#include "common/protocol/QcSignMessages.h"
+#include "clientcore/effects/QcExplosionEffects.h"
+#include "clientcore/effects/QcSpawnerActivity.h"
+#include "common/geometry/QcBlockPos.h"
 #include "common/protocol/QcWorldMessages.h"
+#include "common/screenprotocol/QcBeaconMessages.h"
+#include "common/screenprotocol/QcSignMessages.h"
 #include "common/world/QcWorldLabel.h"
 
 #include <QHash>
 #include <QList>
 
 #include <algorithm>
+#include <optional>
 
 /*! \brief What the server sends about the loaded chunks besides their blocks: the labels floating
     in them (decision E-222), the creature kinds spinning in their monster spawners (decision
@@ -30,27 +32,22 @@ class QcChunkExtras
 public:
     /*! Returns the labels floating in each loaded chunk that has any. */
     const QHash<QcChunkPos, QList<QcWorldLabel>> &labels() const { return m_labels; }
-    /*! Returns a number that changes whenever a chunk's labels arrived or left. */
-    quint64 labelGeneration() const { return m_labelGeneration; }
-    /*! Returns the kind (content index) shown in each spawner of the loaded chunks. */
-    const QHash<QcBlockPos, int> &spawners() const { return m_spawners; }
+    /*! Returns the kind (content index), delay and turn shown in each spawner of the loaded
+        chunks. */
+    const QHash<QcBlockPos, QcSpawnerActivity::Spawner> &spawners() const { return m_spawners.spawners(); }
+    /*! Returns the spawners with the particles they gave off (decision E-1452). */
+    const QcSpawnerActivity &spawnerActivity() const { return m_spawners; }
 
     /*! Takes the \a labels of one chunk (replacing those it had). */
     void setLabels(const QcMsg::ChunkLabels &labels)
     {
         m_labels.insert(labels.pos, labels.labels);
-        ++m_labelGeneration;
     }
-    /*! Shows the creature kind of the spawner \a display names, or none when its kind is negative.
-     */
-    void setSpawner(QcMsg::SpawnerDisplay display)
-    {
-        if (display.mob < 0) {
-            m_spawners.remove(display.pos);
-        } else {
-            m_spawners.insert(display.pos, display.mob);
-        }
-    }
+    /*! Shows the creature kind and delay of the spawner \a display names, or none when its kind
+        is negative (QcSpawnerActivity::show). */
+    void setSpawner(const QcMsg::SpawnerDisplay &display) { m_spawners.show(display); }
+    /*! One client tick of the spawners with the local player at \a player. */
+    void tickSpawners(const std::optional<QcVec3> &player) { m_spawners.tick(player); }
     /*! Returns the lines and colour on each sign with text or a colour of the loaded chunks. */
     const QHash<QcBlockPos, QcSignText::Text> &signs() const { return m_signs; }
     /*! Returns a number that changes whenever a sign's text or colour arrived or left. */
@@ -58,7 +55,7 @@ public:
     /*! Takes the text and colour of a sign from \a message; a blank sign is forgotten. */
     void setSign(const QcMsg::SignText &message)
     {
-        const QcSignText::Text text{message.lines, message.color};
+        const QcSignText::Text text{message.lines, message.color, message.glowing};
         if (QcSignText::isBlank(text)) {
             m_signGeneration += m_signs.remove(message.pos) ? 1 : 0;
             return;
@@ -105,7 +102,7 @@ public:
     /*! The chunk at \a pos left: forgets its labels, spawners, campfires, beams and signs. */
     void removeChunk(QcChunkPos pos)
     {
-        m_labelGeneration += m_labels.remove(pos) ? 1 : 0;
+        m_labels.remove(pos);
         removeBlockDisplays(pos);
         removeSigns(pos);
     }
@@ -113,7 +110,7 @@ public:
 private:
     void removeBlockDisplays(QcChunkPos pos)
     {
-        m_spawners.removeIf([pos](const auto &spawner) { return spawner.key().chunk() == pos; });
+        m_spawners.removeChunk(pos);
         m_campfires.removeIf([pos](const auto &campfire) { return campfire.key().chunk() == pos; });
         m_beams.removeIf([pos](const auto &beam) { return beam.key().chunk() == pos; });
     }
@@ -123,8 +120,7 @@ private:
     }
 
     QHash<QcChunkPos, QList<QcWorldLabel>> m_labels;
-    quint64 m_labelGeneration = 0;
-    QHash<QcBlockPos, int> m_spawners;
+    QcSpawnerActivity m_spawners; // NOLINT(qc-member-access): an object changed through its own methods
     QHash<QcBlockPos, QcSignText::Text> m_signs;
     quint64 m_signGeneration = 0;
     QHash<QcBlockPos, QList<quint32>> m_campfires;

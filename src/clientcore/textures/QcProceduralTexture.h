@@ -17,6 +17,11 @@
     (QcTextureDetail, decision E-299). */
 namespace QcProceduralTexture {
 
+/*! Returns \a definition as it is painted at \a resolution: above 16 x 16 the fields of its "hd"
+    object (pattern, colours, variation, seed; decision E-1575) replace its own, so a texture can
+    keep its 16 x 16 picture and be painted as a relief in the HD packs. */
+[[nodiscard]] QJsonObject atResolution(const QJsonObject &definition, int resolution);
+
 /*! Returns the spec of \a definition; the error names the field that is wrong. */
 [[nodiscard]] QcResult<QcTextureSpec> spec(const QJsonObject &definition);
 

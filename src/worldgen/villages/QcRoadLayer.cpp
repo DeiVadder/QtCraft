@@ -18,13 +18,6 @@ constexpr int windLook = 6;
 constexpr int windGapMinimum = 6;
 constexpr int windGapRange = 6;
 
-// The distance of two directions in eighths of a turn (0 to 4).
-int turnDistance(int a, int b)
-{
-    const int d = std::abs(a - b) % 8;
-    return std::min(d, 8 - d);
-}
-
 // The turns of an arm as it is walked: its bends and its winding turns. A bridge runs straight from
 // bank to bank along the line QcRoadLayer::bridgeHeight() checked (decision E-841): a bend or a
 // winding turn due on it (or on the step off it) waits until the road has left it straight on, and
@@ -268,7 +261,7 @@ int QcRoadLayer::windTurn(QcVillageDraft &draft, std::pair<int, int> cell, int d
     int best = INT_MAX;
     for (const int turn : {0, -1, 1}) {
         const int candidate = (direction + turn + 8) % 8;
-        if (turnDistance(candidate, heading) > 1) {
+        if (QcVillageDraft::turnDistance(candidate, heading) > 1) {
             continue;
         }
         const auto [dx, dz] = directions[candidate];

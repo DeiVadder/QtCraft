@@ -4,9 +4,9 @@
 #pragma once
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/core/QcBlockPos.h"
-#include "common/core/QcChunkPos.h"
 #include "common/core/QcCreatureKindId.h"
+#include "common/geometry/QcBlockPos.h"
+#include "common/geometry/QcChunkPos.h"
 
 #include <QList>
 

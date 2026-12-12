@@ -4,6 +4,7 @@
 #include "server/mobbrains/QcFishSwimming.h"
 
 #include "common/content/registry/QcContentRegistry.h"
+#include "common/core/QcIntMath.h"
 #include "common/physics/QcPhysics.h"
 #include "server/entities/QcCreature.h"
 #include "server/mobbrains/QcMobSteering.h"
@@ -24,8 +25,7 @@ QcFishSwimming::QcFishSwimming(QRandomGenerator &random)
 qint64 QcFishSwimming::cellKey(int x, int y, int z)
 {
     // 21 bits per axis: worlds are far smaller than a million cells of a metre or more.
-    const auto bits = [](int value) { return static_cast<qint64>(value) & 0x1FFFFF; };
-    return (bits(x) << 42) | (bits(y) << 21) | bits(z);
+    return static_cast<qint64>(qcXyzKey(x, y, z));
 }
 
 double QcFishSwimming::cellSizeOf(const QcAquaticDefinition &aquatic)

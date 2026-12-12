@@ -8,6 +8,7 @@
 
 #include "common/content/mobs/QcAppearance.h"
 #include "common/content/registry/QcContentRegistry.h"
+#include "common/world/QcViewDistance.h"
 
 #include <QString>
 #include <QStringList>
@@ -40,8 +41,9 @@ struct Hello
 /*! \brief Server -> client: accepted connection. */
 struct Welcome
 {
-    /*! The largest view distance in chunks; the decoder refuses a larger one. */
-    static constexpr qint32 maxViewDistance = 64;
+    /*! The largest view distance in chunks, the extreme one a player can set; the decoder
+        refuses a larger one. */
+    static constexpr qint32 maxViewDistance = QcViewDistance::extreme;
 
     /*! The protocol version of the server. */
     quint32 protocolVersion = 0;

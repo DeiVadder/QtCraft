@@ -290,6 +290,24 @@ private slots:
         QVERIFY(done("qtcraft:shelter"));
     }
 
+    // The end and the caves of 1.2.0 (decision E-1567) with the events that already exist: the
+    // egg and a caught axolotl in the inventory, the shellward's levitation, glow ink on a sign.
+    void theEndAndTheCavesUseTheirEvents()
+    {
+        chat(u"/give shade_egg"_s);
+        chat(u"/give axolotl_bucket"_s);
+        chat(u"/effect give Raw levitation 2 1"_s);
+        ticks(1);
+        QVERIFY(done("qtcraft:next_brood"));
+        QVERIFY(done("qtcraft:cutest_hunter"));
+        QVERIFY(done("qtcraft:view_from_above"));
+
+        trigger({.trigger = QcAdvancementTrigger::ItemUsedOnBlock, .item = u"qtcraft:ink_sac"_s, .block = u"qtcraft:cherry_sign"_s});
+        QVERIFY(!done("qtcraft:bright_words"));
+        trigger({.trigger = QcAdvancementTrigger::ItemUsedOnBlock, .item = u"qtcraft:glow_ink_sac"_s, .block = u"qtcraft:cherry_sign"_s});
+        QVERIFY(done("qtcraft:bright_words"));
+    }
+
     // The Nether branch (decisions E-1160 to E-1163): arriving in another dimension, the biome
     // and the structure of the player's own dimension, a creature killed with a projectile.
     void theNetherCountsInItsOwnDimension()
@@ -486,14 +504,14 @@ private slots:
         data.motion.position = {0.5, 70.0, 0.5};
         data.experience = QcExperience(5, 0);
         QVERIFY(data.advancements.grant(u"qtcraft:iron"_s, u"iron"_s));
-        const QcResult<QcSaveFile::Payload> payload = QcSaveFile::parse(storage.bytes(data), u"p"_s, "QCPL", 13);
+        const QcResult<QcSaveFile::Payload> payload = QcSaveFile::parse(storage.bytes(data), u"p"_s, "QCPL", QcTestUtil::playerFileVersion);
         QVERIFY(payload);
 
         // The advancements are the last field of version 9 (version 10 adds the air after them,
         // version 11 the dimension, version 12 the extra health and the saturation, version 13 the
-        // flag of the soul anchor): a byte array whose criteria count is forged.
+        // flag of the soul anchor, version 14 the shade chests, version 15 the credits): a byte array whose criteria count is forged.
         const auto air = static_cast<qsizetype>(sizeof(qint32)) + static_cast<qsizetype>(sizeof(quint32)) + 2 * data.dimension.size() + 1
-                         + static_cast<qsizetype>(2 * sizeof(double)) + 1;
+                         + static_cast<qsizetype>(2 * sizeof(double)) + 1 + QcTestUtil::playerFileTailBytes;
         QByteArray damaged = payload->bytes.chopped(air + static_cast<qsizetype>(sizeof(quint32)) + data.advancements.bytes().size());
         QDataStream out(&damaged, QIODevice::Append);
         out.setVersion(QcSaveFile::streamVersion);

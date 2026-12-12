@@ -19,6 +19,7 @@
 #include <QJsonObject>
 #include <QTest>
 
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <optional>
@@ -33,7 +34,11 @@ constexpr std::array patterns{"fused_rock", "hollow_sand", "crusted_soil", "colu
                               "ashlar", "cracked_ashlar", "carved_ashlar", "fired_bricks", "cracked_fired_bricks",
                               "carved_fired_bricks", "quartz_ore", "gold_vein_ore", "magma_crust", "glow_cluster",
                               "fungal_felt", "moss_cushions", "rope_stem", "pored_stem", "stem_section", "peeled_fibre",
-                              "fibre_boards", "pitted_boards", "wart_lumps", "wart_folds", "glow_lobes", "mat_edge"};
+                              "fibre_boards", "pitted_boards", "wart_lumps", "wart_folds", "glow_lobes", "mat_edge",
+                              "mottled_stem", "petal_cells", "square_tiles", "cracked_square_tiles", "crystal_facets", "cobbles",
+                              "embedded_ore", "granular_stone", "wax", "leaf_veins", "brushed_metal",
+                              "slate_flakes", "porous_stone", "crystalline_stone", "rooted_soil",
+                              "soft_flame", "glow_rod", "amber_bubbles", "speckled_shell"};
 
 QJsonObject definition(const QString &pattern, int seed = 8401)
 {
@@ -332,6 +337,24 @@ private slots:
         }
         QVERIFY(glowing > 64 * 64 / 20);
         QVERIFY(glowing < 64 * 64 / 2);
+    }
+
+    void amberKeepsTheAlphaOfItsColours()
+    {
+        const QJsonObject texture{{u"pattern"_s, u"amber_bubbles"_s}, {u"primary"_s, u"#f4b030a8"_s}, {u"secondary"_s, u"#e89a18c8"_s},
+                                  {u"variation"_s, 0.05}, {u"seed"_s, 9821}};
+        const QImage image = rendered(texture, 32);
+        int clearest = 255;
+        int solidest = 0;
+        for (int y = 0; y < 32; ++y) {
+            for (int x = 0; x < 32; ++x) {
+                clearest = std::min(clearest, qAlpha(image.pixel(x, y)));
+                solidest = std::max(solidest, qAlpha(image.pixel(x, y)));
+            }
+        }
+        // Translucent like the honey's colours, the bubbles clearer and their rims more solid.
+        QVERIFY2(clearest < 0xa8 && clearest > 0x40, qPrintable(QString::number(clearest)));
+        QVERIFY2(solidest > 0xa8 && solidest < 255, qPrintable(QString::number(solidest)));
     }
 };
 

@@ -10,8 +10,8 @@
 #include "app/settings/QcSettingsController.h"
 #include "clientcore/session/QcClientSession.h"
 #include "common/gameplay/QcAirSupply.h"
-#include "common/gameplay/QcArmour.h"
-#include "common/gameplay/QcCrafting.h"
+#include "common/inventory/QcArmour.h"
+#include "common/inventory/QcCrafting.h"
 
 #include <QColor>
 #include <QVariantMap>
@@ -40,7 +40,7 @@ QcPlayerController::QcPlayerController(const QcSessionParts &parts, const QcSett
     connect(this, &QcPlayerController::contentChanged, this, &QcPlayerController::updateStatusRows);
     updateStatusRows();
     // The craftable recipes carry icon URLs, which change with new icons (decision E-650).
-    connect(QcItemIconUrls::instance(), &QcItemIconUrls::generationChanged, this, [this] {
+    QcItemIconUrls::onNewIcons(this, [this] {
         if (m_parts.session) {
             updateCraftableRecipes();
             emit craftingChanged();
@@ -96,6 +96,20 @@ bool QcPlayerController::dead() const
 bool QcPlayerController::burning() const
 {
     return m_parts.session && m_parts.session->vitals().burning();
+}
+
+double QcPlayerController::frost() const
+{
+    return m_parts.session ? m_parts.session->vitals().frost() : 0.0;
+}
+
+void QcPlayerController::updateScoping()
+{
+    const bool scoping = m_parts.session && m_parts.session->hand().scoping() && m_parts.session->cameraMode() == QcCameraMode::FirstPerson;
+    if (scoping != m_scoping) {
+        m_scoping = scoping;
+        emit scopingChanged();
+    }
 }
 
 QVariantList QcPlayerController::effects() const
@@ -297,6 +311,23 @@ void QcPlayerController::respawn() const
     }
 }
 
+void QcPlayerController::closeCredits() const
+{
+    if (m_parts.session) {
+        m_parts.session->closeCredits();
+    }
+}
+
+bool QcPlayerController::creditsShown() const
+{
+    return m_parts.session && m_parts.session->creditsShown();
+}
+
+void QcPlayerController::sessionChanged()
+{
+    emit creditsChanged();
+}
+
 int QcPlayerController::armour() const
 {
     const auto content = m_parts.session ? m_parts.session->content() : nullptr;
@@ -356,6 +387,8 @@ void QcPlayerController::updateInventory()
         block = session.smithing().slotStacks();
     } else if (session.beacon().isOpen()) {
         block = session.beacon().slotStacks();
+    } else if (session.grindstone().isOpen()) {
+        block = session.grindstone().slotStacks();
     }
     m_inventory->setInventory(session.inventory(), session.inventoryMirror().craftingGrid(), session.inventoryMirror().craftingResult(), block,
                               session.inventoryMirror().equipment());
@@ -403,11 +436,8 @@ void QcPlayerController::nameOpenMachine()
         const QcItemStack &stack = session.inventory().slot(held);
         const bool known = content->isValidItem(stack.item);
         const std::optional<QcBlockId> block = known ? content->blockId(content->item(stack.item).placesBlock) : std::nullopt;
-        setMachineLabel(known ? content->translations().translate(content->item(stack.item).translationKey, m_settings.contentLanguage()) : QString());
         // A backpack named at the anvil shows its name (decision E-866).
-        if (!stack.name().isEmpty()) {
-            setMachineLabel(stack.name());
-        }
+        setMachineLabel(QcInventoryModel::shownName(*content, stack, m_settings.contentLanguage()));
         setContainerColumns(block ? content->block(*block).containerColumns : 9);
         setMachineBlock({});
         return;
@@ -416,13 +446,13 @@ void QcPlayerController::nameOpenMachine()
         // A container cart: named after its item, its rows as long as those of the block it carries.
         const QcClientEntity cart = session.entities().value(session.machine().entity());
         const std::optional<QcBlockId> carried = cart.cartBlock(*content);
-        setMachineLabel(content->isValidItem(cart.item.item) ? content->translations().translate(content->item(cart.item.item).translationKey, m_settings.contentLanguage()) : QString());
+        setMachineLabel(content->isValidItem(cart.item.item) ? content->itemLabel(cart.item.item, m_settings.contentLanguage()) : QString());
         setContainerColumns(carried ? content->block(*carried).containerColumns : 9);
         setMachineBlock({});
         return;
     }
     const std::optional<QcBlockId> block = pos && session.world() ? session.world()->blockAt(*pos) : std::nullopt;
-    setMachineLabel(block ? content->translations().translate(content->block(*block).translationKey, m_settings.contentLanguage()) : QString());
+    setMachineLabel(block ? content->blockLabel(*block, m_settings.contentLanguage()) : QString());
     setMachineBlock(block ? content->block(*block).name : QString());
     // A chest or furnace placed from a named item shows the name (decision E-873).
     if (!session.machine().name().isEmpty()) {

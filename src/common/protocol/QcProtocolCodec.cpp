@@ -64,13 +64,15 @@ constexpr quint8 ContentsBit = 2;
 constexpr quint8 NameBit = 4;
 constexpr quint8 EnchantmentsBit = 8;
 constexpr quint8 PriorWorkBit = 16;
-constexpr quint8 KnownBits = MapIdBit | ContentsBit | NameBit | EnchantmentsBit | PriorWorkBit;
+constexpr quint8 HiveBit = 32;
+constexpr quint8 KnownBits = MapIdBit | ContentsBit | NameBit | EnchantmentsBit | PriorWorkBit | HiveBit;
 
 // The component bits of `data` on the wire; 0 for none.
 quint8 bitsOf(const QcItemData &data)
 {
     return static_cast<quint8>((data.mapId != 0 ? MapIdBit : 0) | (data.contents.isEmpty() ? 0 : ContentsBit) | (data.name.isEmpty() ? 0 : NameBit)
-                  | (data.enchantments.isEmpty() ? 0 : EnchantmentsBit) | (data.priorWork == 0 ? 0 : PriorWorkBit));
+                  | (data.enchantments.isEmpty() ? 0 : EnchantmentsBit) | (data.priorWork == 0 ? 0 : PriorWorkBit)
+                  | (data.hive.isEmpty() ? 0 : HiveBit));
 }
 
 // Writes the components of `data` after their bits, which are not 0.
@@ -102,6 +104,9 @@ void writeData(QDataStream &stream, const QcItemData &data)
     }
     if (data.priorWork != 0) {
         stream << static_cast<quint8>(data.priorWork);
+    }
+    if (!data.hive.isEmpty()) {
+        data.hive.write(stream);
     }
 }
 
@@ -175,6 +180,13 @@ std::optional<QcItemData> readData(QDataStream &stream, int depth)
             return std::nullopt;
         }
         data.priorWork = uses;
+    }
+    if ((bits & HiveBit) != 0) {
+        std::optional<QcHiveData> hive = QcHiveData::read(stream, QcItemData::maxNameLength);
+        if (!hive) {
+            return std::nullopt;
+        }
+        data.hive = std::move(*hive);
     }
     return data;
 }
@@ -278,11 +290,6 @@ QcStandPose readStandPose(QDataStream &stream)
     QcStandPose pose = QcStandPose::withFlags(flags);
     pose.parts = parts;
     return pose.normalized();
-}
-
-bool isFinite(const QcVec3 &value)
-{
-    return std::isfinite(value.x) && std::isfinite(value.y) && std::isfinite(value.z);
 }
 
 } // namespace QcProtocolCodec

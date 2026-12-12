@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/content/worldgen/QcDimensionDefinition.h"
+#include "common/content/dimensions/QcDimensionDefinition.h"
 #include "common/core/QcWorldConstants.h"
 #include "common/world/QcBlendWidth.h"
 #include "common/world/QcChunkSet.h"
@@ -16,6 +16,7 @@
 #include "server/storage/QcWorldStorage.h"
 #include "server/versions/QcGeneratorSwitch.h"
 #include "server/versions/QcVersionMapFile.h"
+#include "storage/QcBlendInspection.h"
 #include "worldgen/blending/QcBlendField.h"
 #include "worldgen/blending/QcChunkShape.h"
 #include "worldgen/blending/QcRingBlender.h"
@@ -68,30 +69,6 @@ bool sameColumn(const QcChunk &a, const QcChunk &b, int x, int z)
     return true;
 }
 
-// What a ring looks like from outside, counted over all its columns.
-struct Findings
-{
-    // The columns compared at the two ends of the ring and those that differ.
-    int innerColumns = 0;
-    int innerDifferent = 0;
-    int outerColumns = 0;
-    int outerDifferent = 0;
-    // The greatest step of the ground between neighbours beyond what the versions have there, and
-    // the greatest step of the hard seam the ring replaces.
-    int worstExcess = 0;
-    int hardSeam = 0;
-    // Blocks without a neighbour that are not plants on the ground, water next to air, per ring.
-    int floating = 0;
-    int waterWalls = 0;
-    // The same in the two versions alone.
-    int floatingInVersions = 0;
-    int waterWallsInVersions = 0;
-    // Columns with water in the ring that are dry in both versions, and how many of them lie
-    // apart from every column wet in a version.
-    int wetButDry = 0;
-    int strayWater = 0;
-};
-
 } // namespace
 
 // The ring between an old and a new generator version (package 87.3, decisions E-1040 to E-1042):
@@ -127,167 +104,6 @@ private:
         const auto encode = [this](const QcChunk &chunk) { return QcChunkCodec::encode(chunk, *m_content); };
         const std::optional<QList<QcRingBlender::Blended>> blended = QcRingBlender::blend({older, newer}, field, 1, encode, {});
         return blended ? decoded(*blended) : Chunks{};
-    }
-
-    // The ground of the column at `x`, `z` (world coordinates) of `chunks`; none outside them.
-    static std::optional<int> groundOf(const QHash<QcChunkPos, QcChunkShape> &shapes, int x, int z)
-    {
-        const QcBlockPos pos{x, 0, z};
-        const auto found = shapes.constFind(pos.chunk());
-        return found == shapes.cend() ? std::nullopt : std::optional<int>{found->column(pos.localX(), pos.localZ()).ground};
-    }
-
-    // The block at `x`, `y`, `z` of the chunk `pos` of `chunks`, the coordinates reaching one chunk
-    // beyond it; stone beyond the chunks, where nothing can be judged.
-    static QcBlockId blockAround(const Chunks &chunks, QcChunkPos pos, std::array<int, 3> at)
-    {
-        const QcBlockPos world{pos.x * QcWorld::chunkSize + at[0], at[1], pos.z * QcWorld::chunkSize + at[2]};
-        const auto found = chunks.constFind(world.chunk());
-        return found == chunks.cend() ? QcBlockId{1} : (*found)->block(world.localX(), at[1], world.localZ());
-    }
-
-    // Counts the blocks of the chunk `pos` of `chunks` that float and the water that stands next to
-    // air, also across its borders (`generator` tells ground from the rest).
-    static void countLoose(const Chunks &chunks, QcChunkPos pos, const QcWorldGenerator &generator, Findings &findings)
-    {
-        static constexpr std::array<std::array<int, 3>, 6> steps{{{1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1}, {0, 1, 0}, {0, -1, 0}}};
-        const QcChunk &chunk = **chunks.constFind(pos);
-        const QcChunkShape shape(chunk, generator);
-        for (int z = 0; z < QcWorld::chunkSize; ++z) {
-            for (int x = 0; x < QcWorld::chunkSize; ++x) {
-                const QcColumnShape &column = shape.column(x, z);
-                for (int y = column.ground + 1; y <= chunk.highestNonAir(x, z); ++y) {
-                    const QcBlockId block = chunk.block(x, y, z);
-                    if (block == qcAirBlockId) {
-                        continue;
-                    }
-                    const auto open = [&](std::array<int, 3> step) {
-                        const QcBlockId next = blockAround(chunks, pos, {x + step[0], y + step[1], z + step[2]});
-                        return next == qcAirBlockId || generator.isWaterBlock(next);
-                    };
-                    if (generator.isWaterBlock(block)) {
-                        const auto isAir = [&](std::array<int, 3> step) { return blockAround(chunks, pos, {x + step[0], y, z + step[2]}) == qcAirBlockId; };
-                        findings.waterWalls += std::ranges::any_of(std::array{steps[0], steps[1], steps[2], steps[3]}, isAir) ? 1 : 0;
-                    } else if (y > column.ground + 1 && std::ranges::all_of(steps, open)) {
-                        ++findings.floating;
-                    }
-                }
-            }
-        }
-    }
-
-    // Counts the columns of `shapes` with water that are dry in both versions; the stray ones
-    // are not joined to a column wet in a version by columns with water.
-    static void countStrayWater(const QHash<QcChunkPos, QcChunkShape> &shapes, const QHash<QcChunkPos, QcChunkShape> &olderShapes,
-                                const QHash<QcChunkPos, QcChunkShape> &newerShapes, Findings &findings)
-    {
-        const auto waterAt = [](const QHash<QcChunkPos, QcChunkShape> &from, int x, int z) {
-            const QcBlockPos pos{x, 0, z};
-            const auto found = from.constFind(pos.chunk());
-            return found != from.cend() && found->column(pos.localX(), pos.localZ()).water >= 0;
-        };
-        QSet<std::pair<int, int>> reached;
-        std::vector<std::pair<int, int>> open;
-        QSet<std::pair<int, int>> dry;
-        for (auto it = shapes.cbegin(); it != shapes.cend(); ++it) {
-            for (std::size_t column = 0; column < QcBlendField::columnCount; ++column) {
-                const int k = static_cast<int>(column);
-                const std::pair<int, int> at{it.key().x * QcWorld::chunkSize + k % QcWorld::chunkSize, it.key().z * QcWorld::chunkSize + k / QcWorld::chunkSize};
-                if (!waterAt(shapes, at.first, at.second)) {
-                    continue;
-                }
-                if (waterAt(olderShapes, at.first, at.second) || waterAt(newerShapes, at.first, at.second)) {
-                    reached.insert(at);
-                    open.push_back(at);
-                } else {
-                    dry.insert(at);
-                }
-            }
-        }
-        findings.wetButDry += static_cast<int>(dry.size());
-        while (!open.empty()) {
-            const auto [x, z] = open.back();
-            open.pop_back();
-            for (const auto &[stepX, stepZ] : {std::pair{1, 0}, std::pair{-1, 0}, std::pair{0, 1}, std::pair{0, -1}}) {
-                const std::pair<int, int> next{x + stepX, z + stepZ};
-                if (dry.remove(next)) {
-                    open.push_back(next);
-                }
-            }
-        }
-        findings.strayWater += static_cast<int>(dry.size());
-    }
-
-    // What the ring `chunks` of `field` shows against `older` and `newer`.
-    Findings inspect(const Chunks &chunks, const QcBlendField &field, const QcWorldGenerator &older, const QcWorldGenerator &newer) const
-    {
-        Findings findings;
-        QHash<QcChunkPos, QcChunkShape> shapes;
-        QHash<QcChunkPos, QcChunkShape> olderShapes;
-        QHash<QcChunkPos, QcChunkShape> newerShapes;
-        Chunks olderChunks;
-        Chunks newerChunks;
-        for (auto it = chunks.cbegin(); it != chunks.cend(); ++it) {
-            olderChunks.insert(it.key(), older.generate(it.key()));
-            newerChunks.insert(it.key(), newer.generate(it.key()));
-        }
-        for (auto it = chunks.cbegin(); it != chunks.cend(); ++it) {
-            const QcChunk &old = *olderChunks.value(it.key());
-            const QcChunk &fresh = *newerChunks.value(it.key());
-            shapes.insert(it.key(), QcChunkShape(**it, older));
-            olderShapes.insert(it.key(), QcChunkShape(old, older));
-            newerShapes.insert(it.key(), QcChunkShape(fresh, newer));
-            countLoose(chunks, it.key(), older, findings);
-            Findings alone;
-            countLoose(olderChunks, it.key(), older, alone);
-            countLoose(newerChunks, it.key(), newer, alone);
-            findings.floatingInVersions += alone.floating;
-            findings.waterWallsInVersions += alone.waterWalls;
-
-            const QcBlendField::Shares shares = field.sharesIn(it.key());
-            for (int z = 0; z < QcWorld::chunkSize; ++z) {
-                for (int x = 0; x < QcWorld::chunkSize; ++x) {
-                    const float share = shares[static_cast<std::size_t>(QcBlendField::columnIndex(x, z))];
-                    if (share < 0.003F) {
-                        ++findings.innerColumns;
-                        findings.innerDifferent += sameColumn(**it, old, x, z) ? 0 : 1;
-                    } else if (share > 0.997F) {
-                        ++findings.outerColumns;
-                        findings.outerDifferent += sameColumn(**it, fresh, x, z) ? 0 : 1;
-                    }
-                }
-            }
-        }
-        measureSteps(shapes, olderShapes, newerShapes, findings);
-        countStrayWater(shapes, olderShapes, newerShapes, findings);
-        return findings;
-    }
-
-    // Compares the steps of the ground in the ring with those of the versions.
-    static void measureSteps(const QHash<QcChunkPos, QcChunkShape> &shapes, const QHash<QcChunkPos, QcChunkShape> &olderShapes,
-                             const QHash<QcChunkPos, QcChunkShape> &newerShapes, Findings &findings)
-    {
-        for (auto it = shapes.cbegin(); it != shapes.cend(); ++it) {
-            for (int z = 0; z < QcWorld::chunkSize; ++z) {
-                for (int x = 0; x < QcWorld::chunkSize; ++x) {
-                    const int worldX = it.key().x * QcWorld::chunkSize + x;
-                    const int worldZ = it.key().z * QcWorld::chunkSize + z;
-                    const int here = it->column(x, z).ground;
-                    const int olderHere = *groundOf(olderShapes, worldX, worldZ);
-                    const int newerHere = *groundOf(newerShapes, worldX, worldZ);
-                    findings.hardSeam = std::max(findings.hardSeam, std::abs(olderHere - newerHere));
-                    for (const auto &[stepX, stepZ] : {std::pair{1, 0}, std::pair{0, 1}}) {
-                        const std::optional<int> next = groundOf(shapes, worldX + stepX, worldZ + stepZ);
-                        if (!next) {
-                            continue;
-                        }
-                        const int olderStep = std::abs(*groundOf(olderShapes, worldX + stepX, worldZ + stepZ) - olderHere);
-                        const int newerStep = std::abs(*groundOf(newerShapes, worldX + stepX, worldZ + stepZ) - newerHere);
-                        findings.worstExcess = std::max(findings.worstExcess, std::abs(*next - here) - std::max(olderStep, newerStep));
-                    }
-                }
-            }
-        }
     }
 
     // The generator as the server opens a world of version 2 with `old` and `ring` at version 1.
@@ -458,15 +274,27 @@ private slots:
         const qint64 random = QcTestUtil::randomSeed();
         // A river of seed 7 changed between the versions around the chunk (-18, -8).
         QTest::newRow("frozen versions, seed 7") << frozenSeed << 1 << frozenSeed << 2 << QcChunkPos{-24, -8};
-        QTest::newRow("frozen versions, drawn seed") << random << 1 << random << 2 << QcChunkPos{4, -3};
+        // A hole below the sea, dry in both versions, which the sea flooded and walled in (decision E-1551).
+        QTest::newRow("frozen versions, seed 1024") << qint64{1024} << 1 << qint64{1024} << 2 << QcChunkPos{4, -3};
+        // A dry hole beside water the versions have themselves: the ring keeps the wall (decision E-1561).
+        QTest::newRow("frozen versions, seed 1081") << qint64{1081} << 1 << qint64{1081} << 2 << QcChunkPos{4, -3};
+        // The drawn seed stands in the row's name, so a red row names it (decision E-846).
+        QTest::addRow("frozen versions, drawn seed %lld", static_cast<long long>(random)) << random << 1 << random << 2 << QcChunkPos{4, -3};
         QTest::newRow("all different, seeds 7 and 8") << frozenSeed << 2 << qint64{8} << 2 << QcChunkPos{0, 0};
         QTest::newRow("all different, seeds 3 and 11") << qint64{3} << 2 << qint64{11} << 2 << QcChunkPos{20, 5};
-        QTest::newRow("all different, seeds 129 and 130") << qint64{129} << 2 << qint64{130} << 2 << QcChunkPos{-9, 12};
-        QTest::newRow("all different, drawn seed") << random << 2 << random + 1 << 2 << QcChunkPos{-9, 12};
+        // Seed 129, and the seeds that failed before decisions E-1560 to E-1563: floating leaves,
+        // banks and water in holes of one version, caves sealed at an end.
+        static constexpr std::array<qint64, 9> failedSeeds{129, 1004, 1023, 1042, 1045, 1048, 1086, 1142, 1252027427};
+        for (const qint64 seed : failedSeeds) {
+            QTest::addRow("all different, seeds %lld and %lld", static_cast<long long>(seed), static_cast<long long>(seed + 1))
+                << seed << 2 << seed + 1 << 2 << QcChunkPos{-9, 12};
+        }
+        QTest::addRow("all different, drawn seed %lld", static_cast<long long>(random)) << random << 2 << random + 1 << 2 << QcChunkPos{-9, 12};
     }
 
     // Inner end old, outer end new, in between no step beyond what the slope of the blend explains
-    // and only few loose blocks.
+    // and nothing floating that does not float in a version. QC_BLEND_PICTURE=<folder> saves a
+    // picture of the ring there and lists the columns behind its findings.
     void theRingIsContinuous()
     {
         QFETCH(qint64, olderSeed);
@@ -482,25 +310,35 @@ private slots:
 
         const Chunks chunks = blend(*older, *newer, field);
         QCOMPARE(chunks.size(), field.ring().size());
-        const Findings found = inspect(chunks, field, *older, *newer);
+        const QcBlendInspection inspection(chunks, field, {*older, *newer});
+        const QcBlendFindings &found = inspection.findings();
         qInfo() << "ring" << chunks.size() << "chunks; inner" << found.innerDifferent << "of" << found.innerColumns << "outer" << found.outerDifferent << "of"
                 << found.outerColumns << "; hard seam up to" << found.hardSeam << "excess step" << found.worstExcess << "floating" << found.floating
-                << "(versions" << found.floatingInVersions << ") water walls" << found.waterWalls << "(versions" << found.waterWallsInVersions
-                << ") wet in the ring only" << found.wetButDry << "stray" << found.strayWater;
+                << "(versions" << found.floatingInVersions << ", new" << found.floatingNew << ") water walls" << found.waterWalls << "(versions"
+                << found.waterWallsInVersions << ") wet in the ring only" << found.wetButDry << "stray" << found.strayWater;
+        if (const QString pictures = qEnvironmentVariable("QC_BLEND_PICTURE"); !pictures.isEmpty()) {
+            const QStringList marks = inspection.marks(60);
+            for (const QString &mark : marks) {
+                qInfo().noquote() << mark;
+            }
+            QVERIFY(inspection.picture(2).save(u"%1/%2-%3.jpg"_s.arg(pictures).arg(olderSeed).arg(newerSeed), "JPG", 85));
+        }
         QVERIFY(olderSeed != newerSeed || middle.x != -24 || found.hardSeam > 0);
         QVERIFY(found.innerColumns > 100);
         QVERIFY(found.outerColumns > 100);
+        // Both ends as their versions but for the caves sealed beside the water (decision E-1562).
         QCOMPARE(found.innerDifferent, 0);
         QCOMPARE(found.outerDifferent, 0);
         // The slope of the share is at most 1.5 / width; rounding takes a block and a bank up to
         // the water two more.
         const int allowed = static_cast<int>(std::ceil(1.5 * found.hardSeam / field.width())) + 3;
         QVERIFY2(found.worstExcess <= allowed, qPrintable(u"step %1 beyond the versions, allowed %2"_s.arg(found.worstExcess).arg(allowed)));
-        // Near what was measured over many seeds: blocks float by at most about 100 more than
-        // in the versions, no water stands against air, and the water of the ring alone is a few columns
-        // of a shore, none of it apart from the water of a version.
+        // Nothing floats but what floats in a version and stays in its column or on the water
+        // (decision E-1560); near what was measured over many seeds: no water stands against air,
+        // and the water of the ring alone is a few columns of a shore, none of it apart from the
+        // water of a version.
         const auto columns = static_cast<int>(chunks.size()) * QcWorld::chunkSize * QcWorld::chunkSize;
-        QVERIFY2(found.floating <= found.floatingInVersions + columns / 256, qPrintable(u"%1 floating blocks in %2 columns"_s.arg(found.floating).arg(columns)));
+        QVERIFY2(found.floatingNew == 0, qPrintable(u"%1 floating blocks in %2 columns not as in a version"_s.arg(found.floatingNew).arg(columns)));
         QVERIFY2(found.waterWalls <= found.waterWallsInVersions + 2, qPrintable(u"%1 water walls in %2 columns"_s.arg(found.waterWalls).arg(columns)));
         QVERIFY2(found.wetButDry <= 16, qPrintable(u"%1 columns wet in the ring only"_s.arg(found.wetButDry)));
         QCOMPARE(found.strayWater, 0);

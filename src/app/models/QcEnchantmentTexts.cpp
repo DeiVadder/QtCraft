@@ -40,4 +40,17 @@ QStringList linesOf(const QcContentRegistry &content, const QcItemStack &stack, 
     return lines;
 }
 
+QList<int> curseLinesOf(const QcContentRegistry &content, const QcItemStack &stack)
+{
+    QList<int> curses;
+    const QList<QcEnchantment> &enchantments = stack.enchantments();
+    for (qsizetype i = 0; i < enchantments.size(); ++i) {
+        const QcEnchantmentDefinition *definition = content.enchantment(enchantments[i].name);
+        if (definition && definition->curse) {
+            curses.append(static_cast<int>(i));
+        }
+    }
+    return curses;
+}
+
 } // namespace QcEnchantmentTexts

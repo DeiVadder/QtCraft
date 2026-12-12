@@ -44,6 +44,19 @@ namespace {
 
 namespace QcProceduralTexture {
 
+[[nodiscard]] QJsonObject atResolution(const QJsonObject &definition, int resolution)
+{
+    const QJsonObject hd = definition.value(u"hd"_s).toObject();
+    if (resolution <= QcTextureSynthesizer::tileSize || hd.isEmpty()) {
+        return definition;
+    }
+    QJsonObject painted = definition;
+    for (auto field = hd.constBegin(); field != hd.constEnd(); ++field) {
+        painted.insert(field.key(), field.value());
+    }
+    return painted;
+}
+
 [[nodiscard]] QcResult<QcTextureSpec> spec(const QJsonObject &definition)
 {
     const std::optional<QcTextureSpec::Pattern> pattern = qcTexturePatternFromName(definition.value(u"pattern"_s).toString());
@@ -78,7 +91,7 @@ namespace QcProceduralTexture {
 
 [[nodiscard]] QcResult<QImage> render(const QJsonObject &definition, int resolution, int frame)
 {
-    QcResult<QcTextureSpec> parsed = spec(definition);
+    QcResult<QcTextureSpec> parsed = spec(atResolution(definition, resolution));
     if (!parsed) {
         return qcError(parsed.error());
     }

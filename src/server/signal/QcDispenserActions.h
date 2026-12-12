@@ -4,9 +4,9 @@
 #pragma once
 
 #include "common/content/blocks/QcBlockDefinition.h"
-#include "common/core/QcBlockFace.h"
-#include "common/gameplay/QcEquipment.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/geometry/QcBlockFace.h"
+#include "common/inventory/QcEquipment.h"
+#include "common/inventory/QcItemStack.h"
 #include "server/machines/QcInventoryAccess.h"
 
 #include <QList>
@@ -27,10 +27,11 @@ class QcServerState;
     droppers of a step together, QcInventoryAccess::resolve), otherwise it throws it. A dispenser
     uses the item by its \c {dispense} action from the data (pour or take a liquid, put armour on
     a player or armour stand in front, light fire in front with flint and steel, shoot ammunition
-    as its projectile, decision E-621) and throws it out when the action fails (flint and steel
-    stays) or the item has none, also in front of a container. Seeds are thrown, never planted:
-    they plant themselves on farmland (decision E-294). Actions of one step that need the same
-    cell all fail (no order decides). */
+    as its projectile, decision E-621; harvest a full hive with shears or a bottle, decision
+    E-1283) and throws it out when the action fails (flint and steel stays) or the item has none,
+    also in front of a container. Seeds are thrown, never planted: they plant themselves on
+    farmland (decision E-294). Actions of one step that need the same cell all fail (no order
+    decides). */
 class QcDispenserActions
 {
 public:
@@ -47,6 +48,9 @@ public:
     /*! Lights fire at a position like flint and steel (QcFireIgnition::strike); false when
         nothing caught. */
     using Ignite = std::function<bool(QcBlockPos)>;
+    /*! Harvests the full hive at a position with a tool (QcHiveHarvest::dispense); returns what
+        it gave, empty when it harvested nothing. */
+    using HarvestHive = std::function<QList<QcItemStack>(QcBlockPos, const QcItemStack &)>;
 
     QcDispenserActions(QcServerState &state, QcServerBlocks &blocks, QcServerSounds &sounds, const QcSignalTable &table);
 
@@ -55,6 +59,9 @@ public:
     void setEquipPlayer(EquipPlayer equip) { m_equipPlayer = std::move(equip); }
     /*! Sets \a ignite, with which a dispenser lights fire with flint and steel. */
     void setIgnite(Ignite ignite) { m_ignite = std::move(ignite); }
+    /*! Sets \a harvest, with which a dispenser with shears or a glass bottle harvests a full hive
+        in front of it (decision E-1283). */
+    void setHarvestHive(HarvestHive harvest) { m_harvestHive = std::move(harvest); }
     /*! Fires the dispensers at \a positions together; returns the work done. */
     qsizetype fire(const QList<QcBlockPos> &positions);
 
@@ -81,6 +88,11 @@ private:
     bool equip(const Shot &shot, QcInventoryAccess &access);
     // Flint and steel lights the cell in front and wears by one (it breaks when used up).
     bool ignite(const Shot &shot, QcInventoryAccess &access);
+    // Shears or a bottle harvest a full hive in front (decision E-1283): the bottle becomes a honey
+    // bottle, the shears wear and the combs drop at the hive. False when nothing was harvested.
+    bool harvestHive(const Shot &shot, QcInventoryAccess &access);
+    // The tool of the shot wears by one in its slot (it breaks when used up).
+    void wear(const Shot &shot, QcInventoryAccess &access);
     // Ammunition flies out as its projectile (decision E-621); false at the projectile limit.
     bool shoot(const Shot &shot, QcInventoryAccess &access);
     void throwItem(const Shot &shot, QcInventoryAccess &access);
@@ -94,4 +106,5 @@ private:
     const QcSignalTable &m_table;
     EquipPlayer m_equipPlayer;
     Ignite m_ignite;
+    HarvestHive m_harvestHive;
 };

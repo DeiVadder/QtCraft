@@ -21,6 +21,9 @@ inline constexpr double minimumSeconds = 0.05;
 bool isBreakable(const QcBlockDefinition &block);
 /*! Returns \c true when the item \a held (nullptr = hand) gets the drops of \a block. */
 bool canHarvest(const QcBlockDefinition &block, const QcItemDefinition *held);
+/*! Returns \c true when the item \a held (nullptr = hand) is a tool of the kind \a block names
+    (its \c {tool}). */
+bool usesTool(const QcBlockDefinition &block, const QcItemDefinition *held);
 /*! Returns the seconds needed to break \a block with the item \a held (nullptr = hand);
     negative for unbreakable blocks. \a speedBonus adds to a matching tool's speed (efficiency,
     QcEnchanting::speedBonus). */

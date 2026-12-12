@@ -2,13 +2,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "common/blockrules/QcBlockRules.h"
-#include "common/content/loader/QcBaseContent.h"
-#include "common/content/loader/QcContentPackLoader.h"
-#include "common/gameplay/QcCrafting.h"
+#include "common/content/registry/QcBaseContent.h"
+#include "common/content/registry/QcContentPackLoader.h"
+#include "common/inventory/QcCrafting.h"
 #include "common/protocol/QcConnection.h"
 #include "common/protocol/QcInProcessTransport.h"
 #include "common/protocol/QcStreamLimits.h"
 #include "fixtures/QcRawClient.h"
+#include "fixtures/QcTestFiles.h"
 #include "fixtures/QcTestMachines.h"
 #include "fixtures/QcTestUtil.h"
 #include "fixtures/QcTestWorld.h"
@@ -68,22 +69,6 @@ const QcModStatus *find(const QList<QcModStatus> &mods, const QString &id)
     return it == mods.end() ? nullptr : &*it;
 }
 
-void writeJson(const QString &path, const QJsonObject &object)
-{
-    QDir().mkpath(QFileInfo(path).path());
-    QFile file(path);
-    QVERIFY(file.open(QIODevice::WriteOnly));
-    file.write(QJsonDocument(object).toJson());
-}
-
-void writeText(const QString &path, const QByteArray &text)
-{
-    QDir().mkpath(QFileInfo(path).path());
-    QFile file(path);
-    QVERIFY(file.open(QIODevice::WriteOnly));
-    file.write(text);
-}
-
 // Copies the example mod shipped in the repository into `target`.
 void copyExampleMod(const QString &target)
 {
@@ -101,7 +86,7 @@ void copyExampleMod(const QString &target)
     }
 }
 
-const QList<QcPackReference> base{{u"qtcraft"_s, u"QtCraft"_s, u"1.1.0"_s}};
+const QList<QcPackReference> base{{u"qtcraft"_s, u"QtCraft"_s, u"1.2.0"_s}};
 
 } // namespace
 
@@ -192,7 +177,7 @@ private slots:
     {
         QFETCH(QByteArray, manifest);
         QTemporaryDir dir;
-        writeText(dir.filePath(u"broken/pack.json"_s), manifest);
+        QcTestFiles::writeFile(dir.filePath(u"broken/pack.json"_s), manifest);
         copyExampleMod(dir.filePath(u"rubies"_s));
 
         const QList<QcModStatus> mods = QcModLoader::discover(dir.path());
@@ -217,7 +202,7 @@ private slots:
 
         // A linked mod folder and a linked texture could reach files outside the pack.
         QVERIFY(QFile::link(dir.filePath(u"rubies"_s), dir.filePath(u"linked"_s)));
-        writeText(dir.filePath(u"outside.txt"_s), "secret");
+        QcTestFiles::writeFile(dir.filePath(u"outside.txt"_s), "secret");
         QVERIFY(QFile::link(dir.filePath(u"outside.txt"_s), dir.filePath(u"rubies/textures/leak.png"_s)));
 
         const QcModLoader::Loaded loaded = QcModLoader::load(dir.path());
@@ -259,12 +244,12 @@ private slots:
         copyExampleMod(dir.filePath(u"rubies"_s));
 
         // Nine textures of almost 4 MiB exceed the 32 MiB content sync frame.
-        writeJson(dir.filePath(u"huge/pack.json"_s), {{u"id"_s, u"huge"_s}, {u"version"_s, u"1"_s}});
+        QcTestFiles::writeJson(dir.filePath(u"huge/pack.json"_s), {{u"id"_s, u"huge"_s}, {u"version"_s, u"1"_s}});
         const QByteArray filler(static_cast<int>(QcContentPackLoader::maxContentFileBytes - 16), 'x');
         for (int i = 0; i < 9; ++i) {
-            writeText(dir.filePath(u"huge/textures/t%1.png"_s.arg(i)), filler);
+            QcTestFiles::writeFile(dir.filePath(u"huge/textures/t%1.png"_s.arg(i)), filler);
         }
-        writeJson(dir.filePath(u"needs_huge/pack.json"_s),
+        QcTestFiles::writeJson(dir.filePath(u"needs_huge/pack.json"_s),
                   {{u"id"_s, u"needs_huge"_s}, {u"version"_s, u"1"_s}, {u"dependencies"_s, QJsonArray{u"huge"_s}}});
 
         const QcModLoader::Loaded loaded = QcModLoader::load(dir.path());
@@ -282,9 +267,9 @@ private slots:
         QTemporaryDir dir;
 
         // Hard links to one file take no space on disk but would be read again and again.
-        writeJson(dir.filePath(u"links/pack.json"_s), {{u"id"_s, u"links"_s}, {u"version"_s, u"1"_s}});
+        QcTestFiles::writeJson(dir.filePath(u"links/pack.json"_s), {{u"id"_s, u"links"_s}, {u"version"_s, u"1"_s}});
         const QByteArray filler(qsizetype{1024} * 1024, 'x');
-        writeText(dir.filePath(u"links/textures/t0.png"_s), filler);
+        QcTestFiles::writeFile(dir.filePath(u"links/textures/t0.png"_s), filler);
         for (int i = 1; i < 64; ++i) {
             QCOMPARE(::link(QFile::encodeName(dir.filePath(u"links/textures/t0.png"_s)).constData(),
                             QFile::encodeName(dir.filePath(u"links/textures/t%1.png"_s.arg(i))).constData()),
@@ -297,13 +282,13 @@ private slots:
         for (int i = 0; i < 70000; ++i) {
             many.insert(u"k%1"_s.arg(i), u"v"_s);
         }
-        writeJson(dir.filePath(u"words/pack.json"_s), {{u"id"_s, u"words"_s}, {u"version"_s, u"1"_s}});
-        writeJson(dir.filePath(u"words/lang/en.json"_s), many);
-        writeJson(dir.filePath(u"long/pack.json"_s), {{u"id"_s, u"long"_s}, {u"version"_s, u"1"_s}, {u"name"_s, QString(300, u'n')}});
+        QcTestFiles::writeJson(dir.filePath(u"words/pack.json"_s), {{u"id"_s, u"words"_s}, {u"version"_s, u"1"_s}});
+        QcTestFiles::writeJson(dir.filePath(u"words/lang/en.json"_s), many);
+        QcTestFiles::writeJson(dir.filePath(u"long/pack.json"_s), {{u"id"_s, u"long"_s}, {u"version"_s, u"1"_s}, {u"name"_s, QString(300, u'n')}});
 
         // A linked worldgen folder is not followed.
-        writeJson(dir.filePath(u"outside/terrain.json"_s), {{u"seaLevel"_s, 3}});
-        writeJson(dir.filePath(u"wg/pack.json"_s), {{u"id"_s, u"wg"_s}, {u"version"_s, u"1"_s}});
+        QcTestFiles::writeJson(dir.filePath(u"outside/terrain.json"_s), {{u"seaLevel"_s, 3}});
+        QcTestFiles::writeJson(dir.filePath(u"wg/pack.json"_s), {{u"id"_s, u"wg"_s}, {u"version"_s, u"1"_s}});
         QVERIFY(QFile::link(dir.filePath(u"outside"_s), dir.filePath(u"wg/worldgen"_s)));
         QElapsedTimer timer;
         timer.start();
@@ -327,10 +312,10 @@ private slots:
         // Each mod alone fits, together they would read far more than any client can take.
         QTemporaryDir dir;
         const QByteArray filler(qsizetype{4} * 1024 * 1024 - 64, ' ');
-        writeText(dir.filePath(u"source.json"_s), "{}" + filler);
+        QcTestFiles::writeFile(dir.filePath(u"source.json"_s), "{}" + filler);
         for (int m = 0; m < 6; ++m) {
             const QString mod = dir.filePath(u"m%1"_s.arg(m));
-            writeJson(mod + u"/pack.json"_s, {{u"id"_s, u"m%1"_s.arg(m)}, {u"version"_s, u"1"_s}});
+            QcTestFiles::writeJson(mod + u"/pack.json"_s, {{u"id"_s, u"m%1"_s.arg(m)}, {u"version"_s, u"1"_s}});
             QDir().mkpath(mod + u"/blocks"_s);
             for (int i = 0; i < 4; ++i) {
                 QCOMPARE(::link(QFile::encodeName(dir.filePath(u"source.json"_s)).constData(),
@@ -353,9 +338,9 @@ private slots:
     void worldGenerationCostIsLimited()
     {
         QTemporaryDir dir;
-        writeJson(dir.filePath(u"ores/pack.json"_s), {{u"id"_s, u"ores"_s}, {u"version"_s, u"1"_s}});
+        QcTestFiles::writeJson(dir.filePath(u"ores/pack.json"_s), {{u"id"_s, u"ores"_s}, {u"version"_s, u"1"_s}});
         for (int i = 0; i < 20; ++i) {
-            writeJson(dir.filePath(u"ores/ores/o%1.json"_s.arg(i)),
+            QcTestFiles::writeJson(dir.filePath(u"ores/ores/o%1.json"_s.arg(i)),
                       {{u"name"_s, u"o%1"_s.arg(i)}, {u"block"_s, u"qtcraft:stone"_s}, {u"replaces"_s, u"qtcraft:dirt"_s},
                        {u"veinsPerChunk"_s, 64}, {u"veinSize"_s, 16}});
         }
@@ -365,10 +350,10 @@ private slots:
         QVERIFY(std::ranges::none_of(loaded->content->worldgen().ores(), [](const QcOreDefinition &ore) { return ore.name.startsWith(u"ores:"_s); }));
 
         // Pools: the base game's two attempts plus 7 × 8 fit 64 per chunk, one more mod does not.
-        writeJson(dir.filePath(u"pools/pack.json"_s), {{u"id"_s, u"pools"_s}, {u"version"_s, u"1"_s}});
-        writeJson(dir.filePath(u"more/pack.json"_s), {{u"id"_s, u"more"_s}, {u"version"_s, u"1"_s}, {u"dependencies"_s, QJsonArray{u"pools"_s}}});
+        QcTestFiles::writeJson(dir.filePath(u"pools/pack.json"_s), {{u"id"_s, u"pools"_s}, {u"version"_s, u"1"_s}});
+        QcTestFiles::writeJson(dir.filePath(u"more/pack.json"_s), {{u"id"_s, u"more"_s}, {u"version"_s, u"1"_s}, {u"dependencies"_s, QJsonArray{u"pools"_s}}});
         for (int i = 0; i < 8; ++i) {
-            writeJson(dir.filePath(i < 7 ? u"pools/features/p%1.json"_s.arg(i) : u"more/features/p%1.json"_s.arg(i)),
+            QcTestFiles::writeJson(dir.filePath(i < 7 ? u"pools/features/p%1.json"_s.arg(i) : u"more/features/p%1.json"_s.arg(i)),
                       {{u"name"_s, u"p%1"_s.arg(i)}, {u"type"_s, u"pool"_s}, {u"block"_s, u"qtcraft:lava"_s}, {u"attempts"_s, 8}});
         }
         const QcModLoader::Loaded pools = QcModLoader::load(dir.path());
@@ -389,15 +374,15 @@ private slots:
             }
             return entries;
         };
-        writeJson(dir.filePath(u"a0/pack.json"_s), {{u"id"_s, u"a0"_s}, {u"version"_s, u"1"_s}});
-        writeJson(dir.filePath(u"a0/lang/en.json"_s), words(0, 40000));
-        writeJson(dir.filePath(u"a1/pack.json"_s), {{u"id"_s, u"a1"_s}, {u"version"_s, u"1"_s}});
-        writeJson(dir.filePath(u"a1/lang/en.json"_s), words(40000, 30000));
+        QcTestFiles::writeJson(dir.filePath(u"a0/pack.json"_s), {{u"id"_s, u"a0"_s}, {u"version"_s, u"1"_s}});
+        QcTestFiles::writeJson(dir.filePath(u"a0/lang/en.json"_s), words(0, 40000));
+        QcTestFiles::writeJson(dir.filePath(u"a1/pack.json"_s), {{u"id"_s, u"a1"_s}, {u"version"_s, u"1"_s}});
+        QcTestFiles::writeJson(dir.filePath(u"a1/lang/en.json"_s), words(40000, 30000));
         for (const QString &id : {u"a2"_s, u"a3"_s}) {
-            writeJson(dir.filePath(id + u"/pack.json"_s), {{u"id"_s, id}, {u"version"_s, u"1"_s}});
-            writeJson(dir.filePath(id + u"/blocks/b.json"_s), {{u"name"_s, u"b"_s}, {u"textures"_s, QJsonObject{{u"all"_s, u"qtcraft:stone"_s}}}});
+            QcTestFiles::writeJson(dir.filePath(id + u"/pack.json"_s), {{u"id"_s, id}, {u"version"_s, u"1"_s}});
+            QcTestFiles::writeJson(dir.filePath(id + u"/blocks/b.json"_s), {{u"name"_s, u"b"_s}, {u"textures"_s, QJsonObject{{u"all"_s, u"qtcraft:stone"_s}}}});
         }
-        writeJson(dir.filePath(u"a4/pack.json"_s),
+        QcTestFiles::writeJson(dir.filePath(u"a4/pack.json"_s),
                   {{u"id"_s, u"a4"_s}, {u"version"_s, u"1"_s}, {u"dependencies"_s, QJsonArray{u"a1"_s}}});
 
         // A biome with too many feature placements is skipped like any broken definition.
@@ -405,7 +390,7 @@ private slots:
         for (int i = 0; i < 65; ++i) {
             placements.append(QJsonObject{{u"feature"_s, u"qtcraft:oak_tree"_s}, {u"density"_s, 0.0}});
         }
-        writeJson(dir.filePath(u"a2/biomes/crowded.json"_s), {{u"name"_s, u"crowded"_s},
+        QcTestFiles::writeJson(dir.filePath(u"a2/biomes/crowded.json"_s), {{u"name"_s, u"crowded"_s},
                    {u"surface"_s, u"qtcraft:grass_block"_s},
                    {u"subsurface"_s, u"qtcraft:dirt"_s},
                    {u"underwater"_s, u"qtcraft:sand"_s},
@@ -434,12 +419,12 @@ private slots:
         QTemporaryDir dir;
 
         // About 4 MB of whitespace around a tiny object: cheap to parse, expensive to read.
-        writeText(dir.filePath(u"padding.json"_s), "{\"k\":\"v\"}" + QByteArray(qsizetype{3900} * 1024, ' '));
+        QcTestFiles::writeFile(dir.filePath(u"padding.json"_s), "{\"k\":\"v\"}" + QByteArray(qsizetype{3900} * 1024, ' '));
         for (int m = 0; m < 5; ++m) {
             const QString mod = dir.filePath(u"f%1"_s.arg(m));
-            writeJson(mod + u"/pack.json"_s, {{u"id"_s, u"f%1"_s.arg(m)}, {u"version"_s, u"1"_s}});
+            QcTestFiles::writeJson(mod + u"/pack.json"_s, {{u"id"_s, u"f%1"_s.arg(m)}, {u"version"_s, u"1"_s}});
             // Too many ore blocks per chunk: refused after reading.
-            writeJson(mod + u"/ores/heavy.json"_s, {{u"name"_s, u"heavy"_s}, {u"block"_s, u"qtcraft:stone"_s},
+            QcTestFiles::writeJson(mod + u"/ores/heavy.json"_s, {{u"name"_s, u"heavy"_s}, {u"block"_s, u"qtcraft:stone"_s},
                                                     {u"replaces"_s, u"qtcraft:dirt"_s}, {u"veinsPerChunk"_s, 256},
                                                     {u"veinSize"_s, 64}});
             QDir().mkpath(mod + u"/lang"_s);
@@ -479,17 +464,17 @@ private slots:
         QVERIFY(baseGame.has_value());
         const int baseEntries = static_cast<int>(baseGame->registry->translations().count(u"en"_s));
 
-        writeJson(dir.filePath(u"b0/pack.json"_s), {{u"id"_s, u"b0"_s}, {u"version"_s, u"1"_s}});
-        writeJson(dir.filePath(u"b0/lang/en.json"_s), words(0, static_cast<int>(QcStreamLimits::maxDefinitions) - baseEntries - 500));
+        QcTestFiles::writeJson(dir.filePath(u"b0/pack.json"_s), {{u"id"_s, u"b0"_s}, {u"version"_s, u"1"_s}});
+        QcTestFiles::writeJson(dir.filePath(u"b0/lang/en.json"_s), words(0, static_cast<int>(QcStreamLimits::maxDefinitions) - baseEntries - 500));
         for (const QString &id : {u"b1"_s, u"b3"_s}) {
-            writeJson(dir.filePath(id + u"/pack.json"_s), {{u"id"_s, id}, {u"version"_s, u"1"_s}});
-            writeJson(dir.filePath(id + u"/lang/en.json"_s), words(id == u"b1"_s ? 70000 : 80000, 1000));
+            QcTestFiles::writeJson(dir.filePath(id + u"/pack.json"_s), {{u"id"_s, id}, {u"version"_s, u"1"_s}});
+            QcTestFiles::writeJson(dir.filePath(id + u"/lang/en.json"_s), words(id == u"b1"_s ? 70000 : 80000, 1000));
         }
         for (const QString &id : {u"b2"_s, u"b4"_s}) {
-            writeJson(dir.filePath(id + u"/pack.json"_s), {{u"id"_s, id}, {u"version"_s, u"1"_s}});
-            writeJson(dir.filePath(id + u"/lang/de.json"_s), words(0, 10));
+            QcTestFiles::writeJson(dir.filePath(id + u"/pack.json"_s), {{u"id"_s, id}, {u"version"_s, u"1"_s}});
+            QcTestFiles::writeJson(dir.filePath(id + u"/lang/de.json"_s), words(0, 10));
         }
-        writeJson(dir.filePath(u"b5/pack.json"_s),
+        QcTestFiles::writeJson(dir.filePath(u"b5/pack.json"_s),
                   {{u"id"_s, u"b5"_s}, {u"version"_s, u"1"_s}, {u"dependencies"_s, QJsonArray{u"b3"_s}}});
 
         const QcModLoader::Loaded loaded = QcModLoader::load(dir.path());
@@ -507,10 +492,10 @@ private slots:
 
         // Long block names: each block gets an item with its name again, which a check of the blocks
         // alone would miss.
-        writeJson(dir.filePath(u"long/pack.json"_s), {{u"id"_s, u"long"_s}, {u"version"_s, u"1"_s}});
+        QcTestFiles::writeJson(dir.filePath(u"long/pack.json"_s), {{u"id"_s, u"long"_s}, {u"version"_s, u"1"_s}});
         for (int i = 0; i < 700; ++i) {
             const QString name = u"b%1_"_s.arg(i) + QString(10000, u'x');
-            writeJson(dir.filePath(u"long/blocks/b%1.json"_s.arg(i)),
+            QcTestFiles::writeJson(dir.filePath(u"long/blocks/b%1.json"_s.arg(i)),
                       {{u"name"_s, name}, {u"textures"_s, QJsonObject{{u"all"_s, u"qtcraft:stone"_s}}}});
         }
 
@@ -530,7 +515,7 @@ private slots:
         QTemporaryDir dir;
         for (int m = 0; m < 66; ++m) {
             const QString id = u"m%1"_s.arg(m, 2, 10, QChar(u'0'));
-            writeJson(dir.filePath(id + u"/pack.json"_s), {{u"id"_s, id}, {u"version"_s, u"1"_s}});
+            QcTestFiles::writeJson(dir.filePath(id + u"/pack.json"_s), {{u"id"_s, id}, {u"version"_s, u"1"_s}});
         }
 
         const QcModLoader::Loaded loaded = QcModLoader::load(dir.path());
@@ -703,23 +688,23 @@ private slots:
     {
         QTemporaryDir dir;
         const QString mill = dir.filePath(u"mill"_s);
-        writeJson(mill + u"/pack.json"_s, {{u"id"_s, u"mill"_s}, {u"version"_s, u"1.0"_s}});
-        writeJson(mill + u"/blocks/millstone.json"_s,
+        QcTestFiles::writeJson(mill + u"/pack.json"_s, {{u"id"_s, u"mill"_s}, {u"version"_s, u"1.0"_s}});
+        QcTestFiles::writeJson(mill + u"/blocks/millstone.json"_s,
                   {{u"name"_s, u"millstone"_s},
                    {u"machine"_s, QJsonObject{{u"category"_s, u"milling"_s}, {u"speed"_s, 4.0}}},
                    {u"textures"_s, QJsonObject{{u"all"_s, u"qtcraft:stone"_s}}}});
-        writeJson(mill + u"/items/flour.json"_s, {{u"name"_s, u"flour"_s}, {u"texture"_s, u"qtcraft:sand"_s}});
-        writeJson(mill + u"/smelting/flour.json"_s,
+        QcTestFiles::writeJson(mill + u"/items/flour.json"_s, {{u"name"_s, u"flour"_s}, {u"texture"_s, u"qtcraft:sand"_s}});
+        QcTestFiles::writeJson(mill + u"/smelting/flour.json"_s,
                   {{u"name"_s, u"flour"_s}, {u"category"_s, u"milling"_s}, {u"input"_s, u"qtcraft:gravel"_s},
                    {u"result"_s, QJsonObject{{u"item"_s, u"flour"_s}, {u"count"_s, 2}}}, {u"seconds"_s, 2.0}});
 
         // A block that burns: its item inherits the fuel time.
-        writeJson(mill + u"/blocks/dry_bush.json"_s,
+        QcTestFiles::writeJson(mill + u"/blocks/dry_bush.json"_s,
                   {{u"name"_s, u"dry_bush"_s}, {u"fuelSeconds"_s, 1.0}, {u"textures"_s, QJsonObject{{u"all"_s, u"qtcraft:sand"_s}}}});
-        writeJson(mill + u"/smelting/broken.json"_s, {{u"name"_s, u"broken"_s}, {u"input"_s, u"qtcraft:sand"_s}});
+        QcTestFiles::writeJson(mill + u"/smelting/broken.json"_s, {{u"name"_s, u"broken"_s}, {u"input"_s, u"qtcraft:sand"_s}});
 
         // Raw iron already smelts in the base game; a second recipe under another name is never used.
-        writeJson(mill + u"/smelting/iron_flour.json"_s,
+        QcTestFiles::writeJson(mill + u"/smelting/iron_flour.json"_s,
                   {{u"name"_s, u"iron_flour"_s}, {u"input"_s, u"qtcraft:raw_iron"_s},
                    {u"result"_s, QJsonObject{{u"item"_s, u"flour"_s}}}});
         const QcModLoader::Loaded loaded = QcModLoader::load(dir.path());
@@ -770,35 +755,35 @@ private slots:
         QTemporaryDir dir;
         copyExampleMod(dir.filePath(u"rubies"_s));
         const QString tweak = dir.filePath(u"tweak"_s);
-        writeJson(tweak + u"/pack.json"_s,
+        QcTestFiles::writeJson(tweak + u"/pack.json"_s,
                   {{u"id"_s, u"tweak"_s}, {u"version"_s, u"0.2"_s}, {u"dependencies"_s, QJsonArray{u"rubies"_s}}});
 
         // Replaces a base block, overrides a mod item, renames a base item and brings one broken file.
         // A replacement is a complete definition; nothing is merged with the old one.
-        writeJson(tweak + u"/blocks/glass.json"_s, {{u"name"_s, u"qtcraft:glass"_s},
+        QcTestFiles::writeJson(tweak + u"/blocks/glass.json"_s, {{u"name"_s, u"qtcraft:glass"_s},
                                                     {u"render"_s, u"cutout"_s},
                                                     {u"hardness"_s, 9.0},
                                                     {u"textures"_s, QJsonObject{{u"all"_s, u"qtcraft:glass"_s}}}});
-        writeJson(tweak + u"/items/ruby.json"_s, {{u"name"_s, u"rubies:ruby"_s}, {u"maxStack"_s, 16}});
-        writeJson(tweak + u"/lang/en.json"_s, {{u"item.qtcraft.stick"_s, u"Twig"_s}});
-        writeText(tweak + u"/recipes/broken.json"_s, "{ not json");
-        writeJson(tweak + u"/blocks/odd_stem.json"_s,
+        QcTestFiles::writeJson(tweak + u"/items/ruby.json"_s, {{u"name"_s, u"rubies:ruby"_s}, {u"maxStack"_s, 16}});
+        QcTestFiles::writeJson(tweak + u"/lang/en.json"_s, {{u"item.qtcraft.stick"_s, u"Twig"_s}});
+        QcTestFiles::writeFile(tweak + u"/recipes/broken.json"_s, "{ not json");
+        QcTestFiles::writeJson(tweak + u"/blocks/odd_stem.json"_s,
                   {{u"name"_s, u"tweak:odd_stem"_s}, {u"shape"_s, u"cross"_s}, {u"tillsInto"_s, u"tweak:no_soil"_s},
                    {u"states"_s, QJsonObject{{u"age"_s, QJsonArray{u"0"_s, u"1"_s}}}},
                    {u"crop"_s, QJsonObject{{u"fruit"_s, u"tweak:no_fruit"_s}, {u"fruitGround"_s, QJsonArray{u"qtcraft:dirt"_s}}}},
                    {u"textures"_s, QJsonObject{{u"all"_s, u"qtcraft:dirt"_s}}}});
         const QJsonObject dirt{{u"all"_s, u"qtcraft:dirt"_s}};
-        writeJson(tweak + u"/blocks/lost_ember.json"_s, {{u"name"_s, u"tweak:lost_ember"_s}, {u"fireAbove"_s, u"tweak:no_fire"_s}, {u"textures"_s, dirt}});
-        writeJson(tweak + u"/blocks/cold_ember.json"_s, {{u"name"_s, u"tweak:cold_ember"_s}, {u"fireAbove"_s, u"qtcraft:dirt"_s}, {u"textures"_s, dirt}});
+        QcTestFiles::writeJson(tweak + u"/blocks/lost_ember.json"_s, {{u"name"_s, u"tweak:lost_ember"_s}, {u"fireAbove"_s, u"tweak:no_fire"_s}, {u"textures"_s, dirt}});
+        QcTestFiles::writeJson(tweak + u"/blocks/cold_ember.json"_s, {{u"name"_s, u"tweak:cold_ember"_s}, {u"fireAbove"_s, u"qtcraft:dirt"_s}, {u"textures"_s, dirt}});
         const QJsonObject boarPart{{u"from"_s, QJsonArray{-0.3, 0.0, -0.3}}, {u"to"_s, QJsonArray{0.3, 0.6, 0.3}}, {u"texture"_s, u"qtcraft:pig_skin"_s}};
-        writeJson(tweak + u"/mobs/boar.json"_s, {{u"name"_s, u"tweak:boar"_s},
+        QcTestFiles::writeJson(tweak + u"/mobs/boar.json"_s, {{u"name"_s, u"tweak:boar"_s},
                                                  {u"model"_s, QJsonArray{boarPart}},
                                                  {u"drops"_s, QJsonArray{QJsonObject{{u"table"_s, u"tweak:no_loot"_s}}}},
                                                  {u"breeding"_s, QJsonObject{{u"food"_s, QJsonArray{u"tweak:acorn"_s}}}}});
-        writeJson(tweak + u"/mobs/eel.json"_s, {{u"name"_s, u"tweak:eel"_s},
+        QcTestFiles::writeJson(tweak + u"/mobs/eel.json"_s, {{u"name"_s, u"tweak:eel"_s},
                                                 {u"model"_s, QJsonArray{boarPart}},
                                                 {u"aquatic"_s, QJsonObject{{u"ink"_s, u"tweak:no_ink"_s}, {u"cap"_s, u"large"_s}}}});
-        writeJson(tweak + u"/recipes/ghost.json"_s,
+        QcTestFiles::writeJson(tweak + u"/recipes/ghost.json"_s,
                   {{u"name"_s, u"ghost"_s}, {u"type"_s, u"shapeless"_s}, {u"ingredients"_s, QJsonArray{u"nothing"_s}},
                    {u"result"_s, QJsonObject{{u"item"_s, u"qtcraft:stick"_s}}}});
         const QcModLoader::Loaded loaded = QcModLoader::load(dir.path());

@@ -31,5 +31,6 @@
     "itemTexture": "blue_stained_glass",
     "textures": {
         "all": "blue_stained_glass"
-    }
+    },
+    "silkTouch": true
 }

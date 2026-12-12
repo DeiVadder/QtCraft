@@ -47,7 +47,8 @@ struct Upkeep
     idleTicks + 1. The creature leaves the world in the void (decision E-288), beyond
     QcMobManager::despawnDistance from every player, or as a night creature in daylight; it may
     leave once idle for longer than idleTicks, unless it guards a zone. Nobody is far away while
-    nobody plays (decision E-353). */
+    nobody plays (decision E-353). One that is not kept leaves at the end of its kind's
+    QcMobDefinition::lifeSeconds (decision E-1213). */
 Upkeep upkeepOf(const QcCreature &mob, const QcMobDefinition &definition, const QList<QcMobManager::PlayerView> &players, bool night);
 
 /*! Moves \a mob, a walker of the kind \a definition whose body overlaps blocks of \a world, to the

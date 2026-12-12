@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "common/core/QcAabb.h"
-#include "common/core/QcVec3.h"
+#include "common/geometry/QcAabb.h"
+#include "common/geometry/QcVec3.h"
 #include "server/signal/QcPistonPlanner.h"
 
 #include <QHash>
@@ -18,13 +18,13 @@ class QcServerState;
 
 /*! \brief Carries out piston plans (decision E-337).
 
-    Blocks move in the world at once, nearest last, each with its chest or furnace contents: the
-    contents are re-keyed to the new cell before the block is set there, so nothing is dropped,
-    copied or lost, also across chunk borders and in a save made in the middle of a move. Bodies
-    in the cells the blocks and the head move into (every body of the entity register QcEntities:
-    players, creatures, items, falling blocks, armour stands) are pushed out along the piston's
-    direction by the server; players get their new position like any other server correction. The
-    clients see the blocks slide (QcMovingBlocks). */
+    Blocks move in the world at once, nearest last when pushed and first when pulled, each with
+    its chest or furnace contents: the contents are re-keyed to the new cell before the block is
+    set there, so nothing is dropped, copied or lost, also across chunk borders and in a save made
+    in the middle of a move. Bodies in the cells the blocks and the head move into (every body of
+    the entity register QcEntities: players, creatures, items, falling blocks, armour stands) are
+    pushed out along the direction of the move by the server; players get their new position like
+    any other server correction. The clients see the blocks slide (QcMovingBlocks). */
 class QcPistonMover
 {
 public:
@@ -47,6 +47,9 @@ public:
 private:
     void extend(const QcPistonPlan &plan);
     void retract(const QcPistonPlan &plan);
+    // Breaks what is in the way of a sticky piston's pull and moves its blocks one cell back,
+    // nearest first; bodies in the cells they move into are pushed along (decision E-1303).
+    void pull(const QcPistonPlan &plan);
     // Moves the block at `from` with its contents to `to`; the clients get it after the slide.
     void moveBlock(QcBlockPos from, QcBlockPos to, QcBlockId block);
     // The clients see `block` slide from `from` into `to` and get it there when the slide ends

@@ -6,7 +6,7 @@
 #include "clientcore/input/QcVirtualGamepadSource.h"
 #include "clientcore/session/QcClientSession.h"
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcInventory.h"
+#include "common/inventory/QcInventory.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/core/QcServerConfig.h"
 #include "server/storage/QcPlayerStorage.h"

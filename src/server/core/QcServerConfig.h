@@ -7,9 +7,11 @@
 #include "common/protocol/QcLoginMessages.h"
 #include "common/protocol/QcLoginSettings.h"
 #include "common/world/QcGeneratorVersion.h"
+#include "common/world/QcWorldInfo.h"
 #include "server/core/QcServerLimits.h"
 
 #include <QJsonObject>
+#include <QMap>
 #include <QString>
 #include <QStringList>
 
@@ -35,6 +37,11 @@ struct QcServerConfig
     /*! The version of the world generator (decision E-922, QcWorldInfo::generatorVersion); a
         saved world must have been made with it, a new one keeps it. */
     int generatorVersion = QcGeneratorVersion::current;
+    /*! The generator versions a new world gives its other dimensions by name, each of the series
+        of its dimension's generator (a camera flight's frozen nether version, decision E-1335);
+        a dimension without one gets the current version of its series. A saved world keeps its
+        own. */
+    QMap<QString, int> dimensionGeneratorVersions;
     /*! The dimension a new world starts in (decision E-1110, QcWorldInfo::startDimension); empty
         for the overworld. A saved world keeps the one it was created with. */
     QString startDimension;
@@ -108,5 +115,20 @@ struct QcServerConfig
         password = login.password;
         maxPlayers = login.maxPlayers;
         contentPacks = login.contentPacks;
+    }
+
+    /*! Returns \a base for the world \a info saved in \a directory: its name, seed, generator with
+        its options and version, world options and directory. The rest stays as in \a base (the
+        start dimension and the other dimensions' generator versions too). */
+    [[nodiscard]] static QcServerConfig withWorld(QcServerConfig base, const QcWorldInfo &info, const QString &directory)
+    {
+        base.worldName = info.name;
+        base.seed = info.seed;
+        base.generator = info.generator;
+        base.generatorOptions = info.generatorOptions;
+        base.worldOptions = info.worldOptions;
+        base.generatorVersion = info.generatorVersion;
+        base.worldDirectory = directory;
+        return base;
     }
 };

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "app/models/QcInventoryModel.h"
-#include "clientcore/session/QcClientMachineScreen.h"
+#include "clientcore/screens/QcClientMachineScreen.h"
 #include "common/content/registry/QcContentRegistry.h"
 #include "common/protocol/QcProtocol.h"
 #include "fixtures/QcTestUtil.h"

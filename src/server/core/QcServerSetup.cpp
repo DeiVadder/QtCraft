@@ -4,7 +4,7 @@
 #include "server/core/QcServerSetup.h"
 
 #include "common/blockrules/QcRails.h"
-#include "common/gameplay/QcAnvil.h"
+#include "common/enchanting/QcAnvil.h"
 #include "common/gameplay/QcBeacon.h"
 #include "common/physics/QcPhysics.h"
 #include "server/animals/QcMobFamilies.h"
@@ -16,7 +16,7 @@
 #include "server/hanging/QcHangingRules.h"
 #include "server/hanging/QcServerHanging.h"
 #include "server/maps/QcMapSurvey.h"
-#include "server/minecarts/QcMinecartMotion.h"
+#include "server/vehicles/QcMinecartMotion.h"
 
 
 #include <algorithm>
@@ -35,6 +35,11 @@ QList<QcItemStack> stacksOf(const QcServerState &state, const QList<QcStructureD
 {
     QList<QcItemStack> stacks;
     for (const QcStructureDefinition::Stack &item : items) {
+        // Air keeps its slot empty (the ingredient and fuel of a ship's brewing stand).
+        if (item.item == u"qtcraft:air"_s) {
+            stacks.append(QcItemStack{});
+            continue;
+        }
         const std::optional<QcItemId> id = state.content().itemId(item.item);
         if (!id) {
             qCWarning(lcServer) << "World setup: unknown item" << item.item;
@@ -54,7 +59,7 @@ QList<QcItemStack> stacksOf(const QcServerState &state, const QList<QcStructureD
 
 // A chest gets the stacks in its slots, a machine as input, fuel and output, a beacon its effects, a campfire one item per
 // place to cook (decision E-772).
-void fill(QcServerState &state, const QcWorldSetup::Contents &contents)
+void fillContents(QcServerState &state, const QcWorldSetup::Contents &contents)
 {
     const QcBlockId block = blockAt(state, contents.at);
     // A beacon takes the primary and secondary effect (decision E-1142).
@@ -117,6 +122,7 @@ void write(QcServerState &state, const QcWorldSetup::Sign &sign)
     const QcSignDefinition &definition = state.content().block(block).sign;
     state.world().signs().set(sign.at, QcSignText::cleaned(lines, definition.lines, definition.lineLength));
     state.world().signs().setColor(sign.at, sign.color);
+    state.world().signs().setGlowing(sign.at, sign.glowing);
 }
 
 // An armour stand of a structure; properties that do not apply are reported and left out.
@@ -368,7 +374,7 @@ void applyContents(QcServerState &state, QcBlockUpdateQueue &updates, const QcWo
     }
     for (const QcWorldSetup::Contents &contents : setup.contents) {
         if (!fillCart(state, contents)) {
-            fill(state, contents);
+            fillContents(state, contents);
         }
     }
     for (const QcBlockPos &pos : setup.growing) {
@@ -389,6 +395,16 @@ void applyContents(QcServerState &state, QcBlockUpdateQueue &updates, const QcWo
         state.circuits().wake(state.world(), pos);
     }
     updates.setCommandMode(false);
+}
+
+void fill(QcServerState &state, const QcWorldSetup::Contents &contents)
+{
+    fillContents(state, contents);
+}
+
+void hang(QcServerState &state, const QcWorldSetup::Hanging &hanging)
+{
+    placeHanging(state, hanging, std::nullopt);
 }
 
 } // namespace QcServerSetup

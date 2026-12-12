@@ -1,0 +1,49 @@
+{
+    "name": "spruce_grove",
+    "icon": "spruce_sapling",
+    "mapColour": "#5c7d76",
+    "firstVersion": 4,
+    "temperature": 0.18,
+    "humidity": 0.68,
+    "ruggedness": 0.82,
+    "baseHeight": 110,
+    "heightVariation": 16,
+    "ridges": 0.2,
+    "surface": "grass_block",
+    "subsurface": "dirt",
+    "underwater": "gravel",
+    "beach": "gravel",
+    "steep": "stone",
+    "steepSlope": 3,
+    "surfacePatches": [
+        {
+            "block": "powder_snow",
+            "share": 0.08
+        }
+    ],
+    "patchScale": 6,
+    "patchDepth": 2,
+    "frozenWater": "ice",
+    "riverBiome": "frozen_river",
+    "features": [
+        {
+            "feature": "spruce_tree",
+            "density": 0.039
+        },
+        {
+            "feature": "snow_layer",
+            "density": 1.0
+        }
+    ],
+    "vegetation": {
+        "grass": {
+            "density": 0.0,
+            "plants": [
+                {
+                    "block": "tall_grass",
+                    "weight": 1
+                }
+            ]
+        }
+    }
+}

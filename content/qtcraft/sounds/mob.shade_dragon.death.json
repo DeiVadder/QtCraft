@@ -1,0 +1,29 @@
+{
+    "name": "mob.shade_dragon.death",
+    "volume": 1.0,
+    "variants": 1,
+    "pitchVariation": 0.08,
+    "range": 128,
+    "layers": [
+        {
+            "wave": "saw",
+            "duration": 4.0,
+            "frequency": 120,
+            "endFrequency": 30,
+            "attack": 0.2,
+            "curve": 0.7,
+            "tremoloRate": 6,
+            "tremoloDepth": 0.5,
+            "lowpass": 900,
+            "gain": 0.5
+        },
+        {
+            "wave": "noise",
+            "duration": 4.0,
+            "attack": 0.4,
+            "curve": 0.8,
+            "bandpass": 300,
+            "gain": 0.3
+        }
+    ]
+}

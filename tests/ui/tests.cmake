@@ -316,18 +316,19 @@ add_test(NAME app_offscreen_pad_lazy_advancements
     COMMAND ${CMAKE_COMMAND}
         "-DCOMMAND=$<TARGET_FILE:qtcraft>;--play;--world-type;flat;--view-distance;2;--no-audio;--overlay;@1000 press:J;--overlay;@1500 pad:dpadRight;--overlay;@2000 press:J;--overlay;@2500 press:J;--overlay;@3000 pad:dpadRight"
         -DEXPECTED_EXIT_CODE=0
-        "-DEXPECTED_ERROR=AdvancementsScreen[^\n]* made in.*padFocus: advancement_qtcraft_mountain_top[^\n]*\n.*AdvancementsScreen[^\n]* made in.*padFocus: advancement_qtcraft_mountain_top"
+        "-DEXPECTED_ERROR=AdvancementsScreen[^\n]* made in.*padFocus: advancement_qtcraft_crafting_table[^\n]*\n.*AdvancementsScreen[^\n]* made in.*padFocus: advancement_qtcraft_crafting_table"
         -DEXPECTED_FILE=${CMAKE_CURRENT_BINARY_DIR}/offscreen-pad-lazy_advancements.png
         "-DFORBIDDEN_ERROR=${pad_qml_errors}"
         -P ${CMAKE_CURRENT_SOURCE_DIR}/expect_exit_code.cmake)
 # The advancement tree (decision E-924): the pad walks along the tree, right to the nearest child,
-# down in the column, left back to the parent. The steps run one after another (QcScriptedPad), no
-# wall clock; the first press only shows the focus.
+# down in the column, left back to the parent; the right shoulder switches to the next tab (The
+# Nether, decision E-1588) with the focus on its root, the left one back. The steps run one after
+# another (QcScriptedPad), no wall clock; the first press only shows the focus.
 add_test(NAME app_offscreen_pad_advancements
     COMMAND ${CMAKE_COMMAND}
-        "-DCOMMAND=$<TARGET_FILE:qtcraft>;--play;--world-type;flat;--view-distance;2;--no-audio;--overlay;advancements;--overlay;@0 pad:dpadRight;--overlay;@0 pad:dpadRight;--overlay;@0 pad:dpadDown;--overlay;@0 pad:dpadLeft"
+        "-DCOMMAND=$<TARGET_FILE:qtcraft>;--play;--world-type;flat;--view-distance;2;--no-audio;--overlay;advancements;--overlay;@0 pad:dpadRight;--overlay;@0 pad:dpadRight;--overlay;@0 pad:dpadDown;--overlay;@0 pad:dpadLeft;--overlay;@0 pad:rightShoulder;--overlay;@0 pad:leftShoulder"
         -DEXPECTED_EXIT_CODE=0
-        "-DEXPECTED_ERROR=padFocus: advancement_qtcraft_adventure[^\n]*\n.*padFocus: advancement_qtcraft_mountain_top[^\n]*\n.*padFocus: advancement_qtcraft_village[^\n]*\n.*padFocus: advancement_qtcraft_adventure"
+        "-DEXPECTED_ERROR=padFocus: advancement_qtcraft_adventure[^\n]*\n.*padFocus: advancement_qtcraft_crafting_table[^\n]*\n.*padFocus: advancement_qtcraft_mountain_top[^\n]*\n.*padFocus: advancement_qtcraft_adventure[^\n]*\n.*padFocus: advancement_qtcraft_enter_nether[^\n]*\n.*padFocus: advancement_qtcraft_adventure"
         -DEXPECTED_FILE=${CMAKE_CURRENT_BINARY_DIR}/offscreen-pad-advancements.png
         "-DFORBIDDEN_ERROR=${pad_qml_errors}"
         -P ${CMAKE_CURRENT_SOURCE_DIR}/expect_exit_code.cmake)
@@ -448,6 +449,59 @@ if(NOT QC_SANITIZERS AND NOT WIN32)
     set_tests_properties(app_offscreen_admin_layout PROPERTIES TIMEOUT 750 COST 60
         REQUIRED_FILES "${CMAKE_CURRENT_SOURCE_DIR}/ui/test_admin_layout.sh")
 endif()
+# Camera flights (decision E-1295): an unknown track ends the run like a wrong option, and a held
+# moment of the base game's tour draws the own figure from behind without a shown window.
+add_test(NAME app_flight_unknown_track_fails
+    COMMAND ${CMAKE_COMMAND}
+        "-DCOMMAND=$<TARGET_FILE:qtcraft>;--flight;nowhere;--screen;builtin;--background;--no-audio"
+        -DEXPECTED_EXIT_CODE=1
+        "-DEXPECTED_ERROR=There is no camera flight 'nowhere'"
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/expect_exit_code.cmake)
+set_tests_properties(app_flight_unknown_track_fails PROPERTIES TIMEOUT 60
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QTCRAFT_DATA_DIR=${CMAKE_BINARY_DIR}/test-data/app_flight_unknown_track_fails;QTCRAFT_SCREENSHOT=${CMAKE_CURRENT_BINARY_DIR}/flight-refused.png")
+# A moment that is no number is refused before any world starts.
+add_test(NAME app_flight_nan_moment_fails
+    COMMAND ${CMAKE_COMMAND}
+        "-DCOMMAND=$<TARGET_FILE:qtcraft>;--flight;overworld_tour;--flight-at;nan;--screen;builtin;--background;--no-audio"
+        -DEXPECTED_EXIT_CODE=1
+        "-DEXPECTED_ERROR=--flight-at needs seconds from 0 to"
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/expect_exit_code.cmake)
+set_tests_properties(app_flight_nan_moment_fails PROPERTIES TIMEOUT 60
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QTCRAFT_DATA_DIR=${CMAKE_BINARY_DIR}/test-data/app_flight_nan_moment_fails;QTCRAFT_SCREENSHOT=${CMAKE_CURRENT_BINARY_DIR}/flight-nan.png")
+add_test(NAME app_offscreen_flight_screenshot
+    COMMAND ${CMAKE_COMMAND}
+        "-DCOMMAND=$<TARGET_FILE:qtcraft>;--flight;overworld_tour;--flight-at;30;--camera;behind;--view-distance;3;--no-audio"
+        -DEXPECTED_EXIT_CODE=0
+        "-DEXPECTED_ERROR=Flight qtcraft:overworld_tour started at tick [0-9]+, 30 s into the track"
+        -DEXPECTED_FILE=${CMAKE_CURRENT_BINARY_DIR}/offscreen-flight.png
+        -DEXPECTED_MIN_SIZE=200000
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/expect_exit_code.cmake)
+set_tests_properties(app_offscreen_flight_screenshot PROPERTIES TIMEOUT 180
+    ENVIRONMENT "QTCRAFT_OFFSCREEN=1;QTCRAFT_DATA_DIR=${CMAKE_BINARY_DIR}/test-data/app_offscreen_flight_screenshot;QTCRAFT_SCREENSHOT=${CMAKE_CURRENT_BINARY_DIR}/offscreen-flight.png;QTCRAFT_SCREENSHOT_FRAMES=30")
+# The game's benchmark (decision E-1314): a short run of the base game's tour without a shown
+# window saves its result in the data folder and writes it to the file asked for; an unknown track
+# ends the run like a wrong option.
+add_test(NAME app_offscreen_benchmark
+    COMMAND ${CMAKE_COMMAND}
+        "-DCOMMAND=$<TARGET_FILE:qtcraft>;--benchmark;overworld_tour;--benchmark-seconds;3;--view-distance;3;--benchmark-result;${CMAKE_CURRENT_BINARY_DIR}/offscreen-benchmark.json;--no-audio"
+        -DEXPECTED_EXIT_CODE=0
+        "-DEXPECTED_ERROR=Benchmark qtcraft:overworld_tour: [0-9]+ frames in [0-9.]+ s, mean [0-9.]+ FPS, 1 % low [0-9.]+ FPS, p99 [0-9.]+ ms; saved as .*Benchmark result written to"
+        -DEXPECTED_FILE=${CMAKE_CURRENT_BINARY_DIR}/offscreen-benchmark.json
+        -DEXPECTED_MIN_SIZE=2000
+        -DCLEAN_DIR=${CMAKE_BINARY_DIR}/test-data/app_offscreen_benchmark/benchmarks
+        -DEXPECTED_GLOB=${CMAKE_BINARY_DIR}/test-data/app_offscreen_benchmark/benchmarks/*.json
+        -DEXPECTED_GLOB_COUNT=1
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/expect_exit_code.cmake)
+set_tests_properties(app_offscreen_benchmark PROPERTIES TIMEOUT 180
+    ENVIRONMENT "QTCRAFT_OFFSCREEN=1;QTCRAFT_DATA_DIR=${CMAKE_BINARY_DIR}/test-data/app_offscreen_benchmark")
+add_test(NAME app_benchmark_unknown_track_fails
+    COMMAND ${CMAKE_COMMAND}
+        "-DCOMMAND=$<TARGET_FILE:qtcraft>;--benchmark;nowhere;--language;en;--screen;builtin;--background;--no-audio"
+        -DEXPECTED_EXIT_CODE=1
+        "-DEXPECTED_ERROR=There is no camera flight 'nowhere'"
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/expect_exit_code.cmake)
+set_tests_properties(app_benchmark_unknown_track_fails PROPERTIES TIMEOUT 60
+    ENVIRONMENT "QTCRAFT_OFFSCREEN=1;QTCRAFT_DATA_DIR=${CMAKE_BINARY_DIR}/test-data/app_benchmark_unknown_track_fails")
 # qtcraft is a GUI program on Windows (WIN32_EXECUTABLE): without a console, Qt sends its messages to
 # the debugger (OutputDebugString) instead of standard error, and the checks above would see none.
 if(WIN32)

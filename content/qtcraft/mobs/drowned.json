@@ -52,11 +52,19 @@
     "drops": [
         {
             "item": "rotten_flesh",
-            "count": 1
+            "count": 0,
+            "maxCount": 2,
+            "looting": {
+                "rounded": 1
+            }
         },
         {
             "item": "copper_ingot",
-            "chance": 0.11
+            "chance": 0.11,
+            "byPlayer": true,
+            "looting": {
+                "chancePerLevel": 0.02
+            }
         }
     ],
     "experience": 5

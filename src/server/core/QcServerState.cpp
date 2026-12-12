@@ -11,6 +11,15 @@
 
 using namespace Qt::StringLiterals;
 
+void QcServerState::sendToViewers(const QcServerDimension::Clients &clients, QcChunkPos chunk, const QcMessage &message)
+{
+    for (QcServerClient *client : clients) {
+        if (client->state == QcServerClient::State::Playing && client->view.sentChunks.contains(chunk)) {
+            client->connection->send(message);
+        }
+    }
+}
+
 namespace {
 
 // The limits of what a dimension keeps itself: block entities, fires, villages, circuits, entities.

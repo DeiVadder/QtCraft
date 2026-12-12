@@ -1,0 +1,14 @@
+{
+    "name": "cherry_boat",
+    "type": "shaped",
+    "pattern": [
+        "# #",
+        "###"
+    ],
+    "key": {
+        "#": "cherry_planks"
+    },
+    "result": {
+        "item": "cherry_boat"
+    }
+}

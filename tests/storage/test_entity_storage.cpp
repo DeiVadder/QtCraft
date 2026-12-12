@@ -1,14 +1,15 @@
 // SPDX-FileCopyrightText: 2026 the QtCraft authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-#include "common/content/loader/QcBaseContent.h"
+#include "common/content/registry/QcBaseContent.h"
 #include "fixtures/QcStoredWorld.h"
+#include "fixtures/QcTestFiles.h"
 #include "fixtures/QcTestUtil.h"
 #include "server/core/QcServer.h"
-#include "server/storage/QcComponentFrames.h"
-#include "server/storage/QcEntityCodec.h"
+#include "server/records/QcComponentFrames.h"
+#include "server/records/QcEntityCodec.h"
+#include "server/records/QcVillagerCodec.h"
 #include "server/storage/QcSaveFile.h"
-#include "server/storage/QcVillagerCodec.h"
 #include "server/storage/QcWorldStorage.h"
 #include "worldgen/generators/QcTestTerrainGenerator.h"
 #include "worlds/QcWorldLibrary.h"
@@ -40,19 +41,6 @@ std::shared_ptr<const QcContentRegistry> contentWithMod()
     }
     content->registerMob(beetle);
     return content;
-}
-
-bool copyTree(const QString &from, const QString &to)
-{
-    QDirIterator files(from, QDir::Files, QDirIterator::Subdirectories);
-    while (files.hasNext()) {
-        const QString source = files.next();
-        const QString target = QDir(to).filePath(QDir(from).relativeFilePath(source));
-        if (!QDir().mkpath(QFileInfo(target).path()) || !QFile::copy(source, target)) {
-            return false;
-        }
-    }
-    return true;
 }
 
 // Every file below `directory` with its bytes, to prove nothing changed.
@@ -465,8 +453,8 @@ private slots:
         villager.style = u"qtcraft:plains"_s;
         QByteArray first = payloadOf([&villager](QDataStream &out) { QcVillagerCodec::write(out, villager); });
         // Version 1 ends before the offers (their count, the restock time and count) and the time it
-        // last slept (version 3).
-        first.chop(4 + 8 + 4 + 8);
+        // last slept (version 3) and the offer generation (version 4).
+        first.chop(4 + 8 + 4 + 8 + 4);
         const quint16 villagerId = static_cast<quint16>(QcEntityCodec::Component::Villager);
         const QByteArray blob = creatureBlob(u"qtcraft:villager"_s, 12, {{villagerId, 1, first, {}}}, 1);
 
@@ -582,7 +570,7 @@ private slots:
         // E-356), and the world list shows it as too old.
         QTemporaryDir root;
         const QString directory = root.filePath(u"Old"_s);
-        QVERIFY(copyTree(QStringLiteral(QTCRAFT_OLD_WORLD), directory));
+        QVERIFY(QcTestFiles::copyDirectory(QStringLiteral(QTCRAFT_OLD_WORLD), directory));
         const QStringList before = snapshot(directory);
 
         QcServerConfig config;

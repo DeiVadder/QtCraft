@@ -84,6 +84,10 @@
 # within the budget) and gets QC_BUILD_JOBS and QC_TEST_JOBS from it (an own value only lowers them).
 # QC_SLOT_TIMEOUT bounds the wait (seconds, default none). Without a reachable broker it goes on with
 # the lock files as before.
+# QC_BUILD_LIMIT bounds each build step (seconds, default 3600: a near-full debug rebuild after a change
+# to a widely included header takes more than 20 min with 4 jobs under load). A step that runs out of
+# time ends with its whole process group (cmake and ninja), and the tests of that preset are skipped.
+# QC_TEST_LIMIT bounds each ctest phase (seconds, default 3600; three times that under ASan or TSan).
 # Usage: scripts/verify.sh [--quick|--full|--tsan-concurrent] [--changed] [--defer-timing] [--tests <regex>] [--sanitizers asan|tsan]
 #                          [--all-tsan] [--full-analysis] [--release] [--dry-run] [--seed-green <commit>] [screenshot.png]
 # The smoke screenshot defaults to $TMPDIR/qtcraft-smoke-<checkout>.png: one name per worktree, so runs
@@ -352,9 +356,7 @@ step() {
 $(printf '%-24s %6ss' "$step_name" "$seconds")"
 }
 
-limited() {
-    perl -e 'alarm shift; exec @ARGV or die' "$@"
-}
+. "$PROJECT_DIR/scripts/qc-limited.sh"
 
 # Prints the ctest regex of the tests to run with --changed (empty: none); fails when the selection
 # cannot be made, and the caller then runs every test.
@@ -445,8 +447,22 @@ build_and_test() {
     quiet_pause "configure-$preset"
     step "configure-$preset" limited 300 cmake --preset "$preset"
     quiet_pause "build-$preset"
-    step "build-$preset" limited 1200 cmake --build --preset "$preset" $BUILD_JOBS_ARGS
-    step "test-$preset" run_tests "$preset"
+    step "build-$preset" limited "${QC_BUILD_LIMIT:-3600}" cmake --build --preset "$preset" $BUILD_JOBS_ARGS
+    if build_failed "$preset"; then
+        # Test binaries of a half-built tree may still be linked against the old shared libraries.
+        echo "== test-$preset: skipped, build-$preset failed"
+        failures="$failures test-$preset"
+    else
+        step "test-$preset" run_tests "$preset"
+    fi
+}
+
+# Whether the build step of preset $1 failed in this run (its tests and smoke runs are skipped then).
+build_failed() {
+    case " $failures " in
+    *" build-$1 "*) return 0 ;;
+    esac
+    return 1
 }
 
 # Source files changed against the base branch, committed or not, that still exist.
@@ -495,7 +511,7 @@ slot_broker_changed() {
         git diff --name-only "$BASE_BRANCH...HEAD"
         git diff --name-only HEAD
         git ls-files --others --exclude-standard scripts
-    } | grep -qE '^scripts/(qc-slot\.py|tests/test_qc_slot\.py|wait-quiet\.sh|quiet-lock\.sh|verify\.sh|bench-ab\.sh)$'
+    } | grep -qE '^scripts/(qc-slot\.py|qc_slot_platform\.py|tests/test_qc_slot\.py|wait-quiet\.sh|quiet-lock\.sh|verify\.sh|bench-ab\.sh)$'
 }
 if [ "$MODE" = full ] || slot_broker_changed; then
     step "check-slot-broker" python3 scripts/tests/test_qc_slot.py
@@ -514,7 +530,7 @@ else
         quiet_pause "configure-release"
         step "configure-release" limited 300 cmake --preset release
         quiet_pause "build-release"
-        step "build-release" limited 1200 cmake --build --preset release $BUILD_JOBS_ARGS
+        step "build-release" limited "${QC_BUILD_LIMIT:-3600}" cmake --build --preset release $BUILD_JOBS_ARGS
 
         quiet_pause "static-analysis"
         step "static-analysis" full_static_analysis
@@ -530,21 +546,26 @@ else
 
     # Smoke runs keep their settings and worlds in the build tree, never in the player's data.
     SMOKE_DATA="$PROJECT_DIR/build/smoke-data"
-    if [ "$SKIP_SHARED" -eq 0 ]; then
+    if [ "$SKIP_SHARED" -eq 0 ] && ! build_failed debug; then
         rm -f "$SCREENSHOT"
         # Window smoke runs open on the built-in display in the background (no focus, no captured mouse); all stay silent.
-        step "smoke-run" env $(shot_env) QTCRAFT_SCREEN="${QTCRAFT_SCREEN:-builtin}" QTCRAFT_BACKGROUND=1 QTCRAFT_DATA_DIR="$SMOKE_DATA" QTCRAFT_SCREENSHOT="$SCREENSHOT" QTCRAFT_SCREENSHOT_FRAMES=60 \
-            perl -e 'alarm shift; exec @ARGV or die' 120 build/debug/src/app/qtcraft.app/Contents/MacOS/qtcraft --play --seed 42 --look 45,-20 --no-audio
+        step "smoke-run" limited 120 env $(shot_env) QTCRAFT_SCREEN="${QTCRAFT_SCREEN:-builtin}" QTCRAFT_BACKGROUND=1 QTCRAFT_DATA_DIR="$SMOKE_DATA" QTCRAFT_SCREENSHOT="$SCREENSHOT" QTCRAFT_SCREENSHOT_FRAMES=60 \
+            build/debug/src/app/qtcraft.app/Contents/MacOS/qtcraft --play --seed 42 --look 45,-20 --no-audio
         step "smoke-screenshot" test -s "$SCREENSHOT"
     fi
 
     # The renderer and UI code only runs in the app, so it also gets a sanitizer smoke run.
     case " $SANITIZERS " in
     *" asan "*)
-        rm -f "$SCREENSHOT.asan.png"
-        step "smoke-run-asan" env $(shot_env) QTCRAFT_SCREEN="${QTCRAFT_SCREEN:-builtin}" QTCRAFT_BACKGROUND=1 QTCRAFT_DATA_DIR="$SMOKE_DATA" QTCRAFT_SCREENSHOT="$SCREENSHOT.asan.png" QTCRAFT_SCREENSHOT_FRAMES=60 \
-            perl -e 'alarm shift; exec @ARGV or die' 180 build/asan/src/app/qtcraft.app/Contents/MacOS/qtcraft --play --seed 42 --look 45,-20 --no-audio
-        step "smoke-screenshot-asan" test -s "$SCREENSHOT.asan.png"
+        if build_failed asan; then
+            echo "== smoke-run-asan: skipped, build-asan failed"
+            failures="$failures smoke-run-asan"
+        else
+            rm -f "$SCREENSHOT.asan.png"
+            step "smoke-run-asan" limited 180 env $(shot_env) QTCRAFT_SCREEN="${QTCRAFT_SCREEN:-builtin}" QTCRAFT_BACKGROUND=1 QTCRAFT_DATA_DIR="$SMOKE_DATA" QTCRAFT_SCREENSHOT="$SCREENSHOT.asan.png" QTCRAFT_SCREENSHOT_FRAMES=60 \
+                build/asan/src/app/qtcraft.app/Contents/MacOS/qtcraft --play --seed 42 --look 45,-20 --no-audio
+            step "smoke-screenshot-asan" test -s "$SCREENSHOT.asan.png"
+        fi
         ;;
     esac
 fi

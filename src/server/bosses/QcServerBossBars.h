@@ -12,7 +12,8 @@ struct QcCreature;
 struct QcServerClient;
 
 /*! \brief The boss bars (decision E-1127): a client sees the bar of every creature of its
-    dimension with a QcMobDefinition::bossBar within its QcBossBarDefinition::range (a showcase's
+    dimension with a QcMobDefinition::bossBar within its QcBossBarDefinition::range of it, or of
+    QcBossBarDefinition::around when set (a showcase's
     display, without a mind or confined to its pen, has none), told by QcMsg::BossBar when it
     comes, changes or goes; part of QcEntitySync. What a client was told is in
     QcServerClient::View::bossBars. */

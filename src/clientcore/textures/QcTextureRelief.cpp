@@ -3,10 +3,13 @@
 
 #include "clientcore/textures/QcTextureRelief.h"
 
-#include "clientcore/textures/QcTextureFungalPatterns.h"
-#include "clientcore/textures/QcTextureMasonryPatterns.h"
-#include "clientcore/textures/QcTextureRockPatterns.h"
-#include "clientcore/textures/QcTextureStonePatterns.h"
+#include "clientcore/texturepatterns/QcTextureEndPatterns.h"
+#include "clientcore/texturepatterns/QcTextureFinishPatterns.h"
+#include "clientcore/texturepatterns/QcTextureFungalPatterns.h"
+#include "clientcore/texturepatterns/QcTextureMasonryPatterns.h"
+#include "clientcore/texturepatterns/QcTextureMineralPatterns.h"
+#include "clientcore/texturepatterns/QcTextureRockPatterns.h"
+#include "clientcore/texturepatterns/QcTextureStonePatterns.h"
 
 #include <algorithm>
 #include <cmath>
@@ -26,7 +29,8 @@ constexpr double darkest = 0.6;
 
 Painter painterOf(QcTextureSpec::Pattern pattern)
 {
-    for (const std::span<const Entry> table : {qcRockSurfaces(), qcStoneSurfaces(), qcMasonrySurfaces(), qcFungalSurfaces()}) {
+    for (const std::span<const Entry> table :
+         {qcRockSurfaces(), qcStoneSurfaces(), qcMasonrySurfaces(), qcFungalSurfaces(), qcEndSurfaces(), qcMineralSurfaces(), qcFinishSurfaces()}) {
         const auto it = std::ranges::find(table, pattern, &Entry::pattern);
         if (it != table.end()) {
             return it->painter;
@@ -62,7 +66,9 @@ QColor colourAt(const QcTextureSpec &spec, Painter painter, QPoint pixel, int re
     const double slope = (here.height - beyond.height) / step;
     const double light = std::clamp(1.0 + lightStrength * slope, darkest, brightest);
     const double grain = 0.5 * spec.variation * QcTexturePaint::noise(spec.seed + 3, pixel.x(), pixel.y());
-    return QcTexturePaint::scaled(here.colour, light * (1.0 + grain));
+    // Relief patterns are opaque; only the amber of honey keeps the alpha its painter gives.
+    const int alpha = spec.pattern == QcTextureSpec::Pattern::AmberBubbles ? here.colour.alpha() : 255;
+    return QcTexturePaint::scaled(here.colour, light * (1.0 + grain), alpha);
 }
 
 } // namespace

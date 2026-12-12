@@ -20,5 +20,8 @@
             }
         ]
     },
-    "dispense": "equip"
+    "dispense": "equip",
+    "tags": [
+        "wards_off_frost"
+    ]
 }

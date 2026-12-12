@@ -9,5 +9,8 @@
     ],
     "minPower": 1,
     "powerPerLevel": 10,
-    "powerSpread": 50
+    "powerSpread": 50,
+    "tableItems": [
+        "digger"
+    ]
 }

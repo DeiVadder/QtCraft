@@ -1,0 +1,188 @@
+{
+    "name": "dripstone_station",
+    "showcase": {
+        "order": 129
+    },
+    "palette": {
+        ".": "air",
+        "R": "stone",
+        "D": "dripstone_block",
+        "W": "water",
+        "L": "lava",
+        "C": "cauldron[level=0]",
+        "1": "cauldron[level=1]",
+        "2": "cauldron[level=2]",
+        "3": "cauldron[level=3]",
+        "V": "lava_cauldron",
+        "H": "chest[facing=north]",
+        "a": "pointed_dripstone[tip_direction=up,thickness=base]",
+        "b": "pointed_dripstone[tip_direction=up,thickness=frustum]",
+        "m": "pointed_dripstone[tip_direction=up,thickness=tip_merge]",
+        "M": "pointed_dripstone[tip_direction=down,thickness=tip_merge]",
+        "B": "pointed_dripstone[tip_direction=down,thickness=frustum]",
+        "A": "pointed_dripstone[tip_direction=down,thickness=base]",
+        "f": "pointed_dripstone[tip_direction=down,thickness=frustum]",
+        "t": "pointed_dripstone[tip_direction=down,thickness=tip]"
+    },
+    "layers": [
+        [
+            "RRRRRRRRRRR",
+            "RRRRRRRRRRR",
+            "RRRRRRRRRRR",
+            "RRRRRRRRRRR",
+            "RRRRRRRRRRR",
+            "RRRRRRRRRRR",
+            "RRRRRRRRRRR"
+        ],
+        [
+            "...........",
+            "...........",
+            "R.........R",
+            "R.2...V.a.R",
+            "RC123.CV..R",
+            "...........",
+            ".....H....."
+        ],
+        [
+            "...........",
+            "...........",
+            "R.........R",
+            "R.......b.R",
+            "R.........R",
+            "...........",
+            "..........."
+        ],
+        [
+            "...........",
+            "...........",
+            "R.........R",
+            "R.......m.R",
+            "R.........R",
+            "...........",
+            "..........."
+        ],
+        [
+            "...........",
+            "...........",
+            "R.........R",
+            "R.......M.R",
+            "R.........R",
+            "...........",
+            "..........."
+        ],
+        [
+            "...........",
+            "...........",
+            "R.........R",
+            "R.t...t.B.R",
+            "R.........R",
+            "...........",
+            "..........."
+        ],
+        [
+            "...........",
+            "...........",
+            "R.........R",
+            "R.f...f.A.R",
+            "R.........R",
+            "...........",
+            "..........."
+        ],
+        [
+            "...........",
+            "...........",
+            "RRRRRRRRRRR",
+            "RRDRRRDRDRR",
+            "RRRRRRRRRRR",
+            "...........",
+            "..........."
+        ],
+        [
+            "...........",
+            "...........",
+            ".RRR.RRR...",
+            ".RWR.RLR...",
+            ".RRR.RRR...",
+            "...........",
+            "..........."
+        ],
+        [
+            "...........",
+            "...........",
+            "...........",
+            "...........",
+            "...........",
+            "...........",
+            "..........."
+        ]
+    ],
+    "contents": [
+        {
+            "at": [
+                5,
+                1,
+                6
+            ],
+            "items": [
+                {
+                    "item": "pointed_dripstone",
+                    "count": 16
+                },
+                {
+                    "item": "dripstone_block",
+                    "count": 8
+                },
+                {
+                    "item": "bucket",
+                    "count": 2
+                },
+                {
+                    "item": "water_bucket",
+                    "count": 1
+                },
+                {
+                    "item": "lava_bucket",
+                    "count": 1
+                },
+                {
+                    "item": "cauldron",
+                    "count": 2
+                }
+            ]
+        }
+    ],
+    "labels": [
+        {
+            "at": [
+                5.5,
+                10.2,
+                3.5
+            ],
+            "text": "structure.qtcraft.dripstone_station"
+        },
+        {
+            "at": [
+                3.0,
+                2.8,
+                4.8
+            ],
+            "text": "structure.qtcraft.dripstone_station.water"
+        },
+        {
+            "at": [
+                7.0,
+                2.8,
+                4.8
+            ],
+            "text": "structure.qtcraft.dripstone_station.lava"
+        },
+        {
+            "at": [
+                8.5,
+                2.8,
+                1.2
+            ],
+            "text": "structure.qtcraft.dripstone_station.column"
+        }
+    ]
+}

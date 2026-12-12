@@ -16,7 +16,7 @@ import QtCraft
 SlotScreen {
     id: screen
 
-    readonly property var beacon: game.beacon
+    readonly property var beacon: game.workstations.beacon
 
     title: qsTr("Beacon")
     handbookTarget: screen.beacon.handbookTarget

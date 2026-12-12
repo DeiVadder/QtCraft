@@ -4,7 +4,7 @@
 #pragma once
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcItemStack.h"
+#include "common/inventory/QcItemStack.h"
 #include "common/world/QcChunk.h"
 #include "server/signal/QcSignalSchedule.h"
 
@@ -173,8 +173,12 @@ public:
     /*! Returns the limits of the tables. */
     const Limits &limits() const { return m_limits; }
 
-    /*! Returns the number of container slots the block data gives \a block (0: no container). */
+    /*! Returns the number of container slots the block data gives \a block (0: no container).
+        A personal container (isPersonal()) has none here: its slots belong to the players. */
     int containerSlots(QcBlockId block) const;
+    /*! Returns whether \a block is a personal container (the shade chest, decision E-1220): it
+        opens onto the slots of the player who uses it and keeps no block entity. */
+    bool isPersonal(QcBlockId block) const;
     /*! Returns the machine the block data gives \a block, or null when it is none. */
     const QcMachineDefinition *machineOf(QcBlockId block) const;
     /*! Returns whether the block data marks \a block as a sapling. */
@@ -265,10 +269,6 @@ public:
     void removeSapling(QcBlockPos pos);
     /*! Returns all growing saplings in the order they were planted. */
     QList<Sapling> saplingsInOrder() const;
-    /*! Returns the orders of all growing saplings, in planting order. */
-    QList<quint64> saplingOrders() const;
-    /*! Returns the sapling with \a order (null once it is gone; valid until it is removed). */
-    Sapling *saplingByOrder(quint64 order);
     /*! Returns the number of growing saplings. */
     qsizetype saplingCount() const { return static_cast<qsizetype>(m_saplings.size()); }
     /*! Takes \a sapling from a save with its order (also beyond the limit). Returns \c false
@@ -361,9 +361,9 @@ private:
     template<typename Entry>
     bool relocateEntry(QHash<QcBlockPos, Entry> QcBlockEntities::*table, QList<QcBlockPos> ChunkIndex::*positions, QcBlockPos from,
                        QcBlockPos to);
-    void removeContainer(QcBlockPos pos);
-    void removeMachine(QcBlockPos pos);
-    void removeMemory(QcBlockPos pos);
+    // Removes the entry of `table` at `pos` with its place in the chunk index.
+    template<typename Entry>
+    void removeEntry(QHash<QcBlockPos, Entry> QcBlockEntities::*table, QList<QcBlockPos> ChunkIndex::*positions, QcBlockPos pos);
     // The missing containers and machines of the blocks of one section of a chunk.
     void ensureSection(const QcChunk &chunk, int sectionIndex);
     void placedContainer(QcBlockPos pos, QcBlockId before, QcBlockId after);

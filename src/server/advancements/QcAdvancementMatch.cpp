@@ -4,7 +4,7 @@
 #include "server/advancements/QcAdvancementMatch.h"
 
 #include "common/content/registry/QcContentRegistry.h"
-#include "common/gameplay/QcInventory.h"
+#include "common/inventory/QcInventory.h"
 
 namespace QcAdvancementMatch {
 
@@ -25,7 +25,8 @@ bool matches(const QcContentRegistry &content, const QcAdvancementConditions &co
     const auto same = [](const QString &wanted, const QString &actual) { return wanted.isEmpty() || wanted == actual; };
     return matchesName(content, conditions.item, event.item) && matchesName(content, conditions.block, event.block)
            && same(conditions.entity, event.entity) && same(conditions.vehicle, event.vehicle) && same(conditions.effect, event.effect)
-           && same(conditions.dimension, event.dimension) && same(conditions.projectile, event.projectile) && event.level >= conditions.level;
+           && same(conditions.dimension, event.dimension) && same(conditions.projectile, event.projectile) && event.level >= conditions.level
+           && event.distance >= conditions.minDistance;
 }
 
 bool holds(const QcContentRegistry &content, const QcAdvancementConditions &conditions, const QcInventory &inventory)

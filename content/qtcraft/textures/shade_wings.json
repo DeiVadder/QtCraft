@@ -1,0 +1,31 @@
+{
+    "name": "shade_wings",
+    "pattern": "icon",
+    "primary": "#3a2a5a",
+    "variation": 0.0,
+    "seed": 9321,
+    "palette": {
+        "D": "#21173a",
+        "M": "#4a3a6a",
+        "L": "#8a74b8",
+        "V": "#c9b8ec"
+    },
+    "bitmap": [
+        "",
+        "  DD        DD",
+        " DMMD      DMMD",
+        " DMLMD    DMLMD",
+        " DMVLMD  DMLVMD",
+        "DMLVLMD  DMLVLMD",
+        "DMLMVLD  DLVMLMD",
+        "DMLMLVD  DVLMLMD",
+        "DMMLMLD  DLMLMMD",
+        "DMMLMLD  DLMLMMD",
+        " DMMLVD  DVLMMD",
+        " DMMLMD  DMLMMD",
+        "  DMMLD  DLMMD",
+        "  DMMMD  DMMMD",
+        "   DMD    DMD",
+        "    D      D"
+    ]
+}

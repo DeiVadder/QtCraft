@@ -5,6 +5,8 @@
 
 #include "common/world/QcLightVolume.h"
 
+#include <algorithm>
+
 QcClientWorld::QcClientWorld(std::shared_ptr<const QcContentRegistry> content)
     : m_content(std::move(content))
 {
@@ -25,13 +27,49 @@ std::optional<QcBlockId> QcClientWorld::blockAt(QcBlockPos pos) const
 
 void QcClientWorld::setChunk(const std::shared_ptr<const QcChunk> &chunk)
 {
+    store(chunk);
+}
+
+void QcClientWorld::store(const std::shared_ptr<const QcChunk> &chunk)
+{
     m_chunks.insert(chunk->pos(), chunk);
+    setParticleSections(chunk->pos(), particleSectionsIn(*chunk, *m_content));
+}
+
+void QcClientWorld::setParticleSections(QcChunkPos chunk, std::optional<quint32> sections)
+{
+    if (sections) {
+        m_particleSections.insert(chunk, *sections);
+    } else {
+        m_particleSections.remove(chunk);
+    }
+}
+
+quint32 QcClientWorld::particleSectionsIn(const QcChunk &chunk, const QcContentRegistry &content)
+{
+    static_assert(QcWorld::sectionCount <= 32, "one bit per section");
+    const auto givesOff = [&content](QcBlockId id) { return content.isValidBlock(id) && !content.block(id).particles.isEmpty(); };
+    quint32 sections = 0;
+    for (int index = 0; index < QcWorld::sectionCount; ++index) {
+        if (std::ranges::any_of(chunk.section(index).palette(), givesOff)) {
+            sections |= quint32{1} << index;
+        }
+    }
+    return sections;
+}
+
+void QcClientWorld::clear()
+{
+    m_chunks.clear();
+    setParticleSections(QHash<QcChunkPos, quint32>{});
 }
 
 QcClientWorld::Memory QcClientWorld::memory() const
 {
     Memory memory;
     memory.chunks = m_chunks.size();
+    // The particle sections per chunk (key and mask; the hash's own overhead not counted).
+    memory.bytes += static_cast<qint64>(particleSections().size()) * static_cast<qint64>(sizeof(QcChunkPos) + sizeof(quint32));
     for (const std::shared_ptr<const QcChunk> &chunk : m_chunks) {
         memory.bytes += static_cast<qint64>(sizeof(QcChunk));
         for (int index = 0; index < QcWorld::sectionCount; ++index) {
@@ -46,6 +84,7 @@ QcClientWorld::Memory QcClientWorld::memory() const
 void QcClientWorld::removeChunk(QcChunkPos pos)
 {
     m_chunks.remove(pos);
+    setParticleSections(pos, std::nullopt);
 }
 
 bool QcClientWorld::setBlock(QcBlockPos pos, QcBlockId block)
@@ -61,7 +100,7 @@ bool QcClientWorld::setBlock(QcBlockPos pos, QcBlockId block)
 
     auto copy = std::make_shared<QcChunk>(**it);
     copy->setBlock(pos.localX(), pos.y, pos.localZ(), block);
-    *it = copy;
+    store(copy);
     return true;
 }
 
@@ -82,8 +121,8 @@ QList<std::pair<QcBlockPos, QcBlockId>> QcClientWorld::setBlocks(const QList<QcM
         copy->setBlock(update.pos.localX(), update.pos.y, update.pos.localZ(), update.block);
         changed.append({update.pos, previous});
     }
-    for (auto it = copies.cbegin(); it != copies.cend(); ++it) {
-        m_chunks.insert(it.key(), it.value());
+    for (const std::shared_ptr<QcChunk> &copy : std::as_const(copies)) {
+        store(copy);
     }
     return changed;
 }

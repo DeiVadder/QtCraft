@@ -4,6 +4,7 @@
 #include "app/hooks/QcOffscreenRender.h"
 
 #include "app/debug/QcAppLogging.h"
+#include "app/display/QcGraphicsDevice.h"
 
 #include <QGuiApplication>
 #include <QQuickItem>
@@ -51,7 +52,9 @@ QcOffscreenRender::QcOffscreenRender(QQuickWindow &mainWindow, QObject *parent)
     // The frame rate of the window on that screen: screenshot runs count frames, and what happens
     // until the picture (flowing liquids, falling sand) should not depend on the mode.
     const qreal refreshRate = mainWindow.screen() && mainWindow.screen()->refreshRate() > 1.0 ? mainWindow.screen()->refreshRate() : fallbackRefreshRate;
-    m_frameTimer.setInterval(qRound(1000.0 / refreshRate));
+    m_pacedIntervalMs = qRound(1000.0 / refreshRate);
+    m_frameTimer.setInterval(m_pacedIntervalMs);
+    QcGraphicsDevice::enableTimestamps(*m_window);
     connect(&m_frameTimer, &QTimer::timeout, this, [this] { renderFrame(false); });
 }
 
@@ -103,10 +106,17 @@ bool QcOffscreenRender::start()
 
     moveItems(contentOf(m_mainWindow), m_window->contentItem());
     m_frameTimer.start();
+    const QRhi &rhi = *m_renderControl->rhi();
+    QcGraphicsDevice::record({QString::fromLatin1(rhi.backendName()), QString::fromUtf8(rhi.driverInfo().deviceName)});
     qCInfo(lcOffscreen).noquote() << u"Rendering offscreen with %1, %2x%3 pixels"_s.arg(QString::fromLatin1(m_renderControl->rhi()->backendName()))
                                          .arg(m_texture->pixelSize().width())
                                          .arg(m_texture->pixelSize().height());
     return true;
+}
+
+void QcOffscreenRender::setPaced(bool paced)
+{
+    m_frameTimer.setInterval(paced ? m_pacedIntervalMs : 0);
 }
 
 QQuickWindow *QcOffscreenRender::window() const

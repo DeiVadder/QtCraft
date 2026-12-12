@@ -3,44 +3,33 @@
 
 #include "worldgen/mineshafts/QcMineshaftSite.h"
 
-#include "worldgen/dungeons/QcDungeonGenerator.h"
-#include "worldgen/surface/QcSurfaceStructures.h"
+#include "worldgen/structures/QcDungeonGenerator.h"
+#include "worldgen/structures/QcSurfaceStructures.h"
 #include "worldgen/terrain/QcTerrainGenerator.h"
 #include "worldgen/villages/QcVillageGenerator.h"
 #include "worldgen/villages/QcVillagePlan.h"
 
 #include <algorithm>
-#include <cmath>
-
-namespace {
-
-int floorDiv(int value, int divisor)
-{
-    return static_cast<int>(std::floor(static_cast<double>(value) / divisor));
-}
-
-} // namespace
 
 QcMineshaftSite::QcMineshaftSite(const QcTerrainGenerator &terrain, const QcMineshaftSettings &settings, int regionX, int regionZ)
     : m_terrain(terrain)
     , m_settings(settings)
+    , m_columns(terrain)
 {
     // The dungeons whose cells may lie in the region (QcDungeonGenerator::plansTouching by columns).
     const QcDungeonGenerator &dungeons = terrain.dungeons();
     if (!dungeons.planner().enabled()) {
         return;
     }
-    const int size = dungeons.planner().settings().regionSize;
-    const int reach = dungeons.planner().reach();
     const int x0 = regionX * settings.regionSize;
     const int z0 = regionZ * settings.regionSize;
-    const int x1 = x0 + settings.regionSize - 1;
-    const int z1 = z0 + settings.regionSize - 1;
-    for (int rz = floorDiv(z0 - reach, size); rz <= floorDiv(z1 + reach, size); ++rz) {
-        for (int rx = floorDiv(x0 - reach, size); rx <= floorDiv(x1 + reach, size); ++rx) {
+    const QcXzRect region{x0, z0, x0 + settings.regionSize - 1, z0 + settings.regionSize - 1};
+    const QcXzRect regions = region.grown(dungeons.planner().reach()).regions(dungeons.planner().settings().regionSize);
+    for (int rz = regions.minZ; rz <= regions.maxZ; ++rz) {
+        for (int rx = regions.minX; rx <= regions.maxX; ++rx) {
             const std::shared_ptr<const QcDungeonPlan> plan = dungeons.planOf(rx, rz);
-            if (plan && plan->touches(x0, z0, x1, z1)) {
-                m_dungeons.append(QcBlockBox{{plan->minX, plan->origin.y - 1, plan->minZ}, {plan->maxX, plan->origin.y + plan->sizeY, plan->maxZ}});
+            if (plan && plan->touches(region)) {
+                m_dungeons.append(QcBlockBox{{plan->bounds.minX, plan->origin.y - 1, plan->bounds.minZ}, {plan->bounds.maxX, plan->origin.y + plan->sizeY, plan->bounds.maxZ}});
             }
         }
     }
@@ -48,17 +37,12 @@ QcMineshaftSite::QcMineshaftSite(const QcTerrainGenerator &terrain, const QcMine
 
 const QcTerrainColumn &QcMineshaftSite::column(int x, int z)
 {
-    const qint64 key = (static_cast<qint64>(x) << 32) ^ static_cast<qint64>(static_cast<quint32>(z));
-    auto it = m_columns.find(key);
-    if (it == m_columns.end()) {
-        it = m_columns.insert(key, m_terrain.column(x, z));
-    }
-    return *it;
+    return m_columns.column(x, z);
 }
 
 bool QcMineshaftSite::cave(QcBlockPos pos)
 {
-    return m_terrain.isCave(pos.x, pos.y, pos.z, column(pos.x, pos.z));
+    return m_columns.isCave(pos);
 }
 
 bool QcMineshaftSite::covered(int x, int z, int top)

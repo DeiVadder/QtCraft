@@ -1,0 +1,111 @@
+{
+    "name": "end_city_bridge_gentle_stairs",
+    "palette": {
+        ".": "air",
+        "P": "purpur_block",
+        "s": "purpur_slab[type=bottom]",
+        "t": "purpur_slab[type=top]"
+    },
+    "layers": [
+        [
+            "     ",
+            "     ",
+            "     ",
+            "     ",
+            "     ",
+            "     ",
+            " ttt ",
+            " ttt "
+        ],
+        [
+            "PPPPP",
+            "PPPPP",
+            "PPPPP",
+            "PPPPP",
+            "PPPPP",
+            "PPPPP",
+            "PPPPP",
+            "PPPPP"
+        ],
+        [
+            "PPPPP",
+            "PPPPP",
+            "PPPPP",
+            "PPPPP",
+            "PPPPP",
+            "PPPPP",
+            "PPPPP",
+            "PsssP"
+        ],
+        [
+            "PPPPP",
+            "PPPPP",
+            "PPPPP",
+            "PPPPP",
+            "PPPPP",
+            "PsssP",
+            "s...s",
+            "s...s"
+        ],
+        [
+            "PPPPP",
+            "PPPPP",
+            "PPPPP",
+            "PsssP",
+            "s...s",
+            "s...s",
+            " ... ",
+            " ... "
+        ],
+        [
+            "PPPPP",
+            "PsssP",
+            "s...s",
+            "s...s",
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... "
+        ],
+        [
+            "s...s",
+            "s...s",
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... "
+        ],
+        [
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... "
+        ],
+        [
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... "
+        ],
+        [
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... ",
+            " ... "
+        ]
+    ]
+}

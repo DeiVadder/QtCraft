@@ -4,6 +4,7 @@
 #pragma once
 
 #include "server/animals/QcMobFamilies.h"
+#include "server/bosses/QcServerDragons.h"
 #include "server/bosses/QcServerHydras.h"
 #include "server/guardians/QcCrumbling.h"
 #include "server/guardians/QcGuardians.h"
@@ -28,8 +29,8 @@ class QcServerState;
     creatures hiding in blocks (QcInfestation, decision E-453), monster spawners (QcSpawnerRules,
     decision E-520), the guardians of structure zones (QcGuardians, decision E-591), creatures
     that crumble at water (QcCrumbling, decision E-593), creatures that drink to heal
-    (QcMobDrinking, decision E-623) and families of parents and children (QcMobFamilies, decision
-    E-839). */
+    (QcMobDrinking, decision E-623), families of parents and children (QcMobFamilies, decision
+    E-839) and the bosses (QcServerHydras, QcServerDragons). */
 class QcServerCreatures
 {
 public:
@@ -67,6 +68,11 @@ private:
     void playAmbientSounds(double dt);
     // The cries of drifters that began to charge a shot this tick (QcArcherDefinition::warnSound).
     void playWarnings();
+    // The lid of a creature in a shell began to open or shut (decision E-1393): its sound.
+    void playLid(QcCreature &mob);
+    // Plays the sounds of what a goat did in its last thought and drops a horn that broke off
+    // (QcRamState::events, decision E-1506).
+    void playRam(QcCreature &mob);
     // The blows creatures dealt each other (a golem's, decision E-471; a pet's, decision E-480), with
     // the attacker's sound; those that die leave their loot (no experience).
     void applyCreatureHits();
@@ -90,4 +96,5 @@ private:
     QcMobDrinking m_drinking;
     QcMobFamilies m_families;
     QcServerHydras m_hydras;
+    QcServerDragons m_dragons;
 };

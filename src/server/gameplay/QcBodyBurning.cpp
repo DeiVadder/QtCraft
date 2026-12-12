@@ -3,6 +3,7 @@
 
 #include "server/gameplay/QcBodyBurning.h"
 
+#include "common/enchanting/QcArmourEnchanting.h"
 #include "common/gameplay/QcEffectRules.h"
 #include "common/light/QcLightTable.h"
 #include "common/physics/QcPhysics.h"
@@ -54,11 +55,12 @@ bool QcBodyBurning::rainsOn(const QcVec3 &feet) const
     return m_rainsOn && m_rainsOn(QcPhysics::blockContaining(feet).offset(0, 1, 0));
 }
 
-int QcBodyBurning::burnTicksAfter(const QcEntity &body, double width, double height, int alightTicks) const
+int QcBodyBurning::burnTicksAfter(const QcEntity &body, double width, double height, int alightTicks, const QcEquipment *worn) const
 {
     const QcVec3 &feet = body.motion.position;
     const QcContactDamage::Touch touch = m_state.contactDamage().touching(m_state.world(), QcPhysics::boxAt(feet, width, height));
-    const int alight = std::max(touch.alightTicks, alightTicks);
+    const int touched = worn ? QcArmourEnchanting::burnTicks(m_state.content(), *worn, touch.alightTicks) : touch.alightTicks;
+    const int alight = std::max(touched, alightTicks);
     if (body.burnTicks <= 0 && alight <= 0) {
         return 0;
     }
@@ -89,9 +91,9 @@ void QcBodyBurning::tickPlayer(QcServerClient &client)
     if (client.dead || client.rules().invulnerable) {
         client.burnTicks = 0;
     } else {
-        client.burnTicks = burnTicksAfter(client, QcPhysics::playerWidth, QcPhysics::playerHeight);
+        client.burnTicks = burnTicksAfter(client, QcPhysics::playerWidth, QcPhysics::playerHeight, 0, &client.equipment);
         if (client.burnTicks > 0 && damageDue(client) && !QcEffectRules::fireProof(m_state.content(), client.effects.all())) {
-            m_health.damage(client, burnDamage, {}, QcPlayerHealth::DamageKind::Armoured);
+            m_health.damage(client, burnDamage, {}, QcPlayerHealth::DamageKind::Fire);
         }
     }
 

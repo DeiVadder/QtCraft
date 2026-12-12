@@ -1,0 +1,11 @@
+{
+    "name": "cobbled_deepslate",
+    "pattern": "bricks",
+    "primary": "#505056",
+    "secondary": "#2c2c31",
+    "variation": 0.18,
+    "seed": 10103,
+    "hd": {
+        "pattern": "cobbles"
+    }
+}

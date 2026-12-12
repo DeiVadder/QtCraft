@@ -50,6 +50,9 @@
         "reach": 2
     },
     "waterDamage": 1.0,
+    "hunts": [
+        "shade_mite"
+    ],
     "spawn": {
         "maxGroup": 1,
         "weight": 10,
@@ -64,6 +67,18 @@
                 "weight": 1,
                 "darkness": false,
                 "maxLight": 15
+            },
+            {
+                "biomes": [
+                    "the_end",
+                    "end_highlands",
+                    "end_midlands",
+                    "end_barrens",
+                    "end_small_islands"
+                ],
+                "weight": 10,
+                "darkness": false,
+                "maxLight": 0
             }
         ]
     },
@@ -72,7 +87,11 @@
     "drops": [
         {
             "item": "shade_pearl",
-            "chance": 0.5
+            "count": 0,
+            "maxCount": 1,
+            "looting": {
+                "rounded": 1
+            }
         }
     ],
     "experience": 5

@@ -1,0 +1,16 @@
+{
+    "name": "beehive",
+    "type": "shaped",
+    "pattern": [
+        "###",
+        "OOO",
+        "###"
+    ],
+    "key": {
+        "#": "#planks",
+        "O": "honeycomb"
+    },
+    "result": {
+        "item": "beehive"
+    }
+}

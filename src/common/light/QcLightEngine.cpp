@@ -3,8 +3,8 @@
 
 #include "common/light/QcLightEngine.h"
 
-#include "common/core/QcBlockFace.h"
-#include "common/core/QcSectionKey.h"
+#include "common/geometry/QcBlockFace.h"
+#include "common/geometry/QcSectionKey.h"
 #include "common/light/QcLightCells.h"
 #include "common/light/QcSkyLight.h"
 #include "common/world/QcLightPassage.h"
@@ -442,7 +442,7 @@ void QcLightEngine::insert(QcChunkPos pos, const QcChunk &blocks, std::shared_pt
     // Light of the neighbours flows in over the borders.
     for (const QcBlockFace face : horizontalFaces) {
         const QcFaceOffset offset = qcFaceOffset(face);
-        queueBorder<Channel::Block>({pos.x + offset.dx, pos.z + offset.dz}, QcLightPassage::opposite(face));
+        queueBorder<Channel::Block>({pos.x + offset.dx, pos.z + offset.dz}, qcOppositeFace(face));
     }
     propagateAdd<Channel::Block>();
 
@@ -451,7 +451,7 @@ void QcLightEngine::insert(QcChunkPos pos, const QcChunk &blocks, std::shared_pt
         queueSkyEdges(added, pos);
         for (const QcBlockFace face : horizontalFaces) {
             const QcFaceOffset offset = qcFaceOffset(face);
-            queueBorder<Channel::Sky>({pos.x + offset.dx, pos.z + offset.dz}, QcLightPassage::opposite(face));
+            queueBorder<Channel::Sky>({pos.x + offset.dx, pos.z + offset.dz}, qcOppositeFace(face));
         }
         propagateAdd<Channel::Sky>();
     }
@@ -487,7 +487,7 @@ void QcLightEngine::joinBorders(QcChunkPos pos)
 {
     for (const QcBlockFace face : horizontalFaces) {
         const QcFaceOffset offset = qcFaceOffset(face);
-        queueBorder<C>({pos.x + offset.dx, pos.z + offset.dz}, QcLightPassage::opposite(face));
+        queueBorder<C>({pos.x + offset.dx, pos.z + offset.dz}, qcOppositeFace(face));
         queueBorder<C>(pos, face);
     }
     propagateAdd<C>();
@@ -593,14 +593,6 @@ void QcLightEngine::changeBlock(QcBlockPos pos, std::shared_ptr<const QcChunk> c
 void QcLightEngine::changeBlock(QcBlockPos pos, QcBlockId before, const QcChunk &chunk)
 {
     change(pos, before, chunk, nullptr);
-}
-
-void QcLightEngine::rebind(const QcChunk &chunk)
-{
-    if (Column *own = find(chunk.pos())) {
-        own->blocks = &chunk;
-        own->owner.reset();
-    }
 }
 
 int QcLightEngine::level(Channel channel, QcBlockPos pos) const

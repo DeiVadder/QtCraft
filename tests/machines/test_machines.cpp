@@ -3,6 +3,7 @@
 
 #include "common/physics/QcPhysics.h"
 #include "fixtures/QcTestMachines.h"
+#include "fixtures/QcTestUtil.h"
 #include "fixtures/QcTestWorld.h"
 
 #include <QTest>
@@ -14,11 +15,6 @@ using namespace Qt::StringLiterals;
 namespace {
 
 constexpr double dt = QcPhysics::tickDuration;
-
-int ticksFor(double seconds)
-{
-    return static_cast<int>(std::ceil(seconds / dt));
-}
 
 // Own small content with round numbers: one ore takes 1 s, coal burns 3.5 s, a twig 0.5 s.
 std::shared_ptr<const QcContentRegistry> machineContent()
@@ -121,16 +117,16 @@ private slots:
         run(machines, world, 1);
         QCOMPARE(machine.stacks[QcMachineRules::fuelSlot].count, 1);
         QCOMPARE(machine.burnSeconds, 3.5);
-        run(machines, world, ticksFor(1.0));
+        run(machines, world, QcTestUtil::ticksFor(1.0));
         QCOMPARE(machine.stacks[QcMachineRules::outputSlot], (QcItemStack{item("t:ingot"), 1, 0}));
         QCOMPARE(machine.stacks[QcMachineRules::inputSlot].count, 4);
 
         // 3.5 s of coal make three ingots; the fourth needs the second coal.
-        run(machines, world, ticksFor(2.0) + 1);
+        run(machines, world, QcTestUtil::ticksFor(2.0) + 1);
         QCOMPARE(machine.stacks[QcMachineRules::outputSlot].count, 3);
         QCOMPARE(machine.stacks[QcMachineRules::fuelSlot].count, 1);
         QVERIFY(machines.burnFraction(machine) > 0.0 && machines.burnFraction(machine) < 0.2);
-        run(machines, world, ticksFor(0.6));
+        run(machines, world, QcTestUtil::ticksFor(0.6));
         QCOMPARE(machine.stacks[QcMachineRules::fuelSlot].count, 0);
         QVERIFY(machines.burnFraction(machine) > 0.8);
     }
@@ -171,7 +167,7 @@ private slots:
         QCOMPARE(machine.stacks[QcMachineRules::fuelSlot], (QcItemStack{item("t:bucket"), 1, 0}));
 
         // The empty bucket is no fuel: after the lava two ingots are done and the fire goes out.
-        run(machines, world, ticksFor(2.0) + 2);
+        run(machines, world, QcTestUtil::ticksFor(2.0) + 2);
         QCOMPARE(machine.stacks[QcMachineRules::outputSlot].count, 2);
         QCOMPARE(machine.burnRemaining, 0.0);
         QCOMPARE(machine.stacks[QcMachineRules::fuelSlot], (QcItemStack{item("t:bucket"), 1, 0}));
@@ -191,17 +187,17 @@ private slots:
         Machines machines(m_content);
         // Ingots stack to four.
         QcBlockEntities::Machine &machine = setUp(machines, {item("t:ore"), 1, 0}, {item("t:coal"), 1, 0}, {item("t:ingot"), 4, 0});
-        run(machines, world, ticksFor(2.0));
+        run(machines, world, QcTestUtil::ticksFor(2.0));
         QCOMPARE(machine.stacks[QcMachineRules::fuelSlot].count, 1);
         QCOMPARE(machine.stacks[QcMachineRules::inputSlot].count, 1);
         QCOMPARE(machine.burnRemaining, 0.0);
 
         // Another item in the output blocks as well.
         machine.stacks[QcMachineRules::outputSlot] = {item("t:gravel"), 1, 0};
-        run(machines, world, ticksFor(2.0));
+        run(machines, world, QcTestUtil::ticksFor(2.0));
         QCOMPARE(machine.stacks[QcMachineRules::fuelSlot].count, 1);
         machine.stacks[QcMachineRules::outputSlot] = {item("t:ingot"), 3, 0};
-        run(machines, world, ticksFor(1.0) + 1);
+        run(machines, world, QcTestUtil::ticksFor(1.0) + 1);
         QCOMPARE(machine.stacks[QcMachineRules::outputSlot].count, 4);
         QVERIFY(machine.stacks[QcMachineRules::inputSlot].isEmpty());
     }
@@ -211,7 +207,7 @@ private slots:
         const QcTestWorld world = worldWith("t:furnace");
         Machines machines(m_content);
         QcBlockEntities::Machine &machine = setUp(machines, {item("t:gravel"), 3, 0}, {item("t:coal"), 2, 0});
-        run(machines, world, ticksFor(3.0));
+        run(machines, world, QcTestUtil::ticksFor(3.0));
         QCOMPARE(machine.stacks[QcMachineRules::fuelSlot].count, 2);
         QCOMPARE(machine.stacks[QcMachineRules::inputSlot].count, 3);
         QVERIFY(machine.stacks[QcMachineRules::outputSlot].isEmpty());
@@ -224,7 +220,7 @@ private slots:
             const QcTestWorld world = worldWith("t:crusher");
             Machines machines(m_content);
             QcBlockEntities::Machine &machine = setUp(machines, {item("t:ore"), 1, 0}, {item("t:coal"), 1, 0});
-            run(machines, world, ticksFor(1.0) + 1);
+            run(machines, world, QcTestUtil::ticksFor(1.0) + 1);
             QCOMPARE(machine.stacks[QcMachineRules::outputSlot], (QcItemStack{item("t:gravel"), 2, 0}));
         }
 
@@ -232,9 +228,9 @@ private slots:
         const QcTestWorld world = worldWith("t:fast_furnace");
         Machines machines(m_content);
         QcBlockEntities::Machine &machine = setUp(machines, {item("t:ore"), 10, 0}, {item("t:coal"), 1, 0});
-        run(machines, world, ticksFor(0.5) + 1);
+        run(machines, world, QcTestUtil::ticksFor(0.5) + 1);
         QCOMPARE(machine.stacks[QcMachineRules::outputSlot].count, 1);
-        run(machines, world, ticksFor(1.5) + 1);
+        run(machines, world, QcTestUtil::ticksFor(1.5) + 1);
         QCOMPARE(machine.stacks[QcMachineRules::outputSlot].count, 3);
         QCOMPARE(machine.burnRemaining, 0.0);
         QCOMPARE(machine.stacks[QcMachineRules::outputSlot].count, 3);
@@ -258,12 +254,12 @@ private slots:
         world.loadedRadius = 1;
         Machines machines(m_content);
         QcBlockEntities::Machine &machine = setUp(machines, {item("t:ore"), 1, 0}, {item("t:coal"), 1, 0});
-        run(machines, world, ticksFor(3.0));
+        run(machines, world, QcTestUtil::ticksFor(3.0));
         QCOMPARE(machine.stacks[QcMachineRules::fuelSlot].count, 1);
         QCOMPARE(machine.progress, 0.0);
         QCOMPARE(machines.count(), 1);
         world.loadedRadius = 1000;
-        run(machines, world, ticksFor(1.0) + 1);
+        run(machines, world, QcTestUtil::ticksFor(1.0) + 1);
         QCOMPARE(machine.stacks[QcMachineRules::outputSlot].count, 1);
     }
 

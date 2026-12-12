@@ -68,6 +68,11 @@ public:
     /*! Starts loading the chunk \a pos and the chunks of its group (background; streaming,
         tickets). */
     void request(QcChunkPos pos);
+    /*! Gives \a chunk a load ticket of camera flights lasting \a lifeTicks loaded ticks
+        (decisions E-1293, E-1296), so that it is generated before the player arrives and stays
+        until he passed. The tickets of flights have limits of their own (flightChunksPerTick,
+        flightChunks), apart from those of circuits. Returns \c false when the limits refuse it. */
+    bool preload(QcChunkPos chunk, quint64 lifeTicks);
     /*! Loads the chunk \a pos and the chunks of its group now (QcServerWorld::loadChunk). */
     void loadGroupNow(QcChunkPos pos);
     /*! Returns the tick of the next simulation step: the current one from its start until it has
@@ -102,6 +107,8 @@ public:
     Numbers numbers() const;
     /*! Returns the load tickets of the circuits. */
     const QcChunkTickets &tickets() const { return here().tickets; }
+    /*! Returns the load tickets of camera flights. */
+    const QcChunkTickets &flightTickets() const { return here().flightTickets; }
 
 private:
     // Lets the waiting chunk at `pos` in with its group if the whole group is there; asks for the rest.
@@ -123,8 +130,9 @@ private:
     // Forced chunks, spawn chunks and the chunks of chunk loaders (some more than once).
     template<typename Visit>
     void forKeptChunks(Visit visit) const;
-    // Gives `chunk` a load ticket for its group and asks for it; false when the limits refuse.
-    bool requestTicket(QcChunkPos chunk, quint64 now, bool retry);
+    // Gives `chunk` a load ticket of `pool` for its group and asks for it; false when the limits
+    // refuse.
+    bool requestTicket(QcChunkTickets &pool, QcChunkPos chunk, quint64 now, bool retry);
     // The chunks loaded for circuits: those with tickets or a waiting signal and the loaded groups
     // around them.
     QSet<QcChunkPos> circuitChunks() const;
@@ -186,6 +194,8 @@ private:
         // The inputs of the last pass that let no chunk leave.
         std::optional<NeededInputs> settled;
         QcChunkTickets tickets;
+        // The tickets of camera flights (decision E-1296).
+        QcChunkTickets flightTickets;
         QcSignalChunks signalChunks;
     };
     // Of the current dimension.

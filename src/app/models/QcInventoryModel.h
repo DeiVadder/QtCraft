@@ -3,11 +3,12 @@
 
 #pragma once
 
-#include "common/gameplay/QcEquipment.h"
-#include "common/gameplay/QcInventory.h"
+#include "common/inventory/QcEquipment.h"
+#include "common/inventory/QcInventory.h"
 #include "common/protocol/QcMessages.h"
 
 #include <QAbstractListModel>
+#include <QVariantList>
 #include <QtQmlIntegration/qqmlintegration.h>
 
 #include <functional>
@@ -32,7 +33,8 @@ class QcInventoryModel : public QAbstractListModel
     Q_PROPERTY(QString selectedLabel READ selectedLabel NOTIFY selectedLabelChanged FINAL)
 
 public:
-    enum Role { ItemNameRole = Qt::UserRole + 1, LabelRole, CountRole, IconRole, DurabilityRole, EmptyRole, TooltipRole, CustomNameRole };
+    enum Role { ItemNameRole = Qt::UserRole + 1, LabelRole, CountRole, IconRole, DurabilityRole, EmptyRole, TooltipRole, CustomNameRole,
+                CurseLinesRole, GlintRole };
 
     explicit QcInventoryModel(QObject *parent = nullptr);
 
@@ -71,14 +73,24 @@ public:
     int selectedSlot() const { return m_inventory.selectedHotbarSlot(); }
     QString selectedLabel() const;
 
+    // The name of `stack` in `language`: its custom name (decision E-866), else its item's; empty
+    // for an unknown item.
+    static QString shownName(const QcContentRegistry &content, const QcItemStack &stack, const QString &language);
     // The tooltip of a stack: its name, armour points and durability left (decision E-234); for a
     // filled map its number and, with `mapScale` (when the client has the map), its scale.
     static QString tooltipOf(const QcContentRegistry &content, const QcItemStack &stack, const QString &label,
                              std::optional<int> mapScale = std::nullopt);
+    // The whole tooltip of a stack as the slots show it: tooltipOf() with `title` as its first line,
+    // the enchantments right below it (decision E-864) and what it holds (contentsLines).
+    static QString fullTooltipOf(const QcContentRegistry &content, const QcItemStack &stack, const QString &title, const QString &language,
+                                 std::optional<int> mapScale = std::nullopt);
     // The tooltip lines of what a stack holds (a backpack, decision E-832): the first
     // maxContentLines stacks by name and count, then how many more; empty without contents.
     static constexpr int maxContentLines = 5;
     static QStringList contentsLines(const QcContentRegistry &content, const QcItemStack &stack, const QString &language);
+    // The numbers of the tooltip's lines that name a curse (they follow the name), which the
+    // tooltip shows in red as in the reference (decision E-1246).
+    static QVariantList tooltipCurseLines(const QcContentRegistry &content, const QcItemStack &stack);
     // Finds the scale of a map the client has (decision E-802), for the tooltips of filled maps.
     void setMapScales(std::function<std::optional<int>(quint32)> mapScale) { m_mapScale = std::move(mapScale); }
 
@@ -92,6 +104,8 @@ signals:
     void selectedLabelChanged();
 
 private:
+    // The stack shown in model row `row` (inventory, crafting grid, result, machine or equipment).
+    [[nodiscard]] QcItemStack stackAt(int row) const;
     // Whether two stacks show the same name over the hotbar: both empty, or the same item with the
     // same custom name.
     static bool sameItem(const QcItemStack &a, const QcItemStack &b);

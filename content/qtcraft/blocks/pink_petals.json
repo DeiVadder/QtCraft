@@ -1,0 +1,72 @@
+{
+    "name": "pink_petals",
+    "sound": "grass",
+    "shape": "pink_petals",
+    "render": "cutout",
+    "solid": false,
+    "lightOpacity": 0,
+    "hardness": 0.0,
+    "support": "below",
+    "washable": true,
+    "ground": [
+        "grass_block",
+        "dirt",
+        "coarse_dirt",
+        "mud"
+    ],
+    "flammable": {
+        "ignite": 60,
+        "burn": 100
+    },
+    "drops": [
+        {
+            "item": "pink_petals",
+            "count": 1,
+            "when": {
+                "amount": "1"
+            }
+        },
+        {
+            "item": "pink_petals",
+            "count": 2,
+            "when": {
+                "amount": "2"
+            }
+        },
+        {
+            "item": "pink_petals",
+            "count": 3,
+            "when": {
+                "amount": "3"
+            }
+        },
+        {
+            "item": "pink_petals",
+            "count": 4,
+            "when": {
+                "amount": "4"
+            }
+        }
+    ],
+    "states": {
+        "facing": [
+            "north",
+            "east",
+            "south",
+            "west"
+        ],
+        "amount": [
+            "1",
+            "2",
+            "3",
+            "4"
+        ]
+    },
+    "itemTexture": "pink_petals_item",
+    "textures": {
+        "all": "pink_petals"
+    },
+    "tags": [
+        "flowers"
+    ]
+}

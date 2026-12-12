@@ -37,7 +37,7 @@ Changed content or handbook texts: run `scripts/export-handbook.sh` and commit t
 
 - The wiring material is **Signal Dust**, not “Redstone”. Comparisons with Minecraft are descriptive only.
 - No Mojang names for anything the player sees (blocks, items, creatures, places, texts): the game uses its own names, for example the Shadewalker. Code comments and design notes may name the role model to describe a behaviour.
-- No Minecraft (Mojang) code, textures, sounds or other assets. Textures, sounds and music are made by the project itself; third-party assets need a free licence and an entry in `docs/ASSETS.md` and `CREDITS.md`.
+- No Minecraft (Mojang) code, textures, sounds or other assets. Textures, sounds and the generated music are made by the project itself (the music tracks by Scott Buckley are the exception, see `CREDITS.md`); third-party assets need a free licence and an entry in `docs/ASSETS.md` and `CREDITS.md`.
 
 ## Licence of contributions
 

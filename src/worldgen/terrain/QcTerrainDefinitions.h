@@ -4,9 +4,10 @@
 #pragma once
 
 #include "common/content/registry/QcContentRegistry.h"
+#include "common/world/QcGeneratorVersion.h"
 #include "common/world/QcVegetationTable.h"
 #include "worldgen/terrain/QcNoise.h"
-#include "worldgen/terrain/QcTreeShape.h"
+#include "worldgen/vegetation/QcTreeShape.h"
 
 #include <QList>
 #include <QSet>
@@ -97,9 +98,14 @@ struct QcTerrainDefinitions
         QcBlockId underwater = qcAirBlockId;
         /*! Patches of other blocks among \c {underwater} (decision E-840): block and share. */
         QList<std::pair<QcBlockId, double>> underwaterPatches;
-        /*! Delta biomes: patches of other blocks among \c {surface} on their land (decision
-            E-850). */
+        /*! Patches of other blocks among \c {surface} on their land: of delta biomes by the
+            river patch noise (decision E-850), of other land biomes by a noise of
+            \c {patchScale} blocks (decision E-1462). */
         QList<std::pair<QcBlockId, double>> surfacePatches;
+        /*! The size of the land patches of \c {surfacePatches} in blocks (decision E-1462). */
+        double patchScale = 8.0;
+        /*! How many blocks deep the land patches go (powder snow, decision E-1505). */
+        int patchDepth = 1;
         /*! The ground where land meets the sea at most a block above the sea level, a delta's
             banks flush with the water, and in patches the banks of the rivers of this river
             biome. */
@@ -123,21 +129,37 @@ struct QcTerrainDefinitions
         bool delta = false;
         /*! Land biomes: the index of the delta biome of their river deltas, -1 without one. */
         int deltaBiome = -1;
+        /*! A cave biome (decision E-1495), which the climate never chooses for a surface. */
+        bool cave = false;
         /*! Index into features and density per column; the vegetation layers come last. */
         QList<std::pair<int, double>> features;
         /*! Giant trees (decision E-822): index into features and chance per cell of
             QcTerrainDefinitions::giantCell blocks, from their density per column; not in
             \c {features}. */
         QList<std::pair<int, double>> giants;
+        /*! Wide trees (the cherry tree, decision E-1490): index into features and chance per cell
+            of QcTerrainDefinitions::wideCell blocks, from their density per column; not in
+            \c {features}. */
+        QList<std::pair<int, double>> wideTrees;
         /*! The patches of each vegetation layer (decision E-814). */
         std::array<VegetationPatches, VegetationLayers> patches;
+        /*! The chance that a tree with a nest block gets its bee nest (decision E-1282). */
+        double beeNests = 0.0;
 
         /*! Whether the biome belongs to another dimension's generator (decision E-1030). */
         bool elsewhere = false;
+        /*! The first and last generator version that knows the biome; 0 as the last: up to the
+            current one (decision E-1460). \qcshared */
+        int firstVersion = 1;
+        int lastVersion = 0;
+        /*! Whether the generator version set last knows the biome (setVersion()). */
+        bool inVersion = true;
 
-        /*! Returns whether the climate chooses this biome (not a river or delta biome, nor one
-            of another dimension). */
-        [[nodiscard]] bool byClimate() const { return !river && !delta && !elsewhere; }
+        /*! Returns whether the climate chooses this biome (not a river, delta or cave biome, nor
+            one of another dimension or generator version). */
+        [[nodiscard]] bool byClimate() const { return !river && !delta && !cave && !elsewhere && inVersion; }
+        /*! Returns whether the generator version \a version knows the biome. */
+        [[nodiscard]] bool knownIn(int version) const { return QcGeneratorVersion::inRange(version, firstVersion, lastVersion); }
     };
 
     /*! \brief A pool of liquid with its blocks resolved: sunk into a cave floor (QcPoolPlacer),
@@ -206,17 +228,39 @@ struct QcTerrainDefinitions
         int veinSize = 6;
         /*! Whether cells next to air stay as they are (QcOreDefinition::hidden). */
         bool hidden = false;
+        /*! The share of the cells next to air left out (QcOreDefinition::discardOnAir). */
+        double discardOnAir = 0.0;
+        /*! Veins in about one chunk of this many (QcOreDefinition::rarity). */
+        int rarity = 1;
         /*! Seed of the ore's veins, derived from its name. */
         quint64 seed = 0;
         /*! Biome indices a vein may start in; empty for all. */
         QSet<int> biomes;
+        /*! The ore's block in the deep rock and that rock (QcOreDefinition::deepslateBlock,
+            decision E-1481); air for none. \qcshared */
+        QcBlockId inDeepslate = qcAirBlockId;
+        QcBlockId deepRock = qcAirBlockId;
+        /*! The height where veins start most often; -1: evenly (QcOreDefinition::peakY). */
+        int peakY = -1;
+        /*! The overworld generator versions that place the ore (QcOreDefinition::placedIn).
+            \qcshared */
+        int firstVersion = 0;
+        int lastVersion = 0;
     };
 
     /*! Giant trees stand at most one per cell of this many blocks along x and z (decision
         E-822). */
     static constexpr int giantCell = 16;
+    /*! Wide trees stand at most one per cell of this many blocks along x and z (decision
+        E-1490): a cell of 25 columns holds about one at the role model's density. */
+    static constexpr int wideCell = 5;
 
     QcTerrainDefinitions(const QcContentRegistry &content, quint64 seed);
+
+    /*! Takes the biomes the generator version \a version knows into the climate's choice and
+        \c {naturalGround}, and leaves the others out (decision E-1460); the constructor sets the
+        current version. */
+    void setVersion(int version);
 
     /*! The sea level: the sea is filled with water up to the block below it (the water
         surface), the first air above the sea. */
@@ -247,8 +291,11 @@ struct QcTerrainDefinitions
     /*! Highest chance of any biome that a giant cell holds a giant tree (cells above it are
         skipped at once). */
     double maxGiantChance = 0.0;
-    /*! Solid blocks the terrain itself is made of (stone and every biome's ground layers, no
-        features, liquids or ice): where a player may spawn. */
+    /*! Highest chance of any biome of the version set last that a wide cell holds a wide tree
+        (setVersion(); 0: none is placed, no column is asked). */
+    double maxWideChance = 0.0;
+    /*! Solid blocks the terrain itself is made of (stone and the ground layers of every biome
+        of the version, no features, liquids or ice): where a player may spawn. */
     QSet<QcBlockId> naturalGround;
     /*! Water and what it freezes to. */
     QSet<QcBlockId> waterKinds;

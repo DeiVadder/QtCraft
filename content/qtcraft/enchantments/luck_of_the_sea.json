@@ -1,0 +1,12 @@
+{
+    "name": "luck_of_the_sea",
+    "effect": "luck_of_the_sea",
+    "maxLevel": 3,
+    "weight": 2,
+    "items": [
+        "fishing_rod"
+    ],
+    "minPower": 15,
+    "powerPerLevel": 9,
+    "powerSpread": 50
+}

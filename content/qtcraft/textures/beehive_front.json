@@ -1,0 +1,13 @@
+{
+    "name": "beehive_front",
+    "pattern": "furnace",
+    "primary": "#c8a060",
+    "secondary": "#3a2810",
+    "variation": 0.08,
+    "seed": 9811,
+    "material": {
+        "smoothness": 0.28,
+        "bump": 0.9,
+        "porosity": 0.6
+    }
+}
