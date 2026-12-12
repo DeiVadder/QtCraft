@@ -105,7 +105,7 @@ set_tests_properties(test_shadewalker_rules PROPERTIES COST 80)
 set_tests_properties(test_end_islands PROPERTIES COST 100)
 set_tests_properties(test_sticky_blocks PROPERTIES COST 80)
 set_tests_properties(test_village_swamp test_village_fields test_village_layouts PROPERTIES COST 40)
-set_tests_properties(test_world_options PROPERTIES COST 25)
+set_tests_properties(test_world_options PROPERTIES COST 50)
 set_tests_properties(test_mobs test_weather_effects test_block_light_engine test_dungeons test_mineshafts test_mineshaft_inclines test_strongholds test_lava_lakes PROPERTIES COST 80)
 set_tests_properties(test_world_details test_spawners test_desert_temples test_showcase_stations test_showcase_world test_surface_ruins PROPERTIES COST 70)
 set_tests_properties(test_coastal_towers test_monster_spawning PROPERTIES COST 90)
@@ -232,6 +232,7 @@ foreach(entry IN ITEMS
         test_web_handbook:TIMEOUT:150
         test_world_map_nether:TIMEOUT:360
         test_world_map_preview:TIMEOUT:1200
+        test_world_options:TIMEOUT:720
 )
     string(REPLACE ":" ";" parts "${entry}")
     list(GET parts 0 name)
