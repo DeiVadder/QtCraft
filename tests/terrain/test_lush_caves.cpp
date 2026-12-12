@@ -10,6 +10,7 @@
 
 #include <QHash>
 #include <QList>
+#include <QPoint>
 #include <QTest>
 
 #include <array>
@@ -41,7 +42,7 @@ class TestLushCaves : public QObject
 private:
     std::shared_ptr<const QcContentRegistry> m_content = QcTestUtil::loadContent();
     const qint64 m_randomSeed = QcTestUtil::randomSeed();
-    static constexpr std::array<qint64, 6> fixedSeeds{7, 42, 20261017, 1560264463, 180603589, 614065014};
+    static constexpr std::array<qint64, 7> fixedSeeds{7, 42, 20261017, 1560264463, 180603589, 614065014, 555606563};
     static constexpr std::array<qint64, 2> dampSeeds{1560264463, 234133871};
     static constexpr int window = 4;
 
@@ -69,7 +70,10 @@ private:
     // (continentalness 0.4 and more, decision E-1518). The large climate cells can keep the lush
     // caves more than a kilometre from the origin (seed 614065014: 84 chunks), hence 256 rings.
     // With `onLand`, one whose surface lies above the sea (azalea trees stand only on dry land).
-    static std::optional<QcChunkPos> dampChunk(const QcTerrainGenerator &generator, bool onLand = false)
+    // With a `margin`, the columns that far from the centre column along both axes must lie over
+    // lush caves too, so that a census window around the chunk is not mostly outside a small patch
+    // at the edge of the lush caves (seed 555606563: moss 184 on such an edge).
+    static std::optional<QcChunkPos> dampChunk(const QcTerrainGenerator &generator, bool onLand = false, int margin = 0)
     {
         for (int ring = 0; ring < 256; ++ring) {
             for (int cz = -ring; cz <= ring; ++cz) {
@@ -77,13 +81,27 @@ private:
                     if (std::max(std::abs(cx), std::abs(cz)) != ring) {
                         continue;
                     }
-                    if (isDamp(generator, cx * 16 + 8, cz * 16 + 8, onLand)) {
+                    if (isDampAround(generator, {cx * 16 + 8, cz * 16 + 8}, onLand, margin)) {
                         return QcChunkPos{cx, cz};
                     }
                 }
             }
         }
         return std::nullopt;
+    }
+
+    // Whether the column `centre` (x, z) and, with a `margin`, the four columns that far from it
+    // along the axes lie over lush caves (see isDamp).
+    static bool isDampAround(const QcTerrainGenerator &generator, QPoint centre, bool onLand, int margin)
+    {
+        if (!isDamp(generator, centre.x(), centre.y(), onLand)) {
+            return false;
+        }
+        if (margin == 0) {
+            return true;
+        }
+        return isDamp(generator, centre.x() - margin, centre.y(), onLand) && isDamp(generator, centre.x() + margin, centre.y(), onLand)
+               && isDamp(generator, centre.x(), centre.y() - margin, onLand) && isDamp(generator, centre.x(), centre.y() + margin, onLand);
     }
 
     // Whether the column at `x`, `z` lies over lush caves; with `onLand`, also whether its surface
@@ -205,7 +223,7 @@ private slots:
         QFETCH(qint64, seed);
         QcTerrainGenerator generator(m_content, seed);
         generator.setVersion(4);
-        const std::optional<QcChunkPos> centre = dampChunk(generator);
+        const std::optional<QcChunkPos> centre = dampChunk(generator, false, window * 16 / 4);
         QVERIFY(centre);
         const Census census = TestLushCaves::census(generator, *m_content, *centre);
         qInfo("seed %lld at %d, %d: moss %d, carpets %d, vines %d (%d lit), blossoms %d, clay %d, dripleaves %d/%d, azaleas %d",

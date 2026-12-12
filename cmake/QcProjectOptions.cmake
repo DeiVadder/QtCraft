@@ -181,3 +181,17 @@ function(qc_add_test name)
         TIMEOUT ${ARG_TIMEOUT}
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QTCRAFT_DATA_DIR=${CMAKE_BINARY_DIR}/test-data/${name};QTEST_FUNCTION_TIMEOUT=${function_timeout_ms}")
 endfunction()
+
+# Raises the time limit of a test added by qc_add_test to `seconds`, together with its
+# QTEST_FUNCTION_TIMEOUT, so that a single slow test function gets the same limit as the test.
+# Call it in the directory that added the test.
+function(qc_set_test_timeout name seconds)
+    get_test_property(${name} ENVIRONMENT environment)
+    if(NOT environment)
+        set_tests_properties(${name} PROPERTIES TIMEOUT ${seconds})
+        return()
+    endif()
+    math(EXPR function_timeout_ms "${seconds} * 1000")
+    list(TRANSFORM environment REPLACE "^QTEST_FUNCTION_TIMEOUT=.*$" "QTEST_FUNCTION_TIMEOUT=${function_timeout_ms}")
+    set_tests_properties(${name} PROPERTIES TIMEOUT ${seconds} ENVIRONMENT "${environment}")
+endfunction()

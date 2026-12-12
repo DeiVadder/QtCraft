@@ -176,7 +176,10 @@ if(NOT WIN32)
         "${PROJECT_SOURCE_DIR}/scripts/qc_doc_comments.py;${PROJECT_SOURCE_DIR}/scripts/qc_doc_format.py;${PROJECT_SOURCE_DIR}/scripts/qc_code_lines.py")
 endif()
 
-# Limits raised after the chain verify of 1.1.0 (TSan at least 15 x the fastest debug time).
+# Limits raised after the chain verify of 1.1.0 (TSan at least 15 x the fastest debug time) and
+# after the full verify of 22ca28e (tests that hit their limit under TSan: about 1.5 x that limit;
+# the others as the limit check after the debug tests suggested). A TIMEOUT also sets the limit of
+# each test function (qc_set_test_timeout).
 foreach(entry IN ITEMS
         app_offscreen_admin_layout:TIMEOUT:810
         app_offscreen_hud_layout:TIMEOUT:1200
@@ -187,31 +190,59 @@ foreach(entry IN ITEMS
         app_offscreen_ui_scale_100_2560x1440:TIMEOUT:2850
         app_offscreen_ui_scale_100_3840x2160:TIMEOUT:3120
         app_offscreen_ui_scale_200:TIMEOUT:2670
+        app_offscreen_window_fill:TIMEOUT:330
         script_check_large_files:TIMEOUT:120
+        script_verify_full_stamps:TIMEOUT:90
+        test_animation_brightness:COST:60
         test_block_entity_compare:TIMEOUT:150
         test_character_screen_qml:TIMEOUT:510
         test_daylight_sensor:TIMEOUT:150
+        test_dedicated_server:TIMEOUT:300
+        test_dungeons:TIMEOUT:720
+        test_farming_server:COST:70
+        test_generator_upgrade:TIMEOUT:510
         test_invulnerability:TIMEOUT:150
+        test_material_maps:COST:70
         test_minecart_momentum:COST:60
+        test_minecarts:TIMEOUT:330
+        test_mineshafts:TIMEOUT:990
         test_nether_generator:TIMEOUT:750
         test_pet_rules:COST:70
-        test_progression_reachability:TIMEOUT:660
+        test_progression_reachability:TIMEOUT:990
         test_server_login:COST:80
         test_shade_chest:TIMEOUT:150
+        test_showcase_griefing:COST:70
         test_showcase_world:TIMEOUT:330
         test_signal_hoppers:COST:60
-        test_signal_showcase:TIMEOUT:300
+        test_signal_showcase:TIMEOUT:360
+        test_sound_synthesis:TIMEOUT:150
+        test_spawn_measure:COST:80
+        test_spawn_measure:TIMEOUT:360
         test_taming:COST:70
-        test_texture_atlas:TIMEOUT:180
+        test_texture_atlas:TIMEOUT:210
+        test_texture_relief:COST:70
+        test_texture_relief:TIMEOUT:300
+        test_tipped_arrows:COST:80
         test_tool_enchantments:TIMEOUT:150
+        test_village_layouts:TIMEOUT:360
+        test_village_soak:COST:80
+        test_village_soak:TIMEOUT:330
+        test_villager_measure:TIMEOUT:210
+        test_villagers:TIMEOUT:210
+        test_web_handbook:TIMEOUT:150
         test_world_map_nether:TIMEOUT:360
-        test_world_map_preview:TIMEOUT:750
+        test_world_map_preview:TIMEOUT:1200
 )
     string(REPLACE ":" ";" parts "${entry}")
     list(GET parts 0 name)
     list(GET parts 1 property)
     list(GET parts 2 value)
-    if(TEST ${name})
+    if(NOT TEST ${name})
+        continue()
+    endif()
+    if(property STREQUAL "TIMEOUT")
+        qc_set_test_timeout(${name} ${value})
+    else()
         set_tests_properties(${name} PROPERTIES ${property} ${value})
     endif()
 endforeach()
