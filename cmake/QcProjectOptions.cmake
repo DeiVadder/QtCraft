@@ -48,8 +48,11 @@ if(MSVC)
     string(REPLACE "/EHsc" "" CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
     # C4702 (unreachable code) comes from the optimizer inside Qt's inline code once exceptions are
     # off; /external:W0 does not reach it, and Clang/GCC have no such warning in -Wall -Wextra.
+    # C4864 (expected 'template' keyword before dependent template name) comes from the C++ code
+    # qmlsc generates for the QML files (.rcc/qmlcache) since MSVC 19.52; Clang already rejects a
+    # missing 'template' in the project's own code.
     # /bigobj: some test files of the Debug build hold more sections than the default object format allows (C1128).
-    target_compile_options(qc_project_options INTERFACE /W4 /EHs-c- /permissive- /wd4702 /bigobj)
+    target_compile_options(qc_project_options INTERFACE /W4 /EHs-c- /permissive- /wd4702 /wd4864 /bigobj)
     if(QC_WARNINGS_AS_ERRORS)
         target_compile_options(qc_project_options INTERFACE /WX)
     endif()
